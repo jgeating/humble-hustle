@@ -1,7 +1,7 @@
 ---
-owner: structures
+owner: cad-architect
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-19
 sources:
   - owner feedback 2026-12-02 and 2026-12-04 ("not sustainable to iterate at this slow of a rate")
   - whole-actuator contact FEA campaign, 2026-12-02 to 2026-12-07
