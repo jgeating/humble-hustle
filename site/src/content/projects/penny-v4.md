@@ -135,7 +135,7 @@ Penny v4 is ridden hands-free by shifting weight across two mirror-image L-shape
 
 Replaying real load-pad ride logs against synchronized camera tracking shows how rider ankle and knee compliance couple into the board's acceleration response:
 
-<video controls autoplay loop muted playsinline preload="metadata" poster="/projects/vid/penny-v4-chatgpt-replay-poster.jpg" style="max-width:760px;width:100%;display:block;border-radius:10px;border:1px solid var(--line)">
+<video class="hh-lazy-vid" controls loop muted playsinline preload="none" poster="/projects/vid/penny-v4-chatgpt-replay-poster.jpg" style="max-width:760px;width:100%;display:block;border-radius:10px;border:1px solid var(--line)">
   <source src="/projects/vid/penny-v4-chatgpt-replay.mp4" type="video/mp4" />
 </video>
 
@@ -145,7 +145,7 @@ Replaying real load-pad ride logs against synchronized camera tracking shows how
 
 The custom Penny web dashboard streams all eight load cells, per-foot weight and center-of-pressure reticles, live lean vectors, 20-second scrolling speed/lean/yaw traces, transmitter switches, and all eight motor temperatures in real time — shown here playing back a December 2026 track ride:
 
-<video controls autoplay loop muted playsinline preload="metadata" poster="/projects/vid/penny-v4-dash-playback-poster.jpg" style="max-width:860px;width:100%;display:block;border-radius:10px;border:1px solid var(--line)">
+<video class="hh-lazy-vid" controls loop muted playsinline preload="none" poster="/projects/vid/penny-v4-dash-playback-poster.jpg" style="max-width:860px;width:100%;display:block;border-radius:10px;border:1px solid var(--line)">
   <source src="/projects/vid/penny-v4-dash-playback.mp4" type="video/mp4" />
 </video>
 
@@ -304,6 +304,18 @@ Because a standing rider's ankles, knees, and hips are inside the balance loop, 
         if (show) { const a = st.querySelector('.hh-pin.active') || st.querySelector('.hh-pin'); if (a) pickArch(a.dataset.aid, st); }
       });
     }));
+  }
+
+  // 4. Lazy-play below-the-fold videos once scrolled into view (keeps initial page weight well under budget)
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        const v = e.target;
+        if (e.isIntersecting) { v.play().catch(() => {}); }
+        else { v.pause(); }
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('video.hh-lazy-vid').forEach(v => io.observe(v));
   }
 })();
 </script>
