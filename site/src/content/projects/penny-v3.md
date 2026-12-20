@@ -40,50 +40,6 @@ To move beyond handheld RC sticks, Penny v3 added dual force-sensing footpads (i
 
 *Progression recap from 2015 to 2023 ending with hands-free weight-shift riding on Penny v3 ([watch on YouTube ↗](https://www.youtube.com/watch?v=rDSnNYSkQrA)).*
 
-## Interactive 3D CAD: 2021 gimbal footpad & load frame
-
-Explore the machined load frame and gimbal footpad concept from Penny v3's 2021 upgrade — orbit, toggle individual parts, or slice cross-sections right in the browser:
-
-<div class="hh-3d-box" id="v3-3d-box" style="border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;margin:1rem 0">
-  <div id="v3-3d-launch" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px">
-    <p style="margin:0;font-size:13.5px;color:var(--muted)"><strong style="color:var(--ink)">Penny v3 — Gimbal Load Frame & Footpad (139 kB)</strong><br />Orbit, hide/show parts, or slice cross-sections in the browser.</p>
-    <button type="button" id="v3-3d-btn" style="padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:#fff;font-weight:600;font-size:13.5px;cursor:pointer">Load 3D CAD</button>
-  </div>
-  <div id="v3-3d-bar" hidden style="display:flex;justify-content:flex-end;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--soft)">
-    <button type="button" id="v3-3d-fs" style="padding:5px 11px;border-radius:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:600;font-size:12.5px;cursor:pointer">Full Screen ⛶</button>
-  </div>
-  <div id="v3-3d-slot"></div>
-</div>
-<script>
-(function() {
-  const b = document.getElementById('v3-3d-btn'), launch = document.getElementById('v3-3d-launch'), bar = document.getElementById('v3-3d-bar'), fs = document.getElementById('v3-3d-fs'), box = document.getElementById('v3-3d-box'), slot = document.getElementById('v3-3d-slot');
-  if (!b || !slot) return;
-  if (bar) bar.style.display = 'none';
-  b.addEventListener('click', () => {
-    if (!document.querySelector('script[src="/cadview/cadview.js"]')) {
-      const s = document.createElement('script'); s.type = 'module'; s.src = '/cadview/cadview.js'; document.head.appendChild(s);
-    }
-    slot.innerHTML = '<cad-view class="hh-3d-viewer" src="/projects/cad/penny-v3-gimbal.cvz" ui="full"></cad-view>';
-    if (launch) launch.style.display = 'none';
-    if (bar) { bar.hidden = false; bar.style.display = 'flex'; }
-  });
-  fs.addEventListener('click', () => {
-    const el = slot.querySelector('cad-view') || box;
-    if (document.fullscreenElement) document.exitFullscreen();
-    else if (el.requestFullscreen) el.requestFullscreen();
-  });
-  document.addEventListener('fullscreenchange', () => {
-    setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
-  });
-})();
-</script>
-<style>
-.hh-3d-viewer { display: block; width: 100%; height: 420px; }
-.hh-3d-viewer:fullscreen { width: 100vw !important; height: 100vh !important; background: #14181c; }
-</style>
-
-*Interactive 3D CAD of the Penny v3 gimbal load frame and footpad assembly (click to load; toggle parts or slice sections from the toolbar).*
-
 ## Why v3 forced a clean-sheet v4 redesign
 
 Penny v3 proved four-wheel weight-shift riding worked, but pushing it hard hit a thermal wall: the sealed hub motors had no good heat path out of their stators, so they overheated and melted the stator coil insulation.

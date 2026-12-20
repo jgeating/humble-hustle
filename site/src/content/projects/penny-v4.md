@@ -18,28 +18,30 @@ After retiring the [2024 twisted-belt prototype](/projects/penny/v4-twisted-belt
 
 ### Interactive studio CAD view
 
-Hover or tap any numbered pin to inspect real-life materials and CAD mass properties (44.2 kg total).
+Hover or tap any numbered pin to inspect real-life materials, hardware photos, and CAD mass properties (44.2 kg total).
 
-<div class="hh-cad-exp" id="v4-cad-exp">
-  <div class="hh-cad-stage">
-    <img src="/projects/img/penny-v4-photoreal-iso.jpg" alt="Studio rendering of Penny v4 with matte black perimeter bumper, matte charcoal round corner covers, natural 18 mm birch plywood load pads, black-anodized truss, and machined aluminum side rails" loading="eager" />
-    <div class="hh-pins">
-      <button type="button" class="hh-pin active" style="left:50%;top:60%" data-id="steer_dome" aria-label="Direct-Drive Steering Dome">1</button>
-      <button type="button" class="hh-pin" style="left:41%;top:39%" data-id="footplates" aria-label="Dual Plywood Load Pads">2</button>
-      <button type="button" class="hh-pin" style="left:53%;top:36%" data-id="battery" aria-label="12S Battery and Rotary Disconnect">3</button>
-      <button type="button" class="hh-pin" style="left:24%;top:72%" data-id="truss" aria-label="Machined 6061-T6 Truss Chassis">4</button>
-      <button type="button" class="hh-pin" style="left:27%;top:58%" data-id="loadcell" aria-label="Perimeter Load Cells">5</button>
-      <button type="button" class="hh-pin" style="left:51%;top:84%" data-id="bumper" aria-label="Black Foam Perimeter Bumper">6</button>
-      <button type="button" class="hh-pin" style="left:76%;top:45%" data-id="rail" aria-label="Quick-Release Side Rail">7</button>
+<div class="hh-cad-exp hh-wide" id="v4-cad-exp">
+  <div class="hh-split">
+    <div class="hh-cad-stage">
+      <img src="/projects/img/penny-v4-photoreal-iso.jpg" alt="Studio rendering of Penny v4 with matte black perimeter bumper, matte black round corner covers, natural 18 mm birch plywood load pads, black-anodized truss, and machined aluminum side rails" loading="eager" />
+      <div class="hh-pins">
+        <button type="button" class="hh-pin active" style="left:50%;top:60%" data-id="steer_dome" aria-label="Direct-Drive Steering Dome">1</button>
+        <button type="button" class="hh-pin" style="left:41%;top:39%" data-id="footplates" aria-label="Dual Plywood Load Pads">2</button>
+        <button type="button" class="hh-pin" style="left:53%;top:36%" data-id="battery" aria-label="12S Battery and Rotary Disconnect">3</button>
+        <button type="button" class="hh-pin" style="left:41%;top:72%" data-id="truss" aria-label="Machined 6061-T6 Truss Chassis">4</button>
+        <button type="button" class="hh-pin" style="left:27%;top:58%" data-id="loadcell" aria-label="Perimeter Load Cells">5</button>
+        <button type="button" class="hh-pin" style="left:51%;top:84%" data-id="bumper" aria-label="Black Foam Perimeter Bumper">6</button>
+        <button type="button" class="hh-pin" style="left:76%;top:45%" data-id="rail" aria-label="Quick-Release Side Rail">7</button>
+      </div>
     </div>
-  </div>
-
-  <div class="hh-cad-readout" aria-live="polite">
-    <div class="hh-cad-rhead">
-      <strong id="v4-cad-title">Direct-Drive Steering Dome & Puck Cover (4×)</strong>
-      <span class="hh-cad-meta" id="v4-cad-meta">6061-T6 Aluminum + Matte PLA Cover · 15.1 kg (all 4 upper mounts + turrets)</span>
+    <div class="hh-side-panel" aria-live="polite">
+      <div class="hh-side-img"><img id="v4-cad-img" src="/projects/img/comp-moteus-corner.jpg" alt="Selected component closeup" loading="lazy" /></div>
+      <div class="hh-cad-rhead">
+        <strong id="v4-cad-title">Direct-Drive Steering Dome & Puck Cover (4×)</strong>
+        <span class="hh-cad-meta" id="v4-cad-meta">6061-T6 Aluminum + Matte PLA Cover · 15.1 kg (all 4 upper mounts + turrets)</span>
+      </div>
+      <p id="v4-cad-desc">Houses the upper CubeMars RO-100 frameless steering motor, moteus N1 controller, and thin-section bearing under a matte black 3D-printed puck cover.</p>
     </div>
-    <p id="v4-cad-desc">Houses the upper CubeMars RO-100 frameless steering motor, moteus N1 controller, and thin-section bearing under a matte black 3D-printed puck cover.</p>
   </div>
 </div>
 
@@ -74,62 +76,45 @@ Load the full 3D Penny v4 assembly in the browser to orbit, toggle individual su
 
 Switch between the parallel top-down CAD view of the open chassis and the CAD cross-section of a single direct-drive swerve module, then hover or tap any pin to see how structure, actuation, cooling, power, and CAN-FD fit together — or inspect every board on the interactive [Penny PCBAs page](/projects/penny/pcbas/).
 
-<div class="hh-cad-exp" id="v4-arch-exp">
+<div class="hh-cad-exp hh-wide" id="v4-arch-exp">
   <div class="hh-cad-tabs" role="tablist" aria-label="Penny v4 architecture CAD views">
     <button type="button" role="tab" class="active" aria-selected="true" data-arch="top">Top-Down Chassis CAD</button>
     <button type="button" role="tab" aria-selected="false" data-arch="mod">Swerve Module Cross-Section</button>
   </div>
-
-  <div class="hh-cad-stage hh-cad-light" data-arch-stage="top">
-    <img src="/projects/img/penny-v4-cad-topdown.jpg" alt="Parallel top-down CAD view of the open Penny v4 chassis showing the machined truss, 12S battery pack, RCB3-CR control board, and four direct-drive swerve corner modules" loading="lazy" />
-    <div class="hh-pins">
-      <button type="button" class="hh-pin active" style="left:50%;top:18%" data-aid="arch_bat" aria-label="12S Li-ion Battery Pack">1</button>
-      <button type="button" class="hh-pin" style="left:50%;top:83%" data-aid="arch_rcb" aria-label="RCB3-CR Control Board">2</button>
-      <button type="button" class="hh-pin" style="left:19%;top:19%" data-aid="arch_corner" aria-label="Direct-Drive Swerve Module">3</button>
-      <button type="button" class="hh-pin" style="left:33%;top:19%" data-aid="arch_esc" aria-label="Inboard moteus N1 Controller Bay">4</button>
-      <button type="button" class="hh-pin" style="left:34%;top:37%" data-aid="arch_truss" aria-label="Machined 6061-T6 Truss">5</button>
-      <button type="button" class="hh-pin" style="left:81%;top:81%" data-aid="arch_can" aria-label="Dual 1 Mbps CAN-FD Buses">6</button>
+  <div class="hh-split">
+    <div>
+      <div class="hh-cad-stage hh-cad-light" data-arch-stage="top">
+        <img src="/projects/img/penny-v4-cad-topdown.jpg" alt="Parallel top-down CAD view of the open Penny v4 chassis showing the machined truss, 12S battery pack, RCB3-CR control board, and four direct-drive swerve corner modules" loading="lazy" />
+        <div class="hh-pins">
+          <button type="button" class="hh-pin active" style="left:50%;top:18%" data-aid="arch_bat" aria-label="12S Li-ion Battery Pack">1</button>
+          <button type="button" class="hh-pin" style="left:50%;top:83%" data-aid="arch_rcb" aria-label="RCB3-CR Control Board">2</button>
+          <button type="button" class="hh-pin" style="left:19%;top:19%" data-aid="arch_corner" aria-label="Direct-Drive Swerve Corner and moteus N1">3</button>
+          <button type="button" class="hh-pin" style="left:34%;top:37%" data-aid="arch_truss" aria-label="Machined 6061-T6 Truss">4</button>
+          <button type="button" class="hh-pin" style="left:81%;top:81%" data-aid="arch_can" aria-label="Dual 1 Mbps CAN-FD Buses">5</button>
+        </div>
+      </div>
+      <div class="hh-cad-stage hh-cad-light" data-arch-stage="mod" hidden>
+        <img src="/projects/img/penny-v4-module-section.jpg" alt="Clean CAD cross-section of one Penny v4 direct-drive swerve module showing the upper steering RO-100 motor, hollow slip ring, upper and lower moteus N1 controllers, active cooling fan, lower hub motor, and 156 mm pneumatic tire" loading="lazy" />
+        <div class="hh-pins">
+          <button type="button" class="hh-pin active" style="left:53%;top:17%" data-aid="mod_esc_top" aria-label="Upper moteus N1 Steering Controller">1</button>
+          <button type="button" class="hh-pin" style="left:42%;top:30%" data-aid="mod_steer" aria-label="Upper RO-100 Steering Motor">2</button>
+          <button type="button" class="hh-pin" style="left:53%;top:29%" data-aid="mod_slip" aria-label="Hollow-Bore 6-Wire Slip Ring">3</button>
+          <button type="button" class="hh-pin" style="left:43%;top:48%" data-aid="mod_hub" aria-label="Lower RO-100 Wheel Hub Motor">4</button>
+          <button type="button" class="hh-pin" style="left:40%;top:64%" data-aid="mod_esc_bot" aria-label="Lower moteus N1 Drive Controller">5</button>
+          <button type="button" class="hh-pin" style="left:69%;top:67%" data-aid="mod_fan" aria-label="Active Hub Cooling Fan">6</button>
+          <button type="button" class="hh-pin" style="left:53%;top:88%" data-aid="mod_tire" aria-label="156 mm Pneumatic Tire">7</button>
+          <button type="button" class="hh-pin" style="left:53%;top:8%" data-aid="mod_puck" aria-label="Protective 3D-Printed Puck Cover">8</button>
+        </div>
+      </div>
     </div>
-  </div>
-
-  <div class="hh-cad-stage hh-cad-light" data-arch-stage="mod" hidden>
-    <img src="/projects/img/penny-v4-module-section.jpg" alt="Clean CAD cross-section of one Penny v4 direct-drive swerve module showing the upper steering RO-100 motor, hollow slip ring, upper and lower moteus N1 controllers, active cooling fan, lower hub motor, and 156 mm pneumatic tire" loading="lazy" />
-    <div class="hh-pins">
-      <button type="button" class="hh-pin active" style="left:53%;top:17%" data-aid="mod_esc_top" aria-label="Upper moteus N1 Steering Controller">1</button>
-      <button type="button" class="hh-pin" style="left:42%;top:30%" data-aid="mod_steer" aria-label="Upper RO-100 Steering Motor">2</button>
-      <button type="button" class="hh-pin" style="left:53%;top:29%" data-aid="mod_slip" aria-label="Hollow-Bore 6-Wire Slip Ring">3</button>
-      <button type="button" class="hh-pin" style="left:43%;top:48%" data-aid="mod_hub" aria-label="Lower RO-100 Wheel Hub Motor">4</button>
-      <button type="button" class="hh-pin" style="left:40%;top:64%" data-aid="mod_esc_bot" aria-label="Lower moteus N1 Drive Controller">5</button>
-      <button type="button" class="hh-pin" style="left:69%;top:67%" data-aid="mod_fan" aria-label="Active Hub Cooling Fan">6</button>
-      <button type="button" class="hh-pin" style="left:53%;top:88%" data-aid="mod_tire" aria-label="156 mm Pneumatic Tire">7</button>
-      <button type="button" class="hh-pin" style="left:53%;top:8%" data-aid="mod_puck" aria-label="Protective 3D-Printed Puck Cover">8</button>
-    </div>
-  </div>
-
-  <div class="hh-cad-readout" aria-live="polite">
-    <div class="hh-cad-rhead">
-      <strong id="v4-arch-title">1 · 12S Li-ion Battery Pack (48 V Traction Bus)</strong>
-      <span class="hh-cad-meta" id="v4-arch-meta">36–50.4 V · 4.29 kg · Top Bay</span>
-    </div>
-    <p id="v4-arch-desc">Feeds all four direct-drive swerve corners (8× XT60) through a central rotary disconnect and precharge switch, plus an always-on fused XT30 logic feed to the RCB3-CR.</p>
-  </div>
-
-  <div class="hh-comp-strip">
-    <a class="hh-comp-card" href="/projects/penny/pcbas/">
-      <img src="/projects/img/comp-rcb3.jpg" alt="RCB3-CR 4-layer control board" loading="lazy" />
-      <div><strong>RCB3-CR Brain</strong><span>8× INA122P · 3× CAN-FD · Wi-Fi →</span></div>
-    </a>
-    <div class="hh-comp-card">
-      <img src="/projects/img/comp-moteus-corner.jpg" alt="moteus N1 mounted over corner steering module" loading="lazy" />
-      <div><strong>8× moteus N1</strong><span>1 Mbps CAN-FD FOC · 54 V max</span></div>
-    </div>
-    <div class="hh-comp-card">
-      <img src="/projects/img/comp-ro100.jpg" alt="CubeMars RO-100 frameless copper stator" loading="lazy" />
-      <div><strong>8× RO-100 Motors</strong><span>Frameless direct-drive steer & hub</span></div>
-    </div>
-    <div class="hh-comp-card">
-      <img src="/projects/img/comp-slipring.jpg" alt="6-wire 10 A hollow-bore slip ring" loading="lazy" />
-      <div><strong>4× Slip Rings</strong><span>48 V + CAN through 360° steer bore</span></div>
+    <div class="hh-side-panel" aria-live="polite">
+      <div class="hh-side-img"><img id="v4-arch-img" src="/projects/img/penny-v4-open-spatial.jpg" alt="Selected subsystem closeup" loading="lazy" /></div>
+      <div class="hh-cad-rhead">
+        <strong id="v4-arch-title">1 · 12S Li-ion Battery Pack (48 V Traction Bus)</strong>
+        <span class="hh-cad-meta" id="v4-arch-meta">36–50.4 V · 4.29 kg · Top Bay</span>
+      </div>
+      <p id="v4-arch-desc">Feeds all four direct-drive swerve corners (8× XT60) through a central rotary disconnect and precharge switch, plus an always-on fused XT30 logic feed to the RCB3-CR.</p>
+      <a class="hh-side-link" id="v4-arch-link" href="/projects/penny/pcbas/">Inspect all Penny PCBAs →</a>
     </div>
   </div>
 </div>
@@ -147,7 +132,15 @@ Because a standing rider's ankles, knees, and hips are inside the balance loop, 
 *An 80-muscle simulated rider leaning into a swerve turn on Penny v4 in MuJoCo.*
 
 <style>
-.hh-cad-exp { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 12px; margin: 1.25rem 0; }
+.hh-cad-exp { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 14px; margin: 1.25rem 0; box-sizing: border-box; max-width: 100%; }
+@media (min-width: 1180px) {
+  .hh-cad-exp.hh-wide { width: min(1040px, calc(100vw - 140px)); max-width: none; }
+}
+.hh-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.hh-split > * { min-width: 0; }
+@media (min-width: 820px) {
+  .hh-split { grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr); }
+}
 .hh-cad-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .hh-cad-tabs button { padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
 .hh-cad-tabs button.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
@@ -157,11 +150,15 @@ Because a standing rider's ankles, knees, and hips are inside the balance loop, 
 .hh-pins { position: absolute; inset: 0; }
 .hh-pin { position: absolute; transform: translate(-50%, -50%); width: 26px; height: 26px; border-radius: 999px; border: 2px solid #ffffff; background: rgba(14, 124, 116, 0.92); color: #ffffff; font: 700 12px/1 var(--f); cursor: pointer; display: grid; place-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.35); transition: transform .12s, background .12s; padding: 0; }
 .hh-pin:hover, .hh-pin.active { transform: translate(-50%, -50%) scale(1.18); background: #e06224; }
-.hh-cad-readout { margin-top: 10px; padding: 11px 14px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); }
-.hh-cad-rhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-.hh-cad-rhead strong { font-size: 14.5px; color: var(--ink); }
+.hh-side-panel { display: flex; flex-direction: column; gap: 10px; padding: 12px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); min-height: 360px; box-sizing: border-box; }
+.hh-side-img { width: 100%; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; background: #14181c; border: 1px solid var(--line); flex: none; }
+.hh-side-img img { display: block; width: 100%; height: 100%; object-fit: cover; margin: 0 !important; border-radius: 0 !important; }
+.hh-cad-rhead { display: flex; flex-direction: column; gap: 3px; }
+.hh-cad-rhead strong { font-size: 15px; color: var(--ink); line-height: 1.3; }
 .hh-cad-meta { font-size: 12px; color: var(--accent); font-weight: 600; }
-.hh-cad-readout p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.hh-side-panel p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.hh-side-link { margin-top: auto; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.hh-side-link:hover { text-decoration: underline; }
 .hh-3d-box { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); overflow: hidden; margin: 1rem 0; }
 .hh-3d-launch { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; }
 .hh-3d-launch[hidden] { display: none; }
@@ -175,32 +172,27 @@ Because a standing rider's ankles, knees, and hips are inside the balance loop, 
 .hh-3d-btn:hover, .hh-3d-fs:hover { opacity: 0.9; }
 .hh-3d-viewer { display: block; width: 100%; height: 420px; }
 .hh-3d-viewer:fullscreen { width: 100vw !important; height: 100vh !important; background: #14181c; }
-.hh-comp-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
-.hh-comp-card { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; background: var(--soft); border: 1px solid var(--line); text-decoration: none !important; color: inherit; }
-.hh-comp-card img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; flex: none; margin: 0 !important; }
-.hh-comp-card strong { display: block; font-size: 12.5px; color: var(--ink); line-height: 1.25; }
-.hh-comp-card span { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.3; }
-a.hh-comp-card:hover { border-color: var(--accent); }
 </style>
 
 <script>
 (function() {
-  // 1. Studio CAD pins
+  // 1. Studio CAD pins (wide two-column layout with large live hardware photo on the right — zero layout shift)
   const STUDIO_INFO = {
-    steer_dome: { t: "Direct-Drive Steering Dome & Puck Cover (4×)", m: "6061-T6 Aluminum + Matte PLA Cover · 15.1 kg (all 4 upper mounts + turrets)", d: "Houses the upper CubeMars RO-100 frameless steering motor, moteus N1 controller, and thin-section bearing under a matte black 3D-printed puck cover." },
-    footplates: { t: "Dual 18 mm Birch Plywood Load Pads", m: "18 mm Baltic Birch · 152 × 340 mm each", d: "Two independent left/right rider platforms resting on eight perimeter strain-gauge load cells so lean and twist drive planar velocity and yaw." },
-    battery:    { t: "12S Li-ion Battery & Rotary Disconnect", m: "12S Pack (36–50.4 V) · 4.29 kg", d: "Sits low in the central chassis bay beneath the split footplates, feeding the 48 V traction bus through a central rotary disconnect and precharge switch." },
-    truss:      { t: "Machined 6061-T6 Truss Chassis", m: "Black-Anodized 6061-T6 · 17.78 kg", d: "625 × 625 mm CNC-milled structural frame carrying all four corner steering mounts, rider foot loads, and recessed electronics bays." },
-    loadcell:   { t: "Perimeter Footpad Load Cells (8×)", m: "Alloy Steel Strain Gauges · 0.27 kg (8 cells)", d: "Four button load cells under each footplate (TAS606 & RB-Phi-121, 350 Ω) measure vertical weight transfer and opposing foot torque." },
-    bumper:     { t: "Matte Black Foam Perimeter Bumper", m: "Compliant Closed-Cell Foam / TPU · 0.47 kg", d: "Wrap-around shock-absorbing perimeter bumper protecting the machined aluminum frame and motor domes against wall or curb strikes." },
-    rail:       { t: "Quick-Release Side Handle / Rail", m: "Machined 6061-T6 & Clamp Hardware", d: "Bolt-on perimeter lift rail for carrying the 44 kg platform and clamping test instrumentation." }
+    steer_dome: { img: "/projects/img/comp-moteus-corner.jpg", t: "Direct-Drive Steering Dome & Puck Cover (4×)", m: "6061-T6 Aluminum + Matte PLA Cover · 15.1 kg (all 4 upper mounts + turrets)", d: "Houses the upper CubeMars RO-100 frameless steering motor, moteus N1 controller, and thin-section bearing under a matte black 3D-printed puck cover." },
+    footplates: { img: "/projects/img/penny-v4-open-spatial.jpg", t: "Dual 18 mm Birch Plywood Load Pads", m: "18 mm Baltic Birch · 152 × 340 mm each", d: "Two independent left/right rider platforms resting on eight perimeter strain-gauge load cells so lean and twist drive planar velocity and yaw." },
+    battery:    { img: "/projects/img/penny-v4-open-spatial.jpg", t: "12S Li-ion Battery & Rotary Disconnect", m: "12S Pack (36–50.4 V) · 4.29 kg", d: "Sits low in the central chassis bay beneath the split footplates, feeding the 48 V traction bus through a central rotary disconnect and precharge switch." },
+    truss:      { img: "/projects/img/penny-v4-open-spatial.jpg", t: "Machined 6061-T6 Truss Chassis", m: "Black-Anodized 6061-T6 · 17.78 kg", d: "625 × 625 mm CNC-milled structural frame carrying all four corner steering mounts, rider foot loads, and recessed electronics bays." },
+    loadcell:   { img: "/projects/img/comp-rcb3.jpg", t: "Perimeter Footpad Load Cells (8×)", m: "Alloy Steel Strain Gauges · 0.27 kg (8 cells)", d: "Four button load cells under each footplate (TAS606 & RB-Phi-121, 350 Ω) measure vertical weight transfer and opposing foot torque." },
+    bumper:     { img: "/projects/img/penny-v4-open-spatial.jpg", t: "Matte Black Foam Perimeter Bumper", m: "Compliant Closed-Cell Foam / TPU · 0.47 kg", d: "Wrap-around shock-absorbing perimeter bumper protecting the machined aluminum frame and motor domes against wall or curb strikes." },
+    rail:       { img: "/projects/img/penny-v4-photoreal-iso.jpg", t: "Quick-Release Side Handle / Rail", m: "Machined 6061-T6 & Clamp Hardware", d: "Bolt-on perimeter lift rail for carrying the 44 kg platform and clamping test instrumentation." }
   };
   const studioRoot = document.getElementById('v4-cad-exp');
   if (studioRoot) {
-    const tEl = document.getElementById('v4-cad-title'), mEl = document.getElementById('v4-cad-meta'), dEl = document.getElementById('v4-cad-desc');
+    const tEl = document.getElementById('v4-cad-title'), mEl = document.getElementById('v4-cad-meta'), dEl = document.getElementById('v4-cad-desc'), iEl = document.getElementById('v4-cad-img');
     function pickStudio(id) {
       const it = STUDIO_INFO[id]; if (!it) return;
       tEl.textContent = it.t; mEl.textContent = it.m; dEl.textContent = it.d;
+      if (iEl && it.img) iEl.src = it.img;
       studioRoot.querySelectorAll('.hh-pin').forEach(p => p.classList.toggle('active', p.dataset.id === id));
     }
     studioRoot.querySelectorAll('.hh-pin').forEach(p => {
@@ -210,7 +202,7 @@ a.hh-comp-card:hover { border-color: var(--accent); }
     });
   }
 
-  // 2. 3D Viewer Load + True Full Screen
+  // 2. 3D Viewer Load + True Full Screen (overrides cadview.js inline 420px height cleanly)
   const btn = document.getElementById('v4-3d-load'), launch = document.getElementById('v4-3d-launch'), bar = document.getElementById('v4-3d-bar'), fs = document.getElementById('v4-3d-fs'), slot = document.getElementById('v4-3d-slot'), box = document.getElementById('v4-3d-box');
   if (btn && slot) {
     btn.addEventListener('click', () => {
@@ -227,35 +219,45 @@ a.hh-comp-card:hover { border-color: var(--accent); }
       else if (el.requestFullscreen) el.requestFullscreen();
     });
     document.addEventListener('fullscreenchange', () => {
-      setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+      const el = slot.querySelector('cad-view');
+      if (el) {
+        if (document.fullscreenElement === el) {
+          el.style.width = '100vw';
+          el.style.height = '100vh';
+        } else {
+          el.style.width = '100%';
+          el.style.height = '420px';
+        }
+      }
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
     });
   }
 
-  // 3. Unified System Architecture (Top-Down CAD + Swerve Module Cross-Section)
+  // 3. Unified System Architecture (Top-Down CAD + Swerve Module Cross-Section + large right-side photo)
   const ARCH_INFO = {
-    arch_bat:    { t: "1 · 12S Li-ion Battery Pack (48 V Traction Bus)", m: "36–50.4 V · 4.29 kg · Top Bay", d: "Feeds all four direct-drive swerve corners (8× XT60) through a central rotary disconnect and precharge switch, plus an always-on fused XT30 logic feed to the RCB3-CR." },
-    arch_rcb:    { t: "2 · RCB3-CR Control Board (STM32H723)", m: "4-Layer FR-4 · 115 × 108 mm · 1 kHz Loop", d: "Unified central controller with 8× TI INA122P load-cell amps, 3× CAN-FD transceivers, 6-axis IMU, SBUS receiver, E-STOP interlock, microSD logger, and ESP32-C6 Wi-Fi telemetry." },
-    arch_corner: { t: "3 · Direct-Drive Swerve Corner (4×)", m: "450 mm Wheelbase · Infinite 360° Steering", d: "Each corner carries two CubeMars RO-100 frameless motors (steering + wheel hub), thin-section turret bearing, hollow-bore slip ring, and active cooling fan." },
-    arch_esc:    { t: "4 · Inboard moteus N1 Controller Bay", m: "8× mjbots moteus N1 · 1 Mbps CAN-FD", d: "Recessed beside each steering ring so high-current phase leads stay short and serviceable while the upper steering and lower wheel ESCs share 48 V + CAN-FD." },
-    arch_truss:  { t: "5 · Machined 6061-T6 Truss Chassis", m: "625 × 625 mm · 17.78 kg · Black Anodized", d: "Single CNC-milled structural backbone carrying rider standing loads, corner steering moments, perimeter load cells, and recessed electronics pockets." },
-    arch_can:    { t: "6 · Dual 1 Mbps CAN-FD Buses + 8× Load Cells", m: "CAN1 (Rear) + CAN2 (Front) · 8× 350 Ω Bridges", d: "Splits the eight 1 kHz motor controllers across two 1 Mbps CAN-FD channels while eight perimeter strain-gauge load cells wire directly into the RCB3-CR." },
-    mod_esc_top: { t: "1 · Upper moteus N1 Steering Controller", m: "54 V Max · 1 Mbps CAN-FD · Onboard Magnetic Encoder", d: "Mounts directly on top of the steering axis with a diametric magnet on the rotating turret, closing the 1 kHz steering loop with zero belts or external encoders." },
-    mod_steer:   { t: "2 · Upper RO-100 Frameless Steering Motor", m: "CubeMars RO-100 · Direct-Drive Outrunner", d: "Drives the steering turret directly around a thin-section cross-roller/ball bearing with zero backlash and high holding torque." },
-    mod_slip:    { t: "3 · Hollow-Bore 6-Wire Slip Ring", m: "10 A Through-Bore Rotary Joint", d: "Routes 48 V traction power and differential CAN-FD straight down the center of the steering axis so the wheel below can spin 360° continuously." },
-    mod_hub:     { t: "4 · Lower RO-100 Direct-Drive Wheel Hub Motor", m: "Copper Stator + Steel Rotor · Inside Wheel", d: "Concentric frameless stator clamped directly to the machined aluminum fork axle for a low-resistance thermal path, driving the tire rim with zero gearing." },
-    mod_esc_bot: { t: "5 · Lower moteus N1 Wheel Controller", m: "Co-Located on Hub Face · Short Phase Leads", d: "Sits directly beside the lower stator inside the rotating fork so three-phase motor currents never cross the slip ring." },
-    mod_fan:     { t: "6 · Active Hub Cooling Fan", m: "Forced Airflow Across Stator & Fork", d: "Added in Penny v4 to pull heat out of the lower RO-100 stator and housing so hard riding won't overheat or melt stator coil insulation like v3." },
-    mod_tire:    { t: "7 · 156 mm (6 in) Pneumatic Tire", m: "Hoyt St Pneumatic Rubber · Built-In Compliance", d: "Replaces v3's hard polyurethane hub sleeves with pneumatic rubber for higher coefficient of friction and natural suspension over rough pavement." },
-    mod_puck:    { t: "8 · Matte Black 3D-Printed Puck Cover", m: "Protective Round Cap · 4× Corners", d: "Encloses the upper steering motor, moteus N1, and wiring loom against rider boots, dust, and outdoor debris." }
+    arch_bat:    { img: "/projects/img/penny-v4-open-spatial.jpg", t: "1 · 12S Li-ion Battery Pack (48 V Traction Bus)", m: "36–50.4 V · 4.29 kg · Top Bay", d: "Feeds all four direct-drive swerve corners (8× XT60) through a central rotary disconnect and precharge switch, plus an always-on fused XT30 logic feed to the RCB3-CR." },
+    arch_rcb:    { img: "/projects/img/comp-rcb3.jpg", t: "2 · RCB3-CR Control Board (STM32H723)", m: "4-Layer FR-4 · 115 × 108 mm · 1 kHz Loop", d: "Unified central controller with 8× TI INA122P load-cell amps, 3× CAN-FD transceivers, 6-axis IMU, SBUS receiver, E-STOP interlock, microSD logger, and ESP32-C6 Wi-Fi telemetry." },
+    arch_corner: { img: "/projects/img/comp-moteus-corner.jpg", t: "3 · Direct-Drive Swerve Corner & moteus N1 Controllers (4×)", m: "450 mm Wheelbase · 8× moteus N1 · Infinite 360° Steering", d: "Each corner carries two CubeMars RO-100 frameless motors (steering + wheel hub), two mjbots moteus N1 CAN-FD servo controllers mounted directly on the corner module, a hollow-bore slip ring, and an active cooling fan." },
+    arch_truss:  { img: "/projects/img/penny-v4-open-spatial.jpg", t: "4 · Machined 6061-T6 Truss Chassis", m: "625 × 625 mm · 17.78 kg · Black Anodized", d: "Single CNC-milled structural backbone carrying rider standing loads, corner steering moments, perimeter load cells, and recessed electronics pockets." },
+    arch_can:    { img: "/projects/img/comp-slipring.jpg", t: "5 · Dual 1 Mbps CAN-FD Buses + 8× Load Cells", m: "CAN1 (Rear) + CAN2 (Front) · 8× 350 Ω Bridges", d: "Splits the eight 1 kHz motor controllers across two 1 Mbps CAN-FD channels while eight perimeter strain-gauge load cells wire directly into the RCB3-CR." },
+    mod_esc_top: { img: "/projects/img/comp-moteus-corner.jpg", t: "1 · Upper moteus N1 Steering Controller", m: "54 V Max · 1 Mbps CAN-FD · Onboard Magnetic Encoder", d: "Mounts directly on top of the steering axis with a diametric magnet on the rotating turret, closing the 1 kHz steering loop with zero belts or external encoders." },
+    mod_steer:   { img: "/projects/img/comp-ro100.jpg", t: "2 · Upper RO-100 Frameless Steering Motor", m: "CubeMars RO-100 · Direct-Drive Outrunner", d: "Drives the steering turret directly around a thin-section bearing with zero backlash and high holding torque." },
+    mod_slip:    { img: "/projects/img/comp-slipring.jpg", t: "3 · Hollow-Bore 6-Wire Slip Ring", m: "10 A Through-Bore Rotary Joint", d: "Routes 48 V traction power and differential CAN-FD straight down the center of the steering axis so the wheel below can spin 360° continuously." },
+    mod_hub:     { img: "/projects/img/comp-ro100.jpg", t: "4 · Lower RO-100 Direct-Drive Wheel Hub Motor", m: "Copper Stator + Steel Rotor · Inside Wheel", d: "Concentric frameless stator clamped directly to the machined aluminum fork axle for a low-resistance thermal path, driving the tire rim with zero gearing." },
+    mod_esc_bot: { img: "/projects/img/comp-moteus-corner.jpg", t: "5 · Lower moteus N1 Wheel Controller", m: "Co-Located on Hub Face · Short Phase Leads", d: "Sits directly beside the lower stator inside the rotating fork so three-phase motor currents never cross the slip ring." },
+    mod_fan:     { img: "/projects/img/comp-ro100.jpg", t: "6 · Active Hub Cooling Fan", m: "Forced Airflow Across Stator & Fork", d: "Added in Penny v4 to pull heat out of the lower RO-100 stator and housing so hard riding won't overheat or melt stator coil insulation like v3." },
+    mod_tire:    { img: "/projects/img/penny-v4-open-spatial.jpg", t: "7 · 156 mm (6 in) Pneumatic Tire", m: "Hoyt St Pneumatic Rubber · Built-In Compliance", d: "Replaces v3's hard polyurethane hub sleeves with pneumatic rubber for higher coefficient of friction and natural suspension over rough pavement." },
+    mod_puck:    { img: "/projects/img/penny-v4-photoreal-iso.jpg", t: "8 · Matte Black 3D-Printed Puck Cover", m: "Protective Round Cap · 4× Corners", d: "Encloses the upper steering motor, moteus N1, and wiring loom against rider boots, dust, and outdoor debris." }
   };
   const archRoot = document.getElementById('v4-arch-exp');
   if (archRoot) {
     const tabs = archRoot.querySelectorAll('.hh-cad-tabs button');
     const stages = archRoot.querySelectorAll('.hh-cad-stage');
-    const tEl = document.getElementById('v4-arch-title'), mEl = document.getElementById('v4-arch-meta'), dEl = document.getElementById('v4-arch-desc');
+    const tEl = document.getElementById('v4-arch-title'), mEl = document.getElementById('v4-arch-meta'), dEl = document.getElementById('v4-arch-desc'), iEl = document.getElementById('v4-arch-img');
     function pickArch(id, stageEl) {
       const it = ARCH_INFO[id]; if (!it) return;
       tEl.textContent = it.t; mEl.textContent = it.m; dEl.textContent = it.d;
+      if (iEl && it.img) iEl.src = it.img;
       stageEl.querySelectorAll('.hh-pin').forEach(p => p.classList.toggle('active', p.dataset.aid === id));
     }
     stages.forEach(st => st.querySelectorAll('.hh-pin').forEach(p => {

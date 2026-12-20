@@ -50,7 +50,17 @@ Before committing to direct-drive frameless rings, the first v4 design (Nov 2023
     else if (el.requestFullscreen) el.requestFullscreen();
   });
   document.addEventListener('fullscreenchange', () => {
-    setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+    const el = slot.querySelector('cad-view');
+    if (el) {
+      if (document.fullscreenElement === el) {
+        el.style.width = '100vw';
+        el.style.height = '100vh';
+      } else {
+        el.style.width = '100%';
+        el.style.height = '420px';
+      }
+    }
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 80);
   });
 })();
 </script>
