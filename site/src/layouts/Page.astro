@@ -11,11 +11,15 @@ import { createHash } from 'node:crypto';
 const THEME_V = createHash('sha256').update(readFileSync('public/theme.js') /* builds run from site/ */).digest('hex').slice(0, 8);
 
 const { section = '', page = '', description = SITE_DESCRIPTION, ...rest } = Astro.props;
+// The lab build (the private repo's lab, lab.yml) builds these same pages for lab.humblehustle.dev with HH_LAB_NAV set: the lab's own
+// section goes below the site's, the footer offers "View as public", and nothing is counted or indexed.
+const LAB = process.env.HH_LAB_NAV ? JSON.parse(readFileSync(process.env.HH_LAB_NAV, 'utf8')) : null;
 const recent = (await posts()).slice(0, 3);
 const nav: Nav = {
   brand: { title: SITE_TITLE, href: url('/'), mark: url('mark.svg') },
   themeJs: url('theme.js') + '?v=' + THEME_V,
-  footer: [{ href: 'https://lab.humblehustle.dev', title: 'Lab (private)', icon: 'lock' }, { href: REPO, title: 'GitHub' }, { href: url('rss.xml'), title: 'RSS' }],
+  footer: LAB ? [{ href: REPO, title: 'GitHub' }] : [{ href: 'https://lab.humblehustle.dev', title: 'Lab (private)', icon: 'lock' }, { href: REPO, title: 'GitHub' }, { href: url('rss.xml'), title: 'RSS' }],
+  ...(LAB ? { extra: LAB, asPublic: 'https://humblehustle.dev' + Astro.url.pathname } : {}),
   about: { href: url('about/'), on: section === 'about', support: { title: 'Donations: coming soon' } },
   sections: SECTIONS.map((s) => ({
     slug: s.slug, title: s.title, icon: s.icon, href: url(s.slug + '/'), on: s.slug === section,
@@ -26,9 +30,9 @@ const nav: Nav = {
   })),
 };
 ---
-<Shell nav={nav} siteTitle={SITE_TITLE} description={description} {...rest}>
+<Shell nav={nav} siteTitle={SITE_TITLE} description={description} {...(LAB ? { robots: 'noindex, nofollow', localAccess: true } : {})} {...rest}>
   <link slot="head" rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
-  <script slot="head" is:inline src={url('traffic.js')} defer></script>
+  {!LAB && <script slot="head" is:inline src={url('traffic.js')} defer></script>}
   <link slot="head" rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={url('rss.xml')} />
   <slot />
 </Shell>

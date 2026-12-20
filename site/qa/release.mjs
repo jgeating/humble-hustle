@@ -55,7 +55,12 @@ async function goLive(sha, title, body = '', force = false) {
     let d; try { d = JSON.parse(run('gh', ['run', 'list', '--workflow', 'pages.yml', '--branch', 'live', '--limit', '5', '--json', 'headSha,status,conclusion,url,createdAt'])); } catch { continue; }
     const r = d.find((x) => x.headSha === sha && Date.parse(x.createdAt) >= since);
     if (r?.status !== 'completed') continue;
-    if (r.conclusion === 'success') { console.log(`LIVE: https://humblehustle.dev  (${title})\nTo undo it: npm run release -- rollback`); return; }
+    if (r.conclusion === 'success') {
+      console.log(`LIVE: https://humblehustle.dev  (${title})\nTo undo it: npm run release -- rollback`);
+      // the lab builds these same pages from live (lab.yml): rebuild it now, so the two never differ. Best effort.
+      try { run('gh', ['workflow', 'run', 'lab.yml', '--repo', 'jgeating/geats']); console.log('Lab rebuild started (lab.humblehustle.dev, a few minutes).'); } catch { console.log('Lab not rebuilt (no access to the lab repo from here); it catches up on its next push.'); }
+      return;
+    }
     if (r.conclusion === 'cancelled') stop('A newer release replaced this one before it finished; that one includes it. Check: npm run release -- log', 0);
     stop(`The deploy failed and the site is unchanged: ${r.url}`);
   }

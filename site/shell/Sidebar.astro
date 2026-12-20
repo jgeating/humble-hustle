@@ -2,6 +2,7 @@
 // The one navigation of a site: sections, each expandable to its pages. Data comes from the site
 // (see Shell.astro's Nav type); behaviour is in Shell.astro's script.
 import Icon from './Icon.astro';
+import NavSection from './NavSection.astro';
 import type { Nav } from './types';
 const { nav } = Astro.props as { nav: Nav };
 ---
@@ -12,23 +13,9 @@ const { nav } = Astro.props as { nav: Nav };
   </div>
   <nav class="sb-nav">
     <ul>
-      {nav.sections.map((s) => (
-        <li class="sec" data-sec={s.slug} data-open={s.on ? '' : undefined}>
-          <div class={`sec-row${s.on ? ' on' : ''}`}>
-            <a class="sec-link" href={s.href} title={s.title}><Icon name={s.icon} /><span class="label">{s.title}</span></a>
-            {s.kids.length > 0 && <button class="chev" data-sec-toggle aria-label={`Show ${s.title} pages`} aria-expanded={s.on ? 'true' : 'false'} aria-controls={`kids-${s.slug}`}><Icon name="chevron" size={14} /></button>}
-          </div>
-          {s.kids.length > 0 && (
-            <ul class="kids" id={`kids-${s.slug}`}>
-              {s.kids.map((k, i) => <>
-                {k.group && k.group !== s.kids[i - 1]?.group && <li class="kid-group">{k.group}</li>}
-                <li class={k.group ? 'in-group' : undefined}><a href={k.href} class={k.on ? 'on' : undefined} aria-current={k.on ? 'page' : undefined}>{k.title}</a></li>
-              </>)}
-            </ul>
-          )}
-        </li>
-      ))}
+      {nav.sections.map((s) => <NavSection s={s} />)}
     </ul>
+    {nav.extra && <div class="sb-extra"><p class="sb-extra-h"><span class="label">{nav.extra.title}</span></p><ul>{nav.extra.sections.map((s) => <NavSection s={s} />)}</ul></div>}
   </nav>
   {nav.about && (
     <div class={`about-row${nav.about.on ? ' on' : ''}`}>
@@ -40,6 +27,7 @@ const { nav } = Astro.props as { nav: Nav };
   )}
   <div class="sb-foot">
     <button class="icon-btn" data-theme-toggle onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle dark mode"><Icon name="theme" /></button>
+    {nav.asPublic && <a class="icon-btn" href={nav.asPublic} data-as-public title="View this page as the public sees it" aria-label="View as public"><Icon name="eye" /></a>}
     {nav.footer.map((f) => f.icon
       ? <a class="icon-btn" href={f.href} title={f.title} aria-label={f.title}><Icon name={f.icon} /></a>
       : <a class="foot-link label" href={f.href}>{f.title}</a>)}

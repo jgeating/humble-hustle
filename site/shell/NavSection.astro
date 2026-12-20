@@ -1,0 +1,20 @@
+---
+// One sidebar section: its row (icon, name, chevron) and its pages. Used for the site's sections and the lab's.
+import Icon from './Icon.astro';
+import type { NavSection } from './types';
+const { s } = Astro.props as { s: NavSection };
+---
+<li class="sec" data-sec={s.slug} data-open={s.on ? '' : undefined}>
+  <div class={`sec-row${s.on ? ' on' : ''}`}>
+    <a class="sec-link" href={s.href} title={s.title}><Icon name={s.icon} /><span class="label">{s.title}</span></a>
+    {s.kids.length > 0 && <button class="chev" data-sec-toggle aria-label={`Show ${s.title} pages`} aria-expanded={s.on ? 'true' : 'false'} aria-controls={`kids-${s.slug}`}><Icon name="chevron" size={14} /></button>}
+  </div>
+  {s.kids.length > 0 && (
+    <ul class="kids" id={`kids-${s.slug}`}>
+      {s.kids.map((k, i) => <>
+        {k.group && k.group !== s.kids[i - 1]?.group && <li class="kid-group">{k.group}</li>}
+        <li class={k.group ? 'in-group' : undefined}><a href={k.href} class={k.on ? 'on' : undefined} aria-current={k.on ? 'page' : undefined}>{k.title}</a></li>
+      </>)}
+    </ul>
+  )}
+</li>
