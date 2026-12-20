@@ -63,7 +63,7 @@ Explore the machined load frame and gimbal footpad concept from Penny v3's 2021 
     if (!document.querySelector('script[src="/cadview/cadview.js"]')) {
       const s = document.createElement('script'); s.type = 'module'; s.src = '/cadview/cadview.js'; document.head.appendChild(s);
     }
-    slot.innerHTML = '<cad-view src="/projects/cad/penny-v3-gimbal.cvz" ui="full" style="display:block;width:100%;height:420px"></cad-view>';
+    slot.innerHTML = '<cad-view class="hh-3d-viewer" src="/projects/cad/penny-v3-gimbal.cvz" ui="full"></cad-view>';
     if (launch) launch.style.display = 'none';
     if (bar) { bar.hidden = false; bar.style.display = 'flex'; }
   });
@@ -72,15 +72,23 @@ Explore the machined load frame and gimbal footpad concept from Penny v3's 2021 
     if (document.fullscreenElement) document.exitFullscreen();
     else if (el.requestFullscreen) el.requestFullscreen();
   });
+  document.addEventListener('fullscreenchange', () => {
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+  });
 })();
 </script>
+<style>
+.hh-3d-viewer { display: block; width: 100%; height: 420px; }
+.hh-3d-viewer:fullscreen { width: 100vw !important; height: 100vh !important; background: #14181c; }
+</style>
 
 *Interactive 3D CAD of the Penny v3 gimbal load frame and footpad assembly (click to load; toggle parts or slice sections from the toolbar).*
 
 ## Why v3 forced a clean-sheet v4 redesign
 
-Penny v3 proved four-wheel weight-shift riding worked, but years of upgrades exposed three limits that couldn't be fixed incrementally:
+Penny v3 proved four-wheel weight-shift riding worked, but pushing it hard hit a thermal wall: the sealed hub motors had no good heat path out of their stators, so they overheated and melted the stator coil insulation.
 
-1. **Steering belts and encoder headaches.** Timing-belt steering stacks and eccentric idlers added compliance around steering zero, while getting AS5048 magnetic encoders to behave reliably across VESC firmware revisions was a constant fight.
-2. **Rigid four-point contact on uneven floors.** With four hard polyurethane hub sleeves and no suspension, slight floor crowns unloaded one corner, breaking traction and disturbing yaw.
-3. **Point-to-point harness density.** Eight VESC controllers, custom slip rings, stacked Arduino Due / RobotShop load-cell shields (see the full [Penny PCBA generations breakdown](/projects/penny/pcbas/)), and a ribbon-wired controller packed the central bay so tightly that chasing one intermittent wire meant hours of teardown — motivating both the [2024 twisted-belt experiment](/projects/penny/v4-twisted-belt/) and [today's direct-drive Penny v4](/projects/penny/).
+The clean-sheet upgrade to [Penny v4](/projects/penny/) targeted two things directly:
+
+1. **Pneumatic tires for grip and built-in compliance.** Moving from solid polyurethane hub sleeves to 6 in (156 mm) pneumatic tires delivered a much higher coefficient of friction and natural suspension over floor seams and rough pavement.
+2. **A real thermal path with active fan cooling.** Switching to frameless CubeMars RO-100 stators mounted directly into machined aluminum housings — paired with an added cooling fan — pulls heat out of the windings so the platform can be ridden hard without melting stator insulation like v3 did. (See the full [Penny PCBA generations breakdown](/projects/penny/pcbas/) for how the control electronics evolved alongside the chassis.)

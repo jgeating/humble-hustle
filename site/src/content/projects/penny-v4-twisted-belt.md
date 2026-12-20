@@ -40,7 +40,7 @@ Before committing to direct-drive frameless rings, the first v4 design (Nov 2023
     if (!document.querySelector('script[src="/cadview/cadview.js"]')) {
       const s = document.createElement('script'); s.type = 'module'; s.src = '/cadview/cadview.js'; document.head.appendChild(s);
     }
-    slot.innerHTML = '<cad-view src="/projects/cad/penny-v4-twisted-belt.cvz" ui="full" style="display:block;width:100%;height:420px"></cad-view>';
+    slot.innerHTML = '<cad-view class="hh-3d-viewer" src="/projects/cad/penny-v4-twisted-belt.cvz" ui="full"></cad-view>';
     if (launch) launch.style.display = 'none';
     if (bar) { bar.hidden = false; bar.style.display = 'flex'; }
   });
@@ -49,8 +49,15 @@ Before committing to direct-drive frameless rings, the first v4 design (Nov 2023
     if (document.fullscreenElement) document.exitFullscreen();
     else if (el.requestFullscreen) el.requestFullscreen();
   });
+  document.addEventListener('fullscreenchange', () => {
+    setTimeout(() => window.dispatchEvent(new Event('resize')), 60);
+  });
 })();
 </script>
+<style>
+.hh-3d-viewer { display: block; width: 100%; height: 420px; }
+.hh-3d-viewer:fullscreen { width: 100vw !important; height: 100vh !important; background: #14181c; }
+</style>
 
 *Interactive 3D CAD of the July 2024 twisted-belt swerve module assembly — click to load, orbit, and toggle individual housings and brackets.*
 
@@ -79,8 +86,9 @@ Opening the top clamshell of the 3D-printed prototype exposes how two independen
 
 ## Why it was abandoned in October 2024
 
-The bench mockup spun smoothly in a vise, and full-robot 3D-print sets were laid out in August 2024, but three practical limits ended the branch before cutting metal:
+The bench mockup spun smoothly in a vise, and full-robot 3D-print sets were laid out in August 2024, but two core concerns ended the branch before cutting metal:
 
-1. **Tight twisted-belt clearances and bearing pop-out.** Twisting a 5MGT toothed belt 90° inside a compact hollow steering shaft left millimeter clearances that needed printed sight-holes to inspect, popped intermediate pulley bearings until races were clamped, and stacked belt stretch with keyway lash.
-2. **Stiffness vs. packaging bloat.** Printed housings flexed too much for a standing rider, while thickening the multi-stage clamshell for aluminum and fitting two ODrive Pro enclosures per corner stretched the robot's footprint.
-3. **Frameless direct-drive motors solved it cleaner.** In October 2024, sizing CubeMars RO-100 frameless torque motors inside 6 in (156 mm) pneumatic wheels eliminated every belt, pulley, idler, and intermediate shaft at once — leading directly to [today's Penny v4](/projects/penny/).
+1. **Overall mechanical complexity was too high.** Stacking two belt stages, concentric pulleys, eccentric idlers, and a multi-piece clamshell housing in every corner added far too many parts and assembly steps compared to direct drive.
+2. **Twisted-belt fatigue and strain risk.** Twisting a toothed drive belt 90° down a tight steering bore under standing-rider torque loads raised serious concerns about belt fatigue, strain, and long-term reliability.
+
+In October 2024, sizing CubeMars RO-100 frameless torque motors inside 6 in (156 mm) pneumatic wheels solved it cleaner — eliminating every belt, pulley, idler, and intermediate shaft at once and leading directly to [today's Penny v4](/projects/penny/).
