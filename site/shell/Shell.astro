@@ -21,7 +21,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <script is:inline src={nav.themeJs}></script>
-  <script is:inline>try { const d = document.documentElement.dataset; if (localStorage.getItem('hb-rail') === '1') { d.rail = ''; if (sessionStorage.getItem('hb-peek')) d.peek = ''; } sessionStorage.removeItem('hb-peek'); } catch {}</script>
+  <script is:inline>try { const d = document.documentElement.dataset; if (matchMedia('(hover: hover)').matches || localStorage.getItem('hb-rail') === '1') { d.rail = ''; if (sessionStorage.getItem('hb-peek')) d.peek = ''; } sessionStorage.removeItem('hb-peek'); } catch {}</script>
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
   {canonical && <link rel="canonical" href={canonical} />}
@@ -76,12 +76,12 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
       const get = () => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { return {}; } };
       const put = (o) => { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch {} };
       // sections the reader opened or closed before keep that state; the current one starts open
-      const saved = get();
+      const saved = get(), desk = matchMedia('(min-width: 861px) and (hover: hover)');
       document.querySelectorAll('.sec').forEach((li) => {
         const s = li.dataset.sec, btn = li.querySelector('[data-sec-toggle]');
         if (!btn) return;
         const set = (open) => { li.toggleAttribute('data-open', open); btn.setAttribute('aria-expanded', String(open)); };
-        if (s in saved && !li.querySelector('.sec-row.on')) set(saved[s]);
+        if (!desk.matches && s in saved && !li.querySelector('.sec-row.on')) set(saved[s]); // on a pointer device only the current section is open; the others fly out on hover
         btn.addEventListener('click', () => {
           if (root.hasAttribute('data-rail') && !root.hasAttribute('data-peek') && !root.hasAttribute('data-drawer')) { location.href = li.querySelector('.sec-link').href; return; }
           const open = !li.hasAttribute('data-open'); set(open); const o = get(); o[s] = open; put(o);
@@ -95,9 +95,18 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
       nameToggle();
       // A folded sidebar opens while the pointer or the keyboard focus is in it (owner, 2026-12-16).
       const side = document.getElementById('sidebar'); let timer = 0, opened = 0, aimed = null;
+      // Hovering another section that has pages flies them out to the right, so a page can be picked without opening its parent first (owner, 2026-12-19).
+      let ft = 0; const shut = () => { clearTimeout(ft); document.querySelectorAll('.sec.fly').forEach((x) => x.classList.remove('fly')); };
+      document.querySelectorAll('.sec').forEach((li) => {
+        const k = li.querySelector('.kids'); if (!k || li.hasAttribute('data-open')) return;
+        li.addEventListener('pointerenter', (e) => { if (e.pointerType === 'touch' || !desk.matches) return; clearTimeout(ft);
+          ft = setTimeout(() => { document.querySelectorAll('.sec.fly').forEach((x) => x.classList.remove('fly')); li.classList.add('fly');
+            const r = li.querySelector('.sec-row').getBoundingClientRect(); k.style.top = Math.max(8, Math.min(r.top - 8, innerHeight - k.offsetHeight - 8)) + 'px'; }, 120); });
+        li.addEventListener('pointerleave', () => { clearTimeout(ft); ft = setTimeout(shut, 200); });
+      });
       const peek = (open, wait) => { clearTimeout(timer); timer = setTimeout(() => {
         if (open && !root.hasAttribute('data-peek')) { opened = performance.now(); aimed = side.querySelector('.sec-row:hover')?.closest('.sec'); }
-        root.toggleAttribute('data-peek', open && root.hasAttribute('data-rail')); }, wait); };
+        root.toggleAttribute('data-peek', open && root.hasAttribute('data-rail')); if (!open) shut(); }, wait); };
       side.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && peek(true, 70));
       side.addEventListener('pointerleave', (e) => e.pointerType !== 'touch' && !side.contains(document.activeElement?.matches(':focus-visible') ? document.activeElement : null) && peek(false, 160));
       document.querySelector('main').addEventListener('pointerenter', () => root.hasAttribute('data-peek') && peek(false, 160));

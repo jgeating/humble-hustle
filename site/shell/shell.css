@@ -89,6 +89,17 @@ button { font: inherit; color: inherit; }
   :root[data-rail]:not([data-peek]) .sb-head { flex-direction: column; padding: 14px 0 8px; } :root[data-rail]:not([data-peek]) .rail-btn { display: grid; }
 }
 @media (prefers-reduced-motion: reduce) { :root[data-rail] .sidebar { transition: none; } }
+/* a mouse or trackpad: the sidebar is always the rail (no toggle). The current section is open inside it; hovering any other section
+   with pages flies them out beside it (Shell.astro sets .fly and the top). */
+@media (min-width: 861px) and (hover: hover) {
+  .rail-btn { display: none !important; }
+  .sec:not([data-open]) .chev { pointer-events: none; }
+  .sidebar .sec.fly > .kids { display: block; position: fixed; left: calc(var(--nav-w) - 1px); min-width: 230px; max-width: 320px; max-height: calc(100dvh - 16px); overflow: auto;
+    margin: 0 !important; padding: 8px !important; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); box-shadow: 0 8px 32px rgb(0 0 0 / .18); z-index: 60; }
+  .sidebar .sec.fly > .kids .kid-group { margin-left: 0; } .sidebar .sec.fly > .kids .kid-group:first-child { margin-top: 0; }
+  .sidebar .sec.fly > .kids a { padding: 6px 10px; font-size: 14px; }
+  .sidebar .sec.fly .sec-row { background: var(--soft); }
+}
 
 /* ── main column ───────────────────────────────────── */
 .topbar, .scrim { display: none; }
@@ -164,12 +175,13 @@ pre code { background: none; padding: 0; font-size: inherit; }
 
 /* cards: home and section index pages */
 .lede { max-width: var(--prose); font-size: 17px; color: var(--muted); margin: 0 0 28px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 0 0 32px; padding: 0; list-style: none; }
-.card { display: flex; flex-direction: column; gap: 4px; padding: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); grid-auto-rows: 1fr; gap: 14px; margin: 0 0 32px; padding: 0; list-style: none; }
+.cards > li { display: flex; } .cards > li > .card { flex: 1; }
+.card { display: flex; flex-direction: column; gap: 6px; min-height: 112px; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; color: var(--ink); }
 .card:hover { text-decoration: none; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); box-shadow: var(--shadow); }
 .card .t { display: flex; align-items: center; gap: 9px; font-weight: 620; }
 .card .t .icon { color: var(--accent); }
-.card .d { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+.card .d { color: var(--muted); font-size: 13.5px; line-height: 1.45; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
 .h-label { font-size: 12px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 0 0 10px; }
 
 /* post list */
