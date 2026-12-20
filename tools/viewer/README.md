@@ -112,6 +112,15 @@ between its two faces, a corner for that isometric view; drag the cube to turn t
 (isometric, all in view); the curved arrows roll the view 90°. **Upside down** (⇅, bottom right, as in
 3DEXPERIENCE) turns the view over; it stays lit while the view is upside down.
 
+**Switching** versions or models: the next one loads in the background behind a thin bar at the top while the one on
+screen stays live, then takes its place in the same view (camera, section, hidden parts), so the same spot can be
+compared at once. Models already opened stay in memory (up to about 8 million triangles in all), so flipping back is
+instant.
+
+**Two modes.** `mode=internal` adds the owner's own tools, sketch mode and Send to agent; it is the default on this
+computer's pages and on pages with `sketchpad=1`. `mode=public` is the viewer alone, and always what `<cad-view>`
+widgets on the site get unless the tag says `mode="internal"`.
+
 **Undo** for showing and hiding: Ctrl+Z (Ctrl+Y or Ctrl+Shift+Z redoes), or the arrows above the parts tree. Every
 hide, show, isolate and see-through counts, from any button, menu or key, so a part hidden by mistake comes back.
 

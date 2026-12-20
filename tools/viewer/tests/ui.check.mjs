@@ -42,6 +42,10 @@ const server = http.createServer(async (req, res) => {
       <iframe allow="local-network-access; clipboard-write" src="${src}"></iframe>
       <script>document.addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header');const b=document.createElement('button');b.className='hb-reset';b.textContent='Reset view';h.append(b)})</script></body></html>`);
   }
+  if (u.pathname === '/two-versions.json') {          // an index with two versions (the same file under two addresses)
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({ models: [{ id: 'joint', title: 'Joint', versions: [{ v: 1, file: 'examples/joint.cvz?v=1' }, { v: 2, file: 'examples/joint.cvz?v=2' }] }] }));
+  }
   const f = normalize(join(ROOT, decodeURIComponent(u.pathname === '/' ? '/index.html' : u.pathname)));
   if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
   try { const b = await readFile(f); res.writeHead(200, { 'Content-Type': TYPES[extname(f)] || 'application/octet-stream' }); res.end(b); }
@@ -136,6 +140,31 @@ async function run(name, size, url, framed, live = null) {
   await ctx.close();
 }
 
+// switching versions: the model on screen stays until the next is ready (no overlay), the view is kept, and a version
+// seen before comes back from the cache at once; public mode has no sketch tools
+async function versionsAndModes() {
+  const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } }), page = await ctx.newPage();
+  await page.route((u) => u.pathname.endsWith('/examples/joint.cvz') && u.search === '?v=1', async (r) => { await new Promise((ok) => setTimeout(ok, 1200)); r.continue(); });     // a slow download
+  await page.goto(`http://127.0.0.1:${PORT}/index.html?src=two-versions.json&ui=full&sketchpad=${DEAD}`);
+  await page.waitForFunction(() => window.cadview?.viewer?.model);
+  await page.evaluate(() => { const v = window.cadview.viewer; v.turn(0.7, 0.3); v.zoom(0.5); });        // opens on the newest, v2
+  const q0 = await page.evaluate(() => window.cadview.viewer.getState().q.join());
+  const sw = page.evaluate(() => window.cadview.show('joint', 1));
+  await page.waitForTimeout(400);
+  const mid = await page.evaluate(() => ({ overlay: !document.querySelector('.cv-msg').hidden, bar: !document.querySelector('.cv-loadbar').hidden, model: !!window.cadview.viewer.model }));
+  await sw;
+  const after = await page.evaluate(() => ({ q: window.cadview.viewer.getState().q.join(), bar: !document.querySelector('.cv-loadbar').hidden }));
+  check(!mid.overlay && mid.bar && mid.model, `versions: no loading screen while the next loads, a bar instead, the model stays (overlay ${mid.overlay}, bar ${mid.bar})`);
+  check(after.q === q0 && !after.bar, 'versions: the next version opens in the same view, the bar gone');
+  const back = await page.evaluate(async () => { const t = performance.now(); await window.cadview.show('joint', 2); return performance.now() - t; });
+  check(back < 150, `versions: back to one seen before from the cache (${back.toFixed(0)} ms)`);
+  await page.goto(`http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&mode=public`);
+  await page.waitForFunction(() => window.cadview?.viewer?.model);
+  const pub = await page.evaluate(() => ({ cls: document.querySelector('.cv').classList.contains('cv-public'), sketch: [...document.querySelectorAll('.cv button')].some((b) => /^Sketch/.test(b.textContent) && b.offsetParent) }));
+  check(pub.cls && !pub.sketch, 'public mode: no sketch tools');
+  await ctx.close();
+}
+
 try {
   if (LIVE) {
     const up = await fetch('http://127.0.0.1:8779/api/ping').then((r) => r.ok).catch(() => false);
@@ -148,6 +177,7 @@ try {
   await run('standalone', { width: 2560, height: 1300 }, solo, false);
   await run('framed', { width: 2560, height: 1300 }, `http://localhost:${PORT}/frame-outer.html`, true);
   await run('framed', { width: 1100, height: 760 }, `http://localhost:${PORT}/frame-outer.html`, true);
+  await versionsAndModes();
   }
 } finally { await browser.close(); server.close(); }
 console.log(fails.length ? `\n${fails.length} failed` : '\nall passed');

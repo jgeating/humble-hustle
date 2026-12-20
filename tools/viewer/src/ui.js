@@ -72,7 +72,7 @@ const BIG_TRIS = 1.5e6;                // above this a model is "large": the pag
 
 export function mountApp(host, o = {}) {
   const ui = o.ui || 'full', interactive = ui !== 'none';
-  host.classList.add('cv', 'cv-' + ui);
+  host.classList.add('cv', 'cv-' + ui, 'cv-' + (o.mode === 'internal' ? 'internal' : 'public'));     // the mode: main.js modeOf
   const view = el('div', { class: 'cv-view' });
   const msg = el('div', { class: 'cv-msg hb-loading', role: 'status' }, el('span', { class: 'cv-spin', 'aria-hidden': 'true' }), el('span', { text: 'Loading…' }));
   const rim = el('div', { class: 'cv-rimband', 'aria-hidden': 'true' });
@@ -563,11 +563,32 @@ export function mountApp(host, o = {}) {
   // ---- loading
   const fail = (t) => { msg.classList.remove('hb-loading'); msg.hidden = false; msg.lastChild.textContent = t; msg.firstChild.hidden = true; };
   const busy = (t = 'Loading…') => { msg.hidden = false; msg.firstChild.hidden = false; msg.classList.add('hb-loading'); msg.lastChild.textContent = t; };
-  const done = () => { msg.hidden = true; msg.classList.remove('hb-loading'); };
+  const done = () => { msg.hidden = true; msg.classList.remove('hb-loading'); if (typeof loadBar !== 'undefined') loadBar.hidden = true; };
   const resolve = (f, base) => new URL(f, base || location.href).href;
   const MB = (b) => (b / 1048576).toFixed(b < 10485760 ? 1 : 0) + ' MB';
-  const progress = (got, total) => { if (got > 2e6) busy(total ? `Loading ${MB(got)} of ${MB(total)}…` : `Loading ${MB(got)}…`); };
-  async function fetchDoc(url) { if (!docs.has(url)) docs.set(url, bytesOf(url, progress).then((b) => parse(b, url))); return (await docs.get(url)).model; }
+  // The first model loads behind the overlay; every later one in the background, behind a thin bar at the top of the
+  // view, while the one on screen stays live; it is swapped in when ready, with the view, section and hidden parts kept
+  // (owner 2026-12-19: flip between versions or models and compare the same spot at once).
+  const loadBar = el('div', { class: 'cv-loadbar', hidden: true, role: 'progressbar', 'aria-label': 'Loading the next model' }, el('i'));
+  view.append(loadBar);
+  function loading(t = 'Loading…', frac = null) {
+    if (!v.model) return busy(t);
+    loadBar.hidden = false; loadBar.dataset.tip = t; loadBar.classList.toggle('cv-indet', frac === null);
+    loadBar.firstChild.style.width = frac === null ? '' : Math.max(3, frac * 100).toFixed(1) + '%';
+  }
+  const progress = (got, total) => { if (got > 2e6 || v.model) loading(total ? `Loading ${MB(got)} of ${MB(total)}…` : `Loading ${MB(got)}…`, total ? got / total : null); };
+  // Recent models stay parsed, newest last, up to CACHE_TRIS triangles in all (the one on screen is always kept), so
+  // flipping back to one already seen takes milliseconds.
+  const CACHE_TRIS = 8e6;
+  async function fetchDoc(url) {
+    let e = docs.get(url);
+    if (!e) { e = { p: bytesOf(url, progress).then((b) => parse(b, url)) }; e.p.catch(() => docs.delete(url)); }
+    docs.delete(url); docs.set(url, e);
+    const m = (await e.p).model; e.m = m; e.tris = m._tris || 0;
+    let total = 0;
+    for (const [u, x] of [...docs.entries()].reverse()) { total += x.tris || 0; if (total > CACHE_TRIS && x.m && x.m !== m && x.m !== doc) docs.delete(u); }
+    return m;
+  }
 
   function setModel(m, keepView, src) {
     doc = m; const first = !v.model; v.load(m, { keepView });
@@ -610,30 +631,32 @@ export function mountApp(host, o = {}) {
   async function open(src, keepView = false) {
     const seq = ++loadSeq;
     try {
-      await gate(src); if (seq !== loadSeq) return; busy();
+      await gate(src); if (seq !== loadSeq) return; loading();
       const name = typeof src === 'string' ? src : (src && src.name) || '';
       const r = await parse(await bytesOf(src, progress), name); if (seq !== loadSeq) return;
       if (r.kind === 'index') { index = { ...r.index, base: typeof src === 'string' ? resolve(src) : location.href }; drawTabs(); await show(hashModel() || o.model || index.models[0].id); }
       else { index = null; entry = null; if (tabs) tabs.hidden = true; if (verBox) { verBox.hidden = true; chg.hidden = true; } setModel(r.model, keepView, name); }
-    } catch (e) { if (seq === loadSeq) fail('This model could not be loaded: ' + e.message); console.error(e); }
+    } catch (e) { if (seq === loadSeq) failed('This model could not be loaded: ' + e.message); console.error(e); }
   }
+  // a failure with a model on screen leaves it there and says so; with none, the overlay says it
+  function failed(t) { if (v.model) { loadBar.hidden = true; flash(t); } else fail(t); }
   function drawTabs() {
     if (!tabs) return; tabs.textContent = ''; tabs.hidden = index.models.length < 2;
     for (const m of index.models) tabs.append(btn(m.title || m.id, 'Open ' + (m.title || m.id), { 'data-id': m.id, 'aria-pressed': 'false', onclick: () => show(m.id) }));
   }
   async function show(id, vNum) {
     const m = index.models.find((x) => x.id === id) || index.models[0], same = !!entry && entry.id === m.id, vs = m.versions || [{ v: 1, file: m.file }];
-    const e = vs.find((x) => x.v === vNum) || vs[vs.length - 1], seq = ++loadSeq; busy();
+    const e = vs.find((x) => x.v === vNum) || vs[vs.length - 1], seq = ++loadSeq; loading(`Loading v${e.v}${e.name ? ' · ' + e.name : ''}…`);
     try {
       const d = await fetchDoc(resolve(e.file, index.base)); if (seq !== loadSeq) return;
       const keep = same ? v.selection.map((r) => ({ ...r, n: v.items[r.k]?.p.n })) : [];
       entry = m; d.v = d.v ?? e.v; d.note = d.note || e.note || ''; d.time = d.time || e.time || '';
-      setModel(d, same || (!!o.hash && !!readHash() && !doc));
+      setModel(d, !!doc || (!!o.hash && !!readHash()));         // any model on screen: the next one opens in the same view
       if (keep.length) v.setSelection(keep.filter((r) => v.items[r.k]?.p.n === r.n).map(({ n: _, ...r }) => r));      // the same part keeps its selection
       if (ver) drawVersions(vs, e.v);
       if (tabs) for (const b of tabs.children) press(b, b.dataset.id === m.id);
       if (o.hash && index.models.length > 1 && hashModel() !== m.id) { const p = new URLSearchParams(location.hash.slice(1)); p.set('m', m.id); p.delete('view'); location.hash = p.toString(); }
-    } catch (x) { if (seq === loadSeq) fail('This model could not be loaded: ' + x.message); }
+    } catch (x) { if (seq === loadSeq) failed('This model could not be loaded: ' + x.message); }
   }
   function drawVersions(vs, cur) {
     const sel = vs.find((x) => x.v === cur), newest = vs.length > 1 && cur === vs[vs.length - 1].v;

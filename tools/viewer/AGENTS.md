@@ -16,6 +16,7 @@ Every change has to keep all of them working. Check each one that your change ca
 | Versions to compare (CAD agents send one per build) | `--versions DIR` on the server, or an index file | every version kept, flipping keeps camera, section, hidden parts and selection; thumbnails, not models, until one is picked |
 | Posing an assembly | `bodies` in the file (the CAD agent's BOM and joints) | Type and Kinematics trees from the same file; actuators split housing / output; the output moves with the next body but is listed with the housing's (`listedWith`, matched by `g`) |
 | Sketching over a view (owner, with a pen) | Sketch (Shift+S), Snapshot panel Enter, `/?sketch=SET/VIEW` on the sketches server | pen only, nothing drawn on ever lost, exact scale in the request, offered on 127.0.0.1 pages and pages with `sketchpad=1` (owner-only hub, framed twice inside the lab over https); works with the sketches server out of reach |
+| Two modes | `mode=internal|public` (`src/main.js` `modeOf`) | internal (the owner: sketch mode, Send to agent) on this computer's pages and pages that ask (`mode=internal`, `sketchpad=1`); public (the viewer alone) everywhere else, always for `<cad-view>` unless the tag says otherwise. A new owner-only tool goes behind internal |
 | Scripts and frames | `mountApp()`, `createViewer()`, postMessage | the API at the end of `src/viewer.js`, the message list in `src/ui.js` |
 
 Behaviour follows Onshape wherever Onshape has a habit (mouse, selection, the measure panel bottom right), and so do
@@ -43,6 +44,7 @@ mate connectors, sketch tools) the viewer lacks.
 | toolbar, menus, tips, shortcuts list, measure panel, right-click menu, tree, gate for big files, keys | `src/ui.js` (the list at its top) |
 | pictures | `src/snapshot.js`; headless jobs `render.html` + `cadview/snap.py` |
 | versions: folder, names, `/versions` | `cadview/server.py` `Hub.push`, `Hub.load_dir` (tests `tests/test_server.py`) |
+| loading in the background (a bar, not the overlay, once a model is on screen; the view kept across versions and models), the parsed-model cache (`CACHE_TRIS`) | `src/ui.js` `loading`, `fetchDoc`, `failed` |
 | version list and stepping (index files and live servers alike) | `src/ui.js` `show`, `drawVersions`, `fillVersions`, `toggleVersions`, `stepVersion`, `live` |
 | version thumbnails | `cadview/thumbs.py` (`make`, `for_index`); server `Hub.thumbs_soon`, `/thumbs/N.png` |
 | kinematic bodies, joints, posing | `src/viewer.js` `poseBodies`, `setJoint`, `joints`; parts placed by `holder.matrix` in `apply` (pose × explode); the section outline is cut in each part's own frame (`outline`) |

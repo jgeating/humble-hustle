@@ -1,6 +1,10 @@
 // cadview: one file (dist/cadview.js) that is the whole viewer.
 //
-// As a page:     index.html?src=model.cvz[&ui=min|none][&view=iso|front|top|right|section-x|preset-1][&title=...][&max-mb=15][&sketchpad=1|URL|0][&sketch=SET/VIEW]
+// As a page:     index.html?src=model.cvz[&ui=min|none][&view=iso|front|top|right|section-x|preset-1][&title=...][&max-mb=15][&mode=internal|public][&sketchpad=URL][&sketch=SET/VIEW]
+// Two modes (owner, 2026-12-19). internal: the owner's own tools on top of the viewer, sketch mode and sending a
+// sketch to an agent; the default on this computer's pages and on pages that ask (mode=internal, or sketchpad=1 as
+// the owner-only hub always has). public: the viewer alone, for the site's readers; always for <cad-view> widgets
+// unless the tag says mode="internal".
 // In a page:     <script type="module" src="cadview.js"></script>
 //                <cad-view src="model.cvz" ui="min" view="iso" max-mb="15" style="height: 420px"></cad-view>
 // From code:     import { mountApp, createViewer, snapshot, parse } from './cadview.js';
@@ -24,10 +28,21 @@ function options(get) {
     src: get('src'), ui: get('ui') || undefined, view: get('view') || undefined, title: get('title') || undefined, model: get('model') || undefined,
     live: get('live') || undefined, edges: get('edges') === null ? undefined : flag(get('edges')), tangent: flag(get('tangent')), wheel: get('wheel') || undefined,
     maxMB: get('max-mb') === null ? undefined : +get('max-mb'), hover: get('hover') === null ? undefined : flag(get('hover')),
-    // 1 or on: the pad at its usual address, for a page that is not on this computer (an owner-only hub)
+    mode: get('mode') || undefined,
+    // 1 or on: the sketches server at its usual address (and internal mode), for a page not on this computer (the hub)
     sketchpad: /^(1|on|true)$/.test(get('sketchpad') || '') ? PAD : get('sketchpad') || undefined,
     sketch: get('sketch') || undefined,              // SET/VIEW: open that kept picture to draw on
   };
+}
+
+// internal or public, and with it whether sketch mode (the sketches server) is offered
+function modeOf(o, page) {
+  const local = page && /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname);
+  const asked = o.sketchpad && o.sketchpad !== '0';
+  const mode = o.mode === 'public' || o.sketchpad === '0' ? 'public' : o.mode === 'internal' || asked || local ? 'internal' : 'public';
+  // a page the sketches server itself serves (its /?sketch=SET/VIEW links) keeps its sketches where it came from
+  const pad = mode !== 'internal' ? undefined : asked ? o.sketchpad : o.sketch && local ? location.origin : PAD;
+  return { ...o, mode, sketchpad: pad };
 }
 
 if (typeof customElements !== 'undefined' && !customElements.get('cad-view')) {
@@ -39,7 +54,7 @@ if (typeof customElements !== 'undefined' && !customElements.get('cad-view')) {
       const o = options((k) => this.getAttribute(k));
       if (o.src) o.src = new URL(o.src, document.baseURI).href;
       // in an article the wheel scrolls (Ctrl or pinch zooms), and a model over 15 MB waits for a click before it downloads
-      this.app = mountApp(this, { ...o, ui: o.ui || 'min', wheel: o.wheel || 'ctrl', maxMB: o.maxMB ?? 15 });
+      this.app = mountApp(this, { ...modeOf(o, false), ui: o.ui || 'min', wheel: o.wheel || 'ctrl', maxMB: o.maxMB ?? 15 });
     }
   });
 }
@@ -50,15 +65,10 @@ const boot = () => {
   addStyle();
   const q = new URLSearchParams(location.search), o = options((k) => q.get(k));
   if (!o.src && host.dataset.src) o.src = host.dataset.src;
-  // on this computer the page offers sketch mode (the sketches server, python -m cadview pad); ?sketchpad=0 turns it off
-  // a page the sketches server itself serves (its /?sketch=SET/VIEW links) keeps its sketches where it came from
-  if (!o.sketchpad && o.sketch && /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname)) o.sketchpad = location.origin;
-  if (!o.sketchpad && /^(127\.0\.0\.1|localhost|\[::1\])$/.test(location.hostname)) o.sketchpad = PAD;
-  if (o.sketchpad === '0') o.sketchpad = undefined;
   // The view lives in the address (#view=…) on a page of its own, for links. In a frame (the arm hub) it does not: the
   // browser hands a frame its last address back on a refresh, which reopened the viewer wherever it was last zoomed.
   let framed = true; try { framed = window.top !== window; } catch (e) { /* a cross-origin parent: framed */ }
-  host.app = mountApp(host, { ...o, hash: !framed || flag(q.get('hash')) });
+  host.app = mountApp(host, { ...modeOf(o, true), hash: !framed || flag(q.get('hash')) });
   window.cadview = host.app;           // for scripts and headless snapshots
 };
 if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot(); }
