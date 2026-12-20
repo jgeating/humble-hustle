@@ -1,7 +1,7 @@
 ---
 owner: structures
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-20
 sources:
   - owner feedback 2026-11-27 to 2026-12-07 (assembly FEA iterations)
   - docs/EXTENDED_ENGINEERING_WORKFLOWS.md
@@ -21,9 +21,10 @@ Stiffness and strength: FEA, mesh studies and GCI, contact, topology optimisatio
 5. **Open-source solvers from one pinned environment:** ngsolve, ContactMechanics, PyNiteFEA, pylife ([`agents/AGENTS.md`](../../agents/AGENTS.md)). Bearings by ISO 281 / ISO 76.
 6. **Contact that matters is modelled analytically.** Gear teeth, cams, pins: exact contact geometry, not faceted CAD; backlash closed deliberately and the closing recorded.
 7. **Check the mesh before the answer.** Every body present, volume matches CAD, no silently dropped slivers ([gotchas](gotchas.md)).
-8. **Mesh study with GCI** before any number is claimed at T3 or better; the fast-lane number stays labelled coarse until then ([`TIERS.md`](../../protocol/TIERS.md)). Peak stress is a headline quantity: blind replication by another agent before a decision rests on it.
+8. **Mesh refinement study on every FEA, fast lane included** (owner, 2026-12-20: "The FEA meshes look garbage, with huge high aspect ratio triangles"). At least three levels (ratio ≥ 1.3), the quantity of interest at each, % change or GCI, and an element-quality line (max aspect ratio, min scaled Jacobian). Refine locally at fillets, bolt seats and contact; no large stretched elements in any picture shown. GCI before any number is claimed at T3 or better; the fast-lane number stays labelled coarse until then ([`TIERS.md`](../../protocol/TIERS.md)). Peak stress is a headline quantity: blind replication by another agent before a decision rests on it.
 9. **Persist every solved field** (VTU + `MANIFEST.json` with SHA-256 of params and code, solver versions, residuals). Render static slice PNGs headless; an independent critic looks at the pictures, not only the tables.
 10. **Report findings to CAD as facts + severity + confidence**, not as redesigns.
+11. **A report for every FEA or top-opt a decision rests on** (owner, 2026-12-20): inputs (geometry version and SHA, material, constraints and loads with a picture), the mesh study (table and mesh picture), outputs (stress, deflection, pictures, animation where it helps), conclusions and limits. Top-opt adds volume fraction, filter radius, convergence history and a resolution study.
 
 ## Methods
 
