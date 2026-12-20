@@ -121,6 +121,36 @@ Switch between the parallel top-down CAD view of the open chassis and the CAD cr
 
 *Parallel top-down chassis CAD and single swerve module cross-section — open the interactive [Penny PCBAs explorer](/projects/penny/pcbas/) for full board-level component details and the upcoming PMB1 analog power board.*
 
+## Load pads: weight-shift steering, log replay & live telemetry
+
+Penny v4 is ridden hands-free by shifting weight across two mirror-image L-shaped 18 mm birch plywood footpads (610 mm outer span, 40 mm center gap). Each pad rests on four 50 kg strain-gauge button load cells (eight cells total, ~400 kg capacity) amplified by eight TI INA122P instrumentation amps on the [RCB3-CR board](/projects/penny/pcbas/).
+
+- **How the control math works:** Instead of raw center-of-pressure coordinates, the firmware normalizes all three axes into dimensionless weight fractions (−1 to +1) so control feel stays consistent across rider weights:
+  - **Sideways (X):** `(f_right − f_left) / weight` — shift weight onto one foot to strafe.
+  - **Fore / aft (Y):** `(f_front − f_back) / weight` — lean toes or heels to accelerate forward or back.
+  - **Turn (Z):** `(f_cw − f_ccw) / weight` — opposing diagonal pressure (left toe + right heel rotates clockwise).
+- **Lean-to-accelerate feel:** Boot-time calibration zeroes empty deck weight (`fzeros`), while taring with the rider aboard sets neutral stance (`ftare`). In acceleration mode, a PID loop accelerates the swerve base to chase the rider's weight back to center — Segway-like in feel, on a statically stable four-wheel platform — scaled by the handheld throttle stick with a dedicated red e-stop switch.
+
+### Ride-log replay & real-vs-model correlation
+
+Replaying real load-pad ride logs against synchronized camera tracking shows how rider ankle and knee compliance couple into the board's acceleration response:
+
+<video controls autoplay loop muted playsinline preload="metadata" poster="/projects/vid/penny-v4-chatgpt-replay-poster.jpg" style="max-width:760px;width:100%;display:block;border-radius:10px;border:1px solid var(--line)">
+  <source src="/projects/vid/penny-v4-chatgpt-replay.mp4" type="video/mp4" />
+</video>
+
+*Load-pad log replay correlating real riding video with a two-link rider model driven directly from Penny v4's logged pad forces and board motion.*
+
+### Live telemetry web viewer during ride playback
+
+The custom Penny web dashboard streams all eight load cells, per-foot weight and center-of-pressure reticles, live lean vectors, 20-second scrolling speed/lean/yaw traces, transmitter switches, and all eight motor temperatures in real time — shown here playing back a December 2026 track ride:
+
+<video controls autoplay loop muted playsinline preload="metadata" poster="/projects/vid/penny-v4-dash-playback-poster.jpg" style="max-width:860px;width:100%;display:block;border-radius:10px;border:1px solid var(--line)">
+  <source src="/projects/vid/penny-v4-dash-playback.mp4" type="video/mp4" />
+</video>
+
+*Live playback of a real track ride inside Penny v4's web telemetry viewer, showing left/right pad loads (N), foot center-of-pressure circles, lean target, scrolling traces, and motor temperatures.*
+
 ## Standing rider simulation
 
 Because a standing rider's ankles, knees, and hips are inside the balance loop, Penny v4 pairs hardware testing with a MuJoCo simulation running an 80-muscle standing human model over the swerve kinematics:
@@ -136,7 +166,7 @@ Because a standing rider's ankles, knees, and hips are inside the balance loop, 
 @media (min-width: 1180px) {
   .hh-cad-exp.hh-wide { width: min(1040px, calc(100vw - 140px)); max-width: none; }
 }
-.hh-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: stretch; }
+.hh-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
 .hh-split > * { min-width: 0; }
 @media (min-width: 820px) {
   .hh-split { grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr); }
