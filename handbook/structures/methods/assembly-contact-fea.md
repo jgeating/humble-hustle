@@ -1,16 +1,28 @@
 ---
 owner: structures
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-21
 sources:
   - owner feedback 2026-12-02 and 2026-12-04 ("not sustainable to iterate at this slow of a rate")
   - whole-actuator contact FEA campaign, 2026-12-02 to 2026-12-07
+  - owner, 2026-12-21: model the parts and interfaces on both sides of every joint
 ---
 
 # Assembly contact FEA, fast lane
 
 **Use it when:** a whole assembly (housing, bolts with preload, bearings, a gear stage) has to be checked for stiffness, gaps and load sharing.
 **Result you get:** deformed shape, contact gaps, bolt and bearing loads at preload / rated / peak, in about 4 h on the workstation at fast-lane settings.
+
+## Both sides of every interface (owner, 2026-12-21)
+
+Every structural sim models the parts on **both sides** of each joint it loads through, so contact stresses and joint
+stiffness come out of the model instead of being assumed:
+
+- Mating parts (actuator housings, the next link, bolts, dowels) are elastic bodies with their real contact faces, even
+  when the views hide them. A rigid or glued "grip" on the part's own face is a placeholder, and the report says so.
+- Bolted joints: bolts with preload, friction contact on the faying faces, dowels as pins in holes.
+- Bought parts with no internals: a solid of the same outline and an equivalent modulus, named as an assumption.
+- A glued (bonded) shortcut puts false stress peaks at the glue edge: never read a peak from one.
 
 ## Steps
 
