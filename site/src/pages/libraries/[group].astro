@@ -17,7 +17,7 @@ const href = (l: any) => { const p = pages.find((p) => p.tabs[0]?.embed === `lib
 const n = (v: number | null | undefined) => (v == null ? '–' : Math.round(v).toLocaleString('en-US'));
 const total = libs.reduce((a, l) => a + (l.records || 0), 0), added = libs.reduce((a, l) => a + (l.added_7d || 0), 0);
 const runs = libs.reduce((a, l) => a + (l.drop_runs_7d || 0), 0);
-const mat = total ? Math.round(libs.reduce((a, l) => a + (l.maturity_pct || 0) * (l.records || 0), 0) / total) : 0;
+const mat = libs.length ? Math.round(libs.reduce((a, l) => a + (l.maturity_pct || 0), 0) / libs.length) : 0; // each library counts once
 const spark = (gr: [string, number][] = []) => { // records over time, as a small line
   if (gr.length < 2) return '';
   const v = gr.map((x) => x[1]), lo = Math.min(...v), hi = Math.max(...v), w = 96, h = 26;
@@ -37,19 +37,18 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
     <li><b>{n(total)}</b><span>records in {libs.length} {libs.length === 1 ? 'library' : 'libraries'}</span></li>
     {hasBuilt && <li><b>{added > 0 ? '+' : ''}{n(added)}</b><span>records, last 7 days</span></li>}
     <li><b>{mat} %</b><span>complete, on average</span></li>
-    {hasRuns && <li><b>{n(runs)}</b><span>drops filed, last 7 days</span></li>}
+    {hasRuns && <li><b>{n(runs)}</b><span>searches, last 7 days</span></li>}
   </ul>
 
   <h2 class="h-label">{hasBuilt ? 'Size, growth and recent changes' : hasRuns ? 'Size and recent changes' : 'Size'}</h2>
   <div class="tw"><table class="dash">
-    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r wide">Makers</th>}{hasGrowth && <th class="wide">Growth</th>}{hasBuilt && <th class="r" title="Records added, last 7 days"><span class="lg">Added, 7 days</span><span class="sh">+7d</span></th>}{hasRuns && <th class="r" title="Searches filed (drops), last 7 days"><span class="lg">Drops, 7 days</span><span class="sh">Drops</span></th>}{hasDrops && <th class="r wide" title="Search results the drops of the last 7 days carried, repeats included, so it can exceed the library's size">Search results, 7 days</th>}{hasBuilt && <th title="Last built"><span class="lg">Last built</span><span class="sh">Built</span></th>}</tr></thead>
+    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r wide">Makers</th>}{hasGrowth && <th class="wide">Growth</th>}{hasBuilt && <th class="r" title="Records added, last 7 days"><span class="lg">Added, 7 days</span><span class="sh">+7d</span></th>}{hasRuns && <th class="r" title="Searches filed, last 7 days"><span class="lg">Searches, 7 days</span><span class="sh">Searches</span></th>}{hasBuilt && <th title="Last built"><span class="lg">Last built</span><span class="sh">Built</span></th>}</tr></thead>
     <tbody>{sorted.map((l) => <tr>
       <td>{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</td>
       <td class="r">{n(l.records)}</td>{hasMakers && <td class="r wide">{n(l.makers)}</td>}
       {hasGrowth && <td class="sp wide">{(l.growth || []).length > 1 ? <Fragment set:html={spark(l.growth)} /> : <span class="mut nw">–</span>}</td>}
       {hasBuilt && <td class={`r ${l.added_7d > 0 ? 'up' : 'mut'}`}>{l.added_7d > 0 ? '+' : ''}{n(l.added_7d)}</td>}
       {hasRuns && <td class="r">{n(l.drop_runs_7d)}</td>}
-      {hasDrops && <td class="r wide">{n(l.drops_7d)}</td>}
       {hasBuilt && <td class="mut nw"><span class="lg">{l.last_built || '–'}</span><span class="sh">{short(l.last_built)}</span></td>}
     </tr>)}</tbody>
   </table></div>
