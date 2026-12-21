@@ -62,8 +62,7 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
       {hasBuilt && <td class="mut nw"><span class="lg">{l.last_built || '–'}</span><span class="sh">{short(l.last_built)}</span></td>}
     </tr>)}</tbody>
   </table></div>
-  {(hasNeg || hasMoved || hasDot || libs.some(isNew)) && <p class="note mut">{[
-    hasDot && 'A dot marks where a library\'s history starts.',
+  {(hasNeg || hasMoved || hasDot || libs.some(isNew)) && <p class="note mut">{hasDot && <span class="wide">A dot marks where a library's history starts. </span>}{[
     libs.some(isNew) && 'New: the library\'s first build was in the last 7 days.',
     hasNeg && 'A count below zero is not a loss: records moved to another library, were merged as duplicates, or failed a check.',
     hasMoved && 'Records added with no agent searches came over from another library.',
@@ -113,7 +112,7 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   .sh { display: none; }
   @media (max-width: 600px) { /* a phone: the table fits, so nothing hides off the edge */
     .tiles li:last-child:nth-child(odd) { grid-column: 1 / -1; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .dash .wide { display: none; } .dash .lg { display: none; } .dash .sh { display: inline; }
+    .dash .wide, .note .wide { display: none; } .dash .lg { display: none; } .dash .sh { display: inline; }
     .dash th, .dash td { padding: 7px 5px; } .dash th:last-child, .dash td:last-child { padding-right: 0; } .dash { font-size: 13px; } }
   .note { font-size: 12.5px; margin-top: -16px; margin-bottom: 26px; } .tw:has(+ .note) { margin-bottom: 26px; } .built { font-size: 13px; margin: 0 0 4px; }
 </style>
