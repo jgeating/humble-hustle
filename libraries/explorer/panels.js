@@ -70,7 +70,7 @@ function makerHTML(r) {
 }
 function relHTML(r, rel) {
   const twins = S.twins[r.id] || (S.meta.clone_candidates || []).filter((p) => p.a === r.id || p.b === r.id);
-  const item = (id, extra) => { const o = byId(id); return `<div class="rel">${o ? thumb(o) : ""}<div>${esc(nameOf(id))}<br><span class="muted">${extra}</span></div></div>`; };
+  const item = (id, extra) => { const o = byId(id); return `<div class="rel" data-rid="${esc(id)}">${o ? thumb(o) : ""}<div>${esc(nameOf(id))}<br><span class="muted">${extra}</span></div></div>`; };
   if (rel.length) return `<details open><summary>Related</summary><div>${rel.map((l) => (l.members || []).filter((x) => x !== r.id).slice(0, 4).map((x) => item(x, `${esc(l.relation.replace(/_/g, " "))} · ${esc(l.confidence)}`)).join("")).join("")}</div></details>`;
   if (twins.length) return `<details><summary>Spec twins <span class="pill warn">unverified</span></summary><div>${twins.map((p) => item(p.a === r.id ? p.b : p.a, "same " + p.match.join(", "))).join("")}</div></details>`;
   return "";
@@ -81,6 +81,12 @@ function summary() {
 }
 
 // ---------- Build one (motor + gearbox -> predicted actuator) ----------
+// a picture clicked in the table, the detail or a related row: that record's full-size photos (mobile.js opens them)
+window.picsFor = (img) => {
+  const row = img.closest("tr[data-id], [data-rid]"), rel = img.closest("[data-mid]");
+  const rid = row && (row.dataset.id || row.dataset.rid), r = row ? byId(rid) || S.M.find((m) => m.id === rid) : rel && rel.dataset.mid ? S.M.find((m) => m.id === rel.dataset.mid) : img.closest(".hero") ? S.sel : null;
+  return r ? loadDetail(r).then((x) => (Array.isArray(x.photos) ? x.photos.map((p) => ({ ...p, url: "../actuators/" + p.src })) : null)) : null;
+};
 const motorsForBuild = () => S.M.filter((m) => MF.Km[2](m) || m.T_peak_Nm).sort((a, b) => (a.vendor + a.name).localeCompare(b.vendor + b.name));
 function linkHTML() {
   const ms = motorsForBuild(), inp = (id, l, v, st) => `<label>${l}<input class="in" id="${id}" type="number" value="${v}" step="${st}" min="0"></label>`;
@@ -109,7 +115,7 @@ function sourcesHTML() {
   let L = (S.more.lineage_links || []).map((l) => ({ ...l })); // de-duplicated by the builder (explorer_data.py), same key as below
   if (!S.more.lineage_links) S.A.forEach((r) => (r.lineage || []).forEach((l) => { const k = JSON.stringify(l.members) + l.relation; if (!L.some((x) => x.k === k)) L.push({ ...l, k }); }));
   const order = { confirmed: 0, likely: 1, suspected: 2, unknown: 3, ruled_out: 4 }; L.sort((a, b) => (order[a.confidence] ?? 5) - (order[b.confidence] ?? 5));
-  const mem = (id) => { const o = byId(id); return `<div class="rel">${o ? thumb(o) : ""}<span>${esc(nameOf(id))}</span></div>`; };
+  const mem = (id) => { const o = byId(id); return `<div class="rel" data-rid="${esc(id)}">${o ? thumb(o) : ""}<span>${esc(nameOf(id))}</span></div>`; };
   // who the records come from, and which brands sell the same machine. How the search was run stays in COVERAGE.md.
   return `<div class="page"><div class="twocol"><div><h2>Makers and sellers</h2><p class="muted">Open a record to see its datasheets and sources.</p>
   <table><thead><tr><th>Name</th><th class="n">Records</th></tr></thead><tbody>${Object.entries(vend).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([v, n]) => `<tr><td>${esc(v)}</td><td class="n">${n.toLocaleString("en-US")}</td></tr>`).join("")}</tbody></table></div>

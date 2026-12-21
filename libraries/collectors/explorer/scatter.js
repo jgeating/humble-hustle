@@ -10,14 +10,18 @@
 // loads this file. Retina canvas, value under the cursor, click to pin a record, tabs: chart / table / sources.
 // Phones: a tap snaps to the nearest point (28 px) and pins it; pair with mobile.css + mobile.js for the layout.
 "use strict";
-const S = { rows: [], meta: {}, p: 0, x: null, y: null, lx: false, ly: false, off: new Set((CFG.group && CFG.group.off) || []), q: "", sel: null, hov: null, pts: [], td: null, touch: false, g: 0, rt: null, fam: null, sm: "each", strow: [], stsel: null, ck: "", stn: 120, st0: 0, foff: new Set() };
+const S = { rows: [], meta: {}, p: 0, x: null, y: null, lx: false, ly: false, off: null, q: "", sel: null, hov: null, pts: [], td: null, touch: false, g: 0, rt: null, fam: null, sm: "each", strow: [], stsel: null, ck: "", stn: 120, st0: 0, foff: new Set() };
 const PAL = ["#3b7be0", "#14a596", "#8b5cf6", "#ea7f1c", "#db3f86", "#c08a0c", "#5b8a3c", "#d0453a", "#2aa3c9"];
 const ROUTES = { card: ["Card checkout", "#23955a"], distributor: ["Distributor", "#3b7be0"], quote: ["Quote only", "#c08a0c"],
   bom: ["DIY parts list", "#8b5cf6"], forum: ["Forum price", "#6b7672"], discontinued: ["Discontinued", "#d0453a"], none: ["No route found", "#9aa4a0"] };
 const RT = (r) => ROUTES[((CFG.buy && CFG.buy(r)) || {}).route] || ROUTES.none;
 const BUYG = { label: "How to buy", get: (r) => RT(r)[0], colors: Object.fromEntries(Object.values(ROUTES)) };
 // a group may hide some of its values until asked (CFG.group.off, e.g. industrial arms; owner 2026-12-20); Reset goes back to that
-const OFF0 = () => new Set((S.g === 0 && CFG.group && CFG.group.off) || []);
+// S.cat: the first group's hidden values, kept while another colour is chosen (a colour never changes what is shown);
+// S.off is S.cat while the first group colours the chart, else the chosen colour's own hidden values
+const OFF0 = () => new Set((CFG.group && CFG.group.off) || []);
+S.cat = OFF0(); S.off = S.cat;
+const _offFor = () => (S.g === 0 ? S.cat : new Set());
 const GS = () => [CFG.group, ...(CFG.buy ? [BUYG] : []), ...(CFG.colorBy || [])], G = () => GS()[S.g] || CFG.group;
 const money = (v) => "$" + (v >= 100 ? Math.round(v).toLocaleString("en-US") : +(+v).toPrecision(3));
 function buyHTML(r) { // price, route and shop, first-order on every view
@@ -110,13 +114,22 @@ const _sideSet = (h) => { const c = $("sidec") || $("side"); c.innerHTML = h; if
 
 // ---------- detail shards: heavy keys (sources, notes, ...) load when a record is opened; meta.detail = {dir, n} ----------
 const _SH = {};
-function _open(r) {
-  _sideSet(det(r)); const dd = S.meta && S.meta.detail; if (!dd || r._full) return;
+function _full(r) { // a record with its detail shard merged in
+  const dd = S.meta && S.meta.detail; if (!dd || r._full) return Promise.resolve(r);
   const k = Math.floor(r._i / dd.n);
-  (_SH[k] = _SH[k] || fetch(`${dd.dir}/${String(k).padStart(3, "0")}.json`).then((x) => x.json()))
-    .then((a) => { Object.assign(r, a[r._i % dd.n] || {}); r._full = true; if (S.sel === r) _sideSet(det(r)); })
-    .catch(() => { delete _SH[k]; });
+  return (_SH[k] = _SH[k] || fetch(`${dd.dir}/${String(k).padStart(3, "0")}.json`).then((x) => x.json()))
+    .then((a) => { Object.assign(r, a[r._i % dd.n] || {}); r._full = true; return r; })
+    .catch((e) => { delete _SH[k]; throw e; });
 }
+function _open(r) {
+  _sideSet(det(r)); if (r._full || !(S.meta && S.meta.detail)) return;
+  _full(r).then(() => { if (S.sel === r) _sideSet(det(r)); }).catch(() => {});
+}
+// a picture clicked anywhere (strip card, gallery card, detail): its record's full-size photos if it has any (mobile.js opens them)
+window.picsFor = (img) => {
+  const h = img.closest("[data-r]"), r = h ? S.rows[+h.dataset.r] : img.closest("#side, #sidec") ? S.sel : img.closest("#gdlg") ? $("gdlg")._r : null;
+  return r ? _full(r).then((x) => (Array.isArray(x.photos) ? x.photos.map((p) => ({ ...p, url: "../" + p.src })) : null)) : null;
+};
 
 async function boot() {
   _panes();
@@ -164,7 +177,7 @@ function route() {
 }
 function visible() {
   const q = S.q.toLowerCase();
-  return S.rows.filter((r) => !S.off.has(gv(r)) && (!CFG.facet || !S.foff.has(String(CFG.facet.get(r) ?? "unknown"))) && (!S.rt || (CFG.buy(r) || {}).route === S.rt) && (!S.fam || CFG.family(r) === S.fam) && (!S.ck || (S.ck === "no") === (r.checked === false)) && (!q || `${r.vendor || r.supplier} ${r.name} ${r.part_number || ""}`.toLowerCase().includes(q)));
+  return S.rows.filter((r) => !S.off.has(gv(r)) && (S.g === 0 || !S.cat.has(String(CFG.group.get(r) ?? "unknown"))) && (!CFG.facet || !S.foff.has(String(CFG.facet.get(r) ?? "unknown"))) && (!S.rt || (CFG.buy(r) || {}).route === S.rt) && (!S.fam || CFG.family(r) === S.fam) && (!S.ck || (S.ck === "no") === (r.checked === false)) && (!q || `${r.vendor || r.supplier} ${r.name} ${r.part_number || ""}`.toLowerCase().includes(q)));
 }
 const _OPEN = _UI.open || (_UI.open = { facet: 1, view: 1, buy: 1, group: 1 });
 const _bar = (w) => `<div class="sbbar"><span class="muted"></span><button type="button" class="tg" data-all="${w}">Show all</button><button type="button" class="tg" data-all="${w}" data-none="1">Hide all</button></div>`; // every checkbox group: all on, or all off, in one click
@@ -179,7 +192,7 @@ function rail() {
     const fo = CFG.facet.order || [], fk = Object.keys(fc).sort((a, b) => (fo.indexOf(a) + 1 || 99) - (fo.indexOf(b) + 1 || 99) || fc[b] - fc[a]);
     facet = _sec("facet", CFG.facet.label, `${_bar("f")}<div class="cks">${fk.map((g) => `<label class="ck"><input type="checkbox" data-f="${esc(g)}"${S.foff.has(g) ? "" : " checked"}><span>${esc(g)}</span><span>${_n(fc[g])}</span></label>`).join("")}</div>`, S.foff.size ? `${fk.length - S.foff.size} of ${fk.length}` : ""); }
   const nNo = S.rows.filter((r) => r.checked === false).length, nYes = S.rows.filter((r) => r.checked === true).length;
-  const off0 = OFF0(), active = !!(S.q || S.off.size !== off0.size || [...S.off].some((g) => !off0.has(g)) || S.foff.size || S.rt || S.ck || S.fam);
+  const off0 = OFF0(), active = !!(S.q || S.cat.size !== off0.size || [...S.cat].some((g) => !off0.has(g)) || (S.g !== 0 && S.off.size) || S.foff.size || S.rt || S.ck || S.fam);
   let buy = "";
   if (CFG.buy) { const n = {}; S.rows.forEach((r) => { const k = (CFG.buy(r) || {}).route || "none"; n[k] = (n[k] || 0) + 1; });
     buy = _sec("buy", "How to buy", _pre("r", [["", "Any", S.rows.length, !S.rt], ...Object.keys(ROUTES).filter((k) => n[k]).map((k) => [k, ROUTES[k][0], n[k], S.rt === k])]), S.rt ? "1" : ""); }
@@ -202,11 +215,11 @@ function rail() {
   R.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { setPreset(+b.dataset.p); redo(); }));
   R.querySelectorAll("[data-r]").forEach((b) => (b.onclick = () => { S.rt = b.dataset.r || null; redo(); }));
   R.querySelectorAll("[data-k]").forEach((b) => b.tagName === "BUTTON" && (b.onclick = () => { S.ck = b.dataset.k; redo(); }));
-  R.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { S.g = +b.dataset.c; S.off = OFF0(); redo(); }));
+  R.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { S.g = +b.dataset.c; S.off = _offFor(); redo(); }));
   R.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => { const f = b.dataset.all === "f", set = f ? S.foff : S.off, all = [...R.querySelectorAll(f ? "[data-f]" : "[data-g]")].map((x) => x.dataset[f ? "f" : "g"]); all.forEach((g) => (b.dataset.none ? set.add(g) : set.delete(g))); redo(); }));
   R.querySelectorAll("[data-g]").forEach((b) => (b.onchange = () => { const g = b.dataset.g; b.checked ? S.off.delete(g) : S.off.add(g); redo(); }));
   R.querySelectorAll("[data-f]").forEach((b) => (b.onchange = () => { const g = b.dataset.f; b.checked ? S.foff.delete(g) : S.foff.add(g); redo(); }));
-  $("reset") && ($("reset").onclick = () => { S.q = ""; S.off = OFF0(); S.foff.clear(); S.rt = null; S.ck = ""; S.fam = null; redo(); });
+  $("reset") && ($("reset").onclick = () => { S.q = ""; S.cat = OFF0(); S.off = _offFor(); S.foff.clear(); S.rt = null; S.ck = ""; S.fam = null; redo(); });
 }
 function scale(vals, log, a, b) {
   let v = vals.filter((x) => x != null && (!log || x > 0)); if (!v.length) v = [1, 10];
@@ -273,8 +286,8 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
   if (at >= 0 && S.sel !== S.stsel && (at < S.st0 || at >= S.st0 + S.stn)) { S.st0 = Math.max(0, at - 40); S.stn = 120; }
   el.innerHTML = `<div class="sh"><b>${fams ? _n(by.size) + " families" : _n(rs.length) + " " + esc(CFG.noun || "records")}${S.rt ? " · " + ROUTES[S.rt][0].toLowerCase() : ""}</b>${CFG.family ? `<span class="seg"><button data-sm="each" class="${S.sm === "each" || S.fam ? "on" : ""}">Each</button><button data-sm="fam" class="${fams ? "on" : ""}">Families</button></span>` : ""}
     ${S.fam ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}<span title="in order of ${esc(F(S.x)[0])}">by ${esc(F(S.x)[0])}<i class="sw"> · swipe</i></span></div>
-    <div class="sl">${S.strow.slice(S.st0, S.st0 + S.stn).map((x, j, _, i = S.st0 + j) => fams ? `<button class="sc" data-k="${i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
-      : `<button class="sc${x === S.sel ? " on" : ""}${x.checked === false ? " unck" : ""}" data-k="${i}">${CFG.card(x)}${buyHTML(x)}${window.linkedTip ? linkedTip(x.id) : ""}${x.checked === false ? `<span class="ckl"><i></i>Not checked yet</span>` : ""}</button>`).join("")}</div>`;
+    <div class="sl">${S.strow.slice(S.st0, S.st0 + S.stn).map((x, j, _, i = S.st0 + j) => fams ? `<button class="sc" data-k="${i}" data-r="${x[0]._i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
+      : `<button class="sc${x === S.sel ? " on" : ""}${x.checked === false ? " unck" : ""}" data-k="${i}" data-r="${x._i}">${CFG.card(x)}${buyHTML(x)}${window.linkedTip ? linkedTip(x.id) : ""}${x.checked === false ? `<span class="ckl"><i></i>Not checked yet</span>` : ""}</button>`).join("")}</div>`;
   el.querySelectorAll(".sc").forEach((c) => { c.title = [...c.querySelectorAll(":scope > b, :scope > .n")].map((x) => x.textContent.trim()).join(" · "); }); // the full name, if the card cuts it
   const sl = el.querySelector(".sl"); sl.scrollLeft = S.stw ? keep + sl.scrollWidth - S.stw : keep; S.stw = 0; // cards render in pages: more as the strip scrolls to either end
   sl.onscroll = () => { if (sl.scrollLeft + sl.clientWidth > sl.scrollWidth - 400 && S.st0 + sl.children.length < S.strow.length) { S.stn = sl.children.length + 120; strip(); }

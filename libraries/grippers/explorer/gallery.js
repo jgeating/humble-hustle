@@ -49,7 +49,7 @@
   }
   function card(g, i) {
     const r = g[0], p = C.pic(r), one = !G.fams || g.length === 1, un = one && r.checked === false;
-    return `<button class="gc${un ? " unck" : ""}" data-i="${i}"><div class="pic${p ? "" : " none"}">${p ? p.html : h(C.none || "No picture yet")}</div>`
+    return `<button class="gc${un ? " unck" : ""}" data-i="${i}" data-r="${r._i}"><div class="pic${p ? "" : " none"}">${p ? p.html : h(C.none || "No picture yet")}</div>`
       + `<b>${one ? C.title(r) : h(fam(r))}</b>${(one ? C.lines(r) : C.famLines(g)).map((s) => `<span>${s}</span>`).join("")}`
       + `${one ? "" : `<span class="n">See all ${g.length} ›</span>`}${p && p.k ? `<span class="k">${h(p.k)}</span>` : ""}`
       + `${un ? '<span class="ckl"><i></i>Not checked yet</span>' : ""}</button>`;

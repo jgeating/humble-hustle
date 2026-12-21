@@ -118,7 +118,9 @@ window.photosHTML = (r, base) => {
 (() => {
   let box, L = [], n = 0;
   const e = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const show = () => { const p = L[n]; box.querySelector("img").src = p.url; box.querySelector("img").alt = p.credit || "";
+  const fit = (im) => { im.style.width = ""; const w = im.naturalWidth, h = im.naturalHeight; if (!w || w >= 640) return; // a small picture (only a thumbnail on file) is drawn larger, up to 3x
+    im.style.width = Math.round(Math.min(innerWidth * 0.92, (innerHeight * 0.84 * w) / h, w * 3)) + "px"; };
+  const show = () => { const p = L[n], im = box.querySelector("img"); im.onload = () => fit(im); im.style.width = ""; im.src = p.url; box.querySelector("img").alt = p.credit || "";
     box.querySelector(".phcap").innerHTML = `${L.length > 1 ? `<span>${n + 1} of ${L.length}</span> · ` : ""}${p.page && /^https?:/.test(p.page) ? `<a href="${e(p.page)}" target="_blank" rel="noopener">${e(p.credit || "source")} ↗</a>` : e(p.credit || "")}`;
     box.querySelectorAll(".phnav").forEach((b) => (b.hidden = L.length < 2)); };
   const go = (d) => { n = (n + d + L.length) % L.length; show(); };
@@ -131,7 +133,20 @@ window.photosHTML = (r, base) => {
     box.addEventListener("keydown", (ev) => { if (ev.key === "ArrowRight") go(1); else if (ev.key === "ArrowLeft") go(-1); });
     let x0 = null; box.addEventListener("pointerdown", (ev) => (x0 = ev.clientX)); box.addEventListener("pointercancel", () => (x0 = null));
     box.addEventListener("pointerup", (ev) => { if (x0 != null && Math.abs(ev.clientX - x0) > 50 && L.length > 1) { go(ev.clientX < x0 ? 1 : -1); down = null; } x0 = null; }); };
+  // openPics([{url, credit?, page?}], n): the large view, from any page (owner 2026-12-20: every picture opens full size on click)
+  const open = (list, k = 0) => { if (!list || !list.length) return; L = list; n = k; if (!box) make(); show(); if (!box.open) box.showModal(); };
+  window.openPics = open;
   document.addEventListener("click", (ev) => { const b = ev.target.closest && ev.target.closest("[data-ph]"); if (!b) return;
-    ev.preventDefault(); ev.stopPropagation(); L = (window._phs || {})[b.dataset.ph] || []; if (!L.length) return; n = +b.dataset.n || 0;
-    if (!box) make(); show(); if (!box.open) box.showModal(); }, true);
+    ev.preventDefault(); ev.stopPropagation(); open((window._phs || {})[b.dataset.ph] || [], +b.dataset.n || 0); }, true);
+  // any other picture on the page: the page's window.picsFor(img) gives its record's photos (a promise of a list) or
+  // null; else the picture itself, large. Pictures in links, buttons marked data-nopic and the viewer itself are left alone.
+  document.addEventListener("click", (ev) => {
+    const img = ev.target.closest && ev.target.closest("img"); if (!img || img.closest("[data-ph], #phbox, a[href], [data-nopic]")) return;
+    if (img.naturalWidth && img.naturalWidth < 24) return; // icons
+    ev.preventDefault(); ev.stopPropagation();
+    const self = [{ url: img.currentSrc || img.src, credit: img.alt || "" }];
+    const p = window.picsFor ? window.picsFor(img) : null;
+    if (!p) return open(self);
+    Promise.resolve(p).then((P) => open(P && P.length ? P : self)).catch(() => open(self));
+  }, true);
 })();
