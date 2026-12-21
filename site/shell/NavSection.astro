@@ -12,7 +12,7 @@ const { s } = Astro.props as { s: NavSection };
   {s.kids.length > 0 && (
     <ul class="kids" id={`kids-${s.slug}`}>
       {s.kids.map((k, i) => <>
-        {k.group && k.group !== s.kids[i - 1]?.group && <li class="kid-group">{k.group}</li>}
+        {k.group && k.group !== s.kids[i - 1]?.group && <li class="kid-group">{k.groupHref ? <a href={k.groupHref} class={k.groupOn ? 'on' : undefined} aria-current={k.groupOn ? 'page' : undefined}>{k.group}</a> : k.group}</li>}
         <li class={k.group ? 'in-group' : undefined}><a href={k.href} class={k.on ? 'on' : undefined} aria-current={k.on ? 'page' : undefined}>{k.title}</a></li>
       </>)}
     </ul>

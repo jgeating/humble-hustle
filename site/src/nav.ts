@@ -92,6 +92,15 @@ export const SECTIONS: Section[] = ALL.map((s) => ({
     .map((p) => (p.tabs[0].slug ? { ...p, tabs: [{ ...p.tabs[0], slug: '' }, ...p.tabs.slice(1)] } : p)), // first tab is the page's own URL
 }));
 
+// The three library groups each have a dashboard (owner, 2026-12-21): size and growth, maturity and gaps, recent changes,
+// from libraries/dashboard/groups.json. The sidebar's group headings link to them. id = the group's id in groups.json.
+export const GROUPS = [
+  { id: 'vendors', slug: 'vendor-lists', title: 'Vendor lists' },
+  { id: 'products', slug: 'product-libraries', title: 'Product libraries' },
+  { id: 'components', slug: 'component-libraries', title: 'Component libraries' },
+];
+export const groupHref = (title?: string) => { const g = GROUPS.find((x) => x.title === title); return g ? `/libraries/${g.slug}/` : undefined; };
+
 export const SITE_TITLE = 'Humble Hustle';
 export const SITE_DESCRIPTION = 'Robot hardware built by one person and a few AI agents: open part libraries, methods and notes.';
 export const REPO = 'https://github.com/jgeating/humble-hustle';

@@ -3,7 +3,7 @@
 import 'katex/dist/katex.min.css';
 import Shell from '../../shell/Shell.astro';
 import type { Nav } from '../../shell/types';
-import { SECTIONS, SITE_TITLE, SITE_DESCRIPTION, REPO, url, pageUrl } from '../nav';
+import { SECTIONS, SITE_TITLE, SITE_DESCRIPTION, REPO, url, pageUrl, groupHref } from '../nav';
 import { posts } from '../lib/posts';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -26,7 +26,8 @@ const nav: Nav = {
     kids: s.slug === 'blog'
       ? [{ href: url('blog/'), title: 'All posts', on: section === 'blog' && page === '' },
          ...recent.map((p) => ({ href: url(`blog/${p.id}/`), title: p.data.title, on: page === p.id }))]
-      : s.pages.map((p) => ({ href: pageUrl(s.slug, p.slug), title: p.title, group: p.group, on: section === s.slug && page === p.slug })),
+      : s.pages.map((p) => { const gh = groupHref(p.group); return { href: pageUrl(s.slug, p.slug), title: p.title, group: p.group, on: section === s.slug && page === p.slug,
+          ...(gh ? { groupHref: url(gh), groupOn: section === s.slug && page === gh.split('/')[2] } : {}) }; }),
   })),
 };
 ---
