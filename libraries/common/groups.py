@@ -38,7 +38,7 @@ def _added(growth, first_drop, days=7):
     the window is new (all its records count); otherwise it counts from its first line (it existed before history)."""
     if not growth:
         return None
-    since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    since = (dt.date.today() - dt.timedelta(days=days - 1)).isoformat()  # 7 dates: today minus 6 through today
     before = [r for d, r in growth if d < since]
     if before:
         return growth[-1][1] - before[-1]
@@ -77,7 +77,7 @@ def build(libs, hist, sh):
     by = {L["id"]: L for L in libs}
     vend = {v["id"]: v for v in spare._vendor_rows()}
     share = {x["id"]: x for x in sh["libs"]}
-    since = (dt.date.today() - dt.timedelta(days=7)).isoformat()
+    since = (dt.date.today() - dt.timedelta(days=6)).isoformat()  # 7 dates, today included
     groups = []
     for gid, (title, ids) in spare.GROUPS.items():
         rows = []
