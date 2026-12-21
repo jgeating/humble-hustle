@@ -18,20 +18,25 @@ const n = (v: number | null | undefined) => (v == null ? '–' : Math.round(v).t
 const total = libs.reduce((a, l) => a + (l.records || 0), 0), added = libs.reduce((a, l) => a + (l.added_7d || 0), 0);
 const runs = libs.reduce((a, l) => a + (l.drop_runs_7d || 0), 0);
 const mat = libs.length ? Math.round(libs.reduce((a, l) => a + (l.maturity_pct || 0), 0) / libs.length) : 0; // each library counts once
-const spark = (gr: [string, number][] = []) => { // records over time, as a small line
-  if (gr.length < 2) return '';
-  const v = gr.map((x) => x[1]), lo = Math.min(...v), hi = Math.max(...v), w = 96, h = 26;
-  const pts = v.map((y, i) => `${((i / (v.length - 1)) * w).toFixed(1)},${(hi === lo ? h / 2 : h - 3 - ((y - lo) / (hi - lo)) * (h - 6)).toFixed(1)}`).join(' ');
+// every row's line covers the same 30 days, so the lines compare (a library newer than that starts part-way)
+const DAY = 86400e3, END = Date.parse(D.generated || new Date().toISOString().slice(0, 10)), START = END - 30 * DAY;
+const spark = (gr: [string, number][] = []) => {
+  const pts0 = gr.map(([d, y]) => [Date.parse(d), y] as [number, number]).filter(([t]) => t >= START - DAY);
+  const before = gr.filter(([d]) => Date.parse(d) < START).pop(); // the value going into the window
+  const pts1 = before ? [[START, before[1]] as [number, number], ...pts0.filter(([t]) => t > START)] : pts0;
+  if (pts1.length < 2) return '';
+  const v = pts1.map((x) => x[1]), lo = Math.min(...v), hi = Math.max(...v), w = 96, h = 26;
+  const pts = pts1.map(([t, y]) => `${(((Math.max(t, START) - START) / (END - START)) * w).toFixed(1)},${(hi === lo ? h / 2 : h - 3 - ((y - lo) / (hi - lo)) * (h - 6)).toFixed(1)}`).join(' ');
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 };
 const sorted = [...libs].sort((a, b) => (b.records || 0) - (a.records || 0));
 // a column or tile shows only when some library in the group has something for it
-const hasMakers = libs.some((l) => l.makers != null), hasBuilt = libs.some((l) => l.last_built), hasDrops = libs.some((l) => l.drops_7d), hasRuns = libs.some((l) => l.drop_runs_7d),
+const hasMakers = libs.some((l) => l.makers != null), hasBuilt = libs.some((l) => l.last_built), hasRuns = libs.some((l) => l.drop_runs_7d),
   hasGrowth = libs.some((l) => (l.growth || []).length > 1 || l.last_built), hasNeg = libs.some((l) => l.added_7d < 0);
 const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 on a phone
 ---
 <Shell title={g.title} section="libraries" page={g.slug} heading={g.title}>
-  <p class="mut built">Updated {D.generated || '–'}</p>
+  <p class="mut built">Figures from {D.generated || '–'}; each library's own last build is in its row.</p>
 
   <ul class="tiles">
     <li><b>{n(total)}</b><span>records in {libs.length} {libs.length === 1 ? 'library' : 'libraries'}</span></li>
@@ -41,8 +46,8 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   </ul>
 
   <h2 class="h-label">{hasBuilt ? 'Size, growth and recent changes' : hasRuns ? 'Size and recent changes' : 'Size'}</h2>
-  <div class="tw"><table class="dash">
-    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r wide">Makers</th>}{hasGrowth && <th class="wide">Growth</th>}{hasBuilt && <th class="r" title="Records added, last 7 days"><span class="lg">Added, 7 days</span><span class="sh">+7d</span></th>}{hasRuns && <th class="r" title="Searches filed, last 7 days"><span class="lg">Searches, 7 days</span><span class="sh">Searches</span></th>}{hasBuilt && <th title="Last built"><span class="lg">Last built</span><span class="sh">Built</span></th>}</tr></thead>
+  <div class="tw"><table class={`dash${[hasMakers, hasGrowth, hasBuilt, hasRuns].filter(Boolean).length < 3 ? ' narrow' : ''}`}>
+    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r wide">Makers</th>}{hasGrowth && <th class="wide" title="Records over the last 30 days, the same window on every row">Growth, 30 days</th>}{hasBuilt && <th class="r" title="Records added, last 7 days"><span class="lg">Added, 7 days</span><span class="sh">+7d</span></th>}{hasRuns && <th class="r" title="Searches filed, last 7 days"><span class="lg">Searches, 7 days</span><span class="sh">Searches</span></th>}{hasBuilt && <th title="Last built"><span class="lg">Last built</span><span class="sh">Built</span></th>}</tr></thead>
     <tbody>{sorted.map((l) => <tr>
       <td>{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</td>
       <td class="r">{n(l.records)}</td>{hasMakers && <td class="r wide">{n(l.makers)}</td>}
@@ -80,7 +85,7 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   .tiles li { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--panel); display: flex; flex-direction: column; gap: 2px; }
   .tiles b { font-size: 24px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; } .tiles span { color: var(--muted); font-size: 13px; }
   .tw { overflow-x: auto; margin: 8px 0 26px; }
-  .dash { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .dash { width: 100%; border-collapse: collapse; } .dash.narrow { width: auto; min-width: min(100%, 520px); } .dash { font-size: 14px; font-variant-numeric: tabular-nums; }
   .dash th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 6px 10px; border-bottom: 1px solid var(--line); white-space: nowrap; }
   .dash td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
   .dash .r { text-align: right; } .dash .sp { color: var(--accent); } .mut, .dash .mut { color: var(--muted); } .up { color: var(--accent); font-weight: 600; } .down { color: #d0453a; }
@@ -97,6 +102,7 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   .lab { font-size: 10px; border: 1px solid #d0453a; color: #d0453a; border-radius: 999px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; letter-spacing: .04em; }
   .sh { display: none; }
   @media (max-width: 600px) { /* a phone: the table fits, so nothing hides off the edge */
+    .tiles li:last-child:nth-child(odd) { grid-column: 1 / -1; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .dash .wide { display: none; } .dash .lg { display: none; } .dash .sh { display: inline; }
     .dash th, .dash td { padding: 7px 5px; } .dash th:last-child, .dash td:last-child { padding-right: 0; } .dash { font-size: 13px; } }
   .note { font-size: 12.5px; margin-top: -16px; margin-bottom: 26px; } .tw:has(+ .note) { margin-bottom: 26px; } .built { font-size: 13px; margin: 0 0 4px; }
