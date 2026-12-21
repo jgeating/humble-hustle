@@ -39,11 +39,11 @@ const hasMakers = libs.some((l) => l.makers != null);
 
   <h2 class="h-label">Size, growth and recent changes</h2>
   <div class="tw"><table class="dash">
-    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r">Makers</th>}<th>Growth</th><th class="r">Added, 7 days</th><th class="r">Search results taken in, 7 days</th><th>Last built</th></tr></thead>
+    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r wide">Makers</th>}<th class="wide">Growth</th><th class="r" title="Records added, last 7 days"><span class="lg">Added, 7 days</span><span class="sh">+7d</span></th><th class="r" title="Search results taken in, last 7 days"><span class="lg">Search results taken in, 7 days</span><span class="sh">Results 7d</span></th><th title="Last built"><span class="lg">Last built</span><span class="sh">Built</span></th></tr></thead>
     <tbody>{sorted.map((l) => <tr>
       <td>{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</td>
-      <td class="r">{n(l.records)}</td>{hasMakers && <td class="r">{n(l.makers)}</td>}
-      <td class="sp">{(l.growth || []).length > 1 ? <Fragment set:html={spark(l.growth)} /> : <span class="mut nw">{l.last_built ? 'first build' : '–'}</span>}</td>
+      <td class="r">{n(l.records)}</td>{hasMakers && <td class="r wide">{n(l.makers)}</td>}
+      <td class="sp wide">{(l.growth || []).length > 1 ? <Fragment set:html={spark(l.growth)} /> : <span class="mut nw">{l.last_built ? 'first build' : '–'}</span>}</td>
       <td class={`r ${l.added_7d > 0 ? 'up' : l.added_7d < 0 ? 'down' : 'mut'}`}>{l.added_7d > 0 ? '+' : ''}{n(l.added_7d)}</td>
       <td class="r">{n(l.drops_7d)}</td>
       <td class="mut nw">{l.last_built || '–'}</td>
@@ -92,5 +92,9 @@ const hasMakers = libs.some((l) => l.makers != null);
   .gaps { margin: 6px 0 0; font-size: 13px; line-height: 1.9; }
   .chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin: 0 4px 0 0; font-size: 12px; white-space: nowrap; } .chip em { font-style: normal; color: var(--muted); }
   .lab { font-size: 10px; border: 1px solid #d0453a; color: #d0453a; border-radius: 999px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; letter-spacing: .04em; }
+  .sh { display: none; }
+  @media (max-width: 600px) { /* a phone: the table fits, so nothing hides off the edge */
+    .dash .wide { display: none; } .dash .lg { display: none; } .dash .sh { display: inline; }
+    .dash th, .dash td { padding: 7px 6px; } .dash { font-size: 13px; } }
   .note { font-size: 12.5px; margin-top: -16px; margin-bottom: 26px; } .built { font-size: 13px; margin: 0 0 4px; }
 </style>
