@@ -46,6 +46,7 @@ LDJSON = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.
 ZOOM = re.compile(r'data-(?:large_image|zoom-image|zoom|full|large|original)=["\']([^"\']+)["\']', re.I)
 SRCSET = re.compile(r'srcset=["\']([^"\']+)["\']', re.I)
 IMGEXT = re.compile(r"\.(jpe?g|png|webp)(\?|$)", re.I)
+WORKERS = int(os.environ.get("PHOTO_WORKERS", "1"))  # hosts fetched at once while saving photos
 MIN_LONG, MAX_N, LONG, Q = 500, 8, 1000, 75   # site budget (site manager 2026-12-16): all photos under 250 MB
 KEEP = {"arms": 3, "actuators": 2, "motors": 2, "fans": 2, "extrusions": 2, "gearboxes": 2, "linear_transmissions": 2, "grippers": 3, "collectors": 3}
 
@@ -191,7 +192,7 @@ def localize(lib, by_id):
             ph.update({"src": f"photos/{name}", "w": im.size[0], "h": im.size[1], "credit": credit(ph.get("page")),
                        "orig": ph.pop("url")})
 
-    with cf.ThreadPoolExecutor(12) as ex:
+    with cf.ThreadPoolExecutor(WORKERS) as ex:  # 1 keeps the Mac under its guard (one job > 150 % CPU is paused)
         list(ex.map(run, jobs.values()))
     for rid in list(by_id):
         by_id[rid] = [p for p in by_id[rid][:KEEP[lib]] if p.get("src")]
