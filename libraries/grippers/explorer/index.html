@@ -5,6 +5,7 @@
 <title>Humble Hustle Gripper Library</title>
 <meta name="claude:search" content="An interactive explorer of robot grippers: scatter charts of the library's figures of merit, a table and a sources tab listing where every value came from.">
 <link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="gallery.css">
 <link rel="stylesheet" href="mobile.css">
 <!-- Made from common/template. Only the CFG below is this library's own: fields, presets, colours, card, detail. -->
 <div class="app">
@@ -19,6 +20,9 @@ const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<":
 const NICE = (k) => { const t = String(k ?? "unknown").replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
 const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
 const D = (k) => (r) => r.derived && r.derived[k];
+// pictures: local thumbnails (thumbs.json {by_id, img, src}); full-size photos in each record (r.photos)
+let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
+const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
 window.CFG = {
   data: "grippers.json", rows: "grippers",
   stamp: (m) => `${m.n} grippers · ${m.n_vendors} makers · built ${m.built}`,
@@ -31,7 +35,14 @@ window.CFG = {
   noun: "grippers",
   buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
                  url: ((r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),   // price + how to buy, shown first
-  card: (r) => `<div class="ph">${E(NICE(r.category))}</div><b>${E(r.vendor)} ${E(r.name)}</b><span>${n(r.grip_force_N, "N")} · ${n(r.stroke_mm, "mm")} · ${n(r.mass_kg, "kg")}</span>`,
+  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(NICE(r.category))}</div>`}<b>${E(r.vendor)} ${E(r.name)}</b><span>${n(r.grip_force_N, "N")} · ${n(r.stroke_mm, "mm")} · ${n(r.mass_kg, "kg")}</span>`,
+  gallery: { first: false, noun: "grippers", famNoun: "families", wait: () => TH, none: "No picture yet",
+             pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
+             title: (r) => `${E(r.vendor)} ${E(r.name)}`,
+             lines: (r) => { const b = CFG.buy(r); const j = (a) => a.filter(Boolean).join(" · "); return [j([r.grip_force_N != null && `${n(r.grip_force_N, "N")} grip`, r.stroke_mm != null && `${n(r.stroke_mm, "mm")} stroke`]) || "no figures yet", j([r.mass_kg != null && n(r.mass_kg, "kg"), E(NICE(r.category))]), b.price != null ? "$" + n(b.price) : "no price"]; },
+             famLines: (g) => [`${g.length} model${g.length > 1 ? "s" : ""}`],
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${r.category || ""}`,
+             sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) },
   family: (r) => `${r.vendor} ${r.family || r.name.split(/[\s-]/)[0]}`,   // "Families" view of the card strip
   hollow: (r) => r.tier !== "T4",
   legend: "Filled = two websites agree (T4) · hollow = one source.",
@@ -48,4 +59,5 @@ window.CFG = {
 </script>
 <script src="linked.js"></script>
 <script src="scatter.js"></script>
+<script src="gallery.js"></script>
 <script src="mobile.js"></script>
