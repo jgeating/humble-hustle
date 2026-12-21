@@ -16,7 +16,7 @@ const pages = SECTIONS.find((s) => s.slug === 'libraries')!.pages;
 const href = (l: any) => { const p = pages.find((p) => p.tabs[0]?.embed === `libraries/${l.page}`); return p ? pageUrl('libraries', p.slug) : null; };
 const n = (v: number | null | undefined) => (v == null ? '–' : Math.round(v).toLocaleString('en-US'));
 const total = libs.reduce((a, l) => a + (l.records || 0), 0), added = libs.reduce((a, l) => a + (l.added_7d || 0), 0);
-const drops = libs.reduce((a, l) => a + (l.drops_7d || 0), 0);
+const runs = libs.reduce((a, l) => a + (l.drop_runs_7d || 0), 0);
 const mat = total ? Math.round(libs.reduce((a, l) => a + (l.maturity_pct || 0) * (l.records || 0), 0) / total) : 0;
 const spark = (gr: [string, number][] = []) => { // records over time, as a small line
   if (gr.length < 2) return '';
@@ -26,33 +26,34 @@ const spark = (gr: [string, number][] = []) => { // records over time, as a smal
 };
 const sorted = [...libs].sort((a, b) => (b.records || 0) - (a.records || 0));
 // a column or tile shows only when some library in the group has something for it
-const hasMakers = libs.some((l) => l.makers != null), hasBuilt = libs.some((l) => l.last_built), hasDrops = libs.some((l) => l.drops_7d),
+const hasMakers = libs.some((l) => l.makers != null), hasBuilt = libs.some((l) => l.last_built), hasDrops = libs.some((l) => l.drops_7d), hasRuns = libs.some((l) => l.drop_runs_7d),
   hasGrowth = libs.some((l) => (l.growth || []).length > 1 || l.last_built), hasNeg = libs.some((l) => l.added_7d < 0);
 const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 on a phone
 ---
 <Shell title={g.title} section="libraries" page={g.slug} heading={g.title}>
-  <p class="mut built">Built {D.generated || '–'}</p>
+  <p class="mut built">Updated {D.generated || '–'}</p>
 
   <ul class="tiles">
     <li><b>{n(total)}</b><span>records in {libs.length} {libs.length === 1 ? 'library' : 'libraries'}</span></li>
     {hasBuilt && <li><b>{added > 0 ? '+' : ''}{n(added)}</b><span>records, last 7 days</span></li>}
-    <li><b>{mat} %</b><span>mature (records-weighted)</span></li>
-    {hasDrops && <li><b>{n(drops)}</b><span>search results taken in, last 7 days</span></li>}
+    <li><b>{mat} %</b><span>complete, on average</span></li>
+    {hasRuns && <li><b>{n(runs)}</b><span>drops filed, last 7 days</span></li>}
   </ul>
 
-  <h2 class="h-label">{hasBuilt ? 'Size, growth and recent changes' : 'Size'}</h2>
+  <h2 class="h-label">{hasBuilt ? 'Size, growth and recent changes' : hasRuns ? 'Size and recent changes' : 'Size'}</h2>
   <div class="tw"><table class="dash">
-    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r wide">Makers</th>}{hasGrowth && <th class="wide">Growth</th>}{hasBuilt && <th class="r" title="Records added, last 7 days"><span class="lg">Added, 7 days</span><span class="sh">+7d</span></th>}{hasDrops && <th class="r" title="Search results taken in, last 7 days"><span class="lg">Search results taken in, 7 days</span><span class="sh">Results 7d</span></th>}{hasBuilt && <th title="Last built"><span class="lg">Last built</span><span class="sh">Built</span></th>}</tr></thead>
+    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r wide">Makers</th>}{hasGrowth && <th class="wide">Growth</th>}{hasBuilt && <th class="r" title="Records added, last 7 days"><span class="lg">Added, 7 days</span><span class="sh">+7d</span></th>}{hasRuns && <th class="r" title="Searches filed (drops), last 7 days"><span class="lg">Drops, 7 days</span><span class="sh">Drops</span></th>}{hasDrops && <th class="r wide" title="Records the drops of the last 7 days filed">Records from drops</th>}{hasBuilt && <th title="Last built"><span class="lg">Last built</span><span class="sh">Built</span></th>}</tr></thead>
     <tbody>{sorted.map((l) => <tr>
       <td>{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</td>
       <td class="r">{n(l.records)}</td>{hasMakers && <td class="r wide">{n(l.makers)}</td>}
-      {hasGrowth && <td class="sp wide">{(l.growth || []).length > 1 ? <Fragment set:html={spark(l.growth)} /> : <span class="mut nw">{l.last_built ? 'first build' : '–'}</span>}</td>}
-      {hasBuilt && <td class={`r ${l.added_7d > 0 ? 'up' : l.added_7d < 0 ? 'down' : 'mut'}`}>{l.added_7d > 0 ? '+' : ''}{n(l.added_7d)}</td>}
-      {hasDrops && <td class="r">{n(l.drops_7d)}</td>}
+      {hasGrowth && <td class="sp wide">{(l.growth || []).length > 1 ? <Fragment set:html={spark(l.growth)} /> : <span class="mut nw">–</span>}</td>}
+      {hasBuilt && <td class={`r ${l.added_7d > 0 ? 'up' : 'mut'}`}>{l.added_7d > 0 ? '+' : ''}{n(l.added_7d)}</td>}
+      {hasRuns && <td class="r">{n(l.drop_runs_7d)}</td>}
+      {hasDrops && <td class="r wide">{n(l.drops_7d)}</td>}
       {hasBuilt && <td class="mut nw"><span class="lg">{l.last_built || '–'}</span><span class="sh">{short(l.last_built)}</span></td>}
     </tr>)}</tbody>
   </table></div>
-  {hasNeg && <p class="note mut">A negative count means a rebuild merged duplicates or dropped records that failed a check.</p>}
+  {hasNeg && <p class="note mut">A count below zero is not a loss: records moved to another library, were merged as duplicates, or failed a check.</p>}
 
   <h2 class="h-label">Maturity and gaps</h2>
   <ul class="mats">{sorted.map((l) => <li class="mat">
