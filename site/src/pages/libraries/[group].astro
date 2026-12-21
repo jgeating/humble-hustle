@@ -30,13 +30,14 @@ const spark = (gr: [string, number][] = []) => {
   const X = (t: number) => (((Math.max(t, START) - START) / (END - START)) * (w - 4) + 2), Y = (y: number) => (hi === lo ? h / 2 : h - 3 - ((y - lo) / (hi - lo)) * (h - 6));
   const st: string[] = []; pts1.forEach(([t, y], i) => { if (i) st.push(`${X(t).toFixed(1)},${Y(pts1[i - 1][1]).toFixed(1)}`); st.push(`${X(t).toFixed(1)},${Y(y).toFixed(1)}`); });
   st.push(`${X(END).toFixed(1)},${Y(pts1[pts1.length - 1][1]).toFixed(1)}`);
-  const [t0, y0] = pts1[0], dot = !before && y0 > 0 ? `<circle cx="${X(t0).toFixed(1)}" cy="${Y(y0).toFixed(1)}" r="2.2" fill="currentColor"/>` : ''; // where the record starts, when the library already had records then
+  const [t0, y0] = pts1[0], dot = !before ? `<circle cx="${X(t0).toFixed(1)}" cy="${Y(y0).toFixed(1)}" r="2.2" fill="currentColor"/>` : ''; // a line that starts inside the window: where its history starts
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${st.join(' ')}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>${dot}</svg>`;
 };
 const sorted = [...libs].sort((a, b) => (b.records || 0) - (a.records || 0));
 // a column or tile shows only when some library in the group has something for it
 const hasMakers = libs.some((l) => l.makers != null), hasBuilt = libs.some((l) => l.last_built), hasRuns = libs.some((l) => l.drop_runs_7d),
-  hasGrowth = libs.some((l) => (l.growth || []).length > 1 || l.last_built), hasNeg = libs.some((l) => l.added_7d < 0), hasMoved = libs.some((l) => l.added_7d > 0 && l.drop_runs_7d === 0);
+  hasGrowth = libs.some((l) => (l.growth || []).length > 1 || l.last_built), hasNeg = libs.some((l) => l.added_7d < 0), hasMoved = libs.some((l) => l.added_7d > 0 && l.drop_runs_7d === 0 && l.added_7d < l.records),
+  isNew = (l: any) => l.added_7d > 0 && l.added_7d >= l.records, hasDot = libs.some((l) => (l.growth || []).length && Date.parse(l.growth[0][0]) >= START);
 const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 on a phone
 ---
 <Shell title={g.title} section="libraries" page={g.slug} heading={g.title}>
@@ -46,22 +47,27 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
     <li><b>{n(total)}</b><span>records in {libs.length} {libs.length === 1 ? 'library' : 'libraries'}</span></li>
     {hasBuilt && <li><b>{added > 0 ? '+' : ''}{n(added)}</b><span>records, last 7 days</span></li>}
     <li><b>{mat} %</b><span>complete, on average</span></li>
-    {hasRuns && <li><b>{n(runs)}</b><span>searches, last 7 days</span></li>}
+    {hasRuns && <li><b>{n(runs)}</b><span>agent searches, last 7 days</span></li>}
   </ul>
 
   <h2 class="h-label">{hasBuilt ? 'Size, growth and recent changes' : hasRuns ? 'Size and recent changes' : 'Size'}</h2>
   <div class="tw"><table class={`dash${[hasMakers, hasGrowth, hasBuilt, hasRuns].filter(Boolean).length < 3 ? ' narrow' : ''}`}>
-    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r wide">Makers</th>}{hasGrowth && <th class="wide" title="Records over the last 30 days, the same window on every row">Growth, 30 days</th>}{hasBuilt && <th class="r" title="Records added, last 7 days"><span class="lg">Added, 7 days</span><span class="sh">+7d</span></th>}{hasRuns && <th class="r" title="Searches filed, last 7 days"><span class="lg">Searches, 7 days</span><span class="sh">Searches</span></th>}{hasBuilt && <th title="Last built"><span class="lg">Last built</span><span class="sh">Built</span></th>}</tr></thead>
+    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r wide">Makers</th>}{hasGrowth && <th class="wide" title="Records over the last 30 days, the same window on every row">Growth, 30 days</th>}{hasBuilt && <th class="r" title="Records added, last 7 days"><span class="lg">Added, 7 days</span><span class="sh">Added</span></th>}{hasRuns && <th class="r" title="Searches our agents filed for this library, last 7 days"><span class="lg">Agent searches, 7 days</span><span class="sh">Searches</span></th>}{hasBuilt && <th title="Last built"><span class="lg">Last built</span><span class="sh">Built</span></th>}</tr></thead>
     <tbody>{sorted.map((l) => <tr>
       <td>{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</td>
       <td class="r">{n(l.records)}</td>{hasMakers && <td class="r wide">{n(l.makers)}</td>}
       {hasGrowth && <td class="sp wide">{(l.growth || []).length > 1 ? <Fragment set:html={spark(l.growth)} /> : <span class="mut nw">–</span>}</td>}
-      {hasBuilt && <td class={`r ${l.added_7d > 0 ? 'up' : 'mut'}`}>{l.added_7d > 0 ? '+' : ''}{n(l.added_7d)}</td>}
+      {hasBuilt && <td class={`r ${l.added_7d > 0 ? 'up' : 'mut'}`}>{isNew(l) ? <span class="chip">new</span> : `${l.added_7d > 0 ? '+' : ''}${n(l.added_7d)}`}</td>}
       {hasRuns && <td class="r">{n(l.drop_runs_7d)}</td>}
       {hasBuilt && <td class="mut nw"><span class="lg">{l.last_built || '–'}</span><span class="sh">{short(l.last_built)}</span></td>}
     </tr>)}</tbody>
   </table></div>
-  {(hasNeg || hasMoved) && <p class="note mut">Added counts include records moving between libraries.{hasNeg ? ' A count below zero is not a loss: records moved to another library, were merged as duplicates, or failed a check.' : ''}{hasMoved ? ' Records added with no searches came over from another library.' : ''} A line's dot marks where its history starts.</p>}
+  {(hasNeg || hasMoved || hasDot || libs.some(isNew)) && <p class="note mut">{[
+    hasDot && 'A dot marks where a library\'s history starts.',
+    libs.some(isNew) && 'New: the library\'s first build was in the last 7 days.',
+    hasNeg && 'A count below zero is not a loss: records moved to another library, were merged as duplicates, or failed a check.',
+    hasMoved && 'Records added with no agent searches came over from another library.',
+  ].filter(Boolean).join(' ')}</p>}
 
   <h2 class="h-label">Completeness and gaps</h2>
   <ul class="mats">{sorted.map((l) => <li class="mat">
