@@ -360,7 +360,7 @@ function gallery(rs) {
   const card = (r, i) => `<button type="button" class="agc${r === S.sel ? " on" : ""}" data-gi="${i}">${thumb(r, "agp")}<b>${esc(r.name)}</b><span>${esc(r.vendor)}</span>`
     + `<span class="muted">${[v(r, yk), v(r, xk)].filter(Boolean).map(esc).join(" · ") || "&nbsp;"}</span></button>`;
   const all = (S.tab === "motors" ? S.M : S.A).length;
-  el.innerHTML = `<div class="agn">${list.length.toLocaleString("en-US")} of ${all.toLocaleString("en-US")} ${S.tab} shown (the rest are filtered), with a picture first</div><div class="agg"></div>`;
+  el.innerHTML = `<div class="agn">${list.length < all ? `${list.length.toLocaleString("en-US")} of ${all.toLocaleString("en-US")} ${S.tab} shown (the rest are filtered)` : `${all.toLocaleString("en-US")} ${S.tab}`}, with a picture first</div><div class="agg"></div>`;
   const grid = el.lastChild, more = () => { const g = S.gal, b = Math.min(g.n + 120, g.rs.length); grid.insertAdjacentHTML("beforeend", g.rs.slice(g.n, b).map((r, k) => card(r, g.n + k)).join("")); g.n = b; };
   el.scrollTop = 0; el.onscroll = () => { if (S.gal.n < S.gal.rs.length && el.scrollTop + el.clientHeight > el.scrollHeight - 800) more(); };
   grid.onclick = (e) => { const b = e.target.closest("[data-gi]"); if (b) select(S.gal.rs[+b.dataset.gi]); };
