@@ -39,14 +39,15 @@ from common.images import UA, META, CONTENT, BAD  # noqa: E402
 DATA = {"actuators": ("actuators/data/actuators.json", "actuators"), "arms": ("arms/data/arms.json", "arms"),
         "fans": ("fans/data/fans.json", "fans"), "extrusions": ("extrusions/data/extrusions.json", "profiles"),
         "gearboxes": ("gearboxes/data/gearboxes.json", "gearboxes"),
-        "linear_transmissions": ("linear_transmissions/data/linear_transmissions.json", "linear_transmissions")}
+        "linear_transmissions": ("linear_transmissions/data/linear_transmissions.json", "linear_transmissions"),
+        "grippers": ("grippers/data/grippers.json", "grippers"), "collectors": ("collectors/data/collectors.json", "collectors")}
 PAGE_KINDS = {"store", "official", "manufacturer", "maker_page", "storefront", "product", "catalog", None, ""}
 LDJSON = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.I | re.S)
 ZOOM = re.compile(r'data-(?:large_image|zoom-image|zoom|full|large|original)=["\']([^"\']+)["\']', re.I)
 SRCSET = re.compile(r'srcset=["\']([^"\']+)["\']', re.I)
 IMGEXT = re.compile(r"\.(jpe?g|png|webp)(\?|$)", re.I)
 MIN_LONG, MAX_N, LONG, Q = 500, 8, 1000, 75   # site budget (site manager 2026-12-16): all photos under 250 MB
-KEEP = {"arms": 3, "actuators": 2, "motors": 2, "fans": 2, "extrusions": 2, "gearboxes": 2, "linear_transmissions": 2}
+KEEP = {"arms": 3, "actuators": 2, "motors": 2, "fans": 2, "extrusions": 2, "gearboxes": 2, "linear_transmissions": 2, "grippers": 3, "collectors": 3}
 
 
 def pages(r):
@@ -226,6 +227,8 @@ def main():
     ap.add_argument("--lib", required=True, choices=sorted(DATA))
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--localize", action="store_true", help="only copy the found photos into <lib>/photos/")
+    ap.add_argument("--from-images", action="store_true",
+                    help="take the image URLs the drops already carry (r['images'][].url) for records with no photos yet, then --localize")
     a = ap.parse_args()
     f, k = DATA[a.lib]
     rows = json.load(open(os.path.join(LIBS, f), encoding="utf-8"))[k]
@@ -234,6 +237,13 @@ def main():
     rej = rejects(a.lib)
     if purge(old, rej):
         print("dropped rejected photos (image_rejects.txt)")
+    if a.from_images:  # the sweeps already read the maker's product image off its page (grippers, collectors)
+        for r in rows:
+            ims = [i for i in r.get("images") or [] if isinstance(i, dict) and i.get("url", "").startswith("http")
+                   and i["url"] not in rej]
+            if r["id"] not in old and ims:
+                old[r["id"]] = [{"url": i["url"], "page": i.get("page"), "w": None, "h": None, "via": 0} for i in ims[:MAX_N]]
+        a.localize = True
     if a.localize:
         localize(a.lib, old)
         json.dump({"built": datetime.date.today().isoformat(), "by_id": old}, open(outp, "w"), ensure_ascii=False, indent=0)

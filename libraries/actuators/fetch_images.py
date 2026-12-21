@@ -20,7 +20,7 @@ from common.images import collect, direct, kinds_of, pages_of, encode  # noqa: E
 def local_motors():
     """Motor pictures from the Gemini motor base's own image files (no web calls); kept over og:image ones."""
     base = HERE.parents[1] / "gemini" / "analysis" / "motor_benchmarking"
-    mots = json.loads((EXPL / "motors_compact.json").read_text())
+    mots = json.loads((HERE / "data" / "motors_compact.json").read_text())
     out = json.loads((EXPL / "thumbs.json").read_text())
     n = 0
     for m in mots:
@@ -53,7 +53,7 @@ def main():
         ap.error("--raw is required for the web fetch")
     raw = Path(a.raw); raw.mkdir(parents=True, exist_ok=True)
     acts = json.loads((EXPL / "actuators.json").read_text())["actuators"]
-    mots = json.loads((EXPL / "motors_compact.json").read_text())
+    mots = json.loads((HERE / "data" / "motors_compact.json").read_text())
     pages = {}
     for r in acts:
         srcs = sorted(r.get("sources") or [], key=lambda s: s.get("kind") != "store")

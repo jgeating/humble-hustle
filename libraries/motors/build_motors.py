@@ -4,7 +4,7 @@
     python3 libraries/motors/build_motors.py
 
 Motors share the actuator explorer's code and data (actuators/build_actuators.py writes
-explorer/motors_compact.json); this page is that explorer opened on motors only. It loads every
+explorer/motors.json + motors_detail/); this page is that explorer opened on motors only. It loads every
 script and data file from ../../explorer/ through <base>, so there is one copy of the viewer.
 """
 import re

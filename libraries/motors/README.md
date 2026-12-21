@@ -11,5 +11,5 @@ model code), and marks them `from_actuators` with the category "Direct-drive (fo
 
 Data: the Gemini motor base v3.1 (`actuators/drops/motors.json`), read as-is and labelled T5: not
 re-verified against the makers yet. `actuators/build_actuators.py` reshapes it into
-`explorer/motors_compact.json` and derives Km, sourceability and the cross-checks. Field names follow
+`actuators/data/motors_compact.json` (the pages read `explorer/motors.json` and `motors_detail/`) and derives Km, sourceability and the cross-checks. Field names follow
 the actuator schema (`actuators/SCHEMA.md`) wherever the meaning is the same.

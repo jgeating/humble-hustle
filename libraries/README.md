@@ -21,6 +21,6 @@ Drops (search results) stay in each contributor's own folder; the builders read 
 `libraries/<lib>/drops/<agent>/` (claude, gemini, chatgpt); the actuator builder also reads the motor list
 `libraries/actuators/drops/motors.json`.
 
-Pages: the explorer copies of the data (`explorer/actuators.json`, `motors_compact.json`, `arms/explorer/arms.json`,
+Pages: the explorer copies of the data (`explorer/actuators.json`, `motors.json` + `motors_detail/`, `arms/explorer/arms.json`,
 `extrusions/explorer/extrusions.json`) are built, not committed. Run `python3 libraries/common/publish.py` before
 publishing or opening a page. `check_merge.py` refuses any changed file over 5 MiB unless `protocol/tools/large_files.txt` allows it.

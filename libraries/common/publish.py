@@ -4,7 +4,7 @@
     python3 libraries/common/publish.py              # all libraries
     python3 libraries/common/publish.py arms         # one
 
-The explorer copies (explorer/actuators.json, motors_compact.json, arms/explorer/arms.json,
+The explorer copies (explorer/actuators.json, motors.json, arms/explorer/arms.json,
 extrusions/explorer/extrusions.json) are generated, so they are not committed: a fresh checkout has
 none until this runs. It reruns each builder (which writes data/ and the explorer copies; the build
 is reproducible, so data/ comes back unchanged), then checks the viewer files against common/explorer/.

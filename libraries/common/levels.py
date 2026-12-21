@@ -73,6 +73,11 @@ LEVELS = {
         "L2": [("diameter", _f("OD_mm")), ("rated torque", _f("T_rated_Nm")), ("peak torque", _f("T_peak_Nm")),
                ("image", _image)],
         "price": "price_usd"},
+    "motors": {      # gear ratio 1:1 (owner 2026-12-18); Km is the figure of merit
+        "L1": [("diameter", _f("OD_mm")), ("torque", lambda r, th: _has(r.get("T_peak_Nm")) or _has(r.get("T_rated_Nm"))),
+               ("mass", _f("mass_g"))],
+        "L2": [("Km", lambda r, th: _has(r.get("Km"))), ("length", _f("L_mm")), ("image", _image)],
+        "price": "price_usd"},
     "grippers": {    # started 2026-12-17
         "L1": [("stroke or joints", lambda r, th: _has(r.get("stroke_mm")) or _has(r.get("dof"))), ("grip force", _f("grip_force_N")), ("image", _image)],
         "L2": [("mass", _f("mass_kg")), ("closing time", _f("closing_time_s")), ("payload", _f("payload_kg"))],
@@ -125,7 +130,8 @@ def checked(r, reviewed=()):
 
 def thumbs_of(explorer_dir):
     f = os.path.join(explorer_dir, "thumbs.json")
-    return set(json.load(open(f)).get("by_id", {})) if os.path.exists(f) else set()
+    ids = set(json.load(open(f)).get("by_id", {})) if os.path.exists(f) else set()
+    return ids | {k[2:] for k in ids if k.startswith("m:")}  # motors are keyed "m:<id>" in the actuator explorer
 
 
 def stamp(lib, rows, reviews_dir, thumbs=()):

@@ -320,10 +320,8 @@ def build(check=False):
               ensure_ascii=False, indent=0)
     json.dump(motors, open(os.path.join(OUT, "motors_compact.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     explorer_data.write(EXPLORER, meta, acts)  # slim copy + detail shards fetched on demand
-    json.dump([{k: v for k, v in m.items() if k not in explorer_data.UNUSED} for m in motors],  # provenance the viewer never shows
-              open(os.path.join(EXPLORER, "motors_compact.json"), "w"), ensure_ascii=False, separators=(",", ":"))
-    explorer_data.write_motors(EXPLORER, os.path.join(EXPLORER, "meta.json"), motors)
-    explorer_data.split_thumbs(EXPLORER)  # the motor page's own thumbnails  # slim + shards; motors_compact.json goes once the page reads these
+    explorer_data.write_motors(EXPLORER, os.path.join(EXPLORER, "meta.json"), motors)  # both pages read motors.json + shards
+    explorer_data.split_thumbs(EXPLORER)  # the motor page's own thumbnails
     write_registry(acts)
     print(f"{len(acts)} actuators from {len(drops)} drops, {meta['n_vendors']} vendors; "
           f"{sum(r['tier'] == 'T4' for r in acts)} corroborated (T4); {len(motors)} motors; "

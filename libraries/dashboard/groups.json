@@ -1,0 +1,638 @@
+{
+ "generated": "2026-12-21",
+ "spare_next": "grippers",
+ "spare_rule": "auto from the gaps (need = 1 - maturity, x1.5 for a focus library; 3-40 %); the owner's pins win",
+ "groups": [
+  {
+   "id": "vendors",
+   "title": "Vendor lists",
+   "records": 2086,
+   "libs": [
+    {
+     "id": "shops",
+     "title": "Manufacturing",
+     "page": "shops/",
+     "records": 746,
+     "makers": null,
+     "growth": [
+      [
+       "2026-12-21",
+       746
+      ]
+     ],
+     "added_7d": 0,
+     "last_built": null,
+     "drops_7d": 0,
+     "maturity_pct": 45,
+     "steps": {
+      "website and place": 48.1,
+      "machine list": 25.5,
+      "machine list checked": 61.5
+     },
+     "spare": {
+      "share_pct": 6.8,
+      "pinned": false,
+      "why": "maturity 45 %",
+      "spent_points_30d": 0,
+      "runs_30d": 0
+     }
+    },
+    {
+     "id": "vendors",
+     "title": "Components, Systems",
+     "page": "vendors/",
+     "records": 1340,
+     "makers": null,
+     "growth": [
+      [
+       "2026-12-21",
+       1340
+      ]
+     ],
+     "added_7d": 0,
+     "last_built": null,
+     "drops_7d": 0,
+     "maturity_pct": 37,
+     "steps": {
+      "website": 56.9,
+      "profile": 26.9,
+      "site checked": 19.6
+     },
+     "spare": {
+      "share_pct": 7.8,
+      "pinned": false,
+      "why": "maturity 37 %",
+      "spent_points_30d": 0,
+      "runs_30d": 0
+     }
+    }
+   ],
+   "spare": {
+    "share_pct": 14.6,
+    "spent_points_30d": 0
+   }
+  },
+  {
+   "id": "products",
+   "title": "Product libraries",
+   "records": 8522,
+   "libs": [
+    {
+     "id": "arms",
+     "title": "Robot arms",
+     "page": "arms/explorer/",
+     "records": 2074,
+     "makers": 110,
+     "growth": [
+      [
+       "2026-12-15",
+       2074
+      ],
+      [
+       "2026-12-16",
+       2074
+      ],
+      [
+       "2026-12-17",
+       2074
+      ],
+      [
+       "2026-12-18",
+       2074
+      ],
+      [
+       "2026-12-21",
+       2074
+      ]
+     ],
+     "added_7d": 0,
+     "last_built": "2026-12-18",
+     "drops_7d": 2865,
+     "maturity_pct": 71,
+     "steps": {
+      "key specs": 96.6,
+      "full set": 91.0,
+      "checked": 16.7,
+      "priced": 5.7
+     },
+     "missing": [
+      [
+       "mass",
+       69
+      ],
+      [
+       "repeatability",
+       66
+      ],
+      [
+       "image",
+       36
+      ],
+      [
+       "reach",
+       32
+      ],
+      [
+       "payload",
+       32
+      ]
+     ],
+     "spare": {
+      "share_pct": 5.4,
+      "pinned": false,
+      "why": "maturity 71 %; most missing: mass, repeatability, image; focus library",
+      "spent_points_30d": 0,
+      "runs_30d": 0
+     }
+    },
+    {
+     "id": "grippers",
+     "title": "Grippers",
+     "page": "grippers/explorer/",
+     "records": 351,
+     "makers": 17,
+     "growth": [
+      [
+       "2026-12-21",
+       351
+      ]
+     ],
+     "added_7d": 0,
+     "last_built": "2026-12-18",
+     "drops_7d": 351,
+     "maturity_pct": 22,
+     "steps": {
+      "key specs": 41.9,
+      "full set": 18.5,
+      "checked": 0.0,
+      "priced": 10.8
+     },
+     "missing": [
+      [
+       "grip force",
+       119
+      ],
+      [
+       "image",
+       93
+      ],
+      [
+       "stroke or joints",
+       82
+      ],
+      [
+       "payload",
+       59
+      ],
+      [
+       "closing time",
+       52
+      ]
+     ],
+     "spare": {
+      "share_pct": 14.5,
+      "pinned": false,
+      "why": "maturity 22 %; most missing: grip force, image, stroke or joints; focus library",
+      "spent_points_30d": 0,
+      "runs_30d": 0
+     }
+    },
+    {
+     "id": "collectors",
+     "title": "Data collection devices",
+     "page": "collectors/explorer/",
+     "records": 108,
+     "makers": 64,
+     "growth": [
+      [
+       "2026-12-21",
+       108
+      ]
+     ],
+     "added_7d": 0,
+     "last_built": "2026-12-18",
+     "drops_7d": 114,
+     "maturity_pct": 27,
+     "steps": {
+      "key specs": 57.4,
+      "full set": 14.8,
+      "checked": 0.0,
+      "priced": 44.4
+     },
+     "missing": [
+      [
+       "image",
+       45
+      ],
+      [
+       "mass",
+       41
+      ],
+      [
+       "rate",
+       33
+      ],
+      [
+       "tracking",
+       16
+      ],
+      [
+       "degrees of freedom",
+       1
+      ]
+     ],
+     "spare": {
+      "share_pct": 13.5,
+      "pinned": false,
+      "why": "maturity 27 %; most missing: image, mass, rate; focus library",
+      "spent_points_30d": 0,
+      "runs_30d": 0
+     }
+    },
+    {
+     "id": "actuators",
+     "title": "Actuators",
+     "page": "explorer/",
+     "records": 5989,
+     "makers": 277,
+     "growth": [
+      [
+       "2026-12-15",
+       6281
+      ],
+      [
+       "2026-12-16",
+       6281
+      ],
+      [
+       "2026-12-17",
+       6281
+      ],
+      [
+       "2026-12-18",
+       5989
+      ],
+      [
+       "2026-12-21",
+       5989
+      ]
+     ],
+     "added_7d": -292,
+     "last_built": "2026-12-21",
+     "drops_7d": 1471,
+     "maturity_pct": 39,
+     "steps": {
+      "key specs": 72.0,
+      "full set": 28.5,
+      "checked": 5.8,
+      "priced": 37.4
+     },
+     "missing": [
+      [
+       "image",
+       2068
+      ],
+      [
+       "diameter",
+       962
+      ],
+      [
+       "mass",
+       908
+      ],
+      [
+       "ratio",
+       897
+      ],
+      [
+       "torque",
+       686
+      ]
+     ],
+     "spare": {
+      "share_pct": 7.6,
+      "pinned": false,
+      "why": "maturity 39 %; most missing: image, diameter, mass",
+      "spent_points_30d": 0,
+      "runs_30d": 0
+     }
+    }
+   ],
+   "spare": {
+    "share_pct": 41.0,
+    "spent_points_30d": 0
+   }
+  },
+  {
+   "id": "components",
+   "title": "Component libraries",
+   "records": 18951,
+   "libs": [
+    {
+     "id": "motors",
+     "title": "Motors",
+     "page": "motors/explorer/",
+     "records": 782,
+     "makers": 91,
+     "growth": [
+      [
+       "2026-12-21",
+       782
+      ]
+     ],
+     "added_7d": 0,
+     "last_built": null,
+     "drops_7d": 0,
+     "maturity_pct": 42,
+     "steps": {
+      "key specs": 74.3,
+      "full set": 38.4,
+      "checked": 2.3,
+      "priced": 42.7
+     },
+     "missing": [
+      [
+       "Km",
+       263
+      ],
+      [
+       "diameter",
+       129
+      ],
+      [
+       "mass",
+       65
+      ],
+      [
+       "length",
+       58
+      ],
+      [
+       "torque",
+       57
+      ]
+     ],
+     "spare": {
+      "share_pct": 7.2,
+      "pinned": false,
+      "why": "maturity 42 %; most missing: Km, diameter, mass",
+      "spent_points_30d": 0,
+      "runs_30d": 0
+     }
+    },
+    {
+     "id": "fans",
+     "title": "Fans",
+     "page": "fans/explorer/",
+     "records": 15107,
+     "makers": 24,
+     "growth": [
+      [
+       "2026-12-15",
+       15107
+      ],
+      [
+       "2026-12-16",
+       15107
+      ],
+      [
+       "2026-12-17",
+       15107
+      ],
+      [
+       "2026-12-18",
+       15107
+      ],
+      [
+       "2026-12-21",
+       15107
+      ]
+     ],
+     "added_7d": 0,
+     "last_built": "2026-12-18",
+     "drops_7d": 21589,
+     "maturity_pct": 57,
+     "steps": {
+      "key specs": 98.4,
+      "full set": 57.3,
+      "checked": 1.0,
+      "priced": 0.4
+     },
+     "missing": [
+      [
+       "P-Q curve",
+       6201
+      ],
+      [
+       "noise",
+       219
+      ],
+      [
+       "frame size",
+       19
+      ],
+      [
+       "max airflow",
+       15
+      ],
+      [
+       "voltage",
+       4
+      ]
+     ],
+     "spare": {
+      "share_pct": 8.0,
+      "pinned": false,
+      "why": "maturity 57 %; most missing: P-Q curve, noise, frame size; focus library",
+      "spent_points_30d": 0,
+      "runs_30d": 0
+     }
+    },
+    {
+     "id": "extrusions",
+     "title": "Extrusions",
+     "page": "extrusions/explorer/",
+     "records": 1115,
+     "makers": 46,
+     "growth": [
+      [
+       "2026-12-15",
+       413
+      ],
+      [
+       "2026-12-16",
+       1026
+      ],
+      [
+       "2026-12-17",
+       1026
+      ],
+      [
+       "2026-12-18",
+       1115
+      ],
+      [
+       "2026-12-21",
+       1115
+      ]
+     ],
+     "added_7d": 702,
+     "last_built": "2026-12-18",
+     "drops_7d": 1417,
+     "maturity_pct": 48,
+     "steps": {
+      "key specs": 91.4,
+      "full set": 20.5,
+      "checked": 18.9,
+      "priced": 21.4
+     },
+     "missing": [
+      [
+       "vector section",
+       790
+      ],
+      [
+       "outer size",
+       96
+      ],
+      [
+       "section image",
+       7
+      ]
+     ],
+     "spare": {
+      "share_pct": 9.6,
+      "pinned": false,
+      "why": "maturity 48 %; most missing: vector section, outer size, section image; focus library",
+      "spent_points_30d": 0,
+      "runs_30d": 0
+     }
+    },
+    {
+     "id": "gearboxes",
+     "title": "Gearboxes",
+     "page": "gearboxes/explorer/",
+     "records": 1063,
+     "makers": 19,
+     "growth": [
+      [
+       "2026-12-17",
+       737
+      ],
+      [
+       "2026-12-18",
+       1063
+      ],
+      [
+       "2026-12-21",
+       1063
+      ]
+     ],
+     "added_7d": 326,
+     "last_built": "2026-12-18",
+     "drops_7d": 1543,
+     "maturity_pct": 43,
+     "steps": {
+      "key specs": 65.6,
+      "full set": 53.3,
+      "checked": 2.1,
+      "priced": 6.2
+     },
+     "missing": [
+      [
+       "efficiency",
+       366
+      ],
+      [
+       "length",
+       127
+      ],
+      [
+       "peak torque",
+       38
+      ],
+      [
+       "torque",
+       19
+      ],
+      [
+       "diameter",
+       12
+      ]
+     ],
+     "spare": {
+      "share_pct": 10.6,
+      "pinned": false,
+      "why": "maturity 43 %; most missing: efficiency, length, peak torque; focus library",
+      "spent_points_30d": 0,
+      "runs_30d": 0
+     }
+    },
+    {
+     "id": "linear_transmissions",
+     "title": "Linear transmissions",
+     "page": "linear_transmissions/explorer/",
+     "records": 884,
+     "makers": 15,
+     "growth": [
+      [
+       "2026-12-17",
+       775
+      ],
+      [
+       "2026-12-18",
+       884
+      ],
+      [
+       "2026-12-21",
+       884
+      ]
+     ],
+     "added_7d": 109,
+     "last_built": "2026-12-18",
+     "drops_7d": 1352,
+     "maturity_pct": 52,
+     "steps": {
+      "key specs": 99.2,
+      "full set": 36.5,
+      "checked": 2.8,
+      "priced": 1.9
+     },
+     "missing": [
+      [
+       "nut mass",
+       481
+      ],
+      [
+       "efficiency",
+       399
+      ],
+      [
+       "nut length",
+       31
+      ],
+      [
+       "nut OD",
+       6
+      ],
+      [
+       "load rating",
+       1
+      ]
+     ],
+     "spare": {
+      "share_pct": 9.0,
+      "pinned": false,
+      "why": "maturity 52 %; most missing: nut mass, efficiency, nut length; focus library",
+      "spent_points_30d": 0,
+      "runs_30d": 0
+     }
+    }
+   ],
+   "spare": {
+    "share_pct": 44.4,
+    "spent_points_30d": 0
+   }
+  }
+ ]
+}

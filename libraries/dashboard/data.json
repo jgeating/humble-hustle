@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18",
+ "generated": "2026-12-21",
  "agents": [
   "claude",
   "gemini",
@@ -293,21 +293,21 @@
    "what": "axial fans, blowers and crossflow fans",
    "page": "fans/explorer/",
    "focus": true,
-   "built": "2026-12-17",
+   "built": "2026-12-18",
    "records": 15107,
    "makers": 24,
    "levels": [
-    329,
-    7079,
-    7699
+    244,
+    6201,
+    8662
    ],
-   "plottable": 14778,
+   "plottable": 14863,
    "checked": 149,
    "checked_pct": 1.0,
    "l1_fields": [
     {
      "label": "frame size",
-     "pct": 99.3
+     "pct": 99.9
     },
     {
      "label": "voltage",
@@ -325,14 +325,14 @@
    "l2_fields": [
     {
      "label": "P-Q curve",
-     "pct": 51.2
+     "pct": 57.6
     }
    ],
    "price_pct": 0.4,
    "missing": [
     [
      "P-Q curve",
-     7079
+     6201
     ],
     [
      "noise",
@@ -340,7 +340,7 @@
     ],
     [
      "frame size",
-     104
+     19
     ],
     [
      "max airflow",
@@ -356,24 +356,27 @@
     "implausible": 35,
     "spotcheck": 4
    },
-   "drops": 47,
+   "drops": 49,
    "by_agent": {
     "claude": {
-     "drops": 47,
-     "filed": 20541,
+     "drops": 49,
+     "filed": 21589,
      "records": 15107,
-     "l1": 14778,
+     "l1": 14863,
      "checked": 149,
      "only": 15107
     }
    },
-   "open_leads": 91,
+   "open_leads": 93,
    "timeline": {
     "2026-12-15": {
      "claude": 17871
     },
     "2026-12-16": {
      "claude": 2670
+    },
+    "2026-12-17": {
+     "claude": 1048
     }
    },
    "spaces": [
@@ -399,13 +402,6 @@
      "records": 7058
     },
     {
-     "space": "makers-west",
-     "status": "searched",
-     "nights": 1,
-     "last": "2026-12-15",
-     "records": 6190
-    },
-    {
      "space": "makers-cn",
      "status": "searched",
      "nights": 1,
@@ -424,6 +420,13 @@
      "status": "searched",
      "nights": 1,
      "last": "2026-12-15",
+     "records": 0
+    },
+    {
+     "space": "pq-curve",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-17",
      "records": 0
     },
     {
@@ -448,6 +451,13 @@
      "records": 0
     },
     {
+     "space": "makers-west",
+     "status": "searched",
+     "nights": 2,
+     "last": "2026-12-17",
+     "records": 6190
+    },
+    {
      "space": "cn-taobao",
      "status": "unsearchable",
      "nights": 0,
@@ -455,12 +465,12 @@
      "records": 0
     }
    ],
-   "searchable": 10,
+   "searchable": 11,
    "exhausted": 0,
    "links": null,
    "reviews": {
-    "n": 3,
-    "last": "2026-12-16"
+    "n": 4,
+    "last": "2026-12-17"
    }
   },
   {
@@ -469,15 +479,15 @@
    "what": "cobots, industrial, research and hobby arms",
    "page": "arms/explorer/",
    "focus": true,
-   "built": "2026-12-17",
+   "built": "2026-12-18",
    "records": 2074,
    "makers": 110,
    "levels": [
-    79,
-    161,
-    1834
+    71,
+    115,
+    1888
    ],
-   "plottable": 1995,
+   "plottable": 2003,
    "checked": 347,
    "checked_pct": 16.7,
    "l1_fields": [
@@ -491,17 +501,17 @@
     },
     {
      "label": "image",
-     "pct": 97.9
+     "pct": 98.3
     }
    ],
    "l2_fields": [
     {
      "label": "repeatability",
-     "pct": 94.6
+     "pct": 94.8
     },
     {
      "label": "mass",
-     "pct": 92.5
+     "pct": 94.9
     },
     {
      "label": "axes",
@@ -512,15 +522,15 @@
    "missing": [
     [
      "mass",
-     119
+     69
     ],
     [
      "repeatability",
-     70
+     66
     ],
     [
      "image",
-     44
+     36
     ],
     [
      "reach",
@@ -542,13 +552,13 @@
     "spotcheck": 92,
     "check": 11
    },
-   "drops": 33,
+   "drops": 35,
    "by_agent": {
     "claude": {
-     "drops": 33,
-     "filed": 3242,
+     "drops": 35,
+     "filed": 3301,
      "records": 2074,
-     "l1": 1995,
+     "l1": 2003,
      "checked": 347,
      "only": 2074
     }
@@ -563,6 +573,9 @@
     },
     "2026-12-16": {
      "claude": 83
+    },
+    "2026-12-17": {
+     "claude": 59
     }
    },
    "spaces": [
@@ -578,6 +591,20 @@
      "status": "searched",
      "nights": 1,
      "last": "2026-12-15",
+     "records": 0
+    },
+    {
+     "space": "mass-repeat",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-17",
+     "records": 0
+    },
+    {
+     "space": "reach-payload-image",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-17",
      "records": 0
     },
     {
@@ -700,7 +727,7 @@
      "records": 0
     }
    ],
-   "searchable": 17,
+   "searchable": 19,
    "exhausted": 0,
    "links": {
     "checked": 354,
@@ -710,8 +737,8 @@
     "error": 7
    },
    "reviews": {
-    "n": 7,
-    "last": "2026-12-16"
+    "n": 8,
+    "last": "2026-12-17"
    }
   },
   {
@@ -1028,7 +1055,7 @@
    "what": "geared robot joints and frameless motors (later)",
    "page": "explorer/",
    "focus": false,
-   "built": "2026-12-18",
+   "built": "2026-12-21",
    "records": 5989,
    "makers": 277,
    "levels": [
@@ -1361,6 +1388,404 @@
     "n": 24,
     "last": "2026-12-14"
    }
+  },
+  {
+   "id": "motors",
+   "title": "Motors",
+   "what": "frameless and housed direct-drive motors (gear ratio 1:1)",
+   "page": "motors/explorer/",
+   "focus": false,
+   "built": null,
+   "records": 782,
+   "makers": 91,
+   "levels": [
+    201,
+    281,
+    300
+   ],
+   "plottable": 581,
+   "checked": 18,
+   "checked_pct": 2.3,
+   "l1_fields": [
+    {
+     "label": "diameter",
+     "pct": 83.5
+    },
+    {
+     "label": "torque",
+     "pct": 92.7
+    },
+    {
+     "label": "mass",
+     "pct": 91.7
+    }
+   ],
+   "l2_fields": [
+    {
+     "label": "Km",
+     "pct": 43.7
+    },
+    {
+     "label": "length",
+     "pct": 77.5
+    },
+    {
+     "label": "image",
+     "pct": 85.5
+    }
+   ],
+   "price_pct": 42.7,
+   "missing": [
+    [
+     "Km",
+     263
+    ],
+    [
+     "diameter",
+     129
+    ],
+    [
+     "mass",
+     65
+    ],
+    [
+     "length",
+     58
+    ],
+    [
+     "torque",
+     57
+    ],
+    [
+     "image",
+     55
+    ]
+   ],
+   "flagged": 67,
+   "flags": {
+    "conflict": 67
+   },
+   "drops": 0,
+   "by_agent": {},
+   "open_leads": 0,
+   "timeline": {},
+   "spaces": [],
+   "searchable": 0,
+   "exhausted": 0,
+   "links": null,
+   "reviews": {
+    "n": 0,
+    "last": null
+   }
+  },
+  {
+   "id": "grippers",
+   "title": "Grippers",
+   "what": "parallel, adaptive, vacuum and dexterous grippers and hands",
+   "page": "grippers/explorer/",
+   "focus": true,
+   "built": "2026-12-18",
+   "records": 351,
+   "makers": 17,
+   "levels": [
+    204,
+    82,
+    65
+   ],
+   "plottable": 147,
+   "checked": 0,
+   "checked_pct": 0.0,
+   "l1_fields": [
+    {
+     "label": "stroke or joints",
+     "pct": 76.6
+    },
+    {
+     "label": "grip force",
+     "pct": 66.1
+    },
+    {
+     "label": "image",
+     "pct": 73.5
+    }
+   ],
+   "l2_fields": [
+    {
+     "label": "mass",
+     "pct": 95.7
+    },
+    {
+     "label": "closing time",
+     "pct": 57.5
+    },
+    {
+     "label": "payload",
+     "pct": 46.7
+    }
+   ],
+   "price_pct": 10.8,
+   "missing": [
+    [
+     "grip force",
+     119
+    ],
+    [
+     "image",
+     93
+    ],
+    [
+     "stroke or joints",
+     82
+    ],
+    [
+     "payload",
+     59
+    ],
+    [
+     "closing time",
+     52
+    ]
+   ],
+   "flagged": 1,
+   "flags": {
+    "implausible": 1
+   },
+   "drops": 4,
+   "by_agent": {
+    "chatgpt": {
+     "drops": 4,
+     "filed": 351,
+     "records": 351,
+     "l1": 147,
+     "checked": 0,
+     "only": 351
+    }
+   },
+   "open_leads": 10,
+   "timeline": {
+    "2026-12-18": {
+     "chatgpt": 351
+    }
+   },
+   "spaces": [
+    {
+     "space": "hands",
+     "status": "not searched",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    },
+    {
+     "space": "open-designs",
+     "status": "not searched",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    },
+    {
+     "space": "marketplaces",
+     "status": "not searched",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    },
+    {
+     "space": "makers-cobot",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-18",
+     "records": 41
+    },
+    {
+     "space": "makers-industrial",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-18",
+     "records": 211
+    },
+    {
+     "space": "makers-asia",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-18",
+     "records": 95
+    },
+    {
+     "space": "shops",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-18",
+     "records": 4
+    },
+    {
+     "space": "cn-taobao",
+     "status": "unsearchable",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    }
+   ],
+   "searchable": 7,
+   "exhausted": 0,
+   "links": null,
+   "reviews": {
+    "n": 1,
+    "last": "2026-12-17"
+   }
+  },
+  {
+   "id": "collectors",
+   "title": "Data collection devices",
+   "what": "handheld grippers, leader arms, gloves and teleoperation kits",
+   "page": "collectors/explorer/",
+   "focus": true,
+   "built": "2026-12-18",
+   "records": 108,
+   "makers": 64,
+   "levels": [
+    46,
+    46,
+    16
+   ],
+   "plottable": 62,
+   "checked": 0,
+   "checked_pct": 0.0,
+   "l1_fields": [
+    {
+     "label": "degrees of freedom",
+     "pct": 99.1
+    },
+    {
+     "label": "image",
+     "pct": 58.3
+    }
+   ],
+   "l2_fields": [
+    {
+     "label": "rate",
+     "pct": 63.0
+    },
+    {
+     "label": "mass",
+     "pct": 36.1
+    },
+    {
+     "label": "tracking",
+     "pct": 84.3
+    }
+   ],
+   "price_pct": 44.4,
+   "missing": [
+    [
+     "image",
+     45
+    ],
+    [
+     "mass",
+     41
+    ],
+    [
+     "rate",
+     33
+    ],
+    [
+     "tracking",
+     16
+    ],
+    [
+     "degrees of freedom",
+     1
+    ]
+   ],
+   "flagged": 1,
+   "flags": {
+    "conflict": 1
+   },
+   "drops": 7,
+   "by_agent": {
+    "gemini": {
+     "drops": 7,
+     "filed": 114,
+     "records": 108,
+     "l1": 62,
+     "checked": 0,
+     "only": 108
+    }
+   },
+   "open_leads": 5,
+   "timeline": {
+    "2026-12-17": {
+     "gemini": 47
+    },
+    "2026-12-18": {
+     "gemini": 67
+    }
+   },
+   "spaces": [
+    {
+     "space": "handheld",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-17",
+     "records": 20
+    },
+    {
+     "space": "leader-arms",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-17",
+     "records": 27
+    },
+    {
+     "space": "wearables",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-18",
+     "records": 16
+    },
+    {
+     "space": "vr-mocap",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-18",
+     "records": 12
+    },
+    {
+     "space": "open-designs",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-18",
+     "records": 9
+    },
+    {
+     "space": "makers-asia",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-18",
+     "records": 13
+    },
+    {
+     "space": "shops",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-18",
+     "records": 11
+    },
+    {
+     "space": "cn-taobao",
+     "status": "unsearchable",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    }
+   ],
+   "searchable": 7,
+   "exhausted": 0,
+   "links": null,
+   "reviews": {
+    "n": 1,
+    "last": "2026-12-18"
+   }
   }
  ],
  "vendors": {
@@ -1440,6 +1865,39 @@
     "unreachable": 4,
     "dead": 1
    }
+  },
+  "motors": {
+   "n": 177,
+   "makers": 102,
+   "resellers": 75,
+   "role_unknown": 0,
+   "leads": 10,
+   "status": {
+    "ok": 17,
+    "listed": 144,
+    "unreachable": 13,
+    "unconfirmed": 2,
+    "not_extrusion": 1
+   }
+  },
+  "grippers": {
+   "n": 27,
+   "makers": 23,
+   "resellers": 4,
+   "role_unknown": 0,
+   "leads": 1,
+   "status": {
+    "listed": 25,
+    "ok": 2
+   }
+  },
+  "collectors": {
+   "n": 0,
+   "makers": 0,
+   "resellers": 0,
+   "role_unknown": 0,
+   "leads": 0,
+   "status": {}
   }
  },
  "history": [
@@ -1580,6 +2038,71 @@
      "plottable": 4314,
      "l2": 1706,
      "checked": 347
+    }
+   }
+  },
+  {
+   "date": "2026-12-21",
+   "libs": {
+    "extrusions": {
+     "records": 1115,
+     "plottable": 1019,
+     "l2": 229,
+     "checked": 211
+    },
+    "fans": {
+     "records": 15107,
+     "plottable": 14863,
+     "l2": 8662,
+     "checked": 149
+    },
+    "arms": {
+     "records": 2074,
+     "plottable": 2003,
+     "l2": 1888,
+     "checked": 347
+    },
+    "gearboxes": {
+     "records": 1063,
+     "plottable": 697,
+     "l2": 567,
+     "checked": 22
+    },
+    "linear_transmissions": {
+     "records": 884,
+     "plottable": 877,
+     "l2": 323,
+     "checked": 25
+    },
+    "actuators": {
+     "records": 5989,
+     "plottable": 4314,
+     "l2": 1706,
+     "checked": 347
+    },
+    "motors": {
+     "records": 782,
+     "plottable": 581,
+     "l2": 300,
+     "checked": 18
+    },
+    "grippers": {
+     "records": 351,
+     "plottable": 147,
+     "l2": 65,
+     "checked": 0
+    },
+    "collectors": {
+     "records": 108,
+     "plottable": 62,
+     "l2": 16,
+     "checked": 0
+    },
+    "vendors": {
+     "records": 1340
+    },
+    "shops": {
+     "records": 746
     }
    }
   }

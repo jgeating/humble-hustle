@@ -24,7 +24,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import levels  # noqa: E402
+from common import levels, spare, groups  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]          # libraries/
 OUT = ROOT / "dashboard"
@@ -50,6 +50,15 @@ LIBS = [
     {"id": "actuators", "title": "Actuators", "what": "geared robot joints and frameless motors (later)", "focus": False,
      "data": "actuators/data/actuators.json", "rows": "actuators", "maker": "vendor",
      "page": "explorer/", "explorer": "explorer", "vendor_cats": ["actuator"]},
+    {"id": "motors", "title": "Motors", "what": "frameless and housed direct-drive motors (gear ratio 1:1)", "focus": False,
+     "data": "actuators/data/motors_compact.json", "rows": None, "maker": "vendor",
+     "page": "motors/explorer/", "explorer": "explorer", "vendor_cats": ["motor"]},
+    {"id": "grippers", "title": "Grippers", "what": "parallel, adaptive, vacuum and dexterous grippers and hands", "focus": True,
+     "data": "grippers/data/grippers.json", "rows": "grippers", "maker": "vendor",
+     "page": "grippers/explorer/", "explorer": "grippers/explorer", "vendor_cats": ["gripper"]},
+    {"id": "collectors", "title": "Data collection devices", "what": "handheld grippers, leader arms, gloves and teleoperation kits", "focus": True,
+     "data": "collectors/data/collectors.json", "rows": "collectors", "maker": "vendor",
+     "page": "collectors/explorer/", "explorer": "collectors/explorer", "vendor_cats": []},
 ]
 
 LINK_RE = re.compile(r"Online:\s*(\d+) URLs:([^\n]*)")
@@ -104,7 +113,7 @@ def library(cfg: dict) -> dict:
     lib, lib_dir = cfg["id"], ROOT / cfg["id"]
     f = ROOT / cfg["data"]
     d = json.loads(f.read_text()) if f.exists() else {"meta": {}, cfg["rows"]: []}
-    rows, meta = d[cfg["rows"]], d["meta"]
+    rows, meta = (d, {}) if cfg["rows"] is None else (d[cfg["rows"]], d.get("meta", {}))
     n = len(rows)
     th = levels.thumbs_of(str(ROOT / cfg["explorer"]))
     rev = levels.reviewed_ids(str(lib_dir / "reviews"))
@@ -169,8 +178,10 @@ def history(libs: list, today: str) -> list:
     f = OUT / "history.jsonl"
     lines = [json.loads(x) for x in f.read_text().splitlines() if x.strip()] if f.exists() else []
     lines = [x for x in lines if x["date"] != today]
-    lines.append({"date": today, "libs": {L["id"]: {"records": L["records"], "plottable": L["plottable"],
-                                                    "l2": L["levels"][2], "checked": L["checked"]} for L in libs}})
+    day = {L["id"]: {"records": L["records"], "plottable": L["plottable"], "l2": L["levels"][2], "checked": L["checked"]}
+           for L in libs}
+    day.update({v["id"]: {"records": v["records"]} for v in spare._vendor_rows()})  # the vendor lists: size only
+    lines.append({"date": today, "libs": day})
     lines.sort(key=lambda x: x["date"])
     f.write_text("".join(json.dumps(x) + "\n" for x in lines))
     return lines
@@ -183,6 +194,7 @@ def main() -> int:
     data = {"generated": today, "agents": list(AGENTS), "libraries": libs, "vendors": vendors(),
             "history": history(libs, today)}
     (OUT / "data.json").write_text(json.dumps(data, indent=1, ensure_ascii=False))
+    groups.write(libs, data["history"])  # the three group dashboards + spare-compute shares (owner 2026-12-21)
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
     (OUT / "index.html").write_text((OUT / "template.html").read_text().replace("/*DATA*/null", blob))
     if "--print" in sys.argv:
