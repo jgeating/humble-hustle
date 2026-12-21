@@ -10,12 +10,14 @@
 // loads this file. Retina canvas, value under the cursor, click to pin a record, tabs: chart / table / sources.
 // Phones: a tap snaps to the nearest point (28 px) and pins it; pair with mobile.css + mobile.js for the layout.
 "use strict";
-const S = { rows: [], meta: {}, p: 0, x: null, y: null, lx: false, ly: false, off: new Set(), q: "", sel: null, hov: null, pts: [], td: null, touch: false, g: 0, rt: null, fam: null, sm: "each", strow: [], stsel: null, ck: "", stn: 120, st0: 0, foff: new Set() };
+const S = { rows: [], meta: {}, p: 0, x: null, y: null, lx: false, ly: false, off: new Set((CFG.group && CFG.group.off) || []), q: "", sel: null, hov: null, pts: [], td: null, touch: false, g: 0, rt: null, fam: null, sm: "each", strow: [], stsel: null, ck: "", stn: 120, st0: 0, foff: new Set() };
 const PAL = ["#3b7be0", "#14a596", "#8b5cf6", "#ea7f1c", "#db3f86", "#c08a0c", "#5b8a3c", "#d0453a", "#2aa3c9"];
 const ROUTES = { card: ["Card checkout", "#23955a"], distributor: ["Distributor", "#3b7be0"], quote: ["Quote only", "#c08a0c"],
   bom: ["DIY parts list", "#8b5cf6"], forum: ["Forum price", "#6b7672"], discontinued: ["Discontinued", "#d0453a"], none: ["No route found", "#9aa4a0"] };
 const RT = (r) => ROUTES[((CFG.buy && CFG.buy(r)) || {}).route] || ROUTES.none;
 const BUYG = { label: "How to buy", get: (r) => RT(r)[0], colors: Object.fromEntries(Object.values(ROUTES)) };
+// a group may hide some of its values until asked (CFG.group.off, e.g. industrial arms; owner 2026-12-20); Reset goes back to that
+const OFF0 = () => new Set((S.g === 0 && CFG.group && CFG.group.off) || []);
 const GS = () => [CFG.group, ...(CFG.buy ? [BUYG] : []), ...(CFG.colorBy || [])], G = () => GS()[S.g] || CFG.group;
 const money = (v) => "$" + (v >= 100 ? Math.round(v).toLocaleString("en-US") : +(+v).toPrecision(3));
 function buyHTML(r) { // price, route and shop, first-order on every view
@@ -177,7 +179,7 @@ function rail() {
     const fo = CFG.facet.order || [], fk = Object.keys(fc).sort((a, b) => (fo.indexOf(a) + 1 || 99) - (fo.indexOf(b) + 1 || 99) || fc[b] - fc[a]);
     facet = _sec("facet", CFG.facet.label, `${_bar("f")}<div class="cks">${fk.map((g) => `<label class="ck"><input type="checkbox" data-f="${esc(g)}"${S.foff.has(g) ? "" : " checked"}><span>${esc(g)}</span><span>${_n(fc[g])}</span></label>`).join("")}</div>`, S.foff.size ? `${fk.length - S.foff.size} of ${fk.length}` : ""); }
   const nNo = S.rows.filter((r) => r.checked === false).length, nYes = S.rows.filter((r) => r.checked === true).length;
-  const active = !!(S.q || S.off.size || S.foff.size || S.rt || S.ck || S.fam);
+  const off0 = OFF0(), active = !!(S.q || S.off.size !== off0.size || [...S.off].some((g) => !off0.has(g)) || S.foff.size || S.rt || S.ck || S.fam);
   let buy = "";
   if (CFG.buy) { const n = {}; S.rows.forEach((r) => { const k = (CFG.buy(r) || {}).route || "none"; n[k] = (n[k] || 0) + 1; });
     buy = _sec("buy", "How to buy", _pre("r", [["", "Any", S.rows.length, !S.rt], ...Object.keys(ROUTES).filter((k) => n[k]).map((k) => [k, ROUTES[k][0], n[k], S.rt === k])]), S.rt ? "1" : ""); }
@@ -200,11 +202,11 @@ function rail() {
   R.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { setPreset(+b.dataset.p); redo(); }));
   R.querySelectorAll("[data-r]").forEach((b) => (b.onclick = () => { S.rt = b.dataset.r || null; redo(); }));
   R.querySelectorAll("[data-k]").forEach((b) => b.tagName === "BUTTON" && (b.onclick = () => { S.ck = b.dataset.k; redo(); }));
-  R.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { S.g = +b.dataset.c; S.off.clear(); redo(); }));
+  R.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { S.g = +b.dataset.c; S.off = OFF0(); redo(); }));
   R.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => { const f = b.dataset.all === "f", set = f ? S.foff : S.off, all = [...R.querySelectorAll(f ? "[data-f]" : "[data-g]")].map((x) => x.dataset[f ? "f" : "g"]); all.forEach((g) => (b.dataset.none ? set.add(g) : set.delete(g))); redo(); }));
   R.querySelectorAll("[data-g]").forEach((b) => (b.onchange = () => { const g = b.dataset.g; b.checked ? S.off.delete(g) : S.off.add(g); redo(); }));
   R.querySelectorAll("[data-f]").forEach((b) => (b.onchange = () => { const g = b.dataset.f; b.checked ? S.foff.delete(g) : S.foff.add(g); redo(); }));
-  $("reset") && ($("reset").onclick = () => { S.q = ""; S.off.clear(); S.foff.clear(); S.rt = null; S.ck = ""; S.fam = null; redo(); });
+  $("reset") && ($("reset").onclick = () => { S.q = ""; S.off = OFF0(); S.foff.clear(); S.rt = null; S.ck = ""; S.fam = null; redo(); });
 }
 function scale(vals, log, a, b) {
   let v = vals.filter((x) => x != null && (!log || x > 0)); if (!v.length) v = [1, 10];

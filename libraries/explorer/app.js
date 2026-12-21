@@ -41,11 +41,12 @@ async function load() {
   if (SHOWN[0] === "motors") { // the motor page: a small meta and the slim motor list; the 4.6 MB actuator file waits until something needs an actuator (ensureActs)
     const [meta, m] = await Promise.all([fetchJSON("meta.json", () => {}), fetchJSON("motors.json", prog("m"))]);
     S.A = []; S.meta = meta; S.M = m; S.mlazy = true; a = { meta };
-    S.M.forEach((r, i) => S.midx.set(r, i));
   } else {
-    const [aa, m] = await Promise.all([fetchJSON("actuators.json", prog("a")), fetchJSON("motors_compact.json", prog("m"))]);
-    a = aa; S.A = a.actuators; S.meta = a.meta; S.M = m; indexActs();
+    // the slim motor list here too (motors.json, 0.9 MB; was motors_compact.json, 2.9 MB): a motor's detail comes from its shard
+    const [aa, m, meta] = await Promise.all([fetchJSON("actuators.json", prog("a")), fetchJSON("motors.json", prog("m")), fetchJSON("meta.json", () => {})]);
+    a = aa; S.A = a.actuators; S.meta = { ...a.meta, detail_motors: meta.detail_motors }; S.M = m; indexActs();
   }
+  S.M.forEach((r, i) => S.midx.set(r, i)); S.mshard = true; // motors come slim on both pages; loadMotorDetail fills one in
   performance.mark("x:data");
   $("stamp").textContent = SHOWN[0] === "motors" ? `${a.meta.n_motors} motors · ${a.meta.built}` : `${a.meta.n_actuators.toLocaleString("en-US")} actuators · ${a.meta.n_vendors} brands · ${a.meta.built}`;
   document.querySelectorAll("#tabs a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); location.hash = a.dataset.t; }));
@@ -61,7 +62,7 @@ async function load() {
     history.replaceState(null, "", location.pathname + location.search); route(); if (r) select(r); };
   go(); window.addEventListener("hashchange", go);
   if (window.linkedReady) linkedReady.then(() => { if (S.sel) detail(S.sel); });
-  fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => { S.img = t; render(true); }).catch(() => {});
+  fetch(SHOWN[0] === "motors" ? "thumbs_motors.json" : "thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => { S.img = t; render(true); }).catch(() => {});
 }
 // the heavy per-record detail (sources, links, specs_extra, lineage, ...) lives in shards fetched when a detail opens
 const SHARDS = {};
@@ -73,7 +74,7 @@ function loadMotorDetail(r) { // motors_detail/NNN.json: {recs}, record i is rec
 }
 const MSHARDS = {};
 function loadDetail(r) {
-  if (S.mlazy && isMotor(r)) return S.full.has(r) ? Promise.resolve(r) : loadMotorDetail(r);
+  if (S.mshard && isMotor(r)) return S.full.has(r) ? Promise.resolve(r) : loadMotorDetail(r);
   if (!isAct(r) || S.full.has(r) || !S.meta.detail || !S.idx.has(r)) return Promise.resolve(r);
   const D = S.meta.detail, s = Math.floor(S.idx.get(r) / D.shard), f = `${D.dir}/${String(s).padStart(3, "0")}.json`;
   SHARDS[s] = SHARDS[s] || fetch(f).then((x) => x.json()).then((j) => {

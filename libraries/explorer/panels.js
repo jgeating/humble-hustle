@@ -21,7 +21,7 @@ function buyHTML(r) { // maker shop and distributors listed apart (owner 2026-11
 function detail(r) { // one detail view for actuators and motors; per-tab parts come from TAB (fields.js)
   const el = $("detail");
   if (!r) { el.innerHTML = groupPanel(); bindGroupPanel(); return; }
-  const part = (isAct(r) || (S.mlazy && isMotor(r))) && !S.full.has(r); // detail shard not here yet: draw what we have, redraw when it lands
+  const part = (isAct(r) || (S.mshard && isMotor(r))) && !S.full.has(r); // detail shard not here yet: draw what we have, redraw when it lands
   if (part) loadDetail(r).then(() => S.sel === r && TAB[S.tab] && detail(r)).catch(() => { const n = $("dLoad"); if (n) n.textContent = "details failed to load"; });
   const t = TAB[tabOf(r)], F = t.F, d = r.derived, flags = r.flags || [], ty = t.type.key(r), L = r.links || {};
   const rel = (r.lineage || []).filter((l) => l.confidence !== "ruled_out"), [evl, evc] = t.evidence(r);
