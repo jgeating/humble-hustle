@@ -209,6 +209,7 @@ a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: un
 .center[data-view] { grid-template-rows: minmax(0, 1fr) !important; }
 .center[data-view="plot"] #tablepane, .center[data-view="plot"] #agal, .center[data-view="table"] #chart, .center[data-view="table"] #agal,
 .center[data-view="gallery"] #chart, .center[data-view="gallery"] #tablepane { display: none !important; }
+@media (max-width: 600px) { #agal .agg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } #agal .agc .agp, #agal .agc .noim { height: 96px; } }
 @media (max-width: 980px) { .center[data-view="plot"] { grid-template-rows: 380px !important; } .center[data-view="table"], .center[data-view="gallery"] { grid-template-rows: 75vh !important; } }
 #agal { overflow: auto; padding: 12px; } .agn { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
 .agg { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }

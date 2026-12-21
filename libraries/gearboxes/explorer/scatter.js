@@ -262,7 +262,7 @@ function draw() {
   g.save(); g.translate(14, (T + H - B) / 2); g.rotate(-Math.PI / 2); g.fillText(`${F(S.y)[0]}${F(S.y)[1] ? " [" + F(S.y)[1] + "]" : ""}`, 0, 0); g.restore();
   S.pts = rs.map((r) => ({ r, x: sx.f(val(r, S.x)), y: sy.f(val(r, S.y)) }));
   if (Z) S.pts = S.pts.filter((p) => p.x >= L - 2 && p.x <= W - R + 2 && p.y >= T - 2 && p.y <= H - B + 2);
-  g.save(); g.beginPath(); g.rect(L - 8, T - 8, W - R - L + 16, H - B - T + 16); g.clip();
+  g.save(); g.beginPath(); g.rect(L, T, W - R - L, H - B - T); g.clip(); // markers stop at the plot's edge
   for (const p of S.pts) {
     const c = col(gv(p.r)), hol = CFG.hollow && CFG.hollow(p.r), sel = p.r === S.sel || p.r === S.hov;
     const z = sel ? 6.5 : 4.5; g.beginPath(); // the one marker grammar (owner 2026-12-18): a dot; a diamond when the record has no picture yet
