@@ -25,10 +25,10 @@ const spark = (gr: [string, number][] = []) => { // records over time, as a smal
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 };
 const sorted = [...libs].sort((a, b) => (b.records || 0) - (a.records || 0));
-const since = (d?: string) => d || 'not yet';
+const hasMakers = libs.some((l) => l.makers != null);
 ---
 <Shell title={g.title} section="libraries" page={g.slug} heading={g.title}>
-  <p class="lede">Every library in this group at a glance: how big it is and how it grew, how complete its records are and what is missing most, and what changed this week. Built {D.generated || '–'}.</p>
+  <p class="mut built">Built {D.generated || '–'}</p>
 
   <ul class="tiles">
     <li><b>{n(total)}</b><span>records in {libs.length} {libs.length === 1 ? 'library' : 'libraries'}</span></li>
@@ -37,17 +37,19 @@ const since = (d?: string) => d || 'not yet';
     <li><b>{n(drops)}</b><span>search results taken in, last 7 days</span></li>
   </ul>
 
-  <h2 class="h-label">Size and growth</h2>
+  <h2 class="h-label">Size, growth and recent changes</h2>
   <div class="tw"><table class="dash">
-    <thead><tr><th>Library</th><th class="r">Records</th><th class="r">Makers</th><th>Growth</th><th class="r">Last 7 days</th><th>Last built</th></tr></thead>
+    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r">Makers</th>}<th>Growth</th><th class="r">Added, 7 days</th><th class="r">Search results taken in, 7 days</th><th>Last built</th></tr></thead>
     <tbody>{sorted.map((l) => <tr>
       <td>{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</td>
-      <td class="r">{n(l.records)}</td><td class="r">{n(l.makers)}</td>
-      <td class="sp" set:html={spark(l.growth) || '<span class="mut nw">1 build so far</span>'} />
+      <td class="r">{n(l.records)}</td>{hasMakers && <td class="r">{n(l.makers)}</td>}
+      <td class="sp">{(l.growth || []).length > 1 ? <Fragment set:html={spark(l.growth)} /> : <span class="mut nw">{l.last_built ? 'first build' : '–'}</span>}</td>
       <td class={`r ${l.added_7d > 0 ? 'up' : l.added_7d < 0 ? 'down' : 'mut'}`}>{l.added_7d > 0 ? '+' : ''}{n(l.added_7d)}</td>
-      <td class="mut">{since(l.last_built)}</td>
+      <td class="r">{n(l.drops_7d)}</td>
+      <td class="mut nw">{l.last_built || '–'}</td>
     </tr>)}</tbody>
   </table></div>
+  <p class="note mut">A negative count means a rebuild merged duplicates or dropped records that failed a check.</p>
 
   <h2 class="h-label">Maturity and gaps</h2>
   <ul class="mats">{sorted.map((l) => <li class="mat">
@@ -56,17 +58,6 @@ const since = (d?: string) => d || 'not yet';
     <dl class="steps">{Object.entries(l.steps || {}).map(([k, v]: [string, any]) => <><dt>{k}</dt><dd><span class="bar"><i style={`width:${Math.max(0, Math.min(100, v))}%`}></i></span><span class="v">{Math.round(v)} %</span></dd></>)}</dl>
     {l.missing && l.missing.length ? <p class="gaps"><span class="mut">Missing most:</span> {l.missing.slice(0, 5).map(([f, k]: [string, number]) => <span class="chip">{f} <em>{n(k)}</em></span>)}</p> : null}
   </li>)}</ul>
-
-  <h2 class="h-label">Recent changes</h2>
-  <div class="tw"><table class="dash">
-    <thead><tr><th>Library</th><th class="r">Records added, 7 days</th><th class="r">Search results taken in, 7 days</th><th>Last built</th></tr></thead>
-    <tbody>{[...libs].sort((a, b) => String(b.last_built || '').localeCompare(String(a.last_built || '')) || (b.drops_7d || 0) - (a.drops_7d || 0)).map((l) => <tr>
-      <td>{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</td>
-      <td class={`r ${l.added_7d > 0 ? 'up' : l.added_7d < 0 ? 'down' : 'mut'}`}>{l.added_7d > 0 ? '+' : ''}{n(l.added_7d)}</td>
-      <td class="r">{n(l.drops_7d)}</td><td class="mut">{since(l.last_built)}</td>
-    </tr>)}</tbody>
-  </table></div>
-  <p class="note mut">A negative count means a rebuild merged duplicates or dropped records that failed a check.</p>
 
   {LAB && <>
     <h2 class="h-label">Spare compute <span class="lab">lab only</span></h2>
@@ -101,5 +92,5 @@ const since = (d?: string) => d || 'not yet';
   .gaps { margin: 6px 0 0; font-size: 13px; line-height: 1.9; }
   .chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin: 0 4px 0 0; font-size: 12px; white-space: nowrap; } .chip em { font-style: normal; color: var(--muted); }
   .lab { font-size: 10px; border: 1px solid #d0453a; color: #d0453a; border-radius: 999px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; letter-spacing: .04em; }
-  .note { font-size: 12.5px; margin-top: -16px; }
+  .note { font-size: 12.5px; margin-top: -16px; margin-bottom: 26px; } .built { font-size: 13px; margin: 0 0 4px; }
 </style>
