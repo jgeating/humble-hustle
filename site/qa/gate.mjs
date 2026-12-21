@@ -186,6 +186,11 @@ for (const path of pages) {
       }
     }
     if (SHOTS) { mkdirSync(join(here, 'out'), { recursive: true }); await pg.screenshot({ path: join(here, 'out', `${path.replace(/\W+/g, '_') || 'home'}_${view.name}.png`) }); }
+    if (SHOTS && !frame && view.name === 'desktop') { // a light picture of every site page too, not only the framed ones
+      await pg.evaluate(() => { localStorage.setItem('theme', 'light'); }); await pg.reload({ waitUntil: 'load' }); await pg.waitForTimeout(400);
+      await pg.screenshot({ path: join(here, 'out', `${path.replace(/\W+/g, '_') || 'home'}_light.png`) });
+      await pg.evaluate(() => { localStorage.setItem('theme', 'dark'); });
+    }
     await ctx.close();
   }
 }

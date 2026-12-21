@@ -26,17 +26,21 @@ const spark = (gr: [string, number][] = []) => {
   const pts1 = before ? [[START, before[1]] as [number, number], ...pts0.filter(([t]) => t > START)] : pts0;
   if (pts1.length < 2) return '';
   const v = pts1.map((x) => x[1]), lo = Math.min(...v), hi = Math.max(...v), w = 96, h = 26;
-  const pts = pts1.map(([t, y]) => `${(((Math.max(t, START) - START) / (END - START)) * w).toFixed(1)},${(hi === lo ? h / 2 : h - 3 - ((y - lo) / (hi - lo)) * (h - 6)).toFixed(1)}`).join(' ');
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+  // steps, not slopes: a count holds until the next build, so two far-apart builds never look like steady growth
+  const X = (t: number) => (((Math.max(t, START) - START) / (END - START)) * (w - 4) + 2), Y = (y: number) => (hi === lo ? h / 2 : h - 3 - ((y - lo) / (hi - lo)) * (h - 6));
+  const st: string[] = []; pts1.forEach(([t, y], i) => { if (i) st.push(`${X(t).toFixed(1)},${Y(pts1[i - 1][1]).toFixed(1)}`); st.push(`${X(t).toFixed(1)},${Y(y).toFixed(1)}`); });
+  st.push(`${X(END).toFixed(1)},${Y(pts1[pts1.length - 1][1]).toFixed(1)}`);
+  const [t0, y0] = pts1[0], dot = !before && y0 > 0 ? `<circle cx="${X(t0).toFixed(1)}" cy="${Y(y0).toFixed(1)}" r="2.2" fill="currentColor"/>` : ''; // where the record starts, when the library already had records then
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${st.join(' ')}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>${dot}</svg>`;
 };
 const sorted = [...libs].sort((a, b) => (b.records || 0) - (a.records || 0));
 // a column or tile shows only when some library in the group has something for it
 const hasMakers = libs.some((l) => l.makers != null), hasBuilt = libs.some((l) => l.last_built), hasRuns = libs.some((l) => l.drop_runs_7d),
-  hasGrowth = libs.some((l) => (l.growth || []).length > 1 || l.last_built), hasNeg = libs.some((l) => l.added_7d < 0);
+  hasGrowth = libs.some((l) => (l.growth || []).length > 1 || l.last_built), hasNeg = libs.some((l) => l.added_7d < 0), hasMoved = libs.some((l) => l.added_7d > 0 && l.drop_runs_7d === 0);
 const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 on a phone
 ---
 <Shell title={g.title} section="libraries" page={g.slug} heading={g.title}>
-  <p class="mut built">Figures from {D.generated || '–'}; each library's own last build is in its row.</p>
+  <p class="mut built">Figures from {D.generated || '–'}</p>
 
   <ul class="tiles">
     <li><b>{n(total)}</b><span>records in {libs.length} {libs.length === 1 ? 'library' : 'libraries'}</span></li>
@@ -57,7 +61,7 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
       {hasBuilt && <td class="mut nw"><span class="lg">{l.last_built || '–'}</span><span class="sh">{short(l.last_built)}</span></td>}
     </tr>)}</tbody>
   </table></div>
-  {hasNeg && <p class="note mut">A count below zero is not a loss: records moved to another library, were merged as duplicates, or failed a check.</p>}
+  {(hasNeg || hasMoved) && <p class="note mut">Added counts include records moving between libraries.{hasNeg ? ' A count below zero is not a loss: records moved to another library, were merged as duplicates, or failed a check.' : ''}{hasMoved ? ' Records added with no searches came over from another library.' : ''} A line's dot marks where its history starts.</p>}
 
   <h2 class="h-label">Completeness and gaps</h2>
   <ul class="mats">{sorted.map((l) => <li class="mat">
