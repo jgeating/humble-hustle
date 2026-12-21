@@ -219,14 +219,17 @@ function rail() {
   R.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => { const f = b.dataset.all === "f", set = f ? S.foff : S.off, all = [...R.querySelectorAll(f ? "[data-f]" : "[data-g]")].map((x) => x.dataset[f ? "f" : "g"]); all.forEach((g) => (b.dataset.none ? set.add(g) : set.delete(g))); redo(); }));
   R.querySelectorAll("[data-g]").forEach((b) => (b.onchange = () => { const g = b.dataset.g; b.checked ? S.off.delete(g) : S.off.add(g); redo(); }));
   R.querySelectorAll("[data-f]").forEach((b) => (b.onchange = () => { const g = b.dataset.f; b.checked ? S.foff.delete(g) : S.foff.add(g); redo(); }));
-  $("reset") && ($("reset").onclick = () => { S.q = ""; S.cat = OFF0(); S.off = _offFor(); S.foff.clear(); S.rt = null; S.ck = ""; S.fam = null; redo(); });
+  $("reset") && ($("reset").onclick = () => { S.zoom = null; S.q = ""; S.cat = OFF0(); S.off = _offFor(); S.foff.clear(); S.rt = null; S.ck = ""; S.fam = null; redo(); });
 }
 function scale(vals, log, a, b) {
   let v = vals.filter((x) => x != null && (!log || x > 0)); if (!v.length) v = [1, 10];
   let lo = Math.min(...v), hi = Math.max(...v); if (hi === lo) { hi = lo * 1.5 + 1; }
   if (log) { lo = Math.log10(lo); hi = Math.log10(hi); } const pad = (hi - lo) * 0.05; lo -= pad; hi += pad;
+  return scaleAt(lo, hi, log, a, b);
+}
+function scaleAt(lo, hi, log, a, b) { // lo, hi in plotted units (log10 on a log axis); a, b in pixels
   const f = (x) => a + ((log ? Math.log10(x) : x) - lo) / (hi - lo) * (b - a);
-  return { f, lo, hi, log };
+  return { f, lo, hi, log, a, b, inv: (px) => lo + ((px - a) / (b - a)) * (hi - lo) };
 }
 function ticks(s) {
   if (s.log) { const out = []; for (let e = Math.floor(s.lo); e <= Math.ceil(s.hi); e++) for (const m of [1, 2, 5]) { const v = m * 10 ** e; if (Math.log10(v) >= s.lo && Math.log10(v) <= s.hi) out.push(v); } return out; }
@@ -242,7 +245,12 @@ function draw() {
   cv.width = box.width * dpr; cv.height = box.height * dpr; cv.style.width = box.width + "px"; cv.style.height = box.height + "px";
   const g = cv.getContext("2d"); g.scale(dpr, dpr); const W = box.width, H = box.height, L = 64, R = 16, T = 14, B = 44;
   const css = getComputedStyle(document.body), ink = css.getPropertyValue("--ink"), mut = css.getPropertyValue("--muted"), line = css.getPropertyValue("--line");
-  const sx = scale(rs.map((r) => val(r, S.x)), S.lx, L, W - R), sy = scale(rs.map((r) => val(r, S.y)), S.ly, H - B, T);
+  // zoom and pan (owner 2026-12-20): the wheel zooms about the pointer, the middle button drags; kept per axis pair
+  const zk = `${S.x}|${S.y}|${+S.lx}|${+S.ly}`, Z = S.zoom && S.zoom.k === zk ? S.zoom : null;
+  const sx = Z ? scaleAt(Z.x[0], Z.x[1], S.lx, L, W - R) : scale(rs.map((r) => val(r, S.x)), S.lx, L, W - R),
+    sy = Z ? scaleAt(Z.y[0], Z.y[1], S.ly, H - B, T) : scale(rs.map((r) => val(r, S.y)), S.ly, H - B, T);
+  let zr = $("zr"); if (!zr) { zr = document.createElement("button"); zr.id = "zr"; zr.className = "zr"; zr.textContent = "Reset zoom"; zr.title = "Back to every point (wheel zooms, middle button pans)"; cv.parentElement.appendChild(zr); zr.onclick = () => { S.zoom = null; draw(); }; }
+  zr.hidden = !Z;
   g.font = "11px system-ui"; g.strokeStyle = line; g.fillStyle = mut; g.lineWidth = 1;
   let last = -1e9; // grid lines stay; tick labels that would collide (narrow phone charts) are skipped
   for (const v of ticks(sx)) { const x = sx.f(v), lab = fmt(v), w = g.measureText(lab).width; g.beginPath(); g.moveTo(x, T); g.lineTo(x, H - B); g.stroke();
@@ -253,6 +261,8 @@ function draw() {
   g.fillText(`${F(S.x)[0]}${F(S.x)[1] ? " [" + F(S.x)[1] + "]" : ""}`, (L + W - R) / 2, H - 8);
   g.save(); g.translate(14, (T + H - B) / 2); g.rotate(-Math.PI / 2); g.fillText(`${F(S.y)[0]}${F(S.y)[1] ? " [" + F(S.y)[1] + "]" : ""}`, 0, 0); g.restore();
   S.pts = rs.map((r) => ({ r, x: sx.f(val(r, S.x)), y: sy.f(val(r, S.y)) }));
+  if (Z) S.pts = S.pts.filter((p) => p.x >= L - 2 && p.x <= W - R + 2 && p.y >= T - 2 && p.y <= H - B + 2);
+  g.save(); g.beginPath(); g.rect(L - 8, T - 8, W - R - L + 16, H - B - T + 16); g.clip();
   for (const p of S.pts) {
     const c = col(gv(p.r)), hol = CFG.hollow && CFG.hollow(p.r), sel = p.r === S.sel || p.r === S.hov;
     const z = sel ? 6.5 : 4.5; g.beginPath(); // the one marker grammar (owner 2026-12-18): a dot; a diamond when the record has no picture yet
@@ -262,6 +272,18 @@ function draw() {
     hol ? g.stroke() : (g.fill(), sel && (g.strokeStyle = ink, g.stroke())); g.globalAlpha = 1;
     if (window.linkedOf && linkedOf(p.r.id).length) { g.beginPath(); g.arc(p.x, p.y, z + 3.5, 0, 7); g.lineWidth = 1.2; g.strokeStyle = ink; g.globalAlpha = 0.55; g.stroke(); g.globalAlpha = 1; } // a ring: this record links to others
   }
+  g.restore();
+  let raf = 0; const zoomTo = (x, y) => { S.zoom = { k: zk, x, y }; cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+  cv.onwheel = (e) => { e.preventDefault(); const b = cv.getBoundingClientRect(), k = Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * 0.004);
+    const about = (s, m) => { const c = s.inv(m); return [c + (s.lo - c) * k, c + (s.hi - c) * k]; };
+    zoomTo(about(sx, e.clientX - b.left), about(sy, e.clientY - b.top)); };
+  cv.onmousedown = (e) => { if (e.button !== 1) return; e.preventDefault(); // the middle button drags the view
+    const x0 = e.clientX, y0 = e.clientY, X = [sx.lo, sx.hi], Y = [sy.lo, sy.hi], kx = (sx.hi - sx.lo) / (sx.b - sx.a), ky = (sy.hi - sy.lo) / (sy.b - sy.a);
+    cv.style.cursor = "grabbing";
+    const mv = (ev) => { const dx = (ev.clientX - x0) * kx, dy = (ev.clientY - y0) * ky; zoomTo([X[0] - dx, X[1] - dx], [Y[0] - dy, Y[1] - dy]); };
+    const up = () => { cv.style.cursor = ""; removeEventListener("mousemove", mv); removeEventListener("mouseup", up); };
+    addEventListener("mousemove", mv); addEventListener("mouseup", up); };
+  cv.onauxclick = (e) => e.button === 1 && e.preventDefault();
   const near = (cx, cy, rad) => { const b = cv.getBoundingClientRect(), mx = cx - b.left, my = cy - b.top; let best = null, bd = rad * rad;
     for (const p of S.pts) { const d = (p.x - mx) ** 2 + (p.y - my) ** 2; if (d < bd) { bd = d; best = p; } } return best; };
   const show = (best, e) => { const tip = $("tip"); S.hov = best && best.r; if (!best) { tip.hidden = true; return; }

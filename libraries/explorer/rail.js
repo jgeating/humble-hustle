@@ -122,7 +122,7 @@ function bindFilters() {
   R.querySelectorAll("[data-ty]").forEach((b) => (b.onchange = () => { const c = b.dataset.ty; b.checked ? v.types.add(c) : v.types.delete(c); again(); }));
   on("useEst", "change", (e) => { S.useEst = e.target.checked; again(); });
   ["focus", "refd", "hasKm", "reflect"].forEach((k) => on(k, "change", (e) => { v[k] = e.target.checked; again(); }));
-  on("reset", "click", () => { const d = DEF(S.tab); ["q", "minSrc", "drv", "hol", "enc", "focus", "hasKm", "types", "rng"].forEach((k) => (v[k] = d[k]));
+  on("reset", "click", () => { S.zoom = null; const d = DEF(S.tab); ["q", "minSrc", "drv", "hol", "enc", "focus", "hasKm", "types", "rng"].forEach((k) => (v[k] = d[k]));
     const h = HIDE[S.tab]; Object.keys(h).forEach((k) => (k === "ids" ? h.ids.clear() : delete h[k])); $("q").value = ""; again(); });
 }
 

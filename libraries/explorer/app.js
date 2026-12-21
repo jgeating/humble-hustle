@@ -91,10 +91,14 @@ function loadMore() {
 // window.TABS: the tabs this page shows, first is the default ("actuators,link,sources" on the actuators page,
 // "motors,sources" on the motors page, which loads this code through <base>). A cross-link may still open a hidden tab.
 const ALL_TABS = ["actuators", "motors", "link", "sources"], SHOWN = (window.TABS || ALL_TABS.join(",")).split(",");
+// Plot, Gallery and Table: three views of the page's own records, the same three every library has (owner 2026-12-18)
+const VIEWS = ["plot", "gallery", "table"];
 function route() {
   const t = (location.hash || "#" + SHOWN[0]).slice(1);
-  S.tab = ALL_TABS.includes(t) ? t : SHOWN[0];
-  document.querySelectorAll("#tabs a").forEach((a) => { a.classList.toggle("on", a.dataset.t === S.tab); a.hidden = !SHOWN.includes(a.dataset.t); });
+  if (VIEWS.includes(t)) { S.tab = SHOWN[0]; S.view = t; } else { S.tab = ALL_TABS.includes(t) ? t : SHOWN[0]; S.view = "plot"; }
+  const on = TAB[S.tab] ? (S.tab === SHOWN[0] ? S.view : S.tab) : S.tab;
+  document.querySelectorAll("#tabs a").forEach((a) => { const d = a.dataset.t; a.classList.toggle("on", d === on);
+    a.hidden = VIEWS.includes(d) ? false : !SHOWN.includes(d) || (d === SHOWN[0] && !!TAB[d]); });
   S.sel = null; S.sort = null; render();
 }
 
@@ -201,7 +205,7 @@ const REFLECT = { T_peak_Nm: (r) => r.derived.T_motor_side_Nm, Km: (r) => AF.Km_
 function draw() {
   if (!TAB[S.tab]) return;
   const svg = $("svg"), box = $("chart").getBoundingClientRect(), W = Math.max(box.width - 16, 200), H = Math.max(box.height - 16, 160);
-  const pk = picking(); let rs = rows();
+  const pk = picking() && (S.view || "plot") === "plot"; let rs = rows(); // picks are chosen on the plot only
   const v = V[S.tab], F = FT(), { xk, yk, lx, ly } = axes(), fx = F[xk][2], fy = F[yk][2];
   const ck = v.color.startsWith("n:") ? v.color.slice(2) : null, fc = ck && F[ck][2];
   S.cs = ck ? csMake(ck, F[ck][0], F[ck][1], rs.map(fc), v.lc) : null;
@@ -220,7 +224,10 @@ function draw() {
   const lg = $("legend").getBoundingClientRect(), top = lg.top < box.top + box.height / 2, over = getComputedStyle($("legend")).position === "absolute" && lg.height > 0;
   const L = 52, R = 12, Tp = over && top ? Math.max(40, lg.bottom - box.top) : 40, B = 36 + (over && !top ? lg.height + 6 : 0), pw = W - L - R, ph = H - Tp - B;
   const ext = (k, log) => { const a = pts.map((p) => p[k]); if (!a.length) return [1, 10]; let lo = Math.min(...a), hi = Math.max(...a); if (log) { lo /= 1.25; hi *= 1.25; } else { const pad = (hi - lo) * 0.06 || 1; lo = Math.max(0, lo - pad); hi += pad; } return [lo, hi]; };
-  const [x0, x1] = ext("x", lx), [y0, y1] = ext("y", ly);
+  // zoom and pan (owner 2026-12-20): the wheel zooms about the pointer, the middle button drags; kept per tab and axis pair
+  const zk = `${S.tab}|${xk}|${yk}|${+lx}|${+ly}`, Z = S.zoom && S.zoom.k === zk ? S.zoom : null;
+  const [x0, x1] = Z ? Z.x : ext("x", lx), [y0, y1] = Z ? Z.y : ext("y", ly);
+  if (Z) { pts = pts.filter((p) => p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1); }
   const sx = (a) => L + pw * (lx ? Math.log(a / x0) / Math.log(x1 / x0) : (a - x0) / (x1 - x0));
   const sy = (a) => Tp + ph * (1 - (ly ? Math.log(a / y0) / Math.log(y1 / y0) : (a - y0) / (y1 - y0)));
   if (pk) { // chosen once per chart, so opening a record narrows the chart and may drop a few, never swaps them
@@ -254,8 +261,25 @@ function draw() {
     if (x + tw > cb.width - 6) x = e.clientX - cb.left - tw - 14; if (y + th > cb.height - 6) y = Math.max(6, cb.height - th - 6);
     tip.style.left = x + "px"; tip.style.top = y + "px"; };
   svg.onmouseleave = () => { tip.hidden = true; shown = null; };
+  const U = (a, log) => (log ? Math.log(a) : a), Ui = (u, log) => (log ? Math.exp(u) : u);
+  const toU = (e) => { const b = svg.getBoundingClientRect(), k = W / b.width, px = (e.clientX - b.left) * k, py = (e.clientY - b.top) * k;
+    return [U(x0, lx) + ((px - L) / pw) * (U(x1, lx) - U(x0, lx)), U(y0, ly) + (1 - (py - Tp) / ph) * (U(y1, ly) - U(y0, ly)), k]; };
+  let raf = 0; const zoomTo = (x, y) => { S.zoom = { k: zk, x, y }; cancelAnimationFrame(raf); raf = requestAnimationFrame(draw); };
+  svg.onwheel = (e) => { e.preventDefault(); const [cx, cy] = toU(e), k = Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * 0.004);
+    const about = (a, b, c, log) => [Ui(c + (U(a, log) - c) * k, log), Ui(c + (U(b, log) - c) * k, log)];
+    zoomTo(about(x0, x1, cx, lx), about(y0, y1, cy, ly)); };
+  svg.onmousedown = (e) => { if (e.button !== 1) return; e.preventDefault(); // the middle button drags the view
+    const [, , k] = toU(e), sx0 = e.clientX, sy0 = e.clientY, X = [U(x0, lx), U(x1, lx)], Y = [U(y0, ly), U(y1, ly)];
+    const kx = ((X[1] - X[0]) / pw) * k, ky = ((Y[1] - Y[0]) / ph) * k; svg.style.cursor = "grabbing";
+    const mv = (ev) => { const dx = (ev.clientX - sx0) * kx, dy = (ev.clientY - sy0) * ky;
+      zoomTo([Ui(X[0] - dx, lx), Ui(X[1] - dx, lx)], [Ui(Y[0] + dy, ly), Ui(Y[1] + dy, ly)]); };
+    const up = () => { svg.style.cursor = ""; removeEventListener("mousemove", mv); removeEventListener("mouseup", up); };
+    addEventListener("mousemove", mv); addEventListener("mouseup", up); };
+  svg.onauxclick = (e) => e.button === 1 && e.preventDefault();
+  let zr = $("zr"); if (!zr) { zr = document.createElement("button"); zr.id = "zr"; zr.className = "zr"; zr.textContent = "Reset zoom"; zr.title = "Back to every point (wheel zooms, middle button pans)"; $("chart").appendChild(zr); zr.onclick = () => { S.zoom = null; draw(); }; }
+  zr.hidden = !Z;
   svg.onclick = (e) => { const i = e.target.dataset && e.target.dataset.i; if (i == null) return; const p = pts[+i]; if (p.ref) return; p.hollow ? openOther(p.r) : select(p.r); };
-  applyThr(); table(rs);
+  applyThr(); if (S.view === "table") table(pk ? rows() : rs); else if (S.view === "gallery") gallery(pk ? rows() : rs); // the plot's picks are a plot thing: table and gallery list every record the filters let through
   if (!S.drawn) { S.drawn = 1; void document.body.offsetHeight; performance.mark("x:chart"); } // first chart on screen (measured in the perf notes)
 }
 function tipHTML(p, xk, yk, ck) {
@@ -324,6 +348,22 @@ function moreRows() { // append the next chunk while the last rendered row is wi
   if (t.n < t.data.length && pane.scrollTop + pane.clientHeight * 2 > pane.scrollHeight) {
     const b = Math.min(t.n + TCHUNK, t.data.length); $("tbl").tBodies[0].insertAdjacentHTML("beforeend", rowsHTML(t.n, b)); t.n = b;
     if (pane.scrollTop + pane.clientHeight * 2 > pane.scrollHeight) moreRows(); }
+}
+// the gallery: every record that passes the filters, with a picture first, as cards (the current axes' two values on each)
+function gallery(rs) {
+  const el = $("agal"); if (!el) return;
+  const { xk, yk } = axes(), F = FT(), sig = `${S.tab}|${xk}|${yk}|${rs.length}|${rs.map((r) => r.id).join(",")}`;
+  if (S.gal && S.gal.sig === sig && S.gal.img === S.img) { el.querySelectorAll(".agc.on").forEach((b) => b.classList.remove("on")); const i = S.gal.rs.indexOf(S.sel); const b = i >= 0 && el.querySelector(`[data-gi="${i}"]`); b && b.classList.add("on"); return; }
+  const list = rs.slice().sort((a, b) => !imgOf(a) - !imgOf(b) || `${a.vendor} ${a.name}`.localeCompare(`${b.vendor} ${b.name}`));
+  S.gal = { sig, img: S.img, rs: list, n: 0 }; // a new thumbnail index (it loads after the records) redraws the cards
+  const v = (r, k) => { const x = F[k][2](r); return x == null ? "" : `${fmt(x)}${F[k][1] ? " " + F[k][1] : ""}`; };
+  const card = (r, i) => `<button type="button" class="agc${r === S.sel ? " on" : ""}" data-gi="${i}">${thumb(r, "agp")}<b>${esc(r.name)}</b><span>${esc(r.vendor)}</span>`
+    + `<span class="muted">${[v(r, yk), v(r, xk)].filter(Boolean).map(esc).join(" · ") || "&nbsp;"}</span></button>`;
+  el.innerHTML = `<div class="agn">${list.length.toLocaleString("en-US")} ${S.tab}, with a picture first</div><div class="agg"></div>`;
+  const grid = el.lastChild, more = () => { const g = S.gal, b = Math.min(g.n + 120, g.rs.length); grid.insertAdjacentHTML("beforeend", g.rs.slice(g.n, b).map((r, k) => card(r, g.n + k)).join("")); g.n = b; };
+  el.scrollTop = 0; el.onscroll = () => { if (S.gal.n < S.gal.rs.length && el.scrollTop + el.clientHeight > el.scrollHeight - 800) more(); };
+  grid.onclick = (e) => { const b = e.target.closest("[data-gi]"); if (b) select(S.gal.rs[+b.dataset.gi]); };
+  more(); if (el.scrollHeight <= el.clientHeight + 10 && S.gal.n < S.gal.rs.length) more();
 }
 function select(r) { S.sel = r; panes(); detail(r); draw(); }
 // open a record that lives on the other tab (a reflected actuator, a related motor)

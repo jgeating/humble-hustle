@@ -83,6 +83,7 @@ function summary() {
 // ---------- Build one (motor + gearbox -> predicted actuator) ----------
 // a picture clicked in the table, the detail or a related row: that record's full-size photos (mobile.js opens them)
 window.picsFor = (img) => {
+  const gi = img.closest("[data-gi]"); if (gi && S.gal) { const r = S.gal.rs[+gi.dataset.gi]; return r ? loadDetail(r).then((x) => (Array.isArray(x.photos) ? x.photos.map((p) => ({ ...p, url: "../actuators/" + p.src })) : null)) : null; }
   const row = img.closest("tr[data-id], [data-rid]"), rel = img.closest("[data-mid]");
   const rid = row && (row.dataset.id || row.dataset.rid), r = row ? byId(rid) || S.M.find((m) => m.id === rid) : rel && rel.dataset.mid ? S.M.find((m) => m.id === rel.dataset.mid) : img.closest(".hero") ? S.sel : null;
   return r ? loadDetail(r).then((x) => (Array.isArray(x.photos) ? x.photos.map((p) => ({ ...p, url: "../actuators/" + p.src })) : null)) : null;
@@ -129,9 +130,8 @@ function render(keep) {
   const c = $("center");
   if (chartTab) {
     c.style.display = "";
-    if (!$("svg")) c.innerHTML = `<div class="card chart" id="chart"><svg id="svg" role="img" aria-label="scatter plot"></svg><div class="legend" id="legend"></div><div class="tip" id="tip" hidden></div></div><button type="button" class="tbtog" id="tbtog" aria-controls="tablepane"></button><div class="card" id="tablepane"><table id="tbl"></table></div>`;
-    const tt = () => { const on = !!UI.tbl; c.classList.toggle("notbl", !on); $("tbtog").setAttribute("aria-expanded", on); $("tbtog").textContent = on ? "Hide table" : "Show table"; };
-    $("tbtog").onclick = () => { UI.tbl = !UI.tbl; saveUI(); tt(); draw(); }; tt();
+    if (!$("svg")) c.innerHTML = `<div class="card chart" id="chart"><svg id="svg" role="img" aria-label="scatter plot"></svg><div class="legend" id="legend"></div><div class="tip" id="tip" hidden></div></div><div class="card" id="tablepane"><table id="tbl"></table></div><div class="card" id="agal"></div>`;
+    c.dataset.view = S.view || "plot"; // which of the three views fills the centre (route() sets S.view)
     rail(); detail(keep ? S.sel : null); draw();
     return;
   }
