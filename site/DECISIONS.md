@@ -26,7 +26,7 @@ manager adds a line whenever the owner settles something that should hold for la
 - 2026-12-15 **A publishing gate checks every page before it goes live** (`qa/RULES.md`).
 - 2026-12-15 **An embedded page is the whole page.** No site title, tabs or comments around it; no tabs for the files behind it.
 - 2026-12-15 **The sidebar is the only navigation between pages.** A page's own bar holds its name and its views.
-- 2026-12-15 **Sidebar group headings must not look clickable** (small caps, rule, pages indented under them).
+- 2026-12-15 **Sidebar group headings must not look clickable** (small caps, rule, pages indented under them). Replaced 2026-12-21: the library group headings now open their dashboards (see that line); they keep the same look and only change colour on hover.
 - 2026-12-16 **Components became "Components, Systems"** in the sidebar and on the page, at the owner's word; the address stays /libraries/components/.
 - 2026-12-15 **Library pages are named "<Thing> Library"** (owner chose "Actuator Library"; the rest follow). Not "Benchmark".
 - 2026-12-15 **Workflows holds Agentic MCAD and Agentic ECAD only.** No Tools section. Projects: Penny, Knob, Robot arm. Private projects are not shown anywhere.

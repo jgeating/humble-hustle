@@ -25,31 +25,34 @@ const spark = (gr: [string, number][] = []) => { // records over time, as a smal
   return `<svg class="spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
 };
 const sorted = [...libs].sort((a, b) => (b.records || 0) - (a.records || 0));
-const hasMakers = libs.some((l) => l.makers != null);
+// a column or tile shows only when some library in the group has something for it
+const hasMakers = libs.some((l) => l.makers != null), hasBuilt = libs.some((l) => l.last_built), hasDrops = libs.some((l) => l.drops_7d),
+  hasGrowth = libs.some((l) => (l.growth || []).length > 1 || l.last_built), hasNeg = libs.some((l) => l.added_7d < 0);
+const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 on a phone
 ---
 <Shell title={g.title} section="libraries" page={g.slug} heading={g.title}>
   <p class="mut built">Built {D.generated || '–'}</p>
 
   <ul class="tiles">
     <li><b>{n(total)}</b><span>records in {libs.length} {libs.length === 1 ? 'library' : 'libraries'}</span></li>
-    <li><b>{added > 0 ? '+' : ''}{n(added)}</b><span>records, last 7 days</span></li>
+    {hasBuilt && <li><b>{added > 0 ? '+' : ''}{n(added)}</b><span>records, last 7 days</span></li>}
     <li><b>{mat} %</b><span>mature (records-weighted)</span></li>
-    <li><b>{n(drops)}</b><span>search results taken in, last 7 days</span></li>
+    {hasDrops && <li><b>{n(drops)}</b><span>search results taken in, last 7 days</span></li>}
   </ul>
 
-  <h2 class="h-label">Size, growth and recent changes</h2>
+  <h2 class="h-label">{hasBuilt ? 'Size, growth and recent changes' : 'Size'}</h2>
   <div class="tw"><table class="dash">
-    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r wide">Makers</th>}<th class="wide">Growth</th><th class="r" title="Records added, last 7 days"><span class="lg">Added, 7 days</span><span class="sh">+7d</span></th><th class="r" title="Search results taken in, last 7 days"><span class="lg">Search results taken in, 7 days</span><span class="sh">Results 7d</span></th><th title="Last built"><span class="lg">Last built</span><span class="sh">Built</span></th></tr></thead>
+    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r wide">Makers</th>}{hasGrowth && <th class="wide">Growth</th>}{hasBuilt && <th class="r" title="Records added, last 7 days"><span class="lg">Added, 7 days</span><span class="sh">+7d</span></th>}{hasDrops && <th class="r" title="Search results taken in, last 7 days"><span class="lg">Search results taken in, 7 days</span><span class="sh">Results 7d</span></th>}{hasBuilt && <th title="Last built"><span class="lg">Last built</span><span class="sh">Built</span></th>}</tr></thead>
     <tbody>{sorted.map((l) => <tr>
       <td>{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</td>
       <td class="r">{n(l.records)}</td>{hasMakers && <td class="r wide">{n(l.makers)}</td>}
-      <td class="sp wide">{(l.growth || []).length > 1 ? <Fragment set:html={spark(l.growth)} /> : <span class="mut nw">{l.last_built ? 'first build' : '–'}</span>}</td>
-      <td class={`r ${l.added_7d > 0 ? 'up' : l.added_7d < 0 ? 'down' : 'mut'}`}>{l.added_7d > 0 ? '+' : ''}{n(l.added_7d)}</td>
-      <td class="r">{n(l.drops_7d)}</td>
-      <td class="mut nw">{l.last_built || '–'}</td>
+      {hasGrowth && <td class="sp wide">{(l.growth || []).length > 1 ? <Fragment set:html={spark(l.growth)} /> : <span class="mut nw">{l.last_built ? 'first build' : '–'}</span>}</td>}
+      {hasBuilt && <td class={`r ${l.added_7d > 0 ? 'up' : l.added_7d < 0 ? 'down' : 'mut'}`}>{l.added_7d > 0 ? '+' : ''}{n(l.added_7d)}</td>}
+      {hasDrops && <td class="r">{n(l.drops_7d)}</td>}
+      {hasBuilt && <td class="mut nw"><span class="lg">{l.last_built || '–'}</span><span class="sh">{short(l.last_built)}</span></td>}
     </tr>)}</tbody>
   </table></div>
-  <p class="note mut">A negative count means a rebuild merged duplicates or dropped records that failed a check.</p>
+  {hasNeg && <p class="note mut">A negative count means a rebuild merged duplicates or dropped records that failed a check.</p>}
 
   <h2 class="h-label">Maturity and gaps</h2>
   <ul class="mats">{sorted.map((l) => <li class="mat">
@@ -95,6 +98,6 @@ const hasMakers = libs.some((l) => l.makers != null);
   .sh { display: none; }
   @media (max-width: 600px) { /* a phone: the table fits, so nothing hides off the edge */
     .dash .wide { display: none; } .dash .lg { display: none; } .dash .sh { display: inline; }
-    .dash th, .dash td { padding: 7px 6px; } .dash { font-size: 13px; } }
-  .note { font-size: 12.5px; margin-top: -16px; margin-bottom: 26px; } .built { font-size: 13px; margin: 0 0 4px; }
+    .dash th, .dash td { padding: 7px 5px; } .dash th:last-child, .dash td:last-child { padding-right: 0; } .dash { font-size: 13px; } }
+  .note { font-size: 12.5px; margin-top: -16px; margin-bottom: 26px; } .tw:has(+ .note) { margin-bottom: 26px; } .built { font-size: 13px; margin: 0 0 4px; }
 </style>
