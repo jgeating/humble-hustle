@@ -25,14 +25,14 @@ let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json())
 const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
 window.CFG = {
   data: "collectors.json", rows: "collectors",
-  stamp: (m) => `${m.n} collectors · ${m.n_vendors} makers · built ${m.built}`,
+  stamp: (m) => `${m.n} devices · ${m.n_vendors} makers · built ${m.built}`,
   fields: { dof_captured: ["Degrees of freedom recorded", "", (r) => r.dof_captured], n_cameras: ["Cameras", "", (r) => r.n_cameras], rate_hz: ["Rate", "Hz", (r) => r.rate_hz],
             latency_ms: ["Latency", "ms", (r) => r.latency_ms], mass_kg: ["Mass", "kg", (r) => r.mass_kg], price_usd: ["Price", "USD", (r) => r.price_usd],
             usd_per_dof: ["Price / DOF", "USD", D("usd_per_dof")], n_fields: ["Numbers on file", "", D("n_fields")] },
   presets: [["Price vs DOF", "dof_captured", "price_usd", false, true], ["Price vs rate", "rate_hz", "price_usd", true, true]],
   group: { label: "Category", get: (r) => NICE(r.category), colors: Object.fromEntries(Object.entries({ handheld_gripper: "#3b7be0", leader_arm: "#14a596", exoskeleton: "#e08a3b", glove: "#a35bd6", vr_kit: "#5b8a3b", mocap: "#c94f6d", camera_rig: "#d6b23b", other: "#9aa4a0" }).map(([k, v]) => [NICE(k), v])) },
   colorBy: [{ label: "Country", get: (r) => r.country || "unknown" }],   // more one-tap colour choices; colours auto if not given
-  noun: "collectors",
+  noun: "devices",
   buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
                  url: ((r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),   // price + how to buy, shown first
   card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(NICE(r.category))}</div>`}<b>${E(r.vendor)} ${E(r.name)}</b><span>${n(r.dof_captured, "DOF")} · ${n(r.price_usd, "USD")}</span>`,
