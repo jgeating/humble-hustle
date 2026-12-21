@@ -8,6 +8,7 @@
     explorer/meta.json                 the meta alone, plus detail_motors
     explorer/motors.json               every motor without the MOTOR_DETAIL keys (a list)
     explorer/motors_detail/NNN.json    the motors' detail keys, SHARD records each, by position as above
+    explorer/thumbs_motors.json        the motor thumbnails alone ("m:<id>" keys of thumbs.json)
 
 data/actuators.json stays the full truth; no value is changed here, keys are only moved or (UNUSED) left out.
 """
@@ -66,6 +67,21 @@ def write(explorer, meta, acts):
               os.path.join(d, f"{s:03d}.json"))
     _dump({"drops": meta.get("drops") or [], "lineage_links": lineage_links(acts)},
           os.path.join(explorer, "actuators_more.json"))
+
+
+def split_thumbs(explorer):
+    """explorer/thumbs_motors.json: only the motor pictures ("m:<id>" keys) of thumbs.json, so the motor page skips the
+    actuators' 4-5 MB of thumbnails. thumbs.json stays whole for the actuator page."""
+    p = os.path.join(explorer, "thumbs.json")
+    if not os.path.exists(p):
+        return 0
+    t = json.load(open(p, encoding="utf-8"))
+    by = {k: v for k, v in t["by_id"].items() if k.startswith("m:")}
+    keys = set(by.values())
+    _dump({"by_id": by, "img": {k: t["img"][k] for k in keys if k in t["img"]},
+           "src": {k: t["src"][k] for k in keys if k in t.get("src", {})}, "note": t.get("note")},
+          os.path.join(explorer, "thumbs_motors.json"))
+    return len(by)
 
 
 def write_motors(explorer, meta_path, motors):
