@@ -38,22 +38,38 @@ def _pct(k, n):
     return round(100 * k / n, 1) if n else 0.0
 
 
+def _drop_dates(meta):
+    """Dates of the vendor lists' drops, read from their names (<...>_YYYYMMDD)."""
+    import re
+    out = []
+    for d in meta.get("drops") or []:
+        m = re.search(r"_(\d{4})(\d{2})(\d{2})$", d if isinstance(d, str) else d.get("drop", ""))
+        if m:
+            out.append("-".join(m.groups()))
+    return out
+
+
 def _vendor_rows():
     """Vendor lists as dashboard-like rows: L1, L2 and checked mean what each list most needs next."""
     out = []
     f = LIBS / "vendors" / "data" / "vendors.json"
     if f.exists():
-        vs = json.loads(f.read_text())["vendors"]
+        d = json.loads(f.read_text())
+        vs, meta = d["vendors"], d.get("meta", {})
         n = len(vs)
         out.append({"id": "vendors", "title": "Components, Systems", "page": "vendors/", "focus": False, "records": n,
+                    "built": meta.get("built"), "drop_dates": _drop_dates(meta),
+                    "first_found": sorted(str(v["first_found"])[:10] for v in vs if v.get("first_found")),
                     "steps": {"website": _pct(sum(bool(v.get("website")) for v in vs), n),
                               "profile": _pct(sum(bool(v.get("blurb") or v.get("profile")) for v in vs), n),
                               "site checked": _pct(sum(v.get("status") == "ok" for v in vs), n)}})
     f = LIBS / "shops" / "data" / "shops.json"
     if f.exists():
-        ss = json.loads(f.read_text())["shops"]
+        d = json.loads(f.read_text())
+        ss, meta = d["shops"], d.get("meta", {})
         n = len(ss)
         out.append({"id": "shops", "title": "Manufacturing", "page": "shops/", "focus": False, "records": n,
+                    "built": meta.get("built"), "drop_dates": _drop_dates(meta),
                     "steps": {"website and place": _pct(sum(bool(s.get("website") and s.get("lat")) for s in ss), n),
                               "machine list": _pct(sum(s.get("machine_list_status") in ("full", "partial") for s in ss), n),
                               "machine list checked": _pct(sum(s.get("machine_list_status") != "not_checked" for s in ss), n)}})

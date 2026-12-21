@@ -113,7 +113,12 @@ def library(cfg: dict) -> dict:
     lib, lib_dir = cfg["id"], ROOT / cfg["id"]
     f = ROOT / cfg["data"]
     d = json.loads(f.read_text()) if f.exists() else {"meta": {}, cfg["rows"]: []}
-    rows, meta = (d, {}) if cfg["rows"] is None else (d[cfg["rows"]], d.get("meta", {}))
+    if cfg["rows"] is None:  # motors: a bare list written by the actuator build, from the motor base (one drop)
+        am = json.loads((ROOT / "actuators/data/actuators.json").read_text())["meta"]
+        rows, meta = d, {"built": am.get("built"), "drops": [{"drop": "motor base", "path": "actuators/drops/motors.json",
+                                                              "n": am.get("n_motors"), "date": None}]}
+    else:
+        rows, meta = d[cfg["rows"]], d.get("meta", {})
     n = len(rows)
     th = levels.thumbs_of(str(ROOT / cfg["explorer"]))
     rev = levels.reviewed_ids(str(lib_dir / "reviews"))
@@ -167,6 +172,7 @@ def library(cfg: dict) -> dict:
         "flagged": flagged, "flags": dict(flags),
         "drops": len(meta.get("drops", [])), "by_agent": dict(by_agent), "open_leads": open_leads,
         "timeline": {k: dict(v) for k, v in sorted(timeline.items())},
+        "drop_dates_all": sorted(dr["date"] for dr in meta.get("drops", []) if dr.get("date")),
         "spaces": spaces, "searchable": len(searchable),
         "exhausted": sum(s["status"] == "exhausted" for s in searchable),
         "links": linkcheck(lib_dir), "reviews": reviews(lib_dir),

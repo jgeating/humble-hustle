@@ -6,7 +6,8 @@ Each lib carries what the owner asked the dashboards to lead with:
     size and growth   records, makers, "growth": [[date, records], ...] from history.jsonl
     maturity / gaps   maturity_pct, key-spec / full-set / checked / priced shares, "missing": top gaps
     spare compute     share_pct, why, spent_points_30d, runs_30d (libraries/spare/shares.json)
-    recent changes    added_7d (records), drops_7d (new drops), last_built
+    recent changes    added_7d (records; None when unknown), drops_7d (records filed by drops; None for the vendor
+                      lists), drop_runs_7d (number of drops), last_built
 Called by common/dashboard.py after it builds data.json.
 """
 import datetime as dt
@@ -22,12 +23,54 @@ def _growth(hist, lib):
     return [[h["date"], h["libs"][lib]["records"]] for h in hist if lib in h.get("libs", {})]
 
 
-def _added(growth, days=7):
+def _growth_found(found, hist_growth):
+    """Cumulative count by first-found date (vendors), then the history's own lines for the days after."""
+    g, n = [], 0
+    for d in sorted(set(found)):
+        n += found.count(d)
+        g.append([d, n])
+    last = g[-1][0] if g else ""
+    return g + [x for x in hist_growth if x[0] > last]
+
+
+def _added(growth, first_drop, days=7):
+    """Records added in the last `days`. With no growth line before the window, a library whose first drop is inside
+    the window is new (all its records count); otherwise it counts from its first line (it existed before history)."""
     if not growth:
         return None
     since = (dt.date.today() - dt.timedelta(days=days)).isoformat()
     before = [r for d, r in growth if d < since]
-    return growth[-1][1] - (before[-1] if before else growth[0][1])
+    if before:
+        return growth[-1][1] - before[-1]
+    if first_drop and first_drop >= since:   # new this week: every record counts
+        return growth[-1][1]
+    return None if len(growth) < 2 else growth[-1][1] - growth[0][1]   # older than the history and no earlier line: unknown
+
+
+def _motor_growth(hist):
+    """Motors: the motor base (its date is in the actuator meta's motor_source), then the 1:1 move from the actuators
+    (the split rule's date), then the history's own lines."""
+    import re
+    am = json.loads((OUT.parent / "actuators/data/actuators.json").read_text())["meta"]
+    mots = json.loads((OUT.parent / "actuators/data/motors_compact.json").read_text())
+    base = re.search(r"\d{4}-\d{2}-\d{2}", am.get("motor_source") or "")
+    moved = re.search(r"\d{4}-\d{2}-\d{2}", (am.get("split") or {}).get("rule") or "")
+    g = []
+    if base:
+        g.append([base.group(), sum(not m.get("from_actuators") for m in mots)])
+    if moved:
+        g.append([moved.group(), len(mots)])
+    last = g[-1][0] if g else ""
+    return g + [x for x in _growth(hist, "motors") if x[0] > last]
+
+
+def _new_from_zero(growth, first_drop, built=None):
+    """A library first dropped after its history starts gets a [first drop, 0] point, so its line visibly rises."""
+    if not (growth and first_drop) or growth[0][1] == 0:
+        return growth
+    day = first_drop if first_drop < growth[0][0] else (dt.date.fromisoformat(growth[0][0]) - dt.timedelta(days=1)).isoformat()
+    mid = [[built, growth[0][1]]] if built and day < built < growth[0][0] else []  # full size at its build, flat after
+    return [[day, 0]] + mid + growth
 
 
 def build(libs, hist, sh):
@@ -43,7 +86,12 @@ def build(libs, hist, sh):
             if not L:
                 continue
             n = L["records"] or 0
-            g = _growth(hist, k)
+            g = (_motor_growth(hist) if k == "motors" else
+                 _growth_found(L["first_found"], _growth(hist, k)) if L.get("first_found") else _growth(hist, k))
+            first = min(list(L.get("timeline") or {}) + L.get("drop_dates", []) + L.get("first_found", []), default=None)
+            added = _added(g, first)
+            if g and added == g[-1][1]:
+                g = _new_from_zero(g, first, L.get("built"))
             if "steps" in L:
                 mat = {"steps": L["steps"]}
             else:
@@ -52,8 +100,12 @@ def build(libs, hist, sh):
                                  "checked": L["checked_pct"], "priced": L["price_pct"]},
                        "missing": L.get("missing", [])[:5]}
             rows.append({"id": k, "title": L["title"], "page": L["page"], "records": n, "makers": L.get("makers"),
-                         "growth": g, "added_7d": _added(g), "last_built": L.get("built"),
-                         "drops_7d": sum(sum(v.values()) for d, v in (L.get("timeline") or {}).items() if d >= since),
+                         "growth": g, "added_7d": added, "last_built": L.get("built"),
+                         # records filed by drops in the last 7 days (None for the vendor lists: their drops carry no
+                         # counts); drop_runs_7d counts the drops themselves, for every library
+                         "drops_7d": (None if "drop_dates" in L else
+                                      sum(sum(v.values()) for d, v in (L.get("timeline") or {}).items() if d >= since)),
+                         "drop_runs_7d": sum(d >= since for d in L.get("drop_dates") or L.get("drop_dates_all") or []),
                          "maturity_pct": s.get("maturity_pct"), **mat,
                          "spare": {x: s.get(x) for x in ("share_pct", "pinned", "why", "spent_points_30d", "runs_30d")}})
         groups.append({"id": gid, "title": title, "records": sum(r["records"] for r in rows), "libs": rows,
