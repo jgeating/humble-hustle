@@ -277,28 +277,28 @@ python3 build_hub.py     # the owner's page: hub/index.html</pre><button type="b
 <script>
 {
 const P=[
- {n:'Intent',full:'Intent, constraints, requirements',hs:'Brief, envelope, owner decisions, open questions',as:'Datasheets archived, pin-map check, early quote',
+ {n:'Intent',hs:'Brief, envelope, owner decisions, open questions',as:'Datasheets archived, pin-map check, early quote',
   hub:['Owner writes the brief and decisions, dated.','CAD hands over outline and keep-outs; never edited.'],
   ag:['Datasheets archived; pinouts never from memory.','Pin map checked against the maker’s pin data.','Price layers, copper and drill early.'],
   blocks:['Brief','Outline, keep-outs','Decisions','Open questions'],tower:['datasheets','pin-map check'],h:70,
   gate:'Owner agrees the brief.',cost:'Minutes, one agent.',
   lessons:[['Parse polarity, don\u2019t remember it','Our notes had XT30 pin 1 positive; the footprint says negative.'],['No part numbers from memory','Fake MPN suffixes, a TVS that doesn\u2019t exist, a 32 V fuse on 56 V.']],
   ex:[['knob-bottom','A decision in the brief: the encoder side carries only the encoder, on the knob’s axis.']]},
- {n:'Concept',full:'Concept development',hs:'Schematic, layers, 3D every check-in; owner comments',as:'Author + checker + planted faults + one critic',
+ {n:'Concept',hs:'Schematic, layers, 3D every check-in; owner comments',as:'Author + checker + planted faults + one critic',
   hub:['Every check-in shows pictures, not a summary.','Owner comments; each becomes a decision or a change.'],
   ag:['Intent as code: every pin’s net with its datasheet page.','Schematic and board generated, never hand-edited.','Checker on every change; planted faults prove it.'],
   blocks:['Schematic PDF','Copper layers','3D renders','Costed choices'],tower:['generated KiCad','checker','planted faults','one critic'],h:120,
   gate:'Owner happy with the architecture.',cost:'Minutes per change.',
   lessons:[['Clean DRC \u2260 correct','The knob\u2019s rev D passed every check with a part/footprint mismatch.'],['Critics plant their own faults','Our BOM lint passed its own 14 tests and missed 5 fault classes a critic planted.']],
   ex:[['hub-knob-review','The knob’s hub: zoomable schematic, 3D, copper layers, current flow, the BOM.'],['knob-overlay','Generated layout, every copper layer overlaid, for the owner to check.'],['knob-sch','Generated schematic, drawn from design_spec.py.']]},
- {n:'Detailed design',full:'Detailed design',hs:'Findings, sim plots, open items for the owner',as:'4–8 blind reviewers, Gemini + ChatGPT, SPICE, copper FEM',
+ {n:'Detailed design',hs:'Findings, sim plots, open items for the owner',as:'4–8 blind reviewers, Gemini + ChatGPT, SPICE, copper FEM',
   hub:['Every finding with its disposition.','Open items: each owner decision with its options and costs.'],
   ag:['Calibrated blind review, split by discipline.','Gemini and ChatGPT on the same package.','SPICE, copper current density, DRC + parity at 0.'],
   blocks:['Findings','Sim plots','Open items'],tower:['blind reviewers','package B','Gemini + ChatGPT','SPICE','copper FEM','DRC + parity'],h:190,
   gate:'No open blocker or major.',cost:'Hours per round.',
   lessons:[['Self-verified isn\u2019t verified','The PMB passed its author\u2019s checks; fresh eyes found 7 blockers.']],review:true,
   ex:[['hub-rcb3-open-items','The hub in detailed design: what waits on the owner, and what each reviewer caught.'],['rcb-hotplug','SPICE: battery hot-plug spike for three TVS diodes. The board ships the one that stays off at the 56 V regen point.'],['pmb-padne-in2','Copper simulation: current density in the PMB’s 42 A bus plane. Yellow runs hottest.'],['hub-rcb3-owner-review','The owner’s own review page: the real Gerber layers, toggled one by one.']]},
- {n:'Release + order',full:'Gerbers, BOM, CPL, quote',hs:'Release record, quote, pin-1 check, user guide',as:'BOM/CPL lint, hashes, quote tool, fab review',
+ {n:'Release + order',hs:'Release record, quote, pin-1 check, user guide',as:'BOM/CPL lint, hashes, quote tool, fab review',
   hub:['Release record with the owner’s go, in writing.','Owner-fit list, firmware pin reference, user guide.'],
   ag:['Export refuses unless every check is clean.','BOM/CPL lint against JLC’s data; pin-1 picture per part.','Files hashed, commit tagged, quote read live.'],
   blocks:['Release + hashes','Quote','Pin-1 picture','User guide'],tower:['BOM/CPL lint','pin-1 check','hashes','quote tool','fab review'],h:230,
@@ -345,7 +345,7 @@ const X0=140,W=212,G=8;let s='';
 P.forEach((p,i)=>{
  const x=X0+i*W,w=W-G,ay=204-i*6,ah=94+i*12;
  if(i<3){const gx=x+w+G/2;s+='<line x1="'+gx+'" y1="60" x2="'+gx+'" y2="316" style="stroke:var(--warn)" stroke-width="1.3" stroke-dasharray="4 4"/><text x="'+gx+'" y="22" class="sub" text-anchor="middle" style="fill:var(--warn)">gate</text>';}
- const fo=(y,h,t)=>'<foreignObject x="'+(x+10)+'" y="'+y+'" width="'+(w-20)+'" height="'+h+'"><div xmlns="http://www.w3.org/1999/xhtml" style="font:13px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink)">'+t+'</div></foreignObject>';
+ const fo=(y,h,t)=>'<foreignObject x="'+(x+10)+'" y="'+y+'" width="'+(w-20)+'" height="'+h+'"><div xmlns="http://www.w3.org/1999/xhtml" style="color:var(--ink)">'+t+'</div></foreignObject>';
  s+='<a href="#phase-'+(i+1)+'" class="lane"><text x="'+(x+4)+'" y="36" class="hd">'+(i+1)+'. '+p.n+'</text>'+
   '<rect x="'+x+'" y="62" width="'+w+'" height="94" rx="10" style="fill:color-mix(in srgb,var(--own) 14%,var(--panel));stroke:var(--own)" stroke-width="1.4"/>'+fo(70,82,p.hs)+
   '<path d="M'+(x+w/2)+' 159 L'+(x+w/2)+' '+(ay-3)+'" stroke="#5c6a84" stroke-width="1.2" marker-start="url(#ag)" marker-end="url(#ag)"/>'+
@@ -366,7 +366,7 @@ const reviewCard=()=>'<div class="two" style="margin-top:14px"><div class="card"
  '<li>Each finding ends <b style="color:var(--y)">FIXED</b>, <b style="color:var(--x)">REJECTED</b> (with a datasheet page) or <b style="color:var(--own)">OWNER</b> (to the hub).</li></ul></div>'+
  '<div class="card" style="--c:var(--y)"><h3>Planted faults found</h3><div class="cal">'+CAL.map(([n,p,f])=>'<div class="calrow"><span>'+n+'</span><span class="pips">'+Array.from({length:p},(_,k)=>'<i class="pip'+(k<f?'':' miss')+'"></i>').join('')+'</span><b>'+f+'/'+p+'</b></div>').join('')+
  '</div><p class="mute" style="font-size:13.5px;margin-top:10px">The miss: two adjacent, similarly named Ethernet pins swapped. Below 80 % on B, a reviewer’s clean bill doesn’t count.</p></div></div>';
-P.forEach((p,i)=>{const b=document.createElement('button');b.className='pill';b.type='button';b.textContent=(i+1)+'. '+p.full;b.onclick=()=>{location.hash='phase-'+(i+1)};$('#pills').appendChild(b)});
+P.forEach((p,i)=>{const b=document.createElement('button');b.className='pill';b.type='button';b.textContent=(i+1)+'. '+p.n;b.onclick=()=>{location.hash='phase-'+(i+1)};$('#pills').appendChild(b)});
 function phase(i){
  const p=P[i];
  [...$('#pills').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
