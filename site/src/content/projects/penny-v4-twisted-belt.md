@@ -1,6 +1,5 @@
 ---
 title: "Penny v4 (Abandoned Twisted-Belt Prototype)"
-status: "agentically authored overview - placeholder until human authoring"
 ---
 
 *2023–2024 · Abandoned v4 branch — Keeping both motors stationary on the chassis via a 90° twisted timing belt through the steering axis.*
@@ -101,4 +100,4 @@ The bench mockup spun smoothly in a vise, and full-robot 3D-print sets were laid
 1. **Overall mechanical complexity was too high.** Stacking two belt stages, concentric pulleys, eccentric idlers, and a multi-piece clamshell housing in every corner added far too many parts and assembly steps compared to direct drive.
 2. **Twisted-belt fatigue and strain risk.** Twisting a toothed drive belt 90° down a tight steering bore under standing-rider torque loads raised serious concerns about belt fatigue, strain, and long-term reliability.
 
-In October 2024, sizing CubeMars RO-100 frameless torque motors inside 6 in (156 mm) pneumatic wheels solved it cleaner — eliminating every belt, pulley, idler, and intermediate shaft at once and leading directly to [today's Penny v4](/projects/penny/).
+In October 2024, sizing CubeMars RO-100 frameless torque motors inside 6 in (156 mm) pneumatic wheels solved it cleaner — eliminating every belt, pulley, idler, and intermediate shaft at once and leading directly to [today's Penny v4](/projects/penny/hardware/).

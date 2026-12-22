@@ -1,17 +1,18 @@
 ---
-title: "Penny PCBAs"
-status: "agentically authored overview - placeholder until human authoring"
+title: "Penny electronics"
 ---
 
-*Four generations of custom circuit boards — from stacked Arduino shields on Penny v2/v3 to a unified STM32H723 control board and an analog hot-swap power board on Penny v4.*
+<link rel="stylesheet" href="/projects/penny.css">
 
-## Interactive board explorer: RCB3-CR (Penny v4)
+Penny's circuit boards, from the one running the robot today back to the first. The current control board reads the rider's feet, the radio and a motion sensor, and commands all eight motors.
 
-Hover or tap any highlighted block on Penny v4's current 4-layer control board to inspect the component and what it does.
+## The control board (running on the robot)
+
+Point at or tap a highlighted block to see what it does.
 
 <div class="hh-inter" id="rcb3-explorer">
   <div class="hh-board-stage">
-    <img src="/projects/img/pcba-gen3-rcb3-map.jpg" alt="Top-down render of the Penny v4 RCB3-CR 4-layer control board" loading="eager" />
+    <img src="/projects/img/pcba-gen3-rcb3-map.jpg" alt="Top-down render of the Penny v4 RCB3-CR control board" loading="eager" />
     <div class="hh-hotspots" aria-label="RCB3-CR board components">
       <button type="button" class="hh-spot active" style="left:38%;top:26%;width:20%;height:20%" data-id="mcu" aria-label="STM32H723ZGT6 MCU"></button>
       <button type="button" class="hh-spot" style="left:6%;top:66%;width:82%;height:14%" data-id="ina" aria-label="8x TI INA122P Load-Cell Amplifiers"></button>
@@ -22,7 +23,7 @@ Hover or tap any highlighted block on Penny v4's current 4-layer control board t
       <button type="button" class="hh-spot" style="left:2%;top:1%;width:21%;height:23%" data-id="batt" aria-label="Battery XT30 Input and 3A Fuse"></button>
       <button type="button" class="hh-spot" style="left:2%;top:27%;width:28%;height:37%" data-id="pwr" aria-label="Power Regulation Tree"></button>
       <button type="button" class="hh-spot" style="left:90%;top:36%;width:9%;height:10%" data-id="sbus" aria-label="SBUS RC Receiver Port"></button>
-      <button type="button" class="hh-spot" style="left:90%;top:46%;width:9%;height:10%" data-id="estop" aria-label="Hardware E-STOP Loop"></button>
+      <button type="button" class="hh-spot" style="left:90%;top:46%;width:9%;height:10%" data-id="estop" aria-label="Wired stop input"></button>
       <button type="button" class="hh-spot" style="left:33%;top:51%;width:40%;height:9%" data-id="adc" aria-label="Throttle and Aux Sensor Ports"></button>
       <button type="button" class="hh-spot" style="left:25%;top:1%;width:28%;height:14%" data-id="usbsd" aria-label="USB-C and microSD Recorder"></button>
       <button type="button" class="hh-spot" style="left:30%;top:14%;width:9%;height:12%" data-id="swd" aria-label="SWD Debug Header"></button>
@@ -31,24 +32,24 @@ Hover or tap any highlighted block on Penny v4's current 4-layer control board t
   <div class="hh-readout" id="rcb3-readout" aria-live="polite">
     <div class="hh-readout-head">
       <strong id="rcb3-title">STM32H723ZGT6 Microcontroller</strong>
-      <span class="hh-badge" id="rcb3-ref">U201 · LQFP-144 · 550 MHz</span>
+      <span class="hh-badge" id="rcb3-ref">U201 · LQFP-144 · 520 MHz</span>
     </div>
-    <p id="rcb3-desc">Runs the 1 kHz swerve kinematics loop, footpad center-of-pressure filter, rider balance controller, and safety state machine on a single chip — replacing the earlier two-Teensy split.</p>
+    <p id="rcb3-desc">The robot's brain. It reads the foot sensors 1,000 times a second and updates all eight motors 500 times a second, and it runs the main safety checks. It replaced two separate Teensy boards.</p>
   </div>
   <div class="hh-pills" id="rcb3-pills">
-    <button type="button" class="active" data-id="mcu">MCU</button>
-    <button type="button" data-id="ina">8× INA122P Amps</button>
-    <button type="button" data-id="lc">Load-Cell Ports</button>
-    <button type="button" data-id="can">3× CAN-FD</button>
-    <button type="button" data-id="esp">ESP32-C6 Wi-Fi</button>
-    <button type="button" data-id="imu">6-Axis IMU</button>
-    <button type="button" data-id="batt">XT30 & 3 A Fuse</button>
-    <button type="button" data-id="pwr">Power Tree</button>
-    <button type="button" data-id="sbus">SBUS RC</button>
-    <button type="button" data-id="estop">E-STOP</button>
-    <button type="button" data-id="adc">Throttle / ADC</button>
-    <button type="button" data-id="usbsd">USB-C & microSD</button>
-    <button type="button" data-id="swd">SWD Debug</button>
+    <button type="button" class="active" data-id="mcu">Processor</button>
+    <button type="button" data-id="ina">Sensor amplifiers</button>
+    <button type="button" data-id="lc">Foot sensor plugs</button>
+    <button type="button" data-id="can">Motor data lines</button>
+    <button type="button" data-id="esp">Wi-Fi</button>
+    <button type="button" data-id="imu">Motion sensor</button>
+    <button type="button" data-id="batt">Battery and fuse</button>
+    <button type="button" data-id="pwr">Power supplies</button>
+    <button type="button" data-id="sbus">Radio receiver</button>
+    <button type="button" data-id="estop">Stop input</button>
+    <button type="button" data-id="adc">Spare inputs</button>
+    <button type="button" data-id="usbsd">USB and memory card</button>
+    <button type="button" data-id="swd">Debugger</button>
   </div>
 </div>
 
@@ -72,24 +73,27 @@ Hover or tap any highlighted block on Penny v4's current 4-layer control board t
 .hh-card { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); padding: 10px; }
 .hh-card img { width: 100%; height: auto; border-radius: 6px; display: block; margin: 0 0 8px !important; }
 .hh-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.hh-inter { max-width: 1500px; }
+@media (min-width: 1100px) { .hh-inter { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 18px; } .hh-board-stage { grid-row: 1 / 3; } .hh-readout { margin-top: 0; min-height: 150px; } .hh-pills { align-content: start; } }
+.hh-grid-2 { max-width: 1300px; }
 </style>
 
 <script>
 (function() {
   const DATA = {
-    mcu:   { t: "STM32H723ZGT6 Microcontroller", r: "U201 · LQFP-144 · 550 MHz", d: "Runs the 1 kHz swerve kinematics loop, footpad center-of-pressure filter, rider balance controller, and safety state machine on a single chip — replacing the earlier two-Teensy split." },
-    ina:   { t: "8× TI INA122P Load-Cell Amplifiers", r: "U410–U480 · Gain 430.5", d: "Socketed DIP-8 instrumentation amplifiers with hand-fitted 470 Ω gain resistors. They amplify microvolt Wheatstone bridge signals from all eight footpad load cells into 0–2.5 V inputs for the 16-bit ADCs." },
-    lc:    { t: "8× Footpad Load-Cell Ports (LC0–LC7)", r: "J410–J480 · 5-pin JST-GH", d: "Dedicated shielded connectors for the four left-foot and four right-foot strain-gauge cells. Each port supplies 2.5 V excitation, ground, cable shield, and differential signal wires." },
-    can:   { t: "3× CAN-FD Motor Buses", r: "U310–U330 · TCAN1044AV · 1 Mbps", d: "Splits the eight mjbots moteus N1 motor controllers across Front (CAN2: IDs 10/20/13/23) and Back (CAN1: IDs 11/21/12/22) buses so four motors never saturate one bus, with CAN3 reserved for expansion." },
-    esp:   { t: "ESP32-C6-MINI-1 Telemetry Radio", r: "U621 · Wi-Fi 6 · USART1", d: "Streams live UDP ride telemetry (footpad forces, motor torques, heading, battery voltage) to a laptop or dashboard without tethering the robot." },
-    imu:   { t: "LSM6DSV16X 6-Axis IMU", r: "U661 · SPI4", d: "Measures chassis pitch, roll, yaw rate, and linear acceleration for ride telemetry, slip detection, and tilt safety limits." },
-    batt:  { t: "Battery Power Input & Fuse", r: "J101 XT30 · F101 3 A / 58 V", d: "Takes 36–50.4 V directly from the 12S Li-ion pack (or the always-on control output of PMB1) through a replaceable 3 A mini-blade fuse and reverse-polarity protection." },
-    pwr:   { t: "Multi-Rail Power Tree", r: "U101 LM5013 · U102 AP63203 · U104 LP5907", d: "Steps the 48 V pack down to a 5 V rail for transceivers and RC gear, a 3.3 V logic rail for the MCU and radio, and a dedicated low-noise 2.5 V reference for the load-cell bridges and ADC." },
-    sbus:  { t: "SBUS RC Receiver Port", r: "J701 · 100 kbaud Inverted UART", d: "Reads the handheld FrSky receiver for arm/disarm, speed-limit mode, and steering trim — serving as the software path of the dual-path safety stop." },
-    estop: { t: "Hardware E-STOP Interlock", r: "J702 · Active-High RUN", d: "Monitors the external wireless/tethered emergency-stop loop so firmware immediately commands zero torque if the stop loop opens." },
-    adc:   { t: "Throttle & Auxiliary Analog Ports", r: "J510–J540 · ADC3", d: "Four 3-pin JST-GH analog inputs with hardware RC filtering for optional hand throttles (5 V) and auxiliary sensors (3.3 V / 5 V)." },
-    usbsd: { t: "USB-C & microSD Flight Recorder", r: "J641 USB-C · J651 4-bit SDMMC", d: "USB-C handles firmware flashing and serial diagnostics; the microSD slot logs full-rate ride data even when Wi-Fi is out of range." },
-    swd:   { t: "STDC14 SWD Debug Header", r: "J201 · ARM SWD + UART", d: "Standard 14-pin Cortex debug header (SWDIO, SWCLK, SWO, NRST, UART) for live breakpoint debugging and brick-proof firmware recovery." }
+    mcu:   { t: "STM32H723ZGT6 Microcontroller", r: "U201 · LQFP-144 · 520 MHz", d: "The robot's brain. It reads the foot sensors 1,000 times a second and updates all eight motors 500 times a second, and it runs the main safety checks. It replaced two separate Teensy boards." },
+    ina:   { t: "8× TI INA122P Load-Cell Amplifiers", r: "U410–U480 · Gain 430.5", d: "A load cell's signal is only a few thousandths of a volt. These make it about 430 times bigger so the processor can measure it. They sit in sockets, so one can be swapped by hand." },
+    lc:    { t: "8× Footpad Load-Cell Ports (LC0–LC7)", r: "J410–J480 · 5-pin JST-GH", d: "One plug for each sensor under the foot pads, four per foot. Each carries power, ground, a cable shield and the two signal wires." },
+    can:   { t: "3× CAN-FD Motor Buses", r: "U310–U330 · TCAN1044AV · 1 Mbps", d: "The data lines to the motor controllers. Four motors share the front line and four the back, because one line can't carry all eight fast enough. The third is a spare for the power board." },
+    esp:   { t: "ESP32-C6-MINI-1 Telemetry Radio", r: "U621 · Wi-Fi 6 · USART1", d: "Sends live readings to the dashboard over Wi-Fi: foot forces, motor torque and temperature, battery voltage. New firmware can be loaded through it too." },
+    imu:   { t: "LSM6DSV16X 6-Axis IMU", r: "U661 · SPI4", d: "The motion sensor. It measures turning and acceleration, so Penny can hold a direction in remote-control mode. Doing the same while riding is built but switched off." },
+    batt:  { t: "Battery Power Input & Fuse", r: "J101 XT30 · F101 3 A / 58 V", d: "Takes 36 to 50.4 V straight from the battery through a replaceable car-type fuse. A diode guards against plugging the battery in backward." },
+    pwr:   { t: "Multi-Rail Power Tree", r: "U101 LM5013 · U102 AP63203 · U104 LP5907", d: "Turns battery voltage into 5 V for the radio receiver, 3.3 V for the processor and Wi-Fi, and an extra-quiet 2.5 V for measuring the foot sensors." },
+    sbus:  { t: "SBUS RC Receiver Port", r: "J701 · 100 kbaud Inverted UART", d: "Listens to the rider's handheld transmitter: the hold-to-ride switch, the stop switch, the ride mode, and the stick and knobs that set the feel." },
+    estop: { t: "Wired stop input", r: "J702 · Active-High RUN", d: "A wired loop that stops the robot if it opens. No button is fitted yet, so a plug keeps the loop closed. The processor reads it, so this is still a software stop." },
+    adc:   { t: "Throttle & Auxiliary Analog Ports", r: "J510–J540 · ADC3", d: "Four spare inputs for a hand throttle or extra sensors." },
+    usbsd: { t: "USB-C & microSD Flight Recorder", r: "J641 USB-C · J651 4-bit SDMMC", d: "USB-C loads firmware. The memory card records every ride 500 times a second, even out of Wi-Fi range." },
+    swd:   { t: "STDC14 SWD Debug Header", r: "J201 · ARM SWD + UART", d: "A plug for a debugger, to pause the processor and look inside, or to rescue a board that won't start." }
   };
   const root = document.getElementById('rcb3-explorer');
   if (!root) return;
@@ -116,57 +120,66 @@ Hover or tap any highlighted block on Penny v4's current 4-layer control board t
 })();
 </script>
 
----
+*115 × 108 mm, 6 layers, designed for Penny. A board house fitted most parts in late 2026; the last 20 go on by hand.*
 
-## Four generations of Penny electronics
+## The power board (designed, not ordered)
 
-| Generation | Robot & Core | Key Shift |
+Today the battery reaches the motors through a hand-wired switch box. This board, called PMB1, will replace it. It has been simulated and reviewed but not built, so nothing here has been tested on hardware.
+
+<div class="hh-grid-2">
+  <div class="hh-card">
+    <img src="/projects/img/pcba-gen4-pmb1.jpg" alt="3D render of the power board, with the fuse on the left, motor outputs along the top and the brake resistor in the middle" loading="lazy" />
+    <p>The board, 175 × 124 mm. Left: battery plug and fuse. Top: eight motor outputs. Middle: the resistor that takes braking energy.</p>
+  </div>
+  <div class="hh-card">
+    <img src="/projects/img/pcba-gen4-pmb1-housing.jpg" alt="CAD render of the power board in its housing, on a finned heatsink, with a mount above that holds the power button" loading="lazy" />
+    <p>In its housing, on a heatsink. The round part holds the power button in the middle of the deck.</p>
+  </div>
+</div>
+
+- **Soaks up braking energy.** When you slow down, the motors push power back toward the battery. If a full battery can't take it, the voltage climbs, and above 54 V it can kill a motor controller. The board turns the extra into heat first, starting at 51.5 V.
+- **Cuts the motors on its own.** The kill lever on the radio will reach this board directly. A simple circuit opens the main switch, with no software involved, while the control board stays on.
+- **Starts gently.** It fills the motor controllers' capacitors slowly before switching fully on, to prevent a spark at power-up. Plugging a motor into a live board could still spark.
+- **Keeps a record.** Its own processor measures current, counts battery charge and saves what happened around a fault.
+
+## Four generations
+
+| | Used on | What changed |
 |---|---|---|
-| **Gen 1 (2017–2022)** | [v2](/projects/penny/v2/) / [v3](/projects/penny/v3/) · Arduino Due | Stacked DUE Shield V1 + RobotShop load-cell shields; hand-wired harnesses were fragile under vibration. |
-| **Gen 2 (2024)** | Early [v4](/projects/penny/) · Dual Teensy 4.1 | First 4-layer KiCad carrier + corner junction boards; needed a second Teensy to bridge both CAN-FD buses. |
-| **Gen 3 (2025–2026)** | Current [v4](/projects/penny/) · STM32H723 (RCB3-CR) | Single 115 × 108 mm board with 3× CAN-FD, 8× INA122P amps, IMU, microSD, and ESP32-C6 Wi-Fi telemetry. |
-| **Gen 4 (2026, in design)** | [v4](/projects/penny/) Power · Analog PMB1 | Zero-firmware 6S–12S hot-swap switch (70 A peak), 54 V regen brake clamp, and <70 ms hardware RC kill. |
+| **1** · 2017–2023 | [v2](/projects/penny/v2/), [v3](/projects/penny/v3/) | An Arduino Due with add-on boards stacked on top. The hand-made wiring kept shaking loose. |
+| **2** · 2024–2025 | early [v4](/projects/penny/hardware/) | One board built around a Teensy 4.1, plus a small board in each corner. It needed a second Teensy to reach all eight motors. |
+| **3** · 2026 | [v4](/projects/penny/hardware/) today | One board does everything: the control board above. |
+| **4** · in design | v4 next | The power board above. |
 
-### Gen 1: Arduino Due Shield V1 & RobotShop Load-Cell Shields (v2 & v3)
+### Generation 1: stacked add-on boards
 
-On [Penny v2](/projects/penny/v2/) and [Penny v3](/projects/penny/v3/), sensing and motor commands lived on a custom Arduino Due shield paired with stacked RobotShop 2-channel strain-gauge shields and hand-soldered jumper leads.
+v2 and v3 used an Arduino Due with a custom board on top, plus store-bought amplifier boards for the load cells, joined by hand-soldered wires.
 
 <div class="hh-grid-2">
   <div class="hh-card">
     <img src="/projects/img/pcba-gen1-due-shield.jpg" alt="Routing layout of the Gen 1 Arduino Due Shield V1" loading="lazy" />
-    <p>Gen 1 Arduino Due Shield V1 routing carrying IMU, level shifters, and motor controller headers on Penny v2/v3.</p>
+    <p>The custom board's wiring. It held the motion sensor and the motor controller plugs.</p>
   </div>
   <div class="hh-card">
     <img src="/projects/img/pcba-gen1-loadcell-shield.jpg" alt="Photo of the RobotShop 2-channel load cell amplifier shield with hand-soldered blue wires" loading="lazy" />
-    <p>Off-the-shelf RobotShop 2-channel load-cell shield with hand-soldered analog jumpers used before moving to onboard INA122P channels.</p>
+    <p>A store-bought two-channel load-cell amplifier, with hand-soldered wires.</p>
   </div>
 </div>
 
-### Gen 2: Teensy 4.1 Swerve V4 Main Board & Corner Junction Board (2024)
+### Generation 2: one main board, four corner boards
 
-The first Penny v4 boards moved to KiCad 4-layer layouts: a Teensy 4.1 carrier (`T4 MK4 Rev A`) with an isolated 48 V→5 V converter and onboard load-cell amps, paired with a compact per-corner junction board to break out steer/drive encoders, motor thermistors, and CAN.
+The first v4 boards moved the amplifiers and power supply onto one board around a Teensy 4.1. A small board in each corner gathered the sensor and data wires.
 
 <div class="hh-grid-2">
   <div class="hh-card">
     <img src="/projects/img/pcba-gen2-teensy-main.jpg" alt="3D render of the 2024 Teensy 4.1 Swerve V4 Main Board" loading="lazy" />
-    <p>Gen 2 Teensy 4.1 carrier (August 2024) integrating the 48 V→5 V converter, dual CAN transceivers, SBUS, and load-cell channels.</p>
+    <p>Main board, August 2024.</p>
   </div>
   <div class="hh-card">
     <img src="/projects/img/pcba-gen2-junction.jpg" alt="3D render of the 2024 Swerve V4 corner junction board" loading="lazy" />
-    <p>Per-corner Junction Board (May 2024) consolidating steer and drive SPI encoders, Hall index, thermistors, and daisy-chained CAN.</p>
+    <p>Corner board, May 2024.</p>
   </div>
 </div>
-
-### Gen 4: PMB1 Pure-Analog Power Management Board (2026, in design)
-
-Because a standing rider's deceleration drives regenerative current back into the 48 V bus — and a single over-voltage spike above 54 V can kill a moteus N1 controller — Penny v4's power distribution is moving from a manual rotary disconnect and precharge box to **PMB1**, a fixed-function analog power board with **zero microcontroller and zero firmware**:
-
-- **Timed precharge + hot-swap main switch:** Charges the eight controllers' bus capacitance softly before closing paralleled N-FETs rated for 70 A peak across 6S–12S packs.
-- **Active regenerative braking clamp:** Switches an off-board braking resistor across the bus whenever braking pushes voltage above a full pack and below the controllers' 54 V ceiling, protected by a thermal switch.
-- **Hardware receiver-PWM kill:** Decodes the RC receiver's safety switch directly in analog hardware and cuts motor bus power within ~70 ms if the switch opens, pulses stop, or the cable unplugs — completely independent of the STM32H723 control board.
-- **Always-on control feed:** Keeps the control board's fused XT30 live whenever the master switch is on so the receiver and telemetry stay powered during an e-stop.
-
----
 
 ## Mocap node: a wearable motion sensor
 
@@ -199,5 +212,3 @@ A small board that measures how one part of the body moves. Thirteen of them, st
 | **Chain** | CAN FD at 2.5 Mbit/s and 12 V power through one 4-pin JST GH cable |
 | **USB-C** | Loads firmware |
 | **Status light** | RGB |
-
-*Back to [Penny v4](/projects/penny/) or [Penny v3](/projects/penny/v3/).*

@@ -1,6 +1,5 @@
 ---
 title: "Penny v2 (Kinetik)"
-status: "agentically authored overview - placeholder until human authoring"
 ---
 
 *2017–2018 · Generation 2 ("Kinetik") — Three-wheel belt-driven continuous-rotation swerve drive.*

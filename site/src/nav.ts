@@ -50,13 +50,15 @@ const ALL: Section[] = [
   {
     slug: 'projects', title: 'Projects', icon: 'projects', blurb: 'Hardware in progress.',
     pages: [
-      { slug: 'penny', title: 'Penny', blurb: 'A rideable swerve-drive robot across four generations.', tabs: [
-        { slug: '', title: 'v4', md: 'penny-v4' },
-        { slug: 'v4-twisted-belt', title: 'v4 (twisted belt)', md: 'penny-v4-twisted-belt' },
+      { slug: 'penny', title: 'Penny', blurb: 'An electric platform you stand on and steer by shifting your weight.', tabs: [
+        { slug: '', title: 'Overview', md: 'penny' },
+        { slug: 'hardware', title: 'Hardware', md: 'penny-v4' },
+        { slug: 'controls', title: 'Controls', md: 'penny-controls' },
+        { slug: 'pcbas', title: 'Electronics', md: 'penny-pcbas' },
         { slug: 'v3', title: 'v3', md: 'penny-v3' },
         { slug: 'v2', title: 'v2', md: 'penny-v2' },
         { slug: 'v1', title: 'v1', md: 'penny-v1' },
-        { slug: 'pcbas', title: 'PCBAs', md: 'penny-pcbas' } ] },
+        { slug: 'v4-twisted-belt', title: 'Twisted belt', md: 'penny-v4-twisted-belt' } ] },
       { slug: 'knob', title: 'Knob', blurb: 'A viscous-damped rotary dimmer for a wooden lamp.', tabs: [
         { slug: '', title: 'Overview', md: 'knob' } ] },
       { slug: 'robot-arm', title: 'Robot arm', blurb: 'A seven-joint arm, designed by Josh with a team of AI agents: the story so far.', tabs: [

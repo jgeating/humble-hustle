@@ -1,6 +1,5 @@
 ---
 title: "Penny v3"
-status: "agentically authored overview - placeholder until human authoring"
 ---
 
 *2018–2023 · Generation 3 — Low-profile four-wheel steered hub-motor swerve and dual load-cell footpads.*
@@ -44,7 +43,7 @@ To move beyond handheld RC sticks, Penny v3 added dual force-sensing footpads (i
 
 Penny v3 proved four-wheel weight-shift riding worked, but pushing it hard hit a thermal wall: the sealed hub motors had no good heat path out of their stators, so they overheated and melted the stator coil insulation.
 
-The clean-sheet upgrade to [Penny v4](/projects/penny/) targeted two things directly:
+The clean-sheet upgrade to [Penny v4](/projects/penny/hardware/) targeted two things directly:
 
 1. **Pneumatic tires for grip and built-in compliance.** Moving from solid polyurethane hub sleeves to 6 in (156 mm) pneumatic tires delivered a much higher coefficient of friction and natural suspension over floor seams and rough pavement.
-2. **A real thermal path with active fan cooling.** Switching to frameless CubeMars RO-100 stators mounted directly into machined aluminum housings — paired with an added cooling fan — pulls heat out of the windings so the platform can be ridden hard without melting stator insulation like v3 did. (See the full [Penny PCBA generations breakdown](/projects/penny/pcbas/) for how the control electronics evolved alongside the chassis.)
+2. **A real thermal path with active fan cooling.** Switching to frameless CubeMars RO-100 stators mounted directly into machined aluminum housings — paired with an added cooling fan — pulls heat out of the windings so the platform can be ridden hard without melting stator insulation like v3 did. (See the full [Electronics page](/projects/penny/pcbas/) for how the control electronics evolved alongside the chassis.)

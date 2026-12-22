@@ -1,6 +1,5 @@
 ---
 title: "Penny v1 (Victor)"
-status: "agentically authored overview - placeholder until human authoring"
 ---
 
 *2015–2016 · Generation 1 ("Victor") — Three-wheel omnidirectional Kiwi drive.*

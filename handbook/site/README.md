@@ -27,6 +27,7 @@ humblehustle.dev and the lab: build, release, rollback, upkeep.
 
 ## Methods
 
+- [Types of public pages](methods/page-types.md): what each type of page is for, what goes on it and in what order, and the checks before it is public. Read before writing or refreshing any page.
 - [The top bar](methods/top-bar.md): the site owns the far-left corner, each app owns the rest of the row; what an app writes, what it must never put there, and the gate rule that checks it.
 
 Also: [lessons](lessons.md), [gotchas](gotchas.md).
