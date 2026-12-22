@@ -255,7 +255,11 @@
 .cv .cv-cube-btn:hover { color: var(--cv-ink); background: var(--cv-soft); }
 .cv-cube-btn svg { width: 16px; height: 16px; }
 .cv-cube-btn.home { left: 0; top: 0; } .cv-cube-btn.rl { right: 0; top: 0; } .cv-cube-btn.rr { right: 0; top: 24px; }
-/* upside down, bottom right (3DEXPERIENCE); the measure panel sits above it */
+/* upside down, bottom right (3DEXPERIENCE): the hidden parts are shown, with a frame and a line saying so */
+.cv-isunder .cv-view::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--cv-accent); pointer-events: none; z-index: 2; }
+.cv-underbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: calc(100% - 130px); padding: 6px 12px; border-radius: 7px; background: var(--cv-accent); color: var(--cv-accent-ink); font-weight: 600; z-index: 4; pointer-events: none; }
+.cv-isunder .cv-tree .only { display: none; }
+/* the measure panel sits above the button */
 .cv .cv-flip { position: absolute; right: 10px; bottom: 10px; z-index: 4; }
 .cv-full .cv-measure { bottom: 52px; }
 .cv .cv-sidehead .cv-ib { width: 26px; height: 26px; padding: 4px; flex: none; box-shadow: none; background: var(--cv-soft); }

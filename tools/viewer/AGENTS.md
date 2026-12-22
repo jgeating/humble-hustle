@@ -53,7 +53,8 @@ mate connectors, sketch tools) the viewer lacks.
 | the picture for a sketch | `src/ui.js` `shotRequest` (the picture and what it shows); the camera frame from `src/snapshot.js` (`shot.frame`) |
 | sketch mode: pen, strokes, sheets, the Sketches list (by model and version) | `src/sketch.js` `openSketch`; the lasso's geometry `src/sketchlasso.js`; opened by `src/ui.js` `sketchMode` |
 | where sketches are kept: the sketches server, or this browser until it can be reached (then moved over) | `src/sketchstore.js` `pickStore`, `serverStore`, `browserStore` (`syncTo`) |
-| view cube (top right), upside down (bottom right) | `src/viewcube.js` `viewCube`; `src/ui.js` (`B.flip`) |
+| view cube (top right) | `src/viewcube.js` `viewCube` |
+| upside down (the hidden parts; bottom right), ghosting (Alt + wheel) | `src/viewer.js` `shown`, `setUnder`, `ghostStep`; `src/ui.js` `turnOver`. `it.on` is the real state: to ask what is drawn use `v.shown(it)` |
 | undo / redo of show, hide and see-through | `src/ui.js` `noteVis`, `undoVis` (Ctrl+Z, Ctrl+Y, the arrows above the tree) |
 | the UI check (real Chrome, framed, big screen, server out of reach) | `tests/ui.check.mjs`, `npm run check` |
 | the sketches server: sets, sheets, history, read-back, mail | `cadview/sketches.py` (`Store`, `SheetSet`, `import_shot`), `cadview/strokes.py`; tests `tests/test_sketches.py` |

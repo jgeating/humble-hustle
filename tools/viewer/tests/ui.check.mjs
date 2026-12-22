@@ -92,14 +92,11 @@ async function run(name, size, url, framed, live = null) {
   check(await f.evaluate(() => !document.querySelector('.cv header, header.cv-head')), `${tag} viewer top row is not a <header>`);
   check(await f.evaluate(() => document.querySelectorAll('.hb-reset').length === 0), `${tag} no page-added Reset view inside the viewer`);
 
-  // view cube: Front looks along +y; upside down turns the view over
+  // view cube: Front looks along +y
   const front = f.locator('.cv-cube-face').first().locator('.cv-cube-cell.mid');
   await front.click(); await f.waitForTimeout(450);
   const back = await f.evaluate(() => { const v = window.cadview.viewer, z = new v.THREE.Vector3(0, 0, 1).applyQuaternion(v.cam.q); return z.toArray(); });
   check(Math.abs(back[1] + 1) < 0.02, `${tag} view cube Front looks from -y (back = ${back.map((x) => x.toFixed(2))})`);
-  await f.locator('.cv-flip').click(); await f.waitForTimeout(150);
-  check(await f.locator('.cv-flip').getAttribute('aria-pressed') === 'true', `${tag} upside down pressed after a click`);
-  await f.locator('.cv-flip').click();
 
   // hide a part, undo brings it back
   const n0 = await f.evaluate(() => window.cadview.viewer.items.filter((i) => i.on).length);
@@ -170,6 +167,68 @@ async function versionsAndModes() {
   await ctx.close();
 }
 
+// upside down, double middle-click and ghosting, in an article (<cad-view>, as the public pages use it) and on the page
+async function threeDX(tag, url) {
+  const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } }), page = await ctx.newPage(), errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(url);
+  await page.waitForFunction(() => (window.V = (document.querySelector('cad-view')?.app || window.cadview)?.viewer)?.model);
+  const flip = page.locator('.cv-flip'), S = () => page.evaluate(() => ({ on: V.items.map((i) => +!!i.on).join(''), drawn: V.items.map((i) => +i.holder.visible).join(''), cam: [...V.cam.q.toArray(), V.cam.dist, ...V.cam.target.toArray()].map((x) => x.toFixed(3)).join(), under: V.under, vg: V.ghosts.length, vgk: V.ghosts.join() }));
+  const inv = (x) => [...x].map((c) => 1 - c).join('');
+  await flip.click(); let s = await S();
+  check(!s.under && /Nothing is hidden/.test(await page.locator('.cv-banner').textContent()), `${tag} upside down: with nothing hidden it says so and stays`);
+  // hide two parts with Y, turn over: only those two, same camera; back: as before
+  await page.evaluate(() => { V.setSelection([0, 1].map((k) => ({ k, kind: 'part' }))); V.canvas.focus(); }); await page.keyboard.press('y');
+  const up = await S(); await flip.click(); const un = await S();
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT.replace('.png', '-under.png') });
+  check(up.on.startsWith('00') && un.under && un.on === up.on && un.drawn === inv(up.on) && un.cam === up.cam, `${tag} upside down: exactly the hidden parts, camera and states unchanged`);
+  check(await flip.getAttribute('aria-pressed') === 'true' && await page.locator('.cv-underbar').isVisible(), `${tag} upside down: button lit, a line says so`);
+  await flip.click(); s = await S(); check(s.on === up.on && s.drawn === up.on && !s.under, `${tag} upside down: back, everything as it was`);
+  // Y there shows a part again; undo takes that back; the last one turns the view back by itself
+  await flip.click(); const y = async (k) => { await page.evaluate((k) => { V.setSelection([{ k, kind: 'part' }]); V.canvas.focus(); }, k); await page.keyboard.press('y'); };
+  await y(0); s = await S(); check(s.under && s.on.startsWith('10') && s.drawn[0] === '0', `${tag} upside down: Y shows a hidden part again`);
+  await page.keyboard.press('Control+z'); s = await S(); check(s.under && s.on === up.on, `${tag} upside down: undo takes it back`);
+  await y(0); await y(1); s = await S(); check(!s.under && !s.on.includes('0') && s.drawn === s.on, `${tag} upside down: turns back when nothing is hidden`);
+
+  // double middle-click fits; one click and a middle-drag do not
+  const c = await page.locator('.cv-view canvas').boundingBox(), P = [c.x + c.width / 2, c.y + c.height / 2], X = [c.x + 60, c.y + c.height - 90];
+  await page.evaluate(() => V.fit()); const fit = (await S()).cam;
+  for (const [w, q] of [['a part', P], ['empty space', X]]) {
+    await page.evaluate(() => V.zoom(0.6)); const z = (await S()).cam;
+    await page.mouse.move(...q); await page.mouse.click(...q, { button: 'middle' }); const one = (await S()).cam;
+    await page.mouse.click(...q, { button: 'middle' }); check(one === z && (await S()).cam === fit, `${tag} double middle-click on ${w} zooms to fit, one click does nothing`); await page.waitForTimeout(500);
+  }
+  await page.mouse.move(...P); await page.mouse.down({ button: 'middle' }); await page.mouse.move(P[0] + 80, P[1] + 30, { steps: 5 }); await page.mouse.up({ button: 'middle' });
+  check((await S()).cam !== fit, `${tag} middle-drag still pans`); await page.evaluate(() => V.fit());
+
+  // Alt-drag spins about the page axis; two fingers pinch to zoom
+  const cam = () => page.evaluate(() => ({ q: V.cam.q.toArray(), d: V.cam.dist })), r0 = await cam();
+  await page.mouse.move(P[0] + 150, P[1]); await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.move(P[0] + 150, P[1] + 90, { steps: 5 }); await page.mouse.up(); await page.keyboard.up('Alt');
+  const r1 = await cam(); check(r1.d === r0.d && r1.q.some((x, i) => Math.abs(x - r0.q[i]) > 0.05), `${tag} Alt-drag spins the view`);
+  await page.evaluate(([x, y]) => { const f = (t, id, dx) => V.canvas.dispatchEvent(new PointerEvent(t, { pointerId: id, pointerType: 'touch', clientX: x + dx, clientY: y, bubbles: true }));
+    f('pointerdown', 11, -50); f('pointerdown', 12, 50); f('pointermove', 11, -100); f('pointermove', 12, 100); f('pointerup', 11, -100); f('pointerup', 12, 100); }, P);
+  check((await cam()).d < r1.d * 0.7, `${tag} two fingers pinch to zoom`); await page.evaluate(() => { V.view('iso'); V.fit(); });
+
+  // Alt + wheel: ghosts go deeper, no zoom, no change of state; wheel down brings one back; the ends
+  const before = await S(), notch = async (d) => { await page.mouse.wheel(0, d); await page.waitForTimeout(220); };
+  const ghost2 = async () => { await page.mouse.move(...P); await page.keyboard.down('Alt'); await notch(-100); const a = await S(); await notch(-100); return [a, await S()]; };
+  let [g1, g2] = await ghost2();
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT.replace('.png', '-ghost.png') });
+  check(g1.vg === 1 && g2.vg === 2 && g2.on === before.on && g2.cam === before.cam, `${tag} ghosting: a part a notch, deeper each time, no zoom, nothing hidden`);
+  const behind = await page.evaluate(([x, y]) => { const r = V.pickAt(x, y); return !r || !V.ghosts.includes(r.k); }, P);
+  check(behind, `${tag} ghosting: picking goes through ghosts`);
+  await page.mouse.click(...P); const sel = await page.evaluate(() => V.selection.map((r) => r.k)); check(sel.every((k) => !g2.vgk.split(',').includes(String(k))), `${tag} ghosting: Alt-click selects what is behind`);
+  await notch(100); check((await S()).vgk === g1.vgk, `${tag} ghosting: wheel down brings the last one back`);
+  await page.keyboard.up('Alt'); check((await S()).vg === 0, `${tag} ghosting: ends when Alt is let go`);
+  await ghost2(); await page.mouse.move(P[0] + 3, P[1]); await page.waitForTimeout(80); const kept = (await S()).vg; await page.mouse.move(...X); await page.waitForTimeout(80);
+  check(kept === 2 && (await S()).vg === 0, `${tag} ghosting: kept over the part, ends over empty space`);
+  await page.mouse.move(...P); for (let i = 0; i < 6; i++) await page.mouse.wheel(0, -4); await page.waitForTimeout(60);       // a Mac mouse: one notch is a burst of small events
+  check((await S()).vg === 1, `${tag} ghosting: a burst of small wheel events is one step`);
+  await page.keyboard.up('Alt'); s = await S(); check(s.on === before.on && s.drawn === before.drawn && s.vg === 0, `${tag} ghosting: leaves no trace`);
+  check(errors.length === 0, `${tag} no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
+  await ctx.close();
+}
+
 // full screen: the button fills the screen from inside an article, a plain wheel then zooms, sketch mode is drawn there
 // and survives leaving
 async function fullScreen() {
@@ -207,6 +266,8 @@ try {
     run('framed', { width: 2560, height: 1300 }, `http://localhost:${PORT}/frame-outer.html`, true),
     run('framed', { width: 1100, height: 760 }, `http://localhost:${PORT}/frame-outer.html`, true),
     fullScreen(),
+    threeDX('3dx page:', solo),
+    threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);
   await versionsAndModes();
   }

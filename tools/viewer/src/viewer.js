@@ -167,7 +167,7 @@ export function createViewer(host, opts = {}) {
   const selFace = markMat(0xf08c00, 0.85), hovFace = markMat(0xf5b041, 0.45), selPart = markMat(0xffc46b, 0.32);   // selPart: the rest of a part whose face, edge or corner is picked
   const selEdge = lineMat({ color: 0xe8590c, transparent: false }), hovEdge = lineMat({ color: 0xf59f00, transparent: false }); lineMats.push(selEdge, hovEdge);
 
-  const S = {           // everything a view link or a reset needs
+  const S = { under: false,           // everything a view link or a reset needs
     edges: opts.edges !== false, tangent: opts.tangent === true, photo: false, ortho: false, explode: 0,
     axis: 'off', normal: new V3(1, 0, 0), at: 0, flip: false, preset: -1,
   };
@@ -329,7 +329,7 @@ export function createViewer(host, opts = {}) {
   }
   function build(m, keepView) {
     for (const g of [root, capRoot, ghostRoot]) while (g.children.length) g.remove(g.children[0]);
-    const was = new Map(items.map((it) => [it.p.n, it.on])); items = []; picked = null; sel = []; hov = null; drawMarks();
+    const was = new Map(items.map((it) => [it.p.n, it.on])); items = []; vgs = []; picked = null; sel = []; hov = null; drawMarks();
     const G = geometries(m), mats = {};
     // kinematic bodies (FORMAT.md, Kinematics): parents before children; each turns about its joint from its pose in the file
     bodies = []; const byName = new Map();
@@ -408,6 +408,23 @@ export function createViewer(host, opts = {}) {
 
   // See-through (Onshape's Shift+T, and the parts round an isolated one): the part's own material, faint, no edges,
   // and clicks go through it to what is behind, as in Onshape.
+  // Two sides of the scene, as in 3DEXPERIENCE: the shown parts, or (S.under, "upside down") the hidden ones. it.on is
+  // always the part's real state; shown(it) is whether it is drawn on the side being looked at.
+  const shown = (it) => !!it && !!it.on !== S.under;
+  // Volatile ghosting (3DEXPERIENCE): Alt + wheel up makes the part under the pointer a faint ghost that picking goes
+  // through, the next step the part behind it; wheel down brings the last one back. Letting go of Alt or moving onto
+  // empty background ends it. It is only a look: it.vg is in no state, tree or undo list.
+  let vgs = [], vgMat = new Map();
+  const solid = (it) => shown(it) && !it.see && !it.vg;
+  function ghostMat(it) {
+    let m = vgMat.get(it.mat); if (!m) { m = it.mat.clone(); Object.assign(m, { transparent: true, opacity: 0.07, depthWrite: false }); vgMat.set(it.mat, m); } return m;
+  }
+  function ghostStep(x, y, back = false) {
+    if (back) { const it = vgs.pop(); if (!it) return false; it.vg = false; }
+    else { const h = hitAt(x, y); if (!h) return false; h.it.vg = true; vgs.push(h.it); }
+    apply(); drawMarks(); hover(pickAt(x, y)); return true;
+  }
+  function clearGhosts() { if (!vgs.length) return; for (const it of vgs) it.vg = false; vgs = []; for (const m of vgMat.values()) m.dispose(); vgMat.clear(); apply(); drawMarks(); }
   function seeMat(it) {
     if (it.seeM && it.seeFor === it.mat) return it.seeM;
     it.seeM?.dispose(); it.seeFor = it.mat;
@@ -415,16 +432,17 @@ export function createViewer(host, opts = {}) {
   }
   function apply() {
     const cutting = S.axis !== 'off';
+    if (S.under && items.every((it) => it.on)) { S.under = false; emit('side', 'empty'); }      // nothing hidden is left to look at
     for (const it of items) {
       explodeOffset(it, S.explode, it.off); it.holder.matrix.makeTranslation(it.off.x, it.off.y, it.off.z); if (it.body) it.holder.matrix.premultiply(it.body.M);
-      it.holder.matrixWorldNeedsUpdate = true; it.holder.visible = it.on;
-      it.mesh.material = it.see ? seeMat(it) : it.mat;
-      it.line.visible = S.edges && !S.photo && it.p.a >= 1 && !it.see; if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent;
-      it.sb.visible = it.sf.visible = cutting; it.cap.visible = cutting && it.on && !it.see;
+      it.holder.matrixWorldNeedsUpdate = true; it.holder.visible = shown(it);
+      it.mesh.material = it.vg ? ghostMat(it) : it.see ? seeMat(it) : it.mat;
+      it.line.visible = S.edges && !S.photo && it.p.a >= 1 && !it.see && !it.vg; if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent;
+      it.sb.visible = it.sf.visible = cutting; it.cap.visible = cutting && solid(it);
     }
-    if (sel.some((r) => !items[r.k]?.on) || (hov && !items[hov.k]?.on)) { sel = sel.filter((r) => items[r.k]?.on); if (hov && !items[hov.k]?.on) hov = null; drawMarks(); emit('selection', sel); }
-    const shown = new Map(items.map((it) => [it.p.n, it.on]));
-    for (const g of ghostRoot.children) { g.visible = shown.has(g.userData.n) ? shown.get(g.userData.n) : true; }
+    if (sel.some((r) => !shown(items[r.k])) || (hov && !shown(items[hov.k]))) { sel = sel.filter((r) => shown(items[r.k])); if (hov && !shown(items[hov.k])) hov = null; drawMarks(); emit('selection', sel); }
+    const drawn = new Map(items.map((it) => [it.p.n, shown(it)]));
+    for (const g of ghostRoot.children) { g.visible = drawn.has(g.userData.n) ? drawn.get(g.userData.n) : !S.under; }
     if (!cutting) { clip.normal.set(0, 0, -1); clip.constant = 1e9; cutLines.visible = false; }
     else {
       root.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(root), n = S.normal; let lo = Infinity, hi = -Infinity;
@@ -448,7 +466,7 @@ export function createViewer(host, opts = {}) {
       out[k++] = P[i] + (P[j] - P[i]) * t + o.x; out[k++] = P[i + 1] + (P[j + 1] - P[i + 1]) * t + o.y; out[k++] = P[i + 2] + (P[j + 2] - P[i + 2]) * t + o.z; };
     const Mi = new THREE.Matrix4(), nl = new V3();
     for (const it of items) {
-      if (!it.on) continue;
+      if (!shown(it)) continue;
       // the plane in the part's own frame (pose and explode undone), the points found carried back by the same matrix
       const H = it.holder.matrix; Mi.copy(H).invert(); nl.copy(n).transformDirection(Mi);
       const nx = nl.x, ny = nl.y, nz = nl.z, t = new V3().setFromMatrixPosition(H), from = k;
@@ -486,10 +504,10 @@ export function createViewer(host, opts = {}) {
 
   // ---- picking and measuring
   const ray = new THREE.Raycaster();
-  function hitAt(x, y) {
+  function hitAt(x, y, ghosts = false) {        // ghosts: also the parts Alt + wheel made faint
     const r = canvas.getBoundingClientRect();
     ray.setFromCamera({ x: (x - r.left) / r.width * 2 - 1, y: -(y - r.top) / r.height * 2 + 1 }, camera);
-    const vis = items.filter((it) => it.on && !it.see), hits = ray.intersectObjects(vis.map((it) => it.mesh), false).filter((h) => clip.distanceToPoint(h.point) >= -1e-6);
+    const vis = items.filter((it) => solid(it) || (ghosts && it.vg)), hits = ray.intersectObjects(vis.map((it) => it.mesh), false).filter((h) => clip.distanceToPoint(h.point) >= -1e-6);
     const of = (h) => vis.find((it) => it.mesh === h.object), h = hits.find((q) => of(q).p.a >= 1) || hits[0];
     return h ? { h, it: of(h) } : null;
   }
@@ -577,7 +595,7 @@ export function createViewer(host, opts = {}) {
 
   // Highlights: a copy of the face's triangles or the edge's segments, drawn over the part and moving with it.
   function markOf(ref, hover) {
-    const it = items[ref.k]; if (!it || !it.on) return null;
+    const it = items[ref.k]; if (!shown(it) || it.vg) return null;
     if (ref.kind === 'part') { const o = new THREE.Mesh(it.g.geom, hover ? hovFace : selFace); o.renderOrder = 5; return [it, o]; }
     if (ref.kind === 'face') {
       const f = facesOf(it.src).list[ref.i]; if (!f) return null;
@@ -600,7 +618,7 @@ export function createViewer(host, opts = {}) {
     // a picked face, edge or corner lights its whole part faintly, and the face itself strongly: the part is what is
     // selected, the face is what measuring uses
     const whole = new Set(sel.filter((r) => r.kind !== 'part').map((r) => r.k)); for (const r of sel) if (r.kind === 'part') whole.delete(r.k);
-    for (const k of whole) { const it = items[k]; if (it?.on) { const o = new THREE.Mesh(it.g.geom, selPart); o.renderOrder = 4; it.inner.add(o); marks.push(o); } }
+    for (const k of whole) { const it = items[k]; if (shown(it) && !it.vg) { const o = new THREE.Mesh(it.g.geom, selPart); o.renderOrder = 4; it.inner.add(o); marks.push(o); } }
     for (const [r, h] of [...sel.map((r) => [r, false]), ...(hov && !sel.some((s) => sameRef(s, hov)) ? [[hov, true]] : [])]) {
       const m = markOf(r, h); if (m) { m[0].inner.add(m[1]); marks.push(m[1]); }
     }
@@ -696,11 +714,21 @@ export function createViewer(host, opts = {}) {
     button = e.button;
     if (ptrs.size === 1 && boxArmed && e.button === 0) { mode = 'box'; box0 = { x: e.clientX, y: e.clientY }; boxEl = Object.assign(document.createElement('div'), { className: 'cv-zbox' }); host.append(boxEl); return; }
     if (ptrs.size === 1) mode = (e.button === 1 || e.shiftKey || (e.button === 2 && (e.ctrlKey || e.metaKey))) ? 'pan' : (e.altKey || (rimOK && rimAt(e.clientX, e.clientY))) ? 'roll' : 'orbit';
-    if (mode === 'orbit' || mode === 'pan') pivot = pointOn(e.clientX, e.clientY);
+    if (ptrs.size === 1) { if (mode !== 'roll') pivot = pointOn(e.clientX, e.clientY); }
     else { mode = 'pinch'; const p = [...ptrs.values()]; pinch = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); twist = Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x); }
     host.classList.toggle('cv-rolling', mode === 'roll');
   });
+  canvas.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });      // no browser autoscroll on a middle click
+  const over = (x, y) => { at = { x, y }; };
+  let at = null, midAt = null, vgWheel = null, vgRaf = 0;      // at: the pointer over the view; midAt: the last middle click
+  window.addEventListener('keydown', onAlt); window.addEventListener('keyup', onAlt); window.addEventListener('blur', clearGhosts);
+  function onAlt(e) { if (e.key !== 'Alt') return; if (at) e.preventDefault(); if (e.type === 'keyup') clearGhosts(); }      // over the view, Alt does not open Windows' browser menu
   canvas.addEventListener('pointermove', (e) => {
+    over(e.clientX, e.clientY);
+    if (vgs.length && !ptrs.size) {
+      if (!e.altKey) clearGhosts();              // Alt was let go while another frame had the keys
+      else vgRaf ||= requestAnimationFrame(() => { vgRaf = 0; if (at && vgs.length && !hitAt(at.x, at.y, true)) clearGhosts(); });
+    }
     const p = ptrs.get(e.pointerId);
     if (!p) { if (!ptrs.size) { if (rimOK) host.classList.toggle('cv-rim', rimAt(e.clientX, e.clientY)); if (e.pointerType === 'mouse') hoverSoon(e.clientX, e.clientY); } return; }
     const dx = e.clientX - p.x, dy = e.clientY - p.y, a0 = angAt(p.x, p.y); p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
@@ -713,7 +741,7 @@ export function createViewer(host, opts = {}) {
       roll(wrap(t - twist)); twist = t; pan(dx / 2, dy / 2); if (pinch > 0 && d > 0) zoom(pinch / d, (q[0].x + q[1].x) / 2, (q[0].y + q[1].y) / 2); pinch = d;
     }
   });
-  canvas.addEventListener('pointerleave', () => { if (!ptrs.size) host.classList.remove('cv-rim'); hoverAt = null; hover(null); });
+  canvas.addEventListener('pointerleave', () => { if (!ptrs.size) host.classList.remove('cv-rim'); hoverAt = null; at = null; clearGhosts(); hover(null); });
   const lift = (e) => {
     if (!ptrs.has(e.pointerId)) return;
     if (mode === 'box') {
@@ -723,11 +751,22 @@ export function createViewer(host, opts = {}) {
     const tap = ptrs.size === 1 && moved < 6 && e.type === 'pointerup';
     ptrs.delete(e.pointerId); try { canvas.releasePointerCapture(e.pointerId); } catch (x) { /* already released */ }
     mode = ptrs.size === 1 ? 'orbit' : null; pivot = null; host.classList.remove('cv-rolling');
+    if (tap && button === 1) {                   // two quick middle clicks: zoom to fit
+      if (midAt && e.timeStamp - midAt.t < 450 && Math.hypot(e.clientX - midAt.x, e.clientY - midAt.y) < 8) { midAt = null; fitBox(); }
+      else midAt = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+    } else midAt = null;
     if (tap && button === 2) emit('menu', { x: e.clientX, y: e.clientY });
     else if (tap && button === 0) emit('tap', { x: e.clientX, y: e.clientY, shift: e.shiftKey, ctrl: e.ctrlKey || e.metaKey });
   };
   canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift); canvas.addEventListener('lostpointercapture', lift);
   canvas.addEventListener('wheel', (e) => {
+    if (e.altKey && !e.ctrlKey && !e.metaKey) {  // ghosting, one part a notch: a notch is one event or a burst of small ones
+      e.preventDefault(); const d = e.deltaY || e.deltaX; if (!d) return;
+      const w = vgWheel, fresh = !w || e.timeStamp - w.t > 150 || Math.sign(d) !== w.s;
+      if (fresh) vgWheel = { t: e.timeStamp, s: Math.sign(d), sum: 0, last: e.timeStamp };
+      else { w.t = e.timeStamp; w.sum += Math.abs(d) * (e.deltaMode === 1 ? 16 : 1); if (w.sum < 60 || e.timeStamp - w.last < 90) return; w.sum = 0; w.last = e.timeStamp; }
+      ghostStep(e.clientX, e.clientY, d > 0); return;
+    }
     if (opts.wheel === 'ctrl' && !e.ctrlKey && !e.metaKey && !document.fullscreenElement?.contains(host)) return;      // embedded in a scrolling page: plain wheel scrolls the page
     e.preventDefault();
     const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 120 : 1);
@@ -789,13 +828,17 @@ export function createViewer(host, opts = {}) {
     zoomBox(on = true) { boxArmed = !!on; host.classList.toggle('cv-boxing', boxArmed); },
     only(names) { const set = new Set([].concat(names)); for (const it of items) it.on = set.has(it.p.n) || set.has(it.k); apply(); },
     refresh: apply,
+    shown, get under() { return S.under; },
+    // upside down: look at the hidden parts instead of the shown ones. False when nothing is hidden.
+    setUnder(on) { if (on && items.every((it) => it.on)) return false; if (!!on !== S.under) { clearGhosts(); S.under = !!on; apply(); emit('side', S.under ? 'under' : 'up'); } return true; },
+    ghostStep(back) { return at ? ghostStep(at.x, at.y, back) : false; }, clearGhosts, get ghosts() { return vgs.map((it) => it.k); },
     select, hitAt, pointAt, pickAt, toScreen, perPixel, compare, getState, setState, theme,
     get picked() { return picked; }, get selection() { return sel; }, setSelection, toggle, hover, entity, marks, facesOf,
     clearSelection() { setSelection([]); },
     on(ev, f) { (listeners[ev] ||= []).push(f); return () => { listeners[ev] = listeners[ev].filter((g) => g !== f); }; },
     redraw() { dirty = true; },
     renderNow() { renderer.render(scene, camera); },
-    dispose() { disposed = true; ro.disconnect(); renderer.dispose(); canvas.remove(); },
+    dispose() { disposed = true; window.removeEventListener('keydown', onAlt); window.removeEventListener('keyup', onAlt); window.removeEventListener('blur', clearGhosts); ro.disconnect(); renderer.dispose(); canvas.remove(); },
   };
   return api;
 }
