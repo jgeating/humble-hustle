@@ -263,6 +263,9 @@ Inside an article, without a frame:
 `examples/widget.html` shows two in a page. The widget defaults to `ui="min"` (three round buttons, tips, shortcuts;
 selecting and measuring work as on the full page) and leaves the wheel to the page.
 
+The full viewer has a full screen button (top corner, next to the light/dark switch); there a plain wheel always zooms.
+A frame needs `allow="fullscreen"` for it; without that, and on an iPhone, the button is not shown.
+
 Framed, the parent page can drive it with `postMessage({cadview: {id, do, arg}})`: `view`, `section`, `explode`,
 `edges`, `tangent`, `photo`, `ortho`, `only`, `showAll`, `select`, `getState`, `setState`, `selection`, `measure` (the rows the
 panel shows), `snapshot` (answers with the PNG). The frame posts `{cadview: {event: 'load' | 'select' | 'selection', ...}}` back.

@@ -30,6 +30,7 @@ const press = (b, on) => b && b.setAttribute('aria-pressed', on ? 'true' : 'fals
 const ICON = {
   eye: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.6-4.5 7-4.5S15 8 15 8s-2.6 4.5-7 4.5S1 8 1 8z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>',
   shut: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8s2.6-4.5 7-4.5S15 8 15 8s-2.6 4.5-7 4.5S1 8 1 8z" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/><path d="M2.5 13.5l11-11" stroke="currentColor" stroke-width="1.4"/></svg>',
+  full: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 2H14v4.5M14 2L9.5 6.5M6.5 14H2V9.5M2 14l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>',
   fit: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
   cut: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 13.5L13.5 2.5V13.5Z" fill="currentColor" opacity=".55"/></svg>',
   shot: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h3l1.2-2h3.6L11 5h3v8H2z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="9" r="2.3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
@@ -226,6 +227,13 @@ export function mountApp(host, o = {}) {
     const setTheme = (t) => { host.classList.toggle('cv-dark', t === 'dark'); host.classList.toggle('cv-light', t === 'light'); B.theme.innerHTML = ICON[darkNow() ? 'sun' : 'moon']; v.theme(); };
     B.theme = ibtn('moon', 'Light / dark', { onclick: () => { const t = darkNow() ? 'light' : 'dark'; try { localStorage.setItem('cadview.theme', t); } catch (e) { /* private mode */ } setTheme(t); } });
     corner.append(B.theme, B.tips, B.keys);
+    // full screen (full viewer only). Hidden where the browser does not allow it: a frame without allow="fullscreen", an iPhone
+    if (ui === 'full' && document.fullscreenEnabled) {
+      const isFull = () => !!document.fullscreenElement?.contains(host);      // also when the page put a wrapper round us in full screen
+      B.full = ibtn('full', 'Full screen (Esc to leave)', { 'aria-pressed': 'false', onclick: () => (isFull() ? document.exitFullscreen() : host.requestFullscreen()).catch((e) => flash('Full screen was refused: ' + e.message)) });
+      document.addEventListener('fullscreenchange', () => press(B.full, isFull()));
+      corner.append(B.full);
+    }
     try { const t = localStorage.getItem('cadview.theme'); requestAnimationFrame(() => setTheme(t || '')); } catch (e) { requestAnimationFrame(() => setTheme('')); }
   }
   document.addEventListener('pointerdown', (e) => { if (openMenu && !openMenu.pop.parentNode.contains(e.target)) closeMenus(); if (ctx && !ctx.contains(e.target)) closeCtx(); }, true);

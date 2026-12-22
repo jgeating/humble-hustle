@@ -103,11 +103,13 @@ export function openSketch(host, opt) {
   const listFly = el('div', { class: 'cv-sk-list', hidden: true, role: 'listbox', 'aria-label': 'Sketches' });
   const theme = [...host.classList].filter((c) => c === 'cv-dark' || c === 'cv-light').join(' ');
   const root = el('div', { class: `cv cv-sk ${theme}`, role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Sketch' }, bar, board, hintEl, sendPanel, helpPanel, listFly);
-  document.body.append(root); opt.tips?.(root);
+  // on the body, or on the full-screen element while there is one: the browser draws nothing outside it
+  const home = () => { const p = document.fullscreenElement || document.body; if (root.parentNode !== p) p.append(root); };
+  home(); opt.tips?.(root); document.addEventListener('fullscreenchange', home);
   // the toolbar must be the topmost thing where it is drawn: if anything covers it, say so and lift the layer again
   function checkOnTop() {
     const r = bar.getBoundingClientRect(), hit = r.width && document.elementFromPoint(r.left + Math.min(40, r.width / 2), r.top + r.height / 2);
-    if (hit && !root.contains(hit)) { console.error('cadview sketch: toolbar covered by', hit); document.body.append(root); root.style.zIndex = '2147483647'; }
+    if (hit && !root.contains(hit)) { console.error('cadview sketch: toolbar covered by', hit); root.parentNode.append(root); root.style.zIndex = '2147483647'; }
     return !hit || root.contains(hit);
   }
 
@@ -457,7 +459,7 @@ export function openSketch(host, opt) {
     if (closed) return;
     if (cur?.dirty) { setStatus('saving'); await save(cur); if (cur.dirty) { setStatus('not saved yet: the server did not answer. Done again closes anyway.', true); cur.dirty = false; return; } }
     closed = true; ro.disconnect();
-    window.removeEventListener('keydown', onKey, true); window.removeEventListener('keyup', onKeyUp, true); window.removeEventListener('beforeunload', onUnload);
+    window.removeEventListener('keydown', onKey, true); window.removeEventListener('keyup', onKeyUp, true); window.removeEventListener('beforeunload', onUnload); document.removeEventListener('fullscreenchange', home);
     root.remove(); setTimeout(() => urls.forEach((u) => URL.revokeObjectURL(u)), 1000);
     opt.onClose?.(meta && cur ? { set: meta.set, view: meta.view, n: cur.n } : null);
   }

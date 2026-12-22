@@ -728,7 +728,7 @@ export function createViewer(host, opts = {}) {
   };
   canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift); canvas.addEventListener('lostpointercapture', lift);
   canvas.addEventListener('wheel', (e) => {
-    if (opts.wheel === 'ctrl' && !e.ctrlKey && !e.metaKey) return;      // embedded in a scrolling page: plain wheel scrolls the page
+    if (opts.wheel === 'ctrl' && !e.ctrlKey && !e.metaKey && !document.fullscreenElement?.contains(host)) return;      // embedded in a scrolling page: plain wheel scrolls the page
     e.preventDefault();
     const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 120 : 1);
     // one raycast per gesture: the point is kept while the cursor stays put and the wheel keeps turning

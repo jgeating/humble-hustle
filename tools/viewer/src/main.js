@@ -49,7 +49,7 @@ if (typeof customElements !== 'undefined' && !customElements.get('cad-view')) {
   customElements.define('cad-view', class extends HTMLElement {
     connectedCallback() {
       if (this.app) return; addStyle();
-      if (!this.style.display) this.style.display = 'block';
+      if (!this.style.display) this.style.display = 'flex';           // the view grows to the element's height
       if (!this.style.height && !this.getAttribute('height')) this.style.height = '420px';
       const o = options((k) => this.getAttribute(k));
       if (o.src) o.src = new URL(o.src, document.baseURI).href;

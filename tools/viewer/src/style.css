@@ -7,6 +7,8 @@
   position: relative; display: flex; flex-direction: column; min-height: 0; overflow: hidden;
   background: var(--cv-bg); color: var(--cv-ink); font: 13px/1.4 var(--cv-f); font-variant-numeric: tabular-nums;
 }
+/* a page may set display: block on the element; in full screen the view must still grow to the bottom */
+.cv:fullscreen { display: flex !important; }
 /* dark: the page's or the system's, unless the viewer's own switch (cv-light / cv-dark on .cv) says otherwise */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cv:not(.cv-light) {
   --cv-bg: #0a0e0d; --cv-panel: #121816; --cv-soft: #1a2220; --cv-ink: #e8eeeb; --cv-muted: #8d9894; --cv-line: #222b28; --cv-accent: #3cc2b4; --cv-accent-ink: #06110f;

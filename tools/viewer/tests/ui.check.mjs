@@ -46,6 +46,11 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify({ models: [{ id: 'joint', title: 'Joint', versions: [{ v: 1, file: 'examples/joint.cvz?v=1' }, { v: 2, file: 'examples/joint.cvz?v=2' }] }] }));
   }
+  if (u.pathname === '/article.html') {                // the widget in a scrolling page: the wheel is the page's until full screen
+    res.writeHead(200, { 'Content-Type': 'text/html' });
+    return res.end(`<!doctype html><body style="margin:0;height:3000px"><script type="module" src="/dist/cadview.js"></script>
+      <cad-view src="/examples/joint.cvz" ui="full" mode="internal" sketchpad="${DEAD}" style="display:block;height:600px"></cad-view>`);
+  }
   const f = normalize(join(ROOT, decodeURIComponent(u.pathname === '/' ? '/index.html' : u.pathname)));
   if (!f.startsWith(ROOT)) { res.writeHead(403); return res.end(); }
   try { const b = await readFile(f); res.writeHead(200, { 'Content-Type': TYPES[extname(f)] || 'application/octet-stream' }); res.end(b); }
@@ -165,6 +170,28 @@ async function versionsAndModes() {
   await ctx.close();
 }
 
+// full screen: the button fills the screen from inside an article, a plain wheel then zooms, sketch mode is drawn there
+// and survives leaving
+async function fullScreen() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage();
+  await page.goto(`http://127.0.0.1:${PORT}/article.html`);
+  await page.waitForFunction(() => document.querySelector('cad-view')?.app?.viewer?.model);
+  const zoomed = async () => { const z = () => page.evaluate(() => JSON.stringify(document.querySelector('cad-view').app.viewer.getState())); const a = await z(); await page.mouse.move(700, 400); await page.mouse.wheel(0, -200); await page.waitForTimeout(400); return (await z()) !== a; };
+  check(!(await zoomed()), 'full screen: before it, a plain wheel in an article is left to the page');
+  const b = page.getByRole('button', { name: /^Full screen/ });
+  await b.click(); await page.waitForTimeout(500);
+  const f = await page.evaluate(() => { const h = document.querySelector('cad-view'), r = h.getBoundingClientRect(), m = h.querySelector('.cv-view').getBoundingClientRect(); return { on: document.fullscreenElement === h, bottom: m.bottom, w: r.width, h: r.height, iw: innerWidth, ih: innerHeight }; });
+  check(f.on && f.w === f.iw && f.h === f.ih && Math.abs(f.bottom - f.ih) < 2, `full screen: the viewer fills it (${f.w} x ${f.h} of ${f.iw} x ${f.ih}, the view down to ${f.bottom})`);
+  check((await b.getAttribute('aria-pressed')) === 'true' && await zoomed(), 'full screen: button pressed, a plain wheel zooms');
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT });
+  await page.keyboard.press('Shift+S'); await page.waitForSelector('.cv-sk'); await page.waitForTimeout(600);
+  const top = () => page.evaluate(() => { const s = document.querySelector('.cv-sk'), r = s.getBoundingClientRect(), h = document.elementFromPoint(r.left + 40, r.top + 15); return !!h && s.contains(h); });
+  check(await top(), 'full screen: sketch mode is drawn on top');
+  await page.evaluate(() => document.exitFullscreen()); await page.waitForTimeout(500);
+  check(await top(), 'full screen: sketch mode stays after leaving');
+  await ctx.close();
+}
+
 try {
   if (LIVE) {
     const up = await fetch('http://127.0.0.1:8779/api/ping').then((r) => r.ok).catch(() => false);
@@ -173,10 +200,14 @@ try {
     await run('live', { width: 1280, height: 800 }, LIVE, true, { headers: accessHeaders(), expect: up ? 'server' : 'browser' });
   } else {
   const solo = `http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&sketchpad=${DEAD}`;
-  await run('standalone', { width: 1280, height: 800 }, solo, false);
-  await run('standalone', { width: 2560, height: 1300 }, solo, false);
-  await run('framed', { width: 2560, height: 1300 }, `http://localhost:${PORT}/frame-outer.html`, true);
-  await run('framed', { width: 1100, height: 760 }, `http://localhost:${PORT}/frame-outer.html`, true);
+  // side by side, each in its own browser context; the timed one alone, after them
+  await Promise.all([
+    run('standalone', { width: 1280, height: 800 }, solo, false),
+    run('standalone', { width: 2560, height: 1300 }, solo, false),
+    run('framed', { width: 2560, height: 1300 }, `http://localhost:${PORT}/frame-outer.html`, true),
+    run('framed', { width: 1100, height: 760 }, `http://localhost:${PORT}/frame-outer.html`, true),
+    fullScreen(),
+  ]);
   await versionsAndModes();
   }
 } finally { await browser.close(); server.close(); }
