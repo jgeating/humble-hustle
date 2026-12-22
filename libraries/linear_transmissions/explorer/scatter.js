@@ -66,7 +66,8 @@ function col(v) { // the grouping's own colour, else a fixed palette by frequenc
 window.MQUICK = window.MQUICK || [{ label: "View", sel: "#rail [data-p]" }, { label: "Buy", sel: "#rail [data-r]" }, { label: "Colour", sel: "#rail [data-c]" }]; // phone quick bar (mobile.js)
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const fmt = (v) => v == null ? "–" : typeof v !== "number" ? esc(v) : Math.abs(v) >= 1000 ? v.toLocaleString("en-US", { maximumFractionDigits: 0 }) : +v.toPrecision(3) + "";
+// k: the field; a field whose 4th entry is "plain" (a year) keeps its digits together
+const fmt = (v, k) => v == null ? "–" : k && F(k)[3] === "plain" ? String(v) : typeof v !== "number" ? esc(v) : Math.abs(v) >= 1000 ? v.toLocaleString("en-US", { maximumFractionDigits: 0 }) : +v.toPrecision(3) + "";
 const F = (k) => CFG.fields[k];
 const val = (r, k) => { const v = F(k)[2](r); return typeof v === "number" && Number.isFinite(v) ? v : null; };
 
@@ -254,10 +255,10 @@ function draw() {
   zr.hidden = !Z;
   g.font = "11px system-ui"; g.strokeStyle = line; g.fillStyle = mut; g.lineWidth = 1;
   let last = -1e9; // grid lines stay; tick labels that would collide (narrow phone charts) are skipped
-  for (const v of ticks(sx)) { const x = sx.f(v), lab = fmt(v), w = g.measureText(lab).width; g.beginPath(); g.moveTo(x, T); g.lineTo(x, H - B); g.stroke();
+  for (const v of ticks(sx)) { const x = sx.f(v), lab = fmt(v, S.x), w = g.measureText(lab).width; g.beginPath(); g.moveTo(x, T); g.lineTo(x, H - B); g.stroke();
     if (x - w / 2 > last + 6) { g.textAlign = "center"; g.fillText(lab, x, H - B + 14); last = x + w / 2; } }
   last = 1e9;
-  for (const v of ticks(sy)) { const y = sy.f(v); g.beginPath(); g.moveTo(L, y); g.lineTo(W - R, y); g.stroke(); if (last - y > 14) { g.textAlign = "right"; g.fillText(fmt(v), L - 6, y + 4); last = y; } }
+  for (const v of ticks(sy)) { const y = sy.f(v); g.beginPath(); g.moveTo(L, y); g.lineTo(W - R, y); g.stroke(); if (last - y > 14) { g.textAlign = "right"; g.fillText(fmt(v, S.y), L - 6, y + 4); last = y; } }
   g.fillStyle = ink; g.textAlign = "center"; g.font = "600 12px system-ui";
   g.fillText(`${F(S.x)[0]}${F(S.x)[1] ? " [" + F(S.x)[1] + "]" : ""}`, (L + W - R) / 2, H - 8);
   g.save(); g.translate(14, (T + H - B) / 2); g.rotate(-Math.PI / 2); g.fillText(`${F(S.y)[0]}${F(S.y)[1] ? " [" + F(S.y)[1] + "]" : ""}`, 0, 0); g.restore();
@@ -288,7 +289,7 @@ function draw() {
   const near = (cx, cy, rad) => { const b = cv.getBoundingClientRect(), mx = cx - b.left, my = cy - b.top; let best = null, bd = rad * rad;
     for (const p of S.pts) { const d = (p.x - mx) ** 2 + (p.y - my) ** 2; if (d < bd) { bd = d; best = p; } } return best; };
   const show = (best, e) => { const tip = $("tip"); S.hov = best && best.r; if (!best) { tip.hidden = true; return; }
-    tip.hidden = false; tip.innerHTML = tipOf(best.r) + `<div class="tv">${esc(F(S.x)[0])} ${fmt(val(best.r, S.x))} · ${esc(F(S.y)[0])} ${fmt(val(best.r, S.y))}</div>`;
+    tip.hidden = false; tip.innerHTML = tipOf(best.r) + `<div class="tv">${esc(F(S.x)[0])} ${fmt(val(best.r, S.x), S.x)} · ${esc(F(S.y)[0])} ${fmt(val(best.r, S.y), S.y)}</div>`;
     tip.style.left = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = Math.min(e.clientY + 14, innerHeight - tip.offsetHeight - 8) + "px"; };
   cv.onmousemove = (e) => { if (!S.touch) show(near(e.clientX, e.clientY, 10), e); };
   cv.onmouseleave = () => { if (!S.touch) { $("tip").hidden = true; S.hov = null; } };
@@ -327,7 +328,7 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
 function table() {
   const ks = CFG.table.filter((k) => !(CFG.buy && F(k)[0] === "Price")); // the Price column already says it
   const priced = (r) => CFG.buy && (CFG.buy(r) || {}).price != null, has = (r) => (val(r, ks[0]) == null ? 2 : 0) + (priced(r) ? 0 : 1), rs = visible().sort((a, b) => has(a) - has(b)); // rows with a size and a price first
-  const ROWS = 250, rowOf = (r) => `<tr data-i="${r._i}"><td><i class="dot" style="background:${col(gv(r))}"></i>${esc(gv(r))}</td><td class="mk">${esc(r.vendor || r.supplier)}</td><td class="nm">${esc(r.name || r.part_number)}</td>${CFG.buy ? `<td class="n">${(CFG.buy(r) || {}).price != null ? money(CFG.buy(r).price) + esc(CFG.buy(r).unit || "") : "–"}</td><td><i class="dot" style="background:${RT(r)[1]}"></i>${RT(r)[0]}</td>` : ""}${ks.map((k) => `<td class="n">${fmt(val(r, k))}</td>`).join("")}<td class="fl" title="${esc(doubtsOf(r).join("\n"))}">${doubtsOf(r).length || ""}</td></tr>`;
+  const ROWS = 250, rowOf = (r) => `<tr data-i="${r._i}"><td><i class="dot" style="background:${col(gv(r))}"></i>${esc(gv(r))}</td><td class="mk">${esc(r.vendor || r.supplier)}</td><td class="nm">${esc(r.name || r.part_number)}</td>${CFG.buy ? `<td class="n">${(CFG.buy(r) || {}).price != null ? money(CFG.buy(r).price) + esc(CFG.buy(r).unit || "") : "–"}</td><td><i class="dot" style="background:${RT(r)[1]}"></i>${RT(r)[0]}</td>` : ""}${ks.map((k) => `<td class="n">${fmt(val(r, k), k)}</td>`).join("")}<td class="fl" title="${esc(doubtsOf(r).join("\n"))}">${doubtsOf(r).length || ""}</td></tr>`;
   $("v-table").innerHTML = `<table id="vt"><thead><tr><th>${esc(G().label)}</th><th>Maker</th><th>Model</th>${CFG.buy ? "<th>Price</th><th>How to buy</th>" : ""}${ks.map((k) => `<th>${esc(F(k)[0])}${F(k)[1] ? "<br><small>" + esc(F(k)[1]) + "</small>" : ""}</th>`).join("")}<th>Doubts</th></tr></thead><tbody>
     ${rs.slice(0, ROWS).map(rowOf).join("")}</tbody></table><p class="legend" id="vtn"></p>`;
   const t = $("vt"), o = CFG.buy ? 5 : 3;
