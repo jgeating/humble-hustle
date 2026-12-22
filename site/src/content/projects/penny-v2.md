@@ -1,52 +1,93 @@
 ---
-title: "Penny v2 (Kinetik)"
+title: "Penny v2"
 ---
 
-*2017–2018 · Generation 2 ("Kinetik") — Three-wheel belt-driven continuous-rotation swerve drive.*
+<link rel="stylesheet" href="/projects/penny.css">
 
-<video controls playsinline preload="none" poster="/projects/vid/penny-v2-swerve-poster.jpg">
+<div class="pn-split">
+<div class="pn-lede">
+
+The second Penny, called Kinetik, swapped the roller wheels for three rubber wheels that each steer and drive. That gave it real grip in every direction. It was also tall, shaky and easier to tip.
+
+| | |
+|---|---|
+| **Built** | 2017–2018, first with a Drexel University senior design team, then reworked |
+| **Wheels** | Three, each steering and driving on its own |
+| **Motors** | Six: three to steer, three to drive |
+| **Weight** | About 40 kg (88 lb) |
+| **Made to carry** | 136 kg (300 lb) |
+
+</div>
+<div>
+
+<video controls playsinline preload="none" poster="/projects/vid/penny-v2-swerve-poster.jpg" aria-label="Penny v2 driving on a tennis court" width="1280" height="720">
   <source src="/projects/vid/penny-v2-swerve.mp4" type="video/mp4" />
 </video>
 
-*Penny v2 ("Kinetik") flat-ground testing on three independently steered and driven rubber wheels ([watch on YouTube ↗](https://www.youtube.com/watch?v=b__uUMvS63U)).*
+*Testing on flat ground ([on YouTube](https://www.youtube.com/watch?v=b__uUMvS63U)).*
 
-## Putting steered rubber on the ground
+</div>
+</div>
 
-Replacing shredded omniwheels with swerve modules — where every wheel both drives and steers continuously through 360° — put full rubber tread on the floor in every direction. Keeping three corners for v2 guaranteed all three wheels touched uneven ground without suspension while cutting module count and cost by a quarter compared to a four-corner build.
+<div class="pn-split">
+<div>
 
-![Triangular three-wheel swerve platform with clear acrylic top deck showing three belt-driven steering axes.](./img/penny-v2-hero.jpg)
+## Wheels that steer all the way around
 
-*Penny v2 ("Kinetik"), a triangular aluminum-and-acrylic three-wheel swerve platform originally built with a Drexel Senior Design team and later reworked with new VESC electronics, encoders, and wheels.*
+A wheel that can point any way and also drive is called a swerve module. A motor on the frame turned each one by belt. Power and data reached the wheel through a slip ring, a rotating joint that lets it turn forever without twisting a wire.
 
-Each corner used a chassis-mounted yaw motor driving a vertical steering shaft via timing belt, with a 4-wire slip ring (48 V, GND, CANH, CANL) passing power and CAN down to the rotating caster fork so the drive wheel could spin endlessly without wrapping wires.
+Three wheels always touch the ground, even on a rough floor, so it needed no suspension. It also meant one module fewer to build than with four.
 
-![Close-up of the v2 swerve caster fork, timing-belt drive reduction, and swinging outboard drive motor.](./img/penny-v2-module.jpg)
+</div>
+<div>
 
-*One v2 corner module beneath the deck, where the drive motor rode outboard on the steered fork and drove the wheel through a toothed belt.*
+![One wheel module under the deck, with its drive motor hanging off the side.](./img/penny-v2-module.jpg)
 
-| Parameter | Penny v2 ("Kinetik") |
+*One module. The drive motor hangs off the side and swings around with the wheel.*
+
+</div>
+</div>
+
+<div class="pn-split">
+<div>
+
+## Finding a tire that lasts
+
+| Tire | What happened |
 |---|---|
-| **Kinematics** | 3-wheel independent swerve (6 actuators total: 3 steer, 3 drive) |
-| **Mass & Rating** | ~40 kg (88 lb) curb mass; 136 kg (300 lb) deck load rating |
-| **Pass-through** | 4-circuit slip rings (48 V, GND, CANH, CANL) for unlimited yaw |
-| **Control** | Position-controlled yaw with motion profiling; velocity-controlled VESC drive; [Gen 1 Arduino Due shield](/projects/penny/pcbas/) |
+| **Soft, air-filled** | Best grip and ride, but the cheap hubs weren’t round and tore themselves apart |
+| **Hard scooter wheels** | Tough and round, but they skidded in every hard turn |
+| **Soft solid rubber** (Colson) | The one that stayed: round, with enough grip |
 
-## The wheel compound trials
+</div>
+<div>
 
-Getting three steered wheels to grip predictably without tearing apart took three rounds of tire testing:
+![An air-filled tire fitted in a v2 wheel module.](./img/penny-v2-pneu-wheel.jpg)
 
-![Early pneumatic wheel mounted in the v2 swerve fork.](./img/penny-v2-pneu-wheel.jpg)
+*Trying the air-filled tire.*
 
-*Testing a soft 65A pneumatic tire inside the v2 fork before settling on concentric 65A Colson industrial wheels.*
+</div>
+</div>
 
-- **65A pneumatic hubs:** Best grip and ride compliance, but cheap off-the-shelf hubs ran eccentric and tore themselves apart under side-scrub loads.
-- **86A polyurethane scooter wheels:** Concentric and tough, but far too hard — skidded across smooth floors whenever carving hard.
-- **65A Colson industrial wheels:** The workable middle ground — true geometry with enough tread grip to hold flat-ground corners.
+<div class="pn-split">
+<div>
 
-## What limited v2
+## What held it back
 
-1. **Outboard swinging motor inertia.** Hanging the heavy drive motor off the side of each steering fork created large offset inertia that shook the chassis during fast steering reversals and left swinging motor cans exposed beneath the deck.
-2. **High center of gravity and triangular tip lines.** Stacking steering pulleys above hanging caster forks pushed the rider high off the floor, and a triangular footprint leaves narrower roll-over margins along its three flat edges than a square four-corner stance.
-3. **Heading overshoot without robot-level profiling.** Early yaw control slammed robot inertia past setpoints until motion profiling was added across yaw and drive states.
+- **Swinging motors.** The heavy drive motors hung off the side of each wheel. Every quick change of direction shook the whole deck.
+- **Too tall, on three corners.** The rider stood high above the floor, and a triangle tips more easily than a square.
+- **It overshot its turns.** Until the software learned to speed up and slow down smoothly, it spun past where it was told to stop.
 
-Those lessons pointed directly to [Penny v3](/projects/penny/v3/): four corners for symmetric standing stability, hub motors recessed into the frame to drop deck height to 128 mm, and load-cell footpads for hands-free riding.
+## What came next
+
+Four wheels, a much lower deck, and pads that feel how you stand: [v3](/projects/penny/v3/).
+
+</div>
+<div>
+
+![Penny v2: a triangular platform with a clear top.](./img/penny-v2-hero.jpg)
+
+*The whole platform. The three steering pulleys sit on top, one at each corner.*
+
+</div>
+</div>

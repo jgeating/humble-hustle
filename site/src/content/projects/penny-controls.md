@@ -89,8 +89,8 @@ Penny sends its readings to a web page over Wi-Fi: weight on each foot, the lean
 </div>
 <div>
 
-<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/vid/penny-v4-dash-playback-poster.jpg" aria-label="The Penny dashboard playing back a ride" width="1080" height="624">
-  <source src="/projects/vid/penny-v4-dash-playback.mp4" type="video/mp4" />
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/vid/penny-v4-dash-ride-poster.jpg" aria-label="The Penny dashboard playing back a ride" width="1080" height="624">
+  <source src="/projects/vid/penny-v4-dash-ride.mp4" type="video/mp4" />
 </video>
 
 *The dashboard playing back a sideways ride from December 2026. Circles show how the weight on each sensor changes.*

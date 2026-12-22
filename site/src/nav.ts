@@ -13,7 +13,8 @@
 // of several Markdown docs, and only when the owner asks for them.
 import { existsSync, readdirSync } from 'node:fs';
 
-export type Tab = { slug: string; title: string; doc?: string; embed?: string; from?: string; md?: string; soon?: boolean }; // from: repo file an embed is copied from; soon: placeholder
+export type Tab = { slug: string; title: string; doc?: string; embed?: string; from?: string; md?: string; soon?: boolean; under?: string; note?: string; menuGroup?: string }; // from: repo file an embed is copied from; soon: placeholder
+// under: slug of the tab whose dropdown this page sits in (it gets no tab of its own); note: small text beside it there, menuGroup: a heading in the dropdown.
 export type Page = { slug: string; title: string; blurb: string; tabs: Tab[]; group?: string; bare?: boolean; heading?: string };
 // heading: the name an embedded page shows in its own bar (default: title). The gate checks the page says exactly this.
 // group: sidebar subheading (Libraries). bare: set by the build for an embed page (see RULE above).
@@ -63,7 +64,13 @@ const ALL: Section[] = [
         { slug: '', title: 'Overview', md: 'knob' } ] },
       { slug: 'robot-arm', title: 'Robot arm', blurb: 'A seven-joint arm, designed by Josh with a team of AI agents: the story so far.', tabs: [
         { slug: '', title: 'Story', doc: 'projects/robot-arm/STORY.md' },
-        { slug: 'bake-off', title: 'Bake-off', doc: 'projects/robot-arm/BAKEOFF.md' } ] },
+        { slug: 'bake-off', title: 'Bake-offs', doc: 'projects/robot-arm/bakeoffs/index.md' },
+        // each bake-off is its own page, and so is each round of one (owner, 2026-12-22); newest first
+        { slug: 'bake-off/whole-arm-round-2', title: 'Round 2', under: 'bake-off', menuGroup: 'The whole arm', note: 'running now', doc: 'projects/robot-arm/bakeoffs/whole-arm-round-2.md' },
+        { slug: 'bake-off/whole-arm-round-1', title: 'Round 1', under: 'bake-off', menuGroup: 'The whole arm', note: 'Dec 22', doc: 'projects/robot-arm/BAKEOFF.md' },
+        { slug: 'bake-off/shoulder-clamp', title: 'The shoulder clamp', under: 'bake-off', note: 'Dec 20', doc: 'projects/robot-arm/bakeoffs/shoulder-clamp.md' },
+        { slug: 'bake-off/sidestepping-arm', title: 'The sidestepping arm', under: 'bake-off', note: 'Dec 17', doc: 'projects/robot-arm/bakeoffs/sidestepping-arm.md' },
+        { slug: 'bake-off/tubes-and-elbow', title: 'Tubes, elbow and wrist', under: 'bake-off', note: 'Dec 17', doc: 'projects/robot-arm/bakeoffs/tubes-and-elbow.md' } ] },
     ],
   },
 ];

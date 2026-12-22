@@ -2,48 +2,91 @@
 title: "Penny v3"
 ---
 
-*2018–2023 · Generation 3 — Low-profile four-wheel steered hub-motor swerve and dual load-cell footpads.*
+<link rel="stylesheet" href="/projects/penny.css">
 
-<video controls playsinline preload="none" poster="/projects/vid/penny-v3-sampler-poster.jpg">
+<div class="pn-split">
+<div class="pn-lede">
+
+The third Penny had four wheels, a low deck, and the first pads that let you steer by shifting your weight. It proved the idea works. Then hard riding melted its motors.
+
+| | |
+|---|---|
+| **Built** | 2018–2023 |
+| **Size** | 615 mm (24 in) square, deck 128 mm (5 in) high |
+| **Wheels** | Four, with a motor inside each one, steered by belts |
+| **Battery** | 48 lithium-ion cells, 12 in series, 50.4 V full |
+| **Steered by** | Two foot pads on eight load cells (sensors that measure weight) |
+
+</div>
+<div>
+
+<video controls playsinline preload="none" poster="/projects/vid/penny-v3-sampler-poster.jpg" aria-label="Penny v3 driving on an outdoor court" width="1280" height="720">
   <source src="/projects/vid/penny-v3-sampler.mp4" type="video/mp4" />
 </video>
 
-*Penny v3 flat-ground agility test using four independently steered hub motors inside a 128 mm tall frame ([watch on YouTube ↗](https://www.youtube.com/watch?v=MCckQ3_P2LU)).*
+*An agility test ([on YouTube](https://www.youtube.com/watch?v=MCckQ3_P2LU)).*
 
-## Dropping the deck and moving to four corners
+</div>
+</div>
 
-Moving from three wheels to four transformed how the platform felt under a standing rider. Instead of three tall caster forks hanging underneath a triangular plate, Penny v3 recessed four electric-skateboard hub motors inside cutouts in a 128 mm (5.0 in) tall box frame — dropping standing deck height and squaring out the tip polygon around the rider's feet.
+<div class="pn-split">
+<div>
 
-![Penny v3 with footpads removed, showing the four corner turrets, 12S4P battery pack, and eight button load cells along the frame.](./img/penny-v3-hero.jpg)
+## Low and square
 
-*Penny v3 with its footpads removed, showing four corner steering turrets, a central 12S4P battery pack, and eight button load cells along the 615 mm frame.*
+v2 stood tall on three corners. v3 set four wheels into cutouts in a flat box, so the rider stands close to the ground with a wheel near each corner. The wheels came from electric skateboards, with the motor built in.
 
-![Underside of Penny v3 stood on edge, showing the four belt-steered hub-motor modules and eccentric belt tensioners.](./img/penny-v3-underside.jpg)
+</div>
+<div>
 
-*Underside of Penny v3 showing four wide hub-motor wheels recessed into the bottom plate and steered via timing belts with curved eccentric tensioners.*
+![Penny v3 with its foot pads off, showing the four corners and the battery in the middle.](./img/penny-v3-hero.jpg)
 
-| Parameter | Penny v3 |
-|---|---|
-| **Footprint & Height** | 615 mm (24.2 in) width, 443.2 mm (17.45 in) wheel-to-wheel, 128 mm (5.0 in) deck height |
-| **Drivetrain** | 4× independently belt-steered hub motors + VESC controllers + custom slip rings |
-| **Power** | 12S4P Li-ion pack (44–50.4 V) + 48 V to 12 V / 5 V DC-DC converter |
-| **Rider Interface** | Dual 152 × 340 mm (6 × 13.4 in) footpads on 8× Sparkfun TAS606 (350 Ω) load cells + BNO055 IMU |
+*Foot pads off: a wheel module in each corner, the battery in the middle.*
 
-## Hands-free control: dual instrumented footpads
+</div>
+</div>
 
-To move beyond handheld RC sticks, Penny v3 added dual force-sensing footpads (iterated across 2019 BU and 2021 Drexel gimbal-pad studies). Four TAS606 strain-gauge button load cells under each 152 × 340 mm footplate measured vertical force distribution across both feet — turning forward lean, sideways weight transfer, and opposing foot twist into planar velocity and spin commands stabilized by a BNO055 9-axis IMU:
+<div class="pn-split">
+<div>
 
-<video controls playsinline preload="none" poster="/projects/vid/penny-v3-recap-poster.jpg">
+## Steering with your feet
+
+Each foot stood on its own pad with four sensors under it. Lean forward to go forward, put weight on one foot to go sideways, twist your feet to turn. A motion sensor helped keep it steady. v4 still works this way.
+
+</div>
+<div>
+
+<video controls playsinline preload="none" poster="/projects/vid/penny-v3-recap-poster.jpg" aria-label="Short clips of Penny from 2015 to 2023" width="854" height="480">
   <source src="/projects/vid/penny-v3-recap.mp4" type="video/mp4" />
 </video>
 
-*Progression recap from 2015 to 2023 ending with hands-free weight-shift riding on Penny v3 ([watch on YouTube ↗](https://www.youtube.com/watch?v=rDSnNYSkQrA)).*
+*From 2015 to 2023, ending with riding v3 by weight shift ([on YouTube](https://www.youtube.com/watch?v=rDSnNYSkQrA)).*
 
-## Why v3 forced a clean-sheet v4 redesign
+</div>
+</div>
 
-Penny v3 proved four-wheel weight-shift riding worked, but pushing it hard hit a thermal wall: the sealed hub motors had no good heat path out of their stators, so they overheated and melted the stator coil insulation.
+<div class="pn-split">
+<div>
 
-The clean-sheet upgrade to [Penny v4](/projects/penny/hardware/) targeted two things directly:
+## What broke
 
-1. **Pneumatic tires for grip and built-in compliance.** Moving from solid polyurethane hub sleeves to 6 in (156 mm) pneumatic tires delivered a much higher coefficient of friction and natural suspension over floor seams and rough pavement.
-2. **A real thermal path with active fan cooling.** Switching to frameless CubeMars RO-100 stators mounted directly into machined aluminum housings — paired with an added cooling fan — pulls heat out of the windings so the platform can be ridden hard without melting stator insulation like v3 did. (See the full [Electronics page](/projects/penny/pcbas/) for how the control electronics evolved alongside the chassis.)
+The wheel motors were sealed, so their heat had nowhere to go. Pushed hard, they got hot enough to melt the insulation on their own windings.
+
+## What came next
+
+[v4](/projects/penny/hardware/) changed two things first:
+
+- **A way out for the heat.** Open motors clamped into aluminum, with a fan.
+- **Air-filled tires.** Far more grip than v3’s hard wheels, and a softer ride over cracks.
+
+Before that design settled, there was a detour: a [twisted belt](/projects/penny/v4-twisted-belt/).
+
+</div>
+<div>
+
+![The underside of Penny v3, with four wide wheels set into the bottom plate.](./img/penny-v3-underside.jpg)
+
+*From below: four wide wheels, each steered by a belt.*
+
+</div>
+</div>

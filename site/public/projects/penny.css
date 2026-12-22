@@ -7,6 +7,7 @@
 .pn-split > div { min-width: 0; }
 .pn-split > div > :first-child { margin-top: 0; }
 @media (min-width: 1100px) { .pn-split { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pn-split img { max-height: 620px; width: auto; }
 .pn-lede > p:first-child { font-size: 19px; line-height: 1.55; }
 .pn-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: var(--prose); gap: 10px; margin: 18px 0; }
 .pn-tiles div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
@@ -63,3 +64,4 @@ a.pn-card:hover { border-color: var(--accent); text-decoration: none; }
   .pn-sl label { grid-template-columns: 7.2em minmax(0, 1fr) 5.4em; font-size: 12.5px; gap: 8px; }
   .pn-two { gap: 8px; } .pn-two text { font-size: 24px; } .pn-box { padding: 11px; }
 }
+.pn-3d cad-view:not(:fullscreen) .cv-main { min-height: 385px; }

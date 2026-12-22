@@ -12,15 +12,17 @@ export function getStaticPaths() {
 
 }
 const { s, p, t } = Astro.props;
-const tabs = withComments(p.tabs, p.bare).map((x) => ({ href: pageUrl(s.slug, p.slug, x.slug), title: x.title, on: x.slug === t.slug }));
+const all = withComments(p.tabs, p.bare), link = (x) => ({ href: pageUrl(s.slug, p.slug, x.slug), title: x.title, on: x.slug === t.slug });
+const tabs = all.filter((x) => !x.under).map((x) => ({ ...link(x), menu: all.filter((k) => k.under && k.under === x.slug).map((k) => ({ ...link(k), note: k.note, group: k.menuGroup })) }));
+const name = t.menuGroup ? `${t.menuGroup}, ${t.title.toLowerCase()}` : t.title;
 const entry = t.comments ? undefined : t.doc ? await getEntry('docs', t.doc) : t.md ? await getEntry('projects', t.md) : undefined;
 const Content = entry ? (await render(entry)).Content : null;
 ---
-<Shell title={`${t.slug ? t.title + ' · ' : ''}${p.title}`} description={p.blurb} section={s.slug} page={p.slug}
+<Shell title={`${t.slug ? name + ' · ' : ''}${p.title}`} description={p.blurb} section={s.slug} page={p.slug}
   pageName={p.heading ?? p.title} heading={p.bare ? undefined : p.title} crumb={[{ href: url(s.slug + '/'), title: s.title }]} tabs={p.bare ? [] : tabs} embed={t.embed ? url(t.embed) : undefined}>
   {t.comments ? <Comments endpoint={COMMENTS.endpoint} sitekey={COMMENTS.sitekey} page={pageUrl(s.slug, p.slug).replace(/^.*?(\/[^/]+\/[^/]+\/)$/, '$1')} />
   : t.soon ? <p class="placeholder">Coming soon.</p> : <>
   {t.md && entry?.data.status && <p class="placeholder">{entry.data.status}</p>}
-  {Content ? <article class="prose"><Content /></article> : <p class="muted">This page has no content yet.</p>}</>}
+  {Content ? <article class="prose">{t.under && <h2 class="page-name">{name}</h2>}<Content /></article> : <p class="muted">This page has no content yet.</p>}</>}
   {t.doc && <p class="source">Source: <a href={`${REPO}/blob/main/${t.doc}`}>{t.doc}</a> in the repository.</p>}
 </Shell>

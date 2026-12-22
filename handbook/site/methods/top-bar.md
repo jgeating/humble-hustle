@@ -50,7 +50,7 @@ The site adds a "Reset view" button to the first `<header>` of every framed page
 
 ## Apps on another address (lab frames)
 
-The lab frames some apps from their own addresses (the room's Team page, Penny Studio). The site's script can't reach
+The lab frames some apps from their own addresses (the room's Team page, a tool that runs on the owner's own computer). The site's script can't reach
 into those, so the app follows the rules above itself when `window.top !== window.self`:
 - one 52 px bar with a 15 px title;
 - no brand mark and no light/dark button.

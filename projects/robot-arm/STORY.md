@@ -2,7 +2,7 @@
 title: How the arm came together
 ---
 
-*A short picture story of the design so far, oldest first. Every number here is calculated; nothing has been built or measured yet. Last step added 2026-12-18.*
+*A short picture story of the design so far, oldest first. Every number here is calculated; nothing has been built or measured yet. Last step added 2026-12-22.*
 
 ## 1. Pick the motors first
 
@@ -32,9 +32,9 @@ The outside matches the maker's drawings. The inside is a guess, and that's fine
 
 *2026-12-15*
 
-![The whole arm as it stands today. Each colored block holds a motor; the dark gray sections are plain tubes.](./img/00-arm.jpg)
+![The whole arm as it stood on Dec 16. Each colored block holds a motor; the dark gray sections are plain tubes.](./img/00-arm.jpg)
 
-*The whole arm as it stands today. Each colored block holds a motor; the dark gray sections are plain tubes.*
+*The whole arm as it stood on Dec 16. Each colored block holds a motor; the dark gray sections are plain tubes.*
 
 A robot arm that reaches about 1.1 m (3½ ft). Like a human arm it has seven joints: it turns at the base, bends at the shoulder, twists, bends at the elbow, twists again, and bends twice at the wrist.
 
@@ -130,15 +130,15 @@ A finding from the structures agent: most of the wobble at the tip comes from sl
 
 *2026-12-16*
 
-![Today's shoulder. The black square is the cooling fan, now bolted to the side of the red part.](./img/08-s8.jpg)
+![The shoulder at the end of Dec 16. The black square is the cooling fan, now bolted to the side of the red part.](./img/08-s8.jpg)
 
-*Today's shoulder. The black square is the cooling fan, now bolted to the side of the red part.*
+*The shoulder at the end of Dec 16. The black square is the cooling fan, now bolted to the side of the red part.*
 
 The shoulder motor works hardest, so the agents gave it a small fan, stuck on the back. Josh found it ugly. It moved to a low spot behind the base, then, at Josh's call, to the side of the shoulder part.
 
-![An early version of the shoulder (before today's), cut in half. Blue arrows: the fan's air running up between the ribs. Purple: soft pads that carry the motor's heat into the metal.](./img/t-shoulder-air.jpg)
+![An early version of the shoulder, cut in half. Blue arrows: the fan's air running up between the ribs. Purple: soft pads that carry the motor's heat into the metal.](./img/t-shoulder-air.jpg)
 
-*An early version of the shoulder (before today's), cut in half. Blue arrows: the fan's air running up between the ribs. Purple: soft pads that carry the motor's heat into the metal.*
+*An early version of the shoulder, cut in half. Blue arrows: the fan's air running up between the ribs. Purple: soft pads that carry the motor's heat into the metal.*
 
 The thermal agent drew where the fan's air goes: up between the ribs and out through slots at the top, with soft pads carrying heat from the motors into the metal.
 
@@ -170,7 +170,29 @@ The structures agent found that the base motor's own bearing isn't rated for a h
 
 Josh decided against an extra bearing and accepted the risk. The drawing stays in the drawer as a fallback.
 
-## 13. The elbow: a sketch, then a smooth curve
+## 13. CAM: teaching the mill what to cut
+
+*2026-12-16*
+
+![The arm's base plate. Each colored line is a move of the cutter. Nothing here is real metal yet.](./img/24-cam-base.jpg)
+
+*The arm's base plate. Each colored line is a move of the cutter. Nothing here is real metal yet.*
+
+A mill can't read a drawing. It needs a list of exact moves for its cutter, and planning those moves is called CAM. It's also a good test: if the cutter can't reach a corner, the part has to change.
+
+An agent planned the base plate first. The software carved a pretend part, then ran the moves on a model of Josh's own mill. By calculation, the top side takes about an hour to cut at careful settings.
+
+![The shoulder part of that day, cut from two sides of a 2-inch block of aluminum.](./img/25-cam-shoulder.jpg)
+
+*The shoulder part of that day, cut from two sides of a 2-inch block of aluminum.*
+
+Then came a much harder part, the shoulder: nine passes with three cutters, and the block turned over once. It was only a trial. The holes, and how to hold the block, still have to be planned.
+
+One mistake along the way: the software read "3" as 3 percent of the cutter's width, not 3 millimeters. The cutter would have shaved off tiny slivers. Fixing that shrank the instructions for one side from about 50 megabytes to 5.
+
+The cutter shapes the part, too. The slots between the cooling ribs were too tight for a quarter-inch cutter, so an earlier check had them widened. The shoulder has been redrawn since, and its cuts will be planned again. A check of the newer one found that its deepest spots need a longer cutter.
+
+## 14. The elbow: a sketch, then a smooth curve
 
 *2026-12-16*
 
@@ -214,7 +236,7 @@ Josh's idea: put fans inside the arm tubes, blowing down them in a row. The ther
 
 Josh wants the fans close to silent. The thermal agent's idea: hang the fan on soft legs, with a foam-lined inlet and vanes that straighten the air.
 
-## 14. First air simulation
+## 15. First air simulation
 
 *2026-12-16*
 
@@ -226,7 +248,7 @@ The thermal agent's first air-flow simulation, a practice run. Air bending round
 
 Josh asked to start simple and only add difficulty once each step works. So the same air was then worked out by a second, independent program. Each drew half of the passage, and the two halves line up.
 
-## 15. A second AI reshapes the elbow
+## 16. A second AI reshapes the elbow
 
 *2026-12-16*
 
@@ -236,7 +258,7 @@ Josh asked to start simple and only add difficulty once each step works. So the 
 
 A structures agent on a different AI, Google's Gemini, ran the optimizer on the new elbow using the big workshop computer. Like bone, which grows only along the paths that carry force, it carved away the metal doing no work. It blended five kinds of load (lifting, pushing, shoves from the side, twisting and sudden stops) into one smooth shape inside the same outside skin. The upper elbow part came out 29 % lighter and nearly three times stiffer sideways. Not built into the design yet.
 
-## 16. Now: how to fix the tubes to the motors
+## 17. How to fix the tubes to the motors
 
 *2026-12-16*
 
@@ -244,17 +266,17 @@ A structures agent on a different AI, Google's Gemini, ran the optimizer on the 
 
 *Eight ways to join a tube (gray) to a motor, drawn to scale and cut in half to show the inside.*
 
-The upper arm and forearm are plain round tubes, Josh's choice. The question now is how to hold each tube firmly to the motor at its end, with nothing showing on the outside. The agents drew eight ways: glue, screws, clamps, plugs that expand, long rods that squeeze the tube between its two ends, and more.
+The upper arm and forearm are plain round tubes, Josh's choice. The question was how to hold each tube firmly to the motor at its end, with nothing showing on the outside. The agents drew eight ways: glue, screws, clamps, plugs that expand, long rods that squeeze the tube between its two ends, and more.
 
-![The newest idea, cut in half and drawn to scale. Not chosen yet.](./img/13-barrel-nut.jpg)
+![The barrel nut, cut in half and drawn to scale. It wasn't chosen.](./img/13-barrel-nut.jpg)
 
-*The newest idea, cut in half and drawn to scale. Not chosen yet.*
+*The barrel nut, cut in half and drawn to scale. It wasn't chosen.*
 
-The newest idea is a barrel nut: a small metal cylinder with a threaded hole, pushed through the tube wall. A screw running along the tube pulls the tube tight onto a plate on the motor. The fabric cover hides the small hole.
+One more idea was a barrel nut: a small metal cylinder with a threaded hole, pushed through the tube wall. A screw running along the tube pulls the tube tight onto a plate on the motor. The fabric cover hides the small hole.
 
-Next: choose a tube joint, then move on to the wrist and the covers.
+In the end Josh chose the long rods, called tie rods.
 
-## 17. A bake-off: five designs, made blind
+## 18. A bake-off: five designs, made blind
 
 *2026-12-17*
 
@@ -266,9 +288,9 @@ Josh wrote one brief: tie rods to hold the tubes, few unique parts, parts a smal
 
 His answers changed the brief in useful ways: the elbow must bend a full 180°, the wrist offset stays small, and parts that don't carry load can be printed.
 
-Each AI worked without knowing which entry was whose, and Josh judged them blind too. Then he dropped the blindfold so he could form real opinions about each model. He hasn't picked a direction yet.
+Each AI worked without knowing which entry was whose, and Josh judged them blind too. Then he dropped the blindfold so he could form real opinions about each model. He kept the tie rods, but didn't pick a winner. This contest is "Tubes, elbow and wrist" under Bake-offs.
 
-## 18. Bake-off 2: the whole arm, redrawn
+## 19. Bake-off 2: the sidestepping arm
 
 *2026-12-17*
 
@@ -280,9 +302,9 @@ That evening Josh wrote a bigger brief: redesign the whole arm from scratch. Eac
 
 Four AIs took it on: Gemini 4 Carbon, GPT-6.3 Astra, Claude Opus 5.5 and Claude Fable 5.2. Each drew the whole arm twice, once with tie rods and once with extrusions. This time everyone knew who made what.
 
-Josh hasn't scored them or picked a direction yet.
+Josh didn't pick one arm. He took the idea they shared: joints that step sideways, like a knuckle.
 
-## 19. Start over at the shoulder
+## 20. Start over at the shoulder
 
 *2026-12-18*
 
@@ -296,7 +318,7 @@ The design agent made one knuckle part that serves twice, and a base collar made
 
 The next morning Josh asked for a much stiffer shape for its weight: a wide stance, ribs that do real work, and deep sections.
 
-## 20. Five shapes, none right
+## 21. Five shapes, none right
 
 *2026-12-18*
 
@@ -310,7 +332,7 @@ Josh didn't like any of them. The part has to be cut from the direction its bolt
 
 Lesson: choose the cutting direction before drawing anything. All five had been cut the wrong way.
 
-## 21. Cut from two sides, then ribs from a sketch
+## 22. Cut from two sides, then ribs from a sketch
 
 *2026-12-18*
 
@@ -324,7 +346,7 @@ Josh wanted nothing sticking out: from outside it should read as clean rounds. T
 
 The agents built his three diagonal options and tested each one in a detailed computer stress run on the workstation. The version with all three is about 10% lighter than the boxy one, and a little stiffer.
 
-## 22. The whole arm, rebuilt around the knuckle
+## 23. The whole arm, rebuilt around the knuckle
 
 *2026-12-18*
 
@@ -333,3 +355,55 @@ The agents built his three diagonal options and tested each one in a detailed co
 *All seven joints with the new knuckle parts and two 500 mm tubes.*
 
 With the shoulder settled for now, the agent rebuilt the whole arm around the same family of knuckle parts. The second shoulder joint reuses the first one's parts unchanged. The joints step sideways and back so the forearm and wrist stay over the base, and the elbow folds a full 180°.
+
+## 24. The computer's shape depended on a wrong assumption
+
+*2026-12-18*
+
+![The same part, the same weight, shaped by the same software. Only the parts around it changed.](./img/20-flexible-neighbours.jpg)
+
+*The same part, the same weight, shaped by the same software. Only the parts around it changed.*
+
+Software worked out where metal does the most good in the shoulder part, by removing what carries little load. The first run treated the motors and bolts on either side as perfectly rigid.
+
+Josh spotted the flaw: real motors and bolts give a little, and that changes where the load goes.
+
+With flexible neighbours the software moved the metal outward, and the joint flexes about 14% less at the same weight.
+
+## 25. Four AIs, one clamp, and a winner
+
+*2026-12-20*
+
+![ChatGPT's clamp: the screw ears melt into the band.](./img/21-astra-clamp.jpg)
+
+*ChatGPT's clamp: the screw ears melt into the band.*
+
+The screw ears on the shoulder clamp still looked bolted on, so Josh put that one part to a contest. Four AIs each redrew it.
+
+Josh picked ChatGPT's version. It became the shoulder clamp.
+
+## 26. Testing it with its neighbours, and a smoother shoulder
+
+*2026-12-22*
+
+![The base of the shoulder part before and after, and the stress in the new one. Red is the most loaded.](./img/22-smooth-transition.jpg)
+
+*The base of the shoulder part before and after, and the stress in the new one. Red is the most loaded.*
+
+Josh asked for stress tests that include the parts on both sides of a joint, bolts and all. They showed something the simpler tests had hidden: tightening the clamp screws bends the thin tabs they sit on. That still needs fixing.
+
+He also wanted a cleaner blend where the round clamp meets its base. One smooth sweep now replaces two cut cones. It is 5 to 7% stiffer for 4% more weight.
+
+## 27. Five whole arms
+
+*2026-12-22*
+
+![All five first-round arms, drawn the same way.](./img/23-five-arms.jpg)
+
+*All five first-round arms, drawn the same way.*
+
+Next, Josh handed over the whole arm: structure, quiet cooling, fabric sleeves and covers with no screws in sight. The two long sections got shorter, from 500 to 450 mm.
+
+Five AIs each designed a complete arm. All of them can carry 2 kg at full reach for about 10 to 16 minutes by calculation; none can hold much forever yet.
+
+Every part is side by side on the round 1 page, under Bake-offs. A second round is running, and then Josh picks one.
