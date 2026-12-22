@@ -57,8 +57,7 @@ async function goLive(sha, title, body = '', force = false) {
     if (r?.status !== 'completed') continue;
     if (r.conclusion === 'success') {
       console.log(`LIVE: https://humblehustle.dev  (${title})\nTo undo it: npm run release -- rollback`);
-      // the lab builds these same pages from live (lab.yml): rebuild it now, so the two never differ. Best effort.
-      try { run('gh', ['workflow', 'run', 'lab.yml', '--repo', 'jgeating/geats']); console.log('Lab rebuild started (lab.humblehustle.dev, a few minutes).'); } catch { console.log('Lab not rebuilt (no access to the lab repo from here); it catches up on its next push.'); }
+      console.log('The lab picks this up by itself, within about 30 minutes.'); // it watches the live branch and builds without GitHub minutes (2026-12-22)
       return;
     }
     if (r.conclusion === 'cancelled') stop('A newer release replaced this one before it finished; that one includes it. Check: npm run release -- log', 0);
