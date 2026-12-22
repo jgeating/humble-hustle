@@ -2,6 +2,8 @@
 
 **Open it when:** building or changing a skeleton, its frames and mate connectors, or deriving one document from another. Sections are as they were written, oldest first; the index is [`../ONSHAPE_GOTCHAS.md`](../ONSHAPE_GOTCHAS.md).
 
+See also "Part Studios from a skeleton" in [sketches and parts](sketches-and-parts.md): it holds the trap in the Derived picker.
+
 ## Skeleton → link → assembly (robot scale, 2026-12-15)
 
 The pattern that worked, all in one document (an in-document Derived follows the live workspace; a Derived from another document needs a version, so it stops being live):
