@@ -60,7 +60,8 @@ const ALL: Section[] = [
       { slug: 'knob', title: 'Knob', blurb: 'A viscous-damped rotary dimmer for a wooden lamp.', tabs: [
         { slug: '', title: 'Overview', md: 'knob' } ] },
       { slug: 'robot-arm', title: 'Robot arm', blurb: 'A seven-joint arm, designed by Josh with a team of AI agents: the story so far.', tabs: [
-        { slug: '', title: 'Story', doc: 'projects/robot-arm/STORY.md' } ] },
+        { slug: '', title: 'Story', doc: 'projects/robot-arm/STORY.md' },
+        { slug: 'bake-off', title: 'Bake-off', doc: 'projects/robot-arm/BAKEOFF.md' } ] },
     ],
   },
 ];
