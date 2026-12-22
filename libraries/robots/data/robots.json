@@ -1,14 +1,14 @@
 {
 "meta": {
 "built": "2026-12-22",
-"n": 129,
-"n_vendors": 63,
+"n": 135,
+"n_vendors": 65,
 "by_category": {
-"humanoid_legs": 58,
+"humanoid_legs": 61,
 "humanoid_wheels": 20,
 "legged_arm": 4,
 "other": 0,
-"wheeled_arm": 47
+"wheeled_arm": 50
 },
 "fx_to_usd": {
 "USD": 1.0,
@@ -20,13 +20,13 @@
 "INR": 0.011904761904761904
 },
 "by_availability": {
-"announced": 5,
-"discontinued": 3,
-"for_sale": 94,
+"announced": 6,
+"discontinued": 5,
+"for_sale": 96,
 "open_design": 12,
 "pilot": 11,
 "preorder": 4,
-"unknown": 0
+"unknown": 1
 },
 "coverage": {
 "spaces": [
@@ -355,32 +355,44 @@
 "ROBOTIS AI Worker: humanoid sweep",
 "Collaborative Robotics Proxie, Locus Array, Dexterity Mech: not confirmed or no published specs"
 ]
+},
+{
+"drop": "claude_n_owner-asks_20261222",
+"path": "libraries/robots/drops/claude/claude_n_owner-asks_20261222.json",
+"n": 6,
+"author": "claude (library agent)",
+"date": "2026-12-22",
+"blocked": [
+"https://www.tesla.com/AI: refused; not retried",
+"https://www.robotshop.com: refused; not retried"
+],
+"leads": []
 }
 ],
 "levels": {
-"0": 67,
-"1": 51,
+"0": 69,
+"1": 55,
 "2": 11
 },
 "checked": 0,
 "progress": {
 "found": {
-"done": 129
+"done": 135
 },
 "datasheet": {
-"todo": 93,
-"part": 36
+"todo": 96,
+"part": 39
 },
 "specs": {
-"done": 62,
-"part": 67
+"done": 66,
+"part": 69
 },
 "deep": {
-"none": 116,
+"none": 122,
 "done": 13
 },
 "checked": {
-"todo": 129
+"todo": 135
 }
 }
 },
@@ -1755,6 +1767,133 @@
 "work_notes": null
 },
 {
+"id": "booster_robotics_t1",
+"vendor": "Booster Robotics",
+"name": "T1",
+"family": "T1",
+"country": "CN",
+"category": "humanoid_legs",
+"availability": "unknown",
+"base_type": "biped",
+"height_mm": 1180.0,
+"mass_kg": 30.0,
+"n_arms": 2.0,
+"arm_dof": 4.0,
+"dof": 23.0,
+"speed_mps": 0.8,
+"runtime_h": 1.5,
+"compute": "Intel i7-1370P and NVIDIA AGX Orin (200 TOPS)",
+"sensors": "RealSense D455 depth camera, 9-axis IMU, 6-microphone array",
+"price_usd": 35100.0,
+"price_orig": 32500,
+"price_currency_orig": "EUR",
+"price_route": "distributor",
+"price_date": "2026-12-22",
+"sources": [
+{
+"url": "https://www.generationrobots.com/blog/en/booster-t1-the-humanoid-development-platform-for-researchers-and-developers/",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+},
+{
+"url": "https://cs.utexas.edu/~AustinVilla/humanoid/assets/qualification_materials/2025/UT%20Austin%20Villa%20AdultSize%20Team%20Specification.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+}
+],
+"field_src": {
+"height_mm": 1,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"speed_mps": 1,
+"runtime_h": 0,
+"price_usd": 0
+},
+"images": [
+{
+"url": "https://static.generation-robots.com/img/booster-t1.jpg",
+"page": "https://www.generationrobots.com/blog/en/booster-t1-the-humanoid-development-platform-for-researchers-and-developers/",
+"kind": "product"
+},
+{
+"url": "https://static.generation-robots.com/img/booster-t1-specificites-techniques.jpg",
+"page": "https://www.generationrobots.com/blog/en/booster-t1-the-humanoid-development-platform-for-researchers-and-developers/",
+"kind": "product"
+}
+],
+"flags": [],
+"notes": "Standard version. Versions with grippers or five-finger hands have 7 joints per arm. Height and walking speed are from the University of Texas RoboCup team that uses it. Runtime is 1.5 h of walking. Price is the dealer's starting price without tax. The dealer's shop now sells the T2 in its place.",
+"drops": [
+"claude_n_owner-asks_20261222"
+],
+"derived": {
+"usd_per_dof": 1526.1,
+"n_fields": 8
+},
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"payload"
+],
+"checked": false,
+"photos": [
+{
+"page": "https://www.generationrobots.com/blog/en/booster-t1-the-humanoid-development-platform-for-researchers-and-developers/",
+"w": 800,
+"h": 600,
+"src": "photos/24a321848f2788f6.webp",
+"credit": "generationrobots.com product page"
+},
+{
+"page": "https://www.generationrobots.com/blog/en/booster-t1-the-humanoid-development-platform-for-researchers-and-developers/",
+"w": 707,
+"h": 1000,
+"src": "photos/5ffbb5b99810004b.webp",
+"credit": "generationrobots.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: payload."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: reach."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "todo",
+"note": "Not yet confirmed by a second source.",
+"who": "agent"
+}
+],
+"doubts": [],
+"work_notes": null
+},
+{
 "id": "booster_robotics_t2",
 "vendor": "Booster Robotics",
 "name": "T2",
@@ -2557,6 +2696,138 @@
 "doubts": [
 "Payload is doubtful.",
 "Payload is the maker's maximum, which may need reduced reach or speed."
+],
+"work_notes": null
+},
+{
+"id": "figure_figure_02",
+"vendor": "Figure",
+"name": "Figure 02",
+"family": "Figure",
+"country": "US",
+"category": "humanoid_legs",
+"availability": "discontinued",
+"base_type": "biped",
+"hand": "five-finger hands",
+"height_mm": 1676.0,
+"mass_kg": 70.0,
+"n_arms": 2.0,
+"hand_dof": 16.0,
+"payload_total_kg": 20.0,
+"speed_mps": 1.2,
+"runtime_h": 5.0,
+"battery_Wh": 2250.0,
+"sensors": "6 RGB cameras, microphone",
+"sources": [
+{
+"url": "https://www.robotics247.com/article/figure_ai_unveils_second_generation_humanoid_robot_figure_02/",
+"kind": "press",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+},
+{
+"url": "https://gigazine.net/gsc_news/en/20240808-figure-02-ai-humanoid",
+"kind": "press",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+},
+{
+"url": "https://spectrum.ieee.org/figure-new-humanoid-robot",
+"kind": "press",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+},
+{
+"url": "https://www.figure.ai/news/production-at-bmw",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+}
+],
+"field_src": {
+"height_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"hand_dof": 0,
+"payload_total_kg": 0,
+"speed_mps": 0,
+"runtime_h": 0,
+"battery_Wh": 1
+},
+"images": [
+{
+"url": "https://spectrum.ieee.org/media-library/a-photo-a-grey-and-black-humanoid-robot-with-a-shiny-black-face-plate-standing-in-front-of-a-white-wall.jpg?id=53107672&width=980",
+"page": "https://spectrum.ieee.org/figure-new-humanoid-robot",
+"kind": "product"
+}
+],
+"flags": [
+"converted_units",
+"doubt:payload_total_kg"
+],
+"notes": "Launched in August 2024 and worked for 11 months at BMW's Spartanburg plant. Figure began retiring it in November 2025, after Figure 03. The 20 kg payload is not said to be per arm. The 5 h runtime was the maker's target.",
+"drops": [
+"claude_n_owner-asks_20261222"
+],
+"derived": {
+"payload_to_mass": 0.2857,
+"avg_power_W": 450.0,
+"n_fields": 8
+},
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"degrees of freedom",
+"reach"
+],
+"checked": false,
+"photos": [
+{
+"page": "https://spectrum.ieee.org/figure-new-humanoid-robot",
+"w": 624,
+"h": 1000,
+"src": "photos/47f5d8ed126fd3fc.webp",
+"credit": "spectrum.ieee.org product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 4 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: degrees of freedom, reach."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "todo",
+"note": "Not yet confirmed by a second source.",
+"who": "agent"
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"Payload of all arms is doubtful."
 ],
 "work_notes": null
 },
@@ -5293,6 +5564,127 @@
 }
 ],
 "doubts": [],
+"work_notes": null
+},
+{
+"id": "tesla_optimus_gen_2",
+"vendor": "Tesla",
+"name": "Optimus Gen 2",
+"family": "Optimus",
+"country": "US",
+"category": "humanoid_legs",
+"availability": "announced",
+"base_type": "biped",
+"hand": "five-finger hands",
+"height_mm": 1727.0,
+"mass_kg": 57.0,
+"n_arms": 2.0,
+"hand_dof": 11.0,
+"sources": [
+{
+"url": "https://en.wikipedia.org/wiki/Optimus_(robot)",
+"kind": "encyclopedia",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+},
+{
+"url": "https://electrek.co/2023/12/12/tesla-unveils-optimus-gen-2-next-generation-humanoid-robot/",
+"kind": "press",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+},
+{
+"url": "https://newatlas.com/robotics/tesla-optimus-gen-2-robot/",
+"kind": "press",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+}
+],
+"field_src": {
+"height_mm": 0,
+"mass_kg": 0,
+"hand_dof": 0,
+"n_arms": 1
+},
+"images": [
+{
+"url": "https://electrek.co/wp-content/uploads/sites/3/2023/12/Tesla-Optimus-Gen-2.jpg",
+"page": "https://electrek.co/2023/12/12/tesla-unveils-optimus-gen-2-next-generation-humanoid-robot/",
+"kind": "product"
+},
+{
+"url": "https://upload.wikimedia.org/wikipedia/commons/4/46/Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg",
+"page": "https://en.wikipedia.org/wiki/Optimus_(robot)",
+"kind": "product"
+}
+],
+"flags": [
+"converted_units",
+"doubt:height_mm",
+"doubt:mass_kg"
+],
+"notes": "Shown in December 2023; not sold. Tesla publishes no data sheet: height and mass are its planned figures of 5 ft 8 in and 125 lb. Tesla says Gen 2 is 10 kg lighter and walks 30 % faster than the version before it. A newer hand with 22 joints was shown in November 2024. Elon Musk has estimated an eventual price of $20,000 to $30,000.",
+"drops": [
+"claude_n_owner-asks_20261222"
+],
+"derived": {
+"n_fields": 4
+},
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"payload"
+],
+"checked": false,
+"photos": [
+{
+"page": "https://electrek.co/2023/12/12/tesla-unveils-optimus-gen-2-next-generation-humanoid-robot/",
+"w": 1000,
+"h": 516,
+"src": "photos/6ed27d4b7607bf8a.webp",
+"credit": "electrek.co product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 3 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: payload."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: degrees of freedom, reach, speed, runtime."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "todo",
+"note": "Not yet confirmed by a second source.",
+"who": "agent"
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"Height mm is doubtful.",
+"Mass is doubtful."
+],
 "work_notes": null
 },
 {
@@ -12862,6 +13254,426 @@
 "doubts": [
 "Number of axes worked out from other published figures."
 ]
+},
+{
+"id": "kuka_kmr_iisy",
+"vendor": "KUKA",
+"name": "KMR iisy-2",
+"family": "KMR",
+"country": "DE",
+"category": "wheeled_arm",
+"availability": "for_sale",
+"base_type": "differential drive wheels",
+"length_mm": 1120.0,
+"width_mm": 695.0,
+"mass_kg": 425.0,
+"n_arms": 1.0,
+"arm_dof": 6.0,
+"dof": 6.0,
+"reach_mm": 1300.0,
+"payload_kg": 11.0,
+"speed_mps": 1.5,
+"runtime_h": 8.0,
+"sensors": "laser scanners",
+"price_route": "rfq",
+"sources": [
+{
+"url": "https://my.kuka.com/s/product/kmr-iisy2/01tc1000000ke10AAA?language=en_US",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+},
+{
+"url": "https://www.kuka.com/en-us/products/amr-autonomous-mobile-robotics/mobile-robot-systems/kmr-iisy-autonomous-mobile-cobot",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+},
+{
+"url": "https://ieferia.interempresas.net/FeriaVirtual/Catalogos_y_documentos/1996/KUKA-LBR-iisy--EN---3-.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+}
+],
+"field_src": {
+"length_mm": 0,
+"width_mm": 0,
+"mass_kg": 0,
+"speed_mps": 0,
+"runtime_h": 0,
+"payload_kg": 1,
+"n_arms": 1,
+"reach_mm": 2,
+"arm_dof": 2,
+"dof": 2
+},
+"images": [
+{
+"url": "https://assets.kuka.com/asset/9410ce8a-358a-4a02-bf1d-3ebe5b30f1e5/Marketplace_Image/Rob_KMR-iisy_Image-04.png",
+"page": "https://my.kuka.com/s/product/kmr-iisy2/01tc1000000ke10AAA?language=en_US",
+"kind": "product"
+},
+{
+"url": "https://www.kuka.com/-/media/kuka-corporate/images/products/mobility/kmr-iisy-mobile-cobot/teaser-kuka-kmr-iisy.jpg",
+"page": "https://www.kuka.com/en-us/products/amr-autonomous-mobile-robotics/mobile-robot-systems/kmr-iisy-autonomous-mobile-cobot",
+"kind": "product"
+}
+],
+"flags": [],
+"related": [
+{
+"lib": "arms",
+"id": "kuka_lbr_iisy_11_r1300",
+"kind": "includes",
+"note": "Carries an LBR iisy arm, 11 kg or 15 kg version.",
+"source": "https://my.kuka.com/s/product/kmr-iisy2/01tc1000000ke10AAA?language=en_US"
+}
+],
+"notes": "KUKA sells it only until the end of 2026. Figures are with the 11 kg arm; a 15 kg arm with shorter reach is the other choice. The base is 700 mm high and carries up to 200 kg. Charges by contact or without a cable while it works.",
+"drops": [
+"claude_n_owner-asks_20261222"
+],
+"derived": {
+"payload_to_mass": 0.0259,
+"n_fields": 10
+},
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"height"
+],
+"checked": false,
+"photos": [
+{
+"page": "https://my.kuka.com/s/product/kmr-iisy2/01tc1000000ke10AAA?language=en_US",
+"w": 1000,
+"h": 667,
+"src": "photos/b828510e0ee1469c.webp",
+"credit": "my.kuka.com product page"
+},
+{
+"page": "https://www.kuka.com/en-us/products/amr-autonomous-mobile-robotics/mobile-robot-systems/kmr-iisy-autonomous-mobile-cobot",
+"w": 1000,
+"h": 563,
+"src": "photos/9ef505e78f7053e4.webp",
+"credit": "kuka.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 3 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: height."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "todo",
+"note": "Not yet confirmed by a second source.",
+"who": "agent"
+}
+],
+"doubts": [],
+"work_notes": null
+},
+{
+"id": "kuka_kmr_iiwa",
+"vendor": "KUKA",
+"name": "KMR iiwa omniMove",
+"family": "KMR",
+"country": "DE",
+"category": "wheeled_arm",
+"availability": "for_sale",
+"base_type": "omnidirectional (mecanum) wheels",
+"length_mm": 1080.0,
+"width_mm": 630.0,
+"mass_kg": 419.9,
+"n_arms": 1.0,
+"arm_dof": 7.0,
+"dof": 7.0,
+"reach_mm": 820.0,
+"payload_kg": 14.0,
+"speed_mps": 1.0,
+"runtime_h": 8.0,
+"sensors": "laser scanners, joint torque sensors on every axis",
+"interfaces": "KUKA Sunrise.OS",
+"price_route": "rfq",
+"sources": [
+{
+"url": "https://www.parmley-graham.co.uk/content/wp-content/uploads/2024/07/KUKA_KMRiiwa_EN.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+},
+{
+"url": "https://my.kuka.com/s/product/kmr-iiwa-omnimove/01t58000004aZCWAA2?language=en_US",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+}
+],
+"field_src": {
+"length_mm": 0,
+"width_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"reach_mm": 0,
+"payload_kg": 0,
+"speed_mps": 1,
+"runtime_h": 1
+},
+"images": [
+{
+"url": "https://assets.kuka.com/asset/f40be669-3b4d-422f-8b32-6e05b10041d4/Marketplace_Image/kmr-iiwa-tif.png",
+"page": "https://my.kuka.com/s/product/kmr-iiwa-omnimove/01t58000004aZCWAA2?language=en_US",
+"kind": "product"
+},
+{
+"url": "https://www.kuka.com/-/media/kuka-corporate/images/products/mobility/kmr-iiwa/mrk-kmr-iiwa-header.jpg",
+"page": "https://www.kuka.com/en-us/products/amr-autonomous-mobile-robotics/mobile-robot-systems/kmr-iiwa",
+"kind": "product"
+}
+],
+"flags": [
+"derived:mass_kg",
+"doubt:mass_kg"
+],
+"related": [
+{
+"lib": "arms",
+"id": "kuka_lbr_iiwa_14_r820",
+"kind": "includes",
+"note": "Carries an LBR iiwa arm, 14 kg or 7 kg version.",
+"source": "https://my.kuka.com/s/product/kmr-iiwa-omnimove/01t58000004aZCWAA2?language=en_US"
+}
+],
+"notes": "KUKA sells it only until the end of 2026. Figures are with the 14 kg arm; a 7 kg arm with 800 mm reach is the other choice. Mass is the 390 kg base plus the 29.9 kg arm; KUKA's shop page says 158 kg, which does not fit. The base is 700 mm high and carries 170 kg besides the arm.",
+"drops": [
+"claude_n_owner-asks_20261222"
+],
+"derived": {
+"payload_to_mass": 0.0333,
+"n_fields": 10
+},
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"height"
+],
+"checked": false,
+"photos": [
+{
+"page": "https://my.kuka.com/s/product/kmr-iiwa-omnimove/01t58000004aZCWAA2?language=en_US",
+"w": 684,
+"h": 1000,
+"src": "photos/0cc51aa6397e568f.webp",
+"credit": "my.kuka.com product page"
+},
+{
+"page": "https://www.kuka.com/en-us/products/amr-autonomous-mobile-robotics/mobile-robot-systems/kmr-iiwa",
+"w": 1000,
+"h": 563,
+"src": "photos/d2c476c99cd664c8.webp",
+"credit": "kuka.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: height."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "todo",
+"note": "Not yet confirmed by a second source.",
+"who": "agent"
+}
+],
+"doubts": [
+"Mass worked out from other published figures.",
+"Mass is doubtful."
+],
+"work_notes": null
+},
+{
+"id": "kuka_youbot",
+"vendor": "KUKA",
+"name": "youBot",
+"family": "youBot",
+"country": "DE",
+"category": "wheeled_arm",
+"availability": "discontinued",
+"base_type": "omnidirectional (mecanum) wheels",
+"hand": "two-finger gripper",
+"length_mm": 530.0,
+"width_mm": 360.0,
+"mass_kg": 26.0,
+"n_arms": 1.0,
+"arm_dof": 5.0,
+"dof": 5.0,
+"payload_kg": 0.5,
+"speed_mps": 0.8,
+"interfaces": "EtherCAT, open-source software",
+"price_usd": 24200.0,
+"price_date": "2010",
+"price_route": "none",
+"sources": [
+{
+"url": "https://spectrum.ieee.org/scoop-kukas-youbot",
+"kind": "press",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+},
+{
+"url": "https://sheffield.ac.uk/sheffieldrobotics/sheffield-robotics-facilities/kuka-youbot",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_owner-asks_20261222"
+}
+],
+"field_src": {
+"length_mm": 0,
+"width_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"payload_kg": 0,
+"speed_mps": 0,
+"price_usd": 0
+},
+"images": [
+{
+"url": "https://spectrum.ieee.org/media-library/image.jpg?id=25562990&width=980",
+"page": "https://spectrum.ieee.org/scoop-kukas-youbot",
+"kind": "product"
+},
+{
+"url": "https://spectrum.ieee.org/media-library/image.jpg?id=25562991&width=980",
+"page": "https://spectrum.ieee.org/scoop-kukas-youbot",
+"kind": "product"
+}
+],
+"flags": [
+"derived:mass_kg"
+],
+"notes": "Research and teaching robot, no longer sold. The price is from its 2010 launch (19,990 euros), when KUKA also sold the arm and the base apart. Mass is the 20 kg base plus the 6 kg arm. The arm stands 655 mm tall and the base carries 20 kg. The pictures show the prototype.",
+"drops": [
+"claude_n_owner-asks_20261222"
+],
+"derived": {
+"payload_to_mass": 0.0192,
+"usd_per_dof": 4840.0,
+"n_fields": 9
+},
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"height",
+"reach",
+"runtime"
+],
+"checked": false,
+"photos": [
+{
+"page": "https://spectrum.ieee.org/scoop-kukas-youbot",
+"w": 980,
+"h": 893,
+"src": "photos/a2cae6fdf5bfd6a7.webp",
+"credit": "spectrum.ieee.org product page"
+},
+{
+"page": "https://spectrum.ieee.org/scoop-kukas-youbot",
+"w": 980,
+"h": 736,
+"src": "photos/163a931a114ce886.webp",
+"credit": "spectrum.ieee.org product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: height, reach, runtime."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "todo",
+"note": "Not yet confirmed by a second source.",
+"who": "agent"
+}
+],
+"doubts": [
+"Mass worked out from other published figures."
+],
+"work_notes": null
 },
 {
 "id": "neobotix_emrox",

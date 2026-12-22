@@ -1,6 +1,6 @@
 {
 "built": "2026-12-22",
-"n": 129,
+"n": 135,
 "note": "Already ingested. Same vendor + name merges; fill every 'missing' field the maker publishes.",
 "records": [
 {
@@ -198,6 +198,22 @@
 ]
 },
 {
+"id": "booster_robotics_t1",
+"vendor": "Booster Robotics",
+"name": "T1",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"hand_dof",
+"reach_mm",
+"payload_kg",
+"payload_total_kg",
+"reach_height_mm",
+"battery_Wh"
+]
+},
+{
 "id": "booster_robotics_t2",
 "vendor": "Booster Robotics",
 "name": "T2",
@@ -301,6 +317,22 @@
 "payload_total_kg",
 "reach_height_mm",
 "battery_Wh",
+"price_usd"
+]
+},
+{
+"id": "figure_figure_02",
+"vendor": "Figure",
+"name": "Figure 02",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"arm_dof",
+"dof",
+"reach_mm",
+"payload_kg",
+"reach_height_mm",
 "price_usd"
 ]
 },
@@ -707,6 +739,26 @@
 "speed_mps",
 "battery_Wh",
 "runtime_h"
+]
+},
+{
+"id": "tesla_optimus_gen_2",
+"vendor": "Tesla",
+"name": "Optimus Gen 2",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"arm_dof",
+"dof",
+"reach_mm",
+"payload_kg",
+"payload_total_kg",
+"reach_height_mm",
+"speed_mps",
+"battery_Wh",
+"runtime_h",
+"price_usd"
 ]
 },
 {
@@ -1752,6 +1804,49 @@
 "payload_total_kg",
 "reach_height_mm",
 "speed_mps",
+"battery_Wh",
+"runtime_h"
+]
+},
+{
+"id": "kuka_kmr_iisy",
+"vendor": "KUKA",
+"name": "KMR iisy-2",
+"category": "wheeled_arm",
+"missing": [
+"height_mm",
+"hand_dof",
+"payload_total_kg",
+"reach_height_mm",
+"battery_Wh",
+"price_usd"
+]
+},
+{
+"id": "kuka_kmr_iiwa",
+"vendor": "KUKA",
+"name": "KMR iiwa omniMove",
+"category": "wheeled_arm",
+"missing": [
+"height_mm",
+"hand_dof",
+"payload_total_kg",
+"reach_height_mm",
+"battery_Wh",
+"price_usd"
+]
+},
+{
+"id": "kuka_youbot",
+"vendor": "KUKA",
+"name": "youBot",
+"category": "wheeled_arm",
+"missing": [
+"height_mm",
+"hand_dof",
+"reach_mm",
+"payload_total_kg",
+"reach_height_mm",
 "battery_Wh",
 "runtime_h"
 ]
