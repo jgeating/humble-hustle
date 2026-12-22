@@ -196,7 +196,7 @@ A small board that measures how one part of the body moves. Thirteen of them, st
 | **Board** | 46 × 35 mm, 4 layers |
 | **Processor** | STM32G474 |
 | **Sensors** | LSM6DSV16X 6-axis IMU and MMC5603NJ magnetometer |
-| **Chain** | CAN FD at 2 Mbit/s and 12 V power through one 4-pin JST GH cable |
+| **Chain** | CAN FD at 2.5 Mbit/s and 12 V power through one 4-pin JST GH cable |
 | **USB-C** | Loads firmware |
 | **Status light** | RGB |
 

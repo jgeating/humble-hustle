@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How we make PCBAs</title>
-<meta name="description" content="How one owner and three AI agents take circuit boards from requirements to a JLCPCB order: a persistent owner-facing hub and agent review that grows in rigor and cost, with the three boards built so far.">
+<meta name="description" content="How one owner and three AI agents take circuit boards from requirements to a JLCPCB order: a persistent owner-facing hub and agent review that grows in rigor and cost, with a page for each board.">
 <style>
 /* the site's neutrals (site/shell/shell.css) in both themes; role colours of the figures per theme */
 :root{color-scheme:light;--bg:#f3f5f4;--panel:#ffffff;--panel2:#eef1f0;--deep:#e6eae8;--line:#e2e7e5;--ink:#121816;--mute:#67726e;
@@ -293,6 +293,12 @@ const B=[
   ph:['RCB3 brief; owner asks for single-sided, 14 Nov.','Generated layout, three router passes, scripted touch-ups.','Six Claude critics (schematic, layout, power/SPICE, analog, EMI, firmware), Gemini, ChatGPT, owner.','Lint 0 fail, 283/283 pin-1 OK, hashed release; JLC asked about LED and diode polarity.'],
   caught:['TVS breaking down at the 56 V regen point.','32 V fuse on a 50 V pack.','Wrong LCSC numbers on 13+ lines.'],
   shot:'hub-rcb3-overview',hub:'Four pages, rebuilt at each named commit.',links:[['Overview','hubs/rcb3-overview.html'],['Open items','hubs/rcb3-open-items.html'],['Owner review','hubs/rcb3-owner-review.html'],['Full review','hubs/rcb3-full-review.html']]},
+ {id:'mocap',name:'Mocap node',st:'Ordered 22 Dec · not yet built',c:'var(--y)',thumb:'mocap-top',
+  one:'A wearable motion sensor: each board tracks one part of the body, and 13 on one cable make a motion-capture suit.',
+  imgs:[['mocap-top','3D render, front: every part is on this side'],['mocap-bottom','Back: six debug pads and labels'],['mocap-sch','The generated schematic'],['mocap-layout','Pads and traces, front (red) and back (blue)'],['mocap-field','Magnetic simulation: the magnetometer sits away from the chain\u2019s current, where its field is low'],['mocap-pod','Its housing: a printed pod on a 38 mm strap'],['mocap-exploded','Cover, board and base']],
+  facts:[['Board','4 layers, 1.6 mm, 46 × 35 mm, ENIG, green'],['Parts','66 placed, all on one side; 42 BOM lines'],['Brains','STM32G474, LSM6DSV16X IMU, MMC5603NJ magnetometer'],['Chain','12 V and CAN FD at 2.5 Mbit/s on one 4-pin cable'],['I/O','USB-C for firmware, RGB status light'],['Timeline','First review 19 Dec, ordered 22 Dec']],
+  ph:['One small node per body part, all on one cable.','Generated schematic and board; the housing drawn alongside.','Ten review rounds; 33 of 33 planted faults found.','Final checks by Claude, Gemini and ChatGPT, then ordered.'],
+  caught:['Motion sensor turned 180° in the assembly file: it would not have worked on any board.','Copper and vias under the motion sensor, which its maker forbids.','Vias too close to pads for the fab\u2019s ink plugging; now filled with epoxy.']},
  {id:'pmb',name:'Penny PMB',st:'Stopped by blind review',c:'var(--x)',thumb:'pmb-iso',
   one:'Power board for Penny: 12S–14S battery in, precharge, 80 A out to eight motor drives.',
   imgs:[['pmb-iso','3D render'],['pmb-overlay','All copper layers overlaid'],['pmb-padne-in2','Copper simulation: current density, inner bus plane, 42 A'],['pmb-volt-in2','Copper simulation: voltage across the same plane'],['pmb-top','Top'],['pmb-l3','Inner layer: high-current bus zones'],['pmb-bottom','Bottom']],
@@ -355,7 +361,7 @@ function board(id){
   '<div class="thumbs" id="th">'+b.imgs.map((m,k)=>'<button type="button" aria-pressed="'+(k===0)+'" data-k="'+k+'" aria-label="'+m[1]+'"><img src="'+img(m[0])+'" alt=""></button>').join('')+'</div></figure>'+
   '<div class="stack">'+
    '<div class="card"><h3>Facts</h3><dl class="facts">'+b.facts.map(f=>'<dt>'+f[0]+'</dt><dd>'+f[1]+'</dd>').join('')+'</dl></div>'+
-   '<div class="card" style="--c:var(--own)"><h3>Its hub</h3><a class="shot" href="'+b.links[0][1]+'" target="_blank"><img src="'+img(b.shot)+'" alt="The hub page"></a><p style="font-size:14.5px;margin:8px 0 0">'+b.hub+'</p><div class="hub">'+b.links.map(l=>'<a href="'+l[1]+'" target="_blank">'+l[0]+' ↗</a>').join('')+'</div></div>'+
+   (b.links?'<div class="card" style="--c:var(--own)"><h3>Its hub</h3><a class="shot" href="'+b.links[0][1]+'" target="_blank"><img src="'+img(b.shot)+'" alt="The hub page"></a><p style="font-size:14.5px;margin:8px 0 0">'+b.hub+'</p><div class="hub">'+b.links.map(l=>'<a href="'+l[1]+'" target="_blank">'+l[0]+' ↗</a>').join('')+'</div></div>':'')+
    '<div class="card" style="--c:var(--z)"><h3>Through the four phases</h3><ol class="ph4">'+b.ph.map((t,k)=>'<li><b>'+(k+1)+'</b><span>'+t+'</span></li>').join('')+'</ol></div>'+
    '<div class="card" style="--c:var(--rev)"><h3>What review found</h3><ul class="t" style="font-size:14.5px">'+b.caught.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+
   '</div></div>'+
