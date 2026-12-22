@@ -26,6 +26,8 @@ const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : nul
 const KIND = { humanoid_legs: "Humanoid, legs", humanoid_wheels: "Humanoid, wheels", wheeled_arm: "Wheels + arm", legged_arm: "Legs + arm", other: "Other" };
 const KC = { humanoid_legs: "#a35bd6", humanoid_wheels: "#db3f86", wheeled_arm: "#3b7be0", legged_arm: "#e08a3b", other: "#9aa4a0" };
 const AV = { for_sale: "For sale", preorder: "Preorder", open_design: "Build it yourself", pilot: "Chosen customers", announced: "Not sold yet", discontinued: "Discontinued", unknown: "Not known" };
+const who = (r) => r.name.startsWith(r.vendor + " ") ? r.name : `${r.vendor} ${r.name}`; // "Figure 02", not "Figure Figure 02"
+const yr = (r) => r.price_date && +r.price_date.slice(0, 4) < new Date().getFullYear() - 1 ? ` (${r.price_date.slice(0, 4)})` : ""; // an old price says its year
 const kind = (r) => KIND[r.category] || "Other", av = (r) => AV[r.availability] || AV.unknown;
 const pl = (k, w) => `${n(k)} ${w}${k === 1 ? "" : "s"}`;
 const lift = (r) => r.payload_kg != null ? `${n(r.payload_kg, "kg")}${r.n_arms > 1 ? " per arm" : " payload"}` : r.payload_total_kg != null ? `${n(r.payload_total_kg, "kg")} payload` : null;
@@ -49,23 +51,23 @@ window.CFG = {
   noun: "robots",
   buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor", diy: "bom" }[r.price_route] || "none",
                  url: ((r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),
-  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(kind(r))}</div>`}<b>${E(r.vendor)} ${E(r.name)}</b><span>${j([r.height_mm != null && n(r.height_mm, "mm") + " tall", r.mass_kg != null && n(r.mass_kg, "kg"), lift(r)]) || "no figures yet"}</span>`,
+  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(kind(r))}</div>`}<b>${E(who(r))}</b><span>${j([r.height_mm != null && n(r.height_mm, "mm") + " tall", r.mass_kg != null && n(r.mass_kg, "kg"), lift(r)]) || "no figures yet"}</span>`,
   gallery: { first: false, noun: "robots", famNoun: "families", wait: () => TH, none: "No picture yet",
              pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
-             title: (r) => `${E(r.vendor)} ${E(r.name)}`,
-             lines: (r) => { const b = CFG.buy(r); return [j([r.height_mm != null && n(r.height_mm, "mm") + " tall", r.mass_kg != null && n(r.mass_kg, "kg")]), j([lift(r), r.n_arms != null && pl(r.n_arms, "arm"), r.dof != null && pl(r.dof, "joint")]), E(j([kind(r), av(r)])), b.price != null ? "$" + n(b.price) : "no price"].filter(Boolean); },
+             title: (r) => E(who(r)),
+             lines: (r) => { const b = CFG.buy(r); return [j([r.height_mm != null && n(r.height_mm, "mm") + " tall", r.mass_kg != null && n(r.mass_kg, "kg")]), j([lift(r), r.n_arms != null && pl(r.n_arms, "arm"), r.dof != null && pl(r.dof, "joint")]), E(j([kind(r), av(r)])), b.price != null ? "$" + n(b.price) + yr(r) : "no price"].filter(Boolean); },
              famLines: (g) => [`${g.length} model${g.length > 1 ? "s" : ""}`],
              search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${kind(r)} ${r.base_type || ""}`,
              sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) },
   family: (r) => `${r.vendor} ${r.family || r.name.split(/[\s-]/)[0]}`,
   hollow: (r) => r.tier !== "T4",
   legend: "Filled = two websites agree · hollow = one source.",
-  tip: (r) => `<b>${E(r.vendor)} ${E(r.name)}</b><br>${j([E(kind(r)), r.height_mm != null && n(r.height_mm, "mm") + " tall", r.mass_kg != null && n(r.mass_kg, "kg"), lift(r), r.price_usd != null && "$" + n(r.price_usd)])}`,
+  tip: (r) => `<b>${E(who(r))}</b><br>${j([E(kind(r)), r.height_mm != null && n(r.height_mm, "mm") + " tall", r.mass_kg != null && n(r.mass_kg, "kg"), lift(r), r.price_usd != null && "$" + n(r.price_usd)])}`,
   detail: (r) => {
     const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).filter(([k]) => r[k] != null).map(([k, i]) => `<tr><td>${E((CFG.fields[k] || [])[0] || NICE(k))}</td><td>${typeof r[k] === "number" ? n(r[k], (CFG.fields[k] || [])[1]) : E(String(r[k]))}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
     const text = [["Base", r.base_type], ["Hand", r.hand], ["Computer", r.compute], ["Sensors", r.sensors], ["Software", r.interfaces]].filter(([, v]) => v && v.length)
       .map(([k, v]) => `<tr><td>${k}</td><td>${E(Array.isArray(v) ? v.join(", ") : v)}</td></tr>`).join("");
-    return `<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${j([kind(r), av(r), r.country].map((x) => x && E(x)))}</p>
+    return `<h2>${E(who(r))}</h2><p>${j([kind(r), av(r), r.country].map((x) => x && E(x)))}</p>
       ${text ? `<table>${text}</table>` : ""}
       <details open><summary>Each value and its source</summary><table>${basis}</table></details>
       ${doubtsHTML(r)}
