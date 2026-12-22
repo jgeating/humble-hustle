@@ -1,7 +1,7 @@
 ---
 owner: thermals
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-22
 sources:
   - owner feedback 2026-11-30 and 2026-12-16
   - quiet-cooling skill and OpenFOAM ladder, 2026-12-16
@@ -10,6 +10,9 @@ sources:
 # Thermal and airflow: lessons
 
 Newest first. One line each: date, what happened, the fix, source link.
+
+- 2026-12-22 **A turbulent mesh study only halved its error per doubling, with either omega wall setting** → one looped column of cells showed it is k-omega SST's 1/y² omega at the wall, not the setup: Spalart-Allmaras on the same cells settled by 60 cells. Extrapolate SST with order 1, and run a second model, whose 8 % spread outweighs the 1 % mesh error. ([method](methods/cfd-openfoam-ladder.md#mesh-studies-with-k-omega-sst-converge-slowly-and-that-is-the-model))
+- 2026-12-22 **Copying 200 MB solver logs back stalled the compute link for half an hour** → bring back a short summary; the full log stays on the machine that ran it.
 
 - 2026-12-16 **Two diverged runs reported a normal finish** (pressure of 10^114, exit code 0) and the next step ran on the garbage → every unattended solve checks that its monitored answer is finite and has settled. ([method](methods/cfd-openfoam-ladder.md))
 - 2026-12-16 **The residual misled the other way too:** two runs never met the residual target while their pressure was steady to 12 digits → judge by the answer, not the residual.
