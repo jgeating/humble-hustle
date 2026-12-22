@@ -34,7 +34,8 @@ const nav: Nav = {
 <Shell nav={nav} siteTitle={SITE_TITLE} description={description} {...(LAB ? { robots: 'noindex, nofollow', localAccess: true } : {})} {...rest}>
   <link slot="head" rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
   {!LAB && <script slot="head" is:inline src={url('traffic.js')} defer></script>}
-  {!LAB && <script slot="head" is:inline src={url('owner.js')}></script>} <!-- the owner's extras: asks the lab whether the owner is signed in -->
+  {!LAB && <script slot="head" is:inline src={url('owner.js')}></script>}
+  {LAB && <script slot="head" is:inline>document.cookie = 'hh_lab=1; Domain=humblehustle.dev; Path=/; Max-Age=31536000; Secure; SameSite=Lax'; /* marks the owner's browser: the public site may then ask the lab for his extras (owner.js) */</script>} <!-- the owner's extras: asks the lab whether the owner is signed in -->
   <link slot="head" rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={url('rss.xml')} />
   <slot />
 </Shell>

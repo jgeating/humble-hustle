@@ -139,6 +139,9 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   :global(.owner-only .ol) { display: inline-block; background: #d0453a; color: #fff; font-weight: 700; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; margin-right: 6px; }
   :global(.owner-only .dash) { width: 100%; border-collapse: collapse; font-size: 14px; } :global(.owner-only .dash th) { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
   :global(.owner-only .dash td) { padding: 8px 10px; border-bottom: 1px solid var(--line); } :global(.owner-only .r) { text-align: right; } :global(.owner-only .mut) { color: var(--muted); } :global(.owner-only .why) { font-size: 12.5px; }
+  :global(.owner-only .tw) { overflow-x: auto; margin: 8px 0 14px; } :global(.owner-only .dash) { font-variant-numeric: tabular-nums; } :global(.owner-only .dash th) { white-space: nowrap; }
+  :global(.owner-only .why) { min-width: 220px; }
+  @media (max-width: 600px) { :global(.owner-only) { padding: 10px 10px 2px; } :global(.owner-only .dash th), :global(.owner-only .dash td) { padding: 7px 5px; } :global(.owner-only .dash) { font-size: 13px; } }
   :global(.owner-only .chip) { border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; font-size: 12px; }
   .note { font-size: 12.5px; margin-top: -16px; margin-bottom: 26px; } .tw:has(+ .note) { margin-bottom: 26px; } .built { font-size: 13px; margin: 0 0 4px; }
 </style>
