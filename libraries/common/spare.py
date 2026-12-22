@@ -89,8 +89,8 @@ def _vendor_rows():
                     "built": meta.get("built"), "drop_dates": _drop_dates(meta),
                     "steps": {"website and place": _pct(sum(bool(s.get("website") and s.get("lat")) for s in ss), n),
                               "machine list": _pct(sum(s.get("machine_list_status") in ("full", "partial") for s in ss), n),
-                              "machine list checked": _pct(sum(s.get("machine_list_status") != "not_checked" for s in ss), n),
-                              "pictures": pictures("shops", n)}})
+                              "machine list searched for": _pct(sum(s.get("machine_list_status") != "not_checked" for s in ss), n),
+                              "pictured": pictures("shops", n)}})
     return out
 
 
