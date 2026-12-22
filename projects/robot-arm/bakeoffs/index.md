@@ -8,12 +8,12 @@ title: Bake-offs
 
 *Started 2026-12-22. Five AIs, three rounds.*
 
-![The five arms from round 1.](../img/bo-group.jpg)
+![The five arms from round 2, at work and folded up.](../img/bo-r2.jpg)
 
 The biggest one yet: the metal, the cooling and the look of the complete arm.
 
+- [Round 2: everyone sees everyone's arm and tries again](whole-arm-round-2.md)
 - [Round 1: five arms, each designed alone](../BAKEOFF.md)
-- [Round 2: everyone sees everyone's arm and tries again](whole-arm-round-2.md) (running now)
 
 ## The shoulder clamp
 
@@ -33,7 +33,7 @@ What if each joint could sit beside the last one instead of in line with it? [Se
 
 ## Tubes, elbow and wrist
 
-*2026-12-17. Five AIs, the middle of the arm.*
+*2026-12-17. Four AIs, five entries, the middle of the arm.*
 
 ![Five versions of the same arm.](../img/bo-tubes.jpg)
 

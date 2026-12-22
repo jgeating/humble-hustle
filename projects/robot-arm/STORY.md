@@ -406,4 +406,18 @@ Next, Josh handed over the whole arm: structure, quiet cooling, fabric sleeves a
 
 Five AIs each designed a complete arm. All of them can carry 2 kg at full reach for about 10 to 16 minutes by calculation; none can hold much forever yet.
 
-Every part is side by side on the round 1 page, under Bake-offs. A second round is running, and then Josh picks one.
+Every part is side by side on the round 1 page, under Bake-offs.
+
+## 28. Round 2: learning from each other
+
+*2026-12-22*
+
+![The five round 2 arms at work (top) and folded up (bottom).](./img/26-round2-arms.jpg)
+
+*The five round 2 arms at work (top) and folded up (bottom).*
+
+The five AIs got to see each other's arms, borrowed the best ideas and tried again. By calculation, every arm now holds 2 kg at full reach for longer: 12 to 18 minutes, up from 10 to 16. And each one folds flat after turning one joint at most.
+
+A separate check still caught mistakes the designers had missed. On Gemini's arm, two covers jam the joints they sit on. On Fable's, no socket can reach the nuts inside the tubes. Both look like small fixes.
+
+Next, Josh picks one arm, and that AI carries on alone.

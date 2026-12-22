@@ -2,7 +2,7 @@
 title: Tubes, elbow and wrist
 ---
 
-*2026-12-17. Five AIs, the middle of the arm. Every number here is calculated.*
+*2026-12-17. Four AIs, five entries, the middle of the arm. Every number here is calculated.*
 
 ![Five versions of the same arm. The base and shoulder were given; the rest is each AI's own.](../img/bo-tubes.jpg)
 

@@ -66,7 +66,7 @@ const ALL: Section[] = [
         { slug: '', title: 'Story', doc: 'projects/robot-arm/STORY.md' },
         { slug: 'bake-off', title: 'Bake-offs', doc: 'projects/robot-arm/bakeoffs/index.md' },
         // each bake-off is its own page, and so is each round of one (owner, 2026-12-22); newest first
-        { slug: 'bake-off/whole-arm-round-2', title: 'Round 2', under: 'bake-off', menuGroup: 'The whole arm', note: 'running now', doc: 'projects/robot-arm/bakeoffs/whole-arm-round-2.md' },
+        { slug: 'bake-off/whole-arm-round-2', title: 'Round 2', under: 'bake-off', menuGroup: 'The whole arm', note: 'Dec 22', doc: 'projects/robot-arm/bakeoffs/whole-arm-round-2.md' },
         { slug: 'bake-off/whole-arm-round-1', title: 'Round 1', under: 'bake-off', menuGroup: 'The whole arm', note: 'Dec 22', doc: 'projects/robot-arm/BAKEOFF.md' },
         { slug: 'bake-off/shoulder-clamp', title: 'The shoulder clamp', under: 'bake-off', note: 'Dec 20', doc: 'projects/robot-arm/bakeoffs/shoulder-clamp.md' },
         { slug: 'bake-off/sidestepping-arm', title: 'The sidestepping arm', under: 'bake-off', note: 'Dec 17', doc: 'projects/robot-arm/bakeoffs/sidestepping-arm.md' },
