@@ -32,9 +32,9 @@ The outside matches the maker's drawings. The inside is a guess, and that's fine
 
 *2026-12-15*
 
-![The whole arm as it stands today. Each colored block holds a motor; the dark gray sections are plain tubes.](./img/00-arm.jpg)
+![The whole arm as it stood on Dec 16. Each colored block holds a motor; the dark gray sections are plain tubes.](./img/00-arm.jpg)
 
-*The whole arm as it stands today. Each colored block holds a motor; the dark gray sections are plain tubes.*
+*The whole arm as it stood on Dec 16. Each colored block holds a motor; the dark gray sections are plain tubes.*
 
 A robot arm that reaches about 1.1 m (3½ ft). Like a human arm it has seven joints: it turns at the base, bends at the shoulder, twists, bends at the elbow, twists again, and bends twice at the wrist.
 
@@ -130,15 +130,15 @@ A finding from the structures agent: most of the wobble at the tip comes from sl
 
 *2026-12-16*
 
-![Today's shoulder. The black square is the cooling fan, now bolted to the side of the red part.](./img/08-s8.jpg)
+![The shoulder at the end of Dec 16. The black square is the cooling fan, now bolted to the side of the red part.](./img/08-s8.jpg)
 
-*Today's shoulder. The black square is the cooling fan, now bolted to the side of the red part.*
+*The shoulder at the end of Dec 16. The black square is the cooling fan, now bolted to the side of the red part.*
 
 The shoulder motor works hardest, so the agents gave it a small fan, stuck on the back. Josh found it ugly. It moved to a low spot behind the base, then, at Josh's call, to the side of the shoulder part.
 
-![An early version of the shoulder (before today's), cut in half. Blue arrows: the fan's air running up between the ribs. Purple: soft pads that carry the motor's heat into the metal.](./img/t-shoulder-air.jpg)
+![An early version of the shoulder, cut in half. Blue arrows: the fan's air running up between the ribs. Purple: soft pads that carry the motor's heat into the metal.](./img/t-shoulder-air.jpg)
 
-*An early version of the shoulder (before today's), cut in half. Blue arrows: the fan's air running up between the ribs. Purple: soft pads that carry the motor's heat into the metal.*
+*An early version of the shoulder, cut in half. Blue arrows: the fan's air running up between the ribs. Purple: soft pads that carry the motor's heat into the metal.*
 
 The thermal agent drew where the fan's air goes: up between the ribs and out through slots at the top, with soft pads carrying heat from the motors into the metal.
 
@@ -258,7 +258,7 @@ Josh asked to start simple and only add difficulty once each step works. So the 
 
 A structures agent on a different AI, Google's Gemini, ran the optimizer on the new elbow using the big workshop computer. Like bone, which grows only along the paths that carry force, it carved away the metal doing no work. It blended five kinds of load (lifting, pushing, shoves from the side, twisting and sudden stops) into one smooth shape inside the same outside skin. The upper elbow part came out 29 % lighter and nearly three times stiffer sideways. Not built into the design yet.
 
-## 17. Now: how to fix the tubes to the motors
+## 17. How to fix the tubes to the motors
 
 *2026-12-16*
 
@@ -266,15 +266,15 @@ A structures agent on a different AI, Google's Gemini, ran the optimizer on the 
 
 *Eight ways to join a tube (gray) to a motor, drawn to scale and cut in half to show the inside.*
 
-The upper arm and forearm are plain round tubes, Josh's choice. The question now is how to hold each tube firmly to the motor at its end, with nothing showing on the outside. The agents drew eight ways: glue, screws, clamps, plugs that expand, long rods that squeeze the tube between its two ends, and more.
+The upper arm and forearm are plain round tubes, Josh's choice. The question was how to hold each tube firmly to the motor at its end, with nothing showing on the outside. The agents drew eight ways: glue, screws, clamps, plugs that expand, long rods that squeeze the tube between its two ends, and more.
 
-![The newest idea, cut in half and drawn to scale. Not chosen yet.](./img/13-barrel-nut.jpg)
+![The barrel nut, cut in half and drawn to scale. It wasn't chosen.](./img/13-barrel-nut.jpg)
 
-*The newest idea, cut in half and drawn to scale. Not chosen yet.*
+*The barrel nut, cut in half and drawn to scale. It wasn't chosen.*
 
-The newest idea is a barrel nut: a small metal cylinder with a threaded hole, pushed through the tube wall. A screw running along the tube pulls the tube tight onto a plate on the motor. The fabric cover hides the small hole.
+One more idea was a barrel nut: a small metal cylinder with a threaded hole, pushed through the tube wall. A screw running along the tube pulls the tube tight onto a plate on the motor. The fabric cover hides the small hole.
 
-Next: choose a tube joint, then move on to the wrist and the covers.
+In the end Josh chose the long rods, called tie rods.
 
 ## 18. A bake-off: five designs, made blind
 
@@ -288,9 +288,9 @@ Josh wrote one brief: tie rods to hold the tubes, few unique parts, parts a smal
 
 His answers changed the brief in useful ways: the elbow must bend a full 180°, the wrist offset stays small, and parts that don't carry load can be printed.
 
-Each AI worked without knowing which entry was whose, and Josh judged them blind too. Then he dropped the blindfold so he could form real opinions about each model. He hasn't picked a direction yet.
+Each AI worked without knowing which entry was whose, and Josh judged them blind too. Then he dropped the blindfold so he could form real opinions about each model. He kept the tie rods, but didn't pick a winner. This contest is "Tubes, elbow and wrist" under Bake-offs.
 
-## 19. Bake-off 2: the whole arm, redrawn
+## 19. Bake-off 2: the sidestepping arm
 
 *2026-12-17*
 
@@ -302,7 +302,7 @@ That evening Josh wrote a bigger brief: redesign the whole arm from scratch. Eac
 
 Four AIs took it on: Gemini 4 Carbon, GPT-6.3 Astra, Claude Opus 5.5 and Claude Fable 5.2. Each drew the whole arm twice, once with tie rods and once with extrusions. This time everyone knew who made what.
 
-Josh hasn't scored them or picked a direction yet.
+Josh didn't pick one arm. He took the idea they shared: joints that step sideways, like a knuckle.
 
 ## 20. Start over at the shoulder
 
