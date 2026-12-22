@@ -1,16 +1,22 @@
 ---
 // Landing page of a section (not Blog, which has its own): its pages as cards.
 import Shell from '../../layouts/Page.astro';
+import PrivateCard from '../../../shell/PrivateCard.astro';
+import { privateGroups } from '../../../shell/private';
+import { LAB } from '../../lib/lab';
 import { SECTIONS, pageUrl, groupHref, url } from '../../nav';
 export function getStaticPaths() { return SECTIONS.filter((s) => s.slug !== 'blog').map((s) => ({ params: { section: s.slug }, props: { s } })); }
 const { s } = Astro.props;
+const groups = [...new Set(s.pages.map((p) => p.group))], mine = privateGroups(s.slug, LAB); // mine: the owner's private pages (the lab's build; on the public site owner.js adds them)
 ---
 <Shell title={s.title} section={s.slug} heading={s.title}>
   <p class="lede">{s.blurb}</p>
-  {[...new Set(s.pages.map((p) => p.group))].map((g) => <>
+  {groups.map((g) => <>
     {g && <h2 class="h-label">{groupHref(g) ? <a href={url(groupHref(g))}>{g} <span aria-hidden="true">›</span></a> : g}</h2>}
-    <ul class="cards">
+    <ul class="cards" data-into={s.slug} data-group={g ?? ''}>
       {s.pages.filter((p) => p.group === g).map((p) => <li><a class="card" href={pageUrl(s.slug, p.slug)}><span class="t">{p.title}</span><span class="d">{p.blurb}</span></a></li>)}
+      {mine.filter(([x]) => x === g).flatMap(([, ks]) => ks).map((k) => <PrivateCard href={k.href} title={k.title} blurb={k.blurb} />)}
     </ul>
   </>)}
+  {mine.filter(([x]) => !groups.includes(x)).map(([g, ks]) => <><h2 class="h-label">{g}</h2><ul class="cards">{ks.map((k) => <PrivateCard href={k.href} title={k.title} blurb={k.blurb} />)}</ul></>)}
 </Shell>

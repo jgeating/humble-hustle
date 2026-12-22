@@ -77,8 +77,9 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   </li>)}</ul>
 
   {!LAB && <section class="owner-only" id="owner-spare" data-group={g.id} hidden></section>}
-  {LAB && <>
-    <h2 class="h-label">Spare compute <span class="lab">lab only</span></h2>
+  {LAB && <section class="owner-only">
+    <p class="ob"><span class="ol">Only you</span> Readers of the public page do not see this.</p>
+    <h2 class="h-label">Spare compute</h2>
     <p class="mut">When a model has allowance left shortly before its weekly reset, it spends it on the library furthest below its share. {D.spare_rule ? `Shares: ${D.spare_rule}.` : ''} Next in line: <b>{D.spare_next || '–'}</b>. This group's share: <b>{G.spare ? `${G.spare.share_pct} %` : '–'}</b>, spent in 30 days: <b>{G.spare ? n(G.spare.spent_points_30d) : '–'}</b>.</p>
     <div class="tw"><table class="dash">
       <thead><tr><th>Library</th><th class="r">Share</th><th>Why</th><th class="r">Spent, 30 days</th><th class="r">Runs</th></tr></thead>
@@ -88,7 +89,7 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
         <td class="r">{n(l.spare?.spent_points_30d)}</td><td class="r">{n(l.spare?.runs_30d)}</td>
       </tr>)}</tbody>
     </table></div>
-  </>}
+  </section>}
 </Shell>
 <script is:inline>
 // The owner's extra on this public page: spare-compute shares and spend, drawn only when the lab says the owner is signed in
@@ -127,16 +128,15 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   .steps dt { color: var(--muted); } .steps dd { margin: 0; display: flex; align-items: center; gap: 8px; } .steps .v { min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
   .gaps { margin: 6px 0 0; font-size: 13px; line-height: 1.9; }
   .chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin: 0 4px 0 0; font-size: 12px; white-space: nowrap; } .chip em { font-style: normal; color: var(--muted); }
-  .lab { font-size: 10px; border: 1px solid #d0453a; color: #d0453a; border-radius: 999px; padding: 1px 6px; margin-left: 6px; vertical-align: middle; letter-spacing: .04em; }
   .sh { display: none; }
   @media (max-width: 600px) { /* a phone: the table fits, so nothing hides off the edge */
     .tiles li:last-child:nth-child(odd) { grid-column: 1 / -1; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .dash .wide, .note .wide { display: none; } .dash .lg { display: none; } .dash .sh { display: inline; }
     .dash th, .dash td { padding: 7px 5px; } .dash th:last-child, .dash td:last-child { padding-right: 0; } .dash { font-size: 13px; } }
   /* the owner's extras: a red-edged panel that says so */
-  :global(.owner-only) { border: 1.5px dashed #d0453a; border-radius: 12px; padding: 12px 16px 2px; margin: 8px 0 26px; }
+  :global(.owner-only) { border: 1.5px dashed var(--private); border-radius: 12px; padding: 12px 16px 2px; margin: 8px 0 26px; }
   :global(.owner-only .ob) { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
-  :global(.owner-only .ol) { display: inline-block; background: #d0453a; color: #fff; font-weight: 700; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; margin-right: 6px; }
+  :global(.owner-only .ol) { display: inline-block; background: var(--private); color: var(--panel); font-weight: 700; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; margin-right: 6px; }
   :global(.owner-only .dash) { width: 100%; border-collapse: collapse; font-size: 14px; } :global(.owner-only .dash th) { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
   :global(.owner-only .dash td) { padding: 8px 10px; border-bottom: 1px solid var(--line); } :global(.owner-only .r) { text-align: right; } :global(.owner-only .mut) { color: var(--muted); } :global(.owner-only .why) { font-size: 12.5px; }
   :global(.owner-only .tw) { overflow-x: auto; margin: 8px 0 14px; } :global(.owner-only .dash) { font-variant-numeric: tabular-nums; } :global(.owner-only .dash th) { white-space: nowrap; }

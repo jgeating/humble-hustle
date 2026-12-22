@@ -2,6 +2,8 @@
 import Shell from '../layouts/Page.astro';
 import Icon from '../../shell/Icon.astro';
 import PostList from '../components/PostList.astro';
+import PrivateCard from '../../shell/PrivateCard.astro';
+import { LAB } from '../lib/lab';
 import { SECTIONS, url } from '../nav';
 import { posts } from '../lib/posts';
 const recent = (await posts()).slice(0, 3);
@@ -9,8 +11,9 @@ const recent = (await posts()).slice(0, 3);
 <Shell heading="Humble Hustle">
   <p class="lede">Robot hardware built by one person and a few AI agents. Open part libraries, the methods behind them, and notes along the way.</p>
   <h2 class="h-label">Sections</h2>
-  <ul class="cards">
+  <ul class="cards" data-into="home" data-group="">
     {SECTIONS.map((s) => <li><a class="card" href={url(s.slug + '/')}><span class="t"><Icon name={s.icon} />{s.title}</span><span class="d">{s.blurb}</span></a></li>)}
+    {LAB?.sections.map((s) => <PrivateCard href={s.href} title={s.title} blurb={s.blurb} icon={s.icon} />)}
   </ul>
   {recent.length > 0 && <><h2 class="h-label">Latest posts</h2><PostList items={recent} /></>}
 </Shell>

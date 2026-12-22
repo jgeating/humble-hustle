@@ -4,6 +4,7 @@
 import Icon from './Icon.astro';
 import NavSection from './NavSection.astro';
 import type { Nav } from './types';
+import { withPrivate } from './private';
 const { nav } = Astro.props as { nav: Nav };
 ---
 <aside class="sidebar" id="sidebar" aria-label="Site">
@@ -13,9 +14,8 @@ const { nav } = Astro.props as { nav: Nav };
   </div>
   <nav class="sb-nav">
     <ul>
-      {nav.sections.map((s) => <NavSection s={s} />)}
+      {withPrivate(nav.sections, nav.extra).map((s) => <NavSection s={s} />)}
     </ul>
-    {nav.extra && <div class="sb-extra"><p class="sb-extra-h"><span class="label">{nav.extra.title}</span></p><ul>{nav.extra.sections.map((s) => <NavSection s={s} />)}</ul></div>}
   </nav>
   {nav.about && (
     <div class={`about-row${nav.about.on ? ' on' : ''}`}>

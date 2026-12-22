@@ -1,0 +1,6 @@
+---
+// A card for a page only the owner sees: red with a lock, like its sidebar entry.
+import Icon from './Icon.astro';
+const { href, title, blurb = '', icon, ...rest } = Astro.props;
+---
+<li {...rest}><a class="card private" href={href} title="Only you can see this"><span class="t">{icon && <Icon name={icon} />}{title}<Icon name="lock" size={13} /></span><span class="d">{blurb}</span></a></li>

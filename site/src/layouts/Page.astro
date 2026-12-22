@@ -5,15 +5,13 @@ import Shell from '../../shell/Shell.astro';
 import type { Nav } from '../../shell/types';
 import { SECTIONS, SITE_TITLE, SITE_DESCRIPTION, REPO, url, pageUrl, groupHref } from '../nav';
 import { posts } from '../lib/posts';
+import { LAB } from '../lib/lab';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 // a new theme.js gets a new address, so no reader keeps an old copy (scripts/copy-libraries.mjs does the same for embedded pages)
 const THEME_V = createHash('sha256').update(readFileSync('public/theme.js') /* builds run from site/ */).digest('hex').slice(0, 8);
 
 const { section = '', page = '', description = SITE_DESCRIPTION, ...rest } = Astro.props;
-// The lab build (the private repo's lab, lab.yml) builds these same pages for lab.humblehustle.dev with HH_LAB_NAV set: the lab's own
-// section goes below the site's, the footer offers "View as public", and nothing is counted or indexed.
-const LAB = process.env.HH_LAB_NAV ? JSON.parse(readFileSync(process.env.HH_LAB_NAV, 'utf8')) : null;
 const recent = (await posts()).slice(0, 3);
 const nav: Nav = {
   brand: { title: SITE_TITLE, href: url('/'), mark: url('mark.svg') },

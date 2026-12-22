@@ -1,0 +1,8 @@
+---
+// One page in a sidebar section. A private one (only the owner sees it) is red with a lock.
+import Icon from './Icon.astro';
+import type { NavKid } from './types';
+const { k, ...rest } = Astro.props as { k: NavKid; [x: string]: unknown };
+const cls = [k.on && 'on', k.private && 'private'].filter(Boolean).join(' ') || undefined;
+---
+<li class={k.group ? 'in-group' : undefined} {...rest}><a href={k.href} class={cls} title={k.private ? 'Only you can see this' : undefined} aria-current={k.on ? 'page' : undefined}>{k.title}{k.private && <Icon name="lock" size={11} />}</a></li>
