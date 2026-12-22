@@ -1,5 +1,5 @@
 ---
-owner: electrical
+owner: firmware
 status: working
 last_reviewed: 2026-12-16
 sources:
@@ -27,6 +27,13 @@ sources:
 - Kill the control script with `kill -9` once on the bench: the guardian puts the arm down.
 - Both speed guards trip on a deliberate over-speed at low torque.
 
+## Why
+
+- 2026-12-10: a motor on a detached controller was spun after "try again".
+- 2026-12-10: a bench tilt guard cut a floor run; vibration of 6.9 m/s² read as 17° of tilt.
+- 2026-12-09: a velocity test on an uncalibrated axis after reassembly ran away at about 57 rev/s.
+- 2026-12-08: closing the terminal tab or `kill -9` would have left a joint holding.
+
 ## Known limits
 
-- A guardian on the host does not cover a host crash or power loss; the drive's own watchdog and a hardware cut do ([safety circuits](safety-circuits.md)).
+- A guardian on the host does not cover a host crash or power loss; the drive's own watchdog and a hardware cut do ([safety circuits](../../electrical/methods/safety-circuits.md)).
