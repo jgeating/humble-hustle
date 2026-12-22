@@ -296,8 +296,8 @@ const P=[
   ag:['Calibrated blind review, split by discipline.','Gemini and ChatGPT on the same package.','SPICE, copper current density, DRC + parity at 0.'],
   blocks:['Findings','Sim plots','Open items'],tower:['blind reviewers','package B','Gemini + ChatGPT','SPICE','copper FEM','DRC + parity'],h:190,
   gate:'No open blocker or major.',cost:'Hours per round.',
-  lessons:[['Self-verified isn\u2019t verified','The PMB passed its author\u2019s checks; fresh eyes found 7 blockers.']],review:true,
-  ex:[['hub-rcb3-open-items','The hub in detailed design: what waits on the owner, and what each reviewer caught.'],['rcb-hotplug','SPICE: battery hot-plug spike for three TVS diodes. The board ships the one that stays off at the 56 V regen point.'],['pmb-padne-in2','Copper simulation: current density in the PMB’s 42 A bus plane. Yellow runs hottest.'],['hub-rcb3-owner-review','The owner’s own review page: the real Gerber layers, toggled one by one.']]},
+  lessons:[['Self-verified isn\u2019t verified','The first PMB passed its author\u2019s checks; fresh eyes found 7 blockers.']],review:true,
+  ex:[['hub-rcb3-open-items','The hub in detailed design: what waits on the owner, and what each reviewer caught.'],['rcb-hotplug','SPICE: battery hot-plug spike for three TVS diodes. The board ships the one that stays off at the 56 V regen point.'],['pmb-padne-in2','Copper simulation: current density in the first PMB’s 42 A bus plane. Yellow runs hottest.'],['hub-rcb3-owner-review','The owner’s own review page: the real Gerber layers, toggled one by one.']]},
  {n:'Release + order',hs:'Release record, quote, pin-1 check, user guide',as:'BOM/CPL lint, hashes, quote tool, fab review',
   hub:['Release record with the owner’s go, in writing.','Owner-fit list, firmware pin reference, user guide.'],
   ag:['Export refuses unless every check is clean.','BOM/CPL lint against JLC’s data; pin-1 picture per part.','Files hashed, commit tagged, quote read live.'],
@@ -401,7 +401,7 @@ function board(id){
    '<div class="card"><h3>Facts</h3><dl class="facts">'+b.facts.map(f=>'<dt>'+f[0]+'</dt><dd>'+f[1]+'</dd>').join('')+'</dl></div>'+
    (b.links?'<div class="card" style="--c:var(--own)"><h3>'+(b.hubt||'Its hub')+'</h3><a class="shot" href="'+b.links[0][1]+'" target="_blank"><img src="'+img(b.shot)+'" alt="The hub page"></a><p style="font-size:14.5px;margin:8px 0 0">'+b.hub+'</p><div class="hub">'+b.links.map(l=>'<a href="'+l[1]+'" target="_blank">'+l[0]+' ↗</a>').join('')+'</div></div>':'')+
    '<div class="card" style="--c:var(--z)"><h3>Through the four phases</h3><ol class="ph4">'+b.ph.map((t,k)=>'<li><b>'+(k+1)+'</b><span>'+t+'</span></li>').join('')+'</ol></div>'+
-   '<div class="card" style="--c:var(--rev)"><h3>What review found</h3><ul class="t" style="font-size:14.5px">'+b.caught.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+
+   '<div class="card" style="--c:var(--rev)"><h3>What we caught</h3><ul class="t" style="font-size:14.5px">'+b.caught.map(t=>'<li>'+t+'</li>').join('')+'</ul></div>'+
   '</div></div>'+
   '<div class="nextprev"><a href="#board-'+pv.id+'">← '+pv.name+'</a><a href="#board-'+nx.id+'">'+nx.name+' →</a></div>';
  $('#th').onclick=e=>{const t=e.target.closest('button');if(!t)return;const m=b.imgs[+t.dataset.k];$('#gm').src=img(m[0]);$('#gm').alt=m[1];$('#gm').dataset.cap=m[1];$('#gc').textContent=m[1];[...$('#th').children].forEach(x=>x.setAttribute('aria-pressed',x===t))};
