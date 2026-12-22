@@ -30,16 +30,26 @@ header.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--b
 .tabs>a,.dd>button{color:var(--mute);text-decoration:none;font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:9px 13px;border-radius:9px;background:none;border:0;cursor:pointer;min-height:40px}
 .tabs>a:hover,.dd>button:hover,.dd:focus-within>button{color:var(--ink);background:var(--panel)}
 .tabs>a[aria-current=page],.dd.cur>button{color:var(--ink);background:var(--panel2);box-shadow:inset 0 -2px 0 var(--z)}
+.tabs>a{display:flex;align-items:center;box-sizing:border-box}
 .dd{position:relative}
 .menu{position:absolute;left:0;top:100%;padding-top:6px;display:none;z-index:20}
-.dd:hover .menu,.dd:focus-within .menu,.dd.open .menu{display:block}
+/* opens on a click or tap; on a mouse also on hover. A pick shuts it (.shut) until the mouse leaves. */
+.dd.open .menu{display:block}
+@media(hover:hover){.dd:hover:not(.shut) .menu{display:block}}
 .menu .in{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;width:340px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
 .menu a{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;padding:6px;border-radius:8px;text-decoration:none;color:var(--ink)}
 .menu a:hover,.menu a:focus{background:var(--panel2);outline:none}
 .menu img{width:64px;height:48px;object-fit:cover;border-radius:6px;background:#000}
 .menu b{display:block;font-size:14.5px}
 .menu small{font-size:12.5px;color:var(--c)}
-@media(max-width:560px){.menu{position:fixed;left:8px;right:8px}.menu .in{width:auto}}
+@media(max-width:560px){.menu{position:fixed;left:8px;right:8px}.menu .in{width:auto}
+ /* phone: title beside the site's menu button, then every tab on one line below it */
+ .brand{display:flex;align-items:center;min-height:46px}
+ .bar{row-gap:0}
+ .tabs{flex:1 0 100%;gap:2px;padding-bottom:4px}
+ .hb-framed .tabs{flex-basis:calc(100% + 36px);margin-left:-36px}
+ .tabs>a,.dd>button{padding:9px 8px;white-space:nowrap}}
+@media(max-width:350px){.tabs>a,.dd>button{font-size:14px;padding:9px 5px}}
 /* views */
 .view{display:none}
 .view.on{display:block}
@@ -147,7 +157,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 28px;color:var(--m
  <nav class="tabs" aria-label="Sections">
   <a href="#overview" data-v="overview">Overview</a>
   <a href="#phase-2" data-v="phases">Phases</a>
-  <div class="dd" id="dd"><button type="button" aria-haspopup="true" id="ddb">Boards ▾</button><div class="menu"><div class="in" id="menu"></div></div></div>
+  <div class="dd" id="dd"><button type="button" aria-expanded="false" aria-controls="menu" id="ddb">Boards ▾</button><div class="menu"><div class="in" id="menu"></div></div></div>
   <a href="#start" data-v="start" class="go">Get started</a>
  </nav>
 </div></header>
@@ -349,8 +359,13 @@ function phase(i){
 
 // boards menu
 $('#menu').innerHTML=B.map(b=>'<a href="#board-'+b.id+'" style="--c:'+b.c+'"><img src="'+img(b.thumb)+'" alt=""><span><b>'+b.name+'</b><small>'+b.st+'</small></span></a>').join('');
-$('#ddb').onclick=()=>$('#dd').classList.toggle('open');
-document.addEventListener('click',e=>{if(!$('#dd').contains(e.target))$('#dd').classList.remove('open')});
+const dd=$('#dd'),ddOpen=on=>{dd.classList.toggle('open',on);$('#ddb').setAttribute('aria-expanded',on)};
+$('#ddb').onclick=()=>{dd.classList.remove('shut');ddOpen(!dd.classList.contains('open'))};
+$('#menu').addEventListener('click',e=>{if(e.target.closest('a')){ddOpen(false);dd.classList.add('shut')}});
+dd.addEventListener('mouseleave',()=>dd.classList.remove('shut'));
+dd.addEventListener('focusout',e=>{if(e.relatedTarget&&!dd.contains(e.relatedTarget))ddOpen(false)});
+dd.addEventListener('keydown',e=>{if(e.key==='Escape'){ddOpen(false);$('#ddb').focus()}});
+document.addEventListener('click',e=>{if(!dd.contains(e.target))ddOpen(false)});
 
 function board(id){
  const i=B.findIndex(b=>b.id===id),b=B[i];if(!b)return false;
@@ -379,7 +394,7 @@ function route(){
  else if(['overview','start'].includes(h))v=h;
  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
  document.querySelectorAll('.tabs>a').forEach(a=>a.dataset.v===v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
- $('#dd').classList.toggle('cur',v==='board');$('#dd').classList.remove('open');
+ dd.classList.toggle('cur',v==='board');ddOpen(false);
  window.scrollTo(0,0);
 }
 
