@@ -16,26 +16,33 @@ sources: [libraries/common/spare.py, libraries/common/groups.py, libraries/spare
 
 | Field | Meaning |
 |---|---|
-| `maturity_pct` | 0.4 × share with the key specs + 0.3 × share with the full set + 0.3 × share checked (vendor lists: website, profile, site checked; shops: website and place, machine list, machine list checked) |
+| `maturity_pct` | 0.3 × share with the key specs + 0.2 × full set + 0.2 × checked + 0.3 × share with a picture on the page (counted from the library's thumbnail index). Vendor lists: website, profile, site checked, then logo; shops: website and place, machine list, machine list checked, then pictures. Pictures weigh as much as key specs because a record without one is hard to recognise (owner, 2026-12-21) |
 | `share_pct` | auto: need = 1 − maturity, ×1.5 for a focus library, in proportion, 3–40 %; a pin in `libraries/spare/pins.json` always wins and the rest scale to fill |
-| `spent_pct_30d` | this library's part of the meter points spent by spare runs in the last 30 days |
+| `spent_pct_30d` | this library's part of the run minutes spent by spare runs in the last 30 days (minutes, because the three models' meters are in different units; points stay in each run line) |
 | `next` | the runnable library furthest below its share |
 
-The owner pins a library by adding `"<id>": <percent>` to `pins.json`. Every run leaves a line in
+Pins today: grippers 30 % (owner, 2026-12-21). The owner pins a library by adding `"<id>": <percent>` to `pins.json`. Every run leaves a line in
 `libraries/<lib>/spare_runs.jsonl` (date, model, points, minutes, drop, records, result), so one ship publishes the
 drop and its record together. Motors and actuators keep a share but are not runnable yet (no drop path of their own;
 the actuator build also writes `libraries/explorer/`, which `tools/ship_library.py` refuses).
 
 ## The runner (private, in the team's repository)
 
-An hourly check reads the model's meter. Within 12 hours of its reset, with at least 3 points spare above the
-reserve, it starts one run on `next` in a fresh worktree of origin/main: about 45 minutes, one drop file, the
-library's own schema and rules (cite a page per value, null beats a guess, never log in or submit anything). Then it
-appends the run line and ships with `tools/ship_library.py`. A deferral from the model's budget guard ends that week's
-runs; it is never retried.
+An hourly check reads each model's weekly meter without spending a model turn: ChatGPT through its budget guard,
+Claude Code and the Antigravity CLI through their own `/usage` commands (percent used and the reset time). Spare =
+share of the week gone − share used − 2 points. A model runs when:
 
-Version one (2026-12-21) runs ChatGPT only: it is the one model whose remaining allowance and reset time can be read.
-Claude and Gemini join when theirs can.
+- its reset is under 12 hours away and it has at least 3 points spare (allowance that would expire), or
+- it is 00:00–05:00 New York time and it is at least 20 points under pace (far behind): one catch-up run a night.
+
+A run takes `next` in a fresh worktree of origin/main (a library another model took the same hour is skipped): about
+45 minutes, one drop file in `drops/<model>/`, the library's own schema and rules (pictures first, cite a page per
+value, null beats a guess, never log in or submit anything). Then it appends the run line and ships with
+`tools/ship_library.py`. Claude runs on its cheaper mid-size model and Gemini on its default agent model. A deferral
+from ChatGPT's budget guard ends that week's ChatGPT runs; it is never retried.
+
+Claude's `/usage` needs the interactive sign-in, which lapses every few days; the runner logs a warning when it is
+about to, and skips Claude while it cannot read the meter.
 
 ## Dashboards
 
@@ -46,4 +53,4 @@ and spend, and what changed in the last 7 days.
 ## Check it worked
 
 - `python3 libraries/common/spare.py` prints every library with a share, and the shares sum to 100.
-- After a run: a new `spare_runs.jsonl` line and, when records came back, a `drops/chatgpt/chatgpt_n_spare_*` file on main.
+- After a run: a new `spare_runs.jsonl` line and, when records came back, a `drops/<model>/<model>_n_spare_*` file on main.

@@ -8,9 +8,9 @@ A model with allowance left shortly before its reset spends it maturing the libr
 
 Auto shares come from the gaps: need = (1 - maturity) x 1.5 for a focus library, shares in proportion to need,
 at least 3 % and at most 40 %; pinned libraries take their pinned share and the rest is scaled to fill what is left.
-`next` is the library furthest below its share of the last 30 days' spare spend (ties: the larger share).
-Maturity = 0.4 x share with the key specs (L1) + 0.3 x share with the full set (L2) + 0.3 x share checked;
-the vendor lists use their own three steps (see _vendor_rows).
+`next` is the library furthest below its share of the last 30 days' spare spend, counted in run minutes (ties: the
+larger share). Maturity = 0.3 x share with the key specs (L1) + 0.2 x full set (L2) + 0.2 x checked + 0.3 x pictured;
+the vendor lists use their own steps, with a logo or picture as the fourth (see _vendor_rows).
 
     python3 libraries/common/spare.py          # rebuild shares.json (dashboard.py also calls it)
 """
@@ -49,6 +49,22 @@ def _drop_dates(meta):
     return out
 
 
+THUMBS = {"actuators": "explorer/thumbs.json", "motors": "explorer/thumbs_motors.json",
+          "shops": "shops/data/thumbs.json"}  # the rest: <lib>/explorer/thumbs.json
+
+
+def pictures(lib, n):
+    """Share of records with a picture on the page (owner 2026-12-21: pictures are a key target everywhere; vendor
+    lists count a logo). Counted from the thumbnail index each build writes."""
+    f = LIBS / THUMBS.get(lib, f"{lib}/explorer/thumbs.json")
+    if not n or not f.exists():
+        return 0.0
+    d = json.loads(f.read_text())
+    if isinstance(d, dict):
+        d = d.get("by_id") or d.get("by_key") or d
+    return _pct(min(len(d), n), n)
+
+
 def _vendor_rows():
     """Vendor lists as dashboard-like rows: L1, L2 and checked mean what each list most needs next."""
     out = []
@@ -62,7 +78,8 @@ def _vendor_rows():
                     "first_found": sorted(str(v["first_found"])[:10] for v in vs if v.get("first_found")),
                     "steps": {"website": _pct(sum(bool(v.get("website")) for v in vs), n),
                               "profile": _pct(sum(bool(v.get("blurb") or v.get("profile")) for v in vs), n),
-                              "site checked": _pct(sum(v.get("status") == "ok" for v in vs), n)}})
+                              "site checked": _pct(sum(v.get("status") == "ok" for v in vs), n),
+                              "logo": _pct(sum(bool(v.get("logo")) for v in vs), n)}})
     f = LIBS / "shops" / "data" / "shops.json"
     if f.exists():
         d = json.loads(f.read_text())
@@ -72,17 +89,20 @@ def _vendor_rows():
                     "built": meta.get("built"), "drop_dates": _drop_dates(meta),
                     "steps": {"website and place": _pct(sum(bool(s.get("website") and s.get("lat")) for s in ss), n),
                               "machine list": _pct(sum(s.get("machine_list_status") in ("full", "partial") for s in ss), n),
-                              "machine list checked": _pct(sum(s.get("machine_list_status") != "not_checked" for s in ss), n)}})
+                              "machine list checked": _pct(sum(s.get("machine_list_status") != "not_checked" for s in ss), n),
+                              "pictures": pictures("shops", n)}})
     return out
 
 
 def maturity(L):
+    """0.3 key specs + 0.2 full set + 0.2 checked + 0.3 pictures (vendor lists: their three steps, then logo or
+    picture). Pictures weigh as much as key specs: a record without one is hard to recognise (owner 2026-12-21)."""
     if "steps" in L:
-        a, b, c = list(L["steps"].values())
-        return round((0.4 * a + 0.3 * b + 0.3 * c) / 100, 3)
+        a, b, c, pic = list(L["steps"].values())
+        return round((0.3 * a + 0.2 * b + 0.2 * c + 0.3 * pic) / 100, 3)
     n = L["records"] or 1
     l1, l2 = (L["levels"][1] + L["levels"][2]) / n, L["levels"][2] / n
-    return round(0.4 * l1 + 0.3 * l2 + 0.3 * L["checked_pct"] / 100, 3)
+    return round(0.3 * l1 + 0.2 * l2 + 0.2 * L["checked_pct"] / 100 + 0.3 * pictures(L["id"], L["records"]) / 100, 3)
 
 
 def ledger(days=WINDOW_DAYS):
@@ -106,17 +126,20 @@ def shares(libs):
     runs = ledger()
     spent = {}
     for r in runs:
-        spent[r["lib"]] = spent.get(r["lib"], 0) + float(r.get("points") or 0)
+        # minutes of run time: the three models' meters are in different units, so points are kept but not added
+        spent[r["lib"]] = spent.get(r["lib"], 0) + float(r.get("minutes") or 0)
     total = sum(spent.values())
     out = []
     for L in rows:
         k, m = L["id"], maturity(L)
         got = round(100 * spent.get(k, 0) / total, 1) if total else 0.0
-        miss = ", ".join(x[0] for x in (L.get("missing") or [])[:3])
+        miss = (", ".join(x[0] for x in (L.get("missing") or [])[:3]) or
+                ", ".join(f"{k2} ({v:g} %)" for k2, v in sorted((L.get("steps") or {}).items(), key=lambda kv: kv[1])[:2]))
         why = (f"pinned by the owner at {pins[k]:g} %" if k in pins else
                f"maturity {round(100 * m)} %" + (f"; most missing: {miss}" if miss else "") + ("; focus library" if L.get("focus") else ""))
         out.append({"id": k, "title": L["title"], "group": GROUP_OF[k], "records": L["records"], "maturity_pct": round(100 * m),
-                    "share_pct": share[k], "pinned": k in pins, "why": why, "spent_points_30d": round(spent.get(k, 0), 2),
+                    "share_pct": share[k], "pinned": k in pins, "why": why, "spent_min_30d": round(spent.get(k, 0)),
+                    "spent_points_30d": round(sum(float(r.get("points") or 0) for r in runs if r["lib"] == k), 2),
                     "spent_pct_30d": got, "runs_30d": sum(r["lib"] == k for r in runs), "deficit": round(share[k] - got, 1)})
     out.sort(key=lambda x: -x["share_pct"])
     for x in out:
@@ -125,7 +148,8 @@ def shares(libs):
     nxt = max(ok, key=lambda x: (x["deficit"], x["share_pct"]))["id"] if ok else None
     return {"built": dt.date.today().isoformat(), "window_days": WINDOW_DAYS,
             "rule": "auto from the gaps (need = 1 - maturity, x1.5 for a focus library; 3-40 %); the owner's pins win",
-            "libs": out, "next": nxt, "spent_points_30d": round(total, 2), "runs_30d": len(runs)}
+            "libs": out, "next": nxt, "spent_min_30d": round(total), "runs_30d": len(runs),
+            "by_model": {m: sum(r.get("model") == m for r in runs) for m in ("chatgpt", "claude", "gemini")}}
 
 
 def write(libs):

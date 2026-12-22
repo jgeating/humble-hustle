@@ -1802,53 +1802,53 @@
    "page": "grippers/explorer/",
    "focus": true,
    "built": "2026-12-21",
-   "records": 351,
-   "makers": 17,
+   "records": 400,
+   "makers": 41,
    "levels": [
-    204,
-    82,
-    65
+    244,
+    90,
+    66
    ],
-   "plottable": 147,
-   "checked": 0,
-   "checked_pct": 0.0,
+   "plottable": 156,
+   "checked": 1,
+   "checked_pct": 0.2,
    "l1_fields": [
     {
      "label": "stroke or joints",
-     "pct": 76.6
+     "pct": 79.5
     },
     {
      "label": "grip force",
-     "pct": 66.1
+     "pct": 60.2
     },
     {
      "label": "image",
-     "pct": 73.5
+     "pct": 76.5
     }
    ],
    "l2_fields": [
     {
      "label": "mass",
-     "pct": 95.7
+     "pct": 92.5
     },
     {
      "label": "closing time",
-     "pct": 57.5
+     "pct": 51.2
     },
     {
      "label": "payload",
-     "pct": 46.7
+     "pct": 45.8
     }
    ],
-   "price_pct": 10.8,
+   "price_pct": 16.0,
    "missing": [
     [
      "grip force",
-     119
+     159
     ],
     [
      "image",
-     93
+     94
     ],
     [
      "stroke or joints",
@@ -1856,39 +1856,56 @@
     ],
     [
      "payload",
-     59
+     66
     ],
     [
      "closing time",
-     52
+     60
+    ],
+    [
+     "mass",
+     2
     ]
    ],
-   "flagged": 1,
+   "flagged": 3,
    "flags": {
+    "conflict": 2,
     "implausible": 1
    },
-   "drops": 4,
+   "drops": 5,
    "by_agent": {
     "chatgpt": {
      "drops": 4,
      "filed": 351,
      "records": 351,
      "l1": 147,
-     "checked": 0,
-     "only": 351
+     "checked": 1,
+     "only": 348
+    },
+    "claude": {
+     "drops": 1,
+     "filed": 52,
+     "records": 52,
+     "l1": 12,
+     "checked": 1,
+     "only": 49
     }
    },
-   "open_leads": 10,
+   "open_leads": 17,
    "timeline": {
     "2026-12-18": {
      "chatgpt": 351
+    },
+    "2026-12-21": {
+     "claude": 52
     }
    },
    "drop_dates_all": [
     "2026-12-18",
     "2026-12-18",
     "2026-12-18",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-21"
    ],
    "spaces": [
     {
@@ -2419,10 +2436,10 @@
      "checked": 18
     },
     "grippers": {
-     "records": 351,
-     "plottable": 147,
-     "l2": 65,
-     "checked": 0
+     "records": 400,
+     "plottable": 156,
+     "l2": 66,
+     "checked": 1
     },
     "collectors": {
      "records": 108,

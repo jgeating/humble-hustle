@@ -1,0 +1,2934 @@
+{
+ "drop": "claude_research_grippers_20261221",
+ "author": "claude (research grippers seed)",
+ "date": "2026-12-21",
+ "searched": [
+  "Knoxlabs robot hand and gripper catalog (authorised reseller product JSON)",
+  "maker pages: Unitree, Tesollo, Inspire Robots, Shadow, PSYONIC, Seed Robotics, qbrobotics, SCHUNK, ROBOTIS, Franka, Weiss, UFACTORY, Trossen, Sharpa, Wuji",
+  "open designs: LEAP Hand, ORCA, Amazing Hand, SO-ARM100, UMI"
+ ],
+ "blocked": [
+  "https://www.dh-robotics.com/: 403 to automated fetch",
+  "https://www.linkerbot.cn/: no product text or photos in static HTML",
+  "https://barrett.com/bh8-282/: 404; only logo image found"
+ ],
+ "leads": [
+  {
+   "name": "Linker Hand (LinkerBot) L6/L10/L20/L30",
+   "url": "https://www.linkerbot.cn/en",
+   "why_not_ingested": "product pages render client-side; no numbers or images reachable"
+  },
+  {
+   "name": "Barrett BH8-282",
+   "url": "https://barrett.com/",
+   "why_not_ingested": "product page not found"
+  },
+  {
+   "name": "DH-Robotics AG-95 / PGE",
+   "url": "https://www.dh-robotics.com/",
+   "why_not_ingested": "403 to automated fetch"
+  },
+  {
+   "name": "AgileX PiPER gripper",
+   "url": "https://global.agilex.ai/products/piper",
+   "why_not_ingested": "no gripper spec in page text"
+  },
+  {
+   "name": "Hello Robot Stretch gripper",
+   "url": "https://hello-robot.com/product",
+   "why_not_ingested": "no gripper spec in page text"
+  },
+  {
+   "name": "Kinova KG-3 / Robotiq 3-Finger",
+   "url": "https://www.kinovarobotics.com/",
+   "why_not_ingested": "no product page reachable"
+  },
+  {
+   "name": "Agibot OmniHand, OYMotion ROH, Mimic, Dexmate, Daimon, Ruiyan, Clone",
+   "url": "",
+   "why_not_ingested": "no product page with specs or photo reached"
+  }
+ ],
+ "coverage": [],
+ "records": [
+  {
+   "vendor": "Wonik Robotics",
+   "name": "Allegro Hand V4",
+   "family": "Allegro Hand",
+   "country": "KR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "wonik_robotics_allegro_hand_v4",
+   "sources": [
+    {
+     "url": "https://allegrohand.com/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 4,
+   "dof": 16,
+   "joints": 16,
+   "thumb_opposable": true,
+   "tactile": false,
+   "mass_kg": 1.08,
+   "payload_kg": null,
+   "comm": "CAN, 333 Hz",
+   "open_source": false,
+   "price_usd": 9910,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/wonik-robotics-allegro-hand-v4-featured-white-square_e97d5e59-2384-4f45-9d6d-b07c320de01a.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/02-wonik-robotics-allegro-hand-v4-view-2.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/03-wonik-robotics-allegro-hand-v4-view-3.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v4",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Four fingers (3 fingers + thumb), 4 joints each, DC motors, 1:369 gear, max joint torque 0.70 Nm, potentiometer joint sensing. Fingertip tactile sensing is a third-party option (XELA uSkin), not included. Specs and price from the reseller page (the maker site gives no table).",
+   "backdrivable": null
+  },
+  {
+   "vendor": "Wonik Robotics",
+   "name": "Allegro Hand V5",
+   "family": "Allegro Hand",
+   "country": "KR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "wonik_robotics_allegro_hand_v5",
+   "sources": [
+    {
+     "url": "https://allegrohand.com/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 3,
+   "dof": 9,
+   "joints": 9,
+   "thumb_opposable": true,
+   "tactile": true,
+   "mass_kg": 1.05,
+   "payload_kg": 12,
+   "comm": "CAN, 500 Hz",
+   "open_source": false,
+   "price_usd": 6650,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 1,
+    "payload_kg": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/01-wonik-robotics-allegro-hand-v5-featured.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/02-wonik-robotics-allegro-hand-v5-view-2.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/03-wonik-robotics-allegro-hand-v5-view-3.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Three-finger, 9 active DOF; pressure-sensitive fingertips; payload 12 kg depends on measurement method. Specs and price from the reseller page (the maker site gives no table).",
+   "backdrivable": null
+  },
+  {
+   "vendor": "Wonik Robotics",
+   "name": "Allegro Hand V5 Plus",
+   "family": "Allegro Hand",
+   "country": "KR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "wonik_robotics_allegro_hand_v5_plus",
+   "sources": [
+    {
+     "url": "https://allegrohand.com/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5-plus",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 4,
+   "dof": 16,
+   "joints": 16,
+   "thumb_opposable": true,
+   "tactile": null,
+   "mass_kg": 1.024,
+   "payload_kg": 15,
+   "comm": "CAN",
+   "open_source": false,
+   "price_usd": 12040,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 1,
+    "payload_kg": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/01-wonik-robotics-allegro-hand-v5-plus-featured.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5-plus",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/02-wonik-robotics-allegro-hand-v5-plus-view-2.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5-plus",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/03-wonik-robotics-allegro-hand-v5-plus-view-3.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5-plus",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Four-finger, 16 active DOF; payload 15 kg depends on measurement method. Specs and price from the reseller page (the maker site gives no table).",
+   "backdrivable": null
+  },
+  {
+   "vendor": "Wonik Robotics",
+   "name": "Allegro Hand V5 Sense",
+   "family": "Allegro Hand",
+   "country": "KR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "wonik_robotics_allegro_hand_v5_sense",
+   "sources": [
+    {
+     "url": "https://allegrohand.com/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5-sense",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 4,
+   "dof": 16,
+   "joints": 16,
+   "thumb_opposable": true,
+   "tactile": null,
+   "mass_kg": 1.24,
+   "payload_kg": 15,
+   "comm": "CAN (333 Hz); Ethernet listed as planned",
+   "open_source": false,
+   "price_usd": 14300,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 1,
+    "payload_kg": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/01-wonik-robotics-allegro-hand-v5-sense-featured.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5-sense",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/02-wonik-robotics-allegro-hand-v5-sense-view-2.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5-sense",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/03-wonik-robotics-allegro-hand-v5-sense-view-3.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v5-sense",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Sensing variant of the V5 Plus family; the reseller page does not say which sensors. Specs and price from the reseller page (the maker site gives no table).",
+   "backdrivable": null
+  },
+  {
+   "vendor": "Wonik Robotics",
+   "name": "Allegro Hand V6 F",
+   "family": "Allegro Hand",
+   "country": "KR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "wonik_robotics_allegro_hand_v6_f",
+   "sources": [
+    {
+     "url": "https://allegrohand.com/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v6-f",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 20,
+   "joints": 20,
+   "thumb_opposable": true,
+   "tactile": true,
+   "mass_kg": 1.15,
+   "payload_kg": 15,
+   "comm": "RS-485, Ethernet",
+   "open_source": false,
+   "price_usd": 16560,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 1,
+    "payload_kg": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/01-wonik-robotics-allegro-hand-v6-f-featured.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v6-f",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/02-wonik-robotics-allegro-hand-v6-f-view-2.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v6-f",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/03-wonik-robotics-allegro-hand-v6-f-view-3.webp",
+     "page": "https://www.knoxlabs.com/products/wonik-robotics-allegro-hand-v6-f",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Five-finger, 20 active DOF; pressure sensing at fingertips, joints and palm; ISO 9409-1 adapter included. Specs and price from the reseller page (the maker site gives no table).",
+   "backdrivable": null
+  },
+  {
+   "vendor": "Seed Robotics",
+   "name": "RH8D Adult Dexterous Hand",
+   "family": "RH8D",
+   "country": "FR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "seed_robotics_rh8d_adult_dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.seedrobotics.com/rh8d-dexterous-hand.html",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 8,
+   "joints": 19,
+   "thumb_opposable": true,
+   "tactile": false,
+   "backdrivable": null,
+   "mass_kg": 0.62,
+   "payload_kg": 1.0,
+   "voltage_V": 24,
+   "comm": "RS-485 UART (Dynamixel protocol 1.0/2.0), USB",
+   "sensing": "palm time-of-flight sensor, per-actuator position, speed, current",
+   "open_source": false,
+   "price_usd": 8600,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 1,
+    "joints": 1,
+    "mass_kg": 1,
+    "payload_kg": 1,
+    "voltage_V": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/seed-rh8d-without-force-sensors-main-white_9b367809-c143-4424-a822-d4626da01c1f.webp",
+     "page": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/seed-rh8d-without-force-sensors-detail_9545f96a-d126-4620-bd27-e051868b110a.webp",
+     "page": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/5db846da1bb60d0407fed0ac/1622562227456-JK3RSR2U2QRVC0IR40R3/Human-inspired-hand.png",
+     "page": "https://www.seedrobotics.com/rh8d-dexterous-hand.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "19 DOF driven by 8 internal smart actuators (tendon-coupled). 2.5 kg vertical pull payload, 1 kg in free 3D space (payload_kg = 1.0). Supply 9-24 V (24 V filed). Maker page lists same family; fingertip-force variant is a separate record."
+  },
+  {
+   "vendor": "Seed Robotics",
+   "name": "RH8D Adult Dexterous Hand with Fingertip Force Sensors",
+   "family": "RH8D",
+   "country": "FR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "seed_robotics_rh8d_adult_dexterous_hand_with_fingertip_force_sensors",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand-with-fingertip-force-sensors",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 8,
+   "joints": 19,
+   "thumb_opposable": true,
+   "tactile": true,
+   "mass_kg": 0.62,
+   "payload_kg": 1.0,
+   "voltage_V": 24,
+   "price_usd": 16000,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "voltage_V": 0,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/seed-rh8d-with-force-sensors-main-white_110b9417-f2d4-4694-aea9-34d2ce621feb.webp",
+     "page": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand-with-fingertip-force-sensors",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/seed-rh8d-with-force-sensors-detail_5a997c1d-df4e-475e-98b7-9f15260dcb40.webp",
+     "page": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand-with-fingertip-force-sensors",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Same hand as RH8D with fingertip force sensing added (reseller listing).",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Seed Robotics",
+   "name": "RH6D Child-Size Dexterous Hand",
+   "family": "RH6D",
+   "country": "FR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "seed_robotics_rh6d_child_size_dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/seed-robotics-rh6d-child-size-dexterous-robot-hand",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 15,
+   "thumb_opposable": true,
+   "tactile": false,
+   "mass_kg": 0.305,
+   "payload_kg": 0.45,
+   "voltage_V": 24,
+   "comm": "RS-485 UART (Dynamixel protocol 1.0/2.0), USB",
+   "price_usd": 3600,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "voltage_V": 0,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/seed-rh6d-main-white_7205c37a-c90f-4ab7-9d92-41ef866c892c.webp",
+     "page": "https://www.knoxlabs.com/products/seed-robotics-rh6d-child-size-dexterous-robot-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/seed-rh6d-detail-dark_657a79b4-a0c7-440e-ac2e-e1a3baea83a5.webp",
+     "page": "https://www.knoxlabs.com/products/seed-robotics-rh6d-child-size-dexterous-robot-hand",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "15 DOF driven by 6 smart actuators; 750 g vertical pull, 450 g in free space (payload_kg = 0.45). Supply 9-24 V (24 filed). Supersedes RH5D/RH7D.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Tesollo",
+   "name": "DG-5F-M",
+   "family": "DG-5F",
+   "country": "KR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "tesollo_dg_5f_m",
+   "sources": [
+    {
+     "url": "https://tesollo.com/dg-5f",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/dg-5f-m-robotic-hand",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 20,
+   "joints": 20,
+   "thumb_opposable": true,
+   "tactile": false,
+   "mass_kg": 1.763,
+   "payload_kg": 10,
+   "voltage_V": 24,
+   "comm": "Modbus RTU, Modbus TCP, Ethernet TCP/IP",
+   "price_usd": 14000,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 1,
+    "payload_kg": 1,
+    "voltage_V": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/tesollo_DG-5F-M_Left_hand.webp",
+     "page": "https://www.knoxlabs.com/products/dg-5f-m-robotic-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/dg-5f-m-robotic-hand-featured-white-square_a6e4f2be-4960-4fd5-b5f2-0b4ede93c945.webp",
+     "page": "https://www.knoxlabs.com/products/dg-5f-m-robotic-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/TesolloDG-5F-ManthropomorphicRobotichandforhumanoidplatforms2.webp",
+     "page": "https://www.knoxlabs.com/products/dg-5f-m-robotic-hand",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Four joints per finger. Payload 10 kg is the rated enveloping figure (pinching 2.5 kg rated / 5 kg max; enveloping max 20 kg). 250 Hz control. Optional fingertip F/T and tactile sensors. Specs from the reseller table; maker page confirms the DOF.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Tesollo",
+   "name": "DG-5F-S (20 DoF)",
+   "family": "DG-5F",
+   "country": "KR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "tesollo_dg_5f_s_20_dof",
+   "sources": [
+    {
+     "url": "https://tesollo.com/dg-5f",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/dg-5f-s-robotic-hand",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 20,
+   "joints": 20,
+   "thumb_opposable": true,
+   "tactile": false,
+   "mass_kg": 0.88,
+   "payload_kg": 7,
+   "voltage_V": 24,
+   "comm": "Ethernet TCP/IP, Modbus TCP",
+   "price_usd": 6950,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 1,
+    "payload_kg": 1,
+    "voltage_V": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/tesollo_DG-5F-S_Left_hand_20-DoF.webp",
+     "page": "https://www.knoxlabs.com/products/dg-5f-s-robotic-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/dg-5f-s-robotic-hand-featured-white-square_c3810393-419f-46f9-b62c-9b7c29c7f49d.webp",
+     "page": "https://www.knoxlabs.com/products/dg-5f-s-robotic-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/TesolloDG-5F-SRobotichandforhumanoidplatforms3_1.webp",
+     "page": "https://www.knoxlabs.com/products/dg-5f-s-robotic-hand",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Compact five-finger; payload 7 kg rated enveloping (12 kg max); pinching 1/2 kg. 500 Hz control. Specs from the reseller table; maker page confirms the DOF.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Tesollo",
+   "name": "DG-5F-S (15 DoF)",
+   "family": "DG-5F",
+   "country": "KR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "tesollo_dg_5f_s_15_dof",
+   "sources": [
+    {
+     "url": "https://tesollo.com/dg-5f",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/dg-5f-s-15-dof-robotic-hand-right",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 15,
+   "joints": 15,
+   "thumb_opposable": true,
+   "tactile": false,
+   "mass_kg": null,
+   "payload_kg": null,
+   "voltage_V": 24,
+   "comm": "Ethernet TCP/IP, Modbus TCP",
+   "price_usd": 5950,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "voltage_V": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/tesollo_DG-5F-S_Right_hand_15-DoF.webp",
+     "page": "https://www.knoxlabs.com/products/dg-5f-s-15-dof-robotic-hand-right",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Compact 15-DoF configuration of the DG-5F-S; the reseller does not publish its mass or payload. Specs from the reseller table; maker page confirms the DOF.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Tesollo",
+   "name": "DG-3F-M",
+   "family": "Delto Gripper",
+   "country": "KR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "tesollo_dg_3f_m",
+   "sources": [
+    {
+     "url": "https://tesollo.com/dg-3f",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/tesollo-delto-gripper-dg-3f-m",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 3,
+   "dof": 12,
+   "joints": 12,
+   "thumb_opposable": null,
+   "tactile": false,
+   "mass_kg": 1.114,
+   "payload_kg": 10,
+   "voltage_V": 24,
+   "comm": "Modbus RTU, Modbus TCP, Ethernet TCP/IP",
+   "price_usd": 9000,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 1,
+    "payload_kg": 1,
+    "voltage_V": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/tesollo-delto-gripper-dg-3f-m-featured-white-square_79787c88-eacf-415f-8adf-7b6280838d08.webp",
+     "page": "https://www.knoxlabs.com/products/tesollo-delto-gripper-dg-3f-m",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/tesollo-3-axis-force-sensor_bb72664a-8618-4f4b-892a-4587e2e0fb3f.webp",
+     "page": "https://www.knoxlabs.com/products/tesollo-delto-gripper-dg-3f-m",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Three fingers with four independent joints each; payload 10 kg rated enveloping (15 max), pinching 2.5/5 kg. 333 Hz. Specs from the reseller table; maker page confirms the DOF.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Tesollo",
+   "name": "DG-4F",
+   "family": "Delto Gripper",
+   "country": "KR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "tesollo_dg_4f",
+   "sources": [
+    {
+     "url": "https://tesollo.com/dg-3f",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/tesollo-delto-gripper-dg-4f",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 4,
+   "dof": 18,
+   "joints": 18,
+   "thumb_opposable": true,
+   "tactile": false,
+   "mass_kg": 1.494,
+   "payload_kg": 10,
+   "voltage_V": 24,
+   "comm": "Modbus RTU, Modbus TCP, Ethernet TCP/IP",
+   "price_usd": 11500,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 1,
+    "payload_kg": 1,
+    "voltage_V": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/tesollo-delto-gripper-dg-4f-featured-white-square_9c2c35ee-0db9-4fd5-9e8c-7280220e4b68.webp",
+     "page": "https://www.knoxlabs.com/products/tesollo-delto-gripper-dg-4f",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/tesollo-dg4-square.webp",
+     "page": "https://www.knoxlabs.com/products/tesollo-delto-gripper-dg-4f",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Four fingers with configurable base joints (hand-like or gripper-style). Payload 10 kg rated enveloping (20 max). 333 Hz. Specs from the reseller table; maker page confirms the DOF.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Tesollo",
+   "name": "DG-2F",
+   "family": "Delto Gripper",
+   "country": "KR",
+   "category": "other",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "tesollo_dg_2f",
+   "sources": [
+    {
+     "url": "https://tesollo.com/dg-3f",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/tesollo-delto-gripper-dg-2f",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 6,
+   "joints": 6,
+   "thumb_opposable": null,
+   "tactile": false,
+   "mass_kg": 0.77,
+   "payload_kg": 5,
+   "voltage_V": 24,
+   "comm": "Modbus RTU, Modbus TCP, Ethernet TCP/IP",
+   "price_usd": 4000,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 1,
+    "payload_kg": 1,
+    "voltage_V": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/tesollo-delto-gripper-dg-2f-featured-white-square_6b13c2fa-e173-4678-83ef-e97f1f925313.webp",
+     "page": "https://www.knoxlabs.com/products/tesollo-delto-gripper-dg-2f",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Articulated two-finger gripper, three joints per finger (not a parallel jaw). Payload 5 kg rated enveloping (10 max). 500 Hz. Specs from the reseller table; maker page confirms the DOF.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "BrainCo",
+   "name": "Revo2 Basic Dexterous Hand",
+   "family": "Revo2",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "brainco_revo2_basic_dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/brainco-revo2-basic-dexterous-hands",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 11,
+   "thumb_opposable": true,
+   "tactile": false,
+   "mass_kg": 0.383,
+   "grip_force_N": 50,
+   "comm": "RS485, CAN FD",
+   "price_usd": 8999.99,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0,
+    "grip_force_N": 0,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/01-brainco-revo2-basic-hero_18ca8d17-abfc-4383-9b0b-319437d27e0a.webp",
+     "page": "https://www.knoxlabs.com/products/brainco-revo2-basic-dexterous-hands",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/02-brainco-revo2-basic-palm_76f4c37b-1306-40ac-aa23-efdcc40e8d42.webp",
+     "page": "https://www.knoxlabs.com/products/brainco-revo2-basic-dexterous-hands",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/03-brainco-revo2-basic-grasp-pose_c54c9642-ae46-4f0b-87ad-d0a909eadcf0.webp",
+     "page": "https://www.knoxlabs.com/products/brainco-revo2-basic-dexterous-hands",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "11 DOF with 6 active joints; whole-hand grip force of at least 50 N (filed as grip_force_N, a lower bound). Price excludes $2,220 freight and customs the reseller charges per hand.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "BrainCo",
+   "name": "Revo2 Touch Dexterous Hand",
+   "family": "Revo2",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "brainco_revo2_touch_dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/brainco-revo2-touch-dexterous-hand",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 11,
+   "thumb_opposable": true,
+   "tactile": true,
+   "mass_kg": 0.383,
+   "grip_force_N": 50,
+   "comm": "RS485, CAN FD",
+   "price_usd": 14999.99,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0,
+    "grip_force_N": 0,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/01-brainco-revo2-basic-hero_f2d84806-8773-441a-85b5-797ab7313f7e.webp",
+     "page": "https://www.knoxlabs.com/products/brainco-revo2-touch-dexterous-hand",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "11 DOF with 6 active joints; whole-hand grip force of at least 50 N (filed as grip_force_N, a lower bound). Price excludes $2,220 freight and customs the reseller charges per hand. Touch variant adds fingertip tactile sensing.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "PSYONIC",
+   "name": "Ability Hand",
+   "family": "Ability Hand",
+   "country": "US",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "psyonic_ability_hand",
+   "sources": [
+    {
+     "url": "https://www.psyonic.io/ability-hand",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/psyonic-ability-hand-robotics-edition",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 6,
+   "thumb_opposable": true,
+   "tactile": true,
+   "mass_kg": 0.47,
+   "grip_force_N": 78,
+   "voltage_V": 12,
+   "comm": "I2C, BLE, UART, RS-485",
+   "sensing": "30 force-sensing resistors (6 per digit), 6 encoders",
+   "open_source": false,
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 1,
+    "mass_kg": 1,
+    "grip_force_N": 1,
+    "voltage_V": 1
+   },
+   "images": [
+    {
+     "url": "https://static1.squarespace.com/static/61229f1b98e6c829c570bace/t/613022ffb5449954bab1a04c/1630544639403/Productherocrop.png",
+     "page": "https://www.psyonic.io/ability-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/psyonic-ability-hand-robotics-edition-featured-white-square_905c637d-3b87-4020-8695-b1b9517d1f0f.webp",
+     "page": "https://www.knoxlabs.com/products/psyonic-ability-hand-robotics-edition",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller",
+    "conflict_note:mass 0.49 maker vs 0.47 reseller"
+   ],
+   "notes": "6 BLDC motors; power grasp 78 N (filed as grip_force_N), key grasp 17 N, pinch 8 N. 470 g large, 440 g small. Operating range 6-12 V (12 filed). Maker page gives 490 g; reseller page used.",
+   "joints": null,
+   "backdrivable": null
+  },
+  {
+   "vendor": "Inspire Robots",
+   "name": "RH56BFX",
+   "family": "RH56",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "inspire_robots_rh56bfx",
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh56bfx/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/inspire-robots-rh56bfx-dexterous-hand",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 12,
+   "thumb_opposable": true,
+   "tactile": null,
+   "mass_kg": null,
+   "grip_force_N": 6,
+   "comm": "RS485, CAN, EtherCAT depending on SKU",
+   "price_usd": 8352.5,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 1,
+    "joints": 1,
+    "grip_force_N": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/07/Products_BFX-1024x1024.jpg",
+     "page": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh56bfx/",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/inspire-robots-rh56bfx-dexterous-hand-featured-white-square_69be144b-20d9-4171-b32c-f9401bc67cff.webp",
+     "page": "https://www.knoxlabs.com/products/inspire-robots-rh56bfx-dexterous-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/InspireRobotsRH56BFXDexterousHand02.webp",
+     "page": "https://www.knoxlabs.com/products/inspire-robots-rh56bfx-dexterous-hand",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "fast gesture hand; 570 deg/s flexion; 6 N thumb / 4 N finger force. Specs from the reseller listing; the maker page has no table. Mass for BFX/DFX not listed.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Inspire Robots",
+   "name": "RH56DFX",
+   "family": "RH56",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "inspire_robots_rh56dfx",
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh56dfx/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/inspire-robots-rh56dfx-dexterous-hand",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 12,
+   "thumb_opposable": true,
+   "tactile": null,
+   "mass_kg": null,
+   "grip_force_N": 10,
+   "comm": "RS485, CAN, EtherCAT depending on SKU",
+   "price_usd": 8352.5,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 1,
+    "joints": 1,
+    "grip_force_N": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/Products_DFX-1024x1024.jpg",
+     "page": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh56dfx/",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/inspire-robots-rh56dfx-dexterous-hand-featured-white-square_899cd9aa-8f38-4108-a7fc-f153c8f1effc.webp",
+     "page": "https://www.knoxlabs.com/products/inspire-robots-rh56dfx-dexterous-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/InspireRobotsRH56DFXDexterousHand-6.webp",
+     "page": "https://www.knoxlabs.com/products/inspire-robots-rh56dfx-dexterous-hand",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "force-focused; 15 N thumb / 10 N finger force. Specs from the reseller listing; the maker page has no table. Mass for BFX/DFX not listed.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Inspire Robots",
+   "name": "RH56E2",
+   "family": "RH56",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "inspire_robots_rh56e2",
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh56e2/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/inspire-robots-rh56e2-dexterous-hand",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 12,
+   "thumb_opposable": true,
+   "tactile": true,
+   "mass_kg": 0.79,
+   "grip_force_N": 30,
+   "comm": "RS485, CAN, EtherCAT depending on SKU",
+   "price_usd": 12701.5,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 1,
+    "joints": 1,
+    "mass_kg": 1,
+    "grip_force_N": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/Products_E2-1024x1024.jpg",
+     "page": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh56e2/",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/inspire-robots-rh56e2-dexterous-hand-featured-white-square_58181306-f305-4b7d-a3e3-1081f7017dad.webp",
+     "page": "https://www.knoxlabs.com/products/inspire-robots-rh56e2-dexterous-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/InspireRobotsRH56E2DexterousHand-1.webp",
+     "page": "https://www.knoxlabs.com/products/inspire-robots-rh56e2-dexterous-hand",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "tactile (resistive or capacitive options); up to 30 N fingertip output. Specs from the reseller listing; the maker page has no table. Mass for BFX/DFX not listed.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Inspire Robots",
+   "name": "RH56F1",
+   "family": "RH56",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "inspire_robots_rh56f1",
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh56f2/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/inspire-robots-rh56f1-dexterous-hand",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 12,
+   "thumb_opposable": true,
+   "tactile": true,
+   "mass_kg": 0.63,
+   "grip_force_N": null,
+   "comm": "RS485, CAN, EtherCAT depending on SKU",
+   "price_usd": 8846.5,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 1,
+    "joints": 1,
+    "mass_kg": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/Products_F1-1024x1024.jpg",
+     "page": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh56f2/",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/inspire-robots-rh56f1-dexterous-hand-featured-white-square_05e6ee01-be81-4342-8ec4-249646230b25.webp",
+     "page": "https://www.knoxlabs.com/products/inspire-robots-rh56f1-dexterous-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/InspireRobotsRH56F1DexterousHand-6.webp",
+     "page": "https://www.knoxlabs.com/products/inspire-robots-rh56f1-dexterous-hand",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "all-metal tactile hand, EtherCAT, 1 kHz communication. Specs from the reseller listing; the maker page has no table. Mass for BFX/DFX not listed.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Inspire Robots",
+   "name": "RH56H1",
+   "family": "RH56",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "inspire_robots_rh56h1",
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh56h1/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/inspire-robots-rh56h1-dexterous-hand",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 11,
+   "thumb_opposable": true,
+   "tactile": true,
+   "mass_kg": 0.47,
+   "grip_force_N": null,
+   "comm": "RS485, CAN, EtherCAT depending on SKU",
+   "price_usd": 5782.5,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 1,
+    "joints": 1,
+    "mass_kg": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/Products_H1-1024x1024.jpg",
+     "page": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh56h1/",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/inspire-robots-rh56h1-dexterous-hand-featured-white-square_29b835e9-a2fb-491c-8505-fb03451af626.webp",
+     "page": "https://www.knoxlabs.com/products/inspire-robots-rh56h1-dexterous-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/InspireRobotsRH56H1DexterousHand-12_converted.webp",
+     "page": "https://www.knoxlabs.com/products/inspire-robots-rh56h1-dexterous-hand",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "compact tactile hand, 260 tactile sensing points. Specs from the reseller listing; the maker page has no table. Mass for BFX/DFX not listed.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Inspire Robots",
+   "name": "RH5DG2",
+   "family": "RH5",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "inspire_robots_rh5dg2",
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh5dg2/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/inspire-robots-rh5dg2-dexterous-hand",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 13,
+   "joints": 18,
+   "thumb_opposable": true,
+   "tactile": null,
+   "comm": "EtherCAT, CAN FD, RS485",
+   "price_usd": 15666.5,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/Products_G2-1024x1024.jpg",
+     "page": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh5dg2/",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/inspire-robots-rh5dg2-dexterous-hand-featured-white-square_4f273a62-3afd-4f91-a1ab-1e07d76074ed.webp",
+     "page": "https://www.knoxlabs.com/products/inspire-robots-rh5dg2-dexterous-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/InspireRobotsRH5DG2DexterousHand-3.webp",
+     "page": "https://www.knoxlabs.com/products/inspire-robots-rh5dg2-dexterous-hand",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "13 active DOF, 18 movable joints (maker page). Published weight and power differ between regional revisions (reseller).",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Botyard Intelligence",
+   "name": "GAOSHAN S1 Dexterous Hand",
+   "family": "GAOSHAN S1",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "botyard_intelligence_gaoshan_s1_dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/botyard-gaoshan-s1-left-dexterous-hand",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 18,
+   "joints": 22,
+   "thumb_opposable": true,
+   "tactile": true,
+   "comm": "EtherCAT, CAN FD, RS-485",
+   "sensing": "3D fingertip tactile, tendon tension, joint angle",
+   "price_usd": 29500,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/botyard-gaoshan-s1-left-hand-main-white-square.webp",
+     "page": "https://www.knoxlabs.com/products/botyard-gaoshan-s1-left-dexterous-hand",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/botyard-gaoshan-s1-left-hand-alternate-white-square.webp",
+     "page": "https://www.knoxlabs.com/products/botyard-gaoshan-s1-left-dexterous-hand",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "18 active DOF including a two-axis wrist; hybrid direct, tendon and linkage drive. Price is per single hand; request-a-quote item.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "MagicLab",
+   "name": "MagicHand S01",
+   "family": "MagicHand",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "magiclab_magichand_s01",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/magiclab-magichand-s01",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 11,
+   "thumb_opposable": true,
+   "tactile": true,
+   "closing_time_s": 1.2,
+   "voltage_V": 12,
+   "sensing": "five tactile sensors, 0.1 N resolution",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "closing_time_s": 0,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/magiclab-magichand-s01-main-white-square.webp",
+     "page": "https://www.knoxlabs.com/products/magiclab-magichand-s01",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Five tactile sensors, 0.2 mm end-position repeatability, opening/closing time 1.2 s. Quote-only.",
+   "joints": null,
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "PaXini",
+   "name": "PXDex III",
+   "family": "PXDex",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "paxini_pxdex_iii",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/paxini-pxdex-iii",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 3,
+   "dof": 4,
+   "thumb_opposable": null,
+   "tactile": true,
+   "mass_kg": 0.836,
+   "payload_kg": 5,
+   "voltage_V": null,
+   "comm": "EtherCAT, Modbus, USB",
+   "sensing": "6D Hall-array tactile, joint encoders +-0.15 deg, two palm RGB cameras",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "mass_kg": 0,
+    "payload_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/paxini-pxdex-iii-hero-white.webp",
+     "page": "https://www.knoxlabs.com/products/paxini-pxdex-iii",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Three-finger end effector for teleoperation data collection (paired with the PXCap III glove). Supply 19-48 V DC. Quote-only.",
+   "joints": null,
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Prensilia",
+   "name": "Mia Hand R&D Mk2",
+   "family": "Mia Hand",
+   "country": "IT",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "prensilia_mia_hand_r_d_mk2",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/prensilia-mia-hand-rd",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 3,
+   "joints": 4,
+   "thumb_opposable": true,
+   "tactile": true,
+   "mass_kg": 0.54,
+   "comm": "ROS 1 / ROS 2, C++/Python/C# SDKs",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/prensilia-mia-hand-rd-cover-1-square.webp",
+     "page": "https://www.knoxlabs.com/products/prensilia-mia-hand-rd",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/prensilia-mia-hand-rd-cover-2-square.webp",
+     "page": "https://www.knoxlabs.com/products/prensilia-mia-hand-rd",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "3 actuators, 4 DoF, seven preset grasps. R&D version offers monoaxial force sensors or a 16-point thumb tactile matrix as options.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Prensilia",
+   "name": "Mia Hand Industrial Mk2",
+   "family": "Mia Hand",
+   "country": "IT",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "prensilia_mia_hand_industrial_mk2",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/prensilia-mia-hand-industrial",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 3,
+   "joints": 4,
+   "thumb_opposable": true,
+   "tactile": false,
+   "mass_kg": 0.54,
+   "comm": "ROS 1 / ROS 2, C++/Python/C# SDKs",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/prensilia-mia-hand-industrial-square.webp",
+     "page": "https://www.knoxlabs.com/products/prensilia-mia-hand-industrial",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "3 actuators, 4 DoF, seven preset grasps. R&D version offers monoaxial force sensors or a 16-point thumb tactile matrix as options.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "ORCA Dexterity",
+   "name": "ORCA Hand v2.1 Base",
+   "family": "ORCA Hand",
+   "country": "CH",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "orca_dexterity_orca_hand_v2_1_base",
+   "sources": [
+    {
+     "url": "https://github.com/orcahand",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/orcahand-v2-1-base",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 17,
+   "joints": 17,
+   "thumb_opposable": true,
+   "tactile": false,
+   "mass_kg": 1.3,
+   "voltage_V": 12,
+   "comm": "USB-C",
+   "open_source": true,
+   "sensing": null,
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 1,
+    "joints": 1,
+    "mass_kg": 1,
+    "voltage_V": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/orca-base-front-square.png",
+     "page": "https://www.knoxlabs.com/products/orcahand-v2-1-base",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/orca-base-thumb-square.png",
+     "page": "https://www.knoxlabs.com/products/orcahand-v2-1-base",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/orca-base-side-square.png",
+     "page": "https://www.knoxlabs.com/products/orcahand-v2-1-base",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Open-source, tendon-driven: 16 finger DOF plus a belt-driven wrist (17 servos, Dynamixel or Feetech). 330 mm tall, 200,000-cycle rated life (80,000 for Touch). Kit sold via reseller, quote-only.",
+   "backdrivable": null
+  },
+  {
+   "vendor": "ORCA Dexterity",
+   "name": "ORCA Hand v2.1 Touch",
+   "family": "ORCA Hand",
+   "country": "CH",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "orca_dexterity_orca_hand_v2_1_touch",
+   "sources": [
+    {
+     "url": "https://github.com/orcahand",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/orcahand-v2-1-touch",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 17,
+   "joints": 17,
+   "thumb_opposable": true,
+   "tactile": true,
+   "mass_kg": 1.25,
+   "voltage_V": 12,
+   "comm": "USB-C",
+   "open_source": true,
+   "sensing": "363 taxels, 5 Hall-effect fingertip modules",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 1,
+    "joints": 1,
+    "mass_kg": 1,
+    "voltage_V": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/orca-touch-front-square.png",
+     "page": "https://www.knoxlabs.com/products/orcahand-v2-1-touch",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/orca-touch-thumb-square.png",
+     "page": "https://www.knoxlabs.com/products/orcahand-v2-1-touch",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/orca-touch-side-square.png",
+     "page": "https://www.knoxlabs.com/products/orcahand-v2-1-touch",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Open-source, tendon-driven: 16 finger DOF plus a belt-driven wrist (17 servos, Dynamixel or Feetech). 330 mm tall, 200,000-cycle rated life (80,000 for Touch). Kit sold via reseller, quote-only.",
+   "backdrivable": null
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "name": "Dex5-1",
+   "family": "Dex",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "unitree_robotics_dex5_1",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/Dex5-1",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 16,
+   "joints": 20,
+   "thumb_opposable": true,
+   "tactile": true,
+   "backdrivable": true,
+   "mass_kg": 1.1,
+   "payload_kg": 3.5,
+   "sensing": "94 tactile sensors (12 pads)",
+   "open_source": false,
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0,
+    "payload_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/aee66a4bc16c4eb68d8bc705da172761_2000x859.png",
+     "page": "https://www.unitree.com/Dex5-1",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "20 DOF (16 active + 4 coupled); backdrivable joints; hollow-cup motors; each finger swappable. Max payload 3.5 kg (4.5 kg for the Dex5-1P). Dimensions 217 x 128 x 72 mm.",
+   "route": "card"
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "name": "Dex5-S",
+   "family": "Dex",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "unitree_robotics_dex5_s",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/Dex5-S",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 22,
+   "joints": 22,
+   "thumb_opposable": true,
+   "tactile": null,
+   "backdrivable": true,
+   "mass_kg": 0.62,
+   "payload_kg": 1.0,
+   "comm": "Gigabit Ethernet, USB or RS-485",
+   "price_usd": 6350,
+   "price_route": "card",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/7aca15d53bdc418890f76be64d232abf_3000x1688.jpg",
+     "page": "https://www.unitree.com/Dex5-S",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "22 direct-drive backdrivable motors, dual encoders, 1:1 human hand size. 1 kg continuous / 2 kg peak payload per hand; 15-65 V input. Tactile sensing listed for the Pro version only.",
+   "open_source": null
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "name": "Dex3-1",
+   "family": "Dex",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "unitree_robotics_dex3_1",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/Dex3-1",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 3,
+   "dof": 7,
+   "joints": 7,
+   "thumb_opposable": true,
+   "tactile": true,
+   "mass_kg": 0.71,
+   "payload_kg": 0.5,
+   "sensing": "33 tactile sensors (9 per finger group)",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0,
+    "payload_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/4eff56e5733d4fdbb8276bf6c65daa74_1920x1080.png",
+     "page": "https://www.unitree.com/Dex3-1",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Three-finger hand (thumb 3, index 2, middle 2 DOF) made for the G1 humanoid; direct-drive force-control joints; open-source SDK. 175 x 88 x 77 mm.",
+   "backdrivable": null,
+   "open_source": null,
+   "route": "card"
+  },
+  {
+   "vendor": "Unitree Robotics",
+   "name": "Dex1-1",
+   "family": "Dex",
+   "country": "CN",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "unitree_robotics_dex1_1",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/Dex1-1",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 1,
+   "joints": 1,
+   "thumb_opposable": null,
+   "tactile": false,
+   "stroke_mm": 85,
+   "grip_force_peak_N": 120,
+   "mass_kg": 0.55,
+   "closing_time_s": 0.24,
+   "payload_kg": 5,
+   "voltage_V": 24,
+   "comm": "RS-485 (6 Mbps), 1000 Hz",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "stroke_mm": 0,
+    "grip_force_peak_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "payload_kg": 0,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/03d73e540c7343ec8c32fffe736a7e59_968x1108.png",
+     "page": "https://www.unitree.com/Dex1-1",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Parallel gripper for G1, H2 and R1; force 5-120 N adjustable, stroke 0-85 mm, 5 kg friction load / 20 kg form-fitting. Supply 24-64 V. Camera version available.",
+   "backdrivable": null,
+   "open_source": null,
+   "route": "card"
+  },
+  {
+   "vendor": "Sharpa",
+   "name": "SharpaWave",
+   "family": "Wave",
+   "country": "SG",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "sharpa_sharpawave",
+   "sources": [
+    {
+     "url": "https://www.sharpa.com/pages/sharpawave",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 22,
+   "thumb_opposable": true,
+   "tactile": true,
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [],
+   "flags": [],
+   "notes": "Maker page title: 22 DoF robotic hand with tactile sensitivity. No other numbers or product photo found in the page text.",
+   "joints": null,
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Wuji Technology",
+   "name": "Wuji Hand 2",
+   "family": "Wuji Hand",
+   "country": "CN",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "wuji_technology_wuji_hand_2",
+   "sources": [
+    {
+     "url": "https://www.wuji.tech/en",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 20,
+   "thumb_opposable": true,
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://www.wuji.tech/assets/images/hand2/p1-hero.webp",
+     "page": "https://www.wuji.tech/en",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "20 active DOF, restoring human hand mechanics (maker home page). No other numbers published there.",
+   "joints": null,
+   "tactile": null,
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Shadow Robot Company",
+   "name": "Shadow Dexterous Hand",
+   "family": "Dexterous Hand",
+   "country": "GB",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "shadow_robot_company_shadow_dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.shadowrobot.com/dexterous-hand-series/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 20,
+   "joints": 24,
+   "thumb_opposable": true,
+   "tactile": true,
+   "comm": "ROS integrated",
+   "sensing": "over 100 sensors up to 1 kHz; Shadow Tactile Fingertip option",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0
+   },
+   "images": [
+    {
+     "url": "https://shadowrobot.com/wp-content/uploads/2022/04/Shadow-Robot-Co3721HR-copy-2-e1650536420490.png",
+     "page": "https://www.shadowrobot.com/dexterous-hand-series/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "20 motors, tendon driven, 24 degrees of freedom (joints) including palm flex and independent abduction; 2 extra wrist DOF. Price on request.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "qbrobotics",
+   "name": "qb SoftHand Research",
+   "family": "SoftHand",
+   "country": "IT",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "qbrobotics_qb_softhand_research",
+   "sources": [
+    {
+     "url": "https://qbrobotics.com/product/qb-softhand-research/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 1,
+   "joints": 19,
+   "thumb_opposable": true,
+   "tactile": false,
+   "mass_kg": 0.77,
+   "grip_force_N": 62,
+   "payload_kg": 1.1,
+   "closing_time_s": 1.1,
+   "comm": "USB, RS485, ROS/ROS2",
+   "sensing": "motor position and current",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0
+   },
+   "images": [
+    {
+     "url": "https://qbrobotics.com/wp-content/uploads/2021/07/SHR_mano_scontornata.png",
+     "page": "https://qbrobotics.com/product/qb-softhand-research/",
+     "kind": "product"
+    },
+    {
+     "url": "https://qbrobotics.com/wp-content/uploads/2021/07/soft-hand-research-hero-top-qb-robotics.jpg",
+     "page": "https://qbrobotics.com/product/qb-softhand-research/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Underactuated: 19 anthropomorphic DOF driven by one motor (one synergy); dislocatable self-healing joints. Grip force 62 N and payload 1.1 kg are for the pinch configuration.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "SCHUNK",
+   "name": "SVH 5-finger Hand",
+   "family": "SVH",
+   "country": "DE",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "schunk_svh_5_finger_hand",
+   "sources": [
+    {
+     "url": "https://schunk.com/gb_en/gripping-systems/series/svh/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.machinery.co.uk/content/product-launches/schunk-svh-has-a-hand-in-precision-gripping",
+     "kind": "press",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 5,
+   "dof": 9,
+   "joints": 20,
+   "thumb_opposable": true,
+   "tactile": false,
+   "mass_kg": 1.3,
+   "voltage_V": 24,
+   "comm": "ROS1/ROS2 drivers",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 1,
+    "mass_kg": 1,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_rbjq655utp0d97e6od2ul2mu60/-FJPG-B600",
+     "page": "https://schunk.com/gb_en/gripping-systems/series/svh/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_press"
+   ],
+   "notes": "Servo-electric five-finger hand, nine drives, electronics in the wrist, 24 V DC. 20 axes and 1.3 kg from a trade-press write-up of the product launch.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "LEAP Hand Team (CMU)",
+   "name": "LEAP Hand",
+   "family": "LEAP Hand",
+   "country": "US",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "leap_hand_team_cmu_leap_hand",
+   "sources": [
+    {
+     "url": "https://leaphand.com/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://github.com/leap-hand/LEAP_Hand_API",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 4,
+   "dof": 16,
+   "joints": 16,
+   "thumb_opposable": true,
+   "tactile": false,
+   "backdrivable": null,
+   "open_source": true,
+   "comm": "Dynamixel (U2D2)",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0
+   },
+   "images": [
+    {
+     "url": "https://leaphand.com/static/videos/teaser.png",
+     "page": "https://leaphand.com/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Open-source anthropomorphic hand (four fingers, 4 DOF each, Dynamixel servos) for robot learning; builds for under USD 2000 per the project page (no maker price filed)."
+  },
+  {
+   "vendor": "Pollen Robotics (Hugging Face)",
+   "name": "Amazing Hand",
+   "family": "Amazing Hand",
+   "country": "FR",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "pollen_robotics_hugging_face_amazing_hand",
+   "sources": [
+    {
+     "url": "https://github.com/pollen-robotics/AmazingHand",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 4,
+   "dof": 8,
+   "thumb_opposable": null,
+   "tactile": false,
+   "mass_kg": 0.4,
+   "open_source": true,
+   "comm": "Feetech serial bus",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/main/assets/Hand_Overview.jpg",
+     "page": "https://github.com/pollen-robotics/AmazingHand",
+     "kind": "product"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/pollen-robotics/AmazingHand/main/assets/Reachy.jpg",
+     "page": "https://github.com/pollen-robotics/AmazingHand",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "8-DOF hand with 4 fingers (2 servos per finger, parallel mechanism), 3D printable, about 400 g, build cost under 200 EUR (README).",
+   "joints": null,
+   "backdrivable": null
+  },
+  {
+   "vendor": "ROBOTIS",
+   "name": "RH-P12-RN",
+   "family": "RH-P12-RN",
+   "country": "KR",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "robotis_rh_p12_rn",
+   "sources": [
+    {
+     "url": "https://emanual.robotis.com/docs/en/platform/rh_p12_rn/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 1,
+   "joints": 1,
+   "thumb_opposable": null,
+   "tactile": false,
+   "stroke_mm": 109,
+   "grip_force_peak_N": 170,
+   "mass_kg": 0.5,
+   "comm": "RS-485 (Dynamixel Protocol 2.0)",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "stroke_mm": 0,
+    "grip_force_peak_N": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://emanual.robotis.com/assets/images/platform/rh_p12_rn/rh-p12-rn_product_old.png",
+     "page": "https://emanual.robotis.com/docs/en/platform/rh_p12_rn/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Dynamixel-based gripper for robot learning arms; max closing speed 75 mm/s, 0.088 deg resolution, current-based position control.",
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Franka Robotics",
+   "name": "Franka Hand",
+   "family": "Franka Hand",
+   "country": "DE",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "franka_robotics_franka_hand",
+   "sources": [
+    {
+     "url": "https://franka.de/franka-hand",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://franka.de/hubfs/Product%20Manual%20Franka%20Hand_R50010_1.2_EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://datasheets.globalspec.com/ds/franka-emika/hand/2e833b4e-2350-41e8-ac1c-60e095452aac",
+     "kind": "marketplace",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 1,
+   "joints": 1,
+   "tactile": false,
+   "stroke_mm": 80,
+   "grip_force_N": 70,
+   "grip_force_peak_N": 140,
+   "mass_kg": 0.7,
+   "comm": "via arm flange",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "stroke_mm": 2,
+    "grip_force_N": 2,
+    "grip_force_peak_N": 2,
+    "mass_kg": 2
+   },
+   "images": [
+    {
+     "url": "https://franka.de/hs-fs/hubfs/Franka%20Hand.png?width=1454&name=Franka%20Hand.png",
+     "page": "https://franka.de/franka-hand",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "values_from_listing_not_manual"
+   ],
+   "notes": "Standard end effector of the FR3 / Panda research arms; values from the GlobalSpec datasheet listing (manual not text-extracted).",
+   "thumb_opposable": null,
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Robotiq",
+   "name": "2F-85",
+   "family": "2F",
+   "country": "CA",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "robotiq_2f_85",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/robotiq-2f-85-adaptive-gripper",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://robotiq.com/products/adaptive-grippers",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 1,
+   "joints": 3,
+   "tactile": false,
+   "stroke_mm": 85,
+   "payload_kg": 5,
+   "mass_kg": 1.0,
+   "repeatability_mm": 0.05,
+   "voltage_V": 24,
+   "ip_rating": "IP40",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "stroke_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/robotiq-2f-85-adaptive-gripper-featured-white-square_e15595d1-be06-4667-9d25-1aefed96f76c.webp",
+     "page": "https://www.knoxlabs.com/products/robotiq-2f-85-adaptive-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Underactuated two-finger adaptive gripper, widely used in RL and imitation-learning labs. Force 20-235 N; closing speed 20-150 mm/s (reseller listing). Tactile jaws available from XELA.",
+   "thumb_opposable": null,
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Robotiq",
+   "name": "2F-140",
+   "family": "2F",
+   "country": "CA",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "robotiq_2f_140",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/robotiq-2f-140-adaptive-gripper",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://robotiq.com/products/adaptive-grippers",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 1,
+   "joints": 3,
+   "tactile": false,
+   "stroke_mm": 140,
+   "payload_kg": 2.5,
+   "mass_kg": 1.0,
+   "repeatability_mm": 0.08,
+   "voltage_V": 24,
+   "ip_rating": "IP40",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "stroke_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/robotiq-2f-140-adaptive-gripper-featured-white-square_7cb90f42-2ee2-426a-8a12-96367086db33.webp",
+     "page": "https://www.knoxlabs.com/products/robotiq-2f-140-adaptive-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Underactuated two-finger adaptive gripper, widely used in RL and imitation-learning labs. Force 10-125 N; closing speed 30-250 mm/s (reseller listing). Tactile jaws available from XELA.",
+   "thumb_opposable": null,
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Robotiq",
+   "name": "Hand-E",
+   "family": "Hand-E",
+   "country": "CA",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "robotiq_hand_e",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/robotiq-hand-e-adaptive-gripper",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 1,
+   "joints": 1,
+   "tactile": false,
+   "stroke_mm": 50,
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "stroke_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/robotiq-hand-e-50mm-square-v1.png",
+     "page": "https://www.knoxlabs.com/products/robotiq-hand-e-adaptive-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Parallel jaw, 50 mm stroke standard (100 mm P7L variant). Tactile jaws available from XELA.",
+   "thumb_opposable": null,
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Weiss Robotics",
+   "name": "WSG 50-110",
+   "family": "WSG",
+   "country": "DE",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "weiss_robotics_wsg_50_110",
+   "sources": [
+    {
+     "url": "https://weiss-robotics.com/en/servo-electric/wsg-series/",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 1,
+   "joints": 1,
+   "tactile": false,
+   "stroke_mm": 110,
+   "grip_force_N": 80,
+   "payload_kg": 3.0,
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://weiss-robotics.com/files/images/products/5120008_wsg50-110.jpg",
+     "page": "https://weiss-robotics.com/en/servo-electric/wsg-series/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Servo-electric parallel gripper with force control (5-80 N); the standard gripper on many manipulation-research benchmarks. Force filed is the maximum; payload is the maker workpiece weight.",
+   "thumb_opposable": null,
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "UFACTORY",
+   "name": "xArm Gripper G2",
+   "family": "xArm Gripper",
+   "country": "CN",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "ufactory_xarm_gripper_g2",
+   "sources": [
+    {
+     "url": "https://www.ufactory.cc/?p=881",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.knoxlabs.com/products/ufactory-xarm-gripper-g2",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 1,
+   "joints": 1,
+   "tactile": false,
+   "stroke_mm": 84,
+   "grip_force_N": 50,
+   "payload_kg": 5,
+   "mass_kg": 0.8,
+   "voltage_V": 24,
+   "comm": "RS-485 Modbus RTU",
+   "price_usd": 2478.2,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "stroke_mm": 1,
+    "grip_force_N": 1,
+    "payload_kg": 1,
+    "mass_kg": 1,
+    "voltage_V": 1,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/ufactory-xarm-gripper-g2-featured-white-square_a1457e4b-77a9-443a-bdd1-1c4678666206.webp",
+     "page": "https://www.knoxlabs.com/products/ufactory-xarm-gripper-g2",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/ufactory-xarm-gripper-g2.webp",
+     "page": "https://www.knoxlabs.com/products/ufactory-xarm-gripper-g2",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "BLDC parallel gripper for xArm; stroke 84 +-1 mm, programmable force 10-50 N (50 filed as maximum), closing speed 15-225 mm/s.",
+   "thumb_opposable": null,
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "UFACTORY",
+   "name": "Lite 6 Gripper",
+   "family": "Lite Gripper",
+   "country": "CN",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "ufactory_lite_6_gripper",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/ufactory-lite-gripper",
+     "kind": "store",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 1,
+   "tactile": false,
+   "price_usd": 410.2,
+   "price_route": "distributor",
+   "price_date": "2026-12-21",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/ufactory-lite-gripper.webp",
+     "page": "https://www.knoxlabs.com/products/ufactory-lite-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller"
+   ],
+   "notes": "Low-cost gripper for the Lite 6 arm (popular in education and imitation-learning setups); the reseller does not publish force or stroke.",
+   "joints": null,
+   "thumb_opposable": null,
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "Trossen Robotics",
+   "name": "ViperX Gripper (ALOHA)",
+   "family": "ViperX",
+   "country": "US",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "trossen_robotics_viperx_gripper_aloha",
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx300s.html",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    },
+    {
+     "url": "https://www.trossenrobotics.com/aloha-stationary",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 1,
+   "tactile": false,
+   "stroke_mm": 74,
+   "comm": "Dynamixel TTL",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/d3716d_cf083398c1ab467495620daf4a9db20b~mv2.jpg/v1/fit/w_2500,h_1330,al_c/d3716d_cf083398c1ab467495620daf4a9db20b~mv2.jpg",
+     "page": "https://www.trossenrobotics.com/aloha-stationary",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:stroke_mm",
+    "image_not_gripper_alone"
+   ],
+   "notes": "Gripper of the ViperX 300 S arm used in ALOHA bimanual imitation learning; XM430-W350 servo. Finger gap 42-116 mm per docs (stroke 74 derived). Image shows the ALOHA workcell, not the gripper alone.",
+   "joints": null,
+   "thumb_opposable": null,
+   "backdrivable": null,
+   "open_source": null
+  },
+  {
+   "vendor": "The Robot Studio",
+   "name": "SO-ARM100 / SO-101 gripper",
+   "family": "SO-ARM",
+   "country": "US",
+   "category": "other",
+   "use": "hobby",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "the_robot_studio_so_arm100_so_101_gripper",
+   "sources": [
+    {
+     "url": "https://github.com/TheRobotStudio/SO-ARM100",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 1,
+   "tactile": false,
+   "open_source": true,
+   "comm": "Feetech STS3215 serial bus",
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/main/media/Leader_And_Follower_SO100.jpg",
+     "page": "https://github.com/TheRobotStudio/SO-ARM100",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_not_gripper_alone"
+   ],
+   "notes": "Single-servo jaw gripper at the end of the open LeRobot SO-100/SO-101 arm (Feetech STS3215). Hobby / low-cost learning platform. Image shows the leader and follower arms.",
+   "joints": null,
+   "thumb_opposable": null,
+   "backdrivable": null
+  },
+  {
+   "vendor": "Stanford (Chi et al.)",
+   "name": "UMI Gripper",
+   "family": "UMI",
+   "country": "US",
+   "category": "other",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "id": "stanford_chi_et_al_umi_gripper",
+   "sources": [
+    {
+     "url": "https://github.com/real-stanford/universal_manipulation_interface",
+     "kind": "product",
+     "accessed": "2026-12-21"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 1,
+   "tactile": false,
+   "open_source": true,
+   "price_usd": null,
+   "price_route": "rfq",
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/real-stanford/universal_manipulation_interface/main/assets/umi_teaser.png",
+     "page": "https://github.com/real-stanford/universal_manipulation_interface",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Open-source hand-held data-collection gripper with soft fin-ray fingers and a GoPro, plus a matching robot-side gripper; no numeric specs filed.",
+   "joints": null,
+   "thumb_opposable": null,
+   "backdrivable": null
+  }
+ ]
+}

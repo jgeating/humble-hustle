@@ -5,12 +5,15 @@ Made from `../common/template` on 2026-12-17. Drop envelope, sourcing rules, sha
 
 ## Scope
 
-In: end effectors that grasp, sold as a product or published as an open design: two- and three-finger electric and
-pneumatic grippers, adaptive (underactuated) grippers, dexterous hands, vacuum and magnetic grippers, soft grippers,
-and the gripper ends of research robots sold on their own. Focus first on grippers for cobots and research and
-humanoid robots (Robotiq, OnRobot, Schunk, Zimmer, Inspire, Psyonic, Shadow, Unitree, AgileX, ROBOTIS, open designs),
-then industrial pneumatic ranges. Out: tool changers, suction cups sold alone, cutting or welding tools (keep a
-borderline item with flag `out_of_scope:<why>`).
+In (owner, 2026-12-21): grippers for robot learning and research. First dexterous hands (five-finger, and three- or
+four-finger hands with independently moving fingers), then research-grade parallel jaws used in learning labs (Franka
+Hand, Robotiq 2F and Hand-E, Weiss WSG, UMI, ALOHA and xArm grippers), adaptive and soft grippers, and open or hobby
+kits. Conventional pick-and-place grippers (industrial electric and pneumatic jaws, vacuum, magnetic) stay in the data
+but the page hides them until asked; do not spend searches growing them. Out: tool changers, suction cups sold alone,
+cutting or welding tools (keep a borderline item with flag `out_of_scope:<why>`).
+
+Pictures are a key field: every record should carry `images`, 1-4 direct URLs of the product from the maker's own page
+or store, the highest resolution offered (never logos, banners or stock photos).
 
 ## One record (JSON; synthetic example)
 
@@ -31,7 +34,8 @@ borderline item with flag `out_of_scope:<why>`).
 
 | Group | Fields |
 |---|---|
-| Kind | `category`: `parallel_electric`, `parallel_pneumatic`, `adaptive`, `dexterous_hand`, `vacuum`, `magnetic`, `soft`, `other`; `n_fingers`, `dof` (actuated joints) |
+| Kind | `category`: `parallel_electric`, `parallel_pneumatic`, `adaptive`, `dexterous_hand`, `vacuum`, `magnetic`, `soft`, `other`; `n_fingers`, `dof` (actuated joints = motors), `joints` (all joints, coupled and passive included), `thumb_opposable`, `use` (`research`, `hobby`, `industrial`; the builder works it out when left out) |
+| Learning | `tactile` (true when touch sensing is sold with it), `backdrivable` (only when stated) |
 | Grasp | `stroke_mm` (total, both jaws), `grip_force_N` (continuous), `grip_force_peak_N`, `payload_kg` (maker's rated), `closing_time_s` |
 | Body | `mass_kg`, `repeatability_mm`, `ip_rating` |
 | Power, control | `voltage_V`, `comm` (buses), `interface` (mount flange, e.g. ISO 9409), `sensing` (force, tactile, position) |
@@ -52,3 +56,5 @@ that library's `data/registry.json`, else its `vendor` and `name`; `kind` read f
 |---|---|
 | `force_per_kg` | grip_force_N / mass_kg |
 | `usd_per_kg` | price_usd / mass_kg |
+| `human_like` (0-5) | 0 two jaws; 1 three fingers; 2 four; 3 five fingers under 6 actuated joints; 4 five fingers, 6-15; 5 five fingers, 16 or more; +1 for a stated opposable thumb on a three- or four-finger hand |
+| `kind` (record) | five-finger hand, three- or four-finger hand, research parallel jaw, adaptive, soft, hobby, industrial (electric, pneumatic, other), vacuum, magnetic: from `category`, `n_fingers` and `use` |

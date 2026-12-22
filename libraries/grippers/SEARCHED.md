@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-4 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+5 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -36,7 +36,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | host | why (latest) | when | drops |
 |---|---|---|---|
 | assets.robotiq.com | network error, no HTTP response | 2026-12-18 | 1 |
-| dh-robotics.com | 403 | 2026-12-18 | 1 |
+| barrett.com | 404; only logo image found | 2026-12-21 | 1 |
+| dh-robotics.com | 403 to automated fetch | 2026-12-18, 2026-12-21 | 2 |
 | digtaitechwarehouse.com | 403 | 2026-12-18 | 1 |
 | docs.rs-online.com | 403 | 2026-12-18 | 1 |
 | festo.com | 403 | 2026-12-18 | 1 |
@@ -44,6 +45,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | hiwonder.com | 429 | 2026-12-18 | 1 |
 | ia.omron.com | 403 | 2026-12-18 | 1 |
 | iawpcontupl.s3.us-west-2.amazonaws.com | 403 | 2026-12-18 | 1 |
+| linkerbot.cn | no product text or photos in static HTML | 2026-12-21 | 1 |
 | media-pim.rubix.com | 403 | 2026-12-18 | 1 |
 | robotshop.com | 403 | 2026-12-18 | 1 |
 | schmalz.com | login required for store pricing, product specifications public | 2026-12-18 | 1 |

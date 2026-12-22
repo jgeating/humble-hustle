@@ -97,7 +97,8 @@ def build(libs, hist, sh):
             else:
                 mat = {"steps": {"key specs": round(100 * (L["levels"][1] + L["levels"][2]) / n, 1) if n else 0,
                                  "full set": round(100 * L["levels"][2] / n, 1) if n else 0,
-                                 "checked": L["checked_pct"], "priced": L["price_pct"]},
+                                 "checked": L["checked_pct"], "priced": L["price_pct"],
+                                 "pictured": spare.pictures(k, n)},
                        "missing": L.get("missing", [])[:5]}
             rows.append({"id": k, "title": L["title"], "page": L["page"], "records": n, "makers": L.get("makers"),
                          "growth": g, "added_7d": added, "last_built": L.get("built"),

@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Humble Hustle Gripper Library</title>
-<meta name="claude:search" content="An interactive explorer of robot grippers: scatter charts of the library's figures of merit, a table and a sources tab listing where every value came from.">
+<meta name="claude:search" content="An interactive explorer of robot grippers for robot learning and research: five-finger and multi-finger dexterous hands and research parallel-jaw grippers, with industrial grippers hidden until asked. Charts plot price against actuated joints and how human-like a hand is; a gallery, a table and a sources tab show where every value came from.">
 <link rel="stylesheet" href="scatter.css">
 <link rel="stylesheet" href="gallery.css">
 <link rel="stylesheet" href="mobile.css">
@@ -23,38 +23,47 @@ const D = (k) => (r) => r.derived && r.derived[k];
 // pictures: local thumbnails (thumbs.json {by_id, img, src}); full-size photos in each record (r.photos)
 let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
 const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
+const KIND = { hand5: "Five-finger hand", hand: "Three- or four-finger hand", research_jaw: "Research parallel jaw", adaptive: "Adaptive (underactuated)",
+  soft: "Soft", hobby: "Hobby and open kits", industrial_electric: "Industrial electric", industrial_pneumatic: "Industrial pneumatic",
+  industrial_other: "Industrial, other", vacuum: "Vacuum", magnetic: "Magnetic" };
+const KC = { hand5: "#a35bd6", hand: "#db3f86", research_jaw: "#3b7be0", adaptive: "#e08a3b", soft: "#d6b23b", hobby: "#14a596",
+  industrial_electric: "#7f8c99", industrial_pneumatic: "#9aa4a0", industrial_other: "#b4bcb8", vacuum: "#5b8a3b", magnetic: "#c94f6d" };
 window.CFG = {
   data: "grippers.json", rows: "grippers",
   stamp: (m) => `${m.n} grippers · ${m.n_vendors} makers · built ${m.built}`,
   fields: { stroke_mm: ["Stroke", "mm", (r) => r.stroke_mm], grip_force_N: ["Grip force", "N", (r) => r.grip_force_N], payload_kg: ["Payload", "kg", (r) => r.payload_kg],
             mass_kg: ["Mass", "kg", (r) => r.mass_kg], closing_time_s: ["Closing time", "s", (r) => r.closing_time_s], dof: ["Actuated joints", "", (r) => r.dof],
+            joints: ["Joints in all", "", (r) => r.joints], n_fingers: ["Fingers", "", (r) => r.n_fingers], human_like: ["Human-like (0-5)", "", D("human_like")],
             price_usd: ["Price", "USD", (r) => r.price_usd], force_per_kg: ["Grip force / mass", "N/kg", D("force_per_kg")], n_fields: ["Numbers on file", "", D("n_fields")] },
-  presets: [["Force vs stroke", "stroke_mm", "grip_force_N", true, true], ["Force vs mass", "mass_kg", "grip_force_N", true, true], ["Price vs force", "grip_force_N", "price_usd", true, true]],
-  group: { label: "Category", get: (r) => NICE(r.category), colors: Object.fromEntries(Object.entries({ parallel_electric: "#3b7be0", parallel_pneumatic: "#14a596", adaptive: "#e08a3b", dexterous_hand: "#a35bd6", vacuum: "#5b8a3b", magnetic: "#c94f6d", soft: "#d6b23b", other: "#9aa4a0" }).map(([k, v]) => [NICE(k), v])) },
-  colorBy: [{ label: "Country", get: (r) => r.country || "unknown" }],   // more one-tap colour choices; colours auto if not given
+  presets: [["Price vs actuated joints", "dof", "price_usd", false, true], ["Human-like vs price", "price_usd", "human_like", true, false], ["Force vs mass", "mass_kg", "grip_force_N", true, true], ["Force vs stroke", "stroke_mm", "grip_force_N", true, true]],
+  // Kind (owner 2026-12-21): the library is for robot learning and research; industrial pick-and-place kinds stay in
+  // the data, hidden until asked
+  group: { label: "Kind", off: ["Industrial electric", "Industrial pneumatic", "Industrial, other", "Vacuum", "Magnetic"],
+           get: (r) => KIND[r.kind] || "Industrial, other", colors: Object.fromEntries(Object.entries(KC).map(([k, c]) => [KIND[k], c])) },
+  colorBy: [{ label: "Mechanism", get: (r) => NICE(r.category) }, { label: "Country", get: (r) => r.country || "unknown" }],   // more one-tap colour choices; colours auto if not given
   noun: "grippers",
   buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
                  url: ((r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),   // price + how to buy, shown first
-  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(NICE(r.category))}</div>`}<b>${E(r.vendor)} ${E(r.name)}</b><span>${n(r.grip_force_N, "N")} · ${n(r.stroke_mm, "mm")} · ${n(r.mass_kg, "kg")}</span>`,
+  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(KIND[r.kind] || NICE(r.category))}</div>`}<b>${E(r.vendor)} ${E(r.name)}</b><span>${n(r.grip_force_N, "N")} · ${n(r.stroke_mm, "mm")} · ${n(r.mass_kg, "kg")}</span>`,
   gallery: { first: false, noun: "grippers", famNoun: "families", wait: () => TH, none: "No picture yet",
              pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
              title: (r) => `${E(r.vendor)} ${E(r.name)}`,
-             lines: (r) => { const b = CFG.buy(r); const j = (a) => a.filter(Boolean).join(" · "); return [j([r.grip_force_N != null && `${n(r.grip_force_N, "N")} grip`, r.stroke_mm != null && `${n(r.stroke_mm, "mm")} stroke`]) || "no figures yet", j([r.mass_kg != null && n(r.mass_kg, "kg"), E(NICE(r.category))]), b.price != null ? "$" + n(b.price) : "no price"]; },
+             lines: (r) => { const b = CFG.buy(r); const j = (a) => a.filter(Boolean).join(" · "); return [j([r.n_fingers != null && `${r.n_fingers} fingers`, r.dof != null && `${r.dof} actuated joints`, r.grip_force_N != null && `${n(r.grip_force_N, "N")} grip`, r.stroke_mm != null && r.n_fingers < 3 && `${n(r.stroke_mm, "mm")} stroke`]) || "no figures yet", j([r.mass_kg != null && n(r.mass_kg, "kg"), E(KIND[r.kind] || NICE(r.category))]), b.price != null ? "$" + n(b.price) : "no price"]; },
              famLines: (g) => [`${g.length} model${g.length > 1 ? "s" : ""}`],
-             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${r.category || ""}`,
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${r.category || ""} ${KIND[r.kind] || ""}`,
              sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) },
   family: (r) => `${r.vendor} ${r.family || r.name.split(/[\s-]/)[0]}`,   // "Families" view of the card strip
   hollow: (r) => r.tier !== "T4",
   legend: "Filled = two websites agree (T4) · hollow = one source.",
-  tip: (r) => `<b>${E(r.vendor)} ${E(r.name)}</b><br>${E(NICE(r.category))} · force ${n(r.grip_force_N, "N")} · stroke ${n(r.stroke_mm, "mm")} · mass ${n(r.mass_kg, "kg")} · price ${n(r.price_usd, "USD")}`,
+  tip: (r) => `<b>${E(r.vendor)} ${E(r.name)}</b><br>${E(KIND[r.kind] || NICE(r.category))}${r.dof != null ? ` · ${r.dof} actuated joints` : ""} · force ${n(r.grip_force_N, "N")} · stroke ${n(r.stroke_mm, "mm")} · mass ${n(r.mass_kg, "kg")} · price ${n(r.price_usd, "USD")}`,
   detail: (r) => {
     const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).map(([k, i]) => `<tr><td>${E(k)}</td><td>${n(r[k])}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
-    return `<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${E(NICE(r.category))} · ${E(r.country || "")} · tier ${E(r.tier)}</p>
+    return `<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${E(KIND[r.kind] || NICE(r.category))} · ${E(NICE(r.category))} · ${E(r.country || "")} · tier ${E(r.tier)}${D("human_like")(r) != null ? ` · human-like ${D("human_like")(r)} of 5` : ""}</p>
       <details open><summary>Each value and its source</summary><table>${basis}</table></details>
       ${doubtsHTML(r)}
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
   },
-  table: ["grip_force_N", "stroke_mm", "payload_kg", "mass_kg", "price_usd"],
+  table: ["n_fingers", "dof", "human_like", "grip_force_N", "stroke_mm", "mass_kg", "price_usd"],
 };
 </script>
 <script src="linked.js"></script>
