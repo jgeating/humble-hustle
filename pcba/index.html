@@ -64,6 +64,24 @@ svg .hd{font:600 14px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 .lane:hover rect,.lane:focus rect{stroke-width:2.8}
 .figwrap{overflow-x:auto;margin-top:14px}
 .figwrap svg{min-width:700px}
+/* phones and narrow windows: the same diagram, phases stacked down the page */
+.phstack{display:none}
+@media(max-width:760px){.figwrap{display:none}.phstack{display:block;margin-top:18px}}
+.phstack .two2{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr)}
+.phstack .heads{font-weight:600;font-size:15px}
+.phstack .heads small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.phstack .heads>:last-child{grid-column:3}
+.phstack a{display:block;color:var(--ink);text-decoration:none;padding:12px 0}
+.phstack h2{font-size:17px;margin:0 0 8px;display:flex;justify-content:space-between}
+.phstack h2 i{font-style:normal;color:var(--mute)}
+.phstack .bx{border:1.4px solid var(--b);background:color-mix(in srgb,var(--b) 14%,var(--panel));border-radius:10px;padding:9px 10px;font-size:14.5px;line-height:1.4}
+.phstack .ar{align-self:center;text-align:center;color:var(--mute);font-size:15px}
+.phstack .cost{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13.5px;color:var(--fab)}
+.phstack .cost i{flex:1;height:8px;border-radius:4px;background:color-mix(in srgb,var(--fab) 16%,transparent);overflow:hidden}
+.phstack .cost i::before{content:"";display:block;height:100%;width:var(--w);border-radius:4px;background:var(--fab)}
+.phstack .cost span{flex:0 0 160px;white-space:nowrap}
+.phstack .gate{display:flex;align-items:center;gap:10px;color:var(--warn);font-size:13.5px}
+.phstack .gate::before,.phstack .gate::after{content:"";flex:1;border-top:1.4px dashed var(--warn)}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;border-top:3px solid var(--c,var(--line))}
@@ -182,7 +200,8 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 28px;color:var(--m
   <text x="148" y="367" class="sub">minutes</text><text x="358" y="367" class="sub">minutes per change</text><text x="570" y="367" class="sub" style="fill:var(--ink)">hours per round</text><text x="980" y="367" class="sub" text-anchor="end" style="fill:var(--bg);font-weight:600">real money</text>
  </svg>
  </div>
- <div class="keys"><span style="--c:var(--own)">owner + hub</span><span style="--c:var(--z)">agents</span><span style="--c:var(--warn)">gate</span><span style="--c:var(--fab)">rigor and cost</span><span style="--c:transparent">Click a phase.</span></div>
+ <div class="phstack" id="phstack"></div>
+ <div class="keys"><span style="--c:var(--own)">owner + hub</span><span style="--c:var(--z)">agents</span><span style="--c:var(--warn)">gate</span><span style="--c:var(--fab)">rigor and cost</span><span style="--c:transparent">Pick a phase.</span></div>
  <p style="margin-top:16px"><a class="cta" href="#start">Use this process for your own board →</a></p>
 </section>
 
@@ -333,6 +352,10 @@ P.forEach((p,i)=>{
   '<rect x="'+x+'" y="'+ay+'" width="'+w+'" height="'+ah+'" rx="10" style="fill:color-mix(in srgb,var(--z) 14%,var(--panel));stroke:var(--z)" stroke-width="'+(1.2+i*.5)+'"/>'+fo(ay+8,ah-14,p.as)+'</a>';
 });
 $('#cells').innerHTML=s;
+const COST=['minutes','minutes per change','hours per round','real money'];
+$('#phstack').innerHTML='<div class="two2 heads"><div style="color:var(--own)">The hub<small>owner’s loop: one page, kept</small></div><div style="color:var(--z)">The process<small>agents’ loop</small></div></div>'+
+ P.map((p,i)=>'<a href="#phase-'+(i+1)+'"><h2>'+(i+1)+'. '+p.n+'<i aria-hidden="true">›</i></h2><div class="two2"><div class="bx" style="--b:var(--own)">'+p.hs+'</div><div class="ar" aria-hidden="true">↔</div><div class="bx" style="--b:var(--z);border-width:'+(1.2+i*.5)+'px">'+p.as+'</div></div>'+
+  '<div class="cost"><span>Cost: '+COST[i]+'</span><i style="--w:'+[8,30,60,100][i]+'%"></i></div></a>').join('<div class="gate">gate</div>');
 
 // phases
 const CAL=[['Lamp knob',5,5],['Robot controller · power',6,6],['Robot controller · analog',7,7],['Robot controller · digital',7,6]];
