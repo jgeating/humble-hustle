@@ -4,6 +4,7 @@ status: draft
 last_reviewed: 2026-12-22
 sources:
   - control-board firmware log on a ride-on robot, 2026-12-09 to 2026-12-22
+  - ST community thread "STM32G474RB - can't debug program over 64 kB" and RM0440, read 2026-12-22 (not yet seen on our own hardware)
 ---
 
 # Firmware: gotchas
@@ -69,3 +70,9 @@ Traps and their workaround. Delete an entry once the trap is gone.
 **Symptom:** a script talks to the wrong device.
 **Cause:** it took the first serial port it found.
 **Workaround:** pick the port by its USB vendor and product ID.
+
+## STM32G4 dual-bank flash has a hole in the middle
+
+**Symptom:** on an STM32G474 or G473 with less than the largest flash, a program over half the flash builds, then will not load or debug.
+**Cause:** as delivered the flash is in dual-bank mode, and bank 2 starts at 0x08040000 whatever the flash size. On a 128 kB part bank 1 ends at 0x0800FFFF, so a program linked as one block runs into the gap.
+**Workaround:** clear the DBANK option bit for one bank, or give the linker a region per bank. Not yet seen on our own hardware: from ST's reply in [its community thread](https://community.st.com/t5/stm32cubeide-for-visual-studio/stm32g474rb-can-t-debug-program-over-64-kb/td-p/857653) and the dual-bank memory map in RM0440.
