@@ -23,9 +23,11 @@ const D = (k) => (r) => r.derived && r.derived[k];
 // pictures: local thumbnails (thumbs.json {by_id, img, src}); full-size photos in each record (r.photos)
 let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
 const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
-const KIND = { hand5: "Five-finger hand", hand: "Three- or four-finger hand", research_jaw: "Research parallel jaw", adaptive: "Adaptive (underactuated)",
-  soft: "Soft", hobby: "Hobby and open kits", industrial_electric: "Industrial electric", industrial_pneumatic: "Industrial pneumatic",
+// short names: they must fit the filter pane (research jaw = parallel jaw used in learning labs; adaptive = underactuated)
+const KIND = { hand5: "Five-finger hand", hand: "3- or 4-finger hand", research_jaw: "Research jaw", adaptive: "Adaptive",
+  soft: "Soft", hobby: "Hobby kit", industrial_electric: "Industrial jaw", industrial_pneumatic: "Pneumatic jaw",
   industrial_other: "Industrial, other", vacuum: "Vacuum", magnetic: "Magnetic" };
+const JN = (k) => `${k} actuated joint${k === 1 ? "" : "s"}`;
 const KC = { hand5: "#a35bd6", hand: "#db3f86", research_jaw: "#3b7be0", adaptive: "#e08a3b", soft: "#d6b23b", hobby: "#14a596",
   industrial_electric: "#7f8c99", industrial_pneumatic: "#9aa4a0", industrial_other: "#b4bcb8", vacuum: "#5b8a3b", magnetic: "#c94f6d" };
 window.CFG = {
@@ -38,27 +40,27 @@ window.CFG = {
   presets: [["Price vs actuated joints", "dof", "price_usd", false, true], ["Human-like vs price", "price_usd", "human_like", true, false], ["Force vs mass", "mass_kg", "grip_force_N", true, true], ["Force vs stroke", "stroke_mm", "grip_force_N", true, true]],
   // Kind (owner 2026-12-21): the library is for robot learning and research; industrial pick-and-place kinds stay in
   // the data, hidden until asked
-  group: { label: "Kind", off: ["Industrial electric", "Industrial pneumatic", "Industrial, other", "Vacuum", "Magnetic"],
+  group: { label: "Kind", off: ["Industrial jaw", "Pneumatic jaw", "Industrial, other", "Vacuum", "Magnetic"], order: Object.values(KIND),
            get: (r) => KIND[r.kind] || "Industrial, other", colors: Object.fromEntries(Object.entries(KC).map(([k, c]) => [KIND[k], c])) },
   colorBy: [{ label: "Mechanism", get: (r) => NICE(r.category) }, { label: "Country", get: (r) => r.country || "unknown" }],   // more one-tap colour choices; colours auto if not given
   noun: "grippers",
   buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
                  url: ((r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),   // price + how to buy, shown first
-  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(KIND[r.kind] || NICE(r.category))}</div>`}<b>${E(r.vendor)} ${E(r.name)}</b><span>${n(r.grip_force_N, "N")} · ${n(r.stroke_mm, "mm")} · ${n(r.mass_kg, "kg")}</span>`,
+  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(KIND[r.kind] || NICE(r.category))}</div>`}<b>${E(r.vendor)} ${E(r.name)}</b><span>${[r.n_fingers != null && `${r.n_fingers} fingers`, r.dof != null && JN(r.dof), r.grip_force_N != null && n(r.grip_force_N, "N"), r.n_fingers < 3 && r.stroke_mm != null && n(r.stroke_mm, "mm"), r.mass_kg != null && n(r.mass_kg, "kg")].filter(Boolean).join(" · ") || "no figures yet"}</span>`,
   gallery: { first: false, noun: "grippers", famNoun: "families", wait: () => TH, none: "No picture yet",
              pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
              title: (r) => `${E(r.vendor)} ${E(r.name)}`,
-             lines: (r) => { const b = CFG.buy(r); const j = (a) => a.filter(Boolean).join(" · "); return [j([r.n_fingers != null && `${r.n_fingers} fingers`, r.dof != null && `${r.dof} actuated joints`, r.grip_force_N != null && `${n(r.grip_force_N, "N")} grip`, r.stroke_mm != null && r.n_fingers < 3 && `${n(r.stroke_mm, "mm")} stroke`]) || "no figures yet", j([r.mass_kg != null && n(r.mass_kg, "kg"), E(KIND[r.kind] || NICE(r.category))]), b.price != null ? "$" + n(b.price) : "no price"]; },
+             lines: (r) => { const b = CFG.buy(r); const j = (a) => a.filter(Boolean).join(" · "); return [j([r.n_fingers != null && `${r.n_fingers} fingers`, r.dof != null && JN(r.dof), r.grip_force_N != null && `${n(r.grip_force_N, "N")} grip`, r.stroke_mm != null && r.n_fingers < 3 && `${n(r.stroke_mm, "mm")} stroke`]) || "no figures yet", j([r.mass_kg != null && n(r.mass_kg, "kg"), E(KIND[r.kind] || NICE(r.category))]), b.price != null ? "$" + n(b.price) : "no price"]; },
              famLines: (g) => [`${g.length} model${g.length > 1 ? "s" : ""}`],
              search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${r.category || ""} ${KIND[r.kind] || ""}`,
              sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) },
   family: (r) => `${r.vendor} ${r.family || r.name.split(/[\s-]/)[0]}`,   // "Families" view of the card strip
   hollow: (r) => r.tier !== "T4",
   legend: "Filled = two websites agree (T4) · hollow = one source.",
-  tip: (r) => `<b>${E(r.vendor)} ${E(r.name)}</b><br>${E(KIND[r.kind] || NICE(r.category))}${r.dof != null ? ` · ${r.dof} actuated joints` : ""} · force ${n(r.grip_force_N, "N")} · stroke ${n(r.stroke_mm, "mm")} · mass ${n(r.mass_kg, "kg")} · price ${n(r.price_usd, "USD")}`,
+  tip: (r) => `<b>${E(r.vendor)} ${E(r.name)}</b><br>${E(KIND[r.kind] || NICE(r.category))}${r.dof != null ? ` · ${JN(r.dof)}` : ""} · force ${n(r.grip_force_N, "N")} · stroke ${n(r.stroke_mm, "mm")} · mass ${n(r.mass_kg, "kg")} · price ${n(r.price_usd, "USD")}`,
   detail: (r) => {
-    const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).map(([k, i]) => `<tr><td>${E(k)}</td><td>${n(r[k])}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
-    return `<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${E(KIND[r.kind] || NICE(r.category))} · ${E(NICE(r.category))} · ${E(r.country || "")} · tier ${E(r.tier)}${D("human_like")(r) != null ? ` · human-like ${D("human_like")(r)} of 5` : ""}</p>
+    const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).map(([k, i]) => `<tr><td>${E((CFG.fields[k] || [])[0] || NICE(k))}</td><td>${typeof r[k] === "number" ? n(r[k], (CFG.fields[k] || [])[1]) : E(String(r[k] ?? "–"))}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    return `<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${[E(KIND[r.kind] || NICE(r.category)), E(NICE(r.category)), r.country && E(r.country), "tier " + E(r.tier), D("human_like")(r) != null && `human-like ${D("human_like")(r)} of 5`].filter(Boolean).join(" · ")}</p>
       <details open><summary>Each value and its source</summary><table>${basis}</table></details>
       ${doubtsHTML(r)}
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;

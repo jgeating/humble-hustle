@@ -55,10 +55,9 @@ RESEARCH_MAKERS = {"robotiq", "franka", "weiss", "shadow", "wonik", "allegro", "
                    "pollen", "hugging", "orca", "daimon", "ruiyan", "mimic", "clone", "rethink"}
 ONLY_LINES = {"weiss": ("WSG",)}   # makers whose research line is one family; the rest of their range is industrial
 HOBBY_MAKERS = {"servocity", "pololu", "seeed", "koch", "lerobot"}
-KINDS = {  # the page's "Kind" filter, in this order; the last four are hidden by default
-    "hand5": "Five-finger hand", "hand": "Three- or four-finger hand", "research_jaw": "Research parallel jaw",
-    "adaptive": "Adaptive (underactuated)", "soft": "Soft", "hobby": "Hobby and open kits",
-    "industrial_electric": "Industrial electric", "industrial_pneumatic": "Industrial pneumatic",
+KINDS = {  # the page's "Kind" filter, in this order (short: they must fit the filter pane); HIDDEN start unticked
+    "hand5": "Five-finger hand", "hand": "3- or 4-finger hand", "research_jaw": "Research jaw", "adaptive": "Adaptive",
+    "soft": "Soft", "hobby": "Hobby kit", "industrial_electric": "Industrial jaw", "industrial_pneumatic": "Pneumatic jaw",
     "industrial_other": "Industrial, other", "vacuum": "Vacuum", "magnetic": "Magnetic"}
 HIDDEN = ["industrial_electric", "industrial_pneumatic", "industrial_other", "vacuum", "magnetic"]
 
