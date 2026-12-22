@@ -178,9 +178,9 @@ const name = (p) => p.replace(/\W+/g, '_');
 const frameOf = (p) => { const m = readFileSync(join(distA, p, 'index.html'), 'utf8').match(/<iframe[^>]*\bsrc="([^"]+)"/); return m && decodeURIComponent(new URL(m[1], 'http://x' + p).pathname).replace(/[^/]*$/, '').slice(1); };
 const seen = changed.filter((f) => !f.endsWith('.md')); // each file belongs to the page whose address or frame it sits in; the rest is shared by all pages
 const owners = (f) => [...pA].filter((p) => f === p.slice(1) + 'index.html' || (p.split('/').length > 3 && f.startsWith(p.slice(1))) /* its own folder, e.g. libraries/fans/data/ */ || (frameOf(p) && f.startsWith(frameOf(p))));
-const shared = seen.filter((f) => !owners(f).length), differs = (p) => ['desktop', 'phone', 'light'].some((v) => pic('after', `${name(p)}_${v}.png`) !== pic('before', `${name(p)}_${v}.png`));
+const shared = seen.filter((f) => !owners(f).length), differs = (p) => ['desktop', 'wide', 'light'].some((v) => pic('after', `${name(p)}_${v}.png`) !== pic('before', `${name(p)}_${v}.png`));
 const pages = [...new Set([...seen.flatMap(owners), ...(shared.length ? [...pA].filter(differs) : [])])].sort();
-const shots = readdirSync(join(dir, 'after')).filter((f) => pages.some((p) => ['desktop', 'phone', 'light'].some((v) => f === `${name(p)}_${v}.png`)) && pic('after', f) !== pic('before', f)).sort();
+const shots = readdirSync(join(dir, 'after')).filter((f) => pages.some((p) => ['desktop', 'wide', 'light'].some((v) => f === `${name(p)}_${v}.png`)) && pic('after', f) !== pic('before', f)).sort();
 move(distA, join(dir, 'site'));
 writeFileSync(join(dir, 'changes.diff'), run('git', ['diff', '--stat', '--patch', live, sha, '--', 'site', 'libraries', 'pcba', 'cad', ':!*.json', ':!site/qa', ':!*.py'], { cwd: cand }).slice(0, 400000));
 for (const f of ['DECISIONS.md', 'qa/RULES.md']) copyFileSync(join(cand, 'site', f), join(dir, f.split('/').pop()));
@@ -199,7 +199,7 @@ You are the reader, not the author. Judge only what is on the page; do not ask t
 **Pages to judge:** ${pages.join(', ') || 'none directly; shared files changed, so sample three pages'}
 ${ownerNeeds.length ? `**Needs the owner's own words:** ${ownerNeeds.join('; ')}\n` : ''}
 1. Read \`DECISIONS.md\` (what the owner settled) and \`RULES.md\` in this folder.
-2. Look at the pictures in \`after/\` against \`before/\` (desktop, phone, light). These changed: ${shots.join(', ') || 'none'}.
+2. Look at the pictures in \`after/\` against \`before/\` (desktop, wide = 2560 px, light). These changed: ${shots.join(', ') || 'none'}.
 3. Open the built pages if you have a browser (\`python3 -m http.server 4390 -d site\` from this folder, then stop it) and use what changed: tabs, filters, a record. Otherwise read \`changes.diff\`.
 4. Answer each question for what this release changes or adds, and for anything it breaks. One "no" is a FIX.
    A fault that is the same in \`before/\` does not hold the release: list it under "Already live".
@@ -208,7 +208,7 @@ ${ownerNeeds.length ? `**Needs the owner's own words:** ${ownerNeeds.join('; ')}
    - Does the first screen show the thing the page is for, not an introduction to it?
    - Is every sentence short, plain and about the subject? No filler, no talk about how the site or the agents work.
    - Does it look and behave like its sibling pages: same names for the same things, same controls in the same places?
-   - Does it read well on a phone and in light and dark? Nothing clipped, overlapping or too faint?
+   - Does it read well on a desktop, 1280 to 2560 px wide, in light and dark? Nothing clipped, overlapping or too faint? Do not test or report phone or tablet layouts: the site is desktop-only for now (owner, 2026-12-22).
    - Is everything on it something the owner released? No private project names or detail, no personal data.
    - Does it keep every line of DECISIONS.md?
 5. Write \`${join(dir, 'VERDICT.md')}\`. First word **PASS** or **FIX**. Then one line per page: what you saw. For FIX: what is wrong and what it should be. Then "Already live": faults that were there before, worst first, for the site manager. Change nothing else and do not publish.

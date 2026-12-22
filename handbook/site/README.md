@@ -14,7 +14,7 @@ humblehustle.dev and the lab: build, release, rollback, upkeep.
 1. **One site, one owner of the look.** The site manager owns frame, navigation, names, palette, type and shared parts; a page agent owns its data, sources and which views it needs, and asks the site manager for anything new instead of building a one-off ([`qa/RULES.md`](../../site/qa/RULES.md)).
 2. **Pages come from one map.** Every page is a section → page → tabs entry in `site/src/nav.ts`: a rendered repo doc, an embedded finished page, or a project write-up. An embedded page is the whole page: one tab, no site title or tabs around it ([`site/README.md`](../../site/README.md)).
 3. **Pushing to `main` publishes nothing.** `npm run release` builds, runs the gate and diffs against live. Data-only changes go live once the gate passes; anything else a reader sees needs a PASS from a fresh reviewer subagent; adding, removing, renaming or releasing a page needs the owner's own words.
-4. **The gate is the rulebook.** `npm run build && npm run qa` opens every page in a real browser: one bar per page, same style and theme, nothing from other hosts, no private links, load budget (≤ 1,500 kB before usable), no errors, deep links, reset button, no overflow at 1280 and 390 px, basic a11y. The violation baseline may only shrink.
+4. **The gate is the rulebook.** `npm run build && npm run qa` opens every page in a real browser: one bar per page, same style and theme, nothing from other hosts, no private links, load budget (≤ 1,500 kB before usable), no errors, deep links, reset button, no overflow at 1280 and 2560 px, basic a11y. The violation baseline may only shrink.
 5. **Keep releases small;** don't add work to a release in review. Anyone may `npm run release -- rollback` a broken live site (about 2 minutes).
 6. **Owner decisions are recorded once,** one dated line each in [`site/DECISIONS.md`](../../site/DECISIONS.md); a newer line names the rule it replaces.
 7. **Only what the owner releases is public;** the rest shows "Coming soon".
@@ -22,6 +22,8 @@ humblehustle.dev and the lab: build, release, rollback, upkeep.
    - **At the lab's address** the whole site is built from the `live` branch with `HH_LAB_NAV` set to the lab's `lab-nav.json`; `site/shell/private.ts` places the private pages, the footer gets "View as public" (the eye), and nothing is counted or indexed. The lab's own pages draw the public sections from `site/scripts/dump-nav.mts`.
    - **On the public site** `site/public/owner.js` asks the lab, only in a browser the lab has marked and with the owner's sign-in, for the same entries already drawn, and puts them in. Readers' pages contain none of it.
    - A shell or nav change reaches the lab only once it is released here; the lab watches the `live` branch and rebuilds itself within about 30 minutes. The public site owns `/`, `/projects/` and every public path; lab pages use other paths.
+
+9. **Desktop only, for now** (owner, 2026-12-22). Design, test and review for a mouse and a 1280–2560 px screen. Don't build, fix or report phone and tablet layouts, and don't hold a release for them. The phone code already there stays until it gets in the way of the desktop; then remove it.
 
 ## Methods
 

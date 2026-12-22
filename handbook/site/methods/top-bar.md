@@ -17,7 +17,7 @@ sources: [site/shell/shell.css, site/public/theme.js, site/qa/gate.mjs, site/DEC
 | **Corner** (far left) | the site | Desktop: the sidebar's head (mark, name, fold button). Phone: the menu button only. |
 | **Bar** (everything right of the corner) | the app | Your page's name, its views (tabs), a short status line (counts, build date) and its actions. The site adds one "Reset view" button at the end. |
 
-The bar is 52 px high on desktop (one line), sits at the very top of the page and stays there when the page scrolls. On a phone it leaves the first 52 px to the menu button and may wrap to a second line.
+The bar is 52 px high on desktop (one line), sits at the very top of the page and stays there when the page scrolls.
 
 ## What an app writes
 
@@ -42,7 +42,7 @@ That is all. The site's script (`public/theme.js`, loaded into every framed page
 
 ## Check it worked
 
-`cd site && npm run build && npm run qa`. The **bar** rule fails a page whose bar is not at the top, is not 48–56 px high on desktop, has a title not at 15 px, or on a phone starts under the menu button. A release runs the same check, so a drifting bar never reaches the live site.
+`cd site && npm run build && npm run qa`. The **bar** rule fails a page whose bar is not at the top, is not 48–56 px high, or has a title not at 15 px. A release runs the same check, so a drifting bar never reaches the live site.
 
 ## Pages with their own Reset view
 

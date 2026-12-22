@@ -11,7 +11,7 @@ and the deploy both run it: a new violation stops them and the live site stays a
 | Rule | What the gate checks |
 |---|---|
 | **layers** | Besides the sidebar, a page has one bar: its name and its own views. No site title or tab bar around an embedded page, no second navigation inside it (tabs that switch only a side pane, inside its `<aside>`, do not count), no links in its header to other pages of the site (mark those `class="navl"`; the site hides them). |
-| **bar** | One row across the top of every page: the site's corner (the sidebar's head; on a phone the menu button) and then the page's bar, 52 px high, page name at 15 px. A framed app's first `<header>` is its bar: it holds the name, views, status and actions, never a brand, menu or theme switch; the site sets its size and type. How: [`handbook/site/methods/top-bar.md`](../../handbook/site/methods/top-bar.md). |
+| **bar** | One row across the top of every page: the site's corner (the sidebar's head) and then the page's bar, 52 px high, page name at 15 px. A framed app's first `<header>` is its bar: it holds the name, views, status and actions, never a brand, menu or theme switch; the site sets its size and type. How: [`handbook/site/methods/top-bar.md`](../../handbook/site/methods/top-bar.md). |
 | **title** | An embedded page shows one name, exactly the `heading` given in `site/src/nav.ts` (its `<h1>`, or the element marked `data-hb-title` on a page with article headings). |
 | **style** | Same background as the site in light and dark, same typeface (the system font stack). |
 | **theme** | The page follows the site's light/dark switch (`<html data-theme>`). |
@@ -23,7 +23,7 @@ and the deploy both run it: a new violation stops them and the live site stays a
 | **links** | A `#hash` in the address bar opens that part of an embedded page, moving inside the page updates the address bar, and Back steps through the views. The shell does this for any page that routes on `location.hash`. |
 | **reset** | Every embedded page shows one small "Reset view" button in its `<header>`, which returns filters, sort, tab and layout to how the page first opened. The site adds it; do not build one. Keep remembered view settings under a storage key containing `-ui`, and nothing else there: stars and checklists must survive a reset. |
 | **sidebar** | Folded to icons, the sidebar opens over the page while the pointer is on it, without moving the page. |
-| **overflow** | Nothing wider than the screen, desktop (1280) and phone (390). |
+| **overflow** | Nothing wider than the screen, at 1280 and 2560 px. Desktop only: phones are not checked for now (owner, 2026-12-22). |
 | **a11y** | `lang` on `<html>`, alt text on images, a name on every button. |
 
 `baseline.json` lists violations that existed when a rule was added. They are reported, not failing,
