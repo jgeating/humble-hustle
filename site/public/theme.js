@@ -14,7 +14,12 @@
       b.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
     });
     window.dispatchEvent(new Event('resize')); // canvas charts re-read their colours on redraw
+    tell();
   };
+  // A framed page on another address (the lab's Team, Penny Studio) cannot read this page's choice: tell it, on its
+  // load and on every switch, as {hbTheme: 'dark' | 'light'}. The choice is no secret, so any frame may hear it.
+  const tell = () => document.querySelectorAll('iframe').forEach((f) => { try { f.contentWindow?.postMessage({ hbTheme: current() }, '*'); } catch {} });
+  document.addEventListener('load', (e) => { if (e.target?.tagName === 'IFRAME') tell(); }, true);
   window.toggleTheme = () => {
     try { localStorage.setItem(KEY, current() === 'dark' ? 'light' : 'dark'); } catch {}
     apply();

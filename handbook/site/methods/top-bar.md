@@ -48,6 +48,16 @@ That is all. The site's script (`public/theme.js`, loaded into every framed page
 
 The site adds a "Reset view" button to the first `<header>` of every framed page. A page that has its own reset opts out with `<meta name="hb-reset" content="off">` (or `<html data-hb-reset="off">`); it keeps the bar styling and loses only the button.
 
+## Apps on another address (lab frames)
+
+The lab frames some apps from their own addresses (the room's Team page, Penny Studio). The site's script can't reach
+into those, so the app follows the rules above itself when `window.top !== window.self`:
+- one 52 px bar with a 15 px title;
+- no brand mark and no light/dark button.
+
+For the theme, the site posts `{hbTheme: 'dark' | 'light'}` to every frame on its load and on every switch. The app
+applies it to `<html data-theme>`. The lab adds no title above such a frame: the app's bar is the only one.
+
 ## Known limits
 
 - Pages that open on their own (not in the site's frame) keep their own header styling; the rule applies inside the site.
