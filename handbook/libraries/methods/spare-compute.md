@@ -29,7 +29,7 @@ the actuator build also writes `libraries/explorer/`, which `tools/ship_library.
 ## The runner (private, in the team's repository)
 
 An hourly check reads each model's weekly meter without spending a model turn: ChatGPT through its budget guard,
-Claude Code and the Antigravity CLI through their own `/usage` commands (percent used and the reset time). Spare =
+the Claude desktop app's usage card and the Antigravity CLI's `/usage` command (percent used and the reset time). Spare =
 share of the week gone − share used − 2 points. A model runs when:
 
 - its reset is under 12 hours away and it has at least 3 points spare (allowance that would expire), or
@@ -41,8 +41,10 @@ value, null beats a guess, never log in or submit anything). Then it appends the
 `tools/ship_library.py`. Claude runs on its cheaper mid-size model and Gemini on its default agent model. A deferral
 from ChatGPT's budget guard ends that week's ChatGPT runs; it is never retried.
 
-Claude's `/usage` needs the interactive sign-in, which lapses every few days; the runner logs a warning when it is
-about to, and skips Claude while it cannot read the meter.
+Claude's meter comes from the desktop app: a scheduled task there saves the app's usage card (weekly percent and
+reset time) to a file every hour, and the runner reads that file. The app keeps its own sign-in fresh; the command-line
+`/usage` is only a fallback, because its sign-in lapses every few days. A reading older than 3 hours counts as none,
+and the runner skips Claude until it has one.
 
 ## Dashboards
 
