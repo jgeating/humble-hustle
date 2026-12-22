@@ -186,11 +186,11 @@ An agent planned the base plate first. The software carved a pretend part, then 
 
 *The shoulder part of that day, cut from two sides of a 2-inch block of aluminum.*
 
-Then came a much harder part, the shoulder: nine passes with three cutters, and the block turned over once. It confirmed that the part can be cut from just two sides, which is what Josh wanted for every part of the arm.
+Then came a much harder part, the shoulder: nine passes with three cutters, and the block turned over once. It was only a trial. The holes, and how to hold the block, still have to be planned.
 
-One mistake along the way: the software read "3" as 3 percent of the cutter's width, not 3 millimeters. The cutter would have shaved off tiny slivers. Fixing that shrank the instructions for one side from 48 to 5 megabytes.
+One mistake along the way: the software read "3" as 3 percent of the cutter's width, not 3 millimeters. The cutter would have shaved off tiny slivers. Fixing that shrank the instructions for one side from about 50 megabytes to 5.
 
-The shoulder has been redrawn since, so its cuts will be planned again. A check of the newer one has already found two things to buy: a longer cutter for the deep spots, and a tool to cut the screw threads.
+The cutter shapes the part, too. The slots between the cooling ribs were too tight for a quarter-inch cutter, so an earlier check had them widened. The shoulder has been redrawn since, and its cuts will be planned again. A check of the newer one found that its deepest spots need a longer cutter.
 
 ## 14. The elbow: a sketch, then a smooth curve
 
