@@ -237,6 +237,22 @@ async function threeDX(tag, url) {
   await ctx.close();
 }
 
+// phones to desktops: every toolbar and corner button can be pressed over its whole width, none covers another
+async function widths() {
+  for (const q of ['mode=public', `sketchpad=${DEAD}`]) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 760 } }), page = await ctx.newPage();
+    await page.goto(`http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&${q}`);
+    await page.waitForFunction(() => window.cadview?.viewer?.model);
+    const bad = [];
+    for (const w of [360, 390, 430, 600, 768, 900, 1024, 1100, 1280]) {
+      await page.setViewportSize({ width: w, height: 760 }); await page.waitForTimeout(120);
+      bad.push(...await page.evaluate((w) => [...document.querySelectorAll('.cv-tools button, .cv-corner button')].filter((b) => b.offsetParent && !b.closest('.cv-pop')).filter((b) => { const r = b.getBoundingClientRect(); return [3, r.width / 2, r.width - 3].some((x) => !b.contains(document.elementFromPoint(r.left + x, r.top + r.height / 2))); }).map((b) => `${w}: ${b.textContent || b.getAttribute('aria-label')}`), w));
+      if (process.env.SHOT && w === 390) await page.screenshot({ path: process.env.SHOT.replace('.png', '-phone.png') });
+    }
+    check(bad.length === 0, `widths 360 to 1280 (${q.split('=')[0]}): every button is clear of the others (covered: ${bad.join('; ') || 'none'})`); await ctx.close();
+  }
+}
+
 // thin walls: a ribbed block right behind a 1 mm cover, in a model a metre across, must not show through it, near or
 // far, square on or tilted (2026-12-22: the frames behind the arms' covers did); the cover's own outline must show
 async function thinWalls() {
@@ -305,6 +321,7 @@ try {
     run('framed', { width: 1100, height: 760 }, `http://localhost:${PORT}/frame-outer.html`, true),
     fullScreen(),
     thinWalls(),
+    widths(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);

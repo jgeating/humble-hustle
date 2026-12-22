@@ -119,7 +119,12 @@ export function mountApp(host, o = {}) {
     B.modeBox = modeBox;
     host.append(header, el('main', { class: 'cv-main' }, side, view));
   } else host.append(view);
-  if (interactive) view.append(bar, corner);
+  if (interactive) {
+    view.append(bar, corner);
+    // the toolbar wraps before it reaches the corner buttons, however many there are and however narrow the view
+    const fitBars = () => { view.classList.toggle('cv-tight', view.clientWidth < 860); view.style.setProperty('--cv-corner', corner.offsetWidth + 'px'); };
+    const barsRo = new ResizeObserver(fitBars); barsRo.observe(view); barsRo.observe(corner);
+  }
   // the view cube (top right) and upside down (bottom right): full viewer only
   let cube = null;
   if (ui === 'full') {
