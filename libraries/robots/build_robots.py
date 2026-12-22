@@ -30,6 +30,8 @@ PLAUSIBLE = {"height_mm": (150, 3000), "width_mm": (100, 2500), "length_mm": (10
              "runtime_h": (0.2, 48), "price_usd": (150, 2_000_000)}   # outside -> implausible:<field>
 COMMERCIAL = {"price_usd"}                           # fields that may differ between sellers without a conflict flag
 KEY_FIELDS = ("mass_kg", "height_mm", "payload_kg")                  # agreement on one of these from a second website -> tier T4
+# notes are read by people: no field names, no remarks about how the record was filled in
+NOTE_BAD = re.compile(r"\b(?:[a-z]+_)+[A-Za-z]+\b|\bdof\b|left empty|belongs? to arms|not read\b|picture found|page did not open")
 AGREE = 0.05                                         # relative difference that counts as a conflict
 # Every contributor's drops, each in its own folder libraries/robots/drops/<agent>/ (read here, never edited).
 DROP_GLOBS = [os.path.join(HERE, "drops", a, "*.json") for a in ("claude", "gemini", "chatgpt")]
@@ -79,6 +81,8 @@ def build(check=False):
         r["tier"] = rec.tier(r, KEY_FIELDS)
         r["agree"] = sorted(r.get("agree", []))
         r["flags"] = sorted(set(r["flags"]))
+    problems += [f"{r['id']}: note shows a field name or a filing remark to readers: {m.group(0)!r}" for r in rows
+                 if (m := NOTE_BAD.search(r.get("notes") or ""))]
     problems += moved.overlaps(rows)   # a product in two libraries fails --check
     rows.sort(key=lambda r: (r["category"], r["vendor"].lower(), r["name"]))
     searchlog.write(HERE, drops, os.path.join(HERE, "COVERAGE.md"), "robot systems")  # SEARCHED.md: what was searched so far
