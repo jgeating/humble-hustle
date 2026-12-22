@@ -76,6 +76,7 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
     {l.missing && l.missing.length ? <p class="gaps"><span class="mut">Missing most:</span> {l.missing.slice(0, 5).map(([f, k]: [string, number]) => <span class="chip">{f} <em>{n(k)}</em></span>)}</p> : null}
   </li>)}</ul>
 
+  {!LAB && <section class="owner-only" id="owner-spare" data-group={g.id} hidden></section>}
   {LAB && <>
     <h2 class="h-label">Spare compute <span class="lab">lab only</span></h2>
     <p class="mut">When a model has allowance left shortly before its weekly reset, it spends it on the library furthest below its share. {D.spare_rule ? `Shares: ${D.spare_rule}.` : ''} Next in line: <b>{D.spare_next || '–'}</b>. This group's share: <b>{G.spare ? `${G.spare.share_pct} %` : '–'}</b>, spent in 30 days: <b>{G.spare ? n(G.spare.spent_points_30d) : '–'}</b>.</p>
@@ -89,6 +90,24 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
     </table></div>
   </>}
 </Shell>
+<script is:inline>
+// The owner's extra on this public page: spare-compute shares and spend, drawn only when the lab says the owner is signed in
+(() => {
+  const el = document.getElementById('owner-spare'); if (!el || !window.hhOwner) return;
+  const e = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const n = (v) => (v == null ? '–' : Math.round(v).toLocaleString('en-US'));
+  hhOwner.then((o) => o.get('groups.json')).then((D) => {
+    const G = (D.groups || []).find((x) => x.id === el.dataset.group); if (!G) return;
+    const libs = [...(G.libs || [])].sort((a, b) => ((b.spare || {}).share_pct || 0) - ((a.spare || {}).share_pct || 0));
+    el.innerHTML = `<p class="ob"><span class="ol">Only you</span> You see this because you are signed in to the lab. Readers of this page do not.</p>
+      <h2 class="h-label">Spare compute</h2>
+      <p class="mut">When a model has allowance left shortly before its weekly reset, it spends it on the library furthest below its share.${D.spare_rule ? ` Shares: ${e(D.spare_rule)}.` : ''} Next in line: <b>${e(D.spare_next || '–')}</b>. This group's share: <b>${G.spare ? e(G.spare.share_pct) + ' %' : '–'}</b>, spent in 30 days: <b>${G.spare ? n(G.spare.spent_points_30d) : '–'}</b>.</p>
+      <div class="tw"><table class="dash"><thead><tr><th>Library</th><th class="r">Share</th><th>Why</th><th class="r">Spent, 30 days</th><th class="r">Runs</th></tr></thead><tbody>${libs.map((l) => { const s = l.spare || {};
+        return `<tr><td>${e(l.title)}${s.pinned ? ' <span class="chip">pinned</span>' : ''}</td><td class="r">${s.share_pct != null ? e(s.share_pct) + ' %' : '–'}</td><td class="mut why">${e(s.why || '')}</td><td class="r">${n(s.spent_points_30d)}</td><td class="r">${n(s.runs_30d)}</td></tr>`; }).join('')}</tbody></table></div>`;
+    el.hidden = false;
+  }).catch(() => {});
+})();
+</script>
 <style>
   .tiles { list-style: none; padding: 0; margin: 18px 0 26px; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; } .nw { white-space: nowrap; }
   .tiles li { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--panel); display: flex; flex-direction: column; gap: 2px; }
@@ -114,5 +133,12 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
     .tiles li:last-child:nth-child(odd) { grid-column: 1 / -1; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .dash .wide, .note .wide { display: none; } .dash .lg { display: none; } .dash .sh { display: inline; }
     .dash th, .dash td { padding: 7px 5px; } .dash th:last-child, .dash td:last-child { padding-right: 0; } .dash { font-size: 13px; } }
+  /* the owner's extras: a red-edged panel that says so */
+  :global(.owner-only) { border: 1.5px dashed #d0453a; border-radius: 12px; padding: 12px 16px 2px; margin: 8px 0 26px; }
+  :global(.owner-only .ob) { margin: 0 0 10px; font-size: 13px; color: var(--muted); }
+  :global(.owner-only .ol) { display: inline-block; background: #d0453a; color: #fff; font-weight: 700; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; border-radius: 999px; padding: 2px 8px; margin-right: 6px; }
+  :global(.owner-only .dash) { width: 100%; border-collapse: collapse; font-size: 14px; } :global(.owner-only .dash th) { text-align: left; font-weight: 600; color: var(--muted); font-size: 12px; padding: 6px 10px; border-bottom: 1px solid var(--line); }
+  :global(.owner-only .dash td) { padding: 8px 10px; border-bottom: 1px solid var(--line); } :global(.owner-only .r) { text-align: right; } :global(.owner-only .mut) { color: var(--muted); } :global(.owner-only .why) { font-size: 12.5px; }
+  :global(.owner-only .chip) { border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; font-size: 12px; }
   .note { font-size: 12.5px; margin-top: -16px; margin-bottom: 26px; } .tw:has(+ .note) { margin-bottom: 26px; } .built { font-size: 13px; margin: 0 0 4px; }
 </style>
