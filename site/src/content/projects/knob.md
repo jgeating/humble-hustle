@@ -110,7 +110,7 @@ What came out of it is three printed parts, about 9 hours of printing, with no s
 
 | | |
 |---|---|
-| **Circuit board** | Made. Shipped October 17. |
+| **Circuit board** | Made and shipped. |
 | **Board software** | Running on two boards since December 10. Not yet tried in a finished lamp. |
 | **Knob** | Designed, with files ready to print. How it feels in the hand isn't proven yet. |
 | **Lamp** | Designed and ready to print. Not built. |
