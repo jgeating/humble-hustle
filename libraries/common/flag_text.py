@@ -8,7 +8,9 @@ underscores and field names put into words, so a new flag code never reaches a r
 """
 import re
 
-FIELD = {"mass_kg": "mass", "reach_mm": "reach", "payload_kg": "payload", "repeatability_mm": "repeatability",
+FIELD = {"mass_kg": "mass", "speed_mps": "speed", "payload_total_kg": "payload of all arms", "reach_height_mm": "highest reach",
+         "battery_Wh": "battery size", "runtime_h": "runtime", "hand_dof": "joints per hand", "arm_dof": "joints per arm", "joints": "joint count",
+         "reach_mm": "reach", "payload_kg": "payload", "repeatability_mm": "repeatability",
          "dof": "number of axes", "price_usd": "price", "joints": "joint ranges", "joints.range_deg": "joint ranges",
          "tcp_speed_mps": "tool speed", "size_mm": "frame size", "airflow_max_m3h": "max airflow",
          "pressure_max_Pa": "max static pressure", "noise_dBA": "noise", "power_W": "power", "speed_rpm": "speed",
