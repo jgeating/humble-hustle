@@ -181,34 +181,6 @@ The first v4 boards moved the amplifiers and power supply onto one board around 
   </div>
 </div>
 
-## Mocap node: a wearable motion sensor
+## Next door: the mocap board
 
-A small board that measures how one part of the body moves. Thirteen of them, strapped on and daisy-chained by one cable, make a full motion-capture suit. It is a general system, not part of Penny. **Ordered December 22, 2026; not yet built or tested.**
-
-<div class="hh-grid-2">
-  <div class="hh-card">
-    <img src="/projects/img/pcba-mocap-top.jpg" alt="3D render of the front of the mocap node, with USB-C at the top, the processor in the middle and a chain connector on each side" loading="lazy" />
-    <p>Front. Every part is on this side. The chain comes in on the left and goes out on the right.</p>
-  </div>
-  <div class="hh-card">
-    <img src="/projects/img/pcba-mocap-back.jpg" alt="Render of the back of the mocap node, with six debug pads and the board name" loading="lazy" />
-    <p>Back. No parts here, only six debug pads and labels.</p>
-  </div>
-  <div class="hh-card">
-    <img src="/projects/img/pcba-mocap-pod.jpg" alt="CAD render of the mocap node's housing on a strap, with a cable at each end" loading="lazy" />
-    <p>The housing: a printed 64 × 57 × 14 mm pod on a 38 mm strap.</p>
-  </div>
-  <div class="hh-card">
-    <img src="/projects/img/pcba-mocap-exploded.jpg" alt="Exploded CAD render showing the cover, the board, the base and a screw" loading="lazy" />
-    <p>Cover, board and base, held together by screws from below.</p>
-  </div>
-</div>
-
-| | |
-|---|---|
-| **Board** | 46 × 35 mm, 4 layers |
-| **Processor** | STM32G474 |
-| **Sensors** | LSM6DSV16X 6-axis IMU and MMC5603NJ magnetometer |
-| **Chain** | CAN FD at 2.5 Mbit/s and 12 V power through one 4-pin JST GH cable |
-| **USB-C** | Loads firmware |
-| **Status light** | RGB |
+The [mocap suit](/projects/mocap/) has its own board, a small motion sensor worn on the body. It’s a separate project that will be used with Penny first. [See how that board was designed](/workflows/ecad/#board-mocap).
