@@ -1,9 +1,31 @@
 ---
 // Sub-pages of a page, as tabs across the top. The default way a page splits into parts.
-const { tabs = [] } = Astro.props as { tabs: { href: string; title: string; on: boolean }[] };
+// A tab with a `menu` opens a dropdown of its own pages on hover or keyboard focus.
+import type { TabLink } from './types';
+const { tabs = [] } = Astro.props as { tabs: TabLink[] };
 ---
 {tabs.length > 1 && (
   <nav class="tabs" aria-label="Page sections">
-    {tabs.map((t) => <a href={t.href} class={t.on ? 'on' : undefined} aria-current={t.on ? 'page' : undefined}>{t.title}</a>)}
+    {tabs.map((t) => t.menu?.length ? (
+      <div class="tab-drop">
+        <a href={t.href} class={t.on || t.menu.some((m) => m.on) ? 'on' : undefined} aria-current={t.on ? 'page' : undefined}>{t.title}<span class="caret" aria-hidden="true"></span></a>
+        <div class="tab-menu">
+          {t.menu.map((m, i) => <>
+            {m.group && m.group !== t.menu![i - 1]?.group && <p>{m.group}</p>}
+            <a href={m.href} class:list={[{ on: m.on, sub: !!m.group }]} aria-current={m.on ? 'page' : undefined}>{m.title}{m.note && <small>{m.note}</small>}</a>
+          </>)}
+        </div>
+      </div>
+    ) : <a href={t.href} class={t.on ? 'on' : undefined} aria-current={t.on ? 'page' : undefined}>{t.title}</a>)}
   </nav>
 )}
+<script is:inline>
+  // The menu hangs from the page's bar, under its own tab, and stays inside the window.
+  for (const d of document.querySelectorAll('.tab-drop')) {
+    const m = d.querySelector('.tab-menu');
+    const place = () => { m.style.left = '0'; const x = m.getBoundingClientRect().left; m.style.left = Math.max(8, Math.min(d.getBoundingClientRect().left, innerWidth - m.offsetWidth - 8)) - x + 'px'; }; // browsers differ on what it is fixed to, so measure
+    d.addEventListener('pointerenter', place); d.addEventListener('focusin', place);
+    d.addEventListener('keydown', (e) => { if (e.key === 'Escape') { d.toggleAttribute('data-shut', true); d.firstElementChild.focus(); } });
+    d.addEventListener('pointerleave', () => d.removeAttribute('data-shut')); d.addEventListener('focusout', (e) => { if (!d.contains(e.relatedTarget)) d.removeAttribute('data-shut'); });
+  }
+</script>

@@ -11,12 +11,12 @@ The hub's Story tab and this page are one story (owner, 2026-12-18): same words,
 story is written public-ready (the owner paraphrased, never quoted); this only drops the {J:}/{A:} colour marks,
 and stops on an owner quote or a private name rather than changing any text.
 """
-import json, re, shutil, subprocess, sys
+import json, os, re, subprocess, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
-GEATS = REPO.parent / 'geats'
+GEATS = Path(os.environ.get('GEATS', REPO.parent / 'geats'))
 HUB = 'projects/robot-arm/hub/'  # read as pushed (origin/main), never from a working tree with unfinished edits
 
 
@@ -41,9 +41,10 @@ def main():
     out = ['---', f"title: {st['title']}", '---', '',
            f"*{intro} Last step added {last}.*", '']
     img = HERE / 'img'
-    if img.exists():
-        shutil.rmtree(img)
-    img.mkdir()
+    img.mkdir(exist_ok=True)
+    for f in img.iterdir():
+        if not f.name.startswith('bo-'):  # bo-*: the Bake-off page's pictures (BAKEOFF.md), not the story's
+            f.unlink()
     n = 0
     for c in chapters:
         if c.get('title'):

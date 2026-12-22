@@ -17,4 +17,5 @@ export type Nav = {
   /** "View as public": the same page on the public site (the lab only). */
   asPublic?: string;
 };
-export type TabLink = { href: string; title: string; on: boolean };
+/** menu: pages under this tab, shown in a dropdown on hover or keyboard focus. On a touch screen the tab's own page lists them. */
+export type TabLink = { href: string; title: string; on: boolean; menu?: { href: string; title: string; note?: string; on: boolean; group?: string }[] };

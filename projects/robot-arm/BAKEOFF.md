@@ -1,8 +1,8 @@
 ---
-title: Five AIs design the same robot arm
+title: The whole arm, round 1
 ---
 
-*A design contest in three rounds. Round 1 finished on 2026-12-22; this page will grow with rounds 2 and 3. Every number here is calculated. Nothing has been built or measured yet.*
+*Round 1 of a three-round design contest, finished on 2026-12-22. [Round 2](bakeoffs/whole-arm-round-2.md) has its own page. Every number here is calculated. Nothing has been built or measured yet.*
 
 ![All five round 1 arms, drawn the same way: same pose, same camera, same scale.](./img/bo-group.jpg)
 
@@ -111,9 +111,3 @@ The check also caught claims that didn't hold up:
 - **A design isn't checked until someone else checks it.** In round 2, every AI has to show the working behind its main numbers.
 - **Draw every entry the same way.** Polished pictures hide problems, even when nobody means them to.
 - **Five AIs doing CAD is real computing work.** Run alongside another contest, it overloaded Josh's laptop. The run was paused, and the heavy work moved to a workstation.
-
-## Next
-
-**Round 2** is under way. All five now see each other's arms and the check above. They still can't talk to each other. Each improves its own design, may borrow ideas if it says whose they were, and works out the details needed to make the parts.
-
-**Round 3:** Josh picks one, and that AI carries on alone.
