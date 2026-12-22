@@ -2,7 +2,7 @@
 title: Bake-offs
 ---
 
-*A bake-off is a design contest: several AIs get the same job from Josh, work alone, and hand in complete CAD models. Every number here is calculated. Nothing has been built or measured yet.*
+*A bake-off is a design contest: several AIs get the same job from Josh and each hands in a complete CAD model. Every number here is calculated. Nothing has been built or measured yet.*
 
 ## The whole arm
 

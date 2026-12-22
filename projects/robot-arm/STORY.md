@@ -416,8 +416,8 @@ Every part is side by side on the round 1 page, under Bake-offs.
 
 *The five round 2 arms at work (top) and folded up (bottom).*
 
-The five AIs got to see each other's arms, borrowed the best ideas and tried again. By calculation, every arm now holds 2 kg at full reach for longer: 12 to 18 minutes, up from 10 to 16. And each one folds flat after turning one joint at most.
+The five AIs got to see each other's arms, borrowed the best ideas and tried again. Each arm now folds flat after turning one joint at most. By calculation, they hold 2 kg at full reach for 11 to 18 minutes; round 1's managed 10 to 16.
 
-A separate check still caught mistakes the designers had missed. On Gemini's arm, two covers jam the joints they sit on. On Fable's, no socket can reach the nuts inside the tubes. Both look like small fixes.
+A separate check still caught mistakes the designers had missed. On Gemini's arm, two covers jam the joints they sit on. On Fable's, no socket can reach the nuts that tighten the tubes. Both look like small fixes.
 
-Next, Josh picks one arm, and that AI carries on alone.
+Every part is side by side on the round 2 page, under Bake-offs. Next, Josh picks one arm, and that AI carries on alone.
