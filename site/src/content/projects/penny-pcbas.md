@@ -166,4 +166,38 @@ Because a standing rider's deceleration drives regenerative current back into th
 - **Hardware receiver-PWM kill:** Decodes the RC receiver's safety switch directly in analog hardware and cuts motor bus power within ~70 ms if the switch opens, pulses stop, or the cable unplugs — completely independent of the STM32H723 control board.
 - **Always-on control feed:** Keeps the control board's fused XT30 live whenever the master switch is on so the receiver and telemetry stay powered during an e-stop.
 
+---
+
+## Mocap node: a wearable motion sensor
+
+A small board that measures how one part of the body moves. Thirteen of them, strapped on and daisy-chained by one cable, make a full motion-capture suit. It is a general system, not part of Penny. **Ordered December 22, 2026; not yet built or tested.**
+
+<div class="hh-grid-2">
+  <div class="hh-card">
+    <img src="/projects/img/pcba-mocap-top.jpg" alt="3D render of the front of the mocap node, with USB-C at the top, the processor in the middle and a chain connector on each side" loading="lazy" />
+    <p>Front. Every part is on this side. The chain comes in on the left and goes out on the right.</p>
+  </div>
+  <div class="hh-card">
+    <img src="/projects/img/pcba-mocap-back.jpg" alt="Render of the back of the mocap node, with six debug pads and the board name" loading="lazy" />
+    <p>Back. No parts here, only six debug pads and labels.</p>
+  </div>
+  <div class="hh-card">
+    <img src="/projects/img/pcba-mocap-pod.jpg" alt="CAD render of the mocap node's housing on a strap, with a cable at each end" loading="lazy" />
+    <p>The housing: a printed 64 × 57 × 14 mm pod on a 38 mm strap.</p>
+  </div>
+  <div class="hh-card">
+    <img src="/projects/img/pcba-mocap-exploded.jpg" alt="Exploded CAD render showing the cover, the board, the base and a screw" loading="lazy" />
+    <p>Cover, board and base, held together by screws from below.</p>
+  </div>
+</div>
+
+| | |
+|---|---|
+| **Board** | 46 × 35 mm, 4 layers |
+| **Processor** | STM32G474 |
+| **Sensors** | LSM6DSV16X 6-axis IMU and MMC5603NJ magnetometer |
+| **Chain** | CAN FD at 2 Mbit/s and 12 V power through one 4-pin JST GH cable |
+| **USB-C** | Loads firmware |
+| **Status light** | RGB |
+
 *Back to [Penny v4](/projects/penny/) or [Penny v3](/projects/penny/v3/).*
