@@ -48,7 +48,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     )}
     {embed
       ? <div class="embed-wrap"><div class="hb-loading" role="status"><span class="hb-spin"></span>Loading…</div>
-          <iframe class="embed" src={embed} title={heading ?? title} loading="eager" allow={localAccess ? "local-network-access; clipboard-write" : "clipboard-write"}
+          <iframe class="embed" src={embed} title={heading ?? title} loading="eager" allow={localAccess ? "local-network-access; clipboard-write; fullscreen" : "clipboard-write; fullscreen"}
             onload="this.previousElementSibling?.remove()"></iframe>
           <script is:inline>
             // The address bar and the framed page share one #hash, so a board, phase or view can be linked to.
