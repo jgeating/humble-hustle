@@ -14,8 +14,8 @@ when it is geared (hobby and smart servos publish no ratio but always have a gea
 planetary 2+ stage, planetary with stages unknown, strain-wave (harmonic), cycloid, spur (smart servos),
 gear not stated, ratio unknown. Stage count comes from the maker's stated count in the
 record's text, then the model code (P1/P2), then the ratio (≤ 12:1 one stage, ≤ 100:1 two, above three),
-the ratio only for records whose gear is planetary; `derived.stages_by` and `class_basis` say which. Size focus 40–130 mm OD, 1–200 N·m peak;
-anything outside is kept but flagged `out_of_focus`. Linear actuators are out of scope for now.
+the ratio only for records whose gear is planetary; `derived.stages_by` and `class_basis` say which. Every size and torque
+is in scope and shown (owner 2026-12-22); the 40–130 mm, 1–200 N·m filter on the page is off until ticked. Linear actuators are out of scope for now.
 
 ## One record (JSON)
 

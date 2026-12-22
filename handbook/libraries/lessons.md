@@ -9,6 +9,7 @@ sources: [owner feedback 2026-11-26 to 2026-12-10]
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-22 **A filter that was on by default hid 1,137 actuators over 200 N·m, and its label only mentioned diameter** → no page opens with a filter on unless the page says so in plain sight; a label names everything the filter hides.
 - 2026-12-22 **Mobile robots were split over two libraries: their arms sat among the arms sold on their own, and the Mobile ALOHA rigs among the leader arms** → one test decides (does it drive or walk by itself, as sold?), a `moved.json` lists what left, and the build fails when one product is in two libraries ([robots schema](../../libraries/robots/SCHEMA.md))
 - 2026-12-21 **The gripper library filled with industrial pick-and-place grippers (SCHUNK, IAI, SMC pneumatic jaws) when the owner wanted hands and research grippers for robot learning** → a library's scope says what it is for, not only what counts as the part; the builder sorts each record into a kind (hand, research jaw, industrial ...) and the page hides off-scope kinds until asked ([grippers schema](../../libraries/grippers/SCHEMA.md))
 - 2026-12-21 **Spare compute ran on ChatGPT only, on the belief that Claude's and Gemini's remaining allowance could not be read** → both CLIs print it: `claude -p "/usage"` and `agy -p "/usage"` (percent used and reset time, no model turn); look for the tool's own command before calling something unreadable ([spare compute](methods/spare-compute.md))

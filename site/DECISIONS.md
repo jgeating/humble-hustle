@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-22 **The actuator page shows every size and torque** (owner asked where the ones over 200 N·m were): the 40–130 mm, 1–200 N·m filter starts off and says what it hides.
 - 2026-12-22 **Robot arm: a Bake-offs dropdown, one page per bake-off and per round.** Owner: "The bake-off section should have a hover over drop down to show each bake-off. The most recent one should have a different section for each round. So this recent bake-off round 2 should be completely separate from round 1." And: "The HA0 story should also have a section about CAM." These words release the pages under `projects/robot-arm/bake-off/`.
 - 2026-12-22 **Robot systems joins Product libraries** (owner, in chat): humanoids, wheeled bases with arms and other complete mobile manipulators. No product is in both it and Robot arms.
 - 2026-12-22 **Desktop only for now** (owner, in chat): no work on phone layouts; the site is made for the desktop. Phone faults are not fixed, reviewed or reported until he says otherwise.

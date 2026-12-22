@@ -45,7 +45,7 @@ function filtersHTML() {
   ${sec("drv", "Motor driver", pre("drv", TRI3(c.drv, ["Built in", "None"])))}
   ${sec("hol", "Hollow bore", pre("hol", TRI3(c.hol, ["Hollow", "Solid"])))}
   ${S.tab === "actuators" ? sec("enc", "Second encoder", pre("enc", TRI3(c.enc, ["Output", "Motor only"]))) : ""}
-  ${sec("show", "Show", ck("focus", "Ø40–130 only", t.hint) + ck("hasKm", "Has Km", `only rows with a ${F[t.kmKey][0]} (estimates count while ◌ is on)`)
+  ${sec("show", "Show", ck("focus", t.size, t.hint) + ck("hasKm", "Has Km", `only rows with a ${F[t.kmKey][0]} (estimates count while ◌ is on)`)
     + ck("useEst", "◌ Estimates", `values estimated from similar ${t.noun}; drawn dashed, hover for how`) + ck("refd", "◇ Reference", "your reference design (reference.local.json), unvalidated")
     + (S.tab === "motors" ? ck("reflect", "○ Actuators ÷ N", "actuator torque and Km ÷ gear ratio") : ""))}
   ${S.tab === "motors" ? `<span class="pill warn" title="${esc(S.meta.motor_source || "")}">T5 data</span>` : ""}

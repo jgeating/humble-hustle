@@ -3,7 +3,7 @@
 Goal: collect COTS rotary robot-joint actuators (motor + gearbox or direct drive, sold as one unit)
 for a benchmark the owner uses to choose and position his own design: a Ø70 mm axial-flux motor
 with a 15:1 cycloid, roughly 30 N·m peak at the output. He cares about COST and SOURCEABILITY as
-much as performance and size. Focus 40–130 mm OD, 1–200 N·m peak; keep others but they matter less.
+much as performance and size. Every size and torque is in scope (owner 2026-12-22).
 
 Record format: libraries/actuators/SCHEMA.md (paths are relative to the repository root; read it first).
 Rules:

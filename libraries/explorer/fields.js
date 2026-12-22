@@ -101,7 +101,7 @@ const TAB = {
     clone: (r) => r.lineage_group ? [groupName(r.lineage_group), "g:" + r.lineage_group] : null,
     cols: ["img", "name", "type", "ratio", "OD_mm", "mass_g", "T_peak_Nm", "Tpk_per_kg", "price_usd", "usd_per_Nm", "Km_out", "src", "drv", "hol", "enc", "n_fields", "made"],
     tiles: [["T_peak_Nm", 1], ["price_usd", 1], ["mass_g"], ["OD_mm"], ["Tpk_per_kg"], ["usd_per_Nm"], ["Km_motor"], ["Km_out"], ["W_at_rated"]],
-    hint: "Ø40–130 mm OD, 1–200 N·m peak",
+    size: "Ø40–130, 1–200 N·m only", hint: "hides anything wider, narrower, stronger or weaker",
   },
   motors: {
     F: MF, data: () => S.M, kmKey: "Km", noun: "motors",
@@ -112,7 +112,7 @@ const TAB = {
     clone: (r) => r.category ? [r.category.replace(/ \(.*\)$/, ""), "c:" + r.category] : null,
     cols: ["img", "name", "type", "OD_mm", "L_mm", "mass_g", "Km", "Km_per_kg", "T_rated_Nm", "T_peak_Nm", "FoM1", "price_usd", "usd_per_Nm", "src", "hol", "n_fields", "made"],
     tiles: [["Km", 1], ["T_peak_Nm", 1], ["price_usd"], ["mass_g"], ["OD_mm"], ["L_mm"], ["Km_per_kg"], ["Tpk_per_kg"], ["usd_per_Nm"], ["W_at_rated"], ["FoM1"], ["T_rated_Nm"]],
-    hint: "Ø40–130 mm OD",
+    size: "Ø40–130 only", hint: "hides anything wider or narrower",
   },
 };
 const COL_LABEL = { ratio: "N", OD_mm: "Ø mm", L_mm: "L mm", mass_g: "g", T_peak_Nm: "Peak N·m", T_rated_Nm: "Rated N·m", Tpk_per_kg: "N·m/kg", price_usd: "USD",
@@ -130,7 +130,7 @@ const GROUPS = {
   motors: [["vendor", "Vendor", (r) => r.vendor], ["type", "Topology", (r) => TOPO_TXT[r.derived.class] || r.derived.class], ["made", "Made in", (r) => (r.made_in ? madeKey(r) : "Unknown")],
     ["country", "Country", (r) => r.country || "?"], ["clone", "Category", (r) => (r.category ? r.category.replace(/ \(.*\)$/, "") : "?")], ["form", "Form factor", (r) => r.form_factor || "?"]],
 };
-const vDefault = (t) => ({ p: 0, color: "type", q: "", minSrc: 0, drv: "any", hol: "any", enc: "any", focus: t === "actuators", types: new Set(TAB[t].type.all),
+const vDefault = (t) => ({ p: 0, color: "type", q: "", minSrc: 0, drv: "any", hol: "any", enc: "any", focus: false, types: new Set(TAB[t].type.all),
   refd: true, hasKm: t === "motors", reflect: false, rng: {} }); // also what "Clear filters" goes back to (rail.js)
 const V = {};
 Object.keys(TAB).forEach((t) => (V[t] = vDefault(t)));
