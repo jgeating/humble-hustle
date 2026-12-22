@@ -39,8 +39,8 @@ sources:
 
 ## CAN
 
-14. **Pick bit rates every node's clock divides to exactly.** A 25 MHz crystal cannot make 2 Mbit/s; 2.5 Mbit/s worked on every board.
-15. **Many sensor nodes on one bus** (designed, not yet run on hardware): one master tick, all nodes sample together, each sends in its own time slot, and a node that has lost the tick says so in its data.
+14. **Pick a data rate every node's clock divides to exactly.** A 25 MHz clock cannot make 2 Mbit/s; it makes 2.5 (signal quality at 2.5 is simulated, not yet measured on hardware).
+15. **Many sensor nodes on one bus** (designed, not yet run on hardware): one master sends a tick, all nodes sample on it together, and each sends in its own time slot. Without the master a node keeps sampling on its own clock and says so in its status.
 16. **Strain-relieve adapter cables** that move with the machine ([moteus notes](../../electrical/methods/moteus-notes.md)).
 
 ## Check it worked

@@ -24,8 +24,8 @@ sources:
 8. **Dead-man switches engage only at rest; mode switches are frozen while a person is on the machine.**
 9. **Keep the software stop independent of the power board,** so it works when the hardware cut is missing or faulted.
 10. **Write release and re-arm actions as their own statements** ([gotcha](../gotchas.md#a-release-action-behind-a-short-circuit-never-runs)).
-11. **A fault response on an unbraked joint that holds a load must not simply disable the drive:** the joint falls. Between bench tests the opposite holds: lower the load and power the drive off, because a holding drive heats fast.
-12. **Unbraked joints with hard stops** (simulated only): limit the speed toward a stop by the distance left, so the joint can always brake to a speed the stop survives. A drive that goes limp at speed is not covered: name it as an accepted risk, or fit a brake.
+11. **With no brake, stopping is an active command.** On an unbraked joint that holds a load, a fault response keeps the drive on, brakes, then holds with gravity compensated; simply disabling the drive drops the joint. A drive that goes limp at speed is not covered: only a fail-safe brake or lower speeds help. Between bench tests, lower the load first, then power the drive off, because a holding drive heats fast.
+12. **Unbraked joints with hard stops** (exploration: tested on a rigid-body model of one joint, reaction time assumed): the speed allowed toward a stop shrinks with the distance left, so the joint can always brake to a speed the stop survives. In the last few degrees, cap the speed at that survivable speed and the push toward the stop at gravity plus a stated margin. Set the drive's own position limit between the soft limit and the metal, so it still acts when the host is gone; what the drive does at that limit, or when it loses the host, is still a bench test.
 
 ## Check it worked
 
