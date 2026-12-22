@@ -1,0 +1,1125 @@
+{
+ "drop": "claude_n_humanoids-2_20261222",
+ "author": "claude-subagent (claude-sonnet-5-5)",
+ "date": "2026-12-22",
+ "searched": [
+  "maker pages for the robots missing from the first humanoid drop; MagicLab global site; Fourier, Noetix and Kepler sites rendered in a browser",
+  "web search: Toyota T-HR3, Kawasaki Kaleido"
+ ],
+ "blocked": [
+  "https://www.tesla.com/AI: 403 Access Denied; not retried",
+  "https://galaxea-dynamics.com and EngineAI's picture server: refused in the first pass; not requested again"
+ ],
+ "leads": [
+  {
+   "name": "Tesla Optimus",
+   "url": "https://www.tesla.com/AI",
+   "why_not_ingested": "maker refused the page"
+  },
+  {
+   "name": "Figure 02",
+   "url": "https://www.figure.ai",
+   "why_not_ingested": "no maker page any more"
+  },
+  {
+   "name": "1X EVE",
+   "url": "https://www.1x.tech/eve",
+   "why_not_ingested": "page has no figures or picture"
+  },
+  {
+   "name": "Sanctuary Phoenix",
+   "url": "https://sanctuary.ai",
+   "why_not_ingested": "maker's site now shows hands and software only"
+  },
+  {
+   "name": "Booster T1",
+   "url": "https://www.booster.tech",
+   "why_not_ingested": "no product page found"
+  },
+  {
+   "name": "EngineAI SE01",
+   "url": "https://en.engineai.com.cn/product-se01.html",
+   "why_not_ingested": "page has almost no spec text"
+  },
+  {
+   "name": "AgiBot A2-W",
+   "url": "https://www.agibot.com",
+   "why_not_ingested": "no current product page"
+  },
+  {
+   "name": "Robotera STAR1 / L7 / Q5",
+   "url": "https://www.robotera.com/en",
+   "why_not_ingested": "site did not answer"
+  },
+  {
+   "name": "UBTECH Walker C1",
+   "url": "https://www.ubtrobot.com/en/humanoid/products/walker-c1",
+   "why_not_ingested": "no figures; no picture identifiable"
+  },
+  {
+   "name": "Unitree G1-D Standard",
+   "url": "https://www.unitree.com/G1-D",
+   "why_not_ingested": "manual-move chassis, out of scope"
+  },
+  {
+   "name": "ORCA",
+   "url": "https://www.orcahand.com",
+   "why_not_ingested": "a hand, not a robot system"
+  },
+  {
+   "name": "Mentee",
+   "url": "",
+   "why_not_ingested": "maker site not found"
+  },
+  {
+   "name": "Figure 03, Apollo 2, TRON 2, NEURA 4NE1, Fourier GR-3 pictures",
+   "url": "",
+   "why_not_ingested": "no full-body single-robot picture found on maker pages"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "humanoids-west",
+   "queries": [
+    "direct maker pages",
+    "Toyota T-HR3",
+    "Kawasaki Kaleido"
+   ],
+   "pages_read": 25,
+   "new_records": 5,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": ""
+  },
+  {
+   "space": "humanoids-asia",
+   "queries": [
+    "direct maker pages"
+   ],
+   "pages_read": 25,
+   "new_records": 11,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": ""
+  }
+ ],
+ "records": [
+  {
+   "id": "magiclab_magicbot_gen1",
+   "vendor": "MagicLab",
+   "name": "MagicBot Gen1",
+   "family": "MagicBot",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1740,
+   "width_mm": 580,
+   "length_mm": 280,
+   "mass_kg": 70,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "hand": "11-DOF hand, 6 active",
+   "hand_dof": 6,
+   "reach_mm": 800,
+   "speed_mps": 1.11,
+   "battery_Wh": 1350,
+   "runtime_h": 3,
+   "compute": "8-core CPU + 100 TOPS",
+   "sensors": "3D lidar, 2 depth cameras, 3 fisheye cameras, microphone array",
+   "interfaces": "Wi-Fi 6, 5G, Bluetooth 5.2",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.magiclabglobal.com/uploads/image/20260720/human-like-robots.jpg",
+     "page": "https://www.magiclabglobal.com/products/magicbot-gen1/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.magiclab.top/en/human",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.magiclabglobal.com/products/magicbot-gen1/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "Maker says 42 active DOF without a clear breakdown including hands; dof left empty. Speed 'at least 4 km/h'. Reach shoulder to fingertip. Runtime 3-5 h. Page also quotes 7.5 kg single-arm load in marketing text (not filed). Picture from the maker's global site."
+  },
+  {
+   "id": "magiclab_magicbot_z1",
+   "vendor": "MagicLab",
+   "name": "MagicBot Z1",
+   "family": "MagicBot",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1369,
+   "width_mm": 422,
+   "length_mm": 200,
+   "mass_kg": 40,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "dof": 24,
+   "reach_mm": 500,
+   "payload_kg": 2,
+   "runtime_h": 2,
+   "compute": "8-core CPU",
+   "sensors": "3D lidar, depth camera, binocular fisheye camera, head touch sensor",
+   "interfaces": "Wi-Fi 6, Bluetooth 5.2",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.magiclabglobal.com/uploads/image/20260720/humanoid-robot-ai.jpg",
+     "page": "https://www.magiclabglobal.com/products/magicbot-z1/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.magiclabglobal.com/uploads/image/20260714/ai-robots-that-look-like-humans.jpg",
+     "page": "https://www.magiclabglobal.com/products/magicbot-z1/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.magiclab.top/en/z1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.magiclabglobal.com/products/magicbot-z1/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": "Standard version. reach_mm is 'arm span approximately 0.5 m'. 10000 mAh battery, voltage not stated. Picture from the maker's global site."
+  },
+  {
+   "id": "magiclab_magicbot_z1_development",
+   "vendor": "MagicLab",
+   "name": "MagicBot Z1 Development",
+   "family": "MagicBot",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1369,
+   "width_mm": 422,
+   "length_mm": 200,
+   "mass_kg": 40,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "dof": 24,
+   "hand": "optional 11-DOF tactile dexterous hand",
+   "reach_mm": 500,
+   "payload_kg": 3,
+   "runtime_h": 2,
+   "compute": "8-core CPU; optional high-compute module",
+   "sensors": "3D lidar, depth camera, binocular fisheye camera, head touch sensor",
+   "interfaces": "secondary development supported",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.magiclabglobal.com/uploads/image/20260720/humanoid-robot-ai.jpg",
+     "page": "https://www.magiclabglobal.com/products/magicbot-z1/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.magiclab.top/en/z1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.magiclabglobal.com/products/magicbot-z1/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": "24-50 joints by options; optional 2 wrist DOF per arm. Picture from the maker's global site."
+  },
+  {
+   "id": "fourier_gr_1",
+   "vendor": "Fourier",
+   "name": "GR-1",
+   "family": "GR-1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1650,
+   "width_mm": 524,
+   "length_mm": 325,
+   "mass_kg": 52,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 32,
+   "hand": "6-DOF five-finger hand",
+   "hand_dof": 6,
+   "payload_kg": 3,
+   "speed_mps": 1.39,
+   "battery_Wh": 483,
+   "runtime_h": 1,
+   "compute": "Intel i7-13700H",
+   "sensors": "RealSense depth cameras, IMU",
+   "interfaces": "ROS 2 (Ubuntu 20.04), Ethernet, Wi-Fi",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.fftai.com/images/grx/gr1.jpg",
+     "page": "https://www.fftai.com/en/grx/about",
+     "kind": "product"
+    },
+    {
+     "url": "https://support-old.fftai.com/img/GR1/wholebody.png",
+     "page": "https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR1/GR-1_Introduction/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR1/GR-1_Introduction/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.fftai.com/en/grx/about",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof"
+   ],
+   "notes": "dof is the 32 FSA actuators (44 with two 6-DOF hands). Walking speed 5 km/h. Arm span 1764 mm. Walking runtime about 45 min. Legacy documentation page. Photo is head to thighs."
+  },
+  {
+   "id": "fourier_gr_2",
+   "vendor": "Fourier",
+   "name": "GR-2",
+   "family": "GR-2",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1750,
+   "width_mm": 552,
+   "length_mm": 275,
+   "mass_kg": 63,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 29,
+   "hand": "6-DOF five-finger hand, 12-DOF optional",
+   "hand_dof": 6,
+   "payload_kg": 3,
+   "speed_mps": 1.39,
+   "battery_Wh": 950,
+   "runtime_h": 2,
+   "compute": "14-core Intel i7 + RK3588-class perception board",
+   "sensors": "stereo camera, IMU, microphone",
+   "interfaces": "Ethernet, Wi-Fi 6, Aurora SDK",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.fftai.com/images/grx/gr2.jpg",
+     "page": "https://www.fftai.com/en/grx/about",
+     "kind": "product"
+    },
+    {
+     "url": "https://support-old.fftai.com/img/GR2/joint.png",
+     "page": "https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.fftai.com/en/grx/about",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof",
+    "doubt:dof"
+   ],
+   "notes": "dof counted from the joint table (29: legs 12, waist 1, head 2, arms 14); maker says up to 53 with 12-DOF hands. Arm span 1520 mm, 1920 mm with hands. Walking speed 5 km/h. Image is the maker's labelled line drawing. Photo is head to thighs."
+  },
+  {
+   "id": "fourier_gr_w",
+   "vendor": "Fourier",
+   "name": "GR-W",
+   "family": "GR-W",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "wheeled chassis (3 DOF) with folding leg lift",
+   "height_mm": 1695.5,
+   "width_mm": 633,
+   "length_mm": 722,
+   "mass_kg": 240,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 21,
+   "hand": "none standard; gripper, 2/3/5-finger hands optional",
+   "payload_total_kg": 16,
+   "reach_height_mm": 2143.7,
+   "speed_mps": 1.2,
+   "battery_Wh": 1344,
+   "runtime_h": 4,
+   "compute": "AMD Ryzen 8-core; optional Jetson AGX Orin or Thor backpack",
+   "sensors": "head RGB + depth camera, 4 chassis depth cameras, 2 lidars, 8 ultrasonic sensors",
+   "interfaces": "EtherCAT, Ubuntu 22.04",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.fftai.com/images/grw/grw-lg.png",
+     "page": "https://www.fftai.com/en/grw",
+     "kind": "product"
+    },
+    {
+     "url": "https://support.fftai.com/assets/images/full-machine-parts-dc419216eaf1edea7c8c2ea5e43a849e.png",
+     "page": "https://support.fftai.com/grw/getting-started/general-information",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://support.fftai.com/grw/getting-started/general-information",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.fftai.com/en/grw",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_total_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof",
+    "derived:battery_Wh"
+   ],
+   "notes": "Height 1231-1695.5 mm. dof is the maker's 24 less 3 chassis DOF. Battery two packs of 672 Wh. Speed 0.8 m/s average, 1.2 m/s limit. Arm span 1966 mm without end effectors. Full-body photo."
+  },
+  {
+   "id": "agibot_g2",
+   "vendor": "AgiBot",
+   "name": "G2",
+   "family": "G Series",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "omnidirectional wheels",
+   "height_mm": 1225,
+   "width_mm": 640,
+   "length_mm": 760,
+   "mass_kg": 185,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 22,
+   "payload_kg": 5,
+   "speed_mps": 1.5,
+   "battery_Wh": 1652,
+   "runtime_h": 4,
+   "compute": "NVIDIA Jetson T5000",
+   "sensors": "2 3D lidar, stereo, 3 fisheye, head and 2 wrist RGB-D cameras",
+   "interfaces": "Wi-Fi, Bluetooth, optional 4G/5G",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cms-tos.agibot.com/legacy/agibot-en/en/public/static/index/en/images/G2/G2One-img1_moblie.jpg",
+     "page": "https://www.agibot.com/products/G2",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agibot.com/products/G2",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "read_from_image",
+    "derived:dof"
+   ],
+   "notes": "Height adjustable 1225-1795 mm (lowest filed). Maker's 25 DOF less 3 chassis DOF."
+  },
+  {
+   "id": "magiclab_magicbot_d1",
+   "vendor": "MagicLab",
+   "name": "MagicBot D1",
+   "family": "MagicBot",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "four steering wheels",
+   "height_mm": 1190,
+   "width_mm": 620,
+   "length_mm": 670,
+   "mass_kg": 150,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 21,
+   "reach_mm": 858,
+   "payload_kg": 5,
+   "speed_mps": 1.5,
+   "compute": "2070 TFLOPS",
+   "sensors": "head and wrist RGB-D, stereo, 3 fisheye cameras, 2 lidar, 8 ultrasonic",
+   "interfaces": "Wi-Fi, Bluetooth, 4G, 10G Ethernet",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.magiclabglobal.com/uploads/image/20260903/human-like-robots-magicbot-d1.webp",
+     "page": "https://www.magiclabglobal.com/magicbots/magicbot-d1/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.magiclabglobal.com/magicbots/magicbot-d1/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "derived:dof",
+    "payload_is_maximum"
+   ],
+   "notes": "Height 1190-1800 mm (lowest filed). dof = 2 neck + 14 arm + 3 waist + 2 leg. Reach excludes end effector."
+  },
+  {
+   "id": "magiclab_magicbot_x1",
+   "vendor": "MagicLab",
+   "name": "MagicBot X1",
+   "family": "MagicBot",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1800,
+   "width_mm": 554,
+   "length_mm": 280,
+   "mass_kg": 70,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 31,
+   "compute": "8-core CPU + Jetson Orin NX (up to Thor)",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.magiclabglobal.com/uploads/image/20260720/humanoid.jpg",
+     "page": "https://www.magiclabglobal.com/products/magicbot-x1/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.magiclabglobal.com/uploads/image/20260715/humanoid-robotics.jpg",
+     "page": "https://www.magiclabglobal.com/products/magicbot-x1/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.magiclabglobal.com/products/magicbot-x1/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Hot-swappable dual battery."
+  },
+  {
+   "id": "noetix_bumi",
+   "vendor": "Noetix",
+   "name": "Bumi",
+   "family": "Bumi",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 980,
+   "mass_kg": 17,
+   "n_arms": 2,
+   "arm_dof": 4,
+   "dof": 21,
+   "speed_mps": 0.5,
+   "battery_Wh": 245,
+   "runtime_h": 3,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://image.noetixrobotics.com/pc/bumi_waiguan_dantui.png",
+     "page": "http://www.noetixrobotics.com/en/mobile/detail/Bumi",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://www.noetixrobotics.com/en/mobile/detail/Bumi",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "derived:arm_dof"
+   ],
+   "notes": "Battery 48 V 5.1 Ah. Runtime 'up to 3 hours'."
+  },
+  {
+   "id": "noetix_n2",
+   "vendor": "Noetix",
+   "name": "N2",
+   "family": "N2",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1180,
+   "mass_kg": 30,
+   "n_arms": 2,
+   "payload_total_kg": 5,
+   "battery_Wh": 360,
+   "runtime_h": 1,
+   "compute": "67 TOPS (EDU edition)",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://image.noetixrobotics.com/pc/n2_zm_h5.png",
+     "page": "http://www.noetixrobotics.com/en/mobile/detail/N2",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://www.noetixrobotics.com/en/mobile/detail/N2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "payload_total_kg": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "doubt:payload_total_kg"
+   ],
+   "notes": "Battery 48 V 7.5 Ah, 1-2 h. 5 kg is the continuous-walking payload, not an arm rating. Picture is upper body."
+  },
+  {
+   "id": "xpeng_iron",
+   "vendor": "XPeng",
+   "name": "IRON",
+   "family": "IRON",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "announced",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "n_arms": 2,
+   "hand": "bionic hand, 22 DOF",
+   "hand_dof": 22,
+   "compute": "3 XPeng Turing chips",
+   "images": [
+    {
+     "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-09-15/d18058c961aa45ac9e9f4c64ec392c70.jpeg",
+     "page": "https://www.xpeng.com/technology/ai_robot_iron",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.xpeng.com/technology/ai_robot_iron",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "hand_dof": 0
+   },
+   "flags": [],
+   "notes": "Solid-state battery. No size or mass figures on the maker's page."
+  },
+  {
+   "id": "kepler_forerunner_k2",
+   "vendor": "Kepler",
+   "name": "Forerunner K2",
+   "family": "Forerunner",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "preorder",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "n_arms": 2,
+   "runtime_h": 8,
+   "price_route": "rfq",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.gotokepler.com/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "Home page: 1 h charge, 8 h endurance; presale. Product page did not open. No clean single-robot picture."
+  },
+  {
+   "id": "sunday_memo",
+   "vendor": "Sunday",
+   "name": "Memo",
+   "family": "Memo",
+   "country": "US",
+   "category": "humanoid_wheels",
+   "availability": "pilot",
+   "seller_role": "maker",
+   "base_type": "wheeled base",
+   "n_arms": 2,
+   "reach_height_mm": 2134,
+   "images": [
+    {
+     "url": "https://www.sunday.ai/_next/image?url=https%3A%2F%2Fimage.mux.com%2FxLLkokRSG7wrmPVmYfSE3Hz2TwlKI83Ohf8vHejgI4o%2Fthumbnail.webp&w=1920&q=90",
+     "page": "https://www.sunday.ai/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.sunday.ai/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "reach_height_mm": 0
+   },
+   "flags": [],
+   "notes": "Home beta. Reaches 7 ft."
+  },
+  {
+   "id": "reflex_robotics_reflex",
+   "vendor": "Reflex Robotics",
+   "name": "Reflex",
+   "family": "Reflex",
+   "country": "US",
+   "category": "humanoid_wheels",
+   "availability": "pilot",
+   "seller_role": "maker",
+   "base_type": "wheeled base",
+   "n_arms": 2,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.reflexrobotics.com/Reflex_Web_Link_Image_V6.png",
+     "page": "https://www.reflexrobotics.com/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.reflexrobotics.com/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0
+   },
+   "flags": [],
+   "notes": "Industrial wheeled humanoid. No figures published. Picture carries the maker's name as an overlay."
+  },
+  {
+   "id": "devanthro_robody",
+   "vendor": "Devanthro",
+   "name": "Robody",
+   "family": "Robody",
+   "country": "DE",
+   "category": "humanoid_wheels",
+   "availability": "pilot",
+   "seller_role": "maker",
+   "n_arms": 2,
+   "images": [
+    {
+     "url": "https://www.devanthro.com/wp-content/uploads/1763117733107-e1765438728976.jpg",
+     "page": "https://www.devanthro.com/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.devanthro.com/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0
+   },
+   "flags": [
+    "doubt:category"
+   ],
+   "notes": "Teleoperated home-care robot. No figures; base type not stated."
+  },
+  {
+   "id": "leju_robotics_kuavo_4pro",
+   "vendor": "Leju Robotics",
+   "name": "Kuavo 4Pro",
+   "family": "Kuavo",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "n_arms": 2,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://website-file.lejugym.com/images/8765f6379e4ea5a45566c7a1dccc44ee.jpg",
+     "page": "https://www.lejurobot.com/en/products/kuavo-my",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lejurobot.com/en/products/kuavo-my",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0
+   },
+   "flags": [],
+   "notes": "No figures in the page text. Picture is a title graphic."
+  },
+  {
+   "id": "ubtech_walker_s3",
+   "vendor": "UBTECH",
+   "name": "Walker S3",
+   "family": "Walker",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "announced",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "n_arms": 2,
+   "dof": 51,
+   "speed_mps": 2.0,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s3",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "dof": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "doubt:dof"
+   ],
+   "notes": "51 DOF as stated; likely includes hands."
+  },
+  {
+   "id": "toyota_t_hr3",
+   "vendor": "Toyota",
+   "name": "T-HR3",
+   "family": "T-HR3",
+   "country": "JP",
+   "category": "humanoid_legs",
+   "availability": "announced",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1540,
+   "mass_kg": 75,
+   "n_arms": 2,
+   "dof": 32,
+   "hand": "two five-finger hands (10 fingers)",
+   "images": [
+    {
+     "url": "https://global.toyota/pages/news/images/2017/11/21/1330_robot/001.jpg",
+     "page": "https://global.toyota/en/detail/19666346",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://global.toyota/en/detail/19666346",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "2017 research platform, teleoperated; not sold."
+  },
+  {
+   "id": "kawasaki_kaleido",
+   "vendor": "Kawasaki",
+   "name": "Kaleido",
+   "family": "Kaleido",
+   "country": "JP",
+   "category": "humanoid_legs",
+   "availability": "announced",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1780,
+   "mass_kg": 85,
+   "n_arms": 2,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://kawasakirobotics.com/blog/evolution-of-kawasakis-humanoid-robot-challenge/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0
+   },
+   "flags": [],
+   "notes": "Figures are the 2019 untethered generation from Kawasaki's blog; a later ninth generation has no maker figures found. Not sold."
+  },
+  {
+   "id": "k_scale_labs_k_bot",
+   "vendor": "K-Scale Labs",
+   "name": "K-Bot",
+   "family": "K-Bot",
+   "country": "US",
+   "category": "humanoid_legs",
+   "availability": "open_design",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "n_arms": 2,
+   "open_source": true,
+   "price_route": "diy",
+   "images": [
+    {
+     "url": "https://github.com/kscalelabs/kbot/raw/master/assets/pics/e.webp",
+     "page": "https://github.com/kscalelabs/kbot",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/kscalelabs/kbot",
+     "kind": "repo",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0
+   },
+   "flags": [],
+   "notes": "Open hardware and software. No figures in the repository page."
+  },
+  {
+   "id": "zeroth_robotics_zeroth_bot",
+   "vendor": "Zeroth Robotics",
+   "name": "Zeroth Bot",
+   "family": "Zeroth",
+   "country": "US",
+   "category": "humanoid_legs",
+   "availability": "open_design",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "n_arms": 2,
+   "open_source": true,
+   "price_usd": 350,
+   "price_route": "diy",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://github.com/zeroth-robotics/zeroth-bot/raw/main/public/wave.webp",
+     "page": "https://github.com/zeroth-robotics/zeroth-bot",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/zeroth-robotics/zeroth-bot",
+     "kind": "repo",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "notes": "Bill of materials 'starts at $350'."
+  }
+ ]
+}

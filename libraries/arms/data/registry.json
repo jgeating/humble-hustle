@@ -1,6 +1,6 @@
 {
-"built": "2026-12-18",
-"n": 2074,
+"built": "2026-12-22",
+"n": 2064,
 "note": "Already ingested. Same vendor + name so a new record merges; fill every 'missing' field the maker publishes.",
 "records": [
 {
@@ -9968,98 +9968,6 @@
 "payload_max_kg",
 "accuracy_mm",
 "controller_mass_kg",
-"cycle_time_s",
-"voltage_V",
-"power_W",
-"power_max_W",
-"temp_ambient_max_C",
-"noise_dB",
-"price_usd",
-"moq",
-"lead_time_wk",
-"warranty_months",
-"joints"
-]
-},
-{
-"id": "unitree_g1_arm_std",
-"vendor": "Unitree",
-"name": "G1 standard arm (5 DOF)",
-"category": "humanoid",
-"sources": [
-"https://unitree.com/G1-D",
-"https://a.storyblok.com/f/298593/x/5feb5e3e73/rbtx_unitree_g1_basic_g1_basic_edu_technical_datasheet_en.pdf",
-"https://www.unitree.com/g1/",
-"https://www.unitree.com/g1/"
-],
-"missing": [
-"payload_max_kg",
-"repeatability_mm",
-"accuracy_mm",
-"mass_kg",
-"controller_mass_kg",
-"tcp_speed_max_mps",
-"cycle_time_s",
-"voltage_V",
-"power_W",
-"power_max_W",
-"temp_ambient_max_C",
-"noise_dB",
-"price_usd",
-"moq",
-"lead_time_wk",
-"warranty_months",
-"joints"
-]
-},
-{
-"id": "unitree_g1_d_arm",
-"vendor": "Unitree",
-"name": "G1-D arm",
-"category": "humanoid",
-"sources": [
-"https://unitree.com/G1-D",
-"https://www.unitree.com/G1-D/",
-"https://www.unitree.com/G1-D/"
-],
-"missing": [
-"reach_mm",
-"payload_max_kg",
-"repeatability_mm",
-"accuracy_mm",
-"mass_kg",
-"controller_mass_kg",
-"tcp_speed_max_mps",
-"cycle_time_s",
-"voltage_V",
-"power_W",
-"power_max_W",
-"temp_ambient_max_C",
-"noise_dB",
-"price_usd",
-"moq",
-"lead_time_wk",
-"warranty_months",
-"joints"
-]
-},
-{
-"id": "unitree_h1_2_arm",
-"vendor": "Unitree",
-"name": "H1-2 arm",
-"category": "humanoid",
-"sources": [
-"https://unitree.com/h1",
-"https://www.unitree.com/h1/",
-"https://www.unitree.com/h1/",
-"https://www.unitree.com/h1/"
-],
-"missing": [
-"repeatability_mm",
-"accuracy_mm",
-"mass_kg",
-"controller_mass_kg",
-"tcp_speed_max_mps",
 "cycle_time_s",
 "voltage_V",
 "power_W",
@@ -48069,150 +47977,6 @@
 ]
 },
 {
-"id": "hello_robot_stretch_3_arm",
-"vendor": "Hello Robot",
-"name": "Stretch 3 telescoping arm",
-"category": "mobile_manip",
-"sources": [
-"https://hello-robot.com/faq",
-"https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
-"https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/"
-],
-"missing": [
-"dof",
-"payload_max_kg",
-"repeatability_mm",
-"accuracy_mm",
-"mass_kg",
-"controller_mass_kg",
-"tcp_speed_max_mps",
-"cycle_time_s",
-"voltage_V",
-"power_W",
-"power_max_W",
-"temp_ambient_max_C",
-"noise_dB",
-"price_usd",
-"moq",
-"lead_time_wk",
-"warranty_months",
-"joints"
-]
-},
-{
-"id": "hellorobot_stretch_3",
-"vendor": "Hello Robot",
-"name": "Stretch 3 (arm)",
-"category": "mobile_manip",
-"sources": [
-"https://hello-robot.com/learn",
-"https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
-"https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/"
-],
-"missing": [
-"dof",
-"payload_max_kg",
-"repeatability_mm",
-"accuracy_mm",
-"controller_mass_kg",
-"tcp_speed_max_mps",
-"cycle_time_s",
-"voltage_V",
-"power_W",
-"power_max_W",
-"temp_ambient_max_C",
-"noise_dB",
-"moq",
-"lead_time_wk",
-"warranty_months",
-"joints"
-]
-},
-{
-"id": "hello_robot_stretch_4_arm",
-"vendor": "Hello Robot",
-"name": "Stretch 4 telescoping arm",
-"category": "mobile_manip",
-"sources": [
-"https://hello-robot.com/stretch-4/"
-],
-"missing": [
-"dof",
-"repeatability_mm",
-"accuracy_mm",
-"mass_kg",
-"controller_mass_kg",
-"tcp_speed_max_mps",
-"cycle_time_s",
-"voltage_V",
-"power_W",
-"power_max_W",
-"temp_ambient_max_C",
-"noise_dB",
-"price_usd",
-"moq",
-"lead_time_wk",
-"warranty_months",
-"joints"
-]
-},
-{
-"id": "limx_dynamics_tron_2_arm",
-"vendor": "LimX Dynamics",
-"name": "TRON 2 arm (7-DoF)",
-"category": "mobile_manip",
-"sources": [
-"https://www.limxdynamics.com/en/products/tron2/spec",
-"https://www.limxdynamics.com/en/products/tron2",
-"https://www.limxdynamics.com/en/products/tron2"
-],
-"missing": [
-"accuracy_mm",
-"mass_kg",
-"controller_mass_kg",
-"cycle_time_s",
-"voltage_V",
-"power_W",
-"power_max_W",
-"temp_ambient_max_C",
-"noise_dB",
-"price_usd",
-"moq",
-"lead_time_wk",
-"warranty_months",
-"joints"
-]
-},
-{
-"id": "pal_tiago_arm",
-"vendor": "PAL Robotics",
-"name": "TIAGo arm",
-"category": "mobile_manip",
-"sources": [
-"https://pal-robotics.com/datasheet/tiago",
-"https://pal-robotics.com/robot/tiago/"
-],
-"missing": [
-"payload_max_kg",
-"repeatability_mm",
-"accuracy_mm",
-"mass_kg",
-"controller_mass_kg",
-"tcp_speed_max_mps",
-"cycle_time_s",
-"voltage_V",
-"power_W",
-"power_max_W",
-"temp_ambient_max_C",
-"noise_dB",
-"price_usd",
-"moq",
-"lead_time_wk",
-"warranty_months",
-"joints"
-]
-},
-{
 "id": "realman_rx71",
 "vendor": "Realman",
 "name": "RX71",
@@ -49411,36 +49175,6 @@
 "controller_mass_kg",
 "tcp_speed_max_mps",
 "cycle_time_s",
-"power_W",
-"power_max_W",
-"temp_ambient_max_C",
-"noise_dB",
-"moq",
-"lead_time_wk",
-"warranty_months",
-"joints"
-]
-},
-{
-"id": "hiwonder_armpi_pro",
-"vendor": "Hiwonder",
-"name": "ArmPi Pro",
-"category": "open_hobby",
-"sources": [
-"https://robotshop.com/products/hiwonder-hiwonder-armpi-pro-raspberry-pi-ros-robotic-arm-developer-kit-w-4wd-mecanum-wheel-chassis-open-source-robot-car",
-"https://wiki.hiwonder.com/projects/ArmPi_Pro/en/latest/docs/1_read_before_studying.html"
-],
-"missing": [
-"reach_mm",
-"payload_kg",
-"payload_max_kg",
-"repeatability_mm",
-"accuracy_mm",
-"mass_kg",
-"controller_mass_kg",
-"tcp_speed_max_mps",
-"cycle_time_s",
-"voltage_V",
 "power_W",
 "power_max_W",
 "temp_ambient_max_C",
@@ -53856,35 +53590,6 @@
 "moq",
 "lead_time_wk",
 "warranty_months"
-]
-},
-{
-"id": "pollen_reachy2_arm",
-"vendor": "Pollen Robotics (Hugging Face)",
-"name": "Reachy 2 arm",
-"category": "research",
-"sources": [
-"https://pollen-robotics.com/wp-content/uploads/2025/02/Reachy2-Single-Arm-mobile-Datasheet.pdf",
-"https://pollen-robotics.com/reachy-2/",
-"https://docs.pollen-robotics.com/hardware-guide/specifications/general/"
-],
-"missing": [
-"payload_max_kg",
-"repeatability_mm",
-"accuracy_mm",
-"controller_mass_kg",
-"tcp_speed_max_mps",
-"cycle_time_s",
-"voltage_V",
-"power_W",
-"power_max_W",
-"temp_ambient_max_C",
-"noise_dB",
-"price_usd",
-"moq",
-"lead_time_wk",
-"warranty_months",
-"joints"
 ]
 },
 {

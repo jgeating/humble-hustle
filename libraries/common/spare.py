@@ -24,12 +24,12 @@ FLOOR, CAP, FOCUS, WINDOW_DAYS = 3.0, 40.0, 1.5, 30
 # libraries a run can mature on its own: its drop lands in the library and tools/ship_library.py publishes it. Motors
 # (data is the motor base) and actuators (the build also writes the shared explorer/ folder, which ship_library refuses)
 # keep a share on the list but are never picked as `next` until that changes
-DROP_DIR = {"arms": "arms/drops", "grippers": "grippers/drops", "collectors": "collectors/drops",
+DROP_DIR = {"arms": "arms/drops", "robots": "robots/drops", "grippers": "grippers/drops", "collectors": "collectors/drops",
             "fans": "fans/drops", "extrusions": "extrusions/drops",
             "gearboxes": "gearboxes/drops", "linear_transmissions": "linear_transmissions/drops",
             "vendors": "vendors/drops", "shops": "shops/drops"}
 GROUPS = {"vendors": ("Vendor lists", ["shops", "vendors"]),
-          "products": ("Product libraries", ["arms", "grippers", "collectors", "actuators"]),
+          "products": ("Product libraries", ["robots", "arms", "grippers", "collectors", "actuators"]),
           "components": ("Component libraries", ["motors", "fans", "extrusions", "gearboxes", "linear_transmissions"])}
 GROUP_OF = {lib: g for g, (_, libs) in GROUPS.items() for lib in libs}
 

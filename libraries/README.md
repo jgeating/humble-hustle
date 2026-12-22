@@ -10,6 +10,7 @@ Kept by the **library agent** ([`AGENT.md`](AGENT.md), session start: [`skills/l
 | `common/` | shared pipeline, viewer, template for a new library | `python3 libraries/common/new_library.py <lib>` |
 | `fans/` | cooling fans and blowers (started 2026-12-15) | `python3 libraries/fans/build_fans.py` |
 | `grippers/` | robot grippers and hands (started 2026-12-17) | `python3 libraries/grippers/build_grippers.py` |
+| `robots/` | robot systems: humanoids and mobile robots with arms, complete (started 2026-12-22); fixed arms are in `arms/` | `python3 libraries/robots/build_robots.py` |
 | `collectors/` | robot data collection devices: handheld rigs, leader arms, gloves (started 2026-12-17) | `python3 libraries/collectors/build_collectors.py` |
 | `common/relations.py` | links between libraries (arm → actuator, rig → gripper), run after the builds | `python3 libraries/common/relations.py` |
 | `gearboxes/` | planetary, strain-wave, cycloidal and robotics reducers (started 2026-12-17) | `python3 libraries/gearboxes/build_gearboxes.py` |

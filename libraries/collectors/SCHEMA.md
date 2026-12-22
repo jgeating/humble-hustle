@@ -9,7 +9,8 @@ In: devices for recording human demonstrations or teleoperating a robot to colle
 gripper rigs (UMI and its descendants), leader arms and puppet arms (GELLO, ALOHA leaders), exoskeletons and
 wearable arms, data gloves and hand trackers, VR teleoperation kits sold for robots, motion-capture suits and camera
 rigs sold for robot learning, as products or published open designs. Out: general VR headsets and mocap studios not
-offered for robot data, force-torque sensors sold alone (keep a borderline item with flag `out_of_scope:<why>`).
+offered for robot data, mobile robots with arms even when sold for data collection (Mobile ALOHA and its descendants are
+in `../robots/`), force-torque sensors sold alone (keep a borderline item with flag `out_of_scope:<why>`).
 
 ## One record (JSON; synthetic example)
 

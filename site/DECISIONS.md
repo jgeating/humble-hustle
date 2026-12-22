@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-22 **Robot systems joins Product libraries** (owner, in chat): humanoids, wheeled bases with arms and other complete mobile manipulators. No product is in both it and Robot arms.
 - 2026-12-21 **Public pages may show the owner extras, marked as his alone** (owner, in chat): when he is signed in to the lab, a page can show more, in a red-edged panel that says only he sees it. The proof is his lab sign-in (site/public/owner.js asks the lab's /owner/ files, behind Access); readers never receive the extra. First use: spare-compute shares and spend on the library group dashboards. The Agent searches column stays public.
 - 2026-12-21 **Each library group has a dashboard** (owner, in chat): Vendor lists, Product libraries and Component libraries open /libraries/vendor-lists/, /product-libraries/ and /component-libraries/ from their menu headings, with size and growth, maturity and gaps, and recent changes (libraries/dashboard/groups.json). Spare-compute shares and spend show only in the lab build, not on the public site.
 - 2026-12-21 **Actuators move to Product libraries** (owner's queued list, 2026-12-18): Product libraries are now robot arms, grippers, data collection devices and actuators; Component libraries are motors, fans, extrusions, gearboxes and linear transmissions. Replaces the grouping of actuators in the 2026-12-17 line below.

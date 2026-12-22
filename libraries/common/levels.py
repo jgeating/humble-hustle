@@ -82,6 +82,10 @@ LEVELS = {
         "L1": [("stroke or joints", lambda r, th: _has(r.get("stroke_mm")) or _has(r.get("dof"))), ("grip force", _f("grip_force_N")), ("image", _image)],
         "L2": [("mass", _f("mass_kg")), ("closing time", _f("closing_time_s")), ("payload", _f("payload_kg"))],
         "price": "price_usd"},
+    "robots": {      # started 2026-12-22
+        "L1": [("image", _image), ("mass", _f("mass_kg")), ("payload", lambda r, th: _has(r.get("payload_kg")) or _has(r.get("payload_total_kg")))],
+        "L2": [("height", _f("height_mm")), ("degrees of freedom", _f("dof")), ("reach", _f("reach_mm")), ("speed", _f("speed_mps")), ("runtime", _f("runtime_h"))],
+        "price": "price_usd"},
     "collectors": {  # started 2026-12-17
         "L1": [("degrees of freedom", _f("dof_captured")), ("image", _image)],
         "L2": [("rate", _f("rate_hz")), ("mass", _f("mass_kg")), ("tracking", _f("tracking"))],

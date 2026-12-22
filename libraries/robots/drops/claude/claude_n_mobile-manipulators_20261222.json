@@ -1,0 +1,3417 @@
+{
+ "drop": "claude_n_mobile-manipulators_20261222",
+ "author": "claude-subagent (claude-sonnet-5-5)",
+ "date": "2026-12-22",
+ "searched": [
+  "hello-robot.com, hello-stretch3.com",
+  "pal-robotics.com TIAGo datasheet and blog",
+  "trossenrobotics.com mobile-ai, aloha-mobile; docs.trossenrobotics.com",
+  "mobile-aloha.github.io, arxiv 2401.02117",
+  "global.agilex.ai product sitemap",
+  "robotnik.eu mobile manipulators",
+  "neobotix-robots.com mobile manipulators and datasheets",
+  "enabled-robotics.com",
+  "docs.trossenrobotics.com interbotix_xslocobots_docs",
+  "emanual.robotis.com turtlebot3 manipulation",
+  "LeKiwi and XLeRobot GitHub, tidybot2.github.io",
+  "hiwonder.com mobile arm cars",
+  "waveshare.com UGV",
+  "bostondynamics.com spot, stretch; dev.bostondynamics.com",
+  "unitree.com b2, z1, go2, aliengo, b1, b2-w, D1-T",
+  "docs.mybotshop.de b2, go2",
+  "duatic.com",
+  "deeprobotics.cn/en product pages",
+  "franka.de mobile-fr3-duo and two-pager",
+  "robotics.omron.com mobile manipulator",
+  "shop.elephantrobotics.com product sitemap",
+  "fetchrobotics.github.io/docs",
+  "global.toyota HSR announcement",
+  "arxiv YOR 2602.11150, AhaRobot 2503.10070",
+  "yourownrobot.ai",
+  "sourccey.com",
+  "i2rt.com collections/all",
+  "hiwonder landerpi, armpi-pro",
+  "category.yahboom.net rosmaster-x3-plus",
+  "diligentrobots.com/moxi"
+ ],
+ "blocked": [
+  {
+   "url": "https://global.agilex.ai/products.json",
+   "reason": "rate limited (local_rate_limited); stopped using that endpoint"
+  },
+  {
+   "url": "https://www.hiwonder.com/collections/all/products.json",
+   "reason": "rate limited (local_rate_limited); stopped using that endpoint, later fetched single products slowly"
+  },
+  {
+   "url": "https://www.kuka.com/en-de/products/mobility/mobile-robot-systems/kmr-iisy",
+   "reason": "page returns no readable product content to a plain fetch"
+  },
+  {
+   "url": "https://www.anybotics.com/robotics/anymal/",
+   "reason": "page returns no content to a plain fetch"
+  },
+  {
+   "url": "https://store.clearpathrobotics.com/collections/manipulators",
+   "reason": "no machine-readable product list"
+  },
+  {
+   "url": "AgileX specification documents",
+   "reason": "download sits behind a form; not submitted"
+  }
+ ],
+ "leads": [
+  {
+   "name": "AgileX OPEN NERO / OPEN PiPER",
+   "url": "https://global.agilex.ai/products/open-nero-bimanual-teleoperation-platform",
+   "why_not_ingested": "desktop stationary dual arm, belongs in arms"
+  },
+  {
+   "name": "AgileX RANGER AIR",
+   "url": "https://global.agilex.ai/products/ranger-air-embodied-ai-humanoid-mobile-platform",
+   "why_not_ingested": "base without an arm"
+  },
+  "KUKA KMR iiwa, KMR iisy, youBot: need a readable source",
+  "ANYmal with Duatic DynaArm: duatic.com states the pairing but no specs or still picture found",
+  "Duatic DXTR dual-arm mobile manipulator (up to 30 kg for two arms): https://duatic.com/dxtr",
+  "DEEP Robotics X30 / Lite3 / M20: no arm package on the English product pages",
+  "Clearpath Husky / Ridgeback / Dingo with arms: https://clearpathrobotics.com/mobile-manipulators/ has no package specs",
+  "Robotnik RB-VOGUI+ and RB-1 manipulator variants",
+  "Husarion Panther with arm (integration, no package page found)",
+  "Kinova mobile packages",
+  "Realman lifting and mobile robots",
+  "ARX LIFT platform (arx-x.com has no product pages)",
+  "BracketBot (bracketbot.com gives no specs or arm)",
+  "i2RT FLOW base alone has no arm (USD 4999)",
+  "XGO and PuppyPi small legged robots with arm attachment",
+  "Sunday, Quanta X1, Galaxea, Elephant Mercury: human-like upper bodies, left to the humanoid sweep",
+  "ROBOTIS AI Worker: humanoid sweep",
+  "Collaborative Robotics Proxie, Locus Array, Dexterity Mech: not confirmed or no published specs"
+ ],
+ "coverage": [
+  {
+   "space": "wheeled-arms",
+   "queries": [
+    "maker product pages listed in searched"
+   ],
+   "pages_read": 90,
+   "new_records": 47,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Research platforms well covered; industrial AMR+cobot packages (KUKA, Clearpath, MiR integrators) thin"
+  },
+  {
+   "space": "legged-arms",
+   "queries": [
+    "Spot Arm",
+    "Unitree B2/Go2 arm",
+    "ANYmal DynaArm",
+    "DEEP Robotics arm"
+   ],
+   "pages_read": 20,
+   "new_records": 4,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Few sold packages; most combinations are integrator or research builds"
+  },
+  {
+   "space": "open-designs",
+   "queries": [
+    "LeKiwi",
+    "XLeRobot",
+    "TidyBot++",
+    "YOR",
+    "AhaRobot",
+    "Mobile ALOHA"
+   ],
+   "pages_read": 10,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Records for these are counted under wheeled-arms"
+  },
+  {
+   "space": "shops",
+   "queries": [
+    "Hiwonder",
+    "Waveshare",
+    "Yahboom",
+    "Elephant",
+    "RobotShop/Robostore for Unitree D1"
+   ],
+   "pages_read": 20,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Hobby and teaching kits; many more variants exist"
+  }
+ ],
+ "records": [
+  {
+   "id": "hello_robot_stretch_4",
+   "vendor": "Hello Robot",
+   "name": "Stretch 4",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "for_sale",
+   "family": "Stretch",
+   "base_type": "3 omniwheels (omnidirectional)",
+   "height_mm": 1600,
+   "width_mm": 430,
+   "length_mm": 430,
+   "mass_kg": 46,
+   "n_arms": 1,
+   "arm_dof": 5,
+   "dof": 5,
+   "hand": "Stretch Gripper 4 (compliant, 200 mm aperture); Parallel Gripper 4 optional",
+   "hand_dof": 1,
+   "reach_mm": 550,
+   "payload_kg": 2.5,
+   "speed_mps": 0.6,
+   "battery_Wh": 512,
+   "runtime_h": 8,
+   "compute": "Intel NUC 15 (Core Ultra 5 225H) + Jetson Orin NX 16GB",
+   "sensors": "2 hemispherical 3D lidars, 2 wide global-shutter RGB cameras, 12 MP RGB, wrist stereo depth, laser line cliff sensors, IMU",
+   "interfaces": "ROS 2, Python SDK, Ethernet, USB",
+   "open_source": true,
+   "price_usd": 29950,
+   "price_route": "rfq",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://hello-robot.com/wp-content/uploads/2026/05/quad_green-e1778479775445.jpg",
+     "page": "https://hello-robot.com/stretch-4",
+     "kind": "product"
+    },
+    {
+     "url": "https://hello-robot.com/wp-content/uploads/2026/05/arm_angle_green-e1778479992357.jpg",
+     "page": "https://hello-robot.com/stretch-4",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://hello-robot.com/stretch-4",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://hello-robot.com/wp-content/uploads/2026/05/HelloRobot-DataSheet-Stretch-4-Rev5_AsLaunched.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://hello-robot.com/purchase/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 1,
+    "width_mm": 1,
+    "length_mm": 1,
+    "mass_kg": 1,
+    "n_arms": 0,
+    "arm_dof": 1,
+    "dof": 1,
+    "hand_dof": 0,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "speed_mps": 1,
+    "battery_Wh": 1,
+    "runtime_h": 1,
+    "price_usd": 2
+   },
+   "flags": [
+    "derived:arm_dof",
+    "derived:dof"
+   ],
+   "notes": "Reach is the 550 mm telescoping extension; the wrist adds 60 mm. Vertical lift travel 1200 mm. Payload 2.5 kg arm extended, 4 kg retracted. Footprint 430 mm diameter on the datasheet (the web page says 450 mm). 33 kg with ballast off. Joints: lift, telescope, 3-axis wrist (datasheet counts 9 DOF with the 3 wheels and the tool). Runtime at light CPU load."
+  },
+  {
+   "id": "hello_robot_stretch_3",
+   "vendor": "Hello Robot",
+   "name": "Stretch 3",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "discontinued",
+   "family": "Stretch",
+   "base_type": "differential drive wheels",
+   "height_mm": 1410,
+   "width_mm": 330,
+   "length_mm": 340,
+   "mass_kg": 24.5,
+   "n_arms": 1,
+   "arm_dof": 5,
+   "dof": 7,
+   "hand": "Stretch Gripper 3 (compliant, with depth camera)",
+   "hand_dof": 1,
+   "payload_kg": 2,
+   "runtime_h": 5,
+   "compute": "Intel NUC 12",
+   "sensors": "pan-tilt RealSense RGB-D head, wide-angle RGB, wrist RealSense D405, RPLidar A1, 4-mic array",
+   "interfaces": "ROS 2, Python SDK, WiFi 6E, HDMI, Ethernet, USB",
+   "open_source": true,
+   "price_usd": 24950,
+   "price_route": "rfq",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/65789f5bc31b3c64091939a3/31563aa0-c09d-46a1-a2d1-b0193528775e/STRETCH+3+KEYSHOT+2024+FULL+02+%281%29.png",
+     "page": "https://hello-stretch3.com/stretch-3-product",
+     "kind": "product"
+    },
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/65789f5bc31b3c64091939a3/682152c5-fe68-45c0-9602-3547680aa7f0/STRETCH+3+KEYSHOT+2024+FULL+Narrow.png",
+     "page": "https://hello-stretch3.com/stretch-3-product",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://hello-stretch3.com/stretch-3-product",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://hello-stretch3.com/purchase",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://hello-stretch3.com/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "payload_kg": 0,
+    "runtime_h": 0,
+    "price_usd": 2
+   },
+   "flags": [
+    "payload_is_maximum",
+    "derived:arm_dof"
+   ],
+   "notes": "Sold out (purchase page); the last list price USD 24950 is on the home page. Width 330 x length 340 mm as given (size 33x34x141 cm). Runtime 5 h light CPU, 2 h high CPU. dof 7 = lift, telescope, 3-axis wrist, 2 head."
+  },
+  {
+   "id": "pal_robotics_tiago",
+   "vendor": "PAL Robotics",
+   "name": "TIAGo",
+   "category": "wheeled_arm",
+   "country": "ES",
+   "availability": "for_sale",
+   "base_type": "differential drive (omnidirectional optional)",
+   "height_mm": 1450,
+   "width_mm": 540,
+   "length_mm": 540,
+   "mass_kg": 70,
+   "n_arms": 1,
+   "dof": 10,
+   "speed_mps": 1.5,
+   "runtime_h": 4,
+   "family": "TIAGo",
+   "hand": "PAL parallel gripper (default); Hey5 hand or Robotiq 2F-85/2F-140/EPick optional",
+   "hand_dof": 2,
+   "arm_dof": 7,
+   "reach_mm": 870,
+   "payload_kg": 3,
+   "battery_Wh": 720,
+   "compute": "Intel i5/i7, 8-16 GB RAM",
+   "sensors": "head RGB-D, base laser (5.6-25 m), rear sonars, IMU, microphone array",
+   "interfaces": "ROS, ros_control, MoveIt, Ethernet, USB, Wi-Fi 6",
+   "open_source": false,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2024/03/TIAGo-descripcion-especificas-tecnicas.webp",
+     "page": "https://pal-robotics.com/robot/tiago/",
+     "kind": "product"
+    },
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2024/04/TIAGo-Mobile-Manipulator-Robot-Features-Manipulation-555x600.webp",
+     "page": "https://pal-robotics.com/robot/tiago/",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://pal-robotics.com/robot/tiago/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2024/04/Datasheet-TIAGo.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 1,
+    "width_mm": 1,
+    "length_mm": 1,
+    "mass_kg": 1,
+    "n_arms": 1,
+    "arm_dof": 1,
+    "dof": 1,
+    "hand_dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "speed_mps": 1,
+    "battery_Wh": 1,
+    "runtime_h": 1
+   },
+   "flags": [
+    "derived:dof",
+    "derived:battery_Wh"
+   ],
+   "notes": "Height 1100-1450 mm (lifting torso, 350 mm stroke); the maximum is filed. Reach and payload without end effector. Battery 36 V 20 Ah = 720 Wh (converted); 4-5 h with one battery, 8-10 h with two (runtime filed: 4 h). dof counts torso, arm(s) and pan-tilt head; base wheels not counted."
+  },
+  {
+   "id": "pal_robotics_tiago_plus_plus",
+   "vendor": "PAL Robotics",
+   "name": "TIAGo++",
+   "category": "wheeled_arm",
+   "country": "ES",
+   "availability": "for_sale",
+   "base_type": "differential drive (omnidirectional optional)",
+   "height_mm": 1450,
+   "width_mm": 540,
+   "length_mm": 540,
+   "n_arms": 2,
+   "dof": 17,
+   "speed_mps": 1.5,
+   "family": "TIAGo",
+   "hand": "PAL parallel gripper (default); Hey5 hand or Robotiq 2F-85/2F-140/EPick optional",
+   "hand_dof": 2,
+   "arm_dof": 7,
+   "reach_mm": 870,
+   "payload_kg": 3,
+   "battery_Wh": 720,
+   "compute": "Intel i5/i7, 8-16 GB RAM",
+   "sensors": "head RGB-D, base laser (5.6-25 m), rear sonars, IMU, microphone array",
+   "interfaces": "ROS, ros_control, MoveIt, Ethernet, USB, Wi-Fi 6",
+   "open_source": false,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2019/06/tiago-bi-manual-robot-platform-research.webp",
+     "page": "https://pal-robotics.com/blog/tiago-bi-manual-robot-research/",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://pal-robotics.com/robot/tiago/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2024/04/Datasheet-TIAGo.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://pal-robotics.com/blog/tiago-bi-manual-robot-research/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 1,
+    "width_mm": 1,
+    "length_mm": 1,
+    "n_arms": 1,
+    "arm_dof": 1,
+    "dof": 1,
+    "hand_dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "speed_mps": 1,
+    "battery_Wh": 1
+   },
+   "flags": [
+    "derived:dof",
+    "derived:battery_Wh"
+   ],
+   "notes": "Two-arm TIAGo. Datasheet lists no separate mass, so mass is left empty. Height 1100-1450 mm (lifting torso, 350 mm stroke); the maximum is filed. Reach and payload without end effector. Battery 36 V 20 Ah = 720 Wh (converted); 4-5 h with one battery, 8-10 h with two (runtime filed: 4 h). dof counts torso, arm(s) and pan-tilt head; base wheels not counted."
+  },
+  {
+   "id": "pal_robotics_tiago_omni",
+   "vendor": "PAL Robotics",
+   "name": "TIAGo OMNI",
+   "category": "wheeled_arm",
+   "country": "ES",
+   "availability": "for_sale",
+   "base_type": "4 mecanum wheels (TIAGo OMNI base)",
+   "n_arms": 1,
+   "dof": 10,
+   "speed_mps": 1.5,
+   "width_mm": 500,
+   "length_mm": 720,
+   "family": "TIAGo",
+   "hand": "PAL parallel gripper (default); Hey5 hand or Robotiq 2F-85/2F-140/EPick optional",
+   "hand_dof": 2,
+   "arm_dof": 7,
+   "reach_mm": 870,
+   "payload_kg": 3,
+   "battery_Wh": 720,
+   "compute": "Intel i5/i7, 8-16 GB RAM",
+   "sensors": "head RGB-D, base laser (5.6-25 m), rear sonars, IMU, microphone array",
+   "interfaces": "ROS, ros_control, MoveIt, Ethernet, USB, Wi-Fi 6",
+   "open_source": false,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2024/04/TIAGo-Robot.webp",
+     "page": "https://pal-robotics.com/robot/tiago/",
+     "kind": "product"
+    },
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2024/04/TIAGo-Mobile-Manipulator-Robot-918x1024.webp",
+     "page": "https://pal-robotics.com/robot/tiago/",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://pal-robotics.com/robot/tiago/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2024/04/Datasheet-TIAGo.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://pal-robotics.com/robot/tiago-omni-base/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "width_mm": 2,
+    "length_mm": 2,
+    "n_arms": 1,
+    "arm_dof": 1,
+    "dof": 1,
+    "hand_dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "speed_mps": 2,
+    "battery_Wh": 1
+   },
+   "flags": [
+    "derived:dof",
+    "derived:battery_Wh",
+    "doubt:width_mm"
+   ],
+   "notes": "TIAGo upper body on the omnidirectional base. Footprint is the OMNI base datasheet box (500 x 720 x 310 mm, base 55 kg). Height 1100-1450 mm (lifting torso, 350 mm stroke); the maximum is filed. Reach and payload without end effector. Battery 36 V 20 Ah = 720 Wh (converted); 4-5 h with one battery, 8-10 h with two (runtime filed: 4 h). dof counts torso, arm(s) and pan-tilt head; base wheels not counted."
+  },
+  {
+   "id": "trossen_mobile_ai",
+   "vendor": "Trossen Robotics",
+   "name": "Mobile AI",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "for_sale",
+   "base_type": "differential drive (SLATE base) with casters",
+   "height_mm": 1139,
+   "width_mm": 539,
+   "length_mm": 742,
+   "mass_kg": 113.4,
+   "n_arms": 2,
+   "arm_dof": 6,
+   "dof": 12,
+   "hand": "WidowX AI parallel gripper",
+   "hand_dof": 1,
+   "reach_mm": 700,
+   "payload_kg": 1.5,
+   "reach_height_mm": 2128,
+   "speed_mps": 1.0,
+   "compute": "optional high-performance laptop",
+   "sensors": "3 Intel RealSense D405 cameras",
+   "interfaces": "Python/C++ Trossen Arm SDK, Ethernet, LeRobot",
+   "open_source": false,
+   "price_usd": 33696,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/d3716d_ec99b580b70c457d88f3ca7e8cf84eb3~mv2.png",
+     "page": "https://www.trossenrobotics.com/mobile-ai",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/d3716d_2007487f6a6f4898a6c53943bbd0a0a9~mv2.png",
+     "page": "https://www.trossenrobotics.com/mobile-ai",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Trossen Robotics",
+     "name": "WidowX AI Follower",
+     "kind": "includes",
+     "note": "Two follower arms (with two leader arms on the same frame).",
+     "source": "https://www.trossenrobotics.com/mobile-ai"
+    },
+    {
+     "lib": "collectors",
+     "vendor": "Trossen Robotics",
+     "name": "WidowX AI leader arm",
+     "kind": "includes",
+     "note": "Two leader arms for teleoperation are built into the frame.",
+     "source": "https://www.trossenrobotics.com/mobile-ai"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.trossenrobotics.com/mobile-ai",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/mobile_ai.html",
+     "kind": "drawing",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.trossenrobotics.com/widowx-ai",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://docs.trossenrobotics.com/slate_docs/specifications.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 1,
+    "width_mm": 1,
+    "length_mm": 1,
+    "mass_kg": 1,
+    "n_arms": 0,
+    "arm_dof": 2,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 2,
+    "payload_kg": 2,
+    "reach_height_mm": 1,
+    "speed_mps": 3,
+    "price_usd": 0
+   },
+   "flags": [
+    "from_drawing:height_mm",
+    "from_drawing:width_mm",
+    "from_drawing:length_mm",
+    "from_drawing:mass_kg",
+    "from_drawing:reach_height_mm",
+    "derived:dof",
+    "derived:speed_mps",
+    "converted_units"
+   ],
+   "notes": "Price USD 33695.95 without laptop, 40025.80 with laptop. Drawing: height 1139.44 mm with arms stowed, width 538.53 mm without casters, length 741.85 mm at minimum caster length, weight 250 lb (113.4 kg), 2128.21 mm highest point during an episode. Speed is the SLATE base maximum. Arm reach is from the base axis."
+  },
+  {
+   "id": "trossen_aloha_mobile_kit",
+   "vendor": "Trossen Robotics",
+   "name": "ALOHA Mobile kit",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "discontinued",
+   "base_type": "differential drive (SLATE base) with training wheels",
+   "mass_kg": 122,
+   "n_arms": 2,
+   "arm_dof": 6,
+   "dof": 12,
+   "hand": "ViperX parallel gripper (ALOHA version)",
+   "hand_dof": 1,
+   "reach_mm": 750,
+   "payload_kg": 0.75,
+   "speed_mps": 1.0,
+   "battery_Wh": 1400,
+   "compute": "System76 Serval WS laptop",
+   "sensors": "3 cameras (Intel RealSense D405)",
+   "interfaces": "ROS 2",
+   "open_source": true,
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/d3716d_df9333ef352e4971b0378be0fa66b5e8~mv2.png",
+     "page": "https://www.trossenrobotics.com/aloha-mobile",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Trossen Robotics",
+     "name": "ViperX 300 6DOF",
+     "kind": "includes",
+     "note": "Two follower arms (ALOHA version).",
+     "source": "https://docs.trossenrobotics.com/aloha_docs/2.0/specifications.html"
+    },
+    {
+     "lib": "grippers",
+     "vendor": "Trossen Robotics",
+     "name": "ViperX Gripper (ALOHA)",
+     "kind": "includes",
+     "note": "Follower grippers.",
+     "source": "https://docs.trossenrobotics.com/aloha_docs/2.0/specifications.html"
+    },
+    {
+     "lib": "collectors",
+     "vendor": "Stanford Mobile ALOHA",
+     "name": "Mobile ALOHA",
+     "kind": "includes",
+     "note": "Commercial kit of the Mobile ALOHA design, with WidowX 250 leader arms.",
+     "source": "https://docs.trossenrobotics.com/aloha_docs/2.0/specifications.html"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.trossenrobotics.com/aloha-mobile",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://docs.trossenrobotics.com/aloha_docs/2.0/specifications.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx300s.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 1,
+    "n_arms": 0,
+    "arm_dof": 2,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 2,
+    "payload_kg": 2,
+    "speed_mps": 1,
+    "battery_Wh": 1
+   },
+   "flags": [
+    "derived:dof",
+    "derived:payload_kg"
+   ],
+   "notes": "Marked discontinued on the product page (replaced by Trossen AI). Reach and payload are the ViperX 300 6DOF figures (750 g working payload, at no more than 50 percent extension). Battery is the included 1.4 kWh portable power station."
+  },
+  {
+   "id": "stanford_mobile_aloha",
+   "vendor": "Stanford Mobile ALOHA",
+   "name": "Mobile ALOHA",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "open_design",
+   "base_type": "differential drive (AgileX Tracer)",
+   "height_mm": 1400,
+   "width_mm": 800,
+   "length_mm": 840,
+   "mass_kg": 75,
+   "n_arms": 2,
+   "arm_dof": 6,
+   "dof": 12,
+   "hand": "ViperX parallel gripper",
+   "hand_dof": 1,
+   "payload_kg": 0.75,
+   "payload_total_kg": 1.5,
+   "reach_height_mm": 2000,
+   "speed_mps": 1.42,
+   "battery_Wh": 1620,
+   "runtime_h": 12,
+   "compute": "onboard laptop",
+   "sensors": "2 wrist cameras, 1 top camera",
+   "open_source": true,
+   "price_usd": 32000,
+   "price_route": "diy",
+   "price_date": "2024-01-04",
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2401.02117v1/hardware.png",
+     "page": "https://arxiv.org/html/2401.02117",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Trossen Robotics",
+     "name": "ViperX 300 6DOF",
+     "kind": "includes",
+     "note": "Two ViperX 300 follower arms.",
+     "source": "https://arxiv.org/html/2401.02117"
+    },
+    {
+     "lib": "collectors",
+     "vendor": "Stanford Mobile ALOHA",
+     "name": "Mobile ALOHA",
+     "kind": "includes",
+     "note": "Two WidowX leader arms tethered to the base form the teleoperation rig.",
+     "source": "https://arxiv.org/html/2401.02117"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2401.02117",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mobile-aloha.github.io/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "payload_kg": 0,
+    "payload_total_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "derived:dof",
+    "doubt:battery_Wh"
+   ],
+   "notes": "Figure 1 table: 75 kg, 80W x 84L x 140H cm without leaders (90W x 135L with), 750 g per arm, 12 h, 1620 Wh; the paper text also mentions a 1.26 kWh battery. Arms reach 650-2000 mm vertically and 1000 mm beyond the base (not a shoulder reach, left empty). Price is the stated budget of under USD 32k."
+  },
+  {
+   "id": "agilex_cobot_magic",
+   "vendor": "AgileX Robotics",
+   "name": "COBOT MAGIC",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "differential drive (TRACER 2.0)",
+   "n_arms": 2,
+   "arm_dof": 6,
+   "dof": 12,
+   "hand": "PiPER two-finger gripper",
+   "hand_dof": 1,
+   "reach_mm": 626,
+   "payload_kg": 1.5,
+   "compute": "onboard PC",
+   "sensors": "3 Orbbec DaBai depth cameras, optional IMU",
+   "interfaces": "CAN, ROS",
+   "open_source": true,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0551/0630/6141/files/CobotMagic-_45.jpg",
+     "page": "https://global.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0551/0630/6141/files/cobot_magic.png",
+     "page": "https://global.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "AgileX Robotics",
+     "name": "PiPER",
+     "kind": "includes",
+     "note": "Two follower and two leader PiPER arms.",
+     "source": "https://global.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://global.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://global.agilex.ai/products/scout-mini-cobot-mobile-manipulation",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 1,
+    "payload_kg": 1
+   },
+   "flags": [
+    "derived:dof",
+    "derived:reach_mm",
+    "derived:payload_kg"
+   ],
+   "notes": "Product page names four PiPER 6-DoF arms (two leaders, two followers) on a TRACER 2.0. Reach and payload are the PiPER figures AgileX prints (626 mm, 1.5 kg). No price on the page. Camera and station list is from the configuration table image on the page."
+  },
+  {
+   "id": "agilex_modular_aloha",
+   "vendor": "AgileX Robotics",
+   "name": "Modular ALOHA",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "omnidirectional four-wheel steering (RANGER MINI 3.0)",
+   "n_arms": 2,
+   "arm_dof": 6,
+   "dof": 12,
+   "hand": "PiPER two-finger gripper",
+   "hand_dof": 1,
+   "reach_mm": 626,
+   "payload_kg": 1.5,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0551/0630/6141/files/ea_o_AAloha-_45.jpg",
+     "page": "https://global.agilex.ai/products/modular-aloha-embodied-ai-teleoperation-platform",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0551/0630/6141/files/Cobot_Spark.320.png",
+     "page": "https://global.agilex.ai/products/modular-aloha-embodied-ai-teleoperation-platform",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "AgileX Robotics",
+     "name": "PiPER",
+     "kind": "includes",
+     "note": "Two follower and two leader PiPER arms.",
+     "source": "https://global.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://global.agilex.ai/products/modular-aloha-embodied-ai-teleoperation-platform",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://global.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://global.agilex.ai/products/scout-mini-cobot-mobile-manipulation",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 1,
+    "arm_dof": 1,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 2,
+    "payload_kg": 2
+   },
+   "flags": [
+    "derived:dof",
+    "derived:reach_mm",
+    "derived:payload_kg"
+   ],
+   "notes": "Leader-follower split: the leader arms stand on a separate cart. Lift adds one more joint (adjustable operating height), not counted. Reach and payload are the PiPER figures."
+  },
+  {
+   "id": "agilex_limo_cobot",
+   "vendor": "AgileX Robotics",
+   "name": "LIMO COBOT",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "four-mode (differential, Ackermann, mecanum, track)",
+   "height_mm": 251,
+   "width_mm": 220,
+   "length_mm": 322,
+   "mass_kg": 5.6,
+   "n_arms": 1,
+   "arm_dof": 6,
+   "dof": 6,
+   "hand": "parallel gripper",
+   "reach_mm": 280,
+   "payload_kg": 0.25,
+   "runtime_h": 2.5,
+   "compute": "Jetson Orin Nano",
+   "sensors": "EAI T-mini Pro lidar, Orbbec Astra+ depth camera, IMU",
+   "interfaces": "ROS 1, ROS 2, Python/C++ SDK",
+   "open_source": true,
+   "price_usd": 4400,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0551/0630/6141/files/LIMO-Cobot__45.jpg",
+     "page": "https://global.agilex.ai/products/limo-cobot-mobile-manipulation-ros2-platform",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0551/0630/6141/files/limocobot_3.png",
+     "page": "https://global.agilex.ai/products/limo-cobot-mobile-manipulation-ros2-platform",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://global.agilex.ai/products/limo-cobot-mobile-manipulation-ros2-platform",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "runtime_h": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:height_mm"
+   ],
+   "notes": "Size 322 x 220 x 251 mm is printed for the chassis, so the height probably excludes the arm."
+  },
+  {
+   "id": "agilex_scout_mini_cobot",
+   "vendor": "AgileX Robotics",
+   "name": "SCOUT MINI COBOT",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "four-wheel differential drive (SCOUT MINI)",
+   "width_mm": 580,
+   "length_mm": 612,
+   "n_arms": 1,
+   "arm_dof": 6,
+   "dof": 6,
+   "hand": "two-finger gripper",
+   "hand_dof": 1,
+   "reach_mm": 626,
+   "payload_kg": 1.5,
+   "speed_mps": 1.5,
+   "runtime_h": 1,
+   "compute": "Jetson Orin Nano",
+   "sensors": "lidar, IMU, camera",
+   "interfaces": "CAN, ROS 1, ROS 2",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0551/0630/6141/files/Scout-mini_PiPER-_45_45e140f0-fcf0-4fea-a794-c48314def6b3.jpg",
+     "page": "https://global.agilex.ai/products/scout-mini-cobot-mobile-manipulation",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0551/0630/6141/files/Scout-mini_PiPER-_45.png",
+     "page": "https://global.agilex.ai/products/scout-mini-cobot-mobile-manipulation",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "AgileX Robotics",
+     "name": "PiPER",
+     "kind": "includes",
+     "note": "One PiPER arm on the deck.",
+     "source": "https://global.agilex.ai/products/scout-mini-cobot-mobile-manipulation"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://global.agilex.ai/products/scout-mini-cobot-mobile-manipulation",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "length_mm": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "Footprint, 1 h full-load runtime and 1.5 m/s are the SCOUT MINI base figures; its 23 kg weight excludes the arm (4.2 kg) so mass is left empty. Base cargo payload 10 kg."
+  },
+  {
+   "id": "robotnik_rb_kairos_plus",
+   "vendor": "Robotnik",
+   "name": "RB-KAIROS+",
+   "category": "wheeled_arm",
+   "country": "ES",
+   "availability": "for_sale",
+   "family": "RB-KAIROS",
+   "base_type": "4 mecanum wheels",
+   "length_mm": 978,
+   "width_mm": 776,
+   "n_arms": 1,
+   "arm_dof": 6,
+   "dof": 6,
+   "hand": "optional OnRobot (RG2, RG6, 2FG7, VGC10) or Robotiq 2F-85/140",
+   "reach_mm": 850,
+   "payload_kg": 7.5,
+   "speed_mps": 1.5,
+   "battery_Wh": 2784,
+   "runtime_h": 15,
+   "compute": "Intel i7",
+   "sensors": "RGB-D camera, two 2D safety lidars, IMU; 3D lidar optional",
+   "interfaces": "ROS 2, Wi-Fi, 5G router",
+   "open_source": false,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://robotnik.eu/wp-content/uploads/2026/09/rb-kairos.png",
+     "page": "https://robotnik.eu/products/mobile-manipulators/rb-kairos/",
+     "kind": "product"
+    },
+    {
+     "url": "https://robotnik.eu/wp-content/uploads/2021/10/Robotnik_RB-KAIROS-ur-211007-1.jpg",
+     "page": "https://robotnik.eu/products/mobile-manipulators/rb-kairos/",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Universal Robots",
+     "name": "UR12e-1300",
+     "kind": "includes",
+     "note": "One of the three e-Series arm options (UR7e, UR12e, UR16e).",
+     "source": "https://robotnik.eu/products/mobile-manipulators/rb-kairos/"
+    },
+    {
+     "lib": "arms",
+     "vendor": "Universal Robots",
+     "name": "UR16e",
+     "kind": "includes",
+     "note": "One of the three e-Series arm options.",
+     "source": "https://robotnik.eu/products/mobile-manipulators/rb-kairos/"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://robotnik.eu/products/mobile-manipulators/rb-kairos/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "length_mm": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "from_drawing:length_mm",
+    "from_drawing:width_mm",
+    "payload_is_maximum"
+   ],
+   "notes": "Reach and payload are filed for the UR7e option (7.5 kg, 850 mm); UR12e 12.5 kg / 1300 mm, UR16e 16 kg / 900 mm. Battery 48 V 58 Ah = 2784 Wh (converted). Footprint from the drawing (978 x 776 mm with the corner lidars; 633 mm body). Base cargo payload 100 kg (250 kg optional) is not the arm payload. Runtime up to 15 h."
+  },
+  {
+   "id": "robotnik_xl_gen",
+   "vendor": "Robotnik",
+   "name": "XL-GEN",
+   "category": "wheeled_arm",
+   "country": "ES",
+   "availability": "for_sale",
+   "base_type": "4 wheels, skid steer or mecanum",
+   "height_mm": 708,
+   "width_mm": 613,
+   "length_mm": 720,
+   "mass_kg": 71,
+   "n_arms": 1,
+   "arm_dof": 6,
+   "dof": 6,
+   "reach_mm": 985,
+   "payload_kg": 2.6,
+   "speed_mps": 3.0,
+   "battery_Wh": 720,
+   "runtime_h": 5,
+   "compute": "embedded PC with Linux",
+   "interfaces": "ROS, Wi-Fi, RS232, USB, GPIO",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://robotnik.eu/wp-content/uploads/2020/05/featured-manipuladores-xl-gen-1.png",
+     "page": "https://robotnik.eu/products/mobile-manipulators/rb-gen-plus/",
+     "kind": "product"
+    },
+    {
+     "url": "https://robotnik.eu/wp-content/uploads/2022/06/Robotnik_XL-GEN_web_220615_02-1.jpg",
+     "page": "https://robotnik.eu/products/mobile-manipulators/rb-gen-plus/",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Kinova",
+     "name": "Gen3 6DoF",
+     "kind": "includes",
+     "note": "Kinova arm, 6 or 7 DoF option.",
+     "source": "https://robotnik.eu/wp-content/uploads/2023/06/Robotnik_Datasheet_XL-GEN_230601_EN.pdf"
+    },
+    {
+     "lib": "arms",
+     "vendor": "Kinova",
+     "name": "Gen3 7DoF",
+     "kind": "includes",
+     "note": "Kinova arm, 7 DoF option.",
+     "source": "https://robotnik.eu/wp-content/uploads/2023/06/Robotnik_Datasheet_XL-GEN_230601_EN.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://robotnik.eu/wp-content/uploads/2023/06/Robotnik_Datasheet_XL-GEN_230601_EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://robotnik.eu/products/mobile-manipulators/rb-gen-plus/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:mass_kg",
+    "derived:battery_Wh"
+   ],
+   "notes": "Weight printed as 65 kg plus arm (4.5 or 6 kg); 71 kg filed with the 6 kg arm. Payload 2.6 kg at half range (2.2 kg full range), 6 DoF. 48 V 15 Ah = 720 Wh. Sold on the page Robotnik titles RB-GEN+ (the older RB-SUMMIT+ text)."
+  },
+  {
+   "id": "neobotix_mmo_500",
+   "vendor": "Neobotix",
+   "name": "MMO-500",
+   "category": "wheeled_arm",
+   "country": "DE",
+   "availability": "for_sale",
+   "family": "MMO",
+   "base_type": "4 mecanum wheels (MPO-500)",
+   "height_mm": 804,
+   "width_mm": 662,
+   "length_mm": 986,
+   "mass_kg": 200,
+   "n_arms": 1,
+   "arm_dof": 6,
+   "dof": 6,
+   "hand": "not included (optional grippers)",
+   "payload_kg": 12,
+   "speed_mps": 0.8,
+   "runtime_h": 6,
+   "compute": "Intel i5 (i7 optional)",
+   "sensors": "Sick S300 Expert laser scanner (second optional)",
+   "interfaces": "ROS 2, PlatformPilot, WLAN",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://neobotix-robots.com/media/images/produkte/Mobile_Manipulatoren/MMO-500/Manipulator-MMO-500-Hauptansicht-Render.jpg",
+     "page": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-mmo-500/index.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://neobotix-robots.com/media/images/produkte/Mobile_Manipulatoren/MMO-500/MMO-500-UR10-A-b.jpg",
+     "page": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-mmo-500/index.html",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Universal Robots",
+     "name": "UR5e",
+     "kind": "includes",
+     "note": "Suited arm named in the datasheet.",
+     "source": "https://neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Data-Sheet_MMO-500.pdf"
+    },
+    {
+     "lib": "arms",
+     "vendor": "Universal Robots",
+     "name": "UR10e",
+     "kind": "includes",
+     "note": "Suited arm named in the datasheet.",
+     "source": "https://neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Data-Sheet_MMO-500.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Data-Sheet_MMO-500.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-mmo-500/index.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "from_drawing:height_mm",
+    "from_drawing:width_mm",
+    "from_drawing:length_mm",
+    "doubt:speed_mps"
+   ],
+   "notes": "Arm from Universal Robots or Elite Robots, so arm payload is \"up to 12 kg\" (base cargo is separate). Height is the top of the arm box, without the arm, from the drawing. Speed printed as below 0.8 m/s."
+  },
+  {
+   "id": "neobotix_mmo_700",
+   "vendor": "Neobotix",
+   "name": "MMO-700",
+   "category": "wheeled_arm",
+   "country": "DE",
+   "availability": "for_sale",
+   "family": "MMO",
+   "base_type": "4 OmniDrive swerve modules (MPO-700)",
+   "height_mm": 767,
+   "width_mm": 521,
+   "length_mm": 821,
+   "mass_kg": 215,
+   "n_arms": 1,
+   "arm_dof": 6,
+   "dof": 6,
+   "hand": "not included (optional grippers)",
+   "payload_kg": 12,
+   "speed_mps": 0.9,
+   "runtime_h": 5,
+   "compute": "Intel i5 (i7 optional)",
+   "sensors": "Sick S300 Expert laser scanner (second optional)",
+   "interfaces": "ROS 2, PlatformPilot, WLAN",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://neobotix-robots.com/media/images/produkte/Mobile_Manipulatoren/MMO-700/Manipulator-MMO-700-Hauptansicht-Render.jpg",
+     "page": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-mmo-700/index.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://neobotix-robots.com/media/images/produkte/Mobile_Manipulatoren/MMO-700/MMO-700-UR10-A-b.jpg",
+     "page": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-mmo-700/index.html",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Universal Robots",
+     "name": "UR5e",
+     "kind": "includes",
+     "note": "Suited arm named in the datasheet.",
+     "source": "https://neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Data-Sheet_MMO-700.pdf"
+    },
+    {
+     "lib": "arms",
+     "vendor": "Universal Robots",
+     "name": "UR10e",
+     "kind": "includes",
+     "note": "Suited arm named in the datasheet.",
+     "source": "https://neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Data-Sheet_MMO-700.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://neobotix-robots.com/fileadmin/images/downloads/Datenbl%C3%A4tter/Data-Sheet_MMO-700.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-mmo-700/index.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "from_drawing:height_mm",
+    "from_drawing:width_mm",
+    "from_drawing:length_mm",
+    "doubt:speed_mps"
+   ],
+   "notes": "Arm from Universal Robots or Elite Robots, so arm payload is \"up to 12 kg\" (base cargo is separate). Height is the top of the arm box, without the arm, from the drawing. Speed printed as below 0.9 m/s."
+  },
+  {
+   "id": "neobotix_emrox",
+   "vendor": "Neobotix",
+   "name": "EMROX",
+   "category": "wheeled_arm",
+   "country": "DE",
+   "availability": "for_sale",
+   "family": "EMROX",
+   "base_type": "ROX platform (differential, trike, Argo or mecanum)",
+   "n_arms": 1,
+   "arm_dof": 6,
+   "dof": 6,
+   "interfaces": "ROS 2, PlatformPilot",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://neobotix-robots.com/media/images/produkte/Mobile_Manipulatoren/EMROX/Manipulator-EMROX-Hauptansicht-Render-UR5.jpg",
+     "page": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-emrox/index.html",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Universal Robots",
+     "name": "UR5e",
+     "kind": "includes",
+     "note": "Cobot arm from Universal Robots or others on any ROX platform.",
+     "source": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-emrox/index.html"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-emrox/index.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0
+   },
+   "flags": [
+    "doubt:arm_dof"
+   ],
+   "notes": "Configurable cobot on a ROX base; no numbers published on the page."
+  },
+  {
+   "id": "enabled_robotics_er_flex",
+   "vendor": "Enabled Robotics",
+   "name": "ER-FLEX",
+   "category": "wheeled_arm",
+   "country": "DK",
+   "availability": "for_sale",
+   "family": "ER-FLEX",
+   "base_type": "differential drive (MiR250 base)",
+   "n_arms": 1,
+   "arm_dof": 6,
+   "dof": 6,
+   "sensors": "SICK laser scanners (360 deg), 2 3D cameras, 8 proximity sensors",
+   "interfaces": "REST, OPC-UA, ER-ABILITY software",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/cbc0bc_aa96edb75ff34692aa80c4a6354797b0f000.png",
+     "page": "https://www.enabled-robotics.com/er-flex",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/cbc0bc_58c7d23ce1da473fb366b0a9224f595bf000.png",
+     "page": "https://www.enabled-robotics.com/er-flex",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Universal Robots",
+     "name": "UR16e",
+     "kind": "includes",
+     "note": "One of the five arm options (UR7e, UR12e, UR16e, UR15, UR8 Long).",
+     "source": "https://www.enabled-robotics.com/er-flex"
+    },
+    {
+     "lib": "arms",
+     "vendor": "Universal Robots",
+     "name": "UR15",
+     "kind": "includes",
+     "note": "Arm option.",
+     "source": "https://www.enabled-robotics.com/er-flex"
+    },
+    {
+     "lib": "arms",
+     "vendor": "Universal Robots",
+     "name": "UR8 Long",
+     "kind": "includes",
+     "note": "Arm option.",
+     "source": "https://www.enabled-robotics.com/er-flex"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.enabled-robotics.com/er-flex",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Universal Robots arm on a MiR250; the page gives no payload, size or mass, and arm figures depend on the UR option."
+  },
+  {
+   "id": "enabled_robotics_er_max_600_20",
+   "vendor": "Enabled Robotics",
+   "name": "ER-MAX 600-20",
+   "category": "wheeled_arm",
+   "country": "DK",
+   "availability": "for_sale",
+   "family": "ER-MAX",
+   "base_type": "MiR600 base",
+   "n_arms": 1,
+   "arm_dof": 6,
+   "dof": 6,
+   "payload_kg": 25,
+   "price_route": "rfq",
+   "sensors": "laser scanners, 3D cameras, proximity sensors",
+   "interfaces": "REST, OPC-UA",
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/cbc0bc_81774e3497b0400fa75c40b4fac95115f000.png",
+     "page": "https://www.enabled-robotics.com/er-max",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Universal Robots",
+     "name": "UR20",
+     "kind": "includes",
+     "note": "UR20 arm.",
+     "source": "https://www.enabled-robotics.com/er-max"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.enabled-robotics.com/er-max",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "enabled_robotics_er_max_600_30",
+   "vendor": "Enabled Robotics",
+   "name": "ER-MAX 600-30",
+   "category": "wheeled_arm",
+   "country": "DK",
+   "availability": "for_sale",
+   "family": "ER-MAX",
+   "base_type": "MiR600 base",
+   "n_arms": 1,
+   "arm_dof": 6,
+   "dof": 6,
+   "payload_kg": 35,
+   "price_route": "rfq",
+   "sensors": "laser scanners, 3D cameras, proximity sensors",
+   "interfaces": "REST, OPC-UA",
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/cbc0bc_49fdce85c0ee4c93a31977eca8e38198f000.png",
+     "page": "https://www.enabled-robotics.com/er-max",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Universal Robots",
+     "name": "UR30",
+     "kind": "includes",
+     "note": "UR30 arm.",
+     "source": "https://www.enabled-robotics.com/er-max"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.enabled-robotics.com/er-max",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "interbotix_locobot_px100",
+   "vendor": "Trossen Robotics",
+   "name": "LoCoBot PincherX-100",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "for_sale",
+   "family": "Interbotix LoCoBot",
+   "base_type": "differential drive (iRobot Create 3; earlier Kobuki)",
+   "height_mm": 630,
+   "width_mm": 350,
+   "mass_kg": 7.72,
+   "n_arms": 1,
+   "arm_dof": 4,
+   "dof": 6,
+   "hand": "parallel gripper",
+   "hand_dof": 1,
+   "reach_mm": 300,
+   "payload_kg": 0.05,
+   "compute": "Intel NUC (i3, 8 GB)",
+   "sensors": "Intel RealSense D435 on pan-tilt, optional 360 lidar",
+   "interfaces": "ROS, Python",
+   "open_source": true,
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/_images/locobotpx100c.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/specifications.html",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Trossen Robotics",
+     "name": "PincherX 100",
+     "kind": "includes",
+     "note": "The arm on the LoCoBot base.",
+     "source": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/specifications.html"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/specifications.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "converted_units",
+    "derived:dof"
+   ],
+   "notes": "Height and width are printed as 63 and 35 under an \"mm\" header; read as cm. dof = arm joints plus the 2 camera pan-tilt. Availability taken from the live documentation; no store price found."
+  },
+  {
+   "id": "interbotix_locobot_wx200",
+   "vendor": "Trossen Robotics",
+   "name": "LoCoBot WidowX-200",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "for_sale",
+   "family": "Interbotix LoCoBot",
+   "base_type": "differential drive (iRobot Create 3; earlier Kobuki)",
+   "height_mm": 630,
+   "width_mm": 350,
+   "mass_kg": 9.45,
+   "n_arms": 1,
+   "arm_dof": 5,
+   "dof": 7,
+   "hand": "parallel gripper",
+   "hand_dof": 1,
+   "reach_mm": 550,
+   "payload_kg": 0.2,
+   "compute": "Intel NUC (i3, 8 GB)",
+   "sensors": "Intel RealSense D435 on pan-tilt, optional 360 lidar",
+   "interfaces": "ROS, Python",
+   "open_source": true,
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/_images/locobotwx200c.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/specifications.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/_images/locobotwx200k.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/specifications.html",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Trossen Robotics",
+     "name": "WidowX 200",
+     "kind": "includes",
+     "note": "The arm on the LoCoBot base.",
+     "source": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/specifications.html"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/specifications.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "converted_units",
+    "derived:dof"
+   ],
+   "notes": "Height and width are printed as 63 and 35 under an \"mm\" header; read as cm. dof = arm joints plus the 2 camera pan-tilt. Availability taken from the live documentation; no store price found."
+  },
+  {
+   "id": "interbotix_locobot_wx250s",
+   "vendor": "Trossen Robotics",
+   "name": "LoCoBot WidowX-250 6DOF",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "for_sale",
+   "family": "Interbotix LoCoBot",
+   "base_type": "differential drive (iRobot Create 3; earlier Kobuki)",
+   "height_mm": 630,
+   "width_mm": 350,
+   "mass_kg": 11.25,
+   "n_arms": 1,
+   "arm_dof": 6,
+   "dof": 8,
+   "hand": "parallel gripper",
+   "hand_dof": 1,
+   "reach_mm": 750,
+   "payload_kg": 0.25,
+   "compute": "Intel NUC (i3, 8 GB)",
+   "sensors": "Intel RealSense D435 on pan-tilt, optional 360 lidar",
+   "interfaces": "ROS, Python",
+   "open_source": true,
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/_images/locobotwx250sc.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/specifications.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/_images/locobotwx250sk.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/specifications.html",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Trossen Robotics",
+     "name": "WidowX 250 6DOF",
+     "kind": "includes",
+     "note": "The arm on the LoCoBot base.",
+     "source": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/specifications.html"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xslocobots_docs/specifications.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "converted_units",
+    "derived:dof"
+   ],
+   "notes": "Height and width are printed as 63 and 35 under an \"mm\" header; read as cm. dof = arm joints plus the 2 camera pan-tilt. Availability taken from the live documentation; no store price found."
+  },
+  {
+   "id": "robotis_turtlebot3_manipulation",
+   "vendor": "ROBOTIS",
+   "name": "TurtleBot3 with OpenMANIPULATOR-X",
+   "category": "wheeled_arm",
+   "country": "KR",
+   "availability": "for_sale",
+   "family": "TurtleBot3",
+   "base_type": "differential drive (Waffle Pi)",
+   "width_mm": 306,
+   "length_mm": 281,
+   "n_arms": 1,
+   "arm_dof": 4,
+   "dof": 4,
+   "hand": "parallel gripper",
+   "hand_dof": 1,
+   "reach_mm": 380,
+   "payload_kg": 0.5,
+   "speed_mps": 0.26,
+   "runtime_h": 2,
+   "compute": "Raspberry Pi 4 + OpenCR",
+   "sensors": "360 deg lidar LDS-02, Raspberry Pi camera, IMU",
+   "interfaces": "ROS, ROS 2",
+   "open_source": true,
+   "images": [
+    {
+     "url": "https://emanual.robotis.com/assets/images/platform/turtlebot3/manipulation/hardware_setup.png",
+     "page": "https://emanual.robotis.com/docs/en/platform/turtlebot3/manipulation/",
+     "kind": "product"
+    },
+    {
+     "url": "https://emanual.robotis.com/assets/images/platform/turtlebot3/manipulation/assemble.png",
+     "page": "https://emanual.robotis.com/docs/en/platform/turtlebot3/manipulation/",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "ROBOTIS",
+     "name": "OpenMANIPULATOR-X RM-X52-TNM",
+     "kind": "includes",
+     "note": "Arm mounted on the TurtleBot3 Waffle Pi.",
+     "source": "https://emanual.robotis.com/docs/en/platform/turtlebot3/manipulation/"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/manipulation/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "width_mm": 2,
+    "length_mm": 2,
+    "n_arms": 0,
+    "arm_dof": 1,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "speed_mps": 2,
+    "runtime_h": 2
+   },
+   "flags": [],
+   "notes": "Footprint, speed and 2 h runtime are for the Waffle Pi alone; its 1.8 kg excludes the 0.7 kg arm so mass is left empty. Arm: 4 DoF plus 1 DoF gripper, 380 mm, 500 g."
+  },
+  {
+   "id": "sigrobotics_lekiwi",
+   "vendor": "SIGRobotics-UIUC",
+   "name": "LeKiwi",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "open_design",
+   "base_type": "3-wheel omni (kiwi drive)",
+   "n_arms": 1,
+   "arm_dof": 5,
+   "dof": 5,
+   "hand": "SO-101 gripper",
+   "hand_dof": 1,
+   "compute": "Raspberry Pi 5",
+   "sensors": "workspace and wrist RGB cameras",
+   "interfaces": "LeRobot",
+   "open_source": true,
+   "price_usd": 482,
+   "price_route": "diy",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/SIGRobotics-UIUC/LeKiwi/main/media/lekiwi_real.jpg",
+     "page": "https://github.com/SIGRobotics-UIUC/LeKiwi",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "TheRobotStudio / Hugging Face LeRobot",
+     "name": "SO-101",
+     "kind": "includes",
+     "note": "One SO-ARM101 on a three-wheel base.",
+     "source": "https://raw.githubusercontent.com/SIGRobotics-UIUC/LeKiwi/main/README.md"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/SIGRobotics-UIUC/LeKiwi/main/README.md",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/SIGRobotics-UIUC/LeKiwi/main/BOM.md",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://huggingface.co/docs/lerobot/lekiwi",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "price_usd": 1
+   },
+   "flags": [],
+   "notes": "Price is the bill of materials for the 12 V version (USD 499 for 5 V), follower only."
+  },
+  {
+   "id": "vectorwang_xlerobot",
+   "vendor": "XLeRobot (Vector Wang)",
+   "name": "XLeRobot",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "open_design",
+   "base_type": "omni or two-wheel differential cart base",
+   "n_arms": 2,
+   "arm_dof": 5,
+   "dof": 10,
+   "hand": "SO-101 gripper",
+   "hand_dof": 1,
+   "compute": "laptop, or Raspberry Pi",
+   "sensors": "head RGB camera (stereo or RealSense optional)",
+   "interfaces": "LeRobot",
+   "open_source": true,
+   "price_usd": 660,
+   "price_route": "diy",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://github.com/user-attachments/assets/f9c454ee-2c46-42b4-a5d7-88834a1c95ab",
+     "page": "https://github.com/Vector-Wangel/XLeRobot",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "TheRobotStudio / Hugging Face LeRobot",
+     "name": "SO-101",
+     "kind": "includes",
+     "note": "Two SO-101 follower arms on a utility cart.",
+     "source": "https://raw.githubusercontent.com/Vector-Wangel/XLeRobot/main/README.md"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/Vector-Wangel/XLeRobot/main/README.md",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://xlerobot.readthedocs.io/en/latest/index.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "derived:dof"
+   ],
+   "notes": "From about USD 660 basic build; an assembly kit without battery and cart is sold by Wowrobo at USD 579. dof counts the arm joints only."
+  },
+  {
+   "id": "tidybot_plus_plus",
+   "vendor": "Stanford / Princeton TidyBot++",
+   "name": "TidyBot++",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "open_design",
+   "base_type": "4 powered casters (holonomic)",
+   "width_mm": 500,
+   "length_mm": 540,
+   "n_arms": 1,
+   "speed_mps": 1.0,
+   "runtime_h": 8,
+   "sensors": "depends on build",
+   "interfaces": "Python, phone teleoperation",
+   "open_source": true,
+   "price_usd": 5400,
+   "price_route": "diy",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://tidybot2.github.io/images/P1012001.jpg",
+     "page": "https://tidybot2.github.io/",
+     "kind": "product"
+    },
+    {
+     "url": "https://tidybot2.github.io/images/P1012027.jpg",
+     "page": "https://tidybot2.github.io/",
+     "kind": "product"
+    },
+    {
+     "url": "https://tidybot2.github.io/images/P1011970.jpg",
+     "page": "https://tidybot2.github.io/",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Kinova",
+     "name": "Gen3 7DoF",
+     "kind": "includes",
+     "note": "Arms are swappable; Kinova Gen3 is one shown.",
+     "source": "https://tidybot2.github.io/"
+    },
+    {
+     "lib": "arms",
+     "vendor": "ARX Robotics",
+     "name": "X5",
+     "kind": "includes",
+     "note": "Another arm shown on the base.",
+     "source": "https://tidybot2.github.io/"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://tidybot2.github.io/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://tidybot2.github.io/images/poster-thumbnail.jpg",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "width_mm": 1,
+    "length_mm": 1,
+    "n_arms": 0,
+    "speed_mps": 1,
+    "runtime_h": 1,
+    "price_usd": 1
+   },
+   "flags": [],
+   "notes": "Mobile base for arbitrary arms. Poster table: base 50 x 54 cm, 34 kg, 60 kg base payload, 1 m/s, 8 h, USD 5.4k (without arm, so mass is left empty)."
+  },
+  {
+   "id": "waveshare_ugv_rover_m2",
+   "vendor": "Waveshare",
+   "name": "UGV Rover M2",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "6 wheels, 4 driven (skid steer)",
+   "n_arms": 1,
+   "arm_dof": 4,
+   "dof": 4,
+   "hand": "parallel gripper",
+   "speed_mps": 1.3,
+   "compute": "Raspberry Pi 4B / 5 (not included in all kits)",
+   "interfaces": "ROS 2, MoveIt, web app",
+   "open_source": true,
+   "price_usd": 419.99,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/u/g/ugv-rover-m2-pi5-ai-kit-1.jpg",
+     "page": "https://www.waveshare.com/ugv-rover-m2.htm",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/u/g/ugv-rover-m2-pi5-ai-kit-2.jpg",
+     "page": "https://www.waveshare.com/ugv-rover-m2.htm",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/ugv-rover-m2.htm",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "speed_mps": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "notes": "Price range USD 419.99 to 614.99 by kit (lowest filed). Batteries (3x 18650) not included."
+  },
+  {
+   "id": "hiwonder_jetrover",
+   "vendor": "Hiwonder",
+   "name": "JetRover",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "mecanum wheels",
+   "length_mm": 324,
+   "width_mm": 260,
+   "height_mm": 659,
+   "mass_kg": 4.7,
+   "n_arms": 1,
+   "arm_dof": 5,
+   "hand": "parallel gripper",
+   "hand_dof": 1,
+   "compute": "Raspberry Pi 5 or Jetson (kit option)",
+   "sensors": "lidar, 3D depth camera, microphone array",
+   "interfaces": "ROS 1, ROS 2",
+   "price_usd": 779.99,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/JetRover_-1_5fa777de-b99b-4f65-a6dc-824f0cc527ae.png",
+     "page": "https://www.hiwonder.com/products/jetrover",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/products/jetrover",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "derived:arm_dof"
+   ],
+   "notes": "Sold as a \"6DOF\" arm, which counts the gripper servo: 5 arm joints filed. Mecanum version; Ackermann (325x261x657 mm, 5.5 kg) and tracked (345x246x660 mm, 4.3 kg) versions too. Base price without controller."
+  },
+  {
+   "id": "hiwonder_jetauto_pro",
+   "vendor": "Hiwonder",
+   "name": "JetAuto Pro",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "mecanum wheels",
+   "length_mm": 324,
+   "width_mm": 260,
+   "height_mm": 626,
+   "mass_kg": 4.8,
+   "n_arms": 1,
+   "arm_dof": 5,
+   "hand": "parallel gripper",
+   "hand_dof": 1,
+   "battery_Wh": 66.6,
+   "compute": "Raspberry Pi 5 or Jetson (kit option)",
+   "sensors": "lidar, 3D depth camera, microphone array",
+   "interfaces": "ROS 1, ROS 2",
+   "price_usd": 959.99,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/JetAuto_Pro_fd08275d-6948-4f51-9fc0-c024342bdf5c.png",
+     "page": "https://www.hiwonder.com/products/jetauto-pro",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/products/jetauto-pro",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "battery_Wh": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "derived:arm_dof",
+    "derived:battery_Wh"
+   ],
+   "notes": "Sold as a \"6DOF\" arm, which counts the gripper servo: 5 arm joints filed. Battery 11.1 V 6000 mAh. Price is the standard kit without controller."
+  },
+  {
+   "id": "hiwonder_rosorin_pro",
+   "vendor": "Hiwonder",
+   "name": "ROSOrin Pro",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "mecanum wheels",
+   "n_arms": 1,
+   "arm_dof": 5,
+   "hand": "parallel gripper",
+   "hand_dof": 1,
+   "battery_Wh": 66.6,
+   "compute": "Raspberry Pi 5 or Jetson (kit option)",
+   "sensors": "lidar, 3D depth camera, microphone array",
+   "interfaces": "ROS 1, ROS 2",
+   "price_usd": 769.99,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/6152b38adc363a3a7983d7580a4c3444_720.png",
+     "page": "https://www.hiwonder.com/products/rosorin-pro",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/products/rosorin-pro",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "battery_Wh": 0,
+    "price_usd": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "derived:arm_dof",
+    "derived:battery_Wh",
+    "payload_is_maximum"
+   ],
+   "notes": "Sold as a \"6DOF\" arm, which counts the gripper servo: 5 arm joints filed. Battery 11.1 V 6000 mAh.",
+   "payload_kg": 0.4
+  },
+  {
+   "id": "boston_dynamics_spot_arm",
+   "vendor": "Boston Dynamics",
+   "name": "Spot with Spot Arm",
+   "category": "legged_arm",
+   "country": "US",
+   "availability": "for_sale",
+   "family": "Spot",
+   "base_type": "quadruped",
+   "height_mm": 700,
+   "width_mm": 500,
+   "length_mm": 1100,
+   "mass_kg": 41.8,
+   "n_arms": 1,
+   "arm_dof": 6,
+   "hand": "Spot Arm gripper (single jaw, 4K camera)",
+   "hand_dof": 1,
+   "reach_mm": 984,
+   "payload_kg": 5,
+   "reach_height_mm": 1800,
+   "speed_mps": 1.6,
+   "battery_Wh": 564,
+   "runtime_h": 1.5,
+   "compute": "onboard Spot computers; optional CORE payloads",
+   "sensors": "body stereo cameras, gripper ToF, IMU, 4K RGB",
+   "interfaces": "Spot SDK (Python), Ethernet, Wi-Fi",
+   "open_source": false,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://bostondynamics.com/wp-content/uploads/2023/06/spot-investigate-suspicious-package-min-scaled.jpg",
+     "page": "https://bostondynamics.com/products/spot/arm/",
+     "kind": "product"
+    },
+    {
+     "url": "https://bostondynamics.com/wp-content/uploads/2023/06/arm-industrial-pipe-min.jpg",
+     "page": "https://bostondynamics.com/products/spot/arm/",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://bostondynamics.com/products/spot/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://dev.bostondynamics.com/docs/concepts/arm/arm_specification.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://bostondynamics.com/products/spot/arm/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 1,
+    "n_arms": 0,
+    "arm_dof": 1,
+    "hand_dof": 0,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "reach_height_mm": 1,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:mass_kg"
+   ],
+   "notes": "Mass = 33.8 kg Spot with battery + 8 kg arm with gripper. Payload is continuous lift at 0.5 m extension; peak lift 11 kg. Height, size, speed, battery and 90 min average runtime are Spot figures (without arm load)."
+  },
+  {
+   "id": "boston_dynamics_stretch",
+   "vendor": "Boston Dynamics",
+   "name": "Stretch",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "for_sale",
+   "base_type": "omnidirectional wheeled base",
+   "n_arms": 1,
+   "hand": "vacuum gripper pad",
+   "payload_kg": 22.7,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://bostondynamics.com/wp-content/uploads/2023/06/Stretch-unloads-carboard-cases-min-1-scaled.jpg",
+     "page": "https://bostondynamics.com/products/stretch/",
+     "kind": "product"
+    },
+    {
+     "url": "https://bostondynamics.com/wp-content/uploads/2026/03/Stretch-flex.jpg",
+     "page": "https://bostondynamics.com/products/stretch/",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://bostondynamics.com/products/stretch/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "converted_units",
+    "payload_is_maximum"
+   ],
+   "notes": "Warehouse case-handling robot; handles cases up to 50 lb (22.7 kg). No size or arm figures on the page."
+  },
+  {
+   "id": "unitree_b2_z1",
+   "vendor": "Unitree",
+   "name": "B2 with Z1 arm",
+   "category": "legged_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "family": "B2",
+   "base_type": "quadruped (wheeled B2-W optional)",
+   "length_mm": 1098,
+   "width_mm": 450,
+   "height_mm": 645,
+   "mass_kg": 64.3,
+   "n_arms": 1,
+   "arm_dof": 6,
+   "hand": "Z1 parallel gripper (option)",
+   "reach_mm": 740,
+   "payload_kg": 2,
+   "speed_mps": 6,
+   "battery_Wh": 2250,
+   "runtime_h": 4,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.docs.mybotshop.de/assets/img/b2-b2w.jpg",
+     "page": "https://www.docs.mybotshop.de/b2.html",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Unitree",
+     "name": "Z1 Air",
+     "kind": "includes",
+     "note": "Z1 Air or Pro mounted on the back",
+     "source": "https://www.unitree.com/z1/"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/b2/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.unitree.com/z1/",
+     "kind": "maker",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.docs.mybotshop.de/b2.html",
+     "kind": "integrator",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 1,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:mass_kg"
+   ],
+   "notes": "Arm and robot are sold separately and combined by the buyer or integrator. Picture is an integrator build of the wheeled B2-W with Z1. Mass = 60 kg B2 + 4.3 kg Z1 Air. Z1 Pro payload is 3 kg or more. Size, speed (above 6 m/s) and 4 to 6 h battery life are the bare B2."
+  },
+  {
+   "id": "unitree_go2_d1",
+   "vendor": "Unitree",
+   "name": "Go2 with D1 arm",
+   "category": "legged_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "family": "Go2",
+   "base_type": "quadruped",
+   "length_mm": 700,
+   "width_mm": 310,
+   "height_mm": 400,
+   "mass_kg": 17.37,
+   "n_arms": 1,
+   "arm_dof": 6,
+   "hand": "D1 gripper",
+   "hand_dof": 1,
+   "reach_mm": 584,
+   "payload_kg": 0.45,
+   "price_route": "rfq",
+   "images": [],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Unitree",
+     "name": "D1",
+     "kind": "includes",
+     "note": "optional back-mounted arm",
+     "source": "https://robostore.com/products/unitree-go2-ai-robot-dog-servo-arm"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/go2/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://robostore.com/products/unitree-go2-ai-robot-dog-servo-arm",
+     "kind": "distributor",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 1,
+    "hand_dof": 0,
+    "reach_mm": 1,
+    "payload_kg": 1
+   },
+   "flags": [
+    "derived:mass_kg",
+    "converted_units"
+   ],
+   "notes": "Sold as base plus optional arm, no bundle price published (D1 alone USD 4655 at Robostore). Mass = about 15 kg Go2 + 2.37 kg arm (maker D1 page). Size is the bare Go2 standing. No picture of this exact combination found."
+  },
+  {
+   "id": "mybotshop_go2_open_manipulator",
+   "vendor": "MYBOTSHOP",
+   "name": "Go2 with OpenManipulator-X",
+   "category": "legged_arm",
+   "country": "DE",
+   "availability": "for_sale",
+   "family": "Unitree Go2",
+   "base_type": "quadruped",
+   "n_arms": 1,
+   "arm_dof": 4,
+   "dof": 16,
+   "hand": "parallel gripper",
+   "hand_dof": 1,
+   "interfaces": "ROS 2, Steam Deck teleop",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.docs.mybotshop.de/assets/img/go2-go2_gripper_ready_pose.jpg",
+     "page": "https://www.docs.mybotshop.de/go2.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.docs.mybotshop.de/assets/img/go2-go2_gripper_home_pose.jpg",
+     "page": "https://www.docs.mybotshop.de/go2.html",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "ROBOTIS",
+     "name": "OpenMANIPULATOR-X RM-X52-TNM",
+     "kind": "includes",
+     "note": "integrator arm variant",
+     "source": "https://www.docs.mybotshop.de/go2.html"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.docs.mybotshop.de/go2.html",
+     "kind": "integrator",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.unitree.com/go2/",
+     "kind": "maker",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0
+   },
+   "flags": [
+    "derived:dof"
+   ],
+   "notes": "Integrator variant of the Unitree Go2; arm identified from the documentation text (Open Manipulator variant) and the picture."
+  },
+  {
+   "id": "franka_mobile_fr3_duo",
+   "vendor": "Franka Robotics",
+   "name": "Mobile FR3 Duo",
+   "category": "wheeled_arm",
+   "country": "DE",
+   "availability": "pilot",
+   "family": "FR3 Duo",
+   "base_type": "omnidirectional (TMR base)",
+   "length_mm": 800,
+   "width_mm": 580,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 14,
+   "hand": "parallel grippers",
+   "reach_mm": 855,
+   "payload_kg": 3,
+   "payload_total_kg": 6,
+   "speed_mps": 1.75,
+   "compute": "NVIDIA Jetson AGX Orin",
+   "sensors": "2x lidar, 8x cameras, IMU, 14 joint torque sensors",
+   "interfaces": "Franka Control Interface (1 kHz), ROS 2, Wi-Fi, Ethernet",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://franka.de/hubfs/260217_MFR3_Duo_Camera10_fp%20(1).png",
+     "page": "https://franka.de/mobile-fr3-duo",
+     "kind": "product"
+    },
+    {
+     "url": "https://franka.de/hubfs/260218_Camera01_fp%20(1)_resized.png",
+     "page": "https://franka.de/mobile-fr3-duo",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Franka Robotics",
+     "name": "Franka Research 3",
+     "kind": "includes",
+     "note": "two FR3 arms",
+     "source": "https://franka.de/hubfs/MobileFR3Duo_TwoPager_digital.pdf"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://franka.de/mobile-fr3-duo",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://franka.de/hubfs/MobileFR3Duo_TwoPager_digital.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "width_mm": 1,
+    "length_mm": 1,
+    "n_arms": 0,
+    "arm_dof": 1,
+    "dof": 0,
+    "reach_mm": 1,
+    "payload_kg": 1,
+    "payload_total_kg": 0,
+    "speed_mps": 1
+   },
+   "flags": [
+    "derived:dof",
+    "derived:payload_total_kg"
+   ],
+   "notes": "Prototype with early access. Two-pager gives base 800x580x294 mm and base mass 100 kg (whole-robot mass not given)."
+  },
+  {
+   "id": "omron_moma",
+   "vendor": "Omron",
+   "name": "MoMa (LD or MD AMR with TM cobot)",
+   "category": "wheeled_arm",
+   "country": "JP",
+   "availability": "for_sale",
+   "base_type": "differential drive AMR",
+   "n_arms": 1,
+   "arm_dof": 6,
+   "hand": "chosen by integrator",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://robotics.omron.com/wp-content/uploads/OMRON_LD_250_arm_cobot.png",
+     "page": "https://robotics.omron.com/products/mobile-robots/mobile-manipulator/",
+     "kind": "product"
+    },
+    {
+     "url": "https://robotics.omron.com/wp-content/uploads/Mobile_Manipulator_OMRON.png",
+     "page": "https://robotics.omron.com/products/mobile-robots/mobile-manipulator/",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Techman Robot",
+     "name": "TM12",
+     "kind": "includes",
+     "note": "OMRON TM series arm options (5 to 25 kg)",
+     "source": "https://robotics.omron.com/products/mobile-robots/mobile-manipulator/"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://robotics.omron.com/products/mobile-robots/mobile-manipulator/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0
+   },
+   "flags": [],
+   "notes": "Not sold as one standard product: integrators build it from an OMRON LD or MD mobile robot and a TM cobot. Arm payload depends on the TM model chosen (5, 7, 12, 14 or 25 kg)."
+  },
+  {
+   "id": "elephant_robotics_myagv_logistics_kit",
+   "vendor": "Elephant Robotics",
+   "name": "myAGV Compound Robot Intelligent Logistics Kit",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "family": "myAGV",
+   "base_type": "mecanum wheels",
+   "n_arms": 1,
+   "arm_dof": 6,
+   "hand": "myCobot end effector",
+   "interfaces": "ROS, Python",
+   "open_source": true,
+   "price_usd": 2099,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0055/1826/2358/files/myAGV-Intelligent-Logistics-Kit-1.png",
+     "page": "https://shop.elephantrobotics.com/products/myagv-compound-robot-intelligent-logistics-kit",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Elephant Robotics",
+     "name": "myCobot 280",
+     "kind": "includes",
+     "note": "compact 6-axis arm on the mobile base (from the picture)",
+     "source": "https://shop.elephantrobotics.com/products/myagv-compound-robot-intelligent-logistics-kit"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://shop.elephantrobotics.com/products/myagv-compound-robot-intelligent-logistics-kit",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:arm_dof"
+   ],
+   "notes": "Teaching kit with conveyor and sorting sandbox; price USD 2099 to 2499 by auto-charging option. Arm model and joint count read from the picture."
+  },
+  {
+   "id": "elephant_robotics_mycobot_pro_630_ranger_mini",
+   "vendor": "Elephant Robotics",
+   "name": "Compound Mobile Robot Kit myCobot Pro 630 + Ranger Mini 2.0",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "4-wheel steering (AgileX Ranger Mini 2.0)",
+   "n_arms": 1,
+   "arm_dof": 6,
+   "reach_mm": 630,
+   "payload_kg": 2,
+   "interfaces": "USB, EtherNet/IP, RS485, 24 V I/O",
+   "price_usd": 21999,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0055/1826/2358/files/myCobotPro630-Mobile-Robot_73b295b6-2009-4888-b5b4-328be0d34726.png",
+     "page": "https://shop.elephantrobotics.com/products/mobile-robot-kit-mycobot-pro-630-ranger-mini",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://shop.elephantrobotics.com/products/mobile-robot-kit-mycobot-pro-630-ranger-mini",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "notes": ""
+  },
+  {
+   "id": "toyota_hsr",
+   "vendor": "Toyota",
+   "name": "Human Support Robot (HSR)",
+   "category": "wheeled_arm",
+   "country": "JP",
+   "availability": "pilot",
+   "base_type": "omnidirectional wheeled base",
+   "height_mm": 1005,
+   "width_mm": 430,
+   "length_mm": 430,
+   "mass_kg": 37,
+   "n_arms": 1,
+   "hand": "two-finger gripper with vacuum pad",
+   "reach_mm": 600,
+   "payload_kg": 1.2,
+   "speed_mps": 0.22,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://global.toyota/pages/news/images/2015/07/16/1330/001.png",
+     "page": "https://global.toyota/en/detail/8709541",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://global.toyota/en/detail/8709541",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "converted_units"
+   ],
+   "notes": "Loaned to research partners (HSR Developers Community), not sold. Height 1005 to 1350 mm with torso lift; reach is arm length about 600 mm; objects 1.2 kg or less, 130 mm wide or less. Source is a 2015 announcement."
+  },
+  {
+   "id": "fetch_mobile_manipulator",
+   "vendor": "Fetch Robotics",
+   "name": "Fetch Mobile Manipulator",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "discontinued",
+   "base_type": "differential drive",
+   "mass_kg": 113.3,
+   "n_arms": 1,
+   "arm_dof": 7,
+   "hand": "parallel gripper",
+   "hand_dof": 1,
+   "compute": "onboard computer running ROS",
+   "interfaces": "ROS",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://fetchrobotics.github.io/docs/_images/fetch_link_names.png",
+     "page": "https://fetchrobotics.github.io/docs/robot_hardware.html",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://fetchrobotics.github.io/docs/robot_hardware.html",
+     "kind": "maker",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0
+   },
+   "flags": [
+    "from_drawing:arm_dof",
+    "converted_units"
+   ],
+   "notes": "Maker site now redirects elsewhere; figures from the archived maker docs on GitHub Pages. Mass about 250 lb. Picture is the maker line drawing."
+  },
+  {
+   "id": "yor_mobile_manipulator",
+   "vendor": "NYU and collaborators",
+   "name": "YOR",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "open_design",
+   "base_type": "swerve drive, 4 modules",
+   "width_mm": 430,
+   "length_mm": 345,
+   "mass_kg": 27,
+   "n_arms": 2,
+   "arm_dof": 6,
+   "dof": 13,
+   "hand": "custom parallel grippers",
+   "hand_dof": 1,
+   "speed_mps": 1.5,
+   "battery_Wh": 480,
+   "compute": "NVIDIA Jetson AGX Orin / Thor and Raspberry Pi 5",
+   "sensors": "ZED 2i stereo camera, 2x iPhone wrist cameras",
+   "open_source": true,
+   "price_usd": 10000,
+   "price_route": "diy",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2602.11150v1/figure_1_yor.png",
+     "page": "https://arxiv.org/html/2602.11150v1",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "AgileX Robotics",
+     "name": "PiPER",
+     "kind": "includes",
+     "note": "two PiPER arms",
+     "source": "https://arxiv.org/html/2602.11150v1"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2602.11150v1",
+     "kind": "paper",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://yourownrobot.ai",
+     "kind": "maker",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "derived:dof",
+    "derived:battery_Wh",
+    "converted_units"
+   ],
+   "notes": "Price is the stated bill of materials, under USD 10,000. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah."
+  },
+  {
+   "id": "aharobot",
+   "vendor": "AhaRobot project",
+   "name": "AhaRobot",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "open_design",
+   "base_type": "differential drive",
+   "width_mm": 500,
+   "length_mm": 550,
+   "height_mm": 1550,
+   "mass_kg": 51,
+   "n_arms": 2,
+   "hand": "parallel grippers (120 mm stroke)",
+   "reach_mm": 750,
+   "payload_kg": 1.5,
+   "reach_height_mm": 1250,
+   "runtime_h": 4,
+   "sensors": "head camera on pan-tilt, wrist cameras",
+   "open_source": true,
+   "price_usd": 1000,
+   "price_route": "diy",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2503.10070v1/Aha2.png",
+     "page": "https://arxiv.org/html/2503.10070v1",
+     "kind": "product"
+    },
+    {
+     "url": "https://aha-robot.github.io/static/images/hardware.png",
+     "page": "https://aha-robot.github.io",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2503.10070v1",
+     "kind": "paper",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://aha-robot.github.io",
+     "kind": "maker",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "reach_height_mm": 0,
+    "runtime_h": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "notes": "Stated hardware cost about USD 1,000 without compute (about USD 2,000 with a mini PC). Battery life 4 to 5 h."
+  },
+  {
+   "id": "vulcan_robotics_sourccey",
+   "vendor": "Vulcan Robotics",
+   "name": "Sourccey",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "preorder",
+   "base_type": "4 mecanum wheels",
+   "width_mm": 414,
+   "length_mm": 414,
+   "height_mm": 1030,
+   "mass_kg": 14.97,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "hand": "single actuated gripper",
+   "hand_dof": 1,
+   "battery_Wh": 128,
+   "compute": "Raspberry Pi 5",
+   "sensors": "720p 120 degree cameras, joint encoders",
+   "interfaces": "LeRobot (Vulcan fork)",
+   "open_source": true,
+   "images": [
+    {
+     "url": "https://sourccey.nyc3.cdn.digitaloceanspaces.com/Website/optimized/v1/078b0c32da8c0e42c6c7.webp",
+     "page": "https://www.sourccey.com/",
+     "kind": "product"
+    },
+    {
+     "url": "https://sourccey.nyc3.cdn.digitaloceanspaces.com/Website/optimized/v1/d01b36493da5fe294580.jpg",
+     "page": "https://www.sourccey.com/",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://www.sourccey.com/specs",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "doubt:availability"
+   ],
+   "notes": "Battery 12 V 10 Ah LiFePO4 (12.8 V nominal assumed). Footprint given as 414 mm diameter. Order status not confirmed on the specs page."
+  },
+  {
+   "id": "i2rt_linearbot",
+   "vendor": "i2RT Robotics",
+   "name": "LinearBot",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "wheeled base with 1 m linear torso",
+   "n_arms": 2,
+   "arm_dof": 6,
+   "dof": 13,
+   "hand": "YAM gripper",
+   "hand_dof": 1,
+   "price_usd": 18999,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0733/1276/4161/files/2_c471171a-ef81-47e7-9e17-cec656fea6a1.png",
+     "page": "https://i2rt.com/products/linearbot",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0733/1276/4161/files/2_dd24f353-69d2-4bd0-bf30-c5862b19e8f9.png",
+     "page": "https://i2rt.com/products/linearbot",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "i2RT Robotics",
+     "name": "YAM",
+     "kind": "includes",
+     "note": "dual YAM, YAM Pro or Ultra arms",
+     "source": "https://i2rt.com/products/linearbot"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://i2rt.com/products/linearbot",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "derived:dof"
+   ],
+   "notes": "Price USD 18999 to 21599 by arm option; battery not included. Lift travel 1000 mm at up to 300 mm/s."
+  },
+  {
+   "id": "i2rt_linearbot_yam7",
+   "vendor": "i2RT Robotics",
+   "name": "LinearBot with YAM 7",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "wheeled base with 1 m linear torso",
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 15,
+   "hand": "YAM gripper",
+   "hand_dof": 1,
+   "price_usd": 23000,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0733/1276/4161/files/20261202-124357.png",
+     "page": "https://i2rt.com/products/linearbot-with-yam7",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0733/1276/4161/files/20261202-124401.png",
+     "page": "https://i2rt.com/products/linearbot-with-yam7",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://i2rt.com/products/linearbot-with-yam7",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "derived:dof"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "hiwonder_landerpi",
+   "vendor": "Hiwonder",
+   "name": "LanderPi",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "mecanum, Ackermann or tracked chassis",
+   "n_arms": 1,
+   "arm_dof": 5,
+   "hand": "parallel gripper",
+   "hand_dof": 1,
+   "compute": "Raspberry Pi 5",
+   "sensors": "lidar, 3D depth camera",
+   "interfaces": "ROS 2",
+   "open_source": true,
+   "price_usd": 429.99,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/LanderPi_e99dcd27-b1b9-4478-b91b-acb0db06bcfd.png",
+     "page": "https://www.hiwonder.com/products/landerpi",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/products/landerpi",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "derived:arm_dof"
+   ],
+   "notes": "Price USD 429.99 to 1139.99 by kit. \"6DOF\" arm counts the gripper servo."
+  },
+  {
+   "id": "hiwonder_armpi_pro",
+   "vendor": "Hiwonder",
+   "name": "ArmPi Pro",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "4 mecanum wheels",
+   "n_arms": 1,
+   "arm_dof": 5,
+   "hand": "parallel gripper",
+   "hand_dof": 1,
+   "compute": "Raspberry Pi 4B / 5",
+   "sensors": "170 degree camera",
+   "interfaces": "ROS",
+   "open_source": true,
+   "price_usd": 429.99,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0084/2799/5187/files/58e83cde92760c8fef17cb34a372136d_720.png",
+     "page": "https://www.hiwonder.com/products/armpi-pro",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/products/armpi-pro",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "derived:arm_dof"
+   ],
+   "notes": "Price USD 429.99 to 719.99 by computer option. \"6DOF\" arm counts the gripper servo."
+  },
+  {
+   "id": "yahboom_rosmaster_x3_plus",
+   "vendor": "Yahboom",
+   "name": "ROSMASTER X3 Plus",
+   "category": "wheeled_arm",
+   "country": "CN",
+   "availability": "for_sale",
+   "base_type": "4 mecanum wheels",
+   "n_arms": 1,
+   "arm_dof": 5,
+   "hand": "parallel gripper",
+   "hand_dof": 1,
+   "compute": "Jetson Orin Nano / NX or Raspberry Pi 5",
+   "sensors": "lidar, depth camera",
+   "interfaces": "ROS, MoveIt",
+   "price_usd": 1229,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0066/9686/1780/products/X3PLUS-1.jpg",
+     "page": "https://category.yahboom.net/products/rosmaster-x3-plus",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://category.yahboom.net/products/rosmaster-x3-plus",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "derived:arm_dof"
+   ],
+   "notes": "Price USD 1229 to 2639 by computer option. \"6DOF\" arm counts the gripper servo."
+  },
+  {
+   "id": "diligent_robotics_moxi",
+   "vendor": "Diligent Robotics",
+   "name": "Moxi",
+   "category": "wheeled_arm",
+   "country": "US",
+   "availability": "for_sale",
+   "base_type": "wheeled base",
+   "n_arms": 1,
+   "hand": "gripper",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/606f1bb0f7e05e3329035ff8/73cf666f-75ec-47cb-a74b-8da19a641c72/IMG_7739.JPG",
+     "page": "https://www.diligentrobots.com/moxi",
+     "kind": "product"
+    },
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/606f1bb0f7e05e3329035ff8/1617899691941-0JKP2U3E8SJODXEF88OT/image-asset.jpeg",
+     "page": "https://www.diligentrobots.com/moxi",
+     "kind": "product"
+    }
+   ],
+   "related": [],
+   "sources": [
+    {
+     "url": "https://www.diligentrobots.com/moxi",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0
+   },
+   "flags": [],
+   "notes": "Hospital delivery robot sold as a service; the page publishes no specifications."
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "spare_next": "grippers",
  "spare_rule": "auto from the gaps (need = 1 - maturity, x1.5 for a focus library; 3-40 %); the owner's pins win",
  "groups": [
@@ -16,22 +16,18 @@
      "makers": null,
      "growth": [
       [
-       "2026-12-15",
-       0
-      ],
-      [
-       "2026-12-17",
+       "2026-12-21",
        746
       ],
       [
-       "2026-12-21",
+       "2026-12-22",
        746
       ]
      ],
-     "added_7d": 746,
+     "added_7d": 0,
      "last_built": "2026-12-17",
      "drops_7d": null,
-     "drop_runs_7d": 29,
+     "drop_runs_7d": 12,
      "maturity_pct": 44,
      "steps": {
       "website and place": 48.1,
@@ -40,7 +36,7 @@
       "pictured": 39.0
      },
      "spare": {
-      "share_pct": 6.0,
+      "share_pct": 5.3,
       "pinned": false,
       "why": "maturity 44 %; most missing: machine list (25.5 %), pictured (39 %)",
       "spent_points_30d": 0,
@@ -141,12 +137,16 @@
       [
        "2026-12-21",
        1340
+      ],
+      [
+       "2026-12-22",
+       1340
       ]
      ],
-     "added_7d": 993,
+     "added_7d": 37,
      "last_built": "2026-12-16",
      "drops_7d": null,
-     "drop_runs_7d": 28,
+     "drop_runs_7d": 2,
      "maturity_pct": 26,
      "steps": {
       "website": 56.9,
@@ -155,7 +155,7 @@
       "logo": 0.0
      },
      "spare": {
-      "share_pct": 7.8,
+      "share_pct": 6.9,
       "pinned": false,
       "why": "maturity 26 %; most missing: logo (0 %), site checked (19.6 %)",
       "spent_points_30d": 0,
@@ -164,21 +164,79 @@
     }
    ],
    "spare": {
-    "share_pct": 13.8,
+    "share_pct": 12.2,
     "spent_points_30d": 0
    }
   },
   {
    "id": "products",
    "title": "Product libraries",
-   "records": 8571,
+   "records": 8687,
    "libs": [
+    {
+     "id": "robots",
+     "title": "Robot systems",
+     "page": "robots/explorer/",
+     "records": 129,
+     "makers": 63,
+     "growth": [
+      [
+       "2026-12-21",
+       0
+      ],
+      [
+       "2026-12-22",
+       129
+      ]
+     ],
+     "added_7d": 129,
+     "last_built": "2026-12-22",
+     "drops_7d": 137,
+     "drop_runs_7d": 4,
+     "maturity_pct": 44,
+     "steps": {
+      "key specs": 48.1,
+      "full set": 8.5,
+      "checked": 0.0,
+      "priced": 22.5,
+      "pictured": 92.2
+     },
+     "missing": [
+      [
+       "payload",
+       50
+      ],
+      [
+       "mass",
+       43
+      ],
+      [
+       "reach",
+       29
+      ],
+      [
+       "speed",
+       23
+      ],
+      [
+       "runtime",
+       16
+      ]
+     ],
+     "spare": {
+      "share_pct": 7.9,
+      "pinned": false,
+      "why": "maturity 44 %; most missing: payload, mass, reach; focus library",
+      "spent_points_30d": 0,
+      "runs_30d": 0
+     }
+    },
     {
      "id": "arms",
      "title": "Robot arms",
      "page": "arms/explorer/",
-     "records": 2074,
-     "makers": 110,
+     "records": 2064,
+     "makers": 106,
      "growth": [
       [
        "2026-12-15",
@@ -199,44 +257,48 @@
       [
        "2026-12-21",
        2074
+      ],
+      [
+       "2026-12-22",
+       2064
       ]
      ],
-     "added_7d": 0,
-     "last_built": "2026-12-18",
-     "drops_7d": 2865,
-     "drop_runs_7d": 26,
+     "added_7d": -10,
+     "last_built": "2026-12-22",
+     "drops_7d": 142,
+     "drop_runs_7d": 4,
      "maturity_pct": 74,
      "steps": {
-      "key specs": 96.6,
-      "full set": 91.0,
+      "key specs": 96.8,
+      "full set": 91.5,
       "checked": 16.7,
       "priced": 5.7,
-      "pictured": 76.5
+      "pictured": 76.9
      },
      "missing": [
       [
        "mass",
-       69
+       64
       ],
       [
        "repeatability",
-       66
+       61
       ],
       [
        "image",
-       36
-      ],
-      [
-       "reach",
-       32
+       34
       ],
       [
        "payload",
-       32
+       31
+      ],
+      [
+       "reach",
+       30
       ]
      ],
      "spare": {
-      "share_pct": 4.2,
+      "share_pct": 3.7,
       "pinned": false,
       "why": "maturity 74 %; most missing: mass, repeatability, image; focus library",
       "spent_points_30d": 0,
@@ -256,6 +318,10 @@
       ],
       [
        "2026-12-21",
+       400
+      ],
+      [
+       "2026-12-22",
        400
       ]
      ],
@@ -305,8 +371,8 @@
      "id": "collectors",
      "title": "Data collection devices",
      "page": "collectors/explorer/",
-     "records": 108,
-     "makers": 64,
+     "records": 105,
+     "makers": 63,
      "growth": [
       [
        "2026-12-17",
@@ -315,19 +381,23 @@
       [
        "2026-12-21",
        108
+      ],
+      [
+       "2026-12-22",
+       105
       ]
      ],
-     "added_7d": 108,
-     "last_built": "2026-12-21",
+     "added_7d": 105,
+     "last_built": "2026-12-22",
      "drops_7d": 114,
      "drop_runs_7d": 7,
      "maturity_pct": 38,
      "steps": {
-      "key specs": 57.4,
-      "full set": 14.8,
+      "key specs": 56.2,
+      "full set": 15.2,
       "checked": 0.0,
-      "priced": 44.4,
-      "pictured": 58.3
+      "priced": 45.7,
+      "pictured": 60.0
      },
      "missing": [
       [
@@ -336,15 +406,15 @@
       ],
       [
        "mass",
-       41
+       38
       ],
       [
        "rate",
-       33
+       30
       ],
       [
        "tracking",
-       16
+       13
       ],
       [
        "degrees of freedom",
@@ -352,7 +422,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 9.9,
+      "share_pct": 8.7,
       "pinned": false,
       "why": "maturity 38 %; most missing: image, mass, rate; focus library",
       "spent_points_30d": 0,
@@ -385,12 +455,16 @@
       [
        "2026-12-21",
        5989
+      ],
+      [
+       "2026-12-22",
+       5989
       ]
      ],
      "added_7d": -292,
      "last_built": "2026-12-21",
-     "drops_7d": 956,
-     "drop_runs_7d": 10,
+     "drops_7d": 353,
+     "drop_runs_7d": 4,
      "maturity_pct": 48,
      "steps": {
       "key specs": 72.0,
@@ -422,7 +496,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 5.5,
+      "share_pct": 4.9,
       "pinned": false,
       "why": "maturity 48 %; most missing: image, diameter, mass",
       "spent_points_30d": 0,
@@ -431,7 +505,7 @@
     }
    ],
    "spare": {
-    "share_pct": 49.6,
+    "share_pct": 55.2,
     "spent_points_30d": 0
    }
   },
@@ -457,6 +531,10 @@
       ],
       [
        "2026-12-21",
+       782
+      ],
+      [
+       "2026-12-22",
        782
       ]
      ],
@@ -495,7 +573,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 4.6,
+      "share_pct": 4.1,
       "pinned": false,
       "why": "maturity 56 %; most missing: Km, diameter, mass",
       "spent_points_30d": 0,
@@ -509,10 +587,6 @@
      "records": 15107,
      "makers": 24,
      "growth": [
-      [
-       "2026-12-14",
-       0
-      ],
       [
        "2026-12-15",
        15107
@@ -532,12 +606,16 @@
       [
        "2026-12-21",
        15107
+      ],
+      [
+       "2026-12-22",
+       15107
       ]
      ],
-     "added_7d": 15107,
+     "added_7d": 0,
      "last_built": "2026-12-18",
-     "drops_7d": 21589,
-     "drop_runs_7d": 49,
+     "drops_7d": 3718,
+     "drop_runs_7d": 15,
      "maturity_pct": 59,
      "steps": {
       "key specs": 98.4,
@@ -569,7 +647,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 6.4,
+      "share_pct": 5.7,
       "pinned": false,
       "why": "maturity 59 %; most missing: P-Q curve, noise, frame size; focus library",
       "spent_points_30d": 0,
@@ -602,12 +680,16 @@
       [
        "2026-12-21",
        1115
+      ],
+      [
+       "2026-12-22",
+       1115
       ]
      ],
      "added_7d": 702,
      "last_built": "2026-12-18",
-     "drops_7d": 1150,
-     "drop_runs_7d": 22,
+     "drops_7d": 246,
+     "drop_runs_7d": 6,
      "maturity_pct": 42,
      "steps": {
       "key specs": 91.4,
@@ -631,7 +713,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 9.1,
+      "share_pct": 8.1,
       "pinned": false,
       "why": "maturity 42 %; most missing: vector section, outer size, section image; focus library",
       "spent_points_30d": 0,
@@ -659,6 +741,10 @@
       ],
       [
        "2026-12-21",
+       1063
+      ],
+      [
+       "2026-12-22",
        1063
       ]
      ],
@@ -697,7 +783,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 8.6,
+      "share_pct": 7.6,
       "pinned": false,
       "why": "maturity 46 %; most missing: efficiency, length, peak torque; focus library",
       "spent_points_30d": 0,
@@ -725,6 +811,10 @@
       ],
       [
        "2026-12-21",
+       884
+      ],
+      [
+       "2026-12-22",
        884
       ]
      ],
@@ -763,7 +853,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 7.9,
+      "share_pct": 7.0,
       "pinned": false,
       "why": "maturity 50 %; most missing: nut mass, efficiency, nut length; focus library",
       "spent_points_30d": 0,
@@ -772,7 +862,7 @@
     }
    ],
    "spare": {
-    "share_pct": 36.6,
+    "share_pct": 32.5,
     "spent_points_30d": 0
    }
   }

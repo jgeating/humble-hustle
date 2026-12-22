@@ -13,7 +13,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from common import records as rec, coverage as cov, pipeline as pl, searchlog  # noqa: E402
+from common import records as rec, coverage as cov, pipeline as pl, searchlog, moved  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> repository root
 FX = {"USD": 1.0, "CNY": 1 / 7.2, "RMB": 1 / 7.2, "EUR": 1.08, "GBP": 1.27, "JPY": 1 / 150, "INR": 1 / 84}
@@ -61,6 +61,7 @@ def build(check=False):
     rows, problems = pl.ingest(drops, clean, dup_key, merge_dup)
     pl.unique_ids(rows)
     problems += pl.spotcheck(rows, os.path.join(HERE, "reviews"))
+    rows = moved.leave_out("collectors", rows)   # whole robots live in ../robots (owner 2026-12-22)
     for r in rows:
         r["flags"] += rec.implausible(r, PLAUSIBLE)
         pl.cited_but_null(r)

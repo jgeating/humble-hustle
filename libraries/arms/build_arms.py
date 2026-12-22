@@ -15,7 +15,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from common import records as rec, coverage as cov, pipeline as pl, searchlog  # noqa: E402
+from common import records as rec, coverage as cov, pipeline as pl, searchlog, moved  # noqa: E402
 from common.links import attach_links  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> repository root
@@ -216,6 +216,7 @@ def build(check=False):
     arms, problems = pl.ingest(drops, clean, dup_key, merge_dup, label=lambda raw: raw.get("name") or "?")
     pl.unique_ids(arms)
     problems += pl.spotcheck(arms, os.path.join(HERE, "reviews"))
+    arms = moved.leave_out("arms", arms)   # whole robots live in ../robots (owner 2026-12-22)
     act = link_actuators(arms)
     img_users = {}   # one picture used by several records: a series photo unless the record says so (spot check 2026-12-15)
     for r in arms:

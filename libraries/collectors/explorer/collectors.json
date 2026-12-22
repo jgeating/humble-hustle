@@ -1,14 +1,14 @@
 {
 "meta": {
-"built": "2026-12-21",
-"n": 108,
-"n_vendors": 64,
+"built": "2026-12-22",
+"n": 105,
+"n_vendors": 63,
 "by_category": {
 "camera_rig": 4,
 "exoskeleton": 12,
 "glove": 16,
 "handheld_gripper": 17,
-"leader_arm": 41,
+"leader_arm": 38,
 "mocap": 10,
 "other": 0,
 "vr_kit": 8
@@ -181,28 +181,28 @@
 ],
 "levels": {
 "0": 46,
-"1": 46,
+"1": 43,
 "2": 16
 },
 "checked": 0,
 "progress": {
 "found": {
-"done": 108
+"done": 105
 },
 "datasheet": {
 "part": 46,
-"todo": 62
+"todo": 59
 },
 "specs": {
-"done": 62,
+"done": 59,
 "part": 46
 },
 "deep": {
 "done": 30,
-"none": 78
+"none": 75
 },
 "checked": {
-"todo": 108
+"todo": 105
 }
 }
 },
@@ -5420,240 +5420,6 @@
 "work_notes": null
 },
 {
-"id": "agilex_cobot_magic",
-"vendor": "AgileX Robotics",
-"maker": null,
-"seller_role": "maker",
-"vendor_id": "agilex-robotics",
-"name": "COBOT MAGIC",
-"category": "leader_arm",
-"dof_captured": 14.0,
-"n_cameras": 3.0,
-"rate_hz": null,
-"latency_ms": null,
-"mass_kg": null,
-"price_usd": null,
-"family": "ALOHA Commercial",
-"country": "CN",
-"camera": "3x Orbbec Dabai depth cameras",
-"tracking": null,
-"sensors": null,
-"output": null,
-"robots": "2x AgileX PiPER + Tracer 2.0 mobile base (w/ 2x AgileX master arms)",
-"open_source": null,
-"price_route": null,
-"price_date": null,
-"price_orig": null,
-"price_currency_orig": null,
-"notes": "Turnkey Mobile ALOHA platform combining Tracer 2.0 base, 2x PiPER followers w/ grippers, custom leaders, and RTX 4060 IPC.",
-"sources": [
-{
-"url": "https://www.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
-"kind": "product_page",
-"accessed": "2026-12-17",
-"drop": "gemini_2_leader-arms_20261217"
-}
-],
-"field_src": {
-"dof_captured": 0,
-"n_cameras": 0
-},
-"images": [
-{
-"url": "https://www.agilex.ai/raw/images/page-manage_690aef2d5e78cfa260412cb5_1762324391141-521590441.png",
-"page": "https://www.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
-"kind": "product"
-}
-],
-"flags": [],
-"related": [
-{
-"lib": "arms",
-"kind": "includes",
-"note": "Integrates dual PiPER 6-axis follower arms with grippers.",
-"source": "https://www.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
-"id": "agilex_robotics_piper"
-}
-],
-"drops": [
-"gemini_2_leader-arms_20261217"
-],
-"derived": {
-"n_fields": 2
-},
-"tier": "T5",
-"agree": [],
-"level": 1,
-"missing": [
-"rate",
-"mass",
-"tracking"
-],
-"checked": false,
-"photos": [
-{
-"page": "https://www.agilex.ai/products/cobot-magic-bimanual-teleoperation-platform-mobile-aloha",
-"w": 1000,
-"h": 563,
-"src": "photos/a17b43fe76f22da6.webp",
-"credit": "agilex.ai product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 1 source."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "done",
-"note": "Every number needed to plot it is on file."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: rate, mass, tracking."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
-}
-],
-"doubts": [],
-"work_notes": null
-},
-{
-"id": "agilex_modular_aloha",
-"vendor": "AgileX Robotics",
-"maker": null,
-"seller_role": "maker",
-"vendor_id": "agilex-robotics",
-"name": "Modular ALOHA",
-"category": "leader_arm",
-"dof_captured": 14.0,
-"n_cameras": 3.0,
-"rate_hz": null,
-"latency_ms": null,
-"mass_kg": null,
-"price_usd": null,
-"family": "ALOHA Commercial",
-"country": "CN",
-"camera": "3x depth cameras + 1x LiDAR",
-"tracking": null,
-"sensors": null,
-"output": null,
-"robots": "4x AgileX PiPER + RANGER MINI 3.0 mobile base",
-"open_source": null,
-"price_route": null,
-"price_date": null,
-"price_orig": null,
-"price_currency_orig": null,
-"notes": "Decoupled mobile bimanual rig (separate 2x leader arms) on elevating RANGER MINI 3.0 chassis (120 kg load, 1891.6 mm max height).",
-"sources": [
-{
-"url": "https://www.agilex.ai/products/modular-aloha-embodied-ai-teleoperation-platform",
-"kind": "product_page",
-"accessed": "2026-12-17",
-"drop": "gemini_2_leader-arms_20261217"
-}
-],
-"field_src": {
-"dof_captured": 0,
-"n_cameras": 0
-},
-"images": [
-{
-"url": "https://www.agilex.ai/raw/images/page-manage_69a91e590a52fd338d02b22b_1772691267969-902836322.jpg",
-"page": "https://www.agilex.ai/products/modular-aloha-embodied-ai-teleoperation-platform",
-"kind": "product"
-}
-],
-"flags": [],
-"related": [
-{
-"lib": "arms",
-"kind": "includes",
-"note": "Configured with 4x AgileX PiPER arms (2 leader + 2 follower).",
-"source": "https://www.agilex.ai/products/modular-aloha-embodied-ai-teleoperation-platform",
-"id": "agilex_robotics_piper"
-}
-],
-"drops": [
-"gemini_2_leader-arms_20261217"
-],
-"derived": {
-"n_fields": 2
-},
-"tier": "T5",
-"agree": [],
-"level": 1,
-"missing": [
-"rate",
-"mass",
-"tracking"
-],
-"checked": false,
-"photos": [
-{
-"page": "https://www.agilex.ai/products/modular-aloha-embodied-ai-teleoperation-platform",
-"w": 1000,
-"h": 563,
-"src": "photos/f10868819dbdd7c4.webp",
-"credit": "agilex.ai product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 1 source."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "done",
-"note": "Every number needed to plot it is on file."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: rate, mass, tracking."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
-}
-],
-"doubts": [],
-"work_notes": null
-},
-{
 "id": "agilex_open_nero",
 "vendor": "AgileX Robotics",
 "maker": null,
@@ -8543,135 +8309,6 @@
 "label": "Full specs",
 "state": "none",
 "note": "Not published: mass."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
-}
-],
-"doubts": [],
-"work_notes": null
-},
-{
-"id": "stanford_mobile_aloha",
-"vendor": "Stanford Mobile ALOHA",
-"maker": null,
-"seller_role": "maker",
-"name": "Mobile ALOHA",
-"category": "leader_arm",
-"dof_captured": 14.0,
-"n_cameras": 3.0,
-"rate_hz": null,
-"latency_ms": null,
-"mass_kg": null,
-"price_usd": null,
-"family": "ALOHA",
-"country": "US",
-"camera": "2x wrist cameras + 1x top camera",
-"tracking": null,
-"sensors": null,
-"output": null,
-"robots": "2x ViperX 300 followers, 2x WidowX 250 leaders, Tracer mobile base",
-"open_source": "yes (hardware BOM + ROS code)",
-"price_route": null,
-"price_date": null,
-"price_orig": null,
-"price_currency_orig": null,
-"notes": "Whole-body mobile bimanual teleoperation rig recording 14-DoF arm joints plus base linear/angular velocity (arXiv:2401.02117).",
-"sources": [
-{
-"url": "https://arxiv.org/html/2401.02117v1",
-"kind": "paper",
-"accessed": "2026-12-17",
-"drop": "gemini_2_leader-arms_20261217"
-},
-{
-"url": "https://github.com/MarkFzp/mobile-aloha",
-"kind": "repo",
-"accessed": "2026-12-17",
-"drop": "gemini_2_leader-arms_20261217"
-}
-],
-"field_src": {
-"dof_captured": 0,
-"n_cameras": 0
-},
-"images": [
-{
-"url": "https://arxiv.org/html/2401.02117v1/hardware.png",
-"page": "https://arxiv.org/html/2401.02117v1",
-"kind": "product"
-}
-],
-"flags": [],
-"related": [
-{
-"lib": "arms",
-"kind": "pairs_with",
-"note": "Twin ViperX 300 follower arms mounted on mobile platform.",
-"source": "https://arxiv.org/html/2401.02117v1",
-"id": "trossen_robotics_viperx_300"
-},
-{
-"lib": "arms",
-"kind": "uses",
-"note": "Twin WidowX 250 leader arms for operator teleoperation.",
-"source": "https://arxiv.org/html/2401.02117v1",
-"id": "trossen_robotics_widowx_250"
-}
-],
-"drops": [
-"gemini_2_leader-arms_20261217"
-],
-"derived": {
-"n_fields": 2
-},
-"tier": "T5",
-"agree": [],
-"level": 1,
-"missing": [
-"rate",
-"mass",
-"tracking"
-],
-"checked": false,
-"photos": [
-{
-"page": "https://arxiv.org/html/2401.02117v1",
-"w": 1000,
-"h": 250,
-"src": "photos/63af6b28ac25605e.webp",
-"credit": "arxiv.org product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 2 sources."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "done",
-"note": "Every number needed to plot it is on file."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: rate, mass, tracking."
 },
 {
 "k": "checked",

@@ -1,0 +1,3492 @@
+{
+ "drop": "claude_n_humanoids_20261222",
+ "author": "claude-subagent (claude-sonnet-5-5)",
+ "date": "2026-12-22",
+ "searched": [
+  "maker product and datasheet pages fetched directly, one robot at a time",
+  "humanoids-west: Unitree-class Western makers, PAL, Figure, 1X, Boston Dynamics, Agility, Apptronik, NEURA, Pollen, Enchanted Tools, Hexagon, Humanoid",
+  "humanoids-asia: Unitree, Fourier, AgiBot, Galaxea, Booster, Galbot, Astribot, LimX, MagicLab, UBTECH, Dexmate, Deep Robotics, Dobot, EngineAI, Rainbow Robotics"
+ ],
+ "blocked": [
+  "https://galaxea-dynamics.com product pages: 429 local_rate_limited; host not used further",
+  "https://en-engineai-sv-1304599088.cos.na-siliconvalley.myqcloud.com: AccessDenied (referer rule) on EngineAI pictures; not worked around"
+ ],
+ "leads": [
+  {
+   "name": "Tesla Optimus",
+   "url": "https://www.tesla.com/AI",
+   "why_not_ingested": "not reached; no published spec sheet known"
+  },
+  {
+   "name": "Figure 02",
+   "url": "https://www.figure.ai",
+   "why_not_ingested": "no current product page"
+  },
+  {
+   "name": "1X EVE",
+   "url": "https://www.1x.tech",
+   "why_not_ingested": "no current product page"
+  },
+  {
+   "name": "Sanctuary Phoenix",
+   "url": "https://www.sanctuary.ai",
+   "why_not_ingested": "no robot product page found"
+  },
+  {
+   "name": "Galaxea R1 Pro",
+   "url": "https://galaxea-dynamics.com",
+   "why_not_ingested": "maker's shop rate-limited; no other official spec found"
+  },
+  {
+   "name": "Galaxea R1 Lite",
+   "url": "https://galaxea-dynamics.com",
+   "why_not_ingested": "maker's shop rate-limited; no other official spec found"
+  },
+  {
+   "name": "Leju Kuavo 4Pro / 5 / 5-W",
+   "url": "https://www.lejurobot.com/en/products/kuavo-my",
+   "why_not_ingested": "no spec text on page"
+  },
+  {
+   "name": "Booster T1",
+   "url": "https://www.booster.tech",
+   "why_not_ingested": "no longer listed in the maker's navigation"
+  },
+  {
+   "name": "EngineAI SE01",
+   "url": "https://en.engineai.com.cn/product-se01.html",
+   "why_not_ingested": "page has almost no spec text"
+  },
+  {
+   "name": "AgiBot G2",
+   "url": "https://www.agibot.com",
+   "why_not_ingested": "page had no specs"
+  },
+  {
+   "name": "Kepler K2",
+   "url": "https://www.gotokepler.com",
+   "why_not_ingested": "site needs JavaScript"
+  },
+  {
+   "name": "Noetix N2 / Bumi",
+   "url": "https://www.noetixrobotics.com/en/",
+   "why_not_ingested": "site needs JavaScript"
+  },
+  {
+   "name": "Robotera STAR1 / L7 / Q5",
+   "url": "https://www.robotera.com/en",
+   "why_not_ingested": "site needs JavaScript"
+  },
+  {
+   "name": "XPeng Iron",
+   "url": "https://www.xpeng.com",
+   "why_not_ingested": "not reached"
+  },
+  {
+   "name": "K-Scale K-Bot / Zeroth",
+   "url": "https://docs.kscale.dev",
+   "why_not_ingested": "docs host does not resolve"
+  },
+  {
+   "name": "UBTECH Walker S3 / C1",
+   "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s3",
+   "why_not_ingested": "spec graphics not read"
+  },
+  {
+   "name": "MagicLab MagicBot X1",
+   "url": "https://www.magiclab.top",
+   "why_not_ingested": "not read"
+  },
+  {
+   "name": "Dobot Atom D / Trainer",
+   "url": "https://www.dobot-robots.com/products/humanoid-robots/atom.html",
+   "why_not_ingested": "variants not filed separately"
+  },
+  {
+   "name": "Toyota, Kawasaki Kaleido, Honda, Mentee, Devanthro, Sunday Memo, Reflex",
+   "url": "",
+   "why_not_ingested": "not searched"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "humanoids-west",
+   "queries": [
+    "direct maker pages"
+   ],
+   "pages_read": 35,
+   "new_records": 17,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Open: Tesla, Sanctuary, Figure 02, 1X EVE, Toyota, Kawasaki, Honda, Mentee, Devanthro, Sunday, Reflex, K-Scale."
+  },
+  {
+   "space": "humanoids-asia",
+   "queries": [
+    "direct maker pages"
+   ],
+   "pages_read": 50,
+   "new_records": 45,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Open: Leju, Kepler, Noetix, Robotera, XPeng, Galaxea R1 Pro/Lite, many smaller Chinese makers."
+  }
+ ],
+ "records": [
+  {
+   "id": "fourier_gr_1",
+   "vendor": "Fourier",
+   "name": "GR-1",
+   "family": "GR-1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1650,
+   "width_mm": 524,
+   "length_mm": 325,
+   "mass_kg": 52,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 32,
+   "hand": "6-DOF five-finger hand",
+   "hand_dof": 6,
+   "payload_kg": 3,
+   "speed_mps": 1.39,
+   "battery_Wh": 483,
+   "runtime_h": 1,
+   "compute": "Intel i7-13700H",
+   "sensors": "RealSense depth cameras, IMU",
+   "interfaces": "ROS 2 (Ubuntu 20.04), Ethernet, Wi-Fi",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://support-old.fftai.com/img/GR1/wholebody.png",
+     "page": "https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR1/GR-1_Introduction/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR1/GR-1_Introduction/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof"
+   ],
+   "notes": "dof is the 32 FSA actuators (44 with two 6-DOF hands). Walking speed 5 km/h. Arm span 1764 mm. Walking runtime about 45 min. Legacy documentation page."
+  },
+  {
+   "id": "fourier_gr_2",
+   "vendor": "Fourier",
+   "name": "GR-2",
+   "family": "GR-2",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1750,
+   "width_mm": 552,
+   "length_mm": 275,
+   "mass_kg": 63,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 29,
+   "hand": "6-DOF five-finger hand, 12-DOF optional",
+   "hand_dof": 6,
+   "payload_kg": 3,
+   "speed_mps": 1.39,
+   "battery_Wh": 950,
+   "runtime_h": 2,
+   "compute": "14-core Intel i7 + RK3588-class perception board",
+   "sensors": "stereo camera, IMU, microphone",
+   "interfaces": "Ethernet, Wi-Fi 6, Aurora SDK",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://support-old.fftai.com/img/GR2/joint.png",
+     "page": "https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/GR2/GR-2_Introduction/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof",
+    "doubt:dof"
+   ],
+   "notes": "dof counted from the joint table (29: legs 12, waist 1, head 2, arms 14); maker says up to 53 with 12-DOF hands. Arm span 1520 mm, 1920 mm with hands. Walking speed 5 km/h. Image is the maker's labelled line drawing."
+  },
+  {
+   "id": "fourier_gr_3",
+   "vendor": "Fourier",
+   "name": "GR-3",
+   "family": "GR-3",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1642,
+   "width_mm": 552,
+   "length_mm": 292,
+   "mass_kg": 71,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 31,
+   "hand": "6-DOF hand, 12-DOF optional",
+   "hand_dof": 6,
+   "payload_kg": 3,
+   "speed_mps": 1.69,
+   "battery_Wh": 936,
+   "runtime_h": 3,
+   "compute": "AMD Ryzen 7 8845HS",
+   "sensors": "camera, IMU, 360-degree microphones, touch sensors on head and torso",
+   "interfaces": "Ethernet, Wi-Fi 6, Ubuntu 22.04",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://support.fftai.com/assets/images/overview_image1-1772ca1c84697a0f283f306571af0084.png",
+     "page": "https://support.fftai.com/gr3/getting-started/general-information",
+     "kind": "product"
+    },
+    {
+     "url": "https://support.fftai.com/homepageGR3.jpg",
+     "page": "https://support.fftai.com/gr3/getting-started/general-information",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://support.fftai.com/gr3/getting-started/general-information",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof",
+    "derived:battery_Wh"
+   ],
+   "notes": "dof = head 2 + arms 14 + waist 3 + legs 12 (maker: up to 55 with 12-DOF hands). Battery 702 Wh + 234 Wh. Walking speed 6.1 km/h. Arm span 1395 mm without hands."
+  },
+  {
+   "id": "fourier_gr_w",
+   "vendor": "Fourier",
+   "name": "GR-W",
+   "family": "GR-W",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "wheeled chassis (3 DOF) with folding leg lift",
+   "height_mm": 1695.5,
+   "width_mm": 633,
+   "length_mm": 722,
+   "mass_kg": 240,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 21,
+   "hand": "none standard; gripper, 2/3/5-finger hands optional",
+   "payload_total_kg": 16,
+   "reach_height_mm": 2143.7,
+   "speed_mps": 1.2,
+   "battery_Wh": 1344,
+   "runtime_h": 4,
+   "compute": "AMD Ryzen 8-core; optional Jetson AGX Orin or Thor backpack",
+   "sensors": "head RGB + depth camera, 4 chassis depth cameras, 2 lidars, 8 ultrasonic sensors",
+   "interfaces": "EtherCAT, Ubuntu 22.04",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://support.fftai.com/assets/images/full-machine-parts-dc419216eaf1edea7c8c2ea5e43a849e.png",
+     "page": "https://support.fftai.com/grw/getting-started/general-information",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://support.fftai.com/grw/getting-started/general-information",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_total_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof",
+    "derived:battery_Wh"
+   ],
+   "notes": "Height 1231-1695.5 mm. dof is the maker's 24 less 3 chassis DOF. Battery two packs of 672 Wh. Speed 0.8 m/s average, 1.2 m/s limit. Arm span 1966 mm without end effectors."
+  },
+  {
+   "id": "fourier_n1",
+   "vendor": "Fourier",
+   "name": "N1",
+   "family": "N1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "open_design",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1245,
+   "width_mm": 441,
+   "length_mm": 202,
+   "mass_kg": 39,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "dof": 23,
+   "speed_mps": 3.0,
+   "battery_Wh": 475,
+   "runtime_h": 2,
+   "compute": "Intel i7-13700H",
+   "sensors": "IMU; stereo depth camera optional",
+   "interfaces": "Ethernet, Wi-Fi 6, Aurora SDK",
+   "open_source": true,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://support-old.fftai.com/img/Fouriern1/joint.png",
+     "page": "https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/Fouriern1/N1_Introduction/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://support-old.fftai.com/docs/GR-X-Humanoid-Robot/Fouriern1/N1_Introduction/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "Running speed 10.8 km/h in the table (text claims 3.5 m/s stable running). Arm span 1240 mm. Listed by the maker as an open-source platform."
+  },
+  {
+   "id": "figure_figure_03",
+   "vendor": "Figure",
+   "name": "Figure 03",
+   "family": "Figure",
+   "country": "US",
+   "category": "humanoid_legs",
+   "availability": "pilot",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1727,
+   "mass_kg": 61,
+   "n_arms": 2,
+   "payload_total_kg": 20,
+   "speed_mps": 1.2,
+   "runtime_h": 5,
+   "hand": "five-finger hand with palm camera and tactile fingertips",
+   "sensors": "head cameras, palm cameras, tactile fingertips, microphones",
+   "compute": "onboard, runs Helix vision-language-action model",
+   "images": [
+    {
+     "url": "https://images.ctfassets.net/qx5k8y1u9drj/6rREWE2DjWe7W3AFbZYSyH/21889f6a8f17464410b45c9ae12b718a/human-form-module-figure-3-image-v3.png",
+     "page": "https://www.figure.ai/figure",
+     "kind": "product"
+    },
+    {
+     "url": "https://images.ctfassets.net/qx5k8y1u9drj/2qouCIcKmTzyS3v2HqyQB2/1dbed1bf7345042abc62823d9d890593/hero-figure-03-image-02.jpg",
+     "page": "https://www.figure.ai/figure",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.figure.ai/figure",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.figure.ai/news/introducing-figure-03",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "converted_units",
+    "doubt:payload_total_kg"
+   ],
+   "notes": "Height 5 ft 8 in = 1727 mm. Maker states 'payload 20 kg' without saying per arm or total; filed as total. No public price."
+  },
+  {
+   "id": "1x_neo",
+   "vendor": "1X",
+   "name": "NEO",
+   "family": "NEO",
+   "country": "NO",
+   "category": "humanoid_legs",
+   "availability": "preorder",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1676,
+   "mass_kg": 29.9,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 31,
+   "hand": "tendon-driven five-finger hand",
+   "hand_dof": 22,
+   "payload_kg": 8.2,
+   "payload_total_kg": 25,
+   "speed_mps": 6.2,
+   "battery_Wh": 842,
+   "runtime_h": 4,
+   "compute": "onboard, runs Redwood AI model",
+   "price_usd": 20000,
+   "price_route": "card",
+   "price_orig": 20000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://cdn.sanity.io/images/qka6yvsc/production/f0e1b1c66f15e9a25aadc120922d0f6d01dcd1eb-2731x4096.webp",
+     "page": "https://www.1x.tech/neo",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.sanity.io/images/qka6yvsc/production/ee557c733ef09cd4628692339331fa5abc79239b-1069x2293.webp",
+     "page": "https://www.1x.tech/neo",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.1x.tech/neo",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.1x.tech/order",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "payload_kg": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0,
+    "price_usd": 1,
+    "price_orig": 1
+   },
+   "flags": [
+    "converted_units",
+    "derived:dof"
+   ],
+   "notes": "Converted: height 5 ft 6 in, mass 66 lb, arm payload 18 lb, carry 55 lb (filed as total), lift 154 lb. dof = arms 14 + neck 3 + spine 2 + legs 12. Speed is max run speed (walking 1.4 m/s). Ownership price; also $499/month subscription; $200 deposit."
+  },
+  {
+   "id": "boston_dynamics_atlas",
+   "vendor": "Boston Dynamics",
+   "name": "Atlas",
+   "family": "Atlas",
+   "country": "US",
+   "category": "humanoid_legs",
+   "availability": "pilot",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1900,
+   "mass_kg": 90,
+   "n_arms": 2,
+   "dof": 56,
+   "reach_height_mm": 2300,
+   "payload_total_kg": 30,
+   "runtime_h": 4,
+   "sensors": "360-degree cameras, tactile sensing",
+   "interfaces": "Orbit fleet software; MES/WMS integration",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://bostondynamics.com/wp-content/uploads/2026/12/atlas-hero-2026-v2-scaled.jpg",
+     "page": "https://bostondynamics.com/products/atlas/",
+     "kind": "product"
+    },
+    {
+     "url": "https://bostondynamics.com/wp-content/uploads/2026/12/atlas-2026-poc-blog-1360x960-1.jpg",
+     "page": "https://bostondynamics.com/products/atlas/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://bostondynamics.com/products/atlas/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "dof": 0,
+    "payload_total_kg": 0,
+    "reach_height_mm": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "dof_includes_hands",
+    "doubt:reach_height_mm",
+    "doubt:payload_total_kg"
+   ],
+   "notes": "Electric Atlas. 'Reach 2.3 m' filed as reach_height_mm. Weight capacity 30 kg sustained, 50 kg instant, not said to be per arm. 56 DOF total includes hands."
+  },
+  {
+   "id": "agibot_a2_ultra",
+   "vendor": "AgiBot",
+   "name": "A2 Ultra",
+   "family": "A2",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "mass_kg": 69,
+   "arm_dof": 7,
+   "dof": 28,
+   "hand": "6-DOF five-finger hand",
+   "hand_dof": 6,
+   "speed_mps": 1.2,
+   "runtime_h": 1.5,
+   "compute": "16-core CPU + Jetson Orin 64 GB",
+   "sensors": "3D lidar, RGB-D, RGB and fisheye cameras, array microphone",
+   "interfaces": "Wi-Fi, 4G/5G",
+   "base_type": "biped",
+   "height_mm": 1690,
+   "width_mm": 750,
+   "length_mm": 300,
+   "n_arms": 2,
+   "payload_kg": 2,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cms-tos.agibot.com/legacy/agibot-en/en/public/static/index/en/images/A2_Ultra/banner.jpg",
+     "page": "https://www.agibot.com/products/A2_Ultra",
+     "kind": "product"
+    },
+    {
+     "url": "https://cms-tos.agibot.com/legacy/agibot-en/en/public/uploads/images/20260119/3a765e551447584dd9be797acbfc0436.jpg",
+     "page": "https://www.agibot.com/products/A2_Ultra",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agibot.com/products/A2_Ultra",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof"
+   ],
+   "notes": "Maker's total DOF 40 includes two 6-DOF hands; 28 filed. Max arm load about 2 kg. Runtime 1.5 h+ walking, 3 h standing. Battery 14.4 Ah, voltage not stated."
+  },
+  {
+   "id": "agibot_a2_lite",
+   "vendor": "AgiBot",
+   "name": "A2 Lite",
+   "family": "A2",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "mass_kg": 64,
+   "arm_dof": 5,
+   "dof": 23,
+   "speed_mps": 0.8,
+   "runtime_h": 1.5,
+   "compute": "16-core CPU",
+   "interfaces": "Wi-Fi",
+   "base_type": "biped",
+   "height_mm": 1690,
+   "width_mm": 750,
+   "length_mm": 300,
+   "n_arms": 2,
+   "payload_kg": 2,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cms-tos.agibot.com/legacy/agibot-en/en/public/static/index/en/images/A2_Ultra/banner.jpg",
+     "page": "https://www.agibot.com/products/A2_Ultra",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agibot.com/products/A2_Ultra",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:images"
+   ],
+   "notes": "No hands. Max arm load about 2 kg. Runtime 1.5 h+ walking, 4.5 h standing. Image is the A2 family banner (A2 Ultra)."
+  },
+  {
+   "id": "agibot_x2_neo",
+   "vendor": "AgiBot",
+   "name": "X2 Neo",
+   "family": "X2",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1310,
+   "width_mm": 460,
+   "length_mm": 210,
+   "mass_kg": 35,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 30,
+   "hand": "none standard; dexterous hands optional (10 active + 6 passive DOF)",
+   "reach_mm": 558,
+   "payload_kg": 1,
+   "speed_mps": 2.0,
+   "battery_Wh": 500,
+   "runtime_h": 2,
+   "sensors": "RGB camera, head touch sensor, microphone array",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cms-tos.agibot.com/content/x2-refresh-20261111/24bc5df84391cb61adb34eb7.webp",
+     "page": "https://www.agibot.com/products/X2",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agibot.com/products/X2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:speed_mps"
+   ],
+   "notes": "Arm payload up to 3 kg in specific poses, 1 kg or less over the full range (rated value filed). Speed 2 m/s measured in the lab, typically 0.8 m/s or less. Reach excludes end effector. Battery about 500 Wh, runtime about 2 h walking at 0.5 m/s."
+  },
+  {
+   "id": "agibot_x2_ultra",
+   "vendor": "AgiBot",
+   "name": "X2 Ultra",
+   "family": "X2",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1310,
+   "width_mm": 460,
+   "length_mm": 210,
+   "mass_kg": 39,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 31,
+   "hand": "none standard; dexterous hands optional (10 active + 6 passive DOF)",
+   "reach_mm": 558,
+   "payload_kg": 1,
+   "speed_mps": 2.0,
+   "battery_Wh": 500,
+   "runtime_h": 2,
+   "sensors": "RGB, stereo RGB, RGB-D and rear cameras, lidar, microphone array",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cms-tos.agibot.com/content/x2-refresh-20261111/24bc5df84391cb61adb34eb7.webp",
+     "page": "https://www.agibot.com/products/X2",
+     "kind": "product"
+    },
+    {
+     "url": "https://cms-tos.agibot.com/content/x2-refresh-20261111/e2d4ac06c35d26b7d4267951.webp",
+     "page": "https://www.agibot.com/products/X2",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agibot.com/products/X2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:speed_mps"
+   ],
+   "notes": "Arm payload up to 3 kg in specific poses, 1 kg or less over the full range (rated value filed). Speed 2 m/s measured in the lab, typically 0.8 m/s or less. Reach excludes end effector. Battery about 500 Wh, runtime about 2 h walking at 0.5 m/s."
+  },
+  {
+   "id": "agibot_x1",
+   "vendor": "AgiBot",
+   "name": "X1",
+   "family": "X1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "open_design",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1300,
+   "mass_kg": 33,
+   "n_arms": 2,
+   "payload_kg": 0.5,
+   "dof": 34,
+   "speed_mps": 1.0,
+   "runtime_h": 2,
+   "open_source": true,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cms-tos.agibot.com/legacy/agibot-en/en/public/static/index/en/images/prolx1-banner-img.png",
+     "page": "https://www.agibot.com/products/X1",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agibot.com/products/X1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "dof_includes_hands"
+   ],
+   "notes": "Maker: 34 active DOF (appears to include end effectors). Full-stack open-source platform."
+  },
+  {
+   "id": "agibot_a3",
+   "vendor": "AgiBot",
+   "name": "A3",
+   "family": "A3",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1730,
+   "mass_kg": 55,
+   "n_arms": 2,
+   "battery_Wh": 1152,
+   "runtime_h": 10,
+   "sensors": "UWB positioning, shoulder touch sensing",
+   "interfaces": "Wi-Fi, dual-SIM 5G",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cms-tos.agibot.com/legacy/agibot-en/en/public/static/index/en/images/A3/A3_One_img.png",
+     "page": "https://www.agibot.com/products/A3",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agibot.com/products/A3",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "Performance/entertainment humanoid. 'Maximum endurance' 10 h, dual hot-swap batteries."
+  },
+  {
+   "id": "agibot_g1",
+   "vendor": "AgiBot",
+   "name": "G1",
+   "family": "G1",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "wheeled chassis with waist lift",
+   "height_mm": 1800,
+   "mass_kg": 150,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 20,
+   "hand": "6-DOF hand or two-finger gripper",
+   "hand_dof": 6,
+   "payload_kg": 3,
+   "reach_height_mm": 2000,
+   "runtime_h": 4,
+   "compute": "Jetson AGX Orin 64 GB",
+   "sensors": "3 RGB-D and 5 fisheye cameras, lidar, six-axis force sensors on both arms",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cms-tos.agibot.com/legacy/agibot-en/en/public/static/index/en/images/pro-A2D/proA2DOne-img.png",
+     "page": "https://www.agibot.com/products/G1",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agibot.com/products/G1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "payload_kg": 0,
+    "reach_height_mm": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "Height 130-180 cm (lifting); 180 filed. Working height 'over 2 metres'. Arm span 70 cm. Runtime 4 h+."
+  },
+  {
+   "id": "agibot_g1_max",
+   "vendor": "AgiBot",
+   "name": "G1 MAX",
+   "family": "G1",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "four-wheel drive and steer chassis, lifting/tilting waist",
+   "height_mm": 1630,
+   "width_mm": 620,
+   "length_mm": 770,
+   "mass_kg": 230,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "payload_kg": 5,
+   "reach_height_mm": 2000,
+   "battery_Wh": 2000,
+   "runtime_h": 5,
+   "compute": "275 TOPS",
+   "sensors": "multiple depth and vision sensors, force control",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cms-tos.agibot.com/legacy/agibot-en/en/public/static/index/en/images/proA2WOne-img.png",
+     "page": "https://www.agibot.com/products/A2_W",
+     "kind": "product"
+    },
+    {
+     "url": "https://cms-tos.agibot.com/legacy/agibot-en/en/public/static/index/en/images/proA2WTwo-img.png",
+     "page": "https://www.agibot.com/products/A2_W",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agibot.com/products/A2_W",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "payload_kg": 0,
+    "reach_height_mm": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "Battery 2 kWh, hot-swappable. Operating height 0-2 m. Maker's 22 DOF 'can elevate and tilt' total not broken down; dof left empty."
+  },
+  {
+   "id": "pal_robotics_talos",
+   "vendor": "PAL Robotics",
+   "name": "TALOS",
+   "family": "TALOS",
+   "country": "ES",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1750,
+   "mass_kg": 95,
+   "n_arms": 2,
+   "payload_kg": 6,
+   "runtime_h": 1.5,
+   "hand": "gripper and head customisable",
+   "sensors": "joint torque sensors",
+   "interfaces": "ROS, ros_control, EtherCAT",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2024/04/TALOS-Robot.webp",
+     "page": "https://pal-robotics.com/robot/talos/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pal-robotics.com/robot/talos/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "payload_kg": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "Payload 6 kg with the arm fully stretched. Runtime 1.5 h walking, 3 h standby."
+  },
+  {
+   "id": "pal_robotics_kangaroo",
+   "vendor": "PAL Robotics",
+   "name": "KANGAROO",
+   "family": "KANGAROO",
+   "country": "ES",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped with linear actuators",
+   "height_mm": 1600,
+   "mass_kg": 65,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "payload_kg": 3,
+   "payload_total_kg": 25,
+   "speed_mps": 2.0,
+   "battery_Wh": 976,
+   "runtime_h": 3,
+   "hand": "parallel gripper (1 DOF), Seed RH8D or Inspire RH56 hand",
+   "compute": "2x Intel i7; optional NVIDIA Jetson",
+   "sensors": "4x Intel RealSense D435i, IMU/AHRS",
+   "interfaces": "ROS 2, EtherCAT, USB, Ethernet",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2025/10/KOO-7DoF-1-scaled.png",
+     "page": "https://pal-robotics.com/robot/kangaroo/",
+     "kind": "product"
+    },
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2025/01/FeturedImage_KOO-scaled.webp",
+     "page": "https://pal-robotics.com/robot/kangaroo/",
+     "kind": "product"
+    },
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2025/01/TechSpecsKOO-2-scaled.webp",
+     "page": "https://pal-robotics.com/robot/kangaroo/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pal-robotics.com/robot/kangaroo/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "payload_kg": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:mass_kg",
+    "payload_is_maximum"
+   ],
+   "notes": "7-DOF arm configuration filed. Mass given as 50-65 kg across configurations (65 filed, upper end). Total DOF 14-40 by configuration. Payload 3 kg arm fully extended; 25 kg two-arm. Speed and runtime from the maker's spec graphic (up to 2 m/s, 3 h)."
+  },
+  {
+   "id": "pal_robotics_tiago_pro",
+   "vendor": "PAL Robotics",
+   "name": "TIAGo Pro",
+   "family": "TIAGo",
+   "country": "ES",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "omnidirectional, 4 mecanum wheels, lifting torso",
+   "height_mm": 1550,
+   "width_mm": 500,
+   "length_mm": 720,
+   "mass_kg": 80,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 17,
+   "hand": "2x PAL parallel gripper; Allegro hand optional",
+   "hand_dof": 1,
+   "payload_kg": 3,
+   "runtime_h": 8,
+   "sensors": "RGB-D head camera, 2 lidars, arm torque sensing",
+   "interfaces": "ROS 2, EtherCAT",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2025/01/TIAGoPro_Sided1_Mobile-Manipulator_PAL-Robotics-1842x2048.webp",
+     "page": "https://pal-robotics.com/robot/tiago-pro/",
+     "kind": "product"
+    },
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2025/01/TIAGoPro_Frontal_Mobile-Manipulator_PAL-Robotics-1806x2048.webp",
+     "page": "https://pal-robotics.com/robot/tiago-pro/",
+     "kind": "product"
+    },
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2025/01/TechSpecs_TIAGoPro-ENG-scaled.webp",
+     "page": "https://pal-robotics.com/robot/tiago-pro/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pal-robotics.com/robot/tiago-pro/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "payload_kg": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof"
+   ],
+   "notes": "Height 1200-1550 mm (lifting torso). Maker's 23 DoF includes 4 base drive and 2 gripper DoF; 17 filed. Runtime 'up to 8 hours'. Speed not found."
+  },
+  {
+   "id": "booster_robotics_k1_geek",
+   "vendor": "Booster Robotics",
+   "name": "K1 Geek",
+   "family": "K1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 950,
+   "mass_kg": 19.5,
+   "n_arms": 2,
+   "arm_dof": 4,
+   "dof": 22,
+   "speed_mps": 2.0,
+   "runtime_h": 0.33,
+   "compute": "48 TOPS (dense)",
+   "sensors": "binocular camera, 9-axis IMU, microphone array",
+   "interfaces": "Wi-Fi 6, Bluetooth 5.2",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://fe-cdn.booster.tech/booster-official-website/release-0.1.31/_astro/robot-k1.Bjwl1Psx.webp",
+     "page": "https://www.booster.tech/booster-k1?target=en",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.booster.tech/booster-k1?target=en",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "2 Ah battery, about 20 min walking at 1.1 m/s. Height and mass approximate. Runtime converted to hours."
+  },
+  {
+   "id": "booster_robotics_k1_education",
+   "vendor": "Booster Robotics",
+   "name": "K1 Education",
+   "family": "K1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 950,
+   "mass_kg": 19.5,
+   "n_arms": 2,
+   "arm_dof": 4,
+   "dof": 22,
+   "speed_mps": 2.0,
+   "runtime_h": 1.17,
+   "compute": "117 TOPS",
+   "sensors": "binocular camera, 9-axis IMU, microphone array",
+   "interfaces": "Wi-Fi 6, Bluetooth 5.2",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://fe-cdn.booster.tech/booster-official-website/release-0.1.31/_astro/robot-k1.Bjwl1Psx.webp",
+     "page": "https://www.booster.tech/booster-k1?target=en",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.booster.tech/booster-k1?target=en",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "5 Ah battery, 70 min walking at 1.1 m/s; optional second battery. Height and mass approximate. Runtime converted to hours."
+  },
+  {
+   "id": "booster_robotics_k1_professional",
+   "vendor": "Booster Robotics",
+   "name": "K1 Professional",
+   "family": "K1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 950,
+   "mass_kg": 19.5,
+   "n_arms": 2,
+   "arm_dof": 4,
+   "dof": 22,
+   "speed_mps": 2.0,
+   "runtime_h": 1.17,
+   "compute": "200 TOPS",
+   "sensors": "binocular camera, 9-axis IMU, microphone array",
+   "interfaces": "Wi-Fi 6, Bluetooth 5.2",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://fe-cdn.booster.tech/booster-official-website/release-0.1.31/_astro/robot-k1.Bjwl1Psx.webp",
+     "page": "https://www.booster.tech/booster-k1?target=en",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.booster.tech/booster-k1?target=en",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "5 Ah battery, 70 min walking at 1.1 m/s. Height and mass approximate. Runtime converted to hours."
+  },
+  {
+   "id": "booster_robotics_t2",
+   "vendor": "Booster Robotics",
+   "name": "T2",
+   "family": "T2",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1400,
+   "mass_kg": 42,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 31,
+   "hand": "optional gripper or dexterous hand",
+   "payload_total_kg": 10,
+   "speed_mps": 3.0,
+   "battery_Wh": 480,
+   "runtime_h": 2,
+   "compute": "ARM processor, 375 TOPS",
+   "sensors": "binocular head and waist cameras, microphone array; lidar optional",
+   "interfaces": "Wi-Fi 6, Bluetooth 5.2, Ethernet, USB-C",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://fe-cdn.booster.tech/booster-official-website/release-0.1.31/_astro/robot-t2.DZUi1Dbz.webp",
+     "page": "https://www.booster.tech/booster-t2?target=en",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.booster.tech/booster-t2?target=en",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "payload_is_maximum"
+   ],
+   "notes": "Maximum dual-arm payload 10 kg. Battery 48 V x 10 Ah."
+  },
+  {
+   "id": "dexmate_vega_1_pro",
+   "vendor": "Dexmate",
+   "name": "Vega 1 Pro",
+   "family": "Vega",
+   "country": "US",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "omnidirectional base (4 drive DOF), 3-DOF folding torso",
+   "width_mm": 560,
+   "length_mm": 660,
+   "mass_kg": 135,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 20,
+   "hand": "DexGripper S or D, third-party end effectors",
+   "payload_kg": 5,
+   "reach_height_mm": 2260,
+   "runtime_h": 20,
+   "compute": "NVIDIA Jetson AGX Thor",
+   "sensors": "stereo RGB head camera, 2 lidars, 4 base RGB cameras",
+   "interfaces": "Python, C++, Rust APIs; USB, 5GbE",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cdn.sanity.io/images/b8xzly2c/production/f2f64eabd6bd2386832bb9b6f650607a81e84cec-1920x1080.png",
+     "page": "https://www.dexmate.com/product/vega-1-pro",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.sanity.io/images/b8xzly2c/production/e7a7ed95f887dbc71e6f88df30a7dccc5c82170b-1920x1125.png",
+     "page": "https://www.dexmate.com/product/vega-1-pro",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dexmate.com/product/vega-1-pro",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "reach_height_mm": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof",
+    "converted_units"
+   ],
+   "notes": "Maker's 24 DOF counts 4 base DOF; 20 filed. Payload 10+ lb (5 kg) per arm in any pose. Max height with arms raised 2.50 m; folded 660x560x660 mm (L x W x H)."
+  },
+  {
+   "id": "galbot_g1",
+   "vendor": "Galbot",
+   "name": "G1",
+   "family": "G1",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "four-wheel omnidirectional chassis with folding legs",
+   "height_mm": 1730,
+   "width_mm": 600,
+   "length_mm": 600,
+   "mass_kg": 92.5,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 21,
+   "hand": "interchangeable dexterous hand, suction cup or gripper",
+   "reach_mm": 710,
+   "payload_kg": 5,
+   "payload_total_kg": 10,
+   "reach_height_mm": 2100,
+   "speed_mps": 1.5,
+   "battery_Wh": 1440,
+   "runtime_h": 8,
+   "compute": "NVIDIA AGX Orin 64 GB, 275 TOPS",
+   "sensors": "stereo head camera, 4 torso RGB cameras, 2 wrist depth cameras, wrist F/T sensors, 3D lidar, 8 ultrasonic sensors",
+   "interfaces": "Wi-Fi, Bluetooth 5.2, USB 3.0, HDMI",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "http://www.galbot.com/_nuxt/g1-670w.BYUAn6RQ.jpg",
+     "page": "https://www.galbot.com/g1",
+     "kind": "product"
+    },
+    {
+     "url": "https://oss-cn-beijing.galbot.com/online/portal/website/posters/g1-hero.webp",
+     "page": "https://www.galbot.com/g1",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.galbot.com/g1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_total_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:battery_Wh"
+   ],
+   "notes": "Maximum height. Arm 710 mm shoulder centre to wrist centre; payload at wrist centre. Battery 48 V 30 Ah. 'Buy now' link; price not read."
+  },
+  {
+   "id": "galbot_s1",
+   "vendor": "Galbot",
+   "name": "S1",
+   "family": "S1",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "four-wheel steering omnidirectional chassis with lift",
+   "height_mm": 1793,
+   "width_mm": 730,
+   "length_mm": 730,
+   "mass_kg": 320,
+   "n_arms": 2,
+   "dof": 17,
+   "reach_mm": 920,
+   "payload_total_kg": 50,
+   "reach_height_mm": 2390,
+   "speed_mps": 1.5,
+   "battery_Wh": 2880,
+   "runtime_h": 8,
+   "compute": "NVIDIA AGX Orin 64 GB, 275 TOPS",
+   "sensors": "stereo head camera, 3 lidars, 2 chest depth cameras, 2 six-axis F/T sensors",
+   "interfaces": "Wi-Fi, Bluetooth 5.2, USB 3.0, Ethernet",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://oss-cn-beijing.galbot.com/online/portal/website/posters/s1-hero.webp",
+     "page": "https://www.galbot.com/s1",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.galbot.com/s1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_total_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0,
+    "arm_dof": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "payload_is_maximum",
+    "derived:arm_dof"
+   ],
+   "notes": "Arm 920 mm shoulder to wrist. Payload up to 50 kg with both arms. DOF: neck 2, arms 14, lift 1. Battery 48 V 30 Ah x 2.",
+   "arm_dof": 7
+  },
+  {
+   "id": "astribot_s1",
+   "vendor": "Astribot",
+   "name": "S1",
+   "family": "S1",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "wheeled base with lifting torso",
+   "height_mm": 1700,
+   "mass_kg": 80,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "payload_kg": 5,
+   "runtime_h": 4,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.astribot.com/index/s2test/index-s2-test.webp",
+     "page": "https://www.astribot.com/product",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.astribot.com/images/index/index-s1-o4-bg.webp",
+     "page": "https://www.astribot.com/product",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.astribot.com/product",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "payload_kg": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "Arm rated load 5 kg held level. Runtime 4-6 h (lower filed), can run plugged in. Arm span 1940 mm. End-effector speed 10 m/s or more (not base speed)."
+  },
+  {
+   "id": "limx_dynamics_oli",
+   "vendor": "LimX Dynamics",
+   "name": "Oli",
+   "family": "Oli",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1650,
+   "width_mm": 550,
+   "mass_kg": 55,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 31,
+   "hand": "optional 2-finger gripper (1 DOF), 3-finger (4 DOF) or 5-finger (6 DOF) hand",
+   "reach_mm": 700,
+   "payload_kg": 3,
+   "speed_mps": 1.39,
+   "runtime_h": 1.5,
+   "compute": "RK3588 + Orin NX 157 TOPS; optional AGX Orin backpack",
+   "sensors": "head and chest depth cameras, 6-axis IMU",
+   "interfaces": "Wi-Fi 6, Bluetooth, USB, Gigabit Ethernet, 5G",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://limx-video-oss.limxdynamics.com/limx-website/products/oli/oli-bg.webp",
+     "page": "https://www.limxdynamics.com/en/products/oli",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.limxdynamics.com/en/products/oli/spec",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.limxdynamics.com/en/products/oli",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "Mass 55 kg or less. reach_mm is arm length. Speed 5 km/h. 9500 mAh battery, voltage not stated. 'Oli EDU' configuration."
+  },
+  {
+   "id": "limx_dynamics_luna",
+   "vendor": "LimX Dynamics",
+   "name": "Luna",
+   "family": "Luna",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1600,
+   "width_mm": 470,
+   "mass_kg": 56,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "dof": 27,
+   "hand": "humanoid or fist hand; optional 6-DOF five-finger hand",
+   "reach_mm": 690,
+   "payload_kg": 3,
+   "speed_mps": 1.39,
+   "runtime_h": 4,
+   "compute": "2x RK3588",
+   "sensors": "RGB camera, 6-axis IMU",
+   "interfaces": "Wi-Fi 6, Bluetooth",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://limx-video-oss.limxdynamics.com/limx-website/products/luna/luna-6-2.png",
+     "page": "https://www.limxdynamics.com/en/products/luna",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.limxdynamics.com/en/products/luna/spec",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.limxdynamics.com/en/products/luna",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": "reach_mm is arm length with hand. Speed 5 km/h. 10000 mAh battery."
+  },
+  {
+   "id": "limx_dynamics_tron_2_mobile_manipulation",
+   "vendor": "LimX Dynamics",
+   "name": "TRON 2 Mobile Manipulation",
+   "family": "TRON 2",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped, point-foot or wheeled-leg (modular)",
+   "n_arms": 2,
+   "arm_dof": 7,
+   "reach_mm": 730,
+   "payload_kg": 3,
+   "speed_mps": 2.0,
+   "hand": "gripper (20 N, 85 mm) or dexterous hand",
+   "hand_dof": 1,
+   "sensors": "head, wrist and waist RGB-D cameras, IMU",
+   "compute": "optional Intel Core Ultra expansion module",
+   "interfaces": "Ethernet, USB 3.0, ROS 1/ROS 2",
+   "price_route": "rfq",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.limxdynamics.com/en/products/tron2/spec",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.limxdynamics.com/en/products/tron2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "doubt:speed_mps"
+   ],
+   "notes": "Modular robot; arms-on-legs configuration. Arm payload 3 kg rated, 5 kg fully extended. Reach 73 cm. Speed 2-3 m/s with sole legs, 3-5 m/s wheeled (lowest filed). Battery 46.8 V 9 Ah. Arms-only configuration would belong to arms. No picture of this configuration as a single robot found."
+  },
+  {
+   "id": "magiclab_magicbot_gen1",
+   "vendor": "MagicLab",
+   "name": "MagicBot Gen1",
+   "family": "MagicBot",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1740,
+   "width_mm": 580,
+   "length_mm": 280,
+   "mass_kg": 70,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "hand": "11-DOF hand, 6 active",
+   "hand_dof": 6,
+   "reach_mm": 800,
+   "speed_mps": 1.11,
+   "battery_Wh": 1350,
+   "runtime_h": 3,
+   "compute": "8-core CPU + 100 TOPS",
+   "sensors": "3D lidar, 2 depth cameras, 3 fisheye cameras, microphone array",
+   "interfaces": "Wi-Fi 6, 5G, Bluetooth 5.2",
+   "price_route": "rfq",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.magiclab.top/en/human",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "Maker says 42 active DOF without a clear breakdown including hands; dof left empty. Speed 'at least 4 km/h'. Reach shoulder to fingertip. Runtime 3-5 h. Page also quotes 7.5 kg single-arm load in marketing text (not filed)."
+  },
+  {
+   "id": "magiclab_magicbot_z1",
+   "vendor": "MagicLab",
+   "name": "MagicBot Z1",
+   "family": "MagicBot",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1369,
+   "width_mm": 422,
+   "length_mm": 200,
+   "mass_kg": 40,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "dof": 24,
+   "reach_mm": 500,
+   "payload_kg": 2,
+   "runtime_h": 2,
+   "compute": "8-core CPU",
+   "sensors": "3D lidar, depth camera, binocular fisheye camera, head touch sensor",
+   "interfaces": "Wi-Fi 6, Bluetooth 5.2",
+   "price_route": "rfq",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.magiclab.top/en/z1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": "Standard version. reach_mm is 'arm span approximately 0.5 m'. 10000 mAh battery, voltage not stated."
+  },
+  {
+   "id": "magiclab_magicbot_z1_development",
+   "vendor": "MagicLab",
+   "name": "MagicBot Z1 Development",
+   "family": "MagicBot",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1369,
+   "width_mm": 422,
+   "length_mm": 200,
+   "mass_kg": 40,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "dof": 24,
+   "hand": "optional 11-DOF tactile dexterous hand",
+   "reach_mm": 500,
+   "payload_kg": 3,
+   "runtime_h": 2,
+   "compute": "8-core CPU; optional high-compute module",
+   "sensors": "3D lidar, depth camera, binocular fisheye camera, head touch sensor",
+   "interfaces": "secondary development supported",
+   "price_route": "rfq",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.magiclab.top/en/z1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": "24-50 joints by options; optional 2 wrist DOF per arm."
+  },
+  {
+   "id": "ubtech_walker_s2",
+   "vendor": "UBTECH",
+   "name": "Walker S2",
+   "family": "Walker",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1760,
+   "mass_kg": 70,
+   "n_arms": 2,
+   "dof": 30,
+   "hand": "Gen-4 industrial dexterous hand, 11 DOF, tactile",
+   "hand_dof": 11,
+   "payload_total_kg": 15,
+   "speed_mps": 2.0,
+   "reach_height_mm": 1800,
+   "sensors": "binocular RGB stereo head, 4-microphone array",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://owebsite-cdn.ubtrobot.com/resources/image/2025/07/22/700558958612549.jpg",
+     "page": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+     "kind": "product"
+    },
+    {
+     "url": "https://owebsite-cdn.ubtrobot.com/resources/image/2025/07/25/701620707123269.png",
+     "page": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "payload_total_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "read_from_image",
+    "derived:dof",
+    "payload_is_maximum"
+   ],
+   "notes": "Maker's 52 DOF less two 11-DOF hands = 30. 15 kg handled within a 0-1.8 m workspace. Single-hand grasp 7.5 kg. Autonomous battery swap."
+  },
+  {
+   "id": "ubtech_walker_s1",
+   "vendor": "UBTECH",
+   "name": "Walker S1",
+   "family": "Walker",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1720,
+   "mass_kg": 76,
+   "n_arms": 2,
+   "hand": "dexterous hand with tactile arrays",
+   "payload_total_kg": 15,
+   "sensors": "panoramic fisheye and stereo cameras",
+   "interfaces": "ROSA 2.0",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://owebsite-cdn.ubtrobot.com/resources/image/2024/10/14/601115218272325.jpg",
+     "page": "https://www.ubtrobot.com/en/humanoid/products/walker-s1",
+     "kind": "product"
+    },
+    {
+     "url": "https://owebsite-cdn.ubtrobot.com/resources/image/2024/10/14/601089298387013.png",
+     "page": "https://www.ubtrobot.com/en/humanoid/products/walker-s1",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "payload_total_kg": 0
+   },
+   "flags": [
+    "read_from_image",
+    "payload_is_maximum"
+   ],
+   "notes": "Spec graphic: height 172 cm, weight 76 kg, load 15 kg."
+  },
+  {
+   "id": "ubtech_walker_tienkung",
+   "vendor": "UBTECH",
+   "name": "Walker Tienkung",
+   "family": "Walker Tienkung",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1700,
+   "mass_kg": 66,
+   "n_arms": 2,
+   "dof": 31,
+   "hand": "optional dexterous hand, 6 or 13 active DOF",
+   "compute": "NVIDIA Jetson AGX Thor, 2070 TOPS",
+   "sensors": "RGB-D camera + lidar head",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://owebsite-cdn.ubtrobot.com/resources/image/2026/11/11/869287449768005.png",
+     "page": "https://www.ubtrobot.com/en/ai-education/products/walker-tienkung",
+     "kind": "product"
+    },
+    {
+     "url": "https://owebsite-cdn.ubtrobot.com/resources/image/2026/11/24/873878240399429.png",
+     "page": "https://www.ubtrobot.com/en/ai-education/products/walker-tienkung",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ubtrobot.com/en/ai-education/products/walker-tienkung",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "dof": 0
+   },
+   "flags": [
+    "read_from_image"
+   ],
+   "notes": "Research/education platform. 3 waist and 2 head DOF."
+  },
+  {
+   "id": "humanoid_hmnd_01_alpha_wheeled",
+   "vendor": "Humanoid",
+   "name": "HMND 01 Alpha Wheeled",
+   "family": "HMND 01",
+   "country": "GB",
+   "category": "humanoid_wheels",
+   "availability": "pilot",
+   "seller_role": "maker",
+   "base_type": "wheeled base",
+   "height_mm": 2200,
+   "mass_kg": 300,
+   "n_arms": 2,
+   "hand": "12-DOF five-finger hand or 1-DOF parallel gripper",
+   "speed_mps": 2.0,
+   "payload_total_kg": 15,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://thehumanoid.ai/wp-content/uploads/2025/09/product.png",
+     "page": "https://thehumanoid.ai/hmnd-01-alpha-wheeled/",
+     "kind": "product"
+    },
+    {
+     "url": "https://thehumanoid.ai/wp-content/uploads/2026/08/photo_2026-08-07-15.04.00.jpeg",
+     "page": "https://thehumanoid.ai/hmnd-01-alpha-wheeled/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://thehumanoid.ai/hmnd-01-alpha-wheeled/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "doubt:payload_total_kg",
+    "doubt:mass_kg"
+   ],
+   "notes": "Early access. Page says payload 15 kg without saying per arm or total; weight reads 300 kg on the maker's page."
+  },
+  {
+   "id": "humanoid_hmnd_01_alpha_bipedal",
+   "vendor": "Humanoid",
+   "name": "HMND 01 Alpha Bipedal",
+   "family": "HMND 01",
+   "country": "GB",
+   "category": "humanoid_legs",
+   "availability": "pilot",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1790,
+   "mass_kg": 90,
+   "n_arms": 2,
+   "hand": "12-DOF five-finger hand or 1-DOF parallel gripper",
+   "speed_mps": 2.0,
+   "payload_total_kg": 15,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://thehumanoid.ai/wp-content/uploads/2026/02/Frame-1321316238-1.jpg",
+     "page": "https://thehumanoid.ai/hmnd-01-alpha-bipedal/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://thehumanoid.ai/hmnd-01-alpha-bipedal/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "doubt:payload_total_kg"
+   ],
+   "notes": "Payload 15 kg, per arm or total not stated."
+  },
+  {
+   "id": "agility_robotics_digit_5",
+   "vendor": "Agility Robotics",
+   "name": "Digit 5",
+   "family": "Digit",
+   "country": "US",
+   "category": "humanoid_legs",
+   "availability": "announced",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "n_arms": 2,
+   "hand": "swappable grippers",
+   "payload_total_kg": 23,
+   "reach_height_mm": 2200,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cdn.prod.website-files.com/68d6ca150ffa11fdc25d7575/698c88da0a3bf08e257409ea_80ed2951470859371c4f50dec21751bd_digit-profile.jpg",
+     "page": "https://www.agilityrobotics.com/solutions/digit-5",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agilityrobotics.com/solutions/digit-5",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "payload_total_kg": 0,
+    "reach_height_mm": 0
+   },
+   "flags": [
+    "doubt:payload_total_kg"
+   ],
+   "notes": "Payload 23 kg (50 lb), taken as two-arm. 'Reach 2.2 m' filed as reach height. Run to charge 10:1."
+  },
+  {
+   "id": "apptronik_apollo_2",
+   "vendor": "Apptronik",
+   "name": "Apollo 2",
+   "family": "Apollo",
+   "country": "US",
+   "category": "humanoid_legs",
+   "availability": "pilot",
+   "seller_role": "maker",
+   "base_type": "biped or wheeled base",
+   "n_arms": 2,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://cdn.prod.website-files.com/6a0dd86942776facbc2f6ba4%2F6a3c31aa4229fb0e38c437f1_Website-Header-v3-web_poster.0000000.jpg",
+     "page": "https://apptronik.com/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://apptronik.com/apollo/apollo-2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://apptronik.com/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0
+   },
+   "flags": [],
+   "notes": "Maker publishes no spec numbers on its pages. Offered with legs or wheels."
+  },
+  {
+   "id": "pollen_robotics_reachy_2",
+   "vendor": "Pollen Robotics",
+   "name": "Reachy 2",
+   "family": "Reachy",
+   "country": "FR",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "omnidirectional wheels",
+   "height_mm": 1360,
+   "mass_kg": 50,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "payload_kg": 3,
+   "sensors": "stereo and RGB-D cameras, lidar",
+   "interfaces": "ROS 2 Humble, Python SDK",
+   "open_source": true,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://pollen-robotics.com/assets/reachy2/vr-teleop.webp",
+     "page": "https://pollen-robotics.com/reachy-2/",
+     "kind": "product"
+    },
+    {
+     "url": "https://pollen-robotics.com/assets/og/og-reachy-2.jpg",
+     "page": "https://pollen-robotics.com/reachy-2/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pollen-robotics.com/reachy-2/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "payload_kg": 0
+   },
+   "flags": [],
+   "notes": "Height adjustable 136-166 cm (lowest filed). Weight 'up to 50 kg'. Payload about 3 kg per arm. Open: open hardware and software."
+  },
+  {
+   "id": "hexagon_robotics_aeon",
+   "vendor": "Hexagon Robotics",
+   "name": "AEON",
+   "family": "AEON",
+   "country": "CH",
+   "category": "humanoid_legs",
+   "availability": "pilot",
+   "seller_role": "maker",
+   "base_type": "wheeled-leg biped",
+   "height_mm": 1650,
+   "mass_kg": 60,
+   "n_arms": 2,
+   "dof": 34,
+   "speed_mps": 2.4,
+   "payload_total_kg": 8,
+   "runtime_h": 5,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://robotics.hexagon.com/wp-content/uploads/2026/10/humanoid-robotics-at-bmw-group-plant.jpg",
+     "page": "https://robotics.hexagon.com/product/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://robotics.hexagon.com/product/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "dof": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:payload_total_kg",
+    "doubt:dof"
+   ],
+   "notes": "Payload 8 kg constant, 15 kg short term; per arm or total not stated. Maker says 5 h autonomous work with self battery swap."
+  },
+  {
+   "id": "deep_robotics_dr02",
+   "vendor": "Deep Robotics",
+   "name": "DR02",
+   "family": "DR02",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1800,
+   "width_mm": 558,
+   "length_mm": 400,
+   "mass_kg": 68,
+   "n_arms": 2,
+   "arm_dof": 4,
+   "dof": 21,
+   "reach_mm": 680,
+   "payload_total_kg": 10,
+   "speed_mps": 1.0,
+   "runtime_h": 3,
+   "sensors": "wide-angle camera, microphone array",
+   "interfaces": "Ethernet, 72 V power, OTA",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.deeprobotics.cn/en/bocupload/2026/09/22/17900622475073a35fx.webp",
+     "page": "https://www.deeprobotics.cn/en/products/detail/5.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.deeprobotics.cn/en/bocupload/2026/09/28/17905964073689imbrl.webp",
+     "page": "https://www.deeprobotics.cn/en/products/detail/5.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.deeprobotics.cn/en/products/detail/5.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:payload_total_kg"
+   ],
+   "notes": "Standard version, IP66. reach_mm is arm length without end effector. 'Continuous payload 10 kg', per arm not stated. Max operating speed 1 m/s; 4 m/s tested."
+  },
+  {
+   "id": "deep_robotics_dr02_pro",
+   "vendor": "Deep Robotics",
+   "name": "DR02 Pro",
+   "family": "DR02",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1800,
+   "width_mm": 558,
+   "length_mm": 400,
+   "mass_kg": 78,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 31,
+   "hand": "gripper or dexterous hand options",
+   "reach_mm": 680,
+   "payload_total_kg": 10,
+   "speed_mps": 1.0,
+   "runtime_h": 3,
+   "compute": "industrial processor + AI processor",
+   "sensors": "lidar, 3 depth cameras, wide-angle camera",
+   "interfaces": "Ethernet, 72 V power, OTA",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.deeprobotics.cn/en/bocupload/2026/09/22/17900622475073a35fx.webp",
+     "page": "https://www.deeprobotics.cn/en/products/detail/5.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.deeprobotics.cn/en/products/detail/5.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:payload_total_kg"
+   ],
+   "notes": "Higher version on the same datasheet page (the one with 7-DOF arms), IP66."
+  },
+  {
+   "id": "dobot_atom_max",
+   "vendor": "Dobot",
+   "name": "Atom Max",
+   "family": "Atom",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 29,
+   "hand": "6-DOF five-finger dexterous hands",
+   "hand_dof": 6,
+   "compute": "1500 TOPS",
+   "sensors": "RealSense D455, binocular camera, 3D lidar",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2025/06/atom/Max.png",
+     "page": "https://www.dobot-robots.com/products/humanoid-robots/atom.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.dobot-robots.com/media/upload/2025/06/atom/discover1.jpeg",
+     "page": "https://www.dobot-robots.com/products/humanoid-robots/atom.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dobot-robots.com/products/humanoid-robots/atom.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0
+   },
+   "flags": [
+    "derived:dof",
+    "dof_includes_hands"
+   ],
+   "notes": "Maker states 41 DOF; less two 6-DOF hands = 29."
+  },
+  {
+   "id": "engineai_pm01_education",
+   "vendor": "EngineAI",
+   "name": "PM01 Education",
+   "family": "PM01",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1400,
+   "width_mm": 540,
+   "length_mm": 253,
+   "mass_kg": 44,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "dof": 24,
+   "reach_mm": 470,
+   "speed_mps": 2.0,
+   "runtime_h": 2,
+   "compute": "optional Jetson Orin NX 16G",
+   "sensors": "two binocular cameras",
+   "price_route": "rfq",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://en.engineai.com.cn/product-pm01",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "Speed 'over 2 m/s'. reach_mm is single arm length. Pictures not filed: maker's image server refused the request."
+  },
+  {
+   "id": "engineai_t800",
+   "vendor": "EngineAI",
+   "name": "T800",
+   "family": "T800",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1730,
+   "mass_kg": 83,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "dof": 29,
+   "hand": "optional dexterous hands",
+   "reach_mm": 600,
+   "payload_kg": 5,
+   "speed_mps": 2.0,
+   "runtime_h": 3,
+   "compute": "Jetson Orin 64G + RK3588S",
+   "sensors": "depth camera, 3D lidar",
+   "price_route": "rfq",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://en.engineai.com.cn/product-t800.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "doubt:payload_kg"
+   ],
+   "notes": "Mass '83 kg+', DOF 25-43 by version (29 without dexterous hands), 7-DOF arm optional. 5 kg is the hand payload figure."
+  },
+  {
+   "id": "neura_robotics_4ne1_gen_3",
+   "vendor": "NEURA Robotics",
+   "name": "4NE1 Gen 3",
+   "family": "4NE1",
+   "country": "DE",
+   "category": "humanoid_legs",
+   "availability": "preorder",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1800,
+   "mass_kg": 80,
+   "n_arms": 2,
+   "speed_mps": 1.39,
+   "price_route": "rfq",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://neura-robotics.com/products/4ne1/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "speed_mps": 0
+   },
+   "flags": [],
+   "notes": "Page says payload 10-20 kg without saying per arm or total (not filed). Speed 5 km/h. No single-robot picture found."
+  },
+  {
+   "id": "enchanted_tools_mirokai",
+   "vendor": "Enchanted Tools",
+   "name": "Mirokai",
+   "family": "Mirokai",
+   "country": "FR",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "rolling globe base",
+   "n_arms": 2,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://images.prismic.io/enchanted-tools/KgH5as6wolUBfiM9_Miroka_Newdesign_buy.png",
+     "page": "https://enchanted.tools/buy-mirokai",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://enchanted.tools/buy-mirokai",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0
+   },
+   "flags": [],
+   "notes": "Social robot for care settings; no spec numbers found on the maker's pages."
+  },
+  {
+   "id": "uc_berkeley_berkeley_humanoid_lite",
+   "vendor": "UC Berkeley",
+   "name": "Berkeley Humanoid Lite",
+   "family": "Berkeley",
+   "country": "US",
+   "category": "humanoid_legs",
+   "availability": "open_design",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "n_arms": 2,
+   "open_source": true,
+   "price_usd": 5000,
+   "price_route": "diy",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://lite.berkeley-humanoid.org/static/berkeley-humaonid-lite-cover.png",
+     "page": "https://lite.berkeley-humanoid.org/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://lite.berkeley-humanoid.org/",
+     "kind": "paper",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "notes": "Hardware cost stated as under 5,000 USD. Open: open hardware, firmware and training code."
+  },
+  {
+   "id": "stanford_toddlerbot",
+   "vendor": "Stanford",
+   "name": "ToddlerBot",
+   "family": "ToddlerBot",
+   "country": "US",
+   "category": "humanoid_legs",
+   "availability": "open_design",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 560,
+   "mass_kg": 3.4,
+   "n_arms": 2,
+   "open_source": true,
+   "price_usd": 6000,
+   "price_route": "diy",
+   "price_date": "2026-12-22",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://toddlerbot.github.io/",
+     "kind": "paper",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "notes": "Total cost stated as under 6,000 USD. Open: open hardware (3D printed) and software."
+  },
+  {
+   "id": "galaxea_r1",
+   "vendor": "Galaxea",
+   "name": "R1",
+   "family": "R1",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "three-wheel steering (swerve) chassis with 4-DOF torso",
+   "height_mm": 1700,
+   "width_mm": 675,
+   "mass_kg": 96,
+   "n_arms": 2,
+   "arm_dof": 6,
+   "dof": 16,
+   "hand": "Galaxea G1 parallel gripper (100 N, 100 mm)",
+   "hand_dof": 1,
+   "reach_mm": 700,
+   "payload_kg": 2.5,
+   "reach_height_mm": 2000,
+   "battery_Wh": 1680,
+   "compute": "up to 550 TOPS",
+   "sensors": "stereo head camera, 2 wrist cameras, 5 chassis cameras, 360-degree lidar",
+   "interfaces": "Ethernet, USB",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://userguide-galaxea.github.io/Product_User_Guide/Introducing_Galaxea_Robot/product_images_video/R1PRO_title.png",
+     "page": "https://userguide-galaxea.github.io/Product_User_Guide/Introducing_Galaxea_Robot/product_info/R1/",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Galaxea",
+     "name": "A1",
+     "kind": "includes",
+     "note": "Two Galaxea A1 6-DOF arms.",
+     "source": "https://userguide-galaxea.github.io/Product_User_Guide/Guide/R1/Hardware_Guide/"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://userguide-galaxea.github.io/Product_User_Guide/Guide/R1/Hardware_Guide/",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://userguide-galaxea.github.io/Product_User_Guide/Introducing_Galaxea_Robot/product_info/R1/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "reach_height_mm": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:dof"
+   ],
+   "notes": "Arm payload rated 2.5 kg at 0.5 m, 5 kg max. Maker's 24 DOF counts 6 chassis and 2 grippers; 16 filed (torso 4 + arms 12). Reach 700 mm per arm, 860 mm with gripper."
+  },
+  {
+   "id": "rainbow_robotics_rb_y1_a",
+   "vendor": "Rainbow Robotics",
+   "name": "RB-Y1 A",
+   "family": "RB-Y1",
+   "country": "KR",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "differential wheels",
+   "mass_kg": 131,
+   "battery_Wh": 1250,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 24,
+   "reach_mm": 600,
+   "payload_kg": 3,
+   "speed_mps": 1.5,
+   "hand": "1-DOF gripper",
+   "interfaces": "ROS 2, C++/Python SDK",
+   "price_route": "rfq",
+   "open_source": true,
+   "images": [
+    {
+     "url": "https://rainbow-robotics.com/wp-content/uploads/2026/06/rby-332-transparent.png",
+     "page": "https://rainbow-robotics.com/products/rb-y1/",
+     "kind": "product"
+    },
+    {
+     "url": "https://rainbow-robotics.com/wp-content/uploads/rainbow-media-kit/2026-08/rby-rb-y1-front-1024x1024.png",
+     "page": "https://rainbow-robotics.com/products/rb-y1/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://rainbow-robotics.com/products/rb-y1/",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0
+   },
+   "flags": [],
+   "notes": "Reach 600 mm to wrist, hand extra. Battery 50 V 25 Ah. Payload per arm. Open: SDK on GitHub; URDF/MJCF/USD models."
+  },
+  {
+   "id": "rainbow_robotics_rb_y1_m",
+   "vendor": "Rainbow Robotics",
+   "name": "RB-Y1 M",
+   "family": "RB-Y1",
+   "country": "KR",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "mecanum (omnidirectional) wheels",
+   "mass_kg": 170,
+   "battery_Wh": 2500,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 24,
+   "reach_mm": 600,
+   "payload_kg": 3,
+   "speed_mps": 1.5,
+   "hand": "1-DOF gripper",
+   "interfaces": "ROS 2, C++/Python SDK",
+   "price_route": "rfq",
+   "open_source": true,
+   "images": [
+    {
+     "url": "https://rainbow-robotics.com/wp-content/uploads/2026/06/rby-332-transparent.png",
+     "page": "https://rainbow-robotics.com/products/rb-y1/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://rainbow-robotics.com/products/rb-y1/",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0
+   },
+   "flags": [],
+   "notes": "Mecanum version. Reach 600 mm to wrist, hand extra. Battery 50 V 50 Ah. Payload per arm. Open: SDK on GitHub; URDF/MJCF/USD models."
+  },
+  {
+   "id": "unitree_g1",
+   "vendor": "Unitree",
+   "name": "G1",
+   "family": "G1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1320,
+   "width_mm": 450,
+   "length_mm": 200,
+   "mass_kg": 35,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "dof": 23,
+   "reach_mm": 450,
+   "payload_kg": 2,
+   "runtime_h": 2,
+   "compute": "8-core CPU",
+   "sensors": "Depth camera + 3D LiDAR, 4-microphone array",
+   "interfaces": "Wi-Fi 6, Bluetooth 5.2; no secondary development",
+   "open_source": false,
+   "price_usd": 13500,
+   "price_route": "card",
+   "price_orig": 13500,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/5e100d4349924287869c7f1ff6c0316b_2740x1720.jpg",
+     "page": "https://www.unitree.com/g1",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.unitree.com/images/5378760356e14e25be18bd24a3d49660_2740x1720.jpg",
+     "page": "https://www.unitree.com/g1",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.unitree.com/images/a20ba1ebc0724df8a8135744dee8bbea_2740x1720.jpg",
+     "page": "https://www.unitree.com/g1",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/g1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "runtime_h": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": "Price excludes tax and shipping. Arm span 'approx. 0.45 m' filed as reach_mm; the maker does not define the end points. Folded 690x450x300 mm. 9000 mAh battery, voltage not stated."
+  },
+  {
+   "id": "unitree_g1_edu",
+   "vendor": "Unitree",
+   "name": "G1 EDU",
+   "family": "G1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1320,
+   "width_mm": 450,
+   "length_mm": 200,
+   "mass_kg": 35,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "dof": 23,
+   "hand": "optional Dex3-1 three-finger hand",
+   "hand_dof": 7,
+   "reach_mm": 450,
+   "payload_kg": 3,
+   "runtime_h": 2,
+   "compute": "8-core CPU; optional Jetson Orin",
+   "sensors": "Depth camera + 3D LiDAR, 4-microphone array",
+   "interfaces": "Wi-Fi 6, Bluetooth 5.2; secondary development SDK",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/5e100d4349924287869c7f1ff6c0316b_2740x1720.jpg",
+     "page": "https://www.unitree.com/g1",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.unitree.com/images/5378760356e14e25be18bd24a3d49660_2740x1720.jpg",
+     "page": "https://www.unitree.com/g1",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.unitree.com/images/a20ba1ebc0724df8a8135744dee8bbea_2740x1720.jpg",
+     "page": "https://www.unitree.com/g1",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "grippers",
+     "vendor": "Unitree",
+     "name": "Dex3-1",
+     "kind": "pairs_with",
+     "note": "Optional three-finger hand.",
+     "source": "https://www.unitree.com/g1"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/g1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": "Maker gives 23-43 total joints (with optional waist, wrist and hand joints); base 23 filed. Mass 'approx. 35 kg+'. Optional 2 wrist joints raise arm_dof to 7."
+  },
+  {
+   "id": "unitree_g1_d_flagship",
+   "vendor": "Unitree",
+   "name": "G1-D Flagship",
+   "family": "G1",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "differential-drive wheeled chassis with lifting column",
+   "height_mm": 1260,
+   "width_mm": 525,
+   "length_mm": 570,
+   "mass_kg": 90,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 19,
+   "hand": "optional two-finger gripper, three-finger or five-finger hand",
+   "payload_kg": 4,
+   "reach_height_mm": 2000,
+   "speed_mps": 1.5,
+   "runtime_h": 6,
+   "compute": "8-core CPU; optional Jetson Orin",
+   "sensors": "binocular head camera, chest camera, chassis LiDAR, depth camera, bumpers",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/91ebf8c507db4ae1b0072d7f2fd7f438_494x1146.png",
+     "page": "https://www.unitree.com/G1-D",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.unitree.com/images/19218eeb265c4b6eab1c00949e06fa9a_1474x1298.png",
+     "page": "https://www.unitree.com/G1-D",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/G1-D",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": "Height 1260 mm at minimum column, 1680 mm at maximum. Maker's 21 DOF includes 2 chassis drive DOF; 19 filed (includes 1 lift column). Batteries 9 Ah (upper) and 30 Ah (chassis), voltage not stated. The G1-D Standard has a manually pushed chassis and G1-A a fixed base: both belong to arms."
+  },
+  {
+   "id": "unitree_h1",
+   "vendor": "Unitree",
+   "name": "H1",
+   "family": "H1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1805,
+   "width_mm": 570,
+   "length_mm": 220,
+   "mass_kg": 47,
+   "n_arms": 2,
+   "arm_dof": 4,
+   "speed_mps": 3.3,
+   "battery_Wh": 864,
+   "compute": "Intel Core i5 + i7; optional Orin NX",
+   "sensors": "3D LiDAR + depth camera",
+   "hand": "optional",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://oss-global-cdn.unitree.com/static/01f822261bb84dea8e54b32d0e2cbb0b_1920x1080.jpg",
+     "page": "https://www.unitree.com/h1",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.unitree.com/images/fdff7695f62b42b89b2459a3a4405118_400x400.png",
+     "page": "https://www.unitree.com/h1",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/h1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:height_mm"
+   ],
+   "notes": "Height is the maker's (1520+285) mm; also stated 'about 180 cm'. Arm length 338 mm (not a full reach), not filed."
+  },
+  {
+   "id": "unitree_h1_2",
+   "vendor": "Unitree",
+   "name": "H1-2",
+   "family": "H1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1788,
+   "width_mm": 510,
+   "length_mm": 287,
+   "mass_kg": 70,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 27,
+   "reach_mm": 685,
+   "payload_kg": 7,
+   "battery_Wh": 864,
+   "compute": "Intel Core i5 + i7; optional up to 3 Orin NX",
+   "sensors": "3D LiDAR + depth camera",
+   "hand": "optional Dex5-1 or other hands",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/3acae84730004063af2d60d36a4b6956_389x225.png",
+     "page": "https://www.unitree.com/h1",
+     "kind": "product"
+    }
+   ],
+   "related": [
+    {
+     "lib": "grippers",
+     "vendor": "Unitree",
+     "name": "Dex5-1",
+     "kind": "pairs_with",
+     "note": "Optional five-finger hand.",
+     "source": "https://www.unitree.com/h1"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/h1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:height_mm"
+   ],
+   "notes": "Height is (1503+285) mm. reach_mm is the maker's total arm length. Arm load rated about 7 kg, peak about 21 kg. Speed only given as '<2 m/s', not filed."
+  },
+  {
+   "id": "unitree_h2",
+   "vendor": "Unitree",
+   "name": "H2",
+   "family": "H2",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1820,
+   "width_mm": 456,
+   "length_mm": 218,
+   "mass_kg": 70,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 31,
+   "reach_mm": 690,
+   "payload_kg": 7,
+   "battery_Wh": 972,
+   "runtime_h": 3,
+   "compute": "Intel Core i5 + i7; optional high-power module (e.g. Jetson Thor)",
+   "sensors": "wide-field binocular camera, microphone array",
+   "price_usd": 29900,
+   "price_route": "card",
+   "price_orig": 29900,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/32686742408341c5af3b5dc2f4c85b0e_3840x2160.jpg",
+     "page": "https://www.unitree.com/H2",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.unitree.com/images/cab91f8a6c024197a4641d342ec44895_3840x2160.jpg",
+     "page": "https://www.unitree.com/H2",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/H2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [],
+   "notes": "Price excludes tax and shipping. reach_mm is forearm plus upper arm length. Arm load rated about 7 kg, peak about 15 kg."
+  },
+  {
+   "id": "unitree_r1_air",
+   "vendor": "Unitree",
+   "name": "R1 AIR",
+   "family": "R1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1230,
+   "width_mm": 357,
+   "length_mm": 190,
+   "mass_kg": 27,
+   "n_arms": 2,
+   "arm_dof": 4,
+   "dof": 20,
+   "reach_mm": 420,
+   "runtime_h": 1,
+   "compute": "8-core CPU",
+   "sensors": "monocular camera, 4-microphone array",
+   "price_usd": 4900,
+   "price_route": "card",
+   "price_orig": 4900,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/627867c4198c4796b0e474f953b8f903_800x800.png",
+     "page": "https://www.unitree.com/R1",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.unitree.com/images/8e4b720597e04e1192d978d3bfac9af0_1851x2910.png",
+     "page": "https://www.unitree.com/R1",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/R1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "runtime_h": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [],
+   "notes": "Price excludes tax and shipping. reach_mm is forearm plus upper arm length. Maker lists 'about 3-5 kg' under arm torque, without per-arm or pose basis; not filed."
+  },
+  {
+   "id": "unitree_r1",
+   "vendor": "Unitree",
+   "name": "R1",
+   "family": "R1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1230,
+   "width_mm": 357,
+   "length_mm": 190,
+   "mass_kg": 29,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "dof": 26,
+   "reach_mm": 420,
+   "runtime_h": 1,
+   "compute": "8-core CPU",
+   "sensors": "binocular camera, 4-microphone array",
+   "price_usd": 5900,
+   "price_route": "card",
+   "price_orig": 5900,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/627867c4198c4796b0e474f953b8f903_800x800.png",
+     "page": "https://www.unitree.com/R1",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.unitree.com/images/8e4b720597e04e1192d978d3bfac9af0_1851x2910.png",
+     "page": "https://www.unitree.com/R1",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/R1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "runtime_h": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [],
+   "notes": "Price excludes tax and shipping. reach_mm is forearm plus upper arm length. Maker lists 'about 3-5 kg' under arm torque, without per-arm or pose basis; not filed."
+  }
+ ]
+}

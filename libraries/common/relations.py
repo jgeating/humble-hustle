@@ -23,6 +23,8 @@ import re
 import sys
 
 LIBS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, LIBS)
+from common import moved  # noqa: E402
 EDGES = os.path.join(LIBS, "common", "relations.json")
 # lib -> (built data file, rows key or None for a bare list, explorer folder, site page)
 SOURCES = {
@@ -31,6 +33,7 @@ SOURCES = {
     "arms": ("arms/data/arms.json", "arms", "arms/explorer", "/libraries/arms/"),
     "extrusions": ("extrusions/data/extrusions.json", "profiles", "extrusions/explorer", "/libraries/extrusions/"),
     "fans": ("fans/data/fans.json", "fans", "fans/explorer", "/libraries/fans/"),
+    "robots": ("robots/data/robots.json", "robots", "robots/explorer", "/libraries/robots/"),
     "grippers": ("grippers/data/grippers.json", "grippers", "grippers/explorer", "/libraries/grippers/"),
     "collectors": ("collectors/data/collectors.json", "collectors", "collectors/explorer", "/libraries/collectors/"),
     "gearboxes": ("gearboxes/data/gearboxes.json", "gearboxes", "gearboxes/explorer", "/libraries/gearboxes/"),
@@ -59,6 +62,13 @@ def resolve(rows, end, same=None):
     """{lib, id} or {lib, vendor, name} -> (lib, id or None, name, vendor). same: {lib: {duplicate id: kept id}}.
     A 1:1 product the actuator sweeps found now lives on the motor page (owner 2026-12-18), so an actuators end
     that only the motors have resolves there."""
+    to = moved.redirect(end.get("lib"), end.get("id"))   # a record that moved to the robots library
+    if to and to in rows.get("robots", {}):
+        return _resolve(rows, {"lib": "robots", "id": to}, same)
+    if moved.table(end.get("lib")) and not end.get("id"):   # named, not in its library: it may have moved
+        got = _resolve(rows, end, same)
+        alt = got if got[1] else _resolve(rows, {**end, "lib": "robots"}, same)
+        return alt if alt[1] else got
     if end.get("lib") == "actuators":
         mid, acts, mots = end.get("id"), rows.get("actuators", {}), rows.get("motors", {})
         if mid and mid not in acts and mid in mots:
@@ -88,6 +98,12 @@ def _resolve(rows, end, same=None):
         v = r.get("vendor") or r.get("maker")
         if slug(v) + ":" + slug(r.get("name")) == want:
             return lib, r["id"], r.get("name"), v
+    # "Unitree" and "Unitree Robotics": the maker's first word and the whole model name, when only one record fits
+    first = lambda v: slug(str(v or "").split(" ")[0])   # noqa: E731
+    near = [r for r in lib_rows.values() if first(r.get("vendor") or r.get("maker")) == first(end.get("vendor"))
+            and slug(r.get("name")) == slug(end.get("name"))]
+    if len(near) == 1:
+        return lib, near[0]["id"], near[0].get("name"), near[0].get("vendor") or near[0].get("maker")
     return lib, None, end.get("name"), end.get("vendor")
 
 
@@ -95,7 +111,7 @@ def edges(rows, conf):
     out = list(conf.get("edges", []))
     for lib, lib_rows in rows.items():
         for r in lib_rows.values():
-            for j in r.get("joints") or []:   # arms: joints linked to the actuator registry by build_arms.py
+            for j in r["joints"] if isinstance(r.get("joints"), list) else []:   # arms: joints linked to the actuator registry by build_arms.py (a number on a hand)
                 link = j.get("actuator_link") if isinstance(j, dict) else None
                 if link and link.get("id"):
                     out.append({"a": {"lib": lib, "id": r["id"]}, "b": {"lib": "actuators", "id": link["id"]}, "kind": "uses",
@@ -122,6 +138,8 @@ def build(check=False):
             a, b = resolve(rows, e["a"], same), resolve(rows, e["b"], same)
         except ValueError as x:
             problems.append(str(x))
+            continue
+        if a[1] and a[:2] == b[:2]:   # a link that a move turned back on itself
             continue
         if e["kind"] not in KINDS:
             problems.append(f"unknown kind {e['kind']!r}")

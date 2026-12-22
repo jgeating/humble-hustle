@@ -39,7 +39,7 @@ THUMBS = {"actuators": "explorer/thumbs.json", "arms": "arms/explorer/thumbs.jso
           "fans": "fans/explorer/thumbs.json", "extrusions": "extrusions/explorer/thumbs.json",
           "gearboxes": "gearboxes/explorer/thumbs.json",
           "linear_transmissions": "linear_transmissions/explorer/thumbs.json",
-          "grippers": "grippers/explorer/thumbs.json", "collectors": "collectors/explorer/thumbs.json"}
+          "robots": "robots/explorer/thumbs.json", "grippers": "grippers/explorer/thumbs.json", "collectors": "collectors/explorer/thumbs.json"}
 
 
 def main():

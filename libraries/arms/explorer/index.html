@@ -18,7 +18,7 @@
 "use strict";
 const D = (k) => (r) => r.derived && r.derived[k];
 const CAT = { industrial: "#3b7be0", cobot: "#14a596", research: "#8b5cf6", open_hobby: "#ea7f1c", humanoid: "#db3f86", mobile_manip: "#c08a0c", other: "#9aa4a0" };
-const CATN = { industrial: "Industrial", cobot: "Cobot", research: "Research", open_hobby: "Hobby and open source", humanoid: "Humanoid", mobile_manip: "Mobile manipulator", other: "Other" };
+const CATN = { industrial: "Industrial", cobot: "Cobot", research: "Research", open_hobby: "Hobby and open source", humanoid: "For humanoids", mobile_manip: "For mobile robots", other: "Other" };
 const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
 const pic = (r) => TH && TH.by_id[r.id] ? `<img alt="" src="${TH.img[TH.by_id[r.id]]}" style="max-width:240px;max-height:160px;display:block;margin-bottom:4px">` : "";

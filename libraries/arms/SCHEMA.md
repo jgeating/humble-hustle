@@ -8,7 +8,9 @@ Owner request 2026-12-13: a sourced library of robot arms, built the same way as
 
 Serial robot arms sold or published as a complete arm (with or without its controller): industrial
 6-axis and SCARA/4-axis, collaborative arms, research arms, open-source and hobby arms, humanoid arms
-sold as a unit, and arms sold for mobile manipulators. Grippers alone, delta/parallel robots, gantries
+sold as a unit, and arms sold for mobile manipulators. Fixed dual-arm robots stay here. A robot that drives or walks
+by itself, and an arm that is only sold as part of one, belongs in `../robots/` (owner, 2026-12-22: no product in both;
+the rule and the test are in `../robots/SCHEMA.md`). Grippers alone, delta/parallel robots, gantries
 and exoskeletons are out of scope (keep a delta if found, `category: "other"`, flag `out_of_scope:delta`).
 
 ## One record (JSON)
