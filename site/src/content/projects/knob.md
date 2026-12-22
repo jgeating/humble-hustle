@@ -1,65 +1,119 @@
 ---
-title: "Knob (Viscous-Damped Lamp Dimmer)"
-status: "agentically authored overview - placeholder until human authoring"
+title: "Knob"
 ---
 
-*2026 · Flush 2 in (50.8 mm) rotary dimmer mechanism and circular 12 V controller PCB for a minimalist wooden lamp.*
+<link rel="stylesheet" href="/projects/penny.css">
 
-![Annotated CAD cross-section of the V2 flush wooden dimmer knob showing the turned wood faceplate, blind magnetic carrier, nested bearings, damping grease chamber, and circular rear PCB.](./img/knob-v2-section.jpg)
+<div class="pn-split">
+<div class="pn-lede">
 
-*Early V2 cartridge architecture tucking the turned wood knob, magnetic quick-release carrier, bearings, damping-grease chamber, and circular 12 V controller board inside a 2-inch lamp bore.*
+A dimmer knob meant to turn like the focus ring on an old camera lens: smooth, steady and never loose. It fits a 2 inch hole, and it now has a lamp designed around it.
 
-## The goal: manual-lens feel on a wooden lamp
+<div class="pn-tiles">
+<div><b>No looseness</b><span>designed with no gap in any joint between your fingers and the bearing</span></div>
+<div><b>300°</b><span>of travel, with a click at off and a hard stop at each end</span></div>
+<div><b>One flexing part</b><span>makes the friction and takes up the play</span></div>
+<div><b>0.8 mm</b><span>between a magnet and the chip that reads the angle; they never touch</span></div>
+</div>
 
-Off-the-shelf rotary dimmers ruin minimalist hardware in two ways: potentiometers feel scratchy and light, and integrated push-click switches have sloppy overtravel right past the click.
+*The knob's circuit board has been made. The lamp is designed and ready to print, but not built.*
 
-For a solid-wood table lamp (powered by an internal 120 V AC to 12 V DC base supply driving a high-output GY6.35 bulb cooled by 1/8–1/4 in natural-convection airflow gaps), the target was a flush wooden knob that feels like the focus ring on an old manual cinema lens:
+</div>
+<div>
 
-- **Pure fluid drag (20–50 mN·m running torque)** with minimal static-to-sliding stiction drop.
-- **Zero mechanical contact in the sensor:** an on-axis diametric N35H magnet (Ø8 × 3 mm) read across a 1.5 mm air gap by a 14-bit AS5047P contactless magnetic encoder, so the only thing your fingers feel is the damper and 1/32 in (0.8 mm) felt end-stops.
-- **Zero visible fasteners:** the turned wooden cap glues onto a 3-lobed 3D-printed kinematic carrier and snaps blindly onto a central pot magnet.
+![The lamp: a green cylinder with a large black knob on its front and a glowing white shade on top.](./img/knob-lamp.jpg)
 
-![3-lobed kinematic carrier and blind magnetic snap-in assembly for the turned wooden faceplate.](./img/knob-carrier.jpg)
+*The lamp, 124 mm across and 245 mm tall. Computer rendering.*
 
-*The turned wood faceplate bonds to a three-lobe carrier and snaps blindly onto the rotor's center steel-cup pot magnet, hiding every mounting screw.*
+</div>
+</div>
 
-## What V0–V3 taught: why axial grease gaps drift when you touch them
+## How it works
 
-The first 3D-printed iterations (V0–V3) sheared damping grease between conical and flat axial surfaces carried on nested 6705-ZZ (25 × 32 × 4 mm) and 6 × 10 × 3 mm ball bearings. In a flat annular gap of thickness h between inner and outer radii rᵢ and rₒ, Newtonian viscous torque scales inversely with film thickness:
+<div class="pn-split">
+<div>
 
-> τ ≈ π · μ · ω · (rₒ⁴ − rᵢ⁴) / (2 · h)
+Cheap dimmers feel scratchy, and the switch goes loose just after it clicks. This knob runs on a real ball bearing, and everything after that is about feel.
 
-![Engineering section analysis of the flat axial shear gap, equalization reservoir, and labyrinth seal showing sensitivity to axial rotor play.](./img/knob-shear-physics.jpg)
+1. **One flexing part does two jobs.** The purple hub (3) is a single 3D print with a thin disc around its edge. Squeezed by 0.28 mm, the disc is designed to press on a steel ring (7) with about 15 N, the weight of a 1.5 liter bottle. That makes the friction and takes up all the play.
+2. **The face snaps on with magnets.** Three steel pins (17) drop into three V-shaped grooves, so the face lands in the same place every time and can't rattle.
+3. **Nothing touches the sensor.** A magnet on the shaft (4) turns just above a chip that reads its angle.
 
-*Because flat axial shear torque scales inversely with gap thickness h, even tens of microns of axial play when pushing on the knob shifts drag torque and pumps grease outward.*
+![The knob on its own, with a black oak face and three wood screws below.](./img/knob-front.jpg)
 
-In hand testing on the early prints, light axial pressure on the wooden face altered the axial gap enough to change the drag feel and gradually migrate grease.
+*The knob with a black oak face. Computer rendering.*
 
-## Moving shear from axial to radial (5200-ZZ cartridge)
+</div>
+<div>
 
-After evaluating a spring-preloaded POM friction track (ASRaymond F1240-008 finger spring) and a lock-ring-preloaded 2× 6805-ZZ back-to-back duplex pair, the v6 cartridge solved axial push geometrically:
+![Section through the knob: circuit board on the left, bearing in the middle, knob face on the right.](./img/knob-section.jpg)
 
-![Updated v6 full-assembly cross-section showing the single double-row 5200-ZZ angular-contact bearing and cylindrical radial shear gap.](./img/knob-v6-section.jpg)
+*Cut through the middle: circuit board on the left (green), ball bearing (2), and the face you turn on the right (13).*
 
-*Current v6 cartridge cross-section pairing a hard-clamped 5200-ZZ double-row angular-contact bearing with a cylindrical radial shear gap between the rotor skirt and stator bore.*
+</div>
+</div>
 
-1. **Radial (cylindrical) shear gap:** Moving the grease film to a concentric cylinder (Ø35.7 mm rotor skirt inside a Ø36.0 mm baseplate bore, 0.15 mm radial clearance × 5.8 mm long, giving ~30 mN·m at 1 rad/s with ~21 Pa·s grease) means axial finger pressure no longer changes the shear gap thickness.
-2. **Single 5200-ZZ double-row angular-contact bearing:** Clamping the outer race into the Ø49.4 mm baseplate and sandwiching the inner race between the front steel-cup pot magnet and rear encoder-magnet carrier locks out tilt play in a 32.8 mm stack above the PCB.
+<div class="pn-split">
+<div>
 
-| Parameter | Current Knob Cartridge (v6) |
+## The circuit board
+
+A round board sits right behind the knob, dims a 12 V bulb and watches its own temperature. Press one button three times to teach it off, dimmest and brightest. At off it goes to sleep and checks the knob 20 times a second.
+
+[How the board was designed and reviewed](/workflows/ecad/#board-knob)
+
+## What didn't work
+
+- **Damping grease.** The first versions sheared thick grease in a thin gap. Pushing on the knob changed the drag, and spinning it fast threw the grease out within seconds.
+- **Loose tabs in slots.** Turned down on paper: anything loose in a slot ticks when you reverse direction. That is why the flexing disc has no joints at all.
+
+</div>
+<div>
+
+![The back of the knob with its round circuit board.](./img/knob-rear.jpg)
+
+*From behind: the board, its plugs and the three wood screws. Computer rendering.*
+
+</div>
+</div>
+
+## The lamp
+
+Five AI tools each designed a wooden lamp and a printed one around the knob. Josh turned down all ten: the knob pointed up, and he wanted it facing him.
+
+<div class="pn-wide">
+
+![Ten lamps from five AI tools, wooden ones on top and printed ones below.](./img/knob-lamps-ten.jpg)
+
+</div>
+
+<div class="pn-split">
+<div>
+
+So the next step was six rough pictures instead of another full round. One sentence settled it: no thin parts, one continuous shape.
+
+![Six rough lamp ideas with the knob on the front.](./img/knob-lamps-six.jpg)
+
+</div>
+<div>
+
+What came out of it is three printed parts, about 9 hours of printing, with no supports. The power supply sits behind a solid wall, and the bulb is 49 mm from the shade.
+
+![Cutaway of the final lamp showing the knob, power supply, bulb and shade.](./img/knob-lamp-cutaway.jpg)
+
+</div>
+</div>
+
+## Where it stands
+
+*December 22, 2026*
+
+| | |
 |---|---|
-| **Envelope** | Fits 2.0 in (50.8 mm) lamp bore; Ø49.4 mm housing and PCB OD; 32.8 mm stack above PCB |
-| **Bearing** | 5200-ZZ (10 × 30 × 14.3 mm) double-row angular contact, both races hard-clamped |
-| **Viscous Damper** | Radial cylindrical gap (Ø35.7 / Ø36.0 mm, 0.15 mm clearance × 5.8 mm long, ~30 mN·m at 1 rad/s) |
-| **Position Sensor** | Contactless AS5047P magnetic encoder + on-axis N35H Ø8 × 3 mm diametric magnet (1.5 mm air gap) |
-| **Controller PCB** | Circular 12 V low-side PWM dimmer (STM32G031, 1.5 A PTC + TVS protection, 3× NTC board thermistors) |
+| **Circuit board** | Made. Shipped October 17. |
+| **Board software** | Running on two boards since December 10. Not yet tried in a finished lamp. |
+| **Knob** | Designed, with files ready to print. How it feels in the hand isn't proven yet. |
+| **Lamp** | Designed and ready to print. Not built. |
+| **Heat** | Not measured. The first test is two hours at full brightness, to see how warm the shade gets. |
 
-## Circular 12 V controller PCB and return-path checks
-
-Directly behind the baseplate sits a custom Ø49.4 mm circular controller board (Knob Rev E) mounting on three Ø44 mm bolt-circle ears:
-
-![KiCad schematic, 3D Rev E circular board render, and copper-plane potential and current-density FEA plots.](./img/knob-pcba-fea.jpg)
-
-*Circular 12 V dimmer PCB showing the schematic, 3D board render, and copper-plane current-density and ground IR-drop checks beneath the center magnetic encoder.*
-
-The AS5047P encoder sits alone on the knob-facing side dead-center on the shaft axis, while the rear side carries 12 V input protection, a 3.3 V buck regulator, an STM32G031 microcontroller, low-side MOSFET PWM bulb dimming, calibration buttons, and three NTC thermistors to log internal lamp temperatures during enclosed thermal runs.
+*Josh sets the direction and picks the designs. AI agents do the CAD, the circuit board and the software.*
