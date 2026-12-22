@@ -230,9 +230,9 @@ export function mountApp(host, o = {}) {
     // full screen (full viewer only). Hidden where the browser does not allow it: a frame without allow="fullscreen", an iPhone
     if (ui === 'full' && document.fullscreenEnabled) {
       const isFull = () => !!document.fullscreenElement?.contains(host);      // also when the page put a wrapper round us in full screen
-      B.full = ibtn('full', 'Full screen (Esc to leave)', { 'aria-pressed': 'false', onclick: () => (isFull() ? document.exitFullscreen() : host.requestFullscreen()).catch((e) => flash('Full screen was refused: ' + e.message)) });
+      B.full = ibtn('full', 'Full screen (Esc to leave)', { class: 'cv-ib cv-fullbtn', 'aria-pressed': 'false', onclick: () => (isFull() ? document.exitFullscreen() : host.requestFullscreen()).catch((e) => flash('Full screen was refused: ' + e.message)) });
       document.addEventListener('fullscreenchange', () => press(B.full, isFull()));
-      corner.append(B.full);
+      B.full.append(el('span', { text: 'Full screen' })); corner.append(B.full);
     }
     try { const t = localStorage.getItem('cadview.theme'); requestAnimationFrame(() => setTheme(t || '')); } catch (e) { requestAnimationFrame(() => setTheme('')); }
   }
@@ -245,7 +245,8 @@ export function mountApp(host, o = {}) {
     el('div', { class: 'cv-allkeys' }, el('p', { text: MOUSE }), ...KEYS.map(([g, rows]) => el('section', {}, el('h3', { text: g }), grid(rows)))),
     el('p', { class: 'cv-kfoot' }, 'Same as Onshape, except ', el('i', { class: 'cv-own', text: '*' }), ' (this viewer only). ',
       el('button', { type: 'button', class: 'cv-link', onclick: (e) => { const all = keysPanel.classList.toggle('cv-all'); e.target.textContent = all ? 'Fewer keys' : 'All keys'; } }, 'All keys')));
-  function grid(rows) { return el('div', { class: 'cv-kgrid' }, ...rows.flatMap(([k, t, os]) => [el('kbd', { text: k }), el('span', {}, t, os ? null : el('i', { class: 'cv-own', text: '*', 'aria-label': 'this viewer only' }))])); }
+  // sketch keys only where there is a sketch mode (not on public pages)
+  function grid(rows) { return el('div', { class: 'cv-kgrid' }, ...rows.filter(([k]) => o.sketchpad || !/^(Shift\+S|Enter)$/.test(k)).flatMap(([k, t, os]) => [el('kbd', { text: k }), el('span', {}, t, os ? null : el('i', { class: 'cv-own', text: '*', 'aria-label': 'this viewer only' }))])); }
   view.append(keysPanel);
   function toggleKeys(on = keysPanel.hidden) { keysPanel.hidden = !on; press(B.keys, on); }
 

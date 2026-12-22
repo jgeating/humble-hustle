@@ -31,8 +31,8 @@
 .cv-stamp { color: var(--cv-muted); font-size: 12px; flex: 1 1 260px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cv-stamp .add { color: var(--cv-add); font-weight: 600; } .cv-stamp .del { color: var(--cv-del); font-weight: 600; }
 .cv-sl { display: flex; align-items: center; gap: 7px; color: var(--cv-muted); font-size: 12px; flex: 1 1 180px; min-width: 0; }
-.cv-sl input[type=range] { flex: 1; min-width: 110px; accent-color: var(--cv-accent); }
-.cv-sl output { color: var(--cv-ink); min-width: 3.4em; text-align: right; }
+.cv-sl input[type=range] { flex: 1 1 110px; width: 110px; min-width: 60px; accent-color: var(--cv-accent); }
+.cv-sl output { color: var(--cv-ink); min-width: 3.4em; text-align: right; flex: none; }
 .cv-ver { display: inline-flex; align-items: center; min-width: 0; flex: 0 1 auto; }
 .cv-ver[hidden] { display: none; }
 .cv .cv-verbtn { padding: 4px 8px; font-size: 12px; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
@@ -255,6 +255,10 @@
 .cv .cv-cube-btn:hover { color: var(--cv-ink); background: var(--cv-soft); }
 .cv-cube-btn svg { width: 16px; height: 16px; }
 .cv-cube-btn.home { left: 0; top: 0; } .cv-cube-btn.rl { right: 0; top: 0; } .cv-cube-btn.rr { right: 0; top: 24px; }
+/* full screen says so in words where there is room */
+.cv .cv-ib.cv-fullbtn { width: auto; display: inline-flex; align-items: center; gap: 6px; padding: 0 7px; }
+.cv .cv-fullbtn svg { width: 16px; height: 16px; flex: none; }
+@media (max-width: 1000px) { .cv .cv-fullbtn span { display: none; } }
 /* upside down, bottom right (3DEXPERIENCE): the hidden parts are shown, with a frame and a line saying so */
 .cv-isunder .cv-view::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--cv-accent); pointer-events: none; z-index: 2; }
 .cv-underbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: calc(100% - 130px); padding: 6px 12px; border-radius: 7px; background: var(--cv-accent); color: var(--cv-accent-ink); font-weight: 600; z-index: 4; pointer-events: none; }

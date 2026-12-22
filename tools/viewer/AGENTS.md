@@ -89,6 +89,12 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 
 ## Traps already found
 
+- **Hidden parts showed through thin covers, and domes shaded in wedges (2026-12-22).** Outlines were pulled toward
+  the eye by up to 0.4 % of the model's radius (2 mm on an arm a metre long) and faces pushed back by the graphics
+  card's slope offset, which grows without limit as you zoom out; 1 mm covers lost to both. Now `lineMax` (0.06 mm) and
+  `faceHi` (0.3 mm) cap them in real units: never tie a depth nudge to the model's size. Normals were averaged by
+  triangle area, so slivers dragged them; now by corner angle, with coincident points joined and the CAD face's true
+  normal where the file has it (`shaded`). `thinWalls` in the UI check and `tests/shading.test.mjs` hold both.
 - **Sketch mode broke where no check looked (2026-12-18).** Every check ran on 127.0.0.1 in a 1200 px window; the
   owner sketches on the lab (https, the viewer two frames deep) on a 2560 px screen. There: the toolbar was hidden
   under the viewer's top row, the picture opened tiny in a corner, the lab added a second Reset view to the

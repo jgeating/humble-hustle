@@ -9,11 +9,26 @@ import { meshProps } from './measure.js';
 const V3 = THREE.Vector3, PI = Math.PI;
 const FOV = 30 * PI / 180;
 
+// The triangles with points at exactly the same place taken as one. Files whose meshes were not welded (a dome's seam,
+// neighbouring faces) would else show every such join as a crease in the shading.
+function welded(P, I) {
+  const nv = P.length / 3, bits = new Int32Array(P.buffer, P.byteOffset, P.length); let size = 16; while (size < nv * 2) size *= 2;
+  const table = new Int32Array(size).fill(-1), to = new Uint32Array(nv); let same = 0;
+  for (let v = 0; v < nv; v++) {
+    const a = bits[3 * v], b = bits[3 * v + 1], c = bits[3 * v + 2];
+    let h = Math.imul(Math.imul(Math.imul(a, 73856093) ^ b, 19349663) ^ c, 83492791); h = (h ^ (h >>> 15)) & (size - 1);
+    for (; table[h] >= 0; h = (h + 1) & (size - 1)) { const u = table[h]; if (bits[3 * u] === a && bits[3 * u + 1] === b && bits[3 * u + 2] === c) break; }
+    if (table[h] < 0) table[h] = v; else same++; to[v] = table[h];
+  }
+  return same ? Uint32Array.from(I, (v) => to[v]) : I;
+}
+
 // Smooth shading that keeps real edges sharp: the triangles round a point are grouped by direction (within 35 degrees
 // of the group's first), and each group gets its own copy of the point with their averaged normal. Flat faces stay
 // flat, a cylinder meshed as facets reads as round, and points are copied only at creases, so the geometry stays
 // indexed and small (about a quarter of the memory of three corners per triangle: big assemblies fit).
-export function shaded(P, I) {
+export function shaded(P, I0, faces = null) {
+  const I = welded(P, I0);
   const nt = I.length / 3, nv = P.length / 3, fn = new Float32Array(nt * 3), un = new Float32Array(nt * 3), COS = Math.cos(35 * PI / 180);
   for (let t = 0; t < nt; t++) {
     const a = I[3 * t] * 3, b = I[3 * t + 1] * 3, c = I[3 * t + 2] * 3;
@@ -25,6 +40,32 @@ export function shaded(P, I) {
   for (let v = 0; v < nv; v++) start[v + 1] += start[v];
   const fill = start.slice(0, nv), adj = new Uint32Array(I.length);          // corners (3t + c) round each point
   for (let k = 0; k < I.length; k++) adj[fill[I[k]]++] = k;
+  // Where the file says what a face is (plane, cylinder, cone, sphere, torus), its true normal at the point is used instead
+  // of the triangle's, so a cylinder next to a fillet shades evenly however coarse the mesh.
+  const faceOf = faces ? new Int32Array(nt).fill(-1) : null, en = [0, 0, 0];
+  if (faces) faces.forEach((f, k) => { if (f.v?.length) faceOf.fill(k, f.t0, f.t0 + f.n); });
+  const exact = (t, v) => {
+    const ux = un[3 * t], uy = un[3 * t + 1], uz = un[3 * t + 2], f = faceOf && faceOf[t] >= 0 ? faces[faceOf[t]] : null; let x = 0, y = 0, z = 0;
+    if (f) {
+      const q = f.v, px = P[3 * v] - q[0], py = P[3 * v + 1] - q[1], pz = P[3 * v + 2] - q[2];
+      if (f.type === 'p') { x = q[3]; y = q[4]; z = q[5]; }
+      else if (f.type === 's') { x = px; y = py; z = pz; }
+      else {
+        const h = px * q[3] + py * q[4] + pz * q[5]; x = px - h * q[3]; y = py - h * q[4]; z = pz - h * q[5]; const r = Math.hypot(x, y, z);      // away from the axis
+        if (r < 1e-3) x = y = z = 0;
+        else if (f.type === 'k') { const s = Math.sign(h) * Math.sin(Math.abs(q[6])), c = Math.cos(q[6]) / r; x = x * c - s * q[3]; y = y * c - s * q[4]; z = z * c - s * q[5]; }
+        else if (f.type === 't') { const s = q[6] / r; x = px - x * s; y = py - y * s; z = pz - z * s; }
+      }
+      const l = Math.hypot(x, y, z), d = l && (x * ux + y * uy + z * uz) / l;
+      if (Math.abs(d) > 0.5) { const s = Math.sign(d) / l; en[0] = x * s; en[1] = y * s; en[2] = z * s; return en; }        // else: a point too near an axis or apex
+    }
+    en[0] = ux; en[1] = uy; en[2] = uz; return en;
+  };
+  const corner = (k) => {                 // the triangle's angle at its corner k
+    const t = k - k % 3, a = I[k] * 3, b = I[t + (k + 1) % 3] * 3, c = I[t + (k + 2) % 3] * 3;
+    const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
+    return Math.atan2(Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx), ux * vx + uy * vy + uz * vz);
+  };
   const out = new Uint32Array(I.length), seed = [], sum = [];
   let pos = new Float32Array(Math.max(9, nv * 3 * 1.5) | 0), nor = new Float32Array(pos.length), n = 0;
   for (let v = 0; v < nv; v++) {
@@ -33,7 +74,8 @@ export function shaded(P, I) {
       const k = adj[q], t = (k / 3) | 0; let g = 0;
       for (; g < seed.length; g++) { const s = seed[g]; if (un[3 * t] * un[3 * s] + un[3 * t + 1] * un[3 * s + 1] + un[3 * t + 2] * un[3 * s + 2] >= COS) break; }
       if (g === seed.length) { seed.push(t); sum.push(0, 0, 0); }
-      sum[3 * g] += fn[3 * t]; sum[3 * g + 1] += fn[3 * t + 1]; sum[3 * g + 2] += fn[3 * t + 2]; out[k] = first + g;
+      // weighted by the triangle's corner angle here, not its area: a long thin sliver on a dome would else drag the normal its way
+      const w = corner(k), e = exact(t, v); sum[3 * g] += w * e[0]; sum[3 * g + 1] += w * e[1]; sum[3 * g + 2] += w * e[2]; out[k] = first + g;
     }
     if ((n + seed.length) * 3 > pos.length) { const grow = (a) => { const b = new Float32Array(a.length * 2); b.set(a); return b; }; pos = grow(pos); nor = grow(nor); }
     for (let g = 0; g < seed.length; g++) {
@@ -62,7 +104,7 @@ function geometries(model) {
     let edges = m.edges ? lines(m.edges) : null;
     const edgesOf = () => edges || (edges = (() => { const flat = new THREE.BufferGeometry(); flat.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
       flat.setIndex(new THREE.BufferAttribute(m.idx, 1)); m.crease = new THREE.EdgesGeometry(flat, 30).attributes.position.array; return lines(m.crease); })());
-    return { geom: shaded(m.pos, m.idx), edgesOf, soft: m.soft ? lines(m.soft) : null };
+    return { geom: shaded(m.pos, m.idx, m.faces), edgesOf, soft: m.soft ? lines(m.soft) : null };
   }));
 }
 
@@ -134,13 +176,25 @@ export function createViewer(host, opts = {}) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
   const clip = new THREE.Plane(new V3(0, 0, -1), 1e9);
   const root = new THREE.Group(), capRoot = new THREE.Group(), ghostRoot = new THREE.Group(); scene.add(root, capRoot, ghostRoot);
-  const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ metalness: 0.15, roughness: 0.42, side: THREE.DoubleSide, clippingPlanes: [clip],
-    polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }, o));
+  // Faces are set back a little so the outlines on them win: by one pixel's worth of their slope, at most faceHi (0.3 mm).
+  // The graphics card's own slope offset has no such limit, and from far away it pushed 1 mm covers behind what they cover.
+  const faceK = { value: 0 }, faceC = { value: 0 }, faceHi = { value: 0 };
+  const std = (o) => {
+    const m = new THREE.MeshStandardMaterial(Object.assign({ metalness: 0.15, roughness: 0.42, side: THREE.DoubleSide, clippingPlanes: [clip],
+      polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: 1 }, o));
+    m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { faceK, faceC, faceHi }); sh.vertexShader = 'uniform float faceK, faceC, faceHi;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      { vec3 nv = normalize( normalMatrix * normal ); vec4 q = mvPosition;
+        q.z -= min( faceHi, ( faceC - faceK * q.z ) * length( nv.xy ) / max( abs( nv.z ), 0.02 ) );
+        q = projectionMatrix * q; gl_Position.z = q.z / q.w * gl_Position.w; }`); };
+    return m;
+  };
   const dpr = () => renderer.getPixelRatio();
   // Lines lie on their faces, and the edge polylines and the faceted faces are sampled at different points, so a line
   // would dip in and out of its face (dashed). Each line is drawn a little towards the eye: about three pixels' worth at
-  // its own depth (lineK per unit of depth in perspective, lineC in parallel), at most lineHi. A bias in pixels, not a
-  // share of the model, so edges of parts just behind a face (a cover over a gearbox) stay hidden on big assemblies.
+  // its own depth (lineK per unit of depth in perspective, lineC in parallel), at most lineHi. The most is lineMax, 0.06 mm
+  // whatever the model's size: enough for the chord error of the meshes, far less than the thinnest printed wall. (It was
+  // 0.4 % of the model's radius, 2 mm on a whole arm, and the frames and screws under 1 to 2 mm covers showed through.)
+  let lineMax = 0.06;
   const lineBias = { value: 0 }, lineK = { value: 0 }, lineHi = { value: 0 };
   const lineMat = (o) => {
     const m = new THREE.LineMaterial(Object.assign({ color: 0x000000, linewidth: 1, transparent: true, depthWrite: false, clippingPlanes: [clip] }, o));
@@ -163,7 +217,7 @@ export function createViewer(host, opts = {}) {
   cutLines.renderOrder = 1e7; cutLines.frustumCulled = false; cutLines.visible = false; scene.add(cutLines);
   // what the pointer is over and what is selected, drawn over the part (Onshape's pre-highlight and selection colours)
   const markRoot = new THREE.Group(); scene.add(markRoot);
-  const markMat = (c, o) => std({ color: c, emissive: c, emissiveIntensity: 0.35, transparent: true, opacity: o, depthWrite: false, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  const markMat = (c, o) => std({ color: c, emissive: c, emissiveIntensity: 0.35, transparent: true, opacity: o, depthWrite: false, polygonOffsetUnits: -4 });
   const selFace = markMat(0xf08c00, 0.85), hovFace = markMat(0xf5b041, 0.45), selPart = markMat(0xffc46b, 0.32);   // selPart: the rest of a part whose face, edge or corner is picked
   const selEdge = lineMat({ color: 0xe8590c, transparent: false }), hovEdge = lineMat({ color: 0xf59f00, transparent: false }); lineMats.push(selEdge, hovEdge);
 
@@ -235,7 +289,8 @@ export function createViewer(host, opts = {}) {
     else Object.assign(pcam, { aspect: asp, near: zc > 3.2 * R ? zc - 3 * R : Math.max(0.05, Math.min(D, Math.max(zc, 0)) / 300), far: zc + 4 * R });
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     const px = 3 * 2 * Math.tan(FOV / 2) / h;                 // three pixels, per unit of depth
-    lineBias.value = S.ortho ? px * cam.dist : 0; lineK.value = S.ortho ? 0 : px; lineHi.value = 0.004 * R;
+    lineBias.value = S.ortho ? px * cam.dist : 0; lineK.value = S.ortho ? 0 : px; lineHi.value = Math.min(0.004 * R, lineMax);
+    faceC.value = lineBias.value / 3; faceK.value = lineK.value / 3; faceHi.value = 5 * lineHi.value;
     sun.position.copy(camera.position).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 0), -0.4 * D).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 1), 0.6 * D);
     sun.target.position.copy(cam.target); sun.target.updateMatrixWorld();
     fill.position.copy(camera.position).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 0), 0.7 * D).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 1), -0.3 * D);
@@ -381,6 +436,7 @@ export function createViewer(host, opts = {}) {
     const size = all.getSize(new V3()).length() || 100;
     cam.C.copy(asmCenter); cam.R = size / 2;          // the whole model, hidden parts too: the clip planes never cut a part you show
     capGeom.dispose(); capGeom = new THREE.PlaneGeometry(size * 3, size * 3); for (const it of items) it.cap.geometry = capGeom;
+    lineMax = 0.06 * ({ m: 0.001, cm: 0.1, in: 1 / 25.4, inch: 1 / 25.4 }[m.units] || 1);
     model = m; m._tris = m.parts.reduce((a, p) => a + (m.meshes[p.m]?.idx.length || 0) / 3, 0);
     if (!keepView) { S.axis = 'off'; S.preset = -1; S.explode = 0; apply(); view('iso'); }
     else apply();

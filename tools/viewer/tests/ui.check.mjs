@@ -164,6 +164,14 @@ async function versionsAndModes() {
   await page.waitForFunction(() => window.cadview?.viewer?.model);
   const pub = await page.evaluate(() => ({ cls: document.querySelector('.cv').classList.contains('cv-public'), sketch: [...document.querySelectorAll('.cv button')].some((b) => /^Sketch/.test(b.textContent) && b.offsetParent) }));
   check(pub.cls && !pub.sketch, 'public mode: no sketch tools');
+  const keys = await page.evaluate(() => [...document.querySelectorAll('.cv-keys kbd')].map((k) => k.textContent));
+  check(keys.length > 20 && !keys.includes('Shift+S') && !keys.includes('Enter'), 'public mode: no sketch keys in the shortcut list');
+  await page.getByRole('button', { name: /^Display/ }).click();
+  for (const x of [0, 1]) {
+    const cut = await page.evaluate((x) => { window.cadview.viewer.setExplode(x); const o = document.querySelector('.cv-sl output'), r = document.createRange(); r.selectNodeContents(o); const t = r.getBoundingClientRect(), p = o.closest('.cv-pop'), b = p.getBoundingClientRect(); return { t: o.textContent, right: Math.round(t.right), edge: Math.round(b.left + p.clientLeft + p.clientWidth), over: p.scrollWidth - p.clientWidth }; }, x);
+    check(cut.right <= cut.edge && cut.over <= 0, `Display menu: Explode ${cut.t} fits (${cut.right} of ${cut.edge}, overflow ${cut.over})`);
+  }
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT.replace('.png', '-menu.png') });
   await ctx.close();
 }
 
@@ -229,6 +237,36 @@ async function threeDX(tag, url) {
   await ctx.close();
 }
 
+// thin walls: a ribbed block right behind a 1 mm cover, in a model a metre across, must not show through it, near or
+// far, square on or tilted (2026-12-22: the frames behind the arms' covers did); the cover's own outline must show
+async function thinWalls() {
+  const ctx = await browser.newContext({ viewport: { width: 1000, height: 700 } }), page = await ctx.newPage();
+  await page.goto(`http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&mode=public`);
+  await page.waitForFunction(() => window.cadview?.viewer?.model);
+  const bad = await page.evaluate(() => {
+    const V = window.cadview.viewer, boxes = (list) => { const pos = [], idx = []; for (const [x0, y0, z0, x1, y1, z1] of list) { const b = pos.length / 3; for (let i = 0; i < 8; i++) pos.push(i & 1 ? x1 : x0, i & 2 ? y1 : y0, i & 4 ? z1 : z0);
+      for (const q of [0, 2, 3, 0, 3, 1, 4, 5, 7, 4, 7, 6, 0, 1, 5, 0, 5, 4, 2, 6, 7, 2, 7, 3, 0, 4, 6, 0, 6, 2, 1, 3, 7, 1, 7, 5]) idx.push(b + q); } return { pos: Float32Array.from(pos), idx: Uint32Array.from(idx), edges: null, soft: null }; };
+    const ribs = []; for (let k = 0; k < 12; k++) ribs.push([-55 + k * 9, 1, -55, -51 + k * 9, 20, 55]);
+    const part = (n, m, c) => ({ n, c, a: 1, g: '', m });
+    V.load({ title: 't', units: 'mm', parts: [part('cover', 0, '#eeeeee'), part('ribs', 1, '#eeeeee'), part('far', 2, '#eeeeee')], meshes: [boxes([[-60, 0, -60, 60, 1, 60]]), boxes(ribs), boxes([[-600, 300, -20, 600, 320, 20]])] });
+    const gl = V.canvas.getContext('webgl2'), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight;
+    const shot = () => { V.renderNow(); const p = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, p); return p; };
+    const out = [];
+    for (const [name, dir] of [['square', [0, -1, 0]], ['tilted', [0.7, -1, 0.5]], ['steep', [1.6, -1, 0.2]]]) for (const z of [1, 0.3]) {
+      V.view(dir); V.fit(); V.zoom(z); const inside = (() => { const a = [[-50, 0, -50], [50, 0, -50], [50, 0, 50], [-50, 0, 50]].map((p) => { const q = V.toScreen(new V.THREE.Vector3(...p)), r = V.canvas.getBoundingClientRect(); return [q[0] * W / r.width, H - q[1] * H / r.height]; });
+        return (x, y) => { let s = 0; for (let i = 0; i < 4; i++) { const [ax, ay] = a[i], [bx, by] = a[(i + 1) % 4]; s += Math.sign((bx - ax) * (y - ay) - (by - ay) * (x - ax)); } return Math.abs(s) === 4; }; })();
+      V.show('ribs', true); const a = shot(); V.show('ribs', false); const b = shot(); let diff = 0, area = 0;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (inside(x, y)) { area++; const i = 4 * (y * W + x); if (Math.abs(a[i] - b[i]) > 12) diff++; }
+      out.push({ name, z, diff, area });
+    }
+    V.view([0.7, -1, 0.5]); V.fit(); V.zoom(0.3); V.setEdges(true); const e = shot(); V.setEdges(false); const f = shot(); let lines = 0; for (let i = 0; i < e.length; i += 4) if (e[i] < f[i] - 60) lines++;
+    return { out, lines };
+  });
+  check(bad.out.every((o) => o.area > 500 && o.diff === 0), `thin walls: nothing shows through a 1 mm cover (${bad.out.map((o) => `${o.name} ${o.z}: ${o.diff}/${o.area}`).join(', ')})`);
+  check(bad.lines > 300, `thin walls: the cover's own outline is drawn (${bad.lines} px)`);
+  await ctx.close();
+}
+
 // full screen: the button fills the screen from inside an article, a plain wheel then zooms, sketch mode is drawn there
 // and survives leaving
 async function fullScreen() {
@@ -266,6 +304,7 @@ try {
     run('framed', { width: 2560, height: 1300 }, `http://localhost:${PORT}/frame-outer.html`, true),
     run('framed', { width: 1100, height: 760 }, `http://localhost:${PORT}/frame-outer.html`, true),
     fullScreen(),
+    thinWalls(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);
