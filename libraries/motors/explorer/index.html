@@ -31,7 +31,7 @@ html, body { height: 100%; }
 [hidden] { display: none !important; }
 body { background: var(--bg); color: var(--ink); font: 13px/1.45 var(--f); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
 button { font: inherit; color: inherit; }
-.app { height: 100%; display: grid; grid-template-rows: auto 1fr; gap: 12px; box-sizing: border-box; padding-block: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.app { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 12px; box-sizing: border-box; padding-block: 12px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
 header { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 h1 { font: 700 18px/1 var(--f); letter-spacing: -.02em; margin: 0; }
 h1 span { color: var(--accent); }

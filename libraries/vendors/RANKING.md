@@ -20,7 +20,7 @@ vendor one `rank` (0 to 100) with `rank_why`, one line per point. Weights live i
 When a non-robot part is picked (fans, extrusions) the page falls back to that part's own score.
 
 With no part picked, the reader's role orders the page (`role.js`, shared with every library): Exploring = best known
-companies first (`fame`), Buying = card checkout first, Designing = datasheets, CAD and SDK first. Relevance settles ties.
+companies first (`fame` + 1.5 × relevance, so Seeed Studio and RobotShop stay near the top), Buying = card checkout first, Designing = datasheets, CAD and SDK first. Relevance settles ties.
 
 The page adds two filters for this: **Brands resold** (searchable; the major robot brands are listed first) and **How well
 known** (household, well known, known, niche, not in the top million).

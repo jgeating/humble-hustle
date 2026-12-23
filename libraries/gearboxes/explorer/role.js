@@ -43,8 +43,10 @@ window.ROLE = (() => {
   window.setStamp = (t) => { const e = document.getElementById("stamp"), a = t.split(" · "); if (!e) return; e.title = t;
     e.innerHTML = a.map((x, i) => `<span class="${i === 0 ? "" : i === a.length - 1 ? "dt" : "md"}">${i ? " · " : ""}${x.replace(/</g, "&lt;")}</span>`).join(""); fitStamp(); };
   const fitStamp = () => { const e = document.getElementById("stamp"); if (!e) return; const q = (c) => e.querySelectorAll(c); q("span").forEach((x) => (x.hidden = false));
-    for (const c of [".dt", ".md"]) { if (e.scrollWidth <= e.clientWidth + 1) return; q(c).forEach((x) => (x.hidden = true)); } };
+    for (const c of [".dt", ".md", ""]) { if (e.scrollWidth <= e.clientWidth + 1 && hd.scrollWidth <= hd.clientWidth + 1) return; q(c || "span").forEach((x) => (x.hidden = true)); } };
   const hd = document.getElementById("stamp") && document.getElementById("stamp").closest("header");
-  if (hd) { new ResizeObserver(fitStamp).observe(hd); new MutationObserver(fitStamp).observe(hd, { childList: true }); }
+  if (hd) { // fitted again when the bar or anything in it changes size: the Sort menu and the site's Reset button arrive later
+    const ro = new ResizeObserver(fitStamp), watch = () => { ro.observe(hd); for (const c of hd.children) if (c.id !== "stamp") ro.observe(c); fitStamp(); };
+    watch(); new MutationObserver(watch).observe(hd, { childList: true }); }
   return R;
 })();
