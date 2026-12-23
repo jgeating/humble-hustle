@@ -1,22 +1,16 @@
 ---
 name: onshape-design-readiness
 description: >-
-  Use this skill when auditing CAD models for design readiness, running DFM/DFA checks (CNC machining, injection molding, sheet metal), checking assembly constraints and interference, or conducting production release gate reviews.
+  Use this skill when auditing an Onshape model before it is called done, sent to a shop or released: which checks to run, in which order, and what passes.
 ---
 
-# Onshape Design Readiness & DFM/DFA Skill
+# Onshape design readiness
 
-This skill guides rigorous inspection of Onshape models to evaluate readiness for manufacturing, assembly, simulation, and production release.
+Run these in order. Each one names the page that says what passes.
 
-## Readiness Rubrics & Checklists
-- [CNC Machining Readiness](../../../cad/readiness_assessments/dfm_cnc.md): Pocket depth ratios, tool corner radii, wall thicknesses, standard tapped holes.
-- [Injection Molding Readiness](../../../cad/readiness_assessments/dfm_injection_molding.md): Draft angle analysis, uniform wall thickness, rib-to-wall ratios, sink mark prevention.
-- [Sheet Metal Readiness](../../../cad/workflows/sheet_metal.md): Minimum bend radii, bend relief notches, hole-to-bend distances.
-- [Assembly & DFA Audit](../../../cad/readiness_assessments/dfa_assembly_audit.md): Degree-of-freedom audit, mate redundancy check, interference detection, fastener standardization.
-- [Release Gate Checklist](../../../cad/readiness_assessments/release_readiness_checklist.md): Comprehensive production sign-off audit.
+1. **Rebuild.** No failing or unexpectedly suppressed feature in any tab ([traps by task](../../cad/ONSHAPE_GOTCHAS.md)).
+2. **Milled parts.** The [one-minute checklist](../../cad/dfm/CHECKLIST.md), then a blind pass by the [DFM reviewer](../../cad/agents/cad-dfm-review.md). Limits are in [`RULES.md`](../../cad/dfm/RULES.md).
+3. **Clashes.** The [clearance critic](../../cad/agents/cad-clearance-critic.md), through each part's full motion. The only overlaps allowed are press fits and threads you listed beforehand.
+4. **Release or purchase order.** The [sign-off checklist](../../tools/cad/readiness_assessments/release_readiness_checklist.md).
 
-## Audit Workflow
-1. **Regeneration Check**: Inspect the feature tree for any failing or suppressed red/orange features.
-2. **DFM Scan**: Apply relevant manufacturing rubric based on the fabrication process.
-3. **Interference Scan**: Run interference detection in the top-level assembly to ensure zero clearance clashes.
-4. **Sign-off**: Verify all drawing notes, tolerances, and BOM lines before approving a release candidate.
+We have no rules of our own for sheet metal or injection moulding. Judge those parts from general practice and the chosen shop's published limits, and say that you did.
