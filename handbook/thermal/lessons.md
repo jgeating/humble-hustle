@@ -1,7 +1,7 @@
 ---
 owner: thermals
 status: working
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 sources:
   - owner feedback 2026-11-30 and 2026-12-16
   - quiet-cooling skill and OpenFOAM ladder, 2026-12-16
@@ -11,6 +11,13 @@ sources:
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-23 **Steady temperatures hid a false 8 % of heat:** the heat scheme `limitedLinear 1` flipped between two states for ever, and the motor read 3 °C too cool → finish with a heat-only solve on the frozen flow using `linearUpwind`, and accept a run only when heat out equals heat in within 1 %. ([method](methods/cfd-air-and-metal.md))
+- 2026-12-23 **Screws left out of the model became 12 air holes** and carried real flow away from the fins → fill every fastener, flange and dowel before meshing, then look through the part for daylight.
+- 2026-12-23 **A fan modelled as a sealed plug could not show that its holder had open windows** from outlet back to intake; a geometry check found them → put the real seal in the case, and say in the report what was assumed sealed.
+- 2026-12-23 **Two meshes agreed on temperature while pressure differed by a third** and the flow split changed → check pressure and flow split too, and refine the narrow exits first.
+- 2026-12-23 **A jet meeting the edge of the box blew up one run after 450 good steps** → keep the open edge well clear of any outlet, and look at the fastest cells.
+- 2026-12-23 **One fan for three motors in a row fed mostly the first seam:** a quarter of the air got past it → follow the air to the last part before trusting a series path.
+- 2026-12-23 **Narrowing an exit to push air over the fins cooled better at equal flow and worse at equal fan speed** → compare shapes at the same fan speed or noise, not the same flow.
 - 2026-12-22 **A turbulent mesh study only halved its error per doubling, with either omega wall setting** → one looped column of cells showed it is k-omega SST's 1/y² omega at the wall, not the setup: Spalart-Allmaras on the same cells settled by 60 cells. Extrapolate SST with order 1, and run a second model, whose 8 % spread outweighs the 1 % mesh error. ([method](methods/cfd-openfoam-ladder.md#mesh-studies-with-k-omega-sst-converge-slowly-and-that-is-the-model))
 - 2026-12-22 **Copying 200 MB solver logs back stalled the compute link for half an hour** → bring back a short summary; the full log stays on the machine that ran it.
 
