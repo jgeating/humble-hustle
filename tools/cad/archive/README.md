@@ -21,7 +21,7 @@ Moved here on 2026-12-23, word for word (only links were repointed). The owner d
 | Where values live | A table of variables | Sketch dimensions. A variable only for a shared value that cannot live in geometry; ask the owner before adding a list of them. | Ours |
 | Thinnest aluminium wall | 0.8 mm passes anywhere | 1.5 mm structural, 1.0 mm elsewhere, 0.8 mm only for short walls | Ours (owner's limits) |
 | Drill depth in one go | 5 diameters | 4 diameters, up to 8 with pecking | Ours |
-| Inside corner against the tool radius | 1.2 times | Not one answer: at least 1.3 times in [`RULES.md`](../../../cad/dfm/RULES.md) P1, radius + 0.5 mm in its rule L2, and plus 10 % in [`structural-brackets`](../../../skills/structural-brackets/SKILL.md) | **Open, for the CAD and shop leads** |
+| Inside corner against the tool radius | 1.2 times | At least the tool's radius + 0.3 mm, on every page | Ours (owner, 2026-12-23, for now) |
 | Bend radius in aluminium sheet | 1 thickness for any aluminium | No rule. Three of four models said 6061-T6 needs 2 to 3 thicknesses or it cracks. | Don't use the guide's number for 6061-T6 |
 
 **To bring one back:** move the file to where the work needs it, cut it to the five kinds above, and link it from the [CAD start page](../../../handbook/cad/README.md).

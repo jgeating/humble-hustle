@@ -28,7 +28,7 @@ A rotating tool leaves its own radius in every internal corner that runs along t
 
 | # | Rule | Ideal | Hard limit | Check in CAD |
 |---|---|---|---|---|
-| P1 | Internal corner radius along the tool axis | R ≥ 1.3 r of the tool the depth calls for (T1): about depth / 6 | R ≥ r + 0.1 of a tool that can reach the depth at ≤ 6 D. A sharp internal corner along the tool axis can't be milled at all (blocker; EDM or broaching only) | `draw_check.py` lists sharp concave edges and radii under a given tool; or measure each concave arc in plan view |
+| P1 | Internal corner radius along the tool axis | The standard radius in L2, or larger where the part allows, for the tool the depth calls for (T1: tool r about depth / 6) | **R ≥ r + 0.3 mm** (owner, 2026-12-23, for now), for a tool that can reach the depth at ≤ 6 D. A sharp internal corner along the tool axis can't be milled at all (blocker; EDM or broaching only) | `draw_check.py` lists sharp concave edges and radii under a given tool; or measure each concave arc in plan view |
 | P2 | Floor-to-wall radius | 0 (flat end mill), or equal to a stocked bull-nose corner radius (0.5, 1.0) | Any floor radius must be ≤ the plan corner radius in P1, or the corners need 3-D ball work | Measure the concave fillet between floor and wall; compare with the plan radius |
 | P3 | Slot and pocket width | ≥ 1.25 D of the tool used, so the tool isn't full-slotting at depth | = D (full-width slot, one pass, worse finish and tolerance) | Narrowest width in plan |
 | P4 | Pocket depth against narrowest width | ≤ 3 × width | ≤ 6 × width (T3) | Section |
