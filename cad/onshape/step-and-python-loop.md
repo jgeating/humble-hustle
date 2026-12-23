@@ -5,7 +5,7 @@
 ## STEP import and Update from a script model (2026-12-15)
 
 - **Import without the file picker:** the page has hidden file inputs. Setting a file on the first one (the agent's `file_upload`) opens the Import dialog directly.
-  - **Combine to a single Part Studio** gives one tab, with one part per STEP solid, named from the STEP labels.
+  - **Combine to a single Part Studio** gives one tab, with one part per STEP solid, named from the STEP labels. This tab is only a staging tab. For production CAD, derive each part into its own Part Studio.
   - Each part keeps its own coordinates, so parts built in their own link frames all overlap at the origin. That is fine.
 - **The uploaded file is kept** as a STEP element in an auto-made **CAD Imports** folder (tab manager).
   - Right-click it › **Update...** replaces the file, and everything downstream rebuilds: the Import feature, the Derives that picked its parts, and assemblies.
@@ -64,7 +64,7 @@
 - **Checking a move along X:** a Measured variable (Distance, Minimum) from an end edge to the Origin fills hidden dx/dy/dz fields that a page search reads. Cancel the feature afterwards.
 - **The part's context menu changes once a material is set** ("Assign material" becomes "Edit material" and the rows shift). A fixed-position click meant for Edit appearance opened Copy part (a Transform). Take a screenshot of the menu before clicking.
 
-- **Assembly insert, many parts (2026-12-16):** clicking single parts in the Insert dialog placed some small parts away from their Part Studio positions, and fast consecutive clicks were dropped. Clicking the whole Part Studio row inserts every part where it sits in the studio, so split the parts into one Part Studio per rigid group (a FeatureScript choice per side) and insert each studio whole.
+- **Assembly insert, many parts (2026-12-16):** clicking single parts in the Insert dialog placed some small parts away from their Part Studio positions, and fast consecutive clicks were dropped. Clicking the whole Part Studio row inserts every part where it sits in the studio, so split the parts into one Part Studio per rigid group (a FeatureScript choice per side) and insert each studio whole. That grouping is for concepts only: production CAD has one Part Studio per part, and each one is inserted whole the same way.
 - **FeatureScript MCP `test_featurescript` (2026-12-16):** the lambda is called as `(context, <map>)`, not `(context, id)` as the tool text says, so `id + "x"` fails. Make your own with `const id = newId() + "tp";`. Each call costs 3 API calls even when it fails, and `get_api_usage` lags by about one call. Doc search and usage reads measured 0; `create_geometry` measured 10.
 - **Id parents must be contiguous (2026-12-16):** every op under `id + "add"` has to run in one unbroken stretch. A boolean or chamfer with another id in between throws "Parent Id … used at two non-contiguous points in operation history" at the next op under that parent. Put each phase's ops, booleans included, under one parent.
 
