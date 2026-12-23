@@ -104,3 +104,8 @@ button { font:inherit; color:inherit; background:var(--soft); border:1px solid v
 
 /* zoom and pan: a chip to go back to every point */
 .zr { position:absolute; top:16px; left:74px; z-index:2; font:600 12px system-ui; padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer } .zr[hidden] { display:none }
+/* Picks / All: the opening view by picture (CFG.picks), same look as the actuator page's */
+.picks { position:absolute; top:10px; left:74px; display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--panel); z-index:4 }
+.picks button { border:0; border-radius:0; background:none; color:var(--muted); padding:4px 12px; font:600 12px system-ui; min-height:0; cursor:pointer } .picks button.on { background:var(--accent); color:#fff }
+.picks ~ .zr, .plot:has(.picks) .zr { left:190px } @media (max-width: 760px) { .plot:has(.picks) .zr { left:74px; top:46px } }
+details.co p { margin:4px 0 0; font-size:12.5px }

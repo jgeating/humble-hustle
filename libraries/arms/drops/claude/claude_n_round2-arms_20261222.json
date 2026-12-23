@@ -1,0 +1,6692 @@
+{
+ "drop": "claude_n_round2-arms_20261222",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-22",
+ "searched": [
+  "FANUC CR-4iA / CR-7iA / CR-7iA/L catalogue",
+  "Barrett WAM price, joint range, torque (2 searches)",
+  "KUKA LBR iico 7 and 12 (2 searches)",
+  "UR15 UR18 UR8 Long price",
+  "Staubli TX2-140/160/160L datasheet",
+  "Kawasaki astorino",
+  "Flexiv Rizon 4 price",
+  "Neura MAiRA and LARA price",
+  "FR3 Duo and LBR iiwa price",
+  "JAKA Zu price",
+  "Kinova Gen2 and Jaco joint limits",
+  "Standard Bots joint speed",
+  "FAIRINO joint table",
+  "ARX R5 specifications",
+  "SO-100 reach, payload, price",
+  "KUKA axis data brochure",
+  "Realman price",
+  "fanucamerica.com (4 pages, spaced)",
+  "standardbots.com and its three manuals",
+  "kinova-ros on GitHub",
+  "kuka.com family pages (14)",
+  "automationdistribution.com robot arms",
+  "ABB datasheets IRB 6730S/6750S, 7710/7720, 8700"
+ ],
+ "blocked": [
+  "https://www.therobotreport.com: 403",
+  "https://control.com: 403",
+  "https://www.engineering.com: 403",
+  "https://industrialautomationco.com: 403",
+  "https://plateforme.icube.unistra.fr: 403",
+  "https://blog.univ-angers.fr: connection reset",
+  "https://support.barrett.com joint-range wiki page: 404 (page moved or closed)",
+  "https://www.staubli.com, https://kawasakirobotics.com, https://openelab.io, https://www.robotshop.com, https://www.directindustry.com: refusals already on record, not fetched",
+  "https://www.fanuc.eu old datasheet links: 410 gone"
+ ],
+ "leads": [
+  {
+   "name": "Realman RM65-B, RM75-B, ECO65-B, ECO65-6F, RM65-6F prices",
+   "url": "https://openelab.com/collections/brands-realman",
+   "why_not_ingested": "prices seen only in search results; both shops refuse automated reads"
+  },
+  {
+   "name": "NEURA LARA 5 price (18,900 EUR)",
+   "url": "https://unchainedrobotics.de/en/products/robot/cobot/35018",
+   "why_not_ingested": "seen only in search results; the shop page now answers 404"
+  },
+  {
+   "name": "Staubli TX2-140, 160, 160L joint speeds",
+   "url": "https://www.staubli.com/content/dam/robotics/products/robots/tx2/TX2-140-160-datasheet-EN.pdf",
+   "why_not_ingested": "the search summary gives only part of the axis table; the host refuses"
+  },
+  {
+   "name": "Barrett WAM joint limits",
+   "url": "https://arxiv.org/pdf/1707.04820",
+   "why_not_ingested": "third-party paper gives some limits; the Barrett wiki page with the table answers 404"
+  },
+  {
+   "name": "KUKA LBR iico 7 R900 and 12 R1260",
+   "url": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots",
+   "why_not_ingested": "not in KUKA's product list or in two searches; existing records still rest on the model name"
+  },
+  {
+   "name": "KUKA KR 120/180/240 R3200-1 PA, KR 20 R1810-1, KR 20 R2010 KS-F, foundry versions",
+   "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+   "why_not_ingested": "older or special versions of arms on file"
+  },
+  {
+   "name": "KUKA KR 7 R900-3, KR 12 R1450-3 HW, KR 20 R1820-2 E, KR 210 R2700 extra, KR 210 R3100 ultra",
+   "url": "https://github.com/kroshu/kuka_robot_descriptions",
+   "why_not_ingested": "not in the 2023 brochure or on the KUKA family pages; no payload source"
+  },
+  {
+   "name": "KUKA KR 250 R2700-2 and KR 480 R3400-2 mass",
+   "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+   "why_not_ingested": "the brochure gives 1101 kg and 2460 kg, the library has 1300 and 2200; needs a review"
+  },
+  {
+   "name": "KUKA LBR iiwa 14 price (65,000 to 75,000 USD)",
+   "url": "https://standardbots.com/blog/kuka-robot-pricing",
+   "why_not_ingested": "a competitor's estimate, not a quoted price"
+  },
+  {
+   "name": "Standard Bots Bolt",
+   "url": "https://standardbots.com/products/bolt",
+   "why_not_ingested": "a two-armed humanoid robot: belongs to the robots library"
+  }
+ ],
+ "makers": [
+  {
+   "name": "Automation Distribution",
+   "website": "https://automationdistribution.com",
+   "country": "US",
+   "roles": [
+    "distributor"
+   ],
+   "found_via": "web search",
+   "stage2": {
+    "status": "done",
+    "sites": [
+     "https://automationdistribution.com"
+    ],
+    "got": "current US prices for the Universal Robots range"
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "space": "industrial-west",
+   "queries": [
+    "KUKA axis data brochure",
+    "ABB datasheets"
+   ],
+   "pages_read": 25,
+   "new_records": 32,
+   "new_fields": 45,
+   "saturated": false,
+   "notes": "KUKA joint data filled for 40 arms; the ceiling (C) versions and SCARA Z450 arms remain."
+  },
+  {
+   "space": "industrial-jp-kr-tw",
+   "queries": [
+    "FANUC CR series",
+    "Kawasaki astorino"
+   ],
+   "pages_read": 9,
+   "new_records": 5,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": ""
+  },
+  {
+   "space": "cobots-west",
+   "queries": [
+    "UR, Neura, Flexiv, Kinova, Standard Bots"
+   ],
+   "pages_read": 30,
+   "new_records": 0,
+   "new_fields": 25,
+   "saturated": false,
+   "notes": "Makers that sell by quotation still have no public price."
+  },
+  {
+   "space": "research",
+   "queries": [
+    "Barrett, ARX, SO-100, Franka, Galaxea"
+   ],
+   "pages_read": 14,
+   "new_records": 0,
+   "new_fields": 3,
+   "saturated": false,
+   "notes": ""
+  }
+ ],
+ "records": [
+  {
+   "id": "fanuc_cr_4ia",
+   "name": "CR-4iA",
+   "vendor": "FANUC",
+   "category": "cobot",
+   "seller_role": "maker",
+   "family": "Collaborative",
+   "country": "JP",
+   "kinematics": "6R",
+   "open_source": "closed",
+   "buy": "discontinued",
+   "dof": 6,
+   "vendor_id": "fanuc",
+   "reach_mm": 550,
+   "payload_kg": 4,
+   "repeatability_mm": 0.01,
+   "mass_kg": 48,
+   "power_W": 1000,
+   "temp_ambient_max_C": 45,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340
+    },
+    {
+     "j": 2,
+     "range_deg": 150
+    },
+    {
+     "j": 3,
+     "range_deg": 354
+    },
+    {
+     "j": 4,
+     "range_deg": 380
+    },
+    {
+     "j": 5,
+     "range_deg": 200
+    },
+    {
+     "j": 6,
+     "range_deg": 720
+    }
+   ],
+   "mount": "Floor / Angle / Inverted",
+   "controller": "R-30iB Plus",
+   "tcp_speed_max_mps": 0.5,
+   "sources": [
+    {
+     "url": "https://www.fanuc.com/fin/id/product/catalog/RCR-7iA(E)-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.fanucamerica.com/products/robot/cr-4ia",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "power_W": 1,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "tcp_speed_max_mps": 1
+   },
+   "flags": [
+    "doubt:joints.range_deg"
+   ],
+   "notes": "One of FANUC's green collaborative arms, no longer made. The catalogue gives a 200° range for joint 5; FANUC America's page gives 180°. Top speed is 500 mm/s beside people and 1000 mm/s in high-speed mode. The current equivalent is the CRX-5iA.",
+   "images": [
+    {
+     "url": "https://www.fanucamerica.com/uploads/products/cr-4ia/cr-4ia.png",
+     "page": "https://www.fanucamerica.com/products/robot/cr-4ia",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "allowable_moment_J4",
+     "value": 8.86,
+     "unit": "N·m",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_inertia_J4",
+     "value": 0.2,
+     "unit": "kg·m²",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_moment_J5",
+     "value": 8.86,
+     "unit": "N·m",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_inertia_J5",
+     "value": 0.2,
+     "unit": "kg·m²",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_moment_J6",
+     "value": 4.9,
+     "unit": "N·m",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_inertia_J6",
+     "value": 0.067,
+     "unit": "kg·m²",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "tcp_speed_high_speed_mode",
+     "value": 1000,
+     "unit": "mm/s",
+     "basis": "maker page",
+     "src": 1
+    }
+   ],
+   "ip_rating": "IP67"
+  },
+  {
+   "id": "fanuc_cr_7ia",
+   "name": "CR-7iA",
+   "vendor": "FANUC",
+   "category": "cobot",
+   "seller_role": "maker",
+   "family": "Collaborative",
+   "country": "JP",
+   "kinematics": "6R",
+   "open_source": "closed",
+   "buy": "discontinued",
+   "dof": 6,
+   "vendor_id": "fanuc",
+   "reach_mm": 717,
+   "payload_kg": 7,
+   "repeatability_mm": 0.01,
+   "mass_kg": 53,
+   "power_W": 1000,
+   "temp_ambient_max_C": 45,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340
+    },
+    {
+     "j": 2,
+     "range_deg": 166
+    },
+    {
+     "j": 3,
+     "range_deg": 373
+    },
+    {
+     "j": 4,
+     "range_deg": 380
+    },
+    {
+     "j": 5,
+     "range_deg": 240
+    },
+    {
+     "j": 6,
+     "range_deg": 720
+    }
+   ],
+   "mount": "Floor / Angle / Inverted",
+   "controller": "R-30iB Plus",
+   "tcp_speed_max_mps": 0.5,
+   "sources": [
+    {
+     "url": "https://www.fanuc.com/fin/id/product/catalog/RCR-7iA(E)-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.fanucamerica.com/products/robot/cr-7ia",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "power_W": 1,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "tcp_speed_max_mps": 1
+   },
+   "flags": [
+    "doubt:joints.range_deg"
+   ],
+   "notes": "One of FANUC's green collaborative arms, no longer made. The catalogue gives a 240° range for joint 5; FANUC America's page gives 180°. Top speed is 500 mm/s beside people and 1000 mm/s in high-speed mode. FANUC points buyers to the CRX-10iA instead.",
+   "images": [
+    {
+     "url": "https://www.fanucamerica.com/uploads/products/cr-7ia/cr-7ia.jpg",
+     "page": "https://www.fanucamerica.com/products/robot/cr-7ia",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "allowable_moment_J4",
+     "value": 16.6,
+     "unit": "N·m",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_inertia_J4",
+     "value": 0.47,
+     "unit": "kg·m²",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_moment_J5",
+     "value": 16.6,
+     "unit": "N·m",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_inertia_J5",
+     "value": 0.47,
+     "unit": "kg·m²",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_moment_J6",
+     "value": 9.4,
+     "unit": "N·m",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_inertia_J6",
+     "value": 0.15,
+     "unit": "kg·m²",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "tcp_speed_high_speed_mode",
+     "value": 1000,
+     "unit": "mm/s",
+     "basis": "maker page",
+     "src": 1
+    }
+   ],
+   "ip_rating": "IP67"
+  },
+  {
+   "id": "fanuc_cr_7ia_l",
+   "name": "CR-7iA/L",
+   "vendor": "FANUC",
+   "category": "cobot",
+   "seller_role": "maker",
+   "family": "Collaborative",
+   "country": "JP",
+   "kinematics": "6R",
+   "open_source": "closed",
+   "buy": "discontinued",
+   "dof": 6,
+   "vendor_id": "fanuc",
+   "reach_mm": 911,
+   "payload_kg": 7,
+   "repeatability_mm": 0.01,
+   "mass_kg": 55,
+   "power_W": 1000,
+   "temp_ambient_max_C": 45,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340
+    },
+    {
+     "j": 2,
+     "range_deg": 166
+    },
+    {
+     "j": 3,
+     "range_deg": 383
+    },
+    {
+     "j": 4,
+     "range_deg": 380
+    },
+    {
+     "j": 5,
+     "range_deg": 240
+    },
+    {
+     "j": 6,
+     "range_deg": 720
+    }
+   ],
+   "mount": "Floor / Angle / Inverted",
+   "controller": "R-30iB Plus",
+   "sources": [
+    {
+     "url": "https://www.fanuc.com/fin/id/product/catalog/RCR-7iA(E)-03.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.fanucamerica.com/products/robot/cr-7ia-l",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "power_W": 1,
+    "temp_ambient_max_C": 0,
+    "joints": 0
+   },
+   "flags": [
+    "doubt:joints.range_deg"
+   ],
+   "notes": "One of FANUC's green collaborative arms, no longer made. The catalogue gives a 240° range for joint 5; FANUC America's page gives 180°. The catalogue gives a top speed of 1000 mm/s.",
+   "images": [
+    {
+     "url": "https://www.fanucamerica.com/uploads/products/cr-7ia-l/cr-7ial.png",
+     "page": "https://www.fanucamerica.com/products/robot/cr-7ia-l",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.fanucamerica.com/uploads/products/cr-7ia-l/CR-7iA_L-Assembling-circuit-boards.jpg",
+     "page": "https://www.fanucamerica.com/products/robot/cr-7ia-l",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "allowable_moment_J4",
+     "value": 16.6,
+     "unit": "N·m",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_inertia_J4",
+     "value": 0.47,
+     "unit": "kg·m²",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_moment_J5",
+     "value": 16.6,
+     "unit": "N·m",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_inertia_J5",
+     "value": 0.47,
+     "unit": "kg·m²",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_moment_J6",
+     "value": 9.4,
+     "unit": "N·m",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "allowable_inertia_J6",
+     "value": 0.15,
+     "unit": "kg·m²",
+     "basis": "maker catalogue",
+     "src": 0
+    },
+    {
+     "key": "tcp_speed_high_speed_mode",
+     "value": 1000,
+     "unit": "mm/s",
+     "basis": "maker catalogue",
+     "src": 0
+    }
+   ],
+   "ip_rating": "IP67"
+  },
+  {
+   "id": "fanuc_cr_35ia",
+   "name": "CR-35iA",
+   "vendor": "FANUC",
+   "category": "cobot",
+   "seller_role": "maker",
+   "family": "Collaborative",
+   "country": "JP",
+   "kinematics": "6R",
+   "open_source": "closed",
+   "buy": "discontinued",
+   "dof": 6,
+   "vendor_id": "fanuc",
+   "reach_mm": 1813,
+   "payload_kg": 35,
+   "repeatability_mm": 0.03,
+   "mass_kg": 990,
+   "tcp_speed_max_mps": 0.25,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340
+    },
+    {
+     "j": 2,
+     "range_deg": 165
+    },
+    {
+     "j": 3,
+     "range_deg": 312
+    },
+    {
+     "j": 4,
+     "range_deg": 400
+    },
+    {
+     "j": 5,
+     "range_deg": 220
+    },
+    {
+     "j": 6,
+     "range_deg": 900
+    }
+   ],
+   "controller": "R-30iB Plus",
+   "sources": [
+    {
+     "url": "https://www.fanucamerica.com/products/robot/cr-35ia",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "tcp_speed_max_mps": 0,
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "A large collaborative arm that lifts 35 kg, no longer made; FANUC points buyers to the CR-35iB. Top speed is 250 mm/s beside people and 750 mm/s in high-speed mode. At 990 kg it is far heavier than the newer CR-35iB, which weighs 375 kg.",
+   "images": [
+    {
+     "url": "https://www.fanucamerica.com/uploads/products/cr-35ia/cr-35ia-left.jpg",
+     "page": "https://www.fanucamerica.com/products/robot/cr-35ia",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.fanucamerica.com/uploads/products/cr-35ia/cr-35ia-right.jpg",
+     "page": "https://www.fanucamerica.com/products/robot/cr-35ia",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "tcp_speed_high_speed_mode",
+     "value": 750,
+     "unit": "mm/s",
+     "basis": "maker page",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "fairino_fr3",
+   "name": "FR3",
+   "vendor": "FAIRINO",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://fairino-doc-de.readthedocs.io/3.9.3/_downloads/bd8a0e09a044448752c2d1bc3273832e/FAIRINO%20Product%20Catalogue.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "noise_dB": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Noise is stated as below 65 dB. The last joint can be ordered with a ±360° range.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 3,
+     "range_deg": 300,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 350,
+     "speed_dps": 180
+    }
+   ],
+   "noise_dB": 65,
+   "payload_max_kg": 5
+  },
+  {
+   "id": "fairino_fr3_wml",
+   "name": "FR3-WML",
+   "vendor": "FAIRINO",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://fairino-doc-de.readthedocs.io/3.9.3/_downloads/bd8a0e09a044448752c2d1bc3273832e/FAIRINO%20Product%20Catalogue.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "noise_dB": 0
+   },
+   "flags": [],
+   "notes": "Noise is stated as below 65 dB.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 350,
+     "speed_dps": 150
+    },
+    {
+     "j": 2,
+     "range_deg": 350,
+     "speed_dps": 150
+    },
+    {
+     "j": 3,
+     "range_deg": 300,
+     "speed_dps": 150
+    },
+    {
+     "j": 4,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 180
+    }
+   ],
+   "noise_dB": 65
+  },
+  {
+   "id": "fairino_fr3_wms",
+   "name": "FR3-WMS",
+   "vendor": "FAIRINO",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://fairino-doc-de.readthedocs.io/3.9.3/_downloads/bd8a0e09a044448752c2d1bc3273832e/FAIRINO%20Product%20Catalogue.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "noise_dB": 0
+   },
+   "flags": [],
+   "notes": "Noise is stated as below 65 dB.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 350,
+     "speed_dps": 150
+    },
+    {
+     "j": 2,
+     "range_deg": 350,
+     "speed_dps": 150
+    },
+    {
+     "j": 3,
+     "range_deg": 300,
+     "speed_dps": 150
+    },
+    {
+     "j": 4,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 180
+    }
+   ],
+   "noise_dB": 65
+  },
+  {
+   "id": "fairino_fr3c",
+   "name": "FR3C",
+   "vendor": "FAIRINO",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://fairino-doc-de.readthedocs.io/3.9.3/_downloads/bd8a0e09a044448752c2d1bc3273832e/FAIRINO%20Product%20Catalogue.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "noise_dB": 0
+   },
+   "flags": [],
+   "notes": "Noise is stated as below 65 dB.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 350,
+     "speed_dps": 150
+    },
+    {
+     "j": 2,
+     "range_deg": 350,
+     "speed_dps": 150
+    },
+    {
+     "j": 3,
+     "range_deg": 300,
+     "speed_dps": 150
+    },
+    {
+     "j": 4,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 355,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 350,
+     "speed_dps": 180
+    }
+   ],
+   "noise_dB": 65
+  },
+  {
+   "id": "fairino_fr5",
+   "name": "FR5",
+   "vendor": "FAIRINO",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://fairino-doc-de.readthedocs.io/3.9.3/_downloads/bd8a0e09a044448752c2d1bc3273832e/FAIRINO%20Product%20Catalogue.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "noise_dB": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Noise is stated as below 65 dB. The last joint can be ordered with a ±360° range.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 2,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 3,
+     "range_deg": 320,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 350,
+     "speed_dps": 180
+    }
+   ],
+   "noise_dB": 65,
+   "payload_max_kg": 7
+  },
+  {
+   "id": "fairino_fr5_wml",
+   "name": "FR5-WML",
+   "vendor": "FAIRINO",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://fairino-doc-de.readthedocs.io/3.9.3/_downloads/bd8a0e09a044448752c2d1bc3273832e/FAIRINO%20Product%20Catalogue.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "noise_dB": 0
+   },
+   "flags": [],
+   "notes": "Noise is stated as below 65 dB.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 350,
+     "speed_dps": 120
+    },
+    {
+     "j": 2,
+     "range_deg": 350,
+     "speed_dps": 120
+    },
+    {
+     "j": 3,
+     "range_deg": 340,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 180
+    }
+   ],
+   "noise_dB": 65
+  },
+  {
+   "id": "fairino_fr10",
+   "name": "FR10",
+   "vendor": "FAIRINO",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://fairino-doc-de.readthedocs.io/3.9.3/_downloads/bd8a0e09a044448752c2d1bc3273832e/FAIRINO%20Product%20Catalogue.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "noise_dB": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Noise is stated as below 65 dB. The last joint can be ordered with a ±360° range.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 350,
+     "speed_dps": 120
+    },
+    {
+     "j": 2,
+     "range_deg": 350,
+     "speed_dps": 120
+    },
+    {
+     "j": 3,
+     "range_deg": 320,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 350,
+     "speed_dps": 180
+    }
+   ],
+   "noise_dB": 65,
+   "payload_max_kg": 14
+  },
+  {
+   "id": "fairino_fr16",
+   "name": "FR16",
+   "vendor": "FAIRINO",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://fairino-doc-de.readthedocs.io/3.9.3/_downloads/bd8a0e09a044448752c2d1bc3273832e/FAIRINO%20Product%20Catalogue.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "noise_dB": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Noise is stated as below 65 dB. The last joint can be ordered with a ±360° range.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 350,
+     "speed_dps": 120
+    },
+    {
+     "j": 2,
+     "range_deg": 350,
+     "speed_dps": 120
+    },
+    {
+     "j": 3,
+     "range_deg": 320,
+     "speed_dps": 180
+    },
+    {
+     "j": 4,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 350,
+     "speed_dps": 180
+    }
+   ],
+   "noise_dB": 65,
+   "payload_max_kg": 20
+  },
+  {
+   "id": "fairino_fr20",
+   "name": "FR20",
+   "vendor": "FAIRINO",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://fairino-doc-de.readthedocs.io/3.9.3/_downloads/bd8a0e09a044448752c2d1bc3273832e/FAIRINO%20Product%20Catalogue.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "noise_dB": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "Noise is stated as below 70 dB.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 350,
+     "speed_dps": 120
+    },
+    {
+     "j": 2,
+     "range_deg": 350,
+     "speed_dps": 120
+    },
+    {
+     "j": 3,
+     "range_deg": 320,
+     "speed_dps": 120
+    },
+    {
+     "j": 4,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 350,
+     "speed_dps": 180
+    }
+   ],
+   "noise_dB": 70,
+   "payload_max_kg": 25
+  },
+  {
+   "id": "fairino_fr30",
+   "name": "FR30",
+   "vendor": "FAIRINO",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://fairino-doc-de.readthedocs.io/3.9.3/_downloads/bd8a0e09a044448752c2d1bc3273832e/FAIRINO%20Product%20Catalogue.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "noise_dB": 0
+   },
+   "flags": [],
+   "notes": "Noise is stated as below 70 dB.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 350,
+     "speed_dps": 120
+    },
+    {
+     "j": 2,
+     "range_deg": 350,
+     "speed_dps": 120
+    },
+    {
+     "j": 3,
+     "range_deg": 320,
+     "speed_dps": 120
+    },
+    {
+     "j": 4,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 5,
+     "range_deg": 350,
+     "speed_dps": 180
+    },
+    {
+     "j": 6,
+     "range_deg": 350,
+     "speed_dps": 180
+    }
+   ],
+   "noise_dB": 70
+  },
+  {
+   "id": "standard_core",
+   "name": "Core",
+   "vendor": "Standard Bots",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://corehelp.standardbots.com/2-hardware-overview.html",
+     "kind": "manual",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "noise_dB": 0,
+    "controller_mass_kg": 0,
+    "tcp_speed_max_mps": 0
+   },
+   "flags": [],
+   "notes": "The control box weighs 18.5 kg. The 3 m/s top speed is without a payload; 1 m/s is typical.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 720,
+     "speed_dps": 287
+    },
+    {
+     "j": 2,
+     "range_deg": 720,
+     "speed_dps": 287
+    },
+    {
+     "j": 3,
+     "range_deg": 720,
+     "speed_dps": 335
+    },
+    {
+     "j": 4,
+     "range_deg": 720,
+     "speed_dps": 435
+    },
+    {
+     "j": 5,
+     "range_deg": 720,
+     "speed_dps": 435
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 435
+    }
+   ],
+   "noise_dB": 58,
+   "controller_mass_kg": 18.5,
+   "tcp_speed_max_mps": 3.0
+  },
+  {
+   "id": "standard_spark",
+   "name": "Spark",
+   "vendor": "Standard Bots",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://sparkhelp.standardbots.com/2-hardware-overview.html",
+     "kind": "manual",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "noise_dB": 0,
+    "controller_mass_kg": 0
+   },
+   "flags": [],
+   "notes": "The control box weighs 23 kg.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 720,
+     "speed_dps": 238
+    },
+    {
+     "j": 2,
+     "range_deg": 720,
+     "speed_dps": 238
+    },
+    {
+     "j": 3,
+     "range_deg": 720,
+     "speed_dps": 282
+    },
+    {
+     "j": 4,
+     "range_deg": 720,
+     "speed_dps": 338
+    },
+    {
+     "j": 5,
+     "range_deg": 720,
+     "speed_dps": 338
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 338
+    }
+   ],
+   "noise_dB": 58,
+   "controller_mass_kg": 23
+  },
+  {
+   "id": "standard_thor",
+   "name": "Thor",
+   "vendor": "Standard Bots",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://thorhelp.standardbots.com/2-hardware-overview.html",
+     "kind": "manual",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "noise_dB": 0,
+    "controller_mass_kg": 0,
+    "tcp_speed_max_mps": 0
+   },
+   "flags": [],
+   "notes": "The control box weighs 27 kg. The 4 m/s top speed is without a payload; 1 m/s is typical.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 720,
+     "speed_dps": 125
+    },
+    {
+     "j": 2,
+     "range_deg": 720,
+     "speed_dps": 125
+    },
+    {
+     "j": 3,
+     "range_deg": 720,
+     "speed_dps": 154
+    },
+    {
+     "j": 4,
+     "range_deg": 720,
+     "speed_dps": 238
+    },
+    {
+     "j": 5,
+     "range_deg": 720,
+     "speed_dps": 238
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 238
+    }
+   ],
+   "noise_dB": 58,
+   "controller_mass_kg": 27,
+   "tcp_speed_max_mps": 4.0
+  },
+  {
+   "id": "kinova_jaco",
+   "name": "Jaco",
+   "vendor": "Kinova",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/Kinovarobotics/kinova-ros/noetic-devel/kinova_description/urdf/j2n6s300.xacro",
+     "kind": "repo",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [
+    "doubt:joints.torque_Nm"
+   ],
+   "notes": "Joints with no range listed turn without limit. Speeds and torques are the limits in Kinova's own robot description files.",
+   "joints": [
+    {
+     "j": 1,
+     "speed_dps": 36,
+     "torque_Nm": 40,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 2,
+     "range_deg": 266,
+     "speed_dps": 36,
+     "torque_Nm": 80,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 3,
+     "range_deg": 322,
+     "speed_dps": 36,
+     "torque_Nm": 40,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 4,
+     "speed_dps": 48,
+     "torque_Nm": 20,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 5,
+     "speed_dps": 48,
+     "torque_Nm": 20,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 6,
+     "speed_dps": 48,
+     "torque_Nm": 20,
+     "torque_basis": "limit in the maker's robot description file"
+    }
+   ],
+   "work_notes": "Read from j2n6s300 in kinova-ros; J2 47-313, elbow and wrist limits as in the file; continuous joints left without range."
+  },
+  {
+   "id": "kinova_gen2_6dof",
+   "name": "Gen2 6DoF",
+   "vendor": "Kinova",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/Kinovarobotics/kinova-ros/noetic-devel/kinova_description/urdf/j2s6s300.xacro",
+     "kind": "repo",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [
+    "doubt:joints.torque_Nm"
+   ],
+   "notes": "Joints with no range listed turn without limit. Speeds and torques are the limits in Kinova's own robot description files.",
+   "joints": [
+    {
+     "j": 1,
+     "speed_dps": 36,
+     "torque_Nm": 40,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 2,
+     "range_deg": 266,
+     "speed_dps": 36,
+     "torque_Nm": 80,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 3,
+     "range_deg": 322,
+     "speed_dps": 36,
+     "torque_Nm": 40,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 4,
+     "speed_dps": 48,
+     "torque_Nm": 20,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 5,
+     "range_deg": 300,
+     "speed_dps": 48,
+     "torque_Nm": 20,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 6,
+     "speed_dps": 48,
+     "torque_Nm": 20,
+     "torque_basis": "limit in the maker's robot description file"
+    }
+   ],
+   "work_notes": "Read from j2s6s300 in kinova-ros; J2 47-313, elbow and wrist limits as in the file; continuous joints left without range."
+  },
+  {
+   "id": "kinova_gen2_7dof",
+   "name": "Gen2 7DoF",
+   "vendor": "Kinova",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/Kinovarobotics/kinova-ros/noetic-devel/kinova_description/urdf/j2s7s300.xacro",
+     "kind": "repo",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [
+    "doubt:joints.torque_Nm"
+   ],
+   "notes": "Joints with no range listed turn without limit. Speeds and torques are the limits in Kinova's own robot description files.",
+   "joints": [
+    {
+     "j": 1,
+     "speed_dps": 36,
+     "torque_Nm": 40,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 2,
+     "range_deg": 266,
+     "speed_dps": 36,
+     "torque_Nm": 80,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 3,
+     "speed_dps": 36,
+     "torque_Nm": 40,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 4,
+     "range_deg": 300,
+     "speed_dps": 36,
+     "torque_Nm": 40,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 5,
+     "speed_dps": 48,
+     "torque_Nm": 20,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 6,
+     "range_deg": 230,
+     "speed_dps": 48,
+     "torque_Nm": 20,
+     "torque_basis": "limit in the maker's robot description file"
+    },
+    {
+     "j": 7,
+     "speed_dps": 48,
+     "torque_Nm": 20,
+     "torque_basis": "limit in the maker's robot description file"
+    }
+   ],
+   "work_notes": "Read from j2s7s300 in kinova-ros; J2 47-313, elbow and wrist limits as in the file; continuous joints left without range."
+  },
+  {
+   "id": "galaxea_a1",
+   "name": "A1",
+   "vendor": "Galaxea Dynamics",
+   "category": "research",
+   "sources": [
+    {
+     "url": "https://userguide-galaxea.github.io/Product_User_Guide/Guide/A1/Hardware_Guide/",
+     "kind": "manual",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 330,
+     "torque_Nm": 20,
+     "torque_basis": "rated"
+    },
+    {
+     "j": 2,
+     "range_deg": 180,
+     "torque_Nm": 20,
+     "torque_basis": "rated"
+    },
+    {
+     "j": 3,
+     "range_deg": 190,
+     "torque_Nm": 9,
+     "torque_basis": "rated"
+    },
+    {
+     "j": 4,
+     "range_deg": 330,
+     "torque_Nm": 3,
+     "torque_basis": "rated"
+    },
+    {
+     "j": 5,
+     "range_deg": 190,
+     "torque_Nm": 3,
+     "torque_basis": "rated"
+    },
+    {
+     "j": 6,
+     "range_deg": 210,
+     "torque_Nm": 3,
+     "torque_basis": "rated"
+    }
+   ]
+  },
+  {
+   "id": "therobotstudio_so_arm100",
+   "name": "SO-ARM100 (SO-100)",
+   "vendor": "TheRobotStudio / Hugging Face LeRobot",
+   "category": "open_hobby",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/TheRobotStudio/SO-ARM100/main/SO100.md",
+     "kind": "repo",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_is_bom_total"
+   ],
+   "notes": "The price is the designers' own parts total for one arm, without the 3D-printed parts. A leader and follower pair comes to $232.",
+   "price_usd": 123,
+   "price_orig": 123,
+   "price_currency_orig": "USD",
+   "price_route": "kit_bom",
+   "price_date": "2026-12-22"
+  },
+  {
+   "id": "universal_robots_ur5e",
+   "name": "UR5e",
+   "vendor": "Universal Robots",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://automationdistribution.com/products/robots/robot-arms",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://automationdistribution.com/universal-robots-ur5e-collaborative-robot",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_is_starting_at"
+   ],
+   "notes": "Price from a US distributor, for the cheapest version; the versions run up to $40,981 depending on controller and teach pendant.",
+   "price_usd": 39083.16,
+   "price_orig": 39083.16,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-22"
+  },
+  {
+   "id": "universal_robots_ur8_long",
+   "name": "UR8 Long",
+   "vendor": "Universal Robots",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://automationdistribution.com/products/robots/robot-arms",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://automationdistribution.com/universal-robots-ur8-long-collaborative-robot",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_is_starting_at"
+   ],
+   "notes": "Price from a US distributor, for the cheapest version; the versions run up to $64,148 depending on controller and teach pendant.",
+   "price_usd": 60992.75,
+   "price_orig": 60992.75,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-22"
+  },
+  {
+   "id": "universal_robots_ur15",
+   "name": "UR15",
+   "vendor": "Universal Robots",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://automationdistribution.com/products/robots/robot-arms",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://automationdistribution.com/universal-robots-ur15-collaborative-robot/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_is_starting_at"
+   ],
+   "notes": "Price from a US distributor, for the cheapest version; the versions run up to $63,314 depending on controller and teach pendant.",
+   "price_usd": 58283.84,
+   "price_orig": 58283.84,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-22"
+  },
+  {
+   "id": "universal_robots_ur18",
+   "name": "UR18",
+   "vendor": "Universal Robots",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://automationdistribution.com/products/robots/robot-arms",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://automationdistribution.com/universal-robots-ur18-collaborative-robot/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_is_starting_at"
+   ],
+   "notes": "Price from a US distributor, for the cheapest version; the versions run up to $67,847 depending on controller and teach pendant.",
+   "price_usd": 64506.71,
+   "price_orig": 64506.71,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-22"
+  },
+  {
+   "id": "universal_robots_ur10g_1750",
+   "name": "UR10g-1750",
+   "vendor": "Universal Robots",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://automationdistribution.com/products/robots/robot-arms",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://automationdistribution.com/universal-robots-ur10g-1750/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_is_starting_at"
+   ],
+   "notes": "Price from a US distributor, for the cheapest version; the versions run up to $65,008 depending on controller and teach pendant.",
+   "price_usd": 61688.33,
+   "price_orig": 61688.33,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-22"
+  },
+  {
+   "id": "universal_robots_ur17g_1300",
+   "name": "UR17g-1300",
+   "vendor": "Universal Robots",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://automationdistribution.com/products/robots/robot-arms",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://automationdistribution.com/universal-robots-ur17g-1300/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_is_starting_at"
+   ],
+   "notes": "Price from a US distributor, for the cheapest version; the versions run up to $63,898 depending on controller and teach pendant.",
+   "price_usd": 60578.66,
+   "price_orig": 60578.66,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-22"
+  },
+  {
+   "id": "universal_robots_ur18g_950",
+   "name": "UR18g-950",
+   "vendor": "Universal Robots",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://automationdistribution.com/products/robots/robot-arms",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://automationdistribution.com/universal-robots-ur18g-950/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_is_starting_at"
+   ],
+   "notes": "Price from a US distributor, for the cheapest version; the versions run up to $68,409 depending on controller and teach pendant.",
+   "price_usd": 65089.67,
+   "price_orig": 65089.67,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-22"
+  },
+  {
+   "id": "abb_irb_6730s_220_3_1_lid",
+   "name": "IRB 6730S-220/3.1 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 6730S",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 3100,
+   "payload_kg": 220,
+   "dof": 6,
+   "noise_dB": 71,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 100
+    },
+    {
+     "j": 2,
+     "range_deg": 200,
+     "speed_dps": 90
+    },
+    {
+     "j": 3,
+     "range_deg": 230,
+     "speed_dps": 90
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 170
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 120
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 190
+    }
+   ],
+   "mass_kg": 1640,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108471A0662&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 6730S with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-6730S-150-4.0.png?context=bWFzdGVyfHJvYm90c3wyNDY1M3xpbWFnZS9qcGVnfGFHTmpMMmczT1M4NE9ETTBORGd3TVRRME5ERTBMelV4TlZkNE5URTFTRjlKVWtJZ05qY3pNRk5mTVRVd1h6UXVNQzV3Ym1jfGU1YmEzYmM1ZDM2YWJhZDI5NzFjZDRkYmQ2NmM0NThiZjY2OGI1NzU5NTQ3NWYwZjBlYjM5YzJlYTdjMmNmMTI",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 1413,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 300,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_6730s_180_3_5_lid",
+   "name": "IRB 6730S-180/3.5 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 6730S",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 3500,
+   "payload_kg": 180,
+   "dof": 6,
+   "noise_dB": 71,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 100
+    },
+    {
+     "j": 2,
+     "range_deg": 200,
+     "speed_dps": 90
+    },
+    {
+     "j": 3,
+     "range_deg": 230,
+     "speed_dps": 90
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 170
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 120
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 190
+    }
+   ],
+   "mass_kg": 1660,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108471A0662&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 6730S with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-6730S-150-4.0.png?context=bWFzdGVyfHJvYm90c3wyNDY1M3xpbWFnZS9qcGVnfGFHTmpMMmczT1M4NE9ETTBORGd3TVRRME5ERTBMelV4TlZkNE5URTFTRjlKVWtJZ05qY3pNRk5mTVRVd1h6UXVNQzV3Ym1jfGU1YmEzYmM1ZDM2YWJhZDI5NzFjZDRkYmQ2NmM0NThiZjY2OGI1NzU5NTQ3NWYwZjBlYjM5YzJlYTdjMmNmMTI",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 1413,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 300,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_6730s_130_4_0_lid",
+   "name": "IRB 6730S-130/4.0 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 6730S",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 4000,
+   "payload_kg": 130,
+   "dof": 6,
+   "noise_dB": 71,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 100
+    },
+    {
+     "j": 2,
+     "range_deg": 200,
+     "speed_dps": 90
+    },
+    {
+     "j": 3,
+     "range_deg": 230,
+     "speed_dps": 90
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 200
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 150
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 210
+    }
+   ],
+   "mass_kg": 1660,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108471A0662&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 6730S with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-6730S-150-4.0.png?context=bWFzdGVyfHJvYm90c3wyNDY1M3xpbWFnZS9qcGVnfGFHTmpMMmczT1M4NE9ETTBORGd3TVRRME5ERTBMelV4TlZkNE5URTFTRjlKVWtJZ05qY3pNRk5mTVRVd1h6UXVNQzV3Ym1jfGU1YmEzYmM1ZDM2YWJhZDI5NzFjZDRkYmQ2NmM0NThiZjY2OGI1NzU5NTQ3NWYwZjBlYjM5YzJlYTdjMmNmMTI",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6730S",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 1046,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 300,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_6750s_270_3_2_lid",
+   "name": "IRB 6750S-270/3.2 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 6750S",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 3200,
+   "payload_kg": 270,
+   "dof": 6,
+   "noise_dB": 75,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 90
+    },
+    {
+     "j": 2,
+     "range_deg": 200,
+     "speed_dps": 72
+    },
+    {
+     "j": 3,
+     "range_deg": 230,
+     "speed_dps": 80
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 140
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 110
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 180
+    }
+   ],
+   "mass_kg": 1840,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108471A0662&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 6750S with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-6750S-350kg-photography-13-.jpg?context=bWFzdGVyfHJvYm90c3w0MjM0NnxpbWFnZS9qcGVnfGFHTXhMMmcxWlM4NE9ERTJNelExTVRnMk16TTBMelV4TlZkNE5URTFTRjlKVWtJZ05qYzFNRk1nTXpVd2EyY2djR2h2ZEc5bmNtRndhSGtnS0RFektTNXFjR2N8N2MzMzc1MWNjZTBmOThlNGI2ZjYyOGMxZDBjYjE2YmNjMDk1ZDE0ZWZmZWM3OTI2NzdlMTliN2IxMTRmNzczZQ",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6750S",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 1813,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 300,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_6750s_220_3_6_lid",
+   "name": "IRB 6750S-220/3.6 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 6750S",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 3600,
+   "payload_kg": 220,
+   "dof": 6,
+   "noise_dB": 75,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 90
+    },
+    {
+     "j": 2,
+     "range_deg": 200,
+     "speed_dps": 72
+    },
+    {
+     "j": 3,
+     "range_deg": 230,
+     "speed_dps": 80
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 170
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 120
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 190
+    }
+   ],
+   "mass_kg": 1830,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108471A0662&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 6750S with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-6750S-350kg-photography-13-.jpg?context=bWFzdGVyfHJvYm90c3w0MjM0NnxpbWFnZS9qcGVnfGFHTXhMMmcxWlM4NE9ERTJNelExTVRnMk16TTBMelV4TlZkNE5URTFTRjlKVWtJZ05qYzFNRk1nTXpVd2EyY2djR2h2ZEc5bmNtRndhSGtnS0RFektTNXFjR2N8N2MzMzc1MWNjZTBmOThlNGI2ZjYyOGMxZDBjYjE2YmNjMDk1ZDE0ZWZmZWM3OTI2NzdlMTliN2IxMTRmNzczZQ",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6750S",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 1413,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 300,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_6750s_185_3_9_lid",
+   "name": "IRB 6750S-185/3.9 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 6750S",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 3900,
+   "payload_kg": 185,
+   "dof": 6,
+   "noise_dB": 75,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 90
+    },
+    {
+     "j": 2,
+     "range_deg": 200,
+     "speed_dps": 72
+    },
+    {
+     "j": 3,
+     "range_deg": 230,
+     "speed_dps": 80
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 170
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 120
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 190
+    }
+   ],
+   "mass_kg": 1850,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108471A0662&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 6750S with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-6750S-350kg-photography-13-.jpg?context=bWFzdGVyfHJvYm90c3w0MjM0NnxpbWFnZS9qcGVnfGFHTXhMMmcxWlM4NE9ERTJNelExTVRnMk16TTBMelV4TlZkNE5URTFTRjlKVWtJZ05qYzFNRk1nTXpVd2EyY2djR2h2ZEc5bmNtRndhSGtnS0RFektTNXFjR2N8N2MzMzc1MWNjZTBmOThlNGI2ZjYyOGMxZDBjYjE2YmNjMDk1ZDE0ZWZmZWM3OTI2NzdlMTliN2IxMTRmNzczZQ",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-6750S",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 1413,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 300,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_7710_400_2_85_lid",
+   "name": "IRB 7710-400/2.85 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 7710",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 2850,
+   "payload_kg": 400,
+   "dof": 6,
+   "noise_dB": 72,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 90
+    },
+    {
+     "j": 2,
+     "range_deg": 150.2,
+     "speed_dps": 60
+    },
+    {
+     "j": 3,
+     "range_deg": 157,
+     "speed_dps": 60
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 100
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 100
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 160
+    }
+   ],
+   "mass_kg": 2210,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108469A3992&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 7710 with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-7710-2-front.jpeg?context=bWFzdGVyfHJvYm90c3w0OTE3NXxpbWFnZS9qcGVnfGFEUm1MMmhrT0M4NE56azVPVEEzTXpFMU56UXlMelV4TlZkNE5URTFTRjlKVWtJZ056Y3hNRjh5WDJaeWIyNTBMbXB3WldjfGE1NTA2NTlkZTc3MDYxOTFkZjNjNTNjYzU5NTgwMjZjODlmOTE0OGIwOGEwM2E1Mjc1OGViNzExN2EwOGZkNjA",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-7710",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 2994,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 360,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_7710_390_3_1_lid",
+   "name": "IRB 7710-390/3.1 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 7710",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 3100,
+   "payload_kg": 390,
+   "dof": 6,
+   "noise_dB": 72,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 90
+    },
+    {
+     "j": 2,
+     "range_deg": 150.2,
+     "speed_dps": 60
+    },
+    {
+     "j": 3,
+     "range_deg": 157,
+     "speed_dps": 60
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 100
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 100
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 160
+    }
+   ],
+   "mass_kg": 2230,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108469A3992&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 7710 with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-7710-2-front.jpeg?context=bWFzdGVyfHJvYm90c3w0OTE3NXxpbWFnZS9qcGVnfGFEUm1MMmhrT0M4NE56azVPVEEzTXpFMU56UXlMelV4TlZkNE5URTFTRjlKVWtJZ056Y3hNRjh5WDJaeWIyNTBMbXB3WldjfGE1NTA2NTlkZTc3MDYxOTFkZjNjNTNjYzU5NTgwMjZjODlmOTE0OGIwOGEwM2E1Mjc1OGViNzExN2EwOGZkNjA",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-7710",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 2994,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 360,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_7710_325_3_3_lid",
+   "name": "IRB 7710-325/3.3 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 7710",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 3300,
+   "payload_kg": 325,
+   "dof": 6,
+   "noise_dB": 72,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 90
+    },
+    {
+     "j": 2,
+     "range_deg": 150.2,
+     "speed_dps": 60
+    },
+    {
+     "j": 3,
+     "range_deg": 157,
+     "speed_dps": 60
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 100
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 100
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 160
+    }
+   ],
+   "mass_kg": 2240,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108469A3992&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 7710 with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-7710-2-front.jpeg?context=bWFzdGVyfHJvYm90c3w0OTE3NXxpbWFnZS9qcGVnfGFEUm1MMmhrT0M4NE56azVPVEEzTXpFMU56UXlMelV4TlZkNE5URTFTRjlKVWtJZ056Y3hNRjh5WDJaeWIyNTBMbXB3WldjfGE1NTA2NTlkZTc3MDYxOTFkZjNjNTNjYzU5NTgwMjZjODlmOTE0OGIwOGEwM2E1Mjc1OGViNzExN2EwOGZkNjA",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-7710",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 2994,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 360,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_7710_280_3_5_lid",
+   "name": "IRB 7710-280/3.5 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 7710",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 3500,
+   "payload_kg": 280,
+   "dof": 6,
+   "noise_dB": 72,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 90
+    },
+    {
+     "j": 2,
+     "range_deg": 150.2,
+     "speed_dps": 60
+    },
+    {
+     "j": 3,
+     "range_deg": 157,
+     "speed_dps": 60
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 100
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 100
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 160
+    }
+   ],
+   "mass_kg": 2250,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108469A3992&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 7710 with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-7710-2-front.jpeg?context=bWFzdGVyfHJvYm90c3w0OTE3NXxpbWFnZS9qcGVnfGFEUm1MMmhrT0M4NE56azVPVEEzTXpFMU56UXlMelV4TlZkNE5URTFTRjlKVWtJZ056Y3hNRjh5WDJaeWIyNTBMbXB3WldjfGE1NTA2NTlkZTc3MDYxOTFkZjNjNTNjYzU5NTgwMjZjODlmOTE0OGIwOGEwM2E1Mjc1OGViNzExN2EwOGZkNjA",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-7710",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 2994,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 360,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_7720_560_2_9_lid",
+   "name": "IRB 7720-560/2.9 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 7720",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 2900,
+   "payload_kg": 560,
+   "dof": 6,
+   "noise_dB": 70,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 75
+    },
+    {
+     "j": 2,
+     "range_deg": 150.2,
+     "speed_dps": 60
+    },
+    {
+     "j": 3,
+     "range_deg": 157,
+     "speed_dps": 55
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 100
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 100
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 150
+    }
+   ],
+   "mass_kg": 2670,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108469A3992&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 7720 with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-7720-2-front.jpeg?context=bWFzdGVyfHJvYm90c3w0OTE3NXxpbWFnZS9qcGVnfGFETTBMMmhrTnk4NE56azVPRGN3TnpjNU5ESXlMelV4TlZkNE5URTFTRjlKVWtJZ056Y3lNRjh5WDJaeWIyNTBMbXB3WldjfDQ5MzNhN2Q5NjkxNGJlMjFmNGZmNjgwNDI3OTY5NDVkY2FkZjk2OGMwODcwMzMxM2I1MTllMGI1OGIzNTExZGE",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-7720",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 4586,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 400,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_7720_480_3_1_lid",
+   "name": "IRB 7720-480/3.1 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 7720",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 3100,
+   "payload_kg": 480,
+   "dof": 6,
+   "noise_dB": 70,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 75
+    },
+    {
+     "j": 2,
+     "range_deg": 150.2,
+     "speed_dps": 60
+    },
+    {
+     "j": 3,
+     "range_deg": 157,
+     "speed_dps": 55
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 100
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 100
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 150
+    }
+   ],
+   "mass_kg": 2690,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108469A3992&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 7720 with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-7720-2-front.jpeg?context=bWFzdGVyfHJvYm90c3w0OTE3NXxpbWFnZS9qcGVnfGFETTBMMmhrTnk4NE56azVPRGN3TnpjNU5ESXlMelV4TlZkNE5URTFTRjlKVWtJZ056Y3lNRjh5WDJaeWIyNTBMbXB3WldjfDQ5MzNhN2Q5NjkxNGJlMjFmNGZmNjgwNDI3OTY5NDVkY2FkZjk2OGMwODcwMzMxM2I1MTllMGI1OGIzNTExZGE",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-7720",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 4586,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 400,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_7720_400_3_3_lid",
+   "name": "IRB 7720-400/3.3 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 7720",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 3300,
+   "payload_kg": 400,
+   "dof": 6,
+   "noise_dB": 70,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 75
+    },
+    {
+     "j": 2,
+     "range_deg": 150.2,
+     "speed_dps": 60
+    },
+    {
+     "j": 3,
+     "range_deg": 157,
+     "speed_dps": 55
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 100
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 100
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 160
+    }
+   ],
+   "mass_kg": 2620,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108469A3992&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 7720 with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-7720-2-front.jpeg?context=bWFzdGVyfHJvYm90c3w0OTE3NXxpbWFnZS9qcGVnfGFETTBMMmhrTnk4NE56azVPRGN3TnpjNU5ESXlMelV4TlZkNE5URTFTRjlKVWtJZ056Y3lNRjh5WDJaeWIyNTBMbXB3WldjfDQ5MzNhN2Q5NjkxNGJlMjFmNGZmNjgwNDI3OTY5NDVkY2FkZjk2OGMwODcwMzMxM2I1MTllMGI1OGIzNTExZGE",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-7720",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 2994,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 400,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_7720_400_3_5_lid",
+   "name": "IRB 7720-400/3.5 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 7720",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V250XT/V400XT",
+   "ip_rating": "IP67",
+   "reach_mm": 3500,
+   "payload_kg": 400,
+   "dof": 6,
+   "noise_dB": 70,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 75
+    },
+    {
+     "j": 2,
+     "range_deg": 150.2,
+     "speed_dps": 60
+    },
+    {
+     "j": 3,
+     "range_deg": 157,
+     "speed_dps": 55
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 100
+    },
+    {
+     "j": 5,
+     "range_deg": 240,
+     "speed_dps": 100
+    },
+    {
+     "j": 6,
+     "range_deg": 440,
+     "speed_dps": 160
+    }
+   ],
+   "mass_kg": 2630,
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK108469A3992&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "Version of the IRB 7720 with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-7720-2-front.jpeg?context=bWFzdGVyfHJvYm90c3w0OTE3NXxpbWFnZS9qcGVnfGFETTBMMmhrTnk4NE56azVPRGN3TnpjNU5ESXlMelV4TlZkNE5URTFTRjlKVWtJZ056Y3lNRjh5WDJaeWIyNTBMbXB3WldjfDQ5MzNhN2Q5NjkxNGJlMjFmNGZmNjgwNDI3OTY5NDVkY2FkZjk2OGMwODcwMzMxM2I1MTllMGI1OGIzNTExZGE",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-7720",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 2994,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 400,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions."
+  },
+  {
+   "id": "abb_irb_8700_630_3_50_lid",
+   "name": "IRB 8700-630/3.50 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 8700",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V400XT",
+   "reach_mm": 3500,
+   "payload_kg": 630,
+   "dof": 6,
+   "noise_dB": 71,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 75
+    },
+    {
+     "j": 2,
+     "range_deg": 155,
+     "speed_dps": 60
+    },
+    {
+     "j": 3,
+     "range_deg": 162,
+     "speed_dps": 60
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 85
+    },
+    {
+     "j": 5,
+     "range_deg": 260,
+     "speed_dps": 85
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 115
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK106713A0323&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0
+   },
+   "flags": [
+    "image:series_level",
+    "doubt:joints.range_deg"
+   ],
+   "notes": "Version of the IRB 8700 with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. The data sheet gives a weight only for the versions without it. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-8700-1-main.jpg?context=bWFzdGVyfHJvYm90c3wyNzIwM3xpbWFnZS9qcGVnfGFEQmxMMmhtT1M4NE9EQTBOalk0TkRjek16YzBMelV4TlZkNE5URTFTRjlKVWtJZ09EY3dNRjh4WDIxaGFXNHVhbkJufDI2NzljZDFkNGI3MjU5ODI2MWYxMGViOGI2OTE1Mjc1ZGU1YTMyOTA4MWUzNjFjMWQzM2U4YzAzYjdlYmEzMmE",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-8700",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 6043,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 460,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions. Axis table is printed once for the whole series."
+  },
+  {
+   "id": "abb_irb_8700_475_4_20_lid",
+   "name": "IRB 8700-475/4.20 LID",
+   "vendor": "ABB",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "IRB 8700",
+   "country": "CH",
+   "kinematics": "6R",
+   "mount": "Floor",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "controller": "OmniCore V400XT",
+   "reach_mm": 4200,
+   "payload_kg": 475,
+   "dof": 6,
+   "noise_dB": 71,
+   "temp_ambient_max_C": 50,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 75
+    },
+    {
+     "j": 2,
+     "range_deg": 155,
+     "speed_dps": 60
+    },
+    {
+     "j": 3,
+     "range_deg": 162,
+     "speed_dps": 60
+    },
+    {
+     "j": 4,
+     "range_deg": 600,
+     "speed_dps": 85
+    },
+    {
+     "j": 5,
+     "range_deg": 260,
+     "speed_dps": 85
+    },
+    {
+     "j": 6,
+     "range_deg": 720,
+     "speed_dps": 115
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://search.abb.com/library/Download.aspx?DocumentID=9AKK106713A0323&LanguageCode=en&DocumentPartId=&Action=Launch",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "dof": 0,
+    "noise_dB": 0,
+    "temp_ambient_max_C": 0,
+    "joints": 0
+   },
+   "flags": [
+    "image:series_level",
+    "doubt:joints.range_deg"
+   ],
+   "notes": "Version of the IRB 8700 with ABB's LeanID cable and hose package routed through the wrist, which lowers the payload. The data sheet gives a weight only for the versions without it. Joint 1 can be ordered with a ±220° range.",
+   "images": [
+    {
+     "url": "https://api.one.robotics.abb.com/medias/515Wx515H-IRB-8700-1-main.jpg?context=bWFzdGVyfHJvYm90c3wyNzIwM3xpbWFnZS9qcGVnfGFEQmxMMmhtT1M4NE9EQTBOalk0TkRjek16YzBMelV4TlZkNE5URTFTRjlKVWtJZ09EY3dNRjh4WDIxaGFXNHVhbkJufDI2NzljZDFkNGI3MjU5ODI2MWYxMGViOGI2OTE1Mjc1ZGU1YTMyOTA4MWUzNjFjMWQzM2U4YzAzYjdlYmEzMmE",
+     "page": "https://one.robotics.abb.com/en/robots/p/IRB-8700",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "wrist_torque",
+     "value": 5279,
+     "unit": "N·m",
+     "basis": "maker datasheet",
+     "src": 0
+    },
+    {
+     "key": "payload_centre_of_gravity",
+     "value": 460,
+     "unit": "mm",
+     "basis": "maker datasheet",
+     "src": 0
+    }
+   ],
+   "work_notes": "The picture is the standard version of the series; repeatability is not printed for the LID versions. Axis table is printed once for the whole series."
+  },
+  {
+   "id": "kuka_lbr_med_14_r820",
+   "name": "LBR Med 14 R820",
+   "vendor": "KUKA",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340.0,
+     "speed_dps": 85.0
+    },
+    {
+     "j": 2,
+     "range_deg": 240.0,
+     "speed_dps": 85.0
+    },
+    {
+     "j": 3,
+     "range_deg": 340.0,
+     "speed_dps": 100.0
+    },
+    {
+     "j": 4,
+     "range_deg": 240.0,
+     "speed_dps": 75.0
+    },
+    {
+     "j": 5,
+     "range_deg": 340.0,
+     "speed_dps": 130.0
+    },
+    {
+     "j": 6,
+     "range_deg": 240.0,
+     "speed_dps": 135.0
+    },
+    {
+     "j": 7,
+     "range_deg": 350.0,
+     "speed_dps": 135.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_lbr_med_7_r800",
+   "name": "LBR Med 7 R800",
+   "vendor": "KUKA",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340.0,
+     "speed_dps": 98.0
+    },
+    {
+     "j": 2,
+     "range_deg": 240.0,
+     "speed_dps": 98.0
+    },
+    {
+     "j": 3,
+     "range_deg": 340.0,
+     "speed_dps": 100.0
+    },
+    {
+     "j": 4,
+     "range_deg": 240.0,
+     "speed_dps": 130.0
+    },
+    {
+     "j": 5,
+     "range_deg": 340.0,
+     "speed_dps": 140.0
+    },
+    {
+     "j": 6,
+     "range_deg": 240.0,
+     "speed_dps": 180.0
+    },
+    {
+     "j": 7,
+     "range_deg": 350.0,
+     "speed_dps": 180.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_12_r850_z400",
+   "name": "KR 12 R850 Z400",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 264.0,
+     "speed_dps": 400.0
+    },
+    {
+     "j": 2,
+     "range_deg": 290.0,
+     "speed_dps": 660.0
+    },
+    {
+     "j": 4,
+     "range_deg": 710.0,
+     "speed_dps": 2700.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. SCARA joint 3 is linear and is left out. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_12_r750_z400",
+   "name": "KR 12 R750 Z400",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 264.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 2,
+     "range_deg": 290.0,
+     "speed_dps": 660.0
+    },
+    {
+     "j": 4,
+     "range_deg": 710.0,
+     "speed_dps": 2700.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. SCARA joint 3 is linear and is left out. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_12_r750_z600",
+   "name": "KR 12 R750 Z600",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 264.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 2,
+     "range_deg": 290.0,
+     "speed_dps": 660.0
+    },
+    {
+     "j": 4,
+     "range_deg": 710.0,
+     "speed_dps": 2700.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. SCARA joint 3 is linear and is left out. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_12_r650_z400",
+   "name": "KR 12 R650 Z400",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 264.0,
+     "speed_dps": 450.0
+    },
+    {
+     "j": 2,
+     "range_deg": 290.0,
+     "speed_dps": 665.0
+    },
+    {
+     "j": 4,
+     "range_deg": 710.0,
+     "speed_dps": 2700.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. SCARA joint 3 is linear and is left out. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_6_r700_z200_2",
+   "name": "KR 6 R700 Z200-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 264.0,
+     "speed_dps": 420.0
+    },
+    {
+     "j": 2,
+     "range_deg": 290.0,
+     "speed_dps": 720.0
+    },
+    {
+     "j": 4,
+     "range_deg": 710.0,
+     "speed_dps": 2000.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. SCARA joint 3 is linear and is left out. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_6_r500_z200_2",
+   "name": "KR 6 R500 Z200-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 264.0,
+     "speed_dps": 420.0
+    },
+    {
+     "j": 2,
+     "range_deg": 290.0,
+     "speed_dps": 720.0
+    },
+    {
+     "j": 4,
+     "range_deg": 710.0,
+     "speed_dps": 2000.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. SCARA joint 3 is linear and is left out. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_10_r1440_2",
+   "name": "KR 10 R1440-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340.0,
+     "speed_dps": 220.0
+    },
+    {
+     "j": 2,
+     "range_deg": 250.0,
+     "speed_dps": 210.0
+    },
+    {
+     "j": 3,
+     "range_deg": 300.0,
+     "speed_dps": 270.0
+    },
+    {
+     "j": 4,
+     "range_deg": 370.0,
+     "speed_dps": 381.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 311.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 472.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_8_r1640_2",
+   "name": "KR 8 R1640-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340.0,
+     "speed_dps": 220.0
+    },
+    {
+     "j": 2,
+     "range_deg": 250.0,
+     "speed_dps": 210.0
+    },
+    {
+     "j": 3,
+     "range_deg": 300.0,
+     "speed_dps": 270.0
+    },
+    {
+     "j": 4,
+     "range_deg": 370.0,
+     "speed_dps": 381.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 311.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 472.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_6_r1840_2",
+   "name": "KR 6 R1840-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340.0,
+     "speed_dps": 220.0
+    },
+    {
+     "j": 2,
+     "range_deg": 250.0,
+     "speed_dps": 210.0
+    },
+    {
+     "j": 3,
+     "range_deg": 300.0,
+     "speed_dps": 270.0
+    },
+    {
+     "j": 4,
+     "range_deg": 370.0,
+     "speed_dps": 381.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 311.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 472.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_8_r1640_2_arc_hw",
+   "name": "KR 8 R1640-2 arc HW",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340.0,
+     "speed_dps": 220.0
+    },
+    {
+     "j": 2,
+     "range_deg": 250.0,
+     "speed_dps": 210.0
+    },
+    {
+     "j": 3,
+     "range_deg": 300.0,
+     "speed_dps": 270.0
+    },
+    {
+     "j": 4,
+     "range_deg": 330.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 5,
+     "range_deg": 255.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 628.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_6_r1840_2_arc_hw",
+   "name": "KR 6 R1840-2 arc HW",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340.0,
+     "speed_dps": 220.0
+    },
+    {
+     "j": 2,
+     "range_deg": 250.0,
+     "speed_dps": 210.0
+    },
+    {
+     "j": 3,
+     "range_deg": 300.0,
+     "speed_dps": 270.0
+    },
+    {
+     "j": 4,
+     "range_deg": 330.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 5,
+     "range_deg": 255.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 628.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_6_r2010_2_arc_hw_e",
+   "name": "KR 6 R2010-2 arc HW E",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340.0,
+     "speed_dps": 200.0
+    },
+    {
+     "j": 2,
+     "range_deg": 250.0,
+     "speed_dps": 165.0
+    },
+    {
+     "j": 3,
+     "range_deg": 300.0,
+     "speed_dps": 200.0
+    },
+    {
+     "j": 4,
+     "range_deg": 330.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 5,
+     "range_deg": 280.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 630.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_22_r1610_2",
+   "name": "KR 22 R1610-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 200.0
+    },
+    {
+     "j": 2,
+     "range_deg": 250.0,
+     "speed_dps": 175.0
+    },
+    {
+     "j": 3,
+     "range_deg": 313.0,
+     "speed_dps": 190.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 5,
+     "range_deg": 260.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 630.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_12_r1810_2",
+   "name": "KR 12 R1810-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 200.0
+    },
+    {
+     "j": 2,
+     "range_deg": 250.0,
+     "speed_dps": 175.0
+    },
+    {
+     "j": 3,
+     "range_deg": 313.0,
+     "speed_dps": 190.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 5,
+     "range_deg": 260.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 630.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_8_r2010_2",
+   "name": "KR 8 R2010-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 200.0
+    },
+    {
+     "j": 2,
+     "range_deg": 250.0,
+     "speed_dps": 175.0
+    },
+    {
+     "j": 3,
+     "range_deg": 313.0,
+     "speed_dps": 190.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 5,
+     "range_deg": 260.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 630.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_250_r2700_2",
+   "name": "KR 250 R2700-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 105.0
+    },
+    {
+     "j": 2,
+     "range_deg": 135.0,
+     "speed_dps": 107.0
+    },
+    {
+     "j": 3,
+     "range_deg": 288.0,
+     "speed_dps": 107.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 170.0
+    },
+    {
+     "j": 5,
+     "range_deg": 245.0,
+     "speed_dps": 129.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 206.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_180_r2900_2",
+   "name": "KR 180 R2900-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 105.0
+    },
+    {
+     "j": 2,
+     "range_deg": 135.0,
+     "speed_dps": 107.0
+    },
+    {
+     "j": 3,
+     "range_deg": 288.0,
+     "speed_dps": 114.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 179.0
+    },
+    {
+     "j": 5,
+     "range_deg": 245.0,
+     "speed_dps": 172.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 219.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_150_r2700_2",
+   "name": "KR 150 R2700-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 120.0
+    },
+    {
+     "j": 2,
+     "range_deg": 135.0,
+     "speed_dps": 115.0
+    },
+    {
+     "j": 3,
+     "range_deg": 288.0,
+     "speed_dps": 120.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 190.0
+    },
+    {
+     "j": 5,
+     "range_deg": 250.0,
+     "speed_dps": 180.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 260.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_120_r3100_2",
+   "name": "KR 120 R3100-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 120.0
+    },
+    {
+     "j": 2,
+     "range_deg": 135.0,
+     "speed_dps": 115.0
+    },
+    {
+     "j": 3,
+     "range_deg": 288.0,
+     "speed_dps": 120.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 190.0
+    },
+    {
+     "j": 5,
+     "range_deg": 250.0,
+     "speed_dps": 180.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 260.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_270_r3100_2_k",
+   "name": "KR 270 R3100-2 K",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [
+    "doubt:joints.range_deg"
+   ],
+   "notes": "KUKA gives the joint 5 range as ±122.5° or ±125° for the series without saying which applies here.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 105.0
+    },
+    {
+     "j": 2,
+     "range_deg": 190.0,
+     "speed_dps": 101.0
+    },
+    {
+     "j": 3,
+     "range_deg": 288.0,
+     "speed_dps": 110.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 140.0
+    },
+    {
+     "j": 5,
+     "speed_dps": 113.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 180.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_180_r3500_2_k",
+   "name": "KR 180 R3500-2 K",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [
+    "doubt:joints.range_deg"
+   ],
+   "notes": "KUKA gives the joint 5 range as ±122.5° or ±125° for the series without saying which applies here.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 105.0
+    },
+    {
+     "j": 2,
+     "range_deg": 190.0,
+     "speed_dps": 101.0
+    },
+    {
+     "j": 3,
+     "range_deg": 288.0,
+     "speed_dps": 110.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 150.0
+    },
+    {
+     "j": 5,
+     "speed_dps": 180.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 260.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_120_r3900_2_k",
+   "name": "KR 120 R3900-2 K",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [
+    "doubt:joints.range_deg"
+   ],
+   "notes": "KUKA gives the joint 5 range as ±122.5° or ±125° for the series without saying which applies here.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 105.0
+    },
+    {
+     "j": 2,
+     "range_deg": 190.0,
+     "speed_dps": 101.0
+    },
+    {
+     "j": 3,
+     "range_deg": 288.0,
+     "speed_dps": 110.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 190.0
+    },
+    {
+     "j": 5,
+     "speed_dps": 190.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 260.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_280_r3080",
+   "name": "KR 280 R3080",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 100.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 3,
+     "range_deg": 244.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 120.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 110.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 160.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_500_r2830",
+   "name": "KR 500 R2830",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 80.0
+    },
+    {
+     "j": 3,
+     "range_deg": 244.0,
+     "speed_dps": 75.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 83.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 130.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_420_r3080",
+   "name": "KR 420 R3080",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 80.0
+    },
+    {
+     "j": 3,
+     "range_deg": 244.0,
+     "speed_dps": 75.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 83.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 130.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_340_r3330",
+   "name": "KR 340 R3330",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 80.0
+    },
+    {
+     "j": 3,
+     "range_deg": 244.0,
+     "speed_dps": 75.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 83.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 130.0
+    }
+   ],
+   "mass_kg": 2421.0,
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_640_r2800_2",
+   "name": "KR 640 R2800-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 80.0
+    },
+    {
+     "j": 3,
+     "range_deg": 265.0,
+     "speed_dps": 75.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 130.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_480_r3700_2",
+   "name": "KR 480 R3700-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 80.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 60.0
+    },
+    {
+     "j": 3,
+     "range_deg": 265.0,
+     "speed_dps": 60.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 140.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_480_r3400_2",
+   "name": "KR 480 R3400-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 80.0
+    },
+    {
+     "j": 3,
+     "range_deg": 265.0,
+     "speed_dps": 75.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 140.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_1000_titan",
+   "name": "KR 1000 titan",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 300.0,
+     "speed_dps": 58.0
+    },
+    {
+     "j": 2,
+     "range_deg": 147.5,
+     "speed_dps": 50.0
+    },
+    {
+     "j": 3,
+     "range_deg": 255.0,
+     "speed_dps": 50.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 60.0
+    },
+    {
+     "j": 5,
+     "range_deg": 236.0,
+     "speed_dps": 60.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 72.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_1000_l750_titan",
+   "name": "KR 1000 L750 titan",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 300.0,
+     "speed_dps": 58.0
+    },
+    {
+     "j": 2,
+     "range_deg": 147.5,
+     "speed_dps": 50.0
+    },
+    {
+     "j": 3,
+     "range_deg": 255.0,
+     "speed_dps": 50.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 60.0
+    },
+    {
+     "j": 5,
+     "range_deg": 236.0,
+     "speed_dps": 60.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 72.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_40_pa",
+   "name": "KR 40 PA",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 310.0,
+     "speed_dps": 183.0
+    },
+    {
+     "j": 2,
+     "range_deg": 105.0,
+     "speed_dps": 153.0
+    },
+    {
+     "j": 3,
+     "range_deg": 130.0,
+     "speed_dps": 212.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 374.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_240_r3200_2_pa",
+   "name": "KR 240 R3200-2 PA",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 137.0
+    },
+    {
+     "j": 2,
+     "range_deg": 135.0,
+     "speed_dps": 111.0
+    },
+    {
+     "j": 3,
+     "range_deg": 165.0,
+     "speed_dps": 119.0
+    },
+    {
+     "j": 5,
+     "range_deg": 205.0,
+     "speed_dps": 225.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 321.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_180_r3200_2_pa",
+   "name": "KR 180 R3200-2 PA",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 137.0
+    },
+    {
+     "j": 2,
+     "range_deg": 135.0,
+     "speed_dps": 111.0
+    },
+    {
+     "j": 3,
+     "range_deg": 165.0,
+     "speed_dps": 119.0
+    },
+    {
+     "j": 5,
+     "range_deg": 205.0,
+     "speed_dps": 225.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 321.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_140_r3200_2_pa",
+   "name": "KR 140 R3200-2 PA",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 137.0
+    },
+    {
+     "j": 2,
+     "range_deg": 135.0,
+     "speed_dps": 111.0
+    },
+    {
+     "j": 3,
+     "range_deg": 165.0,
+     "speed_dps": 119.0
+    },
+    {
+     "j": 5,
+     "range_deg": 205.0,
+     "speed_dps": 225.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 321.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_1000_l950_titan_pa",
+   "name": "KR 1000 L950 titan PA",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 300.0,
+     "speed_dps": 58.0
+    },
+    {
+     "j": 2,
+     "range_deg": 147.5,
+     "speed_dps": 50.0
+    },
+    {
+     "j": 3,
+     "range_deg": 83.0,
+     "speed_dps": 50.0
+    },
+    {
+     "j": 5,
+     "range_deg": 236.0,
+     "speed_dps": 60.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 72.0
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_kr_1000_1300_titan_pa",
+   "name": "KR 1000 1300 titan PA",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 300.0,
+     "speed_dps": 58.0
+    },
+    {
+     "j": 2,
+     "range_deg": 147.5,
+     "speed_dps": 50.0
+    },
+    {
+     "j": 3,
+     "range_deg": 83.0,
+     "speed_dps": 50.0
+    },
+    {
+     "j": 5,
+     "range_deg": 236.0,
+     "speed_dps": 60.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 72.0
+    }
+   ],
+   "mass_kg": 4690.0,
+   "work_notes": "Brochure copy on an event platform; columns matched on payload and reach. Figures from the 2023 KUKA robot range brochure."
+  },
+  {
+   "id": "kuka_lbr_iiwa_7_r800",
+   "name": "LBR iiwa 7 R800",
+   "vendor": "KUKA",
+   "category": "cobot",
+   "sources": [
+    {
+     "url": "https://git.phschoen.de/phschoen/lwr_server/raw/commit/1debece1117ae5d940d2f15c0647304bf45473c6/lwrserv/doc/LBRiiwa_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "Torques are the maximum per joint from KUKA's own iiwa data sheet.",
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340,
+     "speed_dps": 98,
+     "torque_Nm": 176,
+     "torque_basis": "maximum"
+    },
+    {
+     "j": 2,
+     "range_deg": 240,
+     "speed_dps": 98,
+     "torque_Nm": 176,
+     "torque_basis": "maximum"
+    },
+    {
+     "j": 3,
+     "range_deg": 340,
+     "speed_dps": 100,
+     "torque_Nm": 110,
+     "torque_basis": "maximum"
+    },
+    {
+     "j": 4,
+     "range_deg": 240,
+     "speed_dps": 130,
+     "torque_Nm": 110,
+     "torque_basis": "maximum"
+    },
+    {
+     "j": 5,
+     "range_deg": 340,
+     "speed_dps": 140,
+     "torque_Nm": 110,
+     "torque_basis": "maximum"
+    },
+    {
+     "j": 6,
+     "range_deg": 240,
+     "speed_dps": 180,
+     "torque_Nm": 40,
+     "torque_basis": "maximum"
+    },
+    {
+     "j": 7,
+     "range_deg": 350,
+     "speed_dps": 180,
+     "torque_Nm": 40,
+     "torque_basis": "maximum"
+    }
+   ],
+   "work_notes": "Copy of the KUKA sheet in a public repository; ranges and speeds agree with the 2023 range brochure."
+  },
+  {
+   "id": "kuka_kr_120_r2700_2",
+   "name": "KR 120 R2700-2",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR QUANTEC",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "6R",
+   "reach_mm": 2701.0,
+   "payload_kg": 120.0,
+   "repeatability_mm": 0.05,
+   "mass_kg": 1069.0,
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 120.0
+    },
+    {
+     "j": 2,
+     "range_deg": 135.0,
+     "speed_dps": 115.0
+    },
+    {
+     "j": 3,
+     "range_deg": 288.0,
+     "speed_dps": 120.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 190.0
+    },
+    {
+     "j": 5,
+     "range_deg": 250.0,
+     "speed_dps": 180.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 260.0
+    }
+   ],
+   "payload_max_kg": 167.0,
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-quantec",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "KUKA's mainstream heavy handling arm. It is rated for 120 kg and can carry up to 167 kg.",
+   "images": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/cta-images/kr-quantec.png",
+     "page": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-quantec",
+     "kind": "product"
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform. Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor"
+  },
+  {
+   "id": "kuka_kr_120_r3500_2_p",
+   "name": "KR 120 R3500-2 P",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR QUANTEC press",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "6R",
+   "reach_mm": 3505.0,
+   "payload_kg": 120.0,
+   "repeatability_mm": 0.05,
+   "mass_kg": 1281.0,
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 112.0
+    },
+    {
+     "j": 2,
+     "range_deg": 190.0,
+     "speed_dps": 107.0
+    },
+    {
+     "j": 3,
+     "range_deg": 288.0,
+     "speed_dps": 114.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 150.0
+    },
+    {
+     "j": 5,
+     "range_deg": 245.0,
+     "speed_dps": 129.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 219.0
+    }
+   ],
+   "payload_max_kg": 120.0,
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "A long-reach arm for loading and linking presses.",
+   "work_notes": "Brochure copy on an event platform. No picture of this exact model found on kuka.com. Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor, Ceiling"
+  },
+  {
+   "id": "kuka_kr_160_r1570_nano",
+   "name": "KR 160 R1570 nano",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR QUANTEC nano",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "6R",
+   "reach_mm": 1573.0,
+   "payload_kg": 160.0,
+   "repeatability_mm": 0.06,
+   "mass_kg": 677.0,
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360.0,
+     "speed_dps": 123.0
+    },
+    {
+     "j": 2,
+     "range_deg": 190.0,
+     "speed_dps": 114.0
+    },
+    {
+     "j": 3,
+     "range_deg": 280.0,
+     "speed_dps": 86.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 179.0
+    },
+    {
+     "j": 5,
+     "range_deg": 250.0,
+     "speed_dps": 172.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 220.0
+    }
+   ],
+   "payload_max_kg": 224.0,
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-quantec-nano",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "A short, compact version of KUKA's heavy handling arm. It is rated for 160 kg and can carry up to 224 kg.",
+   "images": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/cta-images/kr-quantec-nano.png",
+     "page": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-quantec-nano",
+     "kind": "product"
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform. Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor, Ceiling"
+  },
+  {
+   "id": "kuka_kr_120_r1800_nano",
+   "name": "KR 120 R1800 nano",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR QUANTEC nano",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "6R",
+   "reach_mm": 1803.0,
+   "payload_kg": 120.0,
+   "repeatability_mm": 0.06,
+   "mass_kg": 684.0,
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 360.0,
+     "speed_dps": 123.0
+    },
+    {
+     "j": 2,
+     "range_deg": 190.0,
+     "speed_dps": 114.0
+    },
+    {
+     "j": 3,
+     "range_deg": 280.0,
+     "speed_dps": 86.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 292.0
+    },
+    {
+     "j": 5,
+     "range_deg": 250.0,
+     "speed_dps": 258.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 284.0
+    }
+   ],
+   "payload_max_kg": 197.0,
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-quantec-nano",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "A short, compact version of KUKA's heavy handling arm. It is rated for 120 kg and can carry up to 197 kg.",
+   "images": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/cta-images/kr-quantec-nano.png",
+     "page": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-quantec-nano",
+     "kind": "product"
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform. Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor, Ceiling"
+  },
+  {
+   "id": "kuka_kr_600_r2830",
+   "name": "KR 600 R2830",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR 600 FORTEC",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "6R",
+   "reach_mm": 2826.0,
+   "payload_kg": 600.0,
+   "repeatability_mm": 0.08,
+   "mass_kg": 2650.0,
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 80.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 75.0
+    },
+    {
+     "j": 3,
+     "range_deg": 244.0,
+     "speed_dps": 70.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 70.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 70.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 110.0
+    }
+   ],
+   "payload_max_kg": 729.0,
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "A heavy arm between the KR 500 and the KR 1000 titan. It is rated for 600 kg and can carry up to 729 kg.",
+   "work_notes": "Brochure copy on an event platform. No picture of this exact model found on kuka.com. Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor"
+  },
+  {
+   "id": "kuka_kr_510_r3080",
+   "name": "KR 510 R3080",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR 600 FORTEC",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "6R",
+   "reach_mm": 3076.0,
+   "payload_kg": 510.0,
+   "repeatability_mm": 0.08,
+   "mass_kg": 2680.0,
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 80.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 75.0
+    },
+    {
+     "j": 3,
+     "range_deg": 244.0,
+     "speed_dps": 70.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 70.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 70.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 110.0
+    }
+   ],
+   "payload_max_kg": 635.0,
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "A heavy arm between the KR 500 and the KR 1000 titan. It is rated for 510 kg and can carry up to 635 kg.",
+   "work_notes": "Brochure copy on an event platform. No picture of this exact model found on kuka.com. Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor"
+  },
+  {
+   "id": "kuka_kr_420_r3330",
+   "name": "KR 420 R3330",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR 600 FORTEC",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "6R",
+   "reach_mm": 3326.0,
+   "payload_kg": 420.0,
+   "repeatability_mm": 0.08,
+   "mass_kg": 2686.0,
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 80.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 75.0
+    },
+    {
+     "j": 3,
+     "range_deg": 244.0,
+     "speed_dps": 70.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 70.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 70.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 110.0
+    }
+   ],
+   "payload_max_kg": 515.0,
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [],
+   "notes": "A heavy arm between the KR 500 and the KR 1000 titan. It is rated for 420 kg and can carry up to 515 kg.",
+   "work_notes": "Brochure copy on an event platform. No picture of this exact model found on kuka.com. Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor"
+  },
+  {
+   "id": "kuka_kr_500_r2830_mt",
+   "name": "KR 500 R2830 MT",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR 500 FORTEC",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "6R",
+   "reach_mm": 2826.0,
+   "payload_kg": 500.0,
+   "repeatability_mm": 0.08,
+   "mass_kg": 2440.0,
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 45.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 45.0
+    },
+    {
+     "j": 3,
+     "range_deg": 244.0,
+     "speed_dps": 45.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 83.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 130.0
+    }
+   ],
+   "payload_max_kg": 611.0,
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-500-fortec",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "A version of the KR 500 for milling and other machining, with slower main axes. It is rated for 500 kg and can carry up to 611 kg.",
+   "images": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/cta-images/kr-fortec-500.png",
+     "page": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-500-fortec",
+     "kind": "product"
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform. Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor"
+  },
+  {
+   "id": "kuka_kr_480_r3330_mt",
+   "name": "KR 480 R3330 MT",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR 500 FORTEC",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "6R",
+   "reach_mm": 3326.0,
+   "payload_kg": 480.0,
+   "repeatability_mm": 0.08,
+   "mass_kg": 2475.0,
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 45.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 45.0
+    },
+    {
+     "j": 3,
+     "range_deg": 244.0,
+     "speed_dps": 45.0
+    },
+    {
+     "j": 4,
+     "range_deg": 700.0,
+     "speed_dps": 90.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 83.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 130.0
+    }
+   ],
+   "payload_max_kg": 568.0,
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-500-fortec",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "A version of the KR 500 for milling and other machining, with slower main axes. It is rated for 480 kg and can carry up to 568 kg.",
+   "images": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/cta-images/kr-fortec-500.png",
+     "page": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-500-fortec",
+     "kind": "product"
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform. Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor"
+  },
+  {
+   "id": "kuka_kr_300_2_pa",
+   "name": "KR 300-2 PA",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR 300 PA",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "other",
+   "reach_mm": 3150.0,
+   "payload_kg": 300.0,
+   "repeatability_mm": 0.08,
+   "mass_kg": 2150.0,
+   "dof": 5,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 98.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 91.0
+    },
+    {
+     "j": 3,
+     "range_deg": 155.0,
+     "speed_dps": 89.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 177.0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "A palletizing arm.",
+   "work_notes": "Brochure copy on an event platform. No picture of this exact model found on kuka.com. Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor"
+  },
+  {
+   "id": "kuka_kr_470_2_pa",
+   "name": "KR 470-2 PA",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR 470 PA",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "other",
+   "reach_mm": 3150.0,
+   "payload_kg": 470.0,
+   "repeatability_mm": 0.08,
+   "mass_kg": 2150.0,
+   "dof": 5,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 84.0
+    },
+    {
+     "j": 2,
+     "range_deg": 150.0,
+     "speed_dps": 78.0
+    },
+    {
+     "j": 3,
+     "range_deg": 155.0,
+     "speed_dps": 73.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 177.0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-470-2-pa",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "A palletizing arm.",
+   "images": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/cta-images/kr-470-pa.png",
+     "page": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-470-2-pa",
+     "kind": "product"
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform. Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor"
+  },
+  {
+   "id": "kuka_kr_700_pa",
+   "name": "KR 700 PA",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR 700 PA",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "other",
+   "reach_mm": 3320.0,
+   "payload_kg": 700.0,
+   "repeatability_mm": 0.08,
+   "mass_kg": 2850.0,
+   "dof": 4,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 370.0,
+     "speed_dps": 76.0
+    },
+    {
+     "j": 2,
+     "range_deg": 130.0,
+     "speed_dps": 76.0
+    },
+    {
+     "j": 3,
+     "range_deg": 160.0,
+     "speed_dps": 67.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 168.0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-700-pa",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0
+   },
+   "flags": [],
+   "notes": "A palletizing arm.",
+   "images": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/cta-images/kr-700-pa.png",
+     "page": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-700-pa",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/palettierroboter/kr-700-pa_new.jpg",
+     "page": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-700-pa",
+     "kind": "product"
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform. Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor"
+  },
+  {
+   "id": "kuka_kr_6_r1440_2_arc_hw_e",
+   "name": "KR 6 R1440-2 arc HW E",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR CYBERTECH nano ARC",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "6R",
+   "reach_mm": 1441.0,
+   "payload_kg": 6.0,
+   "repeatability_mm": 0.04,
+   "mass_kg": 195.0,
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340.0,
+     "speed_dps": 230.0
+    },
+    {
+     "j": 2,
+     "range_deg": 250.0,
+     "speed_dps": 230.0
+    },
+    {
+     "j": 3,
+     "range_deg": 300.0,
+     "speed_dps": 230.0
+    },
+    {
+     "j": 4,
+     "range_deg": 330.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 5,
+     "range_deg": 280.0,
+     "speed_dps": 430.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 630.0
+    }
+   ],
+   "payload_max_kg": 9.0,
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-cybertech-nano-arc",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "A hollow-wrist arc-welding arm that KUKA sells only in some countries. It is rated for 6 kg and can carry up to 9 kg.",
+   "images": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/cta-images/kr-cybertech-nano-arc.png",
+     "page": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-cybertech-nano-arc",
+     "kind": "product"
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform. Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor, Ceiling"
+  },
+  {
+   "id": "kuka_kr_10_r1100_sixx",
+   "name": "KR 10 R1100 sixx",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR AGILUS",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "6R",
+   "reach_mm": 1101.0,
+   "payload_kg": 5.0,
+   "repeatability_mm": 0.03,
+   "mass_kg": 54.0,
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340.0,
+     "speed_dps": 300.0
+    },
+    {
+     "j": 2,
+     "range_deg": 235.0,
+     "speed_dps": 225.0
+    },
+    {
+     "j": 3,
+     "range_deg": 276.0,
+     "speed_dps": 225.0
+    },
+    {
+     "j": 4,
+     "range_deg": 370.0,
+     "speed_dps": 381.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 311.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 492.0
+    }
+   ],
+   "payload_max_kg": 10.0,
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-agilus",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "First-generation small KUKA arm, now offered only in special versions. It is rated for 5 kg and can carry up to 10 kg.",
+   "images": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/kr-agilus/kr_agilus_sixx_applikation.jpg",
+     "page": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-agilus",
+     "kind": "product"
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform.  The brochure prints the name without \"sixx\". Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor, Ceiling, Wall, Angle"
+  },
+  {
+   "id": "kuka_kr_10_r900_sixx",
+   "name": "KR 10 R900 sixx",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR AGILUS",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "6R",
+   "reach_mm": 901.0,
+   "payload_kg": 5.0,
+   "repeatability_mm": 0.03,
+   "mass_kg": 52.0,
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340.0,
+     "speed_dps": 300.0
+    },
+    {
+     "j": 2,
+     "range_deg": 235.0,
+     "speed_dps": 225.0
+    },
+    {
+     "j": 3,
+     "range_deg": 276.0,
+     "speed_dps": 225.0
+    },
+    {
+     "j": 4,
+     "range_deg": 370.0,
+     "speed_dps": 381.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 311.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 492.0
+    }
+   ],
+   "payload_max_kg": 10.0,
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-agilus",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "First-generation small KUKA arm, now offered only in special versions. It is rated for 5 kg and can carry up to 10 kg.",
+   "images": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/kr-agilus/kr_agilus_sixx_applikation.jpg",
+     "page": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-agilus",
+     "kind": "product"
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform.  The brochure prints the name without \"sixx\". Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor, Ceiling, Wall, Angle"
+  },
+  {
+   "id": "kuka_kr_6_r700_sixx",
+   "name": "KR 6 R700 sixx",
+   "vendor": "KUKA",
+   "category": "industrial",
+   "seller_role": "maker",
+   "family": "KR AGILUS",
+   "country": "DE",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "vendor_id": "kuka",
+   "kinematics": "6R",
+   "reach_mm": 706.0,
+   "payload_kg": 3.0,
+   "repeatability_mm": 0.03,
+   "mass_kg": 50.0,
+   "dof": 6,
+   "joints": [
+    {
+     "j": 1,
+     "range_deg": 340.0,
+     "speed_dps": 360.0
+    },
+    {
+     "j": 2,
+     "range_deg": 235.0,
+     "speed_dps": 300.0
+    },
+    {
+     "j": 3,
+     "range_deg": 276.0,
+     "speed_dps": 360.0
+    },
+    {
+     "j": 4,
+     "range_deg": 370.0,
+     "speed_dps": 381.0
+    },
+    {
+     "j": 5,
+     "range_deg": 240.0,
+     "speed_dps": 388.0
+    },
+    {
+     "j": 6,
+     "range_deg": 700.0,
+     "speed_dps": 615.0
+    }
+   ],
+   "payload_max_kg": 6.0,
+   "sources": [
+    {
+     "url": "https://cdn-assets.inwink.com/ae14eead-8338-4b6b-aede-35b09bddb5a9/1b40b37a-549a-4a15-a533-ab782770860e",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-agilus",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_max_kg": 0
+   },
+   "flags": [
+    "image:series_level"
+   ],
+   "notes": "First-generation small KUKA arm, now offered only in special versions. It is rated for 3 kg and can carry up to 6 kg.",
+   "images": [
+    {
+     "url": "https://www.kuka.com/-/media/kuka-corporate/images/products/robots/kr-agilus/kr_agilus_sixx_applikation.jpg",
+     "page": "https://www.kuka.com/en-de/products/robot-systems/industrial-robots/kr-agilus",
+     "kind": "product"
+    }
+   ],
+   "work_notes": "Brochure copy on an event platform.  The brochure prints the name without \"sixx\". Figures from the 2023 KUKA robot range brochure.",
+   "mount": "Floor, Ceiling, Wall, Angle"
+  },
+  {
+   "id": "kawasaki_astorino",
+   "name": "astorino",
+   "vendor": "Kawasaki",
+   "category": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "family": "astorino",
+   "kinematics": "6R",
+   "open_source": "closed",
+   "price_route": "rfq",
+   "buy": "rfq",
+   "reach_mm": 578,
+   "payload_kg": 1,
+   "repeatability_mm": 0.2,
+   "mass_kg": 12,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://automationworld.com/factory/workforce/news/55140083/kawasaki-robotics-offers-robots-for-hands-on-educational-experience",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://kawasakirobotics.com/eu-africa/products-robots/astorino/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 1,
+    "payload_kg": 0,
+    "repeatability_mm": 1,
+    "mass_kg": 0,
+    "dof": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "search_summary_only",
+    "doubt:reach_mm",
+    "doubt:repeatability_mm",
+    "doubt:payload_kg",
+    "doubt:mass_kg",
+    "price_is_starting_at",
+    "doubt:price_usd"
+   ],
+   "notes": "A small 3D-printed six-axis arm for teaching, programmed like a Kawasaki industrial robot. Kawasaki gave a base price of $5,000 at its North American launch in September 2024.",
+   "images": [
+    {
+     "url": "https://img.automationworld.com/files/base/ebm/automationworld/image/2024/09/66e83aa0edc5cf5ed7c81ccb-astorino_educational_robot.png",
+     "page": "https://automationworld.com/factory/workforce/news/55140083/kawasaki-robotics-offers-robots-for-hands-on-educational-experience",
+     "kind": "product"
+    }
+   ],
+   "work_notes": "Kawasaki's site refuses automated reads: reach and repeatability come from the search index summary of its product page and spec sheet; payload and weight were read in the trade press.",
+   "price_usd": 5000,
+   "price_orig": 5000,
+   "price_currency_orig": "USD",
+   "price_date": "2024-09-18"
+  }
+ ],
+ "corrections": [
+  "standard_core: added the 3 m/s top tool speed (no payload) printed in the same manual table.",
+  "kawasaki_astorino: added the $5,000 base price given in the cited press article (September 2024).",
+  "fanuc_cr_4ia, fanuc_cr_7ia, fanuc_cr_7ia_l: added the IP67 rating printed on the cited FANUC America pages.",
+  "kuka_kr_500_r2830_mt, kuka_kr_480_r3330_mt: removed \"stiffer\" from the notes; neither KUKA source says it.",
+  "kuka_kr_470_2_pa: removed a picture that shows two different-looking robots; the single-robot picture stays.",
+  "16 new KUKA arms: added the mounting position from the cited brochure.",
+  "55 KUKA records: moved the sentence naming the brochure from notes to work_notes; it was a filing remark, not about the product."
+ ]
+}

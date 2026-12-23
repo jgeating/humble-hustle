@@ -196,7 +196,7 @@ def build(check=False):
     reg = pl.registry(rows, NUM_FIELDS, ("id", "supplier", "name", "part_number"),
                       "Already ingested; same supplier + dimensions merge. Fill 'missing' fields.")
     expl = [dict(r, svg_markup=open(os.path.join(HERE, r["calc"]["svg"])).read()) if r["calc"].get("svg") else r for r in rows]
-    pl.write(HERE, "extrusions", "profiles", rows, meta, reg, expl, lib="extrusions", detail=("progress",))
+    pl.write(HERE, "extrusions", "profiles", rows, meta, reg, expl, lib="extrusions", detail=("progress", "notes", "field_src", "images", "work_notes", "drops", "filled_by"))
     return pl.report(f"{len(rows)} profiles from {len(drops)} drops, {meta['n_suppliers']} suppliers; alloy {meta['by_alloy']}; "
                      f"route {meta['by_route']}; {meta['n_svg']} exact sections drawn; "
                      f"{sum(any(f.startswith(('implausible', 'check:', 'geometry:')) for f in r['flags']) for r in rows)} "

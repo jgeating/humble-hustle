@@ -39,7 +39,8 @@ THUMBS = {"actuators": "explorer/thumbs.json", "arms": "arms/explorer/thumbs.jso
           "fans": "fans/explorer/thumbs.json", "extrusions": "extrusions/explorer/thumbs.json",
           "gearboxes": "gearboxes/explorer/thumbs.json",
           "linear_transmissions": "linear_transmissions/explorer/thumbs.json",
-          "robots": "robots/explorer/thumbs.json", "grippers": "grippers/explorer/thumbs.json", "collectors": "collectors/explorer/thumbs.json"}
+          "robots": "robots/explorer/thumbs.json", "grippers": "grippers/explorer/thumbs.json", "collectors": "collectors/explorer/thumbs.json",
+          "encoders": "encoders/explorer/thumbs.json"}
 
 
 def main():
@@ -55,7 +56,14 @@ def main():
         if rid in t["by_id"] or not first:
             continue
         key = "p" + os.path.basename(first["src"]).split(".")[0]
-        if key not in t["img"]:
+        if "img" not in t:                       # fans, gearboxes, linear transmissions: thumbnails are files, explorer/img/<key>.webp
+            out = os.path.join(os.path.dirname(tp), "img", key + ".webp")
+            if not os.path.exists(out):
+                uri = encode(Image.open(os.path.join(LIBS, a.lib, first["src"])))
+                os.makedirs(os.path.dirname(out), exist_ok=True)
+                with open(out, "wb") as f:
+                    f.write(base64.b64decode(uri.split(",", 1)[1]))
+        elif key not in t["img"]:
             t["img"][key] = encode(Image.open(os.path.join(LIBS, a.lib, first["src"])))
             t["src"][key] = first.get("orig") or first.get("page")
         t["by_id"][rid] = key

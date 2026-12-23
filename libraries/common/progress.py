@@ -22,7 +22,7 @@ CAD_RX = re.compile(r"\.(step|stp|igs|iges|dxf|dwg|sldprt|x_t)(\?|$)|/cad[/-]|3d
                     r"partcommunity|cadenas", re.I)
 RFQ_RX = re.compile(r"\bRFQ\b", re.I)
 DEEP = {"motors": "Km", "actuators": "Km", "fans": "Fan curve", "extrusions": "Exact section", "arms": "Full specs",
-        "robots": "Full specs", "grippers": "Full specs", "collectors": "Full specs",
+        "robots": "Full specs", "grippers": "Full specs", "collectors": "Full specs", "encoders": "Full specs",
         "gearboxes": "Full specs & backdrive", "linear_transmissions": "Efficiency & stiffness"}
 CAD = {"motors": "CAD model", "actuators": "CAD model", "arms": "CAD model", "extrusions": "DXF"}
 SPECS_MOTOR = [("outer diameter", "OD_mm"), ("mass", "mass_g"), ("torque", ("T_rated_Nm", "T_peak_Nm"))]

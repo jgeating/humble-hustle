@@ -127,6 +127,7 @@ svg.map text{font-size:4.2px;fill:var(--ink);pointer-events:none;text-anchor:mid
 <div id="ctx" role="menu" hidden></div>
 </div>
 
+<script src="role.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -216,9 +217,15 @@ function match(v){
   if(F.q){const s=F.q.toLowerCase();if(!(v.name+' '+(v.aka||[]).join(' ')+' '+(v.website||'')+' '+(v.notes||'')+' '+(v.maker_behind||[]).join(' ')).toLowerCase().includes(s))return false}
   return true;
 }
+// the reader's role (role.js, shared with the other libraries) orders the default view; a clicked column header still wins
+const ROLEKEY={explore:v=>v.fame||0,
+ buy:v=>gone(v)||v.lead?0:({B2C:3,both:2,B2B:1}[v.b2]||0)+(v.type==='robot_shop'?1:0),
+ design:v=>['datasheet','cad','sdk','ros','sim_model'].filter(k=>(v.research||{})[k]).length+(nlib(v)?1:0)};
+window.ROLE&&(ROLE.changed=()=>{sort={k:'fit',d:-1};shown=PAGE;compute();table();$('.tw').scrollTop=0});
 function compute(){
-  const c=COL[sort.k][1];
-  R=V.filter(match).sort((a,b)=>{const x=c(a),y=c(b);return (x<y?-1:x>y?1:0)*sort.d||fit(b)-fit(a)||a.name.localeCompare(b.name)});
+  const c=COL[sort.k][1],part=F.cats.length+F.subs.length>0; // a part is picked: relevance for that part says more than fame
+  const rk=window.ROLE&&sort.k==='fit'&&sort.d<0&&!(part&&ROLE.now==='explore')?ROLEKEY[ROLE.now]:()=>0;
+  R=V.filter(match).sort((a,b)=>{const p=rk(b)-rk(a);if(p)return p;const x=c(a),y=c(b);return (x<y?-1:x>y?1:0)*sort.d||fit(b)-fit(a)||a.name.localeCompare(b.name)});
 }
 // Show as many columns as the pane has room for, dropping the least useful first; the record has everything.
 // Columns the reader ticks (state 2) and the sorted one are never dropped. The ticks in the Columns menu show what is on screen.
@@ -232,7 +239,7 @@ window.refit=()=>{if($('#head').children.length)fitCols()}; // after a column is
 let fitW=0;new ResizeObserver(([e])=>{const x=Math.round(e.contentRect.width);if(x!==fitW){fitW=x;if($('#head').children.length)fitCols()}}).observe($('.tw'));
 function table(){
   const K=vis();fitDrop=['state','lib','brands','parts','country','sells','b2','type','aud'];fitKeep=k=>!COL[k][4]||k===sort.k||ui.cols.some(c=>c[0]===k&&c[1]===2);
-  $('#head').innerHTML=K.map(k=>`<th draggable="true" data-s="${k}" class="${sort.k===k?'on':''}" title="${esc(TIP[k]||'Click to sort, drag to move')}">${COL[k][0]}${sort.k===k?(sort.d<0?' ↓':' ↑'):''}</th>`).join('');
+  $('#head').innerHTML=K.map(k=>`<th draggable="true" data-s="${k}" class="${sort.k===k?'on':''}" title="${esc(TIP[k]||'Click to sort, drag to move')}">${COL[k][0]}${sort.k===k&&!(k==='fit'&&window.ROLE)?(sort.d<0?' ↓':' ↑'):''}</th>`).join('');
   $('#tb').innerHTML=R.slice(0,shown).map(v=>`<tr class="row${sel===v.id?' sel':''}" data-id="${esc(v.id)}">${K.map(k=>`<td class="${COL[k][3]}">${COL[k][2](v)}</td>`).join('')}</tr>`).join('');
   $('#more').hidden=R.length<=shown;fitCols();
   // the count's 'of' is what All shows; hidden vendors (closed, duplicates, not a parts vendor) are named in its hover

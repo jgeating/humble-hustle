@@ -37,7 +37,7 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
      ${rel.length ? `<span class="pill" title="clone / white-label / shared parts">${rel.length} related</span>` : ""}</div>
    <div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>
    ${part ? `<p class="hint" id="dLoad">Loading links, sources and specs…</p>` : ""}${goBtn(L.product, PK[L.product_kind] || "Product page")}
-   ${buyHTML(r)}${window.linkedHTML ? linkedHTML(r.id) : ""}${window.progressHTML ? progressHTML(r) : ""}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
+   ${buyHTML(r)}${window.linkedHTML ? linkedHTML(r.id) : ""}${window.progressHTML ? progressHTML(r) : ""}${coHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
    <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${textSpecs(r)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>
    ${flags.length ? `<details><summary>Doubts <span class="pill ${flags.some((f) => /conflict|mismatch/.test(f)) ? "bad" : "warn"}">${flags.length}</span></summary><div class="pills">${flags.map((f) => `<span class="pill ${/conflict|mismatch/.test(f) ? "bad" : "warn"}">${esc(flagText(f, F))}</span>`).join("")}</div></details>` : ""}
    <details><summary>Datasheets and sources <span class="muted">${srcList(r).length}</span></summary><div>${srcList(r).map((s) => `<div class="shop">${link(s.url, s.title || s.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}<span class="muted">${esc(s.kind || "")}</span></div>`).join("")}</div></details>
@@ -62,6 +62,12 @@ function textSpecs(r) { // non-plotted facts: bases, comms, IP, extra numbers, p
   return t.filter(([, v]) => v).map(([l, v]) => `<dt>${l}</dt><dd>${esc(v)}</dd>`).join("") +
     (r.specs_extra || []).map((e) => `<dt>${esc(String(e.key).replace(/_/g, " "))}</dt><dd title="${esc(e.basis || "")}">${typeof e.value === "number" ? fmt(e.value, 4) : esc(e.value)} ${esc(e.unit || "")}</dd>`).join("") +
     (r.price_breaks || []).map((b) => `<dt>Price at ${esc(b.qty)}+</dt><dd>$${fmt(b.usd)}</dd>`).join("");
+}
+const _big = (v) => { const [k, u] = v >= 999.5e9 ? [1e12, " trillion"] : v >= 999.5e6 ? [1e9, " billion"] : [1e6, " million"]; return "$" + +(v / k).toPrecision(v / k >= 100 ? 3 : 2) + u; };
+function coHTML(r) { // the company's size and money (common/renown.py), as on the other library pages
+  const c = r.co && ((isMotor(r) ? S.meta.companies_motors : S.meta.companies) || {})[r.co]; if (!c) return "";
+  const f = [c.units && `${c.units.toLocaleString("en-US")} ${c.units_what || "units"} shipped`, c.listed && "listed company", c.employees && `${c.employees.toLocaleString("en-US")} people`, ...(c.money || []).map(([l, v]) => `${_big(v)} ${l}`), c.founded && `founded ${c.founded}`].filter(Boolean).join(" · ");
+  return `<details><summary>${esc(r.co)}, the company</summary><div>${c.why ? esc(c.why.replace(/\.?$/, ".")) + " " : ""}${f ? esc(f[0].toUpperCase() + f.slice(1)) + "." : ""}${c.url ? " " + link(c.url, "Source ↗") : ""}</div></details>`;
 }
 function makerHTML(r) {
   const m = r.maker;

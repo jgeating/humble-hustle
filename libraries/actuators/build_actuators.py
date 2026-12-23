@@ -16,7 +16,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # libraries/, for common/
-from common import records as rec, searchlog, progress, privacy, files, pipeline as pl  # noqa: E402  (shared with the arms library)
+from common import records as rec, searchlog, progress, privacy, files, renown, pipeline as pl  # noqa: E402  (shared with the arms library)
 from common.records import slug, num  # noqa: E402,F401
 from common.countries import codes  # noqa: E402
 import lineage  # noqa: E402
@@ -278,6 +278,8 @@ def build(check=False):
     acts.sort(key=lambda r: (r["vendor"].lower(), r.get("T_peak_Nm") or 0))
     links.attach(acts)  # product page, maker shop vs distributors, driver flag
     est = estimate.attach(acts)  # estimated Km etc., kept apart in r['est']
+    json.dump([{"id": r["id"], "images": r["images"]} for r in d11 if r.get("images")],   # photos.py: 1:1 records leave actuators.json
+              open(os.path.join(OUT, "motor_images.json"), "w"), ensure_ascii=False, indent=0)
     pl.attach_photos(HERE, acts + d11)  # larger and more product photos (owner 2026-12-16; common/tools/photos.py)
     progress.attach("actuators", acts)  # per-record progress chain and blockers (owner 2026-12-16)
     for r in d11:
@@ -315,6 +317,7 @@ def build(check=False):
             "progress": progress.summary(acts), "progress_motors": progress.summary(motors), "reference": REFERENCE, "reference_motor": REFERENCE_MOTOR, "cny_per_usd": CNY_PER_USD,
             "motor_source": "Gemini motor base v3.1 (2026-11-06), read as-is: T5, not re-verified by Claude"}
     os.makedirs(OUT, exist_ok=True)
+    meta["companies"], meta["companies_motors"] = renown.stamp("actuators", acts), renown.stamp("motors", motors)   # best known makers first
     privacy.check(acts, "actuators")   # no email that names a person (public repo)
     json.dump({"meta": meta, "actuators": acts}, open(os.path.join(OUT, "actuators.json"), "w"),
               ensure_ascii=False, indent=0)

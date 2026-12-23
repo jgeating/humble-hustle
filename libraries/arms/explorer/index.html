@@ -48,6 +48,7 @@ window.CFG = {
                                 return [`${g.length} models${z.length ? ` · ${z.length > 1 ? n(z[0]) + "–" + n(z[z.length - 1]) : n(z[0])} kg payload` : ""}`]; },
              search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${r.category || ""}`,
              sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.payload_kg || 0) - (b.payload_kg || 0) },
+  picks: true,   // opens by picture, best known makers first (owner 2026-12-22)
   noun: "arms",
   buy: (r) => { const L = r.links || {}, b = r.buy, pr = r.price_route, shop = (L.maker_buy || [])[0] || (L.distributors || [])[0];
     const route = b === "discontinued" ? "discontinued" : b === "cc_direct" ? "card" : b === "diy_bom" || pr === "kit_bom" ? "bom"
@@ -76,6 +77,7 @@ window.CFG = {
 };
 </script>
 <script src="linked.js"></script>
+<script src="role.js"></script>
 <script src="scatter.js"></script>
 <script src="gallery.js"></script>
 <script src="mobile.js"></script>

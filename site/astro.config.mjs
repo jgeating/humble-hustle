@@ -40,6 +40,7 @@ export default defineConfig({
     '/workflows/ecad/comments': at('/workflows/ecad/'),
     '/workflows/pcba/interactive': at('/workflows/ecad/'),
     '/workflows/ecad/interactive': at('/workflows/ecad/'),
+    '/libraries/gearboxes': at('/libraries/rotary-transmissions/'), // renamed 2026-12-22
     '/libraries/actuators/notes': at('/libraries/actuators/'),
     '/libraries/actuators/schema': at('/libraries/actuators/'),
     '/libraries/actuators/comments': at('/libraries/actuators/'),

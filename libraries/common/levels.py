@@ -86,6 +86,12 @@ LEVELS = {
         "L1": [("image", _image), ("mass", _f("mass_kg")), ("payload", lambda r, th: _has(r.get("payload_kg")) or _has(r.get("payload_total_kg")))],
         "L2": [("height", _f("height_mm")), ("degrees of freedom", _f("dof")), ("reach", _f("reach_mm")), ("speed", _f("speed_mps")), ("runtime", _f("runtime_h"))],
         "price": "price_usd"},
+    "encoders": {    # started 2026-12-22
+        "L1": [("resolution", lambda r, th: _has(r.get("resolution_bits")) or _has(r.get("counts_per_rev")) or _has(r.get("resolution_um"))), ("accuracy", lambda r, th: _has(r.get("accuracy_deg")) or _has(r.get("accuracy_um"))),
+               ("image", _image)],
+        "L2": [("size", lambda r, th: _has(r.get("OD_mm")) or _has(r.get("length_mm"))), ("speed", lambda r, th: _has(r.get("speed_max_rpm")) or _has(r.get("speed_max_mps"))),
+               ("interface", _f("interfaces"))],
+        "price": "price_usd"},
     "collectors": {  # started 2026-12-17
         "L1": [("degrees of freedom", _f("dof_captured")), ("image", _image)],
         "L2": [("rate", _f("rate_hz")), ("mass", _f("mass_kg")), ("tracking", _f("tracking"))],

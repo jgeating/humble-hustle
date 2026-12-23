@@ -7,10 +7,10 @@ const SB = { actuators: "vendor", motors: "vendor" };
 
 function groupPanel() {
   const G = GROUPS[S.tab], mode = SB[S.tab], g = G.find((x) => x[0] === mode), h = HIDE[S.tab], hs = h[mode] || new Set();
-  const cnt = new Map();
-  rows(mode).forEach((r) => { const k = g[2](r); cnt.set(k, (cnt.get(k) || 0) + 1); });
+  const cnt = new Map(), fm = new Map(); // makers: the best known first (owner 2026-12-22), then by count
+  rows(mode).forEach((r) => { const k = g[2](r); cnt.set(k, (cnt.get(k) || 0) + 1); if (mode === "vendor") fm.set(k, Math.max(fm.get(k) || 0, r.fame || 0)); });
   hs.forEach((k) => cnt.has(k) || cnt.set(k, 0));
-  S.sbItems = [...cnt].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
+  S.sbItems = [...cnt].sort((a, b) => (fm.get(b[0]) || 0) - (fm.get(a[0]) || 0) || b[1] - a[1] || String(a[0]).localeCompare(String(b[0])));
   const nh = Object.entries(h).reduce((a, [, s]) => a + s.size, 0);
   const ids = [...h.ids].map((id) => (S.tab === "actuators" ? S.A : S.M).find((r) => r.id === id)).filter(Boolean);
   return `<div class="seg">${G.map(([k, l]) => `<button data-sb="${k}" class="${k === mode ? "on" : ""}">${l}</button>`).join("")}</div>

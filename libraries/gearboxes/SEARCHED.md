@@ -2,17 +2,17 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-11 drops · 5 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+12 drops · 5 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
 | space | status | drops | by | last | pages read | queries | new records | saturated last time |
 |---|---|---|---|---|---|---|---|---|
 | marketplaces | searched | 1 | gemini | 2026-12-17 | 4 | 4 | 0 | no |
-| harmonic-makers | searched | 3 | gemini, gemini (antigravity) | 2026-12-18 | 101 | 7 | 210 | no |
-| planetary-makers | searched | 3 | gemini, gemini (antigravity) | 2026-12-18 | 88 | 8 | 555 | no |
-| cycloid-rv-makers | searched | 2 | gemini | 2026-12-18 | 118 | 5 | 237 | no |
 | robotics-shops | searched | 2 | gemini | 2026-12-18 | 66 | 6 | 61 | no |
+| harmonic-makers | searched | 4 | claude-subagent (claude-opus-5-6), gemini, gemini (antigravity) | 2026-12-22 | 171 | 10 | 1607 | no |
+| planetary-makers | searched | 4 | claude-subagent (claude-opus-5-6), gemini, gemini (antigravity) | 2026-12-22 | 148 | 10 | 2592 | no |
+| cycloid-rv-makers | searched | 3 | claude-subagent (claude-opus-5-6), gemini | 2026-12-22 | 133 | 7 | 423 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -25,9 +25,28 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 | maker | first seen | AliExpress listings | stage 2 | sites read | got | by |
 |---|---|---|---|---|---|---|
-| – | | | | | | |
+| maxon | 2026-12-22 | 0 | blocked | maxongroup.com | one gearhead | claude-subagent (claude-opus-5-6) |
+| Parker | 2026-12-22 | 0 | blocked | ph.parker.com | nothing | claude-subagent (claude-opus-5-6) |
+| SEW | 2026-12-22 | 0 | blocked | sew-eurodrive.com | nothing | claude-subagent (claude-opus-5-6) |
+| Sumitomo | 2026-12-22 | 0 | blocked | us.sumitomodrive.com | nothing new | claude-subagent (claude-opus-5-6) |
+| Thomson | 2026-12-22 | 0 | blocked | thomsonlinear.com | nothing | claude-subagent (claude-opus-5-6) |
+| Apex Dynamics | 2026-12-22 | 0 | partial | apexdynamicsusa.com | AF, AD, pictures for AB and PEII | claude-subagent (claude-opus-5-6) |
+| Bonfiglioli | 2026-12-22 | 0 | partial | bonfiglioli.com | TQ, TQF | claude-subagent (claude-opus-5-6) |
+| Framo Morat | 2026-12-22 | 0 | partial | framo-morat.com | GSD | claude-subagent (claude-opus-5-6) |
+| Güdel | 2026-12-22 | 0 | partial | gudel.com | NRH, NRHP, NR, SR, PR | claude-subagent (claude-opus-5-6) |
+| Harmonic Drive Systems | 2026-12-22 | 0 | partial | hds.co.jp | component sets, housed units, planetary gearheads | claude-subagent (claude-opus-5-6) |
+| igus | 2026-12-22 | 0 | partial | igus.eu | RL-S-17 | claude-subagent (claude-opus-5-6) |
+| Leaderdrive | 2026-12-22 | 0 | partial | leaderdrive.com | all main strain-wave lines, no pictures | claude-subagent (claude-opus-5-6) |
+| Nabtesco | 2026-12-22 | 0 | partial | nabtesco.de | Neco, OU, RD, RF-P, RV | claude-subagent (claude-opus-5-6) |
+| Neugart | 2026-12-22 | 0 | partial | neugart.com | PLFN, PSFN, PFHE, PLFE, PLHE and WGN pictures | claude-subagent (claude-opus-5-6) |
+| Nidec Drive Technology | 2026-12-22 | 0 | partial | nidec-dtc.com | Flexwave B2 and D units, pictures | claude-subagent (claude-opus-5-6) |
+| Schaeffler | 2026-12-22 | 0 | partial | schaeffler.com | RT1, RT2, RT1-T; no pictures | claude-subagent (claude-opus-5-6) |
+| STOBER | 2026-12-22 | 0 | partial | stober.com | P, PE, PH, PHQ up to size 9 | claude-subagent (claude-opus-5-6) |
+| WITTENSTEIN alpha | 2026-12-22 | 0 | partial | wittenstein-group.com | SP+, TP+, HG+, SK+, TK+, CP, NP pictures, Galaxie | claude-subagent (claude-opus-5-6) |
+| IMSystems | 2026-12-22 | 0 | done | imsystems.nl | development kit | claude-subagent (claude-opus-5-6) |
+| Laifual | 2026-12-22 | 0 | done | laifualdrive.com | eight strain-wave lines | claude-subagent (claude-opus-5-6) |
 
-0 makers seen on AliExpress; 0 not yet chased directly.
+20 makers seen on AliExpress; 0 not yet chased directly.
 
 ## Blocked by the site (recorded, never retried another way)
 
@@ -38,11 +57,24 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | andymark.com | HTTP 429 | 2026-12-17 | 1 |
 | ebay.com | HTTP 403 bot challenge | 2026-12-17 | 1 |
 | files.omc-stepperonline.com | HTTP 403 (used product HTML pages instead) | 2026-12-17 | 1 |
+| genesisrobotics.com | no answer | 2026-12-22 | 1 |
 | gobilda.com | Standalone bevel/worm kits lack efficiency & peak torque ratings; Saturn units are integrated gearmotors | 2026-12-17 | 1 |
-| harmonicdrive.net | Spec tables require authenticated/interactive selector rather than static datasheet text | 2026-12-17 | 1 |
+| hansmotion.com | no answer | 2026-12-22 | 1 |
+| harmonicdrive.de | catalogue links give 404 or sit behind a form | 2026-12-22 | 1 |
+| harmonicdrive.net | Spec tables require authenticated/interactive selector rather than static datasheet text | 2026-12-17, 2026-12-22 | 2 |
+| hds.co.jp | full catalogues need a member login | 2026-12-22 | 1 |
 | laifualdrive.com | Scanned bitmap PDF (0 extractable text) + Cloudflare/slow JS product pages | 2026-12-17 | 1 |
+| leaderdrive.com | product image links give 404 | 2026-12-22 | 1 |
+| maxongroup.com | HTTP 403 after the first product page | 2026-12-22 | 1 |
+| ph.parker.com | HTTP 403 | 2026-12-22 | 1 |
 | revrobotics.com | Modular cartridge SKUs do not publish standalone assembled gearbox peak torque table | 2026-12-17 | 1 |
+| schaeffler.com | TPI 280 (PSC planetary, former Melior Motion): the PDF is an empty 'not available' page | 2026-12-22 | 1 |
+| servo.com.sg | certificate does not match the host | 2026-12-22 | 1 |
+| sew-eurodrive.com | HTTP 403 | 2026-12-22 | 1 |
+| thomsonlinear.com | HTTP 403 | 2026-12-22 | 1 |
 | us.misumi-ec.com | HTTP 403 automated request block | 2026-12-17 | 1 |
+| us.sumitomodrive.com | HTTP 403 | 2026-12-22 | 1 |
+| wittenstein.de | robots.txt excludes Claude agents, not used | 2026-12-22 | 1 |
 
 ## Blocked by our own network or tools (may be retried from a session with open network)
 
@@ -57,8 +89,17 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-17 · gemini · gemini_n_marketplaces_20261217**: 4 pages, 0 new records, saturated no. Probed all four major marketplaces; all four return WAF/403 or login walls to headless/HTTP fetches.
   Queries (4): AliExpress harmonic gearbox · Amazon planetary NEMA23 · eBay harmonic drive · Misumi gearheads
 
+### robotics-shops (searched)
+
+- **2026-12-18 · gemini · gemini_n_robotics-shops_20261218**: 18 pages, 17 new records, saturated no. Added Matex LGU35/LGU75 QDD planetary cartridges (6), ServoCity goBILDA 5103 standalone gearboxes (8), Pololu Tamiya 72001 (1), and OZ Robotics card-priced Honpine strain-wave units (2).
+  Queries (4): Matex LGU 35 & LGU 75 bare planetary cartridges ratio torque mass efficiency · ServoCity 5103 Series (goBILDA) standalone planetary gearboxes USD card prices · Pololu Tamiya 72001 planetary gearbox & OZ Robotics Honpine strain-wave card prices · BaneBots P6S/P80 manufacturer efficiency publication check (unpublished per-stage %)
+- **2026-12-17 · gemini · gemini_n_robotics-shops_20261217**: 48 pages, 44 new records, saturated no. 16 BaneBots P6S/P7S/P8H planetary gearheads and 28 OMC StepperOnline HHD/HHT/HSS housed harmonic units with live USD card prices.
+  Queries (2): BaneBots P6S P7S P8H · OMC StepperOnline HHD HHT HSS harmonic gearbox
+
 ### harmonic-makers (searched)
 
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-gearboxes_20261222**: 70 pages, 1397 new records, saturated no. Harmonic Drive Systems, Leaderdrive, Laifual, Schaeffler, Nidec Flexwave, Nabtesco OU
+  Queries (3): Schaeffler RT1 RT2 · igus strain wave · maker catalogues
 - **2026-12-18 · gemini · gemini_n_harmonic-makers_20261218**: 24 pages, 60 new records, saturated no. Added Leaderdrive LHD ultra-flat hollow (17), Nidec-Shimpo FLEXWAVE WPU housed & WPC component sets (38), and Honpine FHG (5). Confirmed Harmonic Drive CSD publishes multi-variable efficiency curves rather than single catalog %.
   Queries (4): Leaderdrive LHD-14 LHD-17 LHD-20 LHD-25 LHD-32 per-ratio rated peak torque mass OD length · Nidec FLEXWAVE WPU WPC 35 42 50 63 80 per-ratio torque mass OD length · Honpine FHG-14..32 rated torque moment load backlash · Harmonic Drive CSD series single-value efficiency check (curve-dependent only)
 - **2026-12-17 · gemini · gemini_n_harmonic-makers_20261217**: 61 pages, 132 new records, saturated no. Harmonic Drive Systems CSG (14-65), CSF (8-100), and CSD ultra-flat hollow (20-50) component sets complete from primary PDFs.
@@ -68,6 +109,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### planetary-makers (searched)
 
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-gearboxes_20261222**: 60 pages, 2037 new records, saturated no. WITTENSTEIN alpha, Neugart, Apex, STOBER, Güdel, Bonfiglioli, Framo Morat
+  Queries (2): STOBER P PE PH PHQ · Bonfiglioli TQ TQF
 - **2026-12-18 · gemini · gemini_n_planetary-makers_20261218**: 38 pages, 222 new records, saturated no. Added Apex Dynamics AB & PEII (84), Nidec-Shimpo ABLE VRB (36), WITTENSTEIN alpha NP & SP+ (57), Ningbo Zhongda Leader ZB (36), and maxon GP-C (9).
   Queries (5): Apex Dynamics AB042 AB060 AB090 AB115 & PEII 050 070 090 per-ratio T2N mass length efficiency backlash · Nidec-Shimpo ABLE VRB-042 VRB-060 VRB-090 per-ratio nominal max emergency torque weight length · WITTENSTEIN alpha NP 005S 015S 025S 035S & SP 075S per-ratio T2N T2a T2Stop weight efficiency · Ningbo Zhongda Leader ZB060 ZB090 ZB115 per-ratio torque efficiency backlash weight · maxon GP 32 C & GP 42 C per-stage torque efficiency mass length backlash
 - **2026-12-17 · gemini (antigravity) · gemini_n_makers-seed_20261217**: 16 pages, 106 new records, saturated no. FAULHABER GPT full series ratios plus 10 OMC StepperOnline SKUs with USD card pricing.
@@ -77,15 +120,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### cycloid-rv-makers (searched)
 
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-gearboxes_20261222**: 15 pages, 186 new records, saturated no. Nabtesco done; Sumitomo and Onvio not reached
+  Queries (2): Sumitomo Fine Cyclo · maker catalogues
 - **2026-12-18 · gemini · gemini_n_cycloid-rv-makers_20261218**: 16 pages, 27 new records, saturated no. Added Sumitomo Fine Cyclo UA15-UA35 (17), Sumitomo E-Cyclo ECY-103..107 cobot reducers (9), and OZ Robotics Honpine RV-27 with US card price (1).
   Queries (3): Sumitomo Fine Cyclo F4CF-UA15 UA25 UA35 per-ratio torque OD length hollow bore mass lost motion · Sumitomo E-Cyclo ECY-103 ECY-105 ECY-107 cobot hollow cycloidal specs · OZ Robotics Honpine Flange-Integrated RV-27 cycloidal reducer price & specs
 - **2026-12-17 · gemini · gemini_n_cycloid-rv-makers_20261217**: 102 pages, 210 new records, saturated no. Spinea TwinSpin G, GH (hollow), T, H (hollow), M full series plus Nabtesco RV-N, RV-E, RV-C (hollow), RV-CA.
   Queries (2): Spinea TwinSpin G GH T H M catalog 2025 · Nabtesco RV-N RV-E RV-C RV-CA catalog EN
-
-### robotics-shops (searched)
-
-- **2026-12-18 · gemini · gemini_n_robotics-shops_20261218**: 18 pages, 17 new records, saturated no. Added Matex LGU35/LGU75 QDD planetary cartridges (6), ServoCity goBILDA 5103 standalone gearboxes (8), Pololu Tamiya 72001 (1), and OZ Robotics card-priced Honpine strain-wave units (2).
-  Queries (4): Matex LGU 35 & LGU 75 bare planetary cartridges ratio torque mass efficiency · ServoCity 5103 Series (goBILDA) standalone planetary gearboxes USD card prices · Pololu Tamiya 72001 planetary gearbox & OZ Robotics Honpine strain-wave card prices · BaneBots P6S/P80 manufacturer efficiency publication check (unpublished per-stage %)
-- **2026-12-17 · gemini · gemini_n_robotics-shops_20261217**: 48 pages, 44 new records, saturated no. 16 BaneBots P6S/P7S/P8H planetary gearheads and 28 OMC StepperOnline HHD/HHT/HSS housed harmonic units with live USD card prices.
-  Queries (2): BaneBots P6S P7S P8H · OMC StepperOnline HHD HHT HSS harmonic gearbox
 

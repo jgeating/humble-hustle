@@ -45,12 +45,15 @@ window.CFG = {
     width_mm: ["Width", "mm", (r) => r.width_mm], length_mm: ["Length", "mm", (r) => r.length_mm], price_usd: ["Price", "USD", (r) => r.price_usd],
     payload_to_mass: ["Payload / mass", "kg/kg", D("payload_to_mass")], avg_power_W: ["Average power", "W", D("avg_power_W")], usd_per_dof: ["Price / joint", "USD", D("usd_per_dof")],
     n_fields: ["Numbers on file", "", D("n_fields")] },
-  presets: [["Payload vs mass", "mass_kg", "payload_kg", true, true], ["Price vs payload", "payload_kg", "price_usd", true, true], ["Price vs height", "height_mm", "price_usd", false, true],
+  presets: [["Height vs mass", "mass_kg", "height_mm", true, false], ["Payload vs mass", "mass_kg", "payload_kg", true, true], ["Price vs payload", "payload_kg", "price_usd", true, true], ["Price vs height", "height_mm", "price_usd", false, true],
             ["Runtime vs mass", "mass_kg", "runtime_h", true, false], ["Speed vs height", "height_mm", "speed_mps", false, false]],
   group: { label: "Kind", order: Object.values(KIND), get: kind, colors: Object.fromEntries(Object.entries(KC).map(([k, c]) => [KIND[k], c])) },
   facet: { label: "Can you get one?", order: Object.values(AV), get: av },
   colorBy: [{ label: "Country", get: (r) => r.country || "unknown" }],
+  picks: true,   // opens by picture, best known makers first (owner 2026-12-22)
   noun: "robots",
+  canBuy: (r) => !["announced", "pilot", "discontinued"].includes(r.availability),   // the Buying order
+  canBuy: (r) => !["announced", "pilot", "discontinued"].includes(r.availability),   // the Buying order
   buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor", diy: "bom" }[r.price_route] || "none",
                  url: ((r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),
   card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(kind(r))}</div>`}<b>${E(who(r))}</b><span>${j([r.height_mm != null && n(r.height_mm, "mm") + " tall", r.mass_kg != null && n(r.mass_kg, "kg"), lift(r)]) || "no figures yet"}</span>`,
@@ -79,6 +82,7 @@ window.CFG = {
 };
 </script>
 <script src="linked.js"></script>
+<script src="role.js"></script>
 <script src="scatter.js"></script>
 <script src="gallery.js"></script>
 <script src="mobile.js"></script>

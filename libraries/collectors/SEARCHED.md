@@ -2,19 +2,19 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-7 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+9 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
 | space | status | drops | by | last | pages read | queries | new records | saturated last time |
 |---|---|---|---|---|---|---|---|---|
-| handheld | searched | 1 | gemini (antigravity) | 2026-12-17 | 21 | 3 | 20 | no |
-| leader-arms | searched | 1 | gemini (antigravity) | 2026-12-17 | 29 | 3 | 27 | no |
-| wearables | searched | 1 | gemini | 2026-12-18 | 18 | 6 | 16 | no |
-| vr-mocap | searched | 1 | gemini | 2026-12-18 | 15 | 3 | 12 | no |
-| open-designs | searched | 1 | gemini | 2026-12-18 | 14 | 3 | 9 | no |
 | makers-asia | searched | 1 | gemini | 2026-12-18 | 16 | 3 | 13 | no |
 | shops | searched | 1 | gemini | 2026-12-18 | 12 | 3 | 11 | no |
+| handheld | searched | 3 | claude-subagent (claude-opus-5-6), gemini (antigravity) | 2026-12-22 | 80 | 6 | 41 | no |
+| leader-arms | searched | 3 | claude-subagent (claude-opus-5-6), gemini (antigravity) | 2026-12-22 | 80 | 7 | 57 | no |
+| wearables | searched | 3 | claude-subagent (claude-opus-5-6), gemini | 2026-12-22 | 108 | 15 | 54 | no |
+| vr-mocap | searched | 3 | claude-subagent (claude-opus-5-6), gemini | 2026-12-22 | 115 | 12 | 91 | no |
+| open-designs | searched | 2 | claude-subagent (claude-opus-5-6), gemini | 2026-12-22 | 34 | 3 | 17 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -27,15 +27,66 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 | maker | first seen | AliExpress listings | stage 2 | sites read | got | by |
 |---|---|---|---|---|---|---|
-| – | | | | | | |
+| 3Dconnexion | 2026-12-22 | 0 | partial | bechtle.com | current range through distributors | claude-subagent (claude-opus-5-6) |
+| Fourier | 2026-12-22 | 0 | partial | support.fftai.com | GR-3 exoskeleton guide and pictures | claude-subagent (claude-opus-5-6) |
+| OptiTrack | 2026-12-22 | 0 | partial | est-kl.com | whole range through distributors | claude-subagent (claude-opus-5-6) |
+| 3D Systems | 2026-12-22 | 0 | done | 3dsystems.com | product pages | claude-subagent (claude-opus-5-6) |
+| bHaptics | 2026-12-22 | 0 | done | bhaptics.com | product pages | claude-subagent (claude-opus-5-6) |
+| Daimon Robotics | 2026-12-22 | 0 | done | dmrobot.com | product pages | claude-subagent (claude-opus-5-6) |
+| Force Dimension | 2026-12-22 | 0 | done | forcedimension.com | product pages | claude-subagent (claude-opus-5-6) |
+| GenRobot | 2026-12-22 | 0 | done | genrobot.ai | product pages | claude-subagent (claude-opus-5-6) |
+| Haption | 2026-12-22 | 0 | done | haption.com | product pages | claude-subagent (claude-opus-5-6) |
+| LinkerBot | 2026-12-22 | 0 | done | linkerbot.cn | four gloves with full tables | claude-subagent (claude-opus-5-6) |
+| Mimetik | 2026-12-22 | 0 | done | mimetik.com | product pages | claude-subagent (claude-opus-5-6) |
+| NOKOV | 2026-12-22 | 0 | done | en.nokov.com | product pages | claude-subagent (claude-opus-5-6) |
+| Orbbec | 2026-12-22 | 0 | done | orbbec.com | product pages | claude-subagent (claude-opus-5-6) |
+| PaXini | 2026-12-22 | 0 | done | paxini.com | product pages | claude-subagent (claude-opus-5-6) |
+| PhaseSpace | 2026-12-22 | 0 | done | phasespace.com | product pages | claude-subagent (claude-opus-5-6) |
+| Qualisys | 2026-12-22 | 0 | done | qualisys.com | Arqus, Miqus and Miqus Hybrid | claude-subagent (claude-opus-5-6) |
+| Robotics Center | 2026-12-22 | 0 | done | roboticscenter.ai | product pages | claude-subagent (claude-opus-5-6) |
+| Ropedia | 2026-12-22 | 0 | done | ropedia.com | product pages | claude-subagent (claude-opus-5-6) |
+| Sunday Robotics | 2026-12-22 | 0 | done | sunday.ai | product pages | claude-subagent (claude-opus-5-6) |
+| Ultraleap | 2026-12-22 | 0 | done | ultraleap.com | product pages | claude-subagent (claude-opus-5-6) |
+| Vicon | 2026-12-22 | 0 | done | vicon.com | product pages | claude-subagent (claude-opus-5-6) |
+| WEART | 2026-12-22 | 0 | done | weart.it | product pages | claude-subagent (claude-opus-5-6) |
 
-0 makers seen on AliExpress; 0 not yet chased directly.
+22 makers seen on AliExpress; 0 not yet chased directly.
 
 ## Blocked by the site (recorded, never retried another way)
 
 | host | why (latest) | when | drops |
 |---|---|---|---|
+| 3dconnexion.com | 403, Cloudflare block page | 2026-12-22 | 1 |
+| automate.org | 403 | 2026-12-22 | 1 |
+| bhphotovideo.com | 403 or 429 | 2026-12-22 | 1 |
+| cdw.com | refused | 2026-12-22 | 1 |
+| connection.com | 403 | 2026-12-22 | 1 |
+| core-electronics.com.au | 403 or 429 | 2026-12-22 | 1 |
+| digitec.ch | connection error | 2026-12-22 | 1 |
 | dobot-robots.com | Product datasheets gated behind contact lead-generation form | 2026-12-17 | 1 |
+| docs.qualisys.com | 403 | 2026-12-22 | 1 |
+| docs.ultraleap.com | 403 | 2026-12-22 | 1 |
+| electronics.sony.com | 403 | 2026-12-22 | 1 |
+| en.nokov.com | 403 | 2026-12-22 | 1 |
+| haptx.com | HTTP/2 protocol error on every request | 2026-12-22 | 1 |
+| knoxlabs.com | and manus-metagloves-pro-haptic: 429 during the check | 2026-12-22 | 1 |
+| lumosbot.tech | 504 again | 2026-12-22 | 2 |
+| manus-meta.com | 404, page gone | 2026-12-22 | 1 |
+| memoryexpress.com | 403 or 429 | 2026-12-22 | 1 |
+| meta.com | 400 to the reader | 2026-12-22 | 1 |
+| newegg.com | 403 or 429 | 2026-12-22 | 1 |
+| optitrack.com | 429 on every specs page | 2026-12-22 | 1 |
+| phasespace.com | 406 on pictures | 2026-12-22 | 1 |
+| projectaria.com | 500 'something went wrong' | 2026-12-22 | 1 |
+| research.nvidia.com | 403 on guessed sub-pages; the index pages opened | 2026-12-22 | 1 |
+| scan.co.uk | 403 | 2026-12-22 | 1 |
+| shi.com | 403 or 429 | 2026-12-22 | 1 |
+| shop-us.vive.com | 429 | 2026-12-22 | 1 |
+| shop.stretchsense.com | 429 local_rate_limited | 2026-12-22 | 1 |
+| shop.wowrobo.com | 429 | 2026-12-22 | 1 |
+| sony.co.uk | 403 | 2026-12-22 | 1 |
+| therobotreport.com | 403 | 2026-12-22 | 1 |
+| udexreal.com | 429 on the product page | 2026-12-22 | 1 |
 
 ## Blocked by our own network or tools (may be retried from a session with open network)
 
@@ -44,31 +95,6 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | – | | | |
 
 ## How far each space went
-
-### handheld (searched)
-
-- **2026-12-17 · gemini (antigravity) · gemini_1_handheld_20261217**: 21 pages, 20 new records, saturated no. First-pass handheld UMI, tactile-UMI, wearable DexUMI, and ego-capture rig sweep across academic & commercial devices.
-  Queries (3): UMI FastUMI FastUMI Pro TRumi PiKA Sense I2RT Yumi YES Cap · UMI-FT ForceMimic FreeTacMan Touch in the Wild ViTaMIn ViTaMIn-B MagiClaw · DexUMI RealDexUMI ActiveUMI DexCap arXiv hardware specs
-
-### leader-arms (searched)
-
-- **2026-12-17 · gemini (antigravity) · gemini_2_leader-arms_20261217**: 29 pages, 27 new records, saturated no. First-pass sweep across 25 kinematic leader arms, ALOHA/NERO rigs, and upper-limb teleop exoskeletons with arm and actuator links.
-  Queries (3): GELLO leader arm Franka UR5 xArm7 YAM Lite6 ROBOTIS bundles · ALOHA Mobile ALOHA Trossen Glide Cockpit SO-101 Leader Koch OpenArm KER · AgileX Universal Master Arm COBOT MAGIC OPEN PiPER OPEN NERO I2RT YAM Leader Elephant myArm C650 S570 Linker TA
-
-### wearables (searched)
-
-- **2026-12-18 · gemini · gemini_n_wearables_20261218**: 18 pages, 16 new records, saturated no. Covered MANUS, SenseGlove, HaptX, Rokoko, StretchSense, Teslasuit, and CyberGlove ranges plus filled Elephant myController S570 L0->L2.
-  Queries (6): site:manus-meta.com Metagloves Pro Metagloves Pro Haptic Quantum Metagloves Prime 3 specs · site:senseglove.com Nova 2 Nova DK1 specs weight DOF Hz force feedback · site:haptx.com HaptX Gloves G1 specs DOF Hz weight price · site:rokoko.com Smartgloves Smartsuit Pro II specs DOF Hz latency price · site:stretchsense.com Reality Glove spatial tracking specs Hz price · site:teslasuit.io Teslasuit Glove & CyberGlove III 18/22-sensor specs
-
-### vr-mocap (searched)
-
-- **2026-12-18 · gemini · gemini_n_vr-mocap_20261218**: 15 pages, 12 new records, saturated no. Covered VR teleop frameworks, whole-body mocap teleop rigs, Movella Xsens MVN Link/Awinda, Phospho VR kits, and filled Stanford DexCap.
-  Queries (3): Unitree xr_teleoperate avp_teleoperate Open-TeleVision Bunny-VisionPro OpenTeach specs · TWIST arXiv:2505.02833 TWIST2 arXiv:2511.02832 OmniH2O arXiv:2406.08858 HumanPlus arXiv:2406.10454 · Movella Xsens MVN Link MVN Awinda & Phospho Meta Quest VR teleop specs price
-
-### open-designs (searched)
-
-- **2026-12-18 · gemini · gemini_n_open-designs_20261218**: 14 pages, 9 new records, saturated no. Covered open-source handhelds, haptic gloves, isomorphic exoskeletons, and low-cost leader arms with published BOMs, plus filled DexUMI and ALOHA.
-  Queries (3): Dobb-E The Stick arXiv:2311.16098 BOM DOGlove arXiv:2502.07730 HOMIE arXiv:2502.13013 · ACE arXiv:2408.11805 ACE-F arXiv:2511.20887 JoyLo arXiv:2503.05555 FACTR arXiv:2502.17432 DexWild arXiv:2505.07813 · TheRobotStudio SO-ARM100 leader BOM servos
 
 ### makers-asia (searched)
 
@@ -79,4 +105,46 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-18 · gemini · gemini_n_shops_20261218**: 12 pages, 11 new records, saturated no. Covered direct card-checkout teleop arms, dual handheld kits, and LeRobot / Koch retail bundles across Trossen, Seeed, PartaBot, WowRobo, and Waveshare.
   Queries (3): Trossen WidowX AI Leader ALOHA Stationary Solo AI TRumi Dual store prices · Seeed Studio SO-ARM101 PartaBot SO-ARM101 WowRobo SO-ARM101 TwinArm Koch v1.1 prices · Waveshare RoArm-M2-S RoArm-M3-S leader-follower teleop prices
+
+### handheld (searched)
+
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-collectors_20261222**: 45 pages, 18 new records, saturated no. GenRobot, Orbbec, Maniformer, GI Labs, NVIDIA, Hugging Face, PiKA kits.
+  Queries (2): UMI-style data collection gripper product 2026 Genrobot DAS · AgiBot MEgo data collection device
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-collectors_20261222**: 14 pages, 3 new records, saturated no. GenRobot's three controllers. Lumos still unreachable.
+  Queries (1): XDOF, Build AI, Mecka hardware
+- **2026-12-17 · gemini (antigravity) · gemini_1_handheld_20261217**: 21 pages, 20 new records, saturated no. First-pass handheld UMI, tactile-UMI, wearable DexUMI, and ego-capture rig sweep across academic & commercial devices.
+  Queries (3): UMI FastUMI FastUMI Pro TRumi PiKA Sense I2RT Yumi YES Cap · UMI-FT ForceMimic FreeTacMan Touch in the Wild ViTaMIn ViTaMIn-B MagiClaw · DexUMI RealDexUMI ActiveUMI DexCap arXiv hardware specs
+
+### leader-arms (searched)
+
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-collectors_20261222**: 35 pages, 26 new records, saturated no. Haptic master arms (Force Dimension, Haption, 3D Systems) added; pictures for leader arms that had none.
+  Queries (2): HopeJR LeRobot exoskeleton glove · NuExo exoskeleton
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-collectors_20261222**: 16 pages, 4 new records, saturated no. No mass found in any of Force Dimension's six spec sheets.
+  Queries (2): Force Dimension price and weight · 3Dconnexion SpaceMouse data sheets
+- **2026-12-17 · gemini (antigravity) · gemini_2_leader-arms_20261217**: 29 pages, 27 new records, saturated no. First-pass sweep across 25 kinematic leader arms, ALOHA/NERO rigs, and upper-limb teleop exoskeletons with arm and actuator links.
+  Queries (3): GELLO leader arm Franka UR5 xArm7 YAM Lite6 ROBOTIS bundles · ALOHA Mobile ALOHA Trossen Glide Cockpit SO-101 Leader Koch OpenArm KER · AgileX Universal Master Arm COBOT MAGIC OPEN PiPER OPEN NERO I2RT YAM Leader Elephant myArm C650 S570 Linker TA
+
+### wearables (searched)
+
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-collectors_20261222**: 60 pages, 33 new records, saturated no. MANUS re-read: nothing new to add, range complete.
+  Queries (4): Daimon DM-EXton2, PaXini, Udexreal gloves · StretchSense robotics glove · Genesis AI glove · MaxGlove
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-collectors_20261222**: 30 pages, 5 new records, saturated no. LinkerBot's four gloves and Fourier's exoskeleton added; prices for MANUS and SenseGlove.
+  Queries (5): LinkerBot force feedback data glove · Maxinsights MaxGlove · Sunday Skill Capture Glove · Genesis AI glove · MANUS Metagloves price
+- **2026-12-18 · gemini · gemini_n_wearables_20261218**: 18 pages, 16 new records, saturated no. Covered MANUS, SenseGlove, HaptX, Rokoko, StretchSense, Teslasuit, and CyberGlove ranges plus filled Elephant myController S570 L0->L2.
+  Queries (6): site:manus-meta.com Metagloves Pro Metagloves Pro Haptic Quantum Metagloves Prime 3 specs · site:senseglove.com Nova 2 Nova DK1 specs weight DOF Hz force feedback · site:haptx.com HaptX Gloves G1 specs DOF Hz weight price · site:rokoko.com Smartgloves Smartsuit Pro II specs DOF Hz latency price · site:stretchsense.com Reality Glove spatial tracking specs Hz price · site:teslasuit.io Teslasuit Glove & CyberGlove III 18/22-sensor specs
+
+### vr-mocap (searched)
+
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-collectors_20261222**: 55 pages, 50 new records, saturated no. Head-worn first-person recorders are a new, fast-growing group; optical cameras flagged as borderline scope.
+  Queries (6): Meta Quest 3 specifications · OptiTrack PrimeX specifications · VIVE Tracker 3.0 · Leap Motion Controller 2 · Xsens body model joints · Project Aria Gen 2
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-collectors_20261222**: 45 pages, 29 new records, saturated no. OptiTrack and Qualisys ranges now complete apart from colour and special-purpose cameras; all are flagged as borderline scope.
+  Queries (3): Qualisys Arqus Miqus specifications · OptiTrack SlimX VersaX Flex Duo Trio · OptiTrack price list
+- **2026-12-18 · gemini · gemini_n_vr-mocap_20261218**: 15 pages, 12 new records, saturated no. Covered VR teleop frameworks, whole-body mocap teleop rigs, Movella Xsens MVN Link/Awinda, Phospho VR kits, and filled Stanford DexCap.
+  Queries (3): Unitree xr_teleoperate avp_teleoperate Open-TeleVision Bunny-VisionPro OpenTeach specs · TWIST arXiv:2505.02833 TWIST2 arXiv:2511.02832 OmniH2O arXiv:2406.08858 HumanPlus arXiv:2406.10454 · Movella Xsens MVN Link MVN Awinda & Phospho Meta Quest VR teleop specs price
+
+### open-designs (searched)
+
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-collectors_20261222**: 20 pages, 8 new records, saturated no. Pictures for 14 research rigs that had none.
+- **2026-12-18 · gemini · gemini_n_open-designs_20261218**: 14 pages, 9 new records, saturated no. Covered open-source handhelds, haptic gloves, isomorphic exoskeletons, and low-cost leader arms with published BOMs, plus filled DexUMI and ALOHA.
+  Queries (3): Dobb-E The Stick arXiv:2311.16098 BOM DOGlove arXiv:2502.07730 HOMIE arXiv:2502.13013 · ACE arXiv:2408.11805 ACE-F arXiv:2511.20887 JoyLo arXiv:2503.05555 FACTR arXiv:2502.17432 DexWild arXiv:2505.07813 · TheRobotStudio SO-ARM100 leader BOM servos
 
