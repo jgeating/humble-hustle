@@ -71,7 +71,7 @@ window.CFG = {
              pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
              title: (r) => E(who(r)),
              lines: (r) => [E(j([wheel(r), known(kind(r)), r.drive === "geared" && "geared" + (r.ratio != null ? " " + n(r.ratio) + ":1" : "")])), E(tq(r) || (r.P_rated_W != null ? n(r.P_rated_W, "W") : "torque not published")), r.price_usd != null ? "$" + n(r.price_usd) : "no price"],
-             famLines: (g) => [`${g.length} version${g.length > 1 ? "s" : ""}`, E([...new Set(g.map(kind))].join(", "))],
+             famLines: (g) => [`${g.length} version${g.length > 1 ? "s" : ""}`, E([...new Set(g.map(kind))].filter((k, i, a) => a.length < 2 || known(k)).join(", "))],
              search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${r.tire || ""} ${kind(r)} ${drv(r)} ${MADE[r.made_for] || ""} ${r.cooling || ""} ${heat(r).join(" ")}`,
              sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.P_rated_W || 0) - (b.P_rated_W || 0) },
   family: (r) => both(r.vendor, r.family || r.name.split(/[\s-]/)[0]),

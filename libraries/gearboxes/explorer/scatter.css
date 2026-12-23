@@ -17,6 +17,10 @@ main { min-height:0; display:grid; grid-template-columns:230px minmax(0,1fr) 320
 main#v-chart { --wf:264px; --wr:320px; grid-template-columns:var(--wf) 10px minmax(0,1fr) 10px var(--wr); gap:0 }
 main#v-chart { position:relative } main#v-chart.nofilt { grid-template-columns:0 0 minmax(0,1fr) 10px var(--wr) } main#v-chart.noside { grid-template-columns:var(--wf) 10px minmax(0,1fr) 0 0 }
 main#v-chart.nofilt.noside { grid-template-columns:0 0 minmax(0,1fr) 0 0 }
+/* the table: the filter pane beside it, no detail pane; the chart's own controls do nothing here */
+main#v-chart.tab { --wf:min(var(--wfg,210px),24%); grid-template-columns:var(--wf) 10px minmax(0,1fr) } main#v-chart.tab.nofilt { grid-template-columns:0 0 minmax(0,1fr) }
+main#v-chart.tab > #side, main#v-chart.tab > #hz2 { display:none } #v-table { min-width:0 } main#v-chart.tab.nofilt > #v-table { padding-top:44px }
+main#v-chart.tab #rail details[data-k="view"], main#v-chart.tab #rail details[data-k="axes"], main#v-chart.tab #rail details[data-k="colour"], main#v-chart.tab #rail > .legend { display:none }
 /* a folded pane takes no room: its button floats small over the chart's corner (owner 2026-12-16) */
 .ptog.float { position:absolute; top:8px; z-index:6; width:28px; min-height:28px; border-radius:8px; background:color-mix(in srgb, var(--panel) 88%, transparent); box-shadow:var(--shadow) }
 main.nofilt #rail, main.noside #side { padding:0 !important; background:none; box-shadow:none; overflow:visible; min-width:0 }
@@ -39,7 +43,7 @@ main.nofilt #hz1, main.noside #hz2 { pointer-events:none } main.nofilt #hz1::aft
 .pre { display:flex; flex-direction:column; gap:3px } .pre button { text-align:left; display:flex; justify-content:space-between; gap:8px; min-height:28px }
 .pre button span:last-child { opacity:.7; font-size:12px } .cks { display:flex; flex-direction:column; max-height:260px; overflow:auto }
 label.ck { display:grid !important; grid-template-columns:16px 1fr auto !important; gap:5px; align-items:center; padding:1px 0; cursor:pointer }
-label.ck input { width:auto !important; margin:0 } label.ck span:first-of-type { overflow:hidden; text-overflow:ellipsis; white-space:nowrap } label.ck span:last-child { color:var(--muted); font-size:12px }
+label.ck input { width:auto !important; margin:0 } label.ck span:first-of-type { min-width:0; overflow-wrap:anywhere } label.ck span:last-child { color:var(--muted); font-size:12px }
 #reset { min-height:30px }
 .ckl i { display:inline-block; width:6px; height:6px; border-radius:50%; background:#d61f2c; margin-right:5px; vertical-align:1px }
 /* loading: the chart area shows how much of the data has arrived */
