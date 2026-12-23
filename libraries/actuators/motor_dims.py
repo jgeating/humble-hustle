@@ -68,6 +68,8 @@ def attach(motors):
                 problems += [f"{name}: {x['id']}: access {c.get('access')}" for c in bad]
                 if new:
                     d[k] = (d.get(k) or []) + new
+            if any(c.get("access") == "none" for c in x.get("cad") or []):
+                d["cad_none"] = True          # searched, the maker offers none openly
             d["flags"] = sorted(set(d.get("flags", []) + [f for f in x.get("flags") or [] if not f.startswith("from_")]))
     n = {"with_dims": 0, "complete": 0, "open": 0, "ask": 0, "drawing": 0}
     for r in motors:

@@ -59,7 +59,7 @@ def _km(r):
     """At 1:1 the output Km is the motor Km."""
     d = r.get("derived") or {}
     if any(DOUBTED.match(f) for f in r.get("flags") or []):   # a Km resting on a resistance or torque constant its own record doubts
-        return None
+        return next((e["value"] for e in r.get("specs_extra") or [] if e.get("key") == "motor_constant_Km" and "√W" in str(e.get("unit"))), None)   # the maker's own Km
     return d.get("Km_out") or d.get("Km_motor_side")
 
 

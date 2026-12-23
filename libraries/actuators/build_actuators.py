@@ -290,12 +290,12 @@ def build(check=False):
         r["agree"] = sorted(r.get("agree", []))
     links.attach(d11)
     moved, dup = direct.as_motors(d11, motors, dup_key)
-    progress.attach("motors", moved, direct.merged_ledger(files.load("motors"), files.load("actuators")))
-    progress.attach("motors", motors)
-    motors += moved
+    base, motors = motors, motors + moved
     motor_dims.correct(motors)
     dims, dp = motor_dims.attach(motors)   # frameless dimensions, drawings, CAD links (owner 2026-12-23)
     problems += dp
+    progress.attach("motors", moved, direct.merged_ledger(files.load("motors"), files.load("actuators")))   # after the CAD links are on
+    progress.attach("motors", base)
     motor_est = motorlib.attach_estimates(motors)
     n_thumb = direct.retag_thumbs(os.path.join(EXPLORER, "thumbs.json"),
                                   {**{r["id"]: m["id"] for r, m in zip([x for x in d11 if x["id"] not in dup], moved)}, **dict.fromkeys(dup)})

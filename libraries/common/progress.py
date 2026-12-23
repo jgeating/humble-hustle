@@ -46,6 +46,7 @@ def _urls(r):
         out.append(dr["url"])
     if r.get("url"):
         out.append(r["url"])
+    out += [c["url"].split("#")[0] for k in ("cad", "drawing") for c in (r.get("dims") or {}).get(k) or [] if c.get("url")]
     return [u for u in out if u]
 
 
@@ -96,6 +97,14 @@ def step_cad(lib, r, ledger):
     e = _cached(ledger, r, kinds)
     if e and e["status"] == "cached":
         return _step("cad", label, "done", f"{what} saved {e.get('date')} from the maker.")
+    own = {c.get("access") for c in (r.get("dims") or {}).get("cad") or []}   # motors: found with the dimensions (actuators/motor_dims.py)
+    if "open" in own:
+        return _step("cad", label, "part", "The maker's CAD file downloads with one click, linked above; not saved to the archive yet.", "agent")
+    if own & {"form", "login", "rfq"}:
+        return _step("cad", label, "human", "The maker " + ("asks for an account" if "login" in own else "asks for your details" if "form" in own else "sends the CAD file on request")
+                     + (" before the CAD file downloads" if own & {"form", "login"} else "") + "; the link is above.", "owner")
+    if (r.get("dims") or {}).get("cad_none"):
+        return _step("cad", label, "none", "Searched; the maker offers no CAD file openly.", "agent")
     if any(CAD_RX.search(u) for u in _urls(r)):
         return _step("cad", label, "part", f"The maker offers a {what}; not saved to the archive yet.", "agent")
     if e:
