@@ -25,7 +25,7 @@ def pushed(path):
     return subprocess.run(['git', '-C', str(GEATS), 'show', f'origin/main:{HUB}{path}'], check=True, capture_output=True).stdout
 PRIVATE = re.compile(r'\bA0\b|AFM|ENC0|CYC0|geats|/Users/|P620|lab\.humblehustle|100\.79\.|tailscale', re.I)
 
-DATES_FROM = '2026-12-05'  # the public site shows no earlier date (owner, 2026-12-22): an earlier step has none, never a changed one
+DATES_FROM = '2026-12-05'  # an earlier step in this story shows no date, never a changed one (owner, 2026-12-22)
 
 
 def text(p):
