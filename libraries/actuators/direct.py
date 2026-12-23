@@ -20,7 +20,7 @@ import motors as motorlib
 ONE = 1.01
 AXIAL = re.compile(r"axial", re.I)
 SLOTLESS = re.compile(r"slotless|no iron in the stator|ironless|\bthingap\b|\balva\b", re.I)   # ThinGap and Alva make only slotless motors
-DOUBTED = re.compile(r"doubt(?:ful)?:(?:R_ohm|Kt(?:_motor|_out)?(?:_NmA)?)\b")
+DOUBTED = re.compile(r"doubt(?:ful)?:(?:R_ohm|Kt(?:_motor|_out)?(?:_NmA)?)\b(?! of winding)")   # not a doubt about a winding the record does not use
 OUTRUNNER = re.compile(r"outrunner|outer[\s-]*rotor|gimbal|hub", re.I)
 # gear-only fields, and the sweep provenance the viewer never shows (explorer_data.UNUSED): the motor page parses its
 # whole file before first paint, under the site's JSON budget

@@ -10,7 +10,7 @@ const ACCESS = { open: "download", form: "asks for your details", login: "needs 
 // Front view and section, one scale, shaft horizontal. Hatched stator iron, solid rotor, light end windings.
 function dimsSVG(d) {
   const so = d.stator_OD_mm, si = d.stator_ID_mm, ro = d.rotor_OD_mm, ri = d.rotor_ID_mm; if (!(so && si && ro && ri)) return "";
-  if (ro >= si && ri <= so) return `<p class="muted">The rotor has steel on both sides of the winding, so its two diameters enclose the stator. No drawing: the maker's numbers do not say where the slot between the two rings sits.</p>`;
+  if (ro >= si && ri <= so) return `<p class="muted">The rotor has steel on both sides of the winding. No drawing: the maker's numbers do not say where the slot between the two rings sits.</p>`;
   const D = Math.max(so, ro), Ls = d.stator_L_mm || d.stack_L_mm, Li = d.stack_L_mm || null, Lr = d.rotor_L_mm || Li || Ls; if (!Ls) return "";
   const L = Math.max(Ls, Lr), H = 150, k = Math.min(H / D, 150 / L), R = D / 2 * k, cy = 14 + R, x0 = R + 6, sx = x0 + R + 34 + Math.max(0, 26 - L * k / 2), W = sx + L * k / 2 + Math.max(L * k / 2 + 8, 30), c = (x) => +x.toFixed(2);
   const ring = (o, i, f) => `<path fill-rule="evenodd" d="M${c(x0 - o * k / 2)} ${cy}a${c(o * k / 2)} ${c(o * k / 2)} 0 1 0 ${c(o * k)} 0a${c(o * k / 2)} ${c(o * k / 2)} 0 1 0 ${c(-o * k)} 0ZM${c(x0 - i * k / 2)} ${cy}a${c(i * k / 2)} ${c(i * k / 2)} 0 1 0 ${c(i * k)} 0a${c(i * k / 2)} ${c(i * k / 2)} 0 1 0 ${c(-i * k)} 0Z" ${f}/>`;

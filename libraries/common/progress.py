@@ -21,6 +21,7 @@ DS_KINDS = {"datasheet", "maker_catalogue_pdf", "manual", "maker_drawing", "cata
 CAD_RX = re.compile(r"\.(step|stp|igs|iges|dxf|dwg|sldprt|x_t)(\?|$)|/cad[/-]|3d-?model|cad-?download|traceparts|"
                     r"partcommunity|cadenas", re.I)
 RFQ_RX = re.compile(r"\bRFQ\b", re.I)
+DOUBTED_KM = re.compile(r"doubt(?:ful)?:(?:R_ohm|Kt(?:_motor|_out)?(?:_NmA)?)\b(?! of winding)")   # as actuators/direct.py
 DEEP = {"motors": "Km", "actuators": "Km", "fans": "Fan curve", "extrusions": "Exact section", "arms": "Full specs",
         "robots": "Full specs", "grippers": "Full specs", "collectors": "Full specs", "encoders": "Full specs", "tires": "Full specs", "printers": "Full specs",
         "gearboxes": "Full specs & backdrive", "linear_transmissions": "Efficiency & stiffness"}
@@ -120,6 +121,8 @@ def deep_motor(r):
     est = (r.get("est") or {}).get("Km")
     tail = " An estimate from size is shown instead." if est else ""
     if kt and R:
+        if any(DOUBTED_KM.match(f) for f in r.get("flags") or []):
+            return _step("deep", "Km", "todo", "The listed resistance or torque constant is doubtful, so Km isn't worked out from them." + tail, "agent")
         return _step("deep", "Km", "none", "A torque constant and a resistance are listed, but not how they were "
                      "measured, so Km isn't worked out." + tail, "agent")
     gap = ("Neither a torque constant nor a winding resistance is published" if not (kt or R) else
