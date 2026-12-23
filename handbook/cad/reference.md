@@ -28,16 +28,15 @@ sources: [handbook/cad/README.md, from which this list moved unchanged on 2026-1
 
 - [`cad/dfm/RULES.md`](../../cad/dfm/RULES.md) and [`CHECKLIST.md`](../../cad/dfm/CHECKLIST.md): 3-axis milling rules with ideal and hard limits; one-minute part check; `tools/draw_check.py`. Read while designing a milled part.
 - [`cad/agents/cad-dfm-review.md`](../../cad/agents/cad-dfm-review.md), [`cad-clearance-critic.md`](../../cad/agents/cad-clearance-critic.md): the two reviewer subagents. Link them into a project's `.claude/agents/`.
-- [`tools/cad/readiness_assessments/`](../../tools/cad/readiness_assessments/): generic scorecards for CNC, injection moulding, DFA and release gates. Use for a release review; the milling numbers in `cad/dfm/` win where they differ.
+- [`release_readiness_checklist.md`](../../tools/cad/readiness_assessments/release_readiness_checklist.md): the sign-off list before a release or a purchase order. Milled parts are judged by [`cad/dfm/`](../../cad/dfm/CHECKLIST.md).
 - [`skills/screw-modeling/SKILL.md`](../../skills/screw-modeling/SKILL.md): real screws and real holes. Load whenever a model has a fastener.
 
 **Onshape tooling and learning** (in [`tools/cad/`](../../tools/cad/README.md))
 
 - [`tools/cad/README.md`](../../tools/cad/README.md): Onshape workspace: FeatureScript MCP, local API client with a spend lock, community MCP servers. Read before any API use (it never runs without explicit spend approval).
 - [`tools/cad/tools/featurescript/cheatsheet.md`](../../tools/cad/tools/featurescript/cheatsheet.md): FeatureScript language quick reference. Keep open while writing a feature.
-- [`tools/cad/workflows/`](../../tools/cad/workflows/): Onshape guides for [top-down modelling](../../tools/cad/workflows/top_down_modeling.md), [configurations and variables](../../tools/cad/workflows/configurations_and_variables.md), [sheet metal](../../tools/cad/workflows/sheet_metal.md), [surfacing](../../tools/cad/workflows/surfacing_and_continuity.md). Read when you first use that feature set.
-- [`tools/cad/learning/curriculum.md`](../../tools/cad/learning/curriculum.md): a six-level Onshape learning track. For a new agent or person learning Onshape.
+- [`tools/cad/archive/`](../../tools/cad/archive/README.md): eight general guides (sheet metal, surfacing, injection moulding and so on) moved out on 2026-12-23. Not needed for normal work.
 - [`tools/cad/settings/README.md`](../../tools/cad/settings/README.md): company settings, materials, drawing templates. Read when setting up a new Onshape account.
 - [`tools/cad/industry_pulse/`](../../tools/cad/industry_pulse/changelog_tracker.md): Onshape release tracker and community FeatureScripts. Check before building a feature someone may have published.
-- Onshape skills: [`onshape-modeling-workflows`](../../skills/onshape-modeling-workflows/SKILL.md), [`onshape-featurescript`](../../skills/onshape-featurescript/SKILL.md), [`onshape-api-tools`](../../skills/onshape-api-tools/SKILL.md), [`onshape-design-readiness`](../../skills/onshape-design-readiness/SKILL.md).
+- Onshape skills: [`onshape-featurescript`](../../skills/onshape-featurescript/SKILL.md), [`onshape-api-tools`](../../skills/onshape-api-tools/SKILL.md), [`onshape-design-readiness`](../../skills/onshape-design-readiness/SKILL.md).
 - [`skills/sketch-geometry/SKILL.md`](../../skills/sketch-geometry/SKILL.md): building 2-D outlines the way a CAD sketch is built.

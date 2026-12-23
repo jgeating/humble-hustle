@@ -9,10 +9,10 @@ description: >-
 This skill enforces best-in-class CAD modeling methodologies tailored to Onshape's multi-part and cloud-native architecture.
 
 ## Workflow Reference Guides
-- [Top-Down & Skeleton Modeling](../../../cad/workflows/top_down_modeling.md): When to use Part Studios vs Assemblies, deriving skeletons, and managing assembly contexts.
-- [Configurations & Variables](../../../cad/workflows/configurations_and_variables.md): Using Variable Studios, matrix configuration tables, and suppression rules.
-- [Sheet Metal Workflows](../../../cad/workflows/sheet_metal.md): Synchronized flat views, bend relief rules, hole clearances, and DXF exports.
-- [Surfacing & Curvature Continuity](../../../cad/workflows/surfacing_and_continuity.md): Achieving G0, G1, and G2 continuity, boundary surfaces, and Zebra reflection analysis.
+- [Top-Down & Skeleton Modeling](../top_down_modeling.md): When to use Part Studios vs Assemblies, deriving skeletons, and managing assembly contexts.
+- [Configurations & Variables](../configurations_and_variables.md): Using Variable Studios, matrix configuration tables, and suppression rules.
+- [Sheet Metal Workflows](../sheet_metal.md): Synchronized flat views, bend relief rules, hole clearances, and DXF exports.
+- [Surfacing & Curvature Continuity](../surfacing_and_continuity.md): Achieving G0, G1, and G2 continuity, boundary surfaces, and Zebra reflection analysis.
 
 ## Core Architectural Principles
 1. **Multi-Part Part Studios First**: Model mating components together in one Part Studio before moving to an Assembly.
