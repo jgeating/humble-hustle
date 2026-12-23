@@ -16,7 +16,7 @@ Moved here on 2026-12-23, word for word (only links were repointed). The owner d
 
 | Subject | The guide | Our pages | Settled? |
 |---|---|---|---|
-| Parts that mate, in Onshape | Model them together in one Part Studio | The start page says one document per part. That rule was written for Fusion. In Onshape we have built nine parts in one Part Studio. | **Open, the owner's call** |
+| Parts that mate, in Onshape | Model them together in one Part Studio | One Part Studio per part. Only an early concept may share one. | Ours (owner, 2026-12-23) |
 | Where values live | A table of variables | Sketch dimensions; a variable only for a value several parts share | Ours |
 | Thinnest aluminium wall | 0.8 mm passes anywhere | 1.5 mm structural, 1.0 mm elsewhere, 0.8 mm only for short walls | Ours (owner's limits) |
 | Drill depth in one go | 5 diameters | 4 diameters, up to 8 with pecking | Ours |

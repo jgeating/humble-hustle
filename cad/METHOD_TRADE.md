@@ -4,6 +4,8 @@
 
 **Lead (exploration, 2026-12-16): a hybrid.** The skeleton and assembly stay native. The raw parts come from one pasted FeatureScript that reads the skeleton. That built parts in about a third of native's time and still follows skeleton edits. Edits cost the same as native. build123d is kept for local geometry and clearance checks. It has the slowest edit loop in Onshape and gives dead solids.
 
+**Decided (owner, 2026-12-23): one Part Studio per part for production CAD.** The RP50H trial built nine parts in one, which is fine for a concept only. Its feature has a Part dropdown, so the same code can go into one Part Studio per part with that part picked. Not tried yet, and not timed.
+
 **The owner's call:** should parts be pasted code by default for the EYOU line?
 - **A (lead):** yes. You edit a table row, not a feature in the tree.
 - **B:** all native. Builds take about 3 times as long, but every feature can be edited by hand.

@@ -13,6 +13,8 @@ The pattern that worked, all in one document (an in-document Derived follows the
 3. **Link body** from the derived geometry (Use/project the derived layout line, slot, extrude), then **part-owned connectors** made "On entity" of each derived connector, owner = the link part. Name them `<J> proximal` / `<J> distal`.
 4. **Assembly:** insert each link Part Studio (no canvas click, so it lands at the origin), fix the base, then one Revolute per joint between `<J> proximal` and the parent's `<J> distal`, picked from the instance tree.
 
+**A link made of several parts:** one Part Studio per part ([`METHOD.md` §4](../METHOD.md#4-document-structure)), each deriving the link's skeleton; the link body in step 3 is then one of them.
+
 Traps on the way:
 - **Unowned connectors do not derive.** A Part Studio connector with "Owner entity" off is skipped by Derived even with "Include mate connectors" ticked. Make the skeleton's connectors owned by the layout sketch (tick Owner entity; it fills in "Curve of Layout").
 - **Sketch-owned connectors do not travel with a part into an assembly.** Only connectors owned by the part appear under the instance, so each link needs its own part-owned copies (step 3).
