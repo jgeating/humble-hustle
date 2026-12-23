@@ -39,6 +39,7 @@ TEXT_FIELDS = [
     "family", "country", "maker", "vendor_id", "seller_role", "nut_style",
     "accuracy_grade", "preload_type", "price_unit",
     "price_route", "price_date", "price_orig", "price_currency_orig", "buy", "notes",
+    "backdrivable",  # yes/no fields merge like text: left out, a later drop without them blanked them
 ]
 PLAUSIBLE = {
     "screw_d_mm": (2, 200), "lead_mm": (0.2, 200), "pitch_mm": (0.2, 100), "starts": (1, 20),
