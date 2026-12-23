@@ -24,7 +24,7 @@ NUM_FIELDS = ["nominal_in", "OD_mm", "width_mm", "rim_in", "rim_width_mm", "trea
               "ply", "hardness_shoreA", "mass_g", "price_usd"]
 TEXT_FIELDS = ["family", "country", "size", "size_alt", "construction", "compound", "self_sealing", "road_legal", "fits", "maker",
                "price_route", "price_date", "price_orig", "price_currency_orig", "notes"]
-PLAUSIBLE = {"nominal_in": (4, 10), "OD_mm": (100, 275), "width_mm": (25, 110), "rim_in": (2, 8), "rim_width_mm": (15, 100), "tread_depth_mm": (0.5, 12),
+PLAUSIBLE = {"nominal_in": (4, 10), "OD_mm": (100, 275), "width_mm": (25, 240), "rim_in": (2, 8), "rim_width_mm": (15, 230), "tread_depth_mm": (0.5, 12),
              "load_kg": (20, 300), "speed_max_kmh": (15, 250), "pressure_max_bar": (1, 7), "ply": (1, 10), "hardness_shoreA": (30, 85),
              "mass_g": (80, 2500), "price_usd": (3, 400)}   # outside -> implausible:<field>
 COMMERCIAL = {"price_usd"}                           # fields that may differ between sellers without a conflict flag
@@ -81,7 +81,8 @@ def build(check=False):
         pl.cited_but_null(r)
         r["derived"] = derive(r)
         # high-performance tubeless tires first (owner 2026-12-23), then the best known makers
-        r["fame_add"] = 30 * (r["use"] in ("racing", "street_performance")) + 15 * (r["category"] in ("tubeless", "either"))
+        fast, tl = r["use"] in ("racing", "street_performance"), r["category"] in ("tubeless", "either")
+        r["fame_add"] = 70 if fast and tl else 15 if tl else 0
         r["tier"] = rec.tier(r, KEY_FIELDS)
         r["agree"] = sorted(r.get("agree", []))
         r["flags"] = sorted(set(r["flags"]))

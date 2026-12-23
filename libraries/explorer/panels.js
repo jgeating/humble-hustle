@@ -9,6 +9,7 @@ const goBtn = (u, t) => u ? `<a class="go" href="${esc(u)}" target="_blank" rel=
 const shopRow = (x) => `<div class="shop"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.host)}</a><span>${x.usd ? "$" + fmt(x.usd) : ""}</span></div>`;
 // "conflict:speed_noload_rpm:60.0 vs 40.0 (drop name)" -> "No-load speed: sources disagree, 60.0 vs 40.0"
 const flagText = (f, F) => { const p = String(f).replace(/\s*\([^)]*_\d{6,8}[^)]*\)/g, "").split(":"), k = p[1] && F[p[1]] ? F[p[1]][0] : (p[1] || "").replace(/_/g, " ");
+  if (p[0] === "implausible") return `${k} looks implausible`; if (p[0] === "from_drawing") return `${k} read off a drawing`;
   return /conflict|mismatch/.test(p[0]) && p[1] ? `${k}: sources disagree${p[2] ? ", " + p.slice(2).join(":").trim() : ""}` : p.map((x) => x.replace(/_/g, " ").trim()).join(": "); };
 const srcList = (r) => (r.sources || []).filter((s, i, a) => s.url && a.findIndex((x) => x.url === s.url) === i);
 function buyHTML(r) { // maker shop and distributors listed apart (owner 2026-11-26)

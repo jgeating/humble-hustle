@@ -275,6 +275,7 @@ function rail() {
   R.querySelectorAll("[data-f]").forEach((b) => (b.onchange = () => { const g = b.dataset.f; b.checked ? S.foff.delete(g) : S.foff.add(g); redo(); }));
   $("reset") && ($("reset").onclick = () => { S.zoom = null; S.q = ""; S.cat = OFF0(); S.off = _offFor(); S.foff.clear(); S.rt = null; S.ck = ""; S.fam = null; redo(); });
 }
+const axn = (k) => { const t = F(k)[0].split(",")[0]; return /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t; }; // a field name inside a sentence
 function scale(vals, log, a, b) {
   let v = vals.filter((x) => x != null && (!log || x > 0)); if (!v.length) v = [1, 10];
   let lo = Math.min(...v), hi = Math.max(...v); if (hi === lo) { hi = lo * 1.5 + 1; }
@@ -294,7 +295,7 @@ function draw() {
   if (location.hash === "#gallery") { window.gallery && window.gallery.draw(); return; } // the filters drive the gallery when it is on screen
   const rs = visible().filter((r) => val(r, S.x) != null && val(r, S.y) != null && (!S.lx || val(r, S.x) > 0) && (!S.ly || val(r, S.y) > 0));
   const pk = picking(); picksBtn();
-  $("count").textContent = `${rs.length.toLocaleString("en-US")} of ${S.rows.length.toLocaleString("en-US")} shown (rest lack ${F(S.y)[0]} or ${F(S.x)[0]}, or are filtered)`; // before sizing: the count line's height sets the canvas box
+  $("count").textContent = `${rs.length.toLocaleString("en-US")} of ${S.rows.length.toLocaleString("en-US")} shown (the rest lack ${axn(S.y)} or ${axn(S.x)}, or are filtered)`; // before sizing: the count line's height sets the canvas box
   S.stn = 120; strip(); // the strip first: it takes its height before the canvas measures what is left
   const cv = $("cv"); cv.style.height = cv.style.width = "0px"; const box = cv.parentElement.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
   cv.width = box.width * dpr; cv.height = box.height * dpr; cv.style.width = box.width + "px"; cv.style.height = box.height + "px";
@@ -304,10 +305,10 @@ function draw() {
   // zoom and pan (owner 2026-12-20): the wheel zooms about the pointer, the middle button drags; kept per axis pair
   const zk = `${S.x}|${S.y}|${+S.lx}|${+S.ly}`, Z = S.zoom && S.zoom.k === zk ? S.zoom : null;
   // by picture, a few far-out records (a $7 kit, a $119,000 hand) do not set the range: it spans the middle 95 % of the pictured ones
-  const mid95 = (k) => { const v = rs.filter(thumbOf).map((r) => val(r, k)).sort((a, b) => a - b), c = Math.floor(v.length * 0.025); return v.length > 40 ? v.slice(c, v.length - c) : v; };
-  const range = (k) => (pk ? mid95(k) : rs.map((r) => val(r, k)));
-  const sx = Z ? scaleAt(Z.x[0], Z.x[1], S.lx, L, W - R) : scale(range(S.x), S.lx, L, W - R),
-    sy = Z ? scaleAt(Z.y[0], Z.y[1], S.ly, H - B, T) : scale(range(S.y), S.ly, H - B, T);
+  const mid95 = (k, log) => { const v = rs.filter(thumbOf).map((r) => val(r, k)).sort((a, b) => a - b), c = Math.floor(v.length * 0.025); return log && v.length > 40 ? v.slice(c, v.length - c) : v; };
+  const range = (k, log) => (pk ? mid95(k, log) : rs.map((r) => val(r, k)));
+  const sx = Z ? scaleAt(Z.x[0], Z.x[1], S.lx, L, W - R) : scale(range(S.x, S.lx), S.lx, L, W - R),
+    sy = Z ? scaleAt(Z.y[0], Z.y[1], S.ly, H - B, T) : scale(range(S.y, S.ly), S.ly, H - B, T);
   let zr = $("zr"); if (!zr) { zr = document.createElement("button"); zr.id = "zr"; zr.className = "zr"; zr.textContent = "Reset zoom"; zr.title = "Back to every point (wheel zooms, middle button pans)"; cv.parentElement.appendChild(zr); zr.onclick = () => { S.zoom = null; draw(); }; }
   zr.hidden = !Z;
   g.font = "11px system-ui"; g.strokeStyle = line; g.fillStyle = mut; g.lineWidth = 1;
