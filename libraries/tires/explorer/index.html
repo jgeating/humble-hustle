@@ -55,7 +55,7 @@ window.CFG = {
              pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
              title: (r) => E(who(r)),
              lines: (r) => { const b = CFG.buy(r); return [E(j([kind(r), use(r) === "Not stated" ? null : use(r).toLowerCase()])), E(j([sz(r), r.mass_g != null && n(r.mass_g, "g")])), b.price != null ? "$" + n(b.price) : "no price"]; },
-             famLines: (g) => [`${g.length} size${g.length > 1 ? "s" : ""}`, E(kind(g[0]))],
+             famLines: (g) => [`${g.length} size${g.length > 1 ? "s" : ""}`, E([...new Set(g.map(kind))].join(", "))],
              search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${r.size || ""} ${r.size_alt || ""} ${kind(r)} ${use(r)} ${r.fits || ""}`,
              sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.nominal_in || 0) - (b.nominal_in || 0) },
   family: (r) => both(r.vendor, r.family || r.name.split(/[\s-]/)[0]),
