@@ -24,8 +24,8 @@ const D = (k) => (r) => r.derived && r.derived[k];
 let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
 const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
 // short names: they must fit the filter pane
-const KIND = { tubeless: "Tubeless", either: "With or without tube", tubed: "Needs a tube", unknown: "Not stated" };
-const KC = { tubeless: "#14a596", either: "#3b7be0", tubed: "#e08a3b", unknown: "#9aa4a0" };
+const KIND = { tubeless: "Tubeless", either: "With or without tube", tubed: "Needs a tube", solid: "Solid, no air", unknown: "Not stated" };
+const KC = { tubeless: "#14a596", either: "#3b7be0", tubed: "#e08a3b", solid: "#8d6e4a", unknown: "#9aa4a0" };
 const USE = { racing: "Racing", kart: "Kart, 5 inch rim", street_performance: "Fast street", commuter: "Commuter", off_road: "Off road", winter: "Winter", unknown: "Not stated" };
 const UC = { Racing: "#db3f86", "Kart, 5 inch rim": "#e08a3b", "Fast street": "#a35bd6", Commuter: "#3b7be0", "Off road": "#8d6e4a", Winter: "#14a596", "Not stated": "#9aa4a0" };
 const TREAD = { slick: "Slick", semi_slick: "Semi-slick", street: "Street", knobby: "Knobby", studded: "Studded", unknown: null };

@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-3 drops · 5 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+4 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -13,6 +13,8 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | makers-west | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 30 | 2 | 5 | no |
 | shops | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 130 | 1 | 75 | no |
 | sizes | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 300 | 1 | 208 | no |
+| small high-load air tires | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 110 | 25 | 72 | no |
+| solid tires | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 45 | 2 | 15 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -42,11 +44,13 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 |---|---|---|---|
 | aio.lv | 403 | 2026-12-23 | 1 |
 | alienrides.com | 429 on the catalogue | 2026-12-23 | 2 |
+| antegowheels.com | 403 (data sheets on the file host were readable) | 2026-12-23 | 1 |
+| bigtyres.co.uk | 403 on the shop (the Duro catalogue PDF had been read before that; no Duro pictures) | 2026-12-23 | 1 |
 | bunnings.com.au | 403 | 2026-12-23 | 1 |
 | cart.electricscooterparts.com | 403 | 2026-12-23 | 1 |
 | cometkartsales.com | 429 (one product page was read first; stopped) | 2026-12-23 | 1 |
 | cstbiketyres.com.au | 429 (CST Australia, scooter collection) | 2026-12-23 | 1 |
-| csttires.com | robots.txt disallows Claude agents; no product page fetched | 2026-12-23 | 1 |
+| csttires.com | robots.txt disallows Claude agents, not opened | 2026-12-23 | 2 |
 | decathlon.ie | 403 (Hota A-1031 and A-3058) | 2026-12-23 | 1 |
 | decathlon.it | 403 | 2026-12-23 | 1 |
 | digitec.ch | 403 | 2026-12-23 | 1 |
@@ -61,14 +65,16 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | fluidfreeride.com | 429 | 2026-12-23 | 1 |
 | hoosiertire.com | old kart FAQ and R55 news pages: redirect to the new site, durometer figures gone | 2026-12-23 | 1 |
 | jegs.com | 403 | 2026-12-23 | 1 |
-| liftyelectric.com | 429 (all Shopify stores answered 429 to this address; stopped) | 2026-12-23 | 1 |
+| liftyelectric.com | 429 to earlier contributors, not tried again (Pirelli 10x2.5-6.5) | 2026-12-23 | 2 |
 | maxiscoot.com | 403 | 2026-12-23 | 1 |
+| mitas-moto.com | mitas-moto.com kart leaflet and kart page: 404 | 2026-12-23 | 1 |
 | mondokart.com | 403 | 2026-12-23 | 1 |
 | monsterscooterparts.com | 429 | 2026-12-23 | 1 |
 | pbtech.co.nz | 403 | 2026-12-23 | 1 |
 | pccomponentes.it | 403 | 2026-12-23 | 1 |
 | pointkarting.com | 429 on checking (price not confirmed) | 2026-12-23 | 1 |
 | raderides.com | 429 | 2026-12-23 | 1 |
+| reifen.com | product pages: request rejected (CST C-920 3.00-4) | 2026-12-23 | 1 |
 | revrides.com | 429 | 2026-12-23 | 2 |
 | riedis-electric.com | 403 | 2026-12-23 | 1 |
 | scooterworks.com | 429 on the first catalogue request (its range was read at mototecusa.com) | 2026-12-23 | 1 |
@@ -76,7 +82,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | stormrides.nz | 429 (all Shopify stores answered 429 to this address; stopped) | 2026-12-23 | 1 |
 | upzy.com | 429 (all Shopify stores answered 429 to this address; stopped) | 2026-12-23 | 1 |
 | vegatyres.com | (Vega Mini data sheet): 403 | 2026-12-23 | 1 |
-| wee-bot.com | 429 (about 12 CST and tubeless listings) | 2026-12-23 | 2 |
+| wee-bot.com | 429 to earlier contributors, not tried again | 2026-12-23 | 3 |
 | woolworths.com.au | 403 | 2026-12-23 | 1 |
 | xmi.ee | 403 after about 18 pages; the script sent 7 more requests before it stopped | 2026-12-23 | 1 |
 | xmotorstore.com | product pages: 403 to the checker on 2026-12-23 (readable earlier the same night) | 2026-12-23 | 1 |
@@ -103,4 +109,14 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_sizes_20261223**: 300 pages, 208 new records, saturated no. Good coverage of 10x3, 10x2.75, 10x2.5, 10x2.125, 9x3, 9.5x2.5, 8.5x3, 8.5x2 and 200x50. No air tire found in 200x60, 200x90, 6.5 inch hoverboard or 50/85-6.1. Makers' own data only from Innova.
   Queries (1): see searched
+
+### small high-load air tires (searched)
+
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zsolid_20261223**: 110 pages, 72 new records, saturated no. Kenda, Carlisle and Duro read from the makers' own tables. No kick scooter tire from Schwalbe, Michelin, Continental, Hutchinson, Vee or Mitas was found. The gaps of CST, Innova, Wanda, Chaoyang and Tuovt scooter tires stay mostly open.
+  Queries (25): Schwalbe 3.00-4 / 10x2 / 200x50 · Maxxis, Kenda, Carlisle 4.10/3.50-4 · Hutchinson scooter tire · Heidenau small tires · Kenda small sizes · Carlisle 9x3.50-4 · Vee Rubber scooter tire · Duro 3.00-4 / 4.10/3.50-4 · solid honeycomb tire Shore A · Mitas, Trelleborg, Deli 3.00-4 · Michelin, Pirelli, Continental kick scooter tire · Pirelli 10x2.5-6.5 · Bohnenkamp small tires (5 searches) · CST C-154 / C-248 / C-190 / C-9210 · Trelleborg light service · Mitas kart leaflet · Heidenau HSR kart · performance tubeless scooter tire 2026 · Hutchinson / Michelin pneu trottinette · Greentyre solid · Duro product pages · Duro HF-242 kart · Innova IA-2611 / 2146 / 2135 · Primo Durotrap C9210 · Heidenau MSC1 3.00-4
+
+### solid tires (searched)
+
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zsolid_20261223**: 45 pages, 15 new records, saturated no. Only tires with weight, load or hardness were filed, plus the PMT airless tire.
+  Queries (2): solid honeycomb tire Shore A · Greentyre solid
 

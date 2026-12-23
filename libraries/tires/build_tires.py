@@ -17,7 +17,7 @@ from common import records as rec, coverage as cov, pipeline as pl, searchlog  #
 
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> repository root
 FX = {"USD": 1.0, "CNY": 1 / 7.2, "RMB": 1 / 7.2, "EUR": 1.08, "GBP": 1.27, "JPY": 1 / 150, "INR": 1 / 84, "HUF": 1 / 330, "PLN": 1 / 3.6, "CAD": 0.73, "AUD": 0.66, "NZD": 0.58, "SEK": 0.107, "CHF": 1.25, "TRY": 1 / 42}
-CATEGORIES = {"tubeless", "tubed", "either", "unknown"}   # SCHEMA.md `category`; colours in explorer/index.html
+CATEGORIES = {"tubeless", "tubed", "either", "solid", "unknown"}   # SCHEMA.md `category`; colours in explorer/index.html
 USES = {"racing", "kart", "street_performance", "commuter", "off_road", "winter", "unknown"}
 TREADS = {"slick", "semi_slick", "street", "knobby", "studded", "unknown"}
 NUM_FIELDS = ["nominal_in", "OD_mm", "width_mm", "rim_in", "rim_width_mm", "tread_depth_mm", "load_kg", "speed_max_kmh", "pressure_max_bar",
@@ -25,7 +25,7 @@ NUM_FIELDS = ["nominal_in", "OD_mm", "width_mm", "rim_in", "rim_width_mm", "trea
 TEXT_FIELDS = ["family", "country", "size", "size_alt", "construction", "compound", "self_sealing", "road_legal", "fits", "maker",
                "price_route", "price_date", "price_orig", "price_currency_orig", "notes"]
 PLAUSIBLE = {"nominal_in": (4, 10), "OD_mm": (100, 275), "width_mm": (25, 240), "rim_in": (2, 8), "rim_width_mm": (15, 230), "tread_depth_mm": (0.5, 12),
-             "load_kg": (20, 300), "speed_max_kmh": (15, 250), "pressure_max_bar": (1, 7), "ply": (1, 10), "hardness_shoreA": (30, 85),
+             "load_kg": (20, 400), "speed_max_kmh": (15, 250), "pressure_max_bar": (1, 7), "ply": (1, 10), "hardness_shoreA": (30, 85),
              "mass_g": (80, 2500), "price_usd": (3, 400)}   # outside -> implausible:<field>
 COMMERCIAL = {"price_usd"}                           # fields that may differ between sellers without a conflict flag
 KEY_FIELDS = ("mass_g", "OD_mm", "width_mm", "load_kg")             # agreement on one of these from a second website -> tier T4
@@ -82,7 +82,7 @@ def build(check=False):
         r["derived"] = derive(r)
         # high-performance tubeless tires first (owner 2026-12-23), then the best known makers
         fast, tl = r["use"] in ("racing", "street_performance"), r["category"] in ("tubeless", "either")
-        r["fame_add"] = 70 if fast and tl else 20 if r["use"] == "kart" else 15 if tl else 0   # kart slicks grip most but fit no scooter rim: after the scooter tires
+        r["fame_add"] = 0 if r["category"] == "solid" else 70 if fast and tl else 20 if r["use"] == "kart" else 15 if tl else 0   # kart slicks grip most but fit no scooter rim: after the scooter tires
         r["tier"] = rec.tier(r, KEY_FIELDS)
         r["agree"] = sorted(r.get("agree", []))
         r["flags"] = sorted(set(r["flags"]))

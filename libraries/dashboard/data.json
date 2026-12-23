@@ -2009,21 +2009,339 @@
    }
   },
   {
+   "id": "hub_motors",
+   "title": "Hub motors",
+   "what": "motors inside the wheel, air tires up to 10 inch first",
+   "page": "hub_motors/explorer/",
+   "focus": true,
+   "built": "2026-12-23",
+   "records": 160,
+   "makers": 28,
+   "levels": [
+    53,
+    106,
+    1
+   ],
+   "plottable": 107,
+   "checked": 157,
+   "checked_pct": 98.1,
+   "l1_fields": [
+    {
+     "label": "wheel size",
+     "pct": 87.5
+    },
+    {
+     "label": "torque",
+     "pct": 73.8
+    },
+    {
+     "label": "image",
+     "pct": 92.5
+    }
+   ],
+   "l2_fields": [
+    {
+     "label": "motor constant",
+     "pct": 32.5
+    },
+    {
+     "label": "weight",
+     "pct": 70.6
+    },
+    {
+     "label": "voltage",
+     "pct": 79.4
+    },
+    {
+     "label": "heat path",
+     "pct": 8.1
+    }
+   ],
+   "price_pct": 68.1,
+   "missing": [
+    [
+     "heat path",
+     102
+    ],
+    [
+     "motor constant",
+     77
+    ],
+    [
+     "torque",
+     42
+    ],
+    [
+     "wheel size",
+     20
+    ],
+    [
+     "weight",
+     18
+    ],
+    [
+     "image",
+     12
+    ]
+   ],
+   "flagged": 4,
+   "flags": {
+    "conflict": 3,
+    "implausible": 1
+   },
+   "drops": 4,
+   "by_agent": {
+    "claude": {
+     "drops": 4,
+     "filed": 194,
+     "records": 160,
+     "l1": 107,
+     "checked": 157,
+     "only": 160
+    }
+   },
+   "open_leads": 54,
+   "timeline": {
+    "2026-12-23": {
+     "claude": 194
+    }
+   },
+   "drop_dates_all": [
+    "2026-12-23",
+    "2026-12-23",
+    "2026-12-23",
+    "2026-12-23"
+   ],
+   "spaces": [
+    {
+     "space": "testers",
+     "status": "not searched",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    },
+    {
+     "space": "marketplaces",
+     "status": "not searched",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    },
+    {
+     "space": "makers-west",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 5
+    },
+    {
+     "space": "makers-asia",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 147
+    },
+    {
+     "space": "shops",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 12
+    },
+    {
+     "space": "self-balancing board and wheel hubs",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 18
+    },
+    {
+     "space": "measured scooter hubs",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 12
+    },
+    {
+     "space": "cn-taobao",
+     "status": "unsearchable",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    }
+   ],
+   "searchable": 7,
+   "exhausted": 0,
+   "links": null,
+   "reviews": {
+    "n": 0,
+    "last": null
+   }
+  },
+  {
+   "id": "controllers",
+   "title": "Motor controllers",
+   "what": "drives for robot joints, wheels and hands",
+   "page": "controllers/explorer/",
+   "focus": true,
+   "built": "2026-12-23",
+   "records": 484,
+   "makers": 40,
+   "levels": [
+    166,
+    110,
+    208
+   ],
+   "plottable": 318,
+   "checked": 480,
+   "checked_pct": 99.2,
+   "l1_fields": [
+    {
+     "label": "continuous current",
+     "pct": 96.7
+    },
+    {
+     "label": "voltage",
+     "pct": 99.6
+    },
+    {
+     "label": "image",
+     "pct": 68.8
+    }
+   ],
+   "l2_fields": [
+    {
+     "label": "peak current",
+     "pct": 87.2
+    },
+    {
+     "label": "size",
+     "pct": 88.8
+    },
+    {
+     "label": "weight",
+     "pct": 80.4
+    },
+    {
+     "label": "data bus",
+     "pct": 100.0
+    },
+    {
+     "label": "encoder inputs",
+     "pct": 93.6
+    }
+   ],
+   "price_pct": 30.2,
+   "missing": [
+    [
+     "image",
+     151
+    ],
+    [
+     "weight",
+     42
+    ],
+    [
+     "peak current",
+     34
+    ],
+    [
+     "size",
+     31
+    ],
+    [
+     "encoder inputs",
+     25
+    ],
+    [
+     "continuous current",
+     16
+    ]
+   ],
+   "flagged": 0,
+   "flags": {},
+   "drops": 2,
+   "by_agent": {
+    "claude": {
+     "drops": 2,
+     "filed": 484,
+     "records": 484,
+     "l1": 318,
+     "checked": 480,
+     "only": 484
+    }
+   },
+   "open_leads": 35,
+   "timeline": {
+    "2026-12-23": {
+     "claude": 484
+    }
+   },
+   "drop_dates_all": [
+    "2026-12-23",
+    "2026-12-23"
+   ],
+   "spaces": [
+    {
+     "space": "shops",
+     "status": "not searched",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    },
+    {
+     "space": "marketplaces",
+     "status": "not searched",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    },
+    {
+     "space": "makers-west",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 442
+    },
+    {
+     "space": "makers-asia",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 65
+    },
+    {
+     "space": "cn-taobao",
+     "status": "unsearchable",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    }
+   ],
+   "searchable": 4,
+   "exhausted": 0,
+   "links": null,
+   "reviews": {
+    "n": 0,
+    "last": null
+   }
+  },
+  {
    "id": "tires",
    "title": "Scooter tires",
-   "what": "tubeless and tubed air tires up to 10 inch, the fast ones first",
+   "what": "tires up to 10 inch: tubeless and tubed first, solid last",
    "page": "tires/explorer/",
    "focus": true,
    "built": "2026-12-23",
-   "records": 356,
-   "makers": 47,
+   "records": 443,
+   "makers": 56,
    "levels": [
-    79,
-    204,
-    73
+    127,
+    228,
+    88
    ],
-   "plottable": 277,
-   "checked": 351,
+   "plottable": 316,
+   "checked": 437,
    "checked_pct": 98.6,
    "l1_fields": [
     {
@@ -2032,80 +2350,82 @@
     },
     {
      "label": "tubeless or tubed",
-     "pct": 86.8
+     "pct": 79.2
     },
     {
      "label": "image",
-     "pct": 83.4
+     "pct": 79.5
     }
    ],
    "l2_fields": [
     {
      "label": "measured size",
-     "pct": 60.1
+     "pct": 66.4
     },
     {
      "label": "weight",
-     "pct": 65.2
+     "pct": 58.0
     },
     {
      "label": "load",
-     "pct": 39.6
+     "pct": 48.1
     },
     {
      "label": "pressure",
-     "pct": 64.3
+     "pct": 66.6
     }
    ],
-   "price_pct": 63.5,
+   "price_pct": 51.2,
    "missing": [
     [
      "load",
-     166
-    ],
-    [
-     "measured size",
-     100
+     177
     ],
     [
      "pressure",
-     93
+     108
     ],
     [
-     "weight",
-     76
-    ],
-    [
-     "image",
-     59
+     "measured size",
+     106
     ],
     [
      "tubeless or tubed",
-     47
+     92
+    ],
+    [
+     "image",
+     91
+    ],
+    [
+     "weight",
+     91
     ]
    ],
-   "flagged": 2,
+   "flagged": 4,
    "flags": {
-    "conflict": 2
+    "implausible": 1,
+    "conflict": 3
    },
-   "drops": 3,
+   "drops": 4,
    "by_agent": {
     "claude": {
-     "drops": 3,
-     "filed": 370,
-     "records": 356,
-     "l1": 277,
-     "checked": 351,
-     "only": 356
+     "drops": 4,
+     "filed": 459,
+     "records": 443,
+     "l1": 316,
+     "checked": 437,
+     "only": 443
     }
    },
-   "open_leads": 42,
+   "open_leads": 53,
    "timeline": {
     "2026-12-23": {
-     "claude": 370
+     "claude": 459
     }
    },
    "drop_dates_all": [
+    "2026-12-23",
     "2026-12-23",
     "2026-12-23",
     "2026-12-23"
@@ -2147,6 +2467,20 @@
      "records": 208
     },
     {
+     "space": "small high-load air tires",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 72
+    },
+    {
+     "space": "solid tires",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 15
+    },
+    {
      "space": "cn-taobao",
      "status": "unsearchable",
      "nights": 0,
@@ -2154,7 +2488,7 @@
      "records": 0
     }
    ],
-   "searchable": 5,
+   "searchable": 7,
    "exhausted": 0,
    "links": null,
    "reviews": {
@@ -2955,6 +3289,22 @@
    "leads": 0,
    "status": {}
   },
+  "hub_motors": {
+   "n": 0,
+   "makers": 0,
+   "resellers": 0,
+   "role_unknown": 0,
+   "leads": 0,
+   "status": {}
+  },
+  "controllers": {
+   "n": 0,
+   "makers": 0,
+   "resellers": 0,
+   "role_unknown": 0,
+   "leads": 0,
+   "status": {}
+  },
   "tires": {
    "n": 0,
    "makers": 0,
@@ -3337,11 +3687,23 @@
      "l2": 106,
      "checked": 477
     },
+    "hub_motors": {
+     "records": 160,
+     "plottable": 107,
+     "l2": 1,
+     "checked": 157
+    },
+    "controllers": {
+     "records": 484,
+     "plottable": 318,
+     "l2": 208,
+     "checked": 480
+    },
     "tires": {
-     "records": 356,
-     "plottable": 277,
-     "l2": 73,
-     "checked": 351
+     "records": 443,
+     "plottable": 316,
+     "l2": 88,
+     "checked": 437
     },
     "encoders": {
      "records": 1235,

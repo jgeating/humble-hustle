@@ -56,6 +56,10 @@ def clean_base(raw, drop, num_fields, required, id_parts, fx=None, price=None):
     r["sources"] = [s if isinstance(s, dict) else {"url": str(s)} for s in srcs]
     for s in r["sources"]:
         s.setdefault("drop", drop)
+    x = r.get("specs_extra")
+    if x and not (isinstance(x, list) and all(isinstance(e, dict) and e.get("key") for e in x)):   # any other shape crashes the detail pane
+        probs.append("specs_extra must be a list of {key, value, unit}: left out")
+        r.pop("specs_extra")
     r["flags"] = list(r.get("flags") or [])
     r["drops"] = [drop]
     return r, probs

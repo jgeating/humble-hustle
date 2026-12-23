@@ -27,10 +27,10 @@ FLOOR, CAP, FOCUS, WINDOW_DAYS = 3.0, 40.0, 1.5, 30
 DROP_DIR = {"arms": "arms/drops", "robots": "robots/drops", "grippers": "grippers/drops", "collectors": "collectors/drops",
             "fans": "fans/drops", "extrusions": "extrusions/drops",
             "gearboxes": "gearboxes/drops", "linear_transmissions": "linear_transmissions/drops",
-            "encoders": "encoders/drops", "tires": "tires/drops", "printers": "printers/drops", "vendors": "vendors/drops", "shops": "shops/drops"}
+            "encoders": "encoders/drops", "tires": "tires/drops", "hub_motors": "hub_motors/drops", "controllers": "controllers/drops", "printers": "printers/drops", "vendors": "vendors/drops", "shops": "shops/drops"}
 GROUPS = {"vendors": ("Vendor lists", ["shops", "vendors"]),
           "products": ("Product libraries", ["robots", "arms", "grippers", "collectors", "actuators", "printers"]),
-          "components": ("Component libraries", ["motors", "encoders", "fans", "extrusions", "gearboxes", "linear_transmissions", "tires"])}
+          "components": ("Component libraries", ["motors", "hub_motors", "controllers", "encoders", "fans", "extrusions", "gearboxes", "linear_transmissions", "tires"])}
 GROUP_OF = {lib: g for g, (_, libs) in GROUPS.items() for lib in libs}
 
 

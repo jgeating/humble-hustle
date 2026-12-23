@@ -40,7 +40,7 @@ THUMBS = {"actuators": "explorer/thumbs.json", "arms": "arms/explorer/thumbs.jso
           "gearboxes": "gearboxes/explorer/thumbs.json",
           "linear_transmissions": "linear_transmissions/explorer/thumbs.json",
           "robots": "robots/explorer/thumbs.json", "grippers": "grippers/explorer/thumbs.json", "collectors": "collectors/explorer/thumbs.json",
-          "encoders": "encoders/explorer/thumbs.json", "tires": "tires/explorer/thumbs.json", "printers": "printers/explorer/thumbs.json"}
+          "encoders": "encoders/explorer/thumbs.json", "hub_motors": "hub_motors/explorer/thumbs.json", "controllers": "controllers/explorer/thumbs.json", "tires": "tires/explorer/thumbs.json", "printers": "printers/explorer/thumbs.json"}
 
 
 def main():

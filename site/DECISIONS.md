@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-23 **Hub motors and Motor controllers join Component libraries** (owner, in chat): hub motors with air tires up to 10 inch first, high torque and good heat paths; controllers only when marketed for or suited to robotics. Solid tires join Scooter tires, listed last.
 - 2026-12-23 **3D printers join Product libraries** (owner, in chat): filament, resin, powder and metal machines, best known makers first.
 - 2026-12-23 **Scooter tires join Component libraries** (owner, in chat): 10 inch at most, tubeless and tubed, high-performance tubeless first.
 - 2026-12-23 **Frameless motors show what a housing is designed around** (owner, in chat): stator and rotor sizes drawn to scale, the maker's drawing and the CAD file, with a filter for motors that have them.

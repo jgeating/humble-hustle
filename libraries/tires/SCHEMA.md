@@ -13,7 +13,9 @@ tires are in too.
 The nominal diameter is the whole tire, not the rim. A moped tire such as 3.50-10 fits a 10 inch *rim* and is about 17
 inches across: out. 11 inch tires (90/65-6.5, 100/65-6.5, 110/50-6.5) are out. A tire sold as 10 inch that measures a
 little over 254 mm when inflated (10x3 is often 255 to 265 mm) is in.
-Out: solid, honeycomb and foam-filled tires, bicycle tires, inner tubes sold alone.
+Tires sold as 10 inch that measure up to about 10.6 inch stay in (owner, 2026-12-23).
+Solid, honeycomb and foam-filled tires are in since 2026-12-23 as the lowest priority: `category` `solid`, listed last.
+Out: bicycle tires, inner tubes sold alone. A motor with a tire on it belongs in `../hub_motors/`.
 
 One record per tire model AND size. A front/rear or tread variant sold under its own code is its own record; colours are not.
 
@@ -35,7 +37,7 @@ One record per tire model AND size. A front/rear or tread variant sold under its
 
 | Group | Fields |
 |---|---|
-| Kind | `category`: `tubeless`, `tubed`, `either` (the maker says it runs with or without a tube), `unknown` (not stated) |
+| Kind | `category`: `tubeless`, `tubed`, `either` (the maker says it runs with or without a tube), `solid` (needs no air), `unknown` (not stated) |
 | | `use`: `racing`, `kart` (kart and mini-kart tires for a 5 inch rim: the stickiest tubeless rubber this size, but no scooter rim takes them), `street_performance` (sold on grip or speed), `commuter`, `off_road`, `winter` |
 | | `tread`: `slick`, `semi_slick`, `street`, `knobby`, `studded`; `construction`: `radial`, `bias`, or null when not stated |
 | Size | `size` (as moulded or sold), `size_alt` (the other marking for the same tire), `nominal_in` (outer diameter in inches as sold, 10 at most), `OD_mm` and `width_mm` (measured or published in millimetres; never worked out from the nominal inches), `rim_in` (bead seat diameter), `rim_width_mm` (recommended or measuring rim), `tread_depth_mm` |

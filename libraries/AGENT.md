@@ -115,7 +115,9 @@ Gemini and ChatGPT start only through the owner's `/delegate`, or the overnight 
 - 2026-12-22, the owner: the gearbox library is called "Rotary transmissions" on every page, beside linear transmissions; its folder and record ids stay `gearboxes`.
 - 2026-12-22, the owner: a public encoder library (`encoders/`) under Component libraries.
 - 2026-12-23, the owner: a public 3D printer library (`printers/`) under Product libraries.
-- 2026-12-23, the owner: a public scooter tire library (`tires/`), 10 inch at most, high-performance tubeless tires first; tubed is fine.
+- 2026-12-23, the owner: a public scooter tire library (`tires/`), 10 inch at most, high-performance tubeless tires first; tubed is fine. Later that day: tires sold as 10 inch that measure up to about 10.6 stay; solid tires may join as the lowest priority.
+- 2026-12-23, the owner: a public hub motor library (`hub_motors/`): air tires up to 10 inch, high torque and a good heat path first; solid tires far lower.
+- 2026-12-23, the owner: a public motor controller library (`controllers/`): only drives marketed for robotics or that would do well in it.
 - 2026-12-23, the owner: dig deeper into frameless motors for detailed dimensions and CAD (`motors/DIMENSIONS.md`, drops in `motors/drops/`).
 - 2026-12-22, the owner: a robot systems library (`robots/`) under Product libraries for humanoids, wheeled bases with arms and other complete mobile manipulators. No product in two libraries: it is here if it drives or walks by itself as sold, in `arms/` if it is fixed or sold as an arm (`robots/SCHEMA.md`, `robots/moved.json`, `common/moved.py`).
 - 2026-12-18, the owner: the national shop waves and gear-maker stage 2 run only if Gemini does them (briefs in `shops/prompts_gemini_*.md`); cost calibration and the cut-off "filter for" note are dropped for now.
