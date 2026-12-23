@@ -2682,7 +2682,7 @@
 "payload_kg": 20.0,
 "comm": "RS-485, CAN FD, EtherCAT",
 "tactile": false,
-"price_route": "rfq",
+"price_route": "distributor",
 "thumb_opposable": true,
 "category": "dexterous_hand",
 "use": "research",
@@ -2708,7 +2708,8 @@
 "joints": 0,
 "mass_kg": 0,
 "grip_force_N": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -2739,10 +2740,17 @@
 "was": "The Revo 2 hand with EtherCAT and a wider supply range (9 to 64 V), without touch sensing. 383 g, six motors move 11 joints, grips with at least 50 N and holds at least 20 kg.",
 "by": "claude_round3-hands-a_20261222",
 "ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
 }
 ],
 "supersedes": {
-"notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+"notes": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
 },
 "price_usd": 6009.07,
 "filled_by": {
@@ -13771,7 +13779,8 @@
 "voltage_V": 1,
 "n_fingers": 2,
 "dof": 2,
-"joints": 2
+"joints": 2,
+"price_usd": 3
 },
 "images": [
 {
@@ -19448,11 +19457,12 @@
 "open_source": true,
 "comm": "Feetech serial bus",
 "price_usd": 168.91,
-"price_route": "rfq",
+"price_route": "distributor",
 "field_src": {
 "n_fingers": 0,
 "dof": 0,
-"mass_kg": 0
+"mass_kg": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -19485,10 +19495,17 @@
 "was": "8-DOF hand with 4 fingers (2 servos per finger, parallel mechanism), 3D printable, about 400 g, build cost under 200 EUR (README).",
 "by": "claude_round3-hands-a_20261222",
 "ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
 }
 ],
 "supersedes": {
-"notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+"notes": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
 },
 "filled_by": {
 "price_usd": "claude_round3-hands-a_20261222"
@@ -20510,7 +20527,8 @@
 "dof": 0,
 "joints": 0,
 "mass_kg": 0,
-"payload_kg": 1
+"payload_kg": 1,
+"price_usd": 2
 },
 "images": [
 {
@@ -23559,7 +23577,8 @@
 "grip_force_N": 1,
 "repeatability_mm": 1,
 "voltage_V": 1,
-"price_orig": 1
+"price_orig": 1,
+"price_usd": 1
 },
 "images": [
 {
@@ -24532,7 +24551,7 @@
 "tactile": false,
 "open_source": true,
 "price_usd": 73.0,
-"price_route": "rfq",
+"price_route": null,
 "field_src": {
 "n_fingers": 0,
 "dof": 0,
@@ -24559,6 +24578,17 @@
 "claude_research_grippers_20261221",
 "claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
 "stroke_mm": 80.0,
 "filled_by": {
 "stroke_mm": "claude_round3-hands-b_20261222",
@@ -48896,7 +48926,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -49286,7 +49317,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -49549,7 +49581,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -64614,7 +64647,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -64750,7 +64784,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -64890,7 +64925,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -65027,7 +65063,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -65163,7 +65200,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -65299,7 +65337,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -65435,7 +65474,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -65571,7 +65611,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -65707,7 +65748,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -65970,7 +66012,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -66106,7 +66149,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -66242,7 +66286,8 @@
 "price_currency_orig": 1,
 "price_date": 1,
 "price_route": 1,
-"sensing": 0
+"sensing": 0,
+"price_usd": 1
 },
 "images": [
 {

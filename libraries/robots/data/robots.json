@@ -6392,7 +6392,8 @@
 "dof": 2,
 "reach_mm": 2,
 "speed_mps": 2,
-"runtime_h": 2
+"runtime_h": 2,
+"price_usd": 3
 },
 "flags": [
 "doubt:price_usd",
@@ -6662,7 +6663,8 @@
 "reach_mm": 2,
 "payload_kg": 2,
 "speed_mps": 2,
-"runtime_h": 2
+"runtime_h": 2,
+"price_usd": 3
 },
 "flags": [
 "doubt:payload_kg",
@@ -9546,7 +9548,7 @@
 "base_type": "biped",
 "n_arms": 2.0,
 "open_source": true,
-"price_route": "card",
+"price_route": "diy",
 "images": [
 {
 "url": "https://github.com/kscalelabs/kbot/raw/master/assets/pics/e.webp",
@@ -9578,15 +9580,13 @@
 "n_arms": 0,
 "height_mm": 1,
 "mass_kg": 1,
-"payload_kg": 1,
-"runtime_h": 1,
-"price_usd": 1
+"payload_total_kg": 1,
+"runtime_h": 1
 },
 "flags": [
 "doubt:height_mm",
 "doubt:mass_kg",
-"doubt:payload_kg",
-"doubt:price_usd",
+"doubt:payload_total_kg",
 "doubt:runtime_h"
 ],
 "notes": "Open hardware and software. The maker closed in November 2025, cancelled the open orders and refunded deposits, so only the published design remains. The finished robot had been offered at $8,999 for the first 100. Figures are from launch coverage. The arms lift about 10 kg, not said to be per arm.",
@@ -9600,36 +9600,24 @@
 "was": "Open hardware and software. No figures in the repository page.",
 "by": "claude_round3-robots-b_20261222",
 "ref": "reviews/20261222c_robots-b_spotcheck_flags.json"
-},
-{
-"field": "price_route",
-"was": "diy",
-"by": "claude_round3-robots-b_20261222",
-"ref": "reviews/20261222c_robots-b_spotcheck_flags.json"
 }
 ],
 "supersedes": {
-"notes": "reviews/20261222c_robots-b_spotcheck_flags.json",
-"price_route": "reviews/20261222c_robots-b_spotcheck_flags.json"
+"notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
 },
 "height_mm": 1400.0,
 "filled_by": {
 "height_mm": "claude_round3-robots-b_20261222",
 "mass_kg": "claude_round3-robots-b_20261222",
-"payload_kg": "claude_round3-robots-b_20261222",
-"runtime_h": "claude_round3-robots-b_20261222",
-"price_usd": "claude_round3-robots-b_20261222"
+"payload_total_kg": "claude_round3-robots-b_20261222",
+"runtime_h": "claude_round3-robots-b_20261222"
 },
 "mass_kg": 34.0,
-"payload_kg": 10.0,
+"payload_total_kg": 10.0,
 "runtime_h": 4.0,
-"price_usd": 8999.0,
-"price_date": "2025-07-18",
-"price_orig": 8999,
-"price_currency_orig": "USD",
 "derived": {
-"payload_to_mass": 0.5882,
-"n_fields": 6
+"payload_to_mass": 0.2941,
+"n_fields": 5
 },
 "tier": "T5",
 "agree": [],
@@ -9685,8 +9673,7 @@
 "doubts": [
 "Height mm is doubtful.",
 "Mass is doubtful.",
-"Payload is doubtful.",
-"Price is doubtful.",
+"Payload of all arms is doubtful.",
 "Runtime is doubtful."
 ],
 "work_notes": null,
@@ -12599,7 +12586,8 @@
 "speed_mps": 0,
 "runtime_h": 0,
 "price_orig": 1,
-"hand_dof": 1
+"hand_dof": 1,
+"price_usd": 1
 },
 "notes": "Small humanoid for research, with powered hands, a C++ kit and remote control. Orders need a refundable 100 euro deposit; the price is an estimate before tax and shipping. It walks for about 2.5 hours.",
 "work_notes": "The data sheet does not say whether 3 kg is per arm.",
@@ -12726,7 +12714,8 @@
 "payload_kg": 0,
 "speed_mps": 0,
 "runtime_h": 0,
-"price_orig": 1
+"price_orig": 1,
+"price_usd": 1
 },
 "notes": "Small humanoid for schools, labs and shows. The Pro version adds powered hands. Orders need a refundable 100 euro deposit; the price is an estimate before tax and shipping. It walks for about 2.5 hours.",
 "work_notes": "The data sheet does not say whether 3 kg is per arm.",
@@ -12959,7 +12948,8 @@
 "battery_Wh": 0,
 "runtime_h": 0,
 "width_mm": 2,
-"length_mm": 2
+"length_mm": 2,
+"price_usd": 1
 },
 "flags": [
 "derived:arm_dof",
@@ -13620,7 +13610,8 @@
 "speed_mps": 0,
 "battery_Wh": 0,
 "runtime_h": 0,
-"price_orig": 0
+"price_orig": 0,
+"price_usd": 0
 },
 "flags": [
 "derived:dof",
@@ -13756,6 +13747,7 @@
 "speed_mps": 0,
 "battery_Wh": 0,
 "price_orig": 0,
+"price_usd": 0,
 "height_mm": 1,
 "mass_kg": 1,
 "n_arms": 1,
@@ -14463,7 +14455,8 @@
 "speed_mps": 0,
 "battery_Wh": 0,
 "runtime_h": 0,
-"price_orig": 0
+"price_orig": 0,
+"price_usd": 0
 },
 "flags": [
 "derived:dof",
@@ -21050,7 +21043,8 @@
 "hand_dof": 0,
 "reach_mm": 0,
 "payload_kg": 0,
-"speed_mps": 0
+"speed_mps": 0,
+"price_usd": 1
 },
 "flags": [
 "price_converted_eur",
@@ -23393,7 +23387,8 @@
 "hand_dof": 0,
 "speed_mps": 0,
 "runtime_h": 0,
-"price_orig": 0
+"price_orig": 0,
+"price_usd": 0
 },
 "flags": [
 "derived:dof",
@@ -23840,7 +23835,8 @@
 ],
 "field_src": {
 "n_arms": 0,
-"dof": 1
+"dof": 1,
+"price_usd": 1
 },
 "flags": [
 "doubt:availability",
@@ -25391,7 +25387,8 @@
 "payload_kg": 0,
 "payload_total_kg": 0,
 "speed_mps": 0,
-"battery_Wh": 0
+"battery_Wh": 0,
+"price_usd": 1
 },
 "flags": [
 "derived:dof",
@@ -25695,7 +25692,8 @@
 "hand_dof": 0,
 "speed_mps": 0,
 "runtime_h": 0,
-"price_orig": 0
+"price_orig": 0,
+"price_usd": 0
 },
 "flags": [
 "derived:dof",
@@ -28944,7 +28942,8 @@
 "hand_dof": 0,
 "speed_mps": 0,
 "runtime_h": 0,
-"price_orig": 0
+"price_orig": 0,
+"price_usd": 0
 },
 "flags": [
 "derived:dof",
@@ -34491,7 +34490,8 @@
 "payload_kg": 1,
 "speed_mps": 1,
 "battery_Wh": 1,
-"runtime_h": 1
+"runtime_h": 1,
+"price_usd": 2
 },
 "flags": [
 "derived:battery_Wh",

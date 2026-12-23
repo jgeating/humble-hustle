@@ -46,6 +46,9 @@ def clean_base(raw, drop, num_fields, required, id_parts, fx=None, price=None):
         cur, p = (r.get("price_currency_orig") or "").upper(), rec.num(r.get("price_orig"))
         if r.get(usd) is None and p and cur in fx and cur != "USD" and (unit is None or (r.get("price_unit") or "") == unit):
             r[usd] = round(p * fx[cur], 2)
+            src = r.get("field_src") or {}
+            if isinstance(src.get("price_orig"), int):
+                src.setdefault(usd, src["price_orig"])   # the converted price rests on the same page
             r.setdefault("flags", []).append(f"price_converted_{cur.lower()}")
     srcs = r.get("sources") or []
     if not srcs:
