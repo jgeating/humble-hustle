@@ -32,7 +32,7 @@ const words = (t) => ({ cylinder_barrel: "cylinder barrel", rfq: "quote only", c
 let _ids = 0; const ownIds = (svg) => { const k = `-${++_ids}`; return svg.replace(/(id="|url\(#)([\w-]+)/g, `$1$2${k}`); };
 window.CFG = {
   data: "extrusions.json", rows: "profiles",
-  stamp: (m) => `${m.n} profiles · ${m.n_suppliers} suppliers · ${m.n_svg} sections drawn · built ${m.built}`,
+  stamp: (m) => `${m.n.toLocaleString("en-US")} profiles · ${m.n_suppliers} suppliers · ${m.n_svg} sections drawn · built ${m.built}`,
   fields: {
     mass: ["Mass per metre (from section)", "kg/m", C("mass_kg_m_calc")], mass_pub: ["Mass per metre (published)", "kg/m", (r) => r.mass_kg_m],
     area: ["Area (from section)", "mm²", C("area_mm2_calc")], Ix: ["Ix (from section)", "mm⁴", C("Ix_mm4_calc")], Wx: ["Wx (from section)", "mm³", C("Wx_mm3_calc")],

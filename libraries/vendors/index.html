@@ -218,13 +218,14 @@ function match(v){
   return true;
 }
 // the reader's role (role.js, shared with the other libraries) orders the default view; a clicked column header still wins
-const ROLEKEY={explore:v=>v.fame||0,
+const byRole=()=>!!window.ROLE&&sort.k==='fit'&&sort.d<0&&!((F.cats.length+F.subs.length>0)&&ROLE.now==='explore');
+const ROLEKEY={explore:v=>(v.fame||0)+1.5*(v.rank||0), // well known, weighed with how relevant to robotics (owner 2026-12-16 and 2026-12-22)
  buy:v=>gone(v)||v.lead?0:({B2C:3,both:2,B2B:1}[v.b2]||0)+(v.type==='robot_shop'?1:0),
  design:v=>['datasheet','cad','sdk','ros','sim_model'].filter(k=>(v.research||{})[k]).length+(nlib(v)?1:0)};
 window.ROLE&&(ROLE.changed=()=>{sort={k:'fit',d:-1};shown=PAGE;compute();table();$('.tw').scrollTop=0});
 function compute(){
   const c=COL[sort.k][1],part=F.cats.length+F.subs.length>0; // a part is picked: relevance for that part says more than fame
-  const rk=window.ROLE&&sort.k==='fit'&&sort.d<0&&!(part&&ROLE.now==='explore')?ROLEKEY[ROLE.now]:()=>0;
+  const rk=byRole()?ROLEKEY[ROLE.now]:()=>0;
   R=V.filter(match).sort((a,b)=>{const p=rk(b)-rk(a);if(p)return p;const x=c(a),y=c(b);return (x<y?-1:x>y?1:0)*sort.d||fit(b)-fit(a)||a.name.localeCompare(b.name)});
 }
 // Show as many columns as the pane has room for, dropping the least useful first; the record has everything.
@@ -239,12 +240,12 @@ window.refit=()=>{if($('#head').children.length)fitCols()}; // after a column is
 let fitW=0;new ResizeObserver(([e])=>{const x=Math.round(e.contentRect.width);if(x!==fitW){fitW=x;if($('#head').children.length)fitCols()}}).observe($('.tw'));
 function table(){
   const K=vis();fitDrop=['state','lib','brands','parts','country','sells','b2','type','aud'];fitKeep=k=>!COL[k][4]||k===sort.k||ui.cols.some(c=>c[0]===k&&c[1]===2);
-  $('#head').innerHTML=K.map(k=>`<th draggable="true" data-s="${k}" class="${sort.k===k?'on':''}" title="${esc(TIP[k]||'Click to sort, drag to move')}">${COL[k][0]}${sort.k===k&&!(k==='fit'&&window.ROLE)?(sort.d<0?' ↓':' ↑'):''}</th>`).join('');
+  $('#head').innerHTML=K.map(k=>`<th draggable="true" data-s="${k}" class="${sort.k===k&&!byRole()?'on':''}" title="${esc(TIP[k]||'Click to sort, drag to move')}">${COL[k][0]}${sort.k===k&&!byRole()?(sort.d<0?' ↓':' ↑'):''}</th>`).join('');
   $('#tb').innerHTML=R.slice(0,shown).map(v=>`<tr class="row${sel===v.id?' sel':''}" data-id="${esc(v.id)}">${K.map(k=>`<td class="${COL[k][3]}">${COL[k][2](v)}</td>`).join('')}</tr>`).join('');
   $('#more').hidden=R.length<=shown;fitCols();
   // the count's 'of' is what All shows; hidden vendors (closed, duplicates, not a parts vendor) are named in its hover
   {const shownAll=F.states.includes('hid'),H=V.filter(v=>v.hidden),all=shownAll?V.length:V.length-H.length;
-   $('#count').textContent=`${R.length.toLocaleString('en-US')} of ${all.toLocaleString('en-US')} vendors`;
+   $('#count').textContent=`${R.length.toLocaleString('en-US')} of ${all.toLocaleString('en-US')} vendors${byRole()?' · '+ROLE.label.toLowerCase():''}`;
    $('#count').title=H.length&&!shownAll?`${H.length} more are hidden (closed, duplicates, or found not to sell these parts): ${H.map(v=>v.name).join(', ')}. Tick "Hidden / dead / duplicate" under State and relevance to list them.`:''}
   $('#vname').textContent=F.type?TL(F.type)+(F.type==='robot_shop'?': professional and research hardware first':SHOPT.includes(F.type)?': best places to buy first':''):F.cats.length===1&&byResearch()?CAT[F.cats[0]].label+': professional and research hardware first':'All vendors';
 }

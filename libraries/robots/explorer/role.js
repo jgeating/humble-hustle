@@ -10,7 +10,7 @@
 // their table headers sort). A page sets ROLE.facts (r -> the company's facts from meta.companies), ROLE.buy (r -> 0..10) and ROLE.changed (what to redraw).
 "use strict";
 window.ROLE = (() => {
-  const K = "hh-role", LIST = { explore: ["Exploring", "Best known first", "best known"], buy: ["Buying", "Easiest to buy first", "easiest to buy"], design: ["Designing", "Most data first", "best documented"] };
+  const K = "hh-role-ui", LIST = { explore: ["Exploring", "Best known first", "best known"], buy: ["Buying", "Easiest to buy first", "easiest to buy"], design: ["Designing", "Most data first", "best documented"] };
   let now = "explore"; try { const v = localStorage.getItem(K); if (LIST[v]) now = v; } catch (e) {}
   let by = "";
   const money = (r) => { const m = (R.facts(r) || {}).money || []; return m.length ? Math.max(...m.map((x) => x[1])) : null; };
@@ -34,10 +34,17 @@ window.ROLE = (() => {
   const paint = () => { const s = R.sel; el.innerHTML = `<span>I'm</span>` + Object.entries(LIST).map(([k, [n, t]]) => `<button type="button" data-role="${k}" class="${k === now ? "on" : ""}" aria-pressed="${k === now}" title="${t}">${n}</button>`).join(""); if (s) { s.value = by; el.append(s); } };
   el.onclick = (e) => { const b = e.target.closest("[data-role]"); if (!b || b.dataset.role === now) return; now = b.dataset.role; by = ""; try { localStorage.setItem(K, now); } catch (x) {} paint(); R.changed(); };
   paint(); const at = document.getElementById("stamp"); if (at) at.before(el);
-  const css = document.createElement("style"); css.textContent = `.role { display:inline-flex; align-items:center; gap:2px; font-size:12.5px; color:var(--muted); margin-left:auto } .role span { margin-right:6px } .role + #stamp { margin-left:0 }
+  const css = document.createElement("style"); css.textContent = `.role { display:inline-flex; align-items:center; gap:2px; font-size:12.5px; color:var(--muted); margin-left:auto } .role span { margin-right:6px } .role + #stamp { margin-left:0 } @media (min-width: 861px) { .role { flex:none } #stamp { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:clip } header:has(#stamp) { flex-wrap:nowrap } }
     .role button { font:600 12.5px system-ui; border:1px solid var(--line); background:var(--panel); color:var(--muted); padding:4px 10px; cursor:pointer; min-height:0; border-radius:0; margin-left:-1px }
     .role button:first-of-type { border-radius:8px 0 0 8px } .role button:last-of-type { border-radius:0 8px 8px 0 } .role select { font:600 12.5px system-ui; margin-left:8px; padding:4px 6px; border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); max-width:150px; min-height:0; width:auto } .role button.on { background:var(--accent); color:#fff; border-color:var(--accent) }
     @media (max-width: 760px) { .role { margin-left:0; width:100%; flex-wrap:wrap; row-gap:6px } .role select { margin:0; max-width:none; flex:1 0 100% } .role button { flex:1; padding:8px 6px } }`;
   document.head.append(css);
+  // the count line drops its date, then its makers, when the bar has no room for all of it (never cut mid-word)
+  window.setStamp = (t) => { const e = document.getElementById("stamp"), a = t.split(" · "); if (!e) return; e.title = t;
+    e.innerHTML = a.map((x, i) => `<span class="${i === 0 ? "" : i === a.length - 1 ? "dt" : "md"}">${i ? " · " : ""}${x.replace(/</g, "&lt;")}</span>`).join(""); fitStamp(); };
+  const fitStamp = () => { const e = document.getElementById("stamp"); if (!e) return; const q = (c) => e.querySelectorAll(c); q("span").forEach((x) => (x.hidden = false));
+    for (const c of [".dt", ".md"]) { if (e.scrollWidth <= e.clientWidth + 1) return; q(c).forEach((x) => (x.hidden = true)); } };
+  const hd = document.getElementById("stamp") && document.getElementById("stamp").closest("header");
+  if (hd) { new ResizeObserver(fitStamp).observe(hd); new MutationObserver(fitStamp).observe(hd, { childList: true }); }
   return R;
 })();

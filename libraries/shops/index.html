@@ -303,15 +303,16 @@ function filters(){
 // header hover: how each score is worked out (owner 2026-12-16: hover only)
 // the reader's role (role.js, shared with the other libraries) orders the default view; a clicked column header still wins
 const ROLEKEY={explore:s=>s.fame||0,buy:s=>({instant_online:3,rfq_form:2,email_phone:1}[s.quoting]||0),design:s=>({full:2,partial:1}[s.machine_list_status]||0)};
+const byRole=()=>!!window.ROLE&&sort.k==='fit'&&sort.d>0;
 window.ROLE&&(ROLE.changed=()=>{sort={k:'fit',d:1};shown=PAGE;if(mode==='shops')update(true);$('.tw').scrollTop=0});
 const TIP={fit:'Fit (0-100): how well a shop suits robot parts for you. CNC milling +18, 5-axis +8, turning +7, sheet metal or cutting +5, anodize +3; full machine list +10 (some machines +5); robotics among its markets +8 (automation, labs, semiconductor or medical +4); instant online quote +6 (request form +2); distance from Boston +20 within 15 km, falling to 0 past 80 km. Networks and digital factories +20, +10 more in the US or Canada. Finishing-only -15, leads -10, closed -60. Open a shop for its points.',
  value:'Value (0-100, first pass, weights not yet tested against quotes): how likely a small shop is to quote low with fair lead time and quality. Starts at 50. AS9100, ITAR, ISO 13485, NADCAP or CMMC -6 each (to -18); ISO 9001 only or none, with 8+ CNC machines, +8. Machine mix: all Haas-class 3-axis mills and lathes +12, down to all premium (DMG Mori, Makino, Swiss lathes) -12, a Haas-class 5-axis or mill-turn counting as mid-range; median machine under $120k new +4, over $400k -6. Pallet pools, robot loaders, bar feeders or lights-out running +8 (one hint +4). Each of aerospace, defense, space, semiconductor, medical among its markets -4 (to -14); automotive or consumer machining +3. 10-100 staff +4, over 250 -4; no CNC machining -5. Online networks and digital factories get none. Open a shop for its points.'};
 function table(){
  const cols=ui.cols.filter(c=>c[1]).map(c=>c[0]);
- $('#head').innerHTML=cols.map(k=>`<th data-s="${k}" draggable="true" class="${sort.k===k?'on':''}"${TIP[k]?` title="${esc(TIP[k])}"`:''}>${esc(COL[k][0])}${sort.k===k?(sort.d>0?' ▾':' ▴'):''}</th>`).join('');
+ $('#head').innerHTML=cols.map(k=>`<th data-s="${k}" draggable="true" class="${sort.k===k&&!byRole()?'on':''}"${TIP[k]?` title="${esc(TIP[k])}"`:''}>${esc(COL[k][0])}${sort.k===k&&!byRole()?(sort.d>0?' ▾':' ▴'):''}</th>`).join('');
  $('#tb').innerHTML=V.slice(0,shown).map(s=>`<tr class="row ${s.id===sel?'sel':''}" data-id="${esc(s.id)}">${cols.map(k=>`<td class="${COL[k][3]}">${COL[k][2](s)}</td>`).join('')}</tr>`).join('');
  $('#more').hidden=V.length<=shown;
- $('#count').textContent=`${V.length} of ${NS()}`;chip();
+ $('#count').textContent=`${V.length} of ${NS()}${byRole()?' · '+ROLE.label.toLowerCase():''}`;chip();
  $('#vname').textContent=F.kind?KN[F.kind]:'All shops';
  cmenu();
  fitDrop=['certs','inds','makes','big','town','ax5','value','fit','mach','km','kind'];fitKeep=k=>k===sort.k||ui.cols.some(c=>c[0]===k&&(c[1]===2||!COL[k][4]));fitCols();
@@ -326,7 +327,7 @@ function update(keepShown){
  if(mode==='machines'){if(!M)return;const ok=new Set(S.filter(s=>pass(s)).map(s=>s.id)),f=MCOL[msort.k][1];
   MV=M.machines.filter(m=>ok.has(m.shop_id)&&mpass(m)).sort((a,b)=>{const x=f(a),y=f(b);return (x<y?-1:x>y?1:0)*msort.d||mid(b)-mid(a)});
   const have=new Set(MV.map(m=>m.shop_id));V=S.filter(s=>have.has(s.id));if(!keepShown)shown=PAGE;filters();mfilters(m=>ok.has(m.shop_id));mtable();right();return}
- V=S.filter(s=>pass(s));const f=COL[sort.k][1],rk=window.ROLE&&sort.k==='fit'&&sort.d>0?ROLEKEY[ROLE.now]:()=>0;
+ V=S.filter(s=>pass(s));const f=COL[sort.k][1],rk=byRole()?ROLEKEY[ROLE.now]:()=>0;
  V.sort((a,b)=>{const p=rk(b)-rk(a);if(p)return p;const x=f(a),y=f(b);return (x<y?-1:x>y?1:0)*sort.d||b.fit-a.fit});
  if(!keepShown)shown=PAGE;filters();table();right();
 }

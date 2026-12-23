@@ -25,7 +25,7 @@ const ALL: Section[] = [
   {
     slug: 'libraries', title: 'Libraries', icon: 'libraries', blurb: 'Vendor lists for making and buying parts, and open libraries of bought robot parts.',
     pages: [
-      { slug: 'manufacturing', heading: 'Manufacturing Vendors', title: 'Manufacturing', group: 'Vendor lists', blurb: 'Machine shops and fabricators, local ones first.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/shops/' } ] },
+      { slug: 'manufacturing', heading: 'Manufacturing Vendors', title: 'Manufacturing', group: 'Vendor lists', blurb: 'Machine shops, online networks and fabricators, best known first.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/shops/' } ] },
       { slug: 'components', heading: 'Components, Systems', title: 'Components, Systems', group: 'Vendor lists', blurb: 'Makers and sellers of robot parts and systems, by category.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/vendors/' } ] },
       { slug: 'robots', heading: 'Robot Systems Library', title: 'Robot systems', group: 'Product libraries', blurb: 'Humanoids and mobile robots with arms: size, payload, runtime, price.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/robots/explorer/' } ] },
       { slug: 'arms', heading: 'Robot Arm Library', title: 'Robot arms', group: 'Product libraries', blurb: 'Cobots, industrial, research and hobby arms.', tabs: [ { slug: '', title: 'Explorer', embed: 'libraries/arms/explorer/' } ] },

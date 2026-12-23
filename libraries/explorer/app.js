@@ -50,7 +50,7 @@ async function load() {
   }
   S.M.forEach((r, i) => S.midx.set(r, i)); S.mshard = true; // motors come slim on both pages; loadMotorDetail fills one in
   performance.mark("x:data"); ROLE.menu && ROLE.menu(SHOWN[0] === "motors" ? S.M : S.A);
-  $("stamp").textContent = SHOWN[0] === "motors" ? `${a.meta.n_motors} motors · ${a.meta.built}` : `${a.meta.n_actuators.toLocaleString("en-US")} actuators · ${a.meta.n_vendors} brands · ${a.meta.built}`;
+  { const t = SHOWN[0] === "motors" ? `${a.meta.n_motors.toLocaleString("en-US")} motors · ${a.meta.built}` : `${a.meta.n_actuators.toLocaleString("en-US")} actuators · ${a.meta.n_vendors} brands · ${a.meta.built}`; window.setStamp ? setStamp(t) : ($("stamp").textContent = t); }
   document.querySelectorAll("#tabs a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); location.hash = a.dataset.t; }));
   window.addEventListener("hashchange", route);
   let rz = 0; window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => TAB[S.tab] && draw()); });

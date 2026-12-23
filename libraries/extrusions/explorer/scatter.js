@@ -57,14 +57,21 @@ function pickPts(pts, L, T, X1, Y1, W, keep) {
   const clash = (a, b) => hit(a.x - b.x, a.y - b.y, 2 * R + 4, 2 * R + 4) || hit(a.x - b.x, a.y - b.y, nw(a) + nw(b), 13) || hit(a.x - b.x, a.y + R + 8 - b.y, nw(a) + R, R + 7) || hit(a.x - b.x, b.y + R + 8 - a.y, nw(b) + R, R + 7);
   const c = pts.filter((p) => thumbOf(p.r) && (!keep || keep.has(p.r) || p.r === S.sel)).map((p) => [p, (p.r === S.sel ? 1e6 : 0) + ROLE.score(p.r) + (p.r.price_usd ? 3 : 0) + ((p.r.derived || {}).n_fields || 0) / 5]).sort((a, b) => b[1] - a[1]);
   const fits = (p) => !(p.y < T + R || p.x < L + Math.max(R, nw(p)) + 2 || p.x > X1 - Math.max(R, nw(p)) || p.y > Y1 - R - 12 || out.some((o) => clash(o, p)));
-  // The NUDGE best known makers always show: where products crowd (humanoids are all about one size) the picture moves aside, with a line to its point
-  const top = new Set(); for (const [p] of c) { if (top.size >= NUDGE) break; top.add(brand(p.r)); }
-  const aside = (p) => { for (let d = 1; d <= 3; d++) for (let a = 0; a < 16; a++) { const q = { ...p, x: p.x + Math.cos(a * Math.PI / 8) * d * R * 1.25, y: p.y - Math.sin(a * Math.PI / 8) * d * R * 1.25, ax: p.x, ay: p.y }; if (fits(q)) return q; } return null; };
+  // Where the NUDGE best known makers crowd (humanoids are all about one size) their pictures move out of the crowd, each with a
+  // line to its own point; no picture or name may cover another's point or line, so a maker without room is left out
+  const covers = (o, X, Y) => (o.x - X) ** 2 + (o.y - Y) ** 2 < (R + 5) ** 2 || (Math.abs(o.x - X) < nw(o) + 4 && Math.abs(o.y + R + 8 - Y) < 11);
+  const crosses = (q, o) => { if (q.ax == null) return false; const n = Math.ceil(Math.hypot(q.x - q.ax, q.y - q.ay) / 5); for (let i = 0; i <= n; i++) if (covers(o, q.ax + (q.x - q.ax) * i / n, q.ay + (q.y - q.ay) * i / n)) return true; return false; };
+  const best = [], seen = new Set(); for (const [p] of c) { if (best.length >= NUDGE) break; const k = brand(p.r); if (!seen.has(k)) { seen.add(k); best.push(p); } }
+  const crowd = new Set(best.filter((p) => best.some((o) => o !== p && Math.hypot(o.x - p.x, o.y - p.y) < 2 * R + 6)));
+  const mid = [...crowd].reduce((m, p) => [m[0] + p.x / crowd.size, m[1] + p.y / crowd.size], [0, 0]);
+  const clear = (q) => fits(q) && !out.some((o) => crosses(q, o) || crosses(o, q)) && ![...crowd].some((o) => o.r !== q.r && covers(q, o.x, o.y));
+  const aside = (p) => { const a0 = Math.atan2(p.y - mid[1], p.x - mid[0]); for (let d = R + 12; d <= 5 * R; d += 10) for (let i = 0; i < 24; i++) { const a = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI / 12, q = { ...p, x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d, ax: p.x, ay: p.y }; if (clear(q) && !own(q)) return q; } return null; };
+  const own = (q) => { for (let i = 0; i < 1; i += 0.04) { const X = q.ax + (q.x - q.ax) * i, Y = q.ay + (q.y - q.ay) * i; if (Math.abs(q.x - X) < nw(q) + 4 && Math.abs(q.y + R + 8 - Y) < 10) return true; } return false; }; // its line over its own name
+  for (const p of [...best.filter((o) => !crowd.has(o)), ...crowd]) { const q = !crowd.has(p) && clear(p) ? p : aside(p); if (q) { by[brand(p.r)] = 1; out.push(q); } else crowd.delete(p); }
   for (const lim of [1, 2]) for (const [p] of c) { // one per maker first, then a second
     const k = brand(p.r); if (out.length >= PICKS) return out;
-    if (out.some((o) => o.r === p.r) || (by[k] || 0) >= lim) continue;
-    const q = fits(p) ? p : lim === 1 && top.has(k) ? aside(p) : null; if (!q) continue;
-    by[k] = (by[k] || 0) + 1; out.push(q); }
+    if (out.some((o) => o.r === p.r) || (by[k] || 0) >= lim || !clear(p)) continue;
+    by[k] = (by[k] || 0) + 1; out.push(p); }
   return out;
 }
 function _img(src) { let im = _IM.get(src); if (!im) { im = new Image(); im.onload = () => { clearTimeout(_img.t); _img.t = setTimeout(draw, 30); }; im.src = src; _IM.set(src, im); } return im.complete && im.naturalWidth ? im : null; }
@@ -182,7 +189,7 @@ async function boot() {
   _panes();
   const d = await _load(CFG.data);
   S.rows = d[CFG.rows]; S.meta = d.meta; const _D = Object.entries(S.meta.defaults || {}); S.rows.forEach((r, i) => { r._i = i; for (const [k, v] of _D) if (r[k] == null) r[k] = v; if (!r.co && S.meta.companies && S.meta.companies[r.vendor]) r.co = r.vendor; });
-  $("stamp").textContent = CFG.stamp(d.meta); ROLE.menu && ROLE.menu(S.rows);
+  window.setStamp ? setStamp(CFG.stamp(d.meta)) : ($("stamp").textContent = CFG.stamp(d.meta)); ROLE.menu && ROLE.menu(S.rows);
   setPreset(0);
   window.addEventListener("resize", draw);
   // a picture that loads late makes the strip taller and the chart shorter: draw again at the new size
