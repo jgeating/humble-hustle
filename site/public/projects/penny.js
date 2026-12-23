@@ -107,5 +107,6 @@
   // ── Silent clips play while on screen (not for readers who asked for less motion) ──
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: .3 });
-    $$('video.pn-auto').forEach((v) => io.observe(v)); }
+    const go = () => setTimeout(() => $$('video.pn-auto').forEach((v) => io.observe(v)), 500);      // the page first, then the clips
+    if (document.readyState === 'complete') go(); else addEventListener('load', go); } else $$('video.pn-auto').forEach((v) => { v.controls = true; });
 })();

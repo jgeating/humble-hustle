@@ -9,6 +9,9 @@ title: "Penny"
 
 Penny is an electric platform you stand on and steer by shifting your weight. All four wheels can point any way and all four are powered, so it can go forward, slide sideways, spin, or do all three at once.
 
+</div>
+<div>
+
 <div class="pn-tiles">
 <div><b>4 wheels</b><span>each one steers and drives</span></div>
 <div><b>8 motors</b><span>no belts or gears between motor and wheel</span></div>
@@ -17,11 +20,25 @@ Penny is an electric platform you stand on and steer by shifting your weight. Al
 </div>
 
 </div>
+</div>
+
+<div class="pn-split">
 <div>
 
-![Josh leaning into a turn on Penny v4 on a running track, holding a small radio transmitter.](./img/penny-v4-hero.jpg)
+<video class="pn-auto" loop muted playsinline preload="none" poster="/projects/vid/penny-v4-lean-poster.jpg" aria-label="Josh leaning hard on Penny v4 to change direction on a running track" width="1120" height="630">
+  <source src="/projects/vid/penny-v4-lean.mp4" type="video/mp4" />
+</video>
 
-*Josh riding the current version, v4, on a running track. December 2026.*
+*Leaning hard to change direction.*
+
+</div>
+<div>
+
+<video class="pn-auto" loop muted playsinline preload="none" poster="/projects/vid/penny-v4-spin-poster.jpg" aria-label="Josh spinning around on the spot on Penny v4 on a running track" width="1120" height="630">
+  <source src="/projects/vid/penny-v4-spin.mp4" type="video/mp4" />
+</video>
+
+*Spinning on the spot. Josh on the current version, v4, December 2026.*
 
 </div>
 </div>
