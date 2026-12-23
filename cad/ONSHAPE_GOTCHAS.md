@@ -9,7 +9,7 @@ The traps are sorted by task, so you read about 1 to 6k tokens instead of all 17
 | When | Page | Size |
 |---|---|---|
 | Before the first Onshape session on a machine, or when a click, menu or dialog does not do what you expect | [`onshape/setup-and-browser.md`](onshape/setup-and-browser.md) | 1.3k, 3 sections |
-| Building or changing a skeleton, its frames and mate connectors, or deriving one document from another | [`onshape/skeletons-and-frames.md`](onshape/skeletons-and-frames.md) | 3.7k, 7 sections |
+| Building or changing a skeleton, its frames and mate connectors, or deriving one document from another | [`onshape/skeletons-and-frames.md`](onshape/skeletons-and-frames.md) | 3.8k, 7 sections |
 | Drawing a sketch, adding holes, patterns or small features, or modelling a part natively in a Part Studio | [`onshape/sketches-and-parts.md`](onshape/sketches-and-parts.md) | 6.3k, 10 sections |
 | Placing parts, bearings and fasteners in an assembly, or setting materials and appearances | [`onshape/assemblies.md`](onshape/assemblies.md) | 1.4k, 3 sections |
 | Writing a custom feature, or building a part from one pasted FeatureScript that reads the skeleton | [`onshape/featurescript.md`](onshape/featurescript.md) | 2.0k, 4 sections |
