@@ -12,6 +12,15 @@ Code: `fasteners.py` beside this file (build123d). Import it with
 the caller's `__file__` (e.g. `Path(__file__).resolve().parents[n]`). Never run it in the same process as
 netgen/ngsolve (two Open CASCADE builds segfault).
 
+## Which screw to pick (owner, 2026-12-23)
+
+- **Metric**, for every joint.
+- **Structural joint** (it carries the machine's load): socket head cap screw, ISO 4762.
+- **Non-structural joint** (circuit boards, covers): other heads are fine. A Torx button head is the usual one; a flat
+  head is allowed.
+- **Anything else needs its reason written down**, beside the screw in the model or in the parts list. A good reason is
+  enough. A bought part's own screws stay as its maker made them.
+
 ## A screw
 
 1. Pick a real catalogue part and name it in the model: standard (ISO 7380-1/-2, ISO 10642, ISO 4762, DIN 7984,
@@ -45,8 +54,6 @@ netgen/ngsolve (two Open CASCADE builds segfault).
 - Holes are cut at tap-drill size; the screw's thread overlapping it is the engagement. List screw/part pairs as
   intended contacts in the clash check and report thread length engaged per screw.
 - Every bought fastener also goes in the bill of materials with its standard and length.
-- Keep the list short: metric only, one drive type, and as few sizes as the joint loads allow (two across a product is a
-  good target). Name the reason for each extra size. (Proposed 2026-12-23 from a general guide; owner to confirm.)
 - Sections: fasteners, pins, balls and plunger bodies are not hatched (drafting convention); cut them only to show the
   hole.
 

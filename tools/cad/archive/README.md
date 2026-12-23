@@ -7,7 +7,7 @@ Moved here on 2026-12-23, word for word (only links were repointed). The owner d
 | [Top-down modelling](top_down_modeling.md) | [`cad/METHOD.md`](../../../cad/METHOD.md) and the [Onshape skeleton page](../../../cad/onshape/skeletons-and-frames.md). Its two warnings about editing in context are now in [assemblies](../../../cad/onshape/assemblies.md). |
 | [Configurations and variables](configurations_and_variables.md) | [`cad/METHOD.md` §3](../../../cad/METHOD.md#3-sketch-first-parameters-last) |
 | [CNC readiness](dfm_cnc.md) | [`cad/dfm/CHECKLIST.md`](../../../cad/dfm/CHECKLIST.md) and [`RULES.md`](../../../cad/dfm/RULES.md) |
-| [Assembly audit](dfa_assembly_audit.md) | The [clearance critic](../../../cad/agents/cad-clearance-critic.md) and [`skills/screw-modeling`](../../../skills/screw-modeling/SKILL.md), which now has its rule about keeping to few fasteners |
+| [Assembly audit](dfa_assembly_audit.md) | The [clearance critic](../../../cad/agents/cad-clearance-critic.md) and [`skills/screw-modeling`](../../../skills/screw-modeling/SKILL.md), which now has the owner's rule on which screw to pick |
 | [Sheet metal](sheet_metal.md), [injection moulding](dfm_injection_molding.md), [surfacing](surfacing_and_continuity.md) | Nothing. We have no rules of our own here, and agents know the general ones. |
 | [Onshape curriculum](curriculum.md) | Nothing. It is a list of topics for a person learning Onshape. |
 | [`onshape-modeling-workflows` skill](skills/onshape-modeling-workflows.md) | It only pointed at four of these guides. |
