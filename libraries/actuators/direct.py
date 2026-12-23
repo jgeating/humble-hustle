@@ -19,6 +19,8 @@ import motors as motorlib
 
 ONE = 1.01
 AXIAL = re.compile(r"axial", re.I)
+SLOTLESS = re.compile(r"slotless|no iron in the stator|ironless|\bthingap\b|\balva\b", re.I)   # ThinGap and Alva make only slotless motors
+DOUBTED = re.compile(r"doubt(?:ful)?:(?:R_ohm|Kt(?:_motor|_out)?(?:_NmA)?)\b")
 OUTRUNNER = re.compile(r"outrunner|outer[\s-]*rotor|gimbal|hub", re.I)
 # gear-only fields, and the sweep provenance the viewer never shows (explorer_data.UNUSED): the motor page parses its
 # whole file before first paint, under the site's JSON budget
@@ -44,6 +46,8 @@ def _topology(r):
     if AXIAL.search(t):
         return "Axial Flux (Wound / Iron / Yokeless)"
     frameless = motorlib.FRAMELESS.search(t)
+    if SLOTLESS.search(t + " " + str(r.get("vendor") or "")):
+        return "Radial Slotless Frameless" if frameless else "Radial Slotless Housed"
     if OUTRUNNER.search(t):
         return "Radial Frameless Outrunner" if frameless else "Radial Housed Outrunner"
     if frameless:
@@ -54,6 +58,8 @@ def _topology(r):
 def _km(r):
     """At 1:1 the output Km is the motor Km."""
     d = r.get("derived") or {}
+    if any(DOUBTED.match(f) for f in r.get("flags") or []):   # a Km resting on a resistance or torque constant its own record doubts
+        return None
     return d.get("Km_out") or d.get("Km_motor_side")
 
 

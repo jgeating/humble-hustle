@@ -240,7 +240,7 @@ function draw() {
     const photos = had ? S.picks.photos : pts.filter((p) => imgOf(p.r)).length >= PICKS;
     pts = pickPts(pts, sx, sy, W, H, Tp, B, had); S.picks = { k, photos, ids: had || new Set(pts.map((p) => p.r)) }; rs = pts.map((p) => p.r); }
   let g = "", last = -1e9; // skip labels that would collide; grid lines stay
-  ticks(x0, x1, lx).forEach((t) => { const X = sx(t), lab = fmt(t), ok = X - last > lab.length * 6.5 + 8; if (ok) last = X; g += `<line class="grid" x1="${X}" x2="${X}" y1="${Tp}" y2="${Tp + ph}"/>${ok ? `<text x="${X}" y="${Tp + ph + 15}" text-anchor="middle">${lab}</text>` : ""}`; });
+  ticks(x0, x1, lx).forEach((t) => { const X = sx(t), lab = fmt(t), ok = X - last > lab.length * 6.5 + 8 && X + lab.length * 3.3 < L + pw + 14; if (ok) last = X; g += `<line class="grid" x1="${X}" x2="${X}" y1="${Tp}" y2="${Tp + ph}"/>${ok ? `<text x="${X}" y="${Tp + ph + 15}" text-anchor="middle">${lab}</text>` : ""}`; });
   last = 1e9;
   ticks(y0, y1, ly).forEach((t) => { const Y = sy(t), ok = last - Y > 14; if (ok) last = Y; g += `<line class="grid" x1="${L}" x2="${L + pw}" y1="${Y}" y2="${Y}"/>${ok ? `<text x="${L - 7}" y="${Y + 3.5}" text-anchor="end">${fmt(t)}</text>` : ""}`; });
   g += `<text class="axl" x="${L + pw / 2}" y="${Tp + ph + 32}" text-anchor="middle">${F[xk][0]} · ${F[xk][1]}</text>`;

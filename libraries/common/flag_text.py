@@ -36,6 +36,8 @@ FIELD = {"nominal_in": "the size it is sold as", "rim_width_mm": "rim width", "r
          "stiffness_N_um": "axial stiffness", "axial_play_mm": "axial play", "drag_torque_Nm": "drag torque",
          "corner_holes": "number of corner holes", "lengths_mm": "stock lengths", "moq": "minimum order",
          "ship_region": "shipping region", "price_usd_m": "price", "section_ear_end_shape": "shape of the lug ends"}
+# field codes that are also everyday words: translated only when a flag names them as a field, never inside a sentence
+WORDS = {"category", "use", "fits", "maker", "vendor", "name", "specs", "notes", "images", "availability", "ply"}
 INTERNAL = re.compile(r"^(not_in_vendor_master|price_unknown$|price_not_converted_|price_RFQ_no_list_price|price_not_found$|belongs_to_space|image_content_type|image_avif|fill:|columns_aligned|"
                       r"joint_range_min_max_keys|interbotix_x_series|conflicts_with_earlier_drop_expected|recad:|"
                       # how a drawing or table was read: provenance for collectors, not a doubt for readers
@@ -63,7 +65,7 @@ def _f(s):
 
 def _fields_in(s):
     """Field codes inside free text to words: 'outer_h_mm may be S' -> 'height may be S'."""
-    return re.sub(r"\b(" + "|".join(map(re.escape, sorted(FIELD, key=len, reverse=True))) + r")\b", lambda m: FIELD[m[1]], s)
+    return re.sub(r"\b(" + "|".join(map(re.escape, sorted(set(FIELD) - WORDS, key=len, reverse=True))) + r")\b", lambda m: FIELD[m[1]], s)
 
 
 def _cap(s):
@@ -158,6 +160,7 @@ RULES = [  # (pattern on the whole flag, sentence maker from the match)
     (r"^from_drawing:([\w.]+) corroborated", lambda m: f"{_f(m[1])} measured from a drawing, and confirmed by a second reading of it"),
     (r"^image:exact_size", lambda m: "The drawing is labelled for this exact size"),
     (r"^doubtful:table_B_vs_drawing", lambda m: "The table's dimension B does not match the drawing"),
+    (r"^doubt:current$", lambda m: "It may no longer be sold"),
     (r"^(?:doubt|doubtful|suspect):(" + "|".join(FIELD) + r") ([^(].+)$", lambda m: f"{_f(m[1])} is doubtful: {m[2]}"),
     (r"^check:D=(\S+) equals bore, likely typo vs (\w+) row (\S+)",
      lambda m: f"To check: the barrel diameter D = {m[1]} equals the bore, likely a typo (the {m[2]} row gives {m[3]})"),
@@ -256,6 +259,8 @@ def sentence(flag):
     head, _, rest = flag.partition(":")   # unknown code: still words, never raw
     words = head.replace("_", " ")
     for k, v in FIELD.items():
+        if k in WORDS:
+            continue
         words = re.sub(rf"\b{re.escape(k.replace('_', ' '))}\b", v, words)
     return _cap(words + (f": {_f(rest) if rest in FIELD else rest.replace('_', ' ')}" if rest else ""))
 
