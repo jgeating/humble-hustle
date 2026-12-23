@@ -20,7 +20,7 @@ function dimsSVG(d) {
     ${ring(so, si, st)}${ring(ro, ri, rt)}${ends}${bar(so, si, Li || Ls, st)}${bar(ro, ri, Lr, rt)}
     <path d="M${c(sx - 8)} ${cy}H${c(W)}" stroke="var(--muted)" stroke-dasharray="9 3 2 3" stroke-width=".8"/>
     <text x="${c(x0)}" y="${c(2 * R + 32)}" text-anchor="middle">Ø${fmt(D, 4)}</text><text x="${c(cx)}" y="${c(2 * R + 32)}" text-anchor="middle">${fmt(L, 4)} mm</text></svg>
-    <p class="muted dkey"><i style="background:var(--c-qdd)"></i>stator <i style="background:var(--c-cyc)"></i>rotor${ends ? " · dashed: end windings" + (d.winding_OD_mm && d.winding_ID_mm ? "" : ", drawn as tall as the iron because the maker gives no size") : ""} · to scale, drawn from the numbers below, rotor centred</p>`;
+    <p class="muted dkey"><i style="background:var(--c-qdd)"></i>stator <i style="background:var(--c-cyc)"></i>rotor${ends ? " · dashed: end windings" + (d.winding_OD_mm || d.winding_ID_mm ? "" : ", drawn as tall as the iron because the maker gives no size") : ""} · to scale, drawn from the numbers below, rotor centred</p>`;
 }
 function dimsHTML(r) {
   const d = r.dims; if (!d) return "";
