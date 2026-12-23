@@ -13,6 +13,7 @@ Nothing here changes a value a drop filed: problems are reported, findings becom
 """
 import argparse
 import datetime
+import collections
 import glob
 import json
 import os
@@ -20,10 +21,10 @@ import re
 import shutil
 import sys
 
-from . import records as rec, levels, flag_text, progress, privacy
+from . import records as rec, levels, flag_text, progress, privacy, renown
 
 COMMON = os.path.dirname(os.path.abspath(__file__))
-VIEWER = ("scatter.js", "scatter.css", "gallery.js", "gallery.css", "mobile.css", "mobile.js")  # copied beside every library page; common/explorer/ is the truth
+VIEWER = ("scatter.js", "scatter.css", "gallery.js", "gallery.css", "mobile.css", "mobile.js", "role.js")  # copied beside every library page; common/explorer/ is the truth
 
 
 def clean_base(raw, drop, num_fields, required, id_parts, fx=None, price=None):
@@ -45,6 +46,9 @@ def clean_base(raw, drop, num_fields, required, id_parts, fx=None, price=None):
         cur, p = (r.get("price_currency_orig") or "").upper(), rec.num(r.get("price_orig"))
         if r.get(usd) is None and p and cur in fx and cur != "USD" and (unit is None or (r.get("price_unit") or "") == unit):
             r[usd] = round(p * fx[cur], 2)
+            src = r.get("field_src") or {}
+            if isinstance(src.get("price_orig"), int):
+                src.setdefault(usd, src["price_orig"])   # the converted price rests on the same page
             r.setdefault("flags", []).append(f"price_converted_{cur.lower()}")
     srcs = r.get("sources") or []
     if not srcs:
@@ -52,6 +56,10 @@ def clean_base(raw, drop, num_fields, required, id_parts, fx=None, price=None):
     r["sources"] = [s if isinstance(s, dict) else {"url": str(s)} for s in srcs]
     for s in r["sources"]:
         s.setdefault("drop", drop)
+    x = r.get("specs_extra")
+    if x and not (isinstance(x, list) and all(isinstance(e, dict) and e.get("key") for e in x)):   # any other shape crashes the detail pane
+        probs.append("specs_extra must be a list of {key, value, unit}: left out")
+        r.pop("specs_extra")
     r["flags"] = list(r.get("flags") or [])
     r["drops"] = [drop]
     return r, probs
@@ -181,8 +189,22 @@ def split_detail(expl, name, rows, detail):
         fl = [f for f in r.get("flags") or [] if f.startswith(TABLE_FLAGS)]
         if fl:
             o["flags"] = fl
+        if o.get("co") == o.get("vendor"):    # scatter.js reads the vendor when no other company name is given
+            o.pop("co", None)
+        if o.get("missing") == []:
+            del o["missing"]
         out.append(o)
-    return out
+    # the commonest text of a key that most rows share is kept once in meta["defaults"]; scatter.js puts it back
+    dflt = {}
+    for k in ("category", "seller_role", "form_factor", "form_basis"):
+        n = collections.Counter(o[k] for o in out if isinstance(o.get(k), str))
+        if len(out) > 5000 and n and all(k in o for o in out):
+            dflt[k] = n.most_common(1)[0][0]
+    for o in out:
+        for k, v in dflt.items():
+            if o[k] == v:
+                del o[k]
+    return out, dflt
 
 
 def attach_photos(lib_dir, *row_lists):
@@ -226,6 +248,10 @@ def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None
         detail = tuple(detail) + ("doubts", "work_notes")
     if detail:
         detail = tuple(detail) + ("progress", "photos")
+        page = os.path.join(expl, "index.html")   # a field the chart plots must be in the list, or its view opens empty
+        plotted = set(re.findall(r"\(r\) => r\.(\w+)\]", open(page, encoding="utf-8").read())) if os.path.exists(page) else set()
+        assert not plotted & set(detail), f"{name}: plotted but kept back for the detail pane: {sorted(plotted & set(detail))}"
+    meta["companies"] = renown.stamp(lib or name, rows, explorer_rows, own=os.path.join(lib_dir, "companies.json"))   # well-known makers first (common/renown.py)
     privacy.check(rows, name)   # no email that names a person (public repo)
     os.makedirs(out, exist_ok=True)
     json.dump({"meta": meta, rows_key: rows}, open(os.path.join(out, name + ".json"), "w"), ensure_ascii=False, indent=0)
@@ -233,7 +259,9 @@ def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None
     copy_viewer(expl)
     if detail:
         m = dict(meta, detail={"dir": name + "_detail", "n": SHARD})
-        lst = split_detail(expl, name, explorer_rows if explorer_rows is not None else rows, detail)
+        lst, dflt = split_detail(expl, name, explorer_rows if explorer_rows is not None else rows, detail)
+        if dflt:
+            m["defaults"] = dflt
         with open(os.path.join(expl, name + ".json"), "w", encoding="utf-8") as f:
             json.dump({"meta": m, rows_key: lst}, f, ensure_ascii=False, separators=(",", ":"))
     elif explorer_rows is None:

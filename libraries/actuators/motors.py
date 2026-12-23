@@ -25,7 +25,7 @@ PARAMS = {  # Gemini parameter key -> record field (actuator SCHEMA names where 
 }
 NUM_FIELDS = list(PARAMS.values()) + ["price_usd", "lead_time_wk", "Km", "FoM1", "FoM2", "FoM3"]
 DRIVER_YES = re.compile(r"\bESC\b|driver|smart motor|servo drive|controller|CAN/RS485", re.I)
-FRAMELESS = re.compile(r"frameless|stator \+ rotor|ring kit", re.I)
+FRAMELESS = re.compile(r"frameless|\bRMD-FLO?\b|stator \+ rotor|ring kit", re.I)
 NO_ROUTE = re.compile(r"OEM / NDA|proprietary|internal|custom reference|study|studies", re.I)
 CHECK_OK = {"self_consistent": "good", "minor_discrepancy": "good", "single_path_flagged": "warn",
             "convention_mismatch_flagged": "bad", "insufficient_data": ""}

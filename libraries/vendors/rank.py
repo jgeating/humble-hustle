@@ -12,11 +12,14 @@ measure of how many people visit the vendor's site, so the names a robotics engi
 import json
 import math
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 from urllib.parse import urlparse
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from common import renown  # noqa: E402
 TIER_LABEL = {'household': 'household-name', 'well_known': 'well-known', 'known': 'known', 'niche': 'niche'}
 TIERS = [(1_000, 'household'), (30_000, 'well_known'), (150_000, 'known'), (1_000_001, 'niche')]
 
@@ -87,6 +90,7 @@ def apply(out, rel, verdicts):
     for r in out:      # 'DOBOT', 'Dobot' and 'dobot' are one brand, under its most-used spelling
         if r.get('brands'):
             r['brands'] = sorted({one[brand_key(b)] for b in r['brands']}, key=lambda b: (b.lower(), b))
+    companies = renown.load(renown.PATH)
     for r in out:
         why = []
 
@@ -115,6 +119,11 @@ def apply(out, rel, verdicts):
         if bb:
             add(min(cfg.get('brand_cap', 18), cfg.get('per_brand', 3) * len(bb)),
                 f'resells {len(bb)} major robot brand{"s" if len(bb) > 1 else ""} ({", ".join(bb[:4])}{"…" if len(bb) > 4 else ""})')
+        r['fame'] = 0
+        co = renown.find(companies, r.get('name'))   # the well-known, well-funded names first (owner 2026-12-22)
+        if co:
+            r['fame'] = max(renown.score(co, l) for l in (co.get('renown') or {'vendors': 0}))   # best grade over the libraries, plus size (Exploring order)
+            add(cfg.get('renown', 20) * max([v for v in (co.get('renown') or {}).values() if isinstance(v, (int, float))] or [0]) / 5, 'well-known name in robotics hardware')
         if r.get('type') == 'robot_shop':
             add(cfg.get('robot_shop', 6), 'robot parts shop: one place for many brands')
         if r.get('libraries'):

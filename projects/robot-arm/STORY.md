@@ -6,8 +6,6 @@ title: How the arm came together
 
 ## 1. Pick the motors first
 
-*2026-11-26*
-
 ![The actuator library as it looked on Dec 16: price against strength, with Josh's filters on the left. His green loop and blue circles mark the EYOU motors.](./img/00a-benchmark.jpg)
 
 *The actuator library as it looked on Dec 16: price against strength, with Josh's filters on the left. His green loop and blue circles mark the EYOU motors.*

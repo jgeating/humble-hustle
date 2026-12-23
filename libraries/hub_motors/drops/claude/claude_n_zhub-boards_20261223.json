@@ -1,0 +1,1955 @@
+{
+ "drop": "claude_n_zhub-boards_20261223",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-23",
+ "searched": [
+  "pev.dev topics 2406, 1771, 998, 2086, 199, 241, 1244, 1314, 2317, 228, 707, 918",
+  "forum.esk8.news topics 10595, 30110, 32701, 40795, 12024, 43359, 52984, 58837, 83344",
+  "fungineers.us, floatwheel.co, thefloatlife.com, onewheel.com, lencosolutions.nl, uumotor.com product pages",
+  "web search: Superflux, Hypercore, CannonCore, BabyCore, Sidewinder, phub-188, Lencore, MTE hub, Trotter, TechRails, Ninebot S / miniPRO / E+, Ninebot GoKart, ferrofluid, dynamometer and torque tests"
+ ],
+ "blocked": [
+  "https://www.peipeiscooter.com/: 403 on the one page asked; listing figures come from search-engine text",
+  "https://www.digikey.com/en/maker/blogs/2026/im-reviving-the-openwheel-project: 403",
+  "https://imall.com/: 403",
+  "https://www.electric-skateboard.builders/: 530",
+  "https://www.aliexpress.us/item/3256809285839177.html: redirected to a login host",
+  "https://thevescbible.notion.site/: page text needs scripts, nothing readable",
+  "https://floatwheel.com/: no answer (floatwheel.co works)"
+ ],
+ "leads": [
+  {
+   "name": "Onewheel GT motor, 6.5 inch",
+   "url": "https://onewheel.com/products/onewheel-gt-motor",
+   "why_not_ingested": "6.5 inch rim, made for 11.5 inch tires. $600; community list treats it as a Hypercore: 80 to 105 mohm per phase, 190 to 230 uH, 26 to 30 mWb, 15 pole pairs."
+  },
+  {
+   "name": "Onewheel GT S-Series motor, 6.5 inch",
+   "url": "https://pev.dev/t/float-hub-documentation/2406",
+   "why_not_ingested": "6.5 inch rim, out; the 6 inch version is filed. $800; 65 to 85 mohm per phase, 140 to 200 uH, about 29 to 30 mWb."
+  },
+  {
+   "name": "Onewheel Pint S-Series motor",
+   "url": "https://onewheel.com/products/onewheel-pint-s-series-motor",
+   "why_not_ingested": "$650, maker claims better heat behaviour; no winding values or rim size found for this motor by name."
+  },
+  {
+   "name": "Superflux 6 inch Mk2 HS and HT",
+   "url": "https://pev.dev/t/float-hub-documentation/2406",
+   "why_not_ingested": "Replaced by Mk3. HS 33 to 43 mohm, 120 to 144 uH, 24.5 to 26.5 mWb; HT 45 to 59 mohm, 175 to 210 uH, 28.5 to 30.5 mWb, all per phase."
+  },
+  {
+   "name": "UU Motor 10x6-5.5 48V 1000W",
+   "url": "https://www.uumotor.com/ws/p/10-inch-fat-tire-10x6-5-5-electric-scooter-motor/",
+   "why_not_ingested": "Sold as 10 inch but the page gives a 286 mm tire (11.3 inch), over the 10.6 inch limit. $145, 132 mm wide, 200 mm dropout, 260 mm shaft. Same tire size name as phub-188, whose seller claims 254 mm: worth measuring."
+  },
+  {
+   "name": "PEI phub-188ed with encoder, phub-10sa (80/65-6, single shaft), phub-10cap (30 N·m, 5 kg), phub-188rkr (10x6.0-6, 4000 W), phub-10bq (80 N·m geared, 10x4.0-6)",
+   "url": "https://peipeiscooter.com/categories/100019",
+   "why_not_ingested": "Site refuses direct access and these are not board motors with owner measurements; 188ed is listed at 18 N·m, 1300 rpm, $259."
+  },
+  {
+   "name": "PEI phub-167S and Enginir Float motor (2020)",
+   "url": "https://forum.esk8.news/t/redstar-diy-onewheel/10595",
+   "why_not_ingested": "Only stator sizes known: 50 x 105 mm and 95 x 99 mm."
+  },
+  {
+   "name": "Spintend 3000W 10x6.0-6 and 4000W hub",
+   "url": "https://spintend.com/collections/diy-balanced-boards-one-wheel/products/3000w-10x6-0-6-hub-motor-fat-tire-for-diy-onewheel-buidling-euc",
+   "why_not_ingested": "Site refused earlier today. 30 poles and, second hand, 50 N·m for the 4000 W motor."
+  },
+  {
+   "name": "Openwheel dynamometer series (10 inch, 4000 W hub)",
+   "url": "https://www.digikey.com/en/maker/blogs/2026/im-reviving-the-openwheel-project",
+   "why_not_ingested": "A real torque test of a 10 inch board motor; the site refused. A person could read it."
+  },
+  {
+   "name": "Lencore 5 inch motor",
+   "url": "https://lencosolutions.nl/webshop/5-lencore-motor-community-production-run/",
+   "why_not_ingested": "Community batch of 10, out of stock, EUR 901.45, no specifications."
+  },
+  {
+   "name": "Onewheel V1 transverse-flux motor 500W",
+   "url": "https://forum.esk8.news/t/52984/80",
+   "why_not_ingested": "Early board motor with ring windings; detection only as a picture, tire over 10 inch."
+  },
+  {
+   "name": "Segway miniPRO / Ninebot S, Ninebot E+",
+   "url": "https://vesc-project.com/node/4963",
+   "why_not_ingested": "Wheels of 10.5 inch or more, and no resistance, inductance or flux linkage found."
+  },
+  {
+   "name": "Ninebot GoKart Pro rear motor",
+   "url": "https://store.segway.com/ninebot-gokart-pro",
+   "why_not_ingested": "Rear wheel is a 10 x 2.75 inch hollow solid tire, 2400 W peak each and 96 N·m for the kart; no motor sold alone and no winding data found."
+  },
+  {
+   "name": "InMotion V5F, Ninebot One, KingSong 14",
+   "url": "https://forum.electricunicycle.org/",
+   "why_not_ingested": "14 inch wheels, out; no sign that the motors take a 10 inch tire. Not searched further."
+  },
+  {
+   "name": "Trotter and TechRails motors",
+   "url": "https://pev.dev/t/vesc-motor-list/2086",
+   "why_not_ingested": "No motor of these names with specifications found; TechRails turned up only as a cable seller."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "self-balancing board and wheel hubs",
+   "queries": [
+    "see searched"
+   ],
+   "pages_read": 45,
+   "new_records": 18,
+   "new_fields": 8,
+   "saturated": false,
+   "notes": "Winding values are community ranges from VESC motor detection. No stall test and no dynamometer torque found for any of these motors."
+  }
+ ],
+ "records": [
+  {
+   "id": "floatwheel_babycore_atom",
+   "vendor": "Floatwheel",
+   "name": "BabyCore (Atom motor)",
+   "tire": "10x6-5 slick, air-filled",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "rim_in": 5,
+   "P_peak_W": 4200,
+   "R_ll_mohm": 290.0,
+   "L_ll_uH": 640.0,
+   "pole_pairs": 15,
+   "KV": 13.13,
+   "images": [
+    {
+     "url": "https://floatwheel.co/image/cache/catalog/9456d5e332ac0a5db0e957b97ae0d17d-1000x1000.png",
+     "page": "https://floatwheel.co/index.php?route=product%2Fproduct&product_id=9935",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://floatwheel.co/index.php?route=product%2Fproduct&product_id=9935",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "rim_in": 0,
+    "P_peak_W": 0,
+    "R_ll_mohm": 1,
+    "L_ll_uH": 1,
+    "pole_pairs": 1,
+    "KV": 1
+   },
+   "flags": [
+    "price_not_listed_separately",
+    "image_shows_whole_board",
+    "power_is_up_to",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "The motor of the Floatwheel Atom, a 10 kg self-balancing board. It comes with an air-filled 10x6-5 slick tire on a 5 inch hub, so it is a real 10 inch air-filled wheel with a known winding. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high. The store sells it only as part of the board, with no weight or torque for the motor alone.",
+   "work_notes": "Float Hub sets a 240 mm default tire diameter for the Atom and 95 A motor current; an early smaller beta tire existed, so OD_mm is left empty. VESC Tool values, per phase: R 125 to 165 mohm, L 290 to 350 uH, flux linkage 25 to 31 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 28 mWb gives KV 13.13.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 125,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 165,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "flux_linkage",
+     "value": 28.0,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 25 to 31",
+     "src": 1
+    },
+    {
+     "key": "motor_current_setting",
+     "value": 95,
+     "unit": "A",
+     "basis": "default motor current limit in the Float Hub setup app",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "pei_phub_188_800w",
+   "vendor": "PEI Scooter",
+   "name": "phub-188 800W",
+   "tire": "10x6.00-5.5 tubeless, air-filled",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "OD_mm": 254,
+   "width_mm": 170,
+   "axle_mm": 14,
+   "axle_width_mm": 200,
+   "mass_kg": 7,
+   "P_rated_W": 800,
+   "KV": 16.06,
+   "stator_width_mm": 60,
+   "stator_OD_mm": 99,
+   "R_ll_mohm": 195.5,
+   "L_ll_uH": 253.0,
+   "pole_pairs": 15,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://peipeiscooter.com/products/618",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/common-motor-foc-ranges-values-resistance-inductance-flux-linkage/1771",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://forum.esk8.news/t/redpinelabs-funwheel/32701/6",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://forum.esk8.news/t/redstar-diy-onewheel/10595",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://forum.esk8.news/t/onewheel-build-guide-continuation-from-old-forum/19846/127",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "width_mm": 0,
+    "axle_mm": 0,
+    "axle_width_mm": 0,
+    "mass_kg": 0,
+    "P_rated_W": 0,
+    "KV": 2,
+    "stator_width_mm": 3,
+    "stator_OD_mm": 3,
+    "R_ll_mohm": 1,
+    "L_ll_uH": 1,
+    "pole_pairs": 5
+   },
+   "flags": [
+    "from_search_excerpt",
+    "doubt:OD_mm",
+    "stator_from_sister_motor",
+    "winding_version_inferred",
+    "mass_shared_by_all_powers",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "source_marked_outdated:R_ll_mohm"
+   ],
+   "notes": "A 10 inch wheel motor with a wide, air-filled 10x6.00-5.5 tubeless tire, used in many home-built self-balancing boards. Two owners measured 16.1 and 16.3 rpm per volt on the 36 V and 48 V versions, so the voltage label seems to change nothing. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high. The 60 mm stator was measured on the same motor sold by Fungineers. The seller gives one weight for all power versions.",
+   "work_notes": "Table row is named only Phub188; its flux linkage of 23 mWb gives KV 15.98, which matches the measured 800 W motors and not the 600 W ones (10 to 11.7). Seller figures were read from the text the search engine shows for the listing, because the seller's site refused direct access. VESC Tool values, per phase: R 85 to 110.5 mohm, L 115 to 138 uH, flux linkage 22.5 to 23.5 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 23 mWb gives KV 15.98. The author of the table now calls it outdated and his newer list no longer has this motor. Check: 16.06 rpm/V on 12 cells and a 254 mm tire gives about 37 km/h unloaded; an owner reports 38 km/h.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 85,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 110.5,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "flux_linkage",
+     "value": 23.0,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 22.5 to 23.5",
+     "src": 1
+    },
+    {
+     "key": "measured_KV_48V_version",
+     "value": 16.3,
+     "unit": "rpm/V",
+     "basis": "second owner, motor sold as 48 V 800 W",
+     "src": 4
+    }
+   ]
+  },
+  {
+   "id": "pei_phub_188_600w",
+   "vendor": "PEI Scooter",
+   "name": "phub-188 600W",
+   "tire": "10x6.00-5.5 tubeless, air-filled",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "OD_mm": 254,
+   "width_mm": 170,
+   "axle_mm": 14,
+   "axle_width_mm": 200,
+   "mass_kg": 7,
+   "P_rated_W": 600,
+   "KV": 10,
+   "pole_pairs": 15,
+   "stator_width_mm": 50,
+   "stator_OD_mm": 99,
+   "images": [
+    {
+     "url": "https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/c/c/ccba5be13f2f82a11d4145a72b3cfdf0b3d9bce9.jpeg",
+     "page": "https://forum.esk8.news/t/redstar-diy-onewheel/10595/73",
+     "kind": "product"
+    },
+    {
+     "url": "https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/5/7/576b0b5e6cef542d39c2f59a3d947c9798faa7e2.jpeg",
+     "page": "https://forum.esk8.news/t/redstar-diy-onewheel/10595/73",
+     "kind": "product"
+    },
+    {
+     "url": "https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/1/1/119cd03798b8a68ea7f44fa011cb1b1e2fd8009f.jpeg",
+     "page": "https://forum.esk8.news/t/redstar-diy-onewheel/10595/78",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://peipeiscooter.com/products/618",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://forum.esk8.news/t/redstar-diy-onewheel/10595",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "width_mm": 0,
+    "axle_mm": 0,
+    "axle_width_mm": 0,
+    "mass_kg": 0,
+    "P_rated_W": 0,
+    "KV": 1,
+    "pole_pairs": 1,
+    "stator_width_mm": 1,
+    "stator_OD_mm": 1
+   },
+   "flags": [
+    "from_search_excerpt",
+    "doubt:OD_mm",
+    "approximate:KV",
+    "mass_shared_by_all_powers"
+   ],
+   "notes": "The slower, shorter version of this 10 inch wheel motor with an air-filled 10x6.00-5.5 tire. An owner opened it: 30 magnets, a 50 mm long stator, star winding and a lot of empty space beside the stator. He put it at about 10 rpm per volt, and others rewired it to delta to make it faster. No resistance was found for this version.",
+   "work_notes": "Sold as 24 V 600 W to the owner who opened it. Seller figures were read from the text the search engine shows for the listing, because the seller's site refused direct access."
+  },
+  {
+   "id": "pei_phub_141",
+   "vendor": "PEI Scooter",
+   "name": "phub-141",
+   "tire": "10x6.00-5.5, air-filled",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "P_peak_W": 800,
+   "rpm_rated": 600,
+   "KV": 11.7,
+   "pole_pairs": 15,
+   "stator_width_mm": 45,
+   "stator_OD_mm": 99,
+   "images": [
+    {
+     "url": "https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/a/1/a1c9f2af1116f42452eee043c18840500808fe76.jpeg",
+     "page": "https://forum.esk8.news/t/redstar-diy-onewheel/10595/77",
+     "kind": "product"
+    },
+    {
+     "url": "https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/9/0/90619709829f45a6123f10083385904f0fa0e2c9.jpeg",
+     "page": "https://forum.esk8.news/t/redstar-diy-onewheel/10595/77",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://peipeiscooter.com/products/739",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://forum.esk8.news/t/redstar-diy-onewheel/10595",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_peak_W": 0,
+    "rpm_rated": 0,
+    "KV": 1,
+    "pole_pairs": 1,
+    "stator_width_mm": 1,
+    "stator_OD_mm": 1
+   },
+   "flags": [
+    "from_search_excerpt",
+    "power_is_range_top"
+   ],
+   "notes": "A 10 inch wheel motor with an air-filled 10x6.00-5.5 tire and a longer axle with flats, meant for wide-tire scooters. An owner opened one, counted 30 magnets and measured 11.7 rpm per volt. The seller offers it from 350 to 800 W. No resistance or torque was found.",
+   "work_notes": "Same family as phub-188 per the owners; stator 45 mm against 50 mm. Seller figures were read from the text the search engine shows for the listing, because the seller's site refused direct access."
+  },
+  {
+   "id": "pei_phub_188pw",
+   "vendor": "PEI Scooter",
+   "name": "phub-188pw 3000W",
+   "tire": "10x6.00-5.5 tubeless, air-filled",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "OD_mm": 254,
+   "P_rated_W": 3000,
+   "P_peak_W": 4000,
+   "T_peak_Nm": 80,
+   "mass_kg": 8,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://peipeiscooter.com/products/467",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "P_rated_W": 0,
+    "P_peak_W": 0,
+    "T_peak_Nm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "from_search_excerpt",
+    "doubt:OD_mm",
+    "doubt:T_peak_Nm"
+   ],
+   "notes": "The strong version of the 10 inch wheel motor with an air-filled 10x6.00-5.5 tire. The seller states 80 N·m, 3000 to 4000 W and 8 kg, but not whether the torque is a short peak. No resistance is published.",
+   "work_notes": "Torque basis not stated, filed as peak. Seller figures were read from the text the search engine shows for the listing, because the seller's site refused direct access."
+  },
+  {
+   "id": "fungineers_superflux5_hs",
+   "vendor": "Fungineers",
+   "name": "Superflux 5 inch HS (high speed)",
+   "category": "bare",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "rim_in": 5,
+   "mass_kg": 5.4,
+   "R_ll_mohm": 100.0,
+   "L_ll_uH": 250.0,
+   "pole_pairs": 15,
+   "KV": 15.31,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://fungineers.us/products/5uperflux-read-superflux-5-inch-motor",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rim_in": 0,
+    "mass_kg": 0,
+    "R_ll_mohm": 1,
+    "L_ll_uH": 1,
+    "pole_pairs": 1,
+    "KV": 1
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "Owners' controllers read this winding, so its resistance and speed constant are now known. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high. Floatwheel sells a wide 10x6-5 air-filled tire on its own 5 inch hub, which makes a 10 inch tire on this rim likely, though the maker does not list one.",
+   "work_notes": "Adds winding data to the record already on file; its note that no resistance is published still holds for the maker, but community values exist now. VESC Tool values, per phase: R 40 to 60 mohm, L 110 to 140 uH, flux linkage 23 to 25 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 24 mWb gives KV 15.31.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 40,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 60,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "flux_linkage",
+     "value": 24.0,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 23 to 25",
+     "src": 1
+    },
+    {
+     "key": "motor_current_setting",
+     "value": 140,
+     "unit": "A",
+     "basis": "default motor current limit in the Float Hub setup app",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "fungineers_superflux5_ht",
+   "vendor": "Fungineers",
+   "name": "Superflux 5 inch HT (high torque)",
+   "category": "bare",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "rim_in": 5,
+   "mass_kg": 5.4,
+   "R_ll_mohm": 150.0,
+   "L_ll_uH": 360.0,
+   "pole_pairs": 15,
+   "KV": 12.25,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://fungineers.us/products/5uperflux-read-superflux-5-inch-motor",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rim_in": 0,
+    "mass_kg": 0,
+    "R_ll_mohm": 1,
+    "L_ll_uH": 1,
+    "pole_pairs": 1,
+    "KV": 1
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "Owners' controllers read this winding, so its resistance and speed constant are now known. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high. Floatwheel sells a wide 10x6-5 air-filled tire on its own 5 inch hub, which makes a 10 inch tire on this rim likely, though the maker does not list one.",
+   "work_notes": "Adds winding data to the record already on file; its note that no resistance is published still holds for the maker, but community values exist now. VESC Tool values, per phase: R 65 to 85 mohm, L 160 to 200 uH, flux linkage 29 to 31 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 30 mWb gives KV 12.25.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 65,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 85,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "flux_linkage",
+     "value": 30.0,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 29 to 31",
+     "src": 1
+    },
+    {
+     "key": "motor_current_setting",
+     "value": 140,
+     "unit": "A",
+     "basis": "default motor current limit in the Float Hub setup app",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "tfl_mte5_n52_hypercore",
+   "vendor": "The Float Life",
+   "name": "MTE 5 inch hub N52 on the Onewheel Pint / XR stator",
+   "tire": "sold without a tire; 10x4.5-5 listed as compatible on the Pint",
+   "country": "US",
+   "seller_role": "reseller",
+   "family": "Hypercore",
+   "category": "bare",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "rim_in": 5,
+   "stator_width_mm": 70,
+   "stator_OD_mm": 106,
+   "R_ll_mohm": 184.0,
+   "L_ll_uH": 418.0,
+   "pole_pairs": 15,
+   "KV": 12.9,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0419/9320/7976/files/MTETiffany1_cc6f7fcd-de9b-4321-affa-14778858f473.jpg",
+     "page": "https://thefloatlife.com/products/mte-5-hub-xr-compatible",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0419/9320/7976/files/TiffanyMTE.jpg",
+     "page": "https://thefloatlife.com/products/mte-5-hub-xr-compatible",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://thefloatlife.com/products/mte-5-hub-xr-compatible",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/common-motor-foc-ranges-values-resistance-inductance-flux-linkage/1771",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://forum.esk8.news/t/redstar-diy-onewheel/10595",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rim_in": 0,
+    "stator_width_mm": 3,
+    "stator_OD_mm": 3,
+    "R_ll_mohm": 1,
+    "L_ll_uH": 1,
+    "pole_pairs": 2,
+    "KV": 1
+   },
+   "flags": [
+    "conversion_needs_donor_motor",
+    "rotor_match_assumed",
+    "stator_size_measured_on_XR",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "A replacement 5 inch rotor with stronger magnets that goes over the stator of a Onewheel Pint or XR motor. The seller itself lists a Hoosier 10x4.5-5 air-filled tire as a fit on the Pint, so this is a confirmed 10 inch combination. The rotor costs $599 and you also need a donor motor ($450 to $600). The seller forbids ferrofluid in it and will not replace a hub damaged by it. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+   "work_notes": "Price left empty: 599 is the rotor only. The N48 rotor (549 USD) has the same published ranges. Values are the table row Hypercore N52, taken to be this rotor. One tester saw no large temperature difference against the stock hub (pev.dev topic 1314). VESC Tool values, per phase: R 80 to 104 mohm, L 190 to 228 uH, flux linkage 28 to 29 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 28.5 mWb gives KV 12.90.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 80,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 104,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "flux_linkage",
+     "value": 28.5,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 28 to 29",
+     "src": 1
+    },
+    {
+     "key": "rotor_only_price",
+     "value": 599,
+     "unit": "USD",
+     "basis": "billet N52 rotor without stator",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "onewheel_hypercore_xr",
+   "vendor": "Future Motion (Onewheel)",
+   "name": "XR motor (Hypercore)",
+   "tire": "sold without a tire; 6 inch rim",
+   "family": "Hypercore",
+   "country": "US",
+   "seller_role": "maker",
+   "price_orig": 600,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "category": "bare",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "price_usd": 600,
+   "rim_in": 6,
+   "stator_width_mm": 70,
+   "stator_OD_mm": 106,
+   "R_ll_mohm": 184.0,
+   "L_ll_uH": 418.0,
+   "pole_pairs": 15,
+   "KV": 13.61,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/XRMotor_Hero.png",
+     "page": "https://onewheel.com/products/onewheel-xr-motor",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/XRMotor_Hover.png",
+     "page": "https://onewheel.com/products/onewheel-xr-motor",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://onewheel.com/products/onewheel-xr-motor",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/common-motor-foc-ranges-values-resistance-inductance-flux-linkage/1771",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://onewheel.com/products/xr-tire",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://forum.esk8.news/t/redstar-diy-onewheel/10595",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/superflux-testing-review/199",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/superflux-weight-comparison/241",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "rim_in": 2,
+    "stator_width_mm": 3,
+    "stator_OD_mm": 3,
+    "R_ll_mohm": 1,
+    "L_ll_uH": 1,
+    "pole_pairs": 6,
+    "KV": 1
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "doubt:heat_test_board",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "The motor of the Onewheel XR, the reference that owners compare everything else with. On a 3/4 mile climb it warmed twice as much as the first Superflux at the same speed. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+   "work_notes": "The hill test and the weight say Hypercore, not which board it came from. An owner of a Hypercore found 95 mohm and 140 uH per phase worked better than the detected 89 and 190 to 230 (forum.esk8.news topic 83344), so inductance may read high. VESC Tool values, per phase: R 80 to 104 mohm, L 190 to 228 uH, flux linkage 26.5 to 27.5 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 27 mWb gives KV 13.61.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 80,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 104,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "flux_linkage",
+     "value": 27.0,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 26.5 to 27.5",
+     "src": 1
+    },
+    {
+     "key": "hill_temperature_rise",
+     "value": 10,
+     "unit": "C",
+     "basis": "3/4 mile up a 10 % grade at about 30 A motor current; one rider, side by side with the Superflux",
+     "src": 4
+    },
+    {
+     "key": "mass_assembled",
+     "value": 6.84,
+     "unit": "kg",
+     "basis": "Hypercore wheel with tire as fitted in a board, same scale as the Superflux",
+     "src": 5
+    }
+   ]
+  },
+  {
+   "id": "onewheel_hypercore_pint",
+   "vendor": "Future Motion (Onewheel)",
+   "name": "Pint / Pint X motor (Hypercore N42)",
+   "tire": "sold without a tire; 6 inch rim",
+   "family": "Hypercore",
+   "country": "US",
+   "seller_role": "maker",
+   "price_orig": 450,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "category": "bare",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "price_usd": 450,
+   "rim_in": 6,
+   "R_ll_mohm": 184.0,
+   "L_ll_uH": 418.0,
+   "pole_pairs": 15,
+   "KV": 13.13,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/Pint_Motor_Main.png",
+     "page": "https://onewheel.com/products/onewheel-pint-x-motor",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/Pint_Motor_Lifestyle.png",
+     "page": "https://onewheel.com/products/onewheel-pint-x-motor",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://onewheel.com/products/onewheel-pint-x-motor",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/common-motor-foc-ranges-values-resistance-inductance-flux-linkage/1771",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://onewheel.com/products/pint-tire",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/vesc-motor-list/2086",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "rim_in": 2,
+    "R_ll_mohm": 1,
+    "L_ll_uH": 1,
+    "pole_pairs": 4,
+    "KV": 1
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "The motor of the Onewheel Pint. It is the narrowest of these hubs, made for a 10.5x4.5-6 tire, and has slightly stronger magnets than the XR motor. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+   "work_notes": "Magnet grade N42 for Pint from the motor list (source 3); the table row used is Hypercore N42. VESC Tool values, per phase: R 80 to 104 mohm, L 190 to 228 uH, flux linkage 27.5 to 28.5 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 28 mWb gives KV 13.13.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 80,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 104,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "flux_linkage",
+     "value": 28.0,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 27.5 to 28.5",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "onewheel_gts_motor_6in",
+   "vendor": "Future Motion (Onewheel)",
+   "name": "GT S-Series motor, 6 inch rotor",
+   "tire": "sold without a tire; 6 inch rim",
+   "family": "Hypercore",
+   "country": "US",
+   "seller_role": "maker",
+   "price_orig": 850,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "category": "bare",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "price_usd": 850,
+   "rim_in": 6,
+   "R_ll_mohm": 150.0,
+   "L_ll_uH": 340.0,
+   "pole_pairs": 15,
+   "KV": 12.46,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/S-Motor_Hero_Main.png",
+     "page": "https://onewheel.com/products/onewheel-gt-s-series-motor",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/S-Motor_Lifestyle_02.png",
+     "page": "https://onewheel.com/products/onewheel-gt-s-series-motor",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://onewheel.com/products/onewheel-gt-s-series-motor",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "rim_in": 0,
+    "R_ll_mohm": 1,
+    "L_ll_uH": 1,
+    "pole_pairs": 1,
+    "KV": 1
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "image_shows_6_5_inch_version",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "The newer, lower-resistance Onewheel motor in its smaller 6 inch rotor, which the maker sells as an option. The maker claims more low-end torque and better heat behaviour than the GT motor. The standard 6.5 inch version does not take a common 10 inch tire of this width. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+   "work_notes": "Flux linkage 29 to 30 mWb is the thread's figure for the GT-S N52 rotor; the table range is 26 to 30. VESC Tool values, per phase: R 65 to 85 mohm, L 140 to 200 uH, flux linkage 29 to 30 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 29.5 mWb gives KV 12.46.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 65,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 85,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "flux_linkage",
+     "value": 29.5,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 29 to 30",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "onewheel_xr_classic_motor",
+   "vendor": "Future Motion (Onewheel)",
+   "name": "XR Classic motor",
+   "tire": "sold without a tire; 6 inch rim",
+   "family": "Hypercore",
+   "country": "US",
+   "seller_role": "maker",
+   "price_orig": 600,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "category": "bare",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "price_usd": 600,
+   "rim_in": 6,
+   "R_ll_mohm": 150.0,
+   "L_ll_uH": 340.0,
+   "pole_pairs": 15,
+   "KV": 13.87,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/GT_Motor_Main.png",
+     "page": "https://onewheel.com/products/onewheel-xr-classic-motor",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/GT_Motor_Lifestyle_2.png",
+     "page": "https://onewheel.com/products/onewheel-xr-classic-motor",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://onewheel.com/products/onewheel-xr-classic-motor",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://thefloatlife.com/products/tfl-enduro-tire-gt-compatible",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "rim_in": 2,
+    "R_ll_mohm": 1,
+    "L_ll_uH": 1,
+    "pole_pairs": 1,
+    "KV": 1
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "image_file_named_for_GT_motor",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "The motor of the Onewheel XR Classic. It uses the same newer, lower-resistance stator as the GT S-Series with weaker magnets, so it runs faster and gives less torque per amp. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+   "work_notes": "N42 magnets and 26 to 27 mWb from the discussion under the Float Hub table. Rim size from a tire seller that groups XRC with the 6 inch hubs. VESC Tool values, per phase: R 65 to 85 mohm, L 140 to 200 uH, flux linkage 26 to 27 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 26.5 mWb gives KV 13.87.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 65,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 85,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "flux_linkage",
+     "value": 26.5,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 26 to 27",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "fungineers_superflux6_mk3_hs",
+   "vendor": "Fungineers",
+   "name": "Superflux 6 inch Mk3 HS (high speed)",
+   "tire": "comes with an 11.5 inch tire; a 10 inch one for the same 6 inch rim is bought separately, fit not confirmed",
+   "mass_with_tire": false,
+   "cooling": "redesigned axle blocks meant to carry heat out",
+   "family": "Superflux",
+   "seller_role": "maker",
+   "price_orig": 500,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "category": "larger_tire",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "rim_in": 6,
+   "price_usd": 500,
+   "T_peak_Nm": 50,
+   "stator_OD_mm": 115,
+   "stator_width_mm": 90,
+   "mass_kg": 7.8,
+   "R_ll_mohm": 73.0,
+   "L_ll_uH": 230.0,
+   "pole_pairs": 15,
+   "KV": 15.31,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0305/8276/7753/files/PhotoRoom-20231204-083442.png",
+     "page": "https://fungineers.us/products/superflux",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0305/8276/7753/files/PhotoRoom-20231204-083526.png",
+     "page": "https://fungineers.us/products/superflux",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://fungineers.us/products/superflux",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://fungineers.us/products/5uperflux-read-superflux-5-inch-motor",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rim_in": 0,
+    "price_usd": 0,
+    "T_peak_Nm": 0,
+    "stator_OD_mm": 0,
+    "stator_width_mm": 0,
+    "mass_kg": 2,
+    "R_ll_mohm": 1,
+    "L_ll_uH": 1,
+    "pole_pairs": 1,
+    "KV": 1
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "torque_is_at_least",
+    "mass_from_original_model",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "One of the largest motors in this class, with a 115 mm by 90 mm stator. The maker states more than 50 N·m and more than 2000 W, and axle blocks redesigned to carry heat out. This is the winding for batteries of 15 to 20 cells. It comes with an 11.5 inch tire, larger than the 10 inch this page covers, and the axle blocks. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+   "work_notes": "Stator printed as 115mmx90mm, read as diameter by width. VESC Tool values, per phase: R 33 to 40 mohm, L 105 to 125 uH, flux linkage 23 to 25 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 24 mWb gives KV 15.31.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 33,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 40,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "flux_linkage",
+     "value": 24.0,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 23 to 25",
+     "src": 1
+    },
+    {
+     "key": "motor_current_setting",
+     "value": 160,
+     "unit": "A",
+     "basis": "default motor current limit in the Float Hub setup app",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "fungineers_superflux6_mk3_ht",
+   "vendor": "Fungineers",
+   "name": "Superflux 6 inch Mk3 HT (high torque)",
+   "tire": "comes with an 11.5 inch tire; a 10 inch one for the same 6 inch rim is bought separately, fit not confirmed",
+   "mass_with_tire": false,
+   "cooling": "redesigned axle blocks meant to carry heat out",
+   "family": "Superflux",
+   "seller_role": "maker",
+   "price_orig": 500,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "category": "larger_tire",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "rim_in": 6,
+   "price_usd": 500,
+   "T_peak_Nm": 80,
+   "stator_OD_mm": 115,
+   "stator_width_mm": 90,
+   "mass_kg": 7.8,
+   "R_ll_mohm": 105.0,
+   "L_ll_uH": 370.0,
+   "pole_pairs": 15,
+   "KV": 12.57,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0305/8276/7753/files/PhotoRoom-20231204-083442.png",
+     "page": "https://fungineers.us/products/superflux",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0305/8276/7753/files/PhotoRoom-20231204-083526.png",
+     "page": "https://fungineers.us/products/superflux",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://fungineers.us/products/superflux",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://fungineers.us/products/5uperflux-read-superflux-5-inch-motor",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rim_in": 0,
+    "price_usd": 0,
+    "T_peak_Nm": 0,
+    "stator_OD_mm": 0,
+    "stator_width_mm": 0,
+    "mass_kg": 2,
+    "R_ll_mohm": 1,
+    "L_ll_uH": 1,
+    "pole_pairs": 1,
+    "KV": 1
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "torque_is_at_least",
+    "mass_from_original_model",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "One of the largest motors in this class, with a 115 mm by 90 mm stator. The maker states more than 80 N·m and more than 2000 W, and axle blocks redesigned to carry heat out. This is the slower, stronger winding, for batteries of 20 cells or more. It comes with an 11.5 inch tire, larger than the 10 inch this page covers, and the axle blocks. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+   "work_notes": "Stator printed as 115mmx90mm, read as diameter by width. VESC Tool values, per phase: R 45 to 60 mohm, L 160 to 210 uH, flux linkage 28 to 30.5 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 29.25 mWb gives KV 12.57.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 45,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 60,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "flux_linkage",
+     "value": 29.25,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 28 to 30.5",
+     "src": 1
+    },
+    {
+     "key": "motor_current_setting",
+     "value": 160,
+     "unit": "A",
+     "basis": "default motor current limit in the Float Hub setup app",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "fungineers_superflux6_mk1",
+   "vendor": "Fungineers",
+   "name": "Superflux 6 inch Mk1",
+   "tire": "6 inch rim",
+   "mass_with_tire": false,
+   "heat_path": [
+    "ferrofluid"
+   ],
+   "cooling": "ferrofluid (Statorade) inside, according to one tester",
+   "family": "Superflux",
+   "seller_role": "maker",
+   "category": "bare",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "rim_in": 6,
+   "mass_kg": 7.8,
+   "R_ll_mohm": 59.5,
+   "L_ll_uH": 217.9,
+   "pole_pairs": 15,
+   "KV": 15.26,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://pev.dev/t/superflux-mk1-reference-motor-setup-values/998",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/superflux-testing-review/199",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://fungineers.us/products/5uperflux-read-superflux-5-inch-motor",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://fungineers.us/products/superflux",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rim_in": 2,
+    "mass_kg": 2,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0,
+    "pole_pairs": 4,
+    "KV": 0
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "discontinued",
+    "average_of_owner_reports",
+    "ferrofluid_from_one_reviewer",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "The first Superflux, no longer sold; the HS version has the same speed. It has the best heat test of the group: on a 3/4 mile climb it warmed by 5 °C where a Onewheel Hypercore warmed by 10 °C, although it drew more current. The tester credits ferrofluid inside the motor in part. The controller got too hot before the motor did. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+   "work_notes": "VESC Tool values, per phase: R 29.75 mohm, L 108.96 uH, flux linkage 24.09 mWb, 30 poles. Filed R and L are twice the average; flux linkage 24.09 mWb gives KV 15.26.",
+   "specs_extra": [
+    {
+     "key": "flux_linkage",
+     "value": 24.09,
+     "unit": "mWb",
+     "basis": "VESC detection, average of reported motors",
+     "src": 0
+    },
+    {
+     "key": "hill_temperature_rise",
+     "value": 5,
+     "unit": "C",
+     "basis": "3/4 mile up a 10 % grade at about 40 A motor current; one rider, side by side with a Hypercore at 10 C",
+     "src": 1
+    },
+    {
+     "key": "phase_resistance_min",
+     "value": 27.46,
+     "unit": "mohm",
+     "basis": "per phase, lowest reported",
+     "src": 0
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 32.77,
+     "unit": "mohm",
+     "basis": "per phase, highest reported",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "tfl_sidewinder_6",
+   "vendor": "The Float Life",
+   "name": "Sidewinder 6 inch motor",
+   "tire": "sold without a tire; 6 inch rim",
+   "country": "US",
+   "price_orig": 499,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "category": "bare",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "rim_in": 6,
+   "price_usd": 499,
+   "phase_wire_mm2": 5.26,
+   "R_ll_mohm": 105.0,
+   "L_ll_uH": 235.0,
+   "pole_pairs": 15,
+   "KV": 13.13,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0419/9320/7976/files/1_f897d174-f954-4725-86d2-6e069026a2bc.jpg",
+     "page": "https://thefloatlife.com/products/sidewinder-6-motor-xr-compatible",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://thefloatlife.com/products/sidewinder-6-motor-xr-compatible",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rim_in": 0,
+    "price_usd": 0,
+    "phase_wire_mm2": 0,
+    "R_ll_mohm": 1,
+    "L_ll_uH": 1,
+    "pole_pairs": 1,
+    "KV": 1
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "converted_units:phase_wire_mm2",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "A bare motor for self-balancing boards with high-temperature magnets, NSK bearings and thick 10 gauge leads (5.26 mm²). Axle blocks are included, and the seller offers separate axle blocks sold as keeping the motor cooler. No torque or weight is published. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+   "work_notes": "Listing shipping weight 7303 g, not filed as motor weight. VESC Tool values, per phase: R 45 to 60 mohm, L 100 to 135 uH, flux linkage 27 to 29 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 28 mWb gives KV 13.13.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 45,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 60,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 1
+    },
+    {
+     "key": "flux_linkage",
+     "value": 28.0,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 27 to 29",
+     "src": 1
+    },
+    {
+     "key": "motor_current_setting",
+     "value": 160,
+     "unit": "A",
+     "basis": "default motor current limit in the Float Hub setup app",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "floatwheel_cannoncore_v3",
+   "vendor": "Floatwheel",
+   "name": "CannonCore V3",
+   "tire": "6 inch rim",
+   "family": "CannonCore",
+   "country": "CN",
+   "seller_role": "maker",
+   "price_orig": 559,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "category": "bare",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "rim_in": 6,
+   "price_usd": 559,
+   "stator_OD_mm": 117,
+   "stator_width_mm": 90,
+   "R_ll_mohm": 130.0,
+   "L_ll_uH": 180.0,
+   "pole_pairs": 15,
+   "KV": 14.27,
+   "images": [
+    {
+     "url": "https://floatwheel.co/image/cache/catalog/ADV2/V3motor-1000x1000w.png",
+     "page": "https://floatwheel.co/index.php?route=product%2Fproduct&product_id=9913",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://thefloatlife.com/products/tfl-enduro-tire-gt-compatible",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://floatwheel.co/index.php?route=product%2Fproduct&product_id=9913",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://floatwheel.co/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rim_in": 1,
+    "price_usd": 2,
+    "stator_OD_mm": 3,
+    "stator_width_mm": 3,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0,
+    "pole_pairs": 0,
+    "KV": 0
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "rim_from_tire_seller",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "The current Floatwheel motor, with curved N52 magnets on a 117 mm by 90 mm stator. The maker claims 23 % more power and 10 % more torque than the earlier versions, without giving a torque. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+   "work_notes": "Rim size from the tire seller, who lists CannonCore among the 6 inch hubs. VESC Tool values, per phase: R 55 to 75 mohm, L 75 to 105 uH, flux linkage 24.5 to 27 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 25.75 mWb gives KV 14.27.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 55,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 0
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 75,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 0
+    },
+    {
+     "key": "flux_linkage",
+     "value": 25.75,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 24.5 to 27",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "floatwheel_cannoncore_v2",
+   "vendor": "Floatwheel",
+   "name": "CannonCore V2",
+   "tire": "6 inch rim",
+   "family": "CannonCore",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "bare",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "rim_in": 6,
+   "mass_kg": 7.48,
+   "R_ll_mohm": 150.0,
+   "L_ll_uH": 286.0,
+   "pole_pairs": 15,
+   "KV": 12.25,
+   "images": [
+    {
+     "url": "https://floatwheel.co/image/cache/catalog/ADV2/V2motor-1000x1000w.png",
+     "page": "https://floatwheel.co/index.php?route=product%2Fproduct&product_id=9913",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://thefloatlife.com/products/tfl-enduro-tire-gt-compatible",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/vesc-motor-list/2086",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rim_in": 1,
+    "mass_kg": 2,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0,
+    "pole_pairs": 0,
+    "KV": 0
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "rim_from_tire_seller",
+    "converted_units:mass_kg",
+    "mass_version_not_stated",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "The previous Floatwheel motor, wound faster than the first one. A community list gives it 16.5 lb (7.5 kg) and says it handles heat less well than the best motors of its size. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+   "work_notes": "16 1/2 lb converted to 7.48 kg; the list does not say which version or whether a tire was on. Rim size as for V3. VESC Tool values, per phase: R 65 to 85 mohm, L 130 to 156 uH, flux linkage 29 to 31 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 30 mWb gives KV 12.25.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 65,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 0
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 85,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 0
+    },
+    {
+     "key": "flux_linkage",
+     "value": 30.0,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 29 to 31",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "floatwheel_cannoncore_v1",
+   "vendor": "Floatwheel",
+   "name": "CannonCore V1",
+   "tire": "6 inch rim",
+   "family": "CannonCore",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "bare",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "rim_in": 6,
+   "R_ll_mohm": 207.0,
+   "L_ll_uH": 418.0,
+   "pole_pairs": 15,
+   "KV": 9.93,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://pev.dev/t/float-hub-documentation/2406",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://thefloatlife.com/products/tfl-enduro-tire-gt-compatible",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/superflux-weight-comparison/241",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rim_in": 1,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0,
+    "pole_pairs": 0,
+    "KV": 0
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "rim_from_tire_seller",
+    "discontinued",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:R_ll_mohm",
+    "midpoint_of_range:L_ll_uH",
+    "derived:KV"
+   ],
+   "notes": "The first Floatwheel motor of this name, from 2022, no longer sold. It is the slowest winding of the group, so it gives the most torque per amp, but its resistance is high too. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+   "work_notes": "Weight thread predates V2, so the 9.2 kg is taken to be V1. Rim size as for V3. VESC Tool values, per phase: R 90 to 117 mohm, L 190 to 228 uH, flux linkage 36 to 38 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 37 mWb gives KV 9.93.",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_min",
+     "value": 90,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, low end of the usual range",
+     "src": 0
+    },
+    {
+     "key": "phase_resistance_max",
+     "value": 117,
+     "unit": "mohm",
+     "basis": "per phase, VESC detection, high end of the usual range",
+     "src": 0
+    },
+    {
+     "key": "flux_linkage",
+     "value": 37.0,
+     "unit": "mWb",
+     "basis": "VESC detection, middle of the usual range 36 to 38",
+     "src": 0
+    },
+    {
+     "key": "mass_assembled",
+     "value": 9.2,
+     "unit": "kg",
+     "basis": "with mounting blocks, owner's scale, 2022",
+     "src": 2
+    }
+   ]
+  },
+  {
+   "id": "lenco_lencore_6",
+   "vendor": "Lenco Solutions",
+   "name": "Lencore 6 inch motor",
+   "tire": "sold without a tire; 6 inch rim",
+   "country": "NL",
+   "seller_role": "maker",
+   "price_usd": null,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "category": "bare",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "other",
+   "mount": "double_sided",
+   "rim_in": 6,
+   "width_mm": 152,
+   "P_peak_W": 4000,
+   "T_peak_Nm": 80,
+   "price_orig": 574.75,
+   "images": [
+    {
+     "url": "https://lencosolutions.nl/wp-content/uploads/2024/11/IMG_20241110_113856632_HDR-2048x1152.jpg",
+     "page": "https://lencosolutions.nl/webshop/lencore-onewheel-xr-motor/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lencosolutions.nl/wp-content/uploads/2024/11/IMG_20241110_113915507_HDR-2048x1152.jpg",
+     "page": "https://lencosolutions.nl/webshop/lencore-onewheel-xr-motor/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://lencosolutions.nl/webshop/lencore-onewheel-xr-motor/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rim_in": 0,
+    "width_mm": 0,
+    "P_peak_W": 0,
+    "T_peak_Nm": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "tire_fit_not_confirmed",
+    "converted_units:width_mm",
+    "torque_basis_not_stated",
+    "available_on_backorder"
+   ],
+   "notes": "A bare 6 inch wide motor from the Netherlands for self-balancing boards, with axle blocks included. The maker states 80 N·m and 4000 W without saying for how long. On a rough climb at 30 °C one small controller overheated within minutes, so the controller was the limit. No resistance is published. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first.",
+   "work_notes": "Width 6 inch converted (152 mm). Price in euros as shown to a consumer; tax status not checked. pev.dev motor list says it is a rewound scooter-type motor on a custom hub."
+  }
+ ],
+ "corrections": [
+  {
+   "id": "pei_phub_188_800w",
+   "field": "sources",
+   "old": "https://forum.esk8.news/t/legit-diy-onewheel-xr-build-guide/30110/243",
+   "new": "https://forum.esk8.news/t/onewheel-build-guide-continuation-from-old-forum/19846/127",
+   "why": "The 16.3 rpm/V figure is in this post; the old one only links to it."
+  },
+  {
+   "id": "pei_phub_188_800w",
+   "field": "flags",
+   "old": null,
+   "new": "source_marked_outdated:R_ll_mohm",
+   "why": "The table author marks it outdated; no newer value exists for this motor."
+  },
+  {
+   "id": "tfl_sidewinder_6",
+   "field": "images",
+   "old": "https://cdn.shopify.com/s/files/1/0419/9320/7976/files/6_2015917c-2427-488c-9598-f74323b70028.jpg",
+   "new": null,
+   "why": "Shows only the cable plug, not the motor."
+  }
+ ]
+}

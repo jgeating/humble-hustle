@@ -86,6 +86,30 @@ LEVELS = {
         "L1": [("image", _image), ("mass", _f("mass_kg")), ("payload", lambda r, th: _has(r.get("payload_kg")) or _has(r.get("payload_total_kg")))],
         "L2": [("height", _f("height_mm")), ("degrees of freedom", _f("dof")), ("reach", _f("reach_mm")), ("speed", _f("speed_mps")), ("runtime", _f("runtime_h"))],
         "price": "price_usd"},
+    "printers": {    # started 2026-12-23
+        "L1": [("build volume", lambda r, th: all(_has(r.get(k)) for k in ("build_x_mm", "build_y_mm", "build_z_mm"))), ("image", _image)],
+        "L2": [("machine size", _f("size_x_mm")), ("weight", _f("mass_kg")),
+               ("speed", lambda r, th: any(_has(r.get(k)) for k in ("speed_max_mm_s", "build_rate_cm3_h", "speed_z_mm_h"))), ("materials", _f("materials"))],
+        "price": "price_usd"},
+    "hub_motors": {    # started 2026-12-23
+        "L1": [("wheel size", lambda r, th: _has(r.get("nominal_in")) or _has(r.get("OD_mm"))), ("torque", lambda r, th: _has(r.get("T_rated_Nm")) or _has(r.get("T_peak_Nm"))), ("image", _image)],
+        "L2": [("motor constant", lambda r, th: _has((r.get("derived") or {}).get("Km"))), ("weight", _f("mass_kg")), ("voltage", _f("V_nom")), ("heat path", lambda r, th: _has(r.get("cooling")) or _has(r.get("heat_path")))],
+        "price": "price_usd"},
+    "controllers": {    # started 2026-12-23
+        "L1": [("continuous current", _f("I_cont_A")), ("voltage", _f("V_max")), ("image", _image)],
+        "L2": [("peak current", _f("I_peak_A")), ("size", _f("size_x_mm")), ("weight", _f("mass_g")), ("data bus", _f("bus")), ("encoder inputs", lambda r, th: _has(r.get("encoder_inputs")) or _has(r.get("encoder_onboard")))],
+        "price": "price_usd"},
+    "tires": {    # started 2026-12-23
+        "L1": [("size", _f("size")), ("tubeless or tubed", lambda r, th: r.get("category") not in (None, "unknown")), ("image", _image)],
+        "L2": [("measured size", lambda r, th: _has(r.get("OD_mm")) and _has(r.get("width_mm"))), ("weight", _f("mass_g")), ("load", _f("load_kg")),
+               ("pressure", _f("pressure_max_bar"))],
+        "price": "price_usd"},
+    "encoders": {    # started 2026-12-22
+        "L1": [("resolution", lambda r, th: _has(r.get("resolution_bits")) or _has(r.get("counts_per_rev")) or _has(r.get("resolution_um"))), ("accuracy", lambda r, th: _has(r.get("accuracy_deg")) or _has(r.get("accuracy_um"))),
+               ("image", _image)],
+        "L2": [("size", lambda r, th: _has(r.get("OD_mm")) or _has(r.get("length_mm"))), ("speed", lambda r, th: _has(r.get("speed_max_rpm")) or _has(r.get("speed_max_mps"))),
+               ("interface", _f("interfaces"))],
+        "price": "price_usd"},
     "collectors": {  # started 2026-12-17
         "L1": [("degrees of freedom", _f("dof_captured")), ("image", _image)],
         "L2": [("rate", _f("rate_hz")), ("mass", _f("mass_kg")), ("tracking", _f("tracking"))],

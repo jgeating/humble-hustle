@@ -36,7 +36,7 @@ or store, the highest resolution offered (never logos, banners or stock photos).
 |---|---|
 | Kind | `category`: `parallel_electric`, `parallel_pneumatic`, `adaptive`, `dexterous_hand`, `vacuum`, `magnetic`, `soft`, `other`; `n_fingers`, `dof` (actuated joints = motors), `joints` (all joints, coupled and passive included), `thumb_opposable`, `use` (`research`, `hobby`, `industrial`; the builder works it out when left out) |
 | Learning | `tactile` (true when touch sensing is sold with it), `backdrivable` (only when stated) |
-| Grasp | `stroke_mm` (total, both jaws), `grip_force_N` (continuous), `grip_force_peak_N`, `payload_kg` (maker's rated), `closing_time_s` |
+| Grasp | `stroke_mm` (total, both jaws), `grip_force_N` (continuous, the maker's headline figure: per jaw where the maker rates it so, as Robotiq does; a total across the jaws goes in `notes`), `grip_force_peak_N`, `payload_kg` (maker's rated), `closing_time_s` |
 | Body | `mass_kg`, `repeatability_mm`, `ip_rating` |
 | Power, control | `voltage_V`, `comm` (buses), `interface` (mount flange, e.g. ISO 9409), `sensing` (force, tactile, position) |
 | Openness | `open_source` (true when the CAD and firmware are published) |

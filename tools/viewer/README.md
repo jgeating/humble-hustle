@@ -109,8 +109,17 @@ pointer rests on the model, say what is under it.
 
 **View cube** (top right, as in Fusion and Onshape): click a face to look straight at it, an edge to look from
 between its two faces, a corner for that isometric view; drag the cube to turn the model; the house goes home
-(isometric, all in view); the curved arrows roll the view 90°. **Upside down** (⇅, bottom right, as in
-3DEXPERIENCE) turns the view over; it stays lit while the view is upside down.
+(isometric, all in view); the curved arrows roll the view 90°. A double middle-click zooms to fit, as F does.
+
+**Upside down** (⇅, bottom right, as in 3DEXPERIENCE) shows the hidden parts instead of the shown ones, from the same
+camera. Nothing changes by looking: press it again and every part is as it was. **Y**, the eyes in the tree and the
+right-click menu send a part to the other side, so upside down Y shows a hidden part again. A frame and a line at the
+bottom say which side you are on; when nothing is hidden any more it turns back by itself.
+
+**Ghosting** (as 3DEXPERIENCE's volatile ghosting): hold Alt and turn the wheel up, and the part under the pointer goes
+to a faint ghost, then the part behind it; wheel down brings them back one by one. Alt+G does one step. Clicks go through
+ghosts, so Alt-click selects what is behind. Letting go of Alt, or pointing at empty space, ends it. It never changes what
+is hidden, the tree or the undo list.
 
 **Switching** versions or models: the next one loads in the background behind a thin bar at the top while the one on
 screen stays live, then takes its place in the same view (camera, section, hidden parts), so the same spot can be

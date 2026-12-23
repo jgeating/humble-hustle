@@ -1,0 +1,2705 @@
+{
+ "drop": "claude_n_round2-actuators_20261222",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-22",
+ "searched": [
+  "Figure 02/03 actuator torque (2)",
+  "Apptronik Apollo and Agility Digit actuator torque and ratio (2)",
+  "Genesis LiveDrive and Reflex",
+  "1X NEO joint torque",
+  "Tesla Optimus rotary actuator weight (2 EN, 1 CN)",
+  "Fourier FSA 2.0 types",
+  "AgiBot PowerFlow ratio (CN)",
+  "Unitree G1 joint motor weight and teardown (2)",
+  "Universal Robots joint spares",
+  "Hyundai Mobis Atlas actuator torque",
+  "LG AXIUM torque",
+  "maxon HEJ ratio and HPJ",
+  "GitHub: FFTAI, BoosterRobotics, AgibotTech, google-deepmind/mujoco_menagerie, digit-v3.xml",
+  "harmonicdrive.de CanisDrive-B and HHA",
+  "kinovarobotics.com resources and KIMA page",
+  "nidec-dtc.com site search",
+  "bipedal.de Booster spares",
+  "support.fftai.com GR-Actuator pages",
+  "figure.ai Figure 03 announcement",
+  "lge.co.kr/robotics"
+ ],
+ "blocked": [
+  "static.wixstatic.com: HTTP 403 on the 11th picture (MyActuator); stopped, 8 product pages of pictures not opened",
+  "www.robotshop.com: HTTP 403 on the Tesla Bot blog page",
+  "www.genesisrobotics.com: connection timed out",
+  "fftai.com brochure PDF address returns an HTML page, not the PDF",
+  "pdf.dfcfw.com H3_AP202210131579130149: attachment not authorised (code 403)",
+  "westwoodrobotics.io: robots.txt disallows ClaudeBot and anthropic-ai; not opened"
+ ],
+ "leads": [
+  {
+   "name": "Figure 02 and Figure 03 actuators",
+   "url": "https://www.figure.ai/news/introducing-figure-03",
+   "why_not_ingested": "Figure says only that its in-house actuators run twice as fast with better torque density than the previous generation. No torque, ratio, weight or picture."
+  },
+  {
+   "name": "1X NEO wrist and hand tendon drive",
+   "url": "https://www.1x.tech/discover/neos-hands",
+   "why_not_ingested": "1X publishes 17.75 N*m at the wrist, 3.5 N*m at the thumb and 2.6 N*m at the finger knuckles, but the drive is tendons and pulleys inside the robot, not a joint actuator. No leg or arm figures."
+  },
+  {
+   "name": "Genesis LiveDrive",
+   "url": "https://www.therobotreport.com/genesis-robotics-launches-livedrive-ldd-1800-series-direct-drive-actuator/",
+   "why_not_ingested": "Direct drive without a gearbox (100 N*m peak for the LDD 1800 series), so it belongs with motors. The Reflex gearbox has no published figures."
+  },
+  {
+   "name": "Agility Digit v3 hip pitch (217 N*m) and knee (231 N*m), 16:1",
+   "url": "https://github.com/jeh15/digit_assets/blob/main/digit-v3.xml",
+   "why_not_ingested": "Above 200 N*m, left to the other sweep. Motor limits 13.558 and 14.457 N*m times 16."
+  },
+  {
+   "name": "Fourier GR-2 and GR-3 hip and knee (366 N*m)",
+   "url": "https://github.com/FFTAI/Wiki-GRx-Models",
+   "why_not_ingested": "Above 200 N*m. The models give joint limits (17 to 366 N*m) without naming the FSA type at each joint."
+  },
+  {
+   "name": "maxon HPJ DT65M-WGU25 (229 N*m), DT85M-WGA32 (261 N*m), DT85L-WGU32 (484 N*m)",
+   "url": "https://www.maxongroup.com/assets/public/caas/v1/media/245770/data/a8da7a323e29e16421fcd5c4280f0102/whitepaper-flyer-robotics-products-and-services-en.pdf",
+   "why_not_ingested": "Above 200 N*m, left to the other sweep. The flyer has weight, size and speed for all three."
+  },
+  {
+   "name": "Harmonic Drive HHA-25A-100 (204 N*m) and HHA-25A-160 (229 N*m)",
+   "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Produktbroschueren/Hygienic_Design_Actuator_EN_1059496.pdf",
+   "why_not_ingested": "Above 200 N*m, left to the other sweep. Same brochure tables as the six filed here."
+  },
+  {
+   "name": "AgiBot PowerFlow gear ratio",
+   "url": "https://github.com/Men-Sheng/unitree-humanoid-book",
+   "why_not_ingested": "A third-party book prints 48:1 for R86-3 and 16:1 for R86-2 without a source. AgiBot itself prints no ratio."
+  },
+  {
+   "name": "Unitree G1 lower-leg joint",
+   "url": "https://www.unitree.com/g1/",
+   "why_not_ingested": "A search summary quotes a teardown: about 60 mm across, 70 mm long, 525 g, 20.58:1. That ratio does not match any Unitree motor on file, so it was not assigned."
+  },
+  {
+   "name": "Booster B-series gear ratios",
+   "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/actuator.py",
+   "why_not_ingested": "The last number in B4522-35, B6025-24, B6030-24 and B7629-22 may be the gear ratio; Booster does not say so."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "round2-actuators",
+   "queries": [
+    "see searched"
+   ],
+   "pages_read": 76,
+   "new_records": 22,
+   "new_fields": 27,
+   "saturated": false,
+   "notes": "Second pass over the checker's list of missing famous names. EYOU, Hitec, Leaderdrive, Waveshare, Synapticon, Xiaomi and DAMIAO already have pictures on nearly every row; no new figures were sought for them."
+  }
+ ],
+ "records": [
+  {
+   "id": "agility_robotics_cassie_hip_roll_yaw",
+   "vendor": "Agility Robotics",
+   "name": "Cassie hip roll and yaw joint",
+   "sources": [
+    {
+     "url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/agility_cassie/cassie.xml",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Cassie simulation model; its README says Agility Robotics supplied the original"
+    },
+    {
+     "url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/agility_cassie/README.md",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "ratio": 25,
+   "T_peak_Nm": 112.5,
+   "speed_noload_rpm": 116.0,
+   "J_out_kgm2": 0.038125,
+   "images": [],
+   "flags": [
+    "not_sold_separately",
+    "mass_unknown",
+    "price_unknown",
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "derived:T_peak_Nm",
+    "derived:speed_noload_rpm"
+   ],
+   "notes": "Geared joint that swings and turns the leg at the hip on Cassie, the two-legged research robot that came before Digit. The peak is the 4.5 N*m motor limit in the maker's simulation model times the 25:1 gear, before gear losses. Weight and size are not published, and the joint is not sold on its own.",
+   "gear": "other",
+   "country": "US",
+   "seller_role": "maker",
+   "specs_extra": [
+    {
+     "key": "motor_torque_limit",
+     "value": 4.5,
+     "unit": "N*m",
+     "basis": "motor-side control limit in the simulation model",
+     "src": 0
+    },
+    {
+     "key": "motor_noload_speed",
+     "value": 2900,
+     "unit": "rpm",
+     "basis": "maximum no-load motor speed in the simulation model",
+     "src": 0
+    }
+   ],
+   "work_notes": "No actuator picture found; only whole-robot pictures exist."
+  },
+  {
+   "id": "agility_robotics_cassie_hip_pitch_knee",
+   "vendor": "Agility Robotics",
+   "name": "Cassie hip pitch and knee joint",
+   "sources": [
+    {
+     "url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/agility_cassie/cassie.xml",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Cassie simulation model; its README says Agility Robotics supplied the original"
+    },
+    {
+     "url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/agility_cassie/README.md",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "ratio": 16,
+   "T_peak_Nm": 195.2,
+   "speed_noload_rpm": 81.25,
+   "J_out_kgm2": 0.09344,
+   "images": [],
+   "flags": [
+    "not_sold_separately",
+    "mass_unknown",
+    "price_unknown",
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "derived:T_peak_Nm",
+    "derived:speed_noload_rpm"
+   ],
+   "notes": "Geared joint that drives the hip pitch and the knee on Cassie, the two-legged research robot that came before Digit. The peak is the 12.2 N*m motor limit in the maker's simulation model times the 16:1 gear, before gear losses. Weight and size are not published, and the joint is not sold on its own.",
+   "gear": "other",
+   "country": "US",
+   "seller_role": "maker",
+   "specs_extra": [
+    {
+     "key": "motor_torque_limit",
+     "value": 12.2,
+     "unit": "N*m",
+     "basis": "motor-side control limit in the simulation model",
+     "src": 0
+    },
+    {
+     "key": "motor_noload_speed",
+     "value": 1300,
+     "unit": "rpm",
+     "basis": "maximum no-load motor speed in the simulation model",
+     "src": 0
+    }
+   ],
+   "work_notes": "No actuator picture found; only whole-robot pictures exist."
+  },
+  {
+   "id": "agility_robotics_cassie_foot",
+   "vendor": "Agility Robotics",
+   "name": "Cassie foot joint",
+   "sources": [
+    {
+     "url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/agility_cassie/cassie.xml",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Cassie simulation model; its README says Agility Robotics supplied the original"
+    },
+    {
+     "url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/agility_cassie/README.md",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "ratio": 50,
+   "T_peak_Nm": 45.0,
+   "speed_noload_rpm": 110.0,
+   "J_out_kgm2": 0.01225,
+   "images": [],
+   "flags": [
+    "not_sold_separately",
+    "mass_unknown",
+    "price_unknown",
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "derived:T_peak_Nm",
+    "derived:speed_noload_rpm"
+   ],
+   "notes": "Geared joint that drives the foot on Cassie, the two-legged research robot that came before Digit. The peak is the 0.9 N*m motor limit in the maker's simulation model times the 50:1 gear, before gear losses. Weight and size are not published, and the joint is not sold on its own.",
+   "gear": "other",
+   "country": "US",
+   "seller_role": "maker",
+   "specs_extra": [
+    {
+     "key": "motor_torque_limit",
+     "value": 0.9,
+     "unit": "N*m",
+     "basis": "motor-side control limit in the simulation model",
+     "src": 0
+    },
+    {
+     "key": "motor_noload_speed",
+     "value": 5500,
+     "unit": "rpm",
+     "basis": "maximum no-load motor speed in the simulation model",
+     "src": 0
+    }
+   ],
+   "work_notes": "No actuator picture found; only whole-robot pictures exist."
+  },
+  {
+   "id": "agility_robotics_digit_v3_80",
+   "vendor": "Agility Robotics",
+   "name": "Digit v3 80:1 joint",
+   "sources": [
+    {
+     "url": "https://github.com/jeh15/digit_assets/blob/main/digit-v3.xml",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Third-party copy of the Digit v3 simulation model"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "J_out_kgm2": 0
+   },
+   "ratio": 80,
+   "T_peak_Nm": 126.7,
+   "J_out_kgm2": 0.173824,
+   "images": [],
+   "flags": [
+    "not_sold_separately",
+    "mass_unknown",
+    "price_unknown",
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "derived:T_peak_Nm",
+    "doubt:T_peak_Nm",
+    "third_party_copy_of_maker_model"
+   ],
+   "notes": "Geared joint used at the hip roll, shoulder roll, shoulder pitch and elbow of the Digit warehouse humanoid. The peak is the 1.58 N*m motor limit in the version 3 simulation model times the 80:1 gear, before gear losses. Weight and size are not published, and newer Digit versions may differ.",
+   "gear": "other",
+   "country": "US",
+   "seller_role": "maker",
+   "specs_extra": [
+    {
+     "key": "motor_torque_limit",
+     "value": 1.5835,
+     "unit": "N*m",
+     "basis": "motor-side control limit in the simulation model",
+     "src": 0
+    }
+   ],
+   "work_notes": "Other public copies of the model carry a rounded 1.4 N*m motor limit for hip roll and yaw. The 16:1 hip pitch and knee joints exceed 200 N*m and are listed as a lead."
+  },
+  {
+   "id": "agility_robotics_digit_v3_50_yaw",
+   "vendor": "Agility Robotics",
+   "name": "Digit v3 50:1 yaw joint",
+   "sources": [
+    {
+     "url": "https://github.com/jeh15/digit_assets/blob/main/digit-v3.xml",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Third-party copy of the Digit v3 simulation model"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "J_out_kgm2": 0
+   },
+   "ratio": 50,
+   "T_peak_Nm": 79.2,
+   "J_out_kgm2": 0.0679,
+   "images": [],
+   "flags": [
+    "not_sold_separately",
+    "mass_unknown",
+    "price_unknown",
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "derived:T_peak_Nm",
+    "doubt:T_peak_Nm",
+    "third_party_copy_of_maker_model"
+   ],
+   "notes": "Geared joint used at the hip yaw and shoulder yaw of the Digit warehouse humanoid. The peak is the 1.58 N*m motor limit in the version 3 simulation model times the 50:1 gear, before gear losses. Weight and size are not published, and newer Digit versions may differ.",
+   "gear": "other",
+   "country": "US",
+   "seller_role": "maker",
+   "specs_extra": [
+    {
+     "key": "motor_torque_limit",
+     "value": 1.5835,
+     "unit": "N*m",
+     "basis": "motor-side control limit in the simulation model",
+     "src": 0
+    }
+   ],
+   "work_notes": "Other public copies of the model carry a rounded 1.4 N*m motor limit for hip roll and yaw. The 16:1 hip pitch and knee joints exceed 200 N*m and are listed as a lead."
+  },
+  {
+   "id": "agility_robotics_digit_v3_50_toe",
+   "vendor": "Agility Robotics",
+   "name": "Digit v3 50:1 toe joint",
+   "sources": [
+    {
+     "url": "https://github.com/jeh15/digit_assets/blob/main/digit-v3.xml",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Third-party copy of the Digit v3 simulation model"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "T_peak_Nm": 0,
+    "J_out_kgm2": 0
+   },
+   "ratio": 50,
+   "T_peak_Nm": 42.0,
+   "J_out_kgm2": 0.036089,
+   "images": [],
+   "flags": [
+    "not_sold_separately",
+    "mass_unknown",
+    "price_unknown",
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "derived:T_peak_Nm",
+    "doubt:T_peak_Nm",
+    "third_party_copy_of_maker_model"
+   ],
+   "notes": "Geared joint for the ankle of the Digit warehouse humanoid; two of them move each foot through pushrods. The peak is the 0.84 N*m motor limit in the version 3 simulation model times the 50:1 gear, before gear losses. Weight and size are not published, and newer Digit versions may differ.",
+   "gear": "other",
+   "country": "US",
+   "seller_role": "maker",
+   "specs_extra": [
+    {
+     "key": "motor_torque_limit",
+     "value": 0.8395,
+     "unit": "N*m",
+     "basis": "motor-side control limit in the simulation model",
+     "src": 0
+    }
+   ],
+   "work_notes": "Other public copies of the model carry a rounded 1.4 N*m motor limit for hip roll and yaw. The 16:1 hip pitch and knee joints exceed 200 N*m and are listed as a lead."
+  },
+  {
+   "id": "apptronik_apollo_joint_120nm",
+   "vendor": "Apptronik",
+   "name": "Apollo joint, 120 N*m class",
+   "sources": [
+    {
+     "url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/apptronik_apollo/apptronik_apollo.xml",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Apollo simulation model: force limit per joint"
+    },
+    {
+     "url": "https://www.ti.com/about-ti/company/case-study/apptronik.html",
+     "kind": "press",
+     "accessed": "2026-12-22",
+     "note": "Says Apollo uses custom linear and rotary actuators"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "J_out_kgm2": 0
+   },
+   "T_peak_Nm": 120,
+   "images": [],
+   "flags": [
+    "not_sold_separately",
+    "mass_unknown",
+    "price_unknown",
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "doubt:T_peak_Nm",
+    "gear_type_unstated"
+   ],
+   "notes": "Joint drive at the torso yaw and hip rotation of the Apollo humanoid. The torque is the limit in the public simulation model, which does not say whether it is a peak or a continuous figure. Apptronik builds both rotary and linear actuators for Apollo and publishes no actuator data sheet, so the drive type, gear ratio and weight are unknown.",
+   "gear": "other",
+   "country": "US",
+   "seller_role": "maker",
+   "work_notes": "Only joints that turn about their own long axis are filed; the other joints may use linear actuators.",
+   "J_out_kgm2": 0.231424
+  },
+  {
+   "id": "apptronik_apollo_joint_10p6nm",
+   "vendor": "Apptronik",
+   "name": "Apollo joint, 10.6 N*m class",
+   "sources": [
+    {
+     "url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/apptronik_apollo/apptronik_apollo.xml",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Apollo simulation model: force limit per joint"
+    },
+    {
+     "url": "https://www.ti.com/about-ti/company/case-study/apptronik.html",
+     "kind": "press",
+     "accessed": "2026-12-22",
+     "note": "Says Apollo uses custom linear and rotary actuators"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "J_out_kgm2": 0
+   },
+   "T_peak_Nm": 10.6,
+   "images": [],
+   "flags": [
+    "not_sold_separately",
+    "mass_unknown",
+    "price_unknown",
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "doubt:T_peak_Nm",
+    "gear_type_unstated"
+   ],
+   "notes": "Joint drive at the neck yaw and forearm roll of the Apollo humanoid. The torque is the limit in the public simulation model, which does not say whether it is a peak or a continuous figure. Apptronik builds both rotary and linear actuators for Apollo and publishes no actuator data sheet, so the drive type, gear ratio and weight are unknown.",
+   "gear": "other",
+   "country": "US",
+   "seller_role": "maker",
+   "work_notes": "Only joints that turn about their own long axis are filed; the other joints may use linear actuators.",
+   "J_out_kgm2": 0.0368
+  },
+  {
+   "id": "fourier_fsa80_29e",
+   "vendor": "Fourier",
+   "name": "FSA80-29E",
+   "sources": [
+    {
+     "url": "https://github.com/FFTAI/Wiki-GRx-Models/blob/HEAD/N1/urdf/N1_rotor.urdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Fourier's own N1 robot model: torque and speed limit per joint"
+    },
+    {
+     "url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/fourier_n1/n1.xml",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "N1 simulation model: names the actuator type at each joint, with inertia"
+    },
+    {
+     "url": "https://github.com/FFTAI/fourier-grx-M4/blob/main/docs/en/hardware/actuation/types.md",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Lists the E types as planetary actuators"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "J_out_kgm2": 1
+   },
+   "T_peak_Nm": 95,
+   "speed_max_rpm": 118.0,
+   "J_out_kgm2": 0.12109824,
+   "images": [],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "converted_units",
+    "mass_unknown",
+    "price_unknown",
+    "doubt:T_peak_Nm",
+    "doubt:speed_max_rpm"
+   ],
+   "notes": "Fourier smart actuator used in the hip pitch and knee of the N1 humanoid. The 95 N*m and 118 rpm figures are the joint limits in Fourier's own robot model; Fourier does not say how long the torque can be held. Weight and size are not published.",
+   "gear": "planetary",
+   "country": "CN",
+   "seller_role": "maker"
+  },
+  {
+   "id": "fourier_fsa60_43e",
+   "vendor": "Fourier",
+   "name": "FSA60-43E",
+   "sources": [
+    {
+     "url": "https://github.com/FFTAI/Wiki-GRx-Models/blob/HEAD/N1/urdf/N1_rotor.urdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Fourier's own N1 robot model: torque and speed limit per joint"
+    },
+    {
+     "url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/fourier_n1/n1.xml",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "N1 simulation model: names the actuator type at each joint, with inertia"
+    },
+    {
+     "url": "https://github.com/FFTAI/fourier-grx-M4/blob/main/docs/en/hardware/actuation/types.md",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Lists the E types as planetary actuators"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "J_out_kgm2": 1
+   },
+   "T_peak_Nm": 54,
+   "speed_max_rpm": 140.7,
+   "J_out_kgm2": 0.167592,
+   "images": [],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "converted_units",
+    "mass_unknown",
+    "price_unknown",
+    "doubt:name",
+    "doubt:gear",
+    "doubt:T_peak_Nm"
+   ],
+   "notes": "Fourier smart actuator used in the hip roll, hip yaw, waist and shoulder pitch of the N1 humanoid. The 54 N*m and 141 rpm figures are the joint limits in Fourier's own robot model; Fourier does not say how long the torque can be held. The model labels it only as 6043E, so the full product name is our reading. Weight and size are not published.",
+   "gear": "planetary",
+   "country": "CN",
+   "seller_role": "maker",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "work_notes": "The model calls it 6043E; the product name follows Fourier's FSA80-29E pattern. Ratio not filed because only the name hints at it."
+  },
+  {
+   "id": "fourier_fsa45_30e",
+   "vendor": "Fourier",
+   "name": "FSA45-30E",
+   "sources": [
+    {
+     "url": "https://github.com/FFTAI/Wiki-GRx-Models/blob/HEAD/N1/urdf/N1_rotor.urdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Fourier's own N1 robot model: torque and speed limit per joint"
+    },
+    {
+     "url": "https://github.com/google-deepmind/mujoco_menagerie/blob/main/fourier_n1/n1.xml",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "N1 simulation model: names the actuator type at each joint, with inertia"
+    },
+    {
+     "url": "https://github.com/FFTAI/fourier-grx-M4/blob/main/docs/en/hardware/actuation/types.md",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Lists the E types as planetary actuators"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "J_out_kgm2": 1
+   },
+   "T_peak_Nm": 30,
+   "speed_max_rpm": 159.9,
+   "J_out_kgm2": 0.0312822,
+   "images": [],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "converted_units",
+    "mass_unknown",
+    "price_unknown",
+    "doubt:name",
+    "doubt:gear",
+    "doubt:T_peak_Nm"
+   ],
+   "notes": "Fourier smart actuator used in the ankles, the rest of the arm and the wrist of the N1 humanoid. The 30 N*m and 160 rpm figures are the joint limits in Fourier's own robot model; Fourier does not say how long the torque can be held. The model labels it only as 4530E, so the full product name is our reading. Weight and size are not published.",
+   "gear": "planetary",
+   "country": "CN",
+   "seller_role": "maker",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "work_notes": "The model calls it 4530E; the product name follows Fourier's FSA80-29E pattern. Ratio not filed because only the name hints at it."
+  },
+  {
+   "id": "booster_robotics_t1_arm_joint",
+   "vendor": "Booster Robotics",
+   "name": "T1 arm joint",
+   "sources": [
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/actuator.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Booster's own training package: torque-speed curve and inertia per joint module"
+    },
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/booster_t1.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Which module drives which joint"
+    },
+    {
+     "url": "https://www.bipedal.de/Booster-Robotics-T1-Armgelenk",
+     "kind": "store",
+     "accessed": "2026-12-22",
+     "note": "Reseller page with photographs"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "T_peak_Nm": 38.3,
+   "speed_noload_rpm": 168.0,
+   "J_out_kgm2": 0.0282528,
+   "images": [
+    {
+     "url": "https://www.bipedal.de/media/image/product/12/lg/booster-robotics-t1-armgelenk.jpg",
+     "page": "https://www.bipedal.de/Booster-Robotics-T1-Armgelenk",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.bipedal.de/media/image/product/12/lg/booster-robotics-t1-armgelenk~2.jpg",
+     "page": "https://www.bipedal.de/Booster-Robotics-T1-Armgelenk",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "mass_unknown",
+    "converted_units"
+   ],
+   "notes": "Arm joint of the T1 humanoid, sold as a spare. Booster's training software calls the module E4310: up to 38.3 N*m until about 75 rpm, then falling to zero at 168 rpm. Weight, size and gear ratio are not published.",
+   "gear": "other",
+   "country": "CN",
+   "specs_extra": [
+    {
+     "key": "speed_at_full_torque",
+     "value": 75.0,
+     "unit": "rpm",
+     "basis": "knee of the torque-speed curve in the maker's training package",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "booster_robotics_t1_ankle_joint",
+   "vendor": "Booster Robotics",
+   "name": "T1 ankle joint",
+   "sources": [
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/actuator.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Booster's own training package: torque-speed curve and inertia per joint module"
+    },
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/booster_t1.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Which module drives which joint"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "T_peak_Nm": 43,
+   "speed_noload_rpm": 116.0,
+   "J_out_kgm2": 0.0339552,
+   "images": [],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "mass_unknown",
+    "converted_units"
+   ],
+   "notes": "Ankle joint of the T1 humanoid, sold as a spare; two work together on each foot. Booster's training software calls the module E4315: up to 43 N*m until about 80 rpm, then falling to zero at 116 rpm. Weight, size and gear ratio are not published.",
+   "gear": "other",
+   "country": "CN",
+   "specs_extra": [
+    {
+     "key": "speed_at_full_torque",
+     "value": 80.0,
+     "unit": "rpm",
+     "basis": "knee of the torque-speed curve in the maker's training package",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "booster_robotics_t1_head_joint",
+   "vendor": "Booster Robotics",
+   "name": "T1 head joint",
+   "sources": [
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/actuator.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Booster's own training package: torque-speed curve and inertia per joint module"
+    },
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/booster_t1.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Which module drives which joint"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "T_peak_Nm": 7,
+   "speed_noload_rpm": 400.0,
+   "J_out_kgm2": 0.0018,
+   "images": [],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "mass_unknown",
+    "converted_units"
+   ],
+   "notes": "Head joint of the T1 humanoid, sold as a spare. Booster's training software calls the module DM4310: up to 7 N*m until about 250 rpm, then falling to zero at 400 rpm. Weight, size and gear ratio are not published.",
+   "gear": "other",
+   "country": "CN",
+   "specs_extra": [
+    {
+     "key": "speed_at_full_torque",
+     "value": 250.0,
+     "unit": "rpm",
+     "basis": "knee of the torque-speed curve in the maker's training package",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "booster_robotics_t1_knee_joint",
+   "vendor": "Booster Robotics",
+   "name": "T1 knee joint",
+   "sources": [
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/actuator.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Booster's own training package: torque-speed curve and inertia per joint module"
+    },
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/booster_t1.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Which module drives which joint"
+    },
+    {
+     "url": "https://www.bipedal.de/Booster-Robotics-T1-Kniegelenk",
+     "kind": "store",
+     "accessed": "2026-12-22",
+     "note": "Reseller page with photographs"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "T_peak_Nm": 130.5,
+   "speed_noload_rpm": 140.9,
+   "J_out_kgm2": 0.0636012,
+   "images": [
+    {
+     "url": "https://www.bipedal.de/media/image/product/16/lg/booster-robotics-t1-kniegelenk.jpg",
+     "page": "https://www.bipedal.de/Booster-Robotics-T1-Kniegelenk",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.bipedal.de/media/image/product/16/lg/booster-robotics-t1-kniegelenk~2.jpg",
+     "page": "https://www.bipedal.de/Booster-Robotics-T1-Kniegelenk",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.bipedal.de/media/image/product/16/lg/booster-robotics-t1-kniegelenk~3.jpg",
+     "page": "https://www.bipedal.de/Booster-Robotics-T1-Kniegelenk",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "mass_unknown",
+    "converted_units"
+   ],
+   "notes": "Knee joint of the T1 humanoid, sold as a spare. Booster's training software calls the module E8116: up to 130.5 N*m until about 64 rpm, then falling to zero at 141 rpm. Weight, size and gear ratio are not published.",
+   "gear": "other",
+   "country": "CN",
+   "specs_extra": [
+    {
+     "key": "speed_at_full_torque",
+     "value": 64.1,
+     "unit": "rpm",
+     "basis": "knee of the torque-speed curve in the maker's training package",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "booster_robotics_t1_hip_joint_ar",
+   "vendor": "Booster Robotics",
+   "name": "T1 hip joint AR",
+   "sources": [
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/actuator.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Booster's own training package: torque-speed curve and inertia per joint module"
+    },
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/booster_t1.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Which module drives which joint"
+    },
+    {
+     "url": "https://www.bipedal.de/Booster-Robotics-T1-Hueftgelenk-AR",
+     "kind": "store",
+     "accessed": "2026-12-22",
+     "note": "Reseller page with photographs"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "T_peak_Nm": 68,
+   "speed_noload_rpm": 140.0,
+   "J_out_kgm2": 0.0478125,
+   "images": [
+    {
+     "url": "https://www.bipedal.de/media/image/product/14/lg/booster-robotics-t1-hueftgelenk-ar.jpg",
+     "page": "https://www.bipedal.de/Booster-Robotics-T1-Hueftgelenk-AR",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.bipedal.de/media/image/product/14/lg/booster-robotics-t1-hueftgelenk-ar~2.jpg",
+     "page": "https://www.bipedal.de/Booster-Robotics-T1-Hueftgelenk-AR",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.bipedal.de/media/image/product/14/lg/booster-robotics-t1-hueftgelenk-ar~3.jpg",
+     "page": "https://www.bipedal.de/Booster-Robotics-T1-Hueftgelenk-AR",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "mass_unknown",
+    "converted_units"
+   ],
+   "notes": "Smaller hip joint of the T1 humanoid, sold as a spare. Booster's training software calls the module E6408: up to 68 N*m until about 18 rpm, then falling to zero at 140 rpm. The reseller sells this spare for hip abduction and rotation, the joint where that software uses the E6408. Weight, size and gear ratio are not published.",
+   "gear": "other",
+   "country": "CN",
+   "specs_extra": [
+    {
+     "key": "speed_at_full_torque",
+     "value": 18.0,
+     "unit": "rpm",
+     "basis": "knee of the torque-speed curve in the maker's training package",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "booster_robotics_t1_hip_joint_b",
+   "vendor": "Booster Robotics",
+   "name": "T1 hip joint B",
+   "sources": [
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/actuator.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Booster's own training package: torque-speed curve and inertia per joint module"
+    },
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/booster_t1.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Which module drives which joint"
+    },
+    {
+     "url": "https://www.bipedal.de/Booster-Robotics-T1-Hueftgelenk-B",
+     "kind": "store",
+     "accessed": "2026-12-22",
+     "note": "Reseller page with photographs"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "T_peak_Nm": 98.8,
+   "speed_noload_rpm": 146.0,
+   "J_out_kgm2": 0.0523908,
+   "images": [
+    {
+     "url": "https://www.bipedal.de/media/image/product/15/lg/booster-robotics-t1-hueftgelenk-b.jpg",
+     "page": "https://www.bipedal.de/Booster-Robotics-T1-Hueftgelenk-B",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.bipedal.de/media/image/product/15/lg/booster-robotics-t1-hueftgelenk-b~2.jpg",
+     "page": "https://www.bipedal.de/Booster-Robotics-T1-Hueftgelenk-B",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.bipedal.de/media/image/product/15/lg/booster-robotics-t1-hueftgelenk-b~3.jpg",
+     "page": "https://www.bipedal.de/Booster-Robotics-T1-Hueftgelenk-B",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "mass_unknown",
+    "converted_units"
+   ],
+   "notes": "Larger hip joint of the T1 humanoid, sold as a spare. Booster's training software calls the module E8112: up to 98.8 N*m until about 72 rpm, then falling to zero at 146 rpm. The reseller sells this spare for hip flexion, the joint where that software uses the E8112. Weight, size and gear ratio are not published.",
+   "gear": "other",
+   "country": "CN",
+   "specs_extra": [
+    {
+     "key": "speed_at_full_torque",
+     "value": 71.9,
+     "unit": "rpm",
+     "basis": "knee of the torque-speed curve in the maker's training package",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "booster_robotics_e6416",
+   "vendor": "Booster Robotics",
+   "name": "E6416 (K1 knee)",
+   "sources": [
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/actuator.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Booster's own training package: torque-speed curve and inertia per joint module"
+    },
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/booster_k1.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Which module drives which joint"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "T_peak_Nm": 112,
+   "speed_noload_rpm": 120.0,
+   "J_out_kgm2": 0.095625,
+   "images": [],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "mass_unknown",
+    "not_sold_separately",
+    "price_unknown",
+    "converted_units"
+   ],
+   "notes": "Knee joint of the small K1 humanoid. Booster's training software calls the module E6416: up to 112 N*m until about 20 rpm, then falling to zero at 120 rpm. Weight, size and gear ratio are not published.",
+   "gear": "other",
+   "country": "CN",
+   "specs_extra": [
+    {
+     "key": "speed_at_full_torque",
+     "value": 20.0,
+     "unit": "rpm",
+     "basis": "knee of the torque-speed curve in the maker's training package",
+     "src": 0
+    }
+   ],
+   "seller_role": "maker"
+  },
+  {
+   "id": "booster_robotics_b4522_35",
+   "vendor": "Booster Robotics",
+   "name": "B4522-35 (T2 wrist and head)",
+   "sources": [
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/actuator.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Booster's own training package: torque-speed curve and inertia per joint module"
+    },
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/booster_t2.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Which module drives which joint"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "T_peak_Nm": 22,
+   "speed_noload_rpm": 177,
+   "J_out_kgm2": 0.007209,
+   "images": [],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "mass_unknown",
+    "not_sold_separately",
+    "price_unknown"
+   ],
+   "notes": "Wrist and head joint of the T2 humanoid. Booster's training software calls the module B4522-35: up to 22 N*m until about 122 rpm, then falling to zero at 177 rpm. Weight, size and gear ratio are not published.",
+   "gear": "other",
+   "country": "CN",
+   "specs_extra": [
+    {
+     "key": "speed_at_full_torque",
+     "value": 122,
+     "unit": "rpm",
+     "basis": "knee of the torque-speed curve in the maker's training package",
+     "src": 0
+    }
+   ],
+   "seller_role": "maker"
+  },
+  {
+   "id": "booster_robotics_b6025_24",
+   "vendor": "Booster Robotics",
+   "name": "B6025-24 (T2 arm, waist and ankle)",
+   "sources": [
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/actuator.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Booster's own training package: torque-speed curve and inertia per joint module"
+    },
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/booster_t2.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Which module drives which joint"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "T_peak_Nm": 60,
+   "speed_noload_rpm": 227,
+   "J_out_kgm2": 0.0137,
+   "images": [],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "mass_unknown",
+    "not_sold_separately",
+    "price_unknown"
+   ],
+   "notes": "Joint used in the shoulder roll, elbow, waist and ankles of the T2 humanoid. Booster's training software calls the module B6025-24: up to 60 N*m until about 123 rpm, then falling to zero at 227 rpm. Weight, size and gear ratio are not published.",
+   "gear": "other",
+   "country": "CN",
+   "specs_extra": [
+    {
+     "key": "speed_at_full_torque",
+     "value": 123,
+     "unit": "rpm",
+     "basis": "knee of the torque-speed curve in the maker's training package",
+     "src": 0
+    }
+   ],
+   "seller_role": "maker"
+  },
+  {
+   "id": "booster_robotics_b6030_24",
+   "vendor": "Booster Robotics",
+   "name": "B6030-24 (T2 shoulder)",
+   "sources": [
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/actuator.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Booster's own training package: torque-speed curve and inertia per joint module"
+    },
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/booster_t2.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Which module drives which joint"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "T_peak_Nm": 74,
+   "speed_noload_rpm": 224,
+   "J_out_kgm2": 0.017,
+   "images": [],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "mass_unknown",
+    "not_sold_separately",
+    "price_unknown"
+   ],
+   "notes": "Shoulder pitch joint of the T2 humanoid. Booster's training software calls the module B6030-24: up to 74 N*m until about 110 rpm, then falling to zero at 224 rpm. Weight, size and gear ratio are not published.",
+   "gear": "other",
+   "country": "CN",
+   "specs_extra": [
+    {
+     "key": "speed_at_full_torque",
+     "value": 110,
+     "unit": "rpm",
+     "basis": "knee of the torque-speed curve in the maker's training package",
+     "src": 0
+    }
+   ],
+   "seller_role": "maker"
+  },
+  {
+   "id": "booster_robotics_b7629_22",
+   "vendor": "Booster Robotics",
+   "name": "B7629-22 (T2 leg)",
+   "sources": [
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/actuator.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Booster's own training package: torque-speed curve and inertia per joint module"
+    },
+    {
+     "url": "https://github.com/BoosterRobotics/booster_train/blob/HEAD/source/booster_train/booster_train/assets/robots/booster_t2.py",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Which module drives which joint"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "speed_noload_rpm": 0,
+    "J_out_kgm2": 0
+   },
+   "T_peak_Nm": 135,
+   "speed_noload_rpm": 200,
+   "J_out_kgm2": 0.0281,
+   "images": [],
+   "flags": [
+    "peak_basis_unknown",
+    "peak_from_simulation_limit",
+    "mass_unknown",
+    "not_sold_separately",
+    "price_unknown"
+   ],
+   "notes": "Hip, knee and waist-yaw joint of the T2 humanoid. Booster's training software calls the module B7629-22: up to 135 N*m until about 59 rpm, then falling to zero at 200 rpm. Weight, size and gear ratio are not published.",
+   "gear": "other",
+   "country": "CN",
+   "specs_extra": [
+    {
+     "key": "speed_at_full_torque",
+     "value": 59,
+     "unit": "rpm",
+     "basis": "knee of the torque-speed curve in the maker's training package",
+     "src": 0
+    }
+   ],
+   "seller_role": "maker"
+  },
+  {
+   "id": "unitree_n7520_22p5",
+   "vendor": "Unitree",
+   "name": "N7520-22.5",
+   "sources": [
+    {
+     "url": "https://www.china-amass.net/news/deep-dismantling-of-unitree-g1-knee-joint-actuator-full-analysis-of-120-n%c2%b7m-torque-twostage-planetary-reduction-and-dual-encoders/",
+     "kind": "teardown",
+     "accessed": "2026-12-22",
+     "note": "Connector maker's write-up of a third-party knee teardown"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0,
+    "pole_pairs": 0
+   },
+   "mass_g": 1000,
+   "pole_pairs": 8,
+   "images": [],
+   "flags": [
+    "doubt:mass_g",
+    "derived:pole_pairs"
+   ],
+   "notes": "A teardown of the G1 knee put this joint at about 1 kg, with an 18-slot, 16-pole motor, a two-stage planetary gear, encoders on both sides and a hollow shaft for cables.",
+   "work_notes": "Matched to N7520-22.5 by the 22.5:1 ratio and the knee position; the article does not print the motor code. Pole pairs = 16 poles / 2."
+  },
+  {
+   "id": "unitree_go2hv",
+   "vendor": "Unitree",
+   "name": "Go2 HV joint motor",
+   "sources": [
+    {
+     "url": "https://www.simplexitypd.com/blog/unitree-go2-motor-teardown/",
+     "kind": "teardown",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "pole_pairs": 0
+   },
+   "ratio": 6.22,
+   "OD_mm": 96,
+   "L_mm": 40,
+   "pole_pairs": 21,
+   "images": [
+    {
+     "url": "https://www.simplexitypd.com/wp-content/uploads/2025/07/Picture21.png",
+     "page": "https://www.simplexitypd.com/blog/unitree-go2-motor-teardown/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:OD_mm",
+    "doubt:L_mm",
+    "doubt:ratio",
+    "derived:ratio"
+   ],
+   "notes": "An engineering firm took a Go2 joint apart: about 96 mm across and 40 mm deep, with a one-stage planetary gear (9-tooth sun, 47-tooth ring, 6.22:1) and a 36-slot, 42-pole motor with its magnets on the outside.",
+   "gear": "planetary",
+   "work_notes": "The teardown does not say which of the twelve joints it was."
+  },
+  {
+   "id": "universal_robots_cb3_e_series_joint_size_0",
+   "vendor": "Universal Robots",
+   "name": "CB3 / e-Series joint, size 0",
+   "sources": [
+    {
+     "url": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.universal-robots.com/media/1820275/g5_size0_wrist1_joint.png",
+     "page": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.universal-robots.com/media/1820274/g5_size0_wrist3_joint.png",
+     "page": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.universal-robots.com/media/1820281/g3_size0_joint.png",
+     "page": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": ""
+  },
+  {
+   "id": "universal_robots_cb3_e_series_joint_size_1",
+   "vendor": "Universal Robots",
+   "name": "CB3 / e-Series joint, size 1",
+   "sources": [
+    {
+     "url": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.universal-robots.com/media/1820272/g5_size1_joint.png",
+     "page": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.universal-robots.com/media/1820282/g3_size1_joint.png",
+     "page": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": ""
+  },
+  {
+   "id": "universal_robots_cb3_e_series_joint_size_2",
+   "vendor": "Universal Robots",
+   "name": "CB3 / e-Series joint, size 2",
+   "sources": [
+    {
+     "url": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.universal-robots.com/media/1820278/g5_size2_joint.png",
+     "page": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.universal-robots.com/media/1820284/g3_size2_joint.png",
+     "page": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": ""
+  },
+  {
+   "id": "universal_robots_cb3_e_series_joint_size_3",
+   "vendor": "Universal Robots",
+   "name": "CB3 / e-Series joint, size 3",
+   "sources": [
+    {
+     "url": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.universal-robots.com/media/1820277/g5_size3_joint.png",
+     "page": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.universal-robots.com/media/1820285/g3_size3_joint.png",
+     "page": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": ""
+  },
+  {
+   "id": "universal_robots_cb3_e_series_joint_size_4",
+   "vendor": "Universal Robots",
+   "name": "CB3 / e-Series joint, size 4",
+   "sources": [
+    {
+     "url": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.universal-robots.com/media/1820276/g5_size4_joint.png",
+     "page": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.universal-robots.com/media/1820286/g3_size4_joint.png",
+     "page": "https://www.universal-robots.com/articles/ur/robot-care-maintenance/compatibility-of-joints-cb-series-cb3-and-e-series/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": ""
+  },
+  {
+   "id": "maxon_hpj_dt38s_wga14",
+   "vendor": "maxon",
+   "name": "HPJ DT38S-WGA14",
+   "sources": [
+    {
+     "url": "https://www.maxongroup.com/en/market-solutions/mobility-solutions/robotics",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.maxongroup.com/assets/public/caas/v1/media/243852/data/b644b6f3c477d701cf4211f35da5b6bc/landscape_ratio4x3/768/maxon-product-recommendation-hpj-module.png",
+     "page": "https://www.maxongroup.com/en/market-solutions/mobility-solutions/robotics",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_product_family"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "maxon_hpj_dt38m_wgu14",
+   "vendor": "maxon",
+   "name": "HPJ DT38M-WGU14",
+   "sources": [
+    {
+     "url": "https://www.maxongroup.com/en/market-solutions/mobility-solutions/robotics",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.maxongroup.com/assets/public/caas/v1/media/243852/data/b644b6f3c477d701cf4211f35da5b6bc/landscape_ratio4x3/768/maxon-product-recommendation-hpj-module.png",
+     "page": "https://www.maxongroup.com/en/market-solutions/mobility-solutions/robotics",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_product_family"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "maxon_hpj_dt50s_wga20",
+   "vendor": "maxon",
+   "name": "HPJ DT50S-WGA20",
+   "sources": [
+    {
+     "url": "https://www.maxongroup.com/en/market-solutions/mobility-solutions/robotics",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.maxongroup.com/assets/public/caas/v1/media/243852/data/b644b6f3c477d701cf4211f35da5b6bc/landscape_ratio4x3/768/maxon-product-recommendation-hpj-module.png",
+     "page": "https://www.maxongroup.com/en/market-solutions/mobility-solutions/robotics",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_product_family"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "maxon_hpj_dt50m_wgu20",
+   "vendor": "maxon",
+   "name": "HPJ DT50M-WGU20",
+   "sources": [
+    {
+     "url": "https://www.maxongroup.com/en/market-solutions/mobility-solutions/robotics",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.maxongroup.com/assets/public/caas/v1/media/243852/data/b644b6f3c477d701cf4211f35da5b6bc/landscape_ratio4x3/768/maxon-product-recommendation-hpj-module.png",
+     "page": "https://www.maxongroup.com/en/market-solutions/mobility-solutions/robotics",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_product_family"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "maxon_hpj_dt65s_wga25",
+   "vendor": "maxon",
+   "name": "HPJ DT65S-WGA25",
+   "sources": [
+    {
+     "url": "https://www.maxongroup.com/assets/public/caas/v1/media/245770/data/a8da7a323e29e16421fcd5c4280f0102/whitepaper-flyer-robotics-products-and-services-en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22",
+     "note": "Robotics flyer rev. 1.4, September 2024"
+    },
+    {
+     "url": "https://www.maxongroup.com/en/market-solutions/mobility-solutions/robotics",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0
+   },
+   "OD_mm": 114,
+   "L_mm": 90,
+   "mass_g": 2600,
+   "T_peak_Nm": 123,
+   "speed_max_rpm": 72.6,
+   "Kt_motor_NmA": 0.0881,
+   "R_ohm": 0.33,
+   "images": [
+    {
+     "url": "https://www.maxongroup.com/assets/public/caas/v1/media/243852/data/b644b6f3c477d701cf4211f35da5b6bc/landscape_ratio4x3/768/maxon-product-recommendation-hpj-module.png",
+     "page": "https://www.maxongroup.com/en/market-solutions/mobility-solutions/robotics",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "price_unknown",
+    "converted_units",
+    "availability_unknown",
+    "image_shows_product_family"
+   ],
+   "notes": "Hollow-shaft robot joint with a strain-wave gear, two encoders and an output bearing. Peak torque runs from 69 to 123 N*m and top speed from 23 to 73 rpm depending on the gear ratio, which maxon does not print. The September 2025 flyer no longer lists this size as a joint, so ask before planning around it.",
+   "gear": "strain_wave",
+   "country": "CH",
+   "hollow": true,
+   "Kt_basis": "motor",
+   "R_basis": "LL",
+   "integration": [
+    "encoder_motor",
+    "encoder_output"
+   ],
+   "seller_role": "maker",
+   "motor_ref": {
+    "motor_id": null,
+    "how": "vendor_states",
+    "note": "maxon EC frameless DT65S, named in the model code"
+   },
+   "buy": "rfq",
+   "price_route": "rfq",
+   "specs_extra": [
+    {
+     "key": "peak_joint_torque_repetitive_low",
+     "value": 69,
+     "unit": "N*m",
+     "basis": "low end of the published range, depends on gear ratio",
+     "src": 0
+    },
+    {
+     "key": "peak_joint_velocity_low",
+     "value": 2.4,
+     "unit": "rad/s",
+     "basis": "low end of the published range",
+     "src": 0
+    }
+   ],
+   "work_notes": "Gear type follows the maker's other HPJ rows on file. Torque constant is the FOC amplitude value."
+  },
+  {
+   "id": "harmonic_drive_se_hha_17a_50",
+   "vendor": "Harmonic Drive SE",
+   "name": "HHA-17A-50",
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Produktbroschueren/Hygienic_Design_Actuator_EN_1059496.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0
+   },
+   "ratio": 50,
+   "OD_mm": 122,
+   "L_mm": 120.9,
+   "bore_mm": 18,
+   "mass_g": 6450,
+   "T_rated_Nm": 34,
+   "T_peak_Nm": 44,
+   "speed_max_rpm": 146,
+   "I_rated_A": 1.9,
+   "I_peak_A": 2.8,
+   "Kt_motor_NmA": 0.38,
+   "R_ohm": 4.0,
+   "L_mH": 3.1,
+   "pole_pairs": 8,
+   "J_out_kgm2": 0.225,
+   "J_rotor_kgm2": 9e-05,
+   "voltage_V": 560,
+   "voltage_max_V": 680,
+   "temp_ambient_max_C": 40,
+   "images": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/_processed_/1/4/csm_HHA_360_00000_c78cfddcb0.webp",
+     "page": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/_processed_/1/4/csm_HHA_360_00024_b867bb3ae4.webp",
+     "page": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "price_unknown",
+    "peak_duration_unknown",
+    "T_rated_is_continuous_stall",
+    "drive_external",
+    "from_drawing:OD_mm",
+    "from_drawing:L_mm",
+    "image_shows_product_family",
+    "peak_basis_unknown"
+   ],
+   "notes": "Stainless-steel, washdown-proof (IP69K) actuator with a hollow shaft, size 17 at 50:1, made for food and pharma machines. Runs from a 560 V DC bus and needs a separate servo drive. The length is the body from the mounting flange to the rear cover; the output hub sticks out further.",
+   "gear": "strain_wave",
+   "country": "DE",
+   "hollow": true,
+   "I_basis": "rms",
+   "Kt_basis": "motor",
+   "R_basis": "LL",
+   "ip_rating": "IP69K",
+   "integration": [
+    "encoder_motor"
+   ],
+   "seller_role": "maker",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "specs_extra": [
+    {
+     "key": "brake_holding_torque",
+     "value": 36,
+     "unit": "N*m",
+     "basis": "optional brake, at the output",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 6.8,
+     "unit": "kg",
+     "basis": "with brake",
+     "src": 0
+    },
+    {
+     "key": "gear_rated_torque",
+     "value": 21,
+     "unit": "N*m",
+     "basis": "gear set, for wave-generator life at 2000 rpm",
+     "src": 0
+    },
+    {
+     "key": "I_peak_duration",
+     "value": 2,
+     "unit": "s",
+     "basis": "duration the maker gives for the maximum current",
+     "src": 0
+    }
+   ],
+   "work_notes": "Speed and inertia are for the SIH/MIH encoder versions, without brake. The pictures show the series, not a named size."
+  },
+  {
+   "id": "harmonic_drive_se_hha_17a_100",
+   "vendor": "Harmonic Drive SE",
+   "name": "HHA-17A-100",
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Produktbroschueren/Hygienic_Design_Actuator_EN_1059496.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0
+   },
+   "ratio": 100,
+   "OD_mm": 122,
+   "L_mm": 120.9,
+   "bore_mm": 18,
+   "mass_g": 6450,
+   "T_rated_Nm": 51,
+   "T_peak_Nm": 70,
+   "speed_max_rpm": 73,
+   "I_rated_A": 1.4,
+   "I_peak_A": 2.2,
+   "Kt_motor_NmA": 0.38,
+   "R_ohm": 4.0,
+   "L_mH": 3.1,
+   "pole_pairs": 8,
+   "J_out_kgm2": 0.9,
+   "J_rotor_kgm2": 9e-05,
+   "voltage_V": 560,
+   "voltage_max_V": 680,
+   "temp_ambient_max_C": 40,
+   "images": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/_processed_/1/4/csm_HHA_360_00000_c78cfddcb0.webp",
+     "page": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/_processed_/1/4/csm_HHA_360_00024_b867bb3ae4.webp",
+     "page": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "price_unknown",
+    "peak_duration_unknown",
+    "T_rated_is_continuous_stall",
+    "drive_external",
+    "from_drawing:OD_mm",
+    "from_drawing:L_mm",
+    "image_shows_product_family",
+    "peak_basis_unknown"
+   ],
+   "notes": "Stainless-steel, washdown-proof (IP69K) actuator with a hollow shaft, size 17 at 100:1, made for food and pharma machines. Runs from a 560 V DC bus and needs a separate servo drive. The length is the body from the mounting flange to the rear cover; the output hub sticks out further.",
+   "gear": "strain_wave",
+   "country": "DE",
+   "hollow": true,
+   "I_basis": "rms",
+   "Kt_basis": "motor",
+   "R_basis": "LL",
+   "ip_rating": "IP69K",
+   "integration": [
+    "encoder_motor"
+   ],
+   "seller_role": "maker",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "specs_extra": [
+    {
+     "key": "brake_holding_torque",
+     "value": 70,
+     "unit": "N*m",
+     "basis": "optional brake, at the output",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 6.8,
+     "unit": "kg",
+     "basis": "with brake",
+     "src": 0
+    },
+    {
+     "key": "gear_rated_torque",
+     "value": 31,
+     "unit": "N*m",
+     "basis": "gear set, for wave-generator life at 2000 rpm",
+     "src": 0
+    },
+    {
+     "key": "I_peak_duration",
+     "value": 2,
+     "unit": "s",
+     "basis": "duration the maker gives for the maximum current",
+     "src": 0
+    }
+   ],
+   "work_notes": "Speed and inertia are for the SIH/MIH encoder versions, without brake. The pictures show the series, not a named size."
+  },
+  {
+   "id": "harmonic_drive_se_hha_20a_50",
+   "vendor": "Harmonic Drive SE",
+   "name": "HHA-20A-50",
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Produktbroschueren/Hygienic_Design_Actuator_EN_1059496.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0
+   },
+   "ratio": 50,
+   "OD_mm": 125,
+   "L_mm": 132.9,
+   "bore_mm": 18,
+   "mass_g": 7200,
+   "T_rated_Nm": 44,
+   "T_peak_Nm": 73,
+   "speed_max_rpm": 130,
+   "I_rated_A": 2.5,
+   "I_peak_A": 4.5,
+   "Kt_motor_NmA": 0.38,
+   "R_ohm": 4.0,
+   "L_mH": 3.1,
+   "pole_pairs": 8,
+   "J_out_kgm2": 0.25,
+   "J_rotor_kgm2": 0.0001,
+   "voltage_V": 560,
+   "voltage_max_V": 680,
+   "temp_ambient_max_C": 40,
+   "images": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/_processed_/1/4/csm_HHA_360_00000_c78cfddcb0.webp",
+     "page": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/_processed_/1/4/csm_HHA_360_00024_b867bb3ae4.webp",
+     "page": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "price_unknown",
+    "peak_duration_unknown",
+    "T_rated_is_continuous_stall",
+    "drive_external",
+    "from_drawing:OD_mm",
+    "from_drawing:L_mm",
+    "image_shows_product_family",
+    "peak_basis_unknown"
+   ],
+   "notes": "Stainless-steel, washdown-proof (IP69K) actuator with a hollow shaft, size 20 at 50:1, made for food and pharma machines. Runs from a 560 V DC bus and needs a separate servo drive. The length is the body from the mounting flange to the rear cover; the output hub sticks out further.",
+   "gear": "strain_wave",
+   "country": "DE",
+   "hollow": true,
+   "I_basis": "rms",
+   "Kt_basis": "motor",
+   "R_basis": "LL",
+   "ip_rating": "IP69K",
+   "integration": [
+    "encoder_motor"
+   ],
+   "seller_role": "maker",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "specs_extra": [
+    {
+     "key": "brake_holding_torque",
+     "value": 36,
+     "unit": "N*m",
+     "basis": "optional brake, at the output",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 8.0,
+     "unit": "kg",
+     "basis": "with brake",
+     "src": 0
+    },
+    {
+     "key": "gear_rated_torque",
+     "value": 33,
+     "unit": "N*m",
+     "basis": "gear set, for wave-generator life at 2000 rpm",
+     "src": 0
+    },
+    {
+     "key": "I_peak_duration",
+     "value": 2,
+     "unit": "s",
+     "basis": "duration the maker gives for the maximum current",
+     "src": 0
+    }
+   ],
+   "work_notes": "Speed and inertia are for the SIH/MIH encoder versions, without brake. The pictures show the series, not a named size."
+  },
+  {
+   "id": "harmonic_drive_se_hha_20a_100",
+   "vendor": "Harmonic Drive SE",
+   "name": "HHA-20A-100",
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Produktbroschueren/Hygienic_Design_Actuator_EN_1059496.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0
+   },
+   "ratio": 100,
+   "OD_mm": 125,
+   "L_mm": 132.9,
+   "bore_mm": 18,
+   "mass_g": 7200,
+   "T_rated_Nm": 64,
+   "T_peak_Nm": 107,
+   "speed_max_rpm": 65,
+   "I_rated_A": 1.8,
+   "I_peak_A": 3.3,
+   "Kt_motor_NmA": 0.38,
+   "R_ohm": 4.0,
+   "L_mH": 3.1,
+   "pole_pairs": 8,
+   "J_out_kgm2": 1.0,
+   "J_rotor_kgm2": 0.0001,
+   "voltage_V": 560,
+   "voltage_max_V": 680,
+   "temp_ambient_max_C": 40,
+   "images": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/_processed_/1/4/csm_HHA_360_00000_c78cfddcb0.webp",
+     "page": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/_processed_/1/4/csm_HHA_360_00024_b867bb3ae4.webp",
+     "page": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "price_unknown",
+    "peak_duration_unknown",
+    "T_rated_is_continuous_stall",
+    "drive_external",
+    "from_drawing:OD_mm",
+    "from_drawing:L_mm",
+    "image_shows_product_family",
+    "peak_basis_unknown"
+   ],
+   "notes": "Stainless-steel, washdown-proof (IP69K) actuator with a hollow shaft, size 20 at 100:1, made for food and pharma machines. Runs from a 560 V DC bus and needs a separate servo drive. The length is the body from the mounting flange to the rear cover; the output hub sticks out further.",
+   "gear": "strain_wave",
+   "country": "DE",
+   "hollow": true,
+   "I_basis": "rms",
+   "Kt_basis": "motor",
+   "R_basis": "LL",
+   "ip_rating": "IP69K",
+   "integration": [
+    "encoder_motor"
+   ],
+   "seller_role": "maker",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "specs_extra": [
+    {
+     "key": "brake_holding_torque",
+     "value": 72,
+     "unit": "N*m",
+     "basis": "optional brake, at the output",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 8.0,
+     "unit": "kg",
+     "basis": "with brake",
+     "src": 0
+    },
+    {
+     "key": "gear_rated_torque",
+     "value": 52,
+     "unit": "N*m",
+     "basis": "gear set, for wave-generator life at 2000 rpm",
+     "src": 0
+    },
+    {
+     "key": "I_peak_duration",
+     "value": 2,
+     "unit": "s",
+     "basis": "duration the maker gives for the maximum current",
+     "src": 0
+    }
+   ],
+   "work_notes": "Speed and inertia are for the SIH/MIH encoder versions, without brake. The pictures show the series, not a named size."
+  },
+  {
+   "id": "harmonic_drive_se_hha_20a_160",
+   "vendor": "Harmonic Drive SE",
+   "name": "HHA-20A-160",
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Produktbroschueren/Hygienic_Design_Actuator_EN_1059496.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0
+   },
+   "ratio": 160,
+   "OD_mm": 125,
+   "L_mm": 132.9,
+   "bore_mm": 18,
+   "mass_g": 7200,
+   "T_rated_Nm": 64,
+   "T_peak_Nm": 120,
+   "speed_max_rpm": 41,
+   "I_rated_A": 1.2,
+   "I_peak_A": 2.4,
+   "Kt_motor_NmA": 0.38,
+   "R_ohm": 4.0,
+   "L_mH": 3.1,
+   "pole_pairs": 8,
+   "J_out_kgm2": 2.56,
+   "J_rotor_kgm2": 0.0001,
+   "voltage_V": 560,
+   "voltage_max_V": 680,
+   "temp_ambient_max_C": 40,
+   "images": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/_processed_/1/4/csm_HHA_360_00000_c78cfddcb0.webp",
+     "page": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/_processed_/1/4/csm_HHA_360_00024_b867bb3ae4.webp",
+     "page": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "price_unknown",
+    "peak_duration_unknown",
+    "T_rated_is_continuous_stall",
+    "drive_external",
+    "from_drawing:OD_mm",
+    "from_drawing:L_mm",
+    "image_shows_product_family",
+    "peak_basis_unknown"
+   ],
+   "notes": "Stainless-steel, washdown-proof (IP69K) actuator with a hollow shaft, size 20 at 160:1, made for food and pharma machines. Runs from a 560 V DC bus and needs a separate servo drive. The length is the body from the mounting flange to the rear cover; the output hub sticks out further.",
+   "gear": "strain_wave",
+   "country": "DE",
+   "hollow": true,
+   "I_basis": "rms",
+   "Kt_basis": "motor",
+   "R_basis": "LL",
+   "ip_rating": "IP69K",
+   "integration": [
+    "encoder_motor"
+   ],
+   "seller_role": "maker",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "specs_extra": [
+    {
+     "key": "brake_holding_torque",
+     "value": 120,
+     "unit": "N*m",
+     "basis": "optional brake, at the output",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 8.0,
+     "unit": "kg",
+     "basis": "with brake",
+     "src": 0
+    },
+    {
+     "key": "gear_rated_torque",
+     "value": 52,
+     "unit": "N*m",
+     "basis": "gear set, for wave-generator life at 2000 rpm",
+     "src": 0
+    },
+    {
+     "key": "I_peak_duration",
+     "value": 2,
+     "unit": "s",
+     "basis": "duration the maker gives for the maximum current",
+     "src": 0
+    }
+   ],
+   "work_notes": "Speed and inertia are for the SIH/MIH encoder versions, without brake. The pictures show the series, not a named size."
+  },
+  {
+   "id": "harmonic_drive_se_hha_25a_50",
+   "vendor": "Harmonic Drive SE",
+   "name": "HHA-25A-50",
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Produktbroschueren/Hygienic_Design_Actuator_EN_1059496.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "ratio": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "mass_g": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_out_kgm2": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0,
+    "voltage_max_V": 0,
+    "temp_ambient_max_C": 0
+   },
+   "ratio": 50,
+   "OD_mm": 145,
+   "L_mm": 149.6,
+   "bore_mm": 27,
+   "mass_g": 9800,
+   "T_rated_Nm": 72,
+   "T_peak_Nm": 127,
+   "speed_max_rpm": 112,
+   "I_rated_A": 2.2,
+   "I_peak_A": 4.1,
+   "Kt_motor_NmA": 0.74,
+   "R_ohm": 5.84,
+   "L_mH": 7.5,
+   "pole_pairs": 8,
+   "J_out_kgm2": 0.69,
+   "J_rotor_kgm2": 0.000276,
+   "voltage_V": 560,
+   "voltage_max_V": 680,
+   "temp_ambient_max_C": 40,
+   "images": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/_processed_/1/4/csm_HHA_360_00000_c78cfddcb0.webp",
+     "page": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/_processed_/1/4/csm_HHA_360_00024_b867bb3ae4.webp",
+     "page": "https://harmonicdrive.de/en/products/servo-actuators-with-hollow-shaft/hha",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "price_unknown",
+    "peak_duration_unknown",
+    "T_rated_is_continuous_stall",
+    "drive_external",
+    "from_drawing:OD_mm",
+    "from_drawing:L_mm",
+    "doubt:bore_mm",
+    "image_shows_product_family",
+    "peak_basis_unknown"
+   ],
+   "notes": "Stainless-steel, washdown-proof (IP69K) actuator with a hollow shaft, size 25 at 50:1, made for food and pharma machines. Runs from a 560 V DC bus and needs a separate servo drive. The length is the body from the mounting flange to the rear cover; the output hub sticks out further. The table gives a 27 mm hollow shaft while the drawing shows 26 mm.",
+   "gear": "strain_wave",
+   "country": "DE",
+   "hollow": true,
+   "I_basis": "rms",
+   "Kt_basis": "motor",
+   "R_basis": "LL",
+   "ip_rating": "IP69K",
+   "integration": [
+    "encoder_motor"
+   ],
+   "seller_role": "maker",
+   "buy": "rfq",
+   "price_route": "rfq",
+   "specs_extra": [
+    {
+     "key": "brake_holding_torque",
+     "value": 72,
+     "unit": "N*m",
+     "basis": "optional brake, at the output",
+     "src": 0
+    },
+    {
+     "key": "mass_with_brake",
+     "value": 10.6,
+     "unit": "kg",
+     "basis": "with brake",
+     "src": 0
+    },
+    {
+     "key": "gear_rated_torque",
+     "value": 51,
+     "unit": "N*m",
+     "basis": "gear set, for wave-generator life at 2000 rpm",
+     "src": 0
+    },
+    {
+     "key": "I_peak_duration",
+     "value": 2,
+     "unit": "s",
+     "basis": "duration the maker gives for the maximum current",
+     "src": 0
+    }
+   ],
+   "work_notes": "Speed and inertia are for the SIH/MIH encoder versions, without brake. The pictures show the series, not a named size."
+  },
+  {
+   "id": "myactuator_rmd_x2_p28_7",
+   "vendor": "MyActuator",
+   "name": "RMD-X2-P28-7",
+   "sources": [
+    {
+     "url": "https://www.myactuator.com/x2-7details",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_f565c7232f9d4e1cbfc7161bf7104f91~mv2.png",
+     "page": "https://www.myactuator.com/x2-7details",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_96aca43a5211415e8e1655bf30ef39a2~mv2.png",
+     "page": "https://www.myactuator.com/x2-7details",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_8662ab7f823b4aee9b4867b27e458ea2~mv2.png",
+     "page": "https://www.myactuator.com/x2-7details",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_e_variant"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "myactuator_rmd_x2_p28_7_c",
+   "vendor": "MyActuator",
+   "name": "RMD-X2-P28-7-C",
+   "sources": [
+    {
+     "url": "https://www.myactuator.com/x2-7details",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_f565c7232f9d4e1cbfc7161bf7104f91~mv2.png",
+     "page": "https://www.myactuator.com/x2-7details",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_96aca43a5211415e8e1655bf30ef39a2~mv2.png",
+     "page": "https://www.myactuator.com/x2-7details",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_8662ab7f823b4aee9b4867b27e458ea2~mv2.png",
+     "page": "https://www.myactuator.com/x2-7details",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_e_variant"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "myactuator_rmd_x4_p12_10_e",
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P12-10-E",
+   "sources": [
+    {
+     "url": "https://www.myactuator.com/x4-10details",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_fabf99df66c74d288b1355210e926383~mv2.jpg",
+     "page": "https://www.myactuator.com/x4-10details",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_5b5f5ccd9e554f9aaa78b2bff9d333fb~mv2.jpg",
+     "page": "https://www.myactuator.com/x4-10details",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_ad62eaf2031f4412a852b224155827c1~mv2.jpg",
+     "page": "https://www.myactuator.com/x4-10details",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": ""
+  },
+  {
+   "id": "myactuator_rmd_x4_p12_10_c",
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P12-10-C",
+   "sources": [
+    {
+     "url": "https://www.myactuator.com/x4-10details",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_fabf99df66c74d288b1355210e926383~mv2.jpg",
+     "page": "https://www.myactuator.com/x4-10details",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_5b5f5ccd9e554f9aaa78b2bff9d333fb~mv2.jpg",
+     "page": "https://www.myactuator.com/x4-10details",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_ad62eaf2031f4412a852b224155827c1~mv2.jpg",
+     "page": "https://www.myactuator.com/x4-10details",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_e_variant"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "myactuator_rmd_x4_p12_5_10",
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P12.5-10",
+   "sources": [
+    {
+     "url": "https://www.myactuator.com/x4-10details",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_fabf99df66c74d288b1355210e926383~mv2.jpg",
+     "page": "https://www.myactuator.com/x4-10details",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_5b5f5ccd9e554f9aaa78b2bff9d333fb~mv2.jpg",
+     "page": "https://www.myactuator.com/x4-10details",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_ad62eaf2031f4412a852b224155827c1~mv2.jpg",
+     "page": "https://www.myactuator.com/x4-10details",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_e_variant"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "myactuator_rmd_x4_p12_10_e_l",
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P12-10-E-L",
+   "sources": [
+    {
+     "url": "https://www.myactuator.com/x4-10-l-details",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_71b825f344de4e5c90d430d898b4ef22~mv2.jpg",
+     "page": "https://www.myactuator.com/x4-10-l-details",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_0c3abeccb48541678bed99c54a250525~mv2.jpg",
+     "page": "https://www.myactuator.com/x4-10-l-details",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_8ec040c127eb4ae1bb8468983207755f~mv2.jpg",
+     "page": "https://www.myactuator.com/x4-10-l-details",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": ""
+  },
+  {
+   "id": "myactuator_mt_xv2_40_6_24",
+   "vendor": "MyActuator",
+   "name": "RMD-X4-P6-3",
+   "sources": [
+    {
+     "url": "https://www.myactuator.com/x4-3-details",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://static.wixstatic.com/media/cab28a_30f59bc3ec624515a61921ecae28019b~mv2.jpg",
+     "page": "https://www.myactuator.com/x4-3-details",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": ""
+  }
+ ],
+ "corrections": [
+  {
+   "id": "apptronik_apollo_joint_120nm",
+   "change": "Added output inertia 0.231424 kg*m2: the same model file gives it, identical at every joint of this class."
+  },
+  {
+   "id": "apptronik_apollo_joint_10p6nm",
+   "change": "Added output inertia 0.0368 kg*m2: the same model file gives it, identical at every joint of this class."
+  },
+  {
+   "id": "fourier_fsa80_29e",
+   "change": "Flagged the torque as doubtful: it is a joint limit in the robot model, and Fourier's own actuator page warns against reading peak torque from protection limits."
+  },
+  {
+   "id": "fourier_fsa60_43e",
+   "change": "Flagged the torque as doubtful: it is a joint limit in the robot model, and Fourier's own actuator page warns against reading peak torque from protection limits."
+  },
+  {
+   "id": "fourier_fsa45_30e",
+   "change": "Flagged the torque as doubtful: it is a joint limit in the robot model, and Fourier's own actuator page warns against reading peak torque from protection limits."
+  },
+  {
+   "id": "fourier_fsa80_29e",
+   "change": "Flagged the 118 rpm limit: the no-load speed already on file is 69.4 rpm, lower than this limit, and nothing explains the gap."
+  },
+  {
+   "id": "fourier_fsa60_43e",
+   "change": "Said in the notes that the product name is inferred."
+  },
+  {
+   "id": "fourier_fsa45_30e",
+   "change": "Said in the notes that the product name is inferred."
+  },
+  {
+   "id": "booster_robotics_t1_hip_joint_ar",
+   "change": "Removed three doubt flags and rewrote the note: the reseller page names the joint as hip abduction and rotation and Booster's code assigns E6408 there, so the match does not rest on photographs."
+  },
+  {
+   "id": "booster_robotics_t1_hip_joint_b",
+   "change": "Removed three doubt flags and rewrote the note: the reseller page names the joint as hip flexion and Booster's code assigns E8112 there, so the match does not rest on photographs."
+  },
+  {
+   "id": "agility_robotics_digit_v3_50_toe",
+   "change": "Rewrote a garbled first sentence in the notes."
+  },
+  {
+   "id": "harmonic_drive_se_hha_17a_50",
+   "change": "Flagged the peak basis (the brochure says only 'maximum output torque') and added the 2 s limit it gives for the maximum current."
+  },
+  {
+   "id": "harmonic_drive_se_hha_17a_100",
+   "change": "Flagged the peak basis (the brochure says only 'maximum output torque') and added the 2 s limit it gives for the maximum current."
+  },
+  {
+   "id": "harmonic_drive_se_hha_20a_50",
+   "change": "Flagged the peak basis (the brochure says only 'maximum output torque') and added the 2 s limit it gives for the maximum current."
+  },
+  {
+   "id": "harmonic_drive_se_hha_20a_100",
+   "change": "Flagged the peak basis (the brochure says only 'maximum output torque') and added the 2 s limit it gives for the maximum current."
+  },
+  {
+   "id": "harmonic_drive_se_hha_20a_160",
+   "change": "Flagged the peak basis (the brochure says only 'maximum output torque') and added the 2 s limit it gives for the maximum current."
+  },
+  {
+   "id": "harmonic_drive_se_hha_25a_50",
+   "change": "Flagged the peak basis (the brochure says only 'maximum output torque') and added the 2 s limit it gives for the maximum current."
+  },
+  {
+   "id": "myactuator_rmd_x2_p28_7",
+   "change": "Flagged the pictures: the maker's page names the -E version, which differs from this row by its bus suffix."
+  },
+  {
+   "id": "myactuator_rmd_x2_p28_7_c",
+   "change": "Flagged the pictures: the maker's page names the -E version, which differs from this row by its bus suffix."
+  },
+  {
+   "id": "myactuator_rmd_x4_p12_10_c",
+   "change": "Flagged the pictures: the maker's page names the -E version, which differs from this row by its bus suffix."
+  },
+  {
+   "id": "myactuator_rmd_x4_p12_5_10",
+   "change": "Flagged the pictures: the maker's page names the -E version, which differs from this row by its bus suffix."
+  },
+  {
+   "id": "universal_robots_cb3_e_series_joint_size_0",
+   "change": "Added the CB3 version's picture from the same page, so both versions are shown; dropped the e-Series-only flag."
+  },
+  {
+   "id": "universal_robots_cb3_e_series_joint_size_1",
+   "change": "Added the CB3 version's picture from the same page, so both versions are shown; dropped the e-Series-only flag."
+  },
+  {
+   "id": "universal_robots_cb3_e_series_joint_size_2",
+   "change": "Added the CB3 version's picture from the same page, so both versions are shown; dropped the e-Series-only flag."
+  },
+  {
+   "id": "universal_robots_cb3_e_series_joint_size_3",
+   "change": "Added the CB3 version's picture from the same page, so both versions are shown; dropped the e-Series-only flag."
+  },
+  {
+   "id": "universal_robots_cb3_e_series_joint_size_4",
+   "change": "Added the CB3 version's picture from the same page, so both versions are shown; dropped the e-Series-only flag."
+  },
+  {
+   "id": "coverage",
+   "change": "New fields on rows already on file corrected from 0 to 27."
+  }
+ ]
+}

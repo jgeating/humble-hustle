@@ -11,7 +11,7 @@
 <div class="app">
 <header><h1>Gripper <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Plot</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
 <main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
-<div class="card" id="side"><h2>Tap or click a point</h2><p class="legend">Every value cites its source.</p></div></main>
+<div class="card" id="side"><h2>Click a point</h2><p class="legend">Every value cites its source.</p></div></main>
 <div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
 </div><div id="tip" hidden></div>
 <script>
@@ -43,6 +43,7 @@ window.CFG = {
   group: { label: "Kind", off: ["Industrial jaw", "Pneumatic jaw", "Industrial, other", "Vacuum", "Magnetic"], order: Object.values(KIND),
            get: (r) => KIND[r.kind] || "Industrial, other", colors: Object.fromEntries(Object.entries(KC).map(([k, c]) => [KIND[k], c])) },
   colorBy: [{ label: "Mechanism", get: (r) => NICE(r.category) }, { label: "Country", get: (r) => r.country || "unknown" }],   // more one-tap colour choices; colours auto if not given
+  picks: true,   // opens by picture, best known makers first (owner 2026-12-22)
   noun: "grippers",
   buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
                  url: ((r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),   // price + how to buy, shown first
@@ -69,6 +70,7 @@ window.CFG = {
 };
 </script>
 <script src="linked.js"></script>
+<script src="role.js"></script>
 <script src="scatter.js"></script>
 <script src="gallery.js"></script>
 <script src="mobile.js"></script>

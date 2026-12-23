@@ -1,0 +1,1419 @@
+{
+ "drop": "claude_n_round2-robots_20261222",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-22",
+ "searched": [
+  "Honghu-2 humanoid Chengdu",
+  "Boston Dynamics Stretch spec sheet",
+  "XPeng IRON height weight payload",
+  "Tesla Optimus Gen 2 payload",
+  "Agility Digit 5 specifications",
+  "Apptronik Apollo 2 payload wheeled",
+  "UBTECH Walker S3 payload, Cruzr S2 weight",
+  "LG CLOiD specifications",
+  "Foxconn Nurabot specifications",
+  "Agile ONE height weight payload",
+  "Toyota CUE7 height weight",
+  "Kawasaki Kaleido 9 specification",
+  "NEURA 4NE1 Gen 4 specifications",
+  "Sanctuary Phoenix launch release",
+  "Boston Dynamics Stretch Gen 2",
+  "Unitree H1 arm payload",
+  "AgiBot A3 payload",
+  "Dobot Atom-W weight and picture"
+ ],
+ "blocked": [
+  "https://shop.unitree.com/products.json?limit=250: refused (429); not retried",
+  "https://robotis.us/products.json: refused (429); not retried",
+  "https://eu.robotshop.com/products/ubtech-walker-s2-industrial-humanoid-robot: refused (403); not retried",
+  "https://www.inddist.com/technology-software/product/22977820/boston-dynamics-launches-new-stretch-robot-that-unloads-1000-cases-per-hour: refused (403); not retried",
+  "https://www.automate.org/robotics/news/agile-robots-launches-agile-one-sn-a-humanoid-reference-platform-built-on-nvidia-isaac-gr00t: refused (403); not retried",
+  "https://www.techrepublic.com/article/news-nvidia-agile-one-sn-humanoid-robot: refused (403); not retried",
+  "https://www.omron.com/: refused (403); not retried",
+  "https://www.hexagon.com/: refused (403); not retried",
+  "https://www.notebookcheck.net/: refused (403); not retried",
+  "https://store.agibot.com/products.json?limit=250: refused (429); not retried",
+  "https://www.dobot-robots.com: connection reset",
+  "https://automation.omron.com: empty answer (202)",
+  "https://kawasakirobotics.com/in/?p=6314: 405"
+ ],
+ "leads": [
+  {
+   "name": "Agile Robots, Dobot and AgiBot data sheets at igus RBTX",
+   "url": "https://rbtx.com/",
+   "why_not_ingested": "rbtx.com refused earlier; its file host was not opened either"
+  },
+  {
+   "name": "Faraday Future FF Faber S",
+   "url": "https://robotics.ff.com/us/ff-faber/",
+   "why_not_ingested": "coming soon; 1.7 m, 26 joints, 3.5 to 5 kg an arm, no weight"
+  },
+  {
+   "name": "Apptronik Apollo 2 wheeled version",
+   "url": "https://apptronik.com/apollo/apollo-2",
+   "why_not_ingested": "the maker shows it but publishes no separate figures"
+  },
+  {
+   "name": "NEURA 4NE1 Gen 4 weight",
+   "url": "https://neura-robotics.com/products/4ne1/",
+   "why_not_ingested": "outside sources disagree (65 kg and 80 kg); the maker page prints only 10 to 20 kg payload"
+  },
+  {
+   "name": "Kinisi KR1",
+   "url": "https://www.bearrobotics.ai/kinisi",
+   "why_not_ingested": "now sold by Bear Robotics; payload and reach \"to be confirmed at launch\"; IP65, up to 14.4 km/h"
+  },
+  {
+   "name": "AgiBot X2 Ultra and X2 Neo payload",
+   "url": "https://www.agibot.com/products/X2",
+   "why_not_ingested": "settled: up to 3 kg in some poses, 1 kg or less over the full range, so the 1 kg on file is right"
+  },
+  {
+   "name": "Leju Pando",
+   "url": "https://www.lejurobot.com/en/products/pando",
+   "why_not_ingested": "page has video and pictures only"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "humanoids-asia",
+   "queries": [
+    "Honghu-2",
+    "XPeng IRON",
+    "UBTECH Walker S3",
+    "Kaleido 9",
+    "CUE7",
+    "AgiBot A3",
+    "Dobot Atom-W",
+    "Unitree H1"
+   ],
+   "pages_read": 18,
+   "new_records": 2,
+   "new_fields": 33,
+   "saturated": false,
+   "notes": "Round two: famous makers named by the round-one checker, not a sweep."
+  },
+  {
+   "space": "humanoids-west",
+   "queries": [
+    "Digit 5",
+    "Apollo 2",
+    "Optimus Gen 2 payload",
+    "Agile ONE",
+    "4NE1 Gen 4",
+    "Phoenix",
+    "Stretch Gen 2"
+   ],
+   "pages_read": 21,
+   "new_records": 9,
+   "new_fields": 23,
+   "saturated": false,
+   "notes": "Round two: famous makers named by the round-one checker, not a sweep."
+  }
+ ],
+ "records": [
+  {
+   "id": "boston_dynamics_stretch",
+   "vendor": "Boston Dynamics",
+   "name": "Stretch",
+   "category": "wheeled_arm",
+   "work_notes": "Maker source for figures that rested on the IEEE guide. Brochure: horizontal reach 1.95 m, vertical 3.2 m, footprint 1 x 1.25 m, up to 16 h. The horizontal reach is not said to be from the arm base. The doubt flag on the 3.2 m can be dropped.",
+   "reach_mm": 1950,
+   "reach_height_mm": 3200,
+   "mass_kg": 1300,
+   "width_mm": 1000,
+   "length_mm": 1250,
+   "runtime_h": 16,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://bostondynamics.com/wp-content/uploads/2026/03/Stretch-Brochure-2026-Final-1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "reach_height_mm": 0,
+    "mass_kg": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:reach_mm"
+   ]
+  },
+  {
+   "id": "boston_dynamics_atlas",
+   "vendor": "Boston Dynamics",
+   "name": "Atlas",
+   "category": "humanoid_legs",
+   "work_notes": "Sheet revision 15 Oct 2026: 50 kg instant, 30 kg sustained, 20 kg one-handed.",
+   "payload_kg": 20,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://bostondynamics.com/wp-content/uploads/2026/01/atlas-spec-sheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "boston_dynamics_spot_arm",
+   "vendor": "Boston Dynamics",
+   "name": "Spot with Spot Arm",
+   "category": "legged_arm",
+   "work_notes": "12 leg joints (maker) plus the 6 arm joints already on file, gripper left out. The maker page now lists Spot at 840 mm standing, 32.5 kg and 605 Wh, against 700 mm and 564 Wh on file from the product page; not re-filed.",
+   "dof": 18,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://dev.bostondynamics.com/docs/concepts/about_spot.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://dev.bostondynamics.com/docs/concepts/arm/arm_specification.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "flags": [
+    "derived:dof"
+   ]
+  },
+  {
+   "id": "agility_robotics_digit_5",
+   "vendor": "Agility Robotics",
+   "name": "Digit 5",
+   "category": "humanoid_legs",
+   "work_notes": "90 minutes per charge, then 9 minutes to recharge. Written by Agility staff for IEEE Spectrum; the second page repeats the launch text. Joint count and speed still unpublished.",
+   "runtime_h": 1.5,
+   "mass_kg": 129,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://spectrum.ieee.org/agility-robotics-digit-5-redesign",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.robotics247.com/article/agility-robotics-debuts-digit-5-humanoid-robot-for-cooperatively-safe-work-at-scale/agility_robotics",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "runtime_h": 0,
+    "mass_kg": 1
+   },
+   "flags": []
+  },
+  {
+   "id": "xpeng_iron",
+   "vendor": "XPeng",
+   "name": "IRON",
+   "category": "humanoid_legs",
+   "work_notes": "Live Science: about 5 ft 7 in (173 cm as printed) and 65 kg, up to 2 m/s; its picture caption says 5 ft 6 in for the prototype. XPeng publishes none of these.",
+   "height_mm": 1730,
+   "mass_kg": 65,
+   "speed_mps": 2.0,
+   "images": [
+    {
+     "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-09-08/78fa3d5e3d7c471ba32f8eea1287656b.png",
+     "page": "https://www.xpeng.com/news/01a080371029a057bc8e8a02a2c6012b",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.livescience.com/technology/robotics/eerily-humanlike-ai-powered-robot-enters-mass-production-in-china-its-makers-say-it-could-soon-be-helping-you-out-at-home",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.xpeng.com/news/01a080371029a057bc8e8a02a2c6012b",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "doubt:height_mm",
+    "doubt:mass_kg",
+    "doubt:speed_mps"
+   ]
+  },
+  {
+   "id": "agile_robots_agile_one",
+   "vendor": "Agile Robots",
+   "name": "Agile ONE",
+   "category": "humanoid_legs",
+   "work_notes": "Press figures; the maker page gives none. Per arm or both is not said. The note on file saying no height or weight is published stays true of the maker only.",
+   "height_mm": 1740,
+   "mass_kg": 69,
+   "payload_total_kg": 20,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://heise.de/-11087280",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "payload_total_kg": 0
+   },
+   "flags": [
+    "doubt:height_mm",
+    "doubt:mass_kg",
+    "doubt:payload_total_kg"
+   ]
+  },
+  {
+   "id": "sanctuary_ai_phoenix",
+   "vendor": "Sanctuary AI",
+   "name": "Phoenix",
+   "category": "humanoid_wheels",
+   "work_notes": "The maker's own launch release, which opens, for the figures that rested on a refused TechCrunch page: 5 ft 7 in, 155 lb, 55 lb, 3 mph. Same values, rounding only.",
+   "height_mm": 1702,
+   "mass_kg": 70.3,
+   "payload_total_kg": 24.9,
+   "speed_mps": 1.34,
+   "hand_dof": 20,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://sanctuary.ai/?p=967",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://spectrum.ieee.org/sanctuary-humanoid-robot",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0,
+    "hand_dof": 0
+   },
+   "flags": [
+    "converted_units"
+   ]
+  },
+  {
+   "id": "sunday_memo",
+   "vendor": "Sunday",
+   "name": "Memo",
+   "category": "humanoid_wheels",
+   "work_notes": "Maker specification list: 1.7 m, 170 lb (77.1 kg), horizontal reach 0.8 m, vertical 2.1 m, arms 2x7, hands 2x4, torso 1, lower body 4, 1 m/s, 4 h. Joint count here is arms plus torso; the four of the lower body look like the wheels and are left out. The directory flags on height and mass can go.",
+   "height_mm": 1700,
+   "mass_kg": 77.1,
+   "reach_mm": 800,
+   "arm_dof": 7,
+   "hand_dof": 4,
+   "dof": 15,
+   "speed_mps": 1.0,
+   "runtime_h": 4,
+   "reach_height_mm": 2100,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.sunday.ai/technology",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "reach_mm": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "dof": 0,
+    "speed_mps": 0,
+    "runtime_h": 0,
+    "reach_height_mm": 0
+   },
+   "flags": [
+    "converted_units",
+    "derived:dof"
+   ]
+  },
+  {
+   "id": "kawasaki_kaleido_9",
+   "vendor": "Kawasaki",
+   "name": "Kaleido 9",
+   "category": "humanoid_legs",
+   "work_notes": "Japanese press report from the show floor: 190 cm, 99 kg, 30 axes without hands, about 30 minutes alone. It moves a 30 kg steel shelf with one hand; not filed as a rating.",
+   "height_mm": 1900,
+   "mass_kg": 99,
+   "dof": 30,
+   "runtime_h": 0.5,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://news.mynavi.jp/techplus/article/20251205-3764371/",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:runtime_h"
+   ]
+  },
+  {
+   "id": "toyota_cue7",
+   "vendor": "Toyota",
+   "name": "CUE7",
+   "category": "humanoid_wheels",
+   "work_notes": "Second source for the weight. It prints 219 cm against 218 cm on file; not re-filed. No Toyota page with figures found.",
+   "mass_kg": 74,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.techeblog.com/toyota-cue7-basketball-robot-2026/",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "unitree_h1",
+   "vendor": "Unitree",
+   "name": "H1",
+   "category": "humanoid_legs",
+   "work_notes": "Arm length printed as 338 mm x 2, read as two segments of one arm (thigh and calf are printed the same way; the H1-2 arm is 685 mm). Dealer price for a listing covering H1 and H1-2, marked sold out. No arm payload is published for H1.",
+   "reach_mm": 676,
+   "price_usd": 99900,
+   "price_orig": 99900,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/h1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://robostore.com/products/unitree-h1-robotic-humanoid",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "price_usd": 1,
+    "price_orig": 1
+   },
+   "flags": [
+    "derived:reach_mm",
+    "doubt:reach_mm",
+    "doubt:price_usd"
+   ]
+  },
+  {
+   "id": "humanoid_hmnd_01_alpha_wheeled",
+   "vendor": "Humanoid",
+   "name": "HMND 01 Alpha Wheeled",
+   "category": "humanoid_wheels",
+   "work_notes": "29 joints without the hands (home page wording).",
+   "dof": 29,
+   "runtime_h": 4,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://thehumanoid.ai/hmnd-01-alpha-wheeled/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "runtime_h": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "humanoid_hmnd_01_alpha_bipedal",
+   "vendor": "Humanoid",
+   "name": "HMND 01 Alpha Bipedal",
+   "category": "humanoid_legs",
+   "dof": 29,
+   "runtime_h": 4,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://thehumanoid.ai/hmnd-01-alpha-bipedal/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "runtime_h": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "dexmate_vega_1_pro",
+   "vendor": "Dexmate",
+   "name": "Vega 1 Pro",
+   "category": "humanoid_wheels",
+   "work_notes": "Maker's own shop; end effectors are extra.",
+   "price_usd": 75000,
+   "price_orig": 75000,
+   "price_currency_orig": "USD",
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://shop.dexmate.com/products/vega",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "rainbow_robotics_rb_y1_a",
+   "vendor": "Rainbow Robotics",
+   "name": "RB-Y1 A",
+   "category": "humanoid_wheels",
+   "work_notes": "600 x 690 x 1,400 mm (W x D x H), one size printed for the RB-Y1; versions A and M are not separated.",
+   "height_mm": 1400,
+   "width_mm": 600,
+   "length_mm": 690,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://rainbow-robotics.com/products/rb-y1/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "rainbow_robotics_rb_y1_m",
+   "vendor": "Rainbow Robotics",
+   "name": "RB-Y1 M",
+   "category": "humanoid_wheels",
+   "work_notes": "600 x 690 x 1,400 mm (W x D x H), one size printed for the RB-Y1; versions A and M are not separated.",
+   "height_mm": 1400,
+   "width_mm": 600,
+   "length_mm": 690,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://rainbow-robotics.com/products/rb-y1/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0
+   },
+   "flags": [
+    "doubt:width_mm",
+    "doubt:length_mm"
+   ]
+  },
+  {
+   "id": "pal_robotics_tiago_pro",
+   "vendor": "PAL Robotics",
+   "name": "TIAGo Pro",
+   "category": "humanoid_wheels",
+   "work_notes": "The page prints \"vertical arm reach of 92 cm\" for one arm and 236 cm across both arms; taken as the one-arm reach.",
+   "reach_mm": 920,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://pal-robotics.com/robot/tiago-pro/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "doubt:reach_mm"
+   ]
+  },
+  {
+   "id": "magiclab_magicbot_gen1",
+   "vendor": "MagicLab",
+   "name": "MagicBot Gen1",
+   "category": "humanoid_legs",
+   "work_notes": "Single-arm load up to 7.5 kg. Joints without hands: neck 2, arms 14, waist 2, legs 12; with 6 powered joints in each hand this gives the 42 the maker prints.",
+   "payload_kg": 7.5,
+   "dof": 30,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.magiclab.top/en/human",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "dof": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "derived:dof"
+   ]
+  },
+  {
+   "id": "magiclab_magicbot_d1",
+   "vendor": "MagicLab",
+   "name": "MagicBot D1",
+   "category": "humanoid_wheels",
+   "battery_Wh": 1652,
+   "runtime_h": 4,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.magiclabglobal.com/magicbots/magicbot-d1/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "limx_dynamics_tron_2_mobile_manipulation",
+   "vendor": "LimX Dynamics",
+   "name": "TRON 2 Mobile Manipulation",
+   "category": "humanoid_legs",
+   "work_notes": "46.8 V x 9 Ah. Working height up to 1.5 m for the mobile manipulation kit. The maker's 10 kg two-arm load is for the separate dual-arm set-up shown at a desk, so it is not filed here. The maker's picture of the walking kit shows one arm, not the two on file; the arm count on file needs a review. No whole-robot mass or height published.",
+   "battery_Wh": 421,
+   "reach_height_mm": 1500,
+   "images": [
+    {
+     "url": "https://limx-video-oss.limxdynamics.com/limx-website/products/tron2/image-133.png",
+     "page": "https://www.limxdynamics.com/en/products/tron2",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.limxdynamics.com/en/products/tron2/spec",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.limxdynamics.com/en/products/tron2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0,
+    "reach_height_mm": 1
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "doubt:n_arms"
+   ]
+  },
+  {
+   "id": "agibot_a3",
+   "vendor": "AgiBot",
+   "name": "A3",
+   "category": "humanoid_legs",
+   "work_notes": "Developer manual: rated load per arm 5 kg; neck 2, arms 14, legs 12, waist 3; maximum speed 1.2 m/s.",
+   "payload_kg": 5,
+   "dof": 31,
+   "arm_dof": 7,
+   "speed_mps": 1.2,
+   "width_mm": 520,
+   "length_mm": 300,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://open.agibot.com/docs/en/aimdk/a3/v3_0/dev_guide/01-a3_overview",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "speed_mps": 0,
+    "width_mm": 0,
+    "length_mm": 0
+   },
+   "flags": [
+    "derived:dof"
+   ]
+  },
+  {
+   "id": "agibot_a3_ultra",
+   "vendor": "AgiBot",
+   "name": "A3 Ultra",
+   "category": "humanoid_legs",
+   "work_notes": "The maker prints 51 joints with two 10-joint hands (21 per hand is on file; not re-filed). Daily maximum 1.8 m/s; 2.5 m/s in the lab and 5 m/s running.",
+   "payload_kg": 5,
+   "dof": 31,
+   "speed_mps": 1.8,
+   "battery_Wh": 1152,
+   "width_mm": 520,
+   "length_mm": 300,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://open.agibot.com/docs/en/aimdk/a3-ultra/v3_2/dev_guide/01-a3_overview",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "dof": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "width_mm": 0,
+    "length_mm": 0
+   },
+   "flags": [
+    "derived:dof"
+   ]
+  },
+  {
+   "id": "dobot_atom_w",
+   "vendor": "Dobot",
+   "name": "Atom-W",
+   "category": "humanoid_wheels",
+   "work_notes": "Dealer pictures and price (standard version; the education version is 93,712.45 euros). The page marks the price as including VAT and works out the price without it by dividing by 1.19, about 60,228 euros. Battery is 45 Ah with no voltage. A dealer gives 60 kg net in a search summary; not opened, not filed.",
+   "price_orig": 71671.9,
+   "price_currency_orig": "EUR",
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "width_mm": 500,
+   "length_mm": 500,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/atom-w-01-main-1000-1785412196354-1.jpg?v=1785412201",
+     "page": "https://openelab.io/products/dobot-atom-w-wheeled-humanoid",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/dobot-atom-w-front-view-20261123.webp?v=1795414718",
+     "page": "https://openelab.io/products/dobot-atom-w-wheeled-humanoid",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://openelab.io/products/dobot-atom-w-wheeled-humanoid",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://funduinoshop.com/media/pdf/6f/2b/87/ATOM-W.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "width_mm": 1,
+    "length_mm": 1
+   },
+   "flags": [
+    "price_includes_vat_19pct"
+   ]
+  },
+  {
+   "id": "stanford_toddlerbot",
+   "vendor": "Stanford",
+   "name": "ToddlerBot",
+   "category": "humanoid_legs",
+   "work_notes": "Payload is the most it lifted in the published test. The picture is the project's labelled drawing of the robot, the only still on the page.",
+   "dof": 30,
+   "arm_dof": 7,
+   "payload_total_kg": 1.484,
+   "images": [
+    {
+     "url": "https://toddlerbot.github.io/static/images/design.png",
+     "page": "https://toddlerbot.github.io/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://toddlerbot.github.io/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "arm_dof": 0,
+    "payload_total_kg": 0
+   },
+   "flags": [
+    "doubt:payload_total_kg",
+    "payload_is_maximum"
+   ]
+  },
+  {
+   "id": "chengdu_humanoid_honghu_2",
+   "vendor": "Chengdu Humanoid Robot Innovation Center",
+   "name": "Honghu-2",
+   "family": "Honghu",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "announced",
+   "base_type": "biped",
+   "hand": "dexterous hand with electronic skin",
+   "notes": "Shown on 7 December 2026 and called the tallest full-size walking humanoid by its makers, at 2.05 m. It is meant for heavy work in factories and high warehouses and is said to carry more than 50 kg; the launch video does not show a load that heavy. The makers say its joints, limbs and torso turn a full 360 degrees, and no independent test has been published. The 74 joints include the hands.",
+   "work_notes": "Developer figures through the press; no maker page found.",
+   "height_mm": 2050,
+   "mass_kg": 100,
+   "payload_total_kg": 50,
+   "dof": 74,
+   "n_arms": 2,
+   "images": [
+    {
+     "url": "https://www.globaltimes.cn/Portals/0/attachment/2026/2026-12-07/c4a15fd1-fa4d-47c8-8be4-318995d5404b.jpeg",
+     "page": "https://www.globaltimes.cn/page/202612/1375819.shtml",
+     "kind": "product"
+    },
+    {
+     "url": "https://7jopx6ax2qhwmgqx.public.blob.vercel-storage.com/images/honghu-2-humanoid-warehouse-shelf-box-vmXkAqlr4rYlmrGzA3vAKizReRC0Ux.webp",
+     "page": "https://www.humanoidsdaily.com/news/chengdu-honghu-2-tallest-humanoid-2-05-meters",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.globaltimes.cn/page/202612/1375819.shtml",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.humanoidsdaily.com/news/chengdu-honghu-2-tallest-humanoid-2-05-meters",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 1,
+    "mass_kg": 0,
+    "payload_total_kg": 0,
+    "dof": 0,
+    "n_arms": 1
+   },
+   "flags": [
+    "dof_includes_hands",
+    "doubt:payload_total_kg"
+   ]
+  },
+  {
+   "id": "boston_dynamics_stretch_gen_2",
+   "vendor": "Boston Dynamics",
+   "name": "Stretch Gen 2",
+   "family": "Stretch",
+   "country": "US",
+   "category": "wheeled_arm",
+   "availability": "for_sale",
+   "base_type": "wheeled base with swerve drive",
+   "hand": "vacuum gripper",
+   "notes": "The second Stretch, launched on 3 November 2026, unloads up to 1,000 boxes an hour from trailers, up from 600 to 800. Most of the inside cabling is gone, the joints turn without stops and a wheel drive is swapped in about an hour. The battery lasts two shifts and charges to 90 percent in about 75 minutes. Boston Dynamics has not given its weight, reach or load.",
+   "work_notes": "Trade pages with possible figures refused.",
+   "n_arms": 1,
+   "images": [
+    {
+     "url": "https://bostondynamics.com/wp-content/uploads/2026/11/stretch-gen2-render.png",
+     "page": "https://bostondynamics.com/news/boston-dynamics-launches-next-generation-stretch-robot/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://bostondynamics.com/news/boston-dynamics-launches-next-generation-stretch-robot/",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "agile_robots_agile_one_s",
+   "vendor": "Agile Robots",
+   "name": "Agile ONE S",
+   "family": "Agile ONE",
+   "country": "DE",
+   "category": "humanoid_legs",
+   "availability": "announced",
+   "base_type": "biped",
+   "compute": "NVIDIA Jetson Thor and Intel Core i3 N305",
+   "sensors": "head RGB-D camera, waist 3D lidar, RGB-D cameras at the waist and back",
+   "hand": "four-finger hand (9 joints) or two-finger gripper",
+   "notes": "The small research humanoid from the Munich maker of Agile ONE, open to any software. It takes a four-finger hand with nine joints or a simple gripper. The 40 kg is without hands.",
+   "work_notes": "Figures are the page's animated counters, read from the page source. No order button; sales status not stated on the page.",
+   "height_mm": 1400,
+   "mass_kg": 40,
+   "dof": 31,
+   "payload_kg": 3,
+   "n_arms": 2,
+   "images": [
+    {
+     "url": "https://www.agile-robots.com/media/_processed_/3/7/csm_AgileRobots_Agile-ONE-S_Frontpose-Freisteller_Web_fc68795ae7.png",
+     "page": "https://www.agile-robots.com/en/products/humanoid-robots/agile-one-s/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.agile-robots.com/media/_processed_/4/a/csm_AgileRobots_Agile-ONE-S_Mid_A4_0457-1_Web_71c2a72bba.jpg",
+     "page": "https://www.agile-robots.com/en/products/humanoid-robots/agile-one-s/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agile-robots.com/en/products/humanoid-robots/agile-one-s/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "n_arms": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "agile_robots_agile_one_sn",
+   "vendor": "Agile Robots",
+   "name": "Agile ONE SN",
+   "family": "Agile ONE",
+   "country": "DE",
+   "category": "humanoid_legs",
+   "availability": "announced",
+   "base_type": "biped",
+   "compute": "NVIDIA Jetson Thor and Intel Core i3 N305",
+   "sensors": "head RGB-D camera, waist 3D lidar, RGB-D cameras at the waist and back, wrist cameras",
+   "hand": "two Wuji five-finger hands with touch sensing",
+   "notes": "The research version of Agile Robots' small humanoid that comes with NVIDIA's Isaac GR00T software set up and two five-finger hands with touch sensing. The 31 joints are counted without the hands.",
+   "work_notes": "Figures are the page's animated counters, read from the page source. No order button; sales status not stated on the page.",
+   "height_mm": 1400,
+   "mass_kg": 43,
+   "dof": 31,
+   "payload_kg": 3,
+   "n_arms": 2,
+   "images": [
+    {
+     "url": "https://www.agile-robots.com/media/_processed_/9/0/csm_AgileRobots_Agile-ONE-SN_Frontpose-Freisteller_Web_a162bbd075.png",
+     "page": "https://www.agile-robots.com/en/products/humanoid-robots/agile-one-sn/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.agile-robots.com/media/_processed_/0/d/csm_AgileRobots_Agile-ONE-SN_Wide-Left_T027_Web_365cc79cc6.jpg",
+     "page": "https://www.agile-robots.com/en/products/humanoid-robots/agile-one-sn/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agile-robots.com/en/products/humanoid-robots/agile-one-sn/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "n_arms": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "unitree_r1_edu",
+   "vendor": "Unitree",
+   "name": "R1 EDU",
+   "family": "R1",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "base_type": "biped",
+   "hand": "optional dexterous hand",
+   "compute": "8-core processor; optional Orin module (40 to 100 TOPS)",
+   "sensors": "binocular camera, 4-microphone array",
+   "price_route": "rfq",
+   "notes": "The R1 that can be programmed, with a year of warranty and a price on request. It has 26 joints, or up to 40 with dexterous hands. Reach is the forearm plus the upper arm. The arms hold at most about 3 to 5 kg depending on pose; the lower figure is shown.",
+   "work_notes": "Same body as the R1, whose picture is used. The first picture on file for the R1 (white and black robot) may show the H2 instead; worth a look.",
+   "height_mm": 1230,
+   "width_mm": 357,
+   "length_mm": 190,
+   "mass_kg": 29,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "dof": 26,
+   "reach_mm": 420,
+   "payload_kg": 3,
+   "runtime_h": 1,
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/8e4b720597e04e1192d978d3bfac9af0_1851x2910.png",
+     "page": "https://www.unitree.com/R1",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/R1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "doubt:payload_kg"
+   ]
+  },
+  {
+   "id": "faraday_future_ff_master_edu",
+   "vendor": "Faraday Future",
+   "name": "FF Master Classic Edu",
+   "family": "FF Master",
+   "country": "US",
+   "seller_role": "reseller",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "base_type": "biped",
+   "sensors": "RGB camera",
+   "notes": "The simpler of two small humanoids sold in the USA by the electric car maker Faraday Future, on offer at $29,990 against a list price of $37,990. It has no lidar or NVIDIA computer, and the page does not offer your own programming on it. It looks like an AgiBot X2 with fewer joints.",
+   "work_notes": "Origin is inferred from size and look, not stated.",
+   "height_mm": 1310,
+   "mass_kg": 35,
+   "dof": 25,
+   "n_arms": 2,
+   "speed_mps": 1.8,
+   "runtime_h": 2,
+   "price_usd": 29990,
+   "price_orig": 29990,
+   "price_currency_orig": "USD",
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://genesis-cdn.ff.com/assets/pages/us/robotics/ff-master-new/ff-master-en-15-6bbacb2806.261029150400-default.jpg",
+     "page": "https://robotics.ff.com/us/ff-master/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://robotics.ff.com/us/ff-master/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "n_arms": 0,
+    "speed_mps": 0,
+    "runtime_h": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:maker"
+   ]
+  },
+  {
+   "id": "faraday_future_ff_master_mini",
+   "vendor": "Faraday Future",
+   "name": "FF Master Mini",
+   "family": "FF Master Mini",
+   "country": "US",
+   "seller_role": "reseller",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "base_type": "biped",
+   "compute": "48 TOPS (dense)",
+   "notes": "A 95 cm humanoid for classrooms, sold in the USA by Faraday Future; the list price is $9,990. The entry version has a small battery for about 30 minutes of walking at 0.4 m/s. Size, weight, joints and computing match the Booster K1, which appears to be the robot underneath.",
+   "work_notes": "Origin is inferred from matching figures, not stated.",
+   "height_mm": 950,
+   "width_mm": 400,
+   "length_mm": 180,
+   "mass_kg": 19.5,
+   "dof": 22,
+   "arm_dof": 4,
+   "n_arms": 2,
+   "runtime_h": 0.5,
+   "price_usd": 8990,
+   "price_orig": 8990,
+   "price_currency_orig": "USD",
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://genesis-cdn.ff.com/assets/pages/us/robotics/ff-master-mini/mmini-02.261218164032.webp",
+     "page": "https://robotics.ff.com/us/ff-master-mini/",
+     "kind": "product"
+    },
+    {
+     "url": "https://genesis-cdn.ff.com/assets/pages/us/robotics/ff-master-mini/hero.260919145519-default.jpg",
+     "page": "https://robotics.ff.com/us/ff-master-mini/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://robotics.ff.com/us/ff-master-mini/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "n_arms": 0,
+    "runtime_h": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:maker"
+   ]
+  },
+  {
+   "id": "faraday_future_ff_master_mini_pro",
+   "vendor": "Faraday Future",
+   "name": "FF Master Mini Pro",
+   "family": "FF Master Mini",
+   "country": "US",
+   "seller_role": "reseller",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "base_type": "biped",
+   "compute": "117 TOPS",
+   "notes": "A 95 cm humanoid for classrooms, sold in the USA by Faraday Future; the list price is $12,990. The middle version has a larger battery, for about 80 minutes of walking at 0.4 m/s, and more computing for research. Size, weight, joints and computing match the Booster K1, which appears to be the robot underneath.",
+   "work_notes": "Origin is inferred from matching figures, not stated.",
+   "height_mm": 950,
+   "width_mm": 400,
+   "length_mm": 180,
+   "mass_kg": 19.5,
+   "dof": 22,
+   "arm_dof": 4,
+   "n_arms": 2,
+   "runtime_h": 1.33,
+   "price_usd": 10990,
+   "price_orig": 10990,
+   "price_currency_orig": "USD",
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://genesis-cdn.ff.com/assets/pages/us/robotics/ff-master-mini/mmini-02.261218164032.webp",
+     "page": "https://robotics.ff.com/us/ff-master-mini/",
+     "kind": "product"
+    },
+    {
+     "url": "https://genesis-cdn.ff.com/assets/pages/us/robotics/ff-master-mini/hero.260919145519-default.jpg",
+     "page": "https://robotics.ff.com/us/ff-master-mini/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://robotics.ff.com/us/ff-master-mini/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "n_arms": 0,
+    "runtime_h": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:maker"
+   ]
+  },
+  {
+   "id": "faraday_future_ff_master_mini_ultra",
+   "vendor": "Faraday Future",
+   "name": "FF Master Mini Ultra",
+   "family": "FF Master Mini",
+   "country": "US",
+   "seller_role": "reseller",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "base_type": "biped",
+   "compute": "200 TOPS",
+   "notes": "A 95 cm humanoid for classrooms, sold in the USA by Faraday Future; the list price is $17,990. The top version has the most computing, for training and robot football, and about 80 minutes of walking at 0.4 m/s. Size, weight, joints and computing match the Booster K1, which appears to be the robot underneath.",
+   "work_notes": "Origin is inferred from matching figures, not stated.",
+   "height_mm": 950,
+   "width_mm": 400,
+   "length_mm": 180,
+   "mass_kg": 19.5,
+   "dof": 22,
+   "arm_dof": 4,
+   "n_arms": 2,
+   "runtime_h": 1.33,
+   "price_usd": 14990,
+   "price_orig": 14990,
+   "price_currency_orig": "USD",
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "images": [
+    {
+     "url": "https://genesis-cdn.ff.com/assets/pages/us/robotics/ff-master-mini/mmini-02.261218164032.webp",
+     "page": "https://robotics.ff.com/us/ff-master-mini/",
+     "kind": "product"
+    },
+    {
+     "url": "https://genesis-cdn.ff.com/assets/pages/us/robotics/ff-master-mini/hero.260919145519-default.jpg",
+     "page": "https://robotics.ff.com/us/ff-master-mini/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://robotics.ff.com/us/ff-master-mini/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "n_arms": 0,
+    "runtime_h": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:maker"
+   ]
+  },
+  {
+   "id": "faraday_future_ff_faber_u",
+   "vendor": "Faraday Future",
+   "name": "FF Faber U",
+   "family": "FF Faber",
+   "country": "US",
+   "seller_role": "reseller",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "base_type": "wheeled base with folding torso",
+   "compute": "NVIDIA Jetson Thor T5000",
+   "sensors": "two 3D lidars, 2 RGB-D, 3 fisheye and 7 stereo cameras",
+   "price_route": "rfq",
+   "notes": "Two-armed wheeled robot for factory work, sold in the USA by Faraday Future. It stands between 1.23 and 1.70 m tall. It works from the floor up to 2 m. Size, weight and battery match AgiBot's G2, which appears to be the robot underneath.",
+   "work_notes": "Origin inferred. The 2 m working height is given for the Faber range. The 26 joints may count the drive; AgiBot counts 25 with it.",
+   "height_mm": 1700,
+   "mass_kg": 185,
+   "dof": 26,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "payload_kg": 5,
+   "battery_Wh": 1652,
+   "runtime_h": 4,
+   "reach_height_mm": 2000,
+   "images": [
+    {
+     "url": "https://genesis-cdn.ff.com/assets/pages/us/robotics/ff-faber/faber-u-3-4.261218121055.webp",
+     "page": "https://robotics.ff.com/us/ff-faber/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://robotics.ff.com/us/ff-faber/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "payload_kg": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0,
+    "reach_height_mm": 0
+   },
+   "flags": [
+    "doubt:maker",
+    "doubt:dof",
+    "doubt:reach_height_mm"
+   ]
+  },
+  {
+   "id": "faraday_future_ff_faber_t",
+   "vendor": "Faraday Future",
+   "name": "FF Faber T",
+   "family": "FF Faber",
+   "country": "US",
+   "seller_role": "reseller",
+   "category": "humanoid_wheels",
+   "availability": "announced",
+   "base_type": "wheeled base with folding torso",
+   "hand": "five-finger hand, 6 powered joints",
+   "compute": "NVIDIA Jetson AGX Orin, 275 TOPS",
+   "notes": "Wheeled robot with two arms and skilled hands, listed as coming soon by Faraday Future. It stands between 1.30 and 1.60 m tall. The page promises up to 15 kg an arm. Weight and battery match the Tianyi 2.0 from X-Humanoid, which is rated at 4.5 kg an arm, so treat the load with care.",
+   "work_notes": "Origin inferred. 35 joints read as including two 6-joint hands.",
+   "height_mm": 1600,
+   "mass_kg": 88.5,
+   "dof": 35,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "hand_dof": 6,
+   "payload_kg": 15,
+   "battery_Wh": 720,
+   "runtime_h": 2,
+   "reach_height_mm": 1800,
+   "images": [
+    {
+     "url": "https://genesis-cdn.ff.com/assets/pages/us/robotics/ff-faber/faber-t-3-4.261218121054.webp",
+     "page": "https://robotics.ff.com/us/ff-faber/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://robotics.ff.com/us/ff-faber/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "payload_kg": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0,
+    "reach_height_mm": 0
+   },
+   "flags": [
+    "doubt:maker",
+    "payload_is_maximum",
+    "dof_includes_hands"
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "id": "limx_dynamics_tron_2_mobile_manipulation",
+   "change": "payload_total_kg 10 removed: the maker states it for the dual-arm desktop configuration, not the walking kit, whose picture shows one arm. doubt:n_arms added."
+  },
+  {
+   "id": "dobot_atom_w",
+   "change": "price_orig 71,671.90 EUR confirmed, but it includes 19% German VAT: flagged, work note corrected."
+  },
+  {
+   "id": "faraday_future_ff_master_mini_pro",
+   "change": "compute: '(dense)' removed; the page says so only for the 48 TOPS entry version."
+  },
+  {
+   "id": "faraday_future_ff_master_mini_ultra",
+   "change": "compute: '(dense)' removed; the page says so only for the 48 TOPS entry version."
+  },
+  {
+   "id": "agibot_a3",
+   "change": "work note: 'in everyday use' removed; the manual gives 1.2 m/s as the maximum speed. Value unchanged."
+  },
+  {
+   "id": "chengdu_humanoid_honghu_2",
+   "change": "notes: the 360 degree rotation is now given as the maker's claim. Figures unchanged."
+  }
+ ]
+}

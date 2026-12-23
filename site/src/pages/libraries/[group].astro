@@ -65,7 +65,7 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   {(hasNeg || hasMoved || hasDot || libs.some(isNew)) && <p class="note mut">{hasDot && <span class="wide">A dot marks where a library's history starts. </span>}{[
     libs.some(isNew) && 'New: the library\'s first build was in the last 7 days.',
     hasNeg && 'A count below zero is not a loss: records moved to another library, were merged as duplicates, or failed a check.',
-    hasMoved && 'Records added with no agent searches came over from another library.',
+    hasMoved && 'Records added with no agent searches came over from another library, or from searches counted there.',
   ].filter(Boolean).join(' ')}</p>}
 
   <h2 class="h-label">Completeness and gaps</h2>

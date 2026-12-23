@@ -92,14 +92,11 @@ async function run(name, size, url, framed, live = null) {
   check(await f.evaluate(() => !document.querySelector('.cv header, header.cv-head')), `${tag} viewer top row is not a <header>`);
   check(await f.evaluate(() => document.querySelectorAll('.hb-reset').length === 0), `${tag} no page-added Reset view inside the viewer`);
 
-  // view cube: Front looks along +y; upside down turns the view over
+  // view cube: Front looks along +y
   const front = f.locator('.cv-cube-face').first().locator('.cv-cube-cell.mid');
   await front.click(); await f.waitForTimeout(450);
   const back = await f.evaluate(() => { const v = window.cadview.viewer, z = new v.THREE.Vector3(0, 0, 1).applyQuaternion(v.cam.q); return z.toArray(); });
   check(Math.abs(back[1] + 1) < 0.02, `${tag} view cube Front looks from -y (back = ${back.map((x) => x.toFixed(2))})`);
-  await f.locator('.cv-flip').click(); await f.waitForTimeout(150);
-  check(await f.locator('.cv-flip').getAttribute('aria-pressed') === 'true', `${tag} upside down pressed after a click`);
-  await f.locator('.cv-flip').click();
 
   // hide a part, undo brings it back
   const n0 = await f.evaluate(() => window.cadview.viewer.items.filter((i) => i.on).length);
@@ -167,6 +164,157 @@ async function versionsAndModes() {
   await page.waitForFunction(() => window.cadview?.viewer?.model);
   const pub = await page.evaluate(() => ({ cls: document.querySelector('.cv').classList.contains('cv-public'), sketch: [...document.querySelectorAll('.cv button')].some((b) => /^Sketch/.test(b.textContent) && b.offsetParent) }));
   check(pub.cls && !pub.sketch, 'public mode: no sketch tools');
+  const keys = await page.evaluate(() => [...document.querySelectorAll('.cv-keys kbd')].map((k) => k.textContent));
+  check(keys.length > 20 && !keys.includes('Shift+S') && !keys.includes('Enter'), 'public mode: no sketch keys in the shortcut list');
+  await page.getByRole('button', { name: /^Display/ }).click();
+  for (const x of [0, 1]) {
+    const cut = await page.evaluate((x) => { window.cadview.viewer.setExplode(x); const o = document.querySelector('.cv-sl output'), r = document.createRange(); r.selectNodeContents(o); const t = r.getBoundingClientRect(), p = o.closest('.cv-pop'), b = p.getBoundingClientRect(); return { t: o.textContent, right: Math.round(t.right), edge: Math.round(b.left + p.clientLeft + p.clientWidth), over: p.scrollWidth - p.clientWidth }; }, x);
+    check(cut.right <= cut.edge && cut.over <= 0, `Display menu: Explode ${cut.t} fits (${cut.right} of ${cut.edge}, overflow ${cut.over})`);
+  }
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT.replace('.png', '-menu.png') });
+  await ctx.close();
+}
+
+// upside down, double middle-click and ghosting, in an article (<cad-view>, as the public pages use it) and on the page
+async function threeDX(tag, url) {
+  const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } }), page = await ctx.newPage(), errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(url);
+  await page.waitForFunction(() => (window.V = (document.querySelector('cad-view')?.app || window.cadview)?.viewer)?.model);
+  const flip = page.locator('.cv-flip'), S = () => page.evaluate(() => ({ on: V.items.map((i) => +!!i.on).join(''), drawn: V.items.map((i) => +i.holder.visible).join(''), cam: [...V.cam.q.toArray(), V.cam.dist, ...V.cam.target.toArray()].map((x) => x.toFixed(3)).join(), under: V.under, vg: V.ghosts.length, vgk: V.ghosts.join() }));
+  const inv = (x) => [...x].map((c) => 1 - c).join('');
+  await flip.click(); let s = await S();
+  check(!s.under && /Nothing is hidden/.test(await page.locator('.cv-banner').textContent()), `${tag} upside down: with nothing hidden it says so and stays`);
+  // hide two parts with Y, turn over: only those two, same camera; back: as before
+  await page.evaluate(() => { V.setSelection([0, 1].map((k) => ({ k, kind: 'part' }))); V.canvas.focus(); }); await page.keyboard.press('y');
+  const up = await S(); await flip.click(); const un = await S();
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT.replace('.png', '-under.png') });
+  check(up.on.startsWith('00') && un.under && un.on === up.on && un.drawn === inv(up.on) && un.cam === up.cam, `${tag} upside down: exactly the hidden parts, camera and states unchanged`);
+  check(await flip.getAttribute('aria-pressed') === 'true' && await page.locator('.cv-underbar').isVisible(), `${tag} upside down: button lit, a line says so`);
+  await flip.click(); s = await S(); check(s.on === up.on && s.drawn === up.on && !s.under, `${tag} upside down: back, everything as it was`);
+  // Y there shows a part again; undo takes that back; the last one turns the view back by itself
+  await flip.click(); const y = async (k) => { await page.evaluate((k) => { V.setSelection([{ k, kind: 'part' }]); V.canvas.focus(); }, k); await page.keyboard.press('y'); };
+  await y(0); s = await S(); check(s.under && s.on.startsWith('10') && s.drawn[0] === '0', `${tag} upside down: Y shows a hidden part again`);
+  await page.keyboard.press('Control+z'); s = await S(); check(s.under && s.on === up.on, `${tag} upside down: undo takes it back`);
+  await y(0); await y(1); s = await S(); check(!s.under && !s.on.includes('0') && s.drawn === s.on, `${tag} upside down: turns back when nothing is hidden`);
+
+  // double middle-click fits; one click and a middle-drag do not
+  const c = await page.locator('.cv-view canvas').boundingBox(), P = [c.x + c.width / 2, c.y + c.height / 2], X = [c.x + 60, c.y + c.height - 90];
+  await page.evaluate(() => V.fit()); const fit = (await S()).cam;
+  for (const [w, q] of [['a part', P], ['empty space', X]]) {
+    await page.evaluate(() => V.zoom(0.6)); const z = (await S()).cam;
+    await page.mouse.move(...q); await page.mouse.click(...q, { button: 'middle' }); const one = (await S()).cam;
+    await page.mouse.click(...q, { button: 'middle' }); check(one === z && (await S()).cam === fit, `${tag} double middle-click on ${w} zooms to fit, one click does nothing`); await page.waitForTimeout(500);
+  }
+  await page.mouse.move(...P); await page.mouse.down({ button: 'middle' }); await page.mouse.move(P[0] + 80, P[1] + 30, { steps: 5 }); await page.mouse.up({ button: 'middle' });
+  check((await S()).cam !== fit, `${tag} middle-drag still pans`); await page.evaluate(() => V.fit());
+
+  // Alt-drag spins about the page axis; two fingers pinch to zoom
+  const cam = () => page.evaluate(() => ({ q: V.cam.q.toArray(), d: V.cam.dist })), r0 = await cam();
+  await page.mouse.move(P[0] + 150, P[1]); await page.keyboard.down('Alt'); await page.mouse.down(); await page.mouse.move(P[0] + 150, P[1] + 90, { steps: 5 }); await page.mouse.up(); await page.keyboard.up('Alt');
+  const r1 = await cam(); check(r1.d === r0.d && r1.q.some((x, i) => Math.abs(x - r0.q[i]) > 0.05), `${tag} Alt-drag spins the view`);
+  await page.evaluate(([x, y]) => { const f = (t, id, dx) => V.canvas.dispatchEvent(new PointerEvent(t, { pointerId: id, pointerType: 'touch', clientX: x + dx, clientY: y, bubbles: true }));
+    f('pointerdown', 11, -50); f('pointerdown', 12, 50); f('pointermove', 11, -100); f('pointermove', 12, 100); f('pointerup', 11, -100); f('pointerup', 12, 100); }, P);
+  check((await cam()).d < r1.d * 0.7, `${tag} two fingers pinch to zoom`); await page.evaluate(() => { V.view('iso'); V.fit(); });
+
+  // Alt + wheel: ghosts go deeper, no zoom, no change of state; wheel down brings one back; the ends
+  const before = await S(), notch = async (d) => { await page.mouse.wheel(0, d); await page.waitForTimeout(220); };
+  const ghost2 = async () => { await page.mouse.move(...P); await page.keyboard.down('Alt'); await notch(-100); const a = await S(); await notch(-100); return [a, await S()]; };
+  let [g1, g2] = await ghost2();
+  if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT.replace('.png', '-ghost.png') });
+  check(g1.vg === 1 && g2.vg === 2 && g2.on === before.on && g2.cam === before.cam, `${tag} ghosting: a part a notch, deeper each time, no zoom, nothing hidden`);
+  const behind = await page.evaluate(([x, y]) => { const r = V.pickAt(x, y); return !r || !V.ghosts.includes(r.k); }, P);
+  check(behind, `${tag} ghosting: picking goes through ghosts`);
+  await page.mouse.click(...P); const sel = await page.evaluate(() => V.selection.map((r) => r.k)); check(sel.every((k) => !g2.vgk.split(',').includes(String(k))), `${tag} ghosting: Alt-click selects what is behind`);
+  await notch(100); check((await S()).vgk === g1.vgk, `${tag} ghosting: wheel down brings the last one back`);
+  await page.keyboard.up('Alt'); check((await S()).vg === 0, `${tag} ghosting: ends when Alt is let go`);
+  await ghost2(); await page.mouse.move(P[0] + 3, P[1]); await page.waitForTimeout(80); const kept = (await S()).vg; await page.mouse.move(...X); await page.waitForTimeout(80);
+  check(kept === 2 && (await S()).vg === 0, `${tag} ghosting: kept over the part, ends over empty space`);
+  await page.mouse.move(...P); for (let i = 0; i < 6; i++) await page.mouse.wheel(0, -4); await page.waitForTimeout(60);       // a Mac mouse: one notch is a burst of small events
+  check((await S()).vg === 1, `${tag} ghosting: a burst of small wheel events is one step`);
+  await page.keyboard.up('Alt'); s = await S(); check(s.on === before.on && s.drawn === before.drawn && s.vg === 0, `${tag} ghosting: leaves no trace`);
+  check(errors.length === 0, `${tag} no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
+  await ctx.close();
+}
+
+// phones to desktops: every toolbar and corner button can be pressed over its whole width, none covers another
+async function widths() {
+  for (const q of ['mode=public', `sketchpad=${DEAD}`]) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 760 } }), page = await ctx.newPage();
+    await page.goto(`http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&${q}`);
+    await page.waitForFunction(() => window.cadview?.viewer?.model);
+    const bad = [];
+    for (const w of [360, 390, 430, 600, 768, 900, 1024, 1100, 1280]) {
+      await page.setViewportSize({ width: w, height: 760 }); await page.waitForTimeout(120);
+      bad.push(...await page.evaluate((w) => [...document.querySelectorAll('.cv-tools button, .cv-corner button')].filter((b) => b.offsetParent && !b.closest('.cv-pop')).filter((b) => { const r = b.getBoundingClientRect(); return [3, r.width / 2, r.width - 3].some((x) => !b.contains(document.elementFromPoint(r.left + x, r.top + r.height / 2))); }).map((b) => `${w}: ${b.textContent || b.getAttribute('aria-label')}`), w));
+      if (process.env.SHOT && w === 390) await page.screenshot({ path: process.env.SHOT.replace('.png', '-phone.png') });
+    }
+    check(bad.length === 0, `widths 360 to 1280 (${q.split('=')[0]}): every button is clear of the others (covered: ${bad.join('; ') || 'none'})`); await ctx.close();
+  }
+}
+
+// menus: each one, open, lies inside the view and over the view cube, nothing in it is cut off sideways, and every
+// control in it can be scrolled to and clicked (2026-12-22: View ran past the bottom, Pose past the right, the cube lay
+// over Section's Z). The sample has no joints, so Pose is given seven.
+async function menus() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 760 } }), page = await ctx.newPage();
+  await page.goto(`http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&mode=public`);
+  await page.waitForFunction(() => window.cadview?.viewer?.model);
+  await page.evaluate(() => {
+    const V = window.cadview.viewer, j = Array.from({ length: 7 }, (_, i) => ({ n: 'joint ' + (i + 1), body: 'b' + i, type: 'turn', lo: -170, hi: 170, q: 0 }));
+    Object.defineProperty(V, 'joints', { value: j, configurable: true });
+    [...document.querySelectorAll('.cv-menu')].find((m) => /^Pose/.test(m.textContent)).hidden = false;
+  });
+  const bad = []; let seen = 0;
+  for (const [w, h] of [[360, 640], [390, 760], [390, 420], [600, 500], [768, 760], [1024, 460], [1280, 760]]) {
+    await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(120);
+    for (const name of ['View', 'Section', 'Display', 'Pose']) {
+      await page.locator('.cv-mb', { hasText: name }).click(); await page.waitForTimeout(60);
+      const r = await page.evaluate(() => {
+        const p = [...document.querySelectorAll('.cv-menu > .cv-pop')].find((x) => !x.hidden), out = []; if (!p) return { out: ['did not open'], n: 0 };
+        const a = p.getBoundingClientRect(), q = document.querySelector('.cv-view').getBoundingClientRect();
+        if (a.left < q.left || a.right > q.right || a.top < q.top || a.bottom > q.bottom) out.push('outside the view');
+        if (p.scrollWidth > p.clientWidth + 1) out.push('cut off sideways');
+        const all = [...p.querySelectorAll('button, input')].filter((x) => x.offsetParent);
+        for (const c of all) { c.scrollIntoView({ block: 'nearest' }); const k = c.getBoundingClientRect(), t = document.elementFromPoint(k.left + k.width / 2, k.top + k.height / 2); if (!c.contains(t)) out.push('covered: ' + (c.textContent || c.getAttribute('aria-label'))); }
+        p.scrollTop = 0; return { out, n: all.length };
+      });
+      seen += r.n; bad.push(...r.out.map((x) => `${w}x${h} ${name}: ${x}`));
+      if (process.env.SHOT && ((w === 390 && name !== 'Display') || (w === 1024 && name === 'View'))) await page.screenshot({ path: process.env.SHOT.replace('.png', `-menu-${w}x${h}-${name}.png`) });
+      await page.keyboard.press('Escape');
+    }
+  }
+  check(bad.length === 0 && seen > 200, `menus 360 to 1280 px wide: inside the view, over the cube, every control reachable (${seen} controls; ${bad.join('; ') || 'none bad'})`);
+  await ctx.close();
+}
+
+// thin walls: a ribbed block right behind a 1 mm cover, in a model a metre across, must not show through it, near or
+// far, square on or tilted (2026-12-22: the frames behind the arms' covers did); the cover's own outline must show
+async function thinWalls() {
+  const ctx = await browser.newContext({ viewport: { width: 1000, height: 700 } }), page = await ctx.newPage();
+  await page.goto(`http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&mode=public`);
+  await page.waitForFunction(() => window.cadview?.viewer?.model);
+  const bad = await page.evaluate(() => {
+    const V = window.cadview.viewer, boxes = (list) => { const pos = [], idx = []; for (const [x0, y0, z0, x1, y1, z1] of list) { const b = pos.length / 3; for (let i = 0; i < 8; i++) pos.push(i & 1 ? x1 : x0, i & 2 ? y1 : y0, i & 4 ? z1 : z0);
+      for (const q of [0, 2, 3, 0, 3, 1, 4, 5, 7, 4, 7, 6, 0, 1, 5, 0, 5, 4, 2, 6, 7, 2, 7, 3, 0, 4, 6, 0, 6, 2, 1, 3, 7, 1, 7, 5]) idx.push(b + q); } return { pos: Float32Array.from(pos), idx: Uint32Array.from(idx), edges: null, soft: null }; };
+    const ribs = []; for (let k = 0; k < 12; k++) ribs.push([-55 + k * 9, 1, -55, -51 + k * 9, 20, 55]);
+    const part = (n, m, c) => ({ n, c, a: 1, g: '', m });
+    V.load({ title: 't', units: 'mm', parts: [part('cover', 0, '#eeeeee'), part('ribs', 1, '#eeeeee'), part('far', 2, '#eeeeee')], meshes: [boxes([[-60, 0, -60, 60, 1, 60]]), boxes(ribs), boxes([[-600, 300, -20, 600, 320, 20]])] });
+    const gl = V.canvas.getContext('webgl2'), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight;
+    const shot = () => { V.renderNow(); const p = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, p); return p; };
+    const out = [];
+    for (const [name, dir] of [['square', [0, -1, 0]], ['tilted', [0.7, -1, 0.5]], ['steep', [1.6, -1, 0.2]]]) for (const z of [1, 0.3]) {
+      V.view(dir); V.fit(); V.zoom(z); const inside = (() => { const a = [[-50, 0, -50], [50, 0, -50], [50, 0, 50], [-50, 0, 50]].map((p) => { const q = V.toScreen(new V.THREE.Vector3(...p)), r = V.canvas.getBoundingClientRect(); return [q[0] * W / r.width, H - q[1] * H / r.height]; });
+        return (x, y) => { let s = 0; for (let i = 0; i < 4; i++) { const [ax, ay] = a[i], [bx, by] = a[(i + 1) % 4]; s += Math.sign((bx - ax) * (y - ay) - (by - ay) * (x - ax)); } return Math.abs(s) === 4; }; })();
+      V.show('ribs', true); const a = shot(); V.show('ribs', false); const b = shot(); let diff = 0, area = 0;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (inside(x, y)) { area++; const i = 4 * (y * W + x); if (Math.abs(a[i] - b[i]) > 12) diff++; }
+      out.push({ name, z, diff, area });
+    }
+    V.view([0.7, -1, 0.5]); V.fit(); V.zoom(0.3); V.setEdges(true); const e = shot(); V.setEdges(false); const f = shot(); let lines = 0; for (let i = 0; i < e.length; i += 4) if (e[i] < f[i] - 60) lines++;
+    return { out, lines };
+  });
+  check(bad.out.every((o) => o.area > 500 && o.diff === 0), `thin walls: nothing shows through a 1 mm cover (${bad.out.map((o) => `${o.name} ${o.z}: ${o.diff}/${o.area}`).join(', ')})`);
+  check(bad.lines > 300, `thin walls: the cover's own outline is drawn (${bad.lines} px)`);
   await ctx.close();
 }
 
@@ -207,6 +355,11 @@ try {
     run('framed', { width: 2560, height: 1300 }, `http://localhost:${PORT}/frame-outer.html`, true),
     run('framed', { width: 1100, height: 760 }, `http://localhost:${PORT}/frame-outer.html`, true),
     fullScreen(),
+    thinWalls(),
+    widths(),
+    menus(),
+    threeDX('3dx page:', solo),
+    threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);
   await versionsAndModes();
   }

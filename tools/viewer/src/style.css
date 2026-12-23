@@ -31,8 +31,8 @@
 .cv-stamp { color: var(--cv-muted); font-size: 12px; flex: 1 1 260px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .cv-stamp .add { color: var(--cv-add); font-weight: 600; } .cv-stamp .del { color: var(--cv-del); font-weight: 600; }
 .cv-sl { display: flex; align-items: center; gap: 7px; color: var(--cv-muted); font-size: 12px; flex: 1 1 180px; min-width: 0; }
-.cv-sl input[type=range] { flex: 1; min-width: 110px; accent-color: var(--cv-accent); }
-.cv-sl output { color: var(--cv-ink); min-width: 3.4em; text-align: right; }
+.cv-sl input[type=range] { flex: 1 1 110px; width: 110px; min-width: 60px; accent-color: var(--cv-accent); }
+.cv-sl output { color: var(--cv-ink); min-width: 3.4em; text-align: right; flex: none; }
 .cv-ver { display: inline-flex; align-items: center; min-width: 0; flex: 0 1 auto; }
 .cv-ver[hidden] { display: none; }
 .cv .cv-verbtn { padding: 4px 8px; font-size: 12px; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
@@ -93,16 +93,17 @@
 .cv-view.cv-rim .cv-rimband { opacity: .35; } .cv-view.cv-rolling .cv-rimband { opacity: .7; }
 .cv-triad { position: absolute; left: 6px; bottom: 6px; width: 70px; height: 70px; pointer-events: none; }
 .cv-triad text { font: 700 11px var(--cv-f); text-anchor: middle; }
-.cv-tools { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; flex-wrap: wrap; max-width: calc(100% - 100px); align-items: flex-start; z-index: 3; }
+.cv-tools { position: absolute; left: 10px; top: 10px; display: flex; gap: 6px; flex-wrap: wrap; max-width: calc(100% - var(--cv-corner, 80px) - 28px); align-items: flex-start; z-index: 3; }
 .cv-tools > button, .cv-mb { background: var(--cv-panel); box-shadow: 0 1px 3px rgb(0 0 0 / .12); }
 .cv-mb.on:not([aria-pressed="true"]) { border-color: var(--cv-accent); color: var(--cv-accent); }
 .cv-corner { position: absolute; right: 10px; top: 10px; display: flex; gap: 5px; z-index: 3; }
 .cv .cv-ib { width: 30px; height: 30px; padding: 6px; background: var(--cv-panel); box-shadow: 0 1px 3px rgb(0 0 0 / .12); border-radius: 8px; }
 .cv .cv-ib svg { width: 100%; height: 100%; display: block; }
 .cv-min .cv-tools { left: auto; right: 80px; }
+.cv-tools.cv-open { z-index: 7; }   /* an open menu lies over the view cube, the measurements and the messages */
 .cv-menu { position: relative; }
 .cv-pop { position: absolute; left: 0; top: calc(100% + 5px); z-index: 6; background: var(--cv-panel); border: 1px solid var(--cv-line); border-radius: 9px; padding: 5px;
-  box-shadow: 0 8px 28px rgb(0 0 0 / .18); min-width: 220px; display: grid; gap: 1px; max-height: calc(100vh - 120px); overflow: auto; }
+  box-shadow: 0 8px 28px rgb(0 0 0 / .18); min-width: 220px; display: grid; gap: 1px; box-sizing: border-box; overflow: auto; }
 .cv-pop hr { border: 0; border-top: 1px solid var(--cv-line); margin: 4px 2px; width: auto; }
 .cv-pop > .cv-seg, .cv-pop > .cv-sl, .cv-pop > .cv-row { padding: 5px 6px; }
 .cv-pop .cv-sl { flex: none; }
@@ -169,7 +170,6 @@
   .cv-partsbtn { display: inline-block; }
   .cv-side { position: absolute; z-index: 8; top: 0; bottom: 0; left: 0; width: min(300px, 86%); box-shadow: 0 0 24px rgb(0 0 0 / .35); }
   .cv-measure { left: 70px; right: 8px; max-width: none; min-width: 0; bottom: 8px; max-height: 40%; }
-  .cv-tools { max-width: calc(100% - 90px); }
 }
 .cv-err { position: absolute; left: 10px; right: 10px; top: 10px; max-height: 50%; overflow: auto; margin: 0; padding: 10px 12px; border-radius: 8px; cursor: pointer;
   background: var(--cv-panel); border: 1px solid var(--cv-del); color: var(--cv-del); font: 12px/1.4 ui-monospace, Menlo, monospace; white-space: pre-wrap; }
@@ -182,7 +182,7 @@
 .cv .cv-treemode { gap: 0; flex: 0 0 auto; } .cv .cv-treemode button { padding: 4px 7px; font-size: 11.5px; border-radius: 0; }
 .cv .cv-treemode button:first-child { border-radius: 6px 0 0 6px; } .cv .cv-treemode button:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
 /* pose panel: a slider per joint */
-.cv-posepop { min-width: 300px; max-height: 70vh; overflow-y: auto; }
+.cv-posepop { min-width: min(300px, 100%); width: 300px; }
 .cv-joint { display: grid !important; grid-template-columns: minmax(70px, 1fr) 2fr 58px 14px; align-items: center; gap: 6px; }
 .cv-joint input[type=range] { width: 100%; } .cv-joint .cv-num { width: 58px; font: inherit; padding: 2px 4px; background: var(--cv-panel); color: var(--cv-ink); border: 1px solid var(--cv-line); border-radius: 5px; }
 .cv-joint .cv-u { color: var(--cv-muted); }
@@ -255,7 +255,15 @@
 .cv .cv-cube-btn:hover { color: var(--cv-ink); background: var(--cv-soft); }
 .cv-cube-btn svg { width: 16px; height: 16px; }
 .cv-cube-btn.home { left: 0; top: 0; } .cv-cube-btn.rl { right: 0; top: 0; } .cv-cube-btn.rr { right: 0; top: 24px; }
-/* upside down, bottom right (3DEXPERIENCE); the measure panel sits above it */
+/* full screen says so in words where there is room */
+.cv .cv-ib.cv-fullbtn { width: auto; display: inline-flex; align-items: center; gap: 6px; padding: 0 7px; }
+.cv .cv-fullbtn svg { width: 16px; height: 16px; flex: none; }
+.cv-tight .cv-fullbtn span { display: none; }
+/* upside down, bottom right (3DEXPERIENCE): the hidden parts are shown, with a frame and a line saying so */
+.cv-isunder .cv-view::after { content: ''; position: absolute; inset: 0; border: 3px solid var(--cv-accent); pointer-events: none; z-index: 2; }
+.cv-underbar { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: calc(100% - 130px); padding: 6px 12px; border-radius: 7px; background: var(--cv-accent); color: var(--cv-accent-ink); font-weight: 600; z-index: 4; pointer-events: none; }
+.cv-isunder .cv-tree .only { display: none; }
+/* the measure panel sits above the button */
 .cv .cv-flip { position: absolute; right: 10px; bottom: 10px; z-index: 4; }
 .cv-full .cv-measure { bottom: 52px; }
 .cv .cv-sidehead .cv-ib { width: 26px; height: 26px; padding: 4px; flex: none; box-shadow: none; background: var(--cv-soft); }

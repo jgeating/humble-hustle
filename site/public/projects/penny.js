@@ -98,13 +98,15 @@
 
   // ── 3-D box: loads the viewer and the model only when asked ──
   $$('.pn-3d').forEach((box) => { const b = $('button', box); let v;
-    b.addEventListener('click', () => { if (v) return document.fullscreenElement ? document.exitFullscreen() : v.requestFullscreen?.();
+    b.addEventListener('click', () => { if (v) return;
       if (!$('script[src="/cadview/cadview.js"]')) { const s = document.createElement('script'); s.type = 'module'; s.src = '/cadview/cadview.js'; document.head.append(s); }
-      v = document.createElement('cad-view'); v.setAttribute('src', box.dataset.src); v.setAttribute('ui', 'full'); box.append(v); b.textContent = 'Full screen'; $('p', box).textContent = 'Drag to turn it. Ctrl + scroll or pinch to zoom.'; });
+      v = document.createElement('cad-view'); v.setAttribute('src', box.dataset.src); v.setAttribute('ui', 'full'); box.append(v); b.remove();      // the viewer has its own full screen button
+      $('p', box).textContent = 'Drag to turn it. Ctrl + scroll or pinch to zoom.'; });
     document.addEventListener('fullscreenchange', () => { if (!v) return; const f = document.fullscreenElement === v; v.style.width = f ? '100vw' : '100%'; v.style.height = f ? '100vh' : '440px'; setTimeout(() => dispatchEvent(new Event('resize')), 80); }); });
 
   // ── Silent clips play while on screen (not for readers who asked for less motion) ──
   if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause())), { threshold: .3 });
-    $$('video.pn-auto').forEach((v) => io.observe(v)); }
+    const go = () => setTimeout(() => $$('video.pn-auto').forEach((v) => io.observe(v)), 500);      // the page first, then the clips
+    if (document.readyState === 'complete') go(); else addEventListener('load', go); } else $$('video.pn-auto').forEach((v) => { v.controls = true; });
 })();

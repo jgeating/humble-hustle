@@ -3,6 +3,8 @@
 // except the "Build one" synthesizer, whose formula is in its collapsed note. One code path for both chart
 // tabs; what differs per tab lives in TAB (fields.js).
 "use strict";
+// a cached older page may not load role.js yet: fall back to the best known first
+window.ROLE = window.ROLE || { now: "explore", label: "Best known first", what: "best known", score: (r) => r.fame || 0, order: (a, b) => (b.fame || 0) - (a.fame || 0), mix: (rows, then = () => 0) => rows.slice().sort((a, b) => (b.fame || 0) - (a.fame || 0) || then(a, b)) };
 const T = () => TAB[S.tab], FT = () => TAB[S.tab].F;
 
 // fetch JSON, reporting bytes received to onBytes(got, total|null); total is known when the server sends an
@@ -47,8 +49,8 @@ async function load() {
     a = aa; S.A = a.actuators; S.meta = { ...a.meta, detail_motors: meta.detail_motors }; S.M = m; indexActs();
   }
   S.M.forEach((r, i) => S.midx.set(r, i)); S.mshard = true; // motors come slim on both pages; loadMotorDetail fills one in
-  performance.mark("x:data");
-  $("stamp").textContent = SHOWN[0] === "motors" ? `${a.meta.n_motors} motors · ${a.meta.built}` : `${a.meta.n_actuators.toLocaleString("en-US")} actuators · ${a.meta.n_vendors} brands · ${a.meta.built}`;
+  performance.mark("x:data"); ROLE.menu && ROLE.menu(SHOWN[0] === "motors" ? S.M : S.A);
+  { const t = SHOWN[0] === "motors" ? `${a.meta.n_motors.toLocaleString("en-US")} motors · ${a.meta.built}` : `${a.meta.n_actuators.toLocaleString("en-US")} actuators · ${a.meta.n_vendors} brands · ${a.meta.built}`; window.setStamp ? setStamp(t) : ($("stamp").textContent = t); }
   document.querySelectorAll("#tabs a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); location.hash = a.dataset.t; }));
   window.addEventListener("hashchange", route);
   let rz = 0; window.addEventListener("resize", () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => TAB[S.tab] && draw()); });
@@ -116,7 +118,7 @@ const TRI = { yes: true, no: false, unk: null };
 const ROWS = new Map();
 function rows(skip) {
   const v = V[S.tab], { xk, yk } = axes(), h = HIDE[S.tab];
-  const key = [S.tab, skip, v.q, [...v.types].join("|"), v.minSrc, v.focus, v.hasKm, v.drv, v.hol, v.enc, S.useEst, xk, yk, JSON.stringify(v.rng),
+  const key = [S.tab, skip, v.q, [...v.types].join("|"), v.minSrc, v.focus, v.hasKm, v.drv, v.hol, v.enc, v.cad, S.useEst, xk, yk, JSON.stringify(v.rng),
     Object.entries(h).map(([k, s]) => k + ":" + [...s].join("|")).join("/"), T().data().length].join("¦");
   let out = ROWS.get(key);
   if (!out) { if (ROWS.size > 40) ROWS.clear(); ROWS.set(key, (out = rowsNow(skip))); }
@@ -129,7 +131,7 @@ function rowsNow(skip) {
     return !hiddenOut(r, skip) && ranged(r) && (!q || `${r.vendor} ${r.name} ${r.vendor_local || ""} ${r.series || ""}`.toLowerCase().includes(q))
       && (v.types.has(ty) || !t.type.all.includes(ty)) && d.sourceability >= v.minSrc && (!v.focus || d.in_focus)
       && (!v.hasKm || F[t.kmKey][2](r) != null)
-      && (v.drv === "any" || TRI[v.drv] === (d.driver ?? null)) && (v.hol === "any" || TRI[v.hol] === (d.hollow ?? null))
+      && (v.drv === "any" || TRI[v.drv] === (d.driver ?? null)) && (v.hol === "any" || TRI[v.hol] === (d.hollow ?? null)) && (v.cad === "any" || (v.cad === "file" ? d.cad === "open" || d.cad === "ask" : v.cad === "some" ? !!d.cad : d.cad === v.cad))
       && (!isAct(r) || v.enc === "any" || TRI[v.enc] === (d.enc2 ?? null)); });
 }
 
@@ -166,8 +168,11 @@ function legendHTML(rs) {
 
 // ---------- picks: the opening view ----------
 // Owner 2026-12-15: "a juicier start up view that's not so overwhelmingly populated". The page opens on a few dozen
-// records spread over the chart, best documented first, shown by their photo. "All", a search or any filter shows
+// records spread over the chart, best known makers first (2026-12-22), then best documented, shown by their photo. "All", a search or any filter shows
 // every record; clearing the filters brings the picks back.
+ROLE.buy = (r) => (r.derived.sourceability || 0) * 3 + (r.price_usd != null ? 1 : 0); // 3 = card checkout
+ROLE.facts = (r) => ((isMotor(r) ? S.meta.companies_motors : S.meta.companies) || {})[r.co] || null;
+ROLE.changed = () => { S.picks = null; S.tbl = null; S.gal = null; render(true); };
 const PICKS = 36;
 const picking = () => !V[S.tab].all && !Object.values(activeFilters()).some(Boolean) && !V[S.tab].color.startsWith("n:");
 const shortName = (v) => v.replace(/ \(.*/, "").split(/\s+/).reduce((a, w) => (a && (a + " " + w).length > 15 ? a : a ? a + " " + w : w), "");
@@ -179,8 +184,8 @@ const clash = (a, b, R) => { const A = nameW(a), B = nameW(b), hit = (x, y, w, h
 function pickPts(pts, sx, sy, W, H, Tp, B, keep) { // keep: only re-space picks already chosen, the open record first
   if (keep) pts = pts.filter((p) => keep.has(p.r) || p.r === S.sel); // pts not estimated, hollow or reference; kept apart on screen so no two overlap
   const photos = keep ? S.picks.photos : pts.filter((p) => imgOf(p.r)).length >= PICKS, R = pickR(W), dx = photos ? 2 * R + 8 : 118, dy = photos ? 2 * R + 16 : 30, by = {}, out = [];
-  const score = (p) => (imgOf(p.r) ? 8 : 0) + (p.r.price_usd ? 3 : 0) + p.r.derived.sourceability + (p.r.tier === "T4" ? 1 : 0) + (p.r.derived.n_fields || 0) / 20;
-  const c = pts.filter((p) => !p.ref && !p.hollow && !p.est.length && (!photos || imgOf(p.r))).map((p) => [p, score(p) + (S.sel && S.sel.id === p.r.id ? 99 : 0), sx(p.x), sy(p.y)]).sort((a, b) => b[1] - a[1]);
+  const score = (p) => ROLE.score(p.r) / 2 + (imgOf(p.r) ? 8 : 0) + (p.r.price_usd ? 3 : 0) + p.r.derived.sourceability + (p.r.tier === "T4" ? 1 : 0) + (p.r.derived.n_fields || 0) / 20;
+  const c = pts.filter((p) => !p.ref && !p.hollow && !p.est.length && (!photos || imgOf(p.r))).map((p) => [p, score(p) + (S.sel && S.sel.id === p.r.id ? 1e6 : 0), sx(p.x), sy(p.y)]).sort((a, b) => b[1] - a[1]);
   for (const lim of [1, 2]) for (const [p, , X, Y] of c) { // one per maker first, then a second
     if (out.length >= PICKS || Y < Tp + R || X < 52 + R || X > W - 48 || Y > H - B - R - 12 || (by[p.r.vendor] || 0) >= lim || X - nameW(p) < 54 || X + nameW(p) > W - 6 || out.some((o) => (photos ? clash(o, { ...p, X, Y }, R) : Math.abs(o.X - X) < dx && Math.abs(o.Y - Y) < dy))) continue;
     by[p.r.vendor] = (by[p.r.vendor] || 0) + 1; p.X = X; p.Y = Y; out.push(p);
@@ -235,7 +240,7 @@ function draw() {
     const photos = had ? S.picks.photos : pts.filter((p) => imgOf(p.r)).length >= PICKS;
     pts = pickPts(pts, sx, sy, W, H, Tp, B, had); S.picks = { k, photos, ids: had || new Set(pts.map((p) => p.r)) }; rs = pts.map((p) => p.r); }
   let g = "", last = -1e9; // skip labels that would collide; grid lines stay
-  ticks(x0, x1, lx).forEach((t) => { const X = sx(t), lab = fmt(t), ok = X - last > lab.length * 6.5 + 8; if (ok) last = X; g += `<line class="grid" x1="${X}" x2="${X}" y1="${Tp}" y2="${Tp + ph}"/>${ok ? `<text x="${X}" y="${Tp + ph + 15}" text-anchor="middle">${lab}</text>` : ""}`; });
+  ticks(x0, x1, lx).forEach((t) => { const X = sx(t), lab = fmt(t), ok = X - last > lab.length * 6.5 + 8 && X + lab.length * 3.3 < L + pw + 14; if (ok) last = X; g += `<line class="grid" x1="${X}" x2="${X}" y1="${Tp}" y2="${Tp + ph}"/>${ok ? `<text x="${X}" y="${Tp + ph + 15}" text-anchor="middle">${lab}</text>` : ""}`; });
   last = 1e9;
   ticks(y0, y1, ly).forEach((t) => { const Y = sy(t), ok = last - Y > 14; if (ok) last = Y; g += `<line class="grid" x1="${L}" x2="${L + pw}" y1="${Y}" y2="${Y}"/>${ok ? `<text x="${L - 7}" y="${Y + 3.5}" text-anchor="end">${fmt(t)}</text>` : ""}`; });
   g += `<text class="axl" x="${L + pw / 2}" y="${Tp + ph + 32}" text-anchor="middle">${F[xk][0]} · ${F[xk][1]}</text>`;
@@ -328,7 +333,7 @@ function table(rs) {
     if (S.sel) { const tr = tb.querySelector(`tbody tr[data-id="${CSS.escape(S.sel.id)}"]`); if (tr) tr.classList.add("sel"); }
     return;
   }
-  let data = rs;
+  let data = S.sort ? rs : rs.slice().sort(ROLE.order); // best known first, or the order of the reader's role (role.js), until a column is chosen
   if (S.sort) { const [k, d] = S.sort; data = rs.map((r) => [colVal(r, k), r]).sort(([x], [y]) => (x == null) - (y == null) || (x < y ? -d : x > y ? d : 0)).map((e) => e[1]); }
   const n = same ? Math.max(S.tbl.n, TCHUNK) : TCHUNK, keep = same ? pane.scrollTop : 0;
   S.tbl = { rs, data, sort: S.sort, tab: S.tab, img: S.img, useEst: S.useEst, n: Math.min(n, data.length), cols };
@@ -352,15 +357,15 @@ function moreRows() { // append the next chunk while the last rendered row is wi
 // the gallery: every record that passes the filters, with a picture first, as cards (the current axes' two values on each)
 function gallery(rs) {
   const el = $("agal"); if (!el) return;
-  const { xk, yk } = axes(), F = FT(), sig = `${S.tab}|${xk}|${yk}|${rs.length}|${rs.map((r) => r.id).join(",")}`;
+  const { xk, yk } = axes(), F = FT(), sig = `${ROLE.key}|${S.tab}|${xk}|${yk}|${rs.length}|${rs.map((r) => r.id).join(",")}`;
   if (S.gal && S.gal.sig === sig && S.gal.img === S.img) { el.querySelectorAll(".agc.on").forEach((b) => b.classList.remove("on")); const i = S.gal.rs.indexOf(S.sel); const b = i >= 0 && el.querySelector(`[data-gi="${i}"]`); b && b.classList.add("on"); return; }
-  const list = rs.slice().sort((a, b) => !imgOf(a) - !imgOf(b) || `${a.vendor} ${a.name}`.localeCompare(`${b.vendor} ${b.name}`));
+  const list = ROLE.mix(rs, (a, b) => !imgOf(a) - !imgOf(b) || (b.derived.n_fields || 0) - (a.derived.n_fields || 0) || `${a.vendor} ${a.name}`.localeCompare(`${b.vendor} ${b.name}`));
   S.gal = { sig, img: S.img, rs: list, n: 0 }; // a new thumbnail index (it loads after the records) redraws the cards
   const v = (r, k) => { const x = F[k][2](r); return x == null ? "" : `${fmt(x)}${F[k][1] ? " " + F[k][1] : ""}`; };
   const card = (r, i) => `<button type="button" class="agc${r === S.sel ? " on" : ""}" data-gi="${i}">${thumb(r, "agp")}<b>${esc(r.name)}</b><span>${esc(r.vendor)}</span>`
     + `<span class="muted">${[v(r, yk), v(r, xk)].filter(Boolean).map(esc).join(" · ") || "&nbsp;"}</span></button>`;
   const all = (S.tab === "motors" ? S.M : S.A).length;
-  el.innerHTML = `<div class="agn">${list.length < all ? `${list.length.toLocaleString("en-US")} of ${all.toLocaleString("en-US")} ${S.tab} shown (the rest are filtered)` : `${all.toLocaleString("en-US")} ${S.tab}`}, with a picture first</div><div class="agg"></div>`;
+  el.innerHTML = `<div class="agn">${list.length < all ? `${list.length.toLocaleString("en-US")} of ${all.toLocaleString("en-US")} ${S.tab} shown (the rest are filtered)` : `${all.toLocaleString("en-US")} ${S.tab}`}, ${ROLE.label.toLowerCase()}</div><div class="agg"></div>`;
   const grid = el.lastChild, more = () => { const g = S.gal, b = Math.min(g.n + 120, g.rs.length); grid.insertAdjacentHTML("beforeend", g.rs.slice(g.n, b).map((r, k) => card(r, g.n + k)).join("")); g.n = b; };
   el.scrollTop = 0; el.onscroll = () => { if (S.gal.n < S.gal.rs.length && el.scrollTop + el.clientHeight > el.scrollHeight - 800) more(); };
   grid.onclick = (e) => { const b = e.target.closest("[data-gi]"); if (b) select(S.gal.rs[+b.dataset.gi]); };

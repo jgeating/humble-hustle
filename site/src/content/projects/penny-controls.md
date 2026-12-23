@@ -112,6 +112,8 @@ The same control code that runs on the robot also runs inside a physics simulato
 
 In Sport and Turbo, rider and board can rock back and forth together about twice a second. You sway, the board corrects, the correction moves you, and it goes round again. The current work is finding a setting that damps the wobble without making Penny feel slow. What works in the simulator still has to be proven on the robot.
 
+To see the rider’s half of the loop, the rider’s motion will be recorded by the [mocap suit](/projects/mocap/), a separate project whose first hardware is on order.
+
 *Next: [the circuit boards](/projects/penny/pcbas/).*
 
 </div>

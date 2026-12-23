@@ -11,7 +11,7 @@
 <div class="app">
 <header><h1>Linear Transmission <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Plot</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
 <main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
-<div class="card" id="side"><h2>Tap or click a point</h2><p class="legend">Every value cites its source.</p></div></main>
+<div class="card" id="side"><h2>Click a point</h2><p class="legend">Every value cites its source.</p></div></main>
 <div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
 </div><div id="tip" hidden></div>
 <script>
@@ -59,7 +59,6 @@ window.CFG = {
     ["Load / nut mass vs screw dia.", "screw_d_mm", "ca_per_nut_kg", true, true],
     ["Price vs dynamic load", "Ca_kN", "price_usd", true, true],
   ],
-  facet: { label: "Mechanism", get: (r) => CAT[r.category] || "Other", order: ["Ballscrew", "Planetary roller screw", "Inverted roller screw", "High-eff. leadscrew (>60%)", "Other"] },
   group: { label: "Mechanism", get: (r) => CAT[r.category] || "Other", order: ["Ballscrew", "Planetary roller screw", "Inverted roller screw", "High-eff. leadscrew (>60%)", "Other"],
            colors: { "Ballscrew": "#3b7be0", "Planetary roller screw": "#14a596", "Inverted roller screw": "#8b5cf6", "High-eff. leadscrew (>60%)": "#ea7f1c", "Other": "#9aa4a0" } },
   colorBy: [
@@ -104,6 +103,7 @@ window.CFG = {
 };
 </script>
 <script src="linked.js"></script>
+<script src="role.js"></script>
 <script src="scatter.js"></script>
 <script src="gallery.js"></script>
 <script src="mobile.js"></script>

@@ -40,7 +40,7 @@ DATA = {"actuators": ("actuators/data/actuators.json", "actuators"), "arms": ("a
         "fans": ("fans/data/fans.json", "fans"), "extrusions": ("extrusions/data/extrusions.json", "profiles"),
         "gearboxes": ("gearboxes/data/gearboxes.json", "gearboxes"),
         "linear_transmissions": ("linear_transmissions/data/linear_transmissions.json", "linear_transmissions"),
-        "robots": ("robots/data/robots.json", "robots"),
+        "robots": ("robots/data/robots.json", "robots"), "encoders": ("encoders/data/encoders.json", "encoders"), "hub_motors": ("hub_motors/data/hub_motors.json", "hub_motors"), "controllers": ("controllers/data/controllers.json", "controllers"), "tires": ("tires/data/tires.json", "tires"), "printers": ("printers/data/printers.json", "printers"),
         "grippers": ("grippers/data/grippers.json", "grippers"), "collectors": ("collectors/data/collectors.json", "collectors")}
 PAGE_KINDS = {"store", "official", "manufacturer", "maker_page", "storefront", "product", "catalog", None, ""}
 LDJSON = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.I | re.S)
@@ -49,7 +49,7 @@ SRCSET = re.compile(r'srcset=["\']([^"\']+)["\']', re.I)
 IMGEXT = re.compile(r"\.(jpe?g|png|webp)(\?|$)", re.I)
 WORKERS = int(os.environ.get("PHOTO_WORKERS", "1"))  # hosts fetched at once while saving photos
 MIN_LONG, MAX_N, LONG, Q = 500, 8, 1000, 75   # site budget (site manager 2026-12-16): all photos under 250 MB
-KEEP = {"arms": 3, "actuators": 2, "motors": 2, "fans": 2, "extrusions": 2, "gearboxes": 2, "linear_transmissions": 2, "robots": 4, "grippers": 3, "collectors": 3}
+KEEP = {"arms": 3, "actuators": 2, "motors": 2, "fans": 2, "extrusions": 2, "gearboxes": 2, "linear_transmissions": 2, "robots": 4, "grippers": 3, "collectors": 3, "encoders": 2, "tires": 3, "hub_motors": 3, "controllers": 1, "printers": 3}
 
 
 def pages(r):
@@ -166,18 +166,21 @@ def localize(lib, by_id):
     import hashlib
     d = os.path.join(LIBS, lib, "photos")
     os.makedirs(d, exist_ok=True)
-    jobs = {}
+    same = {}                    # one picture serves many records (a family photo): fetched once per URL
     for v in by_id.values():
         for ph in v[:KEEP[lib]]:
             if not ph.get("src"):
-                jobs.setdefault(urlparse(ph["url"]).netloc, []).append(ph)
+                same.setdefault(ph["url"], []).append(ph)
+    jobs = {}
+    for u, phs in same.items():
+        jobs.setdefault(urlparse(u).netloc, []).append(phs)
 
     def run(items):
-        for i, ph in enumerate(items):
+        for i, phs in enumerate(items):
             if i:
                 time.sleep(0.5)
             try:
-                r = requests.get(ph["url"], headers=UA, timeout=30)
+                r = requests.get(phs[0]["url"], headers=UA, timeout=30)
                 im = Image.open(io.BytesIO(r.content))
                 im.load()
             except Exception:  # noqa: BLE001  a failed picture is skipped
@@ -190,8 +193,9 @@ def localize(lib, by_id):
             b = buf.getvalue()
             name = hashlib.sha256(b).hexdigest()[:16] + ".webp"
             open(os.path.join(d, name), "wb").write(b)
-            ph.update({"src": f"photos/{name}", "w": im.size[0], "h": im.size[1], "credit": credit(ph.get("page")),
-                       "orig": ph.pop("url")})
+            for ph in phs:
+                ph.update({"src": f"photos/{name}", "w": im.size[0], "h": im.size[1], "credit": credit(ph.get("page")),
+                           "orig": ph.pop("url")})
 
     with cf.ThreadPoolExecutor(WORKERS) as ex:  # 1 keeps the Mac under its guard (one job > 150 % CPU is paused)
         list(ex.map(run, jobs.values()))
@@ -234,6 +238,9 @@ def main():
     a = ap.parse_args()
     f, k = DATA[a.lib]
     rows = json.load(open(os.path.join(LIBS, f), encoding="utf-8"))[k]
+    more = os.path.join(LIBS, a.lib, "data", "motor_images.json")   # the 1:1 records the actuator build moves to the motor page
+    if a.from_images and os.path.exists(more):
+        rows = rows + json.load(open(more, encoding="utf-8"))
     outp = os.path.join(LIBS, a.lib, "data", "photos.json")
     old = json.load(open(outp))["by_id"] if os.path.exists(outp) else {}
     rej = rejects(a.lib)

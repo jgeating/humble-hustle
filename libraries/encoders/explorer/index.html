@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humble Hustle Encoder Library</title>
+<meta name="claude:search" content="An interactive explorer of encoders for motors, robot joints and linear axes: chips, bearingless ring kits, housed and linear encoders. Charts plot accuracy against resolution, price and size; a gallery, a table and a sources tab show where every value came from.">
+<link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="mobile.css">
+<!-- Made from common/template. Only the CFG below is this library's own: fields, presets, colours, card, detail. -->
+<div class="app">
+<header><h1>Encoder <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Plot</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
+<div class="card" id="side"><h2>Click a point</h2><p class="legend">Every value cites its source.</p></div></main>
+<div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
+</div><div id="tip" hidden></div>
+<script>
+"use strict";
+const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NICE = (k) => { const t = String(k ?? "unknown").replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
+const D = (k) => (r) => r.derived && r.derived[k];
+// pictures: local thumbnails (thumbs.json {by_id, img, src}); full-size photos in each record (r.photos)
+let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
+const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
+// short names: they must fit the filter pane
+const KIND = { kit: "Ring or disc kit", chip: "Chip", board: "Chip on a board", housed: "Housed, with shaft", linear: "Linear", other: "Other" };
+const KC = { kit: "#db3f86", chip: "#3b7be0", board: "#14a596", housed: "#e08a3b", linear: "#a35bd6", other: "#9aa4a0" };
+const TEC = { magnetic: "Magnetic", optical: "Optical", inductive: "Inductive", capacitive: "Capacitive", resolver: "Resolver", other: "Other" };
+const TC = { Magnetic: "#3b7be0", Optical: "#e08a3b", Inductive: "#14a596", Capacitive: "#a35bd6", Resolver: "#8d6e4a", Other: "#9aa4a0" };
+const kind = (r) => KIND[r.category] || "Other", tec = (r) => TEC[r.technology] || "Other", j = (a) => a.filter(Boolean).join(" · ");
+const both = (v, m) => m.toLowerCase().startsWith(v.toLowerCase()) ? m : v + " " + m, who = (r) => both(r.vendor, r.name);
+// an angle as an engineer reads it: degrees, arcminutes under 0.1 degree, arcseconds under 1 arcminute
+const ang = (d) => d == null ? null : d >= 0.1 ? n(d) + "°" : d * 60 >= 1 ? n(d * 60) + " arcmin" : n(d * 3600) + " arcsec";
+const acc = (r) => r.accuracy_deg != null ? "±" + ang(r.accuracy_deg) : r.accuracy_um != null ? "±" + n(r.accuracy_um, "µm") : null;
+const res = (r) => r.resolution_bits != null ? n(r.resolution_bits, "bit") : r.counts_per_rev != null ? n(r.counts_per_rev) + " counts/turn" : r.resolution_um != null ? n(r.resolution_um, "µm") + " steps" : null;
+const size = (r) => r.OD_mm != null ? "Ø" + n(r.OD_mm, "mm") + (r.bore_mm != null ? `, ${n(r.bore_mm, "mm")} hole` : "") : r.length_mm != null && r.width_mm != null ? `${n(r.length_mm)} × ${n(r.width_mm, "mm")}` : null;
+const sort_ = (r) => r.motion === "linear" ? (r.absolute === true ? "Linear, absolute" : r.absolute === false ? "Linear, incremental" : "Linear") : r.absolute === true ? (r.multiturn ? "Absolute, counts turns" : "Absolute") : r.absolute === false ? "Incremental" : "Not stated";
+window.CFG = {
+  data: "encoders.json", rows: "encoders",
+  stamp: (m) => `${m.n.toLocaleString("en-US")} encoders · ${m.n_vendors} makers · built ${m.built}`,
+  fields: { accuracy_deg: ["Accuracy ±", "°", (r) => r.accuracy_deg], resolution_bits: ["Resolution", "bits", (r) => r.resolution_bits], true_bits: ["Bits that are right", "bits", D("true_bits")],
+            tip_error_um: ["Error at the end of a 0.5 m link", "µm", D("tip_error_um")], repeatability_deg: ["Repeatability", "°", (r) => r.repeatability_deg], noise_deg: ["Noise", "°", (r) => r.noise_deg],
+            latency_us: ["Delay", "µs", (r) => r.latency_us], update_rate_kHz: ["Update rate", "kHz", (r) => r.update_rate_kHz], speed_max_rpm: ["Top speed", "rpm", (r) => r.speed_max_rpm],
+            OD_mm: ["Outer diameter", "mm", (r) => r.OD_mm], bore_mm: ["Through hole", "mm", (r) => r.bore_mm], thickness_mm: ["Thickness", "mm", (r) => r.thickness_mm], mass_g: ["Mass", "g", (r) => r.mass_g],
+            air_gap_mm: ["Air gap", "mm", (r) => r.air_gap_mm], current_mA: ["Current", "mA", (r) => r.current_mA], temp_max_C: ["Hottest", "°C", (r) => r.temp_max_C],
+            resolution_um: ["Linear resolution", "µm", (r) => r.resolution_um], accuracy_um: ["Linear accuracy ±", "µm", (r) => r.accuracy_um], price_usd: ["Price", "USD", (r) => r.price_usd], n_fields: ["Numbers on file", "", D("n_fields")] },
+  presets: [["Accuracy vs resolution", "resolution_bits", "accuracy_deg", false, true], ["Price vs accuracy", "accuracy_deg", "price_usd", true, true], ["Accuracy vs diameter", "OD_mm", "accuracy_deg", true, true],
+            ["Thickness vs through hole", "bore_mm", "thickness_mm", true, false], ["Delay vs price", "price_usd", "latency_us", true, true], ["Linear: accuracy vs step", "resolution_um", "accuracy_um", true, true]],
+  picks: true,   // opens by picture, best known makers first (owner 2026-12-22)
+  group: { label: "Kind", order: Object.values(KIND), get: kind, colors: Object.fromEntries(Object.entries(KC).map(([k, c]) => [KIND[k], c])) },
+  facet: { label: "What it tells you", order: ["Absolute", "Absolute, counts turns", "Incremental", "Linear, absolute", "Linear, incremental", "Linear", "Not stated"], get: sort_ },
+  colorBy: [{ label: "Technology", get: tec, colors: TC }, { label: "Country", get: (r) => r.country || "unknown" }],
+  noun: "encoders",
+  buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
+                 url: ((r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),
+  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(kind(r))}</div>`}<b>${E(who(r))}</b><span>${j([acc(r), res(r), size(r)]) || "no figures yet"}</span>`,
+  gallery: { first: false, noun: "encoders", famNoun: "families", wait: () => TH, none: "No picture yet",
+             pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
+             title: (r) => E(who(r)),
+             lines: (r) => { const b = CFG.buy(r); return [j([acc(r), res(r)]) || "no figures yet", E(j([size(r), tec(r).toLowerCase()])), b.price != null ? "$" + n(b.price) : "no price"]; },
+             famLines: (g) => [`${g.length} model${g.length > 1 ? "s" : ""}`, E(kind(g[0]))],
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${kind(r)} ${tec(r)} ${(r.interfaces || []).join(" ")}`,
+             sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.OD_mm || 0) - (b.OD_mm || 0) },
+  family: (r) => both(r.vendor, r.family || r.name.split(/[\s-]/)[0]),
+  hollow: (r) => r.tier !== "T4",
+  legend: "Filled = two websites agree · hollow = one source.",
+  tip: (r) => `<b>${E(who(r))}</b><br>${E(j([kind(r), tec(r).toLowerCase(), sort_(r).toLowerCase()]))}<br>${j([acc(r) && "accuracy " + acc(r), res(r), size(r), r.price_usd != null && "$" + n(r.price_usd)])}`,
+  detail: (r) => {
+    const x = r.derived || {}, srcs = r.sources || [], basis = Object.entries(r.field_src || {}).filter(([k]) => r[k] != null).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${typeof r[k] === "number" ? n(r[k], (CFG.fields[k] || [])[1]) : E(typeof r[k] === "boolean" ? (r[k] ? "yes" : "no") : String(r[k]))}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    const text = [["Accuracy", acc(r)], ["Smallest step", x.step_deg != null && ang(x.step_deg)], ["At the end of a 0.5 m link", x.tip_error_um != null && "±" + (x.tip_error_um >= 1000 ? n(x.tip_error_um / 1000, "mm") : n(x.tip_error_um, "µm")) + " of error"], ["Reads the magnet or ring", { on_axis: "from the shaft's end", off_axis: "around a hollow shaft" }[r.geometry]],
+      ["Connects by", (r.interfaces || []).join(", ")], ["Supply", r.voltage_min_V != null && `${n(r.voltage_min_V)}${r.voltage_max_V != null ? "–" + n(r.voltage_max_V) : ""} V`], ["Works at", r.temp_max_C != null && `${r.temp_min_C ?? "?"} to ${r.temp_max_C} °C`],
+      ["Ignores stray magnetic fields", r.stray_field_immune === true ? "yes, the maker says" : r.stray_field_immune === false ? "no" : null], ["Sealing", r.ip_rating], ["Safety rating", r.safety]].filter(([, v]) => v).map(([k, v]) => `<tr><td>${k}</td><td>${E(v)}</td></tr>`).join("");
+    return `<h2>${E(who(r))}</h2><p>${E(j([kind(r), tec(r), sort_(r), r.country]))}</p>${text ? `<table>${text}</table>` : ""}
+      <details open><summary>Each value and its source</summary><table>${basis}</table></details>
+      ${doubtsHTML(r)}
+      ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;
+  },
+  table: ["accuracy_deg", "resolution_bits", "OD_mm", "bore_mm", "thickness_mm", "speed_max_rpm", "latency_us", "price_usd"],
+};
+</script>
+<script src="linked.js"></script>
+<script src="role.js"></script>
+<script src="scatter.js"></script>
+<script src="gallery.js"></script>
+<script src="mobile.js"></script>

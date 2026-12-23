@@ -53,7 +53,8 @@ mate connectors, sketch tools) the viewer lacks.
 | the picture for a sketch | `src/ui.js` `shotRequest` (the picture and what it shows); the camera frame from `src/snapshot.js` (`shot.frame`) |
 | sketch mode: pen, strokes, sheets, the Sketches list (by model and version) | `src/sketch.js` `openSketch`; the lasso's geometry `src/sketchlasso.js`; opened by `src/ui.js` `sketchMode` |
 | where sketches are kept: the sketches server, or this browser until it can be reached (then moved over) | `src/sketchstore.js` `pickStore`, `serverStore`, `browserStore` (`syncTo`) |
-| view cube (top right), upside down (bottom right) | `src/viewcube.js` `viewCube`; `src/ui.js` (`B.flip`) |
+| view cube (top right) | `src/viewcube.js` `viewCube` |
+| upside down (the hidden parts; bottom right), ghosting (Alt + wheel) | `src/viewer.js` `shown`, `setUnder`, `ghostStep`; `src/ui.js` `turnOver`. `it.on` is the real state: to ask what is drawn use `v.shown(it)` |
 | undo / redo of show, hide and see-through | `src/ui.js` `noteVis`, `undoVis` (Ctrl+Z, Ctrl+Y, the arrows above the tree) |
 | the UI check (real Chrome, framed, big screen, server out of reach) | `tests/ui.check.mjs`, `npm run check` |
 | the sketches server: sets, sheets, history, read-back, mail | `cadview/sketches.py` (`Store`, `SheetSet`, `import_shot`), `cadview/strokes.py`; tests `tests/test_sketches.py` |
@@ -88,6 +89,16 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 
 ## Traps already found
 
+- **Menus ran past the viewer's edge and under the view cube (2026-12-22).** Their height followed the window, not the
+  view, and the toolbar's layer was below the cube's. `placeMenu` now fits an open menu inside the view (left, up or
+  scrolling) and `cv-open` lifts the toolbar over the cube. `menus` in the UI check opens every menu at seven sizes;
+  a new menu must go through `placeMenu` and be added there.
+- **Hidden parts showed through thin covers, and domes shaded in wedges (2026-12-22).** Outlines were pulled toward
+  the eye by up to 0.4 % of the model's radius (2 mm on an arm a metre long) and faces pushed back by the graphics
+  card's slope offset, which grows without limit as you zoom out; 1 mm covers lost to both. Now `lineMax` (0.06 mm) and
+  `faceHi` (0.3 mm) cap them in real units: never tie a depth nudge to the model's size. Normals were averaged by
+  triangle area, so slivers dragged them; now by corner angle, with coincident points joined and the CAD face's true
+  normal where the file has it (`shaded`). `thinWalls` in the UI check and `tests/shading.test.mjs` hold both.
 - **Sketch mode broke where no check looked (2026-12-18).** Every check ran on 127.0.0.1 in a 1200 px window; the
   owner sketches on the lab (https, the viewer two frames deep) on a 2560 px screen. There: the toolbar was hidden
   under the viewer's top row, the picture opened tiny in a corner, the lab added a second Reset view to the

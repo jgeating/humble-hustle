@@ -24,6 +24,353 @@
 - checked and left out: Prototyping.io (YC S26, listed as acquired, own-machines not stated); CloudNC (factory in Essex, UK); Daedalus (Germany, no US site found); Tenet Industries (Munich)
 - not found as US/Canada parts makers: Cuby, Paragon, Rapid Robotics (sells robot cells), Plethora (closed)
 
+## claude_n_famous-shops_20261222
+
+- websearch: precision machine shop equipment list 5-axis Hermle DMG Mori Matsuura aerospace AS9100
+- websearch: Modern Machine Shop Top Shops 2026 honorees
+- websearch: manufacturing startups raised funding 2026 Hadrian Isembard
+- websearch: Xometry full year 2025 results
+- websearch: Proto Labs full year 2025 results
+- websearch: machine list contract manufacturer aerospace robotics Haas UMC DMG Mori
+- websearch: SendCutSend funding round valuation
+- websearch: MISUMI acquisition of Fictiv
+- websearch: VulcanForms, Re:Build, Divergent funding
+- websearch: fiscal 2026 revenue Jabil Flex Sanmina Celestica Benchmark Plexus
+- websearch: facilities list, capacity list, plant list 5-axis Hermle Matsuura Grob
+- websearch: semiconductor robotics machining supplier Silicon Valley equipment list
+- websearch: Sanmina and Flex fiscal 2026 results
+- websearch: Benchmark, Celestica, Hon Hai 2025 revenue
+- websearch: Hon Hai 2025 full year revenue
+- websearch: machine shop our equipment Haas UMC-750 Brother Speedio list
+- websearch: machine shop facilities list pdf Matsuura Mazak Hermle Zeiss
+- https://3dimensional.com/
+- https://3dimensional.com/about-us/
+- https://3dimensional.com/about-us/facilities/
+- https://3dimensional.com/capabilities/cnc-machining/
+- https://3dimensional.com/capabilities/laser-cutting/
+- https://3dimensional.com/wp-content/uploads/2026/04/Equipment-List-for-Website-4.21.pdf
+- https://3dprint.com/336874/500m-round-enables-vulcanforms-to-add-3-new-am-factories-double-its-workforce/
+- https://5thaxis.com/
+- https://archglobalprecision.com/
+- https://archglobalprecision.com/about/nationwide-locations.html
+- https://at-machining.com/
+- https://atec.com/
+- https://atec.com/about-atec-inc/
+- https://atec.com/contact-atec/
+- https://atec.com/services/manufacturing-machining/
+- https://barnesaero.com/
+- https://burgessfab.squarespace.com/
+- https://burgessfab.squarespace.com/equipment
+- https://burgessfab.squarespace.com/quality-assurance
+- https://cdi.rebuildmanufacturing.com/
+- https://cdi.rebuildmanufacturing.com/capabilities/precision-machining/
+- https://cdi.rebuildmanufacturing.com/wp-content/uploads/sites/14/2024/09/3-PrecisionMachining-ReBuild-CDI-Wonder-MachineCapabilities-TotalList.pdf
+- https://cdn.prod.website-files.com/64246cfb160f6643a8080605/64abd172af6c773839ba1a77_CloudNC%20Plant%20List.pdf
+- https://en.wikipedia.org/wiki/Benchmark_Electronics
+- https://en.wikipedia.org/wiki/Celestica
+- https://en.wikipedia.org/wiki/Flex_Ltd.
+- https://en.wikipedia.org/wiki/Foxconn
+- https://en.wikipedia.org/wiki/Jabil
+- https://en.wikipedia.org/wiki/Linamar
+- https://en.wikipedia.org/wiki/Proto_Labs
+- https://en.wikipedia.org/wiki/Sanmina_Corporation
+- https://en.wikipedia.org/wiki/Sculpteo
+- https://en.wikipedia.org/wiki/Shapeways
+- https://en.wikipedia.org/wiki/Xometry
+- https://fairlead.com/
+- https://fathommfg.com/
+- https://fathommfg.com/company/about-us/
+- https://fathommfg.com/locations/
+- https://finviz.com/news/350892/flex-reports-fourth-quarter-and-fiscal-2026-results
+- https://finviz.com/news/396941/jabil-posts-fourth-quarter-and-fiscal-year-2026-results
+- https://finviz.com/news/419390/sanmina-reports-fourth-quarter-and-fiscal-2026-financial-results
+- https://flex.com/
+- https://flex.com/company
+- https://flex.com/company/global-locations
+- https://flex.com/solutions-and-services
+- https://gentool.com/
+- https://gentool.com/capability/certifications/
+- https://gentool.com/capability/high-volume-precision-machining/
+- https://gentool.com/contact-us/
+- https://gentool.com/facilities/
+- https://geomiq.com/
+- https://heiprecision.com/
+- https://heiprecision.com/capabilities/
+- https://heiprecision.com/wp-content/uploads/2025/05/CAPABILITY-STATEMENT-V2-june.pdf
+- https://hppi.com/
+- https://hppi.com/about-us
+- https://hppi.com/cnc-machining
+- https://hppi.com/cnc-milling
+- https://hppi.com/contact-us
+- https://hppi.com/hubfs/Sales%20Docs/Hirsh%20Precision%20Machining%20Technology.pdf?hsLang=en
+- https://hppi.com/quality
+- https://idcwi.com/
+- https://idcwi.com/3-and-4-axis-milling/
+- https://idcwi.com/5-axis-milling/
+- https://idcwi.com/certifications/
+- https://idcwi.com/our-facilities/
+- https://idcwi.com/quality-lab/
+- https://idcwi.com/turning/
+- https://idcwi.com/wire-edm/
+- https://idcwi.com/wp-content/uploads/2026/09/10508-1_08.04.26.pdf
+- https://isembard.com/us/
+- https://jabil.com/about-us.html
+- https://jlccnc.com/
+- https://jlccnc.com/about-us
+- https://jlccnc.com/cnc-machining
+- https://jlccnc.com/news/jlccnc-bsi-iso-recertification
+- https://machinalabs.ai/
+- https://machinalabs.ai/capabilities
+- https://machinalabs.ai/contact-us
+- https://mandtinc.com/
+- https://mandtinc.com/contact/
+- https://mandtinc.com/machines/
+- https://mandtinc.com/quality/
+- https://metalexmfg.com/
+- https://metalquest.net/
+- https://metalquest.net/about/
+- https://metalquest.net/services/
+- https://metalquest.net/wp-content/uploads/2026/06/7486_MetalQuest_Unlimited_Inc._AS_RA_May_2026.pdf
+- https://micropulseinc.com/
+- https://nextintent.com/
+- https://nextintent.com/capabilities-overview/
+- https://nextintent.com/capabilities/
+- https://nextintent.com/contact-us/
+- https://nextintent.com/inspection-equipment/
+- https://nextintent.com/machine-tools/
+- https://nextintent.com/quality/
+- https://precisionadm.com/
+- https://proleantech.com/about-us/
+- https://prototek.com/about/
+- https://quickparts.com/3d-printing-company/
+- https://quickparts.com/contact-quickparts/
+- https://quickparts.com/gb/cnc-machining/
+- https://rebuildmanufacturing.com/
+- https://rebuildmanufacturing.com/about/
+- https://rebuildmanufacturing.com/contact/
+- https://rebuildmanufacturing.com/industries/robotics-automation/
+- https://roushyatesmfg.com/
+- https://roushyatesmfg.com/capabilities/
+- https://roushyatesmfg.com/contact/
+- https://roushyatesmfg.com/industries/
+- https://roushyatesmfg.com/who-we-are/
+- https://sendcutsend.com/
+- https://sendcutsend.com/about-us/
+- https://sendcutsend.com/blog/sendcutsend-is-building-americas-anything-factory-with-1b-commitment-to-u-s-manufacturing/
+- https://sendcutsend.com/contact/
+- https://sendcutsend.com/services/cnc-machining/
+- https://sendcutsend.com/services/sheet-cutting/
+- https://siliconangle.com/2025/09/15/manufacturing-startup-divergent-raises-290m-2-3b-valuation/
+- https://sintavia.com/
+- https://sintavia.com/certifications/
+- https://sintavia.com/contact-us/
+- https://sintavia.com/manufacturing/
+- https://tech.eu/2026/03/09/uk-manufacturing-startup-isembard-secures-50m/
+- https://titansofcnc.com/
+- https://waykenrm.com/
+- https://waykenrm.com/about-wayken/
+- https://waykenrm.com/quality-assurance/
+- https://www.3erp.com/
+- https://www.3erp.com/about-us/
+- https://www.3erp.com/quality-assurance/
+- https://www.3erp.com/wp-content/uploads/2026/11/3ERP-Equipment-List-2026.pdf
+- https://www.acmeind.com/
+- https://www.acmeind.com/about-us/
+- https://www.acmeind.com/contact-us/
+- https://www.acmeind.com/wp-content/uploads/2024/03/ACME-Industries-Equipment-List-101022.pdf
+- https://www.addmangroup.com/
+- https://www.addmangroup.com/contact-us/
+- https://www.addmangroup.com/quality/
+- https://www.addmangroup.com/services/cnc-machining-expertise/
+- https://www.addmangroup.com/services/metal-additive-manufacturing/
+- https://www.addmangroup.com/wp-content/uploads/2023/03/ADDMAN_CNCMachining_LineCard_2023.pdf
+- https://www.allworldmachinery.com/custom-solutions/machine-list
+- https://www.bakerindustriesinc.com/
+- https://www.bakerindustriesinc.com/about-us/certifications-and-registrations/
+- https://www.bakerindustriesinc.com/about-us/equipment-list/
+- https://www.bakerindustriesinc.com/about-us/our-facilities/
+- https://www.beehive-industries.com/
+- https://www.beehive-industries.com/company
+- https://www.bench.com/
+- https://www.bench.com/about-us
+- https://www.bench.com/certifications-registrations
+- https://www.bench.com/precision-technologies
+- https://www.bench.com/worldwide-locations
+- https://www.bnnbloomberg.ca/business/company-news/2026/08/06/manufacturing-company-hadrian-valued-at-us787-billion-in-latest-funding-round/
+- https://www.celestica.com/
+- https://www.celestica.com/about-us/locations
+- https://www.celestica.com/about-us/who-we-are
+- https://www.celestica.com/our-expertise/markets/capital-equipment
+- https://www.celestica.com/our-expertise/services/precision-machining
+- https://www.chandlerindustries.com/
+- https://www.chandlerindustries.com/about-us/
+- https://www.chandlerindustries.com/capabilities/precision-machining/milling/
+- https://www.chandlerindustries.com/quality/quality-certifications/
+- https://www.chandlerindustries.com/technical/equipment-list/
+- https://www.chandlerindustries.com/technical/work-envelopes/
+- https://www.cloudnc.com/
+- https://www.cloudnc.com/about-us
+- https://www.cloudnc.com:443/manufacturing
+- https://www.controldesign.com/industry-news/news/55285533/misumi-adds-procurement-piece-to-the-puzzle
+- https://www.cretexmedical.com/
+- https://www.digitalcommerce360.com/2026/02/25/xometry-marketplace-revenue-q4-2025/
+- https://www.emachineshop.com/
+- https://www.emachineshop.com/about-emachineshop/
+- https://www.euler-feinmechanik.de/en/
+- https://www.fabworks.com/
+- https://www.fabworks.com/about
+- https://www.fabworks.com/services/bending
+- https://www.fabworks.com/services/laser-cutting
+- https://www.fabworks.com/services/tube-laser-cutting
+- https://www.fictiv.com/about-us
+- https://www.fictiv.com/capabilities/cnc-machining-services
+- https://www.fictiv.com/why-choose-fictiv/quality-assurance
+- https://www.foxconn.com/en-us
+- https://www.fraen.com/
+- https://www.freertool.com/
+- https://www.freertool.com/pages/equipment
+- https://www.freertool.com/pages/iso-standards
+- https://www.fsgtoolanddie.co.uk/wp-content/uploads/2026/03/FSG-Plant-List-2026.pdf
+- https://www.hadrian.co/
+- https://www.hadrian.co/about
+- https://www.honhai.com/en-us
+- https://www.honhai.com/en-us/about/group-profile
+- https://www.howmet.com/
+- https://www.howmet.com/about-us/
+- https://www.howmet.com/locations/
+- https://www.hubs.com/
+- https://www.hubs.com/about/
+- https://www.hubs.com/cnc-machining/
+- https://www.hubs.com/quality-assurance/
+- https://www.jabil.com/
+- https://www.jabil.com/404.html
+- https://www.jabil.com/capability/metals.html
+- https://www.jabil.com/capability/plastics.html
+- https://www.kellertechnology.com/
+- https://www.kellertechnology.com/precision-fabrication/
+- https://www.linamar.com/
+- https://www.linamar.com/who-we-are/
+- https://www.magna.com/
+- https://www.magna.com/company/company-information
+- https://www.majortool.com/
+- https://www.majortool.com/certifications
+- https://www.majortool.com/equipment
+- https://www.majortool.com/facility
+- https://www.marshallmfg.com/
+- https://www.marshallmfg.com/marshall-manufacturing-capabilities/cnc-turning-milling/
+- https://www.materialise.com/en
+- https://www.materialise.com/en/about
+- https://www.materialise.com/en/about/locations
+- https://www.materialise.com/en/about/quality
+- https://www.materialise.com/en/industrial/3d-printing-services
+- https://www.mmsonline.com/articles/2026-top-shops-full-roster-of-honorees-and-top-performers
+- https://www.multimatic.com/
+- https://www.nninc.com/
+- https://www.normannoble.com/
+- https://www.norsktitanium.com/
+- https://www.oberg.com/
+- https://www.oberg.com/capabilities/
+- https://www.oberg.com/precision-machining/
+- https://www.oberg.com/quality/
+- https://www.oshcut.com/
+- https://www.oshcut.com/about-osh-cut
+- https://www.oshcut.com/quality-and-shipping
+- https://www.owensind.com/
+- https://www.owensind.com/Contact
+- https://www.owensind.com/Equipment
+- https://www.owensind.com/Equipment/AgieCharmilles
+- https://www.owensind.com/Equipment/DMG
+- https://www.owensind.com/Equipment/Hermle
+- https://www.owensind.com/Equipment/Zeiss
+- https://www.pcbway.com/about.html
+- https://www.pcbway.com/rapid-prototyping/
+- https://www.pcbway.com/rapid-prototyping/quality-control-cnc.html
+- https://www.pccforgedproducts.com/
+- https://www.plexus.com/
+- https://www.plexus.com/about/
+- https://www.plexus.com/about/locations/
+- https://www.prattmiller.com/
+- https://www.precinmac.com/
+- https://www.precinmac.com/applegate-edm
+- https://www.precinmac.com/capabilities
+- https://www.precinmac.com/clearwater
+- https://www.precinmac.com/contact
+- https://www.precinmac.com/decatur
+- https://www.precinmac.com/hoppe
+- https://www.precinmac.com/hpg
+- https://www.precinmac.com/icon
+- https://www.precinmac.com/mmpco
+- https://www.precinmac.com/owens
+- https://www.precinmac.com/petersen
+- https://www.precinmac.com/shields
+- https://www.precinmac.com/trimaster
+- https://www.precinmac.com/viper-northwest
+- https://www.protocase.com/
+- https://www.protocase.com/about/
+- https://www.protolabs.com/about-us/
+- https://www.protolabs.com/about-us/locations/
+- https://www.protolabs.com/about-us/press/
+- https://www.protolabs.com/services/cnc-machining/
+- https://www.protolabs.com/services/cnc-machining/production-capabilities/
+- https://www.protomatic.com/
+- https://www.ranor.com/
+- https://www.ranor.com/Certifications
+- https://www.ranor.com/Contact
+- https://www.ranor.com/Machining
+- https://www.rapiddirect.com/
+- https://www.rapiddirect.com/about-rapiddirect/
+- https://www.rapiddirect.com/quality-assurance/
+- https://www.rapiddirect.com/services/cnc-machining/
+- https://www.rcoeng.com/
+- https://www.riverside-machine.com/
+- https://www.roush.com/
+- https://www.roush.com/capabilities/deliver/
+- https://www.roush.com/contact/
+- https://www.runsom.com/
+- https://www.runsom.com/about-us/
+- https://www.runsom.com/cnc-machining/
+- https://www.sanmina.com/
+- https://www.sanmina.com/company/certifications/
+- https://www.sanmina.com/products-and-services/integrated-components/precision-mechanical-systems/metal-fabrication
+- https://www.sanmina.com/products-and-services/integrated-components/precision-mechanical-systems/precision-machining
+- https://www.seurat.com/
+- https://www.seyerind.com/
+- https://www.stadco.com/
+- https://www.stadco.com/_files/ugd/13eec1_065d9dd210914005918be10218f04017.pdf
+- https://www.stadco.com/about
+- https://www.stadco.com/equipment
+- https://www.stadcoprecision.com/
+- https://www.stratasys.com/en/stratasysdirect/about-us/
+- https://www.swissomation.com/
+- https://www.swissomation.com/about-us/
+- https://www.swissomation.com/contact-us/
+- https://www.swissomation.com/quality-assurance/
+- https://www.swissomation.com/swiss-cnc-machining/
+- https://www.toolcraft.de/en/
+- https://www.toolcraft.de/en/company/certificates/
+- https://www.toolcraft.de/en/company/facilities/
+- https://www.toolcraft.de/en/technologies/machining/
+- https://www.uct.com/about-uct/operations/default.aspx
+- https://www.uct.com/about-uct/overview/default.aspx
+- https://www.uct.com/about-uct/quality/default.aspx
+- https://www.uct.com/home/default.aspx
+- https://www.unionfab.com/
+- https://www.vdletg.com/en
+- https://www.vdletg.com/en/about-us
+- https://www.velo3d.com/
+- https://www.velo3d.com/manufacturing-network
+- https://www.votaw.com/
+- https://www.votaw.com/#about
+- https://www.vulcanforms.com/
+- https://www.vulcanforms.com/about-us/
+- https://www.vulcanforms.com/additive-manufacturing/
+- https://www.vulcanforms.com/precision-machining/
+- https://www.zintilon.com/
+- https://www.zintilon.com/about-us/
+- https://www.zintilon.com/certification/
+- https://www.zintilon.com/contact/
+- https://www.zintilon.com/wp-content/uploads/2025/04/ZIntilon-Processing-Equipment-List-20241017.pdf
+
 ## claude_n_gears_20261216
 
 - websearch: gear grinding job shop AGMA 12 precision small gears USA
@@ -639,6 +986,22 @@
 - https://www.therobotreport.com/machina-labs-raises-124m-to-launch-large-scale-intelligent-u-s-factory/: 403 (claude_n_digital-factories_20261216)
 - https://www.ycombinator.com/companies/sinter: 404 (YC F26 plastics pipeline, SF; not placed) (claude_n_digital-factories_20261216)
 - http://forgejobshop.com/: page body is a title only (client-rendered) (claude_n_digital-factories_20261216)
+- https://www.xometry.com: 403 (claude_n_famous-shops_20261222)
+- https://www.shapeways.com: 403 (claude_n_famous-shops_20261222)
+- https://www.ichorsystems.com: 403 (claude_n_famous-shops_20261222)
+- https://www.astromachineworks.com: 403 (claude_n_famous-shops_20261222)
+- https://omwcorp.com: 403 (claude_n_famous-shops_20261222)
+- https://www.therobotreport.com: 403 (claude_n_famous-shops_20261222)
+- https://www.wardjet.com: 403 (claude_n_famous-shops_20261222)
+- https://www.businesswire.com: 403 (claude_n_famous-shops_20261222)
+- https://www.freeform.co: 403 (claude_n_famous-shops_20261222)
+- https://ir.bench.com: 403 (claude_n_famous-shops_20261222)
+- https://www.starrapid.com: self-signed certificate (star-prototype.com, its old domain, now shows a gambling site) (claude_n_famous-shops_20261222)
+- https://www.divergent3d.com: timed out three times (claude_n_famous-shops_20261222)
+- https://www.sculpteo.com: 403 on 2026-12-15, not tried again (claude_n_famous-shops_20261222)
+- https://leadrp.net: connection error (claude_n_famous-shops_20261222)
+- https://incodema3d.com: connection error (claude_n_famous-shops_20261222)
+- https://www.meyertool.com: connection error (claude_n_famous-shops_20261222)
 - https://www.pic-design.com/: TLS certificate not verifiable by fetcher; used Gear Technology profile (claude_n_gears_20261216)
 - https://www.sdp-si.com/: 307 redirect without location (bot gate); used the facility list PDF (claude_n_gears_20261216)
 - https://qtcgears.com/: 307 redirect without location (bot gate) (claude_n_gears_20261216)

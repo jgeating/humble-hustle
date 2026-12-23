@@ -8,10 +8,20 @@ underscores and field names put into words, so a new flag code never reaches a r
 """
 import re
 
-FIELD = {"mass_kg": "mass", "speed_mps": "speed", "payload_total_kg": "payload of all arms", "reach_height_mm": "highest reach",
+FIELD = {"R_ll_mohm": "winding resistance", "L_ll_uH": "winding inductance", "KV": "speed per volt (KV)", "Kt_Nm_A": "torque constant", "rpm_noload": "no-load speed", "rpm_rated": "rated speed", "I_rated_A": "rated current",
+         "I_peak_A": "peak current", "I_cont_A": "continuous current", "I_cont_cooled_A": "continuous current with cooling", "I_basis": "whether current is rms or peak", "I_cont_condition": "the cooling the current needs", "P_rated_W": "rated power", "P_cont_W": "continuous power",
+         "P_peak_W": "peak power", "V_nom": "voltage", "V_max": "highest voltage", "V_min": "lowest voltage", "axle_mm": "axle size", "axle_width_mm": "axle length", "width_mm": "width", "stator_width_mm": "stator length", "phase_wire_mm2": "wire size", "temp_max_C": "highest temperature",
+         "tire": "the tire", "motor_OD_mm": "motor diameter",
+         "nominal_in": "the size it is sold as", "rim_width_mm": "rim width", "rim_in": "rim size", "load_kg": "load", "pressure_max_bar": "highest pressure",
+         "hardness_shoreA": "rubber hardness", "ply": "number of plies", "category": "its kind", "use": "what it is made for", "fits": "the list of scooters it fits", "maker": "who makes it",
+         "vendor": "the brand", "name": "name", "specs": "figures", "availability": "whether it is still sold", "build_x_mm": "build width", "build_y_mm": "build depth", "build_z_mm": "build height",
+         "size_x_mm": "width", "size_y_mm": "depth", "size_z_mm": "height", "speed_max_mm_s": "top speed", "accel_max_mm_s2": "top acceleration",
+         "nozzle_temp_max_C": "nozzle temperature", "bed_temp_max_C": "bed temperature", "chamber_temp_max_C": "chamber temperature", "layer_min_um": "thinnest layer",
+         "power_max_W": "power draw", "accuracy_um": "accuracy", "build_rate_cm3_h": "build rate", "n_extruders": "number of print heads", "J_rotor_kgm2": "rotor inertia",
+         "mass_kg": "mass", "mass_g": "mass", "grip_force_N": "grip force", "grip_force_peak_N": "highest grip force", "images": "the picture", "OD_mm": "outer diameter", "price_orig": "price", "price_route": "how to buy it", "notes": "the description", "speed_mps": "speed", "payload_total_kg": "payload of all arms", "reach_height_mm": "highest reach",
          "battery_Wh": "battery size", "runtime_h": "runtime", "hand_dof": "joints per hand", "arm_dof": "joints per arm", "joints": "joint count",
          "reach_mm": "reach", "payload_kg": "payload", "repeatability_mm": "repeatability",
-         "dof": "number of axes", "price_usd": "price", "joints": "joint ranges", "joints.range_deg": "joint ranges",
+         "dof": "number of driven joints", "price_usd": "price", "joints": "joint ranges", "joints.range_deg": "joint ranges",
          "tcp_speed_mps": "tool speed", "size_mm": "frame size", "airflow_max_m3h": "max airflow",
          "pressure_max_Pa": "max static pressure", "noise_dBA": "noise", "power_W": "power", "speed_rpm": "speed",
          "voltage_V": "voltage", "current_A": "current", "pq_curve": "airflow-pressure curve", "depth_mm": "depth",
@@ -30,7 +40,9 @@ FIELD = {"mass_kg": "mass", "speed_mps": "speed", "payload_total_kg": "payload o
          "stiffness_N_um": "axial stiffness", "axial_play_mm": "axial play", "drag_torque_Nm": "drag torque",
          "corner_holes": "number of corner holes", "lengths_mm": "stock lengths", "moq": "minimum order",
          "ship_region": "shipping region", "price_usd_m": "price", "section_ear_end_shape": "shape of the lug ends"}
-INTERNAL = re.compile(r"^(not_in_vendor_master|belongs_to_space|image_content_type|image_avif|fill:|columns_aligned|"
+# field codes that are also everyday words: translated only when a flag names them as a field, never inside a sentence
+WORDS = {"category", "use", "fits", "maker", "vendor", "name", "specs", "notes", "images", "availability", "ply"}
+INTERNAL = re.compile(r"^(not_in_vendor_master|price_unknown$|price_not_converted_|price_RFQ_no_list_price|price_not_found$|belongs_to_space|image_content_type|image_avif|fill:|columns_aligned|"
                       r"joint_range_min_max_keys|interbotix_x_series|conflicts_with_earlier_drop_expected|recad:|"
                       # how a drawing or table was read: provenance for collectors, not a doubt for readers
                       r"shape:|letters_from_drawing|letters_inferred|column_meaning_inferred|section_assumption|"
@@ -40,16 +52,24 @@ INTERNAL = re.compile(r"^(not_in_vendor_master|belongs_to_space|image_content_ty
                       r"corner_hole_count_assumed|no_published_mass|outer_envelope_not_dimensioned|distributor$|series_code:|parsed:|section_rebuilt)")
 
 
+UNIT = re.compile(r"_(?:mm3_s|mm_s2|cm3_h|mm_s|mm_h|kgm2|NmA|mm|um|deg|kg|g|N|Nm|V|A|W|Wh|h|s|ms|us|kHz|C|bar|psi|dB|L|usd|mps|kmh|rpm|bits|px|shoreA|pct)$")
+
+
+def _plain(p):
+    """A field code no table knows, as words without its unit: 'width_mm' -> 'width', 'n_fingers' -> 'number of fingers'."""
+    return re.sub(r"^n ", "number of ", UNIT.sub("", p).replace("_", " "))
+
+
 def _f(s):
     """Field code(s) to words: 'mass_kg' -> 'mass', 'dof,reach_mm' -> 'number of axes and reach'."""
     s = re.split(r"\s*[=(]", s or "")[0]   # "outer_w_mm=B (why…)" -> the field alone
-    parts = [FIELD.get(p.strip(), p.strip().replace("_", " ")) for p in re.split(r"[,+]", s) if p.strip()]
+    parts = [FIELD.get(p.strip()) or _plain(p.strip()) for p in re.split(r"[,+]", s) if p.strip()]
     return " and ".join(parts) or "a value"
 
 
 def _fields_in(s):
     """Field codes inside free text to words: 'outer_h_mm may be S' -> 'height may be S'."""
-    return re.sub(r"\b(" + "|".join(map(re.escape, sorted(FIELD, key=len, reverse=True))) + r")\b", lambda m: FIELD[m[1]], s)
+    return re.sub(r"\b(" + "|".join(map(re.escape, sorted(set(FIELD) - WORDS, key=len, reverse=True))) + r")\b", lambda m: FIELD[m[1]], s)
 
 
 def _cap(s):
@@ -58,6 +78,66 @@ def _cap(s):
 
 
 RULES = [  # (pattern on the whole flag, sentence maker from the match)
+    # hub motors and motor controllers (2026-12-23)
+    (r"^from_phase_value(?::R_ll_mohm)?$", lambda m: "The source gives resistance for one phase; it is doubled here to the value between two wires"),
+    (r"^from_phase_value:L_ll_uH$", lambda m: "The source gives inductance for one phase; it is doubled here to the value between two wires"),
+    (r"^midpoint_of_range:(.+)$", lambda m: f"{_f(m[1])} is the middle of a published range"),
+    (r"^(?:top_of_range|range_upper_end):(.+)$", lambda m: f"{_f(m[1])} is the top of a published range"),
+    (r"^(?:load_is_top_of_range)$", lambda m: "Load is the top of a published range"),
+    (r"^(?:power_is_range_top|power_is_up_to)$", lambda m: "The power is the highest the seller names, not a continuous rating"),
+    (r"^power_as_3000W_plus$", lambda m: "The seller says 3000 W or more"),
+    (r"^(?:load_from_pair|load_halved_from_pair)$", lambda m: "The maker rates two wheels together; the load here is half"),
+    (r"^kv_from_back_emf$|^converted_units:KV$", lambda m: "Speed per volt is worked out from the maker's back-EMF figure"),
+    (r"^(?:rpm_noload_is_max_speed|max_speed_as_noload)$", lambda m: "The no-load speed is the maker's top speed"),
+    (r"^rpm_noload_from_light_load_test$", lambda m: "The no-load speed comes from a test at light load"),
+    (r"^tire_type_from_photo$", lambda m: "Whether the tire holds air is read from the photo"),
+    (r"^finned_from_photo$", lambda m: "The cooling fins are seen in the photo, not stated"),
+    (r"^tire_fit_not_confirmed$", lambda m: "No maker or owner confirms that a 10 inch tire fits this rim"),
+    (r"^rim_from_tire_seller$", lambda m: "The rim size comes from a tire seller"),
+    (r"^drive_not_stated_by_seller$", lambda m: "The seller does not say whether it is geared"),
+    (r"^(?:mass_same_for_all_windings|mass_shared_by_all_powers)$", lambda m: "One weight is given for all versions"),
+    (r"^mass_from_original_model$", lambda m: "The weight is that of the first model"),
+    (r"^mass_version_not_stated$", lambda m: "The source does not say which version was weighed"),
+    (r"^gross_weight:mass_kg$", lambda m: "The weight includes the packaging"),
+    (r"^torque_basis_not_stated$", lambda m: "The seller does not say whether the torque is continuous or a short peak"),
+    (r"^torque_is_at_least$", lambda m: "The maker says 'more than' this torque"),
+    (r"^stall_torque_as_peak$|^peak_is_locked_rotor$", lambda m: "The peak torque was measured with the wheel held still"),
+    (r"^test_sheet_is_for_the_series$", lambda m: "The maker's test sheet covers the series, not this exact model"),
+    (r"^from_search_excerpt$", lambda m: "The seller's figures were read in search results; the page itself could not be opened"),
+    (r"^I_peak_is_sine_peak$", lambda m: "The peak current is the top of the sine wave, not rms"),
+    (r"^average_of_owner_reports$", lambda m: "The winding figures are averages of what owners measured"),
+    (r"^source_marked_outdated:(.+)$", lambda m: f"The author of the {_f(m[1])} table marks it as outdated"),
+    (r"^winding_version_inferred$", lambda m: "The resistance table does not name the version; the speed per volt matches this one"),
+    (r"^stator_from_sister_motor$", lambda m: "The stator was measured on the same motor sold by another shop"),
+    (r"^rotor_match_assumed$", lambda m: "The winding table is taken to be for this rotor"),
+    (r"^conversion_needs_donor_motor$", lambda m: "This is a rotor only: it needs the stator of another motor"),
+    (r"^image_shows_6_5_inch_version$", lambda m: "The photo shows the 6.5 inch version"),
+    (r"^image_shows_whole_board$", lambda m: "The photo shows the whole board"),
+    (r"^image_file_named_for_GT_motor$", lambda m: "The photo may show the GT motor"),
+    (r"^price_not_listed_separately$", lambda m: "The motor has no price of its own"),
+    (r"^stator_size_measured_on_XR$", lambda m: "The stator was measured on an XR motor"),
+    (r"^doubt:heat_test_board$", lambda m: "The heat test does not say exactly which board was ridden"),
+    (r"^ferrofluid_from_one_reviewer$", lambda m: "Only one tester says it has ferrofluid inside"),
+    (r"^approximate:(.+)$", lambda m: f"{_f(m[1])} is approximate"),
+    (r"^basis_not_stated:R_ll_mohm$", lambda m: "The source does not say whether the resistance is per phase or between two wires"),
+    (r"^measured_value_not_filed:R_ll_mohm$", lambda m: "One owner's resistance reading was doubted by the owner and is left out"),
+    (r"^kt_at_wheel_from_ratio$", lambda m: "The torque constant is the motor's, multiplied by the gear ratio"),
+    (r"^nominal_from_OD$", lambda m: "The size in inches is taken from the measured diameter"),
+    (r"^load_from_newtons$", lambda m: "The load is converted from newtons"),
+    (r"^power_basis_conflicting$", lambda m: "The page calls the same power both rated and peak"),
+    (r"^ratio_misprinted.*$", lambda m: "The page misprints the gear ratio"),
+    (r"^maker_unknown$", lambda m: "Nobody says who makes it"),
+    (r"^doubt:rated_point$", lambda m: "The rated torque, speed and power do not agree with each other"),
+    (r"^doubt:catalogue_(?:back_emf|constants)$", lambda m: "The catalogue's motor constants do not fit its own speeds"),
+    (r"^back_emf_misprint_suspected$", lambda m: "The drawing's back-EMF figure looks misprinted"),
+    (r"^pole_count_ambiguous$", lambda m: "The page does not say whether it counts poles or pole pairs"),
+    (r"^inductance_from_another_sample$", lambda m: "The inductance was measured on another motor of this kind"),
+    (r"^stator_width_from_file_name$", lambda m: "The stator length comes from the drawing's file name"),
+    (r"^available_on_backorder$", lambda m: "On backorder when last checked"),
+    (r"^discontinued$", lambda m: "No longer sold"),
+    (r"^V_max_is_absolute_limit$", lambda m: "The highest voltage is the damage limit, not a working voltage"),
+    (r"^conflicts?_in_sources?:([\w.]+).*$", lambda m: f"The maker's own pages disagree on {_f(m[1])}" if m[0].startswith("conflict_in_source:") else f"Sources disagree on {_f(m[1])}"),
+    (r"^press_only$", lambda m: "The figures come from press articles"),
     # spot-check findings with a known shape (before the general spot-check rules below)
     (r"^spotcheck:\w+:outer_w_mm \((?:systematic: )?(?:outer read from column A|A column looks like end-cap)",
      lambda m: "A spot check doubts the width: it was read from a column that matches the end caps, not the tube"),
@@ -144,6 +224,7 @@ RULES = [  # (pattern on the whole flag, sentence maker from the match)
     (r"^from_drawing:([\w.]+) corroborated", lambda m: f"{_f(m[1])} measured from a drawing, and confirmed by a second reading of it"),
     (r"^image:exact_size", lambda m: "The drawing is labelled for this exact size"),
     (r"^doubtful:table_B_vs_drawing", lambda m: "The table's dimension B does not match the drawing"),
+    (r"^doubt:current$", lambda m: "It may no longer be sold"),
     (r"^(?:doubt|doubtful|suspect):(" + "|".join(FIELD) + r") ([^(].+)$", lambda m: f"{_f(m[1])} is doubtful: {m[2]}"),
     (r"^check:D=(\S+) equals bore, likely typo vs (\w+) row (\S+)",
      lambda m: f"To check: the barrel diameter D = {m[1]} equals the bore, likely a typo (the {m[2]} row gives {m[3]})"),
@@ -170,6 +251,7 @@ RULES = [  # (pattern on the whole flag, sentence maker from the match)
     (r"^from_arm_lengths", lambda m: "Reach added up from the published arm lengths"),
     (r"^(?:from_series_name|from_model_name):(.+)$", lambda m: f"{_f(m[1])} taken from the model or series name"),
     (r"^derived:([\w.]+)", lambda m: f"{_f(m[1])} worked out from other published figures"),
+    (r"^search_summary_only:(.+)$", lambda m: f"{_f(m[1])} comes from a web search summary; the page itself was not read"),
     (r"^(?:search_snippet_only|snippet_only|search_summary_only|summary_only|basis:search_summary)",
      lambda m: "Values come from a web search summary; the maker's page was not read"),
     (r"^(?:page_fetch_unavailable|unverified_by_fetch|fetch_blocked)", lambda m: "The maker's page could not be opened to confirm the values"),
@@ -196,6 +278,32 @@ RULES = [  # (pattern on the whole flag, sentence maker from the match)
     (r"^(?:discontinued_by_maker_site|legacy_product_possible|superseded_by_(.+))",
      lambda m: "May be discontinued" + (f" (superseded by {m[1].replace('_', ' ')})" if m[1] else "")),
     (r"^(?:preliminary_specs|preliminary_datasheet)", lambda m: "Specs are preliminary"),
+    (r"^price_(?:is_|includes_)?(?:the_)?build_cost|^price_is_(?:a_)?parts_(?:list|cost)", lambda m: "The price is what the parts cost to build one; nobody sells it assembled"),
+    (r"(?i)^price_includes_vat(?:_(\d+)pct)?", lambda m: "The price includes sales tax" + (f" ({m[1]} %)" if m[1] else "")),
+    (r"^price_ex(?:cludes)?_(?:tax|vat)", lambda m: "The price leaves out sales tax"),
+    (r"^price_from_(?:a_)?(?:reseller|dealer|distributor)", lambda m: "The price is a reseller's"),
+    (r"^price_reseller", lambda m: "The price is a reseller's"),
+    (r"^price_from$|^price_is_starting", lambda m: "The price is where this product starts"),
+    (r"^measured_unmounted:(.+)", lambda m: f"The {_f(m[1])} was measured off the rim; mounted and inflated it is a little larger"),
+    (r"^over_10in_measured", lambda m: "It measures a little over 10 inches across"),
+    (r"^image_shows_pair", lambda m: "The picture shows two; the price is for one"),
+    (r"^xy_resolution_coarser_axis", lambda m: "The screen's pixels are not square; the longer side is given"),
+    (r"^build_from_table_size", lambda m: "The build size is worked out from the table size"),
+    (r"^approximate_build_volume", lambda m: "The build size is approximate"),
+    (r"^build_is_two_head", lambda m: "The build size is for printing with both heads"),
+    (r"^third_party_kit", lambda m: "The figures are for a kit another company sells of this open design"),
+    (r"^endless_axis", lambda m: "The belt makes one direction endless, so no length is given"),
+    (r"^max_part_size|^max_work_size", lambda m: "The build size is the largest part the maker states"),
+    (r"^axis_travel", lambda m: "The build size is how far the axes travel"),
+    (r"^total_laser_power", lambda m: "The laser power is for all lasers together"),
+    (r"^sold_refurbished_only", lambda m: "Only sold refurbished now"),
+    (r"^out_of_stock", lambda m: "Out of stock when checked"),
+    (r"^(?:cropped|family|render|line)_(?:photo|drawing)", lambda m: "The picture is cropped, a rendering or of the whole family"),
+    (r"^price_includes_tube", lambda m: "The price includes a tube"),
+    (r"^round_bed", lambda m: "The build plate is round"),
+    (r"^travel_speed", lambda m: "The top speed is for moves without printing"),
+    (r"^price_from_press", lambda m: "The price comes from the press, not a shop"),
+    (r"^price_is_(?:for_)?(?:a_)?kit(?:_to_assemble)?|^price_is_for_a_kit", lambda m: "The price is for a kit to assemble"),
     (r"^price_(.+)$", lambda m: f"Price note: {m[1].replace('_', ' ')}"),
 ]
 RULES = [(re.compile(p), f) for p, f in RULES]
@@ -215,6 +323,8 @@ def sentence(flag):
     head, _, rest = flag.partition(":")   # unknown code: still words, never raw
     words = head.replace("_", " ")
     for k, v in FIELD.items():
+        if k in WORDS:
+            continue
         words = re.sub(rf"\b{re.escape(k.replace('_', ' '))}\b", v, words)
     return _cap(words + (f": {_f(rest) if rest in FIELD else rest.replace('_', ' ')}" if rest else ""))
 

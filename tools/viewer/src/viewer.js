@@ -9,11 +9,26 @@ import { meshProps } from './measure.js';
 const V3 = THREE.Vector3, PI = Math.PI;
 const FOV = 30 * PI / 180;
 
+// The triangles with points at exactly the same place taken as one. Files whose meshes were not welded (a dome's seam,
+// neighbouring faces) would else show every such join as a crease in the shading.
+function welded(P, I) {
+  const nv = P.length / 3, bits = new Int32Array(P.buffer, P.byteOffset, P.length); let size = 16; while (size < nv * 2) size *= 2;
+  const table = new Int32Array(size).fill(-1), to = new Uint32Array(nv); let same = 0;
+  for (let v = 0; v < nv; v++) {
+    const a = bits[3 * v], b = bits[3 * v + 1], c = bits[3 * v + 2];
+    let h = Math.imul(Math.imul(Math.imul(a, 73856093) ^ b, 19349663) ^ c, 83492791); h = (h ^ (h >>> 15)) & (size - 1);
+    for (; table[h] >= 0; h = (h + 1) & (size - 1)) { const u = table[h]; if (bits[3 * u] === a && bits[3 * u + 1] === b && bits[3 * u + 2] === c) break; }
+    if (table[h] < 0) table[h] = v; else same++; to[v] = table[h];
+  }
+  return same ? Uint32Array.from(I, (v) => to[v]) : I;
+}
+
 // Smooth shading that keeps real edges sharp: the triangles round a point are grouped by direction (within 35 degrees
 // of the group's first), and each group gets its own copy of the point with their averaged normal. Flat faces stay
 // flat, a cylinder meshed as facets reads as round, and points are copied only at creases, so the geometry stays
 // indexed and small (about a quarter of the memory of three corners per triangle: big assemblies fit).
-export function shaded(P, I) {
+export function shaded(P, I0, faces = null) {
+  const I = welded(P, I0);
   const nt = I.length / 3, nv = P.length / 3, fn = new Float32Array(nt * 3), un = new Float32Array(nt * 3), COS = Math.cos(35 * PI / 180);
   for (let t = 0; t < nt; t++) {
     const a = I[3 * t] * 3, b = I[3 * t + 1] * 3, c = I[3 * t + 2] * 3;
@@ -25,6 +40,32 @@ export function shaded(P, I) {
   for (let v = 0; v < nv; v++) start[v + 1] += start[v];
   const fill = start.slice(0, nv), adj = new Uint32Array(I.length);          // corners (3t + c) round each point
   for (let k = 0; k < I.length; k++) adj[fill[I[k]]++] = k;
+  // Where the file says what a face is (plane, cylinder, cone, sphere, torus), its true normal at the point is used instead
+  // of the triangle's, so a cylinder next to a fillet shades evenly however coarse the mesh.
+  const faceOf = faces ? new Int32Array(nt).fill(-1) : null, en = [0, 0, 0];
+  if (faces) faces.forEach((f, k) => { if (f.v?.length) faceOf.fill(k, f.t0, f.t0 + f.n); });
+  const exact = (t, v) => {
+    const ux = un[3 * t], uy = un[3 * t + 1], uz = un[3 * t + 2], f = faceOf && faceOf[t] >= 0 ? faces[faceOf[t]] : null; let x = 0, y = 0, z = 0;
+    if (f) {
+      const q = f.v, px = P[3 * v] - q[0], py = P[3 * v + 1] - q[1], pz = P[3 * v + 2] - q[2];
+      if (f.type === 'p') { x = q[3]; y = q[4]; z = q[5]; }
+      else if (f.type === 's') { x = px; y = py; z = pz; }
+      else {
+        const h = px * q[3] + py * q[4] + pz * q[5]; x = px - h * q[3]; y = py - h * q[4]; z = pz - h * q[5]; const r = Math.hypot(x, y, z);      // away from the axis
+        if (r < 1e-3) x = y = z = 0;
+        else if (f.type === 'k') { const s = Math.sign(h) * Math.sin(Math.abs(q[6])), c = Math.cos(q[6]) / r; x = x * c - s * q[3]; y = y * c - s * q[4]; z = z * c - s * q[5]; }
+        else if (f.type === 't') { const s = q[6] / r; x = px - x * s; y = py - y * s; z = pz - z * s; }
+      }
+      const l = Math.hypot(x, y, z), d = l && (x * ux + y * uy + z * uz) / l;
+      if (Math.abs(d) > 0.5) { const s = Math.sign(d) / l; en[0] = x * s; en[1] = y * s; en[2] = z * s; return en; }        // else: a point too near an axis or apex
+    }
+    en[0] = ux; en[1] = uy; en[2] = uz; return en;
+  };
+  const corner = (k) => {                 // the triangle's angle at its corner k
+    const t = k - k % 3, a = I[k] * 3, b = I[t + (k + 1) % 3] * 3, c = I[t + (k + 2) % 3] * 3;
+    const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
+    return Math.atan2(Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx), ux * vx + uy * vy + uz * vz);
+  };
   const out = new Uint32Array(I.length), seed = [], sum = [];
   let pos = new Float32Array(Math.max(9, nv * 3 * 1.5) | 0), nor = new Float32Array(pos.length), n = 0;
   for (let v = 0; v < nv; v++) {
@@ -33,7 +74,8 @@ export function shaded(P, I) {
       const k = adj[q], t = (k / 3) | 0; let g = 0;
       for (; g < seed.length; g++) { const s = seed[g]; if (un[3 * t] * un[3 * s] + un[3 * t + 1] * un[3 * s + 1] + un[3 * t + 2] * un[3 * s + 2] >= COS) break; }
       if (g === seed.length) { seed.push(t); sum.push(0, 0, 0); }
-      sum[3 * g] += fn[3 * t]; sum[3 * g + 1] += fn[3 * t + 1]; sum[3 * g + 2] += fn[3 * t + 2]; out[k] = first + g;
+      // weighted by the triangle's corner angle here, not its area: a long thin sliver on a dome would else drag the normal its way
+      const w = corner(k), e = exact(t, v); sum[3 * g] += w * e[0]; sum[3 * g + 1] += w * e[1]; sum[3 * g + 2] += w * e[2]; out[k] = first + g;
     }
     if ((n + seed.length) * 3 > pos.length) { const grow = (a) => { const b = new Float32Array(a.length * 2); b.set(a); return b; }; pos = grow(pos); nor = grow(nor); }
     for (let g = 0; g < seed.length; g++) {
@@ -62,7 +104,7 @@ function geometries(model) {
     let edges = m.edges ? lines(m.edges) : null;
     const edgesOf = () => edges || (edges = (() => { const flat = new THREE.BufferGeometry(); flat.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
       flat.setIndex(new THREE.BufferAttribute(m.idx, 1)); m.crease = new THREE.EdgesGeometry(flat, 30).attributes.position.array; return lines(m.crease); })());
-    return { geom: shaded(m.pos, m.idx), edgesOf, soft: m.soft ? lines(m.soft) : null };
+    return { geom: shaded(m.pos, m.idx, m.faces), edgesOf, soft: m.soft ? lines(m.soft) : null };
   }));
 }
 
@@ -134,13 +176,25 @@ export function createViewer(host, opts = {}) {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
   const clip = new THREE.Plane(new V3(0, 0, -1), 1e9);
   const root = new THREE.Group(), capRoot = new THREE.Group(), ghostRoot = new THREE.Group(); scene.add(root, capRoot, ghostRoot);
-  const std = (o) => new THREE.MeshStandardMaterial(Object.assign({ metalness: 0.15, roughness: 0.42, side: THREE.DoubleSide, clippingPlanes: [clip],
-    polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }, o));
+  // Faces are set back a little so the outlines on them win: by one pixel's worth of their slope, at most faceHi (0.3 mm).
+  // The graphics card's own slope offset has no such limit, and from far away it pushed 1 mm covers behind what they cover.
+  const faceK = { value: 0 }, faceC = { value: 0 }, faceHi = { value: 0 };
+  const std = (o) => {
+    const m = new THREE.MeshStandardMaterial(Object.assign({ metalness: 0.15, roughness: 0.42, side: THREE.DoubleSide, clippingPlanes: [clip],
+      polygonOffset: true, polygonOffsetFactor: 0, polygonOffsetUnits: 1 }, o));
+    m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { faceK, faceC, faceHi }); sh.vertexShader = 'uniform float faceK, faceC, faceHi;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      { vec3 nv = normalize( normalMatrix * normal ); vec4 q = mvPosition;
+        q.z -= min( faceHi, ( faceC - faceK * q.z ) * length( nv.xy ) / max( abs( nv.z ), 0.02 ) );
+        q = projectionMatrix * q; gl_Position.z = q.z / q.w * gl_Position.w; }`); };
+    return m;
+  };
   const dpr = () => renderer.getPixelRatio();
   // Lines lie on their faces, and the edge polylines and the faceted faces are sampled at different points, so a line
   // would dip in and out of its face (dashed). Each line is drawn a little towards the eye: about three pixels' worth at
-  // its own depth (lineK per unit of depth in perspective, lineC in parallel), at most lineHi. A bias in pixels, not a
-  // share of the model, so edges of parts just behind a face (a cover over a gearbox) stay hidden on big assemblies.
+  // its own depth (lineK per unit of depth in perspective, lineC in parallel), at most lineHi. The most is lineMax, 0.06 mm
+  // whatever the model's size: enough for the chord error of the meshes, far less than the thinnest printed wall. (It was
+  // 0.4 % of the model's radius, 2 mm on a whole arm, and the frames and screws under 1 to 2 mm covers showed through.)
+  let lineMax = 0.06;
   const lineBias = { value: 0 }, lineK = { value: 0 }, lineHi = { value: 0 };
   const lineMat = (o) => {
     const m = new THREE.LineMaterial(Object.assign({ color: 0x000000, linewidth: 1, transparent: true, depthWrite: false, clippingPlanes: [clip] }, o));
@@ -163,11 +217,11 @@ export function createViewer(host, opts = {}) {
   cutLines.renderOrder = 1e7; cutLines.frustumCulled = false; cutLines.visible = false; scene.add(cutLines);
   // what the pointer is over and what is selected, drawn over the part (Onshape's pre-highlight and selection colours)
   const markRoot = new THREE.Group(); scene.add(markRoot);
-  const markMat = (c, o) => std({ color: c, emissive: c, emissiveIntensity: 0.35, transparent: true, opacity: o, depthWrite: false, polygonOffsetFactor: -2, polygonOffsetUnits: -4 });
+  const markMat = (c, o) => std({ color: c, emissive: c, emissiveIntensity: 0.35, transparent: true, opacity: o, depthWrite: false, polygonOffsetUnits: -4 });
   const selFace = markMat(0xf08c00, 0.85), hovFace = markMat(0xf5b041, 0.45), selPart = markMat(0xffc46b, 0.32);   // selPart: the rest of a part whose face, edge or corner is picked
   const selEdge = lineMat({ color: 0xe8590c, transparent: false }), hovEdge = lineMat({ color: 0xf59f00, transparent: false }); lineMats.push(selEdge, hovEdge);
 
-  const S = {           // everything a view link or a reset needs
+  const S = { under: false,           // everything a view link or a reset needs
     edges: opts.edges !== false, tangent: opts.tangent === true, photo: false, ortho: false, explode: 0,
     axis: 'off', normal: new V3(1, 0, 0), at: 0, flip: false, preset: -1,
   };
@@ -235,7 +289,8 @@ export function createViewer(host, opts = {}) {
     else Object.assign(pcam, { aspect: asp, near: zc > 3.2 * R ? zc - 3 * R : Math.max(0.05, Math.min(D, Math.max(zc, 0)) / 300), far: zc + 4 * R });
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     const px = 3 * 2 * Math.tan(FOV / 2) / h;                 // three pixels, per unit of depth
-    lineBias.value = S.ortho ? px * cam.dist : 0; lineK.value = S.ortho ? 0 : px; lineHi.value = 0.004 * R;
+    lineBias.value = S.ortho ? px * cam.dist : 0; lineK.value = S.ortho ? 0 : px; lineHi.value = Math.min(0.004 * R, lineMax);
+    faceC.value = lineBias.value / 3; faceK.value = lineK.value / 3; faceHi.value = 5 * lineHi.value;
     sun.position.copy(camera.position).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 0), -0.4 * D).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 1), 0.6 * D);
     sun.target.position.copy(cam.target); sun.target.updateMatrixWorld();
     fill.position.copy(camera.position).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 0), 0.7 * D).addScaledVector(new V3().setFromMatrixColumn(camera.matrixWorld, 1), -0.3 * D);
@@ -329,7 +384,7 @@ export function createViewer(host, opts = {}) {
   }
   function build(m, keepView) {
     for (const g of [root, capRoot, ghostRoot]) while (g.children.length) g.remove(g.children[0]);
-    const was = new Map(items.map((it) => [it.p.n, it.on])); items = []; picked = null; sel = []; hov = null; drawMarks();
+    const was = new Map(items.map((it) => [it.p.n, it.on])); items = []; vgs = []; picked = null; sel = []; hov = null; drawMarks();
     const G = geometries(m), mats = {};
     // kinematic bodies (FORMAT.md, Kinematics): parents before children; each turns about its joint from its pose in the file
     bodies = []; const byName = new Map();
@@ -381,6 +436,7 @@ export function createViewer(host, opts = {}) {
     const size = all.getSize(new V3()).length() || 100;
     cam.C.copy(asmCenter); cam.R = size / 2;          // the whole model, hidden parts too: the clip planes never cut a part you show
     capGeom.dispose(); capGeom = new THREE.PlaneGeometry(size * 3, size * 3); for (const it of items) it.cap.geometry = capGeom;
+    lineMax = 0.06 * ({ m: 0.001, cm: 0.1, in: 1 / 25.4, inch: 1 / 25.4 }[m.units] || 1);
     model = m; m._tris = m.parts.reduce((a, p) => a + (m.meshes[p.m]?.idx.length || 0) / 3, 0);
     if (!keepView) { S.axis = 'off'; S.preset = -1; S.explode = 0; apply(); view('iso'); }
     else apply();
@@ -408,6 +464,23 @@ export function createViewer(host, opts = {}) {
 
   // See-through (Onshape's Shift+T, and the parts round an isolated one): the part's own material, faint, no edges,
   // and clicks go through it to what is behind, as in Onshape.
+  // Two sides of the scene, as in 3DEXPERIENCE: the shown parts, or (S.under, "upside down") the hidden ones. it.on is
+  // always the part's real state; shown(it) is whether it is drawn on the side being looked at.
+  const shown = (it) => !!it && !!it.on !== S.under;
+  // Volatile ghosting (3DEXPERIENCE): Alt + wheel up makes the part under the pointer a faint ghost that picking goes
+  // through, the next step the part behind it; wheel down brings the last one back. Letting go of Alt or moving onto
+  // empty background ends it. It is only a look: it.vg is in no state, tree or undo list.
+  let vgs = [], vgMat = new Map();
+  const solid = (it) => shown(it) && !it.see && !it.vg;
+  function ghostMat(it) {
+    let m = vgMat.get(it.mat); if (!m) { m = it.mat.clone(); Object.assign(m, { transparent: true, opacity: 0.07, depthWrite: false }); vgMat.set(it.mat, m); } return m;
+  }
+  function ghostStep(x, y, back = false) {
+    if (back) { const it = vgs.pop(); if (!it) return false; it.vg = false; }
+    else { const h = hitAt(x, y); if (!h) return false; h.it.vg = true; vgs.push(h.it); }
+    apply(); drawMarks(); hover(pickAt(x, y)); return true;
+  }
+  function clearGhosts() { if (!vgs.length) return; for (const it of vgs) it.vg = false; vgs = []; for (const m of vgMat.values()) m.dispose(); vgMat.clear(); apply(); drawMarks(); }
   function seeMat(it) {
     if (it.seeM && it.seeFor === it.mat) return it.seeM;
     it.seeM?.dispose(); it.seeFor = it.mat;
@@ -415,16 +488,17 @@ export function createViewer(host, opts = {}) {
   }
   function apply() {
     const cutting = S.axis !== 'off';
+    if (S.under && items.every((it) => it.on)) { S.under = false; emit('side', 'empty'); }      // nothing hidden is left to look at
     for (const it of items) {
       explodeOffset(it, S.explode, it.off); it.holder.matrix.makeTranslation(it.off.x, it.off.y, it.off.z); if (it.body) it.holder.matrix.premultiply(it.body.M);
-      it.holder.matrixWorldNeedsUpdate = true; it.holder.visible = it.on;
-      it.mesh.material = it.see ? seeMat(it) : it.mat;
-      it.line.visible = S.edges && !S.photo && it.p.a >= 1 && !it.see; if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent;
-      it.sb.visible = it.sf.visible = cutting; it.cap.visible = cutting && it.on && !it.see;
+      it.holder.matrixWorldNeedsUpdate = true; it.holder.visible = shown(it);
+      it.mesh.material = it.vg ? ghostMat(it) : it.see ? seeMat(it) : it.mat;
+      it.line.visible = S.edges && !S.photo && it.p.a >= 1 && !it.see && !it.vg; if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent;
+      it.sb.visible = it.sf.visible = cutting; it.cap.visible = cutting && solid(it);
     }
-    if (sel.some((r) => !items[r.k]?.on) || (hov && !items[hov.k]?.on)) { sel = sel.filter((r) => items[r.k]?.on); if (hov && !items[hov.k]?.on) hov = null; drawMarks(); emit('selection', sel); }
-    const shown = new Map(items.map((it) => [it.p.n, it.on]));
-    for (const g of ghostRoot.children) { g.visible = shown.has(g.userData.n) ? shown.get(g.userData.n) : true; }
+    if (sel.some((r) => !shown(items[r.k])) || (hov && !shown(items[hov.k]))) { sel = sel.filter((r) => shown(items[r.k])); if (hov && !shown(items[hov.k])) hov = null; drawMarks(); emit('selection', sel); }
+    const drawn = new Map(items.map((it) => [it.p.n, shown(it)]));
+    for (const g of ghostRoot.children) { g.visible = drawn.has(g.userData.n) ? drawn.get(g.userData.n) : !S.under; }
     if (!cutting) { clip.normal.set(0, 0, -1); clip.constant = 1e9; cutLines.visible = false; }
     else {
       root.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(root), n = S.normal; let lo = Infinity, hi = -Infinity;
@@ -448,7 +522,7 @@ export function createViewer(host, opts = {}) {
       out[k++] = P[i] + (P[j] - P[i]) * t + o.x; out[k++] = P[i + 1] + (P[j + 1] - P[i + 1]) * t + o.y; out[k++] = P[i + 2] + (P[j + 2] - P[i + 2]) * t + o.z; };
     const Mi = new THREE.Matrix4(), nl = new V3();
     for (const it of items) {
-      if (!it.on) continue;
+      if (!shown(it)) continue;
       // the plane in the part's own frame (pose and explode undone), the points found carried back by the same matrix
       const H = it.holder.matrix; Mi.copy(H).invert(); nl.copy(n).transformDirection(Mi);
       const nx = nl.x, ny = nl.y, nz = nl.z, t = new V3().setFromMatrixPosition(H), from = k;
@@ -486,10 +560,10 @@ export function createViewer(host, opts = {}) {
 
   // ---- picking and measuring
   const ray = new THREE.Raycaster();
-  function hitAt(x, y) {
+  function hitAt(x, y, ghosts = false) {        // ghosts: also the parts Alt + wheel made faint
     const r = canvas.getBoundingClientRect();
     ray.setFromCamera({ x: (x - r.left) / r.width * 2 - 1, y: -(y - r.top) / r.height * 2 + 1 }, camera);
-    const vis = items.filter((it) => it.on && !it.see), hits = ray.intersectObjects(vis.map((it) => it.mesh), false).filter((h) => clip.distanceToPoint(h.point) >= -1e-6);
+    const vis = items.filter((it) => solid(it) || (ghosts && it.vg)), hits = ray.intersectObjects(vis.map((it) => it.mesh), false).filter((h) => clip.distanceToPoint(h.point) >= -1e-6);
     const of = (h) => vis.find((it) => it.mesh === h.object), h = hits.find((q) => of(q).p.a >= 1) || hits[0];
     return h ? { h, it: of(h) } : null;
   }
@@ -577,7 +651,7 @@ export function createViewer(host, opts = {}) {
 
   // Highlights: a copy of the face's triangles or the edge's segments, drawn over the part and moving with it.
   function markOf(ref, hover) {
-    const it = items[ref.k]; if (!it || !it.on) return null;
+    const it = items[ref.k]; if (!shown(it) || it.vg) return null;
     if (ref.kind === 'part') { const o = new THREE.Mesh(it.g.geom, hover ? hovFace : selFace); o.renderOrder = 5; return [it, o]; }
     if (ref.kind === 'face') {
       const f = facesOf(it.src).list[ref.i]; if (!f) return null;
@@ -600,7 +674,7 @@ export function createViewer(host, opts = {}) {
     // a picked face, edge or corner lights its whole part faintly, and the face itself strongly: the part is what is
     // selected, the face is what measuring uses
     const whole = new Set(sel.filter((r) => r.kind !== 'part').map((r) => r.k)); for (const r of sel) if (r.kind === 'part') whole.delete(r.k);
-    for (const k of whole) { const it = items[k]; if (it?.on) { const o = new THREE.Mesh(it.g.geom, selPart); o.renderOrder = 4; it.inner.add(o); marks.push(o); } }
+    for (const k of whole) { const it = items[k]; if (shown(it) && !it.vg) { const o = new THREE.Mesh(it.g.geom, selPart); o.renderOrder = 4; it.inner.add(o); marks.push(o); } }
     for (const [r, h] of [...sel.map((r) => [r, false]), ...(hov && !sel.some((s) => sameRef(s, hov)) ? [[hov, true]] : [])]) {
       const m = markOf(r, h); if (m) { m[0].inner.add(m[1]); marks.push(m[1]); }
     }
@@ -696,11 +770,21 @@ export function createViewer(host, opts = {}) {
     button = e.button;
     if (ptrs.size === 1 && boxArmed && e.button === 0) { mode = 'box'; box0 = { x: e.clientX, y: e.clientY }; boxEl = Object.assign(document.createElement('div'), { className: 'cv-zbox' }); host.append(boxEl); return; }
     if (ptrs.size === 1) mode = (e.button === 1 || e.shiftKey || (e.button === 2 && (e.ctrlKey || e.metaKey))) ? 'pan' : (e.altKey || (rimOK && rimAt(e.clientX, e.clientY))) ? 'roll' : 'orbit';
-    if (mode === 'orbit' || mode === 'pan') pivot = pointOn(e.clientX, e.clientY);
+    if (ptrs.size === 1) { if (mode !== 'roll') pivot = pointOn(e.clientX, e.clientY); }
     else { mode = 'pinch'; const p = [...ptrs.values()]; pinch = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); twist = Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x); }
     host.classList.toggle('cv-rolling', mode === 'roll');
   });
+  canvas.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });      // no browser autoscroll on a middle click
+  const over = (x, y) => { at = { x, y }; };
+  let at = null, midAt = null, vgWheel = null, vgRaf = 0;      // at: the pointer over the view; midAt: the last middle click
+  window.addEventListener('keydown', onAlt); window.addEventListener('keyup', onAlt); window.addEventListener('blur', clearGhosts);
+  function onAlt(e) { if (e.key !== 'Alt') return; if (at) e.preventDefault(); if (e.type === 'keyup') clearGhosts(); }      // over the view, Alt does not open Windows' browser menu
   canvas.addEventListener('pointermove', (e) => {
+    over(e.clientX, e.clientY);
+    if (vgs.length && !ptrs.size) {
+      if (!e.altKey) clearGhosts();              // Alt was let go while another frame had the keys
+      else vgRaf ||= requestAnimationFrame(() => { vgRaf = 0; if (at && vgs.length && !hitAt(at.x, at.y, true)) clearGhosts(); });
+    }
     const p = ptrs.get(e.pointerId);
     if (!p) { if (!ptrs.size) { if (rimOK) host.classList.toggle('cv-rim', rimAt(e.clientX, e.clientY)); if (e.pointerType === 'mouse') hoverSoon(e.clientX, e.clientY); } return; }
     const dx = e.clientX - p.x, dy = e.clientY - p.y, a0 = angAt(p.x, p.y); p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
@@ -713,7 +797,7 @@ export function createViewer(host, opts = {}) {
       roll(wrap(t - twist)); twist = t; pan(dx / 2, dy / 2); if (pinch > 0 && d > 0) zoom(pinch / d, (q[0].x + q[1].x) / 2, (q[0].y + q[1].y) / 2); pinch = d;
     }
   });
-  canvas.addEventListener('pointerleave', () => { if (!ptrs.size) host.classList.remove('cv-rim'); hoverAt = null; hover(null); });
+  canvas.addEventListener('pointerleave', () => { if (!ptrs.size) host.classList.remove('cv-rim'); hoverAt = null; at = null; clearGhosts(); hover(null); });
   const lift = (e) => {
     if (!ptrs.has(e.pointerId)) return;
     if (mode === 'box') {
@@ -723,11 +807,22 @@ export function createViewer(host, opts = {}) {
     const tap = ptrs.size === 1 && moved < 6 && e.type === 'pointerup';
     ptrs.delete(e.pointerId); try { canvas.releasePointerCapture(e.pointerId); } catch (x) { /* already released */ }
     mode = ptrs.size === 1 ? 'orbit' : null; pivot = null; host.classList.remove('cv-rolling');
+    if (tap && button === 1) {                   // two quick middle clicks: zoom to fit
+      if (midAt && e.timeStamp - midAt.t < 450 && Math.hypot(e.clientX - midAt.x, e.clientY - midAt.y) < 8) { midAt = null; fitBox(); }
+      else midAt = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+    } else midAt = null;
     if (tap && button === 2) emit('menu', { x: e.clientX, y: e.clientY });
     else if (tap && button === 0) emit('tap', { x: e.clientX, y: e.clientY, shift: e.shiftKey, ctrl: e.ctrlKey || e.metaKey });
   };
   canvas.addEventListener('pointerup', lift); canvas.addEventListener('pointercancel', lift); canvas.addEventListener('lostpointercapture', lift);
   canvas.addEventListener('wheel', (e) => {
+    if (e.altKey && !e.ctrlKey && !e.metaKey) {  // ghosting, one part a notch: a notch is one event or a burst of small ones
+      e.preventDefault(); const d = e.deltaY || e.deltaX; if (!d) return;
+      const w = vgWheel, fresh = !w || e.timeStamp - w.t > 150 || Math.sign(d) !== w.s;
+      if (fresh) vgWheel = { t: e.timeStamp, s: Math.sign(d), sum: 0, last: e.timeStamp };
+      else { w.t = e.timeStamp; w.sum += Math.abs(d) * (e.deltaMode === 1 ? 16 : 1); if (w.sum < 60 || e.timeStamp - w.last < 90) return; w.sum = 0; w.last = e.timeStamp; }
+      ghostStep(e.clientX, e.clientY, d > 0); return;
+    }
     if (opts.wheel === 'ctrl' && !e.ctrlKey && !e.metaKey && !document.fullscreenElement?.contains(host)) return;      // embedded in a scrolling page: plain wheel scrolls the page
     e.preventDefault();
     const d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 120 : 1);
@@ -789,13 +884,17 @@ export function createViewer(host, opts = {}) {
     zoomBox(on = true) { boxArmed = !!on; host.classList.toggle('cv-boxing', boxArmed); },
     only(names) { const set = new Set([].concat(names)); for (const it of items) it.on = set.has(it.p.n) || set.has(it.k); apply(); },
     refresh: apply,
+    shown, get under() { return S.under; },
+    // upside down: look at the hidden parts instead of the shown ones. False when nothing is hidden.
+    setUnder(on) { if (on && items.every((it) => it.on)) return false; if (!!on !== S.under) { clearGhosts(); S.under = !!on; apply(); emit('side', S.under ? 'under' : 'up'); } return true; },
+    ghostStep(back) { return at ? ghostStep(at.x, at.y, back) : false; }, clearGhosts, get ghosts() { return vgs.map((it) => it.k); },
     select, hitAt, pointAt, pickAt, toScreen, perPixel, compare, getState, setState, theme,
     get picked() { return picked; }, get selection() { return sel; }, setSelection, toggle, hover, entity, marks, facesOf,
     clearSelection() { setSelection([]); },
     on(ev, f) { (listeners[ev] ||= []).push(f); return () => { listeners[ev] = listeners[ev].filter((g) => g !== f); }; },
     redraw() { dirty = true; },
     renderNow() { renderer.render(scene, camera); },
-    dispose() { disposed = true; ro.disconnect(); renderer.dispose(); canvas.remove(); },
+    dispose() { disposed = true; window.removeEventListener('keydown', onAlt); window.removeEventListener('keyup', onAlt); window.removeEventListener('blur', clearGhosts); ro.disconnect(); renderer.dispose(); canvas.remove(); },
   };
   return api;
 }

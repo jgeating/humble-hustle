@@ -21,8 +21,9 @@ DS_KINDS = {"datasheet", "maker_catalogue_pdf", "manual", "maker_drawing", "cata
 CAD_RX = re.compile(r"\.(step|stp|igs|iges|dxf|dwg|sldprt|x_t)(\?|$)|/cad[/-]|3d-?model|cad-?download|traceparts|"
                     r"partcommunity|cadenas", re.I)
 RFQ_RX = re.compile(r"\bRFQ\b", re.I)
+DOUBTED_KM = re.compile(r"doubt(?:ful)?:(?:R_ohm|Kt(?:_motor|_out)?(?:_NmA)?)\b(?! of winding)")   # as actuators/direct.py
 DEEP = {"motors": "Km", "actuators": "Km", "fans": "Fan curve", "extrusions": "Exact section", "arms": "Full specs",
-        "robots": "Full specs", "grippers": "Full specs", "collectors": "Full specs",
+        "robots": "Full specs", "grippers": "Full specs", "collectors": "Full specs", "encoders": "Full specs", "tires": "Full specs", "hub_motors": "Full specs", "controllers": "Full specs", "printers": "Full specs",
         "gearboxes": "Full specs & backdrive", "linear_transmissions": "Efficiency & stiffness"}
 CAD = {"motors": "CAD model", "actuators": "CAD model", "arms": "CAD model", "extrusions": "DXF"}
 SPECS_MOTOR = [("outer diameter", "OD_mm"), ("mass", "mass_g"), ("torque", ("T_rated_Nm", "T_peak_Nm"))]
@@ -45,6 +46,7 @@ def _urls(r):
         out.append(dr["url"])
     if r.get("url"):
         out.append(r["url"])
+    out += [c["url"].split("#")[0] for k in ("cad", "drawing") for c in (r.get("dims") or {}).get(k) or [] if c.get("url")]
     return [u for u in out if u]
 
 
@@ -95,6 +97,14 @@ def step_cad(lib, r, ledger):
     e = _cached(ledger, r, kinds)
     if e and e["status"] == "cached":
         return _step("cad", label, "done", f"{what} saved {e.get('date')} from the maker.")
+    own = {c.get("access") for c in (r.get("dims") or {}).get("cad") or []}   # motors: found with the dimensions (actuators/motor_dims.py)
+    if "open" in own:
+        return _step("cad", label, "part", "The maker's CAD file downloads with one click, linked above; not saved to the archive yet.", "agent")
+    if own & {"form", "login", "rfq"}:
+        return _step("cad", label, "human", "The maker " + ("asks for an account" if "login" in own else "asks for your details" if "form" in own else "sends the CAD file on request")
+                     + (" before the CAD file downloads" if own & {"form", "login"} else "") + "; the link is above.", "owner")
+    if (r.get("dims") or {}).get("cad_none"):
+        return _step("cad", label, "none", "Searched; the maker offers no CAD file openly.", "agent")
     if any(CAD_RX.search(u) for u in _urls(r)):
         return _step("cad", label, "part", f"The maker offers a {what}; not saved to the archive yet.", "agent")
     if e:
@@ -120,6 +130,8 @@ def deep_motor(r):
     est = (r.get("est") or {}).get("Km")
     tail = " An estimate from size is shown instead." if est else ""
     if kt and R:
+        if any(DOUBTED_KM.match(f) for f in r.get("flags") or []):
+            return _step("deep", "Km", "todo", "The listed resistance or torque constant is doubtful, so Km isn't worked out from them." + tail, "agent")
         return _step("deep", "Km", "none", "A torque constant and a resistance are listed, but not how they were "
                      "measured, so Km isn't worked out." + tail, "agent")
     gap = ("Neither a torque constant nor a winding resistance is published" if not (kt or R) else

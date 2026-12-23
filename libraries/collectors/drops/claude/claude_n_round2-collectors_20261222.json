@@ -1,0 +1,2775 @@
+{
+ "drop": "claude_n_round2-collectors_20261222",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-22",
+ "searched": [
+  "maker sites: linkerbot.cn, genrobot.ai, qualisys.com, support.fftai.com, docs.wuji.tech, xyn.sony.net, agilex.ai, forcedimension.com spec sheets, sunday.ai, generalistai.com, genesis.ai, maxinsights.ai, xdof.ai, build.ai, mecka.ai, paxini.com, franka.de, xsens.com, stretchsense.com",
+  "distributors: est-kl.com (OptiTrack range), mocap.jp (OptiTrack specifications and yen price list), bechtle.com, knoxlabs.com, roboticscenter.ai",
+  "web searches: Generalist AI, Genesis AI, Mecka, Build AI, XDOF, Maxinsights, Sunday, Qualisys, Fourier, LinkerBot, 3Dconnexion, OptiTrack, Force Dimension, MANUS, SenseGlove prices"
+ ],
+ "blocked": [
+  "https://en.nokov.com/: 403",
+  "https://docs.qualisys.com/: 403",
+  "https://www.lumosbot.tech/: 504 again",
+  "https://www.scan.co.uk/: 403",
+  "https://cdw.com/: refused",
+  "https://www.connection.com/: 403",
+  "https://www.sony.co.uk/: 403",
+  "https://www.digitec.ch/: connection error",
+  "https://www.phasespace.com/images/: 406 on pictures",
+  "https://www.manus-meta.com/products/prime-3: 404, page gone",
+  "https://www.knoxlabs.com/products/manus-metagloves-pro and manus-metagloves-pro-haptic: 429 during the check"
+ ],
+ "leads": [
+  {
+   "name": "NOKOV Mars data sheets (mass), Orbit and Mars Hybrid series",
+   "url": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+   "why_not_ingested": "The site refused this round's request; the saved page links a PDF data sheet for each Mars camera"
+  },
+  {
+   "name": "Noitom Perception Neuron Hybrid",
+   "url": "https://www.noitom.com/",
+   "why_not_ingested": "The maker's own product feed marks it as not visible, so it does not look on sale"
+  },
+  {
+   "name": "Maxinsights MaxGlove",
+   "url": "https://www.robotics247.com/article/maxinsights-launches-maxloop-and-maxglove-adding-live-quality-control-and-touch-data-to-physical-ai-data-stack",
+   "why_not_ingested": "Still in development with Genesis AI; no numbers or picture. Company raised 30 million USD in October 2026"
+  },
+  {
+   "name": "XDOF teleoperation stations",
+   "url": "https://www.xdof.ai/blog/abc-130k",
+   "why_not_ingested": "Raised 70 million USD; records on two-arm i2RT YAM stations and sells no device of its own"
+  },
+  {
+   "name": "Build AI and Mecka AI capture hardware",
+   "url": "https://www.build.ai/",
+   "why_not_ingested": "Re-read: both sell data, neither shows its device or any numbers"
+  },
+  {
+   "name": "PaXini PXCap Link",
+   "url": "https://paxini.com/cn/",
+   "why_not_ingested": "Not in the maker's product menu; only PXCap III, PXCap Pro and the PXDex III hand are listed"
+  },
+  {
+   "name": "LinkerBot Linker Control and half-body suit",
+   "url": "https://www.roboticscenter.ai/store/product/linkerbot-linker-control",
+   "why_not_ingested": "Not on the maker's site; reseller gives a price but no specifications"
+  },
+  {
+   "name": "Generalist AI, Genesis AI and Sunday devices",
+   "url": "https://www.sunday.ai/technology",
+   "why_not_ingested": "Maker pages re-read: still no axis count, rate, mass or price, and no picture for the first two"
+  },
+  {
+   "name": "Fujitsu, Bechtle and Ingram copies of 3Dconnexion data sheets",
+   "url": "https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-SpaceMouse-Pro.pdf",
+   "why_not_ingested": "Used; more kits are listed there if wanted"
+  },
+  {
+   "name": "CyberGlove III picture",
+   "url": "https://images.squarespace-cdn.com/content/v1/559c381ee4b0ff7423b6b6a4/1439183005344-UR1BMMLIKDRVBAPYO7ZJ/cyberglove-iii-2.jpg",
+   "why_not_ingested": "Good picture of both sizes, but filing it here makes the builder merge the 18 and 22 sensor records into one; needs a change to the merge key first"
+  },
+  {
+   "name": "Unitree teleoperation kit prices",
+   "url": "https://www.roboticscenter.ai/blog/unitree-price-list-2026",
+   "why_not_ingested": "US reseller asks 2,400 USD for a PICO kit and 15,000 USD for a full kit; seen in a search summary only and not clear which kit on Unitree's page they match"
+  }
+ ],
+ "makers": [
+  {
+   "name": "LinkerBot",
+   "found_via": "direct",
+   "store": null,
+   "listings": [],
+   "stage2": {
+    "status": "done",
+    "sites": [
+     "https://www.linkerbot.cn/"
+    ],
+    "got": "four gloves with full tables",
+    "notes": ""
+   }
+  },
+  {
+   "name": "Qualisys",
+   "found_via": "direct",
+   "store": null,
+   "listings": [],
+   "stage2": {
+    "status": "done",
+    "sites": [
+     "https://www.qualisys.com/"
+    ],
+    "got": "Arqus, Miqus and Miqus Hybrid",
+    "notes": "Underwater, MRI and video-only cameras left out"
+   }
+  },
+  {
+   "name": "Fourier",
+   "found_via": "direct",
+   "store": null,
+   "listings": [],
+   "stage2": {
+    "status": "partial",
+    "sites": [
+     "https://support.fftai.com/"
+    ],
+    "got": "GR-3 exoskeleton guide and pictures",
+    "notes": "no numbers published"
+   }
+  },
+  {
+   "name": "OptiTrack",
+   "found_via": "direct",
+   "store": null,
+   "listings": [],
+   "stage2": {
+    "status": "partial",
+    "sites": [
+     "https://www.est-kl.com/"
+    ],
+    "got": "whole range through distributors",
+    "notes": "maker site refuses"
+   }
+  },
+  {
+   "name": "3Dconnexion",
+   "found_via": "direct",
+   "store": null,
+   "listings": [],
+   "stage2": {
+    "status": "partial",
+    "sites": [
+     "https://www.bechtle.com/"
+    ],
+    "got": "current range through distributors",
+    "notes": "maker site refuses"
+   }
+  }
+ ],
+ "coverage": [
+  {
+   "space": "wearables",
+   "queries": [
+    "LinkerBot force feedback data glove",
+    "Maxinsights MaxGlove",
+    "Sunday Skill Capture Glove",
+    "Genesis AI glove",
+    "MANUS Metagloves price"
+   ],
+   "pages_read": 30,
+   "new_records": 5,
+   "new_fields": 9,
+   "saturated": false,
+   "notes": "LinkerBot's four gloves and Fourier's exoskeleton added; prices for MANUS and SenseGlove."
+  },
+  {
+   "space": "vr-mocap",
+   "queries": [
+    "Qualisys Arqus Miqus specifications",
+    "OptiTrack SlimX VersaX Flex Duo Trio",
+    "OptiTrack price list"
+   ],
+   "pages_read": 45,
+   "new_records": 29,
+   "new_fields": 8,
+   "saturated": false,
+   "notes": "OptiTrack and Qualisys ranges now complete apart from colour and special-purpose cameras; all are flagged as borderline scope."
+  },
+  {
+   "space": "handheld",
+   "queries": [
+    "XDOF, Build AI, Mecka hardware"
+   ],
+   "pages_read": 14,
+   "new_records": 3,
+   "new_fields": 1,
+   "saturated": false,
+   "notes": "GenRobot's three controllers. Lumos still unreachable."
+  },
+  {
+   "space": "leader-arms",
+   "queries": [
+    "Force Dimension price and weight",
+    "3Dconnexion SpaceMouse data sheets"
+   ],
+   "pages_read": 16,
+   "new_records": 4,
+   "new_fields": 2,
+   "saturated": false,
+   "notes": "No mass found in any of Force Dimension's six spec sheets."
+  }
+ ],
+ "records": [
+  {
+   "id": "linkerbot_linker_ffg",
+   "vendor": "LinkerBot",
+   "name": "Linker FFG",
+   "category": "exoskeleton",
+   "seller_role": "maker",
+   "dof_captured": 21,
+   "rate_hz": 100,
+   "mass_kg": 0.39,
+   "family": null,
+   "country": "CN",
+   "open_source": false,
+   "price_route": "rfq",
+   "tracking": "16 joint potentiometers and 5 servos, 0.08 degree",
+   "sensors": "Force feedback from 5 servos",
+   "robots": "Dexterous robot hands",
+   "sources": [
+    {
+     "url": "https://www.linkerbot.cn/details/LinkerFFG",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 0,
+    "rate_hz": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://botdata.oss-cn-beijing.aliyuncs.com/afterSales/linkerbot_img/products/linker-ffg/detail-2.png",
+     "page": "https://www.linkerbot.cn/details/LinkerFFG",
+     "kind": "product"
+    },
+    {
+     "url": "https://botdata.oss-cn-beijing.aliyuncs.com/afterSales/linkerbot_img/products/linker-ffg/detail-3.png",
+     "page": "https://www.linkerbot.cn/details/LinkerFFG",
+     "kind": "product"
+    },
+    {
+     "url": "https://botdata.oss-cn-beijing.aliyuncs.com/afterSales/linkerbot_img/products/linker-ffg/detail-4.png",
+     "page": "https://www.linkerbot.cn/details/LinkerFFG",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "rate:wired,_30_hz_wireless"
+   ],
+   "notes": "Hand exoskeleton that measures 21 finger joints and pushes back when the robot hand grips something, with five small servos (up to 3.5 kg cm). Works by cable or by radio up to 5 m indoors. Meant for driving dexterous robot hands and for virtual reality."
+  },
+  {
+   "id": "linkerbot_linker_eg",
+   "vendor": "LinkerBot",
+   "name": "Linker EG",
+   "category": "exoskeleton",
+   "seller_role": "maker",
+   "dof_captured": 15,
+   "rate_hz": 50,
+   "latency_ms": 10,
+   "mass_kg": 0.19,
+   "family": null,
+   "country": "CN",
+   "open_source": false,
+   "price_route": "rfq",
+   "tracking": "15 magnetic joint encoders, 0.1 degree",
+   "sensors": "Joint encoders",
+   "robots": "LinkerBot Linker Hand O6, O7, L6, L10, L20, L21",
+   "sources": [
+    {
+     "url": "https://www.linkerbot.cn/details/LinkerEG",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 0,
+    "rate_hz": 0,
+    "latency_ms": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://botdata.oss-cn-beijing.aliyuncs.com/afterSales/linkerbot_img/products/linker-eg/detail-2.png",
+     "page": "https://www.linkerbot.cn/details/LinkerEG",
+     "kind": "product"
+    },
+    {
+     "url": "https://botdata.oss-cn-beijing.aliyuncs.com/afterSales/linkerbot_img/products/linker-eg/detail-3.png",
+     "page": "https://www.linkerbot.cn/details/LinkerEG",
+     "kind": "product"
+    },
+    {
+     "url": "https://botdata.oss-cn-beijing.aliyuncs.com/afterSales/linkerbot_img/products/linker-eg/detail-4.png",
+     "page": "https://www.linkerbot.cn/details/LinkerEG",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "delay:under_10_ms_radio_link_only"
+   ],
+   "notes": "Light wireless glove frame that reads 15 finger joints with magnetic encoders, three per finger, so it does not drift. One glove can drive two robot hands at once. The battery lasts 3.2 hours and the mass is one glove."
+  },
+  {
+   "id": "linkerbot_linker_etg",
+   "vendor": "LinkerBot",
+   "name": "Linker ETG",
+   "category": "glove",
+   "seller_role": "maker",
+   "dof_captured": 30,
+   "rate_hz": 120,
+   "latency_ms": 10,
+   "family": null,
+   "country": "CN",
+   "open_source": false,
+   "price_route": "rfq",
+   "tracking": "5 electromagnetic fingertip modules plus 6 six-axis IMUs, 2 mm and 3 degrees",
+   "sensors": "Electromagnetic, IMU",
+   "robots": "Dexterous robot hands",
+   "sources": [
+    {
+     "url": "https://www.linkerbot.cn/details/LinkerETG",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 0,
+    "rate_hz": 0,
+    "latency_ms": 0
+   },
+   "images": [
+    {
+     "url": "https://linkerbot.oss-cn-beijing.aliyuncs.com/linker-off/linker-etg/detail-2.png",
+     "page": "https://www.linkerbot.cn/details/LinkerETG",
+     "kind": "product"
+    },
+    {
+     "url": "https://linkerbot.oss-cn-beijing.aliyuncs.com/linker-off/linker-etg/detail-3.png",
+     "page": "https://www.linkerbot.cn/details/LinkerETG",
+     "kind": "product"
+    },
+    {
+     "url": "https://linkerbot.oss-cn-beijing.aliyuncs.com/linker-off/linker-etg/detail-4.png",
+     "page": "https://www.linkerbot.cn/details/LinkerETG",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:dof_captured",
+    "axes_counted:five_fingertip_modules_position_and_rotation",
+    "delay:under_10_ms_wired"
+   ],
+   "notes": "Soft glove that finds each fingertip with a magnetic field, to 2 mm and 3 degrees, and fills in with motion sensors when metal is nearby. The readings do not drift over long recordings. Works over a cable."
+  },
+  {
+   "id": "linkerbot_linker_mcg",
+   "vendor": "LinkerBot",
+   "name": "Linker MCG",
+   "category": "glove",
+   "seller_role": "maker",
+   "dof_captured": 21,
+   "rate_hz": 100,
+   "family": null,
+   "country": "CN",
+   "open_source": false,
+   "price_route": "rfq",
+   "tracking": "7 MEMS motion sensors, 0.1 degree roll and pitch, 0.2 degree yaw",
+   "sensors": "IMU",
+   "robots": "Dexterous robot hands",
+   "sources": [
+    {
+     "url": "https://www.linkerbot.cn/details/LinkerMCG",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 0,
+    "rate_hz": 0
+   },
+   "images": [
+    {
+     "url": "https://botdata.oss-cn-beijing.aliyuncs.com/afterSales/linkerbot_img/products/linker-mcg/detail-2.png",
+     "page": "https://www.linkerbot.cn/details/LinkerMCG",
+     "kind": "product"
+    },
+    {
+     "url": "https://botdata.oss-cn-beijing.aliyuncs.com/afterSales/linkerbot_img/products/linker-mcg/detail-4.png",
+     "page": "https://www.linkerbot.cn/details/LinkerMCG",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:dof_captured",
+    "axes_counted:seven_sensors_with_three_rotations_each"
+   ],
+   "notes": "The simplest of LinkerBot's gloves: seven motion sensors on the fingers and hand, a radio link and 6 hours of battery life. It covers finger bend and spread."
+  },
+  {
+   "id": "genrobot_das_controller",
+   "vendor": "GenRobot",
+   "name": "DAS Gripper Controller",
+   "category": "other",
+   "seller_role": "maker",
+   "n_cameras": 3,
+   "rate_hz": 30,
+   "mass_kg": 0.61,
+   "camera": "1 fisheye (200 degree view) and 2 wide-angle (170 degree view)",
+   "sensors": "Touch sensing with 448 points, 1 mm spacing",
+   "robots": "Any arm with a standard flange",
+   "related": [
+    {
+     "lib": "collectors",
+     "vendor": "GenRobot",
+     "name": "DAS Gripper",
+     "kind": "pairs_with",
+     "note": "Robot-side version of the handheld recorder.",
+     "source": "https://www.genrobot.ai/products/controller"
+    }
+   ],
+   "country": "CN",
+   "family": "DAS",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.genrobot.ai/products/controller",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "out_of_scope:robot_side_gripper",
+    "rate:camera_rate,_touch_sensing_is_50_hz"
+   ],
+   "notes": "The robot-side twin of the handheld DAS Gripper: a gripper that bolts to a robot arm and sees and feels the same way, so skills recorded by hand carry over. It opens to 103 mm, grips with up to 2 kg and can take hard, soft or touch-sensing fingers.",
+   "work_notes": "Maker page shows it only as a video and a 3-D model, so no picture. Page heading is 'DAS Controller', the menu says 'DAS Gripper Controller'."
+  },
+  {
+   "id": "genrobot_das_finger_controller",
+   "vendor": "GenRobot",
+   "name": "DAS Finger Controller",
+   "category": "other",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 30,
+   "latency_ms": 70,
+   "mass_kg": 0.55,
+   "camera": "1600 x 1296, 204 degree diagonal view",
+   "robots": "Robot arms, through a PC",
+   "related": [
+    {
+     "lib": "collectors",
+     "vendor": "GenRobot",
+     "name": "DAS Fingers",
+     "kind": "pairs_with",
+     "note": "Same maker's hand-worn recorder with two long fingers.",
+     "source": "https://www.genrobot.ai/products/finger-controller"
+    }
+   ],
+   "country": "CN",
+   "family": "DAS",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.genrobot.ai/products/finger-controller",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "latency_ms": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.genrobot.ai/api/static/s3_manager?path=images/products/finger-controller/hero-01.png",
+     "page": "https://www.genrobot.ai/products/finger-controller",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.genrobot.ai/api/static/s3_manager?path=images%2Fproducts%2Ffinger-controller%2Ffeature-overview-137-204-20261119.png",
+     "page": "https://www.genrobot.ai/products/finger-controller",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:robot_side_gripper",
+    "rate:camera_rate",
+    "delay:camera_signal",
+    "read_from_image:n_cameras"
+   ],
+   "notes": "Robot-side gripper matching GenRobot's DAS Fingers recorder: two long blue fingers with one very wide camera above them. Runs from 24 V and sends its picture to a Linux PC over USB."
+  },
+  {
+   "id": "genrobot_das_ego_controller",
+   "vendor": "GenRobot",
+   "name": "DAS Ego Controller",
+   "category": "camera_rig",
+   "seller_role": "maker",
+   "n_cameras": 2,
+   "rate_hz": 30,
+   "mass_kg": 0.735,
+   "camera": "2 x 1600 x 1300, 165 x 137 degree view",
+   "country": "CN",
+   "family": "DAS",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.genrobot.ai/products/ego-controller",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.genrobot.ai/api/static/s3_manager?path=images/products/ego-controller/hero-01.png",
+     "page": "https://www.genrobot.ai/products/ego-controller",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.genrobot.ai/api/static/s3_manager?path=images%2Fproducts%2Fego-controller%2Ffeature-dimensions.png",
+     "page": "https://www.genrobot.ai/products/ego-controller",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "rate:camera_rate",
+    "mass:includes_the_cable"
+   ],
+   "notes": "Twin-lens camera head with a very wide view, powered from 12 V and wired to a PC by USB. It belongs to GenRobot's set of controllers that go with its DAS recorders."
+  },
+  {
+   "id": "fourier_gr3_exoskeleton_teleoperation",
+   "vendor": "Fourier",
+   "name": "GR-3 Exoskeleton Teleoperation System",
+   "category": "exoskeleton",
+   "seller_role": "maker",
+   "family": "GR-3",
+   "country": "CN",
+   "tracking": "Joint angles of a worn two-arm frame",
+   "output": "Parquet recordings, converted to LeRobot",
+   "robots": "Fourier GR-3",
+   "open_source": false,
+   "price_route": "rfq",
+   "related": [
+    {
+     "lib": "robots",
+     "vendor": "Fourier",
+     "name": "GR-3",
+     "kind": "pairs_with",
+     "note": "Fourier's own guide uses the exoskeleton to control this humanoid.",
+     "source": "https://support.fftai.com/en/gr3/development/teleoperation-daq-and-data-conversion"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://support.fftai.com/en/gr3/development/teleoperation-daq-and-data-conversion",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://support.fftai.com/assets/images/exoskeleton-wearing-1169425f0b5e668fc4d9f311f0592a6d.png",
+     "page": "https://support.fftai.com/en/gr3/development/teleoperation-daq-and-data-conversion",
+     "kind": "product"
+    },
+    {
+     "url": "https://support.fftai.com/assets/images/exoskeleton-buttons-5c2a9cd4cd9caa5888dee4dd94122f66.png",
+     "page": "https://support.fftai.com/en/gr3/development/teleoperation-daq-and-data-conversion",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "not_published:axes_rate_mass"
+   ],
+   "notes": "Backpack frame with two jointed arms and hand grips that drives the whole body of Fourier's GR-3 humanoid: walking, squatting, turning, arms and hands. Motion, posture, camera pictures and depth are recorded at the same time on a local PC. The arm sections adjust to the wearer.",
+   "work_notes": "The name is descriptive: the guide gives the exoskeleton no product name. The conversion script resamples to 30 Hz; that is not the device's rate, so none is filed."
+  },
+  {
+   "id": "3dconnexion_spacemouse_wireless",
+   "vendor": "3Dconnexion",
+   "name": "SpaceMouse Wireless",
+   "category": "other",
+   "seller_role": "maker",
+   "dof_captured": 6,
+   "mass_kg": 0.45,
+   "price_usd": 193.31,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "price_orig": 178.99,
+   "price_currency_orig": "EUR",
+   "country": "DE",
+   "family": "SpaceMouse",
+   "tracking": "Six-axis cap sensor",
+   "output": "3DxWare driver",
+   "robots": "Any, through open teleoperation software",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.bechtle.com/es-en/shop/3dconnexion-spacemouse-wireless-bt-edit--4817004--p",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/8a144b543d654e17ad4cbfb99d600a1b/3dconnexion-spacemouse-wireless-3d-mouse-datenblatt-1",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 1,
+    "mass_kg": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "images": [
+    {
+     "url": "https://media.bechtle.com/is/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/picture_trim/05bc0b4ee3484626b7df12bc664ade14?version=0",
+     "page": "https://www.bechtle.com/es-en/shop/3dconnexion-spacemouse-wireless-bt-edit--4817004--p",
+     "kind": "product"
+    },
+    {
+     "url": "https://media.bechtle.com/is/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/picture_trim/9d12d4b9ebaf4984a30087223ceb8b90?version=0",
+     "page": "https://www.bechtle.com/es-en/shop/3dconnexion-spacemouse-wireless-bt-edit--4817004--p",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "datasheet_hosted_by_distributor",
+    "picture_from_reseller",
+    "price_excludes_vat",
+    "price_converted_eur"
+   ],
+   "notes": "The battery version of the small desk puck that many robot-learning labs use to move a robot's hand in all six directions. Two buttons, Bluetooth or a USB radio stick. Made for 3D design work."
+  },
+  {
+   "id": "3dconnexion_spacemouse_pro_wireless",
+   "vendor": "3Dconnexion",
+   "name": "SpaceMouse Pro Wireless",
+   "category": "other",
+   "seller_role": "maker",
+   "dof_captured": 6,
+   "mass_kg": 0.549,
+   "price_usd": 332.63,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "price_orig": 307.99,
+   "price_currency_orig": "EUR",
+   "country": "DE",
+   "family": "SpaceMouse",
+   "tracking": "Six-axis cap sensor",
+   "output": "3DxWare driver",
+   "robots": "Any, through open teleoperation software",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.bechtle.com/es-en/shop/3dconnexion-spacemouse-pro-wireless-bt--4756592--p",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://inquirecontent2.ingrammicro.com/Additional-pdf1/1079732710.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 1,
+    "mass_kg": 1,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "images": [
+    {
+     "url": "https://media.bechtle.com/is/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/picture_trim/27286610a9ce495998090010af823b1a?version=0",
+     "page": "https://www.bechtle.com/es-en/shop/3dconnexion-spacemouse-pro-wireless-bt--4756592--p",
+     "kind": "product"
+    },
+    {
+     "url": "https://media.bechtle.com/is/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/picture_trim/8b2eb6d4925a4e3fb10395c496d1228e?version=0",
+     "page": "https://www.bechtle.com/es-en/shop/3dconnexion-spacemouse-pro-wireless-bt--4756592--p",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "datasheet_hosted_by_distributor",
+    "picture_from_reseller",
+    "price_excludes_vat",
+    "price_converted_eur"
+   ],
+   "notes": "Six-direction controller with a full hand rest and 15 programmable keys, useful for starting, stopping and labelling recordings. The Bluetooth edition runs up to a month per charge."
+  },
+  {
+   "id": "3dconnexion_spacemouse_pro",
+   "vendor": "3Dconnexion",
+   "name": "SpaceMouse Pro",
+   "category": "other",
+   "seller_role": "maker",
+   "dof_captured": 6,
+   "mass_kg": 0.665,
+   "country": "DE",
+   "family": "SpaceMouse",
+   "tracking": "Six-axis cap sensor",
+   "output": "3DxWare driver",
+   "robots": "Any, through open teleoperation software",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://sp.ts.fujitsu.com/dmsp/Publications/public/ds-SpaceMouse-Pro.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "datasheet_from_reseller"
+   ],
+   "notes": "The wired version of the hand-rest model: a six-direction cap and 15 programmable keys over USB.",
+   "work_notes": "Fujitsu's accessory data sheet. No picture found that shows the wired version for certain."
+  },
+  {
+   "id": "3dconnexion_spacemouse_enterprise",
+   "vendor": "3Dconnexion",
+   "name": "SpaceMouse Enterprise",
+   "category": "other",
+   "seller_role": "maker",
+   "dof_captured": 6,
+   "mass_kg": 0.8,
+   "price_usd": 379.0,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "country": "DE",
+   "family": "SpaceMouse",
+   "tracking": "Six-axis cap sensor",
+   "output": "3DxWare driver",
+   "robots": "Any, through open teleoperation software",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/bb8639d840cd4b36beab715a3cf822ca/3dconnexion-spacemouse-enterprise-kit-2-datablad-1",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.motionmedia.com/3dx-700056-3dconnexion-spacemouse-enterprise/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 0,
+    "mass_kg": 0,
+    "price_usd": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn11.bigcommerce.com/s-2snnk3/images/stencil/1280x1280/products/7563/537167/3DX-700056-1__97317.1787342285.webp?c=2",
+     "page": "https://www.motionmedia.com/3dx-700056-3dconnexion-spacemouse-enterprise/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "datasheet_hosted_by_distributor",
+    "picture_from_reseller"
+   ],
+   "notes": "The largest SpaceMouse: the same six-direction cap with 31 programmable keys, a small screen and a hand rest. Wired. Made for 3D design, and usable as a robot controller like its smaller siblings."
+  },
+  {
+   "id": "optitrack_primex_260",
+   "vendor": "OptiTrack",
+   "name": "PrimeX 260",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 150,
+   "mass_kg": 2.7,
+   "latency_ms": 6.66,
+   "price_usd": 28666.67,
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "price_orig": 4300000,
+   "price_currency_orig": "JPY",
+   "family": "PrimeX",
+   "camera": "26 MP (5120 x 5120), 57 x 57 degree view, global shutter",
+   "tracking": "Optical, active or passive markers",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/primex-260/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/brand/optitrack/camera/optitrack-primex-260/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 1,
+    "latency_ms": 1,
+    "price_usd": 2,
+    "price_orig": 2
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/04/primex260-pricing-01-800x759-1.webp",
+     "page": "https://www.est-kl.com/primex-260/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page",
+    "price:distributor_reference_price_before_tax",
+    "price_converted_jpy"
+   ],
+   "notes": "OptiTrack's top camera, accurate to about 0.05 mm. Follows reflective dots up to 40 m away and glowing ones up to 91 m. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "optitrack_slimx_13",
+   "vendor": "OptiTrack",
+   "name": "SlimX 13",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 240,
+   "mass_kg": 0.21,
+   "latency_ms": 4.2,
+   "price_usd": 3733.33,
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "price_orig": 560000,
+   "price_currency_orig": "JPY",
+   "family": "SlimX",
+   "camera": "1.3 MP (1280 x 1024), global shutter",
+   "tracking": "Optical, active (glowing) markers",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/slimx-13/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/brand/optitrack/camera/slimx13/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 1,
+    "latency_ms": 1,
+    "price_usd": 2,
+    "price_orig": 2
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/04/slimx13-pricing-1-800x759-1.webp",
+     "page": "https://www.est-kl.com/slimx-13/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page",
+    "price:distributor_reference_price_before_tax",
+    "doubt:mass_kg",
+    "mass:japanese_distributor_says_0.21_kg,_european_one_says_12_ounces",
+    "price_converted_jpy"
+   ],
+   "notes": "Flat, light camera without its own lights, made to follow glowing markers in tight or discreet set-ups, to about 0.3 mm. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "optitrack_slimx_22",
+   "vendor": "OptiTrack",
+   "name": "SlimX 22",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 360,
+   "price_usd": 5733.33,
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "price_orig": 860000,
+   "price_currency_orig": "JPY",
+   "family": "SlimX",
+   "camera": "2.2 MP",
+   "tracking": "Optical, active (glowing) markers",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/slimx-22/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "price_usd": 1,
+    "price_orig": 1
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/04/slim22-pricing-01-800x759-1.webp",
+     "page": "https://www.est-kl.com/slimx-22/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page",
+    "price:distributor_reference_price_before_tax",
+    "price_converted_jpy"
+   ],
+   "notes": "Flat camera without its own lights that follows glowing markers to about 0.2 mm. The fastest SlimX, for quick movers. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "optitrack_slimx_41",
+   "vendor": "OptiTrack",
+   "name": "SlimX 41",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 180,
+   "price_usd": 8000.0,
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "price_orig": 1200000,
+   "price_currency_orig": "JPY",
+   "family": "SlimX",
+   "camera": "4.1 MP",
+   "tracking": "Optical, active (glowing) markers",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/slimx-41/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "price_usd": 1,
+    "price_orig": 1
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/05/slimx41-pricing-1-800x759-1.webp",
+     "page": "https://www.est-kl.com/slimx-41/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page",
+    "price:distributor_reference_price_before_tax",
+    "price_converted_jpy",
+    "price:starting_price,_lens_and_options_can_add_to_it"
+   ],
+   "notes": "Flat camera without its own lights that follows glowing markers to about 0.1 mm. The middle of the range. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "optitrack_slimx_120",
+   "vendor": "OptiTrack",
+   "name": "SlimX 120",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 300,
+   "price_usd": 12666.67,
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "price_orig": 1900000,
+   "price_currency_orig": "JPY",
+   "family": "SlimX",
+   "camera": "12 MP",
+   "tracking": "Optical, active (glowing) markers",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/slimx-120/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "price_usd": 1,
+    "price_orig": 1
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/05/slimx120-pricing-1-800x759-1.webp",
+     "page": "https://www.est-kl.com/slimx-120/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page",
+    "price:distributor_reference_price_before_tax",
+    "price_converted_jpy",
+    "price:starting_price,_lens_and_options_can_add_to_it"
+   ],
+   "notes": "Flat camera without its own lights that follows glowing markers to about 0.1 mm. Combines high resolution with speed; follows markers up to 90 m away. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "optitrack_slimx_260",
+   "vendor": "OptiTrack",
+   "name": "SlimX 260",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 150,
+   "price_usd": 22666.67,
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "price_orig": 3400000,
+   "price_currency_orig": "JPY",
+   "family": "SlimX",
+   "camera": "26 MP",
+   "tracking": "Optical, active (glowing) markers",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/slimx-260/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "price_usd": 1,
+    "price_orig": 1
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/05/slimx260-pricing-01-800x759-1.webp",
+     "page": "https://www.est-kl.com/slimx-260/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page",
+    "price:distributor_reference_price_before_tax",
+    "price_converted_jpy",
+    "price:starting_price,_lens_and_options_can_add_to_it"
+   ],
+   "notes": "Flat camera without its own lights that follows glowing markers to about 0.05 mm. The most detailed and accurate SlimX. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "optitrack_versax_22",
+   "vendor": "OptiTrack",
+   "name": "VersaX 22",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 360,
+   "mass_kg": 1.01,
+   "price_usd": 5733.33,
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "price_orig": 860000,
+   "price_currency_orig": "JPY",
+   "family": "VersaX",
+   "camera": "2.2 MP, 81 x 48 degree view",
+   "tracking": "Optical, active or passive markers",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/versax-22/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/brand/optitrack/camera/versax22/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 1,
+    "price_usd": 2,
+    "price_orig": 2
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/05/versax22-pricing-4-800x759-1.webp",
+     "page": "https://www.est-kl.com/versax-22/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page",
+    "price:distributor_reference_price_before_tax",
+    "mass:without_light_ring,_1.86_kg_with",
+    "price_converted_jpy",
+    "price:starting_price,_lens_and_options_can_add_to_it"
+   ],
+   "notes": "Dust- and water-proof (IP66) camera for tracking outdoors or in dirty rooms, to about 0.2 mm. The ring of lights comes off when only glowing markers are used. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "optitrack_versax_41",
+   "vendor": "OptiTrack",
+   "name": "VersaX 41",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 180,
+   "mass_kg": 1.0,
+   "price_usd": 10533.33,
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "price_orig": 1580000,
+   "price_currency_orig": "JPY",
+   "family": "VersaX",
+   "camera": "4.1 MP, 51 x 51 degree view",
+   "tracking": "Optical, active or passive markers",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/versax-41/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/brand/optitrack/camera/versax41/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 1,
+    "price_usd": 2,
+    "price_orig": 2
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/05/versax41-pricing-4-800x759-1.webp",
+     "page": "https://www.est-kl.com/versax-41/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page",
+    "price:distributor_reference_price_before_tax",
+    "mass:without_light_ring,_1.92_kg_with",
+    "price_converted_jpy",
+    "price:starting_price,_lens_and_options_can_add_to_it"
+   ],
+   "notes": "Dust- and water-proof (IP66) camera for tracking outdoors or in dirty rooms, to about 0.1 mm. The ring of lights comes off when only glowing markers are used. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "optitrack_versax_120",
+   "vendor": "OptiTrack",
+   "name": "VersaX 120",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 300,
+   "mass_kg": 2.1,
+   "price_usd": 18000.0,
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "price_orig": 2700000,
+   "price_currency_orig": "JPY",
+   "family": "VersaX",
+   "camera": "12 MP, 51 x 39 degree view",
+   "tracking": "Optical, active or passive markers",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/versax-120/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/brand/optitrack/camera/versax120/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 1,
+    "price_usd": 2,
+    "price_orig": 2
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/05/versax120-pricing-4-800x759-1.webp",
+     "page": "https://www.est-kl.com/versax-120/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page",
+    "price:distributor_reference_price_before_tax",
+    "mass:distributor_gives_2.1_kg_with_and_without_light_ring",
+    "price_converted_jpy",
+    "price:starting_price,_lens_and_options_can_add_to_it"
+   ],
+   "notes": "Dust- and water-proof (IP66) camera for tracking outdoors or in dirty rooms, to about 0.1 mm. The ring of lights comes off when only glowing markers are used. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "optitrack_flex_13",
+   "vendor": "OptiTrack",
+   "name": "Flex 13",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 120,
+   "mass_kg": 0.187,
+   "latency_ms": 8.3,
+   "price_usd": 2400.0,
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "price_orig": 360000,
+   "price_currency_orig": "JPY",
+   "family": "Flex",
+   "camera": "1.3 MP (1280 x 1024), 56 degree view",
+   "tracking": "Optical, active or passive markers",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/flex-13/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/brand/optitrack/camera/flex13/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 1,
+    "latency_ms": 1,
+    "price_usd": 2,
+    "price_orig": 2
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/05/flex13-pricing-1-800x759-1.webp",
+     "page": "https://www.est-kl.com/flex-13/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page",
+    "price:distributor_reference_price_before_tax",
+    "price_converted_jpy"
+   ],
+   "notes": "Lower-cost camera for small rooms that plugs in by USB; accurate to about 0.2 mm. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "optitrack_flex_3",
+   "vendor": "OptiTrack",
+   "name": "Flex 3",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 100,
+   "mass_kg": 0.12,
+   "latency_ms": 10,
+   "price_usd": 1400.0,
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "price_orig": 210000,
+   "price_currency_orig": "JPY",
+   "family": "Flex",
+   "camera": "0.3 MP (640 x 480)",
+   "tracking": "Optical, active or passive markers",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/flex-3/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/brand/optitrack/camera/flex3/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 1,
+    "latency_ms": 1,
+    "price_usd": 2,
+    "price_orig": 2
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/05/flex3-pricing-1-800x759-1.webp",
+     "page": "https://www.est-kl.com/flex-3/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page",
+    "price:distributor_reference_price_before_tax",
+    "price_converted_jpy"
+   ],
+   "notes": "OptiTrack's cheapest camera, for desk-size to small-room tracking over USB, to about 0.5 mm. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "optitrack_duo_3",
+   "vendor": "OptiTrack",
+   "name": "Duo 3",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 2,
+   "rate_hz": 120,
+   "mass_kg": 0.6,
+   "latency_ms": 8.33,
+   "dof_captured": 6,
+   "price_usd": 5733.33,
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "price_orig": 860000,
+   "price_currency_orig": "JPY",
+   "family": "Tracking Bar",
+   "camera": "2 x 0.3 MP (640 x 480)",
+   "tracking": "Optical, active or passive markers",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/duo-3/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/brand/optitrack/camera/duo3/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 1,
+    "latency_ms": 1,
+    "dof_captured": 0,
+    "price_usd": 2,
+    "price_orig": 2
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/05/duo3-pricing-1-800x759-1.webp",
+     "page": "https://www.est-kl.com/duo-3/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page",
+    "price:distributor_reference_price_before_tax",
+    "axes:one_tracked_object",
+    "price_converted_jpy"
+   ],
+   "notes": "Two tracking cameras in one bar with software included. It follows the position and rotation of marked objects, such as a hand tool or a robot's tip, without calibration, to about 0.5 mm."
+  },
+  {
+   "id": "optitrack_trio_3",
+   "vendor": "OptiTrack",
+   "name": "Trio 3",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 3,
+   "rate_hz": 120,
+   "mass_kg": 1.3,
+   "latency_ms": 8.33,
+   "dof_captured": 6,
+   "price_usd": 7666.67,
+   "price_route": "distributor",
+   "price_date": "2026-12-22",
+   "price_orig": 1150000,
+   "price_currency_orig": "JPY",
+   "family": "Tracking Bar",
+   "camera": "3 x 0.3 MP (640 x 480)",
+   "tracking": "Optical, active or passive markers",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/trio-3/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/brand/optitrack/camera/trio3/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 1,
+    "latency_ms": 1,
+    "dof_captured": 0,
+    "price_usd": 2,
+    "price_orig": 2
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/05/trio3-pricing-1-2-800x759-1.webp",
+     "page": "https://www.est-kl.com/trio-3/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page",
+    "price:distributor_reference_price_before_tax",
+    "axes:one_tracked_object",
+    "price_converted_jpy"
+   ],
+   "notes": "Three tracking cameras in one long bar with software included. Like the Duo 3 it follows the position and rotation of marked objects without calibration."
+  },
+  {
+   "id": "optitrack_mini_duo_13",
+   "vendor": "OptiTrack",
+   "name": "Mini Duo 13",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 2,
+   "rate_hz": 120,
+   "family": "Tracking Bar",
+   "camera": "2 x 1.3 MP",
+   "tracking": "Optical, active or passive markers",
+   "price_route": "rfq",
+   "country": "US",
+   "output": "Motive software, NatNet SDK",
+   "robots": "Any, through Motive",
+   "open_source": false,
+   "sources": [
+    {
+     "url": "https://www.est-kl.com/mini-duo-13/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0
+   },
+   "images": [
+    {
+     "url": "https://www.est-kl.com/wp-content/uploads/2026/04/miniduo13-pricing-800x759-1.webp",
+     "page": "https://www.est-kl.com/mini-duo-13/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "source_reseller_page"
+   ],
+   "notes": "Small bare board with two tracking cameras, meant to be built into a headset, a robot or another product. Accurate to about 1 mm."
+  },
+  {
+   "id": "optitrack_primex_13",
+   "vendor": "OptiTrack",
+   "name": "PrimeX 13",
+   "category": "mocap",
+   "seller_role": "maker",
+   "price_usd": 4800.0,
+   "price_orig": 720000,
+   "price_currency_orig": "JPY",
+   "price_date": "2026-12-22",
+   "sources": [
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "price:distributor_reference_price_before_tax",
+    "price_converted_jpy"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "optitrack_primex_22",
+   "vendor": "OptiTrack",
+   "name": "PrimeX 22",
+   "category": "mocap",
+   "seller_role": "maker",
+   "price_usd": 7666.67,
+   "price_orig": 1150000,
+   "price_currency_orig": "JPY",
+   "price_date": "2026-12-22",
+   "sources": [
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "price:distributor_reference_price_before_tax",
+    "price_converted_jpy"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "optitrack_primex_41",
+   "vendor": "OptiTrack",
+   "name": "PrimeX 41",
+   "category": "mocap",
+   "seller_role": "maker",
+   "price_usd": 12333.33,
+   "price_orig": 1850000,
+   "price_currency_orig": "JPY",
+   "price_date": "2026-12-22",
+   "sources": [
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "price:distributor_reference_price_before_tax",
+    "price_converted_jpy",
+    "price:starting_price,_lens_and_options_can_add_to_it"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "optitrack_primex_120",
+   "vendor": "OptiTrack",
+   "name": "PrimeX 120",
+   "category": "mocap",
+   "seller_role": "maker",
+   "price_usd": 20000.0,
+   "price_orig": 3000000,
+   "price_currency_orig": "JPY",
+   "price_date": "2026-12-22",
+   "sources": [
+    {
+     "url": "https://mocap.jp/products/price/optitrack/camera/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "price:distributor_reference_price_before_tax",
+    "price_converted_jpy",
+    "price:starting_price,_lens_and_options_can_add_to_it"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "qualisys_arqus_a5",
+   "vendor": "Qualisys",
+   "name": "Arqus A5",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 700,
+   "mass_kg": 1.9,
+   "family": "Arqus",
+   "camera": "5 MP (2560 x 1920), 56 x 44 degree view",
+   "country": "SE",
+   "tracking": "Optical, reflective or active markers",
+   "output": "Qualisys Track Manager, real-time SDK",
+   "robots": "Any, through the real-time protocol",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.qualisys.com/cameras/arqus/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn-content.qualisys.com/2020/05/arqus-hero-white.jpg",
+     "page": "https://www.qualisys.com/cameras/arqus/",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn-content.qualisys.com/products/arqus/arqus.png",
+     "page": "https://www.qualisys.com/cameras/arqus/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "image:series_level"
+   ],
+   "notes": "The fastest Arqus at full view. It can switch to 1400 frames a second at 1 MP, and sees a 16 mm marker up to 26 m away. Notices movement of about 0.06 mm at 10 m. A sealed outdoor housing is optional. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "qualisys_arqus_a9",
+   "vendor": "Qualisys",
+   "name": "Arqus A9",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 300,
+   "mass_kg": 1.9,
+   "family": "Arqus",
+   "camera": "9 MP (4224 x 2160), 67 x 37 degree view",
+   "country": "SE",
+   "tracking": "Optical, reflective or active markers",
+   "output": "Qualisys Track Manager, real-time SDK",
+   "robots": "Any, through the real-time protocol",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.qualisys.com/cameras/arqus/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn-content.qualisys.com/2020/05/arqus-hero-white.jpg",
+     "page": "https://www.qualisys.com/cameras/arqus/",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn-content.qualisys.com/products/arqus/arqus.png",
+     "page": "https://www.qualisys.com/cameras/arqus/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "image:series_level"
+   ],
+   "notes": "A mid-range Arqus with a wide picture. It can switch to 590 frames a second at 2.5 MP, and sees a 16 mm marker up to 28 m away. Notices movement of about 0.05 mm at 10 m. A sealed outdoor housing is optional. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "qualisys_arqus_a12",
+   "vendor": "Qualisys",
+   "name": "Arqus A12",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 300,
+   "mass_kg": 1.9,
+   "family": "Arqus",
+   "camera": "12 MP (4096 x 3072), 54 x 42 degree view",
+   "country": "SE",
+   "tracking": "Optical, reflective or active markers",
+   "output": "Qualisys Track Manager, real-time SDK",
+   "robots": "Any, through the real-time protocol",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.qualisys.com/cameras/arqus/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn-content.qualisys.com/2020/05/arqus-hero-white.jpg",
+     "page": "https://www.qualisys.com/cameras/arqus/",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn-content.qualisys.com/products/arqus/arqus.png",
+     "page": "https://www.qualisys.com/cameras/arqus/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "image:series_level"
+   ],
+   "notes": "The longest-reaching Arqus, with an optional motorised lens. It can switch to 1040 frames a second at 3 MP, and sees a 16 mm marker up to 40 m away. Notices movement of about 0.04 mm at 10 m. A sealed outdoor housing is optional. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "qualisys_arqus_a26",
+   "vendor": "Qualisys",
+   "name": "Arqus A26",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 150,
+   "mass_kg": 1.9,
+   "family": "Arqus",
+   "camera": "26 MP (5120 x 5120), 56 x 56 degree view",
+   "country": "SE",
+   "tracking": "Optical, reflective or active markers",
+   "output": "Qualisys Track Manager, real-time SDK",
+   "robots": "Any, through the real-time protocol",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.qualisys.com/cameras/arqus/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn-content.qualisys.com/2020/05/arqus-hero-white.jpg",
+     "page": "https://www.qualisys.com/cameras/arqus/",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn-content.qualisys.com/products/arqus/arqus.png",
+     "page": "https://www.qualisys.com/cameras/arqus/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "image:series_level"
+   ],
+   "notes": "The most detailed Arqus. It can switch to 290 frames a second at 6.5 MP, and sees a 16 mm marker up to 32 m away. Notices movement of about 0.03 mm at 10 m. A sealed outdoor housing is optional. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "qualisys_miqus_m1",
+   "vendor": "Qualisys",
+   "name": "Miqus M1",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 250,
+   "mass_kg": 0.7,
+   "family": "Miqus",
+   "camera": "1 MP (1216 x 800), 58 x 40 degree view",
+   "country": "SE",
+   "tracking": "Optical, reflective or active markers",
+   "output": "Qualisys Track Manager, real-time SDK",
+   "robots": "Any, through the real-time protocol",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.qualisys.com/cameras/miqus/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn-content.qualisys.com/2015/10/miqus-square.jpg",
+     "page": "https://www.qualisys.com/cameras/miqus/",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn-content.qualisys.com/2019/05/miqus.png",
+     "page": "https://www.qualisys.com/cameras/miqus/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "mass:maker_says_about_700_g",
+    "image:series_level"
+   ],
+   "notes": "The entry model of Qualisys's small camera line. Sees a 16 mm marker up to 10 m away and notices movement of about 0.14 mm at 10 m. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "qualisys_miqus_m3",
+   "vendor": "Qualisys",
+   "name": "Miqus M3",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 340,
+   "mass_kg": 0.7,
+   "family": "Miqus",
+   "camera": "2 MP (1824 x 1088), 64 x 41 degree view",
+   "country": "SE",
+   "tracking": "Optical, reflective or active markers",
+   "output": "Qualisys Track Manager, real-time SDK",
+   "robots": "Any, through the real-time protocol",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.qualisys.com/cameras/miqus/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.qualisys.com/cameras/miqus-hybrid/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn-content.qualisys.com/2021/01/miqus-m3-sm.png",
+     "page": "https://www.qualisys.com/cameras/miqus-hybrid/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "mass:maker_says_about_700_g"
+   ],
+   "notes": "The fast model of Qualisys's small camera line. It can switch to 650 frames a second at 0.5 MP. Sees a 16 mm marker up to 15 m away and notices movement of about 0.11 mm at 10 m. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "qualisys_miqus_m5",
+   "vendor": "Qualisys",
+   "name": "Miqus M5",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 180,
+   "mass_kg": 0.7,
+   "family": "Miqus",
+   "camera": "4 MP (2048 x 2048), 49 x 49 degree view",
+   "country": "SE",
+   "tracking": "Optical, reflective or active markers",
+   "output": "Qualisys Track Manager, real-time SDK",
+   "robots": "Any, through the real-time protocol",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.qualisys.com/cameras/miqus/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn-content.qualisys.com/2015/10/miqus-square.jpg",
+     "page": "https://www.qualisys.com/cameras/miqus/",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn-content.qualisys.com/2019/05/miqus.png",
+     "page": "https://www.qualisys.com/cameras/miqus/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "mass:maker_says_about_700_g",
+    "image:series_level"
+   ],
+   "notes": "The most detailed of Qualisys's small cameras. It can switch to 360 frames a second at 1 MP. Sees a 16 mm marker up to 18 m away and notices movement of about 0.07 mm at 10 m. One camera of a marker system; several are needed."
+  },
+  {
+   "id": "qualisys_miqus_hybrid",
+   "vendor": "Qualisys",
+   "name": "Miqus Hybrid",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 340,
+   "family": "Miqus",
+   "camera": "2 MP colour (1920 x 1088), 61 x 37 degree view",
+   "country": "SE",
+   "tracking": "Optical, markers or markerless video",
+   "output": "Qualisys Track Manager, real-time SDK",
+   "robots": "Any, through the real-time protocol",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.qualisys.com/cameras/miqus-hybrid/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn-content.qualisys.com/2020/09/miqus-hybrid-45-view.jpg",
+     "page": "https://www.qualisys.com/cameras/miqus-hybrid/",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn-content.qualisys.com/2021/01/miqus-hybrid-sm.png",
+     "page": "https://www.qualisys.com/cameras/miqus-hybrid/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "rate:marker_mode,_85_hz_in_full_hd_colour_video"
+   ],
+   "notes": "One camera that either follows markers or films in colour, so people can be tracked with or without a suit using the same set-up. Several are needed."
+  },
+  {
+   "id": "nokov_mars_1_3h",
+   "vendor": "NOKOV",
+   "name": "Mars 1.3H",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 240,
+   "latency_ms": 4.0,
+   "family": "Mars",
+   "country": "CN",
+   "camera": "1.3 MP (1280 x 1024) infrared, 56 x 46 degree view",
+   "tracking": "Optical, reflective markers",
+   "output": "XINGYING software and SDK",
+   "robots": "Any, through the SDK",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "latency_ms": 0
+   },
+   "images": [
+    {
+     "url": "https://io.nokov.com/en/products/motion-capture-cameras/mars-series/mars-1-r.webp",
+     "page": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "image:series_level"
+   ],
+   "notes": "NOKOV's entry camera, following dots up to 11 m away to about 0.2 mm. One camera of a marker system; several are needed.",
+   "work_notes": "Read from the copy of the page saved in round one today; the site refused this round's request."
+  },
+  {
+   "id": "nokov_mars_1_3hw",
+   "vendor": "NOKOV",
+   "name": "Mars 1.3HW",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 240,
+   "latency_ms": 4.0,
+   "family": "Mars",
+   "country": "CN",
+   "camera": "1.3 MP (1280 x 1024) infrared, 95 x 74 degree view",
+   "tracking": "Optical, reflective markers",
+   "output": "XINGYING software and SDK",
+   "robots": "Any, through the SDK",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "latency_ms": 0
+   },
+   "images": [
+    {
+     "url": "https://io.nokov.com/en/products/motion-capture-cameras/mars-series/mars-1-r.webp",
+     "page": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "image:series_level"
+   ],
+   "notes": "Wide-lens version of the Mars 1.3H, for small rooms: it sees more but reaches less far, following dots up to 6 m away to about 0.3 mm. One camera of a marker system; several are needed.",
+   "work_notes": "Read from the copy of the page saved in round one today; the site refused this round's request."
+  },
+  {
+   "id": "nokov_mars_2hw",
+   "vendor": "NOKOV",
+   "name": "Mars 2HW",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 380,
+   "latency_ms": 2.4,
+   "family": "Mars",
+   "country": "CN",
+   "camera": "2.2 MP (2048 x 1088) infrared, 104 x 55 degree view",
+   "tracking": "Optical, reflective markers",
+   "output": "XINGYING software and SDK",
+   "robots": "Any, through the SDK",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "latency_ms": 0
+   },
+   "images": [
+    {
+     "url": "https://io.nokov.com/en/products/motion-capture-cameras/mars-series/mars-1-r.webp",
+     "page": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "image:series_level"
+   ],
+   "notes": "Wide-lens version of the Mars 2H, for small rooms: it sees more but reaches less far, following dots up to 15 m away to about 0.25 mm. One camera of a marker system; several are needed.",
+   "work_notes": "Read from the copy of the page saved in round one today; the site refused this round's request."
+  },
+  {
+   "id": "nokov_mars_4hw",
+   "vendor": "NOKOV",
+   "name": "Mars 4HW",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 180,
+   "latency_ms": 5.2,
+   "family": "Mars",
+   "country": "CN",
+   "camera": "4 MP (2048 x 2048) infrared, 90 x 90 degree view",
+   "tracking": "Optical, reflective markers",
+   "output": "XINGYING software and SDK",
+   "robots": "Any, through the SDK",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "latency_ms": 0
+   },
+   "images": [
+    {
+     "url": "https://io.nokov.com/en/products/motion-capture-cameras/mars-series/mars-1-r.webp",
+     "page": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "image:series_level"
+   ],
+   "notes": "Wide-lens version of the Mars 4H, for small rooms: it sees more but reaches less far, following dots up to 20 m away to about 0.25 mm. One camera of a marker system; several are needed.",
+   "work_notes": "Read from the copy of the page saved in round one today; the site refused this round's request."
+  },
+  {
+   "id": "nokov_mars_9hw",
+   "vendor": "NOKOV",
+   "name": "Mars 9HW",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 300,
+   "latency_ms": 3.0,
+   "family": "Mars",
+   "country": "CN",
+   "camera": "9 MP (4250 x 2160) infrared, 98 x 50 degree view",
+   "tracking": "Optical, reflective markers",
+   "output": "XINGYING software and SDK",
+   "robots": "Any, through the SDK",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "latency_ms": 0
+   },
+   "images": [
+    {
+     "url": "https://io.nokov.com/en/products/motion-capture-cameras/mars-series/mars-1-r.webp",
+     "page": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "image:series_level"
+   ],
+   "notes": "Wide-lens version of the Mars 9H, for small rooms: it sees more but reaches less far, following dots up to 16 m away to about 0.2 mm. One camera of a marker system; several are needed.",
+   "work_notes": "Read from the copy of the page saved in round one today; the site refused this round's request."
+  },
+  {
+   "id": "nokov_mars_18hw",
+   "vendor": "NOKOV",
+   "name": "Mars 18HW",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 139,
+   "latency_ms": 5.0,
+   "family": "Mars",
+   "country": "CN",
+   "camera": "18 MP (4508 x 4096) infrared, 90 x 82 degree view",
+   "tracking": "Optical, reflective markers",
+   "output": "XINGYING software and SDK",
+   "robots": "Any, through the SDK",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "latency_ms": 0
+   },
+   "images": [
+    {
+     "url": "https://io.nokov.com/en/products/motion-capture-cameras/mars-series/mars-1-r.webp",
+     "page": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "image:series_level"
+   ],
+   "notes": "Wide-lens version of the Mars 18H, for small rooms: it sees more but reaches less far, following dots up to 20 m away to about 0.15 mm. One camera of a marker system; several are needed.",
+   "work_notes": "Read from the copy of the page saved in round one today; the site refused this round's request."
+  },
+  {
+   "id": "nokov_mars_26hw",
+   "vendor": "NOKOV",
+   "name": "Mars 26HW",
+   "category": "mocap",
+   "seller_role": "maker",
+   "n_cameras": 1,
+   "rate_hz": 150,
+   "latency_ms": 4.0,
+   "family": "Mars",
+   "country": "CN",
+   "camera": "26 MP (5120 x 5120) infrared, 105 x 105 degree view",
+   "tracking": "Optical, reflective markers",
+   "output": "XINGYING software and SDK",
+   "robots": "Any, through the SDK",
+   "open_source": false,
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_cameras": 0,
+    "rate_hz": 0,
+    "latency_ms": 0
+   },
+   "images": [
+    {
+     "url": "https://io.nokov.com/en/products/motion-capture-cameras/mars-series/mars-1-r.webp",
+     "page": "https://en.nokov.com/products/motion-capture-cameras/mars-series.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "out_of_scope:general_motion_capture_camera",
+    "image:series_level"
+   ],
+   "notes": "Wide-lens version of the Mars 26H, for small rooms: it sees more but reaches less far, following dots up to 20 m away to about 0.1 mm. One camera of a marker system; several are needed.",
+   "work_notes": "Read from the copy of the page saved in round one today; the site refused this round's request."
+  },
+  {
+   "id": "force_dimension_omega_7",
+   "vendor": "Force Dimension",
+   "name": "omega.7",
+   "category": "leader_arm",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/force-dimension-omega-7",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_usd": 28175,
+   "price_date": "2026-12-22",
+   "flags": [
+    "price:us_reseller"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "force_dimension_sigma_7",
+   "vendor": "Force Dimension",
+   "name": "sigma.7",
+   "category": "leader_arm",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/force-dimension-sigma-7",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_usd": 48300,
+   "price_date": "2026-12-22",
+   "flags": [
+    "price:us_reseller"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "manus_metagloves_pro",
+   "vendor": "MANUS",
+   "name": "Metagloves Pro",
+   "category": "glove",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/manus-metagloves-pro",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_usd": 6277.85,
+   "price_date": "2026-12-22",
+   "flags": [
+    "price:us_reseller",
+    "price:size_m,_software_licence_sold_separately"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "manus_metagloves_pro_haptic",
+   "vendor": "MANUS",
+   "name": "Metagloves Pro Haptic",
+   "category": "glove",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/manus-metagloves-pro-haptic",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_usd": 7699.25,
+   "price_date": "2026-12-22",
+   "flags": [
+    "price:us_reseller",
+    "price:size_m,_software_licence_sold_separately"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "senseglove_r1",
+   "vendor": "SenseGlove",
+   "name": "R1",
+   "category": "exoskeleton",
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/senseglove-r1-haptic-gloves-for-telerobotics",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_usd": 20125,
+   "price_date": "2026-12-22",
+   "flags": [
+    "price:us_reseller,_left_and_right_set,_research_package;_company_packages_cost_more",
+    "price:includes_a_2625_usd_import_tariff_allowance,_maker_list_price_is_17500_usd"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "unitree_imu_mocap_teleoperation_kit",
+   "vendor": "Unitree Robotics",
+   "name": "IMU Motion Capture Teleoperation Kit",
+   "category": "mocap",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/data/devices/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 0
+   },
+   "dof_captured": 45,
+   "flags": [
+    "derived:dof_captured",
+    "axes_counted:15_sensors_with_three_rotations_each"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "virdyn_dreamscap_x1",
+   "vendor": "Virdyn",
+   "name": "DreamsCap X1",
+   "category": "mocap",
+   "sources": [
+    {
+     "url": "https://www.virdynm.com/dreamscap-x1-full-performance-capture-professional-motion-capture-kits-for-animators-and-film-and-game-producers-product/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 0
+   },
+   "dof_captured": 93,
+   "flags": [
+    "derived:dof_captured",
+    "axes_counted:31_sensors_with_three_rotations_each"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "mimetik_m_one_pro",
+   "vendor": "Mimetik",
+   "name": "M-One Pro Gloves",
+   "category": "glove",
+   "sources": [
+    {
+     "url": "https://www.mimetik.com/new-site/technology/gloves/index.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 0
+   },
+   "dof_captured": 21,
+   "flags": [
+    "derived:dof_captured",
+    "axes_counted:seven_sensors_with_three_rotations_each"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "foxtech_exoarm_7_pro",
+   "vendor": "Foxtech",
+   "name": "ExoArm-7 Pro",
+   "category": "exoskeleton",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/foxtech-exoarm-7-pro",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/foxtech/products/foxtech-exoarm-7-pro/rc-wear-foxtech-exoarm-7-pro-n-a01.jpg",
+     "page": "https://www.roboticscenter.ai/store/product/foxtech-exoarm-7-pro",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "picture_from_reseller",
+    "picture_has_text_overlay"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "wuji_tech_wuji_glove_v1_3_tactile",
+   "vendor": "Wuji Tech",
+   "name": "Wuji Glove V1.3 Tactile",
+   "category": "glove",
+   "sources": [
+    {
+     "url": "https://docs.wuji.tech/docs/en/wuji-glove/v1.3",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://mintcdn.com/wuji-0bbde051/rGwLqQdYY8LBKSS0/shared/assets/covers/cover-glove-1-3.png",
+     "page": "https://docs.wuji.tech/docs/en/wuji-glove/v1.3",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "picture_is_a_drawing"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "wuji_tech_wuji_glove_v1_3_non_tactile",
+   "vendor": "Wuji Tech",
+   "name": "Wuji Glove V1.3 Non-Tactile",
+   "category": "glove",
+   "sources": [
+    {
+     "url": "https://docs.wuji.tech/docs/en/wuji-glove/v1.3",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://mintcdn.com/wuji-0bbde051/rGwLqQdYY8LBKSS0/shared/assets/covers/cover-glove-1-3.png",
+     "page": "https://docs.wuji.tech/docs/en/wuji-glove/v1.3",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image:series_level",
+    "picture_is_a_drawing"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "sony_mocopi_qm_ss1",
+   "vendor": "Sony",
+   "name": "mocopi (QM-SS1) 6-Sensor Portable Mocap",
+   "category": "mocap",
+   "sources": [
+    {
+     "url": "https://xyn.sony.net/en/developer/mocopi",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://xyn.sony.net/hubfs/developer/mocopi/image_mocopi.png",
+     "page": "https://xyn.sony.net/en/developer/mocopi",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": ""
+  },
+  {
+   "id": "agilex_pika_pro",
+   "vendor": "AgileX Robotics",
+   "name": "PiKA PRO (PiKA Sense + Gripper Kit)",
+   "category": "handheld_gripper",
+   "sources": [
+    {
+     "url": "https://www.agilex.ai/products/pika-pro-embodied-ai-data-collection",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.agilex.ai/raw/images/page-manage_690ac4905e78cfa260412ca1_1787900231091-958511794.jpg",
+     "page": "https://www.agilex.ai/products/pika-pro-embodied-ai-data-collection",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": ""
+  }
+ ],
+ "corrections": [
+  {
+   "id": "3dconnexion_spacemouse_pro_wireless",
+   "change": "Removed the 563 g figure for the older edition from the notes: none of the cited sources gives it."
+  },
+  {
+   "id": "genrobot_das_ego_controller",
+   "change": "Shortened the notes: dropped a remark about what the page does not list."
+  },
+  {
+   "id": "senseglove_r1",
+   "change": "Price kept as listed; flagged that it includes a 2,625 USD import tariff allowance on a 17,500 USD maker list price."
+  },
+  {
+   "id": "manus_metagloves_pro",
+   "change": "Price kept; flagged that it is for size M and that the software licence is sold separately. Checked on the copy of the page saved earlier today, because the shop refused the check (429)."
+  },
+  {
+   "id": "manus_metagloves_pro_haptic",
+   "change": "Price kept; flagged that it is for size M and that the software licence is sold separately. Checked on the copy of the page saved earlier today, because the shop refused the check (429)."
+  },
+  {
+   "id": "optitrack_primex_120",
+   "change": "Price kept; flagged as a starting price, which is how the distributor lists it."
+  },
+  {
+   "id": "optitrack_primex_41",
+   "change": "Price kept; flagged as a starting price, which is how the distributor lists it."
+  },
+  {
+   "id": "optitrack_versax_120",
+   "change": "Price kept; flagged as a starting price, which is how the distributor lists it."
+  },
+  {
+   "id": "optitrack_versax_41",
+   "change": "Price kept; flagged as a starting price, which is how the distributor lists it."
+  },
+  {
+   "id": "optitrack_versax_22",
+   "change": "Price kept; flagged as a starting price, which is how the distributor lists it."
+  },
+  {
+   "id": "optitrack_slimx_41",
+   "change": "Price kept; flagged as a starting price, which is how the distributor lists it."
+  },
+  {
+   "id": "optitrack_slimx_120",
+   "change": "Price kept; flagged as a starting price, which is how the distributor lists it."
+  },
+  {
+   "id": "optitrack_slimx_260",
+   "change": "Price kept; flagged as a starting price, which is how the distributor lists it."
+  },
+  {
+   "id": "linkerbot_linker_ffg",
+   "change": "Removed the family name 'Linker TeleDex': it is not on the cited maker page. The numbers were right."
+  },
+  {
+   "id": "linkerbot_linker_eg",
+   "change": "Removed the family name 'Linker TeleDex': it is not on the cited maker page. The numbers were right."
+  },
+  {
+   "id": "linkerbot_linker_etg",
+   "change": "Removed the family name 'Linker TeleDex': it is not on the cited maker page. The numbers were right."
+  },
+  {
+   "id": "linkerbot_linker_mcg",
+   "change": "Removed the family name 'Linker TeleDex': it is not on the cited maker page. The numbers were right."
+  }
+ ]
+}

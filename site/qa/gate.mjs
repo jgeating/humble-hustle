@@ -22,7 +22,7 @@ const ALLOWED_HOSTS = ['challenges.cloudflare.com', 'comments.humblehustle.dev']
 const PRIVATE_LINK = /claude\.ai\/|lab\.humblehustle\.dev|localhost|127\.0\.0\.1|^file:|\/Users\//i;
 const BUDGET_KB = { first: 1500, parse: 8000 }; // downloaded before the page is usable, as the host sends it (text compressed)
 const TEXT = /json|javascript|css|html|svg|xml|text\//; // what GitHub Pages gzips
-// desktop only (owner, 2026-12-22: no mobile for now): a laptop and a large monitor
+// desktop first, the phone is a bonus the gate does not check (owner, 2026-12-22): a laptop and a large monitor
 const VIEWS = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'wide', width: 2560, height: 1440 }];
 
 if (!existsSync(join(dist, 'index.html'))) { console.error('qa: no dist/. Run `npm run build` first.'); process.exit(2); }

@@ -208,7 +208,7 @@ ${ownerNeeds.length ? `**Needs the owner's own words:** ${ownerNeeds.join('; ')}
    - Does the first screen show the thing the page is for, not an introduction to it?
    - Is every sentence short, plain and about the subject? No filler, no talk about how the site or the agents work.
    - Does it look and behave like its sibling pages: same names for the same things, same controls in the same places?
-   - Does it read well on a desktop, 1280 to 2560 px wide, in light and dark? Nothing clipped, overlapping or too faint? Do not test or report phone or tablet layouts: the site is desktop-only for now (owner, 2026-12-22).
+   - Does it read well on a desktop, 1280 to 2560 px wide, in light and dark? Nothing clipped, overlapping or too faint? Desktop comes first; the phone is a bonus view (owner, 2026-12-22). If the release touches phone styles, glance at 390 px and check that the desktop did not change; a phone fault goes in the notes and does not hold the release.
    - Is everything on it something the owner released? No private project names or detail, no personal data.
    - Does it keep every line of DECISIONS.md?
 5. Write \`${join(dir, 'VERDICT.md')}\`. First word **PASS** or **FIX**. Then one line per page: what you saw. For FIX: what is wrong and what it should be. Then "Already live": faults that were there before, worst first, for the site manager. Change nothing else and do not publish.

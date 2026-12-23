@@ -50,7 +50,7 @@ Meshes (shared by any number of parts):
 - `g`: optional CAD edges, `[segments, type, length, ...]`, counted over the segments of `e` and then `s`:
   `l` line (two end points), `c` circle or arc (centre, axis direction, radius), `o` other.
 
-No normals: the viewer averages the faces round each point that lie within 35° of each other, so flat faces stay
+No normals: the viewer uses the true normals of the faces `f` describes, and else averages the triangles round each point (weighted by corner angle) that lie within 35° of each other, so flat faces stay
 flat and faceted cylinders read as round. Points shared by neighbouring faces must be welded (one index) for that.
 
 Parts: `n` name, `g` path in the parts tree (`/` between levels), `c` colour, `a` opacity (below 1: see-through,

@@ -25,6 +25,8 @@ def pushed(path):
     return subprocess.run(['git', '-C', str(GEATS), 'show', f'origin/main:{HUB}{path}'], check=True, capture_output=True).stdout
 PRIVATE = re.compile(r'\bA0\b|AFM|ENC0|CYC0|geats|/Users/|P620|lab\.humblehustle|100\.79\.|tailscale', re.I)
 
+DATES_FROM = '2026-12-05'  # an earlier step in this story shows no date, never a changed one (owner, 2026-12-22)
+
 
 def text(p):
     p = re.sub(r'\{[AJ]:(.*?)\}', r'\1', p)  # who said what is already in each sentence
@@ -49,7 +51,7 @@ def main():
     for c in chapters:
         if c.get('title'):
             n += 1
-            out += [f"## {n}. {c['title']}", '', f"*{c['d']}*", '']
+            out += [f"## {n}. {c['title']}", ''] + ([f"*{c['d']}*", ''] if c['d'] >= DATES_FROM else [])
         if c.get('img'):
             name = Path(c['img']).name
             (img / name).write_bytes(pushed(c['img']))

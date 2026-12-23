@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humble Hustle Scooter Tire Library</title>
+<meta name="claude:search" content="An interactive explorer of air-filled electric scooter tires up to 10 inches, tubeless performance tires first: size, weight, load, pressure, rubber and price, with a gallery, a table and the source of every value.">
+<link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="mobile.css">
+<!-- Made from common/template. Only the CFG below is this library's own: fields, presets, colours, card, detail. -->
+<div class="app">
+<header><h1>Scooter Tire <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Plot</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
+<div class="card" id="side"><h2>Click a point</h2><p class="legend">Every value cites its source.</p></div></main>
+<div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
+</div><div id="tip" hidden></div>
+<script>
+"use strict";
+const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NICE = (k) => { const t = String(k ?? "unknown").replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
+const D = (k) => (r) => r.derived && r.derived[k];
+// pictures: local thumbnails (thumbs.json {by_id, img, src}); full-size photos in each record (r.photos)
+let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
+const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
+// short names: they must fit the filter pane
+const KIND = { tubeless: "Tubeless", either: "With or without tube", tubed: "Needs a tube", solid: "Solid, no air", unknown: "Not stated" };
+const KC = { tubeless: "#14a596", either: "#3b7be0", tubed: "#e08a3b", solid: "#8d6e4a", unknown: "#9aa4a0" };
+const USE = { racing: "Racing", kart: "Kart, 5 inch rim", street_performance: "Fast street", commuter: "Commuter", off_road: "Off road", winter: "Winter", unknown: "Not stated" };
+const UC = { Racing: "#db3f86", "Kart, 5 inch rim": "#e08a3b", "Fast street": "#a35bd6", Commuter: "#3b7be0", "Off road": "#8d6e4a", Winter: "#14a596", "Not stated": "#9aa4a0" };
+const TREAD = { slick: "Slick", semi_slick: "Semi-slick", street: "Street", knobby: "Knobby", studded: "Studded", unknown: null };
+const kind = (r) => KIND[r.category] || "Not stated", use = (r) => USE[r.use] || "Not stated", tread = (r) => TREAD[r.tread] || null, j = (a) => a.filter(Boolean).join(" · ");
+const both = (v, m) => m.toLowerCase().startsWith(v.toLowerCase()) ? m : v + " " + m, who = (r) => both(r.vendor, r.name);
+const inch = (r) => r.nominal_in != null ? n(r.nominal_in) + '"' : null, sz = (r) => r.OD_mm != null && r.width_mm != null ? `${n(r.OD_mm)} × ${n(r.width_mm, "mm")}` : r.size || null;
+const psi = (b) => `${n(b, "bar")} (${Math.round(b * 14.504)} psi)`;
+const band = (r) => r.nominal_in == null ? "Not stated" : r.nominal_in >= 9.75 ? '10"' : r.nominal_in >= 9 ? '9 to 9.5"' : r.nominal_in >= 8 ? '8 to 8.5"' : 'Under 8"';
+window.CFG = {
+  data: "tires.json", rows: "tires",
+  stamp: (m) => `${m.n.toLocaleString("en-US")} tires · ${m.n_vendors} brands · built ${m.built}`,
+  fields: { price_usd: ["Price, one tire", "USD", (r) => r.price_usd], mass_g: ["Weight", "g", (r) => r.mass_g], width_mm: ["Width", "mm", (r) => r.width_mm], OD_mm: ["Outer diameter", "mm", (r) => r.OD_mm],
+            nominal_in: ["Size as sold", "in", (r) => r.nominal_in], rim_in: ["Rim", "in", (r) => r.rim_in], load_kg: ["Load", "kg", (r) => r.load_kg], speed_max_kmh: ["Speed rating", "km/h", (r) => r.speed_max_kmh],
+            pressure_max_bar: ["Highest pressure", "bar", (r) => r.pressure_max_bar], tread_depth_mm: ["Tread depth", "mm", (r) => r.tread_depth_mm], hardness_shoreA: ["Rubber hardness", "Shore A", (r) => r.hardness_shoreA],
+            ply: ["Plies", "", (r) => r.ply], load_per_kg: ["Load per kg of tire", "kg/kg", D("load_per_kg")], usd_per_kg: ["Price per kg", "USD/kg", D("usd_per_kg")], width_to_OD: ["Width over diameter", "", D("width_to_OD")],
+            n_fields: ["Numbers on file", "", D("n_fields")] },
+  presets: [["Price vs width", "width_mm", "price_usd", false, true], ["Weight vs width", "width_mm", "mass_g", false, false], ["Load vs weight", "mass_g", "load_kg", false, false], ["Width vs diameter", "OD_mm", "width_mm", false, false], ["Price vs weight", "mass_g", "price_usd", false, true]],
+  picks: true,
+  group: { label: "Tube", order: Object.values(KIND), get: kind, colors: Object.fromEntries(Object.entries(KC).map(([k, c]) => [KIND[k], c])) },
+  facet: { label: "Made for", order: Object.values(USE), get: use },
+  colorBy: [{ label: "Made for", get: use, colors: UC }, { label: "Size", get: band }, { label: "Tread", get: (r) => tread(r) || "Not stated" }, { label: "Country", get: (r) => r.country || "unknown" }],
+  noun: "tires",
+  buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
+                 url: ((r.sources || [])[(r.field_src || {}).price_usd] || (r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),
+  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(kind(r))}</div>`}<b>${E(who(r))}</b><span>${j([r.category === "unknown" ? null : kind(r), E(sz(r)), r.mass_g != null && n(r.mass_g, "g")]) || "no figures yet"}</span>`,
+  gallery: { first: false, noun: "tires", famNoun: "tire lines", wait: () => TH, none: "No picture yet",
+             pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
+             title: (r) => E(who(r)),
+             lines: (r) => { const b = CFG.buy(r); return [E(j([kind(r), use(r) === "Not stated" ? null : use(r).toLowerCase()])), E(j([sz(r), r.mass_g != null && n(r.mass_g, "g")])), b.price != null ? "$" + n(b.price) : "no price"]; },
+             famLines: (g) => [`${g.length} size${g.length > 1 ? "s" : ""}`, E([...new Set(g.map(kind))].join(", "))],
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${r.size || ""} ${r.size_alt || ""} ${kind(r)} ${use(r)} ${r.fits || ""}`,
+             sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.nominal_in || 0) - (b.nominal_in || 0) },
+  family: (r) => both(r.vendor, r.family || r.name.split(/[\s-]/)[0]),
+  hollow: (r) => r.tier !== "T4",
+  legend: "Filled = two websites agree · hollow = one source.",
+  tip: (r) => `<b>${E(who(r))}</b><br>${E(j([kind(r), use(r) === "Not stated" ? null : use(r).toLowerCase(), tread(r) && tread(r).toLowerCase()]))}<br>${E(j([sz(r), r.mass_g != null && n(r.mass_g, "g"), r.load_kg != null && "carries " + n(r.load_kg, "kg"), r.price_usd != null && "$" + n(r.price_usd)]))}`,
+  detail: (r) => {
+    const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).filter(([k]) => r[k] != null).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${typeof r[k] === "number" ? n(r[k], (CFG.fields[k] || [])[1]) : E(typeof r[k] === "boolean" ? (r[k] ? "yes" : "no") : String(r[k]))}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    const text = [["Size on the sidewall", j([r.size, r.size_alt])], ["Measured", r.OD_mm != null && r.width_mm != null && sz(r)], ["Rim", r.rim_in != null && n(r.rim_in) + " inch" + (r.rim_width_mm != null ? `, ${n(r.rim_width_mm, "mm")} wide` : "")],
+      ["Tread", tread(r)], ["Build", r.construction && { radial: "Radial", bias: "Bias ply" }[String(r.construction).toLowerCase()] || r.construction], ["Rubber", j([r.compound, r.hardness_shoreA != null && n(r.hardness_shoreA) + " Shore A"])],
+      ["Highest pressure", r.pressure_max_bar != null && psi(r.pressure_max_bar)], ["Carries", r.load_kg != null && n(r.load_kg, "kg")], ["Speed rating", r.speed_max_kmh != null && n(r.speed_max_kmh, "km/h")],
+      ["Seals small punctures itself", r.self_sealing === true ? "yes, gel inside" : null], ["Road approval", r.road_legal], ["Fits", r.fits], ["Moulded by", r.maker && r.maker !== r.vendor ? r.maker : null],
+      ...(r.specs_extra || []).map((e) => [NICE(e.key), `${typeof e.value === "number" ? n(e.value) : e.value} ${e.unit || ""}${e.basis ? " (" + e.basis + ")" : ""}`])].filter(([, v]) => v).map(([k, v]) => `<tr><td>${E(k)}</td><td>${E(v)}</td></tr>`).join("");
+    return `<h2>${E(who(r))}</h2><p>${E(j([kind(r), use(r) === "Not stated" ? null : use(r), inch(r), r.country]))}</p>${text ? `<table>${text}</table>` : ""}
+      ${r.notes ? `<p>${E(r.notes)}</p>` : ""}
+      <details><summary>Each value and its source</summary><table>${basis}</table></details>
+      ${doubtsHTML(r)}`;
+  },
+  table: ["width_mm", "OD_mm", "mass_g", "load_kg", "speed_max_kmh", "pressure_max_bar", "hardness_shoreA", "price_usd"],
+};
+</script>
+<script src="linked.js"></script>
+<script src="role.js"></script>
+<script src="scatter.js"></script>
+<script src="gallery.js"></script>
+<script src="mobile.js"></script>

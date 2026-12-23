@@ -13,7 +13,12 @@ Kept by the **library agent** ([`AGENT.md`](AGENT.md), session start: [`skills/l
 | `robots/` | robot systems: humanoids and mobile robots with arms, complete (started 2026-12-22); fixed arms are in `arms/` | `python3 libraries/robots/build_robots.py` |
 | `collectors/` | robot data collection devices: handheld rigs, leader arms, gloves (started 2026-12-17) | `python3 libraries/collectors/build_collectors.py` |
 | `common/relations.py` | links between libraries (arm → actuator, rig → gripper), run after the builds | `python3 libraries/common/relations.py` |
-| `gearboxes/` | planetary, strain-wave, cycloidal and robotics reducers (started 2026-12-17) | `python3 libraries/gearboxes/build_gearboxes.py` |
+| `gearboxes/` | rotary transmissions (its page name since 2026-12-22): planetary, strain-wave, cycloidal and robotics reducers (started 2026-12-17) | `python3 libraries/gearboxes/build_gearboxes.py` |
+| `printers/` | 3D printers: filament, resin, powder, metal (started 2026-12-23) | `python3 libraries/printers/build_printers.py` |
+| `hub_motors/` | hub motors with tires up to 10 inch (started 2026-12-23) | `python3 libraries/hub_motors/build_hub_motors.py` |
+| `controllers/` | motor controllers for robots (started 2026-12-23) | `python3 libraries/controllers/build_controllers.py` |
+| `tires/` | scooter tires up to 10 inch, tubeless first, solid last (started 2026-12-23) | `python3 libraries/tires/build_tires.py` |
+| `encoders/` | position sensors: chips, bearingless kits, housed and linear encoders (started 2026-12-22) | `python3 libraries/encoders/build_encoders.py` |
 | `linear_transmissions/` | ballscrews, planetary roller screws and >60% leadscrews (started 2026-12-17) | `python3 libraries/linear_transmissions/build_linear_transmissions.py` |
 | `dashboard/` | health page for every library (records, agents, fill, coverage, gaps) | `python3 libraries/common/dashboard.py` |
 | `status/` | agent-status data for the owner's dashboard | `python3 libraries/status/build_status.py` |

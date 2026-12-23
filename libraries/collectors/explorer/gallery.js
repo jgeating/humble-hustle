@@ -42,7 +42,8 @@
     const rs = (typeof visible === "function" ? visible() : G.rows).filter((r) => !G.fam || fam(r) === G.fam);
     const fo = (CFG.facet && CFG.facet.order) || [], fi = (r) => (CFG.facet ? fo.indexOf(fget(r)) + 1 || 99 : 0); // the first-order filter is also the first-order sort
     const rk = new Map(rs.map((r) => [r, rank(r) * 100 + fi(r)]));
-    rs.sort((a, b) => rk.get(a) - rk.get(b) || (C.sort ? C.sort(a, b) : fam(a).localeCompare(fam(b))));
+    const nf = (r) => (r.derived || {}).n_fields || 0, then = (a, b) => rk.get(a) - rk.get(b) || nf(b) - nf(a) || (C.sort ? C.sort(a, b) : fam(a).localeCompare(fam(b)));
+    window.ROLE && !G.fam ? rs.splice(0, rs.length, ...ROLE.mix(rs, then)) : rs.sort(then); // best known first, or the order of the reader's role (role.js)
     G.fams = G.mode === "fam" && !G.fam;
     if (G.fams) { const by = new Map(); rs.forEach((r) => { const k = fam(r); by.has(k) ? by.get(k).push(r) : by.set(k, [r]); }); G.items = [...by.values()]; }
     else G.items = rs.map((r) => [r]);
@@ -78,7 +79,7 @@
   let sig = "";
   function draw(force) { // filters, resizes and theme changes all call this; the grid is rebuilt only when what it shows changes
     if (!G.rows.length) { bar.innerHTML = `<p>Loading ${h(C.noun)}…</p>`; return; }
-    const rs = typeof visible === "function" ? visible() : G.rows, s = [rs.length, rs[0] && rs[0]._i, rs.at(-1) && rs.at(-1)._i, G.mode, G.fam].join("|");
+    const rs = typeof visible === "function" ? visible() : G.rows, s = [rs.length, rs[0] && rs[0]._i, rs.at(-1) && rs.at(-1)._i, G.mode, G.fam, window.ROLE && ROLE.key].join("|");
     if (!force && s === sig && G.shown) return; sig = s; drawBar(); drawGrid(); }
   window.gallery = { draw };
 

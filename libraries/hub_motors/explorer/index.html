@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humble Hustle Hub Motor Library</title>
+<meta name="claude:search" content="An interactive explorer of hub motors with tires up to 10 inches, air-filled first: torque, motor constant, heat, weight, size and price, with a gallery, a table and the source of every value.">
+<link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="mobile.css">
+<!-- Made from common/template. Only the CFG below is this library's own: fields, presets, colours, card, detail. -->
+<div class="app">
+<header><h1>Hub Motor <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Plot</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
+<div class="card" id="side"><h2>Click a point</h2><p class="legend">Every value cites its source.</p></div></main>
+<div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
+</div><div id="tip" hidden></div>
+<script>
+"use strict";
+const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NICE = (k) => { const t = String(k ?? "unknown").replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
+const D = (k) => (r) => r.derived && r.derived[k];
+// pictures: local thumbnails (thumbs.json {by_id, img, src}); full-size photos in each record (r.photos)
+let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
+const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
+// short names: they must fit the filter pane
+const KIND = { pneumatic: "Air-filled tire", bare: "Tire bought separately", larger_tire: "Comes with 11.5 inch tire", solid: "Solid tire", unknown: "Not stated" };
+const KC = { pneumatic: "#14a596", bare: "#3b7be0", larger_tire: "#a35bd6", solid: "#8d6e4a", unknown: "#9aa4a0" };
+const MADE = { scooter: "Scooters", robot: "Robots", industrial: "Industrial carts", mobility: "Wheelchairs, mobility", other: "Other" };
+const DRV = { direct: "Direct drive", geared: "Geared", unknown: "Not stated" }, MNT = { single_sided: "One side", double_sided: "Both sides", unknown: "Not stated" };
+const HEAT = { aluminium_hub: "stator on an aluminium core", finned: "cooling fins", vented: "vented covers", ferrofluid: "ferrofluid in the gap", liquid: "liquid cooled", hollow_axle: "hollow axle", potted: "potted winding" };
+const yes = (v, y = "yes", no = "no") => v === true ? y : v === false ? no : typeof v === "string" ? v : null, L = (a) => Array.isArray(a) ? a.filter(Boolean).join(", ") || null : a || null;
+const both = (v, m) => m.toLowerCase().startsWith(v.toLowerCase()) ? m : v + " " + m, who = (r) => both(r.vendor, r.name), j = (a) => a.filter(Boolean).join(" · ");
+const VAL = (r, k) => typeof r[k] === "number" ? n(r[k], (CFG.fields[k] || [])[1]) : E(typeof r[k] === "boolean" ? (r[k] ? "yes" : "no") : NICE(L(r[k])));
+const BASIS_TABLE = (r) => { const s = r.sources || []; return Object.entries(r.field_src || {}).filter(([k]) => r[k] != null).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${VAL(r, k)}</td><td>${s[i] ? `<a href="${E(s[i].url)}" target="_blank">${E((s[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join(""); };
+const UNITS = { mohm: "mΩ", ohm: "Ω", uH: "µH", C: "°C", K: "°C", degC: "°C", "N.m": "N·m", Nm: "N·m" };
+const EXTRA = (r) => (r.specs_extra || []).map((e) => [NICE(e.key).replace(/\bvesc\b/gi, "VESC").replace(/\b(kv|rms|dc|bemf)\b/gi, (m) => m.toUpperCase()), `${typeof e.value === "number" ? n(e.value) : e.value} ${UNITS[e.unit] || e.unit || ""}${e.basis ? " (" + e.basis + ")" : ""}`]);
+const FILES = (r) => (r.drawings || []).map((d) => `<a href="${E(d.url)}" target="_blank">${/step|stp|cad/i.test((d.kind || "") + d.url) ? "CAD model" : "Drawing"}</a>`).join(" · ");
+const PANE = (r, sub, rows) => { const t = rows.concat(EXTRA(r)).filter(([, v]) => v).map(([k, v]) => `<tr><td>${E(k)}</td><td>${E(v)}</td></tr>`).join("");
+  return `<h2>${E(who(r))}</h2><p>${E(j(sub))}</p>${t ? `<table>${t}</table>` : ""}${FILES(r) ? `<p>${FILES(r)}</p>` : ""}${r.notes ? `<p>${E(r.notes)}</p>` : ""}
+      <details><summary>Each value and its source</summary><table>${BASIS_TABLE(r)}</table></details>
+      ${doubtsHTML(r)}`; };
+const BUY = (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
+                      url: ((r.sources || [])[(r.field_src || {}).price_usd] || (r.sources || [])[0] || {}).url, note: j([r.price_date && "price " + r.price_date, r.moq > 1 && "at least " + n(r.moq)]) });
+const kind = (r) => KIND[r.category] || "Not stated", drv = (r) => DRV[r.drive] || "Not stated", mnt = (r) => MNT[r.mount] || "Not stated", known = (t) => t === "Not stated" ? null : t;
+const heat = (r) => (r.heat_path || []).map((h) => HEAT[h]).filter(Boolean), X = (r) => r.derived || {};
+const tq = (r) => r.T_rated_Nm != null && r.T_peak_Nm != null ? `${n(r.T_rated_Nm)} N·m, ${n(r.T_peak_Nm)} peak` : r.T_rated_Nm != null ? n(r.T_rated_Nm, "N·m") : r.T_peak_Nm != null ? n(r.T_peak_Nm, "N·m") + " peak" : null;
+const wheel = (r) => r.OD_mm != null ? n(r.OD_mm, "mm") : r.nominal_in != null ? n(r.nominal_in) + '"' : null;
+const band = (r) => { const d = r.nominal_in ?? (r.OD_mm != null ? r.OD_mm / 25.4 : null); return d == null ? "Not stated" : d >= 9.5 ? '10"' : d >= 7.5 ? '8 to 9"' : d >= 6 ? '6 to 7"' : 'Under 6"'; };
+window.CFG = {
+  data: "hub_motors.json", rows: "hub_motors",
+  stamp: (m) => `${m.n.toLocaleString("en-US")} hub motors · ${m.n_vendors} makers · built ${m.built}`,
+  fields: { T_peak_Nm: ["Peak torque", "N·m", (r) => r.T_peak_Nm], T_rated_Nm: ["Continuous torque", "N·m", (r) => r.T_rated_Nm], mass_kg: ["Weight", "kg", (r) => r.mass_kg], Km: ["Motor constant at the wheel", "N·m/√W", D("Km")], heat_10Nm_W: ["Heat to hold 10 N·m", "W", D("heat_10Nm_W")],
+            Km_per_kg: ["Motor constant per kg", "N·m/√W/kg", D("Km_per_kg")], Nm_per_kg: ["Peak torque per kg", "N·m/kg", D("Nm_per_kg")], push_N: ["Peak push at the ground", "N", D("push_N")], price_usd: ["Price", "USD", (r) => r.price_usd],
+            OD_mm: ["Tire diameter", "mm", (r) => r.OD_mm], nominal_in: ["Size as sold", "in", (r) => r.nominal_in], motor_OD_mm: ["Motor diameter", "mm", (r) => r.motor_OD_mm], width_mm: ["Width", "mm", (r) => r.width_mm], stator_width_mm: ["Magnet length", "mm", (r) => r.stator_width_mm], stator_OD_mm: ["Stator diameter", "mm", (r) => r.stator_OD_mm],
+            P_rated_W: ["Rated power", "W", (r) => r.P_rated_W], P_peak_W: ["Peak power", "W", (r) => r.P_peak_W], V_nom: ["Voltage", "V", (r) => r.V_nom], rpm_rated: ["Rated speed", "rpm", (r) => r.rpm_rated], rpm_noload: ["No-load speed", "rpm", (r) => r.rpm_noload], I_rated_A: ["Rated current", "A", (r) => r.I_rated_A], I_peak_A: ["Peak current", "A", (r) => r.I_peak_A],
+            KV: ["KV", "rpm/V", (r) => r.KV], Kt_Nm_A: ["Torque constant", "N·m/A", (r) => r.Kt_Nm_A], R_ll_mohm: ["Resistance, phase to phase", "mΩ", (r) => r.R_ll_mohm], L_ll_uH: ["Inductance, phase to phase", "µH", (r) => r.L_ll_uH], pole_pairs: ["Pole pairs", "", (r) => r.pole_pairs], ratio: ["Gear ratio", ":1", (r) => r.ratio],
+            efficiency_pct: ["Best efficiency", "%", (r) => r.efficiency_pct], load_kg: ["Load", "kg", (r) => r.load_kg], axle_mm: ["Axle", "mm", (r) => r.axle_mm], n_fields: ["Numbers on file", "", D("n_fields")] },
+  presets: [["Peak torque vs weight", "mass_kg", "T_peak_Nm", true, true], ["Continuous torque vs weight", "mass_kg", "T_rated_Nm", true, true], ["Heat to hold 10 N·m vs weight", "mass_kg", "heat_10Nm_W", true, true], ["Motor constant vs weight", "mass_kg", "Km", true, true],
+            ["Peak torque vs price", "price_usd", "T_peak_Nm", true, true], ["Torque vs diameter", "OD_mm", "T_rated_Nm", false, true], ["Speed vs torque", "T_rated_Nm", "rpm_rated", true, true]],
+  picks: true,
+  group: { label: "Tire", order: Object.values(KIND), get: kind, colors: Object.fromEntries(Object.entries(KC).map(([k, c]) => [KIND[k], c])) },
+  facet: { label: "Made for", order: Object.values(MADE), get: (r) => MADE[r.made_for] || "Other" },
+  colorBy: [{ label: "Size", get: band }, { label: "Drive", get: drv }, { label: "Axle held on", get: mnt }, { label: "Cooling", get: (r) => heat(r).length ? NICE(heat(r)[0]) : "Not stated" }, { label: "Country", get: (r) => r.country || "unknown" }],
+  noun: "hub motors",
+  buy: BUY,
+  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(kind(r))}</div>`}<b>${E(who(r))}</b><span>${E(j([wheel(r), tq(r), r.mass_kg != null && n(r.mass_kg, "kg")])) || "no figures yet"}</span>`,
+  gallery: { first: false, noun: "hub motors", famNoun: "motor lines", wait: () => TH, none: "No picture yet",
+             pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
+             title: (r) => E(who(r)),
+             lines: (r) => [E(j([wheel(r), known(kind(r)), r.drive === "geared" && "geared"])), E(tq(r) || (r.P_rated_W != null ? n(r.P_rated_W, "W") : "torque not published")), r.price_usd != null ? "$" + n(r.price_usd) : "no price"],
+             famLines: (g) => [`${g.length} version${g.length > 1 ? "s" : ""}`, E([...new Set(g.map(kind))].join(", "))],
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${r.tire || ""} ${kind(r)} ${drv(r)} ${MADE[r.made_for] || ""} ${r.cooling || ""} ${heat(r).join(" ")}`,
+             sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.P_rated_W || 0) - (b.P_rated_W || 0) },
+  family: (r) => both(r.vendor, r.family || r.name.split(/[\s-]/)[0]),
+  hollow: (r) => r.tier !== "T4",
+  legend: "Filled = two websites agree · hollow = one source.",
+  tip: (r) => `<b>${E(who(r))}</b><br>${E(j([wheel(r), known(kind(r)), known(drv(r))]))}<br>${E(j([tq(r), r.mass_kg != null && n(r.mass_kg, "kg"), X(r).heat_10Nm_W != null && n(X(r).heat_10Nm_W, "W") + " to hold 10 N·m", r.price_usd != null && "$" + n(r.price_usd)]))}`,
+  detail: (r) => PANE(r, [known(kind(r)), known(drv(r)), MADE[r.made_for], r.country], [
+      ["Tire", r.tire], ["Diameter × width", r.OD_mm != null && r.width_mm != null ? `${n(r.OD_mm)} × ${n(r.width_mm, "mm")}` : wheel(r)], ["Torque at the wheel", tq(r)], ["Power", r.P_rated_W != null && n(r.P_rated_W, "W") + (r.P_peak_W != null ? `, ${n(r.P_peak_W, "W")} peak` : "")],
+      ["Voltage, speed", j([r.V_nom != null && n(r.V_nom, "V"), r.rpm_rated != null ? n(r.rpm_rated, "rpm") : r.rpm_noload != null && n(r.rpm_noload, "rpm unloaded")])], ["Current", r.I_rated_A != null && n(r.I_rated_A, "A") + (r.I_peak_A != null ? `, ${n(r.I_peak_A, "A")} peak` : "")],
+      ["Motor constant", X(r).Km != null && `${n(X(r).Km, "N·m/√W")}, from resistance and ${X(r).Km_from}`], ["Heat to hold 10 N·m", X(r).heat_10Nm_W != null && `${n(X(r).heat_10Nm_W, "W")} in a cold winding`],
+      ["Ways out for the heat", heat(r).join(", ")], ["Cooling, as described", r.cooling], ["Winding temperature sensor", r.temp_sensor], ["Winding", j([r.KV != null && "KV " + n(r.KV), r.R_ll_mohm != null && n(r.R_ll_mohm, "mΩ"), r.L_ll_uH != null && n(r.L_ll_uH, "µH")])],
+      ["Magnets and slots", j([r.pole_pairs != null && n(r.pole_pairs) + " pole pairs", r.slots != null && n(r.slots) + " slots"])], ["Stator", j([r.stator_OD_mm != null && n(r.stator_OD_mm, "mm across"), r.stator_width_mm != null && n(r.stator_width_mm, "mm long")])],
+      ["Gear ratio", r.drive === "geared" && r.ratio != null && n(r.ratio) + ":1"], ["Axle", j([r.axle || (r.axle_mm != null && n(r.axle_mm, "mm")), known(mnt(r)) && "held on " + mnt(r).toLowerCase()])], ["Position sensor", r.sensor], ["Brake", r.brake],
+      ["Carries", r.load_kg != null && n(r.load_kg, "kg")], ["Weight", r.mass_kg != null && n(r.mass_kg, "kg") + (r.mass_with_tire === true ? " with tire" : r.mass_with_tire === false ? " without tire" : "")], ["Sealing", r.ip]]),
+  table: ["T_rated_Nm", "T_peak_Nm", "mass_kg", "Km", "heat_10Nm_W", "OD_mm", "V_nom", "price_usd"],
+};
+</script>
+<script src="linked.js"></script>
+<script src="role.js"></script>
+<script src="scatter.js"></script>
+<script src="gallery.js"></script>
+<script src="mobile.js"></script>

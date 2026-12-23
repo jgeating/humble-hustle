@@ -1,0 +1,1669 @@
+{
+ "drop": "claude_n_round2-grippers_20261222",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-22",
+ "searched": [
+  "Tesla Optimus V3 hand specifications",
+  "XPeng IRON hand 22 degrees of freedom",
+  "UBTECH Walker S2 hand specifications",
+  "Fourier FDH-6 and FDH-12 specifications",
+  "Kinova Gen3 lite, KG-2 and KG-3 gripper force and weight (3 searches)",
+  "Galbot G1 hand",
+  "ZWHAND B20, A17, B06",
+  "Apptronik Apollo hand",
+  "Agility Digit end effector",
+  "Hyperhands L1",
+  "Xynova Flex 1",
+  "ByteDexter V2",
+  "ROBOTERA XHAND1 Pro-U weight and price",
+  "Figure 03 hand degrees of freedom",
+  "ARX X5 gripper opening and force",
+  "RealMan gripper",
+  "Tacta Hand force and weight",
+  "Clone Hand weight and load",
+  "xpeng.com",
+  "ubtrobot.com",
+  "support-old.fftai.com",
+  "hyperhands.cn",
+  "xynova.com.cn",
+  "paxini.com/cn/dex",
+  "humanoid.guide hands",
+  "kinovarobotics.com",
+  "agilityrobotics.com",
+  "apptronik.com",
+  "galbot.com",
+  "develop.realman-robotics.com"
+ ],
+ "blocked": [
+  "https://www.aiwiki.ai/wiki/apollo_2: 429",
+  "https://www.automate.org/robotics/industry-insights/tacta-systems-discusses-its-fluid-tendon-powered-robot-hand: 403",
+  "https://wevolver-project-images.s3.amazonaws.com/: picture files refused",
+  "https://www.zwhand.com/en: 403 in round one, not opened again",
+  "https://www.robotshop.com/ and https://www.therobotreport.com/: refused in round one, not opened again"
+ ],
+ "leads": [
+  {
+   "name": "Fourier FDH-12",
+   "url": "https://fftai.com/products-fdh6",
+   "why_not_ingested": "no page or figures found; the maker's product page is empty without a browser"
+  },
+  {
+   "name": "Xynova Flex 1",
+   "url": "https://aiwiki.ai/wiki/xynova_flex_1",
+   "why_not_ingested": "no longer on the maker's site; only a wiki that refused the visit"
+  },
+  {
+   "name": "ARX X5 gripper",
+   "url": "https://raw.githubusercontent.com/ARXroboticsX/ARX5_beta/main/readme.md",
+   "why_not_ingested": "the maker gives only motor angles, no opening or force"
+  },
+  {
+   "name": "Figure 03 hand joint count",
+   "url": "https://humanoid.guide/product/figure-03/",
+   "why_not_ingested": "an unverified catalogue says 20; Figure publishes none"
+  },
+  {
+   "name": "BrainCo Revo 3 weight",
+   "url": "https://humanoid.guide/product/revo-3/",
+   "why_not_ingested": "catalogue says 0.43 kg but its load (5 kg) disagrees with the maker's 20 kg, so it may be an earlier version"
+  },
+  {
+   "name": "Sharpa Wave W02 load",
+   "url": "https://humanoid.guide/product/wave-w02/",
+   "why_not_ingested": "catalogue says 15 kg; Sharpa has not published a load"
+  },
+  {
+   "name": "PaXini DexH13 and DexH5 weight",
+   "url": "https://humanoid.guide/product/dexh13/",
+   "why_not_ingested": "catalogue gives only a range, 700 to 1,000 g"
+  },
+  {
+   "name": "Honda multi-fingered hand",
+   "url": "https://humanoid.guide/product/honda-hand/",
+   "why_not_ingested": "found late; four fingers, 16 degrees of freedom, a prototype. Worth a look on Honda's own site"
+  },
+  {
+   "name": "Unitree Dex5-1 touch sensing",
+   "url": "https://www.unitree.com/Dex5-1",
+   "why_not_ingested": "correction for a reviewer: the record on file credits the plain Dex5-1 with the 94 touch sensors that Unitree lists only for the Dex5-1P"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "hands",
+   "queries": [
+    "see searched"
+   ],
+   "pages_read": 75,
+   "new_records": 21,
+   "new_fields": 16,
+   "saturated": false,
+   "notes": "Second round on the checker's list of missing famous makers and models."
+  }
+ ],
+ "makers": [],
+ "records": [
+  {
+   "id": "xpeng_iron_hand",
+   "vendor": "XPENG",
+   "name": "IRON Hand",
+   "country": "CN",
+   "family": "IRON",
+   "thumb_opposable": true,
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "dof": 22,
+   "n_fingers": 5,
+   "sources": [
+    {
+     "url": "https://www.xpeng.com/technology/ai_robot_iron",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.livescience.com/technology/robotics/eerily-humanlike-ai-powered-robot-enters-mass-production-in-china-its-makers-say-it-could-soon-be-helping-you-out-at-home",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://humanoid.guide/product/xpeng-iron-humanoid/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "n_fingers": 2
+   },
+   "images": [
+    {
+     "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-08-30/f313b709d7b941e4845280e3df1e2cdd.jpg",
+     "page": "https://www.xpeng.com/technology/ai_robot_iron",
+     "kind": "product"
+    },
+    {
+     "url": "https://s-cdn.xpeng.com/commoncms/prod/2026-08-30/59539858dadc4e4793542778ff7e6a76.jpeg",
+     "page": "https://www.xpeng.com/technology/ai_robot_iron",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "not_sold_alone",
+    "doubt:dof",
+    "aggregator_source:n_fingers"
+   ],
+   "notes": "The hand of XPENG's IRON humanoid. XPENG says it uses the smallest harmonic-drive joints in the industry and gives it 22 degrees of freedom. Press reports put the production version, shown in November 2026, at 21. Weight, force and load are not published. Comes with the robot, not on its own.",
+   "work_notes": "22 is on the maker's page, 21 is Live Science on the production version."
+  },
+  {
+   "id": "ubtech_walker_s2_hand",
+   "vendor": "UBTECH",
+   "name": "Walker S2 Hand (Gen 4)",
+   "country": "CN",
+   "family": "Walker",
+   "sensing": "6 tactile sensors",
+   "tactile": true,
+   "thumb_opposable": true,
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 5,
+   "dof": 11,
+   "payload_kg": 7.5,
+   "sources": [
+    {
+     "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://funduinoshop.com/media/pdf/ce/e7/5a/UBTECH_Industrial_Humanoid_Robot_Walker_S2_Introduction_631b03ee-d4da-4c4f-8acd-90a1335a2f76.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 1,
+    "payload_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://owebsite-cdn.ubtrobot.com/resources/image/2025/07/25/701620707123269.png",
+     "page": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+     "kind": "product"
+    },
+    {
+     "url": "https://owebsite-cdn.ubtrobot.com/resources/image/2025/07/17/698771719483461.jpg",
+     "page": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "not_sold_alone",
+    "doubt:dof",
+    "read_from_image:n_fingers",
+    "image_has_text",
+    "image_not_gripper_alone"
+   ],
+   "notes": "The fourth-generation hand on UBTECH's Walker S2, a humanoid built for factory work. 11 degrees of freedom and six touch sensors. One hand holds 7.5 kg, one finger 1 kg. UBTECH does not say how many of the 11 joints have their own motor. Comes with the robot, not on its own.",
+   "work_notes": "UBTECH's brochure (hosted by a distributor) and the picture on its product page print the same hand figures."
+  },
+  {
+   "id": "fourier_fdh_6",
+   "vendor": "Fourier",
+   "name": "FDH-6",
+   "country": "CN",
+   "family": "FDH",
+   "comm": "Ethernet, 100 Mbps",
+   "tactile": false,
+   "thumb_opposable": true,
+   "price_route": "rfq",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 11,
+   "mass_kg": 0.515,
+   "grip_force_N": 6,
+   "payload_kg": 40,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.5,
+   "voltage_V": 46,
+   "sources": [
+    {
+     "url": "https://support-old.fftai.com/en/docs/Component/Dexhand/introduction/",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://support-old.fftai.com/en/assets/images/6hand_componets-dc489f362a31206b1402d708afd5b8ea.jpg",
+     "page": "https://support-old.fftai.com/en/docs/Component/Dexhand/introduction/",
+     "kind": "product"
+    },
+    {
+     "url": "https://support-old.fftai.com/en/assets/images/hands_demension-a08df15c63cd5e36c2485844e29961bd.png",
+     "page": "https://support-old.fftai.com/en/docs/Component/Dexhand/introduction/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "payload_is_maximum",
+    "doubt:closing_time_s",
+    "image_has_text"
+   ],
+   "notes": "A six-motor hand from the maker of the GR humanoids. Coreless motors push the fingers through links and move 11 joints; the thumb has two motors. 515 g, 179 x 76 x 46.5 mm. Average fingertip force is 6 N. It holds at most 40 kg, or 10 kg on one finger. A finger opens and closes in under a second. Runs on 12 to 60 V, 46 V recommended.",
+   "work_notes": "The support page calls it the Bionic Five-Finger Dexterous Hand; weight and joint count match the FDH-6. Closing time is an upper limit for a full open-and-close cycle."
+  },
+  {
+   "id": "apptronik_apollo_2_hand",
+   "vendor": "Apptronik",
+   "name": "Apollo 2 Hand",
+   "country": "US",
+   "family": "Apollo",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 5,
+   "sources": [
+    {
+     "url": "https://apptronik.com/apollo/apollo-2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://humanoid.guide/product/apollo-2/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 1
+   },
+   "images": [
+    {
+     "url": "https://humanoid.guide/wp-content/uploads/2026/07/Apollo-2-humanoid-robot-by-Apptronik-humanoid-guide.webp",
+     "page": "https://humanoid.guide/product/apollo-2/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "not_sold_alone",
+    "aggregator_source:n_fingers",
+    "image_not_gripper_alone"
+   ],
+   "notes": "The five-finger hand of Apptronik's second Apollo humanoid. Apptronik calls it dexterous but publishes no joints, weight, force or load. Comes with the robot, not on its own.",
+   "work_notes": "Catalogues and analysts give 12, 17, 20 to 21 and 22 degrees of freedom; they disagree, so none is filed. Apptronik's own page shows no still picture of the robot."
+  },
+  {
+   "id": "agility_robotics_digit_5_gripper",
+   "vendor": "Agility Robotics",
+   "name": "Digit 5 Gripper",
+   "country": "US",
+   "family": "Digit",
+   "interface": "ISO-standard flange",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://www.agilityrobotics.com/solutions/digit-5",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://humanoid.guide/product/digit-5/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://finviz.com/news/391950/agility-unveils-digit-5-humanoid-robot-built-for-cooperatively-safe-work-at-scale",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 1
+   },
+   "images": [
+    {
+     "url": "https://cdn.prod.website-files.com/68d6ca150ffa11fdc25d7575/6aa6b70027f3ee081dff46d7_card-adaptable.avif",
+     "page": "https://www.agilityrobotics.com/solutions/digit-5",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "not_sold_alone",
+    "aggregator_source:n_fingers"
+   ],
+   "notes": "The gripper of Digit 5, the warehouse humanoid Agility showed in September 2026. It bolts to an ISO-standard flange, so the tool can be swapped for the job, from carrying totes to loading machines. The robot lifts 50 lb (23 kg) again and again; Agility publishes no force, opening or weight for the gripper itself.",
+   "work_notes": "Load belongs to the robot, so it is not filed."
+  },
+  {
+   "id": "galbot_g1_gripper",
+   "vendor": "Galbot",
+   "name": "G1 Gripper",
+   "country": "CN",
+   "family": "G1",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://www.galbot.com/g1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://oss-cn-beijing.galbot.com/online/portal/website/posters/g1-hero.webp",
+     "page": "https://www.galbot.com/g1",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "not_sold_alone",
+    "read_from_image:n_fingers",
+    "image_not_gripper_alone",
+    "doubt:maker",
+    "doubt:category"
+   ],
+   "notes": "The two-jaw grippers on Galbot's wheeled G1 robot, which stocks shelves and picks orders in shops and small warehouses. They can be swapped for a hand or a suction cup. Galbot publishes no figures for them and does not say who makes them.",
+   "work_notes": "Some satellite-phone resellers list a 12-degree-of-freedom hand for the G1; not confirmed by Galbot, not filed."
+  },
+  {
+   "id": "unitree_robotics_dex5_1p",
+   "vendor": "Unitree Robotics",
+   "name": "Dex5-1P",
+   "country": "CN",
+   "family": "Dex",
+   "comm": "USB 2.0, 1000 Hz",
+   "sensing": "94 tactile sensors (12 pads)",
+   "tactile": true,
+   "backdrivable": true,
+   "thumb_opposable": true,
+   "price_route": "rfq",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 5,
+   "dof": 16,
+   "joints": 20,
+   "mass_kg": 1.1,
+   "grip_force_N": 10,
+   "payload_kg": 3.5,
+   "repeatability_mm": 1.0,
+   "sources": [
+    {
+     "url": "https://www.unitree.com/Dex5-1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://www.unitree.com/images/148d8cc897044981ac31186d69ce369f_800x800.png",
+     "page": "https://www.unitree.com/Dex5-1",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.unitree.com/images/aee66a4bc16c4eb68d8bc705da172761_2000x859.png",
+     "page": "https://www.unitree.com/Dex5-1",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "image_shows_the_range"
+   ],
+   "notes": "The Dex5-1 with a sense of touch: 94 pressure sensors on the palm, finger pads, fingertips and finger roots, each feeling 10 g to 2.5 kg. Otherwise the same hand: 20 joints, 16 with their own motor, easy to push back by hand. 1.1 kg, 217 x 128 x 72 mm. 10 N at a fingertip; holds 3.5 kg palm-down and 4.5 kg palm-sideways. Runs on 24 to 60 V.",
+   "work_notes": "Unitree's table lists the touch sensors only for the 1P; the Dex5-1 record on file says 94 sensors and touch, which belongs to this version."
+  },
+  {
+   "id": "bytedance_seed_bytedexter_v2",
+   "vendor": "ByteDance Seed",
+   "name": "ByteDexter V2",
+   "country": "CN",
+   "family": "ByteDexter",
+   "sensing": "piezoresistive touch arrays on all five fingertips",
+   "tactile": true,
+   "thumb_opposable": true,
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 5,
+   "dof": 16,
+   "joints": 21,
+   "mass_kg": 0.97,
+   "sources": [
+    {
+     "url": "https://byte-dexter.github.io/gr-dexter/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://arxiv.org/html/2512.24210v1",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://humanoid.guide/product/bytedexter/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 1,
+    "dof": 1,
+    "joints": 1,
+    "mass_kg": 2
+   },
+   "images": [
+    {
+     "url": "https://byte-dexter.github.io/gr-dexter/_astro/hand.BUFvnCP8_J9hkM.webp",
+     "page": "https://byte-dexter.github.io/gr-dexter/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "not_sold_alone",
+    "aggregator_source:mass_kg",
+    "doubt:mass_kg",
+    "image_has_text"
+   ],
+   "notes": "A research hand built by ByteDance, TikTok's parent, to train its robot-learning models. 16 motors in the palm drive 21 joints through links; the last joint of each finger follows the one before it. Touch sensors wrap each fingertip. 219 mm tall and 108 mm wide. ByteDance does not sell it or publish its force."
+  },
+  {
+   "id": "zwhand_b20",
+   "vendor": "ZWHAND",
+   "name": "B20",
+   "family": "B",
+   "sensing": "touch skin on fingertips and palm, position, force",
+   "country": "CN",
+   "tactile": true,
+   "thumb_opposable": true,
+   "price_route": "rfq",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 5,
+   "dof": 20,
+   "mass_kg": 0.6,
+   "payload_kg": 20,
+   "sources": [
+    {
+     "url": "https://aijourn.com/zwhand-shines-at-ces-2026-redefining-robotic-hands-for-mass-embodied-ai/",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://humanoid.guide/product/zwhand-b20/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 1,
+    "dof": 0,
+    "mass_kg": 0,
+    "payload_kg": 1,
+    "closing_time_s": 1
+   },
+   "images": [
+    {
+     "url": "https://humanoid.guide/wp-content/uploads/2026/10/ZWHAND-B20-dextereous-hand-by-ZWHAND-at-Humanoid-Guide.webp",
+     "page": "https://humanoid.guide/product/zwhand-b20/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_press",
+    "aggregator_source:payload_kg",
+    "doubt:payload_kg",
+    "aggregator_source:closing_time_s",
+    "doubt:closing_time_s"
+   ],
+   "notes": "The hand Zhaowei, a Shenzhen maker of small motors and gearboxes, brought to CES 2026. 20 joints, each with its own brushless motor. 600 g and 195 x 85 x 37 mm, about the size of a man's palm. A soft touch skin covers the fingertips and palm.",
+   "work_notes": "The maker's site refuses visitors, so figures come from its press release and a catalogue. Closing time is an upper limit.",
+   "closing_time_s": 0.7
+  },
+  {
+   "id": "zwhand_a17",
+   "vendor": "ZWHAND",
+   "name": "A17",
+   "family": "A",
+   "sensing": "fingertip touch skin, position, force",
+   "country": "CN",
+   "tactile": true,
+   "thumb_opposable": true,
+   "price_route": "rfq",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 5,
+   "dof": 17,
+   "mass_kg": 0.85,
+   "payload_kg": 10,
+   "sources": [
+    {
+     "url": "https://aijourn.com/zwhand-shines-at-ces-2026-redefining-robotic-hands-for-mass-embodied-ai/",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://humanoid.guide/product/zwhand-a17/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 1,
+    "dof": 0,
+    "mass_kg": 1,
+    "payload_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://humanoid.guide/wp-content/uploads/2026/10/ZWHAND-A17-dextereous-hand-by-ZWHAND-at-Humanoid-Guide.webp",
+     "page": "https://humanoid.guide/product/zwhand-a17/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_press",
+    "aggregator_source:mass_kg",
+    "aggregator_source:payload_kg",
+    "doubt:mass_kg",
+    "doubt:payload_kg"
+   ],
+   "notes": "Zhaowei's middle model, meant for sorting, picking and service robots. 17 driven joints with small linear motors inside the hand, about 850 g, 244 x 94 mm. Touch skin on the fingertips.",
+   "work_notes": "Catalogues disagree on weight and load."
+  },
+  {
+   "id": "zwhand_b06",
+   "vendor": "ZWHAND",
+   "name": "B06",
+   "family": "B",
+   "sensing": "fingertip pressure sensors",
+   "price_date": "2026-12-22",
+   "country": "CN",
+   "tactile": true,
+   "thumb_opposable": true,
+   "price_route": "rfq",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 16,
+   "grip_force_N": 150,
+   "payload_kg": 15.5,
+   "mass_kg": 0.55,
+   "price_usd": 699,
+   "sources": [
+    {
+     "url": "https://aijourn.com/zwhand-shines-at-ces-2026-redefining-robotic-hands-for-mass-embodied-ai/",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://humanoid.guide/product/zwhand-b06/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 1,
+    "dof": 0,
+    "joints": 1,
+    "grip_force_N": 1,
+    "payload_kg": 1,
+    "mass_kg": 1,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://humanoid.guide/wp-content/uploads/2026/10/ZWHAND-B06-dextereous-hand-by-ZWHAND-at-Humanoid-Guide.webp",
+     "page": "https://humanoid.guide/product/zwhand-b06/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_press",
+    "aggregator_source:grip_force_N",
+    "aggregator_source:payload_kg",
+    "aggregator_source:mass_kg",
+    "grip_force_is_maximum",
+    "doubt:mass_kg",
+    "doubt:payload_kg",
+    "price_from_press"
+   ],
+   "notes": "A low-cost five-finger hand: 699 US dollars at volume, announced at CES 2026. Six motors move 16 joints through links, and it grips with up to 150 N. Aimed at schools, developers and simple automation.",
+   "work_notes": "Catalogues disagree on weight (0.4 or 0.55 kg)."
+  },
+  {
+   "id": "zwhand_b21",
+   "vendor": "ZWHAND",
+   "name": "B21",
+   "family": "B",
+   "sensing": "fingertip sensors, touch skin",
+   "country": "CN",
+   "tactile": true,
+   "thumb_opposable": true,
+   "price_route": "rfq",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 5,
+   "dof": 21,
+   "mass_kg": 0.6,
+   "payload_kg": 5,
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/zwhand-b21/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "mass_kg": 0,
+    "payload_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://humanoid.guide/wp-content/uploads/2026/12/ZWHAND-B21-Hand-by-ZWHAND-at-Humanoid-Guide.webp",
+     "page": "https://humanoid.guide/product/zwhand-b21/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "aggregator_source:dof",
+    "aggregator_source:mass_kg",
+    "aggregator_source:payload_kg",
+    "doubt:payload_kg"
+   ],
+   "notes": "Zhaowei's top hand, shown at the World Robot Conference in Beijing in August 2026. 21 degrees of freedom, with motor, gearbox and sensor built into each finger joint. About 600 g, 240 x 90 x 45 mm.",
+   "work_notes": "One catalogue only."
+  },
+  {
+   "id": "hyperhands_l1",
+   "vendor": "Hyperhands",
+   "name": "L1",
+   "country": "CN",
+   "comm": "RS485, CAN FD, EtherCAT",
+   "thumb_opposable": true,
+   "price_route": "rfq",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 11,
+   "mass_kg": 0.61,
+   "grip_force_N": 10,
+   "payload_kg": 25,
+   "closing_time_s": 0.2,
+   "repeatability_mm": 0.2,
+   "sources": [
+    {
+     "url": "https://hyperhands.cn/l1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://hyperhands.cn/upload/20261209/a9a072722060d2bb9ad71c2fe853809b.png",
+     "page": "https://hyperhands.cn/l1",
+     "kind": "product"
+    },
+    {
+     "url": "https://hyperhands.cn/upload/20261209/5e9246931f50d0122b62d81376e466f3.png",
+     "page": "https://hyperhands.cn/l1",
+     "kind": "product"
+    },
+    {
+     "url": "https://hyperhands.cn/upload/20261209/a4f3c29208020b1c20a7751e3688dd28.jpg",
+     "page": "https://hyperhands.cn/l1",
+     "kind": "product"
+    },
+    {
+     "url": "https://hyperhands.cn/upload/20261209/a8fb97a07954f441c62a358c36e3a1f5.jpg",
+     "page": "https://hyperhands.cn/l1",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N"
+   ],
+   "notes": "The simpler, tougher of Hyperhands' two hands. Six motors drive 11 joints directly, without tendons. 610 g, 194 x 84 x 51.8 mm. About 10 N at a fingertip; holds more than 25 kg hanging or flat and more than 10 kg upright. Opens or closes in 0.2 s and grasps things 16 to 95 mm across. Rated for over a million cycles. Runs on 24 to 60 V."
+  },
+  {
+   "id": "paxini_gmh18",
+   "vendor": "PaXini",
+   "name": "GMH18",
+   "country": "CN",
+   "comm": "USB, EtherCAT, Ethernet, Modbus, CAN FD",
+   "sensing": "over 1,000 touch sensing units on nails, fingertips, pads and palm",
+   "tactile": true,
+   "thumb_opposable": true,
+   "price_route": "rfq",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 5,
+   "dof": 11,
+   "joints": 18,
+   "payload_kg": 20,
+   "sources": [
+    {
+     "url": "https://paxini.com/cn/dex/gen3",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://paxini.com/images/Gen3/banner.webp",
+     "page": "https://paxini.com/cn/dex/gen3",
+     "kind": "product"
+    },
+    {
+     "url": "https://humanoid.guide/wp-content/uploads/2025/12/GMH18-hand-by-Paxini-humanoid-guide.webp",
+     "page": "https://humanoid.guide/product/gmh18/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "PaXini's five-finger hand, built for steady carrying. 11 motors move 18 joints, five of them in the thumb, and the fingers lock so a 20 kg load does not back-drive them. More than a thousand touch sensing units cover the nails, fingertips, finger pads and palm. Cameras can be added on the palm or the back. Runs on 24 to 48 V.",
+   "work_notes": "A catalogue gives only a range for weight (700 to 1,000 g), so it is not filed."
+  },
+  {
+   "id": "brainco_revo_1",
+   "vendor": "BrainCo",
+   "name": "Revo 1",
+   "country": "CN",
+   "family": "Revo",
+   "sensing": "fingertip touch (0 to 25 N) and proximity (Touch version)",
+   "tactile": true,
+   "thumb_opposable": true,
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 10,
+   "mass_kg": 0.54,
+   "payload_kg": 30,
+   "price_usd": 5749,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/brainco-revo1",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://humanoid.guide/product/revo-1/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 1,
+    "mass_kg": 1,
+    "payload_kg": 1,
+    "price_usd": 0,
+    "grip_force_N": 1
+   },
+   "images": [
+    {
+     "url": "https://humanoid.guide/wp-content/uploads/2026/10/Revo-1-dextereous-hand-by-TorchKernel-at-Humanoid-Guide.webp",
+     "page": "https://humanoid.guide/product/revo-1/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller",
+    "aggregator_source:joints",
+    "aggregator_source:mass_kg",
+    "aggregator_source:payload_kg",
+    "doubt:mass_kg",
+    "doubt:payload_kg",
+    "aggregator_source:grip_force_N",
+    "doubt:grip_force_N"
+   ],
+   "notes": "BrainCo's first robot hand, grown out of its prosthetic hand. Six small motors move ten joints: two in the thumb, and one plus a follower in each finger. 183 x 100 mm. A Touch version adds fingertip sensors that feel pressure, sideways force and nearby objects.",
+   "work_notes": "The reseller lists 0.4 kg, the catalogue 0.54 kg.",
+   "grip_force_N": 50
+  },
+  {
+   "id": "linkerbot_linker_hand_j42",
+   "vendor": "LinkerBot",
+   "name": "Linker Hand J42",
+   "country": "CN",
+   "family": "Linker Hand",
+   "comm": "USB",
+   "price_route": "card",
+   "price_date": "2026-12-22",
+   "category": "other",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 6,
+   "grip_force_N": 5,
+   "repeatability_mm": 0.2,
+   "voltage_V": 24,
+   "mass_kg": 1.0,
+   "price_usd": 6800,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/linkerbot-linker-hand-j42",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "grip_force_N": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "mass_kg": 0,
+    "price_usd": 0
+   },
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/linkerbot/products/linkerbot-linker-hand-j42/linkerbot-linker-hand-j42.png",
+     "page": "https://www.roboticscenter.ai/store/product/linkerbot-linker-hand-j42",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller",
+    "read_from_image:n_fingers",
+    "read_from_image:grip_force_N",
+    "read_from_image:repeatability_mm",
+    "read_from_image:voltage_V",
+    "grip_force_is_maximum",
+    "doubt:mass_kg",
+    "doubt:grip_force_N",
+    "image_has_text"
+   ],
+   "notes": "Not a hand but a claw of six bending, bellows-covered fingers on a round base, pulled by ropes. It can be ordered with 9 to 42 driven joints. Grips gently, 5 N at most.",
+   "work_notes": "Weight is the reseller's net weight. The force line reads 'maximum four-finger gripping force'."
+  },
+  {
+   "id": "robotis_hx1_d03",
+   "vendor": "ROBOTIS",
+   "name": "HX1-D03",
+   "country": "KR",
+   "family": "HX",
+   "sensing": "one fingertip touch sensor",
+   "tactile": true,
+   "open_source": true,
+   "category": "other",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 1,
+   "dof": 3,
+   "joints": 3,
+   "sources": [
+    {
+     "url": "https://discourse.openrobotics.org/t/hx-friends-open-source-hands-grippers/58996",
+     "kind": "forum",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://docs.robotis.com/docs/systems/hx_friends/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0
+   },
+   "images": [
+    {
+     "url": "https://us1.discourse-cdn.com/flex022/uploads/ros/original/3X/9/b/9b876d3d022e32a72f02fd072b692d4e16ae770b.jpeg",
+     "page": "https://discourse.openrobotics.org/t/hx-friends-open-source-hands-grippers/58996",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_the_range",
+    "out_of_scope:single finger module, not a gripper"
+   ],
+   "notes": "A single robot finger from ROBOTIS's free HX Friends set, released in October 2026. Three Dynamixel motors and one fingertip touch sensor. Made for trying out finger motion before building a whole hand."
+  },
+  {
+   "id": "kinova_gen3_lite_2_finger_gripper",
+   "vendor": "Kinova",
+   "name": "Gen3 lite 2-Finger Gripper",
+   "family": "Gen3 lite",
+   "related": [
+    {
+     "lib": "arms",
+     "id": "kinova_gen3_lite",
+     "vendor": "Kinova",
+     "name": "Gen3 lite",
+     "kind": "pairs_with",
+     "note": "Built into the Gen3 lite arm and not removable.",
+     "source": "https://www.kinovarobotics.com/product/gen3-lite-robots"
+    }
+   ],
+   "country": "CA",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 2,
+   "dof": 1,
+   "sources": [
+    {
+     "url": "https://www.kinovarobotics.com/product/gen3-lite-robots",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://docs.clearpathrobotics.com/assets/files/clearpath_robotics_022586-TDS2-e371286ff4ca19bcebd345a43380ef0f.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 1,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://www.kinovarobotics.com/uploads/_1000xAUTO_crop_center-center_none/419544/Kinova_Gen3Lite_1.webp",
+     "page": "https://www.kinovarobotics.com/product/gen3-lite-robots",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.kinovarobotics.com/uploads/_1000xAUTO_crop_center-center_none/85609/Kinova_Gen3_lite_Scoped_View_Joint_3_to_6_Extended_Left_with_BG_1920-x-1080_DSC00520_optimized.webp",
+     "page": "https://www.kinovarobotics.com/product/gen3-lite-robots",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "not_sold_alone",
+    "mass_from_inertia_table"
+   ],
+   "notes": "The gripper built into Kinova's Gen3 lite research arm. One small linear motor in the wrist closes two flexible fingers that wrap around most shapes. It cannot be removed or replaced. The gripper part weighs 0.2 kg. Kinova's guide shows it holding objects up to 100 mm wide, but gives no force.",
+   "work_notes": "The arm's load (0.5 to 0.6 kg) is not filed. 100 mm is a pictured grip, not a stated maximum opening, so the stroke is left empty.",
+   "mass_kg": 0.2018,
+   "comm": "Ethernet (inside the arm)",
+   "sensing": "finger position and speed, motor current"
+  },
+  {
+   "id": "kinova_kg_2",
+   "vendor": "Kinova",
+   "name": "KG-2",
+   "family": "KG",
+   "country": "CA",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 2,
+   "dof": 2,
+   "mass_kg": 0.6,
+   "sources": [
+    {
+     "url": "https://brussels.autonomia.org/pdf/docs/605/KINO-2018-TechSpecs-07-Jaco6DS-EN-Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.wevolver.com/specs/jaco",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kinovarobotics.com/resources",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 1,
+    "mass_kg": 0
+   },
+   "flags": [
+    "derived:mass_kg",
+    "aggregator_source:dof"
+   ],
+   "notes": "The two-finger gripper for Kinova's Jaco and Gen2 arms, common in research labs and on wheelchairs. One motor per finger; the flexible fingers bend around the object by themselves. Adds about 0.6 kg to the arm.",
+   "work_notes": "Weight is the difference between Kinova's arm weights with and without the gripper (4.4, 5.0, 5.2 kg). Another site gives a grip force of 25 to 40 for the Jaco without a unit; not filed.",
+   "related": [
+    {
+     "lib": "arms",
+     "id": "kinova_jaco",
+     "vendor": "Kinova",
+     "name": "Jaco",
+     "kind": "pairs_with",
+     "note": "Kinova's data sheet lists the arm with this gripper fitted.",
+     "source": "https://brussels.autonomia.org/pdf/docs/605/KINO-2018-TechSpecs-07-Jaco6DS-EN-Web.pdf"
+    }
+   ]
+  },
+  {
+   "id": "kinova_kg_3",
+   "vendor": "Kinova",
+   "name": "KG-3",
+   "family": "KG",
+   "country": "CA",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 3,
+   "dof": 3,
+   "mass_kg": 0.8,
+   "sources": [
+    {
+     "url": "https://brussels.autonomia.org/pdf/docs/605/KINO-2018-TechSpecs-07-Jaco6DS-EN-Web.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.wevolver.com/specs/jaco",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kinovarobotics.com/resources",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 1,
+    "mass_kg": 0
+   },
+   "flags": [
+    "derived:mass_kg",
+    "aggregator_source:dof"
+   ],
+   "notes": "The three-finger gripper for Kinova's Jaco and Gen2 arms, common in research labs and on wheelchairs. One motor per finger; the flexible fingers bend around the object by themselves. Adds about 0.8 kg to the arm.",
+   "work_notes": "Weight is the difference between Kinova's arm weights with and without the gripper (4.4, 5.0, 5.2 kg). Another site gives a grip force of 25 to 40 for the Jaco without a unit; not filed.",
+   "related": [
+    {
+     "lib": "arms",
+     "id": "kinova_jaco",
+     "vendor": "Kinova",
+     "name": "Jaco",
+     "kind": "pairs_with",
+     "note": "Kinova's data sheet lists the arm with this gripper fitted.",
+     "source": "https://brussels.autonomia.org/pdf/docs/605/KINO-2018-TechSpecs-07-Jaco6DS-EN-Web.pdf"
+    }
+   ]
+  },
+  {
+   "id": "realman_rmg22_65",
+   "vendor": "RealMan",
+   "name": "RMG22-65",
+   "country": "CN",
+   "family": "RMG",
+   "comm": "RS485, Modbus RTU, I/O",
+   "sensing": "position, force, current",
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-22",
+   "price_route": "card",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "related": [
+    {
+     "lib": "actuators",
+     "id": "realman_whj03",
+     "vendor": "RealMan",
+     "name": "WHJ03",
+     "kind": "uses",
+     "note": "A WHJ03 joint inside the gripper supplies the force and motion.",
+     "source": "https://develop.realman-robotics.com/en/symbiosis/demo/twofingergripper/"
+    }
+   ],
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 65,
+   "payload_kg": 2,
+   "closing_time_s": 2,
+   "mass_kg": 0.745,
+   "grip_force_N": 130,
+   "repeatability_mm": 0.05,
+   "voltage_V": 24,
+   "price_orig": 1837.5,
+   "sources": [
+    {
+     "url": "https://develop.realman-robotics.com/en/symbiosis/demo/twofingergripper/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://openelab.io/products/realman-rmg22-65-two-finger-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 1,
+    "grip_force_N": 1,
+    "repeatability_mm": 1,
+    "voltage_V": 1,
+    "price_orig": 1
+   },
+   "images": [
+    {
+     "url": "https://openelab.io/cdn/shop/files/hero-rmg22-65_cfa71e05-e3b4-4a50-90b1-2fc0ee74beb5.png",
+     "page": "https://openelab.io/products/realman-rmg22-65-two-finger-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "payload_is_maximum",
+    "price_includes_vat",
+    "specs_from_reseller:grip_force_N",
+    "doubt:closing_time_s"
+   ],
+   "notes": "The two-jaw gripper RealMan makes for its light arms. Opens 65 mm, grips with up to 130 N and takes 2 s to open or close. Holds 2 kg by friction, 5 kg when the fingers wrap around the object. 745 g, 112 x 60 x 167 mm. RealMan shares it as an open project, with its control protocol. The listed price includes VAT.",
+   "work_notes": "The maker's page gives 2 s per stroke, and 0.4 s at the top of the speed setting. It gives a 2 kg maximum load in one place and a 4 kg rated load for the top torque setting. The shop refused the checker; its figures were read from the copy saved the same day."
+  },
+  {
+   "id": "hyperhands_f1",
+   "vendor": "Hyperhands",
+   "name": "F1",
+   "comm": "CAN FD, EtherCAT, RS485",
+   "sensing": "touch on fingertips, finger pads and palm",
+   "grip_force_N": 20,
+   "grip_force_peak_N": 60,
+   "closing_time_s": 0.15,
+   "repeatability_mm": 0.2,
+   "sources": [
+    {
+     "url": "https://hyperhands.cn/f1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0,
+    "grip_force_peak_N": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://hyperhands.cn/upload/20261209/ed9f3f51b1db50ec438babc2db8a6645.jpg",
+     "page": "https://hyperhands.cn/f1",
+     "kind": "product"
+    },
+    {
+     "url": "https://hyperhands.cn/upload/20261209/438112097cb6396174cb4282b90b4d50.jpg",
+     "page": "https://hyperhands.cn/f1",
+     "kind": "product"
+    },
+    {
+     "url": "https://hyperhands.cn/upload/20261209/b218f3e8f39b4ba0ebb293f4b68cc84f.jpg",
+     "page": "https://hyperhands.cn/f1",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "doubt:grip_force_N",
+    "conflict_note:mass 1.0 press vs 0.3 hand, 1.3 with forearm (maker)"
+   ],
+   "work_notes": "The page headline says 20 N fingertip force; its table says 35 N for the fingers, 40 N for the thumb and 60 N for the largest pinch. The maker gives 0.3 kg for the hand and 1.3 kg with the forearm; the press figure on file is 1.0 kg."
+  },
+  {
+   "id": "xynova_prima_1",
+   "vendor": "Xynova",
+   "name": "Prima 1",
+   "grip_force_N": 20,
+   "closing_time_s": 0.1,
+   "sources": [
+    {
+     "url": "https://www.xynova.com.cn/en",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0,
+    "closing_time_s": 0
+   },
+   "images": [
+    {
+     "url": "https://www.xynova.com.cn/images/prima-1/kv.png",
+     "page": "https://www.xynova.com.cn/en",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.xynova.com.cn/images/prima-1/prima-1.png",
+     "page": "https://www.xynova.com.cn/en",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.xynova.com.cn/images/prima-1/prima-3.png",
+     "page": "https://www.xynova.com.cn/en",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Maker's page confirms 22 joints, 20 kg and 0.5 mm."
+  },
+  {
+   "id": "xynova_flex_2",
+   "vendor": "Xynova",
+   "name": "Flex 2",
+   "backdrivable": true,
+   "sources": [
+    {
+     "url": "https://www.xynova.com.cn/xynova-flex-2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.xynova.com.cn/images/flex-2/flex-2-2-pc.png",
+     "page": "https://www.xynova.com.cn/xynova-flex-2",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.xynova.com.cn/images/flex-2/flex-2-1-pc.png",
+     "page": "https://www.xynova.com.cn/xynova-flex-2",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Maker's page confirms 23 degrees of freedom, 400 g, 20 N, 20 kg and 0.2 mm."
+  },
+  {
+   "id": "paxini_dexh5",
+   "vendor": "PaXini",
+   "name": "DexH5",
+   "comm": "EtherCAT, Modbus",
+   "dof": 5,
+   "joints": 9,
+   "payload_kg": 4,
+   "closing_time_s": 1,
+   "sources": [
+    {
+     "url": "https://paxini.com/cn/dex/gen1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "joints": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0
+   },
+   "images": [
+    {
+     "url": "https://cdn-cn.paxini.com/official/images/dex/dex-h5-10.png",
+     "page": "https://paxini.com/cn/dex/gen1",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn-cn.paxini.com/official/images/dex/dex-h5-2.png",
+     "page": "https://paxini.com/cn/dex/gen1",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn-cn.paxini.com/official/images/dex/dex-h5-6.png",
+     "page": "https://paxini.com/cn/dex/gen1",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "work_notes": "Maker's page confirms four fingers; 528 touch units; grasps up to 100 mm across."
+  },
+  {
+   "id": "nyu_ruka_team_ruka",
+   "vendor": "NYU (RUKA team)",
+   "name": "RUKA",
+   "dof": 11,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2504.13165v1",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2504.13165v1/header.png",
+     "page": "https://arxiv.org/html/2504.13165v1",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2504.13165v1/kinematics.png",
+     "page": "https://arxiv.org/html/2504.13165v1",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_has_text"
+   ],
+   "work_notes": "11 motors: three in the thumb, two for each other finger."
+  },
+  {
+   "id": "leap_hand_team_cmu_leap_hand",
+   "vendor": "LEAP Hand Team (CMU)",
+   "name": "LEAP Hand",
+   "payload_kg": 4.0,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2504.13165v1",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "third_party_test:payload_kg"
+   ],
+   "work_notes": "Measured by the RUKA team at New York University: weight hung in a cloth bag until a joint was more than 15 degrees off. Not the maker's rating."
+  },
+  {
+   "id": "inmoov_gael_langevin_inmoov_hand_and_forearm",
+   "vendor": "InMoov (Gael Langevin)",
+   "name": "InMoov Hand and Forearm",
+   "payload_kg": 3.2,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2504.13165v1",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "third_party_test:payload_kg"
+   ],
+   "work_notes": "Measured by the RUKA team at New York University: weight hung in a cloth bag until a joint was more than 15 degrees off. Not the maker's rating."
+  },
+  {
+   "id": "clone_robotics_clone_hand",
+   "vendor": "Clone Robotics",
+   "name": "Clone Hand",
+   "joints": 27,
+   "sources": [
+    {
+     "url": "https://www.designboom.com/technology/clone-robot-hand-easily-grabs-holds-objects-10-08-2022/",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [
+    "specs_from_press",
+    "doubt:joints"
+   ],
+   "work_notes": "27 degrees of freedom and 36 muscles are for version 15 of October 2022; Clone's site no longer gives a number."
+  },
+  {
+   "id": "tacta_systems_tacta_hand",
+   "vendor": "Tacta Systems",
+   "name": "Tacta Hand",
+   "mass_kg": 0.55,
+   "grip_force_N": 25,
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/tacta-hand/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "grip_force_N": 0
+   },
+   "flags": [
+    "aggregator_source:mass_kg",
+    "aggregator_source:grip_force_N",
+    "doubt:mass_kg",
+    "doubt:grip_force_N",
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "One catalogue only; the maker publishes neither figure."
+  }
+ ],
+ "corrections": [
+  {
+   "id": "brainco_revo_1",
+   "field": "price_usd",
+   "was": 5857.12,
+   "now": 5749,
+   "why": "5,857.12 is the shop page's estimated total with US shipping; the listed price is 5,749"
+  },
+  {
+   "id": "brainco_revo_1",
+   "field": "grip_force_N",
+   "was": null,
+   "now": 50,
+   "why": "the cited catalogue also gives 50 N grip; it was left out"
+  },
+  {
+   "id": "brainco_revo_1",
+   "field": "notes",
+   "was": "Fingertip sensors feel pressure, sideways force and nearby objects.",
+   "now": "A Touch version adds fingertip sensors that feel pressure, sideways force and nearby objects.",
+   "why": "the catalogue gives touch sensing only for the optional Touch version"
+  },
+  {
+   "id": "linkerbot_linker_hand_j42",
+   "field": "price_usd",
+   "was": 6916,
+   "now": 6800,
+   "why": "6,916 is the shop page's estimated total with US shipping; the listed price is 6,800"
+  },
+  {
+   "id": "kinova_gen3_lite_2_finger_gripper",
+   "field": "mass_kg",
+   "was": null,
+   "now": 0.2018,
+   "why": "Kinova's user guide, inertia table 58, gives 0.2018 kg for the gripper"
+  },
+  {
+   "id": "kinova_gen3_lite_2_finger_gripper",
+   "field": "comm, sensing",
+   "was": null,
+   "now": [
+    "Ethernet (inside the arm)",
+    "finger position and speed, motor current"
+   ],
+   "why": "in the cited user guide, not filed"
+  },
+  {
+   "id": "kinova_gen3_lite_2_finger_gripper",
+   "field": "notes",
+   "was": "Kinova publishes no opening or force for it.",
+   "now": "The gripper part weighs 0.2 kg. Kinova's guide shows it holding objects up to 100 mm wide, but gives no force.",
+   "why": "the guide's figure 9 shows 62, 80 and 100 mm grips"
+  },
+  {
+   "id": "kinova_kg_2",
+   "field": "related",
+   "was": null,
+   "now": "kinova_jaco",
+   "why": "the cited arm data sheet has a column for the arm with this gripper"
+  },
+  {
+   "id": "kinova_kg_3",
+   "field": "related",
+   "was": null,
+   "now": "kinova_jaco",
+   "why": "the cited arm data sheet has a column for the arm with this gripper"
+  },
+  {
+   "id": "leap_hand_team_cmu_leap_hand",
+   "field": "sources",
+   "was": "https://ruka-hand.github.io/",
+   "now": "https://arxiv.org/html/2504.13165v1",
+   "why": "the paper prints the figure as text (Table III); the project page has it only in a picture"
+  },
+  {
+   "id": "inmoov_gael_langevin_inmoov_hand_and_forearm",
+   "field": "sources",
+   "was": "https://ruka-hand.github.io/",
+   "now": "https://arxiv.org/html/2504.13165v1",
+   "why": "the paper prints the figure as text (Table III); the project page has it only in a picture"
+  },
+  {
+   "id": "galbot_g1_gripper",
+   "field": "flags",
+   "was": null,
+   "now": [
+    "doubt:maker",
+    "doubt:category"
+   ],
+   "why": "the picture shows a linkage gripper with another label on it; it may be bought in. Galbot does not say"
+  },
+  {
+   "id": "galbot_g1_gripper",
+   "field": "notes",
+   "was": "which stocks shelves and picks medicine in shops and pharmacies. Galbot publishes no figures for them.",
+   "now": "which stocks shelves and picks orders in shops and small warehouses. They can be swapped for a hand or a suction cup. Galbot publishes no figures for them and does not say who makes them.",
+   "why": "the cited page names shops and warehouses, not pharmacies, and lists the three end tools"
+  },
+  {
+   "id": "xpeng_iron_hand",
+   "field": "notes",
+   "was": "Press reports put the version that went into production in November 2026 at 21.",
+   "now": "Press reports put the production version, shown in November 2026, at 21.",
+   "why": "sources disagree on when production starts (one says January 2027)"
+  },
+  {
+   "id": "realman_rmg22_65",
+   "field": "flags",
+   "was": null,
+   "now": "doubt:closing_time_s",
+   "why": "the maker's page says 2 s in its features and 0.4 s at the top speed setting"
+  },
+  {
+   "id": "realman_rmg22_65",
+   "field": "notes",
+   "was": "The listed price includes German VAT.",
+   "now": "The listed price includes VAT.",
+   "why": "the shop page does not say whose VAT"
+  },
+  {
+   "id": "tacta_systems_tacta_hand",
+   "field": "flags",
+   "was": null,
+   "now": "grip_force_is_maximum",
+   "why": "the catalogue says up to 25 N"
+  },
+  {
+   "id": "zwhand_b20",
+   "field": "closing_time_s",
+   "was": null,
+   "now": 0.7,
+   "why": "the cited catalogue gives under 0.7 s to open or close; it was left out"
+  }
+ ]
+}

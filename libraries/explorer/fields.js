@@ -48,7 +48,7 @@ const encOf = (r) => ENC[String(r.derived.enc2 ?? null)];
 const holOf = (r) => { const x = HOL[String(r.derived.hollow ?? null)]; return r.derived.hollow && r.derived.bore_any_mm ? [`Hollow Ø${fmt(r.derived.bore_any_mm)}`, x[1], x[2]] : x; };
 const madeKey = (r) => { const m = r.made_in || "", cc = (m.match(/\b(CN|US|DE|KR|JP|CA|SK|BY|CH|TW)\b/) || [""])[0]; const at = m.split(/[,;(/]| and /)[0].trim(); return at + (cc && cc !== at ? ", " + cc : ""); };
 const imgOf = (r) => r && r.id ? S.img.img[S.img.by_id[isMotor(r) ? "m:" + r.id : r.id]] || null : null;
-const thumb = (r, cls = "") => { const i = imgOf(r); return i ? `<img class="${cls}" src="${i}" alt="" loading="lazy" decoding="async">` : `<span class="noim ${cls}"></span>`; };
+const thumb = (r, cls = "") => { const i = imgOf(r); return i ? `<img class="${cls}" src="${i}" alt="" loading="lazy" decoding="async">` : `<span class="noim ${cls}">${cls === "agp" ? "No picture yet" : ""}</span>`; };
 
 // ---------- field tables: key -> [label, unit, getter, short label] ----------
 const own = (k) => (r) => r[k];
@@ -80,7 +80,7 @@ const MF = {
   FoM1: F_("FoM1 Km/(R_out·√m)", "", own("FoM1"), "FoM1"), FoM2: F_("FoM2 Km/J", "", own("FoM2"), "FoM2"), FoM3: F_("FoM3 FoM1·FoM2", "", own("FoM3"), "FoM3"),
   n_fields: AF.n_fields,
 };
-extra(MF, [["bore_mm", "Bore (ID)", "mm"], ["L_stack_mm", "Stack length", "mm"], ["Kt_motor_NmA", "Kt", "N·m/A"], ["Kt_catalog_NmA", "Kt (catalog)", "N·m/A"],
+extra(MF, [["bore_mm", "Bore (ID)", "mm"], ["L_stack_mm", "Stack length", "mm"], ["rotor_ID_mm", "Rotor inner diameter", "mm"], ["stator_ID_mm", "Stator inner diameter", "mm"], ["mag_gap_mm", "Rotor to stator gap", "mm"], ["Kt_motor_NmA", "Kt", "N·m/A"], ["Kt_catalog_NmA", "Kt (catalog)", "N·m/A"],
   ["R_ohm", "Resistance (line-line)", "Ω"], ["R_phase_ohm", "Resistance (phase)", "Ω"], ["L_mH", "Inductance (line-line)", "mH"], ["J_rotor_kgm2", "Rotor inertia", "kg·m²"],
   ["pole_pairs", "Pole pairs", ""], ["Kv_rpm_per_V", "Kv", "rpm/V"], ["Ke_Vpk_krpm", "Ke", "V pk/krpm"], ["voltage_V", "Voltage", "V"],
   ["speed_noload_rpm", "No-load speed", "rpm"], ["pcb_layers", "PCB layers", ""], ["lead_time_wk", "Lead time", "wk"]]);
@@ -130,7 +130,7 @@ const GROUPS = {
   motors: [["vendor", "Vendor", (r) => r.vendor], ["type", "Topology", (r) => TOPO_TXT[r.derived.class] || r.derived.class], ["made", "Made in", (r) => (r.made_in ? madeKey(r) : "Unknown")],
     ["country", "Country", (r) => r.country || "?"], ["clone", "Category", (r) => (r.category ? r.category.replace(/ \(.*\)$/, "") : "?")], ["form", "Form factor", (r) => r.form_factor || "?"]],
 };
-const vDefault = (t) => ({ p: 0, color: "type", q: "", minSrc: 0, drv: "any", hol: "any", enc: "any", focus: false, types: new Set(TAB[t].type.all),
+const vDefault = (t) => ({ p: 0, color: "type", q: "", minSrc: 0, drv: "any", hol: "any", enc: "any", cad: "any", focus: false, types: new Set(TAB[t].type.all),
   refd: true, hasKm: t === "motors", reflect: false, rng: {} }); // also what "Clear filters" goes back to (rail.js)
 const V = {};
 Object.keys(TAB).forEach((t) => (V[t] = vDefault(t)));

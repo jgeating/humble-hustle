@@ -2,24 +2,24 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-5 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+10 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
 | space | status | drops | by | last | pages read | queries | new records | saturated last time |
 |---|---|---|---|---|---|---|---|---|
-| hands | not searched | 0 | – | – | 0 | 0 | 0 | – |
-| open-designs | not searched | 0 | – | – | 0 | 0 | 0 | – |
 | marketplaces | not searched | 0 | – | – | 0 | 0 | 0 | – |
 | makers-cobot | searched | 1 | chatgpt | 2026-12-18 | 43 | 6 | 41 | no |
+| hands | searched | 4 | claude-subagent (claude-opus-5-6) | 2026-12-22 | 626 | 61 | 119 | no |
 | makers-industrial | searched | 1 | chatgpt | 2026-12-18 | 200 | 22 | 211 | no |
 | makers-asia | searched | 1 | chatgpt | 2026-12-18 | 60 | 11 | 95 | no |
+| open-designs | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-22 | 14 | 7 | 10 | no |
 | shops | searched | 1 | chatgpt | 2026-12-18 | 8 | 7 | 4 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
 
-hands, open-designs, marketplaces
+marketplaces
 
 ## Makers found via AliExpress (two-stage: find on AliExpress, then go direct)
 
@@ -35,28 +35,51 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 | host | why (latest) | when | drops |
 |---|---|---|---|
-| assets.robotiq.com | network error, no HTTP response | 2026-12-18 | 1 |
+| aifitlab.com | 429, host stopped; prices come from its listing page read earlier | 2026-12-22 | 2 |
+| aiwiki.ai | 429 | 2026-12-22 | 1 |
+| assets.robotiq.com | no answer; the same manuals were read on blog.robotiq.com | 2026-12-18, 2026-12-22 | 2 |
+| automate.org | 403 | 2026-12-22 | 1 |
+| autonews.gasgoo.com | 403 | 2026-12-22 | 1 |
 | barrett.com | 404; only logo image found | 2026-12-21 | 1 |
+| cryptobriefing.com | HTTP 403 | 2026-12-22 | 1 |
+| daimonrobotics.com | no answer | 2026-12-22 | 1 |
 | dh-robotics.com | 403 to automated fetch | 2026-12-18, 2026-12-21 | 2 |
 | digtaitechwarehouse.com | 403 | 2026-12-18 | 1 |
 | docs.rs-online.com | 403 | 2026-12-18 | 1 |
+| electronics360.globalspec.com | 403 | 2026-12-22 | 1 |
+| eweek.com | 403 | 2026-12-22 | 1 |
 | festo.com | 403 | 2026-12-18 | 1 |
+| fftai.com | 404, hand pages removed | 2026-12-22 | 1 |
+| geeky-gadgets.com | HTTP 403 | 2026-12-22 | 1 |
 | gimatic.s3.eu-central-1.amazonaws.com | 403 | 2026-12-18 | 1 |
 | hiwonder.com | 429 | 2026-12-18 | 1 |
+| humanoidroboticstechnology.com | HTTP 403 | 2026-12-22 | 1 |
 | ia.omron.com | 403 | 2026-12-18 | 1 |
 | iawpcontupl.s3.us-west-2.amazonaws.com | 403 | 2026-12-18 | 1 |
+| knoxlabs.com | 429. Three more pages of that store (RH8D, RH8D with force sensors, GAOSHAN S1) were fetched by the same batch before it was stopped; nothin | 2026-12-22 | 3 |
 | linkerbot.cn | no product text or photos in static HTML | 2026-12-21 | 1 |
 | media-pim.rubix.com | 403 | 2026-12-18 | 1 |
-| robotshop.com | 403 | 2026-12-18 | 1 |
+| robotis.us | 429 when re-opened by the checker; the price was compared only with the page copy saved by the researcher | 2026-12-22 | 1 |
+| robotshop.com | and  refused in round one, not opened again | 2026-12-18, 2026-12-22 | 3 |
+| scan.co.uk | 403 | 2026-12-22 | 1 |
 | schmalz.com | login required for store pricing, product specifications public | 2026-12-18 | 1 |
+| scmp.com | HTTP 403 | 2026-12-22 | 1 |
+| seeedstudio.com | 403 | 2026-12-22 | 1 |
 | shop.elephantrobotics.com | 429 | 2026-12-18 | 1 |
 | smcusa.com | GPTBot disallowed, stopped at robots.txt | 2026-12-18 | 1 |
 | smcworld.com | GPTBot disallowed, stopped at robots.txt | 2026-12-18 | 1 |
+| sourcing.hktdc.com | 403 | 2026-12-22 | 1 |
+| store.clearpathrobotics.com | 429 | 2026-12-22 | 1 |
+| technode.global | 403 | 2026-12-22 | 1 |
 | thepneumaticstore.com | HTTP 409 for this listing | 2026-12-18 | 1 |
+| therobotreport.com | HTTP 403 | 2026-12-22 | 1 |
 | thinkbotsolutions.com | 429 | 2026-12-18 | 1 |
 | uk.rs-online.com | 403 | 2026-12-18 | 1 |
 | waveshare.com | ChatGPT-User disallowed | 2026-12-18 | 1 |
+| wevolver-project-images.s3.amazonaws.com | picture files refused | 2026-12-22 | 1 |
+| xpeng.com | 404 | 2026-12-22 | 1 |
 | zimmer-group.com | HTTP 202 on product sitemap sections 4–16, no usable listings | 2026-12-18 | 1 |
+| zwhand.com | 403 in round one, not opened again | 2026-12-22 | 2 |
 
 ## Blocked by our own network or tools (may be retried from a session with open network)
 
@@ -71,6 +94,17 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-18 · chatgpt · chatgpt_n_makers-cobot_20261217**: 43 pages, 41 new records, saturated no. Robotiq, OnRobot and Weiss servo-electric product ranges. Heavier tooling excluded. Force values use the upper operating setting when the maker specifies an adjustable grip range. No distinct transient peak inferred. Pages count distinct cited documents and selected follow-up pages, excluding search results and sitemaps.
   Queries (6): robotiq.com/sitemap.xml — adaptive, physical AI and vacuum grippers · site:robotiq.com gripper 2F-85 Hand-E specifications force stroke closing time manual technical · site:robotiq.com grippers Hand-E C50 EPick PowerPick airpick weight specifications gripper · site:robotiq.com Hand-E 2F gripper manual technical specifications force payload · onrobot.com/sitemap.xml — English mechanical, soft, adhesive, magnetic and vacuum grippers and linked datasheets · weiss-robotics.com/sitemap.xml — servo-electric series, full stroke and force-fit loads
 
+### hands (searched)
+
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-grippers_20261222**: 306 pages, 98 new records, saturated no. Famous makers' whole current ranges from their own pages; smaller makers through one authorised distributor. Not saturated: ZWHAND, Fourier, XPeng, UBTECH and Galbot remain.
+  Queries (58): sharpa.com · wuji.tech and docs.wuji.tech · shadowrobot.com · psyonic.io · allegrohand.com · en.inspire-robots.com · linkerbot.cn · unitree.com hand pages · agilink-ai.com · brainco.tech · paxini.com and mall.paxini.com · robotera.com · dex-robot.com · tesollo.com · 1x.tech · figure.ai · bostondynamics.com · proception.ai · mimicrobotics.com · agile-robots.com · clonerobotics.com · sanctuary.ai · barrett.com · qbrobotics.com · orcahand.com · leaphand.com (v1, v2, v2-adv) · ruka-hand.github.io · docs.robotis.com, robotis.us · dexmate.com · docs.trossenrobotics.com · docs.pollen-robotics.com · franka.de · roboticscenter.ai store (sitemap and about 110 product pages) · Tesla Optimus V3 hand specifications · Figure 03 hand specifications · 1X NEO hand 25 degrees of freedom · Boston Dynamics GR2 and GR3 gripper · Proception ProHand specifications · new dexterous hands 2026 · ROBOTERA XHAND 1 Pro-U specifications · ROBOTIS HX5-D20 specifications · TetherIA Aero Hand Open specifications · Kinova Gen3 lite, KG-2, KG-3 gripper specifications · Clone Robotics hand specifications · OYMotion ROHand parameters · Xynova Flex 1, ZWHAND, Galbot hands · Daimon DM-Hand1 specifications · Genesis AI hand · Tesla Optimus 22 degrees of freedom hand 2024 · Figure 02 hand 16 degrees of freedom · XPeng IRON, Apollo, Digit, Fourier FDH-6 hands · Franka Hand product manual · SCHUNK SVH datasheet · Meta Digit Plexus, Amazon research hand · ZWHAND B17 A17 specifications · Trossen WidowX AI, ARX X5, UMI gripper opening and force · Daimon, XPeng, Galbot, UBTECH official hands · robot hand start-ups raising over 100 million dollars 2026
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-grippers_20261222**: 75 pages, 21 new records, saturated no. Second round on the checker's list of missing famous makers and models.
+  Queries (1): see searched
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_round3-hands-a_20261222**: 95 pages, 0 new records, saturated no. Third round: second check of 30 records and gap filling for half of the makers.
+  Queries (1): see searched
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_round3-hands-b_20261222**: 150 pages, 0 new records, saturated no. Second check and gap filling only, no new products.
+  Queries (1): see searched
+
 ### makers-industrial (searched)
 
 - **2026-12-18 · chatgpt · chatgpt_n_makers-industrial_20261217**: 200 pages, 211 new records, saturated no. Compact electric, angular, pneumatic and vacuum families. SCHUNK coverage includes the first displayed variant lists, not all pages. Skipped discontinued models, heavy tools and vacuum configurations with no comparable mass or electrical data. Pages count distinct cited documents and selected follow-up pages, excluding search results and sitemaps.
@@ -80,6 +114,11 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-18 · chatgpt · chatgpt_n_makers-asia_20261217**: 60 pages, 95 new records, saturated no. IAI specification chart and ELECYLINDER catalog plus DH-Robotics catalog hosted by ZTEC. Per-jaw forces remain in notes. Zero store prices excluded. Additional series and commercial checks remain. Pages count distinct cited documents and selected follow-up pages, excluding search results and sitemaps.
   Queries (11): site:intelligentactuator.com gripper lineup pdf gripping force stroke weight gripper IAI chart filetype:pdf · site:intelligentactuator.com RCP6-GRT7B 150 300 gripping force 40 80 lead gripper speed · IAI America catalog and model sitemaps — GRS, RCD, RCP2, RCP2CR, RCP2W, RCP4, RCP6, RTCK rotary chucks, EC-GRB · site:smcusa.com electric gripper LEHZ LEHF LEHS gripper stroke filetype:pdf · DH-Robotics AG-95 PGC-50-35 gripper Add to Cart price industrial USA gripper specs · DH-Robotics PGE PGI gripper stroke weight price buy grippers robot store USA · PGE-2-12 PGE-50-40 weight DH gripping force repeatability · RGIC-35-12 RGI-100-30 DH robotics pdf · Aurotek DH-PGE and DH-RGI-RGIC specifications · ZTEC store sitemap — DH-Robotics PGE, PGSE, PGI, RGD, RGI, RGIC, CG and linked EN-2024.03 catalog · Fairino USA store sitemap — AG, PGC, PGE, RGI, RGIC, DH-3
+
+### open-designs (searched)
+
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-grippers_20261222**: 14 pages, 10 new records, saturated no. Named designs only; GitHub and papers not swept.
+  Queries (7): leaphand.com · ruka-hand.github.io · orcahand.com · TetherIA aero-hand-open on GitHub · TheRobotStudio V1.0-Dexhand on GitHub · inmoov.fr · ROBOTIS HX Friends
 
 ### shops (searched)
 

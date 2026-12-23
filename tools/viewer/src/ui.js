@@ -53,20 +53,20 @@ export const KEYS = [
     ['N', 'normal to the selected face; again to look from the other side', 1], ['Shift+Z / Z', 'zoom in / out', 1], ['W', 'zoom to a box you drag', 1],
     ['← → ↑ ↓', 'turn 15°', 1], ['Shift + arrows', 'turn 90°', 1], ['Ctrl + arrows', 'turn 5°', 1], ['Ctrl+Shift + arrows', 'pan', 1],
     ['Shift+V', 'views menu', 1], ['Shift+N', 'square up to the nearest straight-on view'], ['O', 'parallel / perspective'], [', .', 'spin about the page axis'], ['+ −', 'zoom in / out'],
-    ['view cube', 'click a face, edge or corner to look from it; drag it to turn; the house goes home'], ['⇅ (bottom right)', 'upside down: turn the view over']]],
+    ['view cube', 'click a face, edge or corner to look from it; drag it to turn; the house goes home'], ['double middle-click', 'zoom to fit']]],
   ['Select and measure', [['click', 'select a face, edge or corner; click again to take it out', 1], ['Space', 'deselect everything', 1], ['[', 'measure (point to point, snapped to corners and the section outline)', 1],
     ['S', 'the menu at the pointer (Onshape: shortcut toolbar)', 1], ['right-click', 'hide, isolate, section here, look at', 1], ['Esc', 'leave what you are doing', 1]]],
-  ['Parts', [['Y', 'hide the selected parts', 1], ['Shift+Y', 'show hidden parts', 1], ['Ctrl+Z / Ctrl+Y', 'undo / redo showing, hiding and see-through', 1], ['Shift+I', 'isolate: the rest goes see-through; again or Esc to leave', 1],
+  ['Parts', [['Y', 'hide the selected parts; upside down, show them again', 1], ['⇅ (bottom right)', 'upside down: see the hidden parts instead'], ['Alt + wheel up', 'ghost the part under the pointer, then the one behind it; wheel down brings them back; let go of Alt or point at empty space to end'], ['Alt+G', 'one ghosting step'], ['Shift+Y', 'show hidden parts', 1], ['Ctrl+Z / Ctrl+Y', 'undo / redo showing, hiding and see-through', 1], ['Shift+I', 'isolate: the rest goes see-through; again or Esc to leave', 1],
     ['Shift+T', 'see-through on / off for the selected parts', 1]]],
   ['Section', [['Shift+X', 'section menu', 1], ['Alt+X Y Z', 'section across X, Y or Z; again flips it'], ['Alt+0', 'no section'], ['1 … 9', 'the file\'s section presets']]],
   ['Display', [['E', 'edges'], ['G', 'photo rendering'], ['C', 'colour what changed since the version before'], ['PageUp / PageDown', 'older / newer version']]],
   ['Other', [['Shift+S', 'sketch over this view (the sketchpad, kept with the model)', 1], ['R', 'snapshot to download or copy'], ['Enter', 'sketch on the snapshot (Onshape: commit)', 1], ['?', 'this list', 1]]],
 ];
 // The short list the ? panel opens on: the keys used every few minutes. "All keys" shows KEYS.
-export const COMMON = [['right-drag', 'turn', 1], ['middle-drag', 'pan', 1], ['wheel', 'zoom', 1], ['Shift+1 … 7', 'front … bottom, isometric', 1], ['F', 'zoom to fit', 1],
+export const COMMON = [['right-drag', 'turn', 1], ['middle-drag', 'pan', 1], ['wheel', 'zoom', 1], ['Shift+1 … 7', 'front … bottom, isometric', 1], ['F', 'zoom to fit (or double middle-click)', 1], ['Alt + wheel', 'ghost what is under the pointer'],
   ['N', 'normal to the selected face', 1], ['click / Space', 'select / deselect', 1], ['[', 'measure', 1], ['Y / Shift+Y', 'hide / show hidden', 1], ['Ctrl+Z', 'bring back what you hid', 1],
   ['Shift+I', 'isolate', 1], ['Shift+X', 'section', 1], ['Shift+S', 'sketch over the view', 1], ['?', 'this list', 1]];
-const MOUSE = 'As in Onshape: right-drag turns about the point under the pointer, middle-drag or Ctrl + right-drag pans, the wheel zooms toward the point under the pointer. Left-drag also turns (trackpads, touch) and Shift-drag pans. Drag in the band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist. Drop a .cvz or .stl file on the view to open it.';
+const MOUSE = 'As in Onshape: right-drag turns about the point under the pointer, middle-drag or Ctrl + right-drag pans, the wheel zooms toward the point under the pointer, and a double middle-click zooms to fit. Left-drag also turns (trackpads, touch) and Shift-drag pans. Drag in the band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist. Drop a .cvz or .stl file on the view to open it.';
 const VIEWS = [['Isometric', 'iso', 'Shift+7'], ['Front', 'front', 'Shift+1'], ['Back', 'back', 'Shift+2'], ['Left', 'left', 'Shift+3'], ['Right', 'right', 'Shift+4'], ['Top', 'top', 'Shift+5'], ['Bottom', 'bottom', 'Shift+6']];
 const SHIFT_VIEW = { Digit1: 'front', Digit2: 'back', Digit3: 'left', Digit4: 'right', Digit5: 'top', Digit6: 'bottom', Digit7: 'iso' };
 const BIG_TRIS = 1.5e6;                // above this a model is "large": the page says so and how to make it lighter
@@ -119,15 +119,20 @@ export function mountApp(host, o = {}) {
     B.modeBox = modeBox;
     host.append(header, el('main', { class: 'cv-main' }, side, view));
   } else host.append(view);
-  if (interactive) view.append(bar, corner);
+  if (interactive) {
+    view.append(bar, corner);
+    // the toolbar wraps before it reaches the corner buttons, however many there are and however narrow the view
+    const fitBars = () => { view.classList.toggle('cv-tight', view.clientWidth < 860); view.style.setProperty('--cv-corner', corner.offsetWidth + 'px'); placeMenu(); };
+    const barsRo = new ResizeObserver(fitBars); barsRo.observe(view); barsRo.observe(corner);
+  }
   // the view cube (top right) and upside down (bottom right): full viewer only
   let cube = null;
   if (ui === 'full') {
     cube = viewCube(v, view);
-    B.flip = ibtn('flip', 'Upside down: turn the view over, as 3DEXPERIENCE does (again to turn it back)', { class: 'cv-ib cv-flip', 'aria-pressed': 'false', onclick: () => v.roll(Math.PI) });
-    view.append(B.flip);
-    const upV = new v.THREE.Vector3();
-    v.on('frame', () => { upV.set(0, 1, 0).applyQuaternion(v.cam.q); press(B.flip, upV.z < -0.2); });
+    // upside down, as in 3DEXPERIENCE: the hidden parts instead of the shown ones, the camera left alone
+    B.flip = ibtn('flip', 'Upside down: see the hidden parts instead. Select one and press Y to show it again.', { class: 'cv-ib cv-flip', 'aria-pressed': 'false', onclick: () => turnOver() });
+    B.under = el('div', { class: 'cv-underbar', role: 'status', hidden: true });
+    view.append(B.flip, B.under);
   }
 
   // ---- tips: one small box near the pointer, for buttons (data-tip, data-key) and for what is under it in the view
@@ -168,12 +173,24 @@ export function mountApp(host, o = {}) {
 
   // ---- toolbar: menus (View, Section, Display) and buttons (Measure, Snapshot); tips and shortcuts in the corner
   let openMenu = null, ctx = null;
-  const closeMenus = () => { if (openMenu) { openMenu.pop.hidden = true; press(openMenu.b, false); openMenu = null; } };
+  const closeMenus = () => { if (openMenu) { openMenu.pop.hidden = true; press(openMenu.b, false); openMenu = null; bar.classList.remove('cv-open'); } };
+  // an open menu stays inside the view: under its button, moved left if it would pass the right edge, scrolling if it is
+  // taller than the room below. With next to no room below (a short view, a wrapped toolbar) it moves up instead.
+  function placeMenu() {
+    if (!openMenu) return;
+    const { pop, b } = openMenu, s = pop.style, m = 8;
+    bar.classList.add('cv-open'); s.left = s.top = s.maxHeight = ''; s.maxWidth = view.clientWidth - 2 * m + 'px';
+    const r = view.getBoundingClientRect(), a = pop.parentNode.getBoundingClientRect(), full = pop.offsetHeight, below = r.bottom - m - (b.getBoundingClientRect().bottom + 5);
+    const h = Math.min(full, Math.max(below, Math.min(220, r.height - 2 * m)));
+    s.maxHeight = h + 'px';
+    s.left = Math.max(r.left + m, Math.min(a.left, r.right - m - pop.offsetWidth)) - a.left + 'px';
+    s.top = Math.min(b.getBoundingClientRect().bottom + 5, r.bottom - m - h) - a.top + 'px';
+  }
   const closeCtx = () => { ctx?.remove(); ctx = null; };
   function menu(label, tipText, key, build) {
     const b = btn(label + ' ▾', tipText, { 'data-key': key || null, 'aria-haspopup': 'true', 'aria-pressed': 'false', class: 'cv-mb' }), pop = el('div', { class: 'cv-pop', hidden: true, role: 'menu' });
     build(pop); const wrap = el('div', { class: 'cv-menu' }, b, pop);
-    b.onclick = () => { const was = openMenu?.pop === pop; closeMenus(); if (!was) { pop.hidden = false; press(b, true); openMenu = { pop, b }; reflect(); } };
+    b.onclick = () => { const was = openMenu?.pop === pop; closeMenus(); if (!was) { pop.hidden = false; press(b, true); openMenu = { pop, b }; reflect(); placeMenu(); } };
     return wrap;
   }
   const item = (text, key, onclick, extra = {}) => el('button', { type: 'button', role: 'menuitem', class: 'cv-mi', onclick, ...extra }, el('span', { text }), key ? el('kbd', { text: key }) : null);
@@ -209,7 +226,7 @@ export function mountApp(host, o = {}) {
     B.pose = el('div', { class: 'cv-menu', hidden: true });
     const poseBtn = btn('Pose ▾', 'Move the joints: a slider each, Home puts them back', { class: 'cv-mb', 'aria-haspopup': 'true', 'aria-pressed': 'false' });
     posePop = el('div', { class: 'cv-pop cv-posepop', hidden: true, role: 'dialog', 'aria-label': 'Pose' });
-    poseBtn.onclick = () => { const was = openMenu?.pop === posePop; closeMenus(); if (!was) { drawPose(); posePop.hidden = false; press(poseBtn, true); openMenu = { pop: posePop, b: poseBtn }; } };
+    poseBtn.onclick = () => { const was = openMenu?.pop === posePop; closeMenus(); if (!was) { drawPose(); posePop.hidden = false; press(poseBtn, true); openMenu = { pop: posePop, b: poseBtn }; placeMenu(); } };
     B.pose.append(poseBtn, posePop);
     B.sketch = btn('Sketch', 'Sketch over this view with a pen: lasso, sheets, kept for good with this model and version', { 'data-key': 'Shift+S', hidden: !o.sketchpad, onclick: () => sketchMode() });
     bar.append(B.measure, B.shot, B.sketch, B.pose);
@@ -230,9 +247,9 @@ export function mountApp(host, o = {}) {
     // full screen (full viewer only). Hidden where the browser does not allow it: a frame without allow="fullscreen", an iPhone
     if (ui === 'full' && document.fullscreenEnabled) {
       const isFull = () => !!document.fullscreenElement?.contains(host);      // also when the page put a wrapper round us in full screen
-      B.full = ibtn('full', 'Full screen (Esc to leave)', { 'aria-pressed': 'false', onclick: () => (isFull() ? document.exitFullscreen() : host.requestFullscreen()).catch((e) => flash('Full screen was refused: ' + e.message)) });
+      B.full = ibtn('full', 'Full screen (Esc to leave)', { class: 'cv-ib cv-fullbtn', 'aria-pressed': 'false', onclick: () => (isFull() ? document.exitFullscreen() : host.requestFullscreen()).catch((e) => flash('Full screen was refused: ' + e.message)) });
       document.addEventListener('fullscreenchange', () => press(B.full, isFull()));
-      corner.append(B.full);
+      B.full.append(el('span', { text: 'Full screen' })); corner.append(B.full);
     }
     try { const t = localStorage.getItem('cadview.theme'); requestAnimationFrame(() => setTheme(t || '')); } catch (e) { requestAnimationFrame(() => setTheme('')); }
   }
@@ -245,7 +262,8 @@ export function mountApp(host, o = {}) {
     el('div', { class: 'cv-allkeys' }, el('p', { text: MOUSE }), ...KEYS.map(([g, rows]) => el('section', {}, el('h3', { text: g }), grid(rows)))),
     el('p', { class: 'cv-kfoot' }, 'Same as Onshape, except ', el('i', { class: 'cv-own', text: '*' }), ' (this viewer only). ',
       el('button', { type: 'button', class: 'cv-link', onclick: (e) => { const all = keysPanel.classList.toggle('cv-all'); e.target.textContent = all ? 'Fewer keys' : 'All keys'; } }, 'All keys')));
-  function grid(rows) { return el('div', { class: 'cv-kgrid' }, ...rows.flatMap(([k, t, os]) => [el('kbd', { text: k }), el('span', {}, t, os ? null : el('i', { class: 'cv-own', text: '*', 'aria-label': 'this viewer only' }))])); }
+  // sketch keys only where there is a sketch mode (not on public pages)
+  function grid(rows) { return el('div', { class: 'cv-kgrid' }, ...rows.filter(([k]) => o.sketchpad || !/^(Shift\+S|Enter)$/.test(k)).flatMap(([k, t, os]) => [el('kbd', { text: k }), el('span', {}, t, os ? null : el('i', { class: 'cv-own', text: '*', 'aria-label': 'this viewer only' }))])); }
   view.append(keysPanel);
   function toggleKeys(on = keysPanel.hidden) { keysPanel.hidden = !on; press(B.keys, on); }
 
@@ -287,7 +305,7 @@ export function mountApp(host, o = {}) {
     const vname = (entry?.versions || []).find((x) => x.v === doc?.v)?.name || '';
     const req = { source: 'cadview', name: [title || 'model', doc?.v ? 'v' + doc.v : ''].filter(Boolean).join(' '), view: 'cadview', width_px: s.width, height_px: s.height, to_scale: !!s.pxPerUnit,
       px_per_mm: s.pxPerUnit || null, right: f.right, up: f.up, look: f.look, center_uv_mm: [dot(f.centre, f.right), dot(f.centre, f.up)], plane_point_mm: f.centre,
-      units: U(), model: title || '', version: doc?.v ?? null, version_name: vname, hidden: v.items.filter((it) => !it.on).map((it) => it.p.n),
+      units: U(), model: title || '', version: doc?.v ?? null, version_name: vname, hidden: v.items.filter((it) => !v.shown(it)).map((it) => it.p.n),
       section: v.state.axis && v.state.axis !== 'off' ? v.state.axis : null };
     return { req, blob: s.blob };
   }
@@ -386,10 +404,10 @@ export function mountApp(host, o = {}) {
     const list = [];
     if (it) {
       const what = parts.size > 1 ? `${parts.size} parts` : it.label || it.p.n;
-      list.push(item(`Hide ${what}`, 'Y', () => { for (const k of parts) v.items[k].on = false; sync(); closeCtx(); }));
-      list.push(item(`Isolate ${what}`, 'Shift+I', () => { closeCtx(); v.setSeeThrough(v.items.filter((x) => !parts.has(x.k)).map((x) => x.k), true); }));
+      list.push(item(`${v.under ? 'Show' : 'Hide'} ${what}${v.under ? ' again' : ''}`, 'Y', () => { for (const k of parts) v.items[k].on = v.under; sync(); closeCtx(); }));
+      list.push(item(`Isolate ${what}`, 'Shift+I', () => { closeCtx(); v.setSeeThrough(v.items.filter((x) => v.shown(x) && !parts.has(x.k)).map((x) => x.k), true); }));
       list.push(item(`Make ${what} see-through`, 'Shift+T', () => { closeCtx(); v.setSeeThrough([...parts], true); }));
-      list.push(item(`Show only ${what}`, '', () => { for (const x of v.items) x.on = parts.has(x.k); sync(); closeCtx(); v.fit(); }));
+      if (!v.under) list.push(item(`Show only ${what}`, '', () => { for (const x of v.items) x.on = parts.has(x.k); sync(); closeCtx(); v.fit(); }));
       list.push(item('Select the whole part', '', () => { v.setSelection([{ k: it.k, kind: 'part' }]); closeCtx(); }));
       if (e && e.kind === 'face' && e.type === 'p') list.push(item('Section through this face', '', () => { closeCtx(); sectionAt(e); }));
       if (e && (e.n || e.d)) list.push(item('Look at this face', 'N', () => { closeCtx(); lookAt(e); }));
@@ -399,7 +417,7 @@ export function mountApp(host, o = {}) {
     if (sel.length) list.push(item('Clear the selection', 'Space', () => { v.clearSelection(); closeCtx(); }));
     if (v.state.axis !== 'off') list.push(item('No section', 'Alt+0', () => { setAxis('off'); closeCtx(); }));
     ctx = el('div', { class: 'cv-pop cv-ctx', role: 'menu' }, ...list);
-    view.append(ctx);
+    ctx.style.maxHeight = r.height - 10 + 'px'; view.append(ctx);
     ctx.style.left = Math.max(4, Math.min(t.x - r.left, r.width - ctx.offsetWidth - 6)) + 'px'; ctx.style.top = Math.max(4, Math.min(t.y - r.top, r.height - ctx.offsetHeight - 6)) + 'px';
   });
 
@@ -479,8 +497,8 @@ export function mountApp(host, o = {}) {
     n.fill = () => { if (n.drawn) return; n.drawn = true; for (const k of n.kids.values()) drawNode(k, ul); for (const it of n.leaves) drawLeaf(it, ul); syncVis(); markTree(); };
     if (n.open) n.fill();
     tw.onclick = () => setOpen(n, !n.open);
-    vis.onclick = () => { const on = !n.all.every((it) => it.on); for (const it of n.all) it.on = on; sync(); };
-    nm.onclick = () => v.setSelection(n.all.filter((it) => it.on).map((it) => ({ k: it.k, kind: 'part' })));
+    vis.onclick = () => { const on = !n.all.every(v.shown); for (const it of n.all) it.on = on !== v.under; sync(); };
+    nm.onclick = () => v.setSelection(n.all.filter(v.shown).map((it) => ({ k: it.k, kind: 'part' })));
     nm.ondblclick = () => setOpen(n, !n.open);
     only.onclick = () => { for (const it of v.items) it.on = false; for (const it of n.all) it.on = true; sync(); v.fit(); };
   }
@@ -492,20 +510,29 @@ export function mountApp(host, o = {}) {
     vis.onclick = () => { it.on = !it.on; sync(); };
     nm.onclick = (e) => { const ref = { k: it.k, kind: 'part' }; if (e.shiftKey || e.metaKey || e.ctrlKey) v.toggle(ref); else v.setSelection([ref]); };
     ob.onclick = () => { for (const x of v.items) x.on = false; it.on = true; sync(); v.fit(); };
-    r.onpointerenter = () => { if (it.on) v.hover({ k: it.k, kind: 'part' }); }; r.onpointerleave = () => v.hover(null);
-    setVis(vis, it.on);
+    r.onpointerenter = () => { if (v.shown(it)) v.hover({ k: it.k, kind: 'part' }); }; r.onpointerleave = () => v.hover(null);
+    setVis(vis, v.shown(it));
   }
   const setVis = (b, on, some) => { if (!b) return; b.innerHTML = (on || some) ? ICON.eye : ICON.shut; b.classList.toggle('off', !on); b.classList.toggle('some', !!some && !on); b.setAttribute('aria-pressed', String(!!on)); };
   function setOpen(n, open) { n.open = open; if (open) n.fill(); n.ul.hidden = !open; n.tw.textContent = open ? '▾' : '▸'; n.tw.setAttribute('aria-expanded', String(open)); }
   function syncVis() {
-    for (const it of v.items) setVis(it.visBtn, it.on);
-    for (const n of nodes) if (n.vis) { const on = n.all.filter((it) => it.on).length; setVis(n.vis, on === n.all.length, on > 0); }
+    for (const it of v.items) setVis(it.visBtn, v.shown(it));
+    for (const n of nodes) if (n.vis) { const on = n.all.filter(v.shown).length; setVis(n.vis, on === n.all.length, on > 0); }
   }
-  function sync() { syncVis(); v.refresh(); }
+  function sync() { v.refresh(); syncVis(); }
+  // Upside down shows the hidden parts. Everything that shows or hides acts on the side being looked at: Y and the eyes
+  // send a part to the other side. When the last hidden part is shown again there is nothing left there, so it turns back.
+  function turnOver() { if (!v.setUnder(!v.under)) flash('Nothing is hidden, so there is nothing upside down'); }
+  function drawUnder() {
+    if (!B.flip) return; const n = v.under ? v.items.filter((it) => !it.on).length : 0;
+    press(B.flip, v.under); host.classList.toggle('cv-isunder', v.under); B.under.hidden = !v.under;
+    B.under.textContent = `Upside down: ${n} hidden ${n === 1 ? 'part' : 'parts'}. Y shows the selected one again.`;
+  }
+  v.on('side', (s) => { note.hidden = true; drawUnder(); syncVis(); if (s === 'empty') flash('Nothing is hidden any more: back the right way up'); });
   // Undo for showing, hiding and see-through (Ctrl+Z, Ctrl+Y or Ctrl+Shift+Z; the arrows above the tree), so a part
   // hidden by mistake can always be brought back. Every change of what is shown is kept, from any button or key.
   const visHist = { undo: [], redo: [], last: '', busy: false };
-  const visNow = () => { let st = ''; for (const it of v.items) st += it.on ? (it.see ? 'S' : '1') : '0'; return st; };
+  const visNow = () => { let st = ''; for (const it of v.items) st += it.on ? (it.see ? 'S' : '1') : (it.see ? 's' : '0'); return st; };
   function noteVis() {
     if (visHist.busy || !v.items.length) return;
     const now = visNow(); if (now === visHist.last) return;
@@ -518,7 +545,7 @@ export function mountApp(host, o = {}) {
     const from = redo ? visHist.redo : visHist.undo, to = redo ? visHist.undo : visHist.redo;
     if (!from.length) return flash(redo ? 'Nothing to redo' : 'Nothing to undo: hiding, showing and see-through can be undone');
     to.push(visHist.last); const st = from.pop();
-    visHist.busy = true; v.items.forEach((it, i) => { it.on = st[i] !== '0'; it.see = st[i] === 'S'; }); syncVis(); v.refresh(); visHist.busy = false;
+    visHist.busy = true; v.items.forEach((it, i) => { it.on = st[i] === '1' || st[i] === 'S'; it.see = st[i] === 'S' || st[i] === 's'; }); v.refresh(); syncVis(); visHist.busy = false;
     visHist.last = st; drawUndo();
   }
   function markTree() { const s = new Set(v.selection.map((r) => r.k)); for (const it of v.items) it.row?.classList.toggle('sel', s.has(it.k)); }
@@ -553,7 +580,7 @@ export function mountApp(host, o = {}) {
     mSec?.firstChild.classList.toggle('on', S.axis !== 'off');
     mDisp?.firstChild.classList.toggle('on', S.photo || S.explode > 0 || changes || !S.edges);
   }
-  v.on('change', () => { reflect(); saveHash(); noteVis(); });
+  v.on('change', () => { reflect(); saveHash(); noteVis(); drawUnder(); });
 
   // ---- view links: the view goes in the address bar (#view=...), so a link opens the same view
   let hashTimer = 0, restoring = false;
@@ -759,7 +786,7 @@ export function mountApp(host, o = {}) {
       if (sh) { const h = view.clientHeight * 0.1; act = () => v.pan(-ARROW[0] * h, -ARROW[1] * h); }
       else { const q = 5 * Math.PI / 180; act = () => v.turn(ARROW[0] * q, ARROW[1] * q); }
     }
-    else if (e.altKey) act = { KeyX: () => setAxis('x'), KeyY: () => setAxis('y'), KeyZ: () => setAxis('z'), Digit0: () => setAxis('off') }[c];
+    else if (e.altKey) act = { KeyX: () => setAxis('x'), KeyY: () => setAxis('y'), KeyZ: () => setAxis('z'), KeyG: () => v.ghostStep(), Digit0: () => setAxis('off') }[c];
     else if (sh && SHIFT_VIEW[c]) act = () => { v.section(null); v.view(SHIFT_VIEW[c]); };
     else if (ARROW) { const q = (sh ? 90 : 15) * Math.PI / 180; act = () => v.turn(ARROW[0] * q, ARROW[1] * q); }
     else if (sh) act = {
@@ -780,13 +807,13 @@ export function mountApp(host, o = {}) {
     if (act) { e.preventDefault(); act(); }
   }
   const selParts = () => new Set(v.selection.map((r) => r.k));
-  function hideSelected() { const s = selParts(); if (!s.size) return flash('Select a part, face or edge first, then press Y'); for (const k of s) v.items[k].on = false; sync(); }
+  function hideSelected() { const s = selParts(); if (!s.size) return flash('Select a part, face or edge first, then press Y'); for (const k of s) v.items[k].on = v.under; sync(); }      // upside down, Y shows it again
   function seeThrough() { const s = selParts(); if (!s.size) return flash('Select a part, face or edge first, then press Shift+T'); const on = ![...s].every((k) => v.items[k].see); v.setSeeThrough([...s], on); v.clearSelection(); }
   // Onshape's isolate: the selected parts stay solid, everything else goes see-through; again (or Esc) to leave
   function isolate() {
     if (v.items.some((it) => it.see)) return v.clearSeeThrough();
     const s = selParts(); if (!s.size) return flash('Select a part, face or edge first, then press Shift+I');
-    v.setSeeThrough(v.items.filter((it) => !s.has(it.k)).map((it) => it.k), true);
+    v.setSeeThrough(v.items.filter((it) => v.shown(it) && !s.has(it.k)).map((it) => it.k), true);
   }
   function openMenuNamed(m) { if (!m) return; const b = m.firstChild; if (b.getAttribute('aria-pressed') !== 'true') b.click(); }
   // Onshape's S opens a toolbar at the pointer: here, the right-click menu at the pointer

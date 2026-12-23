@@ -19,7 +19,7 @@ The current Penny has no belts, pulleys or gears. Each corner has two flat, ring
 | **Motors** | Eight CubeMars RO100, connected straight to the steering axis or wheel |
 | **Motor torque** | 4 N·m continuous, 12 N·m peak each (maker’s figures) |
 | **Motor controllers** | Eight mjbots moteus n1 |
-| **Battery** | 12 cells in series, 36 to 50.4 V |
+| **Battery** | 24 lithium-ion cells, 10 Ah, 36 to 50.4 V ([details](#the-battery)) |
 | **Foot pads** | Two, 18 mm plywood, each on four 50 kg load cells |
 
 </div>
@@ -49,7 +49,7 @@ Pick a view, then point at or tap a number.
 <button type="button" class="pn-pin" style="left:53%;top:88%" data-t="Air-filled tire" data-d="156 mm (6 in) across. It grips far better than the hard wheels on v3, and is the only suspension Penny has.">7</button>
 </div>
 <div class="pn-stage" data-stage="top" hidden><img src="/projects/img/penny-v4-cad-topdown.jpg" alt="The open frame from above, from the CAD model" loading="lazy">
-<button type="button" class="pn-pin" style="left:50%;top:18%" data-t="Battery" data-img="/projects/img/penny-v4-open-spatial.jpg" data-d="12 lithium-ion cells in series: 50.4 V full, 36 V empty. This end is the front.">1</button>
+<button type="button" class="pn-pin" style="left:50%;top:18%" data-t="Battery" data-img="/projects/img/penny-v4-battery-open.jpg" data-d="24 lithium-ion cells, 10 Ah: 50.4 V full, 36 V empty. This end is the front.">1</button>
 <button type="button" class="pn-pin" style="left:50%;top:83%" data-t="Control board" data-img="/projects/img/penny-v4-board.jpg" data-d="Reads your feet, the radio and the motion sensor, and commands all eight motors. The Electronics tab takes it apart.">2</button>
 <button type="button" class="pn-pin" style="left:19%;top:19%" data-t="Wheel module" data-img="/projects/img/penny-v4-corner.jpg" data-d="One of four, 450 mm apart. All four are the same design.">3</button>
 <button type="button" class="pn-pin" style="left:34%;top:37%" data-t="Aluminum frame" data-img="/projects/img/penny-v4-open-spatial.jpg" data-d="625 mm (24.6 in) square. Material is cut away between the corners to save weight.">4</button>
@@ -61,6 +61,55 @@ Pick a view, then point at or tap a number.
 Open the parts list to hide pieces, or slice through the model.
 
 <div class="pn-box pn-3d pn-wide" data-src="/projects/cad/penny-v4.cvz"><div class="pn-row"><p>The full CAD model, a 5.7 MB download.</p><button type="button" class="pn-btn">Load the 3-D model</button></div></div>
+
+<div class="pn-split">
+<div>
+
+## The battery
+
+| | |
+|---|---|
+| **Cells** | 24 Molicel P50B, a 21700 size (about 21 mm across, 70 mm long) |
+| **Layout** | 12 pairs in series (12S2P) |
+| **Voltage** | 50.4 V full, 43.2 V nominal, 36 V empty |
+| **Capacity** | 10 Ah, about 430 Wh |
+| **Weight** | About 1.7 kg (3.7 lb) for the cells alone, from the maker’s figure |
+
+A ready-made e-bike pack, bought in 2026, in a 3D-printed box that bolts into the front of the frame. Two cells side by side share the current, and twelve of those pairs add up to the voltage. A full charge stops at 50.4 V, below the 54 V that the motor controllers can take.
+
+</div>
+<div>
+
+![The green battery pack sitting in its open black box, with its thick red and black wires and a yellow plug.](/projects/img/penny-v4-battery-open.jpg)
+
+*The pack in its box, lid off. December 2026.*
+
+</div>
+</div>
+
+<div class="pn-cards">
+<div class="pn-card">
+
+![The battery pack out of its box on a workbench.](/projects/img/penny-v4-battery-pack.jpg)
+
+**The pack** Out of its box, December 2026.
+
+</div>
+<div class="pn-card">
+
+![The anti-spark switch inside the box, wrapped in black plastic, with its label showing.](/projects/img/penny-v4-battery-switch.jpg)
+
+**Anti-spark switch** Made by Flipsky and rated for 100 A continuous. It brings the power on without a spark.
+
+</div>
+<div class="pn-card">
+
+![The closed battery box with its screen on and its power button lit blue.](/projects/img/penny-v4-battery-closed.jpg)
+
+**The closed box** The lid holds the power button and a small screen with voltage and charge. Photo from 2025.
+
+</div>
+</div>
 
 <div class="pn-split">
 <div>

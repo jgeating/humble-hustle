@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humble Hustle Motor Controller Library</title>
+<meta name="claude:search" content="An interactive explorer of motor controllers for robots: current, voltage, size, data bus, encoder inputs, control rates and price, with a gallery, a table and the source of every value.">
+<link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="mobile.css">
+<!-- Made from common/template. Only the CFG below is this library's own: fields, presets, colours, card, detail. -->
+<div class="app">
+<header><h1>Motor Controller <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Plot</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
+<div class="card" id="side"><h2>Click a point</h2><p class="legend">Every value cites its source.</p></div></main>
+<div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
+</div><div id="tip" hidden></div>
+<script>
+"use strict";
+const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NICE = (k) => { const t = String(k ?? "unknown").replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
+const D = (k) => (r) => r.derived && r.derived[k];
+// pictures: local thumbnails (thumbs.json {by_id, img, src}); full-size photos in each record (r.photos)
+let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
+const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
+// short names: they must fit the filter pane
+const KIND = { compact_foc: "Compact, for joints", servo_drive: "Servo drive", vesc: "VESC", mobile_base: "Robot wheels", multi_axis: "Several motors", unknown: "Not stated" };
+const KC = { compact_foc: "#3b7be0", servo_drive: "#14a596", vesc: "#e08a3b", mobile_base: "#8d6e4a", multi_axis: "#a35bd6", unknown: "#9aa4a0" };
+const FORM = { open_board: "Open board", cased: "In a case", plug_in: "Plugs into your board", ring: "On the motor's back", unknown: "Not stated" };
+const AV = { for_sale: "", preorder: "pre-order", announced: "announced", discontinued: "no longer made", unknown: "" };
+const BAS = { peak: "peak of the sine", rms: "rms", dc: "battery side" };
+const yes = (v, y = "yes", no = "no") => v === true ? y : v === false ? no : typeof v === "string" ? v : null, L = (a) => Array.isArray(a) ? a.filter(Boolean).join(", ") || null : a || null;
+const both = (v, m) => m.toLowerCase().startsWith(v.toLowerCase()) ? m : v + " " + m, who = (r) => both(r.vendor, r.name), j = (a) => a.filter(Boolean).join(" · ");
+const VAL = (r, k) => typeof r[k] === "number" ? n(r[k], (CFG.fields[k] || [])[1]) : E(typeof r[k] === "boolean" ? (r[k] ? "yes" : "no") : NICE(L(r[k])));
+const BASIS_TABLE = (r) => { const s = r.sources || []; return Object.entries(r.field_src || {}).filter(([k]) => r[k] != null).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${VAL(r, k)}</td><td>${s[i] ? `<a href="${E(s[i].url)}" target="_blank">${E((s[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join(""); };
+const UNITS = { mohm: "mΩ", ohm: "Ω", uH: "µH", C: "°C", K: "°C", degC: "°C", "N.m": "N·m", Nm: "N·m" };
+const EXTRA = (r) => (r.specs_extra || []).map((e) => [NICE(e.key).replace(/\bvesc\b/gi, "VESC").replace(/\b(kv|rms|dc|bemf)\b/gi, (m) => m.toUpperCase()), `${typeof e.value === "number" ? n(e.value) : e.value} ${UNITS[e.unit] || e.unit || ""}${e.basis ? " (" + e.basis + ")" : ""}`]);
+const FILES = (r) => (r.drawings || []).map((d) => `<a href="${E(d.url)}" target="_blank">${/step|stp|cad/i.test((d.kind || "") + d.url) ? "CAD model" : "Drawing"}</a>`).join(" · ");
+const PANE = (r, sub, rows) => { const t = rows.concat(EXTRA(r)).filter(([, v]) => v).map(([k, v]) => `<tr><td>${E(k)}</td><td>${E(v)}</td></tr>`).join("");
+  return `<h2>${E(who(r))}</h2><p>${E(j(sub))}</p>${t ? `<table>${t}</table>` : ""}${FILES(r) ? `<p>${FILES(r)}</p>` : ""}${r.notes ? `<p>${E(r.notes)}</p>` : ""}
+      <details><summary>Each value and its source</summary><table>${BASIS_TABLE(r)}</table></details>
+      ${doubtsHTML(r)}`; };
+const BUY = (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
+                      url: ((r.sources || [])[(r.field_src || {}).price_usd] || (r.sources || [])[0] || {}).url, note: j([r.price_date && "price " + r.price_date, r.moq > 1 && "at least " + n(r.moq)]) });
+const kind = (r) => KIND[r.category] || "Not stated", form = (r) => FORM[r.form] || "Not stated", known = (t) => t === "Not stated" ? null : t, X = (r) => r.derived || {};
+const volt = (r) => r.V_max == null ? null : r.V_min != null ? `${n(r.V_min)} to ${n(r.V_max, "V")}` : `up to ${n(r.V_max, "V")}`;
+const amps = (r) => j([r.I_cont_A != null && n(r.I_cont_A, "A"), r.I_peak_A != null && n(r.I_peak_A, "A peak")]);
+const size = (r) => r.size_x_mm != null && r.size_y_mm != null ? [r.size_x_mm, r.size_y_mm, r.size_z_mm].filter((v) => v != null).map((v) => n(v)).join(" × ") + " mm" : null;
+const BUSES = ["EtherCAT", "CAN FD", "CAN", "Ethernet", "RS-485", "UART", "USB"], bus = (r) => BUSES.find((b) => (r.bus || []).includes(b)) || ((r.bus || []).length ? "Other" : "Not stated");
+window.CFG = {
+  data: "controllers.json", rows: "controllers",
+  stamp: (m) => `${m.n.toLocaleString("en-US")} controllers · ${m.n_vendors} makers · built ${m.built}`,
+  fields: { I_cont_A: ["Continuous current, as stated", "A", (r) => r.I_cont_A], I_peak_A: ["Peak current, as stated", "A", (r) => r.I_peak_A], I_cont_pk_A: ["Continuous, peak of the sine", "A", D("I_cont_pk_A")], I_peak_pk_A: ["Burst, peak of the sine", "A", D("I_peak_pk_A")], I_cont_cooled_A: ["Continuous with a heatsink", "A", (r) => r.I_cont_cooled_A],
+            V_max: ["Highest voltage", "V", (r) => r.V_max], V_min: ["Lowest voltage", "V", (r) => r.V_min], price_usd: ["Price", "USD", (r) => r.price_usd], usd_per_A: ["Price per continuous amp", "USD/A", D("usd_per_A")], volume_cm3: ["Volume", "cm³", D("volume_cm3")], A_per_cm3: ["Continuous current per volume", "A/cm³", D("A_per_cm3")],
+            mass_g: ["Weight", "g", (r) => r.mass_g], size_x_mm: ["Length", "mm", (r) => r.size_x_mm], size_y_mm: ["Width", "mm", (r) => r.size_y_mm], size_z_mm: ["Height", "mm", (r) => r.size_z_mm], P_cont_W: ["Continuous power", "W", (r) => r.P_cont_W], n_axes: ["Motors per board", "", (r) => r.n_axes],
+            pwm_kHz: ["Switching", "kHz", (r) => r.pwm_kHz], current_loop_kHz: ["Current loop", "kHz", (r) => r.current_loop_kHz], current_bandwidth_kHz: ["Current bandwidth", "kHz", (r) => r.current_bandwidth_kHz], position_loop_kHz: ["Position loop", "kHz", (r) => r.position_loop_kHz], n_encoders: ["Encoders at once", "", (r) => r.n_encoders],
+            temp_max_C: ["Hottest it runs", "°C", (r) => r.temp_max_C], n_fields: ["Numbers on file", "", D("n_fields")] },
+  presets: [["Current vs volume", "volume_cm3", "I_cont_A", true, true], ["Price vs current", "I_cont_A", "price_usd", true, true], ["Current vs voltage", "V_max", "I_cont_A", true, true], ["Peak vs continuous current", "I_cont_A", "I_peak_A", true, true], ["Current vs weight", "mass_g", "I_cont_A", true, true], ["Current loop vs price", "price_usd", "current_loop_kHz", true, true]],
+  picks: true,
+  group: { label: "Kind", order: Object.values(KIND), get: kind, colors: Object.fromEntries(Object.entries(KC).map(([k, c]) => [KIND[k], c])) },
+  facet: { label: "Data bus", order: [...BUSES, "Other", "Not stated"], get: bus },
+  colorBy: [{ label: "Data bus", get: bus }, { label: "Shape", get: form }, { label: "Firmware", get: (r) => r.open_firmware === true ? "Open" : r.open_firmware === false ? "Closed" : "Not stated" }, { label: "Country", get: (r) => r.country || "unknown" }],
+  noun: "controllers",
+  buy: BUY,
+  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(kind(r))}</div>`}<b>${E(who(r))}</b><span>${E(j([amps(r), volt(r)])) || "no figures yet"}</span>`,
+  gallery: { first: false, noun: "controllers", famNoun: "controller lines", wait: () => TH, none: "No picture yet",
+             pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
+             title: (r) => E(who(r)),
+             lines: (r) => [E(amps(r) || "current not published"), E(j([volt(r), known(bus(r)), AV[r.availability]])), r.price_usd != null ? "$" + n(r.price_usd) : "no price"],
+             famLines: (g) => [`${g.length} version${g.length > 1 ? "s" : ""}`, E([...new Set(g.map(kind))].join(", "))],
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${kind(r)} ${form(r)} ${L(r.bus) || ""} ${r.protocol || ""} ${L(r.encoder_inputs) || ""} ${L(r.motor_types) || ""}`,
+             sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.I_cont_A || 0) - (b.I_cont_A || 0) },
+  family: (r) => both(r.vendor, r.family || r.name.split(/[\s-]/)[0]),
+  hollow: (r) => r.tier !== "T4",
+  legend: "Filled = two websites agree · hollow = one source. Makers rate current differently: the pane says how.",
+  tip: (r) => `<b>${E(who(r))}</b><br>${E(j([known(kind(r)), known(bus(r)), AV[r.availability]]))}<br>${E(j([amps(r), volt(r), r.price_usd != null && "$" + n(r.price_usd)]))}`,
+  detail: (r) => PANE(r, [known(kind(r)), known(form(r)), AV[r.availability], r.country], [
+      ["Voltage", volt(r)], ["Continuous current", r.I_cont_A != null && n(r.I_cont_A, "A") + (BAS[r.I_basis] ? ", " + BAS[r.I_basis] : ", rms or peak not stated")], ["Under these conditions", r.I_cont_condition], ["With a heatsink", r.I_cont_cooled_A != null && n(r.I_cont_cooled_A, "A")], ["Peak current", r.I_peak_A != null && n(r.I_peak_A, "A")],
+      ["Continuous power", r.P_cont_W != null && n(r.P_cont_W, "W")], ["Motors", r.n_axes > 1 && n(r.n_axes) + " at once"], ["Motor types", L(r.motor_types)], ["Controls", L(r.modes)], ["Data bus", j([L(r.bus), r.protocol])],
+      ["Encoder on board", yes(r.encoder_onboard)], ["Encoder inputs", L(r.encoder_inputs)], ["Encoders at once", r.n_encoders != null && n(r.n_encoders)], ["Runs without an encoder", yes(r.sensorless)], ["Motor temperature input", yes(r.motor_temp_input)],
+      ["Loops", j([r.current_loop_kHz != null && "current " + n(r.current_loop_kHz, "kHz"), r.position_loop_kHz != null && "position " + n(r.position_loop_kHz, "kHz"), r.pwm_kHz != null && "switching " + n(r.pwm_kHz, "kHz")])],
+      ["Safety stop", r.safety], ["Holding brake output", yes(r.brake_output)], ["Braking energy", r.regen], ["Tunes itself", yes(r.auto_tune)], ["Open firmware", yes(r.open_firmware)], ["Open hardware", yes(r.open_hardware)], ["Software", r.software], ["Size", size(r)], ["Weight", r.mass_g != null && n(r.mass_g, "g")], ["Sealing", r.ip]]),
+  table: ["V_max", "I_cont_A", "I_peak_A", "volume_cm3", "mass_g", "current_loop_kHz", "price_usd"],
+};
+</script>
+<script src="linked.js"></script>
+<script src="role.js"></script>
+<script src="scatter.js"></script>
+<script src="gallery.js"></script>
+<script src="mobile.js"></script>

@@ -2,28 +2,28 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-49 drops · 11 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+50 drops · 11 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
 | space | status | drops | by | last | pages read | queries | new records | saturated last time |
 |---|---|---|---|---|---|---|---|---|
-| distributors | not searched | 0 | – | – | 0 | 0 | 0 | – |
 | marketplaces | not searched | 0 | – | – | 0 | 0 | 0 | – |
-| makers-tw-jp | searched | 14 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 4230 | 23 | 7058 | no |
-| makers-cn | searched | 3 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 737 | 7 | 1929 | no |
+| distributors | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-22 | 90 | 1 | 35 | no |
 | fans-pq-curves | searched | 11 | claude-subagent (claude-opus-5-5) | 2026-12-16 | 0 | 11 | 0 | no |
 | fans-delta-pq | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 0 | 1 | 0 | no |
 | pq-curve | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-17 | 76 | 1 | 0 | no |
 | zfill-l0 | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 36 | 1 | 0 | no |
 | zfill-pq-gdstime-ystech | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 6 | 2 | 0 | no |
 | zfill-pq-protechnic-evercool | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 114 | 2 | 0 | yes |
-| makers-west | searched | 16 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-17 | 2659 | 28 | 6190 | no |
+| makers-tw-jp | searched | 15 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6) | 2026-12-22 | 4930 | 24 | 7538 | no |
+| makers-cn | searched | 4 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6) | 2026-12-22 | 1007 | 8 | 2049 | no |
+| makers-west | searched | 17 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-22 | 4959 | 29 | 6750 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
 
-distributors, marketplaces
+marketplaces
 
 ## Makers found via AliExpress (two-stage: find on AliExpress, then go direct)
 
@@ -31,56 +31,109 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 | maker | first seen | AliExpress listings | stage 2 | sites read | got | by |
 |---|---|---|---|---|---|---|
+| Akasa | 2026-12-22 | 0 | blocked | akasa.co.uk | 3 records | claude-subagent (claude-opus-5-6) |
 | Asia Vital Components (AVC) | 2026-12-15 | 0 | blocked | avc.co | nothing | claude-subagent (claude-opus-5-5) |
+| Fractal Design | 2026-12-22 | 0 | blocked | fractal-design.com | 10 records | claude-subagent (claude-opus-5-6) |
+| HAVN | 2026-12-22 | 0 | no_site | – | 3 records | claude-subagent (claude-opus-5-6) |
 | Mechatronics Fan Group | 2026-12-15 | 0 | blocked | mechatronics.com | nothing (robots.txt and sitemap read: 1044 product URLs incl. 8 DC cross-flow fans MXF series) | claude-subagent (claude-opus-5-5) |
 | Noctua | 2026-12-15 | 1 | blocked | noctua.at | L1 via distributor and maker datasheets hosted by it | claude-subagent (claude-opus-5-5) |
+| PCCooler | 2026-12-22 | 0 | no_site | – | 3 records | claude-subagent (claude-opus-5-6) |
+| Scythe | 2026-12-22 | 0 | no_site | – | 3 records | claude-subagent (claude-opus-5-6) |
+| Seasonic | 2026-12-22 | 0 | no_site | – | 3 records | claude-subagent (claude-opus-5-6) |
+| SilverStone | 2026-12-22 | 0 | blocked | silverstonetek.com | 3 records | claude-subagent (claude-opus-5-6) |
+| be quiet! | 2026-12-22 | 0 | partial | bequiet.com | 23 records | claude-subagent (claude-opus-5-6) |
 | Micronel AG | 2026-12-15 | 0 | partial | micronel.com | 55 records L1 minus noise for 41; 14 spec sheets with noise and vector P-Q | claude-subagent (claude-opus-5-5) |
 | Ningbo Wonsmart Motor Fan | 2026-12-15 | 0 | partial | wonsmart.com.cn, wonsmart.com | 44 blower records (L1 complete 24), 30 printed P-Q tables | claude-subagent (claude-opus-5-5) |
 | Pelonis Technologies | 2026-12-15 | 1 | partial | catalog.pelonistechnologies.com | P-Q curves for 963 DC axial rows from the Intelligent Motion brochure | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) |
 | Shenzhen Gdstime Technology Co., Ltd. | 2026-12-15 | 0 | partial | gdstime.com | 1036 DC fan/blower rows with L1 from 60 raster tables | claude-subagent (claude-opus-5-5) |
+| Thermaltake | 2026-12-22 | 0 | partial | thermaltake.com | 10 records | claude-subagent (claude-opus-5-6) |
 | Wakefield Thermal | 2026-12-15 | 0 | partial | wakefieldthermal.com | 37 DC blowers L1 complete | claude-subagent (claude-opus-5-5) |
 | Yen Sun Technology (Y.S. Tech) | 2026-12-15 | 0 | partial | ystechusa.com | 720 DC fans/blowers via the US arm | claude-subagent (claude-opus-5-5) |
+| AC Infinity | 2026-12-22 | 0 | done | acinfinity.com | 5 records | claude-subagent (claude-opus-5-6) |
+| Alphacool | 2026-12-22 | 0 | done | shop.alphacool.com | 17 records | claude-subagent (claude-opus-5-6) |
+| Antec | 2026-12-22 | 0 | done | antec.com | 4 records | claude-subagent (claude-opus-5-6) |
+| Arctic | 2026-12-22 | 0 | done | arctic.de | 56 records | claude-subagent (claude-opus-5-6) |
+| Asus | 2026-12-22 | 0 | done | asus.com | 9 records | claude-subagent (claude-opus-5-6) |
 | Comair Rotron | 2026-12-15 | 0 | done | comairrotron.com | catalogue + product pages, vector P-Q | claude-subagent (claude-opus-5-5) |
+| Cooler Master | 2026-12-22 | 0 | done | coolermaster.com | 12 records | claude-subagent (claude-opus-5-6) |
+| Corsair | 2026-12-22 | 0 | done | corsair.com | 35 records | claude-subagent (claude-opus-5-6) |
+| DeepCool | 2026-12-22 | 0 | done | deepcool.com | 28 records | claude-subagent (claude-opus-5-6) |
+| Enermax | 2026-12-22 | 0 | done | enermax.com | 1 records | claude-subagent (claude-opus-5-6) |
+| Gigabyte | 2026-12-22 | 0 | done | gigabyte.com | 5 records | claude-subagent (claude-opus-5-6) |
+| HYTE | 2026-12-22 | 0 | done | hyte.com | 2 records | claude-subagent (claude-opus-5-6) |
+| ID-Cooling | 2026-12-22 | 0 | done | idcooling.com.cn | 18 records | claude-subagent (claude-opus-5-6) |
+| Jonsbo | 2026-12-22 | 0 | done | jonsbo.com | 13 records | claude-subagent (claude-opus-5-6) |
+| Lian Li | 2026-12-22 | 0 | done | lian-li.com | 19 records | claude-subagent (claude-opus-5-6) |
+| Noiseblocker | 2026-12-22 | 0 | done | blacknoise.com | 53 records | claude-subagent (claude-opus-5-6) |
+| NZXT | 2026-12-22 | 0 | done | nzxt.com | 14 records | claude-subagent (claude-opus-5-6) |
 | Oriental Motor | 2026-12-15 | 0 | done | catalog.orientalmotor.com | 210 DC fans/blowers, L1 198 | claude-subagent (claude-opus-5-5) |
 | Orion Fans | 2026-12-15 | 0 | done | orionfans.com | 791 DC records, L1 complete 779; P-Q charts raster | claude-subagent (claude-opus-5-5) |
+| Phanteks | 2026-12-22 | 0 | done | phanteks.com | 8 records | claude-subagent (claude-opus-5-6) |
 | Qualtek Electronics Corp. | 2026-12-15 | 0 | done | qualtekusa.com | 534 DC axial fan records with L1 from the store API | claude-subagent (claude-opus-5-5) |
+| Raijintek | 2026-12-22 | 0 | done | raijintek.com | 4 records | claude-subagent (claude-opus-5-6) |
 | Same Sky | 2026-12-15 | 0 | done | sameskydevices.com | 2069 DC fans/blowers L1 complete | claude-subagent (claude-opus-5-5) |
 | SEPA Europe GmbH | 2026-12-15 | 0 | done | sepa-europe.com | 163 DC fans/blowers with L1 | claude-subagent (claude-opus-5-5) |
+| SPAL Automotive | 2026-12-22 | 0 | done | spal.com | 169 records | claude-subagent (claude-opus-5-6) |
+| Thermalright | 2026-12-22 | 0 | done | thermalright.com | 63 records | claude-subagent (claude-opus-5-6) |
+| Titan | 2026-12-22 | 0 | done | titan-cd.com | 358 records | claude-subagent (claude-opus-5-6) |
+| WINSINN | 2026-12-22 | 0 | done | winsinn.com | 58 records | claude-subagent (claude-opus-5-6) |
 | XINRUILIAN SCIENCE&TECHNOLOGY CO.,LTD. (X-Fan) | 2026-12-15 | 0 | done | x-fan.com | 849 DC fan/blower rows, 83 P-Q curves | claude-subagent (claude-opus-5-5) |
 | YS Tech USA | 2026-12-15 | 0 | done | ystechusa.com | 720 records | claude-subagent (claude-opus-5-5) |
 
-17 makers seen on AliExpress; 0 not yet chased directly.
+48 makers seen on AliExpress; 0 not yet chased directly.
 
 ## Blocked by the site (recorded, never retried another way)
 
 | host | why (latest) | when | drops |
 |---|---|---|---|
+| akasa.co.uk | akasa.co.uk: robots.txt | 2026-12-22 | 1 |
+| alza.cz | www.alza.cz: HTTP 403 on | 2026-12-22 | 1 |
+| assets.lcsc.com | assets.lcsc.com: robots.txt (pictures not used) | 2026-12-22 | 1 |
 | avc.co | Imperva/Incapsula bot challenge page (noindex, JS resource), no content to a scripted fetch | 2026-12-15 | 1 |
 | avcfan.com | site suspended page ('站点已暂停') | 2026-12-15 | 1 |
+| azerty.nl | www.azerty.nl: HTTP 403 on | 2026-12-22 | 1 |
+| bequiet.com | www.bequiet.com: HTTP 429 on | 2026-12-22 | 1 |
+| caseking.de | www.caseking.de: HTTP 403 on | 2026-12-22 | 1 |
 | catalog.orientalmotor.com | catalog.orientalmotor.com: HTTP 429 on the 38th item page at 1 request/1.1 s; stopped for the run (only 37 pages and 1 chart image fetched) | 2026-12-17 | 1 |
 | catalog.pelonistechnologies.com | catalog.pelonistechnologies.com: not refetched (HTTP 429 earlier today; SEARCHED.md lists it blocked) | 2026-12-15 | 2 |
 | cdn-reichelt.de | and 17 more Noctua datasheets (NF-F12 industrialPPC, NF-P14s/P14r redux, NF-R8 redux, NF-S12A, NF-S12B redux): browser-check page after ~30  | 2026-12-15 | 1 |
+| cn.msi.com | cn.msi.com: HTTP 403 on | 2026-12-22 | 1 |
+| computeruniverse.net | www.computeruniverse.net: HTTP 403 on | 2026-12-22 | 1 |
+| conrad.com | www.conrad.com: HTTP 403 on | 2026-12-22 | 1 |
+| coolerguys.com | www.coolerguys.com: HTTP 429 on | 2026-12-22 | 1 |
 | datasheets.ibselectronics.com | HTTP 403 'Enable JavaScript and cookies' (bot wall) | 2026-12-15 | 1 |
+| ekwb.com | www.ekwb.com: HTTP 403 on | 2026-12-22 | 1 |
+| endorfy.com | endorfy.com: HTTP 429 on | 2026-12-22 | 1 |
+| fractal-design.com | www.fractal-design.com: robots.txt | 2026-12-22 | 1 |
 | geizhals.eu | HTTP 403 | 2026-12-15 | 1 |
 | img.ebmpapst.com | HTTP 404 (listed in the product search, file missing) | 2026-12-15 | 1 |
+| in-win.com | www.in-win.com: HTTP 403 on | 2026-12-22 | 1 |
 | jamicon.com.tw | connection timeout from our network (DNS resolves; no TCP answer on 80/443) - network, not a refusal; maker site not read | 2026-12-15 | 1 |
 | jamicon.teapo.com | TLS connection reset (http answers 404) | 2026-12-15 | 1 |
 | kaimei.com.tw | connection timeout from our network | 2026-12-15 | 1 |
 | koffler.com | 404 (gone) | 2026-12-15 | 1 |
-| mechatronics.com | Cloudflare 'Sorry, you have been blocked' (403) to a scripted fetch; product pages and /pdf/ datasheets on the same host not used. Unblock:  | 2026-12-15 | 1 |
+| mechatronics.com | Cloudflare 'Sorry, you have been blocked' (403) to a scripted fetch; product pages and /pdf/ datasheets on the same host not used. Unblock:  | 2026-12-15, 2026-12-22 | 2 |
 | micronel.com | spec sheets, operating manuals and CAD: 'These documents require a registered account' (login wall; not attempted) | 2026-12-15 | 1 |
+| montechpc.com | www.montechpc.com: HTTP 403 on | 2026-12-22 | 1 |
 | mouser.com | 'Access to this page has been denied' (bot wall) | 2026-12-15 | 3 |
+| newark.com | www.newark.com: HTTP 403 on | 2026-12-22 | 1 |
 | nidec.com | 404 (old site path gone) | 2026-12-15 | 1 |
-| noctua.at | HTTP 429 Vercel Security Checkpoint (JavaScript browser challenge) on every request; the whole maker site is closed to scripted fetches | 2026-12-15 | 1 |
+| noctua.at | HTTP 429 Vercel Security Checkpoint (JavaScript browser challenge) on every request; the whole maker site is closed to scripted fetches | 2026-12-15, 2026-12-22 | 2 |
 | orientalmotor.co.jp | HTTP 403 Cloudflare 'Just a moment...' challenge; orientalmotor.co.jp not used further | 2026-12-15 | 1 |
+| pccasegear.com | www.pccasegear.com: HTTP 403 on | 2026-12-22 | 1 |
 | pdf.directindustry.com | HTTP 403 to a scripted fetch | 2026-12-15 | 1 |
 | product.minebeamitsumi.com | 404 (20 series have no public PDF; their L1 comes from the series page) | 2026-12-15 | 1 |
+| quietpc.com | www.quietpc.com, highflow.nl, www.aquatuning.com, www.arrow.com, www.jameco.com, www.gskill.com, www.sharkoon.com: robots.txt | 2026-12-22 | 1 |
 | sanyodenki.com | HTTP 403 to a scripted fetch | 2026-12-15 | 1 |
+| scan.co.uk | www.scan.co.uk: HTTP 403 on | 2026-12-22 | 1 |
 | search.ebmpapst.com | HTTP 403 (the site's own /search/products handler is public and was used instead) | 2026-12-15 | 1 |
+| silverstonetek.com | www.silverstonetek.com: HTTP 403 on | 2026-12-22 | 1 |
 | static6.arrow.com | HTTP/2 stream error then timeout (our tools or the host) | 2026-12-15 | 1 |
+| tme.eu | www.tme.eu: HTTP 403 on | 2026-12-22 | 1 |
 | us.media.yidingyi.com.cn | (Wonsmart drawing images and datasheets): 403 to scripts in round 1; not retried | 2026-12-15 | 2 |
 | wakefieldthermal.com | and  HTTP 418 to a scripted fetch (bot filter); its datasheets (content/data_sheets/*.pdf) on the same host not tried | 2026-12-15 | 1 |
 | wonsmart.com.cn | robots.txt now says Crawl-delay: 2200 (s); stopped after one product page | 2026-12-15 | 1 |
+| xigmatek.com | www.xigmatek.com: HTTP 403 on | 2026-12-22 | 1 |
 | ystech.com.tw | robots.txt disallows ClaudeBot; not fetched (per brief) | 2026-12-15 | 2 |
 
 ## Blocked by our own network or tools (may be retried from a session with open network)
@@ -91,45 +144,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ## How far each space went
 
-### makers-tw-jp (searched)
+### distributors (searched)
 
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_20261215**: 48 pages, 72 new records, saturated no. Trial: Sunon (one 124-page maker catalogue, 8 frame tables) and Delta (35 product pages + spec PDFs). Far from saturated: Sunon has ~420 more catalogue rows, Delta's finder hides most series, and AVC/Adda/Yate Loon/Nidec/San Ace/Minebea are untouched.
-  Queries (4): Delta Electronics DC axial fan datasheet AFB0812 specification table CFM dBA · Sunon MagLev fan series specification table 40x40x10 MF40100V CFM dB(A) site:sunon.com · Sunon DC brushless fan catalog PDF MagLev Vapo 40x40x10 60x60x25 80x80x25 performance table · Delta Electronics DC fan catalogue PDF AFB EFB FFB series 40x40 60x60 80x80 120x120 CFM dB-A
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_adda_20261215**: 150 pages, 582 new records, saturated yes. ADDA DC fan and blower range finished from the maker's own series tables: 582 models (502 axial 17-172 mm, 80 blowers), all L1. Option columns (IP52/55/68, GR487, RD, FG, PWM) are options on a row, not separate parts: listed in notes. No P-Q curves on the maker's site.
-  Queries (1): ADDA product catalogue (maker site), every DC fan and blower series table
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_avc_20261215**: 4 pages, 0 new records, saturated no. AVC not reached: own site bot-walled, avcfan.com suspended, no catalogue PDF found.
-  Queries (1): AVC Asia Vital Components DC fan catalogue pdf DS08025 specification table CFM dBA
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_delta_20261215**: 1280 pages, 1129 new records, saturated yes. Delta's whole fan range on delta-fan.com read from the sitemap: 1135 models with attribute tables (959 axial incl. 25-250 mm, 176 blowers), 134 EOL pages without specs, 5 motors skipped, 1 >250 mm skipped. L1 complete for all 1135. No P-Q curves: spec PDFs are raster scans. Saturated for delta-fan.com (sitemap enumerated).
-  Queries (1): Delta Electronics fan sitemap (delta-fan.com/pub/sitemap.xml), every product page
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_evercool_20261215b**: 84 pages, 341 new records, saturated yes. Evercool (TW) whole public DC fan range from the maker's own pages: 341 models (328 axial 17-140 mm incl. 40x56/60x56 counter-rotating PWM, 13 blowers 51.5-97.5 mm), all L1. Series charts give noise as an upper bound ('< 25.0 dBA'), filed as the bound with flag upper_bound:noise_dBA. Bearing is an order option ('X' in the model) so left null on series rows. P-Q charts raster only. AC fans and Ufan units skipped. Saturated for evercool.com.tw (sitemap enumerated, category pages agree).
-  Queries (1): Evercool sitemap (evercool.com.tw/en/product.xml), every DC fan, blower, PWM, IP68 and USB fan page
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_kaimei-jamicon_20261215b**: 250 pages, 725 new records, saturated no. Jamicon (Kaimei Electronic, TW): maker's own jamicon.com.tw/kaimei.com.tw time out from our network, so the range came from the Jamicon catalogue sheets (pages 2-x/3-x of the maker's DC fan catalogue) linked on jamicon.net: 700 rows from 64 DC and blower sheets read off each sheet's own vector table grid, plus 25 web-table-only rows; 725 records (712 axial 25-200 mm, 13 blowers), all L1. P-Q for 233 rows from 21 sheets' vector charts, scale fixed by the table (curve ends within 3 %; fitted full scales land on round axis values). The jamicon.net HTML tables misplace a column on some rows (nominal value in the power column), so catalogue sheets were preferred. Revisions of one series (-00/-01/-02) reuse model names with different numbers: later ones are named 'MODEL [SERIES]'. Not saturated: ~26 catalogue pages not linked from jamicon.net; maker site unreachable.
-  Queries (1): jamicon.net (Jamicon sales site run by the maker's Shenzhen agent Jentech): sitemap + DC fan/blower list pages, every product page and every linked Jamicon catalogue spec sheet
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_nidec_20261215**: 168 pages, 157 new records, saturated yes. Nidec's current public fan range done: 133 models from nidec.com model pages (DC axial 25-172 mm incl. UltraFlo V/H/T, counter-rotating R, Gamma/D-series, and blowers/sirocco), 24 Nidec Precision micro fans (17-62 mm). P-Q only for 21 Nidec Precision fans (vector series datasheets); nidec.com P-Q charts are raster. Legacy Nidec America TA/Beta/Gamma line is not on the maker site (lead).
-  Queries (3): nidec.com fan sitemap, every model page · Nidec Precision fan table + series datasheets · Nidec catalogue PDF (none public)
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_nmb_20261215**: 230 pages, 428 new records, saturated yes. NMB (MinebeaMitsumi) current public DC range done: 428 models (DC axial 25-200 mm incl. counter-rotating, refrigerator evaporator/condenser fans, DC blowers 45-145 mm, high-power axial and motorized impellers), every row of every series table. Frame from the maker's overview tables; life/bearing from series PDFs. P-Q only for 7 models (old-name KL series matched to the 2009 vector catalogue): current curves are raster and the general catalogue is form-gated.
-  Queries (4): MinebeaMitsumi product-site sitemap, every DC fan series page · category overview size tables · series datasheet PDFs · NMB 2009 catalogue (Farnell)
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_oriental-motor_20261215b**: 228 pages, 210 new records, saturated yes. Oriental Motor's whole public DC range on the US catalogue: 210 items (182 axial 40-172 mm MDS/MD/MDA/MDE/MDP/MDV incl. legacy and discontinued, 12 MBD blowers, 16 MFD crossflow 150/300 mm impeller length). L1 for 198; the 12 MBD blowers lack a printed housing size. No vector P-Q (raster JPG charts; 2015/16 catalogue sections are price lists). AC series (MU, MRS, MRE, EMU, MB, MF) out of scope. Fan-kit (T-...) and enclosure (C-...) variants not filed: same fan, accessory added.
-  Queries (1): Oriental Motor sitemap, every DC fan/blower item page on catalog.orientalmotor.com
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_protechnic_20261215b**: 66 pages, 1033 new records, saturated yes. Protechnic Electric (TW) whole public DC range from the maker's size pages: 1033 rows (1008 axial 25-172 mm, 25 large blowers) from 87 sub-series tables, all L1. Model names are printed with placeholders ('MG(1)4012HB-(2)10': (1)=T/A series letter, (2)=option) and the same name recurs in different sub-series tables (A/B/C... impeller/frame versions with different numbers), so ids carry the table label. Bearing filed only when one code (B/S) is printed. P-Q charts raster only. Saturated for protechnic.com.tw.
-  Queries (1): Protechnic sitemap (protechnic.com.tw/wp-sitemap.xml), every DC fan / waterproof / blower size page and all its tables
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_sanyo-denki_20261215**: 757 pages, 1197 new records, saturated yes. Sanyo Denki San Ace DC range finished: 1197 models (DC, low-power, silent, splash/oil-proof, long-life, counter-rotating, ACDC, centrifugal, blowers; 36-250 mm) from the maker's search table, 1041 with P-Q curves read from the general catalogue's vector charts (rated-voltage / 100 % PWM curve picked by matching its ends to the model's rated max airflow and pressure: mean 0.24 % / 0.28 %). Saturated for the maker's site.
-  Queries (2): San Ace advanced search, all products · San Ace General Catalog PDF, all P-Q charts
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_sunon_20261215**: 124 pages, 466 new records, saturated no. Sunon DC fan and blower range finished from the maker's 2024 catalogue: 466 unique models (17-140 mm axial, 50-120 mm blowers), 432 with P-Q curves read from the vector chart paths (9 points each; chart ends agree with the table within 0.3 % mean, 8 % max; rows over 5 % flagged pq_vs_table). Sunon is saturated for this catalogue; Sunon AC and large-frame DC catalogues not yet searched.
-  Queries (1): Sunon DC Brushless Fan & Blower catalogue 255-E, whole range
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_yen-sun-technology_20261215b**: 756 pages, 718 new records, saturated yes. Yen Sun (Y.S. Tech) DC range via its US arm YS Tech USA (seller_role reseller, maker Yen Sun Technology): 720 models (646 axial 30-172 mm, 74 DC blowers 50-120 mm), L1 for 710 (10 tiny fans print noise only as '<17' dB). Product pages and listing tables agree on every shared number. IP43/55/56/67 pages with identical numbers folded into the base model (ip_rating set only when the model exists solely as an IP version). Xtreme/laminar rows (CL, SL, ST, PR, DF, SP) print current in A and pressure probably in inH2O under mA / mmH2O headings: current filed as A with doubt flag, pressure left null. EC blowers (QV/WV) and AC fans are mains-powered: skipped. No P-Q (raster). Maker site ystech.com.tw disallows Claude agents in robots.txt.
-  Queries (1): YS Tech USA sitemap, every DC fan and DC blower product page and size listing table
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_zfill-nmb-pq_20261215b**: 85 pages, 0 new records, saturated no. Fill: pq_curve for NMB fans traced from low-resolution raster charts (round-2 tracer), kept only when both ends match within 5 %: 174 of 421; 110 series PDFs missing locally (404 in round 1) or no chart. Today's builder does not merge pq_curve from a fill drop; see round-2 notes.
-  Queries (1): vendor-files/minebeamitsumi: series PDFs (round 1), 290 px 'Characteristic Curves' pictures, upscaled 3x
-
-### makers-cn (searched)
-
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-cn_gdstime_20261215b**: 341 pages, 1036 new records, saturated no. GDSTIME (Shenzhen) DC range from its raster data-sheet tables: 60 model tables, 1036 rows (one record per voltage x speed row). Read by OCR and checked by eye on 3 tables (all numbers matched; OCR drops a few current cells, filed null). Rated voltage taken from the operating-voltage range of each block. Size and depth from the model code (flag derived:size_mm). Not saturated: 28 product pages carry no table (server, RGB, EC, some blowers).
-  Queries (2): gdstime.com sitemap, all DC product pages · gdstime.com data-sheet table images (OCR)
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-cn_wonsmart_20261215**: 112 pages, 44 new records, saturated yes. Wonsmart (Ningbo) English-site DC blower range finished: 44 DC brushless centrifugal blowers 12-48 V (220 VAC versions and driver boards skipped). Pages are template-copied in places (identical tables across models, part numbers in blocks that differ from the title); values filed as printed with notes and flags. 30 records carry the page's printed 3-point P-Q table (free air, working point, shut-off); 7 tables did not match the headline values and were not used. Housing size printed for 31 of 44.
-  Queries (2): Wonsmart English site sitemap, all product pages · Wonsmart Chinese site download centre
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-cn_xinruilian_20261215b**: 284 pages, 849 new records, saturated yes. Xinruilian (X-Fan) whole public DC range: 849 rows (702 axial 20-190 mm incl. 2 external-rotor fans, 147 blowers), 834 with L1 (15 frameless RD9025 rows lack airflow). 83 rows carry a P-Q curve read from the vector chart in the datasheet. Rows whose printed model name repeats across voltages get the voltage appended to the name.
-  Queries (3): x-fan.com sitemap + product listings, DC fan / DC blower / external DC · x-fan.com renderItemTable data request, all items · x-fan.com series datasheet PDFs
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-fans_20261222**: 90 pages, 35 new records, saturated no. Only a few prices: Newark, TME, Conrad and Digi-Key style sites refuse scripts.
+  Queries (1): LCSC, Newark, Overclockers UK
 
 ### fans-pq-curves (searched)
 
@@ -181,8 +199,54 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-16 · claude-subagent (claude-sonnet-5-5) · claude_n_zfill-pq-protechnic-evercool_20261216**: 114 pages, 0 new records, saturated yes. Protechnic Electric prints no P-Q chart anywhere on its public site (product pages hold a photo and an outline drawing; no catalogue PDF; sitemap lists no download page): 0 of 1,033 fillable. Evercool: 55 more P-Q curves, all on the grey (M or H) speed line that the colour tracer could not separate from the grid.
   Queries (2): protechnic.com.tw size pages (46), images viewed · evercool.com.tw P-Q chart images re-traced
 
+### makers-tw-jp (searched)
+
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-fans_20261222**: 700 pages, 480 new records, saturated no. Thermalright, Titan, Lian Li, Cooler Master, Asus and Gigabyte read to the end; Thermaltake stopped early.
+  Queries (1): Taiwan and Japan PC-cooling brands, maker sites
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_20261215**: 48 pages, 72 new records, saturated no. Trial: Sunon (one 124-page maker catalogue, 8 frame tables) and Delta (35 product pages + spec PDFs). Far from saturated: Sunon has ~420 more catalogue rows, Delta's finder hides most series, and AVC/Adda/Yate Loon/Nidec/San Ace/Minebea are untouched.
+  Queries (4): Delta Electronics DC axial fan datasheet AFB0812 specification table CFM dBA · Sunon MagLev fan series specification table 40x40x10 MF40100V CFM dB(A) site:sunon.com · Sunon DC brushless fan catalog PDF MagLev Vapo 40x40x10 60x60x25 80x80x25 performance table · Delta Electronics DC fan catalogue PDF AFB EFB FFB series 40x40 60x60 80x80 120x120 CFM dB-A
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_adda_20261215**: 150 pages, 582 new records, saturated yes. ADDA DC fan and blower range finished from the maker's own series tables: 582 models (502 axial 17-172 mm, 80 blowers), all L1. Option columns (IP52/55/68, GR487, RD, FG, PWM) are options on a row, not separate parts: listed in notes. No P-Q curves on the maker's site.
+  Queries (1): ADDA product catalogue (maker site), every DC fan and blower series table
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_avc_20261215**: 4 pages, 0 new records, saturated no. AVC not reached: own site bot-walled, avcfan.com suspended, no catalogue PDF found.
+  Queries (1): AVC Asia Vital Components DC fan catalogue pdf DS08025 specification table CFM dBA
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_delta_20261215**: 1280 pages, 1129 new records, saturated yes. Delta's whole fan range on delta-fan.com read from the sitemap: 1135 models with attribute tables (959 axial incl. 25-250 mm, 176 blowers), 134 EOL pages without specs, 5 motors skipped, 1 >250 mm skipped. L1 complete for all 1135. No P-Q curves: spec PDFs are raster scans. Saturated for delta-fan.com (sitemap enumerated).
+  Queries (1): Delta Electronics fan sitemap (delta-fan.com/pub/sitemap.xml), every product page
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_evercool_20261215b**: 84 pages, 341 new records, saturated yes. Evercool (TW) whole public DC fan range from the maker's own pages: 341 models (328 axial 17-140 mm incl. 40x56/60x56 counter-rotating PWM, 13 blowers 51.5-97.5 mm), all L1. Series charts give noise as an upper bound ('< 25.0 dBA'), filed as the bound with flag upper_bound:noise_dBA. Bearing is an order option ('X' in the model) so left null on series rows. P-Q charts raster only. AC fans and Ufan units skipped. Saturated for evercool.com.tw (sitemap enumerated, category pages agree).
+  Queries (1): Evercool sitemap (evercool.com.tw/en/product.xml), every DC fan, blower, PWM, IP68 and USB fan page
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_kaimei-jamicon_20261215b**: 250 pages, 725 new records, saturated no. Jamicon (Kaimei Electronic, TW): maker's own jamicon.com.tw/kaimei.com.tw time out from our network, so the range came from the Jamicon catalogue sheets (pages 2-x/3-x of the maker's DC fan catalogue) linked on jamicon.net: 700 rows from 64 DC and blower sheets read off each sheet's own vector table grid, plus 25 web-table-only rows; 725 records (712 axial 25-200 mm, 13 blowers), all L1. P-Q for 233 rows from 21 sheets' vector charts, scale fixed by the table (curve ends within 3 %; fitted full scales land on round axis values). The jamicon.net HTML tables misplace a column on some rows (nominal value in the power column), so catalogue sheets were preferred. Revisions of one series (-00/-01/-02) reuse model names with different numbers: later ones are named 'MODEL [SERIES]'. Not saturated: ~26 catalogue pages not linked from jamicon.net; maker site unreachable.
+  Queries (1): jamicon.net (Jamicon sales site run by the maker's Shenzhen agent Jentech): sitemap + DC fan/blower list pages, every product page and every linked Jamicon catalogue spec sheet
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_nidec_20261215**: 168 pages, 157 new records, saturated yes. Nidec's current public fan range done: 133 models from nidec.com model pages (DC axial 25-172 mm incl. UltraFlo V/H/T, counter-rotating R, Gamma/D-series, and blowers/sirocco), 24 Nidec Precision micro fans (17-62 mm). P-Q only for 21 Nidec Precision fans (vector series datasheets); nidec.com P-Q charts are raster. Legacy Nidec America TA/Beta/Gamma line is not on the maker site (lead).
+  Queries (3): nidec.com fan sitemap, every model page · Nidec Precision fan table + series datasheets · Nidec catalogue PDF (none public)
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_nmb_20261215**: 230 pages, 428 new records, saturated yes. NMB (MinebeaMitsumi) current public DC range done: 428 models (DC axial 25-200 mm incl. counter-rotating, refrigerator evaporator/condenser fans, DC blowers 45-145 mm, high-power axial and motorized impellers), every row of every series table. Frame from the maker's overview tables; life/bearing from series PDFs. P-Q only for 7 models (old-name KL series matched to the 2009 vector catalogue): current curves are raster and the general catalogue is form-gated.
+  Queries (4): MinebeaMitsumi product-site sitemap, every DC fan series page · category overview size tables · series datasheet PDFs · NMB 2009 catalogue (Farnell)
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_oriental-motor_20261215b**: 228 pages, 210 new records, saturated yes. Oriental Motor's whole public DC range on the US catalogue: 210 items (182 axial 40-172 mm MDS/MD/MDA/MDE/MDP/MDV incl. legacy and discontinued, 12 MBD blowers, 16 MFD crossflow 150/300 mm impeller length). L1 for 198; the 12 MBD blowers lack a printed housing size. No vector P-Q (raster JPG charts; 2015/16 catalogue sections are price lists). AC series (MU, MRS, MRE, EMU, MB, MF) out of scope. Fan-kit (T-...) and enclosure (C-...) variants not filed: same fan, accessory added.
+  Queries (1): Oriental Motor sitemap, every DC fan/blower item page on catalog.orientalmotor.com
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_protechnic_20261215b**: 66 pages, 1033 new records, saturated yes. Protechnic Electric (TW) whole public DC range from the maker's size pages: 1033 rows (1008 axial 25-172 mm, 25 large blowers) from 87 sub-series tables, all L1. Model names are printed with placeholders ('MG(1)4012HB-(2)10': (1)=T/A series letter, (2)=option) and the same name recurs in different sub-series tables (A/B/C... impeller/frame versions with different numbers), so ids carry the table label. Bearing filed only when one code (B/S) is printed. P-Q charts raster only. Saturated for protechnic.com.tw.
+  Queries (1): Protechnic sitemap (protechnic.com.tw/wp-sitemap.xml), every DC fan / waterproof / blower size page and all its tables
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_sanyo-denki_20261215**: 757 pages, 1197 new records, saturated yes. Sanyo Denki San Ace DC range finished: 1197 models (DC, low-power, silent, splash/oil-proof, long-life, counter-rotating, ACDC, centrifugal, blowers; 36-250 mm) from the maker's search table, 1041 with P-Q curves read from the general catalogue's vector charts (rated-voltage / 100 % PWM curve picked by matching its ends to the model's rated max airflow and pressure: mean 0.24 % / 0.28 %). Saturated for the maker's site.
+  Queries (2): San Ace advanced search, all products · San Ace General Catalog PDF, all P-Q charts
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_sunon_20261215**: 124 pages, 466 new records, saturated no. Sunon DC fan and blower range finished from the maker's 2024 catalogue: 466 unique models (17-140 mm axial, 50-120 mm blowers), 432 with P-Q curves read from the vector chart paths (9 points each; chart ends agree with the table within 0.3 % mean, 8 % max; rows over 5 % flagged pq_vs_table). Sunon is saturated for this catalogue; Sunon AC and large-frame DC catalogues not yet searched.
+  Queries (1): Sunon DC Brushless Fan & Blower catalogue 255-E, whole range
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_yen-sun-technology_20261215b**: 756 pages, 718 new records, saturated yes. Yen Sun (Y.S. Tech) DC range via its US arm YS Tech USA (seller_role reseller, maker Yen Sun Technology): 720 models (646 axial 30-172 mm, 74 DC blowers 50-120 mm), L1 for 710 (10 tiny fans print noise only as '<17' dB). Product pages and listing tables agree on every shared number. IP43/55/56/67 pages with identical numbers folded into the base model (ip_rating set only when the model exists solely as an IP version). Xtreme/laminar rows (CL, SL, ST, PR, DF, SP) print current in A and pressure probably in inH2O under mA / mmH2O headings: current filed as A with doubt flag, pressure left null. EC blowers (QV/WV) and AC fans are mains-powered: skipped. No P-Q (raster). Maker site ystech.com.tw disallows Claude agents in robots.txt.
+  Queries (1): YS Tech USA sitemap, every DC fan and DC blower product page and size listing table
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_zfill-nmb-pq_20261215b**: 85 pages, 0 new records, saturated no. Fill: pq_curve for NMB fans traced from low-resolution raster charts (round-2 tracer), kept only when both ends match within 5 %: 174 of 421; 110 series PDFs missing locally (404 in round 1) or no chart. Today's builder does not merge pq_curve from a fill drop; see round-2 notes.
+  Queries (1): vendor-files/minebeamitsumi: series PDFs (round 1), 290 px 'Characteristic Curves' pictures, upscaled 3x
+
+### makers-cn (searched)
+
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-fans_20261222**: 270 pages, 120 new records, saturated no. Current ranges read.
+  Queries (1): DeepCool, ID-Cooling, Jonsbo, WINSINN maker sites
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-cn_gdstime_20261215b**: 341 pages, 1036 new records, saturated no. GDSTIME (Shenzhen) DC range from its raster data-sheet tables: 60 model tables, 1036 rows (one record per voltage x speed row). Read by OCR and checked by eye on 3 tables (all numbers matched; OCR drops a few current cells, filed null). Rated voltage taken from the operating-voltage range of each block. Size and depth from the model code (flag derived:size_mm). Not saturated: 28 product pages carry no table (server, RGB, EC, some blowers).
+  Queries (2): gdstime.com sitemap, all DC product pages · gdstime.com data-sheet table images (OCR)
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-cn_wonsmart_20261215**: 112 pages, 44 new records, saturated yes. Wonsmart (Ningbo) English-site DC blower range finished: 44 DC brushless centrifugal blowers 12-48 V (220 VAC versions and driver boards skipped). Pages are template-copied in places (identical tables across models, part numbers in blocks that differ from the title); values filed as printed with notes and flags. 30 records carry the page's printed 3-point P-Q table (free air, working point, shut-off); 7 tables did not match the headline values and were not used. Housing size printed for 31 of 44.
+  Queries (2): Wonsmart English site sitemap, all product pages · Wonsmart Chinese site download centre
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-cn_xinruilian_20261215b**: 284 pages, 849 new records, saturated yes. Xinruilian (X-Fan) whole public DC range: 849 rows (702 axial 20-190 mm incl. 2 external-rotor fans, 147 blowers), 834 with L1 (15 frameless RD9025 rows lack airflow). 83 rows carry a P-Q curve read from the vector chart in the datasheet. Rows whose printed model name repeats across voltages get the voltage appended to the name.
+  Queries (3): x-fan.com sitemap + product listings, DC fan / DC blower / external DC · x-fan.com renderItemTable data request, all items · x-fan.com series datasheet PDFs
+
 ### makers-west (searched)
 
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-fans_20261222**: 2300 pages, 560 new records, saturated no. Arctic, Corsair, Phanteks, NZXT, Noiseblocker, Alphacool and SPAL (up to 225 mm) read to the end; be quiet! and Noctua through a dealer. New fields are mostly pictures and sound power for existing makers.
+  Queries (1): famous Western and PC-cooling brands, maker sites
 - **2026-12-17 · claude-subagent (claude-sonnet-5-5) · claude_n_l0-noise-frame_20261217**: 44 pages, 0 new records, saturated no. Fill of size_mm / size_h_mm / depth_mm for Pelonis blowers at L0 for lack of frame size; no new records.
   Queries (2): Pelonis blower series header dimensions · Pelonis mini blower datasheets
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-west_comair-rotron_20261215**: 560 pages, 407 new records, saturated yes. Comair Rotron (US) DC range: catalogue 2027 tables (axial, mixflow, EC, blowers, COTS) plus product-page-only variants; P-Q read from the catalogue's vector curves matched by letter and checked against the table ends. AC fans and impellers skipped.

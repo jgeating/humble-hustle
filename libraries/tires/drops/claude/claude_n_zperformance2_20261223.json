@@ -1,0 +1,5869 @@
+{
+ "drop": "claude_n_zperformance2_20261223",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-23",
+ "searched": [
+  "Vega kart tyre hardness and size tables",
+  "MG Tires technical data",
+  "LeCont technical sheets",
+  "Hoosier kart size chart and durometer",
+  "CIK-FIA homologated tyres 2024-2026 list and forms (31 front tire forms read, plus the 2024-2026 technical list)",
+  "ULIP HP-1003, HP-1003B, HP-1005, HP-1007",
+  "DynoGrip CY1004",
+  "TurboTread HT2103",
+  "Minimotors NP-1009",
+  "Bridgestone kart YDS YLC YNB YNP",
+  "Dunlop kart catalogue, DH M, DH H, KT14",
+  "Maxxis kart front tires",
+  "Komet K1H K2H, Duro HF",
+  "Mojo D5 D2XX W5 C2",
+  "Shinko kart CIK",
+  "BKT SM GK",
+  "PMT e-Splora, R Rain, T41",
+  "eSkootr championship tire size",
+  "Sava, Mitas, Heidenau, IRC small slicks",
+  "10 inch scooter racing slick",
+  "CST CM560 hardness",
+  "PMT E-Fire 10x3.50 weight",
+  "fiakarting.com",
+  "vegatyres.com",
+  "mgtires.com",
+  "lecont.com",
+  "hoosiertirecatalog.com",
+  "rotax-racing.com",
+  "commercial.bkt-tires.com",
+  "pmt-tyres.it",
+  "escootnow.com.au (every tire page of 10 inches or less)",
+  "hoogstra-autosport.nl"
+ ],
+ "blocked": [
+  "https://www.mondokart.com/en/tires-tools-mondokart-karting/tires-vega-mondokart/: 403",
+  "https://www.jegs.com/i/Hoosier/522/22150R60B/10002/-1: 403",
+  "https://cometkartsales.com/collections/tires/products.json?limit=250: 429 (one product page was read first; stopped)",
+  "https://www.hoosiertire.com/ old kart FAQ and R55 news pages: redirect to the new site, durometer figures gone",
+  "https://pointkarting.com/products/hoosier-racing-tires-r60b: 429 on checking (price not confirmed)",
+  "https://vegatyres.com/?wpdmdl=1670 (Vega Mini data sheet): 403"
+ ],
+ "leads": [
+  {
+   "name": "PMT 6.5 inch tires 90/60, 90/65, 100/55, 105/50, 110/55",
+   "url": "https://www.pmt-tyres.it/web/content/2882",
+   "why_not_ingested": "The size works out at 270 mm or more: over 10.5 inches."
+  },
+  {
+   "name": "AoXin P6219 / Xuancheng XC-28F DynoSlick 90/65-6 semi-slick, 1133 g, 36 psi, AU$35.45",
+   "url": "https://escootnow.com.au/products/tyre-90/65-6-p6219-aoxin-dynoslick",
+   "why_not_ingested": "Marked 10.61 inches (269 mm) and 274 mm when inflated: just over the limit. It fits scooters sold with 10 inch wheels (Zero 10X, Vsett 10+)."
+  },
+  {
+   "name": "ULIP HP-1003 90/55-7 (994 g, 95 kg), ULIP HP-1008 80/55-7.5, YuanXing CY-397 and Xuancheng XC-8029 70/60-7.5, CST CM580 90/55-7",
+   "url": "https://escootnow.com.au/products/tyre-90/55-7-hp-1003-ulip",
+   "why_not_ingested": "The sizes work out at 274 to 279 mm: 11 inch class."
+  },
+  {
+   "name": "ULIP HP-1001 DynoSlick 90/65-6.5, 100/55-6.5, 105/50-6.5, 110/55-6.5",
+   "url": "https://escootnow.com.au/products/tyre-90/65-6.5-hp-1001-ulip-dynoslick",
+   "why_not_ingested": "11 inch class; no size of 10 inches or less found."
+  },
+  {
+   "name": "ULIP HP-1007 10x2.75-6.5",
+   "url": "https://escootnow.com.au/products/tyres",
+   "why_not_ingested": "No page found under this number."
+  },
+  {
+   "name": "TurboTread HT2103",
+   "url": "https://escootnow.com.au/products/tyres",
+   "why_not_ingested": "No page found under this number."
+  },
+  {
+   "name": "Minimotors NP-1009",
+   "url": "https://www.wee-bot.com/products/pneu-tubeless-10x3-0-6-5-pour-trottinette-electrique-dualtron-victor-victor-luxury-plus-et-victor-limited-2026",
+   "why_not_ingested": "No page found under this number. This Dualtron Victor 10x3.0-6.5 tubeless tire (Minimotors part 03.017.00274) may be related; Shopify store, not read."
+  },
+  {
+   "name": "MG SD off-road 10x4.60-5",
+   "url": "https://mgtires.com/en/pneus-de-kart/novos/outras-opcoes-1/sd",
+   "why_not_ingested": "MG gives 278 mm across: too big."
+  },
+  {
+   "name": "Hoosier quarter midget 31/4.5-5 and 32/4.5-5",
+   "url": "https://hoosiertirecatalog.com/products/karting-quarter-midget/",
+   "why_not_ingested": "10.25 inch oval-track tires in A35 and D10 compounds; not looked into."
+  },
+  {
+   "name": "Hoosier durometer: R55 54-56, R60B 60-62, R70 66-68, R80 70-72",
+   "url": "https://www.hoosiertire.com/tires/karting_and_quarter_midgets/faq/",
+   "why_not_ingested": "Seen only in search summaries; the page is gone, so the figures are not filed."
+  },
+  {
+   "name": "CST 10x3.00-6, 52 Shore A, 250 mm",
+   "url": "https://www.wee-bot.com/en/products/pneu-cst-trottinette-electrique-dualtron-victor",
+   "why_not_ingested": "Seen only in a search summary; Shopify store, not read. Would fill the CM560's hardness if the page names it."
+  },
+  {
+   "name": "Dunlop DF M, DF H, W13 (2017 generation), DF2 rental",
+   "url": "https://cdn.shopify.com/s/files/1/1173/8622/files/2017Dunlop_KartTyre_catlog.pdf",
+   "why_not_ingested": "Replaced by DH M, DH H and W15, or a rental tire."
+  },
+  {
+   "name": "Vega Rent S1 10x4.50-5",
+   "url": "https://vegatyres.com/prodotto/rent-s1/",
+   "why_not_ingested": "Rental kart tire, 65 IRHD, 1.18 kg."
+  },
+  {
+   "name": "Komet K2H, K3H; Duro HF242; Kenda K404; SunF K-001; Mojo D1",
+   "url": "https://kartkings.eu/products/komet-k3h-set-4-60-7-10",
+   "why_not_ingested": "Kart tires without published hardness or measured size found."
+  },
+  {
+   "name": "eSkootr championship race tire",
+   "url": "https://esc.live/news/pmt-tyres-become-official-tyre-partner-of-the-eskootr-championship",
+   "why_not_ingested": "PMT was the supplier on 6.5 inch wheels; the exact tire is not published."
+  }
+ ],
+ "records": [
+  {
+   "vendor": "Maxxis",
+   "name": "MA01 Prime (MAP) 10x4.50-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "MA01",
+   "country": "TW",
+   "size": "10x4.50-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "MAP (Prime)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 54.2,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 100.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [
+    "doubt:rim_width_mm"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Maxxis' international-class 'Prime' slick. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (54.2), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). Maxxis draws the rim width over the bead seat edge, wider than other makers do.",
+   "maker": "Cheng Shin (CST)",
+   "OD_mm": 262.0,
+   "width_mm": 133.0,
+   "rim_in": 5,
+   "rim_width_mm": 130.0,
+   "tread_depth_mm": 3.0,
+   "mass_g": 1160.0,
+   "load_kg": 90.0,
+   "speed_max_kmh": 200.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Maxxis/Maxxis%20045-TP-02.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Maxxis",
+   "name": "MA01 Option (MAO) 10x4.50-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "MA01",
+   "country": "TW",
+   "size": "10x4.50-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "MAO (Option)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 51.9,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 100.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [
+    "doubt:rim_width_mm"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Maxxis' international-class 'Option' slick. Its measured hardness is slightly lower than the Prime's. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (51.9), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). Maxxis draws the rim width over the bead seat edge, wider than other makers do.",
+   "maker": "Cheng Shin (CST)",
+   "OD_mm": 262.0,
+   "width_mm": 133.0,
+   "rim_in": 5,
+   "rim_width_mm": 130.0,
+   "tread_depth_mm": 3.0,
+   "mass_g": 1160.0,
+   "load_kg": 90.0,
+   "speed_max_kmh": 200.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Maxxis/Maxxis%20045-TO-06.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Maxxis",
+   "name": "MW11 wet 10x4.50-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "MW11",
+   "country": "TW",
+   "size": "10x4.50-5",
+   "use": "kart",
+   "tread": "street",
+   "construction": "bias",
+   "compound": "MW11 (wet)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 31.0,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 100.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.5,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.hoogstra-autosport.nl/teamkoen/wp-content/uploads/2023/11/yui.jpg",
+     "page": "https://www.hoogstra-autosport.nl/en/product/maxxis-wet-mw11-10x4-50-5-fia/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:rim_width_mm"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Grooved rain tire for wet tracks with very soft rubber. It is run at only about 1.5 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (31), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). Maxxis draws the rim width over the bead seat edge, wider than other makers do.",
+   "maker": "Cheng Shin (CST)",
+   "price_currency_orig": "EUR",
+   "OD_mm": 257.0,
+   "width_mm": 131.0,
+   "rim_in": 5,
+   "rim_width_mm": 130.0,
+   "tread_depth_mm": 4.5,
+   "mass_g": 1050.0,
+   "load_kg": 90.0,
+   "speed_max_kmh": 200.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "price_orig": 44.95,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "price_orig": 1
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Maxxis/Maxxis%20045-TW-30.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.hoogstra-autosport.nl/en/product/maxxis-wet-mw11-10x4-50-5-fia/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "Maxxis",
+   "name": "MC01 Mini 10x4.00-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "MC01",
+   "country": "TW",
+   "size": "10x4.00-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "MC01 (Mini)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 50.8,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 73.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [
+    "doubt:rim_width_mm"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Slick for the junior 'Mini' class. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (50.8), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). Maxxis draws the rim width over the bead seat edge, wider than other makers do.",
+   "maker": "Cheng Shin (CST)",
+   "OD_mm": 251.0,
+   "width_mm": 114.0,
+   "rim_in": 5,
+   "rim_width_mm": 115.0,
+   "tread_depth_mm": 4.0,
+   "mass_g": 974.0,
+   "load_kg": 90.0,
+   "speed_max_kmh": 200.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Maxxis/Maxxis%20045-TM-34.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Maxxis",
+   "name": "MW21 Mini wet 10x4.00-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "MW21",
+   "country": "TW",
+   "size": "10x4.00-5",
+   "use": "kart",
+   "tread": "street",
+   "construction": "bias",
+   "compound": "MW21 (wet, Mini)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 39.1,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 70.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [
+    "doubt:rim_width_mm"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Grooved rain tire for wet tracks for the junior 'Mini' class. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (39.1), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). Maxxis draws the rim width over the bead seat edge, wider than other makers do.",
+   "maker": "Cheng Shin (CST)",
+   "OD_mm": 250.0,
+   "width_mm": 112.0,
+   "rim_in": 5,
+   "rim_width_mm": 115.0,
+   "tread_depth_mm": 4.5,
+   "mass_g": 980.0,
+   "load_kg": 90.0,
+   "speed_max_kmh": 200.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Maxxis/Maxxis%20045-TMW-50.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "LeCont",
+   "name": "LPM CIK Prime 10x4.50-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "LPM",
+   "country": "IT",
+   "size": "10x4.50-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "LPM (Prime)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 52.7,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 100.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 0.7,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.lecont.com/wp-content/uploads/2025/05/Foto-prodotto-A-LPM-CIK-PRIME.jpg",
+     "page": "https://www.lecont.com/product/set-lpm-cik-prime/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lecont.com/wp-content/uploads/2025/05/Mezzo-set-A-LPM-CIK-PRIME.jpg",
+     "page": "https://www.lecont.com/product/set-lpm-cik-prime/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. LeCont's international-class 'Prime' slick. It is run at only about 0.7 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (52.7), which reads close to Shore A but is not the same. LeCont's price excludes VAT.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "price_currency_orig": "EUR",
+   "OD_mm": 258.6,
+   "width_mm": 130.0,
+   "rim_in": 5,
+   "rim_width_mm": 120.0,
+   "tread_depth_mm": 3.6,
+   "mass_g": 1100.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 200.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "price_orig": 40.57,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "price_orig": 2
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/LeCont/Lecont%20053-TP-04.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.lecont.com/product/loh-cik-option-10x4-50-5/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.lecont.com/product/lmk-cik-mini-10x4-00-5/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "LeCont",
+   "name": "LOH CIK Option 10x4.50-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "LOH",
+   "country": "IT",
+   "size": "10x4.50-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "LOH (Option)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 51.1,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 100.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 0.7,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.lecont.com/wp-content/uploads/2024/12/lecont-c-loh-cik-option-1.webp",
+     "page": "https://www.lecont.com/product/loh-cik-option-10x4-50-5/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lecont.com/wp-content/uploads/2024/12/econt-c-loh-cik-option-2.webp",
+     "page": "https://www.lecont.com/product/loh-cik-option-10x4-50-5/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. LeCont's international-class 'Option' slick. It is run at only about 0.7 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (51.1), which reads close to Shore A but is not the same. LeCont's price excludes VAT.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "price_currency_orig": "EUR",
+   "OD_mm": 258.6,
+   "width_mm": 130.0,
+   "rim_in": 5,
+   "rim_width_mm": 120.0,
+   "tread_depth_mm": 3.6,
+   "mass_g": 1100.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 200.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "price_orig": 39.65,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "price_orig": 1
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/LeCont/Lecont%20053-TO-06.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.lecont.com/product/loh-cik-option-10x4-50-5/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "LeCont",
+   "name": "LMK CIK Mini 10x4.00-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "LMK",
+   "country": "IT",
+   "size": "10x4.00-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "LMK (Mini)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 50.5,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 70.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.lecont.com/wp-content/uploads/2025/05/Foto-prodotto-D-LMK-CIK-MINI.jpg",
+     "page": "https://www.lecont.com/product/lmk-cik-mini-10x4-00-5/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lecont.com/wp-content/uploads/2025/05/Dettaglio-D-LMK-CIK-MINI.jpg",
+     "page": "https://www.lecont.com/product/lmk-cik-mini-10x4-00-5/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Slick for the junior 'Mini' class. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (50.5), which reads close to Shore A but is not the same. LeCont's price excludes VAT.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "price_currency_orig": "EUR",
+   "OD_mm": 255.0,
+   "width_mm": 112.0,
+   "rim_in": 5,
+   "rim_width_mm": 105.0,
+   "tread_depth_mm": 4.0,
+   "mass_g": 900.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 150.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "price_orig": 31.35,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "price_orig": 1
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/LeCont/LeCont%20053-TM-26.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.lecont.com/product/lmk-cik-mini-10x4-00-5/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "LeCont",
+   "name": "LWR CIK wet 10x4.20-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "LWR",
+   "country": "IT",
+   "size": "10x4.20-5",
+   "use": "kart",
+   "tread": "street",
+   "construction": "bias",
+   "compound": "LWR (wet)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 45.3,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 100.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 0.9,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.lecont.com/wp-content/uploads/2025/05/Foto-prodotto-C-LWR-CIK-WET.jpg",
+     "page": "https://www.lecont.com/product/lwr-cik-10x4-20-5/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lecont.com/wp-content/uploads/2025/05/Dettaglio-C-LWR-CIK-WET.jpg",
+     "page": "https://www.lecont.com/product/lwr-cik-10x4-20-5/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Grooved rain tire for wet tracks. It is run at only about 0.9 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (45.3), which reads close to Shore A but is not the same. LeCont's price excludes VAT.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "price_currency_orig": "EUR",
+   "OD_mm": 254.5,
+   "width_mm": 129.0,
+   "rim_in": 5,
+   "rim_width_mm": 120.0,
+   "tread_depth_mm": 4.6,
+   "mass_g": 1100.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 160.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "price_orig": 42.75,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "price_orig": 1
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/LeCont/Lecont%20053-TW-24.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.lecont.com/product/lwr-cik-10x4-20-5/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "LeCont",
+   "name": "LMW CIK Mini wet 10x4.00-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "LMW",
+   "country": "IT",
+   "size": "10x4.00-5",
+   "use": "kart",
+   "tread": "street",
+   "construction": "bias",
+   "compound": "LMW (wet, Mini)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 41.9,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 60.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.lecont.com/wp-content/uploads/2025/05/Foto-prodotto-E-LMW-CIK-MINI.jpg",
+     "page": "https://www.lecont.com/product/lmw-cik-mini-10x4-00-5/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Grooved rain tire for wet tracks for the junior 'Mini' class. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (41.9), which reads close to Shore A but is not the same. LeCont's price excludes VAT.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "price_currency_orig": "EUR",
+   "OD_mm": 257.0,
+   "width_mm": 109.0,
+   "rim_in": 5,
+   "rim_width_mm": 105.0,
+   "tread_depth_mm": 4.1,
+   "mass_g": 1000.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 150.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "price_orig": 33.2,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "price_orig": 1
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/LeCont/Lecont%20053-TMW-40.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.lecont.com/product/lmw-cik-mini-10x4-00-5/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "MG Tires",
+   "name": "SM2 10x4.60-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "SM2",
+   "country": "BR",
+   "size": "10x4.60-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "SM2 (Prime, medium)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 67.0,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 100.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 0.8,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://mgtires.com/files/template_cache/5cf475ce427c116eb37e8b2abd3b76b0.png",
+     "page": "https://mgtires.com/en/pneus-de-kart/novos/homologados-cik-fia-1/sm2",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. MG's 'Prime' medium slick, made in Brazil for demanding racers. It is run at only about 0.8 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (67), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "OD_mm": 260.0,
+   "width_mm": 130.0,
+   "rim_in": 5,
+   "rim_width_mm": 120.0,
+   "tread_depth_mm": 3.5,
+   "mass_g": 1150.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 200.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/MG/MG%20048-TP-02.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://mgtires.com/en/pneus-de-kart/novos/homologados-cik-fia-1/sm2",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "MG Tires",
+   "name": "SH2 10x4.60-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "SH2",
+   "country": "BR",
+   "size": "10x4.60-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "SH2 (Option, hard)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 55.4,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 100.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.1,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://mgtires.com/files/template_cache/656c9fbc45ce47eb0e69f08f5d84b9e8.png",
+     "page": "https://mgtires.com/en/pneus-de-kart/novos/homologados-cik-fia-1/sh2",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:price_orig"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. MG's 'Option' slick, sold for longer life. MG calls it the harder of the pair, but the official form measures it softer than the SM2 (55 against 67). It is run at only about 1.1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (55.4), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "price_currency_orig": "USD",
+   "OD_mm": 260.0,
+   "width_mm": 130.0,
+   "rim_in": 5,
+   "rim_width_mm": 120.0,
+   "tread_depth_mm": 3.5,
+   "mass_g": 1150.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 185.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "price_orig": 64.75,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "price_orig": 1
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/MG/MG%20048-TO-06.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://cometkartsales.com/products/new-2020-mg-red-10x4-60-5",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://mgtires.com/en/pneus-de-kart/novos/homologados-cik-fia-1/sh2",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "MG Tires",
+   "name": "SC2 10x4.00-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "SC2",
+   "country": "BR",
+   "size": "10x4.00-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "SC2 (Mini, hard)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 51.5,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 73.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://mgtires.com/files/template_cache/0416bc7ff088b96fe859c5298d7623fc.png",
+     "page": "https://mgtires.com/en/pneus-de-kart/novos/homologados-cik-fia-1/sc2",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Slick for the junior 'Mini' class. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (51.5), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "OD_mm": 255.0,
+   "width_mm": 115.0,
+   "rim_in": 5,
+   "rim_width_mm": 102.0,
+   "tread_depth_mm": 3.5,
+   "mass_g": 965.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 150.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/MG/MG%20048-TM-14.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://mgtires.com/en/pneus-de-kart/novos/homologados-cik-fia-1/sc2",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "MG Tires",
+   "name": "SW2 wet 10x4.20-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "SW2",
+   "country": "BR",
+   "size": "10x4.20-5",
+   "use": "kart",
+   "tread": "street",
+   "construction": "bias",
+   "compound": "SW2 (wet)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 28.8,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 107.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://mgtires.com/files/template_cache/18573358f23887a142a1bb30e6b9af3c.png",
+     "page": "https://mgtires.com/en/pneus-de-kart/novos/homologados-cik-fia-1/sw2",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Grooved rain tire for wet tracks with the softest rubber of the 31 kart tires whose official forms were read. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (28.8), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "OD_mm": 257.0,
+   "width_mm": 130.0,
+   "rim_in": 5,
+   "rim_width_mm": 119.0,
+   "tread_depth_mm": 4.8,
+   "mass_g": 1275.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 160.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/MG/MG%20048-TW-18.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://mgtires.com/en/pneus-de-kart/novos/homologados-cik-fia-1/sw2",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "MG Tires",
+   "name": "SCW2 Mini wet 10x4.00-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "SCW2",
+   "country": "BR",
+   "size": "10x4.00-5",
+   "use": "kart",
+   "tread": "street",
+   "construction": "bias",
+   "compound": "SCW2 (wet, Mini)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 34.8,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 73.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://mgtires.com/files/template_cache/4fae4160926128a6f4e5c47b18aba841.png",
+     "page": "https://mgtires.com/en/pneus-de-kart/novos/homologados-cik-fia-1/scw2",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Grooved rain tire for wet tracks for the junior 'Mini' class. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (34.8), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "OD_mm": 254.0,
+   "width_mm": 115.0,
+   "rim_in": 5,
+   "rim_width_mm": 103.0,
+   "tread_depth_mm": 4.3,
+   "mass_g": 1010.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 150.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/MG/MG%20048-TMW-30.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://mgtires.com/en/pneus-de-kart/novos/homologados-cik-fia-1/scw2",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Vega",
+   "name": "XM4 CIK Prime 10x4.60-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "XM4",
+   "country": "IT",
+   "size": "10x4.60-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "XM4 (Prime)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 62.9,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 110,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 0.9,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Vega's white-label 'Prime' slick for 2024 to 2026; the XM5 replaces it from 2027. It is run at only about 0.9 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (62.9), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "OD_mm": 260.0,
+   "width_mm": 130.0,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "tread_depth_mm": 3.3,
+   "mass_g": 1200.0,
+   "load_kg": 100.0,
+   "speed_max_kmh": 180.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Vega/Vega%20047-TP-01.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/xm5-cik-prime/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Vega",
+   "name": "XH4 CIK Option 10x4.60-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "XH4",
+   "country": "IT",
+   "size": "10x4.60-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "XH4 (Option)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 43.8,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 110,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 0.85,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2020/01/XH_pneumatici_cik_fia_option_vegatyres-1.png",
+     "page": "https://vegatyres.com/prodotto/xh4-cik-option/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Vega's green-label 'Option' slick, approved again for 2027 to 2029. Vega says it lasts 250 km on any track. It is run at only about 0.85 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (43.8), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "OD_mm": 260.0,
+   "width_mm": 130.0,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "tread_depth_mm": 3.3,
+   "mass_g": 1200.0,
+   "load_kg": 100.0,
+   "speed_max_kmh": 180.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Vega/Vega%20047-TO-12.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/xh4-cik-option/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Vega",
+   "name": "M1 CIK Mini 10x4.00-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "M1",
+   "country": "IT",
+   "size": "10x4.00-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "M1 (Mini, hard)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 45.8,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 75,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2020/01/M1_pneumatici_cik_fia_mini_vegatyres-1.png",
+     "page": "https://vegatyres.com/prodotto/m1-cik-mini/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Slick for the junior 'Mini' class, approved again for 2027 to 2029. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (45.8), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "OD_mm": 255.0,
+   "width_mm": 115.0,
+   "rim_in": 5,
+   "rim_width_mm": 105,
+   "tread_depth_mm": 3.7,
+   "mass_g": 940.0,
+   "load_kg": 100.0,
+   "speed_max_kmh": 160.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Vega/Vega%20047-TM-07.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/m1-cik-mini/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Vega",
+   "name": "W6 CIK Rain 10x4.20-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "W6",
+   "country": "IT",
+   "size": "10x4.20-5",
+   "use": "kart",
+   "tread": "street",
+   "construction": "bias",
+   "compound": "W6 (wet)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 35.0,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 105,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 0.9,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2020/01/W6_pneumatici_cik_fia_rain_vegatyres-1.png",
+     "page": "https://vegatyres.com/prodotto/w6-cik-rain/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Grooved rain tire for wet tracks, approved again for 2027 to 2029. Vega's product page gives a slightly higher weight, 1.18 kg. It is run at only about 0.9 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (35), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "OD_mm": 257.0,
+   "width_mm": 130.0,
+   "rim_in": 5,
+   "rim_width_mm": 124,
+   "tread_depth_mm": 5.0,
+   "mass_g": 1100.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 160.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Vega/Vega%20047-TW-54.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/w6-cik-rain/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Vega",
+   "name": "WM1 CIK Mini Rain 10x4.00-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "WM1",
+   "country": "IT",
+   "size": "10x4.00-5",
+   "use": "kart",
+   "tread": "street",
+   "construction": "bias",
+   "compound": "WM1 (wet, Mini)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 44.9,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 75,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2020/01/WM1_pneumatici_cik_fia_mini_rain_vegatyres-2.png",
+     "page": "https://vegatyres.com/prodotto/wm1-cik-mini-rain/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Grooved rain tire for wet tracks for the junior 'Mini' class, approved again for 2027 to 2029. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (44.9), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "OD_mm": 255.0,
+   "width_mm": 115.0,
+   "rim_in": 5,
+   "rim_width_mm": 105,
+   "tread_depth_mm": 4.7,
+   "mass_g": 835.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 140.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Vega/Vega%20047-TMW-58.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/wm1-cik-mini-rain/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Mojo",
+   "name": "D5 4.5/10.0-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "D5",
+   "country": "DE",
+   "size": "4.5/10.0-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "D5 (Prime)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 37.5,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 80.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 0.6,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rotax-racing.com/assets/images/Products/_1200x630_crop_center-center_82_none/ROTAX-MOJO-D5.jpg",
+     "page": "https://rotax-racing.com/products/mojo-d5",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. The Rotax Max Senior class slick, and the softest dry-track tire of the 31 kart tires whose official forms were read. It is run at only about 0.6 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (37.5), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "maker": "Reifenwerk Heidenau",
+   "OD_mm": 259.0,
+   "width_mm": 132.0,
+   "rim_in": 5,
+   "rim_width_mm": 120.0,
+   "tread_depth_mm": 3.5,
+   "mass_g": 1190.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 180.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.rotax-racing.com/assets/uploads/MOJO/Homologation-24/D5_MOJO-050-TP-72_front.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://rotax-racing.com/products/mojo-d5",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Mojo",
+   "name": "D2XX 4.5/10.0-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "D2XX",
+   "country": "DE",
+   "size": "4.5/10.0-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "D2XX (Option)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 53.0,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 80.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 0.65,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rotax-racing.com/assets/images/Products/_1200x630_crop_center-center_82_none/ROTAX-MOJO-D2XX.jpg",
+     "page": "https://rotax-racing.com/products/mojo-d2xx",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. A Rotax Max class slick, harder than the D5. It is run at only about 0.65 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (53), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "maker": "Reifenwerk Heidenau",
+   "OD_mm": 259.0,
+   "width_mm": 132.0,
+   "rim_in": 5,
+   "rim_width_mm": 120.0,
+   "tread_depth_mm": 3.5,
+   "mass_g": 1115.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 180.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.rotax-racing.com/assets/uploads/MOJO/Homologation-24/D2XX_MOJO-050-TO-52_front.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://rotax-racing.com/products/mojo-d2xx",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Mojo",
+   "name": "C2 4.0/10.0-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "C2",
+   "country": "DE",
+   "size": "4.0/10.0-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "C2 (Mini)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 53.0,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 65.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 0.85,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rotax-racing.com/assets/images/Products/_1200x630_crop_center-center_82_none/ROTAX-MOJO-C2.jpg",
+     "page": "https://rotax-racing.com/products/mojo-c2",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Slick for the junior 'Mini' class. It is run at only about 0.85 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (53), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "maker": "Reifenwerk Heidenau",
+   "OD_mm": 255.0,
+   "width_mm": 117.0,
+   "rim_in": 5,
+   "rim_width_mm": 105.0,
+   "tread_depth_mm": 3.5,
+   "mass_g": 910.0,
+   "load_kg": 50.0,
+   "speed_max_kmh": 140.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.rotax-racing.com/assets/uploads/MOJO/Homologation-24/C2_MOJO-050-TM-05_front.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://rotax-racing.com/products/mojo-c2",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Mojo",
+   "name": "W5 wet 10x4.50-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "W5",
+   "country": "DE",
+   "size": "10x4.50-5",
+   "use": "kart",
+   "tread": "street",
+   "construction": "bias",
+   "compound": "W5 (wet)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 42.7,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 90.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rotax-racing.com/assets/images/Products/_1200x630_crop_center-center_82_none/ROTAX-MOJO-W5.jpg",
+     "page": "https://rotax-racing.com/products/mojo-w5",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Grooved rain tire for wet tracks for the Rotax Max classes. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (42.7), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "maker": "Reifenwerk Heidenau",
+   "OD_mm": 258.0,
+   "width_mm": 132.0,
+   "rim_in": 5,
+   "rim_width_mm": 120.0,
+   "tread_depth_mm": 5.0,
+   "mass_g": 1220.0,
+   "load_kg": 80.0,
+   "speed_max_kmh": 180.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.rotax-racing.com/assets/uploads/MOJO/Homologation-24/W5_MOJO-050-TW-34_front.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://rotax-racing.com/products/mojo-w5",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Mojo",
+   "name": "CW Mini wet 10x3.60-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "CW",
+   "country": "DE",
+   "size": "10x3.60-5",
+   "use": "kart",
+   "tread": "street",
+   "construction": "bias",
+   "compound": "CW (wet, Mini)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 40.5,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 75.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 0.85,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.rotax-racing.com/assets/images/Products/_1200x630_crop_center-center_82_none/ROTAX-MOJO-CW.jpg",
+     "page": "https://rotax-racing.com/products/mojo-cw",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Grooved rain tire for wet tracks for the junior 'Mini' class. It is run at only about 0.85 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (40.5), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "maker": "Reifenwerk Heidenau",
+   "OD_mm": 255.0,
+   "width_mm": 117.0,
+   "rim_in": 5,
+   "rim_width_mm": 105.0,
+   "tread_depth_mm": 6.0,
+   "mass_g": 1050.0,
+   "load_kg": 50.0,
+   "speed_max_kmh": 140.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.rotax-racing.com/assets/uploads/MOJO/Homologation-24/CW_MOJO-050-TMW-98_front.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://rotax-racing.com/products/mojo-cw",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Dunlop",
+   "name": "DH M 10x4.50-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "DH",
+   "country": "JP",
+   "size": "10x4.50-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "DH M (Prime)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 63.1,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 115.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Dunlop's international-class 'Prime' slick. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (63.1), which reads close to Shore A but is not the same. The form gives the load as 600 N, which is 61 kg.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "maker": "Sumitomo Rubber",
+   "OD_mm": 261.0,
+   "width_mm": 131.0,
+   "rim_in": 5,
+   "rim_width_mm": 118.0,
+   "tread_depth_mm": 4.3,
+   "mass_g": 1170.0,
+   "load_kg": 61.2,
+   "speed_max_kmh": 200.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Dunlop%20(Sumitomo)/Dunlop%20(Sumitomo)%20051-TP-02.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Dunlop",
+   "name": "DH H 10x4.50-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "DH",
+   "country": "JP",
+   "size": "10x4.50-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "DH H (Option)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 58.0,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 115.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Dunlop's international-class 'Option' slick. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (58), which reads close to Shore A but is not the same. The form gives the load as 600 N, which is 61 kg.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "maker": "Sumitomo Rubber",
+   "OD_mm": 261.0,
+   "width_mm": 131.0,
+   "rim_in": 5,
+   "rim_width_mm": 118.0,
+   "tread_depth_mm": 4.3,
+   "mass_g": 1170.0,
+   "load_kg": 61.2,
+   "speed_max_kmh": 200.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Dunlop%20(Sumitomo)/Dunlop%20(Sumitomo)%20051-TO-06.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Dunlop",
+   "name": "KT14 W15 wet 10x4.50-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "KT14",
+   "country": "JP",
+   "size": "10x4.50-5",
+   "use": "kart",
+   "tread": "street",
+   "construction": "bias",
+   "compound": "W15 (wet)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 55.6,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 114.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [
+    "converted_units"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Grooved rain tire for wet tracks. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (55.6), which reads close to Shore A but is not the same. The form gives the load as 600 N, which is 61 kg.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "maker": "Sumitomo Rubber",
+   "OD_mm": 262.0,
+   "width_mm": 129.0,
+   "rim_in": 5,
+   "rim_width_mm": 115.0,
+   "tread_depth_mm": 5.0,
+   "mass_g": 1220.0,
+   "load_kg": 61.2,
+   "speed_max_kmh": 200.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Dunlop%20(Sumitomo)/Dunlop%20(Sumitomo)%20051-TW-30.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Shinko",
+   "name": "CIK Prime 4.5x10.0-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "CIK",
+   "country": "KR",
+   "size": "4.5x10.0-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "CIK Prime",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 50.7,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 110.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 0.8,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Shinko's international-class 'Prime' slick, made in Korea by Shin Hung. It is run at only about 0.8 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (50.7), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "maker": "Shin Hung",
+   "OD_mm": 262.0,
+   "width_mm": 130.0,
+   "rim_in": 5,
+   "rim_width_mm": 120.0,
+   "tread_depth_mm": 4.0,
+   "mass_g": 1275.0,
+   "load_kg": 100.0,
+   "speed_max_kmh": 200.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Shinko/Shinko%20063-TP-06.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Shinko",
+   "name": "CIK Option 4.5x10.0-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "CIK",
+   "country": "KR",
+   "size": "4.5x10.0-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "CIK Option",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 56.3,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 110.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 0.8,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Shinko's international-class 'Option' slick, made in Korea by Shin Hung. It is run at only about 0.8 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (56.3), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "maker": "Shin Hung",
+   "OD_mm": 262.0,
+   "width_mm": 130.0,
+   "rim_in": 5,
+   "rim_width_mm": 120.0,
+   "tread_depth_mm": 4.0,
+   "mass_g": 1228.0,
+   "load_kg": 100.0,
+   "speed_max_kmh": 200.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Shinko/Shinko%20063-TO-02.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Shinko",
+   "name": "CIK wet 4.5x10.0-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "CIK",
+   "country": "KR",
+   "size": "4.5x10.0-5",
+   "use": "kart",
+   "tread": "street",
+   "construction": "bias",
+   "compound": "wet",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 38.0,
+     "unit": "IRHD",
+     "basis": "ISO 48, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 100.0,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    },
+    {
+     "key": "service_pressure",
+     "value": 1.0,
+     "unit": "bar",
+     "basis": "plus or minus 0.3",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Grooved rain tire for wet tracks, made in Korea by Shin Hung. It is run at only about 1 bar when racing; the pressure shown is the limit. Its hardness is published on the rubber industry's IRHD scale (38), which reads close to Shore A but is not the same.",
+   "work_notes": "Dimensions from the CIK-FIA homologation form's section drawing (tire on the 5 inch rim). ",
+   "maker": "Shin Hung",
+   "OD_mm": 257.0,
+   "width_mm": 133.0,
+   "rim_in": 5,
+   "rim_width_mm": 120.0,
+   "tread_depth_mm": 5.0,
+   "mass_g": 1256.0,
+   "load_kg": 100.0,
+   "speed_max_kmh": 160.0,
+   "pressure_max_bar": 4.0,
+   "ply": 2.0,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.fiakarting.com/sites/default/files/homologated/Hom.Forms%20TYRES%20(2024-2026)/Shinko/Shinko%20063-TW-10.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Vega",
+   "name": "XM5 CIK Prime 10x4.60-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "XM5",
+   "country": "IT",
+   "size": "10x4.60-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "XM5 (Prime)",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 66.1,
+     "unit": "IRHD",
+     "basis": "maker's sheet, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 110,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2020/01/XM_pneumatici_cik_fia_prime_vegatyres-1.png",
+     "page": "https://vegatyres.com/prodotto/xm5-cik-prime/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Vega's newest 'Prime' race slick, approved for 2027 to 2029 and the successor to the XM4; Vega promises more grip. Its hardness is published on the rubber industry's IRHD scale (66.1), which reads close to Shore A but is not the same.",
+   "OD_mm": 260,
+   "width_mm": 130,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "tread_depth_mm": 3.3,
+   "mass_g": 1150,
+   "load_kg": 100,
+   "pressure_max_bar": 4,
+   "ply": 2,
+   "nominal_in": 10,
+   "speed_max_kmh": 180,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "speed_max_kmh": 0
+   },
+   "sources": [
+    {
+     "url": "https://vegatyres.com/?wpdmdl=1155",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/xm5-cik-prime/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Vega",
+   "name": "SL3 10x4.60-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "SL3",
+   "country": "IT",
+   "size": "10x4.60-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "SL3",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 48,
+     "unit": "IRHD",
+     "basis": "maker's sheet, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 105,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2020/01/SL3_pneumatici_vegatyres.png",
+     "page": "https://vegatyres.com/prodotto/sl3/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Blue-label club racing slick developed for abrasive North American tracks; Vega says a worn one is nearly as fast as a new one. Its hardness is published on the rubber industry's IRHD scale (48), which reads close to Shore A but is not the same. The product page gives 1.15 kg.",
+   "OD_mm": 259,
+   "width_mm": 133,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "tread_depth_mm": 4,
+   "mass_g": 1050,
+   "load_kg": 100,
+   "pressure_max_bar": 4,
+   "ply": 2,
+   "nominal_in": 10,
+   "speed_max_kmh": 200,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "speed_max_kmh": 0
+   },
+   "sources": [
+    {
+     "url": "https://vegatyres.com/?wpdmdl=1419",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/sl3/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Vega",
+   "name": "SL4 10x4.60-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "SL4",
+   "country": "IT",
+   "size": "10x4.60-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "SL4",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 48,
+     "unit": "IRHD",
+     "basis": "maker's sheet, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 105,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2020/01/SL4_pneumatici_vegatyres.png",
+     "page": "https://vegatyres.com/prodotto/sl4/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Red-label slick used as the control tire in several national classes; Vega promises more than 300 km of life. Its hardness is published on the rubber industry's IRHD scale (48), which reads close to Shore A but is not the same.",
+   "OD_mm": 259,
+   "width_mm": 133,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "tread_depth_mm": 4,
+   "mass_g": 1100,
+   "load_kg": 100,
+   "pressure_max_bar": 4,
+   "ply": 2,
+   "nominal_in": 10,
+   "speed_max_kmh": 200,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "speed_max_kmh": 0
+   },
+   "sources": [
+    {
+     "url": "https://vegatyres.com/?wpdmdl=1415",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/sl4/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Vega",
+   "name": "SL5 10x4.60-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "SL5",
+   "country": "IT",
+   "size": "10x4.60-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "SL5",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 52,
+     "unit": "IRHD",
+     "basis": "maker's sheet, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 120,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2026/11/sl5_vegatyres.webp",
+     "page": "https://vegatyres.com/prodotto/sl5/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. New slick made in France for the French national class, tuned to be easy to drive.",
+   "OD_mm": 259,
+   "width_mm": 133,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "tread_depth_mm": 3.5,
+   "mass_g": 1100,
+   "load_kg": 100,
+   "pressure_max_bar": 4,
+   "ply": 2,
+   "nominal_in": 10,
+   "hardness_shoreA": 56,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "hardness_shoreA": 0,
+    "speed_max_kmh": 1
+   },
+   "sources": [
+    {
+     "url": "https://vegatyres.com/?wpdmdl=8895",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/sl5/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "speed_max_kmh": 200
+  },
+  {
+   "vendor": "Vega",
+   "name": "SL6 10x4.60-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "SL6",
+   "country": "IT",
+   "size": "10x4.60-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "SL6",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 55,
+     "unit": "IRHD",
+     "basis": "maker's sheet, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 105,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2020/01/SL6_pneumatici_vegatyres.png",
+     "page": "https://vegatyres.com/prodotto/sl6/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:mass_g"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Medium slick for amateur racing, meant to hold its lap times over the whole life of the tread. Its hardness is published on the rubber industry's IRHD scale (55), which reads close to Shore A but is not the same. The product page gives 1.15 kg and a hardness of 56.",
+   "OD_mm": 259,
+   "width_mm": 133,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "tread_depth_mm": 4,
+   "mass_g": 1040,
+   "load_kg": 100,
+   "pressure_max_bar": 4,
+   "ply": 2,
+   "nominal_in": 10,
+   "speed_max_kmh": 200,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "speed_max_kmh": 0
+   },
+   "sources": [
+    {
+     "url": "https://vegatyres.com/?wpdmdl=1411",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/sl6/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "work_notes": "Sheet 1040 g and 55 IRHD; page 1150 g and 56 IRHD."
+  },
+  {
+   "vendor": "Vega",
+   "name": "SL8 10x4.50-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "SL8",
+   "country": "IT",
+   "size": "10x4.50-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "SL8",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 60,
+     "unit": "IRHD",
+     "basis": "maker's sheet, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 105,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2020/01/SL8_pneumatici_vegatyres.png",
+     "page": "https://vegatyres.com/prodotto/sl8/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Hard, long-wearing slick for endurance races. Its hardness is published on the rubber industry's IRHD scale (60), which reads close to Shore A but is not the same. The product page calls the size 10x4.60-5 and gives a hardness of 62.",
+   "OD_mm": 259,
+   "width_mm": 133,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "tread_depth_mm": 4,
+   "mass_g": 1180,
+   "load_kg": 100,
+   "pressure_max_bar": 4,
+   "ply": 2,
+   "nominal_in": 10,
+   "speed_max_kmh": 200,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "speed_max_kmh": 0
+   },
+   "sources": [
+    {
+     "url": "https://vegatyres.com/?wpdmdl=1406",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/sl8/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "size_alt": "10x4.60-5"
+  },
+  {
+   "vendor": "Vega",
+   "name": "KA-H 10x4.60-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "KA-H",
+   "country": "IT",
+   "size": "10x4.60-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "KA-H",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 50,
+     "unit": "IRHD",
+     "basis": "maker's sheet, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 120,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2026/11/ka-h_vegatyres.webp",
+     "page": "https://vegatyres.com/prodotto/ka-h/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. New slick developed for Australian club racing, the easier-driving of a pair with the KA-M.",
+   "OD_mm": 259,
+   "width_mm": 133,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "tread_depth_mm": 3.5,
+   "mass_g": 1100,
+   "load_kg": 100,
+   "pressure_max_bar": 4,
+   "ply": 2,
+   "nominal_in": 10,
+   "speed_max_kmh": 180,
+   "hardness_shoreA": 53,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "speed_max_kmh": 0,
+    "hardness_shoreA": 0
+   },
+   "sources": [
+    {
+     "url": "https://vegatyres.com/?wpdmdl=8889",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/ka-h/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Vega",
+   "name": "KA-M 10x4.60-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "KA-M",
+   "country": "IT",
+   "size": "10x4.60-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "KA-M",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 54,
+     "unit": "IRHD",
+     "basis": "maker's sheet, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 120,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2026/11/ka-m_vegatyres.webp",
+     "page": "https://vegatyres.com/prodotto/ka-m/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. New slick developed for Australian club racing; Vega says it has more grip than the KA-H, although its rubber measures slightly harder.",
+   "OD_mm": 259,
+   "width_mm": 133,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "tread_depth_mm": 3.5,
+   "mass_g": 1100,
+   "load_kg": 100,
+   "pressure_max_bar": 4,
+   "ply": 2,
+   "nominal_in": 10,
+   "speed_max_kmh": 180,
+   "hardness_shoreA": 57,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "speed_max_kmh": 0,
+    "hardness_shoreA": 0
+   },
+   "sources": [
+    {
+     "url": "https://vegatyres.com/?wpdmdl=8891",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/ka-m/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Vega",
+   "name": "AWM all-weather 10x4.60-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "AWM",
+   "country": "IT",
+   "size": "10x4.60-5",
+   "use": "kart",
+   "tread": "semi_slick",
+   "construction": "bias",
+   "compound": "AWM",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 52,
+     "unit": "IRHD",
+     "basis": "maker's sheet, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 124,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2026/11/awm_vegatyres.webp",
+     "page": "https://vegatyres.com/prodotto/awm/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Vega's first all-weather kart tire. It keeps up with the club slicks in the dry, works as an intermediate in the wet, and lasted up to 500 km in Vega's tests.",
+   "OD_mm": 257,
+   "width_mm": 131,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "tread_depth_mm": 5,
+   "mass_g": 1110,
+   "load_kg": 100,
+   "pressure_max_bar": 4,
+   "ply": 2,
+   "nominal_in": 10,
+   "speed_max_kmh": 180,
+   "hardness_shoreA": 56,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "speed_max_kmh": 0,
+    "hardness_shoreA": 0
+   },
+   "sources": [
+    {
+     "url": "https://vegatyres.com/?wpdmdl=8887",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/awm/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Vega",
+   "name": "Cadetti 10x4.00-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "Cadetti",
+   "country": "IT",
+   "size": "10x4.00-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "CA",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 69,
+     "unit": "IRHD",
+     "basis": "maker's sheet, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 62,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2020/01/CADETTI_pneumatici_slick_mini_vegatyres.png",
+     "page": "https://vegatyres.com/prodotto/cadetti/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:width_mm"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Narrow, hard slick used as the control tire in many beginner classes, and one of the lightest kart tires here. Its hardness is published on the rubber industry's IRHD scale (69), which reads close to Shore A but is not the same.",
+   "OD_mm": 256,
+   "width_mm": 110,
+   "rim_in": 5,
+   "rim_width_mm": 112,
+   "tread_depth_mm": 5,
+   "mass_g": 800,
+   "load_kg": 80,
+   "pressure_max_bar": 4,
+   "ply": 2,
+   "nominal_in": 10,
+   "speed_max_kmh": 150,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "speed_max_kmh": 0
+   },
+   "sources": [
+    {
+     "url": "https://vegatyres.com/?wpdmdl=1391",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/cadetti/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "work_notes": "Section width 110 in both table and drawing, though the drawing shows the tire wider than the 112 mm rim width."
+  },
+  {
+   "vendor": "Vega",
+   "name": "SL10 Cadetti 10x4.00-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "family": "SL10",
+   "country": "IT",
+   "size": "10x4.00-5",
+   "use": "kart",
+   "tread": "slick",
+   "construction": "bias",
+   "compound": "Cadetti",
+   "self_sealing": false,
+   "road_legal": "no, racing only",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 54,
+     "unit": "IRHD",
+     "basis": "maker's sheet, plus or minus 5",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 72,
+     "unit": "mm",
+     "basis": "section drawing",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [
+    "doubt:width_mm",
+    "doubt:hardness_IRHD"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Vega's fastest narrow slick, used in Italian national racing until 2019. Vega's data sheet and product page disagree on size and hardness; the data sheet is used here. Its hardness is published on the rubber industry's IRHD scale (54), which reads close to Shore A but is not the same.",
+   "OD_mm": 256,
+   "width_mm": 110,
+   "rim_in": 5,
+   "rim_width_mm": 112,
+   "tread_depth_mm": 5,
+   "mass_g": 780,
+   "load_kg": 80,
+   "pressure_max_bar": 4,
+   "ply": 2,
+   "nominal_in": 10,
+   "speed_max_kmh": 150,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "tread_depth_mm": 0,
+    "mass_g": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "nominal_in": 0,
+    "speed_max_kmh": 0
+   },
+   "sources": [
+    {
+     "url": "https://vegatyres.com/?wpdmdl=1400",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vegatyres.com/prodotto/sl10/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "work_notes": "Page says 10x4.60-5 and 62 IRHD, sheet 10x4.00-5 and 54 IRHD; section width 110 in both table and drawing, though the drawing shows the tire wider than the 112 mm rim width."
+  },
+  {
+   "vendor": "Vega",
+   "name": "Mini 10x4.00-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "Mini",
+   "country": "IT",
+   "size": "10x4.00-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "Mini",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 60,
+     "unit": "IRHD",
+     "basis": "maker's page, plus or minus 5",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://vegatyres.com/wp-content/uploads/2020/01/MINI_pneumatici_slick_mini_vegatyres.png",
+     "page": "https://vegatyres.com/prodotto/mini/",
+     "kind": "product"
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Narrow, light slick for children's classes, a softer development of the Cadetti (IRHD hardness 60). The maker does not state whether it is tubeless, though kart tires of this type normally are.",
+   "mass_g": 780,
+   "speed_max_kmh": 150,
+   "nominal_in": 10,
+   "rim_in": 5,
+   "field_src": {
+    "mass_g": 0,
+    "speed_max_kmh": 0,
+    "nominal_in": 0,
+    "rim_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://vegatyres.com/prodotto/mini/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "flags": [],
+   "work_notes": "The source does not print the word tubeless, so the kind is filed as unknown."
+  },
+  {
+   "vendor": "LeCont",
+   "name": "OT 10x4.50-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "OT",
+   "country": "IT",
+   "size": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "OT",
+   "price_currency_orig": "EUR",
+   "images": [
+    {
+     "url": "https://www.lecont.com/wp-content/uploads/2025/05/Foto-prodotto-J-OT.jpg",
+     "page": "https://www.lecont.com/product/ot-10x4-50-5/",
+     "kind": "product"
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Slick outside the international approval system. LeCont publishes no hardness or weight for it, and the price excludes VAT. The maker does not state whether it is tubeless, though kart tires of this type normally are.",
+   "load_kg": 80,
+   "speed_max_kmh": 200,
+   "pressure_max_bar": 4,
+   "tread_depth_mm": 3.6,
+   "price_orig": 45.0,
+   "nominal_in": 10,
+   "rim_in": 5,
+   "field_src": {
+    "load_kg": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "tread_depth_mm": 0,
+    "price_orig": 1,
+    "nominal_in": 0,
+    "rim_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.lecont.com/wp-content/uploads/2025/05/OT-10X4.50-5-SLICK.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.lecont.com/product/ot-10x4-50-5/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "flags": [],
+   "price_route": "card",
+   "price_date": "2026-12-23",
+   "work_notes": "The source does not print the word tubeless, so the kind is filed as unknown."
+  },
+  {
+   "vendor": "MG Tires",
+   "name": "SS 10x4.60-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "SS",
+   "country": "BR",
+   "size": "10x4.60-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "SS (soft)",
+   "specs_extra": [
+    {
+     "key": "tread_width",
+     "value": 100,
+     "unit": "mm",
+     "basis": "maker's table",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://mgtires.com/files/template_cache/9f2db2d398556e31b3025cdcfa6fd7b7.png",
+     "page": "https://mgtires.com/en/pneus-de-kart/novos/outras-opcoes-1/ss",
+     "kind": "product"
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. MG's grippiest slick, a soft compound for top-level racing, made to order. MG publishes no hardness figure. The maker does not state whether it is tubeless, though kart tires of this type normally are.",
+   "OD_mm": 260,
+   "width_mm": 130,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "speed_max_kmh": 201,
+   "pressure_max_bar": 4,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://mgtires.com/en/pneus-de-kart/novos/outras-opcoes-1/ss",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "flags": [],
+   "work_notes": "The source does not print the word tubeless, so the kind is filed as unknown."
+  },
+  {
+   "vendor": "MG Tires",
+   "name": "SI 10x4.60-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "SI",
+   "country": "BR",
+   "size": "10x4.60-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "SI (intermediate)",
+   "specs_extra": [
+    {
+     "key": "tread_width",
+     "value": 100,
+     "unit": "mm",
+     "basis": "maker's table",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://mgtires.com/files/template_cache/937ee0927c51c5afba7b741e6efde249.png",
+     "page": "https://mgtires.com/en/pneus-de-kart/novos/outras-opcoes-1/si",
+     "kind": "product"
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. MG's middle compound between grip and life, made to order. MG publishes no hardness figure. The maker does not state whether it is tubeless, though kart tires of this type normally are.",
+   "OD_mm": 260,
+   "width_mm": 130,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "speed_max_kmh": 201,
+   "pressure_max_bar": 4,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://mgtires.com/en/pneus-de-kart/novos/outras-opcoes-1/si",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "flags": [],
+   "work_notes": "The source does not print the word tubeless, so the kind is filed as unknown."
+  },
+  {
+   "vendor": "MG Tires",
+   "name": "RL1 10x4.60-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "RL1",
+   "country": "BR",
+   "size": "10x4.60-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "RL1 (hard)",
+   "specs_extra": [
+    {
+     "key": "tread_width",
+     "value": 110,
+     "unit": "mm",
+     "basis": "maker's table",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Hard, cheap slick for endurance racing and fast rental karts. MG publishes no hardness figure. The maker does not state whether it is tubeless, though kart tires of this type normally are.",
+   "OD_mm": 262,
+   "width_mm": 132,
+   "rim_in": 5,
+   "rim_width_mm": 120,
+   "speed_max_kmh": 160,
+   "pressure_max_bar": 4,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "speed_max_kmh": 0,
+    "pressure_max_bar": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://mgtires.com/en/pneus-de-kart/novos/outras-opcoes-1/rl1",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "flags": [],
+   "work_notes": "The source does not print the word tubeless, so the kind is filed as unknown."
+  },
+  {
+   "vendor": "Dunlop",
+   "name": "RS1 10x4.50-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "RS1",
+   "country": "JP",
+   "size": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "maker": "Sumitomo Rubber",
+   "flags": [
+    "converted_units",
+    "doubt:current"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. The grippiest of Dunlop's club slicks. The figures come from Dunlop's 2017 catalogue, so check that it is still sold. Dunlop gives the rim width as 4.5 inches and publishes no hardness. The maker does not state whether it is tubeless, though kart tires of this type normally are.",
+   "OD_mm": 262,
+   "width_mm": 130,
+   "rim_in": 5,
+   "rim_width_mm": 114.3,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/1173/8622/files/2017Dunlop_KartTyre_catlog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": [],
+   "work_notes": "The source does not print the word tubeless, so the kind is filed as unknown."
+  },
+  {
+   "vendor": "Dunlop",
+   "name": "SL3 10x4.50-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "SL3",
+   "country": "JP",
+   "size": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "maker": "Sumitomo Rubber",
+   "flags": [
+    "converted_units",
+    "doubt:current"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Long-life club and endurance slick. The figures come from Dunlop's 2017 catalogue, so check that it is still sold. Dunlop gives the rim width as 4.5 inches and publishes no hardness. The maker does not state whether it is tubeless, though kart tires of this type normally are.",
+   "OD_mm": 255,
+   "width_mm": 133,
+   "rim_in": 5,
+   "rim_width_mm": 114.3,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/1173/8622/files/2017Dunlop_KartTyre_catlog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": [],
+   "work_notes": "The source does not print the word tubeless, so the kind is filed as unknown."
+  },
+  {
+   "vendor": "Dunlop",
+   "name": "SL1 10x4.50-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "SL1",
+   "country": "JP",
+   "size": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "maker": "Sumitomo Rubber",
+   "flags": [
+    "converted_units",
+    "doubt:current"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Dunlop's longest-lasting club slick. The figures come from Dunlop's 2017 catalogue, so check that it is still sold. Dunlop gives the rim width as 4.5 inches and publishes no hardness. The maker does not state whether it is tubeless, though kart tires of this type normally are.",
+   "OD_mm": 255,
+   "width_mm": 133,
+   "rim_in": 5,
+   "rim_width_mm": 114.3,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/1173/8622/files/2017Dunlop_KartTyre_catlog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": [],
+   "work_notes": "The source does not print the word tubeless, so the kind is filed as unknown."
+  },
+  {
+   "vendor": "Dunlop",
+   "name": "SL3 10x3.60-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "SL3",
+   "country": "JP",
+   "size": "10x3.60-5",
+   "tread": "slick",
+   "construction": null,
+   "maker": "Sumitomo Rubber",
+   "flags": [
+    "converted_units",
+    "doubt:current"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. The narrow version of the long-life club slick. The figures come from Dunlop's 2017 catalogue, so check that it is still sold. Dunlop gives the rim width as 4.0 inches and publishes no hardness. The maker does not state whether it is tubeless, though kart tires of this type normally are.",
+   "OD_mm": 252,
+   "width_mm": 117,
+   "rim_in": 5,
+   "rim_width_mm": 101.6,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/1173/8622/files/2017Dunlop_KartTyre_catlog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": [],
+   "work_notes": "The source does not print the word tubeless, so the kind is filed as unknown."
+  },
+  {
+   "vendor": "Dunlop",
+   "name": "KT12 SL W2 wet 10x4.50-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "KT12 SL W2 wet",
+   "country": "JP",
+   "size": "10x4.50-5",
+   "tread": "street",
+   "construction": null,
+   "maker": "Sumitomo Rubber",
+   "flags": [
+    "converted_units",
+    "doubt:current"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Club rain tire. The figures come from Dunlop's 2017 catalogue, so check that it is still sold. Dunlop gives the rim width as 4.5 inches and publishes no hardness. The maker does not state whether it is tubeless, though kart tires of this type normally are.",
+   "OD_mm": 254,
+   "width_mm": 130,
+   "rim_in": 5,
+   "rim_width_mm": 114.3,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/1173/8622/files/2017Dunlop_KartTyre_catlog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": [],
+   "work_notes": "The source does not print the word tubeless, so the kind is filed as unknown."
+  },
+  {
+   "vendor": "Dunlop",
+   "name": "KT3 W7 wet 10x3.60-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "KT3 W7 wet",
+   "country": "JP",
+   "size": "10x3.60-5",
+   "tread": "street",
+   "construction": null,
+   "maker": "Sumitomo Rubber",
+   "flags": [
+    "converted_units",
+    "doubt:current"
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Narrow rain tire. The figures come from Dunlop's 2017 catalogue, so check that it is still sold. Dunlop gives the rim width as 4.0 inches and publishes no hardness. The maker does not state whether it is tubeless, though kart tires of this type normally are.",
+   "OD_mm": 258,
+   "width_mm": 120,
+   "rim_in": 5,
+   "rim_width_mm": 101.6,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/1173/8622/files/2017Dunlop_KartTyre_catlog.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": [],
+   "work_notes": "The source does not print the word tubeless, so the kind is filed as unknown."
+  },
+  {
+   "vendor": "Hoosier",
+   "name": "R55 4.5/10-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "R55",
+   "country": "US",
+   "size": "4.5/10-5",
+   "size_alt": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "R55",
+   "flags": [
+    "converted_units"
+   ],
+   "work_notes": "Item number 22149. Tubeless follows from the tire type; the catalogue does not say it. Diameter left empty: only an approximate 10 inches is published; the circumference gives about 259 mm.",
+   "specs_extra": [
+    {
+     "key": "circumference",
+     "value": 812.8,
+     "unit": "mm",
+     "basis": "catalogue, approximate, 32 inches",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 108,
+     "unit": "mm",
+     "basis": "catalogue, 4.25 inches",
+     "src": 0
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. The lowest-numbered of Hoosier's four dry compounds in this size; lower numbers are normally softer. Made in the USA. Hoosier lists it as about 10 inches across, 5.5 inches wide and 32 inches around (which works out at about 259 mm across), item 22149.",
+   "width_mm": 139.7,
+   "rim_in": 5,
+   "rim_width_mm": 127.0,
+   "nominal_in": 10,
+   "field_src": {
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://hoosiertirecatalog.com/products/karting-quarter-midget/",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": []
+  },
+  {
+   "vendor": "Hoosier",
+   "name": "R60B 4.5/10-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "R60B",
+   "country": "US",
+   "size": "4.5/10-5",
+   "size_alt": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "R60B",
+   "flags": [
+    "converted_units",
+    "doubt:price_orig"
+   ],
+   "work_notes": "Item number 22150. Tubeless follows from the tire type; the catalogue does not say it. Diameter left empty: only an approximate 10 inches is published; the circumference gives about 259 mm.",
+   "specs_extra": [
+    {
+     "key": "circumference",
+     "value": 812.8,
+     "unit": "mm",
+     "basis": "catalogue, approximate, 32 inches",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 108,
+     "unit": "mm",
+     "basis": "catalogue, 4.25 inches",
+     "src": 0
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Medium-hard sprint and endurance compound; one dealer recommends it for lower-powered karts. Made in the USA. Hoosier lists it as about 10 inches across, 5.5 inches wide and 32 inches around (which works out at about 259 mm across), item 22150.",
+   "price_currency_orig": "USD",
+   "width_mm": 139.7,
+   "rim_in": 5,
+   "rim_width_mm": 127.0,
+   "nominal_in": 10,
+   "price_orig": 69.99,
+   "field_src": {
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "nominal_in": 0,
+    "price_orig": 1
+   },
+   "sources": [
+    {
+     "url": "https://hoosiertirecatalog.com/products/karting-quarter-midget/",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pointkarting.com/products/hoosier-racing-tires-r60b",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": [],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "Hoosier",
+   "name": "R70 4.5/10-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "R70",
+   "country": "US",
+   "size": "4.5/10-5",
+   "size_alt": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "R70",
+   "flags": [
+    "converted_units"
+   ],
+   "work_notes": "Item number 22155. Tubeless follows from the tire type; the catalogue does not say it. Diameter left empty: only an approximate 10 inches is published; the circumference gives about 259 mm.",
+   "specs_extra": [
+    {
+     "key": "circumference",
+     "value": 812.8,
+     "unit": "mm",
+     "basis": "catalogue, approximate, 32 inches",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 108,
+     "unit": "mm",
+     "basis": "catalogue, 4.25 inches",
+     "src": 0
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. The second-highest number of Hoosier's four dry compounds in this size; higher numbers are normally harder. Made in the USA. Hoosier lists it as about 10 inches across, 5.5 inches wide and 32 inches around (which works out at about 259 mm across), item 22155.",
+   "width_mm": 139.7,
+   "rim_in": 5,
+   "rim_width_mm": 127.0,
+   "nominal_in": 10,
+   "field_src": {
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://hoosiertirecatalog.com/products/karting-quarter-midget/",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": []
+  },
+  {
+   "vendor": "Hoosier",
+   "name": "R80 4.5/10-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "R80",
+   "country": "US",
+   "size": "4.5/10-5",
+   "size_alt": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "R80",
+   "flags": [
+    "converted_units"
+   ],
+   "work_notes": "Item number 22180. Tubeless follows from the tire type; the catalogue does not say it. Diameter left empty: only an approximate 10 inches is published; the circumference gives about 259 mm.",
+   "specs_extra": [
+    {
+     "key": "circumference",
+     "value": 812.8,
+     "unit": "mm",
+     "basis": "catalogue, approximate, 32 inches",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 108,
+     "unit": "mm",
+     "basis": "catalogue, 4.25 inches",
+     "src": 0
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. The highest-numbered of Hoosier's four dry compounds in this size; higher numbers are normally harder. Made in the USA. Hoosier lists it as about 10 inches across, 5.5 inches wide and 32 inches around (which works out at about 259 mm across), item 22180.",
+   "width_mm": 139.7,
+   "rim_in": 5,
+   "rim_width_mm": 127.0,
+   "nominal_in": 10,
+   "field_src": {
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://hoosiertirecatalog.com/products/karting-quarter-midget/",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": []
+  },
+  {
+   "vendor": "Hoosier",
+   "name": "WET 4.5/10-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "WET",
+   "country": "US",
+   "size": "4.5/10-5",
+   "size_alt": "10x4.50-5",
+   "tread": "street",
+   "construction": null,
+   "compound": "WET",
+   "flags": [
+    "converted_units"
+   ],
+   "work_notes": "Item number 22405. Tubeless follows from the tire type; the catalogue does not say it. Diameter left empty: only an approximate 10 inches is published; the circumference gives about 260 mm.",
+   "specs_extra": [
+    {
+     "key": "circumference",
+     "value": 819.1,
+     "unit": "mm",
+     "basis": "catalogue, approximate, 32.25 inches",
+     "src": 0
+    },
+    {
+     "key": "tread_width",
+     "value": 108,
+     "unit": "mm",
+     "basis": "catalogue, 4.25 inches",
+     "src": 0
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Rain front tire. Made in the USA. Hoosier lists it as about 10 inches across, 5.25 inches wide and 32.25 inches around (which works out at about 260 mm across), item 22405.",
+   "width_mm": 133.3,
+   "rim_in": 5,
+   "rim_width_mm": 120.7,
+   "nominal_in": 10,
+   "field_src": {
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://hoosiertirecatalog.com/products/karting-quarter-midget/",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": []
+  },
+  {
+   "vendor": "BKT",
+   "name": "SM 48 (GK) 10x4.5-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "use": "kart",
+   "family": "SM",
+   "country": "IN",
+   "size": "10x4.5-5",
+   "tread": "slick",
+   "construction": "bias",
+   "flags": [
+    "converted_units"
+   ],
+   "images": [
+    {
+     "url": "https://storage.googleapis.com/bkt-prod-storage/7b34c073-087b-42cd-ada8-576836fc0315",
+     "page": "https://commercial.bkt-tires.com/en-in/pattern/sm-48-gk/",
+     "kind": "product"
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. The number in the name is its hardness, 48 Shore A; BKT makes the same slick in 48, 54 and 68, softest first. It wants a 4.5 inch wide rim.",
+   "OD_mm": 260,
+   "width_mm": 130,
+   "rim_in": 5,
+   "rim_width_mm": 114.3,
+   "hardness_shoreA": 48,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "hardness_shoreA": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://commercial.bkt-tires.com/en-in/pattern/sm-48-gk/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "BKT",
+   "name": "SM 54 (GK) 10x4.5-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "use": "kart",
+   "family": "SM",
+   "country": "IN",
+   "size": "10x4.5-5",
+   "tread": "slick",
+   "construction": "bias",
+   "flags": [
+    "converted_units"
+   ],
+   "images": [
+    {
+     "url": "https://storage.googleapis.com/bkt-prod-storage/a5837482-4a43-4a61-9bdd-c208a49f7597",
+     "page": "https://commercial.bkt-tires.com/en-in/pattern/sm-54-gk/",
+     "kind": "product"
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. The number in the name is its hardness, 54 Shore A; BKT makes the same slick in 48, 54 and 68, softest first. It wants a 4.5 inch wide rim.",
+   "OD_mm": 260,
+   "width_mm": 130,
+   "rim_in": 5,
+   "rim_width_mm": 114.3,
+   "hardness_shoreA": 54,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "hardness_shoreA": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://commercial.bkt-tires.com/en-in/pattern/sm-54-gk/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "BKT",
+   "name": "SM 68 (GK) 10x4.5-5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "use": "kart",
+   "family": "SM",
+   "country": "IN",
+   "size": "10x4.5-5",
+   "tread": "slick",
+   "construction": "bias",
+   "flags": [
+    "converted_units"
+   ],
+   "images": [
+    {
+     "url": "https://storage.googleapis.com/bkt-prod-storage/2cbaf1d4-773f-4cc2-b683-e1d0b7a6a410",
+     "page": "https://commercial.bkt-tires.com/en-in/pattern/sm-68-gk/",
+     "kind": "product"
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. The number in the name is its hardness, 68 Shore A; BKT makes the same slick in 48, 54 and 68, softest first. It wants a 4.5 inch wide rim.",
+   "OD_mm": 260,
+   "width_mm": 130,
+   "rim_in": 5,
+   "rim_width_mm": 114.3,
+   "hardness_shoreA": 68,
+   "nominal_in": 10,
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "rim_width_mm": 0,
+    "hardness_shoreA": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://commercial.bkt-tires.com/en-in/pattern/sm-68-gk/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "vendor": "Maxxis",
+   "name": "MA-SR1 Prime 10x4.50-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "MA-SR1 Prime",
+   "country": "TW",
+   "size": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "MA-SR1 Prime (medium)",
+   "maker": "Cheng Shin (CST)",
+   "price_currency_orig": "EUR",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 40,
+     "unit": "IRHD",
+     "basis": "dealer's page, plus or minus 5",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.hoogstra-autosport.nl/teamkoen/wp-content/uploads/2023/11/fdgsd.jpg",
+     "page": "https://www.hoogstra-autosport.nl/en/product/maxxis-prime-ma-sr1-10x4-50-5-fia/",
+     "kind": "product"
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Top-level race slick with a medium compound, approved for international classes, according to the dealer. Its published hardness is 40 on the IRHD scale, which reads close to Shore A but is not the same.",
+   "mass_g": 1320,
+   "price_orig": 45.95,
+   "nominal_in": 10,
+   "rim_in": 5,
+   "speed_max_kmh": 200,
+   "field_src": {
+    "mass_g": 0,
+    "price_orig": 0,
+    "nominal_in": 0,
+    "rim_in": 0,
+    "speed_max_kmh": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.hoogstra-autosport.nl/en/product/maxxis-prime-ma-sr1-10x4-50-5-fia/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "flags": [],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "Maxxis",
+   "name": "MS1 Sport 10x4.50-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "MS1 Sport",
+   "country": "TW",
+   "size": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "MS1 (hard)",
+   "maker": "Cheng Shin (CST)",
+   "price_currency_orig": "EUR",
+   "specs_extra": [],
+   "images": [
+    {
+     "url": "https://www.hoogstra-autosport.nl/teamkoen/wp-content/uploads/2023/11/awt.jpg",
+     "page": "https://www.hoogstra-autosport.nl/en/product/maxxis-ms1-sport-10x4-50-5/",
+     "kind": "product"
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Hard, long-lasting slick for club racing and fast rental karts, electric ones included. No hardness is published.",
+   "mass_g": 1230,
+   "price_orig": 39.95,
+   "nominal_in": 10,
+   "rim_in": 5,
+   "field_src": {
+    "mass_g": 0,
+    "price_orig": 0,
+    "nominal_in": 0,
+    "rim_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.hoogstra-autosport.nl/en/product/maxxis-ms1-sport-10x4-50-5/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "flags": [],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "Maxxis",
+   "name": "Super Sport 10x4.50-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "Super Sport",
+   "country": "TW",
+   "size": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "Super Sport (medium)",
+   "maker": "Cheng Shin (CST)",
+   "price_currency_orig": "EUR",
+   "specs_extra": [],
+   "images": [
+    {
+     "url": "https://www.hoogstra-autosport.nl/teamkoen/wp-content/uploads/2023/11/rtyu.jpg",
+     "page": "https://www.hoogstra-autosport.nl/en/product/maxxis-super-sport-10x4-50-5/",
+     "kind": "product"
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Medium race slick for faster club classes. No hardness is published.",
+   "mass_g": 1200,
+   "price_orig": 41.95,
+   "nominal_in": 10,
+   "rim_in": 5,
+   "field_src": {
+    "mass_g": 0,
+    "price_orig": 0,
+    "nominal_in": 0,
+    "rim_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.hoogstra-autosport.nl/en/product/maxxis-super-sport-10x4-50-5/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "flags": [],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "Maxxis",
+   "name": "Rookie 10x4.00-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "Rookie",
+   "country": "TW",
+   "size": "10x4.00-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "Rookie",
+   "maker": "Cheng Shin (CST)",
+   "price_currency_orig": "EUR",
+   "specs_extra": [
+    {
+     "key": "hardness_IRHD",
+     "value": 60,
+     "unit": "IRHD",
+     "basis": "dealer's page, plus or minus 5",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.hoogstra-autosport.nl/teamkoen/wp-content/uploads/2023/11/fge.jpg",
+     "page": "https://www.hoogstra-autosport.nl/en/product/maxxis-rookie-10x4-00-5/",
+     "kind": "product"
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Slick for children's classes, run at 0.8 to 1.2 bar. Its published hardness is 60 on the IRHD scale, which reads close to Shore A but is not the same.",
+   "mass_g": 900,
+   "price_orig": 38.95,
+   "nominal_in": 10,
+   "rim_in": 5,
+   "speed_max_kmh": 150,
+   "field_src": {
+    "mass_g": 0,
+    "price_orig": 0,
+    "nominal_in": 0,
+    "rim_in": 0,
+    "speed_max_kmh": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.hoogstra-autosport.nl/en/product/maxxis-rookie-10x4-00-5/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "flags": [],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "Bridgestone",
+   "name": "YNB 4.5/10.0-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "YNB",
+   "country": "JP",
+   "size": "4.5/10.0-5",
+   "size_alt": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "YNB",
+   "flags": [
+    "doubt:current"
+   ],
+   "specs_extra": [
+    {
+     "key": "hardness_durometer",
+     "value": 36,
+     "unit": "points",
+     "basis": "Bridgestone, at 23 C, scale not named",
+     "src": 0
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Very soft slick for top-level racing. Bridgestone gave its hardness as 36 in 2017 without naming the scale. No measured size was published, so check that it is still sold.",
+   "nominal_in": 10,
+   "rim_in": 5,
+   "field_src": {
+    "nominal_in": 0,
+    "rim_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.theautochannel.com/news/2017/09/13/432869-bridgestone-introduces-new-cik-prime-ynb-dry-and-ynp-rain.html",
+     "kind": "press",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": []
+  },
+  {
+   "vendor": "Bridgestone",
+   "name": "YLC 4.5/10.0-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "YLC",
+   "country": "JP",
+   "size": "4.5/10.0-5",
+   "size_alt": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "YLC",
+   "flags": [
+    "doubt:current"
+   ],
+   "specs_extra": [
+    {
+     "key": "hardness_durometer",
+     "value": 48,
+     "unit": "points",
+     "basis": "Bridgestone, at 23 C, scale not named",
+     "src": 0
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Slick for club to national racing. Bridgestone gave its hardness as 48 in 2017 without naming the scale. No measured size was published, so check that it is still sold.",
+   "nominal_in": 10,
+   "rim_in": 5,
+   "field_src": {
+    "nominal_in": 0,
+    "rim_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.theautochannel.com/news/2017/09/13/432869-bridgestone-introduces-new-cik-prime-ynb-dry-and-ynp-rain.html",
+     "kind": "press",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": []
+  },
+  {
+   "vendor": "Bridgestone",
+   "name": "YDS 4.5/10.0-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "YDS",
+   "country": "JP",
+   "size": "4.5/10.0-5",
+   "size_alt": "10x4.50-5",
+   "tread": "slick",
+   "construction": null,
+   "compound": "YDS",
+   "flags": [
+    "doubt:current"
+   ],
+   "specs_extra": [
+    {
+     "key": "hardness_durometer",
+     "value": 68,
+     "unit": "points",
+     "basis": "Bridgestone, at 23 C, scale not named",
+     "src": 0
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Hard, durable slick for club racing. Bridgestone gave its hardness as 68 in 2017 without naming the scale. No measured size was published, so check that it is still sold.",
+   "nominal_in": 10,
+   "rim_in": 5,
+   "field_src": {
+    "nominal_in": 0,
+    "rim_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.theautochannel.com/news/2017/09/13/432869-bridgestone-introduces-new-cik-prime-ynb-dry-and-ynp-rain.html",
+     "kind": "press",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": []
+  },
+  {
+   "vendor": "Bridgestone",
+   "name": "YNP wet 4.5/10.0-5",
+   "seller_role": "maker",
+   "category": "unknown",
+   "use": "kart",
+   "family": "YNP",
+   "country": "JP",
+   "size": "4.5/10.0-5",
+   "size_alt": "10x4.50-5",
+   "tread": "street",
+   "construction": null,
+   "compound": "YNP",
+   "flags": [
+    "doubt:current"
+   ],
+   "specs_extra": [
+    {
+     "key": "hardness_durometer",
+     "value": 35,
+     "unit": "points",
+     "basis": "Bridgestone, at 23 C, scale not named",
+     "src": 0
+    }
+   ],
+   "notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. Rain tire with a very soft compound. Bridgestone gave its hardness as 35 in 2017 without naming the scale. No measured size was published, so check that it is still sold.",
+   "nominal_in": 10,
+   "rim_in": 5,
+   "field_src": {
+    "nominal_in": 0,
+    "rim_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://www.theautochannel.com/news/2017/09/13/432869-bridgestone-introduces-new-cik-prime-ynb-dry-and-ynp-rain.html",
+     "kind": "press",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "images": []
+  },
+  {
+   "vendor": "ULIP",
+   "name": "HP-1005 DynoRoad 90/60-6",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "country": "CN",
+   "price_currency_orig": "AUD",
+   "construction": null,
+   "images": [
+    {
+     "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/60508924/products/666753969/5038167301.jpg",
+     "page": "https://escootnow.com.au/products/tyre-90/60-6-hp-1005-ulip-dynoroad",
+     "kind": "product"
+    }
+   ],
+   "family": "HP-1005",
+   "size": "90/60-6",
+   "tread": "street",
+   "self_sealing": false,
+   "compound": "semi-hot-melt SBR (soft, sticky)",
+   "fits": "Nami Klima (with fender spacers), Kaabo Wolf Warrior X, Vsett 10+, Zero 10X, Mukuta 10+, Apollo Phantom V2, Dragon Raptor",
+   "flags": [
+    "doubt:OD_mm",
+    "converted_units"
+   ],
+   "notes": "ULIP's performance road tire: a sticky semi-hot-melt compound on a tall, round profile, wider than the usual 10x3. The shop rates the PMT e-Fire 10x3.5 as the best road tire and this one as a close second. The 242 mm diameter is the factory figure for the tire without air; it grows when inflated, and the size works out at 260 mm. The sidewall reads 85 kg at 50 psi, four-ply, standard rim 2.5 inches wide. A self-sealing version costs AU$6.36 more.",
+   "specs_extra": [
+    {
+     "key": "bead_width",
+     "value": 60,
+     "unit": "mm",
+     "basis": "shop, uninflated",
+     "src": 0
+    }
+   ],
+   "work_notes": "Load, ply and rim width read from the shop's sidewall photographs.",
+   "use": "street_performance",
+   "price_orig": 50.91,
+   "mass_g": 999,
+   "rim_in": 6,
+   "OD_mm": 242,
+   "load_kg": 85,
+   "pressure_max_bar": 3.45,
+   "ply": 4,
+   "rim_width_mm": 63.5,
+   "nominal_in": 10,
+   "field_src": {
+    "price_orig": 0,
+    "mass_g": 0,
+    "rim_in": 0,
+    "OD_mm": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "ply": 0,
+    "rim_width_mm": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://escootnow.com.au/products/tyre-90/60-6-hp-1005-ulip-dynoroad",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://escootnow.com.au/products/tyre-10x3.50-6-e-fire-pmt",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "ULIP",
+   "name": "HP-1003 10x3.0",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "country": "CN",
+   "price_currency_orig": "AUD",
+   "construction": null,
+   "images": [
+    {
+     "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/60508924/products/638883424/4192248208.jpg",
+     "page": "https://escootnow.com.au/products/tyre-10x3.0-hp-1003-ulip",
+     "kind": "product"
+    }
+   ],
+   "family": "HP-1003",
+   "size": "10x3.0",
+   "size_alt": "80/65-6",
+   "tread": "street",
+   "self_sealing": false,
+   "fits": "Kaabo Mantis 10 and Wolf Warrior X, Vsett 10+, Zero 10 and 10X, Inokim OX and OXO, Mukuta 10+, Apollo Phantom, Dualtron Victor and Spider, Teverun Fighter Mini",
+   "use": "commuter",
+   "flags": [
+    "converted_units"
+   ],
+   "notes": "Hard-wearing road tire with a smooth centre strip and blocks at the edges for wet grass. The sidewall says tubeless, but on split rims it is usually run with a tube. The sidewall reads 85 kg at 50 psi.",
+   "specs_extra": [
+    {
+     "key": "bead_width",
+     "value": 43,
+     "unit": "mm",
+     "basis": "shop, uninflated",
+     "src": 0
+    }
+   ],
+   "work_notes": "Load read from the shop's sidewall photograph.",
+   "price_orig": 43.64,
+   "mass_g": 819,
+   "rim_in": 6,
+   "load_kg": 85,
+   "pressure_max_bar": 3.45,
+   "nominal_in": 10,
+   "field_src": {
+    "price_orig": 0,
+    "mass_g": 0,
+    "rim_in": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://escootnow.com.au/products/tyre-10x3.0-hp-1003-ulip",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "ULIP",
+   "name": "HP-1003B 8.5x3",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "country": "CN",
+   "price_currency_orig": "AUD",
+   "construction": null,
+   "images": [
+    {
+     "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/60508924/products/738255536/4839614323.jpg",
+     "page": "https://escootnow.com.au/products/tyre-8.5x3-hp-1003b-ulip",
+     "kind": "product"
+    }
+   ],
+   "family": "HP-1003",
+   "size": "8.5x3",
+   "tread": "street",
+   "self_sealing": false,
+   "use": "commuter",
+   "fits": "Kaabo Mantis Urban, Vsett 8 front, Vsett 9 and 9+, Zero 8 and 9, Mercane G2 Pro, KuKirin G2 Pro",
+   "flags": [
+    "converted_units",
+    "doubt:OD_mm"
+   ],
+   "notes": "One of the few tubeless road tires in this size. The bead is 52 mm wide, which seals more easily than the narrower Xuancheng XC-608, and the 75 kg rating beats the usual 65 kg of this size. The 203 mm diameter was measured without air. A self-sealing version costs AU$9.09 more.",
+   "specs_extra": [
+    {
+     "key": "bead_width",
+     "value": 52,
+     "unit": "mm",
+     "basis": "shop, uninflated",
+     "src": 0
+    }
+   ],
+   "price_orig": 35.45,
+   "mass_g": 500,
+   "rim_in": 5.3,
+   "OD_mm": 203,
+   "load_kg": 75,
+   "pressure_max_bar": 3.45,
+   "nominal_in": 8.5,
+   "field_src": {
+    "price_orig": 0,
+    "mass_g": 0,
+    "rim_in": 0,
+    "OD_mm": 0,
+    "load_kg": 0,
+    "pressure_max_bar": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://escootnow.com.au/products/tyre-8.5x3-hp-1003b-ulip",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "ULIP",
+   "name": "HP-1003 90/55-6",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "country": "CN",
+   "price_currency_orig": "AUD",
+   "construction": null,
+   "images": [],
+   "family": "HP-1003",
+   "size": "90/55-6",
+   "tread": "street",
+   "self_sealing": false,
+   "use": "commuter",
+   "fits": "Nami Klima, Dragon Predator and Cyclone with 6 inch rims, front of Dragon GTR",
+   "flags": [
+    "converted_units"
+   ],
+   "notes": "Wide road tire with a smooth centre strip and blocks at the edges. The self-sealing version weighs 1150 g and costs AU$12.73 more.",
+   "work_notes": "The shop's page addresses for 90/55-6 and 90/65-6.5 are swapped round; the page text is the 90/55-6. Its photographs show other sizes, so none are given.",
+   "price_orig": 42.73,
+   "mass_g": 900,
+   "rim_in": 6,
+   "pressure_max_bar": 3.45,
+   "nominal_in": 10,
+   "field_src": {
+    "price_orig": 0,
+    "mass_g": 0,
+    "rim_in": 0,
+    "pressure_max_bar": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://escootnow.com.au/products/tyre-90/55-6.5-hp-1003-ulip",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "ULIP",
+   "name": "HP-1003 85/65-6.5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "country": "CN",
+   "price_currency_orig": "AUD",
+   "construction": null,
+   "images": [
+    {
+     "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/60508924/products/860438683/6202973998.jpg",
+     "page": "https://escootnow.com.au/products/tyre-85/65-6.5-hp-1003-ulip",
+     "kind": "product"
+    }
+   ],
+   "family": "HP-1003",
+   "size": "85/65-6.5",
+   "tread": "street",
+   "self_sealing": false,
+   "use": "commuter",
+   "fits": "Ausom L1, L2 and DT2 Pro, Navee N65, Kugoo G series",
+   "flags": [
+    "converted_units",
+    "doubt:nominal_in"
+   ],
+   "notes": "One of the few road-tread tires in this size. The shop gives the size as 10.6 inches; other tires of this size measure 240 to 266 mm. Sold out on the day read. A self-sealing version costs AU$10.91 more.",
+   "price_orig": 43.64,
+   "rim_in": 6.5,
+   "pressure_max_bar": 3.45,
+   "nominal_in": 10,
+   "field_src": {
+    "price_orig": 0,
+    "rim_in": 0,
+    "pressure_max_bar": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://escootnow.com.au/products/tyre-85/65-6.5-hp-1003-ulip",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "ULIP",
+   "name": "HP-1004 10x3.0-6.5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "country": "CN",
+   "price_currency_orig": "AUD",
+   "construction": null,
+   "images": [
+    {
+     "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/60508924/products/860377965/6202904464.jpg",
+     "page": "https://escootnow.com.au/products/tyre-10x3.0-6.5-hp-1004-ulip",
+     "kind": "product"
+    }
+   ],
+   "family": "HP-1004",
+   "size": "10x3.0-6.5",
+   "tread": "street",
+   "self_sealing": false,
+   "use": "commuter",
+   "fits": "Ausom L1, L2 and DT2 Pro, Dualtron 3, Kugoo G2 and G3",
+   "flags": [
+    "converted_units"
+   ],
+   "notes": "Block-tread road tire for narrow 6.5 inch rims, happier off the tarmac than most road tires. Sold out on the day read. A self-sealing version costs AU$9.09 more.",
+   "price_orig": 41.82,
+   "rim_in": 6.5,
+   "pressure_max_bar": 3.45,
+   "nominal_in": 10,
+   "field_src": {
+    "price_orig": 0,
+    "rim_in": 0,
+    "pressure_max_bar": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://escootnow.com.au/products/tyre-10x3.0-6.5-hp-1004-ulip",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "ULIP",
+   "name": "HP-1003 10x2.125-6.6",
+   "seller_role": "maker",
+   "category": "either",
+   "country": "CN",
+   "price_currency_orig": "AUD",
+   "construction": null,
+   "images": [
+    {
+     "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/60508924/products/848169640/5887750796.jpg",
+     "page": "https://escootnow.com.au/products/tyre-10x2.125-6.6-hp-1003-ulip",
+     "kind": "product"
+    }
+   ],
+   "family": "HP-1003",
+   "size": "10x2.125-6.6",
+   "tread": "street",
+   "self_sealing": false,
+   "use": "commuter",
+   "fits": "InMotion Climber and Air, Ninebot F and D series",
+   "flags": [
+    "converted_units"
+   ],
+   "notes": "Replacement for the tire fitted to the InMotion Climber and Ninebot F and D series, with better puncture resistance and grip on wet grass. It runs with a tube, or tubeless in the self-sealing version, which weighs 730 g and costs AU$12.73 more.",
+   "specs_extra": [
+    {
+     "key": "bead_width",
+     "value": 38,
+     "unit": "mm",
+     "basis": "shop, uninflated",
+     "src": 0
+    }
+   ],
+   "price_orig": 47.27,
+   "mass_g": 610,
+   "rim_in": 6.6,
+   "pressure_max_bar": 3.45,
+   "nominal_in": 10,
+   "field_src": {
+    "price_orig": 0,
+    "mass_g": 0,
+    "rim_in": 0,
+    "pressure_max_bar": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://escootnow.com.au/products/tyre-10x2.125-6.6-hp-1003-ulip",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "TurboTread",
+   "name": "CY1004 DynoGrip 90/55-6.5",
+   "seller_role": "reseller",
+   "category": "tubeless",
+   "country": "CN",
+   "price_currency_orig": "AUD",
+   "construction": null,
+   "images": [],
+   "family": "DynoGrip",
+   "size": "90/55-6.5",
+   "tread": "knobby",
+   "self_sealing": false,
+   "use": "off_road",
+   "fits": "Dragon Predator and Cyclone with 6.5 inch rims",
+   "flags": [
+    "converted_units"
+   ],
+   "notes": "Semi off-road tire with the same tread as the Tuovt TD-8009. It is the heaviest of the three the shop sells in this size, rounder when inflated and easier to fit, and the one the shop recommends. The shop gives the size as 10.4 by 3.54 inches.",
+   "specs_extra": [
+    {
+     "key": "bead_width",
+     "value": 69,
+     "unit": "mm",
+     "basis": "shop, uninflated",
+     "src": 0
+    }
+   ],
+   "work_notes": "The page's photographs show the Tuovt version, so none are given.",
+   "price_orig": 36.36,
+   "mass_g": 1030,
+   "rim_in": 6.5,
+   "pressure_max_bar": 3.45,
+   "nominal_in": 10,
+   "field_src": {
+    "price_orig": 0,
+    "mass_g": 0,
+    "rim_in": 0,
+    "pressure_max_bar": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://escootnow.com.au/products/tyre-90/55-6.5",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "YuanXing",
+   "name": "CY-327 10x2.125-6.6",
+   "seller_role": "maker",
+   "category": "tubed",
+   "country": "CN",
+   "price_currency_orig": "AUD",
+   "construction": null,
+   "images": [],
+   "family": "CY-327",
+   "size": "10x2.125-6.6",
+   "tread": "street",
+   "use": "commuter",
+   "fits": "Ninebot F20, F25, F30, F40 and F65; Ninebot D18, D28 and D38",
+   "flags": [
+    "converted_units"
+   ],
+   "notes": "The Ninebot-branded tire fitted to Ninebot F and D series scooters. It is a tube-type tire, near identical to the YuanXing CY-344 of the InMotion Climber but a little lighter.",
+   "specs_extra": [
+    {
+     "key": "bead_width",
+     "value": 42,
+     "unit": "mm",
+     "basis": "shop, uninflated",
+     "src": 0
+    }
+   ],
+   "work_notes": "Price is the page's base price plus the AU$16.36 listed for this variant (30.91 + 16.36). Photographs mix two tires, so none are given.",
+   "price_orig": 47.27,
+   "mass_g": 518,
+   "rim_in": 6.6,
+   "pressure_max_bar": 3.45,
+   "nominal_in": 10,
+   "field_src": {
+    "price_orig": 0,
+    "mass_g": 0,
+    "rim_in": 0,
+    "pressure_max_bar": 0,
+    "nominal_in": 0
+   },
+   "sources": [
+    {
+     "url": "https://escootnow.com.au/products/tyre-10x2.125-6.6-yuanxing",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "PMT",
+   "name": "e-Splora 90/50 R6.5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "country": "IT",
+   "size": "90/50 R6.5",
+   "family": "e-Splora",
+   "tread": "knobby",
+   "use": "street_performance",
+   "construction": "radial",
+   "compound": "catalogue: T41 (soft)",
+   "self_sealing": false,
+   "price_currency_orig": "EUR",
+   "images": [
+    {
+     "url": "https://www.pmt-tyres.it/web/image/product.template/1570/image_1920",
+     "page": "https://www.pmt-tyres.it/shop/m088e14-b00-90-50-r6-5-e-splora-1570",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:OD_mm",
+    "doubt:compound"
+   ],
+   "notes": "Radial tubeless tire with a blocky tread for tarmac and light trails, made in Italy. PMT describes it as an urban tire with fair grip, good abrasion resistance and long life, while its catalogue shows the soft T41 race compound. A dealer quotes the larger 100/55 version at 65 Shore A. The size works out at about 255 mm across, but PMT's catalogue prints 280 mm for all of its 6.5 inch racing and enduro tires, so measure one before relying on either.",
+   "work_notes": "Diameter left empty: size arithmetic 255 mm, catalogue 280 mm (same figure for all 6.5 inch sizes from 80/50 to 110/55).",
+   "price_orig": 48.61,
+   "width_mm": 90,
+   "rim_in": 6.5,
+   "rim_width_mm": 66,
+   "field_src": {
+    "price_orig": 0,
+    "width_mm": 1,
+    "rim_in": 1,
+    "rim_width_mm": 1
+   },
+   "sources": [
+    {
+     "url": "https://www.pmt-tyres.it/shop/m088e14-b00-90-50-r6-5-e-splora-1570",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.pmt-tyres.it/web/content/2882",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://escootnow.com.au/products/pmt-reference",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "PMT",
+   "name": "R Rain 90/50 R6.5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "country": "IT",
+   "size": "90/50 R6.5",
+   "family": "R Rain",
+   "tread": "street",
+   "use": "racing",
+   "construction": "radial",
+   "compound": "R (rain, very soft)",
+   "self_sealing": false,
+   "price_currency_orig": "EUR",
+   "images": [
+    {
+     "url": "https://www.pmt-tyres.it/web/image/product.template/2661/image_1920",
+     "page": "https://www.pmt-tyres.it/shop/m088714-r00-90-50r6-5-r-rain-2661",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:OD_mm",
+    "doubt:pressure_max_bar",
+    "converted_units"
+   ],
+   "notes": "Radial rain racing tire for minimoto bikes and fast scooters, made in Italy. The rubber is extremely soft, with exceptional wet grip and little life on abrasive tarmac. The pressure is the top of a dealer's recommended 14 to 20 psi, not a sidewall limit. The size works out at about 255 mm across, but PMT's catalogue prints 280 mm for all of its 6.5 inch racing and enduro tires, so measure one before relying on either.",
+   "work_notes": "Diameter left empty: size arithmetic 255 mm, catalogue 280 mm (same figure for all 6.5 inch sizes from 80/50 to 110/55).",
+   "price_orig": 85.82,
+   "width_mm": 90,
+   "rim_in": 6.5,
+   "rim_width_mm": 66,
+   "hardness_shoreA": 45,
+   "pressure_max_bar": 1.38,
+   "field_src": {
+    "price_orig": 0,
+    "width_mm": 1,
+    "rim_in": 1,
+    "rim_width_mm": 1,
+    "hardness_shoreA": 2,
+    "pressure_max_bar": 2
+   },
+   "sources": [
+    {
+     "url": "https://www.pmt-tyres.it/shop/m088714-r00-90-50r6-5-r-rain-2661",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.pmt-tyres.it/web/content/2882",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://escootnow.com.au/products/pmt-reference",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "PMT",
+   "name": "T41 Slick 80/50 R6.5",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "country": "IT",
+   "size": "80/50 R6.5",
+   "family": "T41 Slick",
+   "tread": "slick",
+   "use": "racing",
+   "construction": "radial",
+   "compound": "T41 (soft)",
+   "self_sealing": false,
+   "price_currency_orig": "EUR",
+   "images": [
+    {
+     "url": "https://www.pmt-tyres.it/web/image/product.template/2659/image_1920",
+     "page": "https://www.pmt-tyres.it/shop/m086014-t41-80-50r6-5-t41-slick-2659",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:OD_mm",
+    "doubt:pressure_max_bar",
+    "converted_units"
+   ],
+   "notes": "True racing slick for minimoto bikes and fast scooters, made in Italy, and the narrowest slick PMT makes for a 6.5 inch rim. PMT promises exceptional grip and good life, but not on very abrasive tarmac. The pressure is the top of a dealer's recommended range (14 to 20 psi front, 20 to 27 psi rear), not a sidewall limit. The size works out at about 245 mm across, but PMT's catalogue prints 280 mm for all of its 6.5 inch racing and enduro tires, so measure one before relying on either.",
+   "work_notes": "Diameter left empty: size arithmetic 245 mm, catalogue 280 mm (same figure for all 6.5 inch sizes from 80/50 to 110/55).",
+   "price_orig": 57.87,
+   "width_mm": 80,
+   "rim_in": 6.5,
+   "rim_width_mm": 66,
+   "hardness_shoreA": 56,
+   "pressure_max_bar": 1.86,
+   "field_src": {
+    "price_orig": 0,
+    "width_mm": 1,
+    "rim_in": 1,
+    "rim_width_mm": 1,
+    "hardness_shoreA": 2,
+    "pressure_max_bar": 2
+   },
+   "sources": [
+    {
+     "url": "https://www.pmt-tyres.it/shop/m086014-t41-80-50r6-5-t41-slick-2659",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.pmt-tyres.it/web/content/2882",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://escootnow.com.au/products/pmt-reference",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "price_route": "card",
+   "price_date": "2026-12-23"
+  },
+  {
+   "vendor": "PMT",
+   "name": "E-Fire 10x3.50 R6",
+   "seller_role": "maker",
+   "category": "tubeless",
+   "id": "pmt_e_fire_10x3_50_r6",
+   "size": "10x3.50 R6",
+   "use": "street_performance",
+   "tread": "street",
+   "fits": "Nami Klima, Teverun Fighter Mini, Dragon Predator and Cyclone with 6 inch rims, front of Dragon GTR",
+   "flags": [
+    "doubt:pressure_max_bar",
+    "converted_units"
+   ],
+   "notes": "",
+   "work_notes": "Adds pressure (top of the dealer's 26 to 43 psi range) and fitment to a tire on file.",
+   "images": [
+    {
+     "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/60508924/products/603692788/4025995059.jpg",
+     "page": "https://escootnow.com.au/products/tyre-10x3.50-6-e-fire-pmt",
+     "kind": "product"
+    }
+   ],
+   "pressure_max_bar": 2.96,
+   "field_src": {
+    "pressure_max_bar": 0
+   },
+   "sources": [
+    {
+     "url": "https://escootnow.com.au/products/pmt-reference",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://escootnow.com.au/products/tyre-10x3.50-6-e-fire-pmt",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "id": "vega_cadetti_10x4_00_5",
+   "field": "width_mm",
+   "was": 118,
+   "now": 110,
+   "why": "Data sheet table and drawing both print 110 mm; the drawing was misread as 118."
+  },
+  {
+   "id": "vega_cadetti_10x4_00_5",
+   "field": "flags",
+   "was": "from_drawing:width_mm",
+   "now": null,
+   "why": "The table prints the value."
+  },
+  {
+   "id": "vega_sl10_cadetti_10x4_00_5",
+   "field": "width_mm",
+   "was": 118,
+   "now": 110,
+   "why": "Data sheet table and drawing both print 110 mm; the drawing was misread as 118."
+  },
+  {
+   "id": "vega_sl10_cadetti_10x4_00_5",
+   "field": "flags",
+   "was": "from_drawing:width_mm",
+   "now": null,
+   "why": "The table prints the value."
+  },
+  {
+   "id": "vega_cadetti_10x4_00_5",
+   "field": "work_notes",
+   "was": "Section width: drawing 118, table 110.",
+   "now": "Section width 110 in both table and drawing, though the drawing shows the tire wider than the 112 mm rim width.",
+   "why": "Misreading removed."
+  },
+  {
+   "id": "vega_sl10_cadetti_10x4_00_5",
+   "field": "work_notes",
+   "was": "drawing 118, table 110.",
+   "now": "section width 110 in both table and drawing, though the drawing shows the tire wider than the 112 mm rim width.",
+   "why": "Misreading removed."
+  },
+  {
+   "id": "hoosier_r55_4_5_10_5",
+   "field": "OD_mm",
+   "was": 254,
+   "now": null,
+   "why": "The catalogue only says \"approx. dia. 10 inches\", the nominal size; its own circumference (32 to 32.25 inches) works out at 259 to 260 mm, so 254 mm was a nominal inch turned into millimetres."
+  },
+  {
+   "id": "hoosier_r55_4_5_10_5",
+   "field": "notes",
+   "was": "inches around",
+   "now": "adds the diameter worked out from the circumference",
+   "why": "Explains the empty diameter."
+  },
+  {
+   "id": "hoosier_r60b_4_5_10_5",
+   "field": "OD_mm",
+   "was": 254,
+   "now": null,
+   "why": "The catalogue only says \"approx. dia. 10 inches\", the nominal size; its own circumference (32 to 32.25 inches) works out at 259 to 260 mm, so 254 mm was a nominal inch turned into millimetres."
+  },
+  {
+   "id": "hoosier_r60b_4_5_10_5",
+   "field": "notes",
+   "was": "inches around",
+   "now": "adds the diameter worked out from the circumference",
+   "why": "Explains the empty diameter."
+  },
+  {
+   "id": "hoosier_r70_4_5_10_5",
+   "field": "OD_mm",
+   "was": 254,
+   "now": null,
+   "why": "The catalogue only says \"approx. dia. 10 inches\", the nominal size; its own circumference (32 to 32.25 inches) works out at 259 to 260 mm, so 254 mm was a nominal inch turned into millimetres."
+  },
+  {
+   "id": "hoosier_r70_4_5_10_5",
+   "field": "notes",
+   "was": "inches around",
+   "now": "adds the diameter worked out from the circumference",
+   "why": "Explains the empty diameter."
+  },
+  {
+   "id": "hoosier_r80_4_5_10_5",
+   "field": "OD_mm",
+   "was": 254,
+   "now": null,
+   "why": "The catalogue only says \"approx. dia. 10 inches\", the nominal size; its own circumference (32 to 32.25 inches) works out at 259 to 260 mm, so 254 mm was a nominal inch turned into millimetres."
+  },
+  {
+   "id": "hoosier_r80_4_5_10_5",
+   "field": "notes",
+   "was": "inches around",
+   "now": "adds the diameter worked out from the circumference",
+   "why": "Explains the empty diameter."
+  },
+  {
+   "id": "hoosier_wet_4_5_10_5",
+   "field": "OD_mm",
+   "was": 254,
+   "now": null,
+   "why": "The catalogue only says \"approx. dia. 10 inches\", the nominal size; its own circumference (32 to 32.25 inches) works out at 259 to 260 mm, so 254 mm was a nominal inch turned into millimetres."
+  },
+  {
+   "id": "hoosier_wet_4_5_10_5",
+   "field": "notes",
+   "was": "inches around",
+   "now": "adds the diameter worked out from the circumference",
+   "why": "Explains the empty diameter."
+  },
+  {
+   "id": "mg_tires_sm2_10x4_60_5",
+   "field": "images",
+   "was": "https://mgtires.com/files/template_cache/df1a07d7debafbf26df08531c7abfea1.png",
+   "now": null,
+   "why": "A 100 pixel thumbnail of the first picture."
+  },
+  {
+   "id": "mg_tires_sh2_10x4_60_5",
+   "field": "images",
+   "was": "https://mgtires.com/files/template_cache/8c51cd894ebca3552c2cb8863c64a6d4.png",
+   "now": null,
+   "why": "A 100 pixel thumbnail of the first picture."
+  },
+  {
+   "id": "mg_tires_sc2_10x4_00_5",
+   "field": "images",
+   "was": "https://mgtires.com/files/template_cache/d507be40c323e494bc02e6d0552b8088.png",
+   "now": null,
+   "why": "A 100 pixel thumbnail of the first picture."
+  },
+  {
+   "id": "mg_tires_sw2_wet_10x4_20_5",
+   "field": "images",
+   "was": "https://mgtires.com/files/template_cache/0a6b34b924272f368cd0aef95515f9f7.png",
+   "now": null,
+   "why": "A 100 pixel thumbnail of the first picture."
+  },
+  {
+   "id": "mg_tires_scw2_mini_wet_10x4_00_5",
+   "field": "images",
+   "was": "https://mgtires.com/files/template_cache/55ae6ab029ec0e64513d22f4e45d0c18.png",
+   "now": null,
+   "why": "A 100 pixel thumbnail of the first picture."
+  },
+  {
+   "id": "vega_mini_10x4_00_5",
+   "field": "category",
+   "was": "tubeless",
+   "now": "unknown",
+   "why": "The cited source never says tubeless; the schema uses unknown when it is not stated."
+  },
+  {
+   "id": "lecont_ot_10x4_50_5",
+   "field": "category",
+   "was": "tubeless",
+   "now": "unknown",
+   "why": "The cited source never says tubeless; the schema uses unknown when it is not stated."
+  },
+  {
+   "id": "mg_tires_ss_10x4_60_5",
+   "field": "category",
+   "was": "tubeless",
+   "now": "unknown",
+   "why": "The cited source never says tubeless; the schema uses unknown when it is not stated."
+  },
+  {
+   "id": "mg_tires_ss_10x4_60_5",
+   "field": "images",
+   "was": "https://mgtires.com/files/template_cache/1e0905e1bce25f57e75999235d5def48.png",
+   "now": null,
+   "why": "A 100 pixel thumbnail of the first picture."
+  },
+  {
+   "id": "mg_tires_si_10x4_60_5",
+   "field": "category",
+   "was": "tubeless",
+   "now": "unknown",
+   "why": "The cited source never says tubeless; the schema uses unknown when it is not stated."
+  },
+  {
+   "id": "mg_tires_si_10x4_60_5",
+   "field": "images",
+   "was": "https://mgtires.com/files/template_cache/8d926c022c307ac2a693e744b21689f8.png",
+   "now": null,
+   "why": "A 100 pixel thumbnail of the first picture."
+  },
+  {
+   "id": "mg_tires_rl1_10x4_60_5",
+   "field": "category",
+   "was": "tubeless",
+   "now": "unknown",
+   "why": "The cited source never says tubeless; the schema uses unknown when it is not stated."
+  },
+  {
+   "id": "dunlop_rs1_10x4_50_5",
+   "field": "category",
+   "was": "tubeless",
+   "now": "unknown",
+   "why": "The cited source never says tubeless; the schema uses unknown when it is not stated."
+  },
+  {
+   "id": "dunlop_sl3_10x4_50_5",
+   "field": "category",
+   "was": "tubeless",
+   "now": "unknown",
+   "why": "The cited source never says tubeless; the schema uses unknown when it is not stated."
+  },
+  {
+   "id": "dunlop_sl1_10x4_50_5",
+   "field": "category",
+   "was": "tubeless",
+   "now": "unknown",
+   "why": "The cited source never says tubeless; the schema uses unknown when it is not stated."
+  },
+  {
+   "id": "dunlop_sl3_10x3_60_5",
+   "field": "category",
+   "was": "tubeless",
+   "now": "unknown",
+   "why": "The cited source never says tubeless; the schema uses unknown when it is not stated."
+  },
+  {
+   "id": "dunlop_kt12_sl_w2_wet_10x4_50_5",
+   "field": "category",
+   "was": "tubeless",
+   "now": "unknown",
+   "why": "The cited source never says tubeless; the schema uses unknown when it is not stated."
+  },
+  {
+   "id": "dunlop_kt3_w7_wet_10x3_60_5",
+   "field": "category",
+   "was": "tubeless",
+   "now": "unknown",
+   "why": "The cited source never says tubeless; the schema uses unknown when it is not stated."
+  },
+  {
+   "id": "lecont_lpm_cik_prime_10x4_50_5",
+   "field": "sources",
+   "was": null,
+   "now": "https://www.lecont.com/product/lmk-cik-mini-10x4-00-5/",
+   "why": "The LOH page cited for the price does not show it now; this LeCont page lists the LPM 10x4.50-5 at 40.57 euros."
+  },
+  {
+   "id": "lecont_lpm_cik_prime_10x4_50_5",
+   "field": "field_src.price_orig",
+   "was": 1,
+   "now": 2,
+   "why": "Price read there."
+  },
+  {
+   "id": "vega_sl5_10x4_60_5",
+   "field": "speed_max_kmh",
+   "was": null,
+   "now": 200,
+   "why": "On the product page (200 km/h), missing from the record."
+  },
+  {
+   "id": "vega_xm4_cik_prime_10x4_60_5",
+   "field": "sources",
+   "was": null,
+   "now": "https://vegatyres.com/prodotto/xm5-cik-prime/",
+   "why": "Backs the note that the XM5 follows the XM4."
+  },
+  {
+   "id": "maxxis_ma_sr1_prime_10x4_50_5",
+   "field": "notes",
+   "was": "Soft top-level race slick approved for international classes, according to the dealer.",
+   "now": "Top-level race slick with a medium compound, approved for international classes, according to the dealer.",
+   "why": "The dealer lists the compound as medium, not soft."
+  },
+  {
+   "id": "pmt_e_splora_90_50_r6_5",
+   "field": "notes",
+   "was": "280 mm for every 6.5 inch tire it makes",
+   "now": "280 mm for all of its 6.5 inch racing and enduro tires",
+   "why": "The catalogue prints 254 to 275 mm for the 6.5 inch scooter road tires."
+  },
+  {
+   "id": "pmt_r_rain_90_50_r6_5",
+   "field": "notes",
+   "was": "280 mm for every 6.5 inch tire it makes",
+   "now": "280 mm for all of its 6.5 inch racing and enduro tires",
+   "why": "The catalogue prints 254 to 275 mm for the 6.5 inch scooter road tires."
+  },
+  {
+   "id": "pmt_t41_slick_80_50_r6_5",
+   "field": "notes",
+   "was": "280 mm for every 6.5 inch tire it makes",
+   "now": "280 mm for all of its 6.5 inch racing and enduro tires",
+   "why": "The catalogue prints 254 to 275 mm for the 6.5 inch scooter road tires."
+  },
+  {
+   "id": "pmt_e_splora_90_50_r6_5",
+   "field": "notes",
+   "was": "while its catalogue shows the soft T41 race compound and a British dealer sells it as a rain compound.",
+   "now": "while its catalogue shows the soft T41 race compound.",
+   "why": "No cited source for the British dealer."
+  },
+  {
+   "id": "pmt_e_splora_90_50_r6_5",
+   "field": "sources",
+   "was": null,
+   "now": "https://escootnow.com.au/products/pmt-reference",
+   "why": "Source of the 65 Shore A quoted in the note for the 100/55 version."
+  },
+  {
+   "id": "ulip_hp_1005_dynoroad_90_60_6",
+   "field": "sources",
+   "was": null,
+   "now": "https://escootnow.com.au/products/tyre-10x3.50-6-e-fire-pmt",
+   "why": "Source of the comparison with the PMT e-Fire in the note."
+  },
+  {
+   "id": "mg_tires_sh2_10x4_60_5",
+   "field": "flags",
+   "was": null,
+   "now": "doubt:price_orig",
+   "why": "Comet Kart Sales refused the page (429) on checking, so the price was not confirmed."
+  },
+  {
+   "id": "hoosier_r60b_4_5_10_5",
+   "field": "flags",
+   "was": null,
+   "now": "doubt:price_orig",
+   "why": "Point Karting refused the page (429) on checking, so the price was not confirmed."
+  },
+  {
+   "id": "mg_tires_sh2_10x4_60_5",
+   "field": "sources",
+   "was": null,
+   "now": "https://mgtires.com/en/pneus-de-kart/novos/homologados-cik-fia-1/sh2",
+   "why": "Maker page; confirms the size and that MG classes it as hard."
+  },
+  "Library agent: kart tires filed under their own use, kart, instead of racing."
+ ]
+}
