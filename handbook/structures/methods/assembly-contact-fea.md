@@ -26,6 +26,8 @@ stiffness come out of the model instead of being assumed:
 
 ## Steps
 
+First write the limits: [decide what passes before you simulate](limits-before-solving.md).
+
 1. Export the assembly from the single geometry truth; skip defeaturing on any part where the OCC defeature hangs (keep a per-part opt-out flag).
 2. Contact set-up:
    - Gear and cam contact from analytic tooth/lobe geometry (a dedicated geometry module plus contact-function module), integrated with a frozen high-order surface space, not from faceted CAD.

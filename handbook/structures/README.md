@@ -16,18 +16,20 @@ Stiffness and strength: FEA, mesh studies and GCI, contact, topology optimisatio
 
 1. **One geometry truth.** Mesh from the parametric model (analytical B-rep), never a hand-edited copy; DRC asserts on import (walls ≥ 0.80 mm, ≥ 1.50 mm structural) ([`EXTENDED_ENGINEERING_WORKFLOWS.md`](../../docs/EXTENDED_ENGINEERING_WORKFLOWS.md) gate 0).
 2. **Closed form first.** Hand calc, a tested model from [`knowledge/`](../../knowledge/README.md), or a benchmark with a known answer (Hertz line contact: [B-002](../../benchmarks/briefs/B-002_hertz_line_contact.md)) before the FEA, so the FEA has a number to hit.
-3. **Fast lane first, minutes not hours.** Coarse mesh, order 1, the load cases that matter (preload, rated, peak). The owner sees boundary conditions and the first picture before anything is refined. Overnight is the ceiling for any first run.
-4. **Heavy solves on the workstation** through `sim submit`, never on the laptop ([compute](../compute/README.md)). Queue the fine twin on the hi-fi lane.
-5. **Open-source solvers from one pinned environment:** ngsolve, ContactMechanics, PyNiteFEA, pylife ([`agents/AGENTS.md`](../../agents/AGENTS.md)). Bearings by ISO 281 / ISO 76.
-6. **Contact that matters is modelled analytically.** Gear teeth, cams, pins: exact contact geometry, not faceted CAD; backlash closed deliberately and the closing recorded.
-7. **Check the mesh before the answer.** Every body present, volume matches CAD, no silently dropped slivers ([gotchas](gotchas.md)).
-8. **Mesh refinement study on every FEA, fast lane included** (owner, 2026-12-20: "The FEA meshes look garbage, with huge high aspect ratio triangles"). At least three levels (ratio ≥ 1.3), the quantity of interest at each, % change or GCI, and an element-quality line (max aspect ratio, min scaled Jacobian). Refine locally at fillets, bolt seats and contact; no large stretched elements in any picture shown. GCI before any number is claimed at T3 or better; the fast-lane number stays labelled coarse until then ([`TIERS.md`](../../protocol/TIERS.md)). Peak stress is a headline quantity: blind replication by another agent before a decision rests on it.
-9. **Persist every solved field** (VTU + `MANIFEST.json` with SHA-256 of params and code, solver versions, residuals). Render static slice PNGs headless; an independent critic looks at the pictures, not only the tables.
-10. **Report findings to CAD as facts + severity + confidence**, not as redesigns.
-11. **A report for every FEA or top-opt a decision rests on** (owner, 2026-12-20): inputs (geometry version and SHA, material, constraints and loads with a picture), the mesh study (table and mesh picture), outputs (stress, deflection, pictures, animation where it helps), conclusions and limits. Top-opt adds volume fraction, filter radius, convergence history and a resolution study.
+3. **Decide what passes before you simulate** (owner, 2026-12-23). Write each limit and where it comes from in the case folder first. Afterwards each line is pass, fail or unknown; unknown is never a pass, and a limit is never loosened to fit the result ([how](methods/limits-before-solving.md)).
+4. **Fast lane first, minutes not hours.** Coarse mesh, order 1, the load cases that matter (preload, rated, peak). The owner sees boundary conditions and the first picture before anything is refined. Overnight is the ceiling for any first run.
+5. **Heavy solves on the workstation** through `sim submit`, never on the laptop ([compute](../compute/README.md)). Queue the fine twin on the hi-fi lane.
+6. **Open-source solvers from one pinned environment:** ngsolve, ContactMechanics, PyNiteFEA, pylife ([`agents/AGENTS.md`](../../agents/AGENTS.md)). Bearings by ISO 281 / ISO 76.
+7. **Contact that matters is modelled analytically.** Gear teeth, cams, pins: exact contact geometry, not faceted CAD; backlash closed deliberately and the closing recorded.
+8. **Check the mesh before the answer.** Every body present, volume matches CAD, no silently dropped slivers ([gotchas](gotchas.md)).
+9. **Mesh refinement study on every FEA, fast lane included** (owner, 2026-12-20: "The FEA meshes look garbage, with huge high aspect ratio triangles"). At least three levels (ratio ≥ 1.3), the quantity of interest at each, % change or GCI, and an element-quality line (max aspect ratio, min scaled Jacobian). Refine locally at fillets, bolt seats and contact; no large stretched elements in any picture shown. GCI before any number is claimed at T3 or better; the fast-lane number stays labelled coarse until then ([`TIERS.md`](../../protocol/TIERS.md)). Peak stress is a headline quantity: blind replication by another agent before a decision rests on it.
+10. **Persist every solved field** (VTU + `MANIFEST.json` with SHA-256 of params and code, solver versions, residuals). Render static slice PNGs headless; an independent critic looks at the pictures, not only the tables.
+11. **Report findings to CAD as facts + severity + confidence**, not as redesigns.
+12. **A report for every FEA or top-opt a decision rests on** (owner, 2026-12-20): inputs (geometry version and SHA, material, constraints and loads with a picture), the mesh study (table and mesh picture), the table of limits with a verdict on each line, outputs (stress, deflection, pictures, animation where it helps), conclusions and limits. Top-opt adds volume fraction, filter radius, convergence history and a resolution study.
 
 ## Methods
 
+- [Decide what passes before you simulate](methods/limits-before-solving.md)
 - [Assembly contact FEA, fast lane](methods/assembly-contact-fea.md)
 
 Also: [lessons](lessons.md), [gotchas](gotchas.md).
