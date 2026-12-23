@@ -32,3 +32,8 @@
   - With the seed on an edge inside the countersink, it finds nothing and shows no preview.
   - "Match faces in parts" with the part picked worked for plain counterbore-free holes (front ring).
 - **Selecting faces for Measure in a busy assembly picks whole parts or connector glyphs.** A silhouette check in an orthographic view was faster and more reliable.
+
+## Editing a part in the context of an assembly (added 2026-12-23 from a general guide, not yet seen by us)
+
+- **The context is a snapshot.** It does not follow later changes to the other parts: right-click it › Update context, once those changes are settled.
+- **One direction only.** If B is edited to fit A, never edit A to fit B: that is a circular reference.

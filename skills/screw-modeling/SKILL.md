@@ -45,6 +45,8 @@ netgen/ngsolve (two Open CASCADE builds segfault).
 - Holes are cut at tap-drill size; the screw's thread overlapping it is the engagement. List screw/part pairs as
   intended contacts in the clash check and report thread length engaged per screw.
 - Every bought fastener also goes in the bill of materials with its standard and length.
+- Keep the list short: metric only, one drive type, and as few sizes as the joint loads allow (two across a product is a
+  good target). Name the reason for each extra size. (Proposed 2026-12-23 from a general guide; owner to confirm.)
 - Sections: fasteners, pins, balls and plunger bodies are not hatched (drafting convention); cut them only to show the
   hole.
 
