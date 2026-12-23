@@ -1,0 +1,1198 @@
+{
+ "drop": "claude_round3-hands-b_20261222",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-22",
+ "searched": [
+  "UFACTORY Lite 6 gripper specifications",
+  "ROBOTIS RH-P12-RN price",
+  "qb SoftHand price",
+  "PSYONIC Ability Hand price and payload",
+  "Franka Hand price and payload",
+  "Inspire RH56DFX and RH56BFX load",
+  "Unitree Dex5-1P and Dex3-1 price",
+  "Unitree Dex5-S Pro price",
+  "Trossen WidowX AI and ViperX gripper price",
+  "Wuji Hand 2 payload",
+  "Linker Hand O20, O30, L20 Lite, L30 Pro price (Chinese)",
+  "Kinova KG-2 and KG-3 specifications",
+  "Allegro Hand V6 V price",
+  "SCHUNK SVH grip force and load",
+  "DexGripper and DexHand021 Pro price",
+  "humanoid.guide (42 hand pages)",
+  "roboticscenter.ai sitemap and 25 product pages",
+  "docs.lite6.ufactory.cc",
+  "docs.xarm.ufactory.cc",
+  "en.inspire-robots.com user manuals",
+  "seedrobotics.com ordering",
+  "kinovarobotics.com resources",
+  "qbrobotics.com datasheets and brochures",
+  "wuji.tech and the Wuji Hand 2 brochure",
+  "UMI paper (arXiv 2402.10329)",
+  "SCHUNK SVH manual"
+ ],
+ "blocked": [
+  "https://www.knoxlabs.com/products/seed-robotics-rh6d-child-size-dexterous-robot-hand: 429. Three more pages of that store (RH8D, RH8D with force sensors, GAOSHAN S1) were fetched by the same batch before it was stopped; nothing from them was used",
+  "https://store.clearpathrobotics.com/: 429",
+  "https://aifitlab.com/products/dexrobot-dexhand021-pro: 429, host stopped; prices come from its listing page read earlier",
+  "https://sourcing.hktdc.com/: 403",
+  "https://www.robotis.us/robotis-hand-rh-p12-rn/: 429 when re-opened by the checker; the price was compared only with the page copy saved by the researcher"
+ ],
+ "leads": [
+  {
+   "name": "DexHand021 Pro price and weight",
+   "url": "https://aifitlab.com/products/dexrobot-dexhand021-pro",
+   "why_not_ingested": "a search summary shows 57,000 dollars, but the store refused the page"
+  },
+  {
+   "name": "Inspire RH56BFX, RH56DFX, RH56H1 and RH5DG2 load",
+   "url": "https://humanoid.guide/product/rh56dfx/",
+   "why_not_ingested": "the catalogue loads (10, 1.5, 1.5 and 6 kg) look like fingertip force or do not fit the hand; the maker manuals give no load"
+  },
+  {
+   "name": "Wuji Hand 2 load",
+   "url": "https://www.wuji.tech/en/hand2",
+   "why_not_ingested": "the maker gives only fingertip force; the catalogue's 10 kg and 0.6 kg belong to the first hand"
+  },
+  {
+   "name": "LEAP Hand weight",
+   "url": "https://humanoid.guide/product/leap-hand/",
+   "why_not_ingested": "catalogue says 0.94 kg and 2 kg load, and links to another maker; not trusted"
+  },
+  {
+   "name": "Inspire RH56H1 joint count",
+   "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/RH56H1-User-Manual-V1.2.pdf",
+   "why_not_ingested": "the manual says 12 joints, the maker's product page says 11 (on file)"
+  },
+  {
+   "name": "qb SoftClaw figures",
+   "url": "https://qbrobotics.com/wp-content/uploads/2022/08/qbSoftClaw-datasheet.pdf",
+   "why_not_ingested": "the 2021 datasheet gives 0.78 kg, 64 N and 3.7 kg, the maker's page 0.86 kg, 75 N and 5 kg (on file)"
+  },
+  {
+   "name": "Aero Hand Open load",
+   "url": "https://tetheria.github.io/aero-hand-open",
+   "why_not_ingested": "a search summary says the maker's page shows it lifting a full water jug of about 18 kg; the page answered 404 when opened"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "hands",
+   "queries": [
+    "see searched"
+   ],
+   "pages_read": 150,
+   "new_records": 0,
+   "new_fields": 65,
+   "saturated": false,
+   "notes": "Second check and gap filling only, no new products."
+  }
+ ],
+ "makers": [],
+ "records": [
+  {
+   "id": "linkerbot_linker_hand_o20",
+   "vendor": "LinkerBot",
+   "name": "Linker Hand O20",
+   "category": "dexterous_hand",
+   "use": "research",
+   "payload_kg": 20,
+   "sources": [
+    {
+     "url": "https://www.linkerbot.cn/details/LinkerHandO20",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "payload_kg": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "The page rates the hand at 20 kg and gives 36 kg only as the maximum. The old flags payload_is_maximum and doubt:payload_kg belonged to the 36 kg value and no longer apply."
+  },
+  {
+   "id": "qbrobotics_qb_softhand_research",
+   "vendor": "qbrobotics",
+   "name": "qb SoftHand Research",
+   "category": "dexterous_hand",
+   "use": "research",
+   "voltage_V": 24,
+   "price_usd": 9720.0,
+   "price_orig": 9000,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "notes": "One motor closes all five fingers through a single tendon, so the 19 joints shape themselves around the object. The joints pop out and back in when hit instead of breaking. 770 g. Rated for 1.1 kg in a pinch, which is also where the 62 N grip force applies; at most it holds 2.1 kg in a full grasp and 5 kg hanging. Closes in 1.1 s, runs on 24 V. The price is a Dutch reseller's listing, before tax.",
+   "sources": [
+    {
+     "url": "https://qbrobotics.com/wp-content/uploads/2022/08/qbSoftHand-Research.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://shop.wiredworkers.io/en_GB/shop/qbrobotics-softhand-research-103",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "price_usd": 1
+   },
+   "flags": [
+    "price_converted_eur"
+   ],
+   "supersedes": {
+    "category": "reviews/20261222c_hands-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_hands-b_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "1.1 kg stays: the maker's product page calls it the nominal payload. The 2021 datasheet gives 2.1 kg only in its maximum column. The other qb hands on file use the full-grasp load, so their loads do not compare directly. The reseller lists 0.5 kg weight and 1.7 kg load, which disagree with the maker and were not used."
+  },
+  {
+   "id": "seed_robotics_rh8d_adult_dexterous_hand",
+   "vendor": "Seed Robotics",
+   "name": "RH8D Adult Dexterous Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "price_usd": 6046.92,
+   "price_orig": 5599,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-22",
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.seedrobotics.com/ordering",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_converted_eur",
+    "price_is_starting_price"
+   ],
+   "supersedes": {
+    "price_usd": "reviews/20261222c_hands-b_spotcheck_flags.json",
+    "price_orig": "reviews/20261222c_hands-b_spotcheck_flags.json",
+    "price_currency_orig": "reviews/20261222c_hands-b_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "The maker publishes its own starting price, 'from', plus tax and fees; it replaces a US reseller's higher price. Orders go through a quote by email."
+  },
+  {
+   "id": "seed_robotics_rh6d_child_size_dexterous_hand",
+   "vendor": "Seed Robotics",
+   "name": "RH6D Child-Size Dexterous Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "price_usd": 3130.92,
+   "price_orig": 2899,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-22",
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://www.seedrobotics.com/ordering",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_converted_eur",
+    "price_is_starting_price"
+   ],
+   "supersedes": {
+    "price_usd": "reviews/20261222c_hands-b_spotcheck_flags.json",
+    "price_orig": "reviews/20261222c_hands-b_spotcheck_flags.json",
+    "price_currency_orig": "reviews/20261222c_hands-b_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "The maker publishes its own starting price, 'from', plus tax and fees; it replaces a US reseller's higher price. Orders go through a quote by email."
+  },
+  {
+   "id": "kinova_kg_3",
+   "vendor": "Kinova",
+   "name": "KG-3",
+   "category": "adaptive",
+   "use": "research",
+   "mass_kg": 0.727,
+   "grip_force_N": 25,
+   "stroke_mm": 175,
+   "closing_time_s": 1.2,
+   "notes": "The three-finger gripper for Kinova's Jaco and Gen2 arms, common in research labs and on wheelchairs. One motor per finger; the flexible fingers bend around the object by themselves. Opens to 175 mm at the fingertips, holds round things 45 to 100 mm across, grips with 25 N and closes in 1.2 s. 727 g.",
+   "sources": [
+    {
+     "url": "https://drive.google.com/file/d/17ZLfHUhrjGZXEdUXDLKdpf9ZYuJDU_vX/view",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kinovarobotics.com/resource/kg-2-and-kg-3-grippers-specifications-sheet",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "grip_force_N": 0,
+    "stroke_mm": 0,
+    "closing_time_s": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "mass_kg": "reviews/20261222c_hands-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "From Kinova's own specification sheet, linked from its resources page. The weight on file was a difference between arm weights."
+  },
+  {
+   "id": "kinova_kg_2",
+   "vendor": "Kinova",
+   "name": "KG-2",
+   "category": "adaptive",
+   "use": "research",
+   "mass_kg": 0.556,
+   "grip_force_N": 40,
+   "stroke_mm": 175,
+   "closing_time_s": 1.2,
+   "notes": "The two-finger gripper for Kinova's Jaco and Gen2 arms. Kinova no longer makes or supports it. One motor per finger; the flexible fingers bend around the object by themselves. Opens to 175 mm at the fingertips, holds round things 55 to 100 mm across, grips with 40 N and closes in 1.2 s. 556 g.",
+   "sources": [
+    {
+     "url": "https://drive.google.com/file/d/17ZLfHUhrjGZXEdUXDLKdpf9ZYuJDU_vX/view",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.kinovarobotics.com/resource/kg-2-and-kg-3-grippers-specifications-sheet",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "grip_force_N": 0,
+    "stroke_mm": 0,
+    "closing_time_s": 0
+   },
+   "flags": [
+    "discontinued_by_maker_site"
+   ],
+   "supersedes": {
+    "mass_kg": "reviews/20261222c_hands-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "From Kinova's own specification sheet, linked from its resources page. The weight on file was a difference between arm weights."
+  },
+  {
+   "id": "unitree_robotics_dex5_1",
+   "vendor": "Unitree Robotics",
+   "name": "Dex5-1",
+   "category": "dexterous_hand",
+   "use": "research",
+   "tactile": false,
+   "sensing": "joint position, speed, torque and temperature",
+   "price_usd": 24000,
+   "price_orig": 24000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.unitree.com/Dex5-1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://aifitlab.com/collections/robotic-hand",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 1
+   },
+   "flags": [
+    "price_is_starting_price"
+   ],
+   "supersedes": {
+    "tactile": "reviews/20261222c_hands-b_spotcheck_flags.json",
+    "sensing": "reviews/20261222c_hands-b_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "Unitree's table has a slash for pressure sensors in the plain Dex5-1 column and 94 only for the Dex5-1P. Price is a reseller's 'from' price for one hand; two other US stores list 24,675 and 25,000 dollars."
+  },
+  {
+   "id": "linkerbot_linker_hand_l20_lite",
+   "vendor": "LinkerBot",
+   "name": "Linker Hand L20 Lite",
+   "category": "dexterous_hand",
+   "use": "research",
+   "price_usd": 3999,
+   "price_orig": 3999,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/robotic-hand",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "Reseller price. A German store asks 4,933.95 euros with tax."
+  },
+  {
+   "id": "unitree_robotics_dex5_1p",
+   "vendor": "Unitree Robotics",
+   "name": "Dex5-1P",
+   "category": "dexterous_hand",
+   "use": "research",
+   "price_usd": 28425,
+   "price_orig": 28425,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/unitree-h2-specific-dex5-1p-five-finger-dexterous-hand",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "Reseller price for the version made for the H2 humanoid."
+  },
+  {
+   "id": "unitree_robotics_dex3_1",
+   "vendor": "Unitree Robotics",
+   "name": "Dex3-1",
+   "category": "dexterous_hand",
+   "use": "research",
+   "price_usd": 6500,
+   "price_orig": 6500,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/robotic-hand",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_is_starting_price",
+    "doubt:price_usd"
+   ],
+   "supersedes": {
+    "price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "Reseller's 'from' price. Another US store asks 11,520 dollars for the H2 and R1 versions, and a catalogue shows 1,600."
+  },
+  {
+   "id": "paxini_gmh18",
+   "vendor": "PaXini",
+   "name": "GMH18",
+   "category": "dexterous_hand",
+   "use": "research",
+   "price_usd": 25000,
+   "price_orig": 25000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/paxini-paxini-gmh18",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "Reseller price. Weight still only given as a range of about 700 to 1,000 g."
+  },
+  {
+   "id": "wuji_technology_wuji_hand",
+   "vendor": "Wuji Technology",
+   "name": "Wuji Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "price_usd": 16000,
+   "price_orig": 16000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/robotic-hand",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "Reseller price for the first-generation hand."
+  },
+  {
+   "id": "rysen_robotics_apex_hand",
+   "vendor": "Rysen Robotics",
+   "name": "Apex Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "price_usd": 20000,
+   "price_orig": 20000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/robotic-hand",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "flags": [
+    "price_is_starting_price"
+   ],
+   "supersedes": {
+    "price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "Reseller's 'from' price; touch sensing costs more."
+  },
+  {
+   "id": "onrobot_sg_a_h",
+   "vendor": "OnRobot",
+   "name": "SG-a-H",
+   "category": "soft",
+   "use": "research",
+   "price_usd": 4464,
+   "price_orig": 4464,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "dof": 1,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/onrobot-onrobot-soft-gripper",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "dof": 1
+   },
+   "flags": [
+    "doubt:price_usd"
+   ],
+   "supersedes": {
+    "price_route": "reviews/20261222c_hands-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "The store sells one \"Soft Gripper\", lists \"3 interchangeable\" cup sizes and does not name the silicone tool, so the price may cover more than one tool. Its 2.2 kg load matches the SG-a-H.",
+   "notes": "OnRobot's motorised soft gripper with the firm SG-a-H silicone tool, approved for handling non-fatty food. Takes things 11 to 75 mm across and holds up to 2.2 kg, depending on shape and friction. 932 g with the tool, runs on 24 V; the motor unit is sealed to IP67."
+  },
+  {
+   "id": "onrobot_sg_a_s",
+   "vendor": "OnRobot",
+   "name": "SG-a-S",
+   "category": "soft",
+   "use": "research",
+   "dof": 1,
+   "sources": [
+    {
+     "url": "https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "flags": [],
+   "work_notes": "One motor drives the spindle that closes the silicone tool. Priced only as part of an unspecified Soft Gripper set.",
+   "notes": "OnRobot's motorised soft gripper with the soft-tipped SG-a-S silicone tool, approved for handling non-fatty food. Takes things 11 to 75 mm across and holds up to 1.5 kg, depending on shape and friction. About 932 g with the tool, runs on 24 V; the motor unit is sealed to IP67. The soft tip suits fragile things.",
+   "supersedes": {
+    "notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "onrobot_sg_b_h",
+   "vendor": "OnRobot",
+   "name": "SG-b-H",
+   "category": "soft",
+   "use": "research",
+   "dof": 1,
+   "sources": [
+    {
+     "url": "https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "flags": [],
+   "work_notes": "One motor drives the spindle that closes the silicone tool. Priced only as part of an unspecified Soft Gripper set.",
+   "notes": "OnRobot's motorised soft gripper with the firm SG-b-H silicone tool, approved for handling non-fatty food. Takes things 24 to 118 mm across and holds up to 1.1 kg, depending on shape and friction. 937 g with the tool, runs on 24 V; the motor unit is sealed to IP67.",
+   "supersedes": {
+    "notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "robotis_rh_p12_rn",
+   "vendor": "ROBOTIS",
+   "name": "RH-P12-RN",
+   "category": "parallel_electric",
+   "use": "research",
+   "price_usd": 3663.9,
+   "price_orig": 3663.9,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "card",
+   "payload_kg": 5,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.robotis.us/robotis-hand-rh-p12-rn/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://emanual.robotis.com/docs/en/platform/rh_p12_rn/",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "payload_kg": 1,
+    "voltage_V": 1
+   },
+   "flags": [],
+   "supersedes": {
+    "price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "ROBOTIS's US store; marked sold out on this date. 5 kg is the maker's recommended load."
+  },
+  {
+   "id": "franka_robotics_franka_hand",
+   "vendor": "Franka Robotics",
+   "name": "Franka Hand",
+   "category": "parallel_electric",
+   "use": "research",
+   "price_usd": 1777,
+   "price_orig": 1777,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "payload_kg": 3,
+   "sources": [
+    {
+     "url": "https://vention.io/parts/franka-robotics-fr3-franka-hand-4422",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.generationrobots.com/en/403318-fe-gripper-for-panda-robotic-arm.html",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "payload_kg": 1
+   },
+   "flags": [
+    "payload_is_maximum",
+    "specs_from_reseller:payload_kg",
+    "doubt:payload_kg"
+   ],
+   "supersedes": {
+    "price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   },
+   "work_notes": "Reseller price; a Dutch reseller asks 1,490 euros before tax. The 3 kg load is a distributor figure and matches the load of the Franka arm; Franka gives none for the gripper."
+  },
+  {
+   "id": "qbrobotics_qb_softhand_plus",
+   "vendor": "qbrobotics",
+   "name": "qb SoftHand Plus",
+   "category": "dexterous_hand",
+   "use": "research",
+   "comm": "RS485",
+   "interface": "ISO 9409-1-50-4-M6",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/softhand/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://qbrobotics.com/product/qb-softhand-plus/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Price is the figure a robot catalogue shows for this hand, not a store listing; the maker publishes none. A figure from the humanoid.guide catalogue was left out: its prices are two to four times too low for several hands whose shop price is known."
+  },
+  {
+   "id": "qbrobotics_qb_softhand2_research",
+   "vendor": "qbrobotics",
+   "name": "qb SoftHand2 Research",
+   "category": "dexterous_hand",
+   "use": "research",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/softhand2/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Price is the figure a robot catalogue shows for this hand, not a store listing; the maker publishes none. A figure from the humanoid.guide catalogue was left out: its prices are two to four times too low for several hands whose shop price is known."
+  },
+  {
+   "id": "linkerbot_linker_hand_o30",
+   "vendor": "LinkerBot",
+   "name": "Linker Hand O30",
+   "category": "dexterous_hand",
+   "use": "research",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/linker-hand-o30/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Price is the figure a robot catalogue shows for this hand, not a store listing; the maker publishes none. A figure from the humanoid.guide catalogue was left out: its prices are two to four times too low for several hands whose shop price is known."
+  },
+  {
+   "id": "paxini_pxdex_iii",
+   "vendor": "PaXini",
+   "name": "PXDex III",
+   "category": "dexterous_hand",
+   "use": "research",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/pxdex-3-hand/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Price is the figure a robot catalogue shows for this hand, not a store listing; the maker publishes none. A figure from the humanoid.guide catalogue was left out: its prices are two to four times too low for several hands whose shop price is known."
+  },
+  {
+   "id": "casbot_handle_l1",
+   "vendor": "CASBOT",
+   "name": "Handle-L1",
+   "category": "dexterous_hand",
+   "use": "research",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/casbot-handle-l1/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Price is the figure a robot catalogue shows for this hand, not a store listing; the maker publishes none. A figure from the humanoid.guide catalogue was left out: its prices are two to four times too low for several hands whose shop price is known."
+  },
+  {
+   "id": "proception_prohand_gen_1",
+   "vendor": "Proception",
+   "name": "ProHand Gen 1",
+   "category": "dexterous_hand",
+   "use": "research",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/prohand-1-0/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Catalogue price for the \"ProHand 1.0\". The catalogue gives 0.58 kg, probably without the forearm. A figure from the humanoid.guide catalogue was left out: its prices are two to four times too low for several hands whose shop price is known."
+  },
+  {
+   "id": "zwhand_a17",
+   "vendor": "ZWHAND",
+   "name": "A17",
+   "category": "dexterous_hand",
+   "use": "research",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/zwhand-a17/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Price is the figure a robot catalogue shows for this hand, not a store listing; the maker publishes none. A figure from the humanoid.guide catalogue was left out: its prices are two to four times too low for several hands whose shop price is known."
+  },
+  {
+   "id": "zwhand_b20",
+   "vendor": "ZWHAND",
+   "name": "B20",
+   "category": "dexterous_hand",
+   "use": "research",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/zwhand-b20/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Price is the figure a robot catalogue shows for this hand, not a store listing; the maker publishes none. A figure from the humanoid.guide catalogue was left out: its prices are two to four times too low for several hands whose shop price is known."
+  },
+  {
+   "id": "zwhand_b21",
+   "vendor": "ZWHAND",
+   "name": "B21",
+   "category": "dexterous_hand",
+   "use": "research",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/zwhand-b21/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Price is the figure a robot catalogue shows for this hand, not a store listing; the maker publishes none. A figure from the humanoid.guide catalogue was left out: its prices are two to four times too low for several hands whose shop price is known."
+  },
+  {
+   "id": "psyonic_ability_hand",
+   "vendor": "PSYONIC",
+   "name": "Ability Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "payload_kg": 45.4,
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/ability-hand/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.universal-robots.com/marketplace/products/01tTt00000BlAFJIA3/",
+     "kind": "marketplace",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 1
+   },
+   "flags": [
+    "payload_is_maximum",
+    "doubt:payload_kg",
+    "specs_from_reseller:payload_kg"
+   ],
+   "work_notes": "The load is the \"axial load capacity\" (100 lb) shown under Payload on the Universal Robots marketplace: a hanging load, not a grasp rating. The maker quotes prices on request. A figure from the humanoid.guide catalogue was left out: its prices are two to four times too low for several hands whose shop price is known."
+  },
+  {
+   "id": "schunk_svh_5_finger_hand",
+   "vendor": "SCHUNK",
+   "name": "SVH 5-finger Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/svh/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Catalogue figure; SCHUNK's manual gives neither load nor grip force. A figure from the humanoid.guide catalogue was left out: its prices are two to four times too low for several hands whose shop price is known."
+  },
+  {
+   "id": "choho_choho_hand",
+   "vendor": "CHOHO",
+   "name": "CHOHO Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/choho-hand/",
+     "kind": "catalog",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "work_notes": "Catalogue figure; a reseller gives more than 15 kg on one finger. A figure from the humanoid.guide catalogue was left out: its prices are two to four times too low for several hands whose shop price is known."
+  },
+  {
+   "id": "inspire_robots_rh56f1",
+   "vendor": "Inspire Robots",
+   "name": "RH56F1",
+   "category": "dexterous_hand",
+   "use": "research",
+   "payload_kg": 30,
+   "repeatability_mm": 0.2,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/products/inspire-robots-rh56f1-dexterous-hand",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/RH56F1-User-ManualV1.2.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "repeatability_mm": 1,
+    "voltage_V": 1
+   },
+   "flags": [
+    "payload_is_maximum",
+    "specs_from_reseller:payload_kg"
+   ],
+   "work_notes": "30 kg is a still load the closed hand can hold. The maker manual gives over 15 N at the thumb and over 10 N at a finger, not a whole-hand grip force. Accepts 24 to 48 V.",
+   "notes": "Inspire's all-metal five-finger hand: six motors move 12 joints. 630 g with touch sensing. Pushes with at least 15 N at the thumb and 10 N at a finger, and holds up to 30 kg still. Fingertips return to the same spot within 0.2 mm. Runs on 24 to 48 V over EtherCAT with RS485 or CAN FD.",
+   "supersedes": {
+    "notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "oymotion_roh_a002",
+   "vendor": "OYMotion",
+   "name": "ROH-A002",
+   "category": "dexterous_hand",
+   "use": "research",
+   "payload_kg": 30,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/oymotion-roh-a002-dexterous-hand",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "specs_from_reseller:payload_kg"
+   ],
+   "work_notes": "Still load on the four bent fingers, from a distributor."
+  },
+  {
+   "id": "oymotion_roh_ap001",
+   "vendor": "OYMotion",
+   "name": "ROH-AP001",
+   "category": "dexterous_hand",
+   "use": "research",
+   "payload_kg": 30,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/oymotion-roh-ap001-dexterous-hand",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "specs_from_reseller:payload_kg"
+   ],
+   "work_notes": "Still load on the four bent fingers, from a distributor."
+  },
+  {
+   "id": "oymotion_roh_lites",
+   "vendor": "OYMotion",
+   "name": "ROH-LiteS",
+   "category": "dexterous_hand",
+   "use": "research",
+   "payload_kg": 25,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/oymotion-roh-lites-dexterous-hand",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "specs_from_reseller:payload_kg"
+   ],
+   "work_notes": "Still load on the four bent fingers, from a distributor."
+  },
+  {
+   "id": "stanford_chi_et_al_umi_gripper",
+   "vendor": "Stanford (Chi et al.)",
+   "name": "UMI Gripper",
+   "category": "other",
+   "use": "research",
+   "price_usd": 73,
+   "price_orig": 73,
+   "price_currency_orig": "USD",
+   "price_date": "2024-02",
+   "mass_kg": 0.78,
+   "stroke_mm": 80,
+   "notes": "The hand-held gripper that made robot-free data collection popular: a person squeezes it to show a task while a GoPro camera films, and a robot with matching fingers learns from the video. Soft 3D-printed fingers open to 80 mm. 780 g. Free plans; the printed gripper costs 73 US dollars in parts, the camera and its accessories another 298.",
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2402.10329",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "mass_kg": 0,
+    "stroke_mm": 0
+   },
+   "flags": [
+    "price_is_build_cost"
+   ],
+   "work_notes": "Numbers from the UMI paper. The hand-held version has no motor."
+  },
+  {
+   "id": "ufactory_lite_6_gripper",
+   "vendor": "UFACTORY",
+   "name": "Lite 6 Gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "mass_kg": 0.29,
+   "stroke_mm": 16,
+   "grip_force_N": 5,
+   "voltage_V": 24,
+   "comm": "digital I/O",
+   "sources": [
+    {
+     "url": "https://docs.lite6.ufactory.cc/9.technical_specifications.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.ufactory.cc/products/official-accessories",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "voltage_V": 0
+   },
+   "flags": [],
+   "work_notes": "The note on file says no force or stroke is published by the reseller; the maker does publish them.",
+   "images": [
+    {
+     "url": "https://www.ufactory.cc/upfiles/accessories/202606/XB1WMU0TKWJ9.webp",
+     "page": "https://www.ufactory.cc/products/official-accessories",
+     "kind": "product"
+    }
+   ],
+   "notes": "The small two-jaw gripper for the UFACTORY Lite 6 arm, popular in teaching and robot learning. Opens 16 mm, grips with 5 N, 290 g. Simple open and close, with no position feedback listed.",
+   "supersedes": {
+    "notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "pololu_micro_gripper_kit_with_position_feedback_servo_3551",
+   "vendor": "Pololu",
+   "name": "Micro Gripper Kit with Position Feedback Servo #3551",
+   "category": "parallel_electric",
+   "use": "hobby",
+   "n_fingers": 2,
+   "dof": 1,
+   "sources": [
+    {
+     "url": "https://www.pololu.com/product/3551",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "work_notes": "Two jaws moved by one servo."
+  },
+  {
+   "id": "servocity_servo_driven_gripper_kit_3219_0002_0002",
+   "vendor": "ServoCity",
+   "name": "Servo-Driven Gripper Kit 3219-0002-0002",
+   "category": "other",
+   "use": "hobby",
+   "n_fingers": 2,
+   "dof": 1,
+   "sources": [
+    {
+     "url": "https://www.servocity.com/servo-driven-gripper-kit-servo-included/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "work_notes": "Two jaws moved by one servo."
+  },
+  {
+   "id": "servocity_servo_driven_parallel_gripper_kit_3219_0001_0002",
+   "vendor": "ServoCity",
+   "name": "Servo-Driven Parallel Gripper Kit 3219-0001-0002",
+   "category": "parallel_electric",
+   "use": "hobby",
+   "n_fingers": 2,
+   "dof": 1,
+   "sources": [
+    {
+     "url": "https://www.servocity.com/servo-driven-parallel-gripper-kit-servo-included/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "work_notes": "Two jaws moved by one servo."
+  },
+  {
+   "id": "servocity_sub_micro_gripper_kit_637104",
+   "vendor": "ServoCity",
+   "name": "Sub-Micro Gripper Kit 637104",
+   "category": "other",
+   "use": "hobby",
+   "n_fingers": 2,
+   "dof": 1,
+   "sources": [
+    {
+     "url": "https://www.servocity.com/sub-micro-gripper-kit/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "flags": [
+    "read_from_image:n_fingers"
+   ],
+   "work_notes": "Two jaws moved by one servo."
+  }
+ ],
+ "corrections": [
+  {
+   "ids": [
+    "qbrobotics_qb_softhand_research"
+   ],
+   "field": "payload_kg",
+   "why": "Correction to 2.1 kg withdrawn. The maker's page states a nominal payload of 1.1 kg (the value on file); 2.1 kg stands only in the datasheet's maximum column. Notes now give both.",
+   "source": "https://qbrobotics.com/product/qb-softhand-research/"
+  },
+  {
+   "ids": [
+    "tetheria_chestnut_robotics_aero_hand_open"
+   ],
+   "field": "record",
+   "why": "Record taken out: its only new value was a 30 kg load from a catalogue that does not say what it measures. A search summary of the maker's project page gives a demonstration lift of about 18 kg; that page answered 404, so no load is filed.",
+   "source": "https://humanoid.guide/product/aero-hand-open/"
+  },
+  {
+   "ids": [
+    "inspire_robots_rh56f1"
+   ],
+   "field": "notes",
+   "why": "The note on file talked about filing and about other models, and said the maker has no table; its manual has one.",
+   "source": "https://en.inspire-robots.com/wp-content/uploads/2026/09/RH56F1-User-ManualV1.2.pdf"
+  },
+  {
+   "ids": [
+    "onrobot_sg_a_h",
+    "onrobot_sg_a_s",
+    "onrobot_sg_b_h"
+   ],
+   "field": "notes",
+   "why": "The notes on file were remarks about datasheet pages; rewritten as plain sentences from the same datasheet.",
+   "source": "https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf"
+  },
+  {
+   "ids": [
+    "onrobot_sg_a_h"
+   ],
+   "field": "work_notes",
+   "why": "Says the store price may be for a set with more than one tool; the doubt flag stays.",
+   "source": "https://www.roboticscenter.ai/store/product/onrobot-onrobot-soft-gripper"
+  },
+  "Library agent: ten prices and two loads that rested only on the humanoid.guide catalogue taken out; it is wrong by two to four times where a shop price is known."
+ ]
+}

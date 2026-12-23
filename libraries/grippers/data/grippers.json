@@ -1,14 +1,14 @@
 {
 "meta": {
 "built": "2026-12-22",
-"n": 529,
+"n": 528,
 "n_vendors": 91,
 "by_category": {
-"adaptive": 19,
-"dexterous_hand": 140,
+"adaptive": 18,
+"dexterous_hand": 141,
 "magnetic": 1,
 "other": 88,
-"parallel_electric": 190,
+"parallel_electric": 189,
 "parallel_pneumatic": 59,
 "soft": 3,
 "vacuum": 29
@@ -25,7 +25,7 @@
 "by_kind": {
 "hand5": 118,
 "hand": 28,
-"research_jaw": 30,
+"research_jaw": 29,
 "adaptive": 11,
 "soft": 3,
 "hobby": 5,
@@ -81,7 +81,7 @@
 "nights": 1,
 "last": "2026-12-22",
 "records": 119,
-"fields": 74,
+"fields": 181,
 "status": "searched"
 },
 {
@@ -472,33 +472,143 @@
 "why_not_ingested": "no product page with specs or photo reached"
 }
 ]
+},
+{
+"drop": "claude_round3-hands-a_20261222",
+"path": "libraries/grippers/drops/claude/claude_round3-hands-a_20261222.json",
+"n": 31,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-22",
+"blocked": [
+"https://www.knoxlabs.com/: 429 after eight pages (DG-2F and both Mia Hand pages not read)",
+"https://www.scan.co.uk/: 403",
+"https://autonews.gasgoo.com/: 403",
+"https://www.eweek.com/: 403",
+"https://electronics360.globalspec.com/: 403",
+"https://technode.global/: 403",
+"https://www.seeedstudio.com/: 403",
+"https://assets.robotiq.com/: no answer; the same manuals were read on blog.robotiq.com"
+],
+"leads": [
+{
+"name": "Prensilia NH1 Era",
+"url": "https://www.prensilia.com/nh1era/",
+"why_not_ingested": "New industrial hand open for pre-order, up to 70 N at the thumb tip; not a famous product absent from the list, so not added."
+},
+{
+"name": "i2rt ENPIRE gripper",
+"url": "https://i2rt.com/products/enpire-gripper-by-i2rt-robotics",
+"why_not_ingested": "New gripper in the i2rt store, not opened."
+},
+{
+"name": "Tesollo DG-3F-B",
+"url": "https://www.tesollo.com/products/grippers/dg-3f-b",
+"why_not_ingested": "Discontinued after 2025."
+},
+{
+"name": "Sharpa Wave W01 SE and W02 prices",
+"url": "https://humanoid.guide/product/wave-w01-se/",
+"why_not_ingested": "A catalogue lists 20,000 and 25,000 USD without saying where they come from; its figure for the W01 is under half the shop price."
+},
+{
+"name": "XHAND1 Lite price",
+"url": "https://www.americansatellite.us/Robotera-XHAND1-Lite-Elfin-Hand.htm",
+"why_not_ingested": "A general electronics reseller asks 16,800 USD, twice another catalogue figure; too uncertain to file."
+},
+{
+"name": "BrainCo Revo 3 weight",
+"url": "https://humanoid.guide/product/revo-3/",
+"why_not_ingested": "430 g appears only in catalogues; the reseller OpenELAB says the weight is not confirmed by the maker."
+},
+{
+"name": "Mia Hand load",
+"url": "https://www.knoxlabs.com/products/prensilia-mia-hand-rd",
+"why_not_ingested": "A search summary gives 12 kg hanging and 2 kg by friction; the page refused, so not filed."
+},
+{
+"name": "ORCA Hand v2.1 load and grip",
+"url": "https://arxiv.org/html/2504.04259v2",
+"why_not_ingested": "The paper measures 10.5 kg (103 N) on a grip tester with the first ORCA hand; nothing is published for v2.1."
+}
+]
+},
+{
+"drop": "claude_round3-hands-b_20261222",
+"path": "libraries/grippers/drops/claude/claude_round3-hands-b_20261222.json",
+"n": 40,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-22",
+"blocked": [
+"https://www.knoxlabs.com/products/seed-robotics-rh6d-child-size-dexterous-robot-hand: 429. Three more pages of that store (RH8D, RH8D with force sensors, GAOSHAN S1) were fetched by the same batch before it was stopped; nothing from them was used",
+"https://store.clearpathrobotics.com/: 429",
+"https://aifitlab.com/products/dexrobot-dexhand021-pro: 429, host stopped; prices come from its listing page read earlier",
+"https://sourcing.hktdc.com/: 403",
+"https://www.robotis.us/robotis-hand-rh-p12-rn/: 429 when re-opened by the checker; the price was compared only with the page copy saved by the researcher"
+],
+"leads": [
+{
+"name": "DexHand021 Pro price and weight",
+"url": "https://aifitlab.com/products/dexrobot-dexhand021-pro",
+"why_not_ingested": "a search summary shows 57,000 dollars, but the store refused the page"
+},
+{
+"name": "Inspire RH56BFX, RH56DFX, RH56H1 and RH5DG2 load",
+"url": "https://humanoid.guide/product/rh56dfx/",
+"why_not_ingested": "the catalogue loads (10, 1.5, 1.5 and 6 kg) look like fingertip force or do not fit the hand; the maker manuals give no load"
+},
+{
+"name": "Wuji Hand 2 load",
+"url": "https://www.wuji.tech/en/hand2",
+"why_not_ingested": "the maker gives only fingertip force; the catalogue's 10 kg and 0.6 kg belong to the first hand"
+},
+{
+"name": "LEAP Hand weight",
+"url": "https://humanoid.guide/product/leap-hand/",
+"why_not_ingested": "catalogue says 0.94 kg and 2 kg load, and links to another maker; not trusted"
+},
+{
+"name": "Inspire RH56H1 joint count",
+"url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/RH56H1-User-Manual-V1.2.pdf",
+"why_not_ingested": "the manual says 12 joints, the maker's product page says 11 (on file)"
+},
+{
+"name": "qb SoftClaw figures",
+"url": "https://qbrobotics.com/wp-content/uploads/2022/08/qbSoftClaw-datasheet.pdf",
+"why_not_ingested": "the 2021 datasheet gives 0.78 kg, 64 N and 3.7 kg, the maker's page 0.86 kg, 75 N and 5 kg (on file)"
+},
+{
+"name": "Aero Hand Open load",
+"url": "https://tetheria.github.io/aero-hand-open",
+"why_not_ingested": "a search summary says the maker's page shows it lifting a full water jug of about 18 kg; the page answered 404 when opened"
+}
+]
 }
 ],
 "levels": {
-"0": 298,
-"1": 136,
-"2": 95
+"0": 293,
+"1": 135,
+"2": 100
 },
-"checked": 140,
+"checked": 179,
 "progress": {
 "found": {
-"done": 529
+"done": 528
 },
 "datasheet": {
-"todo": 193,
-"part": 336
+"todo": 180,
+"part": 348
 },
 "specs": {
-"done": 231,
-"part": 298
+"done": 235,
+"part": 293
 },
 "deep": {
-"none": 366,
-"done": 163
+"none": 360,
+"done": 168
 },
 "checked": {
-"done": 141,
-"todo": 388
+"done": 179,
+"todo": 349
 }
 },
 "companies": {
@@ -1887,7 +1997,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.agilink-ai.com/ultra-m.html",
@@ -1932,9 +2042,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -2147,7 +2256,7 @@
 "closing time",
 "payload"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.agile-robots.com/en/products/agile-hand/",
@@ -2193,9 +2302,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -2586,6 +2694,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://openelab.io/products/brainco-dexterous-hand-revo-2",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -2609,15 +2723,38 @@
 }
 ],
 "flags": [
-"payload_is_maximum"
+"payload_is_maximum",
+"price_converted_eur",
+"price_from_reseller",
+"price_includes_VAT"
 ],
-"notes": "The Revo 2 hand with EtherCAT and a wider supply range (9 to 64 V), without touch sensing. 383 g, six motors move 11 joints, grips with at least 50 N and holds at least 20 kg.",
+"notes": "The Revo 2 hand with EtherCAT and a wider supply range (9 to 64 V), without touch sensing. 383 g, six motors move 11 joints, grips with at least 50 N and holds at least 20 kg. The price is from the reseller OpenELAB and includes VAT.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-a_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "The Revo 2 hand with EtherCAT and a wider supply range (9 to 64 V), without touch sensing. 383 g, six motors move 11 joints, grips with at least 50 N and holds at least 20 kg.",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+"price_usd": 6009.07,
+"filled_by": {
+"price_usd": "claude_round3-hands-a_20261222"
+},
+"price_date": "2026-12-22",
+"price_orig": 5563.95,
+"price_currency_orig": "EUR",
 "derived": {
+"usd_per_kg": 15689.48,
 "force_per_kg": 130.5,
-"n_fields": 6,
+"n_fields": 7,
 "human_like": 4
 },
 "kind": "hand5",
@@ -2649,7 +2786,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -2678,7 +2815,10 @@
 }
 ],
 "doubts": [
-"Payload is the maker's maximum, which may need reduced reach or speed."
+"Payload is the maker's maximum, which may need reduced reach or speed.",
+"Price converted from another currency.",
+"Price note: from reseller.",
+"Price note: includes VAT."
 ],
 "work_notes": null,
 "fame": 57,
@@ -3659,6 +3799,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://humanoid.guide/product/casbot-handle-l1/",
+"kind": "catalog",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -3695,7 +3841,8 @@
 ],
 "notes": "The hand of the CASBOT humanoids: six motors move 11 joints, 610 g. Over 10 N at a fingertip, holds over 10 kg hanging and 25 kg lifted, opens or closes in under 0.6 s. Accepts 24 to 60 V.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
 "derived": {
 "force_per_kg": 16.4,
@@ -3736,13 +3883,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
 "state": "part",
-"note": "The maker's data sheet was read; it is not saved to the archive yet."
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -4060,6 +4207,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://humanoid.guide/product/choho-hand/",
+"kind": "catalog",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -4081,11 +4234,13 @@
 ],
 "flags": [
 "fingertip_force_not_whole_hand_grip:grip_force_N",
+"payload_is_maximum",
 "specs_from_reseller"
 ],
 "notes": "A hand from a chain maker that moves its joints with tiny roller chains. Seven motors move 17 joints, 715 g. 30 N at each fingertip, over 15 kg on one finger. Accepts 24 to 48 V.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
 "derived": {
 "usd_per_kg": 22489.51,
@@ -4116,14 +4271,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -4146,6 +4300,7 @@
 ],
 "doubts": [
 "Fingertip force not whole hand grip: grip force N.",
+"Payload is the maker's maximum, which may need reduced reach or speed.",
 "Specs from reseller."
 ],
 "work_notes": null,
@@ -4611,7 +4766,7 @@
 "missing": [
 "closing time"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.dex-robot.com/en/productionDexhand",
@@ -4664,9 +4819,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -4734,7 +4888,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.dex-robot.com/en/dexhand021Pro",
@@ -4773,9 +4927,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -5093,7 +5246,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://spectrum.ieee.org/figure-new-humanoid-robot",
@@ -5132,9 +5285,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -6544,6 +6696,18 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://www.knoxlabs.com/products/inspire-robots-rh56f1-dexterous-hand",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+},
+{
+"url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/RH56F1-User-ManualV1.2.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "n_fingers": 5.0,
@@ -6562,7 +6726,10 @@
 "dof": 1,
 "joints": 1,
 "mass_kg": 1,
-"price_usd": 1
+"price_usd": 1,
+"payload_kg": 2,
+"repeatability_mm": 3,
+"voltage_V": 3
 },
 "images": [
 {
@@ -6582,17 +6749,39 @@
 }
 ],
 "flags": [
-"specs_from_reseller"
+"payload_is_maximum",
+"specs_from_reseller",
+"specs_from_reseller:payload_kg"
 ],
-"notes": "all-metal tactile hand, EtherCAT, 1 kHz communication. Specs from the reseller listing; the maker page has no table. Mass for BFX/DFX not listed.",
+"notes": "Inspire's all-metal five-finger hand: six motors move 12 joints. 630 g with touch sensing. Pushes with at least 15 N at the thumb and 10 N at a finger, and holds up to 30 kg still. Fingertips return to the same spot within 0.2 mm. Runs on 24 to 48 V over EtherCAT with RS485 or CAN FD.",
 "backdrivable": null,
 "open_source": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "all-metal tactile hand, EtherCAT, 1 kHz communication. Specs from the reseller listing; the maker page has no table. Mass for BFX/DFX not listed.",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"payload_kg": 30.0,
+"filled_by": {
+"payload_kg": "claude_round3-hands-b_20261222",
+"repeatability_mm": "claude_round3-hands-b_20261222",
+"voltage_V": "claude_round3-hands-b_20261222"
+},
+"repeatability_mm": 0.2,
+"voltage_V": 24.0,
 "derived": {
 "usd_per_kg": 14042.06,
-"n_fields": 5,
+"n_fields": 8,
 "human_like": 4
 },
 "kind": "hand5",
@@ -6602,7 +6791,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh56f2/",
@@ -6631,14 +6820,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -6650,18 +6838,19 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: closing time, payload."
+"note": "Not published: closing time."
 },
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
-"Specs from reseller."
+"Payload is the maker's maximum, which may need reduced reach or speed.",
+"Specs from reseller.",
+"Specs from reseller: payload."
 ],
 "work_notes": null,
 "fame": 65,
@@ -7181,7 +7370,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.roboticscenter.ai/store/product/jodell-dexterous-hand",
@@ -7220,9 +7409,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -7635,7 +7823,7 @@
 "repeatability_mm": 0.2,
 "voltage_V": 24.0,
 "comm": "CAN, RS485",
-"price_route": "rfq",
+"price_route": "distributor",
 "thumb_opposable": true,
 "category": "dexterous_hand",
 "use": "research",
@@ -7647,6 +7835,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://aifitlab.com/collections/robotic-hand",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -7658,7 +7852,8 @@
 "grip_force_N": 0,
 "closing_time_s": 0,
 "repeatability_mm": 0,
-"voltage_V": 0
+"voltage_V": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -7683,11 +7878,31 @@
 ],
 "notes": "A middle-of-the-range hand: ten motors move 20 joints through worm gears and links. Grips with up to 80 N, 15 N at a fingertip, holds up to 25 kg and opens or closes in 1.2 s.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"price_usd": 3999.0,
+"filled_by": {
+"price_usd": "claude_round3-hands-b_20261222"
+},
+"price_date": "2026-12-22",
+"price_orig": 3999,
+"price_currency_orig": "USD",
 "derived": {
+"usd_per_kg": 4998.75,
 "force_per_kg": 100.0,
-"n_fields": 9,
+"n_fields": 10,
 "human_like": 4
 },
 "kind": "hand5",
@@ -7724,7 +7939,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -8169,7 +8384,7 @@
 "dof": 16.0,
 "joints": 16.0,
 "mass_kg": 0.888,
-"payload_kg": 36.0,
+"payload_kg": 20.0,
 "grip_force_N": 44.0,
 "closing_time_s": 0.88,
 "repeatability_mm": 0.2,
@@ -8188,6 +8403,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://www.linkerbot.cn/details/LinkerHandO20",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -8195,11 +8416,11 @@
 "dof": 0,
 "joints": 0,
 "mass_kg": 0,
-"payload_kg": 0,
 "grip_force_N": 0,
 "closing_time_s": 0,
 "repeatability_mm": 0,
-"voltage_V": 0
+"voltage_V": 0,
+"payload_kg": 1
 },
 "images": [
 {
@@ -8214,14 +8435,24 @@
 }
 ],
 "flags": [
-"doubt:payload_kg",
-"grip_force_is_maximum",
-"payload_is_maximum"
+"grip_force_is_maximum"
 ],
 "notes": "Every one of its 16 joints has its own motor, so each moves alone. Fingertip sensors help control force. Grips with up to 44 N, 6.5 N at the thumb tip and 10 N at a fingertip, holds up to 36 kg (20 kg rated), opens or closes in 0.88 s.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "payload_kg",
+"was": 36.0,
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"payload_kg": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
 "derived": {
 "force_per_kg": 49.5,
 "n_fields": 9,
@@ -8232,7 +8463,7 @@
 "agree": [],
 "level": 2,
 "missing": [],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.linkerbot.cn/details/LinkerHandO20",
@@ -8254,7 +8485,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -8277,15 +8508,12 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
-"Payload is doubtful.",
-"Grip force is maximum.",
-"Payload is the maker's maximum, which may need reduced reach or speed."
+"Grip force is maximum."
 ],
 "work_notes": null,
 "fame": 77,
@@ -8319,6 +8547,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://humanoid.guide/product/linker-hand-o30/",
+"kind": "catalog",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -8355,7 +8589,8 @@
 ],
 "notes": "LinkerBot's research hand: 20 joints, each with its own motor, in only 730 g. Grips with up to 70 N, 24 N at the thumb tip and 30 N at a fingertip, holds up to 30 kg, opens or closes in 0.8 s. Accepts 24 to 48 V.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
 "derived": {
 "force_per_kg": 95.9,
@@ -8396,13 +8631,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
 "state": "part",
-"note": "The maker's data sheet was read; it is not saved to the archive yet."
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -8745,6 +8980,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://interestingengineering.com/ai-robotics/startup-unveils-mimic-hand-m1",
+"kind": "press",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -8752,7 +8993,8 @@
 "dof": 0,
 "joints": 0,
 "payload_kg": 0,
-"grip_force_N": 0
+"grip_force_N": 0,
+"mass_kg": 1
 },
 "images": [
 {
@@ -8777,14 +9019,32 @@
 }
 ],
 "flags": [
+"doubt:mass_kg",
 "fingertip_force_not_whole_hand_grip:grip_force_N"
 ],
-"notes": "A tendon-driven hand made in Switzerland for factory work, shown in July 2026. 15 motors in a wide forearm move 21 joints with almost no resistance when pushed back, so it can feel 0.1 N through the motors alone. Holds over 25 kg all day in a full grasp and 25 N at a stretched-out fingertip. The team has since joined Black Forest Labs. Fingertips land within 0.18 mm of where they are sent.",
+"notes": "A tendon-driven hand made in Switzerland for factory work, shown in July 2026. 15 motors in a wide forearm move 21 joints with almost no resistance when pushed back, so it can feel 0.1 N through the motors alone. Holds over 25 kg all day in a full grasp and 25 N at a stretched-out fingertip. The team has since joined Black Forest Labs. Fingertips land within 0.18 mm of where they are sent. The weight, about 1.8 kg, comes from a press article; mimic does not publish one.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-a_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "A tendon-driven hand made in Switzerland for factory work, shown in July 2026. 15 motors in a wide forearm move 21 joints with almost no resistance when pushed back, so it can feel 0.1 N through the motors alone. Holds over 25 kg all day in a full grasp and 25 N at a stretched-out fingertip. The team has since joined Black Forest Labs. Fingertips land within 0.18 mm of where they are sent.",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+"mass_kg": 1.8,
+"filled_by": {
+"mass_kg": "claude_round3-hands-a_20261222"
+},
 "derived": {
-"n_fields": 5,
+"force_per_kg": 13.9,
+"n_fields": 6,
 "human_like": 4
 },
 "kind": "hand5",
@@ -8792,7 +9052,6 @@
 "agree": [],
 "level": 1,
 "missing": [
-"mass",
 "closing time"
 ],
 "checked": true,
@@ -8824,7 +9083,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -8843,7 +9102,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: mass, closing time."
+"note": "Not published: closing time."
 },
 {
 "k": "checked",
@@ -8853,6 +9112,7 @@
 }
 ],
 "doubts": [
+"Mass is doubtful.",
 "Fingertip force not whole hand grip: grip force N."
 ],
 "work_notes": null,
@@ -9619,6 +9879,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://www.roboticscenter.ai/store/product/oymotion-roh-a002-dexterous-hand",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -9629,7 +9895,8 @@
 "grip_force_N": 0,
 "closing_time_s": 0,
 "voltage_V": 0,
-"price_usd": 1
+"price_usd": 1,
+"payload_kg": 2
 },
 "images": [
 {
@@ -9640,25 +9907,30 @@
 ],
 "flags": [
 "converted_units:grip_force_N",
-"fingertip_force_not_whole_hand_grip:grip_force_N"
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"payload_is_maximum",
+"specs_from_reseller:payload_kg"
 ],
 "notes": "OYMotion's standard hand, from a maker of prosthetic hands. Six motors move 11 joints. 580 g with the wrist. A bent fingertip or the thumb tip pushes with at least 1 kgf (9.8 N), and the fingers close in 0.7 s. A distributor gives 30 kg of still load on the four bent fingers.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
+"payload_kg": 30.0,
+"filled_by": {
+"payload_kg": "claude_round3-hands-b_20261222"
+},
 "derived": {
 "usd_per_kg": 16810.34,
 "force_per_kg": 16.9,
-"n_fields": 8,
+"n_fields": 9,
 "human_like": 4
 },
 "kind": "hand5",
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"payload"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -9674,7 +9946,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -9691,8 +9963,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: payload."
+"state": "done",
+"note": "Mass, closing time and payload all on file."
 },
 {
 "k": "checked",
@@ -9703,7 +9975,9 @@
 ],
 "doubts": [
 "Converted from imperial units (grip force N).",
-"Fingertip force not whole hand grip: grip force N."
+"Fingertip force not whole hand grip: grip force N.",
+"Payload is the maker's maximum, which may need reduced reach or speed.",
+"Specs from reseller: payload."
 ],
 "work_notes": null,
 "fame": 0
@@ -9744,6 +10018,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://www.roboticscenter.ai/store/product/oymotion-roh-ap001-dexterous-hand",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -9754,7 +10034,8 @@
 "grip_force_N": 0,
 "closing_time_s": 0,
 "voltage_V": 0,
-"price_usd": 1
+"price_usd": 1,
+"payload_kg": 2
 },
 "images": [
 {
@@ -9765,25 +10046,30 @@
 ],
 "flags": [
 "converted_units:grip_force_N",
-"fingertip_force_not_whole_hand_grip:grip_force_N"
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"payload_is_maximum",
+"specs_from_reseller:payload_kg"
 ],
 "notes": "The ROH-A002 with touch sensing and force feedback in the fingers, from a maker of prosthetic hands. Six motors move 11 joints. 661 g with the wrist. A bent fingertip or the thumb tip pushes with at least 1 kgf (9.8 N), and the fingers close in 0.7 s. A distributor gives 30 kg of still load on the four bent fingers.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
+"payload_kg": 30.0,
+"filled_by": {
+"payload_kg": "claude_round3-hands-b_20261222"
+},
 "derived": {
 "usd_per_kg": 22692.89,
 "force_per_kg": 14.8,
-"n_fields": 8,
+"n_fields": 9,
 "human_like": 4
 },
 "kind": "hand5",
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"payload"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -9799,7 +10085,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -9816,8 +10102,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: payload."
+"state": "done",
+"note": "Mass, closing time and payload all on file."
 },
 {
 "k": "checked",
@@ -9828,7 +10114,9 @@
 ],
 "doubts": [
 "Converted from imperial units (grip force N).",
-"Fingertip force not whole hand grip: grip force N."
+"Fingertip force not whole hand grip: grip force N.",
+"Payload is the maker's maximum, which may need reduced reach or speed.",
+"Specs from reseller: payload."
 ],
 "work_notes": null,
 "fame": 0
@@ -9867,6 +10155,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://www.roboticscenter.ai/store/product/oymotion-roh-lites-dexterous-hand",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -9877,7 +10171,8 @@
 "grip_force_N": 0,
 "closing_time_s": 0,
 "voltage_V": 0,
-"price_usd": 1
+"price_usd": 1,
+"payload_kg": 2
 },
 "images": [
 {
@@ -9888,25 +10183,30 @@
 ],
 "flags": [
 "converted_units:grip_force_N",
-"fingertip_force_not_whole_hand_grip:grip_force_N"
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"payload_is_maximum",
+"specs_from_reseller:payload_kg"
 ],
 "notes": "The lighter, cheaper OYMotion hand, from a maker of prosthetic hands. Six motors move 11 joints. 486 g with the wrist. A bent fingertip or the thumb tip pushes with at least 1 kgf (9.8 N), and the fingers close in 0.7 s. A distributor gives 25 kg of still load on the four bent fingers.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
+"payload_kg": 25.0,
+"filled_by": {
+"payload_kg": "claude_round3-hands-b_20261222"
+},
 "derived": {
 "usd_per_kg": 11358.02,
 "force_per_kg": 20.2,
-"n_fields": 8,
+"n_fields": 9,
 "human_like": 4
 },
 "kind": "hand5",
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"payload"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -9922,7 +10222,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -9939,8 +10239,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: payload."
+"state": "done",
+"note": "Mass, closing time and payload all on file."
 },
 {
 "k": "checked",
@@ -9951,7 +10251,9 @@
 ],
 "doubts": [
 "Converted from imperial units (grip force N).",
-"Fingertip force not whole hand grip: grip force N."
+"Fingertip force not whole hand grip: grip force N.",
+"Payload is the maker's maximum, which may need reduced reach or speed.",
+"Specs from reseller: payload."
 ],
 "work_notes": null,
 "fame": 0
@@ -9965,7 +10267,7 @@
 "sensing": "over 1,000 touch sensing units on nails, fingertips, pads and palm",
 "tactile": true,
 "thumb_opposable": true,
-"price_route": "rfq",
+"price_route": "distributor",
 "category": "dexterous_hand",
 "use": "research",
 "seller_role": "maker",
@@ -9980,13 +10282,20 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_round2-grippers_20261222"
+},
+{
+"url": "https://www.roboticscenter.ai/store/product/paxini-paxini-gmh18",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
 "n_fingers": 0,
 "dof": 0,
 "joints": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -10004,10 +10313,29 @@
 "notes": "PaXini's five-finger hand, built for steady carrying. 11 motors move 18 joints, five of them in the thumb, and the fingers lock so a 20 kg load does not back-drive them. More than a thousand touch sensing units cover the nails, fingertips, finger pads and palm. Cameras can be added on the palm or the back. Runs on 24 to 48 V.",
 "work_notes": "A catalogue gives only a range for weight (700 to 1,000 g), so it is not filed.",
 "drops": [
-"claude_n_round2-grippers_20261222"
+"claude_n_round2-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"price_usd": 25000.0,
+"filled_by": {
+"price_usd": "claude_round3-hands-b_20261222"
+},
+"price_date": "2026-12-22",
+"price_orig": 25000,
+"price_currency_orig": "USD",
 "derived": {
-"n_fields": 4,
+"n_fields": 5,
 "human_like": 4
 },
 "kind": "hand5",
@@ -10039,7 +10367,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -10145,7 +10473,7 @@
 "missing": [
 "closing time"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.roboticscenter.ai/store/product/pl-withand-dexterous-hand",
@@ -10191,9 +10519,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -10220,6 +10547,12 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://www.prensilia.com/mia-hand-industrial/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "n_fingers": 5.0,
@@ -10235,7 +10568,10 @@
 "n_fingers": 0,
 "dof": 0,
 "joints": 0,
-"mass_kg": 0
+"mass_kg": 0,
+"grip_force_peak_N": 1,
+"closing_time_s": 1,
+"voltage_V": 1
 },
 "images": [
 {
@@ -10245,16 +10581,27 @@
 }
 ],
 "flags": [
+"doubt:grip_force_peak_N",
+"doubt:mass_kg",
 "specs_from_reseller"
 ],
 "notes": "3 actuators, 4 DoF, seven preset grasps. R&D version offers monoaxial force sensors or a 16-point thumb tactile matrix as options.",
 "backdrivable": null,
 "open_source": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
+"grip_force_peak_N": 140.0,
+"filled_by": {
+"grip_force_peak_N": "claude_round3-hands-a_20261222",
+"closing_time_s": "claude_round3-hands-a_20261222",
+"voltage_V": "claude_round3-hands-a_20261222"
+},
+"closing_time_s": 0.4,
+"voltage_V": 24.0,
 "derived": {
-"n_fields": 4,
+"n_fields": 7,
 "human_like": 3
 },
 "kind": "hand5",
@@ -10279,7 +10626,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -10298,7 +10645,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: closing time, payload."
+"note": "Not published: payload."
 },
 {
 "k": "checked",
@@ -10309,6 +10656,8 @@
 }
 ],
 "doubts": [
+"Grip force peak N is doubtful.",
+"Mass is doubtful.",
 "Specs from reseller."
 ],
 "work_notes": null,
@@ -10331,6 +10680,12 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://www.prensilia.com/mia-hand-rd/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "n_fingers": 5.0,
@@ -10346,7 +10701,10 @@
 "n_fingers": 0,
 "dof": 0,
 "joints": 0,
-"mass_kg": 0
+"mass_kg": 0,
+"grip_force_peak_N": 1,
+"closing_time_s": 1,
+"voltage_V": 1
 },
 "images": [
 {
@@ -10361,16 +10719,27 @@
 }
 ],
 "flags": [
+"doubt:grip_force_peak_N",
+"doubt:mass_kg",
 "specs_from_reseller"
 ],
 "notes": "3 actuators, 4 DoF, seven preset grasps. R&D version offers monoaxial force sensors or a 16-point thumb tactile matrix as options.",
 "backdrivable": null,
 "open_source": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
+"grip_force_peak_N": 140.0,
+"filled_by": {
+"grip_force_peak_N": "claude_round3-hands-a_20261222",
+"closing_time_s": "claude_round3-hands-a_20261222",
+"voltage_V": "claude_round3-hands-a_20261222"
+},
+"closing_time_s": 0.4,
+"voltage_V": 24.0,
 "derived": {
-"n_fields": 4,
+"n_fields": 7,
 "human_like": 3
 },
 "kind": "hand5",
@@ -10402,7 +10771,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -10421,7 +10790,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: closing time, payload."
+"note": "Not published: payload."
 },
 {
 "k": "checked",
@@ -10432,6 +10801,8 @@
 }
 ],
 "doubts": [
+"Grip force peak N is doubtful.",
+"Mass is doubtful.",
 "Specs from reseller."
 ],
 "work_notes": null,
@@ -10473,6 +10844,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://humanoid.guide/product/prohand-1-0/",
+"kind": "catalog",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -10503,7 +10880,8 @@
 "notes": "The first ProHand: same size, joints and weight as the second, with older tendons rated for 500,000 cycles and slower control. Holds 45 lb (20.4 kg), 30 N at a fingertip.",
 "backdrivable": true,
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
 "derived": {
 "force_per_kg": 11.1,
@@ -10539,14 +10917,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -10750,6 +11127,18 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://humanoid.guide/product/ability-hand/",
+"kind": "catalog",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+},
+{
+"url": "https://www.universal-robots.com/marketplace/products/01tTt00000BlAFJIA3/",
+"kind": "marketplace",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -10758,7 +11147,8 @@
 "dof": 3,
 "grip_force_N": 3,
 "mass_kg": 3,
-"voltage_V": 3
+"voltage_V": 3,
+"payload_kg": 5
 },
 "images": [
 {
@@ -10794,13 +11184,17 @@
 ],
 "flags": [
 "conflict_note:mass 0.49 maker vs 0.47 reseller",
+"doubt:payload_kg",
 "grip_force_is_maximum",
-"specs_from_reseller"
+"payload_is_maximum",
+"specs_from_reseller",
+"specs_from_reseller:payload_kg"
 ],
 "notes": "A prosthetic hand also sold to robotics labs. Six motors, one per finger and two for the thumb. The large size weighs 470 g, the small one 440 g. Greatest power grasp 78 N, pinch 8 N, key grip 17 N; a finger closes in 0.2 s. Thirty touch sensors, six per finger. Splash-proof (IP64). Runs on 6 to 12 V and works with Python, C++ and ROS 2.",
 "drops": [
 "claude_n_famous-grippers_20261222",
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-b_20261222"
 ],
 "n_fingers": 5.0,
 "filled_by": {
@@ -10808,7 +11202,8 @@
 "dof": "claude_research_grippers_20261221",
 "grip_force_N": "claude_research_grippers_20261221",
 "mass_kg": "claude_research_grippers_20261221",
-"voltage_V": "claude_research_grippers_20261221"
+"voltage_V": "claude_research_grippers_20261221",
+"payload_kg": "claude_round3-hands-b_20261222"
 },
 "dof": 6.0,
 "grip_force_N": 78.0,
@@ -10821,18 +11216,17 @@
 "thumb_opposable": true,
 "tactile": true,
 "price_route": "rfq",
+"payload_kg": 45.4,
 "derived": {
 "force_per_kg": 166.0,
-"n_fields": 6,
+"n_fields": 7,
 "human_like": 4
 },
 "kind": "hand5",
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"payload"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -10855,7 +11249,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 6 sources."
 },
 {
 "k": "datasheet",
@@ -10872,8 +11266,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: payload."
+"state": "done",
+"note": "Mass, closing time and payload all on file."
 },
 {
 "k": "checked",
@@ -10884,8 +11278,11 @@
 ],
 "doubts": [
 "Sources disagree on note (mass 0.49 maker vs 0.47 reseller).",
+"Payload is doubtful.",
 "Grip force is maximum.",
-"Specs from reseller."
+"Payload is the maker's maximum, which may need reduced reach or speed.",
+"Specs from reseller.",
+"Specs from reseller: payload."
 ],
 "work_notes": null,
 "fame": 67,
@@ -11045,6 +11442,18 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://humanoid.guide/product/softhand/",
+"kind": "catalog",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+},
+{
+"url": "https://qbrobotics.com/product/qb-softhand-plus/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -11078,8 +11487,11 @@
 ],
 "notes": "A lighter qb SoftHand, 500 g. One motor closes the fingers, which shape themselves around the object. Holds 2 kg in a full grasp, 5 kg hanging and 0.5 kg in a pinch, closes in 1.2 s.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
+"comm": "RS485",
+"interface": "ISO 9409-1-50-4-M6",
 "derived": {
 "n_fields": 6,
 "human_like": 3
@@ -11091,7 +11503,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://qbrobotics.com/product/qb-softhand-plus/",
@@ -11120,13 +11532,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
 "state": "part",
-"note": "The maker's data sheet was read; it is not saved to the archive yet."
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -11143,9 +11555,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -11161,7 +11572,7 @@
 "name": "qb SoftHand Research",
 "family": "SoftHand",
 "country": "IT",
-"category": "adaptive",
+"category": "dexterous_hand",
 "use": "research",
 "seller_role": "maker",
 "maker": null,
@@ -11172,6 +11583,18 @@
 "kind": "product",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://qbrobotics.com/wp-content/uploads/2022/08/qbSoftHand-Research.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+},
+{
+"url": "https://shop.wiredworkers.io/en_GB/shop/qbrobotics-softhand-research-103",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "n_fingers": 5.0,
@@ -11185,8 +11608,8 @@
 "closing_time_s": 1.1,
 "comm": "USB, RS485, ROS/ROS2",
 "sensing": "motor position and current",
-"price_usd": null,
-"price_route": "rfq",
+"price_usd": 9720.0,
+"price_route": "distributor",
 "field_src": {
 "n_fingers": 0,
 "dof": 0,
@@ -11194,7 +11617,9 @@
 "mass_kg": 0,
 "grip_force_N": 0,
 "payload_kg": 0,
-"closing_time_s": 0
+"closing_time_s": 0,
+"voltage_V": 1,
+"price_usd": 2
 },
 "images": [
 {
@@ -11208,16 +11633,53 @@
 "kind": "product"
 }
 ],
-"flags": [],
-"notes": "Underactuated: 19 anthropomorphic DOF driven by one motor (one synergy); dislocatable self-healing joints. Grip force 62 N and payload 1.1 kg are for the pinch configuration.",
+"flags": [
+"price_converted_eur"
+],
+"notes": "One motor closes all five fingers through a single tendon, so the 19 joints shape themselves around the object. The joints pop out and back in when hit instead of breaking. 770 g. Rated for 1.1 kg in a pinch, which is also where the 62 N grip force applies; at most it holds 2.1 kg in a full grasp and 5 kg hanging. Closes in 1.1 s, runs on 24 V. The price is a Dutch reseller's listing, before tax.",
 "backdrivable": null,
 "open_source": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "category",
+"was": "adaptive",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Underactuated: 19 anthropomorphic DOF driven by one motor (one synergy); dislocatable self-healing joints. Grip force 62 N and payload 1.1 kg are for the pinch configuration.",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"category": "reviews/20261222c_hands-b_spotcheck_flags.json",
+"notes": "reviews/20261222c_hands-b_spotcheck_flags.json",
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"voltage_V": 24.0,
+"filled_by": {
+"voltage_V": "claude_round3-hands-b_20261222",
+"price_usd": "claude_round3-hands-b_20261222"
+},
+"price_date": "2026-12-22",
+"price_orig": 9000,
+"price_currency_orig": "EUR",
 "derived": {
+"usd_per_kg": 12623.38,
 "force_per_kg": 80.5,
-"n_fields": 7,
+"n_fields": 9,
 "human_like": 3
 },
 "kind": "hand5",
@@ -11225,7 +11687,7 @@
 "agree": [],
 "level": 2,
 "missing": [],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://qbrobotics.com/product/qb-softhand-research/",
@@ -11247,13 +11709,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
 "state": "part",
-"note": "The maker's data sheet was read; it is not saved to the archive yet."
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -11270,12 +11732,13 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Price converted from another currency."
+],
 "work_notes": null,
 "fame": 42,
 "co": "qbrobotics"
@@ -11305,6 +11768,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://humanoid.guide/product/softhand2/",
+"kind": "catalog",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -11336,7 +11805,8 @@
 "notes": "The stronger second qb SoftHand. Two motors and one long tendon move 19 joints that pop out and back in when hit instead of breaking. 940 g, holds 3 kg in a full grasp and 2 kg in a pinch. Closes in 1 s.",
 "closing_time_s": 1.0,
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
 "derived": {
 "n_fields": 6,
@@ -11378,13 +11848,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
 "state": "part",
-"note": "The maker's data sheet was read; it is not saved to the archive yet."
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -11591,6 +12061,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://www.robotera.com/js/index.CVAkSncd.js",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -11599,7 +12075,8 @@
 "joints": 0,
 "mass_kg": 0,
 "grip_force_N": 0,
-"repeatability_mm": 0
+"repeatability_mm": 0,
+"payload_kg": 1
 },
 "images": [
 {
@@ -11619,15 +12096,22 @@
 }
 ],
 "flags": [
-"fingertip_force_not_whole_hand_grip:grip_force_N"
+"doubt:payload_kg",
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"payload_is_maximum"
 ],
 "notes": "The slim, cheaper XHAND: six motors and links move 11 joints. 730 g, 209 x 84 x 32 mm. A fingertip carries 12 N. More than two open-close cycles a second; rated for a million empty grasps.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-a_20261222"
 ],
+"payload_kg": 10.0,
+"filled_by": {
+"payload_kg": "claude_round3-hands-a_20261222"
+},
 "derived": {
 "force_per_kg": 16.4,
-"n_fields": 6,
+"n_fields": 7,
 "human_like": 4
 },
 "kind": "hand5",
@@ -11635,8 +12119,7 @@
 "agree": [],
 "level": 1,
 "missing": [
-"closing time",
-"payload"
+"closing time"
 ],
 "checked": true,
 "photos": [
@@ -11667,7 +12150,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -11686,7 +12169,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: closing time, payload."
+"note": "Not published: closing time."
 },
 {
 "k": "checked",
@@ -11696,7 +12179,9 @@
 }
 ],
 "doubts": [
-"Fingertip force not whole hand grip: grip force N."
+"Payload is doubtful.",
+"Fingertip force not whole hand grip: grip force N.",
+"Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "work_notes": null,
 "fame": 75,
@@ -11871,6 +12356,12 @@
 "kind": "press",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://www.roboticstomorrow.com/content.php?post=27389",
+"kind": "press",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -11884,7 +12375,8 @@
 ],
 "notes": "The hand NVIDIA used in its GR00T 2 robot-learning work. Its joints match NVIDIA's open DexUMI wearable one for one, so a person can record a task by hand and the robot can repeat it. 16 degrees of freedom. Orders opened in November 2026 with a first batch of 40.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-a_20261222"
 ],
 "derived": {
 "n_fields": 3,
@@ -11898,13 +12390,13 @@
 "grip force",
 "image"
 ],
-"checked": false,
+"checked": true,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -11928,9 +12420,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -12327,7 +12818,7 @@
 "voltage_V": 24.0,
 "comm": "Ethernet, 1000 Hz",
 "backdrivable": true,
-"price_route": "rfq",
+"price_route": "distributor",
 "thumb_opposable": true,
 "category": "dexterous_hand",
 "use": "research",
@@ -12339,6 +12830,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://aifitlab.com/collections/robotic-hand",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -12347,7 +12844,8 @@
 "joints": 0,
 "payload_kg": 0,
 "voltage_V": 0,
-"grip_force_N": 0
+"grip_force_N": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -12369,15 +12867,35 @@
 "flags": [
 "fingertip_force_not_whole_hand_grip:grip_force_N",
 "grip_force_is_maximum",
+"price_is_starting_price",
 "specs_from_reseller"
 ],
 "notes": "A tendon hand made to take knocks: 16 motors move 21 joints and give way when overloaded. Holds 30 kg hanging, joints turn at over 400 degrees a second, grasps things 5 to 150 mm across. Software and CAD are public. Touch sensing is an option. Over 20 N at a fingertip.",
 "grip_force_N": 20.0,
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"price_usd": 20000.0,
+"filled_by": {
+"price_usd": "claude_round3-hands-b_20261222"
+},
+"price_date": "2026-12-22",
+"price_orig": 20000,
+"price_currency_orig": "USD",
 "derived": {
-"n_fields": 6,
+"n_fields": 7,
 "human_like": 5
 },
 "kind": "hand5",
@@ -12417,7 +12935,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -12448,6 +12966,7 @@
 "doubts": [
 "Fingertip force not whole hand grip: grip force N.",
 "Grip force is maximum.",
+"Price note: is starting price.",
 "Specs from reseller."
 ],
 "work_notes": null,
@@ -12510,7 +13029,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://sanctuary.ai/solutions/hydraulic-hands/",
@@ -12556,9 +13075,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -12602,6 +13120,12 @@
 "kind": "press",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://humanoid.guide/product/svh/",
+"kind": "catalog",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -12620,7 +13144,8 @@
 "price_usd": 48600.0,
 "drops": [
 "claude_n_famous-grippers_20261222",
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-b_20261222"
 ],
 "n_fingers": 5.0,
 "filled_by": {
@@ -12673,7 +13198,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -12725,6 +13250,12 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://www.seedrobotics.com/ordering",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "n_fingers": 5.0,
@@ -12736,8 +13267,8 @@
 "payload_kg": 0.45,
 "voltage_V": 24.0,
 "comm": "RS-485 UART (Dynamixel protocol 1.0/2.0), USB",
-"price_usd": 3600.0,
-"price_route": "distributor",
+"price_usd": 3130.92,
+"price_route": "rfq",
 "price_date": "2026-12-21",
 "field_src": {
 "n_fingers": 0,
@@ -12746,7 +13277,7 @@
 "mass_kg": 0,
 "payload_kg": 0,
 "voltage_V": 0,
-"price_usd": 0
+"price_usd": 1
 },
 "images": [
 {
@@ -12761,16 +13292,53 @@
 }
 ],
 "flags": [
+"price_converted_eur",
+"price_is_starting_price",
 "specs_from_reseller"
 ],
 "notes": "15 DOF driven by 6 smart actuators; 750 g vertical pull, 450 g in free space. Replaces the RH5D and RH7D.",
 "backdrivable": null,
 "open_source": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "price_usd",
+"was": 3600.0,
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+{
+"field": "price_orig",
+"was": null,
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+{
+"field": "price_currency_orig",
+"was": null,
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+{
+"field": "price_route",
+"was": "distributor",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"price_orig": 2899,
+"price_currency_orig": "EUR",
+"supersedes": {
+"price_usd": "reviews/20261222c_hands-b_spotcheck_flags.json",
+"price_orig": "reviews/20261222c_hands-b_spotcheck_flags.json",
+"price_currency_orig": "reviews/20261222c_hands-b_spotcheck_flags.json",
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
 "derived": {
-"usd_per_kg": 11803.28,
+"usd_per_kg": 10265.31,
 "n_fields": 7,
 "human_like": 4
 },
@@ -12796,153 +13364,6 @@
 "h": 1000,
 "src": "photos/028e6d79a339c51b.webp",
 "credit": "knoxlabs.com product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 1 source."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: closing time."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
-}
-],
-"doubts": [
-"Specs from reseller."
-],
-"work_notes": "Supply 9-24 V (24 filed).",
-"fame": 28,
-"co": "Seed Robotics"
-},
-{
-"vendor": "Seed Robotics",
-"name": "RH8D Adult Dexterous Hand",
-"family": "RH8D",
-"country": "FR",
-"category": "dexterous_hand",
-"use": "research",
-"seller_role": "maker",
-"maker": null,
-"id": "seed_robotics_rh8d_adult_dexterous_hand",
-"sources": [
-{
-"url": "https://www.seedrobotics.com/rh8d-dexterous-hand.html",
-"kind": "product",
-"accessed": "2026-12-21",
-"drop": "claude_research_grippers_20261221"
-},
-{
-"url": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand",
-"kind": "store",
-"accessed": "2026-12-21",
-"drop": "claude_research_grippers_20261221"
-}
-],
-"n_fingers": 5.0,
-"dof": 8.0,
-"joints": 19.0,
-"thumb_opposable": true,
-"tactile": false,
-"backdrivable": null,
-"mass_kg": 0.62,
-"payload_kg": 1.0,
-"voltage_V": 24.0,
-"comm": "RS-485 UART (Dynamixel protocol 1.0/2.0), USB",
-"sensing": "palm time-of-flight sensor, per-actuator position, speed, current",
-"open_source": false,
-"price_usd": 8600.0,
-"price_route": "distributor",
-"price_date": "2026-12-21",
-"field_src": {
-"n_fingers": 0,
-"dof": 1,
-"joints": 1,
-"mass_kg": 1,
-"payload_kg": 1,
-"voltage_V": 1,
-"price_usd": 1
-},
-"images": [
-{
-"url": "https://cdn.shopify.com/s/files/1/0704/2759/files/seed-rh8d-without-force-sensors-main-white_9b367809-c143-4424-a822-d4626da01c1f.webp",
-"page": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand",
-"kind": "product"
-},
-{
-"url": "https://cdn.shopify.com/s/files/1/0704/2759/files/seed-rh8d-without-force-sensors-detail_9545f96a-d126-4620-bd27-e051868b110a.webp",
-"page": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand",
-"kind": "product"
-},
-{
-"url": "https://images.squarespace-cdn.com/content/v1/5db846da1bb60d0407fed0ac/1622562227456-JK3RSR2U2QRVC0IR40R3/Human-inspired-hand.png",
-"page": "https://www.seedrobotics.com/rh8d-dexterous-hand.html",
-"kind": "product"
-}
-],
-"flags": [],
-"notes": "19 DOF driven by 8 internal smart actuators (tendon-coupled). 2.5 kg vertical pull payload, 1 kg in free 3D space.",
-"drops": [
-"claude_research_grippers_20261221"
-],
-"derived": {
-"usd_per_kg": 13870.97,
-"n_fields": 7,
-"human_like": 4
-},
-"kind": "hand5",
-"tier": "T5",
-"agree": [],
-"level": 0,
-"missing": [
-"grip force"
-],
-"checked": false,
-"photos": [
-{
-"page": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand",
-"w": 1000,
-"h": 1000,
-"src": "photos/cf5d421ddbcf6e9d.webp",
-"credit": "knoxlabs.com product page"
-},
-{
-"page": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand",
-"w": 1000,
-"h": 1000,
-"src": "photos/ba0e635499d8f73f.webp",
-"credit": "knoxlabs.com product page"
-},
-{
-"page": "https://www.seedrobotics.com/rh8d-dexterous-hand.html",
-"w": 985,
-"h": 657,
-"src": "photos/96184a18d6a8d3fc.webp",
-"credit": "seedrobotics.com product page"
 }
 ],
 "progress": [
@@ -12979,7 +13400,202 @@
 "who": "agent"
 }
 ],
-"doubts": [],
+"doubts": [
+"Price converted from another currency.",
+"Price note: is starting price.",
+"Specs from reseller."
+],
+"work_notes": "Supply 9-24 V (24 filed).",
+"fame": 28,
+"co": "Seed Robotics"
+},
+{
+"vendor": "Seed Robotics",
+"name": "RH8D Adult Dexterous Hand",
+"family": "RH8D",
+"country": "FR",
+"category": "dexterous_hand",
+"use": "research",
+"seller_role": "maker",
+"maker": null,
+"id": "seed_robotics_rh8d_adult_dexterous_hand",
+"sources": [
+{
+"url": "https://www.seedrobotics.com/rh8d-dexterous-hand.html",
+"kind": "product",
+"accessed": "2026-12-21",
+"drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand",
+"kind": "store",
+"accessed": "2026-12-21",
+"drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://www.seedrobotics.com/ordering",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+}
+],
+"n_fingers": 5.0,
+"dof": 8.0,
+"joints": 19.0,
+"thumb_opposable": true,
+"tactile": false,
+"backdrivable": null,
+"mass_kg": 0.62,
+"payload_kg": 1.0,
+"voltage_V": 24.0,
+"comm": "RS-485 UART (Dynamixel protocol 1.0/2.0), USB",
+"sensing": "palm time-of-flight sensor, per-actuator position, speed, current",
+"open_source": false,
+"price_usd": 6046.92,
+"price_route": "rfq",
+"price_date": "2026-12-21",
+"field_src": {
+"n_fingers": 0,
+"dof": 1,
+"joints": 1,
+"mass_kg": 1,
+"payload_kg": 1,
+"voltage_V": 1,
+"price_usd": 2
+},
+"images": [
+{
+"url": "https://cdn.shopify.com/s/files/1/0704/2759/files/seed-rh8d-without-force-sensors-main-white_9b367809-c143-4424-a822-d4626da01c1f.webp",
+"page": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand",
+"kind": "product"
+},
+{
+"url": "https://cdn.shopify.com/s/files/1/0704/2759/files/seed-rh8d-without-force-sensors-detail_9545f96a-d126-4620-bd27-e051868b110a.webp",
+"page": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand",
+"kind": "product"
+},
+{
+"url": "https://images.squarespace-cdn.com/content/v1/5db846da1bb60d0407fed0ac/1622562227456-JK3RSR2U2QRVC0IR40R3/Human-inspired-hand.png",
+"page": "https://www.seedrobotics.com/rh8d-dexterous-hand.html",
+"kind": "product"
+}
+],
+"flags": [
+"price_converted_eur",
+"price_is_starting_price"
+],
+"notes": "19 DOF driven by 8 internal smart actuators (tendon-coupled). 2.5 kg vertical pull payload, 1 kg in free 3D space.",
+"drops": [
+"claude_research_grippers_20261221",
+"claude_round3-hands-b_20261222"
+],
+"superseded": [
+{
+"field": "price_usd",
+"was": 8600.0,
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+{
+"field": "price_orig",
+"was": null,
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+{
+"field": "price_currency_orig",
+"was": null,
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+{
+"field": "price_route",
+"was": "distributor",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"price_orig": 5599,
+"price_currency_orig": "EUR",
+"supersedes": {
+"price_usd": "reviews/20261222c_hands-b_spotcheck_flags.json",
+"price_orig": "reviews/20261222c_hands-b_spotcheck_flags.json",
+"price_currency_orig": "reviews/20261222c_hands-b_spotcheck_flags.json",
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"derived": {
+"usd_per_kg": 9753.1,
+"n_fields": 7,
+"human_like": 4
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand",
+"w": 1000,
+"h": 1000,
+"src": "photos/cf5d421ddbcf6e9d.webp",
+"credit": "knoxlabs.com product page"
+},
+{
+"page": "https://www.knoxlabs.com/products/seed-robotics-rh8d-adult-dexterous-robot-hand",
+"w": 1000,
+"h": 1000,
+"src": "photos/ba0e635499d8f73f.webp",
+"credit": "knoxlabs.com product page"
+},
+{
+"page": "https://www.seedrobotics.com/rh8d-dexterous-hand.html",
+"w": 985,
+"h": 657,
+"src": "photos/96184a18d6a8d3fc.webp",
+"credit": "seedrobotics.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 3 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Price converted from another currency.",
+"Price note: is starting price."
+],
 "work_notes": "Supply 9-24 V (24 V filed).",
 "fame": 28,
 "co": "Seed Robotics"
@@ -13141,6 +13757,12 @@
 "kind": "product",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://shadowrobot.com/how-much-does-a-robot-hand-cost/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -13163,17 +13785,24 @@
 "kind": "product"
 }
 ],
-"flags": [],
-"notes": "The best known research hand, used by OpenAI and Google DeepMind. 20 motors in the forearm pull tendons that move 24 joints, including a two-joint wrist. 4.3 kg with the forearm; it holds up to 4 kg in a full grasp. Over 100 sensors, read up to 1,000 times a second over EtherCAT. Two fingertips have touch sensors as standard, all five as an option.",
+"flags": [
+"doubt:price_usd",
+"price_converted_eur",
+"price_from_the_makers_article_of_December_2022",
+"price_includes_shipping_installation_training_and_support"
+],
+"notes": "The best known research hand, used by OpenAI and Google DeepMind. 20 motors in the forearm pull tendons that move 24 joints, including a two-joint wrist. 4.3 kg with the forearm; it holds up to 4 kg in a full grasp. Over 100 sensors, read up to 1,000 times a second over EtherCAT. Two fingertips have touch sensors as standard, all five as an option. The price is what Shadow quoted in a December 2022 article, 110,000 euros with shipping, installation, training and support.",
 "drops": [
 "claude_n_famous-grippers_20261222",
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
 "n_fingers": 5.0,
 "filled_by": {
 "n_fingers": "claude_research_grippers_20261221",
 "dof": "claude_research_grippers_20261221",
-"joints": "claude_research_grippers_20261221"
+"joints": "claude_research_grippers_20261221",
+"price_usd": "claude_round3-hands-a_20261222"
 },
 "dof": 20.0,
 "joints": 24.0,
@@ -13183,8 +13812,24 @@
 "thumb_opposable": true,
 "tactile": true,
 "price_route": "rfq",
+"superseded": [
+{
+"field": "notes",
+"was": "The best known research hand, used by OpenAI and Google DeepMind. 20 motors in the forearm pull tendons that move 24 joints, including a two-joint wrist. 4.3 kg with the forearm; it holds up to 4 kg in a full grasp. Over 100 sensors, read up to 1,000 times a second over EtherCAT. Two fingertips have touch sensors as standard, all five as an option.",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+"price_usd": 118800.0,
+"price_date": "2022-12-05",
+"price_orig": 110000,
+"price_currency_orig": "EUR",
 "derived": {
-"n_fields": 6,
+"usd_per_kg": 27627.91,
+"n_fields": 7,
 "human_like": 5
 },
 "kind": "hand5",
@@ -13209,7 +13854,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -13236,7 +13881,12 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Price is doubtful.",
+"Price converted from another currency.",
+"Price note: from the makers article of December 2022.",
+"Price note: includes shipping installation training and support."
+],
 "work_notes": null,
 "fame": 78,
 "co": "Shadow Robot Company"
@@ -13279,6 +13929,12 @@
 "kind": "product",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://raw.githubusercontent.com/sharpa-robotics/sharpa-urdf-usd-xml/main/wave_01/right_sharpa_wave/right_sharpa_wave.xml",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -13288,7 +13944,8 @@
 "repeatability_mm": 0,
 "price_usd": 2,
 "n_fingers": 3,
-"dof": 3
+"dof": 3,
+"joints": 4
 },
 "images": [
 {
@@ -13316,20 +13973,23 @@
 "price_route": "card",
 "drops": [
 "claude_n_famous-grippers_20261222",
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
 "n_fingers": 5.0,
 "filled_by": {
 "n_fingers": "claude_research_grippers_20261221",
-"dof": "claude_research_grippers_20261221"
+"dof": "claude_research_grippers_20261221",
+"joints": "claude_round3-hands-a_20261222"
 },
 "dof": 22.0,
 "thumb_opposable": true,
 "tactile": true,
+"joints": 22.0,
 "derived": {
 "usd_per_kg": 42307.69,
 "force_per_kg": 115.4,
-"n_fields": 7,
+"n_fields": 8,
 "human_like": 5
 },
 "kind": "hand5",
@@ -13368,7 +14028,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -13430,6 +14090,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://raw.githubusercontent.com/sharpa-robotics/sharpa-urdf-usd-xml/main/wave_01/right_sharpa_wave/right_sharpa_wave.xml",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -13438,7 +14104,8 @@
 "mass_kg": 0,
 "grip_force_N": 0,
 "payload_kg": 0,
-"repeatability_mm": 0
+"repeatability_mm": 0,
+"joints": 1
 },
 "images": [
 {
@@ -13452,11 +14119,16 @@
 ],
 "notes": "The lower-cost version of the Sharpa Wave W01: same body and 22 motors, but less force (90 N grip, 12 N at the fingertip), half the speed (2 open-close cycles a second) and coarser touch sensing (60 x 60 at 30 frames a second). Runs on 18 to 28 V.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-a_20261222"
 ],
+"joints": 22.0,
+"filled_by": {
+"joints": "claude_round3-hands-a_20261222"
+},
 "derived": {
 "force_per_kg": 69.2,
-"n_fields": 6,
+"n_fields": 7,
 "human_like": 5
 },
 "kind": "hand5",
@@ -13481,7 +14153,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -13851,7 +14523,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "progress": [
 {
 "k": "found",
@@ -13881,9 +14553,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -13918,6 +14589,12 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://www.tesollo.com/products/grippers/dg-5f-m",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "n_fingers": 5.0,
@@ -13929,17 +14606,16 @@
 "payload_kg": 10.0,
 "voltage_V": 24.0,
 "comm": "Modbus RTU, Modbus TCP, Ethernet TCP/IP",
-"price_usd": 14000.0,
-"price_route": "distributor",
-"price_date": "2026-12-21",
+"price_usd": null,
+"price_route": "rfq",
+"price_date": null,
 "field_src": {
 "n_fingers": 0,
 "dof": 0,
 "joints": 0,
 "mass_kg": 1,
 "payload_kg": 1,
-"voltage_V": 1,
-"price_usd": 1
+"voltage_V": 1
 },
 "images": [
 {
@@ -13965,11 +14641,36 @@
 "backdrivable": null,
 "open_source": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
+"superseded": [
+{
+"field": "price_usd",
+"was": 14000.0,
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "price_date",
+"was": "2026-12-21",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "price_route",
+"was": "distributor",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_usd": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"price_date": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
 "derived": {
-"usd_per_kg": 7941.01,
-"n_fields": 7,
+"n_fields": 6,
 "human_like": 5
 },
 "kind": "hand5",
@@ -14008,7 +14709,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -14066,6 +14767,12 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/08/10a30190-9e90-4732-8254-378badcdc4b0.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "n_fingers": 5.0,
@@ -14073,19 +14780,20 @@
 "joints": 15.0,
 "thumb_opposable": true,
 "tactile": false,
-"mass_kg": null,
-"payload_kg": null,
+"mass_kg": 0.78,
+"payload_kg": 5.6,
 "voltage_V": 24.0,
 "comm": "Ethernet TCP/IP, Modbus TCP",
-"price_usd": 5950.0,
-"price_route": "distributor",
-"price_date": "2026-12-21",
+"price_usd": null,
+"price_route": "rfq",
+"price_date": null,
 "field_src": {
 "n_fingers": 0,
 "dof": 0,
 "joints": 0,
 "voltage_V": 1,
-"price_usd": 1
+"payload_kg": 2,
+"mass_kg": 2
 },
 "images": [
 {
@@ -14097,14 +14805,51 @@
 "flags": [
 "specs_from_reseller"
 ],
-"notes": "Compact 15-DoF configuration of the DG-5F-S; the reseller does not publish its mass or payload. Specs from the reseller table; maker page confirms the DOF.",
+"notes": "The smaller version of the DG-5F-S, with three joints per finger instead of four. Tesollo's manual gives 780 g and a rated load of 5.6 kg in a wrapped grasp (9.6 kg at most), or 0.8 kg in a pinch (1.6 kg at most). Each fingertip pushes with up to 14.5 N. It is updated 500 times a second.",
 "backdrivable": null,
 "open_source": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Compact 15-DoF configuration of the DG-5F-S; the reseller does not publish its mass or payload. Specs from the reseller table; maker page confirms the DOF.",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "price_usd",
+"was": 5950.0,
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "price_date",
+"was": "2026-12-21",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "price_route",
+"was": "distributor",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"price_usd": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"price_date": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+"filled_by": {
+"payload_kg": "claude_round3-hands-a_20261222",
+"mass_kg": "claude_round3-hands-a_20261222"
+},
 "derived": {
-"n_fields": 5,
+"n_fields": 6,
 "human_like": 4
 },
 "kind": "hand5",
@@ -14129,14 +14874,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -14148,7 +14892,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: mass, closing time, payload."
+"note": "Not published: closing time."
 },
 {
 "k": "checked",
@@ -14187,6 +14931,12 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://www.tesollo.com/products/grippers/dg-5f-s",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "n_fingers": 5.0,
@@ -14198,17 +14948,16 @@
 "payload_kg": 7.0,
 "voltage_V": 24.0,
 "comm": "Ethernet TCP/IP, Modbus TCP",
-"price_usd": 6950.0,
-"price_route": "distributor",
-"price_date": "2026-12-21",
+"price_usd": null,
+"price_route": "rfq",
+"price_date": null,
 "field_src": {
 "n_fingers": 0,
 "dof": 0,
 "joints": 0,
 "mass_kg": 1,
 "payload_kg": 1,
-"voltage_V": 1,
-"price_usd": 1
+"voltage_V": 1
 },
 "images": [
 {
@@ -14234,11 +14983,36 @@
 "backdrivable": null,
 "open_source": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
+"superseded": [
+{
+"field": "price_usd",
+"was": 6950.0,
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "price_date",
+"was": "2026-12-21",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "price_route",
+"was": "distributor",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_usd": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"price_date": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
 "derived": {
-"usd_per_kg": 7897.73,
-"n_fields": 7,
+"n_fields": 6,
 "human_like": 5
 },
 "kind": "hand5",
@@ -14277,7 +15051,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -14939,6 +15713,18 @@
 "kind": "product",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://www.unitree.com/Dex5-1",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+},
+{
+"url": "https://aifitlab.com/collections/robotic-hand",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -14948,7 +15734,8 @@
 "dof": 1,
 "joints": 1,
 "payload_kg": 1,
-"mass_kg": 1
+"mass_kg": 1,
+"price_usd": 3
 },
 "images": [
 {
@@ -14963,12 +15750,14 @@
 }
 ],
 "flags": [
-"fingertip_force_not_whole_hand_grip:grip_force_N"
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"price_is_starting_price"
 ],
 "notes": "Unitree's five-finger hand for its humanoids: 20 joints, 16 of them with their own motor. 1.1 kg, 217 x 128 x 72 mm. 10 N at a fingertip, holds 3.5 kg palm-down and 4.5 kg palm-sideways. The Dex5-1P version adds 94 touch sensors. Accepts 24 to 60 V.",
 "drops": [
 "claude_n_famous-grippers_20261222",
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-b_20261222"
 ],
 "n_fingers": 5.0,
 "filled_by": {
@@ -14976,22 +15765,53 @@
 "dof": "claude_research_grippers_20261221",
 "joints": "claude_research_grippers_20261221",
 "payload_kg": "claude_research_grippers_20261221",
-"mass_kg": "claude_research_grippers_20261221"
+"mass_kg": "claude_research_grippers_20261221",
+"price_usd": "claude_round3-hands-b_20261222"
 },
 "dof": 16.0,
 "joints": 20.0,
 "payload_kg": 3.5,
 "mass_kg": 1.1,
 "family": "Dex",
-"sensing": "94 tactile sensors (12 pads)",
+"sensing": "joint position, speed, torque and temperature",
 "open_source": false,
 "thumb_opposable": true,
-"tactile": true,
+"tactile": false,
 "backdrivable": true,
-"price_route": "rfq",
+"price_route": "distributor",
+"superseded": [
+{
+"field": "tactile",
+"was": true,
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+{
+"field": "sensing",
+"was": "94 tactile sensors (12 pads)",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"tactile": "reviews/20261222c_hands-b_spotcheck_flags.json",
+"sensing": "reviews/20261222c_hands-b_spotcheck_flags.json",
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"price_usd": 24000.0,
+"price_date": "2026-12-22",
+"price_orig": 24000,
+"price_currency_orig": "USD",
 "derived": {
+"usd_per_kg": 21818.18,
 "force_per_kg": 9.1,
-"n_fields": 7,
+"n_fields": 8,
 "human_like": 5
 },
 "kind": "hand5",
@@ -15016,7 +15836,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -15045,7 +15865,8 @@
 }
 ],
 "doubts": [
-"Fingertip force not whole hand grip: grip force N."
+"Fingertip force not whole hand grip: grip force N.",
+"Price note: is starting price."
 ],
 "work_notes": null,
 "fame": 70,
@@ -15062,7 +15883,7 @@
 "tactile": true,
 "backdrivable": true,
 "thumb_opposable": true,
-"price_route": "rfq",
+"price_route": "distributor",
 "category": "dexterous_hand",
 "use": "research",
 "seller_role": "maker",
@@ -15080,6 +15901,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_round2-grippers_20261222"
+},
+{
+"url": "https://www.roboticscenter.ai/store/product/unitree-h2-specific-dex5-1p-five-finger-dexterous-hand",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -15089,7 +15916,8 @@
 "mass_kg": 0,
 "grip_force_N": 0,
 "payload_kg": 0,
-"repeatability_mm": 0
+"repeatability_mm": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -15110,11 +15938,31 @@
 "notes": "The Dex5-1 with a sense of touch: 94 pressure sensors on the palm, finger pads, fingertips and finger roots, each feeling 10 g to 2.5 kg. Otherwise the same hand: 20 joints, 16 with their own motor, easy to push back by hand. 1.1 kg, 217 x 128 x 72 mm. 10 N at a fingertip; holds 3.5 kg palm-down and 4.5 kg palm-sideways. Runs on 24 to 60 V.",
 "work_notes": "Unitree's table lists the touch sensors only for the 1P; the Dex5-1 record on file says 94 sensors and touch, which belongs to this version.",
 "drops": [
-"claude_n_round2-grippers_20261222"
+"claude_n_round2-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"price_usd": 28425.0,
+"filled_by": {
+"price_usd": "claude_round3-hands-b_20261222"
+},
+"price_date": "2026-12-22",
+"price_orig": 28425,
+"price_currency_orig": "USD",
 "derived": {
+"usd_per_kg": 25840.91,
 "force_per_kg": 9.1,
-"n_fields": 7,
+"n_fields": 8,
 "human_like": 5
 },
 "kind": "hand5",
@@ -15146,7 +15994,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -15734,7 +16582,7 @@
 "repeatability_mm": 1.0,
 "comm": "USB 2.0",
 "backdrivable": false,
-"price_route": "rfq",
+"price_route": "distributor",
 "thumb_opposable": true,
 "category": "dexterous_hand",
 "use": "research",
@@ -15752,6 +16600,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://aifitlab.com/collections/robotic-hand",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -15761,7 +16615,8 @@
 "mass_kg": 0,
 "grip_force_N": 0,
 "payload_kg": 0,
-"repeatability_mm": 0
+"repeatability_mm": 0,
+"price_usd": 2
 },
 "images": [
 {
@@ -15790,11 +16645,31 @@
 ],
 "notes": "Wuji's first hand: 20 brushless motors, four per finger, each sitting directly in its joint. 580 g without cables, 201 x 75 x 50 mm. The 15 N is force at one fingertip; the whole hand holds 10 kg still, 5 kg in a vertical grasp, 3 kg on one hooked finger. The joints lock themselves when unpowered. Rated for 300,000 open-close cycles. The US distributor has stopped selling it in favour of the Wuji Hand 2.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"price_usd": 16000.0,
+"filled_by": {
+"price_usd": "claude_round3-hands-b_20261222"
+},
+"price_date": "2026-12-22",
+"price_orig": 16000,
+"price_currency_orig": "USD",
 "derived": {
+"usd_per_kg": 27586.21,
 "force_per_kg": 25.9,
-"n_fields": 7,
+"n_fields": 8,
 "human_like": 5
 },
 "kind": "hand5",
@@ -15833,7 +16708,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -16465,6 +17340,12 @@
 "kind": "catalog",
 "accessed": "2026-12-22",
 "drop": "claude_n_round2-grippers_20261222"
+},
+{
+"url": "https://humanoid.guide/product/zwhand-a17/",
+"kind": "catalog",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -16490,7 +17371,8 @@
 "notes": "Zhaowei's middle model, meant for sorting, picking and service robots. 17 driven joints with small linear motors inside the hand, about 850 g, 244 x 94 mm. Touch skin on the fingertips.",
 "work_notes": "Catalogues disagree on weight and load.",
 "drops": [
-"claude_n_round2-grippers_20261222"
+"claude_n_round2-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
 "derived": {
 "n_fields": 4,
@@ -16518,7 +17400,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -16715,6 +17597,12 @@
 "kind": "catalog",
 "accessed": "2026-12-22",
 "drop": "claude_n_round2-grippers_20261222"
+},
+{
+"url": "https://humanoid.guide/product/zwhand-b20/",
+"kind": "catalog",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -16742,7 +17630,8 @@
 "work_notes": "The maker's site refuses visitors, so figures come from its press release and a catalogue. Closing time is an upper limit.",
 "closing_time_s": 0.7,
 "drops": [
-"claude_n_round2-grippers_20261222"
+"claude_n_round2-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
 "derived": {
 "n_fields": 5,
@@ -16770,7 +17659,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -16829,6 +17718,12 @@
 "kind": "catalog",
 "accessed": "2026-12-22",
 "drop": "claude_n_round2-grippers_20261222"
+},
+{
+"url": "https://humanoid.guide/product/zwhand-b21/",
+"kind": "catalog",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -16853,7 +17748,8 @@
 "notes": "Zhaowei's top hand, shown at the World Robot Conference in Beijing in August 2026. 21 degrees of freedom, with motor, gearbox and sensor built into each finger joint. About 600 g, 240 x 90 x 45 mm.",
 "work_notes": "One catalogue only.",
 "drops": [
-"claude_n_round2-grippers_20261222"
+"claude_n_round2-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
 "derived": {
 "n_fields": 4,
@@ -16881,7 +17777,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -17330,7 +18226,7 @@
 "missing": [
 "stroke or joints"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.roboticscenter.ai/store/product/casia-hand-g",
@@ -17375,9 +18271,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -17471,7 +18366,7 @@
 "missing": [
 "closing time"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.dex-robot.com/en/dexhand021S",
@@ -17524,9 +18419,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -17622,7 +18516,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.fairino.us/product-page/dh-3-three-finger-gripper",
@@ -17660,9 +18554,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [],
@@ -17682,7 +18575,7 @@
 "maker": null,
 "n_fingers": 3.0,
 "dof": 3.0,
-"mass_kg": 0.8,
+"mass_kg": 0.727,
 "sources": [
 {
 "url": "https://brussels.autonomia.org/pdf/docs/605/KINO-2018-TechSpecs-07-Jaco6DS-EN-Web.pdf",
@@ -17701,18 +18594,33 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_round2-grippers_20261222"
+},
+{
+"url": "https://drive.google.com/file/d/17ZLfHUhrjGZXEdUXDLKdpf9ZYuJDU_vX/view",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+},
+{
+"url": "https://www.kinovarobotics.com/resource/kg-2-and-kg-3-grippers-specifications-sheet",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
 "n_fingers": 0,
 "dof": 1,
-"mass_kg": 0
+"mass_kg": 3,
+"stroke_mm": 3,
+"grip_force_N": 3,
+"closing_time_s": 3
 },
 "flags": [
 "aggregator_source:dof",
 "derived:mass_kg"
 ],
-"notes": "The three-finger gripper for Kinova's Jaco and Gen2 arms, common in research labs and on wheelchairs. One motor per finger; the flexible fingers bend around the object by themselves. Adds about 0.8 kg to the arm.",
+"notes": "The three-finger gripper for Kinova's Jaco and Gen2 arms, common in research labs and on wheelchairs. One motor per finger; the flexible fingers bend around the object by themselves. Opens to 175 mm at the fingertips, holds round things 45 to 100 mm across, grips with 25 N and closes in 1.2 s. 727 g.",
 "work_notes": "Weight is the difference between Kinova's arm weights with and without the gripper (4.4, 5.0, 5.2 kg). Another site gives a grip force of 25 to 40 for the Jaco without a unit; not filed.",
 "related": [
 {
@@ -17726,10 +18634,38 @@
 }
 ],
 "drops": [
-"claude_n_round2-grippers_20261222"
+"claude_n_round2-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "mass_kg",
+"was": 0.8,
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "The three-finger gripper for Kinova's Jaco and Gen2 arms, common in research labs and on wheelchairs. One motor per finger; the flexible fingers bend around the object by themselves. Adds about 0.8 kg to the arm.",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"mass_kg": "reviews/20261222c_hands-b_spotcheck_flags.json",
+"notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"stroke_mm": 175.0,
+"filled_by": {
+"stroke_mm": "claude_round3-hands-b_20261222",
+"grip_force_N": "claude_round3-hands-b_20261222",
+"closing_time_s": "claude_round3-hands-b_20261222"
+},
+"grip_force_N": 25.0,
+"closing_time_s": 1.2,
 "derived": {
-"n_fields": 3,
+"force_per_kg": 34.4,
+"n_fields": 6,
 "human_like": 1.0
 },
 "kind": "hand",
@@ -17737,7 +18673,6 @@
 "agree": [],
 "level": 0,
 "missing": [
-"grip force",
 "image"
 ],
 "checked": true,
@@ -17746,7 +18681,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -17758,13 +18693,13 @@
 "k": "specs",
 "label": "Key specs",
 "state": "part",
-"note": "Missing: grip force, image."
+"note": "Missing: image."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: closing time, payload."
+"note": "Not published: payload."
 },
 {
 "k": "checked",
@@ -18360,6 +19295,12 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://humanoid.guide/product/pxdex-3-hand/",
+"kind": "catalog",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -18391,7 +19332,8 @@
 ],
 "drops": [
 "claude_n_famous-grippers_20261222",
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-b_20261222"
 ],
 "n_fingers": 3.0,
 "filled_by": {
@@ -18434,14 +19376,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -18485,6 +19426,18 @@
 "kind": "product",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://openelab.io/products/seeed-studio-amazing-hand-the",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
+},
+{
+"url": "https://github.com/pollen-robotics/AmazingHand",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "n_fingers": 4.0,
@@ -18494,7 +19447,7 @@
 "mass_kg": 0.4,
 "open_source": true,
 "comm": "Feetech serial bus",
-"price_usd": null,
+"price_usd": 168.91,
 "price_route": "rfq",
 "field_src": {
 "n_fingers": 0,
@@ -18513,15 +19466,39 @@
 "kind": "product"
 }
 ],
-"flags": [],
-"notes": "8-DOF hand with 4 fingers (2 servos per finger, parallel mechanism), 3D printable, about 400 g, build cost under 200 EUR (README).",
+"flags": [
+"price_converted_eur",
+"price_from_reseller",
+"price_includes_VAT",
+"price_is_for_a_kit_to_assemble"
+],
+"notes": "An open-source hand with four fingers and eight small servos, two per finger. It is 3D printed and weighs about 400 g. Pollen Robotics puts the cost of building one below 200 euros. The price shown is for a kit to assemble, sold by the shop OpenELAB; it was on offer at 124.90 euros in December 2026.",
 "joints": null,
 "backdrivable": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "8-DOF hand with 4 fingers (2 servos per finger, parallel mechanism), 3D printable, about 400 g, build cost under 200 EUR (README).",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+"filled_by": {
+"price_usd": "claude_round3-hands-a_20261222"
+},
+"price_date": "2026-12-22",
+"price_orig": 156.4,
+"price_currency_orig": "EUR",
 "derived": {
-"n_fields": 3,
+"usd_per_kg": 422.27,
+"n_fields": 4,
 "human_like": 2.0
 },
 "kind": "hand",
@@ -18531,7 +19508,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://github.com/pollen-robotics/AmazingHand",
@@ -18553,7 +19530,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -18577,12 +19554,16 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Price converted from another currency.",
+"Price note: from reseller.",
+"Price note: includes VAT.",
+"Price note: is for a kit to assemble."
+],
 "work_notes": null,
 "fame": 28,
 "co": "Pollen Robotics"
@@ -18612,6 +19593,24 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://blog.robotiq.com/hubfs/support-files/3-Finger_PDF_20210617.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
+},
+{
+"url": "https://raw.githubusercontent.com/ros-industrial/robotiq/kinetic-devel/robotiq_3f_gripper_visualization/cfg/robotiq-3f-gripper_articulated.urdf",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
+},
+{
+"url": "https://robotiq.com/hubfs/Robotiq%20Kits%20for%20Partners/UR%20Robotiq%20Kit%20for%20Partners/Plug%20and%20Play%20Components/3-Finger%20Gripper/Product%20Sheet/Product_Sheet_3F_EN.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -18621,7 +19620,9 @@
 "grip_force_N": 0,
 "payload_kg": 0,
 "repeatability_mm": 0,
-"price_usd": 0
+"price_usd": 0,
+"dof": 1,
+"joints": 2
 },
 "images": [
 {
@@ -18635,12 +19636,20 @@
 ],
 "notes": "Robotiq's big three-finger gripper, a long-time standard in grasping research. The fingers bend around the object on their own. Opens to 155 mm, grips with 30 to 70 N, carries 10 kg, weighs 2.3 kg.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-a_20261222"
 ],
+"dof": 4.0,
+"filled_by": {
+"dof": "claude_round3-hands-a_20261222",
+"joints": "claude_round3-hands-a_20261222"
+},
+"joints": 11.0,
+"comm": "Modbus RTU over RS-485; Modbus TCP, EtherNet/IP, PROFINET, EtherCAT, DeviceNet or CANopen optional",
 "derived": {
 "usd_per_kg": 11153.48,
 "force_per_kg": 30.4,
-"n_fields": 7,
+"n_fields": 9,
 "human_like": 1.0
 },
 "kind": "hand",
@@ -18665,14 +19674,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -19277,7 +20285,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.roboticscenter.ai/store/product/shadow-dexterous-hand-extra-lite",
@@ -19322,9 +20330,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -19490,6 +20497,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://shadowrobot.com/how-much-does-a-robot-hand-cost/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -19512,15 +20525,40 @@
 }
 ],
 "flags": [
-"doubt:mass_kg"
+"doubt:mass_kg",
+"doubt:price_usd",
+"price_approximate",
+"price_converted_eur",
+"price_from_the_makers_article_of_December_2022",
+"price_includes_shipping_installation_training_and_support"
 ],
-"notes": "A lighter cut of the Shadow Dexterous Hand: one finger and a thumb, no wrist. 7 motors in the forearm drive 8 joints through tendons, and it weighs 1.8 kg with the forearm. It holds up to 2 kg. Shadow's data sheet of 2025 gives 1.2 kg for the weight.",
+"notes": "A lighter cut of the Shadow Dexterous Hand: one finger and a thumb, no wrist. 7 motors in the forearm drive 8 joints through tendons, and it weighs 1.8 kg with the forearm. It holds up to 2 kg. Shadow's data sheet of 2025 gives 1.2 kg for the weight. The price is approximate: in a December 2022 article Shadow put a two-finger, seven-motor hand at about 45,000 euros with shipping, installation, training and support.",
 "payload_kg": 2.0,
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-a_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "A lighter cut of the Shadow Dexterous Hand: one finger and a thumb, no wrist. 7 motors in the forearm drive 8 joints through tendons, and it weighs 1.8 kg with the forearm. It holds up to 2 kg. Shadow's data sheet of 2025 gives 1.2 kg for the weight.",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+"price_usd": 48600.0,
+"filled_by": {
+"price_usd": "claude_round3-hands-a_20261222"
+},
+"price_date": "2022-12-05",
+"price_orig": 45000,
+"price_currency_orig": "EUR",
 "derived": {
-"n_fields": 5,
+"usd_per_kg": 27000.0,
+"n_fields": 6,
 "human_like": 0
 },
 "kind": "hand",
@@ -19530,7 +20568,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.roboticscenter.ai/store/product/shadow-dexterous-hand-super-lite",
@@ -19552,7 +20590,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -19575,13 +20613,17 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
-"Mass is doubtful."
+"Mass is doubtful.",
+"Price is doubtful.",
+"Price note: approximate.",
+"Price converted from another currency.",
+"Price note: from the makers article of December 2022.",
+"Price note: includes shipping installation training and support."
 ],
 "work_notes": null,
 "fame": 78,
@@ -19609,6 +20651,12 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://www.tesollo.com/products/grippers/dg-3f-m",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "n_fingers": 3.0,
@@ -19620,17 +20668,16 @@
 "payload_kg": 10.0,
 "voltage_V": 24.0,
 "comm": "Modbus RTU, Modbus TCP, Ethernet TCP/IP",
-"price_usd": 9000.0,
-"price_route": "distributor",
-"price_date": "2026-12-21",
+"price_usd": null,
+"price_route": "rfq",
+"price_date": null,
 "field_src": {
 "n_fingers": 0,
 "dof": 0,
 "joints": 0,
 "mass_kg": 1,
 "payload_kg": 1,
-"voltage_V": 1,
-"price_usd": 1
+"voltage_V": 1
 },
 "images": [
 {
@@ -19651,11 +20698,36 @@
 "backdrivable": null,
 "open_source": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
+"superseded": [
+{
+"field": "price_usd",
+"was": 9000.0,
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "price_date",
+"was": "2026-12-21",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "price_route",
+"was": "distributor",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_usd": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"price_date": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
 "derived": {
-"usd_per_kg": 8078.99,
-"n_fields": 7,
+"n_fields": 6,
 "human_like": 1.0
 },
 "kind": "hand",
@@ -19687,7 +20759,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -19745,6 +20817,12 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://www.tesollo.com/products/grippers/dg-4f",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "n_fingers": 4.0,
@@ -19756,17 +20834,16 @@
 "payload_kg": 10.0,
 "voltage_V": 24.0,
 "comm": "Modbus RTU, Modbus TCP, Ethernet TCP/IP",
-"price_usd": 11500.0,
-"price_route": "distributor",
-"price_date": "2026-12-21",
+"price_usd": null,
+"price_route": "rfq",
+"price_date": null,
 "field_src": {
 "n_fingers": 0,
 "dof": 0,
 "joints": 0,
 "mass_kg": 1,
 "payload_kg": 1,
-"voltage_V": 1,
-"price_usd": 1
+"voltage_V": 1
 },
 "images": [
 {
@@ -19787,11 +20864,36 @@
 "backdrivable": null,
 "open_source": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
+"superseded": [
+{
+"field": "price_usd",
+"was": 11500.0,
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "price_date",
+"was": "2026-12-21",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "price_route",
+"was": "distributor",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_usd": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"price_date": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
 "derived": {
-"usd_per_kg": 7697.46,
-"n_fields": 7,
+"n_fields": 6,
 "human_like": 3.0
 },
 "kind": "hand",
@@ -19823,7 +20925,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -19880,6 +20982,12 @@
 "kind": "product",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://aifitlab.com/collections/robotic-hand",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -19888,7 +20996,8 @@
 "dof": 1,
 "joints": 1,
 "payload_kg": 1,
-"mass_kg": 1
+"mass_kg": 1,
+"price_usd": 2
 },
 "images": [
 {
@@ -19902,11 +21011,15 @@
 "kind": "product"
 }
 ],
-"flags": [],
+"flags": [
+"doubt:price_usd",
+"price_is_starting_price"
+],
 "notes": "The three-finger hand offered on Unitree's G1 humanoid. Seven motors, 710 g, 33 touch sensors. Holds 0.5 kg palm-down. Accepts 12 to 58 V.",
 "drops": [
 "claude_n_famous-grippers_20261222",
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-b_20261222"
 ],
 "n_fingers": 3.0,
 "filled_by": {
@@ -19914,7 +21027,8 @@
 "dof": "claude_research_grippers_20261221",
 "joints": "claude_research_grippers_20261221",
 "payload_kg": "claude_research_grippers_20261221",
-"mass_kg": "claude_research_grippers_20261221"
+"mass_kg": "claude_research_grippers_20261221",
+"price_usd": "claude_round3-hands-b_20261222"
 },
 "dof": 7.0,
 "joints": 7.0,
@@ -19924,9 +21038,25 @@
 "sensing": "33 tactile sensors (9 per finger group)",
 "thumb_opposable": true,
 "tactile": true,
-"price_route": "rfq",
+"price_route": "distributor",
+"superseded": [
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"price_usd": 6500.0,
+"price_date": "2026-12-22",
+"price_orig": 6500,
+"price_currency_orig": "USD",
 "derived": {
-"n_fields": 6,
+"usd_per_kg": 9154.93,
+"n_fields": 7,
 "human_like": 2.0
 },
 "kind": "hand",
@@ -19951,7 +21081,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -19979,7 +21109,10 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Price is doubtful.",
+"Price note: is starting price."
+],
 "work_notes": null,
 "fame": 70,
 "co": "Unitree"
@@ -20841,7 +21974,7 @@
 "closing time",
 "payload"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.roboticscenter.ai/store/product/agilex-piper-gripper",
@@ -20880,9 +22013,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -21440,6 +22572,18 @@
 "kind": "marketplace",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://vention.io/parts/franka-robotics-fr3-franka-hand-4422",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+},
+{
+"url": "https://www.generationrobots.com/en/403318-fe-gripper-for-panda-robotic-arm.html",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -21449,9 +22593,14 @@
 "stroke_mm": 4,
 "grip_force_N": 4,
 "grip_force_peak_N": 4,
-"mass_kg": 4
+"mass_kg": 4,
+"payload_kg": 6,
+"price_usd": 5
 },
 "flags": [
+"doubt:payload_kg",
+"payload_is_maximum",
+"specs_from_reseller:payload_kg",
 "values_from_listing_not_manual"
 ],
 "notes": "The two-jaw gripper of the Franka arm found in most robot-learning labs. Opens to 80 mm, holds with 30 to 70 N (140 N at most), each finger moves at 50 mm a second. 730 g. Plugs into the arm's flange, no cables. The fingertips swap out for 3D-printed ones.",
@@ -21469,7 +22618,8 @@
 ],
 "drops": [
 "claude_n_famous-grippers_20261222",
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-b_20261222"
 ],
 "n_fingers": 2.0,
 "filled_by": {
@@ -21479,7 +22629,9 @@
 "stroke_mm": "claude_research_grippers_20261221",
 "grip_force_N": "claude_research_grippers_20261221",
 "grip_force_peak_N": "claude_research_grippers_20261221",
-"mass_kg": "claude_research_grippers_20261221"
+"mass_kg": "claude_research_grippers_20261221",
+"payload_kg": "claude_round3-hands-b_20261222",
+"price_usd": "claude_round3-hands-b_20261222"
 },
 "dof": 1.0,
 "joints": 1.0,
@@ -21490,10 +22642,27 @@
 "family": "Franka Hand",
 "comm": "via arm flange",
 "tactile": false,
-"price_route": "rfq",
+"price_route": "distributor",
+"superseded": [
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"payload_kg": 3.0,
+"price_usd": 1777.0,
+"price_date": "2026-12-22",
+"price_orig": 1777,
+"price_currency_orig": "USD",
 "derived": {
+"usd_per_kg": 2538.57,
 "force_per_kg": 100.0,
-"n_fields": 7,
+"n_fields": 9,
 "human_like": 0
 },
 "kind": "research_jaw",
@@ -21501,8 +22670,7 @@
 "agree": [],
 "level": 1,
 "missing": [
-"closing time",
-"payload"
+"closing time"
 ],
 "checked": true,
 "photos": [
@@ -21519,7 +22687,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 5 sources."
+"note": "Found on 7 sources."
 },
 {
 "k": "datasheet",
@@ -21537,7 +22705,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: closing time, payload."
+"note": "Not published: closing time."
 },
 {
 "k": "checked",
@@ -21547,6 +22715,9 @@
 }
 ],
 "doubts": [
+"Payload is doubtful.",
+"Payload is the maker's maximum, which may need reduced reach or speed.",
+"Specs from reseller: payload.",
 "Values from listing not manual."
 ],
 "work_notes": null,
@@ -21785,6 +22956,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://i2rt.com/products/yam-gripper-crank-shaft",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -21816,7 +22993,8 @@
 ],
 "notes": "A two-jaw gripper for i2rt's YAM arms driven by a crank instead of a gear. Opens to 95 mm, 450 g.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-a_20261222"
 ],
 "derived": {
 "usd_per_kg": 1108.89,
@@ -21859,7 +23037,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -21941,6 +23119,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://i2rt.com/products/yam-gripper-1",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -21973,7 +23157,8 @@
 ],
 "notes": "The standard two-jaw gripper of i2rt's YAM arms, popular in robot-learning labs. Opens to 95 mm on a linear gear, driven by one DM4310 motor. A distributor lists 450 g; i2rt's own model says 695 g.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-a_20261222"
 ],
 "derived": {
 "usd_per_kg": 717.99,
@@ -21987,7 +23172,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.roboticscenter.ai/store/product/i2rt-linear-gear-gripper",
@@ -22016,7 +23201,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -22040,9 +23225,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -22463,116 +23647,6 @@
 "co": "Realman"
 },
 {
-"vendor": "Robotiq",
-"name": "Hand-E",
-"family": "Hand-E",
-"country": "CA",
-"category": "parallel_electric",
-"use": "research",
-"seller_role": "maker",
-"maker": null,
-"id": "robotiq_hand_e",
-"sources": [
-{
-"url": "https://www.knoxlabs.com/products/robotiq-hand-e-adaptive-gripper",
-"kind": "store",
-"accessed": "2026-12-21",
-"drop": "claude_research_grippers_20261221"
-}
-],
-"n_fingers": 2.0,
-"dof": 1.0,
-"joints": 1.0,
-"tactile": false,
-"stroke_mm": 50.0,
-"price_usd": null,
-"price_route": "rfq",
-"field_src": {
-"n_fingers": 0,
-"dof": 0,
-"joints": 0,
-"stroke_mm": 0
-},
-"images": [
-{
-"url": "https://cdn.shopify.com/s/files/1/0704/2759/files/robotiq-hand-e-50mm-square-v1.png",
-"page": "https://www.knoxlabs.com/products/robotiq-hand-e-adaptive-gripper",
-"kind": "product"
-}
-],
-"flags": [
-"specs_from_reseller"
-],
-"notes": "Parallel jaw, 50 mm stroke standard (100 mm P7L variant). Tactile jaws available from XELA.",
-"thumb_opposable": null,
-"backdrivable": null,
-"open_source": null,
-"drops": [
-"claude_research_grippers_20261221"
-],
-"derived": {
-"n_fields": 4,
-"human_like": 0
-},
-"kind": "research_jaw",
-"tier": "T5",
-"agree": [],
-"level": 0,
-"missing": [
-"grip force"
-],
-"checked": false,
-"photos": [
-{
-"page": "https://www.knoxlabs.com/products/robotiq-hand-e-adaptive-gripper",
-"w": 1000,
-"h": 1000,
-"src": "photos/db6df22afdd2d45a.webp",
-"credit": "knoxlabs.com product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 1 source."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: mass, closing time, payload."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
-}
-],
-"doubts": [
-"Specs from reseller."
-],
-"work_notes": null,
-"fame": 70,
-"co": "Robotiq"
-},
-{
 "id": "robotiq_hand_e_100_mm",
 "vendor": "Robotiq",
 "vendor_id": "robotiq",
@@ -22581,8 +23655,8 @@
 "name": "Hand-E 100 mm",
 "family": "Hand-E",
 "category": "parallel_electric",
-"n_fingers": null,
-"dof": null,
+"n_fingers": 2.0,
+"dof": 1.0,
 "stroke_mm": 100.0,
 "grip_force_N": 185.0,
 "grip_force_peak_N": null,
@@ -22591,7 +23665,7 @@
 "closing_time_s": null,
 "repeatability_mm": 0.025,
 "voltage_V": 24.0,
-"comm": null,
+"comm": "Modbus RTU over RS-485",
 "interface": null,
 "sensing": "Object detection",
 "ip_rating": "IP67",
@@ -22607,6 +23681,18 @@
 "kind": "product",
 "accessed": "2026-12-18",
 "drop": "chatgpt_n_makers-cobot_20261217"
+},
+{
+"url": "https://robotiq.com/hubfs/support-files/Hand-E_Manual_Generic_PDF_20240402.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
+},
+{
+"url": "https://robotiq.com/hubfs/Hand-E_Adaptive_Gripper_ProductSheet_EN_2024-11_WEB.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -22618,7 +23704,10 @@
 "ip_rating": 0,
 "voltage_V": 0,
 "sensing": 0,
-"price_route": 0
+"price_route": 0,
+"n_fingers": 1,
+"dof": 1,
+"joints": 1
 },
 "images": [
 {
@@ -22631,160 +23720,21 @@
 "flags": [],
 "related": [],
 "drops": [
-"chatgpt_n_makers-cobot_20261217"
-],
-"derived": {
-"force_per_kg": 168.2,
-"n_fields": 6,
-"human_like": null
-},
-"use": "research",
-"kind": "research_jaw",
-"tier": "T5",
-"agree": [],
-"level": 1,
-"missing": [
-"closing time"
-],
-"checked": false,
-"photos": [
-{
-"page": "https://robotiq.com/products/adaptive-grippers",
-"w": 1000,
-"h": 1000,
-"src": "photos/f87c9c9cf32c1eb3.webp",
-"credit": "robotiq.com product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 1 source."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "done",
-"note": "Every number needed to plot it is on file."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: closing time."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
-}
-],
-"doubts": [],
-"work_notes": null,
-"fame": 70,
-"co": "Robotiq"
-},
-{
-"id": "robotiq_hand_e_50_mm",
-"vendor": "Robotiq",
-"vendor_id": "robotiq",
-"seller_role": "maker",
-"maker": null,
-"name": "Hand-E 50 mm",
-"family": "Hand-E",
-"category": "parallel_electric",
-"n_fingers": 2.0,
-"dof": 1.0,
-"stroke_mm": 50.0,
-"grip_force_N": 185.0,
-"grip_force_peak_N": null,
-"payload_kg": 7.0,
-"mass_kg": 1.0,
-"closing_time_s": null,
-"repeatability_mm": 0.025,
-"voltage_V": 24.0,
-"comm": "Modbus RTU over RS-485",
-"interface": "Couplings for ISO 9409-1-50-4-M6, 31.5-4-M5 or 40-4-M6",
-"sensing": "Object detection",
-"ip_rating": "IP67",
-"open_source": null,
-"price_usd": 5500.0,
-"price_orig": null,
-"price_currency_orig": null,
-"price_date": "2026-12-22",
-"price_route": "rfq",
-"sources": [
-{
-"url": "https://robotiq.com/products/adaptive-grippers",
-"kind": "product",
-"accessed": "2026-12-18",
-"drop": "chatgpt_n_makers-cobot_20261217"
-},
-{
-"url": "https://robotiq.com/hubfs/support-files/Hand-E_Manual_Generic_PDF_20240402.pdf",
-"kind": "datasheet",
-"accessed": "2026-12-18",
-"drop": "chatgpt_n_makers-cobot_20261217"
-},
-{
-"url": "https://www.roboticscenter.ai/store/product/robotiq-hand-e-gripper",
-"kind": "store",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-grippers_20261222"
-}
-],
-"field_src": {
-"stroke_mm": 0,
-"grip_force_N": 0,
-"payload_kg": 0,
-"mass_kg": 0,
-"repeatability_mm": 0,
-"ip_rating": 0,
-"voltage_V": 0,
-"sensing": 0,
-"n_fingers": 1,
-"dof": 1,
-"comm": 1,
-"interface": 1,
-"price_route": 0,
-"price_usd": 2
-},
-"images": [
-{
-"url": "https://robotiq.com/hs-fs/hubfs/Robotiq_Hand-E_P7L_Sidebyside-2.png?width=2000&height=2000&name=Robotiq_Hand-E_P7L_Sidebyside-2.png",
-"page": "https://robotiq.com/products/adaptive-grippers",
-"kind": "product"
-}
-],
-"notes": "Adjustable grip force 20–185 N. The two widths are separate configurations. Closing speed is 150 mm/s. See manual pp. 9–10 and 54–56 for control and optional couplings.",
-"flags": [],
-"related": [],
-"drops": [
 "chatgpt_n_makers-cobot_20261217",
-"claude_n_famous-grippers_20261222"
+"claude_round3-hands-a_20261222"
 ],
 "filled_by": {
-"price_usd": "claude_n_famous-grippers_20261222"
+"n_fingers": "claude_round3-hands-a_20261222",
+"dof": "claude_round3-hands-a_20261222",
+"joints": "claude_round3-hands-a_20261222"
 },
-"country": "CA",
-"use": "research",
+"joints": 1.0,
 "derived": {
-"usd_per_kg": 5500.0,
-"force_per_kg": 185.0,
+"force_per_kg": 168.2,
 "n_fields": 9,
 "human_like": 0
 },
+"use": "research",
 "kind": "research_jaw",
 "tier": "T5",
 "agree": [],
@@ -22840,6 +23790,181 @@
 "co": "Robotiq"
 },
 {
+"id": "robotiq_hand_e_50_mm",
+"vendor": "Robotiq",
+"vendor_id": "robotiq",
+"seller_role": "maker",
+"maker": null,
+"name": "Hand-E 50 mm",
+"family": "Hand-E",
+"category": "parallel_electric",
+"n_fingers": 2.0,
+"dof": 1.0,
+"stroke_mm": 50.0,
+"grip_force_N": 185.0,
+"grip_force_peak_N": null,
+"payload_kg": 7.0,
+"mass_kg": 1.0,
+"closing_time_s": null,
+"repeatability_mm": 0.025,
+"voltage_V": 24.0,
+"comm": "Modbus RTU over RS-485",
+"interface": "Couplings for ISO 9409-1-50-4-M6, 31.5-4-M5 or 40-4-M6",
+"sensing": "Object detection",
+"ip_rating": "IP67",
+"open_source": null,
+"price_usd": 5500.0,
+"price_orig": null,
+"price_currency_orig": null,
+"price_date": "2026-12-22",
+"price_route": "rfq",
+"sources": [
+{
+"url": "https://robotiq.com/products/adaptive-grippers",
+"kind": "product",
+"accessed": "2026-12-18",
+"drop": "chatgpt_n_makers-cobot_20261217"
+},
+{
+"url": "https://robotiq.com/hubfs/support-files/Hand-E_Manual_Generic_PDF_20240402.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-18",
+"drop": "chatgpt_n_makers-cobot_20261217"
+},
+{
+"url": "https://www.roboticscenter.ai/store/product/robotiq-hand-e-gripper",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://www.knoxlabs.com/products/robotiq-hand-e-adaptive-gripper",
+"kind": "store",
+"accessed": "2026-12-21",
+"drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://robotiq.com/hubfs/support-files/Hand-E_Manual_Generic_PDF_20240402.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
+}
+],
+"field_src": {
+"stroke_mm": 0,
+"grip_force_N": 0,
+"payload_kg": 0,
+"mass_kg": 0,
+"repeatability_mm": 0,
+"ip_rating": 0,
+"voltage_V": 0,
+"sensing": 0,
+"n_fingers": 1,
+"dof": 1,
+"comm": 1,
+"interface": 1,
+"price_route": 0,
+"price_usd": 2,
+"joints": 3
+},
+"images": [
+{
+"url": "https://robotiq.com/hs-fs/hubfs/Robotiq_Hand-E_P7L_Sidebyside-2.png?width=2000&height=2000&name=Robotiq_Hand-E_P7L_Sidebyside-2.png",
+"page": "https://robotiq.com/products/adaptive-grippers",
+"kind": "product"
+},
+{
+"url": "https://cdn.shopify.com/s/files/1/0704/2759/files/robotiq-hand-e-50mm-square-v1.png",
+"page": "https://www.knoxlabs.com/products/robotiq-hand-e-adaptive-gripper",
+"kind": "product"
+}
+],
+"notes": "Adjustable grip force 20–185 N. The two widths are separate configurations. Closing speed is 150 mm/s. See manual pp. 9–10 and 54–56 for control and optional couplings.",
+"flags": [
+"specs_from_reseller"
+],
+"related": [],
+"drops": [
+"chatgpt_n_makers-cobot_20261217",
+"claude_n_famous-grippers_20261222",
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
+],
+"filled_by": {
+"price_usd": "claude_n_famous-grippers_20261222",
+"joints": "claude_research_grippers_20261221"
+},
+"country": "CA",
+"use": "research",
+"agree": [
+"dof",
+"n_fingers",
+"stroke_mm"
+],
+"joints": 1.0,
+"tactile": false,
+"derived": {
+"usd_per_kg": 5500.0,
+"force_per_kg": 185.0,
+"n_fields": 10,
+"human_like": 0
+},
+"kind": "research_jaw",
+"tier": "T4",
+"level": 1,
+"missing": [
+"closing time"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://robotiq.com/products/adaptive-grippers",
+"w": 1000,
+"h": 1000,
+"src": "photos/f87c9c9cf32c1eb3.webp",
+"credit": "robotiq.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 5 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Specs from reseller."
+],
+"work_notes": null,
+"fame": 70,
+"co": "Robotiq"
+},
+{
 "id": "robotiq_hand_e_c10",
 "vendor": "Robotiq",
 "vendor_id": "robotiq",
@@ -22848,17 +23973,17 @@
 "name": "Hand-E C10",
 "family": "Hand-E",
 "category": "other",
-"n_fingers": null,
+"n_fingers": 3.0,
 "dof": null,
 "stroke_mm": 40.0,
-"grip_force_N": null,
+"grip_force_N": 175.0,
 "grip_force_peak_N": null,
 "payload_kg": 10.0,
 "mass_kg": 1.7,
 "closing_time_s": null,
 "repeatability_mm": 0.04,
 "voltage_V": 24.0,
-"comm": null,
+"comm": "Modbus RTU over RS-485",
 "interface": null,
 "sensing": "Object detection",
 "ip_rating": "IP67",
@@ -22880,6 +24005,18 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://robotiq.com/hubfs/Hand-E_Adaptive_Gripper_ProductSheet_EN_2024-11_WEB.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
+},
+{
+"url": "https://robotiq.com/products/adaptive-grippers",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -22891,7 +24028,9 @@
 "voltage_V": 0,
 "sensing": 0,
 "price_route": 0,
-"price_usd": 1
+"price_usd": 1,
+"n_fingers": 3,
+"grip_force_N": 2
 },
 "images": [
 {
@@ -22900,29 +24039,47 @@
 "kind": "product"
 }
 ],
-"notes": "Concentric electric gripper. Stroke is the diameter change. Force is 25–175 N per finger. No total stated. Closing speed 14–107 mm/s.",
-"flags": [],
+"notes": "A round gripper that closes its fingers toward the centre. The opening changes by 40 mm in diameter. Each finger pushes with 25 to 175 N; Robotiq's June 2026 data sheet gives 40 to 525 N in total. It closes at 14 to 107 mm/s. The web page says 1.7 kg, the data sheet 1.5 kg.",
+"flags": [
+"doubt:mass_kg",
+"read_from_image:n_fingers"
+],
 "related": [],
 "drops": [
 "chatgpt_n_makers-cobot_20261217",
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-a_20261222"
 ],
 "filled_by": {
-"price_usd": "claude_n_famous-grippers_20261222"
+"price_usd": "claude_n_famous-grippers_20261222",
+"n_fingers": "claude_round3-hands-a_20261222",
+"grip_force_N": "claude_round3-hands-a_20261222"
 },
 "country": "CA",
 "use": "research",
+"superseded": [
+{
+"field": "notes",
+"was": "Concentric electric gripper. Stroke is the diameter change. Force is 25–175 N per finger. No total stated. Closing speed 14–107 mm/s.",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
 "derived": {
 "usd_per_kg": 4950.59,
-"n_fields": 6,
-"human_like": null
+"force_per_kg": 102.9,
+"n_fields": 8,
+"human_like": 1.0
 },
 "kind": "research_jaw",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"grip force"
+"closing time"
 ],
 "checked": true,
 "photos": [
@@ -22939,20 +24096,19 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -22967,7 +24123,10 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Mass is doubtful.",
+"N fingers read from a picture of the spec sheet, not from text."
+],
 "work_notes": null,
 "fame": 70,
 "co": "Robotiq"
@@ -23208,6 +24367,18 @@
 "kind": "product",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://www.robotis.us/robotis-hand-rh-p12-rn/",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+},
+{
+"url": "https://emanual.robotis.com/docs/en/platform/rh_p12_rn/",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "n_fingers": 2.0,
@@ -23219,15 +24390,18 @@
 "grip_force_peak_N": 170.0,
 "mass_kg": 0.5,
 "comm": "RS-485 (Dynamixel Protocol 2.0)",
-"price_usd": null,
-"price_route": "rfq",
+"price_usd": 3663.9,
+"price_route": "card",
 "field_src": {
 "n_fingers": 0,
 "dof": 0,
 "joints": 0,
 "stroke_mm": 0,
 "grip_force_peak_N": 0,
-"mass_kg": 0
+"mass_kg": 0,
+"payload_kg": 2,
+"voltage_V": 2,
+"price_usd": 1
 },
 "images": [
 {
@@ -23236,15 +24410,40 @@
 "kind": "product"
 }
 ],
-"flags": [],
+"flags": [
+"spotcheck:unsupported:joints"
+],
 "notes": "Dynamixel-based gripper for robot learning arms; max closing speed 75 mm/s, 0.088 deg resolution, current-based position control.",
 "backdrivable": null,
 "open_source": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"payload_kg": 5.0,
+"filled_by": {
+"payload_kg": "claude_round3-hands-b_20261222",
+"voltage_V": "claude_round3-hands-b_20261222",
+"price_usd": "claude_round3-hands-b_20261222"
+},
+"voltage_V": 24.0,
+"price_date": "2026-12-22",
+"price_orig": 3663.9,
+"price_currency_orig": "USD",
 "derived": {
-"n_fields": 6,
+"usd_per_kg": 7327.8,
+"n_fields": 9,
 "human_like": 0
 },
 "kind": "research_jaw",
@@ -23269,14 +24468,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -23288,7 +24486,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: closing time, payload."
+"note": "Not published: closing time."
 },
 {
 "k": "checked",
@@ -23298,7 +24496,9 @@
 "who": "agent"
 }
 ],
-"doubts": [],
+"doubts": [
+"A spot check could not find joint ranges on the cited page."
+],
 "work_notes": null,
 "fame": 49,
 "co": "ROBOTIS"
@@ -23319,17 +24519,26 @@
 "kind": "product",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://arxiv.org/pdf/2402.10329",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "n_fingers": 2.0,
 "dof": 1.0,
 "tactile": false,
 "open_source": true,
-"price_usd": null,
+"price_usd": 73.0,
 "price_route": "rfq",
 "field_src": {
 "n_fingers": 0,
-"dof": 0
+"dof": 0,
+"stroke_mm": 1,
+"mass_kg": 1,
+"price_usd": 1
 },
 "images": [
 {
@@ -23338,16 +24547,31 @@
 "kind": "product"
 }
 ],
-"flags": [],
+"flags": [
+"price_is_build_cost",
+"spotcheck:unsupported:dof"
+],
 "notes": null,
 "joints": null,
 "thumb_opposable": null,
 "backdrivable": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-b_20261222"
 ],
+"stroke_mm": 80.0,
+"filled_by": {
+"stroke_mm": "claude_round3-hands-b_20261222",
+"mass_kg": "claude_round3-hands-b_20261222",
+"price_usd": "claude_round3-hands-b_20261222"
+},
+"mass_kg": 0.78,
+"price_date": "2024-02",
+"price_orig": 73,
+"price_currency_orig": "USD",
 "derived": {
-"n_fields": 2,
+"usd_per_kg": 93.59,
+"n_fields": 5,
 "human_like": 0
 },
 "kind": "research_jaw",
@@ -23372,14 +24596,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -23391,7 +24614,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: mass, closing time, payload."
+"note": "Not published: closing time, payload."
 },
 {
 "k": "checked",
@@ -23401,7 +24624,10 @@
 "who": "agent"
 }
 ],
-"doubts": [],
+"doubts": [
+"Price note: is build cost.",
+"A spot check could not find number of axes on the cited page."
+],
 "work_notes": "Open-source hand-held data-collection gripper with soft fin-ray fingers and a GoPro, plus a matching robot-side gripper; no numeric specs filed.",
 "fame": 56,
 "co": "Stanford (Chi et al.)"
@@ -23428,6 +24654,12 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://www.tesollo.com/products/grippers/dg-2f",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "n_fingers": 2.0,
@@ -23465,7 +24697,8 @@
 "backdrivable": null,
 "open_source": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
 "derived": {
 "usd_per_kg": 5194.81,
@@ -23494,7 +24727,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -23596,7 +24829,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.trossenrobotics.com/aloha-stationary",
@@ -23635,9 +24868,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -23784,6 +25016,18 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://docs.lite6.ufactory.cc/9.technical_specifications.html",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+},
+{
+"url": "https://www.ufactory.cc/products/official-accessories",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "n_fingers": 2.0,
@@ -23795,38 +25039,73 @@
 "field_src": {
 "n_fingers": 0,
 "dof": 0,
-"price_usd": 0
+"price_usd": 0,
+"stroke_mm": 1,
+"grip_force_N": 1,
+"mass_kg": 1,
+"voltage_V": 1
 },
 "images": [
 {
 "url": "https://cdn.shopify.com/s/files/1/0704/2759/files/ufactory-lite-gripper.webp",
 "page": "https://www.knoxlabs.com/products/ufactory-lite-gripper",
 "kind": "product"
+},
+{
+"url": "https://www.ufactory.cc/upfiles/accessories/202606/XB1WMU0TKWJ9.webp",
+"page": "https://www.ufactory.cc/products/official-accessories",
+"kind": "product"
 }
 ],
 "flags": [
 "specs_from_reseller"
 ],
-"notes": "Low-cost gripper for the Lite 6 arm (popular in education and imitation-learning setups); the reseller does not publish force or stroke.",
+"notes": "The small two-jaw gripper for the UFACTORY Lite 6 arm, popular in teaching and robot learning. Opens 16 mm, grips with 5 N, 290 g. Simple open and close, with no position feedback listed.",
 "joints": null,
 "thumb_opposable": null,
 "backdrivable": null,
 "open_source": null,
 "drops": [
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Low-cost gripper for the Lite 6 arm (popular in education and imitation-learning setups); the reseller does not publish force or stroke.",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"stroke_mm": 16.0,
+"filled_by": {
+"stroke_mm": "claude_round3-hands-b_20261222",
+"grip_force_N": "claude_round3-hands-b_20261222",
+"mass_kg": "claude_round3-hands-b_20261222",
+"voltage_V": "claude_round3-hands-b_20261222"
+},
+"grip_force_N": 5.0,
+"mass_kg": 0.29,
+"voltage_V": 24.0,
+"comm": "digital I/O",
 "derived": {
-"n_fields": 3,
+"usd_per_kg": 1414.48,
+"force_per_kg": 17.2,
+"n_fields": 7,
 "human_like": 0
 },
 "kind": "research_jaw",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"grip force"
+"closing time",
+"payload"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.knoxlabs.com/products/ufactory-lite-gripper",
@@ -23841,33 +25120,31 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: mass, closing time, payload."
+"note": "Not published: closing time, payload."
 },
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -23938,7 +25215,8 @@
 }
 ],
 "flags": [
-"specs_from_reseller"
+"specs_from_reseller",
+"spotcheck:unsupported:joints"
 ],
 "notes": null,
 "thumb_opposable": null,
@@ -24012,7 +25290,8 @@
 }
 ],
 "doubts": [
-"Specs from reseller."
+"Specs from reseller.",
+"A spot check could not find joint ranges on the cited page."
 ],
 "work_notes": "BLDC parallel gripper for xArm; stroke 84 +-1 mm, programmable force 10-50 N (50 filed as maximum), closing speed 15-225 mm/s.",
 "fame": 42,
@@ -24180,7 +25459,7 @@
 "family": "WSG",
 "category": "parallel_electric",
 "n_fingers": 2.0,
-"dof": null,
+"dof": 1.0,
 "stroke_mm": 68.0,
 "grip_force_N": 50.0,
 "grip_force_peak_N": null,
@@ -24205,6 +25484,12 @@
 "kind": "product",
 "accessed": "2026-12-18",
 "drop": "chatgpt_n_makers-cobot_20261217"
+},
+{
+"url": "https://weiss-robotics.com/en/servo-electric/wsg-series/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -24218,24 +25503,48 @@
 "ip_rating": 0,
 "comm": 0,
 "sensing": 0,
-"price_route": 0
+"price_route": 0,
+"dof": 1,
+"joints": 1
 },
 "images": [
 {
 "url": "https://weiss-robotics.com/en/servo-electric/wsg-series/files/images/products/5120007_wsg32-068.jpg",
 "page": "https://weiss-robotics.com/en/servo-electric/wsg-series/",
 "kind": "product"
+},
+{
+"url": "https://weiss-robotics.com/files/images/products/5120007_wsg32-068.jpg",
+"page": "https://weiss-robotics.com/en/servo-electric/wsg-series/",
+"kind": "product"
 }
 ],
-"notes": "Full stroke. Gripping range 5–50 N. Force-fit payload shown, form-fit 1.5 kg. Cycle time 0.2 s at 4 mm stroke includes more than closing. Maker discourages new designs with this model.",
+"notes": "The small WSG gripper. The jaws open 68 mm in all and grip with 5 to 50 N. It holds 0.25 kg by friction, or 1.5 kg when the fingers are shaped to the part. A grip cycle over 4 mm takes 0.2 s. Weiss marks it end of line, sold only until December 2026, and advises against it for new designs.",
 "flags": [],
 "related": [],
 "drops": [
-"chatgpt_n_makers-cobot_20261217"
+"chatgpt_n_makers-cobot_20261217",
+"claude_round3-hands-a_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Full stroke. Gripping range 5–50 N. Force-fit payload shown, form-fit 1.5 kg. Cycle time 0.2 s at 4 mm stroke includes more than closing. Maker discourages new designs with this model.",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+"filled_by": {
+"dof": "claude_round3-hands-a_20261222",
+"joints": "claude_round3-hands-a_20261222"
+},
+"joints": 1.0,
 "derived": {
 "force_per_kg": 90.9,
-"n_fields": 7,
+"n_fields": 9,
 "human_like": 0
 },
 "use": "research",
@@ -24246,13 +25555,22 @@
 "missing": [
 "closing time"
 ],
-"checked": false,
+"checked": true,
+"photos": [
+{
+"page": "https://weiss-robotics.com/en/servo-electric/wsg-series/",
+"w": 1000,
+"h": 1000,
+"src": "photos/ed9a5eee9af69138.webp",
+"credit": "weiss-robotics.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -24276,9 +25594,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [],
@@ -24327,6 +25644,12 @@
 "kind": "product",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://weiss-robotics.com/en/servo-electric/wsg-series/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -24363,7 +25686,8 @@
 "related": [],
 "drops": [
 "chatgpt_n_makers-cobot_20261217",
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
 "filled_by": {
 "dof": "claude_research_grippers_20261221",
@@ -24385,7 +25709,7 @@
 "missing": [
 "closing time"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://weiss-robotics.com/en/servo-electric/wsg-series/",
@@ -24400,7 +25724,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -24424,9 +25748,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -24457,12 +25780,25 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://www.agibot.com/DOCS/OS/omnipicker-manual",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
 "n_fingers": 0,
 "mass_kg": 0,
-"price_usd": 0
+"price_usd": 0,
+"dof": 1,
+"stroke_mm": 1,
+"grip_force_N": 1,
+"payload_kg": 1,
+"closing_time_s": 1,
+"repeatability_mm": 1,
+"voltage_V": 1
 },
 "images": [
 {
@@ -24472,25 +25808,42 @@
 }
 ],
 "flags": [
+"grip_force_is_maximum",
 "specs_from_reseller"
 ],
 "notes": "The first OmniPicker: a two-finger gripper that shapes itself around the object, used on AgiBot's robots. About 430 g. Followed by the OmniPicker 3.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-a_20261222"
 ],
+"dof": 1.0,
+"filled_by": {
+"dof": "claude_round3-hands-a_20261222",
+"stroke_mm": "claude_round3-hands-a_20261222",
+"grip_force_N": "claude_round3-hands-a_20261222",
+"payload_kg": "claude_round3-hands-a_20261222",
+"closing_time_s": "claude_round3-hands-a_20261222",
+"repeatability_mm": "claude_round3-hands-a_20261222",
+"voltage_V": "claude_round3-hands-a_20261222"
+},
+"stroke_mm": 120.0,
+"grip_force_N": 30.0,
+"payload_kg": 1.5,
+"closing_time_s": 0.7,
+"repeatability_mm": 0.05,
+"voltage_V": 24.0,
+"comm": "CAN, CAN FD, RS-485, serial, Modbus RTU",
 "derived": {
 "usd_per_kg": 2090.7,
-"n_fields": 3,
+"force_per_kg": 69.8,
+"n_fields": 10,
 "human_like": 0
 },
 "kind": "adaptive",
 "tier": "T5",
 "agree": [],
-"level": 0,
-"missing": [
-"stroke or joints",
-"grip force"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -24506,26 +25859,25 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: stroke or joints, grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: closing time, payload."
+"state": "done",
+"note": "Mass, closing time and payload all on file."
 },
 {
 "k": "checked",
@@ -24535,6 +25887,7 @@
 }
 ],
 "doubts": [
+"Grip force is maximum.",
 "Specs from reseller."
 ],
 "work_notes": null,
@@ -24581,6 +25934,18 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://store.agibot.com/products/op3",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
+},
+{
+"url": "https://www.roboticscenter.ai/store/product/agibot-omni-picker-3",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -24592,7 +25957,8 @@
 "stroke_mm": 0,
 "closing_time_s": 1,
 "repeatability_mm": 0,
-"price_usd": 2
+"price_usd": 2,
+"joints": 4
 },
 "images": [
 {
@@ -24607,6 +25973,7 @@
 }
 ],
 "flags": [
+"doubt:closing_time_s",
 "grip_force_is_maximum",
 "mass_is_upper_bound"
 ],
@@ -24614,12 +25981,17 @@
 "price_usd": 1299.0,
 "price_date": "2026-12-22",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-a_20261222"
 ],
+"joints": 2.0,
+"filled_by": {
+"joints": "claude_round3-hands-a_20261222"
+},
 "derived": {
 "usd_per_kg": 1623.75,
 "force_per_kg": 175.0,
-"n_fields": 9,
+"n_fields": 10,
 "human_like": 0
 },
 "kind": "adaptive",
@@ -24649,7 +26021,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -24677,6 +26049,7 @@
 }
 ],
 "doubts": [
+"Closing time s is doubtful.",
 "Grip force is maximum.",
 "Mass is upper bound."
 ],
@@ -24819,6 +26192,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://i2rt.com/products/flexpoint-adaptive-gripper-by-i2rt-robotics",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -24850,7 +26229,8 @@
 ],
 "notes": "The YAM gripper with soft, bending fingertips that wrap around the object. Opens to 95 mm, 500 g. Fits all YAM arms.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_round3-hands-a_20261222"
 ],
 "derived": {
 "usd_per_kg": 1398.0,
@@ -24893,7 +26273,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -25073,7 +26453,7 @@
 "maker": null,
 "n_fingers": 2.0,
 "dof": 2.0,
-"mass_kg": 0.6,
+"mass_kg": 0.556,
 "sources": [
 {
 "url": "https://brussels.autonomia.org/pdf/docs/605/KINO-2018-TechSpecs-07-Jaco6DS-EN-Web.pdf",
@@ -25092,18 +26472,34 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_round2-grippers_20261222"
+},
+{
+"url": "https://drive.google.com/file/d/17ZLfHUhrjGZXEdUXDLKdpf9ZYuJDU_vX/view",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+},
+{
+"url": "https://www.kinovarobotics.com/resource/kg-2-and-kg-3-grippers-specifications-sheet",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
 "n_fingers": 0,
 "dof": 1,
-"mass_kg": 0
+"mass_kg": 3,
+"stroke_mm": 3,
+"grip_force_N": 3,
+"closing_time_s": 3
 },
 "flags": [
 "aggregator_source:dof",
-"derived:mass_kg"
+"derived:mass_kg",
+"discontinued_by_maker_site"
 ],
-"notes": "The two-finger gripper for Kinova's Jaco and Gen2 arms, common in research labs and on wheelchairs. One motor per finger; the flexible fingers bend around the object by themselves. Adds about 0.6 kg to the arm.",
+"notes": "The two-finger gripper for Kinova's Jaco and Gen2 arms. Kinova no longer makes or supports it. One motor per finger; the flexible fingers bend around the object by themselves. Opens to 175 mm at the fingertips, holds round things 55 to 100 mm across, grips with 40 N and closes in 1.2 s. 556 g.",
 "work_notes": "Weight is the difference between Kinova's arm weights with and without the gripper (4.4, 5.0, 5.2 kg). Another site gives a grip force of 25 to 40 for the Jaco without a unit; not filed.",
 "related": [
 {
@@ -25117,10 +26513,38 @@
 }
 ],
 "drops": [
-"claude_n_round2-grippers_20261222"
+"claude_n_round2-grippers_20261222",
+"claude_round3-hands-b_20261222"
 ],
+"superseded": [
+{
+"field": "mass_kg",
+"was": 0.6,
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "The two-finger gripper for Kinova's Jaco and Gen2 arms, common in research labs and on wheelchairs. One motor per finger; the flexible fingers bend around the object by themselves. Adds about 0.6 kg to the arm.",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"mass_kg": "reviews/20261222c_hands-b_spotcheck_flags.json",
+"notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"stroke_mm": 175.0,
+"filled_by": {
+"stroke_mm": "claude_round3-hands-b_20261222",
+"grip_force_N": "claude_round3-hands-b_20261222",
+"closing_time_s": "claude_round3-hands-b_20261222"
+},
+"grip_force_N": 40.0,
+"closing_time_s": 1.2,
 "derived": {
-"n_fields": 3,
+"force_per_kg": 71.9,
+"n_fields": 6,
 "human_like": 0
 },
 "kind": "adaptive",
@@ -25128,7 +26552,6 @@
 "agree": [],
 "level": 0,
 "missing": [
-"grip force",
 "image"
 ],
 "checked": true,
@@ -25137,7 +26560,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -25149,13 +26572,13 @@
 "k": "specs",
 "label": "Key specs",
 "state": "part",
-"note": "Missing: grip force, image."
+"note": "Missing: image."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: closing time, payload."
+"note": "Not published: payload."
 },
 {
 "k": "checked",
@@ -25166,7 +26589,8 @@
 ],
 "doubts": [
 "Values come from a third-party listing, not the maker.",
-"Mass worked out from other published figures."
+"Mass worked out from other published figures.",
+"May be discontinued."
 ],
 "fame": 36,
 "co": "Kinova"
@@ -25368,6 +26792,12 @@
 "kind": "product",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://blog.robotiq.com/hubfs/support-files/2F-85_2F-140_General_PDF_20210623.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -25384,7 +26814,7 @@
 "price_route": 0,
 "price_usd": 3,
 "dof": 4,
-"joints": 4
+"joints": 6
 },
 "images": [
 {
@@ -25406,7 +26836,8 @@
 "drops": [
 "chatgpt_n_makers-cobot_20261217",
 "claude_n_famous-grippers_20261222",
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
 "filled_by": {
 "price_usd": "claude_n_famous-grippers_20261222",
@@ -25416,6 +26847,7 @@
 "country": "CA",
 "use": "research",
 "agree": [
+"dof",
 "mass_kg",
 "n_fingers",
 "payload_kg",
@@ -25423,8 +26855,19 @@
 "stroke_mm",
 "voltage_V"
 ],
-"joints": 3.0,
+"joints": 4.0,
 "tactile": false,
+"superseded": [
+{
+"field": "joints",
+"was": 3.0,
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"joints": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
 "derived": {
 "usd_per_kg": 5995.0,
 "force_per_kg": 125.0,
@@ -25452,7 +26895,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 6 sources."
+"note": "Found on 7 sources."
 },
 {
 "k": "datasheet",
@@ -25501,7 +26944,7 @@
 "grip_force_N": 235.0,
 "grip_force_peak_N": null,
 "payload_kg": 5.0,
-"mass_kg": 0.9,
+"mass_kg": 0.925,
 "closing_time_s": null,
 "repeatability_mm": 0.05,
 "voltage_V": 24.0,
@@ -25551,13 +26994,18 @@
 "kind": "product",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://blog.robotiq.com/hubfs/support-files/2F-85_2F-140_General_PDF_20210623.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
 "n_fingers": 0,
 "stroke_mm": 0,
 "grip_force_N": 0,
-"mass_kg": 1,
 "payload_kg": 0,
 "repeatability_mm": 0,
 "voltage_V": 0,
@@ -25567,7 +27015,8 @@
 "price_route": 0,
 "price_usd": 3,
 "dof": 4,
-"joints": 4
+"mass_kg": 6,
+"joints": 6
 },
 "images": [
 {
@@ -25581,17 +27030,16 @@
 "kind": "product"
 }
 ],
-"notes": "Adjustable grip force 20–235 N. Closing speed 20–150 mm/s. Mass and bus from the product sheet. The product page reports 1 kg. The sheet gives 0.9 kg.",
+"notes": "Robotiq's 85 mm adaptive gripper. The fingers close in parallel or wrap around the object. Grip force can be set from 20 to 235 N and closing speed from 20 to 150 mm/s. The manual gives 925 g; the product sheet rounds this to 0.9 kg and the web page to 1 kg.",
 "flags": [
-"conflict:mass_kg:0.9 vs 1.0 (claude_research_grippers_20261221)",
-"doubt:mass_kg",
 "specs_from_reseller"
 ],
 "related": [],
 "drops": [
 "chatgpt_n_makers-cobot_20261217",
 "claude_n_famous-grippers_20261222",
-"claude_research_grippers_20261221"
+"claude_research_grippers_20261221",
+"claude_round3-hands-a_20261222"
 ],
 "filled_by": {
 "price_usd": "claude_n_famous-grippers_20261222",
@@ -25601,17 +27049,43 @@
 "country": "CA",
 "use": "research",
 "agree": [
+"dof",
 "n_fingers",
 "payload_kg",
 "repeatability_mm",
 "stroke_mm",
 "voltage_V"
 ],
-"joints": 3.0,
+"joints": 4.0,
 "tactile": false,
+"superseded": [
+{
+"field": "mass_kg",
+"was": 0.9,
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "joints",
+"was": 3.0,
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Adjustable grip force 20–235 N. Closing speed 20–150 mm/s. Mass and bus from the product sheet. The product page reports 1 kg. The sheet gives 0.9 kg.",
+"by": "claude_round3-hands-a_20261222",
+"ref": "reviews/20261222c_hands-a_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"mass_kg": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"joints": "reviews/20261222c_hands-a_spotcheck_flags.json",
+"notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+},
 "derived": {
-"usd_per_kg": 6655.56,
-"force_per_kg": 261.1,
+"usd_per_kg": 6475.68,
+"force_per_kg": 254.1,
 "n_fields": 10,
 "human_like": 0
 },
@@ -25621,7 +27095,7 @@
 "missing": [
 "closing time"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://robotiq.com/physical-ai-grippers",
@@ -25636,7 +27110,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 6 sources."
+"note": "Found on 7 sources."
 },
 {
 "k": "datasheet",
@@ -25664,8 +27138,6 @@
 }
 ],
 "doubts": [
-"Sources disagree on mass (0.9 vs 1.0).",
-"Mass is doubtful.",
 "Specs from reseller."
 ],
 "work_notes": null,
@@ -25751,7 +27223,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://robotiq.com/physical-ai-grippers",
@@ -25790,9 +27262,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -25814,7 +27285,7 @@
 "n_fingers": 2.0,
 "dof": null,
 "stroke_mm": 85.0,
-"grip_force_N": null,
+"grip_force_N": 235.0,
 "grip_force_peak_N": null,
 "payload_kg": 5.0,
 "mass_kg": null,
@@ -25843,6 +27314,12 @@
 "kind": "product",
 "accessed": "2026-12-18",
 "drop": "chatgpt_n_makers-cobot_20261217"
+},
+{
+"url": "https://robotiq.com/physical-ai-grippers",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-a_20261222"
 }
 ],
 "field_src": {
@@ -25852,7 +27329,8 @@
 "repeatability_mm": 0,
 "ip_rating": 0,
 "comm": 1,
-"sensing": 1
+"sensing": 1,
+"grip_force_N": 2
 },
 "images": [
 {
@@ -25867,21 +27345,26 @@
 ],
 "related": [],
 "drops": [
-"chatgpt_n_makers-cobot_20261217"
+"chatgpt_n_makers-cobot_20261217",
+"claude_round3-hands-a_20261222"
 ],
+"filled_by": {
+"grip_force_N": "claude_round3-hands-a_20261222"
+},
 "derived": {
-"n_fields": 4,
+"n_fields": 5,
 "human_like": 0
 },
 "use": "research",
 "kind": "adaptive",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"grip force"
+"mass",
+"closing time"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://robotiq.com/physical-ai-grippers",
@@ -25896,7 +27379,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -25908,8 +27391,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -25920,9 +27403,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -25942,7 +27424,7 @@
 "family": "SG",
 "category": "soft",
 "n_fingers": null,
-"dof": null,
+"dof": 1.0,
 "stroke_mm": null,
 "grip_force_N": null,
 "grip_force_peak_N": null,
@@ -25956,11 +27438,11 @@
 "sensing": null,
 "ip_rating": "IP67",
 "open_source": null,
-"price_usd": null,
-"price_orig": null,
-"price_currency_orig": null,
-"price_date": null,
-"price_route": "rfq",
+"price_usd": 4464.0,
+"price_orig": 4464,
+"price_currency_orig": "USD",
+"price_date": "2026-12-22",
+"price_route": "distributor",
 "sources": [
 {
 "url": "https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf",
@@ -25973,6 +27455,18 @@
 "kind": "product",
 "accessed": "2026-12-18",
 "drop": "chatgpt_n_makers-cobot_20261217"
+},
+{
+"url": "https://www.roboticscenter.ai/store/product/onrobot-onrobot-soft-gripper",
+"kind": "store",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+},
+{
+"url": "https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -25980,7 +27474,8 @@
 "payload_kg": 0,
 "voltage_V": 0,
 "ip_rating": 0,
-"price_route": 1
+"dof": 3,
+"price_usd": 2
 },
 "images": [
 {
@@ -25989,28 +27484,52 @@
 "kind": "product"
 }
 ],
-"notes": "Datasheet pp. 2, 5–9. Base and silicone tool combined mass from the center-of-gravity table. Base IP rating. Maximum load depends on shape and friction. Spindle force and travel are internal to the drive.",
+"notes": "OnRobot's motorised soft gripper with the firm SG-a-H silicone tool, approved for handling non-fatty food. Takes things 11 to 75 mm across and holds up to 2.2 kg, depending on shape and friction. 932 g with the tool, runs on 24 V; the motor unit is sealed to IP67.",
 "flags": [
+"doubt:price_usd",
 "payload_is_maximum"
 ],
 "related": [],
 "drops": [
-"chatgpt_n_makers-cobot_20261217"
+"chatgpt_n_makers-cobot_20261217",
+"claude_round3-hands-b_20261222"
 ],
-"derived": {
-"n_fields": 3,
-"human_like": null
+"superseded": [
+{
+"field": "price_route",
+"was": "rfq",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Datasheet pp. 2, 5–9. Base and silicone tool combined mass from the center-of-gravity table. Base IP rating. Maximum load depends on shape and friction. Spindle force and travel are internal to the drive.",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"price_route": "reviews/20261222c_hands-b_spotcheck_flags.json",
+"notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"filled_by": {
+"dof": "claude_round3-hands-b_20261222",
+"price_usd": "claude_round3-hands-b_20261222"
 },
 "use": "research",
+"derived": {
+"usd_per_kg": 4789.7,
+"n_fields": 5,
+"human_like": null
+},
 "kind": "soft",
 "tier": "T5",
 "agree": [],
 "level": 0,
 "missing": [
-"stroke or joints",
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://onrobot.com/en/products/soft-gripper",
@@ -26025,7 +27544,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -26037,7 +27556,7 @@
 "k": "specs",
 "label": "Key specs",
 "state": "part",
-"note": "Missing: stroke or joints, grip force."
+"note": "Missing: grip force."
 },
 {
 "k": "deep",
@@ -26048,12 +27567,12 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
+"Price is doubtful.",
 "Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "work_notes": null,
@@ -26070,7 +27589,7 @@
 "family": "SG",
 "category": "soft",
 "n_fingers": null,
-"dof": null,
+"dof": 1.0,
 "stroke_mm": null,
 "grip_force_N": null,
 "grip_force_peak_N": null,
@@ -26101,6 +27620,12 @@
 "kind": "product",
 "accessed": "2026-12-18",
 "drop": "chatgpt_n_makers-cobot_20261217"
+},
+{
+"url": "https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -26108,39 +27633,54 @@
 "payload_kg": 0,
 "voltage_V": 0,
 "ip_rating": 0,
-"price_route": 1
+"price_route": 1,
+"dof": 2
 },
 "images": [],
-"notes": "Datasheet pp. 2, 5–9. Base and silicone tool combined mass from the center-of-gravity table. Base IP rating. Maximum load depends on shape and friction. Spindle force and travel are internal to the drive. The shared SG-a table does not separate soft-tip mass.",
+"notes": "OnRobot's motorised soft gripper with the soft-tipped SG-a-S silicone tool, approved for handling non-fatty food. Takes things 11 to 75 mm across and holds up to 1.5 kg, depending on shape and friction. About 932 g with the tool, runs on 24 V; the motor unit is sealed to IP67. The soft tip suits fragile things.",
 "flags": [
 "doubt:mass_kg",
 "payload_is_maximum"
 ],
 "related": [],
 "drops": [
-"chatgpt_n_makers-cobot_20261217"
+"chatgpt_n_makers-cobot_20261217",
+"claude_round3-hands-b_20261222"
 ],
-"derived": {
-"n_fields": 3,
-"human_like": null
+"superseded": [
+{
+"field": "notes",
+"was": "Datasheet pp. 2, 5–9. Base and silicone tool combined mass from the center-of-gravity table. Base IP rating. Maximum load depends on shape and friction. Spindle force and travel are internal to the drive. The shared SG-a table does not separate soft-tip mass.",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"filled_by": {
+"dof": "claude_round3-hands-b_20261222"
 },
 "use": "research",
+"derived": {
+"n_fields": 4,
+"human_like": null
+},
 "kind": "soft",
 "tier": "T5",
 "agree": [],
 "level": 0,
 "missing": [
-"stroke or joints",
 "grip force",
 "image"
 ],
-"checked": false,
+"checked": true,
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -26152,7 +27692,7 @@
 "k": "specs",
 "label": "Key specs",
 "state": "part",
-"note": "Missing: stroke or joints, grip force, image."
+"note": "Missing: grip force, image."
 },
 {
 "k": "deep",
@@ -26163,9 +27703,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -26186,7 +27725,7 @@
 "family": "SG",
 "category": "soft",
 "n_fingers": null,
-"dof": null,
+"dof": 1.0,
 "stroke_mm": null,
 "grip_force_N": null,
 "grip_force_peak_N": null,
@@ -26217,6 +27756,12 @@
 "kind": "product",
 "accessed": "2026-12-18",
 "drop": "chatgpt_n_makers-cobot_20261217"
+},
+{
+"url": "https://onrobot.com/storage/datasheets/soft/datasheet_sg_base_part_and_sg_silicone_tools_v1.5_en.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -26224,7 +27769,8 @@
 "payload_kg": 0,
 "voltage_V": 0,
 "ip_rating": 0,
-"price_route": 1
+"price_route": 1,
+"dof": 2
 },
 "images": [
 {
@@ -26233,28 +27779,42 @@
 "kind": "product"
 }
 ],
-"notes": "Datasheet pp. 2, 5–9. Base and silicone tool combined mass from the center-of-gravity table. Base IP rating. Maximum load depends on shape and friction. Spindle force and travel are internal to the drive.",
+"notes": "OnRobot's motorised soft gripper with the firm SG-b-H silicone tool, approved for handling non-fatty food. Takes things 24 to 118 mm across and holds up to 1.1 kg, depending on shape and friction. 937 g with the tool, runs on 24 V; the motor unit is sealed to IP67.",
 "flags": [
 "payload_is_maximum"
 ],
 "related": [],
 "drops": [
-"chatgpt_n_makers-cobot_20261217"
+"chatgpt_n_makers-cobot_20261217",
+"claude_round3-hands-b_20261222"
 ],
-"derived": {
-"n_fields": 3,
-"human_like": null
+"superseded": [
+{
+"field": "notes",
+"was": "Datasheet pp. 2, 5–9. Base and silicone tool combined mass from the center-of-gravity table. Base IP rating. Maximum load depends on shape and friction. Spindle force and travel are internal to the drive.",
+"by": "claude_round3-hands-b_20261222",
+"ref": "reviews/20261222c_hands-b_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261222c_hands-b_spotcheck_flags.json"
+},
+"filled_by": {
+"dof": "claude_round3-hands-b_20261222"
 },
 "use": "research",
+"derived": {
+"n_fields": 4,
+"human_like": null
+},
 "kind": "soft",
 "tier": "T5",
 "agree": [],
 "level": 0,
 "missing": [
-"stroke or joints",
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://onrobot.com/en/products/soft-gripper",
@@ -26269,7 +27829,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -26281,7 +27841,7 @@
 "k": "specs",
 "label": "Key specs",
 "state": "part",
-"note": "Missing: stroke or joints, grip force."
+"note": "Missing: grip force."
 },
 {
 "k": "deep",
@@ -26292,9 +27852,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
@@ -26313,8 +27872,8 @@
 "name": "Micro Gripper Kit with Position Feedback Servo #3551",
 "family": "Micro Gripper",
 "category": "parallel_electric",
-"n_fingers": null,
-"dof": null,
+"n_fingers": 2.0,
+"dof": 1.0,
 "stroke_mm": 32.0,
 "grip_force_N": null,
 "grip_force_peak_N": null,
@@ -26345,6 +27904,12 @@
 "kind": "product",
 "accessed": "2026-12-18",
 "drop": "chatgpt_n_shops_20261217"
+},
+{
+"url": "https://www.pololu.com/product/3551",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
 }
 ],
 "field_src": {
@@ -26356,7 +27921,9 @@
 "price_orig": 0,
 "price_currency_orig": 0,
 "price_date": 0,
-"price_route": 0
+"price_route": 0,
+"n_fingers": 2,
+"dof": 2
 },
 "images": [
 {
@@ -26369,14 +27936,19 @@
 "flags": [],
 "related": [],
 "drops": [
-"chatgpt_n_shops_20261217"
+"chatgpt_n_shops_20261217",
+"claude_round3-hands-b_20261222"
 ],
-"derived": {
-"usd_per_kg": 998.33,
-"n_fields": 3,
-"human_like": null
+"filled_by": {
+"n_fingers": "claude_round3-hands-b_20261222",
+"dof": "claude_round3-hands-b_20261222"
 },
 "use": "hobby",
+"derived": {
+"usd_per_kg": 998.33,
+"n_fields": 5,
+"human_like": 0
+},
 "kind": "hobby",
 "tier": "T5",
 "agree": [],
@@ -26384,7 +27956,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.pololu.com/product/3551",
@@ -26392,6 +27964,435 @@
 "h": 480,
 "src": "photos/50f6608e55068c28.webp",
 "credit": "pololu.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 3 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"work_notes": null,
+"fame": 42,
+"co": "Pololu"
+},
+{
+"id": "servocity_servo_driven_gripper_kit_3219_0002_0002",
+"vendor": "ServoCity",
+"vendor_id": "servocity",
+"seller_role": "maker",
+"maker": null,
+"name": "Servo-Driven Gripper Kit 3219-0002-0002",
+"family": "Gripper Kits",
+"category": "other",
+"n_fingers": 2.0,
+"dof": 1.0,
+"stroke_mm": null,
+"grip_force_N": null,
+"grip_force_peak_N": null,
+"payload_kg": null,
+"mass_kg": 0.101,
+"closing_time_s": null,
+"repeatability_mm": null,
+"voltage_V": null,
+"comm": null,
+"interface": "8 mm grid",
+"sensing": null,
+"ip_rating": null,
+"open_source": null,
+"price_usd": 29.99,
+"price_orig": 29.99,
+"price_currency_orig": "USD",
+"price_date": "2026-12-18",
+"price_route": "card",
+"sources": [
+{
+"url": "https://www.servocity.com/servo-driven-gripper-kit-servo-included/",
+"kind": "store",
+"accessed": "2026-12-18",
+"drop": "chatgpt_n_shops_20261217"
+},
+{
+"url": "https://www.servocity.com/content/spec_sheets/3219-0002-0002_spec-sheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-18",
+"drop": "chatgpt_n_shops_20261217"
+},
+{
+"url": "https://www.servocity.com/servo-driven-gripper-kit-servo-included/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+}
+],
+"field_src": {
+"mass_kg": 0,
+"interface": 0,
+"price_usd": 0,
+"price_orig": 0,
+"price_currency_orig": 0,
+"price_date": 0,
+"price_route": 0,
+"n_fingers": 2,
+"dof": 2
+},
+"images": [
+{
+"url": "https://cdn11.bigcommerce.com/s-f6vfspkkjf/products/4866/images/21111/3219-0002-0002_Ang1__87203__94021.1716233997.386.513.jpg?c=1",
+"page": "https://www.servocity.com/servo-driven-gripper-kit-servo-included/",
+"kind": "product"
+}
+],
+"notes": "Angular linkage, 8 mm mounting grid. Includes Proton Torque Servo 2002-0180-0002. Mass includes the servo.",
+"flags": [],
+"related": [
+{
+"lib": "actuators",
+"vendor": "ServoCity",
+"name": "2002-0180-0002",
+"kind": "uses",
+"source": "https://www.servocity.com/servo-driven-gripper-kit-servo-included/",
+"note": "This kit includes the Proton torque servo."
+}
+],
+"drops": [
+"chatgpt_n_shops_20261217",
+"claude_round3-hands-b_20261222"
+],
+"filled_by": {
+"n_fingers": "claude_round3-hands-b_20261222",
+"dof": "claude_round3-hands-b_20261222"
+},
+"use": "hobby",
+"derived": {
+"usd_per_kg": 296.93,
+"n_fields": 4,
+"human_like": 0
+},
+"kind": "hobby",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.servocity.com/servo-driven-gripper-kit-servo-included/",
+"w": 386,
+"h": 386,
+"src": "photos/e7771b9a2d55a9f4.webp",
+"credit": "servocity.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 3 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"work_notes": null,
+"fame": 28,
+"co": "goBILDA"
+},
+{
+"id": "servocity_servo_driven_parallel_gripper_kit_3219_0001_0002",
+"vendor": "ServoCity",
+"vendor_id": "servocity",
+"seller_role": "maker",
+"maker": null,
+"name": "Servo-Driven Parallel Gripper Kit 3219-0001-0002",
+"family": "Gripper Kits",
+"category": "parallel_electric",
+"n_fingers": 2.0,
+"dof": 1.0,
+"stroke_mm": null,
+"grip_force_N": null,
+"grip_force_peak_N": null,
+"payload_kg": null,
+"mass_kg": 0.133,
+"closing_time_s": null,
+"repeatability_mm": null,
+"voltage_V": null,
+"comm": null,
+"interface": "16 mm square, 14 mm center bore",
+"sensing": null,
+"ip_rating": null,
+"open_source": null,
+"price_usd": 34.99,
+"price_orig": 34.99,
+"price_currency_orig": "USD",
+"price_date": "2026-12-18",
+"price_route": "card",
+"sources": [
+{
+"url": "https://www.servocity.com/servo-driven-parallel-gripper-kit-servo-included/",
+"kind": "store",
+"accessed": "2026-12-18",
+"drop": "chatgpt_n_shops_20261217"
+},
+{
+"url": "https://www.servocity.com/content/spec_sheets/3219-0001-0002-spec-sheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-18",
+"drop": "chatgpt_n_shops_20261217"
+},
+{
+"url": "https://www.servocity.com/servo-driven-parallel-gripper-kit-servo-included/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+}
+],
+"field_src": {
+"mass_kg": 0,
+"interface": 0,
+"price_usd": 0,
+"price_orig": 0,
+"price_currency_orig": 0,
+"price_date": 0,
+"price_route": 0,
+"n_fingers": 2,
+"dof": 2
+},
+"images": [
+{
+"url": "https://cdn11.bigcommerce.com/s-f6vfspkkjf/products/4867/images/21121/3219-0001-0002_Ang1__66407__39447.1716234000.386.513.jpg?c=1",
+"page": "https://www.servocity.com/servo-driven-parallel-gripper-kit-servo-included/",
+"kind": "product"
+}
+],
+"notes": "Parallel jaws, 16 mm square mounting pattern with 14 mm center hole. Includes Proton Torque Servo 2002-0180-0002. Mass includes the servo.",
+"flags": [],
+"related": [
+{
+"lib": "actuators",
+"vendor": "ServoCity",
+"name": "2002-0180-0002",
+"kind": "uses",
+"source": "https://www.servocity.com/servo-driven-parallel-gripper-kit-servo-included/",
+"note": "This kit includes the Proton torque servo."
+}
+],
+"drops": [
+"chatgpt_n_shops_20261217",
+"claude_round3-hands-b_20261222"
+],
+"filled_by": {
+"n_fingers": "claude_round3-hands-b_20261222",
+"dof": "claude_round3-hands-b_20261222"
+},
+"use": "hobby",
+"derived": {
+"usd_per_kg": 263.08,
+"n_fields": 4,
+"human_like": 0
+},
+"kind": "hobby",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.servocity.com/servo-driven-parallel-gripper-kit-servo-included/",
+"w": 386,
+"h": 386,
+"src": "photos/265c0bde35251a54.webp",
+"credit": "servocity.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 3 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"work_notes": null,
+"fame": 28,
+"co": "goBILDA"
+},
+{
+"id": "servocity_sub_micro_gripper_kit_637104",
+"vendor": "ServoCity",
+"vendor_id": "servocity",
+"seller_role": "maker",
+"maker": null,
+"name": "Sub-Micro Gripper Kit 637104",
+"family": "Gripper Kits",
+"category": "other",
+"n_fingers": 2.0,
+"dof": 1.0,
+"stroke_mm": null,
+"grip_force_N": null,
+"grip_force_peak_N": null,
+"payload_kg": null,
+"mass_kg": 0.0047,
+"closing_time_s": null,
+"repeatability_mm": null,
+"voltage_V": null,
+"comm": null,
+"interface": null,
+"sensing": null,
+"ip_rating": null,
+"open_source": null,
+"price_usd": 6.99,
+"price_orig": 6.99,
+"price_currency_orig": "USD",
+"price_date": "2026-12-18",
+"price_route": "card",
+"sources": [
+{
+"url": "https://www.servocity.com/sub-micro-gripper-kit/",
+"kind": "store",
+"accessed": "2026-12-18",
+"drop": "chatgpt_n_shops_20261217"
+},
+{
+"url": "https://www.servocity.com/sub-micro-gripper-kit/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_round3-hands-b_20261222"
+}
+],
+"field_src": {
+"mass_kg": 0,
+"price_usd": 0,
+"price_orig": 0,
+"price_currency_orig": 0,
+"price_date": 0,
+"price_route": 0,
+"n_fingers": 1,
+"dof": 1
+},
+"images": [
+{
+"url": "https://cdn11.bigcommerce.com/s-f6vfspkkjf/products/370/images/1242/micro_gripper_kit_main__80234__61665.1701972909.386.513.jpg?c=1",
+"page": "https://www.servocity.com/sub-micro-gripper-kit/",
+"kind": "product"
+}
+],
+"notes": "The listed 4.7 g and price exclude the servo. Takes a Hitec HS-55 or HS-5055MG.",
+"flags": [
+"implausible:mass_kg",
+"read_from_image:n_fingers"
+],
+"related": [],
+"drops": [
+"chatgpt_n_shops_20261217",
+"claude_round3-hands-b_20261222"
+],
+"filled_by": {
+"n_fingers": "claude_round3-hands-b_20261222",
+"dof": "claude_round3-hands-b_20261222"
+},
+"use": "hobby",
+"derived": {
+"usd_per_kg": 1487.23,
+"n_fields": 4,
+"human_like": 0
+},
+"kind": "hobby",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.servocity.com/sub-micro-gripper-kit/",
+"w": 386,
+"h": 372,
+"src": "photos/ffb081a05a384cf0.webp",
+"credit": "servocity.com product page"
 }
 ],
 "progress": [
@@ -26423,408 +28424,13 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
-}
-],
-"doubts": [],
-"work_notes": null,
-"fame": 42,
-"co": "Pololu"
-},
-{
-"id": "servocity_servo_driven_gripper_kit_3219_0002_0002",
-"vendor": "ServoCity",
-"vendor_id": "servocity",
-"seller_role": "maker",
-"maker": null,
-"name": "Servo-Driven Gripper Kit 3219-0002-0002",
-"family": "Gripper Kits",
-"category": "other",
-"n_fingers": null,
-"dof": null,
-"stroke_mm": null,
-"grip_force_N": null,
-"grip_force_peak_N": null,
-"payload_kg": null,
-"mass_kg": 0.101,
-"closing_time_s": null,
-"repeatability_mm": null,
-"voltage_V": null,
-"comm": null,
-"interface": "8 mm grid",
-"sensing": null,
-"ip_rating": null,
-"open_source": null,
-"price_usd": 29.99,
-"price_orig": 29.99,
-"price_currency_orig": "USD",
-"price_date": "2026-12-18",
-"price_route": "card",
-"sources": [
-{
-"url": "https://www.servocity.com/servo-driven-gripper-kit-servo-included/",
-"kind": "store",
-"accessed": "2026-12-18",
-"drop": "chatgpt_n_shops_20261217"
-},
-{
-"url": "https://www.servocity.com/content/spec_sheets/3219-0002-0002_spec-sheet.pdf",
-"kind": "datasheet",
-"accessed": "2026-12-18",
-"drop": "chatgpt_n_shops_20261217"
-}
-],
-"field_src": {
-"mass_kg": 0,
-"interface": 0,
-"price_usd": 0,
-"price_orig": 0,
-"price_currency_orig": 0,
-"price_date": 0,
-"price_route": 0
-},
-"images": [
-{
-"url": "https://cdn11.bigcommerce.com/s-f6vfspkkjf/products/4866/images/21111/3219-0002-0002_Ang1__87203__94021.1716233997.386.513.jpg?c=1",
-"page": "https://www.servocity.com/servo-driven-gripper-kit-servo-included/",
-"kind": "product"
-}
-],
-"notes": "Angular linkage, 8 mm mounting grid. Includes Proton Torque Servo 2002-0180-0002. Mass includes the servo.",
-"flags": [],
-"related": [
-{
-"lib": "actuators",
-"vendor": "ServoCity",
-"name": "2002-0180-0002",
-"kind": "uses",
-"source": "https://www.servocity.com/servo-driven-gripper-kit-servo-included/",
-"note": "This kit includes the Proton torque servo."
-}
-],
-"drops": [
-"chatgpt_n_shops_20261217"
-],
-"derived": {
-"usd_per_kg": 296.93,
-"n_fields": 2,
-"human_like": null
-},
-"use": "hobby",
-"kind": "hobby",
-"tier": "T5",
-"agree": [],
-"level": 0,
-"missing": [
-"stroke or joints",
-"grip force"
-],
-"checked": false,
-"photos": [
-{
-"page": "https://www.servocity.com/servo-driven-gripper-kit-servo-included/",
-"w": 386,
-"h": 386,
-"src": "photos/e7771b9a2d55a9f4.webp",
-"credit": "servocity.com product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "part",
-"note": "Datasheet found and linked; not saved to the archive yet."
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "part",
-"note": "Missing: stroke or joints, grip force."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: closing time, payload."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
-}
-],
-"doubts": [],
-"work_notes": null,
-"fame": 28,
-"co": "goBILDA"
-},
-{
-"id": "servocity_servo_driven_parallel_gripper_kit_3219_0001_0002",
-"vendor": "ServoCity",
-"vendor_id": "servocity",
-"seller_role": "maker",
-"maker": null,
-"name": "Servo-Driven Parallel Gripper Kit 3219-0001-0002",
-"family": "Gripper Kits",
-"category": "parallel_electric",
-"n_fingers": null,
-"dof": null,
-"stroke_mm": null,
-"grip_force_N": null,
-"grip_force_peak_N": null,
-"payload_kg": null,
-"mass_kg": 0.133,
-"closing_time_s": null,
-"repeatability_mm": null,
-"voltage_V": null,
-"comm": null,
-"interface": "16 mm square, 14 mm center bore",
-"sensing": null,
-"ip_rating": null,
-"open_source": null,
-"price_usd": 34.99,
-"price_orig": 34.99,
-"price_currency_orig": "USD",
-"price_date": "2026-12-18",
-"price_route": "card",
-"sources": [
-{
-"url": "https://www.servocity.com/servo-driven-parallel-gripper-kit-servo-included/",
-"kind": "store",
-"accessed": "2026-12-18",
-"drop": "chatgpt_n_shops_20261217"
-},
-{
-"url": "https://www.servocity.com/content/spec_sheets/3219-0001-0002-spec-sheet.pdf",
-"kind": "datasheet",
-"accessed": "2026-12-18",
-"drop": "chatgpt_n_shops_20261217"
-}
-],
-"field_src": {
-"mass_kg": 0,
-"interface": 0,
-"price_usd": 0,
-"price_orig": 0,
-"price_currency_orig": 0,
-"price_date": 0,
-"price_route": 0
-},
-"images": [
-{
-"url": "https://cdn11.bigcommerce.com/s-f6vfspkkjf/products/4867/images/21121/3219-0001-0002_Ang1__66407__39447.1716234000.386.513.jpg?c=1",
-"page": "https://www.servocity.com/servo-driven-parallel-gripper-kit-servo-included/",
-"kind": "product"
-}
-],
-"notes": "Parallel jaws, 16 mm square mounting pattern with 14 mm center hole. Includes Proton Torque Servo 2002-0180-0002. Mass includes the servo.",
-"flags": [],
-"related": [
-{
-"lib": "actuators",
-"vendor": "ServoCity",
-"name": "2002-0180-0002",
-"kind": "uses",
-"source": "https://www.servocity.com/servo-driven-parallel-gripper-kit-servo-included/",
-"note": "This kit includes the Proton torque servo."
-}
-],
-"drops": [
-"chatgpt_n_shops_20261217"
-],
-"derived": {
-"usd_per_kg": 263.08,
-"n_fields": 2,
-"human_like": null
-},
-"use": "hobby",
-"kind": "hobby",
-"tier": "T5",
-"agree": [],
-"level": 0,
-"missing": [
-"stroke or joints",
-"grip force"
-],
-"checked": false,
-"photos": [
-{
-"page": "https://www.servocity.com/servo-driven-parallel-gripper-kit-servo-included/",
-"w": 386,
-"h": 386,
-"src": "photos/265c0bde35251a54.webp",
-"credit": "servocity.com product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 2 sources."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "part",
-"note": "Datasheet found and linked; not saved to the archive yet."
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "part",
-"note": "Missing: stroke or joints, grip force."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: closing time, payload."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
-}
-],
-"doubts": [],
-"work_notes": null,
-"fame": 28,
-"co": "goBILDA"
-},
-{
-"id": "servocity_sub_micro_gripper_kit_637104",
-"vendor": "ServoCity",
-"vendor_id": "servocity",
-"seller_role": "maker",
-"maker": null,
-"name": "Sub-Micro Gripper Kit 637104",
-"family": "Gripper Kits",
-"category": "other",
-"n_fingers": null,
-"dof": null,
-"stroke_mm": null,
-"grip_force_N": null,
-"grip_force_peak_N": null,
-"payload_kg": null,
-"mass_kg": 0.0047,
-"closing_time_s": null,
-"repeatability_mm": null,
-"voltage_V": null,
-"comm": null,
-"interface": null,
-"sensing": null,
-"ip_rating": null,
-"open_source": null,
-"price_usd": 6.99,
-"price_orig": 6.99,
-"price_currency_orig": "USD",
-"price_date": "2026-12-18",
-"price_route": "card",
-"sources": [
-{
-"url": "https://www.servocity.com/sub-micro-gripper-kit/",
-"kind": "store",
-"accessed": "2026-12-18",
-"drop": "chatgpt_n_shops_20261217"
-}
-],
-"field_src": {
-"mass_kg": 0,
-"price_usd": 0,
-"price_orig": 0,
-"price_currency_orig": 0,
-"price_date": 0,
-"price_route": 0
-},
-"images": [
-{
-"url": "https://cdn11.bigcommerce.com/s-f6vfspkkjf/products/370/images/1242/micro_gripper_kit_main__80234__61665.1701972909.386.513.jpg?c=1",
-"page": "https://www.servocity.com/sub-micro-gripper-kit/",
-"kind": "product"
-}
-],
-"notes": "The listed 4.7 g and price exclude the servo. Takes a Hitec HS-55 or HS-5055MG.",
-"flags": [
-"implausible:mass_kg"
-],
-"related": [],
-"drops": [
-"chatgpt_n_shops_20261217"
-],
-"derived": {
-"usd_per_kg": 1487.23,
-"n_fields": 2,
-"human_like": null
-},
-"use": "hobby",
-"kind": "hobby",
-"tier": "T5",
-"agree": [],
-"level": 0,
-"missing": [
-"stroke or joints",
-"grip force"
-],
-"checked": false,
-"photos": [
-{
-"page": "https://www.servocity.com/sub-micro-gripper-kit/",
-"w": 386,
-"h": 372,
-"src": "photos/ffb081a05a384cf0.webp",
-"credit": "servocity.com product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 1 source."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "part",
-"note": "Missing: stroke or joints, grip force."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: closing time, payload."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
-"Mass looks implausible."
+"Mass looks implausible.",
+"N fingers read from a picture of the spec sheet, not from text."
 ],
 "work_notes": null,
 "fame": 28,
@@ -26887,7 +28493,7 @@
 "missing": [
 "grip force"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://github.com/TheRobotStudio/SO-ARM100",
@@ -26926,9 +28532,8 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [

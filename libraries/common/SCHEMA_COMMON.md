@@ -36,7 +36,10 @@ Contributors write drops in their own folder (`libraries/<lib>/drops/<agent>/`),
 Corrections (2026-12-15): a value is never edited, but a later drop can correct it against a review finding. The
 correcting record names the record's `id`, gives the right value with its source, and adds
 `"supersedes": {"<field>": "reviews/<file>"}` naming the review that found the error. The builder replaces the value,
-keeps the old one in `superseded`, and closes that field's `conflict:` and `spotcheck:` flags. Without a `reviews/`
+keeps the old one in `superseded`, and closes that field's `conflict:`, `spotcheck:` and `doubt:` flags (and
+`payload_is_maximum` for `payload_kg`); the correcting record files its own doubts. A null value withdraws the field.
+Other flags the correction settles are named in `"clears": ["<flag>"]`. Corrections must load after the drop they correct
+(drops load in file-name order). Without a `reviews/`
 reference the field merges as usual (first value kept, a disagreement flagged).
 
 Levels (owner 2026-12-15): each library's L1 (plottable) and L2 (complete) fields are in `common/levels.py`; price is

@@ -47,7 +47,7 @@ def clean(raw, drop):
 def dup_key(r):
     """Vendor (first word) + model, punctuation-free: two drops naming one product merge."""
     v = rec.slug(r["vendor"]).split("_")[0]
-    return v + ":" + rec.slug(re.sub(r"\(.*?\)", " ", r["name"])).replace(v, "").replace("_", "")
+    return v + ":" + rec.slug(re.sub(r"\(.*?\)", " ", r["name"]).replace("++", " plus plus")).replace(v, "").replace("_", "")
 
 
 def merge_dup(base, new):

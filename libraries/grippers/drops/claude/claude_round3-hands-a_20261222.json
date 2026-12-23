@@ -1,0 +1,945 @@
+{
+ "drop": "claude_round3-hands-a_20261222",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-22",
+ "searched": [
+  "ROBOTERA XHAND1 Pro-U specifications, weight, price",
+  "Sharpa Wave price, W01 SE and W02 (two searches)",
+  "Shadow Dexterous Hand Lite and Extra Lite price",
+  "Shadow hand grip force and price",
+  "Robotiq 3-finger motors and degrees of freedom (two searches)",
+  "Robotiq 2F-85 manual, single actuator",
+  "BrainCo Revo 3 weight",
+  "Sharpa Wave URDF joints",
+  "Weiss WSG 50-110 price",
+  "ORCA Hand v2 payload",
+  "i2rt gripper force and store",
+  "Prensilia Mia Hand Mk2 price and force",
+  "Fourier FDH-6 price",
+  "Amazing Hand kit price (two searches)",
+  "BrainCo Revo 2 Pro price",
+  "PL-WitHand degrees of freedom",
+  "Figure 02 hand 16 degrees of freedom",
+  "Sanctuary hydraulic hand force and weight",
+  "AgileX PiPER gripper specifications",
+  "CASIA Hand G degrees of freedom and price",
+  "XHAND1 Lite and Pro price and payload",
+  "BarrettHand BH8-282 price and force",
+  "mimic hand M1 weight and price",
+  "DEX-EE price and payload",
+  "AgiBot OmniPicker specification",
+  "NYU RUKA weight",
+  "Galbot G1 gripper specification",
+  "Ti5 Cool Hand joints and price",
+  "ENCOS EC-DexHand-V2 price and force",
+  "Galaxea G1Z weight and picture",
+  "sites read directly: shadowrobot.com, robotiq.com, tesollo.com, weiss-robotics.com, prensilia.com, agile-robots.com, agilink-ai.com, store.agibot.com, agibot.com, i2rt.com, sharpa.com, robotera.com, brainco.tech, sanctuary.ai, galbot.com, github.com, openelab.io, roboticscenter.ai, knoxlabs.com"
+ ],
+ "blocked": [
+  "https://www.knoxlabs.com/: 429 after eight pages (DG-2F and both Mia Hand pages not read)",
+  "https://www.scan.co.uk/: 403",
+  "https://autonews.gasgoo.com/: 403",
+  "https://www.eweek.com/: 403",
+  "https://electronics360.globalspec.com/: 403",
+  "https://technode.global/: 403",
+  "https://www.seeedstudio.com/: 403",
+  "https://assets.robotiq.com/: no answer; the same manuals were read on blog.robotiq.com"
+ ],
+ "leads": [
+  {
+   "name": "Prensilia NH1 Era",
+   "url": "https://www.prensilia.com/nh1era/",
+   "why_not_ingested": "New industrial hand open for pre-order, up to 70 N at the thumb tip; not a famous product absent from the list, so not added."
+  },
+  {
+   "name": "i2rt ENPIRE gripper",
+   "url": "https://i2rt.com/products/enpire-gripper-by-i2rt-robotics",
+   "why_not_ingested": "New gripper in the i2rt store, not opened."
+  },
+  {
+   "name": "Tesollo DG-3F-B",
+   "url": "https://www.tesollo.com/products/grippers/dg-3f-b",
+   "why_not_ingested": "Discontinued after 2025."
+  },
+  {
+   "name": "Sharpa Wave W01 SE and W02 prices",
+   "url": "https://humanoid.guide/product/wave-w01-se/",
+   "why_not_ingested": "A catalogue lists 20,000 and 25,000 USD without saying where they come from; its figure for the W01 is under half the shop price."
+  },
+  {
+   "name": "XHAND1 Lite price",
+   "url": "https://www.americansatellite.us/Robotera-XHAND1-Lite-Elfin-Hand.htm",
+   "why_not_ingested": "A general electronics reseller asks 16,800 USD, twice another catalogue figure; too uncertain to file."
+  },
+  {
+   "name": "BrainCo Revo 3 weight",
+   "url": "https://humanoid.guide/product/revo-3/",
+   "why_not_ingested": "430 g appears only in catalogues; the reseller OpenELAB says the weight is not confirmed by the maker."
+  },
+  {
+   "name": "Mia Hand load",
+   "url": "https://www.knoxlabs.com/products/prensilia-mia-hand-rd",
+   "why_not_ingested": "A search summary gives 12 kg hanging and 2 kg by friction; the page refused, so not filed."
+  },
+  {
+   "name": "ORCA Hand v2.1 load and grip",
+   "url": "https://arxiv.org/html/2504.04259v2",
+   "why_not_ingested": "The paper measures 10.5 kg (103 N) on a grip tester with the first ORCA hand; nothing is published for v2.1."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "hands",
+   "queries": [
+    "see searched"
+   ],
+   "pages_read": 95,
+   "new_records": 0,
+   "new_fields": 42,
+   "saturated": false,
+   "notes": "Third round: second check of 30 records and gap filling for half of the makers."
+  }
+ ],
+ "makers": [],
+ "records": [
+  {
+   "id": "sharpa_sharpawave",
+   "vendor": "Sharpa",
+   "name": "SharpaWave",
+   "joints": 22,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/sharpa-robotics/sharpa-urdf-usd-xml/main/wave_01/right_sharpa_wave/right_sharpa_wave.xml",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "work_notes": "22 named hinge joints counted in Sharpa's own simulation model of the Wave W01."
+  },
+  {
+   "id": "sharpa_wave_w01_se",
+   "vendor": "Sharpa",
+   "name": "Wave W01 SE",
+   "joints": 22,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/sharpa-robotics/sharpa-urdf-usd-xml/main/wave_01/right_sharpa_wave/right_sharpa_wave.xml",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "work_notes": "Joint count from the Wave W01 model; Sharpa sells the SE as the same body with the same 22 active degrees of freedom."
+  },
+  {
+   "id": "shadow_robot_company_shadow_dexterous_hand",
+   "vendor": "Shadow Robot Company",
+   "name": "Shadow Dexterous Hand",
+   "price_orig": 110000,
+   "price_currency_orig": "EUR",
+   "price_date": "2022-12-05",
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://shadowrobot.com/how-much-does-a-robot-hand-cost/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd",
+    "price_from_the_makers_article_of_December_2022",
+    "price_includes_shipping_installation_training_and_support"
+   ],
+   "work_notes": "Maker's own article gives 110,000 EUR for 'the full Shadow Hand Plus'.",
+   "notes": "The best known research hand, used by OpenAI and Google DeepMind. 20 motors in the forearm pull tendons that move 24 joints, including a two-joint wrist. 4.3 kg with the forearm; it holds up to 4 kg in a full grasp. Over 100 sensors, read up to 1,000 times a second over EtherCAT. Two fingertips have touch sensors as standard, all five as an option. The price is what Shadow quoted in a December 2022 article, 110,000 euros with shipping, installation, training and support.",
+   "supersedes": {
+    "notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "shadow_robot_company_shadow_dexterous_hand_super_lite",
+   "vendor": "Shadow Robot Company",
+   "name": "Shadow Dexterous Hand Super Lite",
+   "price_orig": 45000,
+   "price_currency_orig": "EUR",
+   "price_date": "2022-12-05",
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://shadowrobot.com/how-much-does-a-robot-hand-cost/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd",
+    "price_from_the_makers_article_of_December_2022",
+    "price_includes_shipping_installation_training_and_support",
+    "price_approximate"
+   ],
+   "work_notes": "The article says 'more like 45k EUR' for a 2-finger 7-DoF system, which is the Super Lite's layout; it does not name the model.",
+   "notes": "A lighter cut of the Shadow Dexterous Hand: one finger and a thumb, no wrist. 7 motors in the forearm drive 8 joints through tendons, and it weighs 1.8 kg with the forearm. It holds up to 2 kg. Shadow's data sheet of 2025 gives 1.2 kg for the weight. The price is approximate: in a December 2022 article Shadow put a two-finger, seven-motor hand at about 45,000 euros with shipping, installation, training and support.",
+   "supersedes": {
+    "notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "robotera_xhand1_pro_u",
+   "vendor": "ROBOTERA",
+   "name": "XHAND1 Pro-U",
+   "sources": [
+    {
+     "url": "https://www.roboticstomorrow.com/content.php?post=27389",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "ROBOTERA's own launch release, carried by RoboticsTomorrow, also says 16 degrees of freedom, five fingers and a first release of 40 units. The maker's site only names the hand in its enquiry form."
+  },
+  {
+   "id": "robotera_xhand1_lite",
+   "vendor": "ROBOTERA",
+   "name": "XHAND1 Lite",
+   "payload_kg": 10,
+   "sources": [
+    {
+     "url": "https://www.robotera.com/js/index.CVAkSncd.js",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "doubt:payload_kg",
+    "payload_is_maximum"
+   ],
+   "work_notes": "From ROBOTERA's Q5 robot page text, served in the site's script file: 'Equipped with XHAND 1 Lite ... single-hand payload: 10 kg'. The Lite's own page gives only 12 N at a fingertip. Readable at https://www.robotera.com/en/#/product/Q5"
+  },
+  {
+   "id": "robotiq_hand_e_100_mm",
+   "vendor": "Robotiq",
+   "name": "Hand-E 100 mm",
+   "n_fingers": 2,
+   "dof": 1,
+   "joints": 1,
+   "comm": "Modbus RTU over RS-485",
+   "sources": [
+    {
+     "url": "https://robotiq.com/hubfs/support-files/Hand-E_Manual_Generic_PDF_20240402.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://robotiq.com/hubfs/Hand-E_Adaptive_Gripper_ProductSheet_EN_2024-11_WEB.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0
+   },
+   "flags": [],
+   "work_notes": "The manual says two fingers driven by a single motor; it was written before the 100 mm version, which Robotiq sells as a second width of the same gripper. Joints follow the library's count for parallel jaws."
+  },
+  {
+   "id": "robotiq_hand_e_50_mm",
+   "vendor": "Robotiq",
+   "name": "Hand-E 50 mm",
+   "joints": 1,
+   "sources": [
+    {
+     "url": "https://robotiq.com/hubfs/support-files/Hand-E_Manual_Generic_PDF_20240402.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "work_notes": "One motor moves both fingers together; joints follow the library's count for parallel jaws."
+  },
+  {
+   "id": "robotiq_hand_e_c10",
+   "vendor": "Robotiq",
+   "name": "Hand-E C10",
+   "grip_force_N": 175,
+   "n_fingers": 3,
+   "comm": "Modbus RTU over RS-485",
+   "notes": "A round gripper that closes its fingers toward the centre. The opening changes by 40 mm in diameter. Each finger pushes with 25 to 175 N; Robotiq's June 2026 data sheet gives 40 to 525 N in total. It closes at 14 to 107 mm/s. The web page says 1.7 kg, the data sheet 1.5 kg.",
+   "sources": [
+    {
+     "url": "https://robotiq.com/hubfs/Hand-E_Adaptive_Gripper_ProductSheet_EN_2024-11_WEB.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://robotiq.com/products/adaptive-grippers",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0,
+    "n_fingers": 1
+   },
+   "supersedes": {
+    "notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   },
+   "flags": [
+    "doubt:mass_kg",
+    "read_from_image:n_fingers"
+   ],
+   "work_notes": "Three jaws, seen in Robotiq's product picture and in line with 525 N total over 175 N per finger. Filed per finger, as Robotiq rates its other grippers."
+  },
+  {
+   "id": "robotiq_2f_85",
+   "vendor": "Robotiq",
+   "name": "2F-85",
+   "mass_kg": 0.925,
+   "joints": 4,
+   "dof": 1,
+   "sources": [
+    {
+     "url": "https://blog.robotiq.com/hubfs/support-files/2F-85_2F-140_General_PDF_20210623.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "joints": 0,
+    "dof": 0
+   },
+   "supersedes": {
+    "mass_kg": "reviews/20261222c_hands-a_spotcheck_flags.json",
+    "joints": "reviews/20261222c_hands-a_spotcheck_flags.json",
+    "notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   },
+   "flags": [],
+   "work_notes": "Manual: 925 g, a single actuator, two fingers with two joints each. This settles 0.9 kg (sheet) against 1 kg (web page), both rounded.",
+   "notes": "Robotiq's 85 mm adaptive gripper. The fingers close in parallel or wrap around the object. Grip force can be set from 20 to 235 N and closing speed from 20 to 150 mm/s. The manual gives 925 g; the product sheet rounds this to 0.9 kg and the web page to 1 kg."
+  },
+  {
+   "id": "robotiq_2f_140",
+   "vendor": "Robotiq",
+   "name": "2F-140",
+   "joints": 4,
+   "dof": 1,
+   "sources": [
+    {
+     "url": "https://blog.robotiq.com/hubfs/support-files/2F-85_2F-140_General_PDF_20210623.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "dof": 0
+   },
+   "supersedes": {
+    "joints": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   },
+   "flags": [],
+   "work_notes": "Manual: a single actuator, two fingers with two joints each; it gives 1,025 g for the weight."
+  },
+  {
+   "id": "robotiq_2fc_85",
+   "vendor": "Robotiq",
+   "name": "2FC-85",
+   "grip_force_N": 235,
+   "sources": [
+    {
+     "url": "https://robotiq.com/physical-ai-grippers",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "doubt:grip_force_N"
+   ],
+   "work_notes": "The page prints 0 to 235 N for both sizes together; 235 N is also the figure of the 2F-85 it is based on."
+  },
+  {
+   "id": "robotiq_3_finger_adaptive_gripper",
+   "vendor": "Robotiq",
+   "name": "3-Finger Adaptive Gripper",
+   "dof": 4,
+   "joints": 11,
+   "comm": "Modbus RTU over RS-485; Modbus TCP, EtherNet/IP, PROFINET, EtherCAT, DeviceNet or CANopen optional",
+   "sources": [
+    {
+     "url": "https://blog.robotiq.com/hubfs/support-files/3-Finger_PDF_20210617.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ros-industrial/robotiq/kinetic-devel/robotiq_3f_gripper_visualization/cfg/robotiq-3f-gripper_articulated.urdf",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://robotiq.com/hubfs/Robotiq%20Kits%20for%20Partners/UR%20Robotiq%20Kit%20for%20Partners/Plug%20and%20Play%20Components/3-Finger%20Gripper/Product%20Sheet/Product_Sheet_3F_EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "joints": 1
+   },
+   "flags": [],
+   "work_notes": "Manual: four motors, three fingers with three joints each. The ROS model adds the two spreading joints in the palm, 11 in all. The manual and sheet confirm 155 mm, 70 N, 10 kg and 2.3 kg."
+  },
+  {
+   "id": "tesollo_dg_5f_m",
+   "vendor": "Tesollo",
+   "name": "DG-5F-M",
+   "sources": [
+    {
+     "url": "https://www.tesollo.com/products/grippers/dg-5f-m",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Tesollo's own page confirms joints, weight, load and voltage. On 2026-12-22 the shop page itself says 'Pricing on request'; so the amount read on 2026-12-21 was withdrawn.",
+   "price_usd": null,
+   "price_date": null,
+   "price_route": "rfq",
+   "supersedes": {
+    "price_usd": "reviews/20261222c_hands-a_spotcheck_flags.json",
+    "price_date": "reviews/20261222c_hands-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "tesollo_dg_3f_m",
+   "vendor": "Tesollo",
+   "name": "DG-3F-M",
+   "sources": [
+    {
+     "url": "https://www.tesollo.com/products/grippers/dg-3f-m",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Tesollo's own page confirms joints, weight, load and voltage. On 2026-12-22 the shop page itself says 'Pricing on request'; so the amount read on 2026-12-21 was withdrawn.",
+   "price_usd": null,
+   "price_date": null,
+   "price_route": "rfq",
+   "supersedes": {
+    "price_usd": "reviews/20261222c_hands-a_spotcheck_flags.json",
+    "price_date": "reviews/20261222c_hands-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "tesollo_dg_4f",
+   "vendor": "Tesollo",
+   "name": "DG-4F",
+   "sources": [
+    {
+     "url": "https://www.tesollo.com/products/grippers/dg-4f",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Tesollo's own page confirms joints, weight, load and voltage. On 2026-12-22 the shop page itself says 'Pricing on request'; so the amount read on 2026-12-21 was withdrawn.",
+   "price_usd": null,
+   "price_date": null,
+   "price_route": "rfq",
+   "supersedes": {
+    "price_usd": "reviews/20261222c_hands-a_spotcheck_flags.json",
+    "price_date": "reviews/20261222c_hands-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "tesollo_dg_2f",
+   "vendor": "Tesollo",
+   "name": "DG-2F",
+   "sources": [
+    {
+     "url": "https://www.tesollo.com/products/grippers/dg-2f",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Tesollo's page confirms 6 degrees of freedom, 770 g, 5 kg rated in a wrapped grasp and 24 V. The shop page that carries the price answered 429, so the price was not checked."
+  },
+  {
+   "id": "weiss_robotics_wsg_32_068",
+   "vendor": "Weiss Robotics",
+   "name": "WSG 32-068",
+   "dof": 1,
+   "joints": 1,
+   "notes": "The small WSG gripper. The jaws open 68 mm in all and grip with 5 to 50 N. It holds 0.25 kg by friction, or 1.5 kg when the fingers are shaped to the part. A grip cycle over 4 mm takes 0.2 s. Weiss marks it end of line, sold only until December 2026, and advises against it for new designs.",
+   "sources": [
+    {
+     "url": "https://weiss-robotics.com/en/servo-electric/wsg-series/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "joints": 0
+   },
+   "images": [
+    {
+     "url": "https://weiss-robotics.com/files/images/products/5120007_wsg32-068.jpg",
+     "page": "https://weiss-robotics.com/en/servo-electric/wsg-series/",
+     "kind": "product"
+    }
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   },
+   "flags": [],
+   "work_notes": "One drive moves both fingers through a belt. The picture address on file was built wrongly and did not load."
+  },
+  {
+   "id": "weiss_robotics_wsg_50_110",
+   "vendor": "Weiss Robotics",
+   "name": "WSG 50-110",
+   "sources": [
+    {
+     "url": "https://weiss-robotics.com/en/servo-electric/wsg-series/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://weiss-robotics.com/files/images/products/5120008_wsg50-110.jpg",
+     "page": "https://weiss-robotics.com/en/servo-electric/wsg-series/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "work_notes": "Weiss prints both loads: 0.8 kg by friction and 3 kg form-fit. The friction figure is kept."
+  },
+  {
+   "id": "prensilia_mia_hand_industrial_mk2",
+   "vendor": "Prensilia",
+   "name": "Mia Hand Industrial Mk2",
+   "grip_force_peak_N": 140,
+   "closing_time_s": 0.4,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.prensilia.com/mia-hand-industrial/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "grip_force_peak_N": 0,
+    "closing_time_s": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "doubt:grip_force_peak_N",
+    "doubt:mass_kg"
+   ],
+   "work_notes": "Prensilia's page prints 44 to 140 N as the maximum, depending on the grasp. It does not say Mk2, and gives 520 g against 540 g on file from the shop."
+  },
+  {
+   "id": "prensilia_mia_hand_r_d_mk2",
+   "vendor": "Prensilia",
+   "name": "Mia Hand R&D Mk2",
+   "grip_force_peak_N": 140,
+   "closing_time_s": 0.4,
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.prensilia.com/mia-hand-rd/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "grip_force_peak_N": 0,
+    "closing_time_s": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "doubt:grip_force_peak_N",
+    "doubt:mass_kg"
+   ],
+   "work_notes": "Prensilia's page prints 44 to 140 N as the maximum, depending on the grasp. It does not say Mk2, and gives 520 g against 540 g on file from the shop. The supply range is 9 V (6 A peak) to 24 V (2.5 A peak)."
+  },
+  {
+   "id": "pollen_robotics_hugging_face_amazing_hand",
+   "vendor": "Pollen Robotics (Hugging Face)",
+   "name": "Amazing Hand",
+   "price_orig": 156.4,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-22",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/seeed-studio-amazing-hand-the",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://github.com/pollen-robotics/AmazingHand",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "price_is_for_a_kit_to_assemble",
+    "price_includes_VAT",
+    "price_from_reseller"
+   ],
+   "work_notes": "Seeed Studio kit at the shop OpenELAB: regular price 156.40 EUR, on offer at 124.90 EUR on 2026-12-22, both with VAT. The parts list includes the eight servos, driver board, power supply and printed structure.",
+   "notes": "An open-source hand with four fingers and eight small servos, two per finger. It is 3D printed and weighs about 400 g. Pollen Robotics puts the cost of building one below 200 euros. The price shown is for a kit to assemble, sold by the shop OpenELAB; it was on offer at 124.90 euros in December 2026.",
+   "supersedes": {
+    "notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "brainco_revo_2_pro",
+   "vendor": "BrainCo",
+   "name": "Revo 2 Pro",
+   "price_orig": 5563.95,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-22",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/brainco-dexterous-hand-revo-2",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "price_from_reseller",
+    "price_includes_VAT"
+   ],
+   "work_notes": "OpenELAB, reseller; Revo 2 Pro, left or right.",
+   "notes": "The Revo 2 hand with EtherCAT and a wider supply range (9 to 64 V), without touch sensing. 383 g, six motors move 11 joints, grips with at least 50 N and holds at least 20 kg. The price is from the reseller OpenELAB and includes VAT.",
+   "supersedes": {
+    "notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "agibot_agilink_omnipicker",
+   "vendor": "AgiBot (AGILINK)",
+   "name": "OmniPicker",
+   "dof": 1,
+   "stroke_mm": 120,
+   "grip_force_N": 30,
+   "payload_kg": 1.5,
+   "closing_time_s": 0.7,
+   "repeatability_mm": 0.05,
+   "voltage_V": 24,
+   "comm": "CAN, CAN FD, RS-485, serial, Modbus RTU",
+   "sources": [
+    {
+     "url": "https://www.agibot.com/DOCS/OS/omnipicker-manual",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "AgiBot's online manual, which also confirms 0.43 kg."
+  },
+  {
+   "id": "agibot_agilink_omnipicker_3",
+   "vendor": "AgiBot (AGILINK)",
+   "name": "OmniPicker 3",
+   "joints": 2,
+   "sources": [
+    {
+     "url": "https://store.agibot.com/products/op3",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.roboticscenter.ai/store/product/agibot-omni-picker-3",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "joints": 1
+   },
+   "flags": [
+    "doubt:closing_time_s"
+   ],
+   "work_notes": "One active and one passive degree of freedom, read at the reseller Robotics Center. AGILINK's leaflet prints '0-60mm; 0.4s', as the note on file says; the reseller gives 0.4 s for the full stroke and 0.25 s over 60 mm. AgiBot's own store answered 429 to the second reader."
+  },
+  {
+   "id": "mimic_robotics_mimic_hand_m1",
+   "vendor": "mimic robotics",
+   "name": "mimic hand M1",
+   "mass_kg": 1.8,
+   "sources": [
+    {
+     "url": "https://interestingengineering.com/ai-robotics/startup-unveils-mimic-hand-m1",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:mass_kg"
+   ],
+   "work_notes": "Press figure ('about 4 pounds (1.8 kilograms)'); mimic publishes no weight.",
+   "notes": "A tendon-driven hand made in Switzerland for factory work, shown in July 2026. 15 motors in a wide forearm move 21 joints with almost no resistance when pushed back, so it can feel 0.1 N through the motors alone. Holds over 25 kg all day in a full grasp and 25 N at a stretched-out fingertip. The team has since joined Black Forest Labs. Fingertips land within 0.18 mm of where they are sent. The weight, about 1.8 kg, comes from a press article; mimic does not publish one.",
+   "supersedes": {
+    "notes": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "i2rt_yam_linear_gripper_linear_4310",
+   "vendor": "i2rt",
+   "name": "YAM Linear Gripper (Linear 4310)",
+   "sources": [
+    {
+     "url": "https://i2rt.com/products/yam-gripper-1",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "i2rt's own store shows the same price as on file and 95 mm of travel."
+  },
+  {
+   "id": "i2rt_crank_gripper_crank_4310",
+   "vendor": "i2rt",
+   "name": "Crank Gripper (Crank 4310)",
+   "sources": [
+    {
+     "url": "https://i2rt.com/products/yam-gripper-crank-shaft",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "i2rt's own store shows the same price as on file and 95 mm of travel."
+  },
+  {
+   "id": "i2rt_flexpoint_gripper",
+   "vendor": "i2rt",
+   "name": "FlexPoint Gripper",
+   "sources": [
+    {
+     "url": "https://i2rt.com/products/flexpoint-adaptive-gripper-by-i2rt-robotics",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "i2rt's own store shows the same price as on file."
+  },
+  {
+   "id": "tesollo_dg_5f_s_20_dof",
+   "vendor": "Tesollo",
+   "name": "DG-5F-S (20 DoF)",
+   "sources": [
+    {
+     "url": "https://www.tesollo.com/products/grippers/dg-5f-s",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Tesollo's own page confirms joints, weight, load and voltage. On 2026-12-22 the shop page itself says 'Pricing on request'; so the amount read on 2026-12-21 was withdrawn.",
+   "price_usd": null,
+   "price_date": null,
+   "price_route": "rfq",
+   "supersedes": {
+    "price_usd": "reviews/20261222c_hands-a_spotcheck_flags.json",
+    "price_date": "reviews/20261222c_hands-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "tesollo_dg_5f_s_15_dof",
+   "vendor": "Tesollo",
+   "name": "DG-5F-S (15 DoF)",
+   "mass_kg": 0.78,
+   "payload_kg": 5.6,
+   "notes": "The smaller version of the DG-5F-S, with three joints per finger instead of four. Tesollo's manual gives 780 g and a rated load of 5.6 kg in a wrapped grasp (9.6 kg at most), or 0.8 kg in a pinch (1.6 kg at most). Each fingertip pushes with up to 14.5 N. It is updated 500 times a second.",
+   "sources": [
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/08/10a30190-9e90-4732-8254-378badcdc4b0.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "payload_kg": 0
+   },
+   "supersedes": {
+    "notes": "reviews/20261222c_hands-a_spotcheck_flags.json",
+    "price_usd": "reviews/20261222c_hands-a_spotcheck_flags.json",
+    "price_date": "reviews/20261222c_hands-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
+   },
+   "flags": [],
+   "work_notes": "Table for the 15-DoF version in the DG-5F-S hardware manual. On 2026-12-22 the shop page itself says 'Pricing on request'; so the amount read on 2026-12-21 was withdrawn.",
+   "price_usd": null,
+   "price_date": null,
+   "price_route": "rfq"
+  }
+ ],
+ "corrections": [
+  {
+   "ids": [
+    "orca_dexterity_orca_hand_v2_1_base"
+   ],
+   "field": "record",
+   "why": "Record taken out. 10.5 kg and 103 N are one grip-tester reading on the first ORCA hand (paper of September 2025), not a figure for v2.1.",
+   "source": "https://arxiv.org/html/2504.04259v2"
+  },
+  {
+   "ids": [
+    "orca_dexterity_orca_hand_v2_1_touch"
+   ],
+   "field": "record",
+   "why": "Record taken out. 10.5 kg and 103 N are one grip-tester reading on the first ORCA hand (paper of September 2025), not a figure for v2.1.",
+   "source": "https://arxiv.org/html/2504.04259v2"
+  },
+  {
+   "ids": [
+    "pollen_robotics_hugging_face_amazing_hand"
+   ],
+   "field": "price_orig",
+   "was": 124.9,
+   "now": 156.4,
+   "why": "124.90 EUR is a sale price (20% off); the regular price is filed.",
+   "source": "https://openelab.io/products/seeed-studio-amazing-hand-the"
+  },
+  {
+   "ids": [
+    "pollen_robotics_hugging_face_amazing_hand"
+   ],
+   "field": "notes",
+   "why": "Says whose price it is and that it is a kit."
+  },
+  {
+   "ids": [
+    "brainco_revo_2_pro"
+   ],
+   "field": "notes",
+   "why": "Names the reseller behind the price."
+  },
+  {
+   "ids": [
+    "mimic_robotics_mimic_hand_m1"
+   ],
+   "field": "notes",
+   "why": "Says the weight is a press figure."
+  },
+  {
+   "ids": [
+    "shadow_robot_company_shadow_dexterous_hand"
+   ],
+   "field": "notes",
+   "why": "Says how old the price is and what it includes."
+  },
+  {
+   "ids": [
+    "shadow_robot_company_shadow_dexterous_hand_super_lite"
+   ],
+   "field": "notes",
+   "why": "Says the price is approximate, old, and what it includes."
+  },
+  {
+   "ids": [
+    "robotiq_2f_85"
+   ],
+   "field": "notes",
+   "why": "The note on file still explained the old 0.9 kg figure."
+  },
+  {
+   "ids": [
+    "agibot_agilink_omnipicker_3"
+   ],
+   "field": "joints",
+   "why": "Source moved to a page that could be opened (Robotics Center); closing time flagged as doubtful because leaflet and reseller disagree.",
+   "source": "https://www.roboticscenter.ai/store/product/agibot-omni-picker-3"
+  },
+  {
+   "ids": [
+    "prensilia_mia_hand_industrial_mk2"
+   ],
+   "field": "flags",
+   "why": "Added doubt:mass_kg: Prensilia's own page says 520 g, 540 g is on file from a shop."
+  },
+  {
+   "ids": [
+    "prensilia_mia_hand_r_d_mk2"
+   ],
+   "field": "flags",
+   "why": "Added doubt:mass_kg: Prensilia's own page says 520 g, 540 g is on file from a shop."
+  },
+  {
+   "ids": [
+    "robotiq_hand_e_c10"
+   ],
+   "field": "n_fingers",
+   "why": "3 confirmed on Robotiq's product picture, no longer only derived."
+  },
+  "Library agent: Tesollo shop prices withdrawn (the shop now quotes on request); the two DG-5F-S versions filed after the builder learned to tell them apart."
+ ]
+}

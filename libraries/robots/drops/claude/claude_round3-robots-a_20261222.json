@@ -1,0 +1,1790 @@
+{
+ "drop": "claude_round3-robots-a_20261222",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-22",
+ "searched": [
+  "Noetix Bumi, N2 and E1 price",
+  "EngineAI T800, PM01 and SE01 price",
+  "LimX Luna, Oli and TRON 2 price",
+  "MagicLab Z1 and X1 price",
+  "Rainbow Robotics RB-Y1 price and running time",
+  "Unitree G1 EDU, H2 EDU, H1-2 and G1-D price",
+  "Unitree G1 and H2 top speed",
+  "Fourier GR-1, GR-2, GR-3 and N1 price",
+  "Trossen LoCoBot price",
+  "Galaxea R1 Pro speed, running time and price",
+  "PAL TIAGo price in tenders",
+  "Brightpick Autopicker specifications",
+  "KUKA KMR iisy data sheet and price",
+  "ROBOTIS AI Worker price",
+  "EngineAI PM01 launch price",
+  "Unitree G1 Plus, H2-X and H2-D price",
+  "Generation Robots TIAGo and TurtleBot3 price",
+  "Spirit AI Moz1 specifications",
+  "Dexterity Mech specifications",
+  "Zeroth Bot size and weight",
+  "UniX AI Panther and Wanda price and weight",
+  "Unitree Go2 with D1 arm price",
+  "UniX AI Panther weight",
+  "XPeng IRON payload, 4NE1 price, MagicBot X1 speed",
+  "Weave Isaac 1 weight and payload",
+  "Teledyne FLIR Kobra and PackBot arm reach"
+ ],
+ "blocked": [
+  "https://robostore.com: refused (429); not retried",
+  "https://aifitlab.com: refused (429); not retried",
+  "https://stemfinity.com: refused (429); not retried",
+  "https://www.knoxlabs.com: refused (429); not retried",
+  "https://marketing.unitree.com: refused (403); not retried",
+  "https://store.trossenrobotics.com: refused (429); not retried",
+  "https://op.europa.eu: refused (403); not retried",
+  "https://datasheets.globalspec.com: refused (403); not retried",
+  "https://aiwiki.ai: refused (429); not retried",
+  "https://technode.global: refused (403); not retried",
+  "https://www.elektor.com: refused (429); not retried",
+  "https://caliber.az: refused (403); not retried",
+  "https://www.newsfilecorp.com, https://ted.europa.eu, https://barchart.com: empty answer (202)",
+  "https://support.unitree.com: 567, not retried",
+  "https://docs.neobotix.de, https://store.limxdynamics.com: secure connection failed",
+  "https://docs.kscale.dev: host is gone",
+  "https://ieferia.interempresas.net KUKA LBR iisy data sheet: now asks for a contact form, not submitted",
+  "https://defense.flir.com data sheets: behind a request form, not submitted",
+  "https://wiki.ros.org/Robots/youBot: bot check page, not passed"
+ ],
+ "leads": [
+  {
+   "name": "Unitree G1-D Flagship price",
+   "url": "https://www.roboticscenter.ai/store/product/unitree-g1-d-ultimate-a",
+   "why_not_ingested": "the dealer's 'G1-D Ultimate A' ($51,800) looks like the driven Flagship, but its page prints the 620 x 620 mm base of the hand-pushed Standard"
+  },
+  {
+   "name": "MagicLab MagicBot Z1 price",
+   "url": "https://aifitlab.com/products/magiclab-magicbot-z1-robot",
+   "why_not_ingested": "the shop refused us (429); a search summary shows $52,800 there and about $39,800 on a wiki"
+  },
+  {
+   "name": "Galaxea R1 Pro price",
+   "url": "https://aifitlab.com/collections/robot/products/galaxea-r1-pro-robot",
+   "why_not_ingested": "the shop refused us (429); a search summary shows $69,999"
+  },
+  {
+   "name": "PAL TIAGo Pro price",
+   "url": "https://op.europa.eu/en/web/public-procurement/procurement-details/-/procurement/4987e1bc-7d52-493e-9602-3a2b91b29ae0",
+   "why_not_ingested": "refused (403); a search summary gives a 1,545,082 DKK contract at Aalborg University, scope unknown"
+  },
+  {
+   "name": "PAL TIAGo++ price",
+   "url": "https://www.find-tender.service.gov.uk/Notice/006548-2021",
+   "why_not_ingested": "328,740 euros covers two TIAGo++ and ARI robots together"
+  },
+  {
+   "name": "PAL TIAGo++ running time",
+   "url": "https://pal-robotics.com/wp-content/uploads/2024/04/Datasheet-TIAGo.pdf",
+   "why_not_ingested": "4 to 5 h on one battery for the whole family, but the build folds a TIAGo++ fill into plain TIAGo, because the two names become the same key once the plus signs are dropped"
+  },
+  {
+   "name": "Fourier GRW Lite",
+   "url": "https://www.fftai.com/en/grw",
+   "why_not_ingested": "new model, not on the work list: 1307 to 1907 mm, about 120 kg, about 4 h"
+  },
+  {
+   "name": "MagicLab MagicBot X1 Ultra",
+   "url": "https://www.magiclab.top/en/x1",
+   "why_not_ingested": "new version, not on the work list: same body as the X1, open for programming, up to Jetson Thor"
+  },
+  {
+   "name": "NEURA 4NE1 Gen 3.5",
+   "url": "https://neura-robotics.com/product/4ne1-reservation/",
+   "why_not_ingested": "not a record yet; the maker takes reservations at an estimated 98,000 euros, which is mentioned in the Gen 3 notes only"
+  },
+  {
+   "name": "UniX AI Panther weight",
+   "url": "https://www.pulse.bot/",
+   "why_not_ingested": "a headline says 176 lb (80 kg); the host did not resolve and no other article repeats it"
+  },
+  {
+   "name": "Hands-on US price list for Unitree",
+   "url": "https://www.roboticscenter.ai/blog/unitree-price-list-2026",
+   "why_not_ingested": "used here; it also has G1 Pro, H2 EDU and R1 configurations that are not records yet"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "humanoids-asia",
+   "queries": [
+    "prices and gaps for Unitree, LimX, EngineAI, Noetix, MagicLab, Fourier, UniX, Spirit AI, XPeng"
+   ],
+   "pages_read": 75,
+   "new_records": 0,
+   "new_fields": 70,
+   "saturated": false,
+   "notes": "Round three: a second check of filed records and their gaps, not a sweep."
+  },
+  {
+   "space": "humanoids-west",
+   "queries": [
+    "NEURA store",
+    "PAL",
+    "Sunday",
+    "Weave"
+   ],
+   "pages_read": 20,
+   "new_records": 0,
+   "new_fields": 6,
+   "saturated": false,
+   "notes": "Round three: second check and gaps."
+  },
+  {
+   "space": "wheeled-arms",
+   "queries": [
+    "KUKA, Omron, Enabled Robotics, Neobotix, Trossen, PAL TIAGo, Dexterity, Brightpick"
+   ],
+   "pages_read": 45,
+   "new_records": 0,
+   "new_fields": 50,
+   "saturated": false,
+   "notes": "Round three: second check and gaps."
+  },
+  {
+   "space": "open-designs",
+   "queries": [
+    "Mobile ALOHA, TidyBot++, LeKiwi, XLeRobot, AhaRobot, Zeroth Bot, Sourccey"
+   ],
+   "pages_read": 15,
+   "new_records": 0,
+   "new_fields": 10,
+   "saturated": false,
+   "notes": "Round three: second check and gaps."
+  },
+  {
+   "space": "shops",
+   "queries": [
+    "Robotics Center, Knoxlabs, Generation Robots"
+   ],
+   "pages_read": 30,
+   "new_records": 0,
+   "new_fields": 15,
+   "saturated": false,
+   "notes": "Robotics Center (roboticscenter.ai) shows live US prices for most Unitree and Noetix robots."
+  }
+ ],
+ "records": [
+  {
+   "id": "tesla_optimus_2022",
+   "vendor": "Tesla",
+   "name": "Optimus prototype (2022)",
+   "category": "humanoid_legs",
+   "work_notes": "The article cited so far says nothing about the hand; this one does, for the planned Optimus.",
+   "hand_dof": 11,
+   "notes": "The first walking Tesla robot, called Bumble C, shown on 30 September 2022. Tesla gave a weight of 160 lb, a 2.3 kWh battery and the aim of carrying a 20 lb bag. The five-finger hand shown that day has 11 joints driven by six motors.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.engadget.com/tesla-debuts-optimus-humanoid-service-robot-ai-day-2022-012054385",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "hand_dof": 0
+   },
+   "flags": [
+    "doubt:hand_dof"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "hand_dof": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "unitree_g1",
+   "vendor": "Unitree",
+   "name": "G1",
+   "category": "humanoid_legs",
+   "work_notes": "IEEE robot guide: 7.2 km/h. Unitree prints no speed on its page.",
+   "speed_mps": 2.0,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://robotsguide.com/robots/unitree-g1",
+     "kind": "encyclopedia",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "speed_mps": 0
+   },
+   "flags": [
+    "doubt:speed_mps"
+   ]
+  },
+  {
+   "id": "unitree_g1_edu",
+   "vendor": "Unitree",
+   "name": "G1 EDU",
+   "category": "humanoid_legs",
+   "work_notes": "Speed from the IEEE robot guide (7.2 km/h for the G1).",
+   "price_usd": 43800,
+   "price_orig": 43800,
+   "speed_mps": 2.0,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "card",
+   "notes": "Weighs 'approx. 35 kg+'. Two optional wrist joints make 7 joints per arm. The price is for the plainest EDU version (U1), from the US dealer Robotics Center, before shipping and tax; versions with more joints or with hands mostly cost more, up to about $80,000. Unitree itself only quotes on request.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/unitree-g1-edu-u1",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://robotsguide.com/robots/unitree-g1",
+     "kind": "encyclopedia",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0,
+    "speed_mps": 1
+   },
+   "flags": [
+    "doubt:speed_mps"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "unitree_go2_d1",
+   "vendor": "Unitree",
+   "name": "Go2 with D1 arm",
+   "category": "legged_arm",
+   "work_notes": "The filed reach (584) and payload (0.45) came from a dealer that now refuses us (429). Unitree's own D1 table prints 550 mm without gripper, 670 mm with, and 500 g.",
+   "reach_mm": 550,
+   "payload_kg": 0.5,
+   "speed_mps": 3.7,
+   "runtime_h": 2,
+   "dof": 18,
+   "notes": "Sold as a robot dog plus an optional arm; no price is published for the pair. The dog weighs about 15 kg and the arm 2.37 kg. The arm reaches 550 mm, or 670 mm with its gripper. Size (standing), speed and running time (2 to 4 hours) are those of the Go2 EDU without the arm. Joints counted: 12 in the legs and 6 in the arm.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/D1-T",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.unitree.com/go2/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 1,
+    "runtime_h": 1,
+    "dof": 1
+   },
+   "flags": [
+    "derived:dof",
+    "doubt:runtime_h"
+   ],
+   "supersedes": {
+    "reach_mm": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "payload_kg": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "unitree_h1_2",
+   "vendor": "Unitree",
+   "name": "H1-2",
+   "category": "humanoid_legs",
+   "price_usd": 128800,
+   "price_orig": 128800,
+   "speed_mps": 2.0,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "card",
+   "notes": "Stands 1503 + 285 mm tall. Reach is the maker's total arm length. The arms are rated for about 7 kg and peak at about 21 kg. The maker gives the speed as below 2 m/s. The price is from the US dealer Robotics Center, before shipping and tax; Unitree itself only quotes on request.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/unitree-h1-2",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.unitree.com/h1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0,
+    "speed_mps": 1
+   },
+   "flags": [
+    "doubt:speed_mps"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "unitree_h2_plus",
+   "vendor": "Unitree",
+   "name": "H2 Plus (NVIDIA Isaac GR00T reference humanoid)",
+   "category": "humanoid_legs",
+   "work_notes": "Unitree's own H2 PLUS page is now up: about 70 kg. NVIDIA's release rounds to 150 lb (68 kg). Dealer configuration H2 Plus Ultimate N: Jetson Thor plus SharpaWave hands. Ultimate A, with Dex1-1 grippers, is $84,760.",
+   "mass_kg": 70,
+   "reach_mm": 690,
+   "width_mm": 456,
+   "length_mm": 218,
+   "price_usd": 240000,
+   "price_orig": 240000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "card",
+   "notes": "NVIDIA's standard research humanoid: a Unitree H2 body, two Sharpa Wave hands and a Jetson Thor computer, 75 powered joints in all. Announced in June 2026 for universities, sold by Unitree from late 2026. The arms are rated for 7 kg and peak at 15 kg. Reach is the forearm plus the upper arm. The price is from the US dealer Robotics Center, with the Thor computer and Sharpa hands, before shipping and tax; with two simple grippers instead it costs $84,760.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/H2plus",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.roboticscenter.ai/store/product/unitree-h2-plus-ultimate-n",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "reach_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "price_usd": 1,
+    "price_orig": 1
+   },
+   "flags": [],
+   "supersedes": {
+    "mass_kg": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "unitree_r1_edu",
+   "vendor": "Unitree",
+   "name": "R1 EDU",
+   "category": "humanoid_legs",
+   "price_usd": 15950,
+   "price_orig": 15950,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "card",
+   "notes": "The R1 that can be programmed, with a year of warranty. It has 26 joints, or up to 40 with dexterous hands. Reach is the forearm plus the upper arm. The arms hold at most about 3 to 5 kg depending on pose; the lower figure is shown. The price is from the US dealer Robotics Center, before shipping and tax; Unitree itself only quotes on request.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/unitree-r1-edu-standard",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "unitree_r1_a5_d",
+   "vendor": "Unitree",
+   "name": "R1-A5-D",
+   "category": "humanoid_wheels",
+   "price_usd": 8190,
+   "price_orig": 8190,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "card",
+   "notes": "Light two-arm robot on a mobile base, with 5-axis arms. The column takes it from 683 mm to 1600 mm tall. The maker gives a maximum of 3 to 5 kg per arm depending on pose; the lower figure is shown. Reach is upper arm plus forearm. The price is without hands, from the US dealer Robotics Center, before shipping and tax; Unitree shows no price for the mobile version.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/unitree-r1-a5-d-without-hand",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "unitree_r1_a7_d",
+   "vendor": "Unitree",
+   "name": "R1-A7-D",
+   "category": "humanoid_wheels",
+   "price_usd": 8790,
+   "price_orig": 8790,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "card",
+   "notes": "Light two-arm robot on a mobile base, with 7-axis arms. The column takes it from 683 mm to 1600 mm tall. The maker gives a maximum of 3 to 5 kg per arm depending on pose; the lower figure is shown. Reach is upper arm plus forearm. The price is without hands, from the US dealer Robotics Center, before shipping and tax; Unitree shows no price for the mobile version.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/unitree-r1-a7-d-without-hand",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "unitree_b2_z1",
+   "vendor": "Unitree",
+   "name": "B2 with Z1 arm",
+   "category": "legged_arm",
+   "work_notes": "12 leg joints plus 6 in the arm.",
+   "dof": 18,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/b2/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.unitree.com/z1/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "flags": [
+    "derived:dof"
+   ]
+  },
+  {
+   "id": "neura_robotics_4ne1_gen_3",
+   "vendor": "NEURA Robotics",
+   "name": "4NE1 Gen 3",
+   "category": "humanoid_legs",
+   "notes": "NEURA's full-size humanoid of 2025, with touch-sensitive skin. It walks at 5 km/h. The arms lift up to 20 kg together, depending on pose; the web page says 10 to 20 kg. The 55 joints appear to include the hands. NEURA shows no price for it; for the updated Gen 3.5 it estimates 98,000 euros before tax and shipping. Followed by Gen 4 in 2026.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://neura-robotics.com/product/4ne1-reservation/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "neura_robotics_mipa",
+   "vendor": "NEURA Robotics",
+   "name": "MiPA",
+   "category": "humanoid_wheels",
+   "price_orig": 9999,
+   "dof": 16,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-22",
+   "price_route": "card",
+   "notes": "Home and care helper on wheels with two arms, from the maker of the 4NE1. NEURA gives 16 joints for handling things, but no size, weight or payload. The price is an introductory one for private homes; a refundable 100 euro deposit reserves one, with release announced for late 2026.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://neura-robotics.com/product/mipa-reservation/",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "dof": 0
+   },
+   "flags": [
+    "doubt:price_usd",
+    "doubt:dof"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "rainbow_robotics_rb_y1_a",
+   "vendor": "Rainbow Robotics",
+   "name": "RB-Y1 A",
+   "category": "humanoid_wheels",
+   "price_usd": 80000,
+   "price_orig": 80000,
+   "price_currency_orig": "USD",
+   "price_date": "2024-05-08",
+   "notes": "Reach is 600 mm to the wrist, hand extra. Battery 50 V, 25 Ah. The payload is per arm. The software kit and robot models are open on GitHub. The price is the maker's pre-order price for research buyers in May 2024 ($120,000 for companies), before tax; no newer one is published.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.prnewswire.com/news-releases/rainbow-robotics-begins-pre-orders-of-bimanual-mobile-manipulator-rb-y1--the-worlds-first-research-platform-for-ai-experts-for-80-000-usd-302139240.html",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "omron_moma",
+   "vendor": "Omron",
+   "name": "MoMa (LD or MD AMR with TM cobot)",
+   "category": "wheeled_arm",
+   "payload_kg": 14,
+   "reach_mm": 1100,
+   "speed_mps": 2.2,
+   "runtime_h": 8,
+   "notes": "Not sold as one standard product: integrators build it from an OMRON LD or MD mobile robot and a TM cobot. Figures are for the pair OMRON suggests for heavier work, a TM14S arm on an MD-650 base, which runs 8 hours fully loaded. Other arms carry 5 to 25 kg and reach 700 to 1902 mm.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://robotics.omron.com/products/mobile-robots/mobile-manipulator/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "kuka_youbot",
+   "vendor": "KUKA",
+   "name": "youBot",
+   "category": "wheeled_arm",
+   "work_notes": "About 90 minutes; two 12 V 5 Ah lead-acid batteries.",
+   "runtime_h": 1.5,
+   "battery_Wh": 120,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://spectrum.ieee.org/scoop-kukas-youbot",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "runtime_h": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh"
+   ]
+  },
+  {
+   "id": "robotis_turtlebot3_manipulation",
+   "vendor": "ROBOTIS",
+   "name": "TurtleBot3 with OpenMANIPULATOR-X",
+   "category": "wheeled_arm",
+   "work_notes": "1.8 kg Waffle Pi plus 0.70 kg arm.",
+   "mass_kg": 2.5,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://emanual.robotis.com/docs/en/platform/turtlebot3/features/",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "derived:mass_kg"
+   ]
+  },
+  {
+   "id": "robotis_ai_worker_ffw_sg2",
+   "vendor": "ROBOTIS",
+   "name": "AI Worker FFW-SG2",
+   "category": "humanoid_wheels",
+   "price_orig": 54000,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-22",
+   "price_route": "card",
+   "notes": "Two-arm mobile robot from the maker of Dynamixel servos, for teaching factory tasks by demonstration. Each arm is rated for 3 kg and peaks at 5 kg. Reach is to the wrist. The price is from the French dealer Generation Robots without tax; its page covers both this mobile version and the stationary one and shows one price.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.generationrobots.com/en/404427-robot-semi-humanoide-robotis-ai-worker.html",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "kawasaki_kaleido",
+   "vendor": "Kawasaki",
+   "name": "Kaleido",
+   "category": "humanoid_legs",
+   "work_notes": "Picture from the force-sensor section of the same article (the 2019 to 2021 period); its caption does not name the generation.",
+   "images": [
+    {
+     "url": "https://kawasakirobotics.com/tachyon/sites/3/2025/11/c0918293c317730f1747560bfc85e33c-scaled.jpg",
+     "page": "https://kawasakirobotics.com/blog/evolution-of-kawasakis-humanoid-robot-challenge/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://kawasakirobotics.com/blog/evolution-of-kawasakis-humanoid-robot-challenge/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "galaxea_r1_pro",
+   "vendor": "Galaxea",
+   "name": "R1 Pro",
+   "category": "humanoid_wheels",
+   "speed_mps": 1.5,
+   "runtime_h": 3,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/r1-pro/",
+     "kind": "aggregator",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "aggregator_source:speed_mps",
+    "aggregator_source:runtime_h",
+    "doubt:runtime_h"
+   ]
+  },
+  {
+   "id": "limx_dynamics_luna",
+   "vendor": "LimX Dynamics",
+   "name": "Luna",
+   "category": "humanoid_legs",
+   "price_usd": 75999.99,
+   "price_orig": 75999.99,
+   "price_currency_orig": "USD",
+   "price_date": "2026-11-03",
+   "price_route": "card",
+   "notes": "Reach is the arm length with the hand. Speed 5 km/h. 10000 mAh battery. The price is from the US dealer Knoxlabs, before $4,200 of freight and customs; LimX shows none.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/blogs/articles/limx-robot-prices-tron-oli-luna-compared",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "limx_dynamics_oli",
+   "vendor": "LimX Dynamics",
+   "name": "Oli",
+   "category": "humanoid_legs",
+   "work_notes": "The maker prints 3 kg as \"Maximum Load Capacity (Single Arm)\": flag added. Launch price: technode.com, 31 Jul 2025.",
+   "price_usd": 69999.99,
+   "price_orig": 69999.99,
+   "price_currency_orig": "USD",
+   "price_date": "2026-11-03",
+   "price_route": "card",
+   "notes": "Weighs 55 kg or less. Reach is the arm length. Speed 5 km/h. 9500 mAh battery, voltage not stated. Figures and price are for the Oli EDU. The price is from the US dealer Knoxlabs, before $4,200 of freight and customs; at launch in China in July 2025 the plainest Oli started at 158,000 yuan.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.knoxlabs.com/blogs/articles/limx-robot-prices-tron-oli-luna-compared",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "limx_dynamics_tron_2_mobile_manipulation",
+   "vendor": "LimX Dynamics",
+   "name": "TRON 2 Mobile Manipulation",
+   "category": "humanoid_legs",
+   "work_notes": "The maker's picture of the mobile manipulation kit shows one arm on all three robots. US dealer Knoxlabs sells other TRON 2 bundles ($22,999.99 to $34,999.99); its $34,999.99 one has two arms on a wheeled chassis, a different set-up, so no price is filed.",
+   "n_arms": 1,
+   "dof": 17,
+   "notes": "Modular robot, here with one 7-joint arm on two walking legs. The arm is rated for 3 kg, and 5 kg at most. It reaches 73 cm and works up to 1.5 m high. It walks at 2 to 3 m/s on feet and 3 to 5 m/s on wheels. Battery 46.8 V, 9 Ah. Joints counted: the arm and 5 in each leg.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.limxdynamics.com/en/products/tron2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.limxdynamics.com/en/products/tron2/spec",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "dof": 1
+   },
+   "flags": [
+    "derived:dof",
+    "doubt:dof"
+   ],
+   "supersedes": {
+    "n_arms": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "engineai_t800",
+   "vendor": "EngineAI",
+   "name": "T800",
+   "category": "humanoid_legs",
+   "price_orig": 180000,
+   "price_currency_orig": "CNY",
+   "price_date": "2025-12",
+   "notes": "The maker gives '83 kg+' and 25 to 43 joints by version (29 without dexterous hands); 7-joint arms are an option. 5 kg is what one hand carries. The price is the maker's starting price in China at the December 2025 launch, for the basic edition; its site no longer shows a price.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://en.engineai.com.cn/about-news-media/37.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "engineai_pm01_education",
+   "vendor": "EngineAI",
+   "name": "PM01 Education",
+   "category": "humanoid_legs",
+   "price_orig": 88000,
+   "price_currency_orig": "CNY",
+   "price_date": "2024-12",
+   "notes": "Speed 'over 2 m/s'. Reach is the length of one arm. The price is the launch price in China in December 2024, as reported by the press; the maker's site shows none today.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://mikekalil.com/blog/engine-ai-pm01-humanoid-robot/",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "noetix_bumi",
+   "vendor": "Noetix",
+   "name": "Bumi",
+   "category": "humanoid_legs",
+   "price_orig": 9998,
+   "width_mm": 350,
+   "length_mm": 200,
+   "price_currency_orig": "CNY",
+   "price_date": "2025-10",
+   "notes": "Child-size robot for homes and schools. Battery 48 V, 5.1 Ah, for up to 3 hours. The price is the maker's launch price in China in October 2025, as reported by the press; the US dealer Robotics Center asks $4,045.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://e.vnexpress.net/news/tech/tech-news/how-china-s-noetix-builds-a-humanoid-robot-cheaper-than-an-iphone-4957922.html",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "http://www.noetixrobotics.com/en/mobile/detail/Bumi",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "width_mm": 1,
+    "length_mm": 1
+   },
+   "flags": [
+    "doubt:price_usd"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "noetix_n2",
+   "vendor": "Noetix",
+   "name": "N2",
+   "category": "humanoid_legs",
+   "work_notes": "Chinese price: katadata.co.id. Specifications sit in the script the maker's page loads.",
+   "price_usd": 18000,
+   "price_orig": 18000,
+   "dof": 18,
+   "arm_dof": 4,
+   "width_mm": 520,
+   "length_mm": 230,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "card",
+   "notes": "Battery 48 V, 7.5 Ah, for 1 to 2 hours. 5 kg is what it carries while walking, not an arm rating. The price is from the US dealer Robotics Center, before shipping and tax; in China it went on sale in 2025 from 39,900 yuan, according to the press.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/noetix-n2-robot",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "http://www.noetixrobotics.com/en/mobile/detail/N2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0,
+    "dof": 1,
+    "arm_dof": 1,
+    "width_mm": 1,
+    "length_mm": 1
+   },
+   "flags": [],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "noetix_e1",
+   "vendor": "Noetix",
+   "name": "E1",
+   "category": "humanoid_legs",
+   "price_usd": 20500,
+   "price_orig": 20500,
+   "dof": 23,
+   "arm_dof": 5,
+   "width_mm": 490,
+   "length_mm": 320,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "card",
+   "notes": "Mid-size runner for schools, shops and shows. It walks on with up to 5 kg and moves at up to 3.5 m/s. It has 23 joints, or up to 28 with extra ones in the wrists and waist. The 10.6 Ah battery swaps in 5 seconds. The price is from the US dealer Robotics Center, before shipping and tax.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/noetix-e1-robot",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "http://www.noetixrobotics.com/en/mobile/detail/E1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0,
+    "dof": 1,
+    "arm_dof": 1,
+    "width_mm": 1,
+    "length_mm": 1
+   },
+   "flags": [],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "noetix_w1",
+   "vendor": "Noetix",
+   "name": "W1",
+   "category": "humanoid_wheels",
+   "work_notes": "54 active joints less 12 in the two hands = 42, face movements included. Specifications sit in the script the maker's page loads.",
+   "mass_kg": 75,
+   "height_mm": 1700,
+   "width_mm": 525,
+   "length_mm": 525,
+   "payload_kg": 2,
+   "reach_mm": 600,
+   "arm_dof": 5,
+   "hand_dof": 6,
+   "dof": 42,
+   "speed_mps": 1.2,
+   "runtime_h": 6,
+   "notes": "Lifelike receptionist with a silicone face that has 32 driven movements, on a wheeled base. The 54 powered joints include 32 for the face and neck, 5 for each arm and 6 for each hand. Each arm lifts 2 kg and works within a 600 mm half-sphere. It runs 6 hours at full load.",
+   "images": [],
+   "sources": [
+    {
+     "url": "http://www.noetixrobotics.com/en/mobile/detail/W1",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "dof": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof",
+    "doubt:reach_mm"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "fourier_gr_w",
+   "vendor": "Fourier",
+   "name": "GR-W",
+   "category": "humanoid_wheels",
+   "payload_kg": 8,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.fftai.com/en/grw",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "stanford_mobile_aloha",
+   "vendor": "Stanford Mobile ALOHA",
+   "name": "Mobile ALOHA",
+   "category": "wheeled_arm",
+   "work_notes": "Reach of the ViperX 300 6DOF, the follower arm it uses.",
+   "reach_mm": 750,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/vx300s.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "trossen_aloha_mobile_kit",
+   "vendor": "Trossen Robotics",
+   "name": "ALOHA Mobile kit",
+   "category": "wheeled_arm",
+   "work_notes": "Minimum-dimensions drawing: 1074.97 high with arms folded, 609 wide and 745.29 long at the casters; 538.53 wide without casters.",
+   "height_mm": 1075,
+   "width_mm": 609,
+   "length_mm": 745,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/aloha_docs/2.0/specifications.html",
+     "kind": "drawing",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0
+   },
+   "flags": [
+    "from_drawing:height_mm",
+    "from_drawing:width_mm",
+    "from_drawing:length_mm"
+   ]
+  },
+  {
+   "id": "interbotix_locobot_px100",
+   "vendor": "Trossen Robotics",
+   "name": "LoCoBot PincherX-100",
+   "category": "wheeled_arm",
+   "work_notes": "Top speed of the iRobot Create 3 base with its safety limits on; 0.46 m/s with them off.",
+   "speed_mps": 0.306,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://iroboteducation.github.io/create3_docs/api/safety/",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "speed_mps": 0
+   },
+   "flags": [
+    "derived:speed_mps"
+   ]
+  },
+  {
+   "id": "interbotix_locobot_wx200",
+   "vendor": "Trossen Robotics",
+   "name": "LoCoBot WidowX-200",
+   "category": "wheeled_arm",
+   "work_notes": "Top speed of the iRobot Create 3 base with its safety limits on; 0.46 m/s with them off.",
+   "speed_mps": 0.306,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://iroboteducation.github.io/create3_docs/api/safety/",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "speed_mps": 0
+   },
+   "flags": [
+    "derived:speed_mps"
+   ]
+  },
+  {
+   "id": "interbotix_locobot_wx250s",
+   "vendor": "Trossen Robotics",
+   "name": "LoCoBot WidowX-250 6DOF",
+   "category": "wheeled_arm",
+   "work_notes": "Top speed of the iRobot Create 3 base with its safety limits on; 0.46 m/s with them off.",
+   "speed_mps": 0.306,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://iroboteducation.github.io/create3_docs/api/safety/",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "speed_mps": 0
+   },
+   "flags": [
+    "derived:speed_mps"
+   ]
+  },
+  {
+   "id": "pal_robotics_kangaroo",
+   "vendor": "PAL Robotics",
+   "name": "KANGAROO",
+   "category": "humanoid_legs",
+   "work_notes": "2 torso + 2 x 6 leg + 2 x 7 arm. The maker prints 14 to 40 by configuration.",
+   "dof": 28,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://pal-robotics.com/robot/kangaroo/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "flags": [
+    "derived:dof"
+   ]
+  },
+  {
+   "id": "pal_robotics_tiago",
+   "vendor": "PAL Robotics",
+   "name": "TIAGo",
+   "category": "wheeled_arm",
+   "price_orig": 49900,
+   "price_currency_orig": "EUR",
+   "price_date": "2017-05-18",
+   "notes": "Reach and payload are without a hand or gripper. The price is the maker's own for the TIAGo Steel version in 2017; it publishes no current one.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://pal-robotics.com/tiago-steel-for-loan",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "pal_robotics_tiago_omni",
+   "vendor": "PAL Robotics",
+   "name": "TIAGo OMNI",
+   "category": "wheeled_arm",
+   "work_notes": "One battery lasts 4 to 5 h, two 8 to 10 h; the datasheet covers the whole TIAGo family without separate figures.",
+   "runtime_h": 4,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://pal-robotics.com/wp-content/uploads/2024/04/Datasheet-TIAGo.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:runtime_h"
+   ]
+  },
+  {
+   "id": "enabled_robotics_er_flex",
+   "vendor": "Enabled Robotics",
+   "name": "ER-FLEX",
+   "category": "wheeled_arm",
+   "payload_kg": 17.5,
+   "reach_mm": 1300,
+   "mass_kg": 229,
+   "height_mm": 836,
+   "width_mm": 580,
+   "length_mm": 800,
+   "speed_mps": 2,
+   "battery_Wh": 1630,
+   "runtime_h": 8,
+   "notes": "Universal Robots arm on a MiR250 base. Figures are with the strongest of the five arms, the UR15; the others carry 7.5 to 16 kg and reach 850 to 1750 mm. It weighs 209 to 229 kg depending on the arm; the higher figure is shown. Height is the top of the tower the arm stands on. The 8 hours are an estimate by the maker.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.enabled-robotics.com/_files/ugd/cbc0bc_6034fc5be6dc431a9b1f52ee2f4aa48e.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "mass_kg": 0,
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "from_drawing:height_mm"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "enabled_robotics_er_max_600_20",
+   "vendor": "Enabled Robotics",
+   "name": "ER-MAX 600-20",
+   "category": "wheeled_arm",
+   "work_notes": "The data sheet is a picture PDF, read by eye.",
+   "reach_mm": 1750,
+   "mass_kg": 460,
+   "height_mm": 926,
+   "width_mm": 910,
+   "length_mm": 1350,
+   "speed_mps": 2,
+   "battery_Wh": 1630,
+   "runtime_h": 4,
+   "notes": "Universal Robots UR20 arm on a MiR600 base, for heavy parts. Height is the top of the tower the arm stands on. Reach is without a tool. It also carries 380 kg on its deck. The 4 hours are an estimate by the maker.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.enabled-robotics.com/_files/ugd/cbc0bc_8581ab94320b4ce4a8ed0d4ab8b6a797.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "mass_kg": 0,
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "from_drawing:height_mm",
+    "read_from_image:reach_mm",
+    "read_from_image:mass_kg"
+   ]
+  },
+  {
+   "id": "enabled_robotics_er_max_600_30",
+   "vendor": "Enabled Robotics",
+   "name": "ER-MAX 600-30",
+   "category": "wheeled_arm",
+   "work_notes": "The data sheet is a picture PDF, read by eye.",
+   "reach_mm": 1300,
+   "mass_kg": 460,
+   "height_mm": 926,
+   "width_mm": 910,
+   "length_mm": 1350,
+   "speed_mps": 2,
+   "battery_Wh": 1630,
+   "runtime_h": 4,
+   "notes": "Universal Robots UR30 arm on a MiR600 base, for heavy parts. Height is the top of the tower the arm stands on. Reach is without a tool. It also carries 380 kg on its deck. The 4 hours are an estimate by the maker.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.enabled-robotics.com/_files/ugd/cbc0bc_8581ab94320b4ce4a8ed0d4ab8b6a797.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "mass_kg": 0,
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "from_drawing:height_mm",
+    "read_from_image:reach_mm",
+    "read_from_image:mass_kg"
+   ]
+  },
+  {
+   "id": "neobotix_emrox",
+   "vendor": "Neobotix",
+   "name": "EMROX",
+   "category": "wheeled_arm",
+   "payload_kg": 25,
+   "width_mm": 680,
+   "length_mm": 750,
+   "speed_mps": 2,
+   "notes": "A cobot arm, from Universal Robots for example, on a ROX base that comes with four kinds of drive. The arm carries up to 25 kg depending on the model, and the base up to 200 kg. Width and length are the smallest base, which is 607 mm high.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-emrox/index.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "sigrobotics_lekiwi",
+   "vendor": "SIGRobotics-UIUC",
+   "name": "LeKiwi",
+   "category": "wheeled_arm",
+   "work_notes": "The fastest of three preset driving speeds.",
+   "speed_mps": 0.3,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://huggingface.co/docs/lerobot/lekiwi",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "speed_mps": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "vectorwang_xlerobot",
+   "vendor": "XLeRobot (Vector Wang)",
+   "name": "XLeRobot",
+   "category": "wheeled_arm",
+   "work_notes": "'~12 kg', '10 hrs+', Anker C300 288 Wh; 'not designed for heavy lifting (over 1kg per arm)'.",
+   "mass_kg": 12,
+   "runtime_h": 10,
+   "battery_Wh": 288,
+   "payload_kg": 1,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://xlerobot.readthedocs.io/en/latest/index.html",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "runtime_h": 0,
+    "battery_Wh": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "doubt:payload_kg"
+   ]
+  },
+  {
+   "id": "aharobot",
+   "vendor": "AhaRobot project",
+   "name": "AhaRobot",
+   "category": "wheeled_arm",
+   "work_notes": "The comparison table counts 16 for AhaRobot and also 16 for Mobile ALOHA, which there includes grippers and base. Battery 24 V 20 Ah.",
+   "dof": 16,
+   "battery_Wh": 480,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://aha-robot.github.io",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "doubt:dof",
+    "dof_includes_hands",
+    "derived:battery_Wh"
+   ]
+  },
+  {
+   "id": "vulcan_robotics_sourccey",
+   "vendor": "Vulcan Robotics",
+   "name": "Sourccey",
+   "category": "wheeled_arm",
+   "work_notes": "Joints: 2 x 5 in the arms plus the lift (one linear actuator). 157.5 + 160 + 73 mm. 96 mm wheels at 60 rpm = 0.30 m/s. Store opened on 2026-12-22: a stuffed toy and a T-shirt only.",
+   "dof": 11,
+   "reach_mm": 390.5,
+   "speed_mps": 0.3,
+   "availability": "announced",
+   "notes": "Small open home robot with two arms on a lifting column. The maker lists no robot for sale in its store at the moment. Battery 12 V, 10 Ah. The base is round, 414 mm across. Reach is the sum of the upper arm, forearm and wrist, without the gripper. Speed is worked out from the wheel size and 60 turns a minute.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.sourccey.com/specs",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://vulcanrobotics.ai/store",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "reach_mm": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "derived:dof",
+    "derived:reach_mm",
+    "derived:speed_mps"
+   ],
+   "supersedes": {
+    "availability": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "sunday_memo",
+   "vendor": "Sunday",
+   "name": "Memo",
+   "category": "humanoid_wheels",
+   "height_mm": 1700,
+   "mass_kg": 77.1,
+   "notes": "Home robot on wheels, in a test programme with chosen households. It reaches 0.8 m forward and about 2.1 m up, drives at up to 1 m/s and recharges in an hour. It weighs 170 lb.",
+   "work_notes": "Same numbers as filed, now from the maker's own page (1.7 meters, 170 pounds) instead of a robot directory; the old note was out of date.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.sunday.ai/technology",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "converted_units"
+   ],
+   "supersedes": {
+    "height_mm": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "mass_kg": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "teledyne_flir_kobra",
+   "vendor": "Teledyne FLIR",
+   "name": "Kobra 725",
+   "category": "wheeled_arm",
+   "reach_height_mm": 3500,
+   "notes": "Heavy tracked robot for car bombs and rescue work. Its arm lifts up to 150 kg close in, and it carries 68 kg of extra equipment. It runs 4 to 10 hours. Height is with the arm folded; the raised arm reaches 3.5 m.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://defense.flir.com/defense-products/kobra-725/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "reach_height_mm": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "reach_height_mm": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "dexterity_mech",
+   "vendor": "Dexterity",
+   "name": "Mech",
+   "category": "wheeled_arm",
+   "work_notes": "65 lb per arm = 29.5 kg. The arms are Kawasaki RL030N, 8 axes.",
+   "payload_kg": 29.5,
+   "arm_dof": 8,
+   "dof": 16,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.dexterity.ai/blog/meet-the-mech",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://kawasakirobotics.com/?p=10107",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "arm_dof": 1,
+    "dof": 1
+   },
+   "flags": [
+    "converted_units",
+    "derived:dof",
+    "payload_is_maximum"
+   ]
+  },
+  {
+   "id": "spirit_ai_moz1",
+   "vendor": "Spirit AI",
+   "name": "Moz1",
+   "category": "humanoid_wheels",
+   "height_mm": 1600,
+   "dof": 26,
+   "notes": "Industrial humanoid with force control in the whole body, at work on battery lines at CATL. It recharges itself in about an hour. The maker does not print its size, weight or payload; the height and the 26 joints come from a robot directory.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/moz1/",
+     "kind": "aggregator",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "dof": 0
+   },
+   "flags": [
+    "aggregator_source:height_mm",
+    "aggregator_source:dof",
+    "doubt:height_mm"
+   ],
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "trossen_mobile_ai",
+   "vendor": "Trossen Robotics",
+   "name": "Mobile AI",
+   "category": "wheeled_arm",
+   "work_notes": "Drawing: 538.53 mm without casters, 629 mm across the casters; the filed length (742) already includes the casters.",
+   "width_mm": 629,
+   "notes": "Two-arm robot with leader arms on the same frame for teaching. It costs $33,695.95 without a laptop and $40,025.80 with one. Size is with the arms folded and the casters at their narrowest; the frame alone is 539 mm wide. The arms reach up to 2128 mm high. Weight is 250 lb. Speed is that of the driving base, and reach is measured from the arm's base.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/mobile_ai.html",
+     "kind": "drawing",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0
+   },
+   "flags": [
+    "from_drawing:width_mm"
+   ],
+   "supersedes": {
+    "width_mm": "reviews/20261222c_robots-a_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
+   }
+  }
+ ],
+ "corrections": [
+  {
+   "id": "unitree_h2_plus",
+   "field": "price_usd",
+   "was": 84760,
+   "now": 240000,
+   "why": "84,760 was the version with simple grippers; the same dealer's version N names the SharpaWave hands this record describes"
+  },
+  {
+   "id": "unitree_h2_plus",
+   "field": "price_orig",
+   "was": 84760,
+   "now": 240000,
+   "why": "84,760 was the version with simple grippers; the same dealer's version N names the SharpaWave hands this record describes"
+  },
+  {
+   "id": "unitree_h2_plus",
+   "field": "notes",
+   "was": "The price is a US dealer's, for an H2 Plus with the Thor computer and two simple grippers; the Sharpa hands cost extra.",
+   "now": "The price is from the US dealer Robotics Center, with the Thor computer and Sharpa hands, before shipping and tax; with two simple grippers instead it costs $84,760.",
+   "why": "price changed to the version with the Sharpa hands"
+  },
+  {
+   "id": "neura_robotics_4ne1_gen_3",
+   "field": "price_orig",
+   "was": 98000,
+   "now": null,
+   "why": "NEURA's figure is an estimate for the later Gen 3.5, not a price of Gen 3; kept in the notes only"
+  },
+  {
+   "id": "neura_robotics_4ne1_gen_3",
+   "field": "price_currency_orig",
+   "was": "EUR",
+   "now": null,
+   "why": "NEURA's figure is an estimate for the later Gen 3.5, not a price of Gen 3; kept in the notes only"
+  },
+  {
+   "id": "neura_robotics_4ne1_gen_3",
+   "field": "price_date",
+   "was": "2026-12-22",
+   "now": null,
+   "why": "NEURA's figure is an estimate for the later Gen 3.5, not a price of Gen 3; kept in the notes only"
+  },
+  {
+   "id": "neura_robotics_4ne1_gen_3",
+   "field": "price_route",
+   "was": "card",
+   "now": null,
+   "why": "NEURA's figure is an estimate for the later Gen 3.5, not a price of Gen 3; kept in the notes only"
+  },
+  {
+   "id": "neura_robotics_4ne1_gen_3",
+   "field": "notes",
+   "was": "The price is NEURA's own estimate for the updated Gen 3.5, before tax and shipping; a refundable 100 euro deposit reserves one.",
+   "now": "NEURA shows no price for it; for the updated Gen 3.5 it estimates 98,000 euros before tax and shipping.",
+   "why": "price removed from the record"
+  },
+  {
+   "id": "trossen_aloha_mobile_kit",
+   "field": "width_mm",
+   "was": 539,
+   "now": 609,
+   "why": "539 leaves the casters out while the filed length includes them; the drawing gives 609 across the casters"
+  },
+  {
+   "id": "trossen_mobile_ai",
+   "field": "width_mm",
+   "was": "539 (on file)",
+   "now": 629,
+   "why": "record added by the checker: same caster mistake as the ALOHA Mobile kit"
+  },
+  {
+   "id": "vulcan_robotics_sourccey",
+   "field": "dof",
+   "was": 10,
+   "now": 11,
+   "why": "the powered lift was left out; other robots here count it"
+  },
+  {
+   "id": "engineai_pm01_education",
+   "field": "price_date",
+   "was": "2025-01",
+   "now": "2024-12",
+   "why": "the cited article is dated 25 December 2024"
+  },
+  {
+   "id": "engineai_pm01_education",
+   "field": "notes",
+   "was": "launch price in China in early 2025",
+   "now": "launch price in China in December 2024",
+   "why": "article date"
+  },
+  {
+   "id": "unitree_g1_edu",
+   "field": "notes",
+   "was": "versions with hands cost $53,800 to $73,800.",
+   "now": "versions with more joints or with hands mostly cost more, up to about $80,000.",
+   "why": "the dealer's list runs from $42,560 to $79,705 without the teleoperation bundles"
+  },
+  {
+   "id": "unitree_go2_d1",
+   "field": "notes",
+   "was": "Size, speed and 2 to 4 hours of running are the bare Go2 EDU, standing.",
+   "now": "Size (standing), speed and running time (2 to 4 hours) are those of the Go2 EDU without the arm.",
+   "why": "unclear sentence"
+  },
+  {
+   "id": "pal_robotics_tiago",
+   "field": "notes",
+   "was": "in 2017, before tax; it",
+   "now": "in 2017; it",
+   "why": "the page says 'excluding taxes' about the rental fee, not about this price"
+  },
+  {
+   "id": "dexterity_mech",
+   "field": "flags",
+   "was": null,
+   "now": "payload_is_maximum added",
+   "why": "the maker says 'up to' 65 lb per arm"
+  }
+ ]
+}

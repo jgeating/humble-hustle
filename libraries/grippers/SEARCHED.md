@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-7 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+9 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -10,7 +10,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 |---|---|---|---|---|---|---|---|---|
 | marketplaces | not searched | 0 | – | – | 0 | 0 | 0 | – |
 | makers-cobot | searched | 1 | chatgpt | 2026-12-18 | 43 | 6 | 41 | no |
-| hands | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-22 | 381 | 59 | 119 | no |
+| hands | searched | 4 | claude-subagent (claude-opus-5-6) | 2026-12-22 | 626 | 61 | 119 | no |
 | makers-industrial | searched | 1 | chatgpt | 2026-12-18 | 200 | 22 | 211 | no |
 | makers-asia | searched | 1 | chatgpt | 2026-12-18 | 60 | 11 | 95 | no |
 | open-designs | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-22 | 14 | 7 | 10 | no |
@@ -35,16 +35,19 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 | host | why (latest) | when | drops |
 |---|---|---|---|
-| aifitlab.com | HTTP 429 | 2026-12-22 | 1 |
+| aifitlab.com | 429, host stopped; prices come from its listing page read earlier | 2026-12-22 | 2 |
 | aiwiki.ai | 429 | 2026-12-22 | 1 |
-| assets.robotiq.com | network error, no HTTP response | 2026-12-18 | 1 |
+| assets.robotiq.com | no answer; the same manuals were read on blog.robotiq.com | 2026-12-18, 2026-12-22 | 2 |
 | automate.org | 403 | 2026-12-22 | 1 |
+| autonews.gasgoo.com | 403 | 2026-12-22 | 1 |
 | barrett.com | 404; only logo image found | 2026-12-21 | 1 |
 | cryptobriefing.com | HTTP 403 | 2026-12-22 | 1 |
 | daimonrobotics.com | no answer | 2026-12-22 | 1 |
 | dh-robotics.com | 403 to automated fetch | 2026-12-18, 2026-12-21 | 2 |
 | digtaitechwarehouse.com | 403 | 2026-12-18 | 1 |
 | docs.rs-online.com | 403 | 2026-12-18 | 1 |
+| electronics360.globalspec.com | 403 | 2026-12-22 | 1 |
+| eweek.com | 403 | 2026-12-22 | 1 |
 | festo.com | 403 | 2026-12-18 | 1 |
 | fftai.com | 404, hand pages removed | 2026-12-22 | 1 |
 | geeky-gadgets.com | HTTP 403 | 2026-12-22 | 1 |
@@ -53,15 +56,21 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | humanoidroboticstechnology.com | HTTP 403 | 2026-12-22 | 1 |
 | ia.omron.com | 403 | 2026-12-18 | 1 |
 | iawpcontupl.s3.us-west-2.amazonaws.com | 403 | 2026-12-18 | 1 |
-| knoxlabs.com | HTTP 429 | 2026-12-22 | 1 |
+| knoxlabs.com | 429. Three more pages of that store (RH8D, RH8D with force sensors, GAOSHAN S1) were fetched by the same batch before it was stopped; nothin | 2026-12-22 | 3 |
 | linkerbot.cn | no product text or photos in static HTML | 2026-12-21 | 1 |
 | media-pim.rubix.com | 403 | 2026-12-18 | 1 |
+| robotis.us | 429 when re-opened by the checker; the price was compared only with the page copy saved by the researcher | 2026-12-22 | 1 |
 | robotshop.com | and  refused in round one, not opened again | 2026-12-18, 2026-12-22 | 3 |
+| scan.co.uk | 403 | 2026-12-22 | 1 |
 | schmalz.com | login required for store pricing, product specifications public | 2026-12-18 | 1 |
 | scmp.com | HTTP 403 | 2026-12-22 | 1 |
+| seeedstudio.com | 403 | 2026-12-22 | 1 |
 | shop.elephantrobotics.com | 429 | 2026-12-18 | 1 |
 | smcusa.com | GPTBot disallowed, stopped at robots.txt | 2026-12-18 | 1 |
 | smcworld.com | GPTBot disallowed, stopped at robots.txt | 2026-12-18 | 1 |
+| sourcing.hktdc.com | 403 | 2026-12-22 | 1 |
+| store.clearpathrobotics.com | 429 | 2026-12-22 | 1 |
+| technode.global | 403 | 2026-12-22 | 1 |
 | thepneumaticstore.com | HTTP 409 for this listing | 2026-12-18 | 1 |
 | therobotreport.com | HTTP 403 | 2026-12-22 | 1 |
 | thinkbotsolutions.com | 429 | 2026-12-18 | 1 |
@@ -90,6 +99,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-grippers_20261222**: 306 pages, 98 new records, saturated no. Famous makers' whole current ranges from their own pages; smaller makers through one authorised distributor. Not saturated: ZWHAND, Fourier, XPeng, UBTECH and Galbot remain.
   Queries (58): sharpa.com · wuji.tech and docs.wuji.tech · shadowrobot.com · psyonic.io · allegrohand.com · en.inspire-robots.com · linkerbot.cn · unitree.com hand pages · agilink-ai.com · brainco.tech · paxini.com and mall.paxini.com · robotera.com · dex-robot.com · tesollo.com · 1x.tech · figure.ai · bostondynamics.com · proception.ai · mimicrobotics.com · agile-robots.com · clonerobotics.com · sanctuary.ai · barrett.com · qbrobotics.com · orcahand.com · leaphand.com (v1, v2, v2-adv) · ruka-hand.github.io · docs.robotis.com, robotis.us · dexmate.com · docs.trossenrobotics.com · docs.pollen-robotics.com · franka.de · roboticscenter.ai store (sitemap and about 110 product pages) · Tesla Optimus V3 hand specifications · Figure 03 hand specifications · 1X NEO hand 25 degrees of freedom · Boston Dynamics GR2 and GR3 gripper · Proception ProHand specifications · new dexterous hands 2026 · ROBOTERA XHAND 1 Pro-U specifications · ROBOTIS HX5-D20 specifications · TetherIA Aero Hand Open specifications · Kinova Gen3 lite, KG-2, KG-3 gripper specifications · Clone Robotics hand specifications · OYMotion ROHand parameters · Xynova Flex 1, ZWHAND, Galbot hands · Daimon DM-Hand1 specifications · Genesis AI hand · Tesla Optimus 22 degrees of freedom hand 2024 · Figure 02 hand 16 degrees of freedom · XPeng IRON, Apollo, Digit, Fourier FDH-6 hands · Franka Hand product manual · SCHUNK SVH datasheet · Meta Digit Plexus, Amazon research hand · ZWHAND B17 A17 specifications · Trossen WidowX AI, ARX X5, UMI gripper opening and force · Daimon, XPeng, Galbot, UBTECH official hands · robot hand start-ups raising over 100 million dollars 2026
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-grippers_20261222**: 75 pages, 21 new records, saturated no. Second round on the checker's list of missing famous makers and models.
+  Queries (1): see searched
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_round3-hands-a_20261222**: 95 pages, 0 new records, saturated no. Third round: second check of 30 records and gap filling for half of the makers.
+  Queries (1): see searched
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_round3-hands-b_20261222**: 150 pages, 0 new records, saturated no. Second check and gap filling only, no new products.
   Queries (1): see searched
 
 ### makers-industrial (searched)

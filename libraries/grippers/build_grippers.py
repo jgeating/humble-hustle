@@ -24,6 +24,7 @@ TEXT_FIELDS = ["family", "country", "comm", "interface", "sensing", "ip_rating",
 PLAUSIBLE = {"n_fingers": (1, 6), "dof": (0, 30), "joints": (0, 40), "stroke_mm": (0.1, 2000), "grip_force_N": (0.1, 50000), "grip_force_peak_N": (0.1, 100000), "payload_kg": (0.001, 1000), "closing_time_s": (0.005, 30), "mass_kg": (0.005, 200), "repeatability_mm": (0.001, 5), "voltage_V": (3, 600), "price_usd": (1, 1_000_000)}
 COMMERCIAL = {"price_usd"}                           # fields that may differ between sellers without a conflict flag
 KEY_FIELDS = ("stroke_mm", "grip_force_N", "mass_kg")
+SAME = {"robotiq:hande": "robotiq:hande50mm"}       # one product under two names
 AGREE = 0.05                                         # relative difference that counts as a conflict
 # Every contributor's drops, each in its own folder libraries/grippers/drops/<agent>/ (read here, never edited).
 DROP_GLOBS = [os.path.join(HERE, "drops", a, "*.json") for a in ("claude", "gemini", "chatgpt")]
@@ -39,7 +40,9 @@ def clean(raw, drop):
 def dup_key(r):
     """Vendor (first word) + model, punctuation-free: two drops naming one product merge."""
     v = rec.slug(r["vendor"]).split("_")[0]
-    return v + ":" + rec.slug(re.sub(r"\(.*?\)", " ", r["name"])).replace(v, "").replace("_", "")
+    name = re.sub(r"\((?!\d+ DoF).*?\)", " ", r["name"])   # "(15 DoF)" and "(20 DoF)" are two hands, other brackets are remarks
+    k = v + ":" + rec.slug(name).replace(v, "").replace("_", "")
+    return SAME.get(k, k)
 
 
 def merge_dup(base, new):

@@ -62,9 +62,13 @@ def merge(base, new, num_fields, text_fields, commercial, agree_tol, basis_field
     for f, ref in sup.items():  # a correction against a review finding replaces the value and clears its stale flags
         base.setdefault("superseded", []).append({"field": f, "was": base.get(f), "by": new["drops"][0], "ref": ref})
         base[f] = new.get(f)
+        (base.get("field_src") or {}).pop(f, None)   # the old source backed the old value
         if isinstance(nsrc0.get(f), int):
             base.setdefault("field_src", {})[f] = nsrc0[f] + off
+        stale = {f"doubt:{f}", "payload_is_maximum" if f == "payload_kg" else ""}   # said about the old value; the correction files its own
+        base["flags"] = [x for x in base["flags"] if x not in stale]
         base["flags"] = [x for x in base["flags"] if not (x.startswith(f"conflict:{f}:") or x.split(":")[2:3] == [f])]
+    base["flags"] = [x for x in base["flags"] if not (sup and x in (new.get("clears") or []))]   # flags a correction settles by name
     # order-independent: when the correction was loaded first (base), the older value arriving now is the superseded one
     bsup = {f: ref for f, ref in (base.get("supersedes") or {}).items() if isinstance(ref, str) and ref.startswith("reviews/")}
     for f, ref in bsup.items():

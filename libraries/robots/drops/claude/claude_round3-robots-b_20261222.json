@@ -1,0 +1,1248 @@
+{
+ "drop": "claude_round3-robots-b_20261222",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-22",
+ "searched": [
+  "Booster K1 and T2 prices",
+  "AgiBot X2, A2 and G2 prices",
+  "Galbot G1, S1 and ET1 prices",
+  "DR02, Astribot S1, Dobot Atom prices",
+  "UBTECH Walker S2 and Tienkung prices",
+  "Dobot Atom size and load",
+  "Mirokai size, load and price",
+  "Spot with arm price",
+  "PUDU D7, FlashBot Arm, KEENON XMAN-R1 prices",
+  "Leju Kuavo 4 Pro and Roban 2",
+  "Digit load, speed, runtime, price",
+  "Reachy 2 price and speed",
+  "Cobot Magic price and size",
+  "K-Bot specifications",
+  "Moxi price and load",
+  "Robotera, Tienkung and K1 prices (Chinese)",
+  "Figure 02 and 03 joints and reach",
+  "Kepler K2 price",
+  "Sprout price and load",
+  "X-Humanoid prices (Chinese)",
+  "Modular ALOHA and Scout Mini Cobot price",
+  "Franka mobile robot weight and price",
+  "Walker S1 joints and speed",
+  "Walker Tienkung user guide",
+  "Quanta X2, Galbot S1, Astribot S1 prices (Chinese)",
+  "Hexagon AEON",
+  "JetRover and ROSMASTER X3 PLUS load and reach",
+  "product sitemaps of openelab.io, aifitlab.com, maverickdrone.com"
+ ],
+ "blocked": [
+  "https://www.dobot-robots.com: connection reset in rounds one and two; not tried again",
+  "https://technode.global: refused (403); not retried",
+  "https://globaldronehq.com: refused (429); not retried",
+  "https://community.robotshop.com: refused (403); not retried",
+  "https://www.scmp.com: refused (403); not retried",
+  "https://www.maverickdrone.com: rate limited (429) after five product pages; stopped",
+  "https://aifitlab.com: rate limited (429) after seven product pages; stopped",
+  "https://gcn.com: 444, not retried",
+  "https://pollen-robotics.com Reachy 2 PDF data sheets: 404",
+  "https://www.kscale.dev, https://docs.kscale.dev: no answer",
+  "https://www.therobotreport.com: refused (403); not retried"
+ ],
+ "leads": [
+  {
+   "name": "Astribot T1",
+   "url": "https://m.sohu.com/a/1028876708_100016644/",
+   "why_not_ingested": "new cheaper robot from the maker of the S1, reported from CNY 89,900; seen only in search results"
+  },
+  {
+   "name": "Walker S2 product manual",
+   "url": "https://a.storyblok.com/f/298593/x/3ca9617eee/walker-s2-product-manual1011.pdf",
+   "why_not_ingested": "sits on the file host of rbtx.com, which refused; may hold reach, load and runtime"
+  },
+  {
+   "name": "Reseller prices at AiFitLab for Galbot G1 and S1, Robotera L7 and Q5, Dobot Atom, PUDU D7",
+   "url": "https://aifitlab.com/",
+   "why_not_ingested": "rate limited before these pages; the D7 2.0 is listed at 237,000 USD while a search result shows the D7 at 24,300 USD, so neither was filed"
+  },
+  {
+   "name": "Booster K1 and AgiBot G2 at Maverick",
+   "url": "https://www.maverickdrone.com/",
+   "why_not_ingested": "rate limited before these pages"
+  },
+  {
+   "name": "Devanthro is now Plim Robotics",
+   "url": "https://www.devanthro.com/",
+   "why_not_ingested": "banner on the maker page; new site not opened"
+  }
+ ],
+ "records": [
+  {
+   "id": "agibot_a2_ultra",
+   "vendor": "AgiBot",
+   "name": "A2 Ultra",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.maverickdrone.com/products/agibot-a2-ultra",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "price_orig": 119999,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "price_usd": 119999,
+   "notes": "Max arm load about 2 kg. Runtime 1.5 h+ walking, 3 h standing. Battery 14.4 Ah, voltage not stated. Price is the list price of Maverick, a US dealer authorised by AgiBot; the final price is by quote. Other resellers list it from $49,999 to EUR 153,299 with tax.",
+   "work_notes": "aifitlab.com lists 49,999 USD, openelab.io 153,298.95 EUR incl. VAT. The 2 kg is printed as maximum arm load."
+  },
+  {
+   "id": "agibot_a2_lite",
+   "vendor": "AgiBot",
+   "name": "A2 Lite",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/agibot-a2-lite-robot",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "price_orig": 44500,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "price_usd": 44500,
+   "notes": "No hands. Max arm load about 2 kg. Runtime 1.5 h+ walking, 4.5 h standing. The picture shows the A2 Ultra. Price is from the reseller AiFitLab; OpenELAB in Germany asks EUR 59,849 with tax."
+  },
+  {
+   "id": "agibot_a3",
+   "vendor": "AgiBot",
+   "name": "A3",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.maverickdrone.com/products/agibot-a3-series",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "price_orig": 95999,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "price_usd": 95999,
+   "notes": "Performance/entertainment humanoid. 'Maximum endurance' 10 h, dual hot-swap batteries. Price is the list price of Maverick, a US dealer authorised by AgiBot; the final price is by quote. Another reseller lists it at $64,999."
+  },
+  {
+   "id": "agibot_a3_ultra",
+   "vendor": "AgiBot",
+   "name": "A3 Ultra",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.maverickdrone.com/products/agibot-a3-series",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "price_orig": 133999,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "price_usd": 133999,
+   "notes": "Top version of AgiBot's full-size humanoid, launched in November 2026 to work around the clock: two batteries that swap in 10 seconds, self-charging, all-round vision and centimetre positioning. The page says up to 21 joints per hand, the brochure up to 20. Price is the list price of Maverick, a US dealer authorised by AgiBot; the final price is by quote. Another reseller lists it at $89,999."
+  },
+  {
+   "id": "agibot_x2_neo",
+   "vendor": "AgiBot",
+   "name": "X2 Neo",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.maverickdrone.com/products/agibot-x2-series-fully-intelligent-agile-humanoid-robot",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "price_orig": 42199,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "price_usd": 42199,
+   "notes": "Speed 2 m/s measured in the lab, typically 0.8 m/s or less. Reach excludes end effector. Battery about 500 Wh, runtime about 2 h walking at 0.5 m/s. Price is the list price of Maverick, a US dealer authorised by AgiBot; the final price is by quote. OpenELAB in Germany asks EUR 31,499 with tax."
+  },
+  {
+   "id": "agibot_x2_ultra",
+   "vendor": "AgiBot",
+   "name": "X2 Ultra",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.maverickdrone.com/products/agibot-x2-series-fully-intelligent-agile-humanoid-robot",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "price_orig": 67999,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "price_usd": 67999,
+   "notes": "Speed 2 m/s measured in the lab, typically 0.8 m/s or less. Reach excludes end effector. Battery about 500 Wh, runtime about 2 h walking at 0.5 m/s. Price is the list price of Maverick, a US dealer authorised by AgiBot; the final price is by quote. OpenELAB in Germany asks EUR 52,499 with tax."
+  },
+  {
+   "id": "agibot_x2_edu",
+   "vendor": "AgiBot",
+   "name": "X2 EDU",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.maverickdrone.com/products/agibot-x2-series-fully-intelligent-agile-humanoid-robot",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "price_orig": 55599,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "price_usd": 55599,
+   "notes": "The X2 for schools and training centres, made to be taken apart and rebuilt, with open control software. 3 kg is the most one hand can hold. Price is the list price of Maverick, a US dealer authorised by AgiBot; the final price is by quote. Another reseller lists it at $39,999."
+  },
+  {
+   "id": "agibot_g2",
+   "vendor": "AgiBot",
+   "name": "G2",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://openelab.io/products/agibot-g2-wheeled-humanoid-robot",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "price_includes_vat_19pct"
+   ],
+   "price_orig": 178498.95,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "notes": "The maker counts 25 joints, three of them in the driving base, which are left out here. The height adjusts from 1,225 to 1,795 mm. Price is from the reseller OpenELAB in Germany and includes 19 % tax."
+  },
+  {
+   "id": "booster_robotics_t2",
+   "vendor": "Booster Robotics",
+   "name": "T2",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.maverickdrone.com/collections/land/products/booster-t2",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd"
+   ],
+   "price_orig": 35999,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "price_usd": 35999,
+   "notes": "Maximum dual-arm payload 10 kg. Battery 48 V x 10 Ah. Price is for the education version without hands at Maverick, a US dealer; versions with grippers or hands run to $136,999.",
+   "work_notes": "Variant T2 EDU E1."
+  },
+  {
+   "id": "booster_robotics_k1_geek",
+   "vendor": "Booster Robotics",
+   "name": "K1 Geek",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticstomorrow.com/news/2025/10/30/booster-robotics-unveils-booster-k1-ushering-in-the-era-of-embodied-agents/25748/",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd"
+   ],
+   "price_orig": 5999,
+   "price_currency_orig": "USD",
+   "price_date": "2025-10-30",
+   "price_route": "card",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "price_usd": 5999,
+   "notes": "2 Ah battery, about 20 min walking at 1.1 m/s. Height and mass approximate. Price is the maker's launch price of October 2025; resellers now ask more.",
+   "work_notes": "From the maker press release. switch-science.com lists 1,555,400 JPY incl. tax."
+  },
+  {
+   "id": "galbot_et1",
+   "vendor": "Galbot",
+   "name": "ET1",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://pandaily.com/galbot-et1-bipedal-humanoid-price-79000-yuan-three-versions",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd"
+   ],
+   "price_orig": 79000,
+   "price_currency_orig": "CNY",
+   "price_date": "2026-10-02",
+   "price_route": "card",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "notes": "Galbot's first robot with legs: a small, human-like entertainer for shows and shops. The standard version costs CNY 79,000 in China; the higher ones, which can be taught new skills, cost CNY 139,000 and 179,000. Prices are as reported by the press in October 2026."
+  },
+  {
+   "id": "deep_robotics_dr02",
+   "vendor": "Deep Robotics",
+   "name": "DR02",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/robot/products/deep-robotics-dr02-robot",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd"
+   ],
+   "price_orig": 180000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "price_usd": 180000,
+   "notes": "Standard version, IP66. Reach is the arm length without the end effector. 'Continuous payload 10 kg', per arm not stated. Max operating speed 1 m/s; 4 m/s tested. Price is from the reseller AiFitLab, which prints the joint count of the Pro version, so it may be for that one."
+  },
+  {
+   "id": "dobot_atom_max",
+   "vendor": "Dobot",
+   "name": "Atom Max",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://openelab.io/products/dobot-atom-max-research-humanoid",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "price_includes_vat_19pct",
+    "doubt:height_mm",
+    "doubt:mass_kg",
+    "doubt:reach_mm",
+    "doubt:payload_kg",
+    "doubt:speed_mps"
+   ],
+   "height_mm": 1650,
+   "mass_kg": 58,
+   "reach_mm": 600,
+   "payload_kg": 3.5,
+   "speed_mps": 1.5,
+   "price_orig": 94963,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "notes": "Size, weight, arm length and load are as printed by the reseller OpenELAB in Germany, whose regular price is for the research version without hands and includes 19 % tax; it was on sale at EUR 86,655.40 in December 2026. The weight is without hands.",
+   "work_notes": "Maker site not reachable. EDU version 107,456.95 EUR.",
+   "clears": [
+    "dof_includes_hands"
+   ]
+  },
+  {
+   "id": "franka_mobile_fr3_duo",
+   "vendor": "Franka Robotics",
+   "name": "Mobile FR3 Duo",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://franka.de/hubfs/Prototype%20Manual%20and%20Datasheets%20_Mobile%20FR3%20Duo_R04245_EN.pdf?hsLang=en",
+     "kind": "manual",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://openelab.io/a/s/products/franka-mobile-fr3-duo-vision-manipulation-kit",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "battery_Wh": 0,
+    "dof": 0,
+    "price_orig": 1,
+    "price_usd": 1
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "derived:dof",
+    "price_includes_vat_19pct"
+   ],
+   "height_mm": 1461,
+   "mass_kg": 225,
+   "battery_Wh": 2112,
+   "dof": 15,
+   "supersedes": {
+    "dof": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "work_notes": "Manual: 18 degrees of freedom less 3 of the base; the lift was missing from the 14 on file. Battery 48 V x 44 Ah. Manual prints 1.5 m/s and base payload 125 kg, page and two-pager 1.75 m/s and 100 kg. The note called the 100 kg base payload a base mass.",
+   "price_orig": 139230,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "notes": "Early-access prototype: two seven-joint arms on a lift, on a base that drives in any direction. The size and weight are for the whole robot; the manual says the base can carry 125 kg and drive at 1.5 m/s, the product leaflet says 100 kg and 1.75 m/s. Price is a pre-order at the reseller OpenELAB in Germany and includes 19 % tax."
+  },
+  {
+   "id": "agilex_cobot_magic",
+   "vendor": "AgileX Robotics",
+   "name": "COBOT MAGIC",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.generationrobots.com/en/404223-cobot-magic-remotely-operated-platform.html",
+     "kind": "store",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "speed_mps": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:speed_mps"
+   ],
+   "price_orig": 52000,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-22",
+   "price_route": "distributor",
+   "supersedes": {
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "notes": "Two PiPER arms copy two leader arms that a person moves, on a two-wheel-drive base. Reach and load are those of the PiPER arm. Price is the starting price at the French dealer Generation Robots, without tax. The speed is that of the base.",
+   "speed_mps": 1.6,
+   "work_notes": "685 x 570 x 155 mm and 28-30 kg on the dealer page are the base alone: not filed."
+  },
+  {
+   "id": "kepler_forerunner_k2",
+   "vendor": "Kepler",
+   "name": "Forerunner K2",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticstomorrow.com/news/2025/09/26/worlds-first-commercially-available-hybrid-architecture-humanoid-robot-moves-into-mass-production-kepler-marks-the-start-of-a-new-industrial-era/25602/",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "price_converted_cny"
+   ],
+   "price_usd": 34444.44,
+   "supersedes": {
+    "price_usd": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "price_orig": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "price_currency_orig": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "price_date": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "price_orig": 248000,
+   "price_currency_orig": "CNY",
+   "price_date": "2025-09-26",
+   "notes": "Also known as the K2 Bumblebee, a factory humanoid whose legs use roller screws. The basic version has 30 joints and no powered hands. The maker gave a price of CNY 248,000 per robot when series production began in September 2025, without naming the version. The development versions add two 11-joint hands (52 joints in all), wrist force sensors and a 100 TOPS computer; the one on wheels weighs 135 kg. It charges in 1 hour.",
+   "work_notes": "Maker's release gives RMB 248,000; the 30,000 USD on file was a rounded press figure.",
+   "clears": [
+    "doubt:price_usd"
+   ]
+  },
+  {
+   "id": "fauna_robotics_sprout",
+   "vendor": "Fauna Robotics",
+   "name": "Sprout",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://cdn.prod.website-files.com/6931911db0300aa6e7e3fc81/696669bbc6fffe2c49ba9413_Sprout_Specifications.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://dealroom.co/news/125090-fauna-s-50k-sprout-humanoid-aims-to-bring-developer-ready-robots-into-re/",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "price_orig": 1,
+    "price_usd": 1
+   },
+   "flags": [
+    "doubt:reach_mm",
+    "doubt:price_usd"
+   ],
+   "payload_kg": 0.7,
+   "reach_mm": 480,
+   "work_notes": "Rated (indefinite) load per arm, forward raise. Nominal 1.75 kg under 90 s, max 3.7 kg under 10 s. Bent elbow: 1.1 / 5 / 11.2 kg.",
+   "price_orig": 50000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-02-01",
+   "price_route": "rfq",
+   "price_usd": 50000,
+   "notes": "Small, soft-shelled humanoid from New York meant to be safe around people, with moving eyebrows. A developer platform; battery and grippers are included. It runs 3 to 3.5 hours on a swappable battery. One arm held out in front can carry 0.7 kg for as long as needed and 3.7 kg for ten seconds. The arm is 480 mm long. Price is about $50,000 according to the press; the maker does not print one.",
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "pollen_robotics_reachy_2",
+   "vendor": "Pollen Robotics",
+   "name": "Reachy 2",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.deeplearning.ai/the-batch/hugging-face-acquires-pollen-robotics-launches-reachy-2-robot-for-open-source-research",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/general/",
+     "kind": "manual",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/mobile-base/",
+     "kind": "manual",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0,
+    "reach_mm": 1,
+    "runtime_h": 2
+   },
+   "flags": [
+    "doubt:price_usd",
+    "derived:reach_mm",
+    "read_from_image:reach_mm",
+    "doubt:runtime_h"
+   ],
+   "price_orig": 70000,
+   "price_currency_orig": "USD",
+   "price_date": "2025-04-23",
+   "price_route": "rfq",
+   "price_usd": 70000,
+   "notes": "Open hardware and software from the French company Hugging Face bought in 2025. The height adjusts from 1,360 to 1,660 mm and the weight is up to 50 kg. Reach is from shoulder to wrist; the gripper adds 160 mm. The runtime is the maker's figure for the driving base; the press says about 10 hours. Price is as reported by the press.",
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "reach_mm": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "reach_mm": 560,
+   "work_notes": "Drawing: 28 + 28 cm from shoulder to wrist; the 720 mm on file runs to the fingertip. Runtime is the base's battery life; the press says about 10 h.",
+   "runtime_h": 8
+  },
+  {
+   "id": "k_scale_labs_k_bot",
+   "vendor": "K-Scale Labs",
+   "name": "K-Bot",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.rs-online.com/designspark/k-scale-labs-launches-k-bot-americas-first-open-source-humanoid-robot",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://mikekalil.com/blog/k-scale-labs-shuts-down/",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "runtime_h": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:payload_kg",
+    "doubt:runtime_h",
+    "doubt:price_usd",
+    "doubt:height_mm",
+    "doubt:mass_kg"
+   ],
+   "height_mm": 1400,
+   "mass_kg": 34,
+   "payload_kg": 10,
+   "runtime_h": 4,
+   "price_usd": 8999,
+   "price_orig": 8999,
+   "price_currency_orig": "USD",
+   "price_date": "2025-07-18",
+   "notes": "Open hardware and software. The maker closed in November 2025, cancelled the open orders and refunded deposits, so only the published design remains. The finished robot had been offered at $8,999 for the first 100. Figures are from launch coverage. The arms lift about 10 kg, not said to be per arm.",
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "price_route": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "work_notes": "Closure confirmed on mikekalil.com, which reproduces the founder's email. Availability left as open_design.",
+   "price_route": "card"
+  },
+  {
+   "id": "i2rt_linearbot",
+   "vendor": "i2RT Robotics",
+   "name": "LinearBot",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://i2rt.com/products/yam-6-dof-arm",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:payload_kg",
+    "derived:reach_mm"
+   ],
+   "payload_kg": 2,
+   "reach_mm": 750,
+   "notes": "Price USD 18999 to 21599 by arm option; battery not included. Lift travel 1000 mm at up to 300 mm/s. Reach and load are those of one standard YAM arm.",
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "work_notes": "Pro and Ultra arm options carry more (Ultra 4 kg)."
+  },
+  {
+   "id": "i2rt_linearbot_yam7",
+   "vendor": "i2RT Robotics",
+   "name": "LinearBot with YAM 7",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://i2rt.com/products/linearbot-with-yam7",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0
+   },
+   "flags": [],
+   "payload_kg": 4,
+   "reach_mm": 802.7,
+   "notes": "Two seven-joint arms on a base with a 1 m lift. The battery is not included. Load and reach are for one arm."
+  },
+  {
+   "id": "uc_berkeley_berkeley_humanoid_lite",
+   "vendor": "UC Berkeley",
+   "name": "Berkeley Humanoid Lite",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2504.17249",
+     "kind": "paper",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "height_mm": 0,
+    "runtime_h": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "derived:dof"
+   ],
+   "mass_kg": 16,
+   "height_mm": 800,
+   "runtime_h": 0.5,
+   "arm_dof": 5,
+   "dof": 22,
+   "price_usd": 4312,
+   "supersedes": {
+    "price_usd": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "notes": "Small 3D-printed humanoid with open hardware, firmware and training code. The parts cost $4,312 in the United States or $3,236 in China, by the parts list in the paper.",
+   "work_notes": "22 joints counted from the 10 + 12 actuators in the parts list, grippers apart. 5,000 USD on file was the \"under 5,000\" ceiling."
+  },
+  {
+   "id": "waveshare_ugv_rover_m2",
+   "vendor": "Waveshare",
+   "name": "UGV Rover M2",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://docs.waveshare.com/UGV-Rover-M2",
+     "kind": "manual",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.waveshare.com/roarm-m2-s.htm",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "arm_dof": 0,
+    "dof": 0,
+    "mass_kg": 0,
+    "height_mm": 0,
+    "runtime_h": 0,
+    "payload_kg": 1
+   },
+   "flags": [
+    "derived:payload_kg"
+   ],
+   "arm_dof": 3,
+   "supersedes": {
+    "arm_dof": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "dof": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "dof": 3,
+   "mass_kg": 3.1,
+   "height_mm": 521.72,
+   "runtime_h": 2,
+   "notes": "The maker counts four joints including the gripper. The manual says the three 18650 batteries are included, the shop page says they are not, so check before ordering. It runs about 2 hours in general use and 1.5 hours at full power.",
+   "work_notes": "Docs: 3 (base, shoulder, elbow) plus gripper. Docs and shop page contradict each other on the batteries. RoArm-M2 arm page: 0.5 kg at 0.5 m.",
+   "payload_kg": 0.5
+  },
+  {
+   "id": "robotnik_rb_kairos_plus",
+   "vendor": "Robotnik",
+   "name": "RB-KAIROS+",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://robotnik.eu/products/mobile-manipulators/rb-kairos/",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "runtime_h": 0,
+    "height_mm": 0
+   },
+   "flags": [
+    "from_drawing:height_mm"
+   ],
+   "runtime_h": 11,
+   "supersedes": {
+    "runtime_h": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "height_mm": 1010,
+   "notes": "UR12e 12.5 kg / 1300 mm, UR16e 16 kg / 900 mm. Battery 48 V 58 Ah = 2784 Wh. Footprint from the drawing (978 x 776 mm with the corner lidars; 633 mm body). Base cargo payload 100 kg (250 kg optional) is not the arm payload. Runs up to 11 h with the arm; 15 h is for the base alone. Height is with the UR7e folded.",
+   "work_notes": "The page prints 15 h for RB-KAIROS (no arm) and 11 h for RB-KAIROS+."
+  },
+  {
+   "id": "yor_mobile_manipulator",
+   "vendor": "NYU and collaborators",
+   "name": "YOR",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2602.11150v1",
+     "kind": "paper",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "runtime_h": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "read_from_image:payload_kg",
+    "read_from_image:runtime_h",
+    "read_from_image:mass_kg",
+    "doubt:mass_kg"
+   ],
+   "payload_kg": 1.5,
+   "runtime_h": 4,
+   "price_usd": 9207.52,
+   "supersedes": {
+    "price_usd": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "notes": "Price is the total of the parts list in the paper, which leaves out the navigation computer and camera. It runs 4 to 5 h. The 27 kg is printed beside the base in the paper's first figure and may not include the arms. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah.",
+   "work_notes": "10,000 USD on file was the \"under 10,000\" ceiling."
+  },
+  {
+   "id": "hiwonder_armpi_pro",
+   "vendor": "Hiwonder",
+   "name": "ArmPi Pro",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/products/armpi-pro",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "length_mm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "mass_kg": 0,
+    "runtime_h": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh"
+   ],
+   "length_mm": 298,
+   "width_mm": 256,
+   "height_mm": 521,
+   "mass_kg": 3.6,
+   "runtime_h": 1.5,
+   "battery_Wh": 44.4
+  },
+  {
+   "id": "hiwonder_jetauto_pro",
+   "vendor": "Hiwonder",
+   "name": "JetAuto Pro",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/products/jetauto-pro",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "runtime_h": 0
+   },
+   "flags": [],
+   "runtime_h": 1
+  },
+  {
+   "id": "hiwonder_jetrover",
+   "vendor": "Hiwonder",
+   "name": "JetRover",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/products/jetrover",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "doubt:payload_kg"
+   ],
+   "payload_kg": 0.3,
+   "work_notes": "Seller answer on the product page: around 300 g."
+  },
+  {
+   "id": "hiwonder_landerpi",
+   "vendor": "Hiwonder",
+   "name": "LanderPi",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/products/landerpi",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "length_mm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "mass_kg": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "length_mm": 212,
+   "width_mm": 174,
+   "height_mm": 441,
+   "mass_kg": 1.79,
+   "runtime_h": 1,
+   "notes": "Size and weight are for the version with mecanum wheels."
+  },
+  {
+   "id": "hiwonder_rosorin_pro",
+   "vendor": "Hiwonder",
+   "name": "ROSOrin Pro",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/products/rosorin-pro",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "length_mm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "mass_kg": 0
+   },
+   "flags": [],
+   "length_mm": 284,
+   "width_mm": 212,
+   "height_mm": 544,
+   "mass_kg": 3.1,
+   "notes": "Battery 11.1 V 6000 mAh. The weight is for the standard kit; the size is printed for the largest kit.",
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "yahboom_rosmaster_x3_plus",
+   "vendor": "Yahboom",
+   "name": "ROSMASTER X3 Plus",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.yahboom.store/products/rosmaster-x3-plus",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "mass_kg": 4.35,
+   "speed_mps": 0.7,
+   "runtime_h": 3,
+   "work_notes": "Runtime with Raspberry Pi 5 or Orin Nano; 2.5 h with Orin NX."
+  },
+  {
+   "id": "elephant_robotics_myagv_logistics_kit",
+   "vendor": "Elephant Robotics",
+   "name": "myAGV Compound Robot Intelligent Logistics Kit",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://shop.elephantrobotics.com/products/myagv-compound-robot-intelligent-logistics-kit",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:runtime_h"
+   ],
+   "payload_kg": 0.25,
+   "reach_mm": 270,
+   "speed_mps": 0.9,
+   "runtime_h": 3.02,
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Elephant Robotics",
+     "name": "mechArm 270 M5",
+     "kind": "includes",
+     "note": "One six-joint mechArm 270 on the mobile base.",
+     "source": "https://shop.elephantrobotics.com/products/myagv-compound-robot-intelligent-logistics-kit"
+    }
+   ],
+   "supersedes": {
+    "related": "reviews/20261222c_robots-b_spotcheck_flags.json",
+    "hand": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "notes": "Teaching kit with conveyor and sorting sandbox; price USD 2099 to 2499 by auto-charging option.",
+   "work_notes": "The page names the arm as mechArm 270 M5Stack, not myCobot 280. Base 4.16 kg, arm 1 kg: no whole weight filed. Runtime 181 minutes.",
+   "hand": "vertical suction pump",
+   "clears": [
+    "doubt:arm_dof"
+   ]
+  },
+  {
+   "id": "enchanted_tools_mirokai",
+   "vendor": "Enchanted Tools",
+   "name": "Mirokai",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.electronicdesign.com/technologies/embedded/video/55278100/enchanted-tools-mirokai-cobot-is-designed-to-interact-with-people",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    },
+    {
+     "url": "https://www.maxongroup.com/en/knowledge-and-support/blog/mirokai-a-revolution-in-robotics-257574",
+     "kind": "press",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "speed_mps": 0,
+    "runtime_h": 0,
+    "payload_total_kg": 1
+   },
+   "flags": [
+    "converted_units",
+    "doubt:height_mm",
+    "doubt:mass_kg",
+    "doubt:dof",
+    "doubt:speed_mps",
+    "doubt:runtime_h",
+    "doubt:payload_total_kg",
+    "payload_is_maximum"
+   ],
+   "height_mm": 1150,
+   "mass_kg": 30,
+   "dof": 28,
+   "speed_mps": 0.89,
+   "runtime_h": 8,
+   "notes": "Friendly character robot for hospitals, care homes and visitors, rolling on a single ball. The maker prints no figures; these are from trade press. One source gives a height of 115 cm, a motor supplier 123 cm.",
+   "supersedes": {
+    "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+   },
+   "work_notes": "3.2 km/h = 0.89 m/s. Motor supplier maxon: carries loads up to 3 kg.",
+   "payload_total_kg": 3
+  },
+  {
+   "id": "ubtech_walker_tienkung",
+   "vendor": "UBTECH",
+   "name": "Walker Tienkung",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.ubtrobot.com/en/ai-education/products/walker-tienkung",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "runtime_h": 0
+   },
+   "flags": [],
+   "runtime_h": 2,
+   "notes": "Research and teaching platform, now sold as Walker Tienkung DEX. The product page says at least 2 hours per charge with batteries that swap in use; the user guide for the series says more than 3.5 hours."
+  },
+  {
+   "id": "ubtech_walker_s2",
+   "vendor": "UBTECH",
+   "name": "Walker S2",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
+     "kind": "product",
+     "accessed": "2026-12-22"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "doubt:payload_kg",
+    "read_from_image:payload_kg"
+   ],
+   "payload_kg": 7.5,
+   "work_notes": "Filed from 'Single-hand grasp: 7.5kg', half of the 15 kg two-arm load."
+  }
+ ],
+ "corrections": [
+  "dobot_atom_max: price_orig 86,655.40 -> 94,963 EUR. The first is a 9 % off sale price. Doubt flags added to the five numbers, which only a reseller prints.",
+  "booster_robotics_k1_geek: price_date 2026-12-22 -> 2025-10-30, the day the cited article was published.",
+  "galbot_et1: price_date 2026-12-22 -> 2026-10-02, the day the cited article was published.",
+  "fauna_robotics_sprout: price_date 2026-12-22 -> 2026-02-01, the day the cited article was published.",
+  "pollen_robotics_reachy_2: price_date 2026-12-22 -> 2025-04-23, the day the cited article was published.",
+  "k_scale_labs_k_bot: price_date 2026-12-22 -> 2025-07-18, the day the cited article was published.",
+  "k_scale_labs_k_bot: notes now say the maker closed in November 2025 (confirmed), price_route diy -> card because $8,999 was for the finished robot and not a parts list; doubt flags on height and mass, which are from press.",
+  "elephant_robotics_myagv_logistics_kit: hand 'myCobot end effector' -> 'vertical suction pump' (packing list on the cited page); doubt flag on runtime, which is printed for the base alone.",
+  "waveshare_ugv_rover_m2: note said batteries are included; the maker's shop page still says they are not. The note now gives both.",
+  "agilex_cobot_magic: doubt flag on speed, a dealer's figure for the base.",
+  "agibot_g2: note rewritten in plain words, height range added from the maker's table.",
+  "franka_mobile_fr3_duo: note gave only the 100 kg base load; the manual prints 125 kg.",
+  "kepler_forerunner_k2: note tied the price to the basic version; the release does not name a version.",
+  "yor_mobile_manipulator: the 27 kg reported as unsupported is printed in Figure 1 of the paper; the review flag was removed and a doubt flag added because the label sits beside the base. The paper does not call the left-out computer and camera optional.",
+  "enchanted_tools_mirokai: note now gives the second published height, 123 cm.",
+  "pollen_robotics_reachy_2: note now says the runtime is for the base."
+ ]
+}
