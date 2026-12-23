@@ -149,8 +149,8 @@ def build(check=False):
     pl.write(HERE, "linear_transmissions", "linear_transmissions", rows, meta, reg, lib="linear_transmissions",
              detail=("notes", "sources", "field_src", "flags", "images", "drops", "agree", "filled_by",
                      "superseded", "supersedes", "specs_extra", "vendor_id", "maker", "country", "tier",
-                     "preload_type", "accuracy_grade", "price_unit", "drag_torque_Nm", "speed_max_rpm",
-                     "temp_max_C", "mass_shaft_kg_m", "flange_od_mm", "pitch_mm", "starts"))
+                     "preload_type", "accuracy_grade", "price_unit",
+                     "temp_max_C", "pitch_mm", "starts"))
     return pl.report(f"{len(rows)} linear_transmissions from {len(drops)} drops, {meta['n_vendors']} vendors; by category {meta['by_category']}; "
                      f"{sum(r['tier'] == 'T4' for r in rows)} corroborated (T4); "
                      f"{sum(any(f.startswith('implausible') for f in r['flags']) for r in rows)} with implausible flags", problems, check)

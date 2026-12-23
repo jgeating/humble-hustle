@@ -155,8 +155,7 @@ def build(check=False):
              detail=("notes", "sources", "field_src", "flags", "images", "drops", "agree", "filled_by",
                      "superseded", "supersedes", "specs_extra", "vendor_id", "maker", "country", "tier",
                      "ip_rating", "temp_min_C", "temp_max_C", "life_h", "noise_dBA", "J_in_kgm2",
-                     "load_radial_N", "load_axial_N", "load_moment_Nm", "speed_in_rated_rpm",
-                     "speed_in_max_rpm", "speed_out_max_rpm", "stiffness_Nm_per_arcmin", "lost_motion_arcmin"))
+                     "load_moment_Nm", "speed_in_rated_rpm", "speed_out_max_rpm", "lost_motion_arcmin"))
     return pl.report(f"{len(rows)} gearboxes from {len(drops)} drops, {meta['n_vendors']} vendors; by category {meta['by_category']}; "
                      f"{sum(r['tier'] == 'T4' for r in rows)} corroborated (T4); "
                      f"{sum(any(f.startswith('implausible') for f in r['flags']) for r in rows)} with implausible flags", problems, check)

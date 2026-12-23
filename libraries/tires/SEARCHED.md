@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-2 drops · 5 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+3 drops · 5 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -44,6 +44,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | alienrides.com | 429 on the catalogue | 2026-12-23 | 2 |
 | bunnings.com.au | 403 | 2026-12-23 | 1 |
 | cart.electricscooterparts.com | 403 | 2026-12-23 | 1 |
+| cometkartsales.com | 429 (one product page was read first; stopped) | 2026-12-23 | 1 |
 | cstbiketyres.com.au | 429 (CST Australia, scooter collection) | 2026-12-23 | 1 |
 | csttires.com | robots.txt disallows Claude agents; no product page fetched | 2026-12-23 | 1 |
 | decathlon.ie | 403 (Hota A-1031 and A-3058) | 2026-12-23 | 1 |
@@ -58,11 +59,15 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | escootervision.eu | 429 (all Shopify stores answered 429 to this address; stopped) | 2026-12-23 | 1 |
 | ewheels.com | 429 | 2026-12-23 | 1 |
 | fluidfreeride.com | 429 | 2026-12-23 | 1 |
+| hoosiertire.com | old kart FAQ and R55 news pages: redirect to the new site, durometer figures gone | 2026-12-23 | 1 |
+| jegs.com | 403 | 2026-12-23 | 1 |
 | liftyelectric.com | 429 (all Shopify stores answered 429 to this address; stopped) | 2026-12-23 | 1 |
 | maxiscoot.com | 403 | 2026-12-23 | 1 |
+| mondokart.com | 403 | 2026-12-23 | 1 |
 | monsterscooterparts.com | 429 | 2026-12-23 | 1 |
 | pbtech.co.nz | 403 | 2026-12-23 | 1 |
 | pccomponentes.it | 403 | 2026-12-23 | 1 |
+| pointkarting.com | 429 on checking (price not confirmed) | 2026-12-23 | 1 |
 | raderides.com | 429 | 2026-12-23 | 1 |
 | revrides.com | 429 | 2026-12-23 | 2 |
 | riedis-electric.com | 403 | 2026-12-23 | 1 |
@@ -70,6 +75,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | smartwheel.ca | 403 | 2026-12-23 | 1 |
 | stormrides.nz | 429 (all Shopify stores answered 429 to this address; stopped) | 2026-12-23 | 1 |
 | upzy.com | 429 (all Shopify stores answered 429 to this address; stopped) | 2026-12-23 | 1 |
+| vegatyres.com | (Vega Mini data sheet): 403 | 2026-12-23 | 1 |
 | wee-bot.com | 429 (about 12 CST and tubeless listings) | 2026-12-23 | 2 |
 | woolworths.com.au | 403 | 2026-12-23 | 1 |
 | xmi.ee | 403 after about 18 pages; the script sent 7 more requests before it stopped | 2026-12-23 | 1 |

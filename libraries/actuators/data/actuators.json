@@ -3,10 +3,10 @@
 "built": "2026-12-23",
 "n_actuators": 6379,
 "n_vendors": 291,
-"n_motors": 1636,
+"n_motors": 1922,
 "split": {
 "rule": "motor = gear ratio 1:1; actuator = gear ratio > 1 (owner 2026-12-18)",
-"moved_to_motors": 1164,
+"moved_to_motors": 1450,
 "already_in_motor_base": [
 "dji_robomaster_gm6020",
 "cubemars_gl60_kv25",
@@ -272057,14 +272057,14 @@
 }
 },
 "motor_estimates": {
-"n_est": 799,
+"n_est": 867,
 "fits": {
 "Radial Frameless Inrunner": {
-"a": -12.25228769134973,
-"b": 1.9057379859925498,
-"c": 0.7134037118359545,
-"rms_pct": 34,
-"n": 396
+"a": -12.122923423352463,
+"b": 1.8336906464823124,
+"c": 0.769842384023883,
+"rms_pct": 42,
+"n": 607
 },
 "Axial Flux (Wound / Iron / Yokeless)": {
 "a": -11.652346775285224,
@@ -272081,11 +272081,11 @@
 "n": 56
 },
 "Radial Frameless Outrunner": {
-"a": -12.542101169799645,
-"b": 2.051900199234755,
-"c": 0.60854225861139,
-"rms_pct": 48,
-"n": 49
+"a": -12.76598643309609,
+"b": 1.964896771901818,
+"c": 0.806207713352959,
+"rms_pct": 47,
+"n": 60
 },
 "Radial Housed DDR Torque": {
 "a": -13.718687457824332,
@@ -272104,11 +272104,11 @@
 }
 },
 "motor_dims": {
-"with_dims": 834,
-"complete": 269,
-"open": 235,
-"ask": 322,
-"drawing": 255
+"with_dims": 1128,
+"complete": 334,
+"open": 299,
+"ask": 379,
+"drawing": 298
 },
 "coverage": {
 "spaces": [
@@ -286395,6 +286395,90 @@
 ]
 },
 {
+"drop": "claude_n_zframeless2_20261223",
+"kind": "records",
+"path": "libraries/actuators/drops/claude/claude_n_zframeless2_20261223.json",
+"n": 292,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-23",
+"blocked": [
+"https://allient.com/document-login/: ElectroFlux data sheet and STEP files need a sign-in",
+"https://www.alvaindustries.com/cad-files-and-datasheets: CAD files need a form",
+"https://www.tecnotion.com/downloads/: CAD files need a form",
+"https://www.etel.ch/downloads/: 3D models on request only",
+"https://conifer.io/order: data sheet by email after a form",
+"https://www.thingap.com/wp-content/uploads/2026/11/TG4060 -Datasheet-Rev-D.pdf: 404, the TG 4060 data sheet is missing on the maker's site",
+"https://rozum.com/assets/files/fmi/fmi702001.STEP and fmi1102001.STEP: 404, with their drawings"
+],
+"leads": [
+{
+"name": "Allient ElectroFlux 25, 38 and 50 mm",
+"url": "https://allient.com/product/electroflux-series-frameless-torque-motors/",
+"why_not_ingested": "the page gives only ranges for the whole series (25 to 50 mm, 0.032 to 0.62 N·m rated, 24 to 48 V); model numbers, data sheet and STEP files sit behind a sign-in"
+},
+{
+"name": "Chieftek DR-80 (8, 16, 80 mm), DR-140, DR-175, DR-210",
+"url": "https://chieftek.com/wp-content/uploads/2025/12/DD-motor_en-.pdf",
+"why_not_ingested": "same open catalogue as the DR-30 to DR-105 filed here; about 20 more, up to 210 mm, not worked"
+},
+{
+"name": "Lin Engineering XtremeCore 12, 16 and 20 mm",
+"url": "https://www.linengineering.com/frameless-torque-motors",
+"why_not_ingested": "only a summary row; no data sheet, drawing or model page found"
+},
+{
+"name": "Lin Engineering 48B, 48C, 72A and 96A windings",
+"url": "https://www.linengineering.com/frameless-torque-motors",
+"why_not_ingested": "same motors in other windings; the first winding of each size is filed and the notes name the rest"
+},
+{
+"name": "Magnetic Innovations MI-F other windings and water-cooled versions",
+"url": "https://www.magneticinnovations.com/wp-content/uploads/2023/10/EN-MI-F-Series-Torque-Motor-Web-202302.pdf",
+"why_not_ingested": "one winding per length filed, without water"
+},
+{
+"name": "Neoton Motor CWFL range (38 to 132 mm)",
+"url": "https://www.directindustry.com/prod/neoton-motor/product-4621460-2864174.html",
+"why_not_ingested": "data sheets listed only on DirectIndustry; the maker's own site returned an almost empty page"
+},
+{
+"name": "MOONS' MSIFL M and L series",
+"url": "https://www.gongkong.com/news/202606/450636.html",
+"why_not_ingested": "known from a press table only; no product page read this time"
+},
+{
+"name": "Mosrac U1425-100, U2837-500, U3860-1000; Zhuoyu JMF4; Kinco FMK",
+"url": "https://wrc.cie.org.cn/profile/robot/download/2026/07/22/20260722150418000739_20260722150418A635.pdf",
+"why_not_ingested": "left over from the earlier lists; not reached in this pass"
+},
+{
+"name": "Aerotech S-130-81 and S-130-123; WITTENSTEIN cyber kit line medium and large",
+"url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf",
+"why_not_ingested": "left over from the earlier lists; not reached in this pass"
+},
+{
+"name": "T-Motor frameless kits",
+"url": "https://www.cubemars.com/categorys/ri-series-frameless-inrunner-torque-motor",
+"why_not_ingested": "none found under the T-Motor name; the group sells its frameless motors as CubeMars. All 15 CubeMars frameless models shown on its site are on file already"
+},
+{
+"name": "Beetle Motor Pro 5010-B2",
+"url": "https://www.beetlemotor.com/item/pro-frameless-motor-5010-B2/",
+"why_not_ingested": "the page repeats the data and the 20 mm core of the 5020-A2, so its own numbers are unknown"
+},
+{
+"name": "Beetle Motor Pro 7608, 7613 and 7626 (9 windings)",
+"url": "https://www.beetlemotor.com/product-category/frameless-motor/frameless-motor-69-76mm/",
+"why_not_ingested": "still in the maker's menu, but their pages answer 404"
+},
+{
+"name": "MyActuator FL and FLO motors with absolute encoder (names ending in E)",
+"url": "https://www.myactuator.com/downloads-flseries",
+"why_not_ingested": "the open drawings are of the Hall versions; the encoder versions may be longer, so no sizes were put on them"
+}
+]
+},
+{
 "drop": "codex_trial_20261126",
 "kind": "records",
 "path": "libraries/actuators/drops/claude/codex/20261126_codex_trial.json",
@@ -288690,30 +288774,31 @@
 },
 "progress_motors": {
 "found": {
-"done": 1636
+"done": 1922
 },
 "datasheet": {
-"done": 874,
-"part": 373,
-"todo": 389
+"done": 912,
+"part": 583,
+"todo": 427
 },
 "specs": {
-"done": 1394,
-"part": 242
+"done": 1686,
+"part": 236
 },
 "deep": {
-"done": 600,
-"human": 294,
-"none": 742
+"done": 823,
+"human": 296,
+"none": 803
 },
 "cad": {
 "done": 187,
 "none": 83,
-"todo": 1288,
-"human": 78
+"todo": 1572,
+"human": 78,
+"part": 2
 },
 "checked": {
-"todo": 1588,
+"todo": 1874,
 "done": 48
 }
 },
@@ -292206,6 +292291,13 @@
 "s": 28,
 "country": "CN",
 "why": "Shanghai web shop for 3D printer and robot parts, some under its own name",
+"as_of": "2026-12",
+"money": []
+},
+"Rozum Robotics": {
+"s": 0,
+"country": "BY",
+"why": "Maker of the Pulse robot arm that also sold its servo joints",
 "as_of": "2026-12",
 "money": []
 },

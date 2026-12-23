@@ -18,7 +18,7 @@ from common import records as rec, coverage as cov, pipeline as pl, searchlog  #
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> repository root
 FX = {"USD": 1.0, "CNY": 1 / 7.2, "RMB": 1 / 7.2, "EUR": 1.08, "GBP": 1.27, "JPY": 1 / 150, "INR": 1 / 84, "HUF": 1 / 330, "PLN": 1 / 3.6, "CAD": 0.73, "AUD": 0.66, "NZD": 0.58, "SEK": 0.107, "CHF": 1.25, "TRY": 1 / 42}
 CATEGORIES = {"tubeless", "tubed", "either", "unknown"}   # SCHEMA.md `category`; colours in explorer/index.html
-USES = {"racing", "street_performance", "commuter", "off_road", "winter", "unknown"}
+USES = {"racing", "kart", "street_performance", "commuter", "off_road", "winter", "unknown"}
 TREADS = {"slick", "semi_slick", "street", "knobby", "studded", "unknown"}
 NUM_FIELDS = ["nominal_in", "OD_mm", "width_mm", "rim_in", "rim_width_mm", "tread_depth_mm", "load_kg", "speed_max_kmh", "pressure_max_bar",
               "ply", "hardness_shoreA", "mass_g", "price_usd"]
@@ -82,7 +82,7 @@ def build(check=False):
         r["derived"] = derive(r)
         # high-performance tubeless tires first (owner 2026-12-23), then the best known makers
         fast, tl = r["use"] in ("racing", "street_performance"), r["category"] in ("tubeless", "either")
-        r["fame_add"] = 70 if fast and tl else 15 if tl else 0
+        r["fame_add"] = 70 if fast and tl else 20 if r["use"] == "kart" else 15 if tl else 0   # kart slicks grip most but fit no scooter rim: after the scooter tires
         r["tier"] = rec.tier(r, KEY_FIELDS)
         r["agree"] = sorted(r.get("agree", []))
         r["flags"] = sorted(set(r["flags"]))

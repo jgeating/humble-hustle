@@ -17,13 +17,15 @@ import os
 import shutil
 
 SHARD = 64
-DETAIL = ("specs_extra", "sources", "lineage", "links", "maker", "flags", "notes", "price_breaks", "motor_ref", "integration",
+LATE = ("price_orig", "price_currency_orig", "Kt_basis", "R_basis", "I_basis", "qty", "comm", "ip_rating")   # shown only in an open record, both lists
+DETAIL = LATE + ("specs_extra", "sources", "lineage", "links", "maker", "flags", "notes", "price_breaks", "motor_ref", "integration",
           "class_basis", "efficiency_cond", "T_backdrive_cond", "backdrivable_cond", "progress", "photos")
-UNUSED = ("field_src", "filled_by", "drops", "agree", "images", "price_date", "price_alt")  # the viewer never reads these; in data/ only
+UNUSED = ("field_src", "filled_by", "drops", "agree", "images", "price_date", "price_alt", "work_notes", "vendor_id",
+          "seller_role", "temp_ambient_min_C", "image_kind", "image_local", "from_actuators", "superseded")  # the viewer never reads these; in data/ only
 UNUSED_DERIVED = ("Trated_per_kg",)
 # motors (owner 2026-12-18 via the site master): the motor page fetches meta.json + motors.json first and these
 # detail shards when a record opens, so it no longer parses the actuator file up front
-MOTOR_DETAIL = ("sources", "links", "maker", "flags", "notes", "specs_extra", "progress", "photos", "tq_ref", "class_basis",
+MOTOR_DETAIL = LATE + ("sources", "links", "maker", "flags", "notes", "specs_extra", "progress", "photos", "tq_ref", "class_basis",
                 "dims", "buy_note", "topology_full", "status", "lead_time")
 META_LAZY = ("clone_candidates", "drops")  # twins go to the shards, drops to actuators_more.json
 

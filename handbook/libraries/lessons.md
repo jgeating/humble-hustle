@@ -10,6 +10,7 @@ sources: [owner feedback 2026-11-26 to 2026-12-10]
 Newest first. One line each: date, what happened, the fix, source link.
 
 - 2026-12-22 **The picture tool downloaded a shared family photo once per product (127 pictures fetched 2,396 times)** → `photos.py` fetches each address once; 1:1 records the actuator build moves to the motor page now get their pictures too.
+- 2026-12-23 **A chart view on Rotary transmissions sat empty for days: its field was kept back for the detail pane** → the shared build now stops when a plotted field is missing from the page's list (`common/pipeline.py`).
 - 2026-12-23 **A frameless motor's outline was on file but nobody could design a housing from it** → stator and rotor diameters, lengths, fits, drawing and CAD link are their own drop kind ([`motors/DIMENSIONS.md`](../../libraries/motors/DIMENSIONS.md)); a gap diameter the drawing leaves out is measured in the maker's STEP file. Second-hand sizes were wrong on 54 motors: read the maker's drawing.
 - 2026-12-23 **Asking a dozen shops for their full product list at once got the address refused by all of them** → one shop at a time, a page at a time; stop at the first refusal.
 - 2026-12-22 **Price fills picked up sale prices, a sibling version's price and a catalogue two to four times too low** → file the regular price of exactly this version from a shop or the maker; a price aggregator is a lead, not a source; a second agent re-opens every price.

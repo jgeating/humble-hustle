@@ -244,6 +244,9 @@ def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None
         detail = tuple(detail) + ("doubts", "work_notes")
     if detail:
         detail = tuple(detail) + ("progress", "photos")
+        page = os.path.join(expl, "index.html")   # a field the chart plots must be in the list, or its view opens empty
+        plotted = set(re.findall(r"\(r\) => r\.(\w+)\]", open(page, encoding="utf-8").read())) if os.path.exists(page) else set()
+        assert not plotted & set(detail), f"{name}: plotted but kept back for the detail pane: {sorted(plotted & set(detail))}"
     meta["companies"] = renown.stamp(lib or name, rows, explorer_rows, own=os.path.join(lib_dir, "companies.json"))   # well-known makers first (common/renown.py)
     privacy.check(rows, name)   # no email that names a person (public repo)
     os.makedirs(out, exist_ok=True)
