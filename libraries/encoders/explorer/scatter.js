@@ -303,8 +303,11 @@ function draw() {
   const css = getComputedStyle(document.body), ink = css.getPropertyValue("--ink"), mut = css.getPropertyValue("--muted"), line = css.getPropertyValue("--line");
   // zoom and pan (owner 2026-12-20): the wheel zooms about the pointer, the middle button drags; kept per axis pair
   const zk = `${S.x}|${S.y}|${+S.lx}|${+S.ly}`, Z = S.zoom && S.zoom.k === zk ? S.zoom : null;
-  const sx = Z ? scaleAt(Z.x[0], Z.x[1], S.lx, L, W - R) : scale(rs.map((r) => val(r, S.x)), S.lx, L, W - R),
-    sy = Z ? scaleAt(Z.y[0], Z.y[1], S.ly, H - B, T) : scale(rs.map((r) => val(r, S.y)), S.ly, H - B, T);
+  // by picture, a few far-out records (a $7 kit, a $119,000 hand) do not set the range: it spans the middle 95 % of the pictured ones
+  const mid95 = (k) => { const v = rs.filter(thumbOf).map((r) => val(r, k)).sort((a, b) => a - b), c = Math.floor(v.length * 0.025); return v.length > 40 ? v.slice(c, v.length - c) : v; };
+  const range = (k) => (pk ? mid95(k) : rs.map((r) => val(r, k)));
+  const sx = Z ? scaleAt(Z.x[0], Z.x[1], S.lx, L, W - R) : scale(range(S.x), S.lx, L, W - R),
+    sy = Z ? scaleAt(Z.y[0], Z.y[1], S.ly, H - B, T) : scale(range(S.y), S.ly, H - B, T);
   let zr = $("zr"); if (!zr) { zr = document.createElement("button"); zr.id = "zr"; zr.className = "zr"; zr.textContent = "Reset zoom"; zr.title = "Back to every point (wheel zooms, middle button pans)"; cv.parentElement.appendChild(zr); zr.onclick = () => { S.zoom = null; draw(); }; }
   zr.hidden = !Z;
   g.font = "11px system-ui"; g.strokeStyle = line; g.fillStyle = mut; g.lineWidth = 1;
@@ -317,7 +320,7 @@ function draw() {
   g.fillText(`${F(S.x)[0]}${F(S.x)[1] ? " [" + F(S.x)[1] + "]" : ""}`, (L + W - R) / 2, H - 8);
   g.save(); g.translate(14, (T + H - B) / 2); g.rotate(-Math.PI / 2); g.fillText(`${F(S.y)[0]}${F(S.y)[1] ? " [" + F(S.y)[1] + "]" : ""}`, 0, 0); g.restore();
   S.pts = rs.map((r) => ({ r, x: sx.f(val(r, S.x)), y: sy.f(val(r, S.y)) }));
-  if (Z) S.pts = S.pts.filter((p) => p.x >= L - 2 && p.x <= W - R + 2 && p.y >= T - 2 && p.y <= H - B + 2);
+  if (Z || pk) S.pts = S.pts.filter((p) => p.x >= L - 2 && p.x <= W - R + 2 && p.y >= T - 2 && p.y <= H - B + 2);
   if (pk) { // chosen once per axis pair, so opening a record may drop a few but never swaps them; zooming chooses again
     const had = !Z && S.pk && S.pk.k === zk && S.pk.ids; S.pts = pickPts(S.pts, L, T, W - R, H - B, W, had);
     if (!Z && !had) S.pk = { k: zk, ids: new Set(S.pts.map((p) => p.r)) };
@@ -376,7 +379,7 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
   S.strow = fams ? [...by.values()] : rs; const old = el.querySelector(".sl"), keep = old ? old.scrollLeft : 0;
   const at = S.strow.indexOf(S.sel); if (S.st0 >= S.strow.length) S.st0 = 0; // only a window of cards is built: the picked one and its neighbours, never thousands
   if (at >= 0 && S.sel !== S.stsel && (at < S.st0 || at >= S.st0 + S.stn)) { S.st0 = Math.max(0, at - 40); S.stn = 120; }
-  el.innerHTML = `<div class="sh"><b>${fams ? _n(by.size) + " families" : _n(rs.length) + " " + esc(CFG.noun || "records")}${S.rt ? " · " + ROUTES[S.rt][0].toLowerCase() : ""}</b>${CFG.family ? `<span class="seg"><button data-sm="each" class="${S.sm === "each" || S.fam ? "on" : ""}">Each</button><button data-sm="fam" class="${fams ? "on" : ""}">Families</button></span>` : ""}
+  el.innerHTML = `<div class="sh"><b>${fams ? _n(by.size) + (by.size === 1 ? " family" : " families") : _n(rs.length) + " " + esc(rs.length === 1 ? (CFG.noun || "records").replace(/s$/, "") : CFG.noun || "records")}${S.rt ? " · " + ROUTES[S.rt][0].toLowerCase() : ""}</b>${CFG.family ? `<span class="seg"><button data-sm="each" class="${S.sm === "each" || S.fam ? "on" : ""}">Each</button><button data-sm="fam" class="${fams ? "on" : ""}">Families</button></span>` : ""}
     ${S.fam ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}${known ? `<span class="seg" title="Order of the cards"><button data-sx="" class="${kn ? "on" : ""}">${ROLE.label}</button><button data-sx="1" class="${kn ? "" : "on"}">By ${esc(F(S.x)[0].toLowerCase())}</button></span>` : `<span title="in order of ${esc(F(S.x)[0])}">by ${esc(F(S.x)[0])}<i class="sw"> · swipe</i></span>`}</div>
     <div class="sl">${S.strow.slice(S.st0, S.st0 + S.stn).map((x, j, _, i = S.st0 + j) => fams ? `<button class="sc" data-k="${i}" data-r="${x[0]._i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
       : `<button class="sc${x === S.sel ? " on" : ""}${x.checked === false ? " unck" : ""}" data-k="${i}" data-r="${x._i}">${CFG.card(x)}${buyHTML(x)}${window.linkedTip ? linkedTip(x.id) : ""}${x.checked === false ? `<span class="ckl"><i></i>Not checked yet</span>` : ""}</button>`).join("")}</div>`;

@@ -118,7 +118,7 @@ const TRI = { yes: true, no: false, unk: null };
 const ROWS = new Map();
 function rows(skip) {
   const v = V[S.tab], { xk, yk } = axes(), h = HIDE[S.tab];
-  const key = [S.tab, skip, v.q, [...v.types].join("|"), v.minSrc, v.focus, v.hasKm, v.drv, v.hol, v.enc, S.useEst, xk, yk, JSON.stringify(v.rng),
+  const key = [S.tab, skip, v.q, [...v.types].join("|"), v.minSrc, v.focus, v.hasKm, v.drv, v.hol, v.enc, v.cad, S.useEst, xk, yk, JSON.stringify(v.rng),
     Object.entries(h).map(([k, s]) => k + ":" + [...s].join("|")).join("/"), T().data().length].join("¦");
   let out = ROWS.get(key);
   if (!out) { if (ROWS.size > 40) ROWS.clear(); ROWS.set(key, (out = rowsNow(skip))); }
@@ -131,7 +131,7 @@ function rowsNow(skip) {
     return !hiddenOut(r, skip) && ranged(r) && (!q || `${r.vendor} ${r.name} ${r.vendor_local || ""} ${r.series || ""}`.toLowerCase().includes(q))
       && (v.types.has(ty) || !t.type.all.includes(ty)) && d.sourceability >= v.minSrc && (!v.focus || d.in_focus)
       && (!v.hasKm || F[t.kmKey][2](r) != null)
-      && (v.drv === "any" || TRI[v.drv] === (d.driver ?? null)) && (v.hol === "any" || TRI[v.hol] === (d.hollow ?? null))
+      && (v.drv === "any" || TRI[v.drv] === (d.driver ?? null)) && (v.hol === "any" || TRI[v.hol] === (d.hollow ?? null)) && (v.cad === "any" || (v.cad === "file" ? d.cad === "open" || d.cad === "ask" : v.cad === "some" ? !!d.cad : d.cad === v.cad))
       && (!isAct(r) || v.enc === "any" || TRI[v.enc] === (d.enc2 ?? null)); });
 }
 

@@ -37,6 +37,8 @@ SOURCES = {
     "grippers": ("grippers/data/grippers.json", "grippers", "grippers/explorer", "/libraries/grippers/"),
     "collectors": ("collectors/data/collectors.json", "collectors", "collectors/explorer", "/libraries/collectors/"),
     "gearboxes": ("gearboxes/data/gearboxes.json", "gearboxes", "gearboxes/explorer", "/libraries/rotary-transmissions/"),
+    "printers": ("printers/data/printers.json", "printers", "printers/explorer", "/libraries/3d-printers/"),
+    "tires": ("tires/data/tires.json", "tires", "tires/explorer", "/libraries/tires/"),
     "encoders": ("encoders/data/encoders.json", "encoders", "encoders/explorer", "/libraries/encoders/"),
     "linear_transmissions": ("linear_transmissions/data/linear_transmissions.json", "linear_transmissions", "linear_transmissions/explorer", "/libraries/linear-transmissions/"),
 }

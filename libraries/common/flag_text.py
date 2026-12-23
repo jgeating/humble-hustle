@@ -8,10 +8,10 @@ underscores and field names put into words, so a new flag code never reaches a r
 """
 import re
 
-FIELD = {"mass_kg": "mass", "speed_mps": "speed", "payload_total_kg": "payload of all arms", "reach_height_mm": "highest reach",
+FIELD = {"mass_kg": "mass", "mass_g": "mass", "grip_force_N": "grip force", "grip_force_peak_N": "highest grip force", "images": "the picture", "OD_mm": "outer diameter", "price_orig": "price", "price_route": "how to buy it", "notes": "the description", "speed_mps": "speed", "payload_total_kg": "payload of all arms", "reach_height_mm": "highest reach",
          "battery_Wh": "battery size", "runtime_h": "runtime", "hand_dof": "joints per hand", "arm_dof": "joints per arm", "joints": "joint count",
          "reach_mm": "reach", "payload_kg": "payload", "repeatability_mm": "repeatability",
-         "dof": "number of axes", "price_usd": "price", "joints": "joint ranges", "joints.range_deg": "joint ranges",
+         "dof": "number of driven joints", "price_usd": "price", "joints": "joint ranges", "joints.range_deg": "joint ranges",
          "tcp_speed_mps": "tool speed", "size_mm": "frame size", "airflow_max_m3h": "max airflow",
          "pressure_max_Pa": "max static pressure", "noise_dBA": "noise", "power_W": "power", "speed_rpm": "speed",
          "voltage_V": "voltage", "current_A": "current", "pq_curve": "airflow-pressure curve", "depth_mm": "depth",
@@ -30,7 +30,7 @@ FIELD = {"mass_kg": "mass", "speed_mps": "speed", "payload_total_kg": "payload o
          "stiffness_N_um": "axial stiffness", "axial_play_mm": "axial play", "drag_torque_Nm": "drag torque",
          "corner_holes": "number of corner holes", "lengths_mm": "stock lengths", "moq": "minimum order",
          "ship_region": "shipping region", "price_usd_m": "price", "section_ear_end_shape": "shape of the lug ends"}
-INTERNAL = re.compile(r"^(not_in_vendor_master|belongs_to_space|image_content_type|image_avif|fill:|columns_aligned|"
+INTERNAL = re.compile(r"^(not_in_vendor_master|price_unknown$|price_not_converted_|price_RFQ_no_list_price|price_not_found$|belongs_to_space|image_content_type|image_avif|fill:|columns_aligned|"
                       r"joint_range_min_max_keys|interbotix_x_series|conflicts_with_earlier_drop_expected|recad:|"
                       # how a drawing or table was read: provenance for collectors, not a doubt for readers
                       r"shape:|letters_from_drawing|letters_inferred|column_meaning_inferred|section_assumption|"
@@ -40,10 +40,18 @@ INTERNAL = re.compile(r"^(not_in_vendor_master|belongs_to_space|image_content_ty
                       r"corner_hole_count_assumed|no_published_mass|outer_envelope_not_dimensioned|distributor$|series_code:|parsed:|section_rebuilt)")
 
 
+UNIT = re.compile(r"_(?:mm3_s|mm_s2|cm3_h|mm_s|mm_h|kgm2|NmA|mm|um|deg|kg|g|N|Nm|V|A|W|Wh|h|s|ms|us|kHz|C|bar|psi|dB|L|usd|mps|kmh|rpm|bits|px|shoreA|pct)$")
+
+
+def _plain(p):
+    """A field code no table knows, as words without its unit: 'width_mm' -> 'width', 'n_fingers' -> 'number of fingers'."""
+    return re.sub(r"^n ", "number of ", UNIT.sub("", p).replace("_", " "))
+
+
 def _f(s):
     """Field code(s) to words: 'mass_kg' -> 'mass', 'dof,reach_mm' -> 'number of axes and reach'."""
     s = re.split(r"\s*[=(]", s or "")[0]   # "outer_w_mm=B (why…)" -> the field alone
-    parts = [FIELD.get(p.strip(), p.strip().replace("_", " ")) for p in re.split(r"[,+]", s) if p.strip()]
+    parts = [FIELD.get(p.strip()) or _plain(p.strip()) for p in re.split(r"[,+]", s) if p.strip()]
     return " and ".join(parts) or "a value"
 
 
@@ -196,6 +204,17 @@ RULES = [  # (pattern on the whole flag, sentence maker from the match)
     (r"^(?:discontinued_by_maker_site|legacy_product_possible|superseded_by_(.+))",
      lambda m: "May be discontinued" + (f" (superseded by {m[1].replace('_', ' ')})" if m[1] else "")),
     (r"^(?:preliminary_specs|preliminary_datasheet)", lambda m: "Specs are preliminary"),
+    (r"^price_(?:is_|includes_)?(?:the_)?build_cost|^price_is_(?:a_)?parts_(?:list|cost)", lambda m: "The price is what the parts cost to build one; nobody sells it assembled"),
+    (r"(?i)^price_includes_vat(?:_(\d+)pct)?", lambda m: "The price includes sales tax" + (f" ({m[1]} %)" if m[1] else "")),
+    (r"^price_ex(?:cludes)?_(?:tax|vat)", lambda m: "The price leaves out sales tax"),
+    (r"^price_from_(?:a_)?(?:reseller|dealer|distributor)", lambda m: "The price is a reseller's"),
+    (r"^price_reseller", lambda m: "The price is a reseller's"),
+    (r"^price_from$|^price_is_starting", lambda m: "The price is where this product starts"),
+    (r"^measured_unmounted:(.+)", lambda m: f"The {_f(m[1])} was measured off the rim; mounted and inflated it is a little larger"),
+    (r"^round_bed", lambda m: "The build plate is round"),
+    (r"^travel_speed", lambda m: "The top speed is for moves without printing"),
+    (r"^price_from_press", lambda m: "The price comes from the press, not a shop"),
+    (r"^price_is_(?:for_)?(?:a_)?kit(?:_to_assemble)?|^price_is_for_a_kit", lambda m: "The price is for a kit to assemble"),
     (r"^price_(.+)$", lambda m: f"Price note: {m[1].replace('_', ' ')}"),
 ]
 RULES = [(re.compile(p), f) for p, f in RULES]

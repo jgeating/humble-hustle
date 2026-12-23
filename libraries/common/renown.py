@@ -96,11 +96,13 @@ def stamp(lib, *row_lists, own=None):
         for r in rows or []:
             hits = [c for c in (find(index, n) for n in names(r)) if c]
             c = max(hits, key=lambda x: score(x, lib)) if hits else None
+            who = find(index, r.get("vendor")) or c      # a resold product ranks by its maker but shows its own seller's facts
             r.pop("co", None)
             r["fame"] = score(c, lib) if c else 0
             if c and flagship(c, lib, r.get("name")):
                 r["fame"] += FLAGSHIP   # the product everyone knows leads its maker's range
+            r["fame"] += r.pop("fame_add", 0)   # a library's own first interest (tires: fast tubeless ones), set by its builder
             if c:
-                r["co"] = c["name"]
-                seen[c["name"]] = c
+                r["co"] = who["name"]
+                seen[who["name"]] = who
     return {n: facts(c, lib) for n, c in sorted(seen.items())}

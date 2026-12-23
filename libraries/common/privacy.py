@@ -10,6 +10,7 @@ import json
 import re
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+RETINA = re.compile(r"@[1-4]x[\w.-]*\.(?:png|jpe?g|webp|avif|svg|gif)$", re.I)   # a picture file name (logo@2x.png), not an address
 GENERAL = re.compile(r"^(?:global|us|na|eu|uk|intl)?[._-]?(?:sales|info|quotes?|rfq|support|contact|service|services|office|"
                      r"admin|orders?|engineering|hello|inquir(?:y|ies)|enquir(?:y|ies)|customerservice|cs|mail|estimating|"
                      r"purchasing|no-?reply|webmaster|marketing|help|team|general|reception|press|media|careers|jobs|hr|"
@@ -18,7 +19,7 @@ GENERAL = re.compile(r"^(?:global|us|na|eu|uk|intl)?[._-]?(?:sales|info|quotes?|
 
 def personal_emails(obj):
     s = obj if isinstance(obj, str) else json.dumps(obj, ensure_ascii=False)
-    return sorted({e for e in EMAIL.findall(s) if not GENERAL.match(e.split("@")[0])})
+    return sorted({e for e in EMAIL.findall(s) if not GENERAL.match(e.split("@")[0]) and not RETINA.search(e)})
 
 
 NAME = r"[A-ZÀ-ÞŁŚŻŹĆŃ][^\W\d_]+(?: [A-Z]\.)? [A-ZÀ-ÞŁŚŻŹĆŃ][^\W\d_]+"

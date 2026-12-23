@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humble Hustle 3D Printer Library</title>
+<meta name="claude:search" content="An interactive explorer of 3D printers: filament, resin, powder and metal machines by build volume, price, speed, temperature and weight, with a gallery, a table and the source of every value.">
+<link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="mobile.css">
+<!-- Made from common/template. Only the CFG below is this library's own: fields, presets, colours, card, detail. -->
+<div class="app">
+<header><h1>3D Printer <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Plot</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
+<div class="card" id="side"><h2>Click a point</h2><p class="legend">Every value cites its source.</p></div></main>
+<div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
+</div><div id="tip" hidden></div>
+<script>
+"use strict";
+const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NICE = (k) => { const t = String(k ?? "unknown").replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
+const D = (k) => (r) => r.derived && r.derived[k];
+// pictures: local thumbnails (thumbs.json {by_id, img, src}); full-size photos in each record (r.photos)
+let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
+const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
+// short names: they must fit the filter pane
+const KIND = { filament: "Filament", resin: "Resin", powder: "Plastic powder", metal: "Metal", pellet: "Pellet, large", jetting: "Jetting", other: "Other" };
+const KC = { filament: "#3b7be0", resin: "#a35bd6", powder: "#14a596", metal: "#e08a3b", pellet: "#8d6e4a", jetting: "#db3f86", other: "#9aa4a0" };
+const CLS = { desktop: "Desktop", professional: "Professional", industrial: "Industrial", unknown: "Not stated" };
+const MOT = { corexy: "CoreXY", bed_slinger: "Moving bed", cartesian: "Cartesian", delta: "Delta", gantry: "Gantry", idex: "Two independent heads", toolchanger: "Tool changer", belt: "Belt", other: "Other" };
+const AV = { for_sale: "", preorder: "pre-order", announced: "announced", kit: "kit to build", discontinued: "no longer made", unknown: "" };
+const kind = (r) => KIND[r.category] || "Other", cls = (r) => CLS[r.class] || "Not stated", mot = (r) => MOT[r.motion] || null, j = (a) => a.filter(Boolean).join(" · ");
+const both = (v, m) => m.toLowerCase().startsWith(v.toLowerCase()) ? m : v + " " + m, who = (r) => both(r.vendor, r.name);
+const round_ = (r) => (r.flags || r.doubts || []).some((f) => /round.bed/i.test(f));
+const vol = (r) => r.build_x_mm != null && r.build_y_mm != null && r.build_z_mm != null ? `${n(r.build_x_mm)} × ${n(r.build_y_mm)} × ${n(r.build_z_mm, "mm")}` : null;
+const lay = (r) => r.layer_min_um == null ? null : r.layer_max_um != null && r.layer_max_um !== r.layer_min_um ? `${n(r.layer_min_um)} to ${n(r.layer_max_um, "µm")}` : n(r.layer_min_um, "µm");
+const fast = (r) => r.speed_max_mm_s != null ? n(r.speed_max_mm_s, "mm/s") : r.build_rate_cm3_h != null ? n(r.build_rate_cm3_h, "cm³/h") : r.speed_z_mm_h != null ? n(r.speed_z_mm_h, "mm/h up") : null;
+window.CFG = {
+  data: "printers.json", rows: "printers",
+  stamp: (m) => `${m.n.toLocaleString("en-US")} printers · ${m.n_vendors} makers · built ${m.built}`,
+  fields: { price_usd: ["Price", "USD", (r) => r.price_usd], volume_L: ["Build volume", "L", D("volume_L")], longest_mm: ["Longest part side", "mm", D("longest_mm")], build_x_mm: ["Build width", "mm", (r) => r.build_x_mm], build_y_mm: ["Build depth", "mm", (r) => r.build_y_mm],
+            build_z_mm: ["Build height", "mm", (r) => r.build_z_mm], usd_per_L: ["Price per litre of build volume", "USD/L", D("usd_per_L")], speed_max_mm_s: ["Top speed", "mm/s", (r) => r.speed_max_mm_s], accel_max_mm_s2: ["Top acceleration", "mm/s²", (r) => r.accel_max_mm_s2],
+            flow_max_mm3_s: ["Hot end flow", "mm³/s", (r) => r.flow_max_mm3_s], build_rate_cm3_h: ["Build rate", "cm³/h", (r) => r.build_rate_cm3_h], speed_z_mm_h: ["Vertical speed", "mm/h", (r) => r.speed_z_mm_h], layer_min_um: ["Thinnest layer", "µm", (r) => r.layer_min_um],
+            layer_max_um: ["Thickest layer", "µm", (r) => r.layer_max_um], xy_resolution_um: ["Pixel or laser spot", "µm", (r) => r.xy_resolution_um], accuracy_um: ["Accuracy, as stated", "µm", (r) => r.accuracy_um], nozzle_temp_max_C: ["Nozzle, hottest", "°C", (r) => r.nozzle_temp_max_C],
+            bed_temp_max_C: ["Bed, hottest", "°C", (r) => r.bed_temp_max_C], chamber_temp_max_C: ["Heated chamber", "°C", (r) => r.chamber_temp_max_C], n_extruders: ["Print heads", "", (r) => r.n_extruders], n_materials: ["Materials in one print", "", (r) => r.n_materials],
+            n_lasers: ["Lasers", "", (r) => r.n_lasers], laser_W: ["Power per laser", "W", (r) => r.laser_W], mass_kg: ["Weight", "kg", (r) => r.mass_kg], size_x_mm: ["Machine width", "mm", (r) => r.size_x_mm], size_y_mm: ["Machine depth", "mm", (r) => r.size_y_mm], size_z_mm: ["Machine height", "mm", (r) => r.size_z_mm],
+            power_max_W: ["Power draw", "W", (r) => r.power_max_W], noise_dB: ["Noise", "dB", (r) => r.noise_dB], volume_per_kg: ["Build volume per kg of machine", "L/kg", D("volume_per_kg")], volume_to_machine: ["Build volume over machine volume", "", D("volume_to_machine")], n_fields: ["Numbers on file", "", D("n_fields")] },
+  presets: [["Price vs build volume", "volume_L", "price_usd", true, true], ["Price vs longest side", "longest_mm", "price_usd", true, true], ["Speed vs price", "price_usd", "speed_max_mm_s", true, false], ["Nozzle heat vs price", "price_usd", "nozzle_temp_max_C", true, false],
+            ["Build volume vs weight", "mass_kg", "volume_L", true, true], ["Fine detail vs volume", "volume_L", "xy_resolution_um", true, true], ["Build rate vs volume", "volume_L", "build_rate_cm3_h", true, true]],
+  picks: true,
+  group: { label: "Prints with", order: Object.values(KIND), get: kind, colors: Object.fromEntries(Object.entries(KC).map(([k, c]) => [KIND[k], c])) },
+  facet: { label: "Made for", order: Object.values(CLS), get: cls },
+  colorBy: [{ label: "Made for", get: cls }, { label: "How it moves", get: (r) => mot(r) || "Not stated" }, { label: "Country", get: (r) => r.country || "unknown" }],
+  noun: "printers",
+  buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
+                 url: ((r.sources || [])[(r.field_src || {}).price_usd] || (r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),
+  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(kind(r))}</div>`}<b>${E(who(r))}</b><span>${E(j([vol(r), fast(r)])) || "no figures yet"}</span>`,
+  gallery: { first: false, noun: "printers", famNoun: "printer lines", wait: () => TH, none: "No picture yet",
+             pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
+             title: (r) => E(who(r)),
+             lines: (r) => { const b = CFG.buy(r); return [E(vol(r) || "build size not published"), E(j([kind(r), r.process, AV[r.availability]])), b.price != null ? "$" + n(b.price) : "no price"]; },
+             famLines: (g) => [`${g.length} model${g.length > 1 ? "s" : ""}`, E(kind(g[0]))],
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${kind(r)} ${r.process || ""} ${mot(r) || ""} ${r.materials || ""}`,
+             sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.price_usd || 0) - (b.price_usd || 0) },
+  family: (r) => both(r.vendor, r.family || r.name.split(/[\s-]/)[0]),
+  hollow: (r) => r.tier !== "T4",
+  legend: "Filled = two websites agree · hollow = one source.",
+  tip: (r) => `<b>${E(who(r))}</b><br>${E(j([kind(r), r.process, cls(r).toLowerCase(), AV[r.availability]]))}<br>${E(j([vol(r), fast(r), r.price_usd != null && "$" + n(r.price_usd)]))}`,
+  detail: (r) => {
+    const yes = (v, y = "yes", no = "no") => v === true ? y : v === false ? no : typeof v === "string" ? v : null, x = r.derived || {};
+    const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).filter(([k]) => r[k] != null).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${typeof r[k] === "number" ? n(r[k], (CFG.fields[k] || [])[1]) : E(typeof r[k] === "boolean" ? (r[k] ? "yes" : "no") : String(r[k]))}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    const text = [["Largest part", vol(r) && vol(r) + (round_(r) ? " (round bed)" : "")], ["Layers", lay(r)], ["Fastest", fast(r) && fast(r) + (r.accel_max_mm_s2 != null ? `, ${n(r.accel_max_mm_s2, "mm/s²")}` : "")], ["Hot end flow", r.flow_max_mm3_s != null && n(r.flow_max_mm3_s, "mm³/s")],
+      ["Pixel or laser spot", r.xy_resolution_um != null && n(r.xy_resolution_um, "µm")], ["Lasers", r.n_lasers != null && `${n(r.n_lasers)}${r.laser_W != null ? " × " + n(r.laser_W, "W") : ""}`],
+      ["Hottest nozzle, bed", j([r.nozzle_temp_max_C != null && n(r.nozzle_temp_max_C, "°C"), r.bed_temp_max_C != null && n(r.bed_temp_max_C, "°C")])], ["Heated chamber", r.chamber_temp_max_C != null ? n(r.chamber_temp_max_C, "°C") : null], ["Enclosed", yes(r.enclosed)],
+      ["Several materials", r.multi_material || (r.n_materials > 1 && `up to ${n(r.n_materials)} in one print`)], ["Prints", r.materials], ["How it moves", mot(r)], ["Machine", r.size_x_mm != null && r.size_y_mm != null && r.size_z_mm != null && `${n(r.size_x_mm)} × ${n(r.size_y_mm)} × ${n(r.size_z_mm, "mm")}${r.mass_kg != null ? ", " + n(r.mass_kg, "kg") : ""}`],
+      ["Prints without the cloud", yes(r.works_offline)], ["Open design", yes(r.open_source)], ["Connects by", r.connectivity],
+      ...(r.specs_extra || []).map((e) => [NICE(e.key), `${typeof e.value === "number" ? n(e.value) : e.value} ${e.unit || ""}${e.basis ? " (" + e.basis + ")" : ""}`])].filter(([, v]) => v).map(([k, v]) => `<tr><td>${E(k)}</td><td>${E(v)}</td></tr>`).join("");
+    return `<h2>${E(who(r))}</h2><p>${E(j([kind(r), r.process, cls(r) === "Not stated" ? null : cls(r), AV[r.availability], r.country]))}</p>${text ? `<table>${text}</table>` : ""}
+      ${r.notes ? `<p>${E(r.notes)}</p>` : ""}
+      <details><summary>Each value and its source</summary><table>${basis}</table></details>
+      ${doubtsHTML(r)}`;
+  },
+  table: ["price_usd", "volume_L", "longest_mm", "speed_max_mm_s", "layer_min_um", "nozzle_temp_max_C", "chamber_temp_max_C", "mass_kg"],
+};
+</script>
+<script src="linked.js"></script>
+<script src="role.js"></script>
+<script src="scatter.js"></script>
+<script src="gallery.js"></script>
+<script src="mobile.js"></script>

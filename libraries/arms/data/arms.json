@@ -1,6 +1,6 @@
 {
 "meta": {
-"built": "2026-12-22",
+"built": "2026-12-23",
 "n_arms": 2175,
 "n_vendors": 111,
 "by_category": {
@@ -3216,6 +3216,26 @@
 "as_of": "2026-12",
 "money": []
 },
+"Omron": {
+"s": 51,
+"country": "JP",
+"founded": 1933,
+"employees": 26050,
+"why": "Listed automation company, maker of the LD mobile robots",
+"as_of": "2026-12",
+"listed": "TYO:6645",
+"money": [
+[
+"market value",
+6080000000
+],
+[
+"yearly revenue",
+4940000000
+]
+],
+"url": "https://stockanalysis.com/quote/tyo/6645/"
+},
 "PAL Robotics": {
 "s": 14,
 "country": "ES",
@@ -3972,7 +3992,7 @@
 "doubts": [
 "Reach differs between two readings of the source; the newer one is shown.",
 "Dual arm.",
-"Number of axes looks implausible.",
+"Number of driven joints looks implausible.",
 "The maker's page could not be opened to confirm the values.",
 "Payload per arm.",
 "Values come from a web search summary; the maker's page was not read."
@@ -8244,7 +8264,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text."
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text."
 ],
 "work_notes": null,
 "fame": 14,
@@ -8384,7 +8404,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text."
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text."
 ],
 "work_notes": null,
 "fame": 14,
@@ -8531,7 +8551,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text."
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text."
 ],
 "work_notes": null,
 "fame": 14,
@@ -8671,7 +8691,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text."
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text."
 ],
 "work_notes": null,
 "fame": 14,
@@ -26254,7 +26274,7 @@
 "doubts": [
 "Launch price 6999 makezine.",
 "The maker's page could not be opened to confirm the values.",
-"Price note: from press starting at.",
+"The price comes from the press, not a shop.",
 "Values come from a web search summary; the maker's page was not read.",
 "A spot check found the photo does not show this exact model."
 ],
@@ -27037,8 +27057,8 @@
 "field_src": {
 "reach_mm": 0,
 "payload_kg": 0,
-"repeatability_mm": 2,
 "price_usd": 1,
+"repeatability_mm": 2,
 "mass_kg": 3
 },
 "flags": [
@@ -35835,13 +35855,13 @@
 "field_src": {
 "reach_mm": 0,
 "payload_kg": 0,
-"repeatability_mm": 6,
 "mass_kg": 0,
 "power_W": 2,
 "temp_ambient_max_C": 2,
 "noise_dB": 2,
 "price_usd": 3,
-"tcp_speed_max_mps": 5
+"tcp_speed_max_mps": 5,
+"repeatability_mm": 6
 },
 "flags": [
 "belongs_to_space:cobots-west",
@@ -43553,7 +43573,7 @@
 ],
 "doubts": [
 "Reach added up from the published arm lengths.",
-"J4.range deg looks implausible."
+"J4.range looks implausible."
 ],
 "work_notes": null,
 "fame": 28,
@@ -43749,7 +43769,7 @@
 ],
 "doubts": [
 "Reach added up from the published arm lengths.",
-"J4.range deg looks implausible."
+"J4.range looks implausible."
 ],
 "work_notes": null,
 "fame": 28,
@@ -43945,7 +43965,7 @@
 ],
 "doubts": [
 "Reach added up from the published arm lengths.",
-"J4.range deg looks implausible."
+"J4.range looks implausible."
 ],
 "work_notes": null,
 "fame": 28,
@@ -44299,7 +44319,7 @@
 ],
 "doubts": [
 "Reach added up from the published arm lengths.",
-"J4.range deg looks implausible."
+"J4.range looks implausible."
 ],
 "work_notes": null,
 "fame": 28,
@@ -44494,7 +44514,7 @@
 ],
 "doubts": [
 "Reach added up from the published arm lengths.",
-"J4.range deg looks implausible."
+"J4.range looks implausible."
 ],
 "work_notes": null,
 "fame": 28,
@@ -44689,7 +44709,7 @@
 ],
 "doubts": [
 "Reach added up from the published arm lengths.",
-"J4.range deg looks implausible."
+"J4.range looks implausible."
 ],
 "work_notes": null,
 "fame": 28,
@@ -46742,7 +46762,7 @@
 "doubts": [
 "Sources disagree on price (425.65 or 5999).",
 "Values come from a web search summary; the maker's page was not read.",
-"A spot check could not find number of axes on the cited page.",
+"A spot check could not find number of driven joints on the cited page.",
 "A spot check could not find payload on the cited page.",
 "A spot check could not find reach on the cited page."
 ],
@@ -51169,11 +51189,11 @@
 "field_src": {
 "reach_mm": 0,
 "payload_kg": 0,
-"mass_kg": 3,
 "temp_ambient_max_C": 1,
 "noise_dB": 1,
 "price_usd": 1,
-"repeatability_mm": 2
+"repeatability_mm": 2,
+"mass_kg": 3
 },
 "flags": [
 "differs_from_earlier:mass_kg",
@@ -51661,11 +51681,11 @@
 "field_src": {
 "reach_mm": 0,
 "payload_kg": 0,
-"mass_kg": 3,
 "temp_ambient_max_C": 1,
 "noise_dB": 1,
 "price_usd": 1,
-"repeatability_mm": 2
+"repeatability_mm": 2,
+"mass_kg": 3
 },
 "flags": [
 "differs_from_earlier:mass_kg",
@@ -51923,10 +51943,10 @@
 "reach_mm": 0,
 "payload_kg": 0,
 "repeatability_mm": 0,
-"mass_kg": 2,
 "temp_ambient_max_C": 1,
 "noise_dB": 1,
-"price_usd": 1
+"price_usd": 1,
+"mass_kg": 2
 },
 "flags": [
 "differs_from_earlier:mass_kg",
@@ -52183,11 +52203,11 @@
 "field_src": {
 "reach_mm": 0,
 "payload_kg": 0,
-"mass_kg": 3,
 "temp_ambient_max_C": 1,
 "noise_dB": 1,
 "price_usd": 1,
-"repeatability_mm": 2
+"repeatability_mm": 2,
+"mass_kg": 3
 },
 "flags": [
 "differs_from_earlier:mass_kg",
@@ -53513,6 +53533,7 @@
 "mass_kg": 0,
 "tcp_speed_max_mps": 0,
 "price_orig": 1,
+"price_usd": 1,
 "power_W": 3
 },
 "flags": [
@@ -53572,7 +53593,8 @@
 "distributors": [
 {
 "url": "https://ca.robotshop.com/products/gen3-lite-6-dof-educational-professional-robot-arm-05kg-payload",
-"host": "ca.robotshop.com"
+"host": "ca.robotshop.com",
+"usd": 12318.75
 },
 {
 "url": "https://www.robotshop.com/products/gen3-lite-6-dof-educational-professional-robot-arm-05kg-payload",
@@ -53891,7 +53913,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Sources disagree on mass (23kg robodk;18.25kg Fraunhofer).",
 "The maker's page could not be opened to confirm the values.",
 "Values come from a web search summary; the maker's page was not read."
@@ -54291,7 +54313,7 @@
 "doubts": [
 "Payload worked out from other published figures.",
 "Reach worked out from other published figures.",
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 92,
@@ -55004,7 +55026,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The maker's page could not be opened to confirm the values.",
 "Payload marked estimate in brochure.",
 "Values come from a web search summary; the maker's page was not read."
@@ -55253,7 +55275,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The maker's page could not be opened to confirm the values.",
 "Values come from a web search summary; the maker's page was not read."
 ],
@@ -55419,7 +55441,7 @@
 "doubts": [
 "Payload worked out from other published figures.",
 "Reach worked out from other published figures.",
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 92,
@@ -56099,7 +56121,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The maker's page could not be opened to confirm the values.",
 "Values come from a web search summary; the maker's page was not read."
 ],
@@ -60161,10 +60183,10 @@
 }
 ],
 "field_src": {
-"reach_mm": 1,
 "payload_kg": 0,
 "repeatability_mm": 0,
 "mass_kg": 1,
+"reach_mm": 1,
 "tcp_speed_max_mps": 2
 },
 "flags": [
@@ -60750,10 +60772,10 @@
 ],
 "field_src": {
 "payload_kg": 0,
-"reach_mm": 5,
 "repeatability_mm": 0,
 "mass_kg": 0,
-"price_usd": 1
+"price_usd": 1,
+"reach_mm": 5
 },
 "price_date": "2026-12-13",
 "drops": [
@@ -61209,7 +61231,7 @@
 "doubts": [],
 "work_notes": null,
 "fame": 73,
-"co": "Techman Robot"
+"co": "Omron"
 },
 {
 "id": "omron_tm5_700",
@@ -61383,7 +61405,7 @@
 "doubts": [],
 "work_notes": null,
 "fame": 73,
-"co": "Techman Robot"
+"co": "Omron"
 },
 {
 "id": "omron_tm12",
@@ -61558,7 +61580,7 @@
 "doubts": [],
 "work_notes": null,
 "fame": 73,
-"co": "Techman Robot"
+"co": "Omron"
 },
 {
 "id": "omron_tm14",
@@ -61733,7 +61755,7 @@
 "doubts": [],
 "work_notes": null,
 "fame": 73,
-"co": "Techman Robot"
+"co": "Omron"
 },
 {
 "id": "omron_tm16",
@@ -61922,7 +61944,7 @@
 ],
 "work_notes": null,
 "fame": 73,
-"co": "Techman Robot"
+"co": "Omron"
 },
 {
 "id": "omron_tm20",
@@ -62099,7 +62121,7 @@
 ],
 "work_notes": null,
 "fame": 73,
-"co": "Techman Robot"
+"co": "Omron"
 },
 {
 "id": "productive_robotics_ob7_stretch",
@@ -69633,7 +69655,7 @@
 }
 ],
 "doubts": [
-"Price note: is starting at."
+"The price is where this product starts."
 ],
 "work_notes": null,
 "fame": 74,
@@ -69834,7 +69856,7 @@
 }
 ],
 "doubts": [
-"Price note: is starting at."
+"The price is where this product starts."
 ],
 "work_notes": null,
 "fame": 74,
@@ -70035,7 +70057,7 @@
 }
 ],
 "doubts": [
-"Price note: is starting at."
+"The price is where this product starts."
 ],
 "work_notes": null,
 "fame": 74,
@@ -70535,11 +70557,11 @@
 }
 ],
 "field_src": {
-"reach_mm": 2,
 "payload_kg": 0,
 "repeatability_mm": 0,
 "mass_kg": 0,
 "price_usd": 1,
+"reach_mm": 2,
 "tcp_speed_max_mps": 3,
 "power_W": 3
 },
@@ -75763,7 +75785,7 @@
 ],
 "doubts": [
 "The maker's page could not be opened to confirm the values.",
-"Price note: is starting at.",
+"The price is where this product starts.",
 "Renamed UR7e gen7.",
 "Repeatability third party only.",
 "Values come from a web search summary; the maker's page was not read."
@@ -76668,7 +76690,7 @@
 }
 ],
 "doubts": [
-"Price note: is starting at."
+"The price is where this product starts."
 ],
 "work_notes": null,
 "fame": 85,
@@ -76890,7 +76912,7 @@
 }
 ],
 "doubts": [
-"Price note: is starting at."
+"The price is where this product starts."
 ],
 "work_notes": null,
 "fame": 85,
@@ -77851,7 +77873,7 @@
 }
 ],
 "doubts": [
-"Price note: is starting at."
+"The price is where this product starts."
 ],
 "work_notes": null,
 "fame": 85,
@@ -78073,7 +78095,7 @@
 }
 ],
 "doubts": [
-"Price note: is starting at."
+"The price is where this product starts."
 ],
 "work_notes": null,
 "fame": 85,
@@ -78615,7 +78637,7 @@
 }
 ],
 "doubts": [
-"Price note: is starting at."
+"The price is where this product starts."
 ],
 "work_notes": null,
 "fame": 85,
@@ -78834,7 +78856,7 @@
 }
 ],
 "doubts": [
-"Price note: is starting at."
+"The price is where this product starts."
 ],
 "work_notes": null,
 "fame": 85,
@@ -82134,7 +82156,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -82516,7 +82538,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Mass measured from a drawing.",
 "Repeatability measured from a drawing."
 ],
@@ -84760,7 +84782,7 @@
 "Reach is doubtful.",
 "Dual arm.",
 "The photo shows the series, not this exact model.",
-"Number of axes looks implausible.",
+"Number of driven joints looks implausible.",
 "Payload per arm."
 ],
 "work_notes": "A fixed dual-arm upper body with 7 joints in each arm, a turning waist and a two-axis head.",
@@ -84902,7 +84924,7 @@
 "doubts": [
 "Reach is doubtful.",
 "Dual arm.",
-"Number of axes looks implausible.",
+"Number of driven joints looks implausible.",
 "Payload per arm."
 ],
 "work_notes": null,
@@ -85459,7 +85481,7 @@
 ],
 "doubts": [
 "The photo is shared with other sizes of the series.",
-"J4.range deg looks implausible."
+"J4.range looks implausible."
 ],
 "work_notes": null,
 "fame": 100,
@@ -89159,7 +89181,7 @@
 ],
 "doubts": [
 "The photo is shared with other sizes of the series.",
-"J4.range deg looks implausible."
+"J4.range looks implausible."
 ],
 "work_notes": null,
 "fame": 100,
@@ -93875,8 +93897,8 @@
 }
 ],
 "doubts": [
-"J4.range deg looks implausible.",
-"J5.range deg looks implausible."
+"J4.range looks implausible.",
+"J5.range looks implausible."
 ],
 "work_notes": null,
 "fame": 100,
@@ -114007,7 +114029,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text."
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text."
 ],
 "work_notes": null,
 "fame": 14,
@@ -114150,7 +114172,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
 "The photo shows the series, not this exact model."
 ],
 "work_notes": "Z-stroke \".3\" variants (300 mm stroke) not filed separately.",
@@ -114294,7 +114316,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
 "The photo shows the series, not this exact model."
 ],
 "work_notes": "Z-stroke \".3\" variants (300 mm stroke) not filed separately.",
@@ -114438,7 +114460,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
 "The photo shows the series, not this exact model."
 ],
 "work_notes": "Z-stroke \".3\" variants (300 mm stroke) not filed separately.",
@@ -114590,7 +114612,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
 "The photo shows the series, not this exact model."
 ],
 "work_notes": null,
@@ -114742,7 +114764,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
 "The photo shows the series, not this exact model."
 ],
 "work_notes": null,
@@ -114886,7 +114908,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
 "The photo shows the series, not this exact model."
 ],
 "work_notes": "Z-stroke \".3\" variants (300 mm stroke) not filed separately.",
@@ -115030,7 +115052,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
 "The photo shows the series, not this exact model."
 ],
 "work_notes": "Z-stroke \".3\" variants (300 mm stroke) not filed separately.",
@@ -115174,7 +115196,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
 "The photo shows the series, not this exact model."
 ],
 "work_notes": "Z-stroke \".3\" variants (300 mm stroke) not filed separately.",
@@ -115318,7 +115340,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
 "The photo shows the series, not this exact model."
 ],
 "work_notes": null,
@@ -115462,7 +115484,7 @@
 }
 ],
 "doubts": [
-"Number of axes and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
+"Number of driven joints and reach and payload and repeatability and mass read from a picture of the spec sheet, not from text.",
 "The photo shows the series, not this exact model."
 ],
 "work_notes": null,
@@ -115510,8 +115532,8 @@
 }
 ],
 "field_src": {
-"reach_mm": 1,
 "payload_kg": 0,
+"reach_mm": 1,
 "repeatability_mm": 1,
 "mass_kg": 2
 },
@@ -115844,10 +115866,10 @@
 }
 ],
 "field_src": {
-"reach_mm": 3,
 "payload_kg": 0,
 "mass_kg": 0,
-"repeatability_mm": 1
+"repeatability_mm": 1,
+"reach_mm": 3
 },
 "flags": [
 "aggregator_source",
@@ -116158,10 +116180,10 @@
 }
 ],
 "field_src": {
-"reach_mm": 3,
 "payload_kg": 0,
 "repeatability_mm": 0,
-"mass_kg": 0
+"mass_kg": 0,
+"reach_mm": 3
 },
 "flags": [
 "aggregator_source",
@@ -119170,9 +119192,9 @@
 }
 ],
 "field_src": {
-"reach_mm": 1,
 "payload_kg": 0,
 "repeatability_mm": 0,
+"reach_mm": 1,
 "mass_kg": 2
 },
 "flags": [
@@ -138155,8 +138177,8 @@
 "joints": 0,
 "reach_mm": 1,
 "payload_kg": 1,
-"repeatability_mm": 2,
-"mass_kg": 1
+"mass_kg": 1,
+"repeatability_mm": 2
 },
 "flags": [
 "differs_from_earlier:reach_mm",
@@ -141009,7 +141031,7 @@
 }
 ],
 "doubts": [
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 47,
@@ -141163,7 +141185,7 @@
 }
 ],
 "doubts": [
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 47,
@@ -141317,7 +141339,7 @@
 }
 ],
 "doubts": [
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 47,
@@ -143907,7 +143929,7 @@
 }
 ],
 "doubts": [
-"Sources disagree on number of axes."
+"Sources disagree on number of driven joints."
 ],
 "work_notes": "Picture also on efort.com.cn/en series page (checked by eye; listed first). efort.com.cn/en lists 3 controlled axes (filed); efort-overseas.com says 6.",
 "fame": 47,
@@ -147587,7 +147609,7 @@
 ],
 "doubts": [
 "Values come from a third-party listing, not the maker.",
-"Number of axes differs between two readings of the source; the newer one is shown.",
+"Number of driven joints differs between two readings of the source; the newer one is shown.",
 "Values come from a web search summary; the maker's page was not read."
 ],
 "work_notes": null,
@@ -180575,7 +180597,7 @@
 }
 ],
 "doubts": [
-"J4.range deg looks implausible."
+"J4.range looks implausible."
 ],
 "fame": 97,
 "co": "FANUC"
@@ -182161,7 +182183,7 @@
 }
 ],
 "doubts": [
-"J4.range deg looks implausible."
+"J4.range looks implausible."
 ],
 "fame": 97,
 "co": "FANUC"
@@ -182547,11 +182569,11 @@
 "field_src": {
 "noise_dB": 0,
 "tcp_speed_max_mps": 0,
-"reach_mm": 7,
 "payload_kg": 2,
 "repeatability_mm": 2,
-"mass_kg": 7,
-"power_W": 2
+"power_W": 2,
+"reach_mm": 7,
+"mass_kg": 7
 },
 "flags": [
 "conflict:repeatability_mm",
@@ -187582,8 +187604,8 @@
 }
 ],
 "doubts": [
-"Sources disagree on J5.range deg (280.0 vs 360.0).",
-"Sources disagree on J6.range deg (540.0 vs 900.0).",
+"Sources disagree on J5.range (280.0 vs 360.0).",
+"Sources disagree on J6.range (540.0 vs 900.0).",
 "Values come from a web search summary; the maker's page was not read.",
 "Table layout garbled in text: range cells read by position.",
 "The maker's page could not be opened to confirm the values."
@@ -188152,7 +188174,7 @@
 }
 ],
 "doubts": [
-"J4.range deg looks implausible."
+"J4.range looks implausible."
 ],
 "fame": 97,
 "co": "FANUC"
@@ -191135,8 +191157,8 @@
 }
 ],
 "doubts": [
-"Sources disagree on J5.range deg (280.0 vs 360.0).",
-"Sources disagree on J6.range deg (540.0 vs 720.0).",
+"Sources disagree on J5.range (280.0 vs 360.0).",
+"Sources disagree on J6.range (540.0 vs 720.0).",
 "Values come from a web search summary; the maker's page was not read.",
 "Table layout garbled in text: range cells read by position.",
 "The maker's page could not be opened to confirm the values."
@@ -210389,8 +210411,8 @@
 "field_src": {
 "reach_mm": 0,
 "payload_kg": 0,
-"repeatability_mm": 1,
-"mass_kg": 1
+"mass_kg": 1,
+"repeatability_mm": 1
 },
 "flags": [
 "aggregator_source",
@@ -212406,8 +212428,8 @@
 "field_src": {
 "reach_mm": 0,
 "payload_kg": 0,
-"repeatability_mm": 1,
-"mass_kg": 0
+"mass_kg": 0,
+"repeatability_mm": 1
 },
 "flags": [
 "aggregator_source",
@@ -214230,8 +214252,8 @@
 "field_src": {
 "reach_mm": 0,
 "payload_kg": 0,
-"repeatability_mm": 1,
-"mass_kg": 0
+"mass_kg": 0,
+"repeatability_mm": 1
 },
 "flags": [
 "aggregator_source",
@@ -241583,7 +241605,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Mass is doubtful."
 ],
 "work_notes": null,
@@ -242234,7 +242256,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Robodk payload kg 6.8 vs 6.0 is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Payload is page 'total load'.",
@@ -242517,7 +242539,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Robodk payload kg 6.5 vs 6.0 is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Payload is page 'total load'.",
@@ -244444,7 +244466,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Mass is doubtful.",
 "The photo is shared with other sizes of the series.",
 "A spot check found the photo does not show this exact model."
@@ -244659,7 +244681,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Robodk payload kg 9.3 vs 8.0 is doubtful.",
 "Values come from a third-party listing, not the maker.",
 "A spot check found the photo does not show this exact model."
@@ -245529,7 +245551,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 92,
@@ -246579,7 +246601,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Payload is page 'total load'.",
 "Values come from a third-party listing, not the maker."
@@ -246844,7 +246866,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Payload is page 'total load'.",
 "Values come from a web search summary; the maker's page was not read.",
@@ -247273,7 +247295,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Values come from a third-party listing, not the maker."
 ],
 "work_notes": null,
@@ -247482,7 +247504,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 92,
@@ -247705,7 +247727,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Possible duplicate: kuka kr 16 r1610."
 ],
@@ -247929,7 +247951,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series."
 ],
 "work_notes": null,
@@ -248320,7 +248342,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series."
 ],
 "work_notes": null,
@@ -248544,7 +248566,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Values come from a third-party listing, not the maker.",
 "A spot check found the photo does not show this exact model."
 ],
@@ -249399,7 +249421,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Values come from a third-party listing, not the maker.",
 "A spot check found the photo does not show this exact model."
@@ -249645,7 +249667,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series."
 ],
 "work_notes": null,
@@ -250057,7 +250079,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Robodk payload kg 61.0 vs 50.0 is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Values come from a third-party listing, not the maker.",
@@ -250286,7 +250308,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Values come from a third-party listing, not the maker.",
 "A spot check found the photo does not show this exact model."
@@ -250514,7 +250536,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Values come from a third-party listing, not the maker.",
 "A spot check found the photo does not show this exact model."
@@ -252525,7 +252547,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Values come from a third-party listing, not the maker."
 ],
 "work_notes": null,
@@ -253743,7 +253765,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Values come from a third-party listing, not the maker."
 ],
@@ -253953,7 +253975,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 92,
@@ -254175,7 +254197,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series."
 ],
 "work_notes": null,
@@ -254538,7 +254560,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Values come from a third-party listing, not the maker."
 ],
 "work_notes": null,
@@ -254747,7 +254769,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 92,
@@ -256576,7 +256598,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series.",
 "A spot check found the photo does not show this exact model."
 ],
@@ -256787,7 +256809,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Values come from a third-party listing, not the maker."
 ],
 "work_notes": null,
@@ -257458,7 +257480,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Values come from a third-party listing, not the maker."
 ],
@@ -258021,7 +258043,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Values come from a third-party listing, not the maker."
 ],
 "work_notes": null,
@@ -259875,7 +259897,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Values come from a third-party listing, not the maker."
 ],
 "work_notes": null,
@@ -260937,7 +260959,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Values come from a third-party listing, not the maker.",
 "A spot check found the photo does not show this exact model."
@@ -261901,7 +261923,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Values come from a third-party listing, not the maker.",
 "A spot check found the photo does not show this exact model."
@@ -263103,7 +263125,7 @@
 ],
 "doubts": [
 "Brochure not R3 specific.",
-"J6.range deg looks implausible.",
+"J6.range looks implausible.",
 "Joint ranges from older brochure (Scribd copy).",
 "Price note: excl VAT range.",
 "Price note: is ebay resale.",
@@ -263299,7 +263321,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures.",
+"Number of driven joints worked out from other published figures.",
 "J4.speed dps looks implausible."
 ],
 "work_notes": "Mecademic SCARA; numbers from the reseller Unchained Robotics (mecademic.com answers 403).",
@@ -301360,7 +301382,7 @@
 ],
 "doubts": [
 "The photo shows the series, not this exact model.",
-"Number of axes read from a picture of the spec sheet, not from text.",
+"Number of driven joints read from a picture of the spec sheet, not from text.",
 "Mass read from a picture of the spec sheet, not from text.",
 "Payload read from a picture of the spec sheet, not from text.",
 "Reach read from a picture of the spec sheet, not from text.",
@@ -301481,7 +301503,7 @@
 }
 ],
 "doubts": [
-"Number of axes read from a picture of the spec sheet, not from text.",
+"Number of driven joints read from a picture of the spec sheet, not from text.",
 "Mass read from a picture of the spec sheet, not from text.",
 "Payload read from a picture of the spec sheet, not from text.",
 "Reach read from a picture of the spec sheet, not from text.",
@@ -301747,7 +301769,7 @@
 }
 ],
 "doubts": [
-"Number of axes read from a picture of the spec sheet, not from text.",
+"Number of driven joints read from a picture of the spec sheet, not from text.",
 "Mass read from a picture of the spec sheet, not from text.",
 "Payload read from a picture of the spec sheet, not from text.",
 "Reach read from a picture of the spec sheet, not from text.",
@@ -306094,8 +306116,8 @@
 ],
 "doubts": [
 "Values come from a third-party listing, not the maker.",
-"Number of axes taken from the model or series name.",
-"A spot check could not find number of axes on the cited page."
+"Number of driven joints taken from the model or series name.",
+"A spot check could not find number of driven joints on the cited page."
 ],
 "work_notes": null,
 "fame": 20,
@@ -306242,7 +306264,7 @@
 ],
 "doubts": [
 "Values come from a third-party listing, not the maker.",
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -306371,7 +306393,7 @@
 }
 ],
 "doubts": [
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -306521,7 +306543,7 @@
 ],
 "doubts": [
 "Values come from a third-party listing, not the maker.",
-"Number of axes taken from the model or series name.",
+"Number of driven joints taken from the model or series name.",
 "Values come from a web search summary; the maker's page was not read."
 ],
 "work_notes": null,
@@ -306651,7 +306673,7 @@
 }
 ],
 "doubts": [
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -306780,7 +306802,7 @@
 }
 ],
 "doubts": [
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -306909,7 +306931,7 @@
 }
 ],
 "doubts": [
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -307038,7 +307060,7 @@
 }
 ],
 "doubts": [
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -307184,7 +307206,7 @@
 ],
 "doubts": [
 "Values come from a third-party listing, not the maker.",
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -307330,7 +307352,7 @@
 ],
 "doubts": [
 "Values come from a third-party listing, not the maker.",
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -307476,7 +307498,7 @@
 ],
 "doubts": [
 "Values come from a third-party listing, not the maker.",
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -307622,7 +307644,7 @@
 ],
 "doubts": [
 "Values come from a third-party listing, not the maker.",
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -307751,7 +307773,7 @@
 }
 ],
 "doubts": [
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -308005,7 +308027,7 @@
 }
 ],
 "doubts": [
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -308136,8 +308158,8 @@
 }
 ],
 "doubts": [
-"Number of axes taken from the model or series name.",
-"A spot check could not find number of axes on the cited page."
+"Number of driven joints taken from the model or series name.",
+"A spot check could not find number of driven joints on the cited page."
 ],
 "work_notes": null,
 "fame": 20,
@@ -308408,7 +308430,7 @@
 ],
 "doubts": [
 "Values come from a third-party listing, not the maker.",
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -308556,8 +308578,8 @@
 ],
 "doubts": [
 "Values come from a third-party listing, not the maker.",
-"Number of axes taken from the model or series name.",
-"A spot check could not find number of axes on the cited page."
+"Number of driven joints taken from the model or series name.",
+"A spot check could not find number of driven joints on the cited page."
 ],
 "work_notes": null,
 "fame": 20,
@@ -308687,7 +308709,7 @@
 }
 ],
 "doubts": [
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -308834,7 +308856,7 @@
 ],
 "doubts": [
 "Values come from a third-party listing, not the maker.",
-"Number of axes taken from the model or series name."
+"Number of driven joints taken from the model or series name."
 ],
 "work_notes": null,
 "fame": 20,
@@ -309410,7 +309432,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": "Page lists arm reach 400/500/600mm and body weight 16.8/17.9/19kg for the arm-length variants; filed the 500 mm variant matching the model name. dof not printed in the table; filed 4 for the SCARA (4-axis SCARA per the maker range).",
 "fame": 14,
@@ -309541,7 +309563,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": "Older/internal model code STG030. dof not printed in the table; filed 4 for the SCARA (4-axis SCARA per the maker range).",
 "fame": 14,
@@ -310568,7 +310590,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": "Page lists arm reach 800/900/1000mm and body weight 46/48/50kg for the arm-length variants; filed the 1000 mm variant matching the model name. dof not printed in the table; filed 4 for the SCARA (4-axis SCARA per the maker range).",
 "fame": 14,
@@ -310699,7 +310721,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": "Older/internal model code STG100. dof not printed in the table; filed 4 for the SCARA (4-axis SCARA per the maker range).",
 "fame": 14,
@@ -310958,7 +310980,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": "Older/internal model code STH200. dof not printed in the table; filed 4 for the SCARA (4-axis SCARA per the maker range).",
 "fame": 14,
@@ -311345,7 +311367,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": "Older/internal model code STH500. dof not printed in the table; filed 4 for the SCARA (4-axis SCARA per the maker range).",
 "fame": 14,
@@ -320329,7 +320351,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -320518,7 +320540,7 @@
 }
 ],
 "doubts": [
-"Number of axes looks implausible."
+"Number of driven joints looks implausible."
 ],
 "work_notes": null,
 "fame": 93,
@@ -321714,7 +321736,7 @@
 ],
 "doubts": [
 "Mass differs between two readings of the source; the newer one is shown.",
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Mass unconfirmed.",
 "Values come from a web search summary; the maker's page was not read.",
 "The maker's page could not be opened to confirm the values."
@@ -321917,7 +321939,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -322456,7 +322478,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Values come from a web search summary; the maker's page was not read.",
 "The maker's page could not be opened to confirm the values."
 ],
@@ -322659,7 +322681,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -323023,7 +323045,7 @@
 }
 ],
 "doubts": [
-"Number of axes looks implausible."
+"Number of driven joints looks implausible."
 ],
 "work_notes": null,
 "fame": 93,
@@ -323857,7 +323879,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -324077,7 +324099,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Values come from a web search summary; the maker's page was not read.",
 "The maker's page could not be opened to confirm the values."
 ],
@@ -324280,7 +324302,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -324924,7 +324946,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -325113,7 +325135,7 @@
 }
 ],
 "doubts": [
-"Number of axes looks implausible."
+"Number of driven joints looks implausible."
 ],
 "work_notes": null,
 "fame": 93,
@@ -325657,7 +325679,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Values come from a web search summary; the maker's page was not read.",
 "The maker's page could not be opened to confirm the values."
 ],
@@ -326214,7 +326236,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -326911,7 +326933,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Page text reach written 2.061 mm read as 2061.",
 "Values come from a web search summary; the maker's page was not read.",
 "The maker's page could not be opened to confirm the values."
@@ -327469,7 +327491,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -327839,7 +327861,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -328215,7 +328237,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -329485,7 +329507,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -330225,7 +330247,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo shows the series, not this exact model.",
 "The photo is shared with other sizes of the series.",
 "The photo shows the whole series, not this size alone."
@@ -330604,7 +330626,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -331326,7 +331348,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -331877,7 +331899,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -332253,7 +332275,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -332804,7 +332826,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 93,
@@ -335053,9 +335075,9 @@
 }
 ],
 "field_src": {
-"reach_mm": 2,
 "payload_kg": 0,
 "payload_max_kg": 0,
+"reach_mm": 2,
 "mass_kg": 3
 },
 "flags": [
@@ -335524,7 +335546,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 53,
@@ -335711,7 +335733,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The maker's page could not be opened to confirm the values.",
 "Repeatability suspect.",
 "Values come from a web search summary; the maker's page was not read.",
@@ -336039,7 +336061,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo shows the series, not this exact model.",
 "The photo shows the whole series, not this size alone."
 ],
@@ -336231,7 +336253,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 53,
@@ -336421,7 +336443,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 53,
@@ -336752,7 +336774,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The maker's page could not be opened to confirm the values.",
 "Values come from a web search summary; the maker's page was not read."
 ],
@@ -336944,7 +336966,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 53,
@@ -336998,8 +337020,8 @@
 "reach_mm": 1,
 "payload_kg": 1,
 "repeatability_mm": 1,
-"mass_kg": 4,
-"price_usd": 1
+"price_usd": 1,
+"mass_kg": 4
 },
 "flags": [
 "differs_from_earlier:mass_kg",
@@ -337211,7 +337233,7 @@
 ],
 "doubts": [
 "Mass differs between two readings of the source; the newer one is shown.",
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The maker's page could not be opened to confirm the values.",
 "Robotomated msrp 8000 unverified.",
 "Values come from a web search summary; the maker's page was not read.",
@@ -337398,7 +337420,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": "Page's RM75 force-version render is byte-identical to the RM65 one, so no picture filed.",
 "fame": 53,
@@ -337650,7 +337672,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The maker's page could not be opened to confirm the values.",
 "Payload max 9kg unverified.",
 "Values come from a web search summary; the maker's page was not read."
@@ -337876,7 +337898,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The maker's page could not be opened to confirm the values.",
 "Values come from a web search summary; the maker's page was not read."
 ],
@@ -338076,7 +338098,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "The photo shows the series, not this exact model."
 ],
 "work_notes": null,
@@ -339431,7 +339453,7 @@
 }
 ],
 "doubts": [
-"Number of axes includes gripper.",
+"Number of driven joints includes gripper.",
 "Joint mapping inferred from servo IDs.",
 "License not stated in fetched text.",
 "Payload reach not published."
@@ -340150,7 +340172,7 @@
 ],
 "doubts": [
 "SparkFun listing retired.",
-"Number of axes differs between two readings of the source; the newer one is shown.",
+"Number of driven joints differs between two readings of the source; the newer one is shown.",
 "Launch price.",
 "Reach payload not published in results.",
 "Servo to joint split 4 arm 2 claw per summary."
@@ -340287,7 +340309,7 @@
 }
 ],
 "doubts": [
-"Number of axes from search summary.",
+"Number of driven joints from search summary.",
 "No specs published in readme."
 ],
 "work_notes": null,
@@ -340489,7 +340511,7 @@
 ],
 "doubts": [
 "25KG is servo torque not payload.",
-"Number of axes includes gripper assumed.",
+"Number of driven joints includes gripper assumed.",
 "Payload reach not published.",
 "Servo vendor assumed."
 ],
@@ -341538,8 +341560,8 @@
 "field_src": {
 "reach_mm": 0,
 "payload_kg": 0,
-"repeatability_mm": 2,
 "price_usd": 1,
+"repeatability_mm": 2,
 "mass_kg": 4
 },
 "price_date": "2026-12-13",
@@ -341953,11 +341975,11 @@
 ],
 "field_src": {
 "joints": 0,
-"reach_mm": 3,
 "payload_kg": 1,
 "repeatability_mm": 2,
+"price_usd": 1,
 "mass_kg": 3,
-"price_usd": 1
+"reach_mm": 3
 },
 "flags": [
 "conflict:repeatability_mm:0.5 vs 1.0 (claude_n_upkeep-cncobot_20261215)",
@@ -343112,7 +343134,7 @@
 }
 ],
 "doubts": [
-"Number of axes includes gripper assumed.",
+"Number of driven joints includes gripper assumed.",
 "Payload reach not published on pages read.",
 "Servo assignment per joint unknown.",
 "Strikethrough price inflated.",
@@ -343302,7 +343324,7 @@
 "doubts": [
 "Bundle unclear.",
 "Reach worked out from other published figures.",
-"Number of axes as titled 6 axis incl gripper.",
+"Number of driven joints as titled 6 axis incl gripper.",
 "Reach is doubtful.",
 "Strikethrough price inflated.",
 "Values come from a web search summary; the maker's page was not read."
@@ -343452,7 +343474,7 @@
 ],
 "doubts": [
 "Values come from a web search summary; the maker's page was not read.",
-"Sources disagree on number of axes (4 vs 5 across listings)."
+"Sources disagree on number of driven joints (4 vs 5 across listings)."
 ],
 "work_notes": "AliExpress pages could not be fetched (login cookie-sync redirect), so values are from search-result snippets only. No price in snippet.",
 "fame": 28,
@@ -343645,9 +343667,9 @@
 ],
 "doubts": [
 "Values come from a web search summary; the maker's page was not read.",
-"Sources disagree on number of axes (5.0 vs 6.0).",
-"Sources disagree on number of axes (5 vs 6 in titles).",
-"Number of axes 5 plus gripper.",
+"Sources disagree on number of driven joints (5.0 vs 6.0).",
+"Sources disagree on number of driven joints (5 vs 6 in titles).",
+"Number of driven joints 5 plus gripper.",
 "Price note: is Amazon listing via search snippet with Pi5 8GB.",
 "Values come from a third-party listing, not the maker."
 ],
@@ -345011,7 +345033,7 @@
 }
 ],
 "doubts": [
-"Number of axes 4 arm joint ranges plus gripper.",
+"Number of driven joints 4 arm joint ranges plus gripper.",
 "Manual read via search summary.",
 "Price note: includes tariffs per seller.",
 "Repeatability is less than 0.2mm.",
@@ -345191,7 +345213,7 @@
 "doubts": [
 "Kickstarter price 299 stale.",
 "Price converted from another currency.",
-"Number of axes 4 not in search summary.",
+"Number of driven joints 4 not in search summary.",
 "Price note: incl UK VAT.",
 "Tcp speed 500mm s from summary."
 ],
@@ -345386,7 +345408,7 @@
 ],
 "doubts": [
 "Actuator variant unverified.",
-"Sources disagree on number of axes (5.0 vs 6.0).",
+"Sources disagree on number of driven joints (5.0 vs 6.0).",
 "Price converted from another currency.",
 "Discontinued.",
 "Listing marked EOL.",
@@ -345614,7 +345636,7 @@
 ],
 "doubts": [
 "Actuator variant unverified: 12V 1 345 variant id.",
-"Sources disagree on number of axes (5.0 vs 6.0).",
+"Sources disagree on number of driven joints (5.0 vs 6.0).",
 "Reach worked out from other published figures.",
 "Includes leader arm and camera.",
 "Price note: via search summary."
@@ -346370,7 +346392,7 @@
 "Bom total by repo.",
 "Sources disagree on voltage (7.4 vs 5.0).",
 "Reach worked out from other published figures.",
-"Number of axes count inferred from 6 servos.",
+"Number of driven joints count inferred from 6 servos.",
 "The photo is shared with other sizes of the series.",
 "Payload reach mass not published.",
 "Reach payload not stated.",
@@ -347653,7 +347675,7 @@
 "Possibly discontinued.",
 "Price note: third party summary.",
 "Servo model from commenter not official.",
-"A spot check could not find number of axes on the cited page."
+"A spot check could not find number of driven joints on the cited page."
 ],
 "work_notes": null,
 "fame": 14,
@@ -347841,7 +347863,7 @@
 "doubts": [
 "Sources disagree on price (106.43 vs 247.19 source1).",
 "Reach worked out from other published figures.",
-"Number of axes as titled 6 axis incl gripper.",
+"Number of driven joints as titled 6 axis incl gripper.",
 "Reach is doubtful.",
 "The photo is shared with other sizes of the series.",
 "Partial kit: no 3d printed parts.",
@@ -348033,9 +348055,9 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures.",
+"Number of driven joints worked out from other published figures.",
 "Reach worked out from other published figures.",
-"Number of axes differs between two readings of the source; the newer one is shown.",
+"Number of driven joints differs between two readings of the source; the newer one is shown.",
 "Reach measured from a drawing."
 ],
 "work_notes": null,
@@ -348643,9 +348665,9 @@
 "payload_kg": 1,
 "repeatability_mm": 0,
 "mass_kg": 0,
-"reach_mm": 4,
 "price_usd": 1,
-"dof": 4
+"dof": 4,
+"reach_mm": 4
 },
 "flags": [
 "derived:reach_mm",
@@ -348809,9 +348831,9 @@
 ],
 "doubts": [
 "Reach worked out from other published figures.",
-"Number of axes differs between two readings of the source; the newer one is shown.",
+"Number of driven joints differs between two readings of the source; the newer one is shown.",
 "Reach differs between two readings of the source; the newer one is shown.",
-"Number of axes 5 plus 1.",
+"Number of driven joints 5 plus 1.",
 "The photo is shared with other sizes of the series.",
 "Repeatability looks implausible.",
 "Payload reach taken from M3-Pro article.",
@@ -348995,9 +349017,9 @@
 "payload_kg": 1,
 "repeatability_mm": 0,
 "mass_kg": 0,
-"reach_mm": 4,
 "price_usd": 1,
-"dof": 4
+"dof": 4,
+"reach_mm": 4
 },
 "flags": [
 "derived:reach_mm",
@@ -349169,9 +349191,9 @@
 ],
 "doubts": [
 "Reach worked out from other published figures.",
-"Number of axes differs between two readings of the source; the newer one is shown.",
+"Number of driven joints differs between two readings of the source; the newer one is shown.",
 "Reach differs between two readings of the source; the newer one is shown.",
-"Number of axes 5 plus 1.",
+"Number of driven joints 5 plus 1.",
 "The photo is shared with other sizes of the series.",
 "Repeatability looks implausible.",
 "Joint actuator assignment assumed all ST3235.",
@@ -349932,7 +349954,7 @@
 }
 ],
 "doubts": [
-"Number of axes differs between two readings of the source; the newer one is shown.",
+"Number of driven joints differs between two readings of the source; the newer one is shown.",
 "Repeatability looks implausible.",
 "Reach is taken from the workspace size, not a stated reach."
 ],
@@ -349995,7 +350017,6 @@
 }
 ],
 "field_src": {
-"payload_kg": 4,
 "price_orig": 0,
 "price_usd": 0,
 "dof": 0,
@@ -350003,6 +350024,7 @@
 "payload_max_kg": 2,
 "repeatability_mm": 2,
 "mass_kg": 4,
+"payload_kg": 4,
 "voltage_V": 5,
 "power_max_W": 5
 },
@@ -350467,11 +350489,11 @@
 }
 ],
 "field_src": {
-"payload_kg": 2,
 "payload_max_kg": 0,
 "reach_mm": 0,
 "repeatability_mm": 0,
 "price_usd": 1,
+"payload_kg": 2,
 "mass_kg": 3
 },
 "price_date": "2026-12-13",
@@ -350602,7 +350624,7 @@
 "doubts": [
 "Kickstarter price 569.",
 "Payload differs between two readings of the source; the newer one is shown.",
-"Number of axes 4 plus 1.",
+"Number of driven joints 4 plus 1.",
 "Sources disagree on reach (RoboDK 320mm)."
 ],
 "work_notes": null,
@@ -351218,7 +351240,7 @@
 ],
 "doubts": [
 "Board not included variant exists.",
-"Number of axes includes gripper.",
+"Number of driven joints includes gripper.",
 "Reach is doubtful.",
 "Payload from single review 200g extended 500g retracted.",
 "Price note: 2023 review with VGA camera no SBC.",
@@ -354317,7 +354339,7 @@
 }
 ],
 "doubts": [
-"J1.range deg looks implausible.",
+"J1.range looks implausible.",
 "Outside this library's scope (delta)."
 ],
 "work_notes": null,
@@ -355776,7 +355798,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -355926,7 +355948,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -356076,7 +356098,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -356226,7 +356248,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -356376,7 +356398,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -356526,7 +356548,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -356676,7 +356698,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -356826,7 +356848,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -356976,7 +356998,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -357126,7 +357148,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -357276,7 +357298,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -357426,7 +357448,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -357576,7 +357598,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -357726,7 +357748,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -357876,7 +357898,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -358026,7 +358048,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -358176,7 +358198,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -358326,7 +358348,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -358476,7 +358498,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -358626,7 +358648,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -358776,7 +358798,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -358926,7 +358948,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -359077,7 +359099,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures.",
+"Number of driven joints worked out from other published figures.",
 "The photo is shared with other sizes of the series."
 ],
 "work_notes": null,
@@ -359229,7 +359251,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures.",
+"Number of driven joints worked out from other published figures.",
 "The photo is shared with other sizes of the series."
 ],
 "work_notes": null,
@@ -359380,7 +359402,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -359530,7 +359552,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -359677,7 +359699,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -359824,7 +359846,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -359971,7 +359993,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -360121,7 +360143,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -360271,7 +360293,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -360421,7 +360443,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -360571,7 +360593,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -360721,7 +360743,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -360871,7 +360893,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -361018,7 +361040,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -361165,7 +361187,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -361312,7 +361334,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -361459,7 +361481,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -361606,7 +361628,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -361753,7 +361775,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -361903,7 +361925,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -362050,7 +362072,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -362197,7 +362219,7 @@
 }
 ],
 "doubts": [
-"Number of axes worked out from other published figures."
+"Number of driven joints worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 48,
@@ -362227,12 +362249,12 @@
 }
 ],
 "field_src": {
-"reach_mm": 1,
 "payload_kg": 0,
 "repeatability_mm": 0,
 "mass_kg": 0,
 "dof": 0,
-"ip_rating": 0
+"ip_rating": 0,
+"reach_mm": 1
 },
 "flags": [
 "derived:reach_mm",
@@ -364083,7 +364105,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Payload/reach not published by vendor:  reseller figures 620 mm, 2 kg rated/3 kg peak labelled for a comparable X5.",
 "Reach includes gripper.",
 "Values come from a reseller's page.",
@@ -367228,7 +367250,7 @@
 ],
 "doubts": [
 "Dual arm.",
-"Number of axes looks implausible.",
+"Number of driven joints looks implausible.",
 "Payload per arm.",
 "Prototype."
 ],
@@ -371766,7 +371788,7 @@
 "Price is doubtful.",
 "Reach is doubtful.",
 "Repeatability is doubtful.",
-"Price note: is starting at."
+"The price is where this product starts."
 ],
 "fame": 81,
 "co": "Kawasaki"
@@ -371991,7 +372013,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Values come from a web search summary; the maker's page was not read."
 ],
 "work_notes": "Specs read from a web-search result summary (page fetch was unavailable in this run); verify against the cited page.",
@@ -372762,7 +372784,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Reach shared with 6dof listing.",
 "Values come from a web search summary; the maker's page was not read.",
 "Values come from a third-party listing, not the maker."
@@ -372992,7 +373014,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Values come from a web search summary; the maker's page was not read.",
 "Values come from a third-party listing, not the maker."
 ],
@@ -374103,7 +374125,7 @@
 "doubts": [
 "Price is doubtful.",
 "Dual arm.",
-"Number of axes looks implausible.",
+"Number of driven joints looks implausible.",
 "Payload per arm.",
 "Price note: launch."
 ],
@@ -375485,7 +375507,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Repeatability looks implausible.",
 "May be discontinued.",
 "Values come from a web search summary; the maker's page was not read."
@@ -375709,7 +375731,7 @@
 ],
 "doubts": [
 "Sources disagree on reach (450 mm third-party vs span 900 mm docs).",
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Repeatability looks implausible.",
 "May be discontinued.",
 "Values come from a web search summary; the maker's page was not read."
@@ -375931,7 +375953,7 @@
 ],
 "doubts": [
 "Sources disagree on reach (450 mm third-party vs span 900 mm docs).",
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "May be discontinued.",
 "Values come from a web search summary; the maker's page was not read."
 ],
@@ -376109,7 +376131,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 56,
@@ -376285,7 +376307,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 56,
@@ -376461,7 +376483,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 56,
@@ -376751,7 +376773,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "Joint actuator assignment unverified.",
 "May be discontinued.",
 "Payload valid to 50 % extension.",
@@ -376932,7 +376954,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 56,
@@ -377175,7 +377197,7 @@
 ],
 "doubts": [
 "Sources disagree on reach (750 mm vs segment sum ~812 mm).",
-"Joints.torque Nm is doubtful.",
+"Joints.torque is doubtful.",
 "May be discontinued.",
 "Listed discontinued on Trossen site.",
 "Values come from a web search summary; the maker's page was not read."
@@ -377354,7 +377376,7 @@
 }
 ],
 "doubts": [
-"Joints.torque Nm is doubtful."
+"Joints.torque is doubtful."
 ],
 "work_notes": null,
 "fame": 56,

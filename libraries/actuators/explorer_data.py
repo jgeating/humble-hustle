@@ -24,7 +24,7 @@ UNUSED_DERIVED = ("Trated_per_kg",)
 # motors (owner 2026-12-18 via the site master): the motor page fetches meta.json + motors.json first and these
 # detail shards when a record opens, so it no longer parses the actuator file up front
 MOTOR_DETAIL = ("sources", "links", "maker", "flags", "notes", "specs_extra", "progress", "photos", "tq_ref", "class_basis",
-                "buy_note", "topology_full", "status", "lead_time")
+                "dims", "buy_note", "topology_full", "status", "lead_time")
 META_LAZY = ("clone_candidates", "drops")  # twins go to the shards, drops to actuators_more.json
 
 

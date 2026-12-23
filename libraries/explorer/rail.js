@@ -22,7 +22,8 @@ function counts() {
   if (!TYPES[S.tab]) { const n = new Map(); D.forEach((r) => { const k = t.type.key(r); n.set(k, (n.get(k) || 0) + 1); });
     TYPES[S.tab] = [...new Set([...t.type.all, ...n.keys()])].filter((k) => n.has(k)).map((k) => [k, n.get(k)]); }
   if (!CNT[S.tab]) { const tri = (f) => { const c = { any: D.length, yes: 0, no: 0, unk: 0 }; D.forEach((r) => c[f(r) == null ? "unk" : f(r) ? "yes" : "no"]++); return c; };
-    CNT[S.tab] = { s: [0, 1, 2, 3].map((s) => D.filter((r) => r.derived.sourceability >= s).length), drv: tri((r) => r.derived.driver), hol: tri((r) => r.derived.hollow), enc: tri((r) => r.derived.enc2) }; }
+    CNT[S.tab] = { s: [0, 1, 2, 3].map((s) => D.filter((r) => r.derived.sourceability >= s).length), drv: tri((r) => r.derived.driver), hol: tri((r) => r.derived.hollow), enc: tri((r) => r.derived.enc2),
+      cad: { any: D.length, open: D.filter((r) => r.derived.cad === "open").length, file: D.filter((r) => /^(open|ask)$/.test(r.derived.cad)).length, some: D.filter((r) => r.derived.cad).length } }; }
   return CNT[S.tab];
 }
 
@@ -44,6 +45,7 @@ function filtersHTML() {
   ${sec("buy", "How to buy", pre("s", [0, 1, 2, 3].map((s) => [s, s ? BUY[s] + (s < 3 ? "+" : "") : "Any", c.s[s], +s ? "at least: " + BUY_TIP[s] : "everything"])))}
   ${sec("drv", "Motor driver", pre("drv", TRI3(c.drv, ["Built in", "None"])))}
   ${sec("hol", "Hollow bore", pre("hol", TRI3(c.hol, ["Hollow", "Solid"])))}
+  ${S.tab === "motors" ? sec("cad", "CAD and drawings", pre("cad", [["any", "Any", c.cad.any], ["open", "CAD, one-click download", c.cad.open, "the maker's CAD file downloads without signing in"], ["file", "CAD, any way", c.cad.file, "also where the maker asks for your details or an account"], ["some", "CAD or drawing", c.cad.some]])) : ""}
   ${S.tab === "actuators" ? sec("enc", "Second encoder", pre("enc", TRI3(c.enc, ["Output", "Motor only"]))) : ""}
   ${sec("show", "Show", ck("focus", t.size, t.hint) + ck("hasKm", "Has Km", `only rows with a ${F[t.kmKey][0]} (estimates count while ◌ is on)`)
     + ck("useEst", "◌ Estimates", `values estimated from similar ${t.noun}; drawn dashed, hover for how`) + ck("refd", "◇ Reference", "your reference design (reference.local.json), unvalidated")
@@ -77,14 +79,14 @@ function activeFilters() { // per section: how many filters are on (badges, "Cle
   const v = V[S.tab], d = DEF(S.tab), all = TYPES[S.tab] || [], h = HIDE[S.tab];
   const offT = all.filter(([k]) => !v.types.has(k)).length;
   return { type: offT ? `${all.length - offT} of ${all.length}` : "", buy: v.minSrc ? "1" : "", drv: v.drv !== "any" ? "1" : "", hol: v.hol !== "any" ? "1" : "",
-    enc: v.enc !== "any" ? "1" : "", axes: Object.keys(v.rng).length ? String(Object.keys(v.rng).length) : "",
+    enc: v.enc !== "any" ? "1" : "", cad: v.cad !== "any" ? "1" : "", axes: Object.keys(v.rng).length ? String(Object.keys(v.rng).length) : "",
     show: String(["focus", "hasKm"].filter((k) => v[k] !== d[k]).length || ""), q: v.q ? "1" : "", hid: Object.values(h).some((s) => s.size) ? "1" : "" };
 }
 function syncRail() { // patch the rail to the state without rebuilding it
   const R = $("filters"), v = V[S.tab], a = axes(), on = (el, x) => { el.classList.toggle("on", !!x); el.setAttribute("aria-pressed", String(!!x)); };
   R.querySelectorAll("[data-p]").forEach((b) => on(b, +b.dataset.p === v.p));
   R.querySelectorAll("[data-s]").forEach((b) => on(b, +b.dataset.s === v.minSrc));
-  ["drv", "hol", "enc"].forEach((k) => R.querySelectorAll(`[data-${k}]`).forEach((b) => on(b, b.dataset[k] === v[k])));
+  ["drv", "hol", "enc", "cad"].forEach((k) => R.querySelectorAll(`[data-${k}]`).forEach((b) => on(b, b.dataset[k] === v[k])));
   R.querySelectorAll("[data-ty]").forEach((b) => (b.checked = v.types.has(b.dataset.ty)));
   ["focus", "hasKm", "refd", "reflect"].forEach((k) => $(k) && ($(k).checked = !!v[k])); $("useEst").checked = S.useEst;
   on($("lx"), a.lx); on($("ly"), a.ly);
@@ -115,6 +117,7 @@ function bindFilters() {
   on("color", "change", (e) => { v.color = e.target.value; v.lc = null; S.thr = { thr: null, held: false }; again(); });
   on("lc", "click", () => { v.lc = !(S.cs && S.cs.log); S.thr = { thr: null, held: false }; draw(); });
   each("[data-hol]", (b) => (v.hol = b.dataset.hol));
+  each("[data-cad]", (b) => (v.cad = b.dataset.cad));
   each("[data-drv]", (b) => (v.drv = b.dataset.drv));
   each("[data-enc]", (b) => (v.enc = b.dataset.enc));
   each("[data-s]", (b) => (v.minSrc = +b.dataset.s));
@@ -122,7 +125,7 @@ function bindFilters() {
   R.querySelectorAll("[data-ty]").forEach((b) => (b.onchange = () => { const c = b.dataset.ty; b.checked ? v.types.add(c) : v.types.delete(c); again(); }));
   on("useEst", "change", (e) => { S.useEst = e.target.checked; again(); });
   ["focus", "refd", "hasKm", "reflect"].forEach((k) => on(k, "change", (e) => { v[k] = e.target.checked; again(); }));
-  on("reset", "click", () => { S.zoom = null; const d = DEF(S.tab); ["q", "minSrc", "drv", "hol", "enc", "focus", "hasKm", "types", "rng"].forEach((k) => (v[k] = d[k]));
+  on("reset", "click", () => { S.zoom = null; const d = DEF(S.tab); ["q", "minSrc", "drv", "hol", "enc", "cad", "focus", "hasKm", "types", "rng"].forEach((k) => (v[k] = d[k]));
     const h = HIDE[S.tab]; Object.keys(h).forEach((k) => (k === "ids" ? h.ids.clear() : delete h[k])); $("q").value = ""; again(); });
 }
 

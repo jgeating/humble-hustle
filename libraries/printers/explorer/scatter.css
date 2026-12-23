@@ -1,0 +1,111 @@
+/* Shared look of the benchmark scatter pages (scatter.js). Light and dark from the system or :root[data-theme]. */
+:root { --bg:#f3f5f4; --panel:#fff; --soft:#eef1f0; --ink:#121816; --muted:#6b7672; --line:#e2e7e5; --accent:#0e7c74; --shadow:0 1px 2px rgb(16 24 22/.05),0 6px 24px rgb(16 24 22/.06); }
+@media (prefers-color-scheme: dark) { :root { --bg:#0a0e0d; --panel:#121816; --soft:#1a2220; --ink:#e8eeeb; --muted:#8d9894; --line:#222b28; --accent:#3cc2b4; color-scheme:dark } }
+:root[data-theme=dark] { --bg:#0a0e0d; --panel:#121816; --soft:#1a2220; --ink:#e8eeeb; --muted:#8d9894; --line:#222b28; --accent:#3cc2b4; color-scheme:dark }
+:root[data-theme=light] { --bg:#f3f5f4; --panel:#fff; --soft:#eef1f0; --ink:#121816; --muted:#6b7672; --line:#e2e7e5; --accent:#0e7c74; color-scheme:light }
+html,body { height:100%; margin:0 } [hidden] { display:none !important }
+body { background:var(--bg); color:var(--ink); font:13px/1.45 system-ui,-apple-system,sans-serif; font-variant-numeric:tabular-nums }
+.app { height:100%; display:grid; grid-template-rows:auto 1fr; gap:10px; padding:12px 16px; box-sizing:border-box }
+header { display:flex; gap:18px; align-items:center } h1 { font-size:18px; margin:0; white-space:nowrap } h1 span { color:var(--accent) }
+nav { display:flex; gap:2px; background:var(--soft); padding:3px; border-radius:10px }
+nav a { font-weight:600; padding:5px 14px; border-radius:8px; color:var(--muted); text-decoration:none } nav a.on { background:var(--panel); color:var(--ink); box-shadow:var(--shadow) }
+#stamp { margin-left:auto; color:var(--muted); font-size:12px }
+#side svg, #tip svg { max-width:100%; height:auto } /* a drawing scales to the pane it is in, instead of keeping its drawn width and scrolling */
+@media (min-width: 861px) { header { flex-wrap:nowrap; min-width:0 } #tabs { flex:none } #stamp { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap } } /* one line in the bar: a long count line is cut, never wrapped over the page below */
+main { min-height:0; display:grid; grid-template-columns:230px minmax(0,1fr) 320px; gap:12px }
+/* filter pane and detail pane: resizable (drag the handles), collapsible to a strip; same look as the vendor master */
+main#v-chart { --wf:264px; --wr:320px; grid-template-columns:var(--wf) 10px minmax(0,1fr) 10px var(--wr); gap:0 }
+main#v-chart { position:relative } main#v-chart.nofilt { grid-template-columns:0 0 minmax(0,1fr) 10px var(--wr) } main#v-chart.noside { grid-template-columns:var(--wf) 10px minmax(0,1fr) 0 0 }
+main#v-chart.nofilt.noside { grid-template-columns:0 0 minmax(0,1fr) 0 0 }
+/* a folded pane takes no room: its button floats small over the chart's corner (owner 2026-12-16) */
+.ptog.float { position:absolute; top:8px; z-index:6; width:28px; min-height:28px; border-radius:8px; background:color-mix(in srgb, var(--panel) 88%, transparent); box-shadow:var(--shadow) }
+main.nofilt #rail, main.noside #side { padding:0 !important; background:none; box-shadow:none; overflow:visible; min-width:0 }
+main.nofilt #ftog { left:8px } main.noside #stog { right:8px }
+main.nofilt #rail > *:not(.ftop), main.nofilt #q { display:none } main.nofilt .ftop { display:block }
+main.noside #sidec { display:none } 
+main.nofilt #hz1, main.noside #hz2 { pointer-events:none } main.nofilt #hz1::after, main.noside #hz2::after { display:none }
+.hz { cursor:col-resize; position:relative; touch-action:none } .hz::after { content:''; position:absolute; left:4px; top:40%; bottom:40%; width:2px; border-radius:2px; background:var(--line) }
+.hz:hover::after, .hz.on::after { background:var(--accent); top:10%; bottom:10% }
+.ptog { flex:none; width:34px; min-height:34px; padding:0; display:grid; place-items:center }
+#side { position:relative } #stog { float:right; margin:0 0 6px 8px } main.noside #stog { float:none; margin:0 } main.noside #side { position:static }
+
+.card { background:var(--panel); border-radius:14px; box-shadow:var(--shadow); min-height:0; overflow:auto }
+#rail { padding:10px 12px; display:flex; flex-direction:column; gap:6px } #rail > * { flex:none } #rail h3 { font-size:11px; text-transform:uppercase; color:var(--muted); margin:6px 0 0 }
+.ftop { display:flex; gap:6px } .ftop input { min-height:34px; font-size:14px }
+#rail details { border-top:1px solid var(--line); padding:2px 0; margin:0 } #rail summary { cursor:pointer; font-weight:600; padding:6px 0; list-style:none; display:flex; align-items:center; gap:6px }
+#rail summary::-webkit-details-marker { display:none } #rail summary::before { content:'›'; color:var(--muted); display:inline-block; width:10px; transition:transform .12s }
+#rail details[open] > summary::before { transform:rotate(90deg) } #rail summary em { margin-left:auto; font-style:normal; font-weight:600; font-size:11px; color:var(--accent) }
+#rail details > :not(summary) { margin-bottom:6px } #rail label + label { margin-top:4px }
+.pre { display:flex; flex-direction:column; gap:3px } .pre button { text-align:left; display:flex; justify-content:space-between; gap:8px; min-height:28px }
+.pre button span:last-child { opacity:.7; font-size:12px } .cks { display:flex; flex-direction:column; max-height:260px; overflow:auto }
+label.ck { display:grid !important; grid-template-columns:16px 1fr auto !important; gap:5px; align-items:center; padding:1px 0; cursor:pointer }
+label.ck input { width:auto !important; margin:0 } label.ck span:first-of-type { overflow:hidden; text-overflow:ellipsis; white-space:nowrap } label.ck span:last-child { color:var(--muted); font-size:12px }
+#reset { min-height:30px }
+.ckl i { display:inline-block; width:6px; height:6px; border-radius:50%; background:#d61f2c; margin-right:5px; vertical-align:1px }
+/* loading: the chart area shows how much of the data has arrived */
+.plot { position:relative } .loading { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; color:var(--muted); background:var(--panel); border-radius:14px; z-index:3 }
+.loading b { color:var(--ink); font-size:15px } .loading > i { display:block; width:220px; height:4px; border-radius:4px; background:var(--soft); overflow:hidden }
+.loading > i > i { display:block; height:100%; width:8%; background:var(--accent); border-radius:4px; transition:width .15s }
+#rail input,#rail select { width:100%; box-sizing:border-box; padding:5px; border:1px solid var(--line); border-radius:7px; background:var(--soft); color:var(--ink) }
+#rail label { display:grid; grid-template-columns:14px 1fr auto; gap:4px; align-items:center }
+button { font:inherit; color:inherit; background:var(--soft); border:1px solid var(--line); border-radius:7px; padding:3px 8px; cursor:pointer } button.on, button[aria-pressed=true] { background:var(--accent); color:#fff; border-color:var(--accent) }
+.seg { display:flex; flex-wrap:wrap; gap:4px } .chips { display:flex; flex-wrap:wrap; gap:4px } .chip.off { opacity:.4 }
+.chip i,.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px }
+.legend { color:var(--muted); font-size:12px } .plot { display:grid; grid-template-rows:minmax(0,1fr) auto auto; padding:10px } .plot div { min-height:0 }
+#count { color:var(--muted); font-size:12px; padding-top:4px }
+#tip { position:fixed; z-index:9; background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:8px 10px; box-shadow:var(--shadow); max-width:300px; pointer-events:none }
+.tv { color:var(--muted); font-size:12px; margin-top:4px }
+#side { padding:12px } #side h2 { font-size:15px; margin:0 0 4px } #side table { width:100%; border-collapse:collapse; font-size:12px } #side td { padding:2px 4px; border-bottom:1px solid var(--line) }
+#v-table,#v-sources { padding:12px } #v-table table,#v-sources table { border-collapse:collapse; font-size:12px; width:100% }
+#vt th { max-width:84px } #vt td { max-width:110px } #vt td.nm,#vt td.mk { overflow-wrap:break-word } #vt td.nm { max-width:190px } #vt td.mk { max-width:130px } @media (max-width:760px) { #vt td.nm { max-width:110px } #vt td.mk { max-width:88px } #vt th { max-width:56px } }
+#v-table tbody tr { cursor:pointer } #v-table tbody tr:hover td { background:var(--soft,rgba(127,127,127,.08)) }
+#v-table th,#v-table td,#v-sources td,#v-sources th { padding:3px 6px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top } td.n { text-align:right } td.fl { color:#c08a0c; font-size:11px }
+.warn { color:#c08a0c } details { margin-top:8px } summary { cursor:pointer; font-weight:600 }
+/* card strip under the chart: the filtered records (or families) in x-axis order, swipe or scroll */
+#strip { border-top:1px solid var(--line); margin-top:6px; padding-top:6px; min-width:0 }
+#strip .sh { display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-bottom:5px } #strip .sh b { color:var(--ink) }
+#strip .sl { display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x proximity; overscroll-behavior-x:contain; padding-bottom:4px }
+#strip .sc { flex:none; width:156px; scroll-snap-align:start; display:flex; flex-direction:column; align-items:stretch; gap:3px; padding:6px; text-align:left; font-size:11.5px; line-height:1.3; border-radius:10px }
+#strip .sc.on { background:var(--soft); color:var(--ink); border-color:var(--accent); outline:2px solid var(--accent); outline-offset:-1px } #strip .sc span { color:var(--muted) } #strip .sc .n { color:var(--accent); font-weight:600 }
+#strip .sc img, #strip .sc svg, #strip .sc .ph { display:block; width:100%; height:78px; object-fit:contain; background:#fff; border-radius:6px }
+#strip .sc .ph { background:var(--soft); display:grid; place-items:center; color:var(--muted) }
+/* price and how to buy: first line of every card, hover card and detail */
+.buy { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin:4px 0 6px }
+.buy .pr { font-size:15px } .buy .pr small { font-size:11px; color:var(--muted); margin-left:2px; font-weight:500 }
+.buy .rt { font-size:11px; font-weight:600; padding:1px 8px; border-radius:999px; color:var(--rt); background:color-mix(in srgb, var(--rt) 15%, transparent) }
+.buy a { font-size:12px; color:var(--accent) } .buy .bn { flex-basis:100%; color:var(--muted); font-size:11px }
+#strip .buy { margin:2px 0 0; gap:2px 6px } #strip .buy .pr { font-size:13px } #strip .buy a, #strip .buy .bn { display:none }
+@media (max-width: 760px) { .hz, .ptog { display:none !important } }
+.m-qrow button span + span { margin-left:6px; opacity:.7; font-size:12px }
+/* the strip keeps one height whatever the cards say, so the chart above it never jumps when a filter changes */
+#strip .sh { flex-wrap:nowrap; white-space:nowrap; overflow:hidden; min-height:22px } #strip .sh > span:last-child { overflow:hidden; text-overflow:ellipsis; min-width:0 } #strip .sh b, #strip .sh .seg, #strip .sh .chip { flex:none } #strip .sh .seg { flex-wrap:nowrap } #strip .sh .sw { font-style:normal } @media (max-width: 760px) { #strip .sh .sw { display:none } } /* a long axis name shortens the hint, never stacks the Each / Families buttons */
+#strip .sl { min-height:226px } #strip .sc { height:218px; overflow:hidden; box-sizing:border-box }
+#strip .sc > * { flex:none } #strip .sc img, #strip .sc svg, #strip .sc .ph { height:62px !important }
+#strip .sc > b { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; flex:0 1 auto; min-height:0 }
+#strip .sc > span:not(.ckl):not(.n) { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; flex:0 1 auto; min-height:0 }
+#strip .sc > .n { margin-top:auto }
+#strip .sc .ckl { color:#d61f2c; font-size:10.5px } /* unchecked: marked on the card, not on the chart */
+#sidec td a, #gdlg td a { overflow-wrap:anywhere }
+.doubts { margin:4px 0; padding-left:18px } .doubts li { margin:3px 0 }
+
+/* the Key flyout: what every part of a marker means */
+.keyb { position:absolute; top:10px; right:12px; z-index:5; font:600 12px system-ui; padding:4px 11px; border-radius:8px; border:1px solid var(--line); background:color-mix(in srgb, var(--panel) 90%, transparent); color:var(--ink); cursor:pointer }
+.keyb:hover, .keyb.on { background:var(--soft); border-color:var(--accent) }
+.keyf { position:absolute; top:42px; right:12px; z-index:6; width:min(340px, calc(100vw - 40px)); max-height:calc(100% - 56px); overflow:auto; padding:10px 14px 12px; border-radius:12px; border:1px solid var(--line); background:var(--panel); color:var(--ink); box-shadow:var(--shadow) }
+.keyf[hidden] { display:none } .keyf h4 { margin:0 0 6px; font-size:11px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted) }
+.keyf .kr { display:flex; gap:10px; align-items:flex-start; padding:7px 0; border-top:1px solid var(--line); font-size:12.5px } .keyf h4 + .kr { border-top:0 }
+.keyf .ki { flex:none; width:34px; display:flex; justify-content:center; padding-top:1px } .keyf small, .keyf .kr > span:last-child { color:var(--muted) } .keyf b { color:var(--ink) }
+.keyf .kc { display:inline-block; margin:2px 10px 0 0; color:var(--ink); white-space:nowrap }
+.keylink { all:unset; cursor:pointer; color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:2px } .keylink:focus-visible { outline:2px solid var(--accent); outline-offset:2px }
+
+/* Show all / Hide all above a checkbox group: same look as the actuator explorer's vendor list */
+.sbbar { display:flex; align-items:center; gap:4px; font-size:11.5px; margin:0 0 3px } .sbbar .muted { flex:1 }
+.tg { border:1px solid var(--line); background:var(--panel); border-radius:7px; padding:2px 6px; font-size:10.5px; font-weight:600; cursor:pointer; color:var(--muted) } .tg:hover { color:var(--ink); border-color:var(--accent) }
+
+/* zoom and pan: a chip to go back to every point */
+.zr { position:absolute; top:16px; left:74px; z-index:2; font:600 12px system-ui; padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer } .zr[hidden] { display:none }
+/* Picks / All: the opening view by picture (CFG.picks), same look as the actuator page's */
+.picks { position:absolute; top:10px; left:74px; display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--panel); z-index:4 }
+.picks button { border:0; border-radius:0; background:none; color:var(--muted); padding:4px 12px; font:600 12px system-ui; min-height:0; cursor:pointer } .picks button.on { background:var(--accent); color:#fff }
+.picks ~ .zr, .plot:has(.picks) .zr { left:190px } @media (max-width: 760px) { .plot:has(.picks) .zr { left:74px; top:46px } }
+details.co p { margin:4px 0 0; font-size:12.5px }

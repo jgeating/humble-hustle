@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22",
+ "generated": "2026-12-23",
  "agents": [
   "claude",
   "gemini",
@@ -12,7 +12,7 @@
    "what": "closed aluminium profiles",
    "page": "extrusions/explorer/",
    "focus": true,
-   "built": "2026-12-22",
+   "built": "2026-12-23",
    "records": 1288,
    "makers": 62,
    "levels": [
@@ -328,7 +328,7 @@
    "what": "axial fans, blowers and crossflow fans",
    "page": "fans/explorer/",
    "focus": true,
-   "built": "2026-12-22",
+   "built": "2026-12-23",
    "records": 16278,
    "makers": 63,
    "levels": [
@@ -569,7 +569,7 @@
    "what": "cobots, industrial, research and hobby arms",
    "page": "arms/explorer/",
    "focus": true,
-   "built": "2026-12-22",
+   "built": "2026-12-23",
    "records": 2175,
    "makers": 111,
    "levels": [
@@ -879,7 +879,7 @@
    "what": "gearboxes: planetary, strain-wave, cycloidal and robotics reducers",
    "page": "gearboxes/explorer/",
    "focus": true,
-   "built": "2026-12-22",
+   "built": "2026-12-23",
    "records": 4683,
    "makers": 27,
    "levels": [
@@ -1060,7 +1060,7 @@
    "what": "ballscrews, planetary roller screws and >60% leadscrews",
    "page": "linear_transmissions/explorer/",
    "focus": true,
-   "built": "2026-12-22",
+   "built": "2026-12-23",
    "records": 3183,
    "makers": 23,
    "levels": [
@@ -1244,7 +1244,7 @@
    "what": "geared robot joints and frameless motors (later)",
    "page": "explorer/",
    "focus": false,
-   "built": "2026-12-22",
+   "built": "2026-12-23",
    "records": 6379,
    "makers": 291,
    "levels": [
@@ -1767,7 +1767,7 @@
    "what": "frameless and housed direct-drive motors (gear ratio 1:1)",
    "page": "motors/explorer/",
    "focus": false,
-   "built": "2026-12-22",
+   "built": "2026-12-23",
    "records": 1636,
    "makers": 100,
    "levels": [
@@ -1862,12 +1862,308 @@
    }
   },
   {
+   "id": "printers",
+   "title": "3D printers",
+   "what": "filament, resin, powder and metal machines, the best known first",
+   "page": "printers/explorer/",
+   "focus": true,
+   "built": "2026-12-23",
+   "records": 503,
+   "makers": 84,
+   "levels": [
+    45,
+    352,
+    106
+   ],
+   "plottable": 458,
+   "checked": 477,
+   "checked_pct": 94.8,
+   "l1_fields": [
+    {
+     "label": "build volume",
+     "pct": 98.0
+    },
+    {
+     "label": "image",
+     "pct": 92.8
+    }
+   ],
+   "l2_fields": [
+    {
+     "label": "machine size",
+     "pct": 79.3
+    },
+    {
+     "label": "weight",
+     "pct": 68.4
+    },
+    {
+     "label": "speed",
+     "pct": 48.9
+    },
+    {
+     "label": "materials",
+     "pct": 50.5
+    }
+   ],
+   "price_pct": 34.0,
+   "missing": [
+    [
+     "speed",
+     236
+    ],
+    [
+     "materials",
+     225
+    ],
+    [
+     "weight",
+     130
+    ],
+    [
+     "machine size",
+     77
+    ],
+    [
+     "image",
+     36
+    ],
+    [
+     "build volume",
+     10
+    ]
+   ],
+   "flagged": 2,
+   "flags": {
+    "conflict": 2
+   },
+   "drops": 3,
+   "by_agent": {
+    "claude": {
+     "drops": 3,
+     "filed": 514,
+     "records": 503,
+     "l1": 458,
+     "checked": 477,
+     "only": 503
+    }
+   },
+   "open_leads": 58,
+   "timeline": {
+    "2026-12-23": {
+     "claude": 514
+    }
+   },
+   "drop_dates_all": [
+    "2026-12-23",
+    "2026-12-23",
+    "2026-12-23"
+   ],
+   "spaces": [
+    {
+     "space": "shops",
+     "status": "not searched",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    },
+    {
+     "space": "marketplaces",
+     "status": "not searched",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    },
+    {
+     "space": "makers-west",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 270
+    },
+    {
+     "space": "makers-asia",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 228
+    },
+    {
+     "space": "cn-taobao",
+     "status": "unsearchable",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    }
+   ],
+   "searchable": 4,
+   "exhausted": 0,
+   "links": null,
+   "reviews": {
+    "n": 0,
+    "last": null
+   }
+  },
+  {
+   "id": "tires",
+   "title": "Scooter tires",
+   "what": "tubeless and tubed air tires up to 10 inch, the fast ones first",
+   "page": "tires/explorer/",
+   "focus": true,
+   "built": "2026-12-23",
+   "records": 275,
+   "makers": 37,
+   "levels": [
+    40,
+    192,
+    43
+   ],
+   "plottable": 235,
+   "checked": 272,
+   "checked_pct": 98.9,
+   "l1_fields": [
+    {
+     "label": "size",
+     "pct": 100.0
+    },
+    {
+     "label": "tubeless or tubed",
+     "pct": 91.6
+    },
+    {
+     "label": "image",
+     "pct": 89.8
+    }
+   ],
+   "l2_fields": [
+    {
+     "label": "measured size",
+     "pct": 58.2
+    },
+    {
+     "label": "weight",
+     "pct": 64.7
+    },
+    {
+     "label": "load",
+     "pct": 34.5
+    },
+    {
+     "label": "pressure",
+     "pct": 62.2
+    }
+   ],
+   "price_pct": 73.8,
+   "missing": [
+    [
+     "load",
+     157
+    ],
+    [
+     "measured size",
+     91
+    ],
+    [
+     "pressure",
+     90
+    ],
+    [
+     "weight",
+     68
+    ],
+    [
+     "image",
+     28
+    ],
+    [
+     "tubeless or tubed",
+     23
+    ]
+   ],
+   "flagged": 2,
+   "flags": {
+    "conflict": 2
+   },
+   "drops": 2,
+   "by_agent": {
+    "claude": {
+     "drops": 2,
+     "filed": 288,
+     "records": 275,
+     "l1": 235,
+     "checked": 272,
+     "only": 275
+    }
+   },
+   "open_leads": 27,
+   "timeline": {
+    "2026-12-23": {
+     "claude": 288
+    }
+   },
+   "drop_dates_all": [
+    "2026-12-23",
+    "2026-12-23"
+   ],
+   "spaces": [
+    {
+     "space": "makers-asia",
+     "status": "not searched",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    },
+    {
+     "space": "marketplaces",
+     "status": "not searched",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    },
+    {
+     "space": "makers-west",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 5
+    },
+    {
+     "space": "shops",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 75
+    },
+    {
+     "space": "sizes",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-23",
+     "records": 208
+    },
+    {
+     "space": "cn-taobao",
+     "status": "unsearchable",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    }
+   ],
+   "searchable": 5,
+   "exhausted": 0,
+   "links": null,
+   "reviews": {
+    "n": 0,
+    "last": null
+   }
+  },
+  {
    "id": "encoders",
    "title": "Encoders",
    "what": "position sensors for motors, joints and linear axes",
    "page": "encoders/explorer/",
    "focus": true,
-   "built": "2026-12-22",
+   "built": "2026-12-23",
    "records": 1235,
    "makers": 73,
    "levels": [
@@ -2021,7 +2317,7 @@
    "what": "humanoids and mobile robots with arms",
    "page": "robots/explorer/",
    "focus": true,
-   "built": "2026-12-22",
+   "built": "2026-12-23",
    "records": 259,
    "makers": 115,
    "levels": [
@@ -2193,7 +2489,7 @@
    "what": "parallel, adaptive, vacuum and dexterous grippers and hands",
    "page": "grippers/explorer/",
    "focus": true,
-   "built": "2026-12-22",
+   "built": "2026-12-23",
    "records": 528,
    "makers": 91,
    "levels": [
@@ -2265,7 +2561,7 @@
     "conflict": 1,
     "implausible": 1
    },
-   "drops": 9,
+   "drops": 10,
    "by_agent": {
     "chatgpt": {
      "drops": 4,
@@ -2276,8 +2572,8 @@
      "only": 336
     },
     "claude": {
-     "drops": 5,
-     "filed": 292,
+     "drops": 6,
+     "filed": 295,
      "records": 192,
      "l1": 94,
      "checked": 177,
@@ -2294,6 +2590,9 @@
     },
     "2026-12-22": {
      "claude": 240
+    },
+    "2026-12-23": {
+     "claude": 3
     }
    },
    "drop_dates_all": [
@@ -2305,7 +2604,8 @@
     "2026-12-22",
     "2026-12-22",
     "2026-12-22",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
    ],
    "spaces": [
     {
@@ -2379,7 +2679,7 @@
    "what": "handheld grippers, leader arms, gloves and teleoperation kits",
    "page": "collectors/explorer/",
    "focus": true,
-   "built": "2026-12-22",
+   "built": "2026-12-23",
    "records": 281,
    "makers": 106,
    "levels": [
@@ -2641,6 +2941,22 @@
     "unconfirmed": 2,
     "not_extrusion": 1
    }
+  },
+  "printers": {
+   "n": 0,
+   "makers": 0,
+   "resellers": 0,
+   "role_unknown": 0,
+   "leads": 0,
+   "status": {}
+  },
+  "tires": {
+   "n": 0,
+   "makers": 0,
+   "resellers": 0,
+   "role_unknown": 0,
+   "leads": 0,
+   "status": {}
   },
   "encoders": {
    "n": 73,
@@ -2932,6 +3248,95 @@
      "plottable": 1394,
      "l2": 540,
      "checked": 18
+    },
+    "encoders": {
+     "records": 1235,
+     "plottable": 767,
+     "l2": 550,
+     "checked": 1045
+    },
+    "robots": {
+     "records": 259,
+     "plottable": 142,
+     "l2": 29,
+     "checked": 253
+    },
+    "grippers": {
+     "records": 528,
+     "plottable": 235,
+     "l2": 100,
+     "checked": 179
+    },
+    "collectors": {
+     "records": 281,
+     "plottable": 179,
+     "l2": 60,
+     "checked": 180
+    },
+    "vendors": {
+     "records": 1657
+    },
+    "shops": {
+     "records": 795
+    }
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "libs": {
+    "extrusions": {
+     "records": 1288,
+     "plottable": 1192,
+     "l2": 248,
+     "checked": 393
+    },
+    "fans": {
+     "records": 16278,
+     "plottable": 15767,
+     "l2": 8678,
+     "checked": 1361
+    },
+    "arms": {
+     "records": 2175,
+     "plottable": 2093,
+     "l2": 1966,
+     "checked": 851
+    },
+    "gearboxes": {
+     "records": 4683,
+     "plottable": 3688,
+     "l2": 3316,
+     "checked": 3030
+    },
+    "linear_transmissions": {
+     "records": 3183,
+     "plottable": 3122,
+     "l2": 323,
+     "checked": 2368
+    },
+    "actuators": {
+     "records": 6379,
+     "plottable": 4670,
+     "l2": 2150,
+     "checked": 839
+    },
+    "motors": {
+     "records": 1636,
+     "plottable": 1394,
+     "l2": 540,
+     "checked": 18
+    },
+    "printers": {
+     "records": 503,
+     "plottable": 458,
+     "l2": 106,
+     "checked": 477
+    },
+    "tires": {
+     "records": 275,
+     "plottable": 235,
+     "l2": 43,
+     "checked": 272
     },
     "encoders": {
      "records": 1235,

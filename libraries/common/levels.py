@@ -86,6 +86,16 @@ LEVELS = {
         "L1": [("image", _image), ("mass", _f("mass_kg")), ("payload", lambda r, th: _has(r.get("payload_kg")) or _has(r.get("payload_total_kg")))],
         "L2": [("height", _f("height_mm")), ("degrees of freedom", _f("dof")), ("reach", _f("reach_mm")), ("speed", _f("speed_mps")), ("runtime", _f("runtime_h"))],
         "price": "price_usd"},
+    "printers": {    # started 2026-12-23
+        "L1": [("build volume", lambda r, th: all(_has(r.get(k)) for k in ("build_x_mm", "build_y_mm", "build_z_mm"))), ("image", _image)],
+        "L2": [("machine size", _f("size_x_mm")), ("weight", _f("mass_kg")),
+               ("speed", lambda r, th: any(_has(r.get(k)) for k in ("speed_max_mm_s", "build_rate_cm3_h", "speed_z_mm_h"))), ("materials", _f("materials"))],
+        "price": "price_usd"},
+    "tires": {    # started 2026-12-23
+        "L1": [("size", _f("size")), ("tubeless or tubed", lambda r, th: r.get("category") not in (None, "unknown")), ("image", _image)],
+        "L2": [("measured size", lambda r, th: _has(r.get("OD_mm")) and _has(r.get("width_mm"))), ("weight", _f("mass_g")), ("load", _f("load_kg")),
+               ("pressure", _f("pressure_max_bar"))],
+        "price": "price_usd"},
     "encoders": {    # started 2026-12-22
         "L1": [("resolution", lambda r, th: _has(r.get("resolution_bits")) or _has(r.get("counts_per_rev")) or _has(r.get("resolution_um"))), ("accuracy", lambda r, th: _has(r.get("accuracy_deg")) or _has(r.get("accuracy_um"))),
                ("image", _image)],
