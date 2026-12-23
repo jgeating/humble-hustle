@@ -255,16 +255,16 @@ function rail() {
   const facet = (CFG.facet ? ticks1(CFG.facet, "facet", "f", S.foff) : "") + (CFG.also || []).map((f, i) => (f.label === G().label ? "" : ticks1(f, "also" + i, "a" + i, S.aoff[i]))).join("");
   const nNo = S.rows.filter((r) => r.checked === false).length, nYes = S.rows.filter((r) => r.checked === true).length;
   const off0 = OFF0(), active = !!(S.q || S.cat.size !== off0.size || [...S.cat].some((g) => !off0.has(g)) || (S.g !== 0 && S.off.size) || S.foff.size || S.aoff.some((s) => s.size) || S.rt || S.ck || S.fam);
-  let buy = ""; // coloured by "How to buy", the colour group itself is the filter
-  if (CFG.buy && G() !== BUYG) { const n = {}; S.rows.forEach((r) => { const k = (CFG.buy(r) || {}).route || "none"; n[k] = (n[k] || 0) + 1; });
-    buy = _sec("buy", "How to buy", _pre("r", [["", "Any", S.rows.length, !S.rt], ...Object.keys(ROUTES).filter((k) => n[k]).map((k) => [k, ROUTES[k][0], n[k], S.rt === k])]), S.rt ? "1" : ""); }
+  let buy = ""; const byBuy = G() === BUYG; // coloured by it, this one list carries the colours: its choice outlives the colour
+  if (CFG.buy) { const n = {}; S.rows.forEach((r) => { const k = (CFG.buy(r) || {}).route || "none"; n[k] = (n[k] || 0) + 1; });
+    buy = _sec("buy", "How to buy", _pre("r", [["", "Any", S.rows.length, !S.rt], ...Object.keys(ROUTES).filter((k) => n[k]).map((k) => [k, (byBuy ? `<i class="dot" style="background:${ROUTES[k][1]}"></i>` : "") + ROUTES[k][0], n[k], S.rt === k])]), S.rt ? "1" : ""); }
   $("rail").innerHTML = `<div class="ftop"><button class="ptog" id="ftog" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane">${_ICON}</button><input id="q" type="search" placeholder="Search" aria-label="Search maker or model" value="${esc(S.q)}"></div>
     ${facet}${_sec("view", "View", _pre("p", CFG.presets.map((p, i) => [i, esc(p[0]), "", i === S.p])))}
     ${_sec("axes", "Axes", `<label>Y <select id="ys">${opts(S.y)}</select><button id="lyb" class="${S.ly ? "on" : ""}" aria-pressed="${S.ly}">log</button></label>
       <label>X <select id="xs">${opts(S.x)}</select><button id="lxb" class="${S.lx ? "on" : ""}" aria-pressed="${S.lx}">log</button></label>`)}
     ${buy}
     ${GS().length > 1 ? _sec("colour", "Colour by", `<div class="seg">${GS().map((g, i) => `<button data-c="${i}" class="${i === S.g ? "on" : ""}" aria-pressed="${i === S.g}">${esc(g.label)}</button>`).join("")}</div>`) : ""}
-    ${_sec("group", G().label, `${_bar("g")}<div class="cks">${groups.map((g) => `<label class="ck"><input type="checkbox" data-g="${esc(g)}"${S.off.has(g) ? "" : " checked"}><span><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span><span>${_n(cnt[g])}</span></label>`).join("")}</div>`, S.off.size ? `${groups.length - S.off.size} of ${groups.length}` : "")}
+    ${byBuy ? "" : _sec("group", G().label, `${_bar("g")}<div class="cks">${groups.map((g) => `<label class="ck"><input type="checkbox" data-g="${esc(g)}"${S.off.has(g) ? "" : " checked"}><span><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span><span>${_n(cnt[g])}</span></label>`).join("")}</div>`, S.off.size ? `${groups.length - S.off.size} of ${groups.length}` : "")}
     ${nNo ? _sec("checked", "Checked", _pre("k", [["", "All", S.rows.length, !S.ck], ["yes", "Checked", nYes, S.ck === "yes"], ["no", "Not checked yet", nNo, S.ck === "no"]]), S.ck ? "1" : "") : ""}
     ${active ? `<button id="reset">Clear filters</button>` : ""}
     <p class="legend"><button type="button" class="keylink" data-key>What do the markers mean?</button>${nNo ? ` <span class="ckl"><i></i>Not checked yet: a second look against the source is still due (${nNo}). Shown, never hidden; their cards carry this mark.</span>` : ""}</p>`;
@@ -278,8 +278,7 @@ function rail() {
   R.querySelectorAll("[data-r]").forEach((b) => (b.onclick = () => { S.rt = b.dataset.r || null; redo(); }));
   R.querySelectorAll("[data-k]").forEach((b) => b.tagName === "BUTTON" && (b.onclick = () => { S.ck = b.dataset.k; redo(); }));
   R.querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => { const at = () => (CFG.also || []).findIndex((f) => f.label === G().label), a = at(); if (a >= 0) S.aoff[a] = new Set(S.off); // what was hidden stays hidden
-    S.g = +b.dataset.c; S.off = _offFor(); if (G() === BUYG && S.rt) { S.off = new Set(Object.values(ROUTES).map((x) => x[0]).filter((x) => x !== ROUTES[S.rt][0])); S.rt = null; }
-    const z = at(); if (z >= 0) { S.off = S.aoff[z]; S.aoff[z] = new Set(); } redo(); }));
+    S.g = +b.dataset.c; S.off = _offFor(); const z = at(); if (z >= 0) { S.off = S.aoff[z]; S.aoff[z] = new Set(); } redo(); }));
   R.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => { const w = b.dataset.all, f = w !== "g", set = f ? _fset(w) : S.off, all = [...R.querySelectorAll(f ? `[data-f][data-w="${w}"]` : "[data-g]")].map((x) => x.dataset[f ? "f" : "g"]); all.forEach((g) => (b.dataset.none ? set.add(g) : set.delete(g))); redo(); }));
   R.querySelectorAll("[data-g]").forEach((b) => (b.onchange = () => { const g = b.dataset.g; b.checked ? S.off.delete(g) : S.off.add(g); redo(); }));
   R.querySelectorAll("[data-f]").forEach((b) => (b.onchange = () => { const g = b.dataset.f, set = _fset(b.dataset.w); b.checked ? set.delete(g) : set.add(g); redo(); }));
@@ -413,10 +412,11 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
 function table() {
   const ks = CFG.table.filter((k) => !(CFG.buy && F(k)[0] === "Price")); // the Price column already says it
   const priced = (r) => CFG.buy && (CFG.buy(r) || {}).price != null, has = (r) => (val(r, ks[0]) == null ? 2 : 0) + (priced(r) ? 0 : 1), rs = visible().sort((a, b) => byFame(a, b) || has(a) - has(b)); // best known makers first, then rows with a size and a price
-  const more = (CFG.also || []).filter((f) => f.label !== G().label); // each extra filter is a column too
+  const g1 = G() === BUYG ? CFG.group : G(), g1v = (r) => String(g1.get(r) ?? "unknown"), g1c = (r) => (g1 === G() ? col(gv(r)) : (g1.colors || {})[g1v(r)] || "#9aa4a0"); // How to buy has its own column
+  const more = (CFG.also || []).filter((f) => f.label !== g1.label); // each extra filter is a column too
   const sig = S.g + "|" + rs.map((r) => r._i).join(); if ($("vt") && S.tsig === sig) return; S.tsig = sig; $("v-table").scrollTop = 0; // same rows: keep the reader's place
-  const ROWS = 250, rowOf = (r) => `<tr data-i="${r._i}"><td><i class="dot" style="background:${col(gv(r))}"></i>${esc(gv(r))}</td><td class="mk">${esc(r.vendor || r.supplier)}</td><td class="nm">${esc(r.name || r.part_number)}</td>${more.map((f) => `<td>${esc(f.get(r) ?? "–")}</td>`).join("")}${CFG.buy ? `<td class="n">${(CFG.buy(r) || {}).price != null ? money(CFG.buy(r).price) + esc(CFG.buy(r).unit || "") : "–"}</td><td><i class="dot" style="background:${RT(r)[1]}"></i>${RT(r)[0]}</td>` : ""}${ks.map((k) => `<td class="n">${fmt(val(r, k), k)}</td>`).join("")}<td class="fl" title="${esc(doubtsOf(r).join("\n"))}">${doubtsOf(r).length || ""}</td></tr>`;
-  $("v-table").innerHTML = `<table id="vt"><thead><tr><th>${esc(G().label)}</th><th>Maker</th><th>Model</th>${more.map((f) => `<th>${esc(f.label)}</th>`).join("")}${CFG.buy ? "<th>Price</th><th>How to buy</th>" : ""}${ks.map((k) => `<th>${esc(F(k)[0])}${F(k)[1] ? "<br><small>" + esc(F(k)[1]) + "</small>" : ""}</th>`).join("")}<th>Doubts</th></tr></thead><tbody>
+  const ROWS = 250, rowOf = (r) => `<tr data-i="${r._i}"><td><i class="dot" style="background:${g1c(r)}"></i>${esc(g1v(r))}</td><td class="mk">${esc(r.vendor || r.supplier)}</td><td class="nm">${esc(r.name || r.part_number)}</td>${more.map((f) => `<td>${esc(f.get(r) ?? "–")}</td>`).join("")}${CFG.buy ? `<td class="n">${(CFG.buy(r) || {}).price != null ? money(CFG.buy(r).price) + esc(CFG.buy(r).unit || "") : "–"}</td><td><i class="dot" style="background:${RT(r)[1]}"></i>${RT(r)[0]}</td>` : ""}${ks.map((k) => `<td class="n">${fmt(val(r, k), k)}</td>`).join("")}<td class="fl" title="${esc(doubtsOf(r).join("\n"))}">${doubtsOf(r).length || ""}</td></tr>`;
+  $("v-table").innerHTML = `<table id="vt"><thead><tr><th>${esc(g1.label)}</th><th>Maker</th><th>Model</th>${more.map((f) => `<th>${esc(f.label)}</th>`).join("")}${CFG.buy ? "<th>Price</th><th>How to buy</th>" : ""}${ks.map((k) => `<th>${esc(F(k)[0])}${F(k)[1] ? "<br><small>" + esc(F(k)[1]) + "</small>" : ""}</th>`).join("")}<th>Doubts</th></tr></thead><tbody>
     ${rs.slice(0, ROWS).map(rowOf).join("")}</tbody></table><p class="legend" id="vtn"></p>`;
   const t = $("vt"), p = 3 + more.length, o = p + (CFG.buy ? 2 : 0);
   const few = CFG.buy && rs.filter(priced).length < rs.length * 0.3; // hardly any prices: a size tells more
