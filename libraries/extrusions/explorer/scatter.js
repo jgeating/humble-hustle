@@ -53,7 +53,7 @@ const picking = () => !!CFG.picks && !S.all && !filtered() && S.rows.some(thumbO
 const pickR = (W) => (W < 480 ? 18 : W < 760 ? 22 : 26);
 const brand = (r) => { const v = String(r.co || r.vendor || r.supplier || "").replace(/ \(.*/, ""); return v.split(/\s+/).reduce((a, w) => (a && (a + " " + w).length > 15 ? a : a ? a + " " + w : w), ""); };
 function pickPts(pts, L, T, X1, Y1, W, keep) {
-  const R = pickR(W), by = {}, out = [], nw = (p) => brand(p.r).length * 3 + 3, hit = (x, y, w, h) => Math.abs(x) < w && Math.abs(y) < h;
+  const R = pickR(W), by = {}, out = [], nw = (p) => { const b = brand(p.r); return (b.length + (b.match(/[A-Z]/g) || []).length / 2) * 3 + 3; }, hit = (x, y, w, h) => Math.abs(x) < w && Math.abs(y) < h;
   const clash = (a, b) => hit(a.x - b.x, a.y - b.y, 2 * R + 4, 2 * R + 4) || hit(a.x - b.x, a.y - b.y, nw(a) + nw(b), 13) || hit(a.x - b.x, a.y + R + 8 - b.y, nw(a) + R, R + 7) || hit(a.x - b.x, b.y + R + 8 - a.y, nw(b) + R, R + 7);
   const c = pts.filter((p) => thumbOf(p.r) && (!keep || keep.has(p.r) || p.r === S.sel)).map((p) => [p, (p.r === S.sel ? 1e6 : 0) + ROLE.score(p.r) + (p.r.price_usd ? 3 : 0) + ((p.r.derived || {}).n_fields || 0) / 5]).sort((a, b) => b[1] - a[1]);
   const fits = (p) => !(p.y < T + R || p.x < L + Math.max(R, nw(p)) + 2 || p.x > X1 - Math.max(R, nw(p)) - 3 || p.y > Y1 - R - 12 || out.some((o) => clash(o, p)));
@@ -61,14 +61,16 @@ function pickPts(pts, L, T, X1, Y1, W, keep) {
   // line to its own point; no picture or name may cover another's point or line, so a maker without room is left out
   const covers = (o, X, Y) => (o.x - X) ** 2 + (o.y - Y) ** 2 < (R + 5) ** 2 || (Math.abs(o.x - X) < nw(o) + 4 && Math.abs(o.y + R + 8 - Y) < 11);
   const crosses = (q, o) => { if (q.ax == null) return false; const n = Math.ceil(Math.hypot(q.x - q.ax, q.y - q.ay) / 5); for (let i = 0; i <= n; i++) if (covers(o, q.ax + (q.x - q.ax) * i / n, q.ay + (q.y - q.ay) * i / n)) return true; return false; };
-  const best = [], seen = new Set(); for (const [p] of c) { if (best.length >= NUDGE) break; const k = brand(p.r); if (!seen.has(k)) { seen.add(k); best.push(p); } }
+  const best = [], seen = new Set(); const rk = (p) => (ROLE.now === "explore" && p.r.rank) || 0, ranks = [...new Set(c.map(([p]) => rk(p)))].sort((a, b) => a - b); // a library's groups (role.js): the first group fills the chart before the next
+  for (const [p] of c) { if (best.length >= NUDGE || rk(p) !== ranks[0]) break; const k = brand(p.r); if (!seen.has(k)) { seen.add(k); best.push(p); } }
   const crowd = new Set(best.filter((p) => best.some((o) => o !== p && Math.hypot(o.x - p.x, o.y - p.y) < 2 * R + 6)));
   const mid = [...crowd].reduce((m, p) => [m[0] + p.x / crowd.size, m[1] + p.y / crowd.size], [0, 0]);
   const clear = (q) => fits(q) && !out.some((o) => crosses(q, o) || crosses(o, q)) && ![...crowd].some((o) => o.r !== q.r && covers(q, o.x, o.y));
   const aside = (p) => { const a0 = Math.atan2(p.y - mid[1], p.x - mid[0]); for (let d = R + 12; d <= 5 * R; d += 10) for (let i = 0; i < 24; i++) { const a = a0 + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * Math.PI / 12, q = { ...p, x: p.x + Math.cos(a) * d, y: p.y + Math.sin(a) * d, ax: p.x, ay: p.y }; if (clear(q) && !own(q)) return q; } return null; };
   const own = (q) => { for (let i = 0; i < 1; i += 0.04) { const X = q.ax + (q.x - q.ax) * i, Y = q.ay + (q.y - q.ay) * i; if (Math.abs(q.x - X) < nw(q) + 4 && Math.abs(q.y + R + 8 - Y) < 10) return true; } return false; }; // its line over its own name
   for (const p of [...best.filter((o) => !crowd.has(o)), ...crowd]) { const q = !crowd.has(p) && clear(p) ? p : aside(p); if (q) { by[brand(p.r)] = 1; out.push(q); } else crowd.delete(p); }
-  for (const lim of [1, 2]) for (const [p] of c) { // one per maker first, then a second
+  for (const g of ranks) for (const lim of ranks.length > 1 && g === ranks[0] ? [1, 2, 3, 4] : [1, 2]) for (const [p] of c) { // one per maker first, then a second
+    if (rk(p) !== g) continue;
     const k = brand(p.r); if (out.length >= PICKS) return out;
     if (out.some((o) => o.r === p.r) || (by[k] || 0) >= lim || !clear(p)) continue;
     by[k] = (by[k] || 0) + 1; out.push(p); }
@@ -322,9 +324,10 @@ function draw() {
   g.save(); g.translate(14, (T + H - B) / 2); g.rotate(-Math.PI / 2); g.fillText(`${F(S.y)[0]}${F(S.y)[1] ? " [" + F(S.y)[1] + "]" : ""}`, 0, 0); g.restore();
   S.pts = rs.map((r) => ({ r, x: sx.f(val(r, S.x)), y: sy.f(val(r, S.y)) }));
   if (Z || pk) S.pts = S.pts.filter((p) => p.x >= L - 2 && p.x <= W - R + 2 && p.y >= T - 2 && p.y <= H - B + 2);
-  if (pk) { // chosen once per axis pair, so opening a record may drop a few but never swaps them; zooming chooses again
-    const had = !Z && S.pk && S.pk.k === zk && S.pk.ids; S.pts = pickPts(S.pts, L, T, W - R, H - B, W, had);
-    if (!Z && !had) S.pk = { k: zk, ids: new Set(S.pts.map((p) => p.r)) };
+  if (pk) { // chosen once per axis pair and chart size, so opening a record may drop a few but never swaps them; zooming chooses again,
+    // and so does a chart that had no size yet when it was first drawn (a page opened by a link to a record)
+    const had = !Z && S.pk && S.pk.k === zk && S.pk.W === W && H <= S.pk.H + 60 && S.pk.ids; S.pts = pickPts(S.pts, L, T, W - R, H - B, W, had);
+    if (!Z && !had) S.pk = { k: zk, W, H, ids: new Set(S.pts.map((p) => p.r)) };
     $("count").textContent = `The ${S.pts.length} ${ROLE.what} that fit, of ${S.rows.length.toLocaleString("en-US")} ${CFG.noun || "records"}. “All” shows every one.`; }
   g.save(); g.beginPath(); g.rect(L, T, W - R - L, H - B - T); g.clip(); // markers stop at the plot's edge
   if (pk) for (const p of S.pts) if (p.ax != null) { g.beginPath(); g.moveTo(p.ax, p.ay); g.lineTo(p.x, p.y); g.lineWidth = 1.2; g.strokeStyle = col(gv(p.r)); g.stroke(); }

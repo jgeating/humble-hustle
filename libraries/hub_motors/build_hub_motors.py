@@ -109,6 +109,7 @@ def build(check=False):
         r["derived"] = derive(r)
         # air-filled wheels with real torque and winding figures first (owner 2026-12-23), solid tires last
         r["fame_add"] = {"pneumatic": 40, "bare": 20}.get(r["category"], 0) + (30 if r["derived"].get("Km") else 0) + (round(min(20, 10 * math.log10(max(1, r["T_peak_Nm"])))) if r.get("T_peak_Nm") else 0) - (0 if r.get("images") else 40)
+        r["rank"] = {"pneumatic": 0, "bare": 1, "unknown": 2}.get(r["category"], 3)
         r["tier"] = rec.tier(r, KEY_FIELDS)
         r["agree"] = sorted(r.get("agree", []))
         r["flags"] = sorted(set(r["flags"]))

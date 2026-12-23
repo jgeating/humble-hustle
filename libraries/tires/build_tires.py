@@ -83,6 +83,7 @@ def build(check=False):
         # high-performance tubeless tires first (owner 2026-12-23), then the best known makers
         fast, tl = r["use"] in ("racing", "street_performance"), r["category"] in ("tubeless", "either")
         r["fame_add"] = 0 if r["category"] == "solid" else 70 if fast and tl else 20 if r["use"] == "kart" else 15 if tl else 0   # kart slicks grip most but fit no scooter rim: after the scooter tires
+        r["rank"] = int(r["category"] == "solid")   # listed last (owner 2026-12-23)
         r["tier"] = rec.tier(r, KEY_FIELDS)
         r["agree"] = sorted(r.get("agree", []))
         r["flags"] = sorted(set(r["flags"]))
