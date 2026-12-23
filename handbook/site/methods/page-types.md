@@ -20,7 +20,7 @@ A running list: whoever makes a new type of page, or learns something about one,
 - **Everyday words first.** A part number or acronym only where the reader is deep enough to want it, explained once.
 - **Never public:** placeholder banners, private file paths, agent or run names, prices and order numbers, room interiors, people who haven't agreed, anything from a project its owner keeps private.
 - **Safety words are exact.** Say which switch does what, whether a stop brakes or coasts, and what restarts it. Check them in the code, not in an older page.
-- **Look at it** at 1280 and 2560 px, light and dark, before asking for review (desktop only for now, owner 2026-12-22). Put pictures beside the text they belong to, so a wide screen is not two thirds empty. Fix what you would skip as a reader.
+- **Look at it** at 1280 and 2560 px, light and dark, before asking for review (desktop first; a glance at 390 px is a bonus, owner 2026-12-22). Put pictures beside the text they belong to, so a wide screen is not two thirds empty. Fix what you would skip as a reader.
 
 ## The types
 

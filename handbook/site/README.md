@@ -23,7 +23,7 @@ humblehustle.dev and the lab: build, release, rollback, upkeep.
    - **On the public site** `site/public/owner.js` asks the lab, only in a browser the lab has marked and with the owner's sign-in, for the same entries already drawn, and puts them in. Readers' pages contain none of it.
    - A shell or nav change reaches the lab only once it is released here; the lab watches the `live` branch and rebuilds itself within about 30 minutes. The public site owns `/`, `/projects/` and every public path; lab pages use other paths.
 
-9. **Desktop only, for now** (owner, 2026-12-22). Design, test and review for a mouse and a 1280–2560 px screen. Don't build, fix or report phone and tablet layouts, and don't hold a release for them. The phone code already there stays until it gets in the way of the desktop; then remove it.
+9. **Desktop first; the phone is a bonus** (owner, 2026-12-22). Design, test and review for a mouse and a 1280–2560 px screen. Pages should also open and read well at about 390 px, but a phone fix lives inside a phone-width rule (`@media (max-width: …)`) or a separate view and never changes, slows or compromises the desktop. A phone fault does not hold a release.
 
 ## Methods
 
