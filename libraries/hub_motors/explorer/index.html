@@ -24,8 +24,8 @@ const D = (k) => (r) => r.derived && r.derived[k];
 let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
 const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
 // short names: they must fit the filter pane
-const KIND = { pneumatic: "Air-filled tire", bare: "Tire bought separately", solid: "Solid tire", unknown: "Not stated" };
-const KC = { pneumatic: "#14a596", bare: "#3b7be0", solid: "#8d6e4a", unknown: "#9aa4a0" };
+const KIND = { pneumatic: "Air-filled tire", bare: "Tire bought separately", larger_tire: "Comes with 11.5 inch tire", solid: "Solid tire", unknown: "Not stated" };
+const KC = { pneumatic: "#14a596", bare: "#3b7be0", larger_tire: "#a35bd6", solid: "#8d6e4a", unknown: "#9aa4a0" };
 const MADE = { scooter: "Scooters", robot: "Robots", industrial: "Industrial carts", mobility: "Wheelchairs, mobility", other: "Other" };
 const DRV = { direct: "Direct drive", geared: "Geared", unknown: "Not stated" }, MNT = { single_sided: "One side", double_sided: "Both sides", unknown: "Not stated" };
 const HEAT = { aluminium_hub: "stator on an aluminium core", finned: "cooling fins", vented: "vented covers", ferrofluid: "ferrofluid in the gap", liquid: "liquid cooled", hollow_axle: "hollow axle", potted: "potted winding" };

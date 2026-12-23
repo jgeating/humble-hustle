@@ -18,7 +18,7 @@ from common import records as rec, coverage as cov, pipeline as pl, searchlog  #
 
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> repository root
 FX = {"USD": 1.0, "CNY": 1 / 7.2, "RMB": 1 / 7.2, "EUR": 1.08, "GBP": 1.27, "JPY": 1 / 150, "INR": 1 / 84}
-CATEGORIES = {"pneumatic", "bare", "solid", "unknown"}   # SCHEMA.md `category`; colours in explorer/index.html
+CATEGORIES = {"pneumatic", "bare", "larger_tire", "solid", "unknown"}   # SCHEMA.md `category`; colours in explorer/index.html
 DRIVES = {"direct", "geared", "unknown"}
 MOUNTS = {"single_sided", "double_sided", "unknown"}
 MADE_FOR = {"scooter", "robot", "industrial", "mobility", "other"}
@@ -108,8 +108,8 @@ def build(check=False):
         pl.cited_but_null(r)
         r["derived"] = derive(r)
         # air-filled wheels with real torque and winding figures first (owner 2026-12-23), solid tires last
-        r["fame_add"] = {"pneumatic": 40, "bare": 20}.get(r["category"], 0) + (30 if r["derived"].get("Km") else 0) + (round(min(20, 10 * math.log10(max(1, r["T_peak_Nm"])))) if r.get("T_peak_Nm") else 0) - (0 if r.get("images") else 40)
-        r["rank"] = {"pneumatic": 0, "bare": 1, "unknown": 2}.get(r["category"], 3)
+        r["fame_add"] = {"pneumatic": 40, "bare": 20, "larger_tire": 20}.get(r["category"], 0) + (30 if r["derived"].get("Km") else 0) + (round(min(20, 10 * math.log10(max(1, r["T_peak_Nm"])))) if r.get("T_peak_Nm") else 0) - (0 if r.get("images") else 40)
+        r["rank"] = {"pneumatic": 0, "bare": 1, "larger_tire": 1, "unknown": 2}.get(r["category"], 3)
         r["tier"] = rec.tier(r, KEY_FIELDS)
         r["agree"] = sorted(r.get("agree", []))
         r["flags"] = sorted(set(r["flags"]))

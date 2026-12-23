@@ -37,6 +37,6 @@
   st.textContent = `details.linked .lk-h{font-size:12px;color:var(--muted,#6b7672);margin:8px 0 2px}
     details.linked ul.lk{list-style:none;margin:0;padding:0} details.linked ul.lk li{padding:3px 0;line-height:1.35}
     details.linked ul.lk a{font-weight:600;color:var(--accent,#0e7c74);text-decoration:none} details.linked ul.lk a:hover{text-decoration:underline} details.linked ul.lk small{display:block;color:var(--muted,#6b7672)}
-    .lk-tip{display:inline-block;font-size:11.5px;color:var(--accent,#0e7c74);margin-top:2px;white-space:nowrap}`;
+    .lk-tip{display:inline-block;font-size:11.5px;color:var(--accent,#0e7c74);margin-top:2px;white-space:normal}`;
   document.head.appendChild(st);
 })();

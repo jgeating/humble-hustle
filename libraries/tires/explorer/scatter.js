@@ -61,7 +61,7 @@ function pickPts(pts, L, T, X1, Y1, W, keep) {
   // line to its own point; no picture or name may cover another's point or line, so a maker without room is left out
   const covers = (o, X, Y) => (o.x - X) ** 2 + (o.y - Y) ** 2 < (R + 5) ** 2 || (Math.abs(o.x - X) < nw(o) + 4 && Math.abs(o.y + R + 8 - Y) < 11);
   const crosses = (q, o) => { if (q.ax == null) return false; const n = Math.ceil(Math.hypot(q.x - q.ax, q.y - q.ay) / 5); for (let i = 0; i <= n; i++) if (covers(o, q.ax + (q.x - q.ax) * i / n, q.ay + (q.y - q.ay) * i / n)) return true; return false; };
-  const best = [], seen = new Set(); const rk = (p) => (ROLE.now === "explore" && p.r.rank) || 0, ranks = [...new Set(c.map(([p]) => rk(p)))].sort((a, b) => a - b); // a library's groups (role.js): the first group fills the chart before the next
+  const best = [], seen = new Set(); const rk = (p) => (ROLE.now !== "buy" && p.r.rank) || 0, ranks = [...new Set(c.map(([p]) => rk(p)))].sort((a, b) => a - b); // a library's groups (role.js): the first group fills the chart before the next
   for (const [p] of c) { if (best.length >= NUDGE || rk(p) !== ranks[0]) break; const k = brand(p.r); if (!seen.has(k)) { seen.add(k); best.push(p); } }
   const crowd = new Set(best.filter((p) => best.some((o) => o !== p && Math.hypot(o.x - p.x, o.y - p.y) < 2 * R + 6)));
   const mid = [...crowd].reduce((m, p) => [m[0] + p.x / crowd.size, m[1] + p.y / crowd.size], [0, 0]);

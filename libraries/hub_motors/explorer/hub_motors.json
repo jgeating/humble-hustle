@@ -4,7 +4,8 @@
 "n": 160,
 "n_vendors": 28,
 "by_category": {
-"bare": 31,
+"bare": 29,
+"larger_tire": 2,
 "pneumatic": 40,
 "solid": 77,
 "unknown": 12
@@ -2240,400 +2241,6 @@
 "No maker or owner confirms that a 10 inch tire fits this rim."
 ],
 "fame": 52,
-"co": "Fungineers"
-},
-{
-"id": "fungineers_superflux6_mk3_hs",
-"vendor": "Fungineers",
-"name": "Superflux 6 inch Mk3 HS (high speed)",
-"tire": "comes with an 11.5 inch tire; a 10 inch one for the same 6 inch rim is bought separately, fit not confirmed",
-"mass_with_tire": false,
-"cooling": "redesigned axle blocks meant to carry heat out",
-"family": "Superflux",
-"seller_role": "maker",
-"price_orig": 500,
-"price_currency_orig": "USD",
-"price_date": "2026-12-23",
-"price_route": "card",
-"moq": 1.0,
-"category": "bare",
-"drive": "direct",
-"ratio": 1.0,
-"made_for": "other",
-"mount": "double_sided",
-"rim_in": 6.0,
-"price_usd": 500.0,
-"T_peak_Nm": 50.0,
-"stator_OD_mm": 115.0,
-"stator_width_mm": 90.0,
-"mass_kg": 7.8,
-"R_ll_mohm": 73.0,
-"L_ll_uH": 230.0,
-"pole_pairs": 15.0,
-"KV": 15.31,
-"images": [
-{
-"url": "https://cdn.shopify.com/s/files/1/0305/8276/7753/files/PhotoRoom-20231204-083442.png",
-"page": "https://fungineers.us/products/superflux",
-"kind": "product"
-},
-{
-"url": "https://cdn.shopify.com/s/files/1/0305/8276/7753/files/PhotoRoom-20231204-083526.png",
-"page": "https://fungineers.us/products/superflux",
-"kind": "product"
-}
-],
-"sources": [
-{
-"url": "https://fungineers.us/products/superflux",
-"kind": "product",
-"accessed": "2026-12-23",
-"drop": "claude_n_zhub-boards_20261223"
-},
-{
-"url": "https://pev.dev/t/float-hub-documentation/2406",
-"kind": "review",
-"accessed": "2026-12-23",
-"drop": "claude_n_zhub-boards_20261223"
-},
-{
-"url": "https://fungineers.us/products/5uperflux-read-superflux-5-inch-motor",
-"kind": "product",
-"accessed": "2026-12-23",
-"drop": "claude_n_zhub-boards_20261223"
-}
-],
-"field_src": {
-"rim_in": 0,
-"price_usd": 0,
-"T_peak_Nm": 0,
-"stator_OD_mm": 0,
-"stator_width_mm": 0,
-"mass_kg": 2,
-"R_ll_mohm": 1,
-"L_ll_uH": 1,
-"pole_pairs": 1,
-"KV": 1
-},
-"flags": [
-"derived:KV",
-"from_phase_value:L_ll_uH",
-"from_phase_value:R_ll_mohm",
-"mass_from_original_model",
-"midpoint_of_range:L_ll_uH",
-"midpoint_of_range:R_ll_mohm",
-"tire_fit_not_confirmed",
-"torque_is_at_least"
-],
-"notes": "One of the largest motors in this class, with a 115 mm by 90 mm stator. The maker states more than 50 N·m and more than 2000 W, and axle blocks redesigned to carry heat out. This is the winding for batteries of 15 to 20 cells. It comes with an 11.5 inch tire, larger than the 10 inch this page covers, and the axle blocks. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
-"work_notes": "Stator printed as 115mmx90mm, read as diameter by width. VESC Tool values, per phase: R 33 to 40 mohm, L 105 to 125 uH, flux linkage 23 to 25 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 24 mWb gives KV 15.31.",
-"specs_extra": [
-{
-"key": "phase_resistance_min",
-"value": 33,
-"unit": "mohm",
-"basis": "per phase, VESC detection, low end of the usual range",
-"src": 1
-},
-{
-"key": "phase_resistance_max",
-"value": 40,
-"unit": "mohm",
-"basis": "per phase, VESC detection, high end of the usual range",
-"src": 1
-},
-{
-"key": "flux_linkage",
-"value": 24.0,
-"unit": "mWb",
-"basis": "VESC detection, middle of the usual range 23 to 25",
-"src": 1
-},
-{
-"key": "motor_current_setting",
-"value": 160,
-"unit": "A",
-"basis": "default motor current limit in the Float Hub setup app",
-"src": 1
-}
-],
-"drops": [
-"claude_n_zhub-boards_20261223"
-],
-"heat_path": null,
-"derived": {
-"Km": 2.309,
-"Km_from": "KV",
-"heat_10Nm_W": 18.8,
-"Km_per_kg": 0.296,
-"Nm_per_kg": 6.41,
-"n_fields": 12
-},
-"rank": 1,
-"tier": "T5",
-"agree": [],
-"level": 0,
-"missing": [
-"wheel size"
-],
-"checked": true,
-"photos": [
-{
-"page": "https://fungineers.us/products/superflux",
-"w": 1000,
-"h": 840,
-"src": "photos/9a6a5aa109e172f0.webp",
-"credit": "fungineers.us product page"
-},
-{
-"page": "https://fungineers.us/products/superflux",
-"w": 1000,
-"h": 788,
-"src": "photos/0828c5b6b2bcb16d.webp",
-"credit": "fungineers.us product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 3 sources."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "part",
-"note": "Missing: wheel size."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: voltage."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "done",
-"note": "Confirmed by a second source or a reviewer."
-}
-],
-"doubts": [
-"Speed per volt (KV) worked out from other published figures.",
-"The source gives inductance for one phase; it is doubled here to the value between two wires.",
-"The source gives resistance for one phase; it is doubled here to the value between two wires.",
-"The weight is that of the first model.",
-"Winding inductance is the middle of a published range.",
-"Winding resistance is the middle of a published range.",
-"No maker or owner confirms that a 10 inch tire fits this rim.",
-"The maker says 'more than' this torque."
-],
-"fame": 109,
-"co": "Fungineers"
-},
-{
-"id": "fungineers_superflux6_mk3_ht",
-"vendor": "Fungineers",
-"name": "Superflux 6 inch Mk3 HT (high torque)",
-"tire": "comes with an 11.5 inch tire; a 10 inch one for the same 6 inch rim is bought separately, fit not confirmed",
-"mass_with_tire": false,
-"cooling": "redesigned axle blocks meant to carry heat out",
-"family": "Superflux",
-"seller_role": "maker",
-"price_orig": 500,
-"price_currency_orig": "USD",
-"price_date": "2026-12-23",
-"price_route": "card",
-"moq": 1.0,
-"category": "bare",
-"drive": "direct",
-"ratio": 1.0,
-"made_for": "other",
-"mount": "double_sided",
-"rim_in": 6.0,
-"price_usd": 500.0,
-"T_peak_Nm": 80.0,
-"stator_OD_mm": 115.0,
-"stator_width_mm": 90.0,
-"mass_kg": 7.8,
-"R_ll_mohm": 105.0,
-"L_ll_uH": 370.0,
-"pole_pairs": 15.0,
-"KV": 12.57,
-"images": [
-{
-"url": "https://cdn.shopify.com/s/files/1/0305/8276/7753/files/PhotoRoom-20231204-083442.png",
-"page": "https://fungineers.us/products/superflux",
-"kind": "product"
-},
-{
-"url": "https://cdn.shopify.com/s/files/1/0305/8276/7753/files/PhotoRoom-20231204-083526.png",
-"page": "https://fungineers.us/products/superflux",
-"kind": "product"
-}
-],
-"sources": [
-{
-"url": "https://fungineers.us/products/superflux",
-"kind": "product",
-"accessed": "2026-12-23",
-"drop": "claude_n_zhub-boards_20261223"
-},
-{
-"url": "https://pev.dev/t/float-hub-documentation/2406",
-"kind": "review",
-"accessed": "2026-12-23",
-"drop": "claude_n_zhub-boards_20261223"
-},
-{
-"url": "https://fungineers.us/products/5uperflux-read-superflux-5-inch-motor",
-"kind": "product",
-"accessed": "2026-12-23",
-"drop": "claude_n_zhub-boards_20261223"
-}
-],
-"field_src": {
-"rim_in": 0,
-"price_usd": 0,
-"T_peak_Nm": 0,
-"stator_OD_mm": 0,
-"stator_width_mm": 0,
-"mass_kg": 2,
-"R_ll_mohm": 1,
-"L_ll_uH": 1,
-"pole_pairs": 1,
-"KV": 1
-},
-"flags": [
-"derived:KV",
-"from_phase_value:L_ll_uH",
-"from_phase_value:R_ll_mohm",
-"mass_from_original_model",
-"midpoint_of_range:L_ll_uH",
-"midpoint_of_range:R_ll_mohm",
-"tire_fit_not_confirmed",
-"torque_is_at_least"
-],
-"notes": "One of the largest motors in this class, with a 115 mm by 90 mm stator. The maker states more than 80 N·m and more than 2000 W, and axle blocks redesigned to carry heat out. This is the slower, stronger winding, for batteries of 20 cells or more. It comes with an 11.5 inch tire, larger than the 10 inch this page covers, and the axle blocks. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
-"work_notes": "Stator printed as 115mmx90mm, read as diameter by width. VESC Tool values, per phase: R 45 to 60 mohm, L 160 to 210 uH, flux linkage 28 to 30.5 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 29.25 mWb gives KV 12.57.",
-"specs_extra": [
-{
-"key": "phase_resistance_min",
-"value": 45,
-"unit": "mohm",
-"basis": "per phase, VESC detection, low end of the usual range",
-"src": 1
-},
-{
-"key": "phase_resistance_max",
-"value": 60,
-"unit": "mohm",
-"basis": "per phase, VESC detection, high end of the usual range",
-"src": 1
-},
-{
-"key": "flux_linkage",
-"value": 29.25,
-"unit": "mWb",
-"basis": "VESC detection, middle of the usual range 28 to 30.5",
-"src": 1
-},
-{
-"key": "motor_current_setting",
-"value": 160,
-"unit": "A",
-"basis": "default motor current limit in the Float Hub setup app",
-"src": 1
-}
-],
-"drops": [
-"claude_n_zhub-boards_20261223"
-],
-"heat_path": null,
-"derived": {
-"Km": 2.345,
-"Km_from": "KV",
-"heat_10Nm_W": 18.2,
-"Km_per_kg": 0.301,
-"Nm_per_kg": 10.26,
-"n_fields": 12
-},
-"rank": 1,
-"tier": "T5",
-"agree": [],
-"level": 0,
-"missing": [
-"wheel size"
-],
-"checked": true,
-"photos": [
-{
-"page": "https://fungineers.us/products/superflux",
-"w": 1000,
-"h": 840,
-"src": "photos/9a6a5aa109e172f0.webp",
-"credit": "fungineers.us product page"
-},
-{
-"page": "https://fungineers.us/products/superflux",
-"w": 1000,
-"h": 788,
-"src": "photos/0828c5b6b2bcb16d.webp",
-"credit": "fungineers.us product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 3 sources."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "part",
-"note": "Missing: wheel size."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: voltage."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "done",
-"note": "Confirmed by a second source or a reviewer."
-}
-],
-"doubts": [
-"Speed per volt (KV) worked out from other published figures.",
-"The source gives inductance for one phase; it is doubled here to the value between two wires.",
-"The source gives resistance for one phase; it is doubled here to the value between two wires.",
-"The weight is that of the first model.",
-"Winding inductance is the middle of a published range.",
-"Winding resistance is the middle of a published range.",
-"No maker or owner confirms that a 10 inch tire fits this rim.",
-"The maker says 'more than' this torque."
-],
-"fame": 111,
 "co": "Fungineers"
 },
 {
@@ -5548,6 +5155,400 @@
 ],
 "fame": 62,
 "co": "Zero"
+},
+{
+"id": "fungineers_superflux6_mk3_hs",
+"vendor": "Fungineers",
+"name": "Superflux 6 inch Mk3 HS (high speed)",
+"tire": "comes with an 11.5 inch tire; a 10 inch one for the same 6 inch rim is bought separately, fit not confirmed",
+"mass_with_tire": false,
+"cooling": "redesigned axle blocks meant to carry heat out",
+"family": "Superflux",
+"seller_role": "maker",
+"price_orig": 500,
+"price_currency_orig": "USD",
+"price_date": "2026-12-23",
+"price_route": "card",
+"moq": 1.0,
+"category": "larger_tire",
+"drive": "direct",
+"ratio": 1.0,
+"made_for": "other",
+"mount": "double_sided",
+"rim_in": 6.0,
+"price_usd": 500.0,
+"T_peak_Nm": 50.0,
+"stator_OD_mm": 115.0,
+"stator_width_mm": 90.0,
+"mass_kg": 7.8,
+"R_ll_mohm": 73.0,
+"L_ll_uH": 230.0,
+"pole_pairs": 15.0,
+"KV": 15.31,
+"images": [
+{
+"url": "https://cdn.shopify.com/s/files/1/0305/8276/7753/files/PhotoRoom-20231204-083442.png",
+"page": "https://fungineers.us/products/superflux",
+"kind": "product"
+},
+{
+"url": "https://cdn.shopify.com/s/files/1/0305/8276/7753/files/PhotoRoom-20231204-083526.png",
+"page": "https://fungineers.us/products/superflux",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://fungineers.us/products/superflux",
+"kind": "product",
+"accessed": "2026-12-23",
+"drop": "claude_n_zhub-boards_20261223"
+},
+{
+"url": "https://pev.dev/t/float-hub-documentation/2406",
+"kind": "review",
+"accessed": "2026-12-23",
+"drop": "claude_n_zhub-boards_20261223"
+},
+{
+"url": "https://fungineers.us/products/5uperflux-read-superflux-5-inch-motor",
+"kind": "product",
+"accessed": "2026-12-23",
+"drop": "claude_n_zhub-boards_20261223"
+}
+],
+"field_src": {
+"rim_in": 0,
+"price_usd": 0,
+"T_peak_Nm": 0,
+"stator_OD_mm": 0,
+"stator_width_mm": 0,
+"mass_kg": 2,
+"R_ll_mohm": 1,
+"L_ll_uH": 1,
+"pole_pairs": 1,
+"KV": 1
+},
+"flags": [
+"derived:KV",
+"from_phase_value:L_ll_uH",
+"from_phase_value:R_ll_mohm",
+"mass_from_original_model",
+"midpoint_of_range:L_ll_uH",
+"midpoint_of_range:R_ll_mohm",
+"tire_fit_not_confirmed",
+"torque_is_at_least"
+],
+"notes": "One of the largest motors in this class, with a 115 mm by 90 mm stator. The maker states more than 50 N·m and more than 2000 W, and axle blocks redesigned to carry heat out. This is the winding for batteries of 15 to 20 cells. It comes with an 11.5 inch tire, larger than the 10 inch this page covers, and the axle blocks. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+"work_notes": "Stator printed as 115mmx90mm, read as diameter by width. VESC Tool values, per phase: R 33 to 40 mohm, L 105 to 125 uH, flux linkage 23 to 25 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 24 mWb gives KV 15.31.",
+"specs_extra": [
+{
+"key": "phase_resistance_min",
+"value": 33,
+"unit": "mohm",
+"basis": "per phase, VESC detection, low end of the usual range",
+"src": 1
+},
+{
+"key": "phase_resistance_max",
+"value": 40,
+"unit": "mohm",
+"basis": "per phase, VESC detection, high end of the usual range",
+"src": 1
+},
+{
+"key": "flux_linkage",
+"value": 24.0,
+"unit": "mWb",
+"basis": "VESC detection, middle of the usual range 23 to 25",
+"src": 1
+},
+{
+"key": "motor_current_setting",
+"value": 160,
+"unit": "A",
+"basis": "default motor current limit in the Float Hub setup app",
+"src": 1
+}
+],
+"drops": [
+"claude_n_zhub-boards_20261223"
+],
+"heat_path": null,
+"derived": {
+"Km": 2.309,
+"Km_from": "KV",
+"heat_10Nm_W": 18.8,
+"Km_per_kg": 0.296,
+"Nm_per_kg": 6.41,
+"n_fields": 12
+},
+"rank": 1,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"wheel size"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://fungineers.us/products/superflux",
+"w": 1000,
+"h": 840,
+"src": "photos/9a6a5aa109e172f0.webp",
+"credit": "fungineers.us product page"
+},
+{
+"page": "https://fungineers.us/products/superflux",
+"w": 1000,
+"h": 788,
+"src": "photos/0828c5b6b2bcb16d.webp",
+"credit": "fungineers.us product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 3 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: wheel size."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: voltage."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Speed per volt (KV) worked out from other published figures.",
+"The source gives inductance for one phase; it is doubled here to the value between two wires.",
+"The source gives resistance for one phase; it is doubled here to the value between two wires.",
+"The weight is that of the first model.",
+"Winding inductance is the middle of a published range.",
+"Winding resistance is the middle of a published range.",
+"No maker or owner confirms that a 10 inch tire fits this rim.",
+"The maker says 'more than' this torque."
+],
+"fame": 109,
+"co": "Fungineers"
+},
+{
+"id": "fungineers_superflux6_mk3_ht",
+"vendor": "Fungineers",
+"name": "Superflux 6 inch Mk3 HT (high torque)",
+"tire": "comes with an 11.5 inch tire; a 10 inch one for the same 6 inch rim is bought separately, fit not confirmed",
+"mass_with_tire": false,
+"cooling": "redesigned axle blocks meant to carry heat out",
+"family": "Superflux",
+"seller_role": "maker",
+"price_orig": 500,
+"price_currency_orig": "USD",
+"price_date": "2026-12-23",
+"price_route": "card",
+"moq": 1.0,
+"category": "larger_tire",
+"drive": "direct",
+"ratio": 1.0,
+"made_for": "other",
+"mount": "double_sided",
+"rim_in": 6.0,
+"price_usd": 500.0,
+"T_peak_Nm": 80.0,
+"stator_OD_mm": 115.0,
+"stator_width_mm": 90.0,
+"mass_kg": 7.8,
+"R_ll_mohm": 105.0,
+"L_ll_uH": 370.0,
+"pole_pairs": 15.0,
+"KV": 12.57,
+"images": [
+{
+"url": "https://cdn.shopify.com/s/files/1/0305/8276/7753/files/PhotoRoom-20231204-083442.png",
+"page": "https://fungineers.us/products/superflux",
+"kind": "product"
+},
+{
+"url": "https://cdn.shopify.com/s/files/1/0305/8276/7753/files/PhotoRoom-20231204-083526.png",
+"page": "https://fungineers.us/products/superflux",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://fungineers.us/products/superflux",
+"kind": "product",
+"accessed": "2026-12-23",
+"drop": "claude_n_zhub-boards_20261223"
+},
+{
+"url": "https://pev.dev/t/float-hub-documentation/2406",
+"kind": "review",
+"accessed": "2026-12-23",
+"drop": "claude_n_zhub-boards_20261223"
+},
+{
+"url": "https://fungineers.us/products/5uperflux-read-superflux-5-inch-motor",
+"kind": "product",
+"accessed": "2026-12-23",
+"drop": "claude_n_zhub-boards_20261223"
+}
+],
+"field_src": {
+"rim_in": 0,
+"price_usd": 0,
+"T_peak_Nm": 0,
+"stator_OD_mm": 0,
+"stator_width_mm": 0,
+"mass_kg": 2,
+"R_ll_mohm": 1,
+"L_ll_uH": 1,
+"pole_pairs": 1,
+"KV": 1
+},
+"flags": [
+"derived:KV",
+"from_phase_value:L_ll_uH",
+"from_phase_value:R_ll_mohm",
+"mass_from_original_model",
+"midpoint_of_range:L_ll_uH",
+"midpoint_of_range:R_ll_mohm",
+"tire_fit_not_confirmed",
+"torque_is_at_least"
+],
+"notes": "One of the largest motors in this class, with a 115 mm by 90 mm stator. The maker states more than 80 N·m and more than 2000 W, and axle blocks redesigned to carry heat out. This is the slower, stronger winding, for batteries of 20 cells or more. It comes with an 11.5 inch tire, larger than the 10 inch this page covers, and the axle blocks. It has a 6 inch rim. The usual tires are 10.5 to 11.5 inches, but wide 10x6.0-6 tires are sold on other hub motors and share the bead size; nobody on file confirms that pairing, so check the bead width first. The resistance is what owners' motor controllers read, so it includes the cable and controller and comes out a little high.",
+"work_notes": "Stator printed as 115mmx90mm, read as diameter by width. VESC Tool values, per phase: R 45 to 60 mohm, L 160 to 210 uH, flux linkage 28 to 30.5 mWb, 30 poles. Filed R and L are twice the middle of the range; flux linkage 29.25 mWb gives KV 12.57.",
+"specs_extra": [
+{
+"key": "phase_resistance_min",
+"value": 45,
+"unit": "mohm",
+"basis": "per phase, VESC detection, low end of the usual range",
+"src": 1
+},
+{
+"key": "phase_resistance_max",
+"value": 60,
+"unit": "mohm",
+"basis": "per phase, VESC detection, high end of the usual range",
+"src": 1
+},
+{
+"key": "flux_linkage",
+"value": 29.25,
+"unit": "mWb",
+"basis": "VESC detection, middle of the usual range 28 to 30.5",
+"src": 1
+},
+{
+"key": "motor_current_setting",
+"value": 160,
+"unit": "A",
+"basis": "default motor current limit in the Float Hub setup app",
+"src": 1
+}
+],
+"drops": [
+"claude_n_zhub-boards_20261223"
+],
+"heat_path": null,
+"derived": {
+"Km": 2.345,
+"Km_from": "KV",
+"heat_10Nm_W": 18.2,
+"Km_per_kg": 0.301,
+"Nm_per_kg": 10.26,
+"n_fields": 12
+},
+"rank": 1,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"wheel size"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://fungineers.us/products/superflux",
+"w": 1000,
+"h": 840,
+"src": "photos/9a6a5aa109e172f0.webp",
+"credit": "fungineers.us product page"
+},
+{
+"page": "https://fungineers.us/products/superflux",
+"w": 1000,
+"h": 788,
+"src": "photos/0828c5b6b2bcb16d.webp",
+"credit": "fungineers.us product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 3 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: wheel size."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: voltage."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Speed per volt (KV) worked out from other published figures.",
+"The source gives inductance for one phase; it is doubled here to the value between two wires.",
+"The source gives resistance for one phase; it is doubled here to the value between two wires.",
+"The weight is that of the first model.",
+"Winding inductance is the middle of a published range.",
+"Winding resistance is the middle of a published range.",
+"No maker or owner confirms that a 10 inch tire fits this rim.",
+"The maker says 'more than' this torque."
+],
+"fame": 111,
+"co": "Fungineers"
 },
 {
 "id": "emove_cruiser_52v_1000w",

@@ -20,8 +20,8 @@ window.ROLE = (() => {
   const cmp = (a, b) => { const [, , f, d] = SORT[by], x = f(a), y = f(b); return x == null || y == null ? (x == null) - (y == null) : (x < y ? -1 : x > y ? 1 : 0) * d; };
   const R = { buy: () => 0, facts: () => null, changed: () => {}, get now() { return now; }, get label() { return by ? SORT[by][1] : LIST[now][1]; }, get key() { return now + by; }, get what() { return LIST[now][2]; },
     // one number per record, higher first; fame (0-100) always settles ties. rank (0, 1, 2 ..., set by a library's builder) splits
-    // the "best known" order into groups: air tires before solid ones, whoever makes them
-    score: (r) => (r.fame || 0) - (now === "explore" ? 1000 * (r.rank || 0) : 0) + (now === "buy" ? 1000 * R.buy(r) : now === "design" ? 1000 * ((r.derived || {}).n_fields || 0) : 0),
+    // the "best known" and "most data" orders into groups: air tires before solid ones, whoever makes them
+    score: (r) => (r.fame || 0) - (now === "buy" ? 0 : (now === "design" ? 1e6 : 1000) * (r.rank || 0)) + (now === "buy" ? 1000 * R.buy(r) : now === "design" ? 1000 * ((r.derived || {}).n_fields || 0) : 0),
     order: (a, b) => (by && cmp(a, b)) || R.score(b) - R.score(a),
     // for cards: the same order with the makers mixed, so one maker's 100 variants never fill the first screens; each further
     // record of a maker counts 6 points less. then(a, b) settles ties

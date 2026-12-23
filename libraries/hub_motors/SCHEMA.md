@@ -37,7 +37,7 @@ tire when weight or size differs). Colours are not records.
 
 | Group | Fields |
 |---|---|
-| Kind | `category`: `pneumatic` (air-filled, tubed or tubeless), `bare` (takes a separate tire up to 10 inch), `solid` (rubber, honeycomb, polyurethane), `unknown` |
+| Kind | `category`: `pneumatic` (air-filled, tubed or tubeless), `bare` (takes a separate tire up to 10 inch), `larger_tire` (sold with an 11.5 inch tire on a rim that also exists for 10 inch ones), `solid` (rubber, honeycomb, polyurethane), `unknown` |
 | | `drive`: `direct` / `geared`, `ratio` (1 for direct; the maker's number for geared), `tire` (text: size and type), `made_for`: `scooter`, `robot`, `industrial`, `mobility`, `other` |
 | | `mount`: `single_sided` (axle on one side only, as a caster or swerve fork needs), `double_sided` (an axle end on each side) |
 | Size | `nominal_in`, `OD_mm` (over the tire), `motor_OD_mm` (motor shell), `width_mm` (tire or wheel, widest), `stator_width_mm` (magnet or stack length: what sellers call "magnet height" 27H, 30H, 35H), `stator_OD_mm`, `rim_in`, `axle_mm`, `axle` (text), `axle_width_mm` (axle end to end) |
