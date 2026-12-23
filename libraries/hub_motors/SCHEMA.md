@@ -8,7 +8,7 @@ Made from `../common/template` on 2026-12-23. Drop envelope, sourcing rules, sha
 In: electric motors that ARE the wheel, for robots, scooters and other small vehicles, with a tire of **10 inch nominal
 outer diameter at most** (one sold as 10 inch that measures up to 10.6 is in). High torque and a good way out for the
 heat come first. Priority: 1. air-filled tires, 2. hub motors sold bare that take such a tire, 3. solid tires (far lower).
-Direct drive and geared hubs are both in: `drive` says which, `ratio` gives the reduction.
+Direct drive and geared hubs are both in: `drive` says which, `ratio` gives the reduction. The page filters on `drive` (the Gearing filter), so set it on every record; `unknown` only when no source says.
 Out: 11 inch and larger wheels, bicycle hubs for spokes, skateboard hubs under 80 mm, frameless kits (`../motors/`),
 ordinary motors that a wheel bolts to (`../actuators/`), whole drive modules with steering.
 
