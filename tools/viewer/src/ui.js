@@ -122,7 +122,7 @@ export function mountApp(host, o = {}) {
   if (interactive) {
     view.append(bar, corner);
     // the toolbar wraps before it reaches the corner buttons, however many there are and however narrow the view
-    const fitBars = () => { view.classList.toggle('cv-tight', view.clientWidth < 860); view.style.setProperty('--cv-corner', corner.offsetWidth + 'px'); };
+    const fitBars = () => { view.classList.toggle('cv-tight', view.clientWidth < 860); view.style.setProperty('--cv-corner', corner.offsetWidth + 'px'); placeMenu(); };
     const barsRo = new ResizeObserver(fitBars); barsRo.observe(view); barsRo.observe(corner);
   }
   // the view cube (top right) and upside down (bottom right): full viewer only
@@ -173,12 +173,24 @@ export function mountApp(host, o = {}) {
 
   // ---- toolbar: menus (View, Section, Display) and buttons (Measure, Snapshot); tips and shortcuts in the corner
   let openMenu = null, ctx = null;
-  const closeMenus = () => { if (openMenu) { openMenu.pop.hidden = true; press(openMenu.b, false); openMenu = null; } };
+  const closeMenus = () => { if (openMenu) { openMenu.pop.hidden = true; press(openMenu.b, false); openMenu = null; bar.classList.remove('cv-open'); } };
+  // an open menu stays inside the view: under its button, moved left if it would pass the right edge, scrolling if it is
+  // taller than the room below. With next to no room below (a short view, a wrapped toolbar) it moves up instead.
+  function placeMenu() {
+    if (!openMenu) return;
+    const { pop, b } = openMenu, s = pop.style, m = 8;
+    bar.classList.add('cv-open'); s.left = s.top = s.maxHeight = ''; s.maxWidth = view.clientWidth - 2 * m + 'px';
+    const r = view.getBoundingClientRect(), a = pop.parentNode.getBoundingClientRect(), full = pop.offsetHeight, below = r.bottom - m - (b.getBoundingClientRect().bottom + 5);
+    const h = Math.min(full, Math.max(below, Math.min(220, r.height - 2 * m)));
+    s.maxHeight = h + 'px';
+    s.left = Math.max(r.left + m, Math.min(a.left, r.right - m - pop.offsetWidth)) - a.left + 'px';
+    s.top = Math.min(b.getBoundingClientRect().bottom + 5, r.bottom - m - h) - a.top + 'px';
+  }
   const closeCtx = () => { ctx?.remove(); ctx = null; };
   function menu(label, tipText, key, build) {
     const b = btn(label + ' ▾', tipText, { 'data-key': key || null, 'aria-haspopup': 'true', 'aria-pressed': 'false', class: 'cv-mb' }), pop = el('div', { class: 'cv-pop', hidden: true, role: 'menu' });
     build(pop); const wrap = el('div', { class: 'cv-menu' }, b, pop);
-    b.onclick = () => { const was = openMenu?.pop === pop; closeMenus(); if (!was) { pop.hidden = false; press(b, true); openMenu = { pop, b }; reflect(); } };
+    b.onclick = () => { const was = openMenu?.pop === pop; closeMenus(); if (!was) { pop.hidden = false; press(b, true); openMenu = { pop, b }; reflect(); placeMenu(); } };
     return wrap;
   }
   const item = (text, key, onclick, extra = {}) => el('button', { type: 'button', role: 'menuitem', class: 'cv-mi', onclick, ...extra }, el('span', { text }), key ? el('kbd', { text: key }) : null);
@@ -214,7 +226,7 @@ export function mountApp(host, o = {}) {
     B.pose = el('div', { class: 'cv-menu', hidden: true });
     const poseBtn = btn('Pose ▾', 'Move the joints: a slider each, Home puts them back', { class: 'cv-mb', 'aria-haspopup': 'true', 'aria-pressed': 'false' });
     posePop = el('div', { class: 'cv-pop cv-posepop', hidden: true, role: 'dialog', 'aria-label': 'Pose' });
-    poseBtn.onclick = () => { const was = openMenu?.pop === posePop; closeMenus(); if (!was) { drawPose(); posePop.hidden = false; press(poseBtn, true); openMenu = { pop: posePop, b: poseBtn }; } };
+    poseBtn.onclick = () => { const was = openMenu?.pop === posePop; closeMenus(); if (!was) { drawPose(); posePop.hidden = false; press(poseBtn, true); openMenu = { pop: posePop, b: poseBtn }; placeMenu(); } };
     B.pose.append(poseBtn, posePop);
     B.sketch = btn('Sketch', 'Sketch over this view with a pen: lasso, sheets, kept for good with this model and version', { 'data-key': 'Shift+S', hidden: !o.sketchpad, onclick: () => sketchMode() });
     bar.append(B.measure, B.shot, B.sketch, B.pose);
@@ -405,7 +417,7 @@ export function mountApp(host, o = {}) {
     if (sel.length) list.push(item('Clear the selection', 'Space', () => { v.clearSelection(); closeCtx(); }));
     if (v.state.axis !== 'off') list.push(item('No section', 'Alt+0', () => { setAxis('off'); closeCtx(); }));
     ctx = el('div', { class: 'cv-pop cv-ctx', role: 'menu' }, ...list);
-    view.append(ctx);
+    ctx.style.maxHeight = r.height - 10 + 'px'; view.append(ctx);
     ctx.style.left = Math.max(4, Math.min(t.x - r.left, r.width - ctx.offsetWidth - 6)) + 'px'; ctx.style.top = Math.max(4, Math.min(t.y - r.top, r.height - ctx.offsetHeight - 6)) + 'px';
   });
 

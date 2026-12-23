@@ -89,6 +89,10 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 
 ## Traps already found
 
+- **Menus ran past the viewer's edge and under the view cube (2026-12-22).** Their height followed the window, not the
+  view, and the toolbar's layer was below the cube's. `placeMenu` now fits an open menu inside the view (left, up or
+  scrolling) and `cv-open` lifts the toolbar over the cube. `menus` in the UI check opens every menu at seven sizes;
+  a new menu must go through `placeMenu` and be added there.
 - **Hidden parts showed through thin covers, and domes shaded in wedges (2026-12-22).** Outlines were pulled toward
   the eye by up to 0.4 % of the model's radius (2 mm on an arm a metre long) and faces pushed back by the graphics
   card's slope offset, which grows without limit as you zoom out; 1 mm covers lost to both. Now `lineMax` (0.06 mm) and

@@ -253,6 +253,41 @@ async function widths() {
   }
 }
 
+// menus: each one, open, lies inside the view and over the view cube, nothing in it is cut off sideways, and every
+// control in it can be scrolled to and clicked (2026-12-22: View ran past the bottom, Pose past the right, the cube lay
+// over Section's Z). The sample has no joints, so Pose is given seven.
+async function menus() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 760 } }), page = await ctx.newPage();
+  await page.goto(`http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&mode=public`);
+  await page.waitForFunction(() => window.cadview?.viewer?.model);
+  await page.evaluate(() => {
+    const V = window.cadview.viewer, j = Array.from({ length: 7 }, (_, i) => ({ n: 'joint ' + (i + 1), body: 'b' + i, type: 'turn', lo: -170, hi: 170, q: 0 }));
+    Object.defineProperty(V, 'joints', { value: j, configurable: true });
+    [...document.querySelectorAll('.cv-menu')].find((m) => /^Pose/.test(m.textContent)).hidden = false;
+  });
+  const bad = []; let seen = 0;
+  for (const [w, h] of [[360, 640], [390, 760], [390, 420], [600, 500], [768, 760], [1024, 460], [1280, 760]]) {
+    await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(120);
+    for (const name of ['View', 'Section', 'Display', 'Pose']) {
+      await page.locator('.cv-mb', { hasText: name }).click(); await page.waitForTimeout(60);
+      const r = await page.evaluate(() => {
+        const p = [...document.querySelectorAll('.cv-menu > .cv-pop')].find((x) => !x.hidden), out = []; if (!p) return { out: ['did not open'], n: 0 };
+        const a = p.getBoundingClientRect(), q = document.querySelector('.cv-view').getBoundingClientRect();
+        if (a.left < q.left || a.right > q.right || a.top < q.top || a.bottom > q.bottom) out.push('outside the view');
+        if (p.scrollWidth > p.clientWidth + 1) out.push('cut off sideways');
+        const all = [...p.querySelectorAll('button, input')].filter((x) => x.offsetParent);
+        for (const c of all) { c.scrollIntoView({ block: 'nearest' }); const k = c.getBoundingClientRect(), t = document.elementFromPoint(k.left + k.width / 2, k.top + k.height / 2); if (!c.contains(t)) out.push('covered: ' + (c.textContent || c.getAttribute('aria-label'))); }
+        p.scrollTop = 0; return { out, n: all.length };
+      });
+      seen += r.n; bad.push(...r.out.map((x) => `${w}x${h} ${name}: ${x}`));
+      if (process.env.SHOT && ((w === 390 && name !== 'Display') || (w === 1024 && name === 'View'))) await page.screenshot({ path: process.env.SHOT.replace('.png', `-menu-${w}x${h}-${name}.png`) });
+      await page.keyboard.press('Escape');
+    }
+  }
+  check(bad.length === 0 && seen > 200, `menus 360 to 1280 px wide: inside the view, over the cube, every control reachable (${seen} controls; ${bad.join('; ') || 'none bad'})`);
+  await ctx.close();
+}
+
 // thin walls: a ribbed block right behind a 1 mm cover, in a model a metre across, must not show through it, near or
 // far, square on or tilted (2026-12-22: the frames behind the arms' covers did); the cover's own outline must show
 async function thinWalls() {
@@ -322,6 +357,7 @@ try {
     fullScreen(),
     thinWalls(),
     widths(),
+    menus(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);
