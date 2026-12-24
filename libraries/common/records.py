@@ -98,8 +98,15 @@ def merge(base, new, num_fields, text_fields, commercial, agree_tol, basis_field
             base.setdefault("price_alt", []).append({"usd": b, "drop": new["drops"][0],
                                                      "route": new.get("price_route")})
     for f in text_fields + ["price_breaks"]:
-        if base.get(f) in (None, "", []) and new.get(f) not in (None, "", []):
+        a, b = base.get(f), new.get(f)
+        if b not in (None, "", []) and (a in (None, "", []) or (a == "unknown" and f not in basis_fields)):   # "unknown" says nothing, so a stated value wins
             base[f] = new[f]
+    # a field no list names (related, vendor_id, seller_role, a yes/no) is still kept when the row lacks it, whichever drop came first
+    own = {"id", "name", "vendor", "field_src", "field_src_null", "sources", "images", "flags", "drops", "supersedes", "superseded", "clears",
+           "specs_extra", "drawings", "agree", "filled_by", "tier", "derived", "work_notes", *num_fields, *text_fields, *basis_fields, *done}
+    for f, v in new.items():
+        if f not in own and v not in (None, "", [], {}) and base.get(f) in (None, "", [], {}, "unknown"):
+            base[f] = v
     if new.get("images"):  # pictures from every drop are kept, first seen first (SCHEMA_COMMON.md)
         seen = {i.get("url") for i in base.get("images") or [] if isinstance(i, dict)}
         base["images"] = list(base.get("images") or []) + [i for i in new["images"] if isinstance(i, dict) and i.get("url") not in seen]

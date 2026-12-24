@@ -1,6 +1,6 @@
 {
 "built": "2026-12-23",
-"n": 259,
+"n": 260,
 "note": "Already ingested. Same vendor + name merges; fill every 'missing' field the maker publishes.",
 "records": [
 {
@@ -247,7 +247,6 @@
 "width_mm",
 "length_mm",
 "reach_mm",
-"payload_kg",
 "reach_height_mm",
 "speed_mps",
 "battery_Wh",
@@ -1083,7 +1082,6 @@
 "payload_kg",
 "payload_total_kg",
 "reach_height_mm",
-"speed_mps",
 "battery_Wh",
 "runtime_h",
 "price_usd"
@@ -1426,7 +1424,6 @@
 "width_mm",
 "length_mm",
 "reach_mm",
-"payload_kg",
 "reach_height_mm",
 "runtime_h",
 "price_usd"
@@ -1588,6 +1585,20 @@
 "reach_height_mm",
 "battery_Wh",
 "runtime_h",
+"price_usd"
+]
+},
+{
+"id": "ubtech_walker",
+"vendor": "UBTECH",
+"name": "Walker",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"payload_total_kg",
+"reach_height_mm",
+"speed_mps",
 "price_usd"
 ]
 },
@@ -2139,7 +2150,6 @@
 "name": "HERB",
 "category": "humanoid_wheels",
 "missing": [
-"reach_mm",
 "payload_kg",
 "payload_total_kg",
 "reach_height_mm",
@@ -2191,7 +2201,6 @@
 "category": "humanoid_wheels",
 "missing": [
 "reach_mm",
-"payload_kg",
 "battery_Wh",
 "price_usd"
 ]
@@ -2342,7 +2351,6 @@
 "category": "humanoid_wheels",
 "missing": [
 "hand_dof",
-"payload_kg",
 "price_usd"
 ]
 },
@@ -2458,7 +2466,6 @@
 "width_mm",
 "length_mm",
 "reach_mm",
-"payload_kg",
 "payload_total_kg",
 "reach_height_mm",
 "speed_mps",
@@ -2474,7 +2481,6 @@
 "category": "humanoid_wheels",
 "missing": [
 "reach_mm",
-"payload_kg",
 "payload_total_kg",
 "reach_height_mm",
 "battery_Wh"
@@ -3010,8 +3016,6 @@
 "width_mm",
 "length_mm",
 "mass_kg",
-"reach_mm",
-"payload_kg",
 "payload_total_kg",
 "reach_height_mm",
 "speed_mps",
@@ -3233,8 +3237,6 @@
 "mass_kg",
 "dof",
 "hand_dof",
-"reach_mm",
-"payload_kg",
 "payload_total_kg",
 "reach_height_mm",
 "battery_Wh",
@@ -3595,7 +3597,6 @@
 "category": "wheeled_arm",
 "missing": [
 "height_mm",
-"reach_mm",
 "payload_total_kg",
 "reach_height_mm"
 ]

@@ -1,0 +1,681 @@
+{
+ "drop": "chatgpt_n_collectors-fill_20261223",
+ "author": "library@chatgpt (GPT-6)",
+ "date": "2026-12-23",
+ "searched": [
+  "Vicon Valkyrie Reference Guide camera weights with strobe",
+  "Miqus Hybrid 2026 product information weight",
+  "Elephant Robotics C650 tare weight section II vs Americas store",
+  "Glide Teleoperation Leader Arm weight without stand",
+  "ForceMimic ForceCapture equipped device weight",
+  "RealDexUMI tables 1 and 4 device mass and recorded hand state",
+  "ViTaMIn gripper mass and ViTaMIn-B synchronized demonstration frequency",
+  "Waveshare RoArm M3 S robotic arm mass without clamp",
+  "Fourier GR-3 teleoperation recorded joint list and data conversion section 6.4",
+  "ALOHA 2 project paper leader and follower recorded joint frequency",
+  "Virdyn binocular VDEgo frame rate and C2 model identification",
+  "FastUMI raw T265 and video rate before alignment",
+  "Shadow Robot complete system mass without ballast",
+  "FreeTacMan pose acquisition vs synchronized data",
+  "UMI-FT recorded pose and RGB frequency",
+  "YUBI original timestamped Quest controller frequency",
+  "JoyLo BEHAVIOR Robot Suite recording rate Appendix A.4",
+  "GELLO official run_env.py default rate and control_utils.py recording loop",
+  "I2RT YAM-ABC-Reproduce passive YAM leader and bimanual station collection rate",
+  "LeRobot SO101Leader recording example FPS and record_loop",
+  "Enactic dora-openarm-data-collection leader timing for KER",
+  "Apple Vision Pro native hand tracking frequency in developer presentation",
+  "GenRobot DAS single-controller encoder feedback topics and jaw travel",
+  "HTC tracker pose rate, Rokoko worn vs shipping weights, Perception Neuron complete suit weight, Unitree PICO capture axes",
+  "WEART closure and abduction, StretchSense hand vs wrist channels, Linker MCG mass, Sharpa AE01 mass, bHaptics DK3 mass, AirExo recording rate",
+  "GenRobot Ego 2.0 vs Ego 1 pose support, Orbbec EGO-D3B and GI Labs EGO2 headset weights",
+  "Force Dimension device vs moving mass, Franka GELLO kit weight, ROBOTIS OMY and OMX camera vs joint frequency, Trossen Solo",
+  "ActiveUMI operator vs robot rate and original UMI GoPro settings",
+  "ARCap hand recording channels, DexUMI own device mass, NuExo timing"
+ ],
+ "blocked": [
+  "https://swanky-sphere-ad1.notion.site/UMI-Data-Collection-Tutorial-4db1a1f0f2aa4a2e84d9742720428b4c: not accessible to the web reader",
+  "https://store.trossenrobotics.com/products/glide-leader-arm: 403 to the checker",
+  "https://fastumi.com/FastUMI.pdf: no connection for the checker, arXiv copy used"
+ ],
+ "leads": [
+  {
+   "name": "Stanford UMI",
+   "url": "https://github.com/real-stanford/universal_manipulation_interface",
+   "why_not_ingested": "Confirm the original camera recording mode from the authors’ data collection tutorial."
+  },
+  {
+   "name": "WEART TouchDIVER G1 and Pro",
+   "url": "https://github.com/WEARTHaptics/WEART-SDK-Python",
+   "why_not_ingested": "Confirm the tracked fingers per model and distinguish measured channels from the generated hand skeleton."
+  },
+  {
+   "name": "GenRobot DAS Ego 2.0",
+   "url": "https://www.genrobot.ai/products/ego2",
+   "why_not_ingested": "The product page says trajectory output is unsupported. The original Ego manual describes different cameras."
+  },
+  {
+   "name": "DAS Ego older model",
+   "url": "https://docs.genrobot.ai/guides/das-ego-data-introduction",
+   "why_not_ingested": "The older six-axis pose stream should not be transferred to Ego 2.0."
+  },
+  {
+   "name": "Trossen Robotics Glide (Single Arm)",
+   "url": "https://store.trossenrobotics.com/products/glide-leader-arm",
+   "why_not_ingested": "weight seen only in a search summary; the shop refused the visit"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "vr-mocap",
+   "queries": [
+    "Vicon Valkyrie Reference Guide camera weights with strobe",
+    "Miqus Hybrid 2026 product information weight",
+    "Shadow Robot complete system mass without ballast",
+    "Apple Vision Pro native hand tracking frequency in developer presentation",
+    "HTC tracker pose rate, Rokoko worn vs shipping weights, Perception Neuron complete suit weight, Unitree PICO capture axes"
+   ],
+   "pages_read": 5,
+   "new_records": 0,
+   "new_fields": 7,
+   "saturated": false,
+   "notes": "251 kg exceeds the generic 100 kg plausibility threshold. Manufacturer explicitly lists 251 kg twice. Ignored parcel weights and radio frequencies. A standalone camera has no fixed count of tracked joints. Page counts are conservative and exclude search snippets."
+  },
+  {
+   "space": "leader-arms",
+   "queries": [
+    "Elephant Robotics C650 tare weight section II vs Americas store",
+    "Glide Teleoperation Leader Arm weight without stand",
+    "Waveshare RoArm M3 S robotic arm mass without clamp",
+    "ALOHA 2 project paper leader and follower recorded joint frequency",
+    "JoyLo BEHAVIOR Robot Suite recording rate Appendix A.4",
+    "I2RT YAM-ABC-Reproduce passive YAM leader and bimanual station collection rate",
+    "LeRobot SO101Leader recording example FPS and record_loop",
+    "Enactic dora-openarm-data-collection leader timing for KER",
+    "Force Dimension device vs moving mass, Franka GELLO kit weight, ROBOTIS OMY and OMX camera vs joint frequency, Trossen Solo"
+   ],
+   "pages_read": 13,
+   "new_records": 0,
+   "new_fields": 5,
+   "saturated": false,
+   "notes": "Verify C650 tare vs shop weight before publishing.  Multiple Waveshare product tables indexed with the same value. Direct page unavailable to the reader. Software defaults are specific to the cited configuration and are not hardware limits. Page counts are conservative and exclude search snippets."
+  },
+  {
+   "space": "handheld",
+   "queries": [
+    "ForceMimic ForceCapture equipped device weight",
+    "ViTaMIn gripper mass and ViTaMIn-B synchronized demonstration frequency",
+    "FastUMI raw T265 and video rate before alignment",
+    "FreeTacMan pose acquisition vs synchronized data",
+    "UMI-FT recorded pose and RGB frequency",
+    "YUBI original timestamped Quest controller frequency",
+    "ActiveUMI operator vs robot rate and original UMI GoPro settings"
+   ],
+   "pages_read": 9,
+   "new_records": 0,
+   "new_fields": 7,
+   "saturated": false,
+   "notes": "For multi-rate devices the recorded motion stream is used, with aligned rates in the notes. ActiveUMI reports 30 Hz for a robot experiment. No separate handheld recording rate verified. Page counts are conservative and exclude search snippets."
+  },
+  {
+   "space": "wearables",
+   "queries": [
+    "RealDexUMI tables 1 and 4 device mass and recorded hand state",
+    "Fourier GR-3 teleoperation recorded joint list and data conversion section 6.4",
+    "WEART closure and abduction, StretchSense hand vs wrist channels, Linker MCG mass, Sharpa AE01 mass, bHaptics DK3 mass, AirExo recording rate"
+   ],
+   "pages_read": 8,
+   "new_records": 0,
+   "new_fields": 3,
+   "saturated": false,
+   "notes": "30 Hz is the resampling rate, not a published raw capture frequency. No inference from actuator count, wrist-only tracking, motor frequency or package mass. Page counts are conservative and exclude search snippets."
+  },
+  {
+   "space": "makers-asia",
+   "queries": [
+    "Virdyn binocular VDEgo frame rate and C2 model identification",
+    "GenRobot DAS single-controller encoder feedback topics and jaw travel",
+    "GenRobot Ego 2.0 vs Ego 1 pose support, Orbbec EGO-D3B and GI Labs EGO2 headset weights"
+   ],
+   "pages_read": 6,
+   "new_records": 0,
+   "new_fields": 3,
+   "saturated": false,
+   "notes": "No rate transferred to the four-camera C4. Under 300 g is a limit, not a mass. Ego 2.0 explicitly lacks spatial trajectory output. Older six-camera documentation does not establish support. Page counts are conservative and exclude search snippets."
+  },
+  {
+   "space": "open-designs",
+   "queries": [
+    "GELLO official run_env.py default rate and control_utils.py recording loop",
+    "ARCap hand recording channels, DexUMI own device mass, NuExo timing"
+   ],
+   "pages_read": 5,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": " Page counts are conservative and exclude search snippets.No DexUMI weight copied from the RealDexUMI comparison table. "
+  }
+ ],
+ "records": [
+  {
+   "mass_kg": 2.87,
+   "sources": [
+    {
+     "url": "https://help.vicon.com/download/attachments/1746862/Vicon%20Valkyrie%20Reference%20Guide.pdf#page=112",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "Vicon's top camera line. This one records 16.1 megapixels at 240 frames a second at full size. One camera of an optical marker system; several are needed. The 2.87 kg includes the ring of infrared lights but not the lens.",
+   "flags": [],
+   "id": "vicon_valkyrie_vk16",
+   "name": "Valkyrie VK16",
+   "vendor": "Vicon",
+   "category": "mocap"
+  },
+  {
+   "mass_kg": 2.87,
+   "sources": [
+    {
+     "url": "https://help.vicon.com/download/attachments/1746862/Vicon%20Valkyrie%20Reference%20Guide.pdf#page=107",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "Vicon's top camera line. This one records 26.2 megapixels at 150 frames a second at full size. One camera of an optical marker system; several are needed. The 2.87 kg includes the ring of infrared lights but not the lens.",
+   "flags": [],
+   "id": "vicon_valkyrie_vk26",
+   "name": "Valkyrie VK26",
+   "vendor": "Vicon",
+   "category": "mocap"
+  },
+  {
+   "mass_kg": 2.87,
+   "sources": [
+    {
+     "url": "https://help.vicon.com/download/attachments/1746862/Vicon%20Valkyrie%20Reference%20Guide.pdf#page=122",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "Vicon's top camera line. This one records 6.1 megapixels at 720 frames a second at full size. One camera of an optical marker system; several are needed. The 2.87 kg includes the ring of infrared lights but not the lens.",
+   "flags": [],
+   "id": "vicon_valkyrie_vk6",
+   "name": "Valkyrie VK6",
+   "vendor": "Vicon",
+   "category": "mocap"
+  },
+  {
+   "mass_kg": 2.87,
+   "sources": [
+    {
+     "url": "https://help.vicon.com/download/attachments/1746862/Vicon%20Valkyrie%20Reference%20Guide.pdf#page=117",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "Vicon's top camera line. This one records 8.0 megapixels at 500 frames a second at full size. One camera of an optical marker system; several are needed. The 2.87 kg includes the ring of infrared lights but not the lens.",
+   "flags": [],
+   "id": "vicon_valkyrie_vk8",
+   "name": "Valkyrie VK8",
+   "vendor": "Vicon",
+   "category": "mocap"
+  },
+  {
+   "mass_kg": 0.7,
+   "sources": [
+    {
+     "url": "https://cdn-content.qualisys.com/2026/10/PI_Miqus_Hybrid.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "One camera that either follows markers or films in colour, so people can be tracked with or without a suit using the same set-up. Several are needed. The camera weighs 700 g.",
+   "flags": [],
+   "id": "qualisys_miqus_hybrid",
+   "name": "Miqus Hybrid",
+   "vendor": "Qualisys",
+   "category": "mocap"
+  },
+  {
+   "mass_kg": 1.8,
+   "sources": [
+    {
+     "url": "https://docs.elephantrobotics.com/docs/myarm-MC-embodied-en/2-ProductInformation/2-ProductParameters/2-ProductParameters.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "The maker's manual gives a weight of 1.8 kg.",
+   "flags": [
+    "doubt:mass_kg",
+    "mass:some_shops_say_1.95_kg"
+   ],
+   "id": "elephant_myarm_c650",
+   "name": "myArm C650",
+   "vendor": "Elephant Robotics",
+   "work_notes": "Shops (ThinkRobotics, Openelab) show 1.95 kg in search summaries; their pages and the maker's shop refused (403).",
+   "category": "leader_arm"
+  },
+  {
+   "mass_kg": 0.8,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2410.07554#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "~$50 printed body + encoder BOM (excl. commercial sensors); fixed-tool and movable gripper versions (arXiv:2410.07554). The version with a gripper weighs 0.8 kg, of which the force sensor is 0.5 kg.",
+   "flags": [],
+   "id": "forcemimic_forcecapture",
+   "name": "ForceCapture",
+   "vendor": "ForceMimic Team",
+   "category": "handheld_gripper"
+  },
+  {
+   "mass_kg": 0.68,
+   "rate_hz": 100,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2606.06033",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "rate_hz": 0
+   },
+   "notes": "Wearable dexterous UMI reusing the deployable PC-shell 11-DoF hand directly during human demo collection (arXiv:2606.06033). The device weighs 680 g. It records hand position and wrist pose about 100 times a second, glove commands at 200 Hz, video at 30 Hz and touch at 20 Hz.",
+   "flags": [],
+   "id": "realdexumi_system",
+   "name": "RealDexUMI",
+   "vendor": "RealDexUMI Team",
+   "category": "exoskeleton"
+  },
+  {
+   "mass_kg": 1.96,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2504.06156#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "Embodiment-free visuo-tactile handheld gripper pairing AllTact compliant tactile fingers with GoPro 60 fps RGB (arXiv:2504.06156). The whole handheld gripper weighs about 1.96 kg.",
+   "flags": [
+    "mass:authors_say_approximately"
+   ],
+   "id": "vitamin_handheld",
+   "name": "ViTaMIn",
+   "vendor": "Tsinghua / ViTaMIn",
+   "category": "handheld_gripper"
+  },
+  {
+   "rate_hz": 72,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2511.05858#page=5",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rate_hz": 0
+   },
+   "notes": "Bimanual visuo-tactile handheld interface using Meta Quest 3 controllers + DuoTact compliant sensors (arXiv:2511.05858). The Quest controllers report position at 72 Hz. The video and touch cameras run at 30 Hz.",
+   "flags": [
+    "rate:position_tracking_rate"
+   ],
+   "id": "vitamin_b_handheld",
+   "name": "ViTaMIn-B",
+   "vendor": "Tsinghua / Berkeley",
+   "category": "handheld_gripper"
+  },
+  {
+   "mass_kg": 0.9735,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/product/robotics/roarm-m3.htm",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "Direct card checkout at waveshare.com ($299.99 single 5+1 DOF arm supporting LeRobot leader-follower teleoperation). The arm weighs 973.5 g, give or take 15 g. The clamp that fixes it to a table edge adds about 290 g.",
+   "flags": [],
+   "id": "waveshare_roarm_m3_s_leader",
+   "name": "RoArm-M3-S 5+1 DOF Leader Teleop Arm",
+   "vendor": "Waveshare",
+   "category": "leader_arm"
+  },
+  {
+   "dof_captured": 31,
+   "sources": [
+    {
+     "url": "https://support.fftai.com/en/gr3/development/teleoperation-daq-and-data-conversion",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 0
+   },
+   "notes": "Backpack frame with two jointed arms and hand grips that drives the whole body of Fourier's GR-3 humanoid: walking, squatting, turning, arms and hands. Motion, posture, camera pictures and depth are recorded at the same time on a local PC. The arm sections adjust to the wearer. Each recording holds 31 joints of the robot: 19 in the body and 12 in the hands.",
+   "flags": [
+    "derived:dof_captured",
+    "axes_counted:robot_joints_recorded,_19_body_and_12_hand"
+   ],
+   "id": "fourier_gr3_exoskeleton_teleoperation",
+   "name": "GR-3 Exoskeleton Teleoperation System",
+   "vendor": "Fourier",
+   "category": "exoskeleton"
+  },
+  {
+   "rate_hz": 50,
+   "sources": [
+    {
+     "url": "https://aloha-2.github.io/assets/aloha2.pdf#page=6",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rate_hz": 0
+   },
+   "notes": "Google DeepMind's sturdier version of the Stanford ALOHA station, used to collect data at scale. Smoother scissor-free leader grips, springs that carry the leader arms' weight and smaller cameras. All drawings and a simulation model are public. Both leader and follower joint positions are recorded at 50 Hz.",
+   "flags": [],
+   "id": "google_deepmind_aloha_2",
+   "name": "ALOHA 2",
+   "vendor": "Google DeepMind / Stanford",
+   "category": "leader_arm"
+  },
+  {
+   "rate_hz": 60,
+   "sources": [
+    {
+     "url": "https://www.virdynm.com/news/choose-the-best-wearable-cameras-for-egocentric-data-collection-a-step-by-step-guide/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://m.virdynm.com/news/scaling-egocentric-video-data-collection-bridging-the-gap-between-vision-and-action/",
+     "accessed": "2026-12-23",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "rate_hz": 0
+   },
+   "notes": "The two-camera version of Virdyn's cap-mounted recorder, which films what the wearer's hands do and files each task as its own data package. The maker lists the VDEgo at 1,100 USD without saying for which version. Films at 30 or 60 frames a second.",
+   "flags": [
+    "rate:camera_rate,_30_or_60_selectable"
+   ],
+   "id": "virdyn_vdego_c2",
+   "name": "VDEgo-C2",
+   "vendor": "Virdyn",
+   "category": "camera_rig"
+  },
+  {
+   "rate_hz": 200,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2409.19499#page=5",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rate_hz": 0
+   },
+   "notes": "Decouples wrist pose capture into an off-the-shelf T265 module + standardized plug-in fingertips; 10,000+ demo trajectories dataset. Tracks its position 200 times a second and films at 60 frames a second. Training data is thinned to 20 Hz.",
+   "flags": [
+    "rate:position_tracking_rate"
+   ],
+   "id": "fastumi",
+   "name": "FastUMI",
+   "vendor": "FastUMI Team",
+   "category": "handheld_gripper"
+  },
+  {
+   "mass_kg": 251,
+   "sources": [
+    {
+     "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_teleop_technical_specification.pdf#page=7",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "notes": "Complete two-armed station: two UR10e arms, two Shadow Dexterous Hands, two gloves and Vive trackers for the forearms, 52 driven axes in all. A HaptX or MANUS glove can replace the Shadow Glove. A one-armed version is also sold. The whole station weighs 251 kg, and the robot follows the operator after about 50 ms. The 251 kg covers two robot arms, their control boxes, two robot hands and two 75 kg stands. If the stands cannot be bolted down, each needs another 75 kg of ballast.",
+   "flags": [
+    "mass:whole_station_with_two_robot_arms_and_stands"
+   ],
+   "id": "shadow_robot_teleoperation_system",
+   "name": "Shadow Teleoperation System (Bimanual)",
+   "vendor": "Shadow Robot Company",
+   "category": "vr_kit"
+  },
+  {
+   "rate_hz": 240,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2506.01941v4",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rate_hz": 0
+   },
+   "notes": "In-situ handheld visuo-tactile gripper with direct human finger force feedback and identical sensorized fingers on robot follower (arXiv:2506.01941). Outside motion-capture cameras track the gripper at 240 Hz. Its own cameras film at 30 frames a second, and finished recordings run at 30 Hz.",
+   "flags": [
+    "rate:position_tracking_rate_of_an_external_motion_capture_system"
+   ],
+   "id": "opendrivelab_freetacman",
+   "name": "FreeTacMan",
+   "vendor": "OpenDriveLab",
+   "category": "handheld_gripper"
+  },
+  {
+   "rate_hz": 60,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2601.09988v1",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rate_hz": 0
+   },
+   "notes": "Integrates compact CoinFT 6-axis F/T sensor per finger (bypasses gripper inertia) for Adaptive Compliance Policy training (arXiv:2601.09988). An iPhone records position and the main video at 60 Hz, depth at 30 Hz and ultrawide video at 10 Hz. The finger force sensors run at 360 Hz.",
+   "flags": [
+    "rate:position_and_main_camera_rate"
+   ],
+   "id": "stanford_umi_ft",
+   "name": "UMI-FT",
+   "vendor": "Stanford REAL Lab",
+   "category": "handheld_gripper"
+  },
+  {
+   "rate_hz": 80,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2606.10244v1",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rate_hz": 0
+   },
+   "notes": "Open Japanese design that moves the UMI idea from a pistol grip to the thumb and finger, for lighter, finer two-handed work. Each gripper costs under 200 USD to build; a VR headset on a stand tracks both. The Quest controller tracks position at 80 Hz. The wrist camera and the jaw sensor run at 100 Hz, and finished recordings are at 30 Hz.",
+   "flags": [
+    "rate:position_tracking_rate"
+   ],
+   "id": "yubi_gripper",
+   "name": "YUBI",
+   "vendor": "Toyota / AIST / AIRoA (YUBI)",
+   "category": "handheld_gripper"
+  },
+  {
+   "rate_hz": 10,
+   "sources": [
+    {
+     "url": "https://behavior-robot-suite.github.io/assets/pdf/brs_paper.pdf#page=29",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rate_hz": 0
+   },
+   "notes": "Published BOM = $499.50 ($382.40 for 16x XL330-M288-T + $70 Joy-Con + $32.10 U2D2 + $15 PLA/PSU); controls 16 upper-body/torso joints + mobile base axes. Demonstrations are recorded at 10 Hz while the robot itself is controlled at 100 Hz.",
+   "flags": [
+    "rate:rate_the_data_is_recorded_at"
+   ],
+   "id": "stanford_joylo_brs",
+   "name": "JoyLo Whole-Body Leader Interface",
+   "vendor": "Stanford SVL (BEHAVIOR Robot Suite)",
+   "category": "leader_arm"
+  },
+  {
+   "rate_hz": 250,
+   "sources": [
+    {
+     "url": "https://github.com/enactic/dora-openarm-data-collection/blob/main/dataflow.yaml",
+     "kind": "repo",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/enactic/dora-openarm-data-collection/main/modules/leader-ker.yaml",
+     "accessed": "2026-12-23",
+     "kind": "repo"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/enactic/openarm_ker_firmware/main/M5/include/USBStream.h",
+     "kind": "repo",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rate_hz": 0
+   },
+   "notes": "1.7 kg passive kinematic equivalent replica with zero retargeting required for OpenArm 2.0. The arm sends its joint angles to the computer about 250 times a second.",
+   "flags": [],
+   "id": "enactic_openarm_ker",
+   "name": "OpenArm KER (Kinematic Equivalent Replica)",
+   "vendor": "Enactic",
+   "category": "leader_arm"
+  },
+  {
+   "rate_hz": 90,
+   "sources": [
+    {
+     "url": "https://developer.apple.com/videos/play/meet-with-apple/238/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rate_hz": 0
+   },
+   "notes": "A general headset whose hand tracking drives robots in Open-TeleVision, Bunny-VisionPro, Unitree's teleoperation software and others. The free VisionProTeleop app streams headset position, both wrists and 25 joints per hand. The headset weighs 750 to 800 g and the battery adds 353 g. The 12 ms delay is camera to display. The headset follows the hands at 90 Hz. Apps may record less often.",
+   "flags": [
+    "rate:hand_tracking_rate"
+   ],
+   "id": "apple_vision_pro_m5",
+   "name": "Vision Pro (M5)",
+   "vendor": "Apple",
+   "category": "vr_kit"
+  },
+  {
+   "dof_captured": 1,
+   "sources": [
+    {
+     "url": "https://docs.genrobot.ai/products/das-finger-controller",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 0
+   },
+   "notes": "Robot-side gripper matching GenRobot's DAS Fingers recorder: two long blue fingers with one very wide camera above them. Runs from 24 V and sends its picture to a Linux PC over USB. Reports one movement: how far the jaws are open.",
+   "flags": [
+    "derived:dof_captured"
+   ],
+   "id": "genrobot_das_finger_controller",
+   "name": "DAS Finger Controller",
+   "vendor": "GenRobot"
+  },
+  {
+   "dof_captured": 1,
+   "sources": [
+    {
+     "url": "https://docs.genrobot.ai/products/das-controller",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "dof_captured": 0
+   },
+   "notes": "The robot-side twin of the handheld DAS Gripper: a gripper that bolts to a robot arm and sees and feels the same way, so skills recorded by hand carry over. It opens to 103 mm, grips with up to 2 kg and can take hard, soft or touch-sensing fingers. Reports one movement: how far the jaws are open.",
+   "flags": [
+    "derived:dof_captured"
+   ],
+   "id": "genrobot_das_controller",
+   "name": "DAS Gripper Controller",
+   "vendor": "GenRobot"
+  }
+ ],
+ "corrections": [
+  "i2rt_yam_leader: rate_hz deleted and the record, left empty, removed. The 30 Hz program runs on passive GELLO leaders without motors; its hardware guide says the YAM leader is a different arm that needs another driver.",
+  "i2rt_yam_teleop_station: rate_hz deleted and the record, left empty, removed. The same 30 Hz program is for a station with passive GELLO leaders; the station on file ships two YAM leader arms with handles.",
+  "lerobot_so_101_leader: rate_hz deleted and the record, left empty, removed. 30 is an example constant in a generic recording script, matched to 30 fps cameras, not a figure for this arm.",
+  "gello_open_framework: rate_hz deleted and the record, left empty, removed. 100 is only the default of one launch script. The authors' recommended recorder and all its configuration files use 30 Hz, so neither describes the arm.",
+  "qualisys_miqus_hybrid, vitamin_handheld, realdexumi_system, waveshare_roarm_m3_s_leader: converted_units flag dropped; grams to kilograms is not a unit conversion.",
+  "realdexumi_system: note reworded without table numbers.",
+  "waveshare_roarm_m3_s_leader: product page opened and read; 973.5 g is printed there for the M3-S, clamp excluded. search_summary_only flag removed.",
+  "elephant_myarm_c650: 1.8 kg confirmed in the maker's manual; the store's 1.95 kg could only be seen in search results, so it moved to a flag and work_notes.",
+  "trossen_glide: store page refused (403); 1.5 kg seen only in a search summary of it, and the pair's listing calls the figure preliminary. Flagged.",
+  "fourier_gr3_exoskeleton_teleoperation: 31 confirmed as 19 + 12 in the maker's data table; flagged as robot joints, note reworded.",
+  "virdyn_vdego_c2: 60 confirmed for the two-camera VDEgo, which Virdyn's own page names C2; doubt flag replaced by a flag saying it is the camera rate.",
+  "fastumi: the cited fastumi.com PDF did not load; source replaced by the same paper on arXiv (2409.19499, page 5), which prints 200 Hz.",
+  "shadow_robot_teleoperation_system: 251 kg confirmed on pages 7 and 9; note completed.",
+  "opendrivelab_freetacman, vitamin_b_handheld, stanford_umi_ft, yubi_gripper, stanford_joylo_brs: values confirmed; flags added saying which rate it is, notes put in plainer words.",
+  "enactic_openarm_ker: 250 Hz confirmed as more than a software setting: the arm's own firmware also states 250 Hz frames. Firmware source added.",
+  "genrobot_das_finger_controller, genrobot_das_controller: one joint confirmed (a single encoder value per gripper, the jaw opening in metres); notes reworded."
+ ]
+}

@@ -9,6 +9,7 @@ sources: [owner feedback 2026-11-26 to 2026-12-10]
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-23 **A short fill that loads before the full record replaced its description, its "for sale" status and its links** → `common/records.py` now keeps every field the row lacks and lets a stated value beat "unknown"; a fill still gives the record's own `category` and extends its `notes`. Before a release compare every library field by field with main: filled, lost, changed.
 - 2026-12-23 **677 hollow and backdrivable marks went blank when a second drop covered the same products** → the merge carries only what a builder lists in `NUM_FIELDS` and `TEXT_FIELDS`; list every field the page shows there, yes/no fields too, and after a merge compare the count of filled values per field with the last build.
 - 2026-12-23 **The first hub motor round found no winding resistance for any wheel with an air tire, the one figure the library was started for** → makers rarely publish it; a second round aimed at owners' measurements (controller readings, teardowns) found 16. Say in the brief that such readings are often per phase (VESC Tool), double them, flag them, and never link a public page to a copied group chat with people's names: cite the project's front page.
 - 2026-12-22 **The picture tool downloaded a shared family photo once per product (127 pictures fetched 2,396 times)** → `photos.py` fetches each address once; 1:1 records the actuator build moves to the motor page now get their pictures too.
