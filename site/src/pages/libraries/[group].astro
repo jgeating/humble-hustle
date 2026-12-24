@@ -49,8 +49,8 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   <p class="mut built">Figures from {D.generated || '–'}</p>
 
   <ul class="tiles">
-    <li><b>{n(total)}</b><span>records in {libs.length} {libs.length === 1 ? 'library' : 'libraries'}</span></li>
-    {hasBuilt && <li><b>{added > 0 ? '+' : ''}{n(added)}</b><span>records, last 7 days</span></li>}
+    <li><b>{n(total)}</b><span>entries in {libs.length} {libs.length === 1 ? 'library' : 'libraries'}</span></li>
+    {hasBuilt && <li><b>{added > 0 ? '+' : ''}{n(added)}</b><span>entries, last 7 days</span></li>}
     <li><b>{n(sum(main))}</b><span>{FULL ? 'with the key specs' : 'with a profile or a machine list'}</span></li>
     {FULL && <li><b>{n(sum(full))}</b><span>with the full set of specs</span></li>}
     {hasRuns && <li><b>{n(runs)}</b><span>agent searches, last 7 days</span></li>}
@@ -68,7 +68,7 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
 
   <h2 class="h-label">{hasBuilt ? 'Size, growth and recent changes' : hasRuns ? 'Size and recent changes' : 'Size'}</h2>
   <div class="tw"><table class={`dash${[hasMakers, hasGrowth, hasBuilt, hasRuns].filter(Boolean).length < 3 ? ' narrow' : ''}`}>
-    <thead><tr><th>Library</th><th class="r">Records</th>{hasMakers && <th class="r wide">Makers</th>}{hasGrowth && <th class="wide" title="Records over the last 30 days, the same window on every row">Growth, 30 days</th>}{hasBuilt && <th class="r" title="Records added, last 7 days"><span class="lg">Added, 7 days</span><span class="sh">Added</span></th>}{hasRuns && <th class="r" title="Searches our agents filed for this library, last 7 days"><span class="lg">Agent searches, 7 days</span><span class="sh">Searches</span></th>}{hasBuilt && <th title="Last built"><span class="lg">Last built</span><span class="sh">Built</span></th>}</tr></thead>
+    <thead><tr><th>Library</th><th class="r">Entries</th>{hasMakers && <th class="r wide">Makers</th>}{hasGrowth && <th class="wide" title="Entries over the last 30 days, the same window on every row">Growth, 30 days</th>}{hasBuilt && <th class="r" title="Entries added, last 7 days"><span class="lg">Added, 7 days</span><span class="sh">Added</span></th>}{hasRuns && <th class="r" title="Searches our agents filed for this library, last 7 days"><span class="lg">Agent searches, 7 days</span><span class="sh">Searches</span></th>}{hasBuilt && <th title="Last built"><span class="lg">Last built</span><span class="sh">Built</span></th>}</tr></thead>
     <tbody>{sorted.map((l) => <tr>
       <td>{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</td>
       <td class="r">{n(l.records)}</td>{hasMakers && <td class="r wide">{n(l.makers)}</td>}
@@ -80,8 +80,8 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   </table></div>
   {(hasNeg || hasMoved || hasDot || libs.some(isNew)) && <p class="note mut">{hasDot && <span class="wide">A dot marks where a library's history starts. </span>}{[
     libs.some(isNew) && 'New: the library\'s first build was in the last 7 days.',
-    hasNeg && 'A count below zero is not a loss: records moved to another library, were merged as duplicates, or failed a check.',
-    hasMoved && 'Records added with no agent searches came over from another library, or from searches counted there.',
+    hasNeg && 'A count below zero is not a loss: entries moved to another library, were merged as duplicates, or failed a check.',
+    hasMoved && 'Entries added with no agent searches came over from another library, or from searches counted there.',
   ].filter(Boolean).join(' ')}</p>}
 
   <h2 class="h-label">How complete, and what is in the way</h2>

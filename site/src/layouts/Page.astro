@@ -16,7 +16,7 @@ const recent = (await posts()).slice(0, 3);
 const nav: Nav = {
   brand: { title: SITE_TITLE, href: url('/'), mark: url('mark.svg') },
   themeJs: url('theme.js') + '?v=' + THEME_V,
-  footer: LAB ? [{ href: REPO, title: 'GitHub' }] : [{ href: 'https://lab.humblehustle.dev', title: 'Lab (private)', icon: 'lock' }, { href: url('suggest/'), title: 'Suggest' }, { href: REPO, title: 'GitHub' }, { href: url('rss.xml'), title: 'RSS' }],
+  footer: LAB ? [{ href: REPO, title: 'GitHub' }] : [{ href: 'https://lab.humblehustle.dev', title: 'Lab (private)', icon: 'lock' }, { href: url('suggest/'), title: 'Suggest something', icon: 'suggest' }, { href: REPO, title: 'GitHub' }, { href: url('rss.xml'), title: 'RSS' }],
   ...(LAB ? { extra: LAB, asPublic: 'https://humblehustle.dev' + Astro.url.pathname } : {}),
   about: { href: url('about/'), on: section === 'about', support: { title: 'Donations: coming soon' } },
   sections: SECTIONS.map((s) => ({
