@@ -266,8 +266,20 @@ def build(check=False):
     for r in acts:  # with-driver and bare SKUs can share a vendor id; keep both, distinct
         if r["id"] in seen:
             r["id"] = slug(f"{r['vendor']}_{r['name']}")
+        if r["id"] in seen:   # the same maker and model twice: one record
+            merge(next(x for x in acts if x["id"] == r["id"]), r)
+            r["id"] = None
         seen.add(r["id"])
+    same = json.load(open(os.path.join(HERE, "same_product.json"), encoding="utf-8"))
+    by_id = {r["id"]: r for r in acts if r["id"]}
+    for dbl, keep in same["same"].items():   # two spellings of one product
+        if dbl in by_id and keep in by_id:
+            merge(by_id[keep], by_id[dbl])
+            by_id[dbl]["id"] = None
+    acts = [r for r in acts if r["id"] and r["id"] not in same["not_an_actuator"]]
     motors = motors_compact()
+    base_fill = direct.fill_base(motors, drops)   # corrections and fills for the motor base (2026-12-24)
+    direct.tq_notes(motors)
     acts, d11 = direct.split(acts)  # a motor is 1:1, an actuator is > 1:1 (owner 2026-12-18)
     link_motors(acts, motors)
     for r in acts:
@@ -319,7 +331,7 @@ def build(check=False):
                        "author": d.get("author"), "date": d.get("date"),
                        "blocked": d.get("blocked", []), "leads": d.get("leads", [])} for d in drops],
             "progress": progress.summary(acts), "progress_motors": progress.summary(motors), "reference": REFERENCE, "reference_motor": REFERENCE_MOTOR, "cny_per_usd": CNY_PER_USD,
-            "motor_source": "Gemini motor base v3.1 (2026-11-06), read as-is: T5, not re-verified by Claude"}
+            "motor_source": "Most motors have a single source; a record says so when two independent sources agree."}
     os.makedirs(OUT, exist_ok=True)
     meta["companies"], meta["companies_motors"] = renown.stamp("actuators", acts), renown.stamp("motors", motors)   # best known makers first
     privacy.check(acts, "actuators")   # no email that names a person (public repo)
@@ -332,7 +344,7 @@ def build(check=False):
     write_registry(acts)
     print(f"{len(acts)} actuators from {len(drops)} drops, {meta['n_vendors']} vendors; "
           f"{sum(r['tier'] == 'T4' for r in acts)} corroborated (T4); {len(motors)} motors; "
-          f"lineage {lin}; {len(cands)} clone candidates")
+          f"lineage {lin}; {len(cands)} clone candidates; motor base: {base_fill[0]} motors, {base_fill[1]} values corrected, {base_fill[2]} filled")
     for p in problems[:40]:
         print("  !", p)
     return 1 if (check and problems) else 0

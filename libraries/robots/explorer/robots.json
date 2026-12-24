@@ -1,11 +1,11 @@
 {
 "meta": {
 "built": "2026-12-23",
-"n": 259,
-"n_vendors": 115,
+"n": 274,
+"n_vendors": 125,
 "by_category": {
-"humanoid_legs": 131,
-"humanoid_wheels": 62,
+"humanoid_legs": 140,
+"humanoid_wheels": 68,
 "legged_arm": 5,
 "other": 1,
 "wheeled_arm": 60
@@ -20,61 +20,16 @@
 "INR": 0.011904761904761904
 },
 "by_availability": {
-"announced": 27,
+"announced": 31,
 "discontinued": 26,
-"for_sale": 154,
+"for_sale": 164,
 "open_design": 13,
 "pilot": 30,
 "preorder": 8,
-"unknown": 1
+"unknown": 2
 },
 "coverage": {
 "spaces": [
-{
-"space": "humanoids-west",
-"what": "humanoids from makers in Europe, the Americas and Israel",
-"nights": 1,
-"last": "2026-12-22",
-"records": 69,
-"fields": 48,
-"status": "searched"
-},
-{
-"space": "humanoids-asia",
-"what": "humanoids from makers in China, Japan, Korea, Taiwan and Singapore",
-"nights": 1,
-"last": "2026-12-22",
-"records": 118,
-"fields": 128,
-"status": "searched"
-},
-{
-"space": "wheeled-arms",
-"what": "wheeled and tracked bases sold with one or more arms, research and industrial",
-"nights": 1,
-"last": "2026-12-22",
-"records": 56,
-"fields": 75,
-"status": "searched"
-},
-{
-"space": "legged-arms",
-"what": "quadrupeds and other legged robots sold with an arm",
-"nights": 1,
-"last": "2026-12-22",
-"records": 4,
-"fields": 0,
-"status": "searched"
-},
-{
-"space": "open-designs",
-"what": "open designs and papers with a bill of materials (Mobile ALOHA, TidyBot++, XLeRobot and si",
-"nights": 1,
-"last": "2026-12-22",
-"records": 0,
-"fields": 10,
-"status": "searched"
-},
 {
 "space": "shops",
 "what": "shops and distributors that list a price",
@@ -82,6 +37,51 @@
 "last": "2026-12-22",
 "records": 0,
 "fields": 15,
+"status": "searched"
+},
+{
+"space": "legged-arms",
+"what": "quadrupeds and other legged robots sold with an arm",
+"nights": 2,
+"last": "2026-12-23",
+"records": 4,
+"fields": 2,
+"status": "searched"
+},
+{
+"space": "open-designs",
+"what": "open designs and papers with a bill of materials (Mobile ALOHA, TidyBot++, XLeRobot and si",
+"nights": 2,
+"last": "2026-12-23",
+"records": 0,
+"fields": 11,
+"status": "searched"
+},
+{
+"space": "humanoids-west",
+"what": "humanoids from makers in Europe, the Americas and Israel",
+"nights": 3,
+"last": "2026-12-24",
+"records": 70,
+"fields": 60,
+"status": "searched"
+},
+{
+"space": "humanoids-asia",
+"what": "humanoids from makers in China, Japan, Korea, Taiwan and Singapore",
+"nights": 3,
+"last": "2026-12-24",
+"records": 132,
+"fields": 142,
+"status": "searched"
+},
+{
+"space": "wheeled-arms",
+"what": "wheeled and tracked bases sold with one or more arms, research and industrial",
+"nights": 3,
+"last": "2026-12-24",
+"records": 56,
+"fields": 79,
 "status": "searched"
 },
 {
@@ -584,6 +584,94 @@
 ]
 },
 {
+"drop": "claude_n_zz-payload_20261224",
+"path": "libraries/robots/drops/claude/claude_n_zz-payload_20261224.json",
+"n": 27,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-24",
+"blocked": [
+"https://electronics360.globalspec.com: 403, not retried",
+"https://aibusiness.com: 403, not retried",
+"https://shiftdelete.net: 403, not retried",
+"https://www.tweaktown.com: 403, not retried",
+"https://us.roborock.com: 429, not retried",
+"https://www.maxongroup.com: 403, not retried",
+"https://apps.digitimes.com: access denied page, not retried",
+"https://www.hexagon.com: 403 (listed as refusing before; asked once by mistake)",
+"https://global.honda and https://kawasakirobotics.com: listed as refusing before; one page of each was asked by mistake (Honda answered without figures, Kawasaki 404), nothing filed from them",
+"https://fftai.com and https://www.fftai.cn data sheet PDFs: answer with a page shell instead of the file",
+"https://docs.fetchrobotics.com: no answer",
+"https://pndbotics.com, https://www.aimoga-robot.com, https://www.phybot.tech, https://www.gotokepler.com, https://www.robotera.com: pages need scripts, not rendered"
+],
+"leads": [
+{
+"name": "SoftBank NAO6 battery",
+"url": "https://aldebaran.com/wp-content/uploads/2024/12/NAO6-DatasheetEN.pdf",
+"why_not_ingested": "the maker's data sheet says 21.6 V, 2.9 Ah, 62.5 Wh; 27.6 Wh is on file: a reviewer should check and correct. Confirmed by the second check: the sheet prints 21.6 V / 2.9 Ah and 62.5 Wh"
+},
+{
+"name": "AgiBot G2 Max",
+"url": "https://humanoidroboticstechnology.com/industry-news/agibot-showcases-four-new-products-at-waic-2026/",
+"why_not_ingested": "launched July 2026, but no maker figures for its load, size or weight were found"
+},
+{
+"name": "Boston Dynamics Atlas on Wheels",
+"url": "https://interestingengineering.com/ai-robotics/boston-dynamics-atlas-wheeled-robot",
+"why_not_ingested": "seen in search only; reported as a research test, not a product, with no figures"
+},
+{
+"name": "XPeng IRON 2026 figures",
+"url": "https://www.unite.ai/xpeng-positions-iron-humanoid-as-an-autonomous-work-partner/",
+"why_not_ingested": "170 cm, 62 kg, and 1.5 hours of work from a 20 minute charge; no runtime on a full charge and no payload"
+},
+{
+"name": "Matrix Robotics MATRIX-3",
+"url": "https://matrixrobotics.ai/matrix-3",
+"why_not_ingested": "only the 27-joint hand is described"
+},
+{
+"name": "Leju KUAVO 5 and 5-W",
+"url": "https://mikekalil.com/blog/leju-kuavo-5-humanoid-robot/",
+"why_not_ingested": "20 kg whole body and 10 kg for both arms reported by a blog; the maker's site lists neither robot"
+},
+{
+"name": "Elephant Robotics Mercury X1",
+"url": "https://www.elephantrobotics.com/en/mercury-x1-en/",
+"why_not_ingested": "19 joints, 1.2 m/s, 8 hours; arm figures and a clean picture still needed"
+},
+{
+"name": "EngineAI S2",
+"url": "https://en.engineai.com.cn/product-s2.html",
+"why_not_ingested": "the maker's page prints no figures as text"
+},
+{
+"name": "Sharpa North",
+"url": "https://www.sharpa.com/",
+"why_not_ingested": "shown at CES 2026; no size, weight or payload found"
+},
+{
+"name": "HONOR's first humanoid (Barcelona, 2026)",
+"url": "https://www.livescience.com/technology/robotics/runners-have-finally-completed-a-sub-2-hour-marathon-but-another-running-world-record-was-recently-smashed-this-time-by-a-humanoid-robot-heres-how",
+"why_not_ingested": "1.6 m, 80 kg, 20 joints, 4 km/h in one article; it has no product name there"
+},
+{
+"name": "PNDbotics Adam",
+"url": "https://pndbotics.com/",
+"why_not_ingested": "maker's page needs scripts; only dealers and directories give figures"
+},
+{
+"name": "Westwood Robotics THEMIS and BRUCE",
+"url": "https://www.westwoodrobotics.io/themis/",
+"why_not_ingested": "maker's product pages give almost no figures"
+},
+{
+"name": "humanoid.guide directory",
+"url": "https://humanoid.guide/product-sitemap.xml",
+"why_not_ingested": "about 200 robot pages read to find missing names; its 'strength' figures give no source and disagree with makers, so none were filed as payload"
+}
+]
+},
+{
 "drop": "claude_round3-robots-a_20261222",
 "path": "libraries/robots/drops/claude/claude_round3-robots-a_20261222.json",
 "n": 50,
@@ -714,33 +802,97 @@
 "why_not_ingested": "banner on the maker page; new site not opened"
 }
 ]
+},
+{
+"drop": "chatgpt_n_robots-fill_20261223",
+"path": "libraries/robots/drops/chatgpt/chatgpt_n_robots-fill_20261223.json",
+"n": 12,
+"author": "library@chatgpt (GPT-6)",
+"date": "2026-12-23",
+"blocked": [
+"https://bostondynamics.com/robots.txt: HTTP 403, stopped",
+"https://pal-robotics.com/robots.txt: HTTP 403, stopped",
+"https://www.waseda.jp/robots.txt: HTTP 403, stopped",
+"https://www.kuka-robotics.com/robots.txt: HTTP 403, stopped",
+"https://www.fourierintelligence.com/robots.txt: HTTP 403, stopped",
+"https://docs.hello-robot.com/robots.txt: HTTP 403, stopped",
+"https://www.neura-robotics.com/robots.txt: HTTP 403, stopped",
+"https://www.waveshare.com/robots.txt: HTTP 403, stopped",
+"https://www.flir.com/robots.txt: HTTP 403, stopped",
+"https://www.robotemi.com/robots.txt: HTTP 403, stopped",
+"https://www.willowgarage.com/robots.txt: TLS certificate verification failed",
+"https://docs.faunarobotics.com/: sign-in page, no login",
+"https://www.deeprobotics.cn/robots.txt: HTTP 520"
+],
+"leads": [
+{
+"name": "NASA Robonaut 2",
+"url": "https://www.nasa.gov/wp-content/uploads/2016/09/robonaut2_508.pdf",
+"why_not_ingested": "Page 4 gives total arm length including wingspan context, without locating the wrist. Speed is not identified as base speed."
+},
+{
+"name": "Unitree R1-A5-D and R1-A7-D",
+"url": "https://www.unitree.com/R1-D/",
+"why_not_ingested": "Need a chassis speed specific to the two wheeled versions."
+},
+{
+"name": "Kinova MOVO",
+"url": "https://docs.kinovarobotics.com/kinova-movo/Concepts/c_movo_hardware_overview.html",
+"why_not_ingested": "Reach still open. Check the seven-joint JACO option, as the six-joint version was also available."
+},
+{
+"name": "Faraday Future FF Futurist",
+"url": "https://shop.ff.com/products/ff-all-new-futurist",
+"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+},
+{
+"name": "Faraday Future FF Master Mini",
+"url": "https://shop.ff.com/products/ff-master-mini",
+"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+},
+{
+"name": "Faraday Future FF Master Mini Pro",
+"url": "https://shop.ff.com/products/ff-master-mini?variant=47674872103074",
+"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+},
+{
+"name": "Faraday Future FF Master Mini Ultra",
+"url": "https://shop.ff.com/products/ff-master-mini?variant=47674872135842",
+"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+},
+{
+"name": "Faraday Future FF Faber U",
+"url": "https://shop.ff.com/products/faber-u",
+"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+}
+]
 }
 ],
 "levels": {
-"0": 117,
-"1": 113,
-"2": 29
+"0": 119,
+"1": 121,
+"2": 34
 },
-"checked": 253,
+"checked": 269,
 "progress": {
 "found": {
-"done": 259
+"done": 274
 },
 "datasheet": {
-"todo": 186,
-"part": 73
+"todo": 182,
+"part": 92
 },
 "specs": {
-"done": 142,
-"part": 117
+"done": 155,
+"part": 119
 },
 "deep": {
-"none": 225,
-"done": 34
+"none": 234,
+"done": 40
 },
 "checked": {
-"done": 253,
-"todo": 6
+"done": 269,
+"todo": 5
 }
 },
 "companies": {
@@ -1337,6 +1489,15 @@
 ],
 "url": "https://humanoid.guide/?p=11082"
 },
+"Lumos Robotics": {
+"s": 0,
+"country": "CN",
+"founded": 2024,
+"why": "Shenzhen maker of humanoids and FastUMI data grippers",
+"as_of": "2026-12",
+"money": [],
+"url": "https://humanoid.guide/?p=11082"
+},
 "MYBOTSHOP": {
 "s": 0,
 "country": "DE",
@@ -1749,6 +1910,13 @@
 "as_of": "2026-12",
 "money": []
 },
+"WIRobotics": {
+"s": 0,
+"country": "KR",
+"why": "Korean maker of wearable robots and the ALLEX humanoid",
+"as_of": "2026-12",
+"money": []
+},
 "Waveshare": {
 "s": 28,
 "country": "CN",
@@ -2144,7 +2312,7 @@
 }
 ],
 "doubts": [
-"The picture is doubtful.",
+"The picture may show another version.",
 "Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "work_notes": null,
@@ -2825,6 +2993,12 @@
 "drop": "claude_n_famous-robots_20261222"
 },
 {
+"url": "https://x2-aimdk.agibot.com/en/latest/about_agibot_X2/robot_specifications.html",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
 "url": "https://www.maverickdrone.com/products/agibot-x2-series-fully-intelligent-agile-humanoid-robot",
 "kind": "store",
 "accessed": "2026-12-22",
@@ -2841,13 +3015,20 @@
 "speed_mps": 0,
 "battery_Wh": 0,
 "runtime_h": 0,
-"price_usd": 1
+"reach_mm": 1,
+"price_usd": 2
 },
 "notes": "The X2 for schools and training centres, made to be taken apart and rebuilt, with open control software. 3 kg is the most one hand can hold. Price is the list price of Maverick, a US dealer authorised by AgiBot; the final price is by quote. Another reseller lists it at $39,999.",
 "drops": [
 "claude_n_famous-robots_20261222",
+"claude_n_zz-payload_20261224",
 "claude_round3-robots-b_20261222"
 ],
+"reach_mm": 558.0,
+"filled_by": {
+"reach_mm": "claude_n_zz-payload_20261224",
+"price_usd": "claude_round3-robots-b_20261222"
+},
 "superseded": [
 {
 "field": "price_route",
@@ -2867,9 +3048,6 @@
 "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
 },
 "price_usd": 55599.0,
-"filled_by": {
-"price_usd": "claude_round3-robots-b_20261222"
-},
 "price_date": "2026-12-22",
 "price_orig": 55599,
 "price_currency_orig": "USD",
@@ -2877,7 +3055,7 @@
 "payload_to_mass": 0.1714,
 "avg_power_W": 250.0,
 "usd_per_dof": 1917.2,
-"n_fields": 10
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -2891,7 +3069,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -2908,8 +3086,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: reach."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -4167,6 +4345,12 @@
 "kind": "encyclopedia",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://www.aist.go.jp/aist_e/list/latest_research/2018/20181116/en20181116.html",
+"kind": "press",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
@@ -4176,20 +4360,38 @@
 "arm_dof": 0,
 "dof": 0,
 "hand_dof": 0,
-"payload_total_kg": 0
+"payload_total_kg": 0,
+"payload_kg": 1
 },
 "flags": [
 "derived:dof",
-"doubt:payload_total_kg"
+"doubt:payload_total_kg",
+"payload_is_maximum"
 ],
-"notes": "Japanese research humanoid (2018) that carries and screws on full sheets of plasterboard by itself. It handles about 13 kg.",
+"notes": "Japanese research humanoid (2018) that carries and screws on full sheets of plasterboard by itself. It handles about 13 kg. Each arm can hold 2.9 kg when stretched straight out horizontally.",
 "work_notes": "37 less 4 = 33",
 "drops": [
+"chatgpt_n_robots-fill_20261223",
 "claude_n_famous-robots_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Japanese research humanoid (2018) that carries and screws on full sheets of plasterboard by itself. It handles about 13 kg.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"payload_kg": 2.9,
+"filled_by": {
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
 "payload_to_mass": 0.1287,
-"n_fields": 7
+"n_fields": 8
 },
 "tier": "T5",
 "agree": [],
@@ -4221,7 +4423,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -4251,7 +4453,8 @@
 ],
 "doubts": [
 "Number of driven joints worked out from other published figures.",
-"Payload of all arms is doubtful."
+"Payload of all arms is doubtful.",
+"Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "fame": 0
 },
@@ -4534,6 +4737,18 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_humanoids_20261222"
+},
+{
+"url": "https://hsl.robocup.org/wp-content/uploads/2026/03/mid_HULKs-specs-697b8df814354.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
+"url": "https://www.booster.tech/booster-k1?target=en",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
 }
 ],
 "field_src": {
@@ -4543,15 +4758,25 @@
 "arm_dof": 0,
 "dof": 0,
 "speed_mps": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"battery_Wh": 1
 },
-"flags": [],
+"flags": [
+"derived:battery_Wh",
+"doubt:battery_Wh the voltage comes from a football team's sheet for the small battery"
+],
 "notes": "5 Ah battery, 70 min walking at 1.1 m/s; optional second battery. Height and mass approximate.",
 "drops": [
-"claude_n_humanoids_20261222"
+"claude_n_humanoids_20261222",
+"claude_n_zz-payload_20261224"
 ],
+"battery_Wh": 240.0,
+"filled_by": {
+"battery_Wh": "claude_n_zz-payload_20261224"
+},
 "derived": {
-"n_fields": 7
+"avg_power_W": 205.1,
+"n_fields": 8
 },
 "tier": "T5",
 "agree": [],
@@ -4574,14 +4799,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -4602,7 +4826,10 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Battery size worked out from other published figures.",
+"Battery size is doubtful: the voltage comes from a football team's sheet for the small battery."
+],
 "work_notes": null,
 "fame": 56,
 "co": "Booster Robotics"
@@ -4643,6 +4870,18 @@
 "drop": "claude_n_humanoids_20261222"
 },
 {
+"url": "https://hsl.robocup.org/wp-content/uploads/2026/03/mid_HULKs-specs-697b8df814354.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
+"url": "https://www.booster.tech/booster-k1?target=en",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
 "url": "https://www.roboticstomorrow.com/news/2025/10/30/booster-robotics-unveils-booster-k1-ushering-in-the-era-of-embodied-agents/25748/",
 "kind": "press",
 "accessed": "2026-12-22",
@@ -4657,16 +4896,25 @@
 "dof": 0,
 "speed_mps": 0,
 "runtime_h": 0,
-"price_usd": 1
+"battery_Wh": 1,
+"price_usd": 3
 },
 "flags": [
+"derived:battery_Wh",
+"doubt:battery_Wh the voltage comes from a football team's sheet for the small battery",
 "doubt:price_usd"
 ],
 "notes": "2 Ah battery, about 20 min walking at 1.1 m/s. Height and mass approximate. Price is the maker's launch price of October 2025; resellers now ask more.",
 "drops": [
 "claude_n_humanoids_20261222",
+"claude_n_zz-payload_20261224",
 "claude_round3-robots-b_20261222"
 ],
+"battery_Wh": 96.0,
+"filled_by": {
+"battery_Wh": "claude_n_zz-payload_20261224",
+"price_usd": "claude_round3-robots-b_20261222"
+},
 "superseded": [
 {
 "field": "price_route",
@@ -4686,15 +4934,13 @@
 "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
 },
 "price_usd": 5999.0,
-"filled_by": {
-"price_usd": "claude_round3-robots-b_20261222"
-},
 "price_date": "2025-10-30",
 "price_orig": 5999,
 "price_currency_orig": "USD",
 "derived": {
+"avg_power_W": 290.9,
 "usd_per_dof": 272.7,
-"n_fields": 8
+"n_fields": 9
 },
 "tier": "T5",
 "agree": [],
@@ -4717,14 +4963,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -4746,6 +4991,8 @@
 }
 ],
 "doubts": [
+"Battery size worked out from other published figures.",
+"Battery size is doubtful: the voltage comes from a football team's sheet for the small battery.",
 "Price is doubtful."
 ],
 "work_notes": null,
@@ -4786,6 +5033,18 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_humanoids_20261222"
+},
+{
+"url": "https://hsl.robocup.org/wp-content/uploads/2026/03/mid_HULKs-specs-697b8df814354.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
+"url": "https://www.booster.tech/booster-k1?target=en",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
 }
 ],
 "field_src": {
@@ -4795,15 +5054,25 @@
 "arm_dof": 0,
 "dof": 0,
 "speed_mps": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"battery_Wh": 1
 },
-"flags": [],
+"flags": [
+"derived:battery_Wh",
+"doubt:battery_Wh the voltage comes from a football team's sheet for the small battery"
+],
 "notes": "5 Ah battery, 70 min walking at 1.1 m/s. Height and mass approximate.",
 "drops": [
-"claude_n_humanoids_20261222"
+"claude_n_humanoids_20261222",
+"claude_n_zz-payload_20261224"
 ],
+"battery_Wh": 240.0,
+"filled_by": {
+"battery_Wh": "claude_n_zz-payload_20261224"
+},
 "derived": {
-"n_fields": 7
+"avg_power_W": 205.1,
+"n_fields": 8
 },
 "tier": "T5",
 "agree": [],
@@ -4826,14 +5095,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -4854,7 +5122,10 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Battery size worked out from other published figures.",
+"Battery size is doubtful: the voltage comes from a football team's sheet for the small battery."
+],
 "work_notes": null,
 "fame": 56,
 "co": "Booster Robotics"
@@ -5523,6 +5794,126 @@
 "work_notes": null,
 "fame": 99,
 "co": "Boston Dynamics"
+},
+{
+"id": "casbot_02",
+"vendor": "CASBOT",
+"name": "CASBOT 02",
+"category": "humanoid_legs",
+"availability": "for_sale",
+"seller_role": "maker",
+"family": "CASBOT",
+"country": "CN",
+"base_type": "biped",
+"hand": "five-finger hand, 6 driven of 11 joints",
+"compute": "Orin AGX, 275 TOPS",
+"height_mm": 1630.0,
+"width_mm": 510.0,
+"length_mm": 280.0,
+"mass_kg": 50.0,
+"n_arms": 2.0,
+"arm_dof": 5.0,
+"dof": 25.0,
+"hand_dof": 6.0,
+"payload_kg": 1.5,
+"speed_mps": 1.0,
+"battery_Wh": 480.0,
+"runtime_h": 1.5,
+"notes": "Chinese walking robot for guiding and entertaining visitors: it recognises voices and follows faces. Standard version; the education version weighs about 52 kg and is otherwise the same on paper.",
+"work_notes": "48 V x 10 Ah = 480 Wh. Hand: 11 joints, 6 driven.",
+"images": [
+{
+"url": "https://casbot.tech/images/index/casbot_02.jpg",
+"page": "https://casbot.tech/",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://casbot.tech/product/02",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"height_mm": 0,
+"width_mm": 0,
+"length_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"hand_dof": 0,
+"payload_kg": 0,
+"speed_mps": 0,
+"battery_Wh": 0,
+"runtime_h": 0
+},
+"flags": [
+"derived:battery_Wh"
+],
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"payload_to_mass": 0.06,
+"avg_power_W": 320.0,
+"n_fields": 12
+},
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"reach"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://casbot.tech/",
+"w": 576,
+"h": 697,
+"src": "photos/6fe365a03707a550.webp",
+"credit": "casbot.tech product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: reach."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Battery size worked out from other published figures."
+],
+"fame": 0
 },
 {
 "id": "chengdu_humanoid_honghu_2",
@@ -9288,6 +9679,127 @@
 "co": "Honda"
 },
 {
+"id": "honor_d1",
+"vendor": "HONOR",
+"name": "D1",
+"category": "humanoid_legs",
+"availability": "announced",
+"seller_role": "maker",
+"country": "CN",
+"base_type": "biped",
+"height_mm": 1690.0,
+"mass_kg": 45.0,
+"n_arms": 2.0,
+"speed_mps": 6.97,
+"notes": "Running robot from the phone maker HONOR. In April 2026 it won the Beijing half marathon for robots in 50 minutes 26 seconds, faster than the human record. The speed shown is its average over that race, 25.1 km/h. It is a racer, not a product for sale.",
+"work_notes": "25.1 km/h = 6.97 m/s. Also called Lightning in the press.",
+"images": [
+{
+"url": "https://spectrum.ieee.org/media-library/a-red-and-black-humanoid-runs-alone-through-a-marathon-course.jpg?id=66940897&width=1200&height=600&coordinates=0%2C128%2C0%2C129",
+"page": "https://spectrum.ieee.org/china-humanoid-robot-marathon",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://basic-tutorials.com/news/honor-d1-humanoid-robot-beats-human-half-marathon-world-record/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
+"url": "https://humanoid.guide/product/honor-d1/",
+"kind": "aggregator",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
+"url": "https://www.livescience.com/technology/robotics/runners-have-finally-completed-a-sub-2-hour-marathon-but-another-running-world-record-was-recently-smashed-this-time-by-a-humanoid-robot-heres-how",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
+"url": "https://www.honor.com/global/events/honor-robot/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"height_mm": 0,
+"mass_kg": 1,
+"n_arms": 1,
+"speed_mps": 2
+},
+"flags": [
+"aggregator_source:mass_kg",
+"doubt:mass_kg only a robot directory gives it",
+"doubt:speed_mps average over a race, not the top speed"
+],
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"n_fields": 4
+},
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"payload"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://spectrum.ieee.org/china-humanoid-robot-marathon",
+"w": 1000,
+"h": 500,
+"src": "photos/bf0df74a1a33ad03.webp",
+"credit": "spectrum.ieee.org product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 4 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: payload."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: degrees of freedom, reach, runtime."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Values come from a third-party listing, not the maker.",
+"Mass is doubtful: only a robot directory gives it.",
+"Speed is doubtful: average over a race, not the top speed."
+],
+"fame": 0
+},
+{
 "id": "humanoid_hmnd_01_alpha_bipedal",
 "vendor": "Humanoid",
 "name": "HMND 01 Alpha Bipedal",
@@ -9407,6 +9919,96 @@
 "work_notes": null,
 "fame": 61,
 "co": "Humanoid"
+},
+{
+"id": "ihmc_alex",
+"vendor": "IHMC",
+"name": "Alex",
+"category": "humanoid_legs",
+"availability": "for_sale",
+"seller_role": "maker",
+"country": "US",
+"base_type": "biped",
+"price_route": "rfq",
+"height_mm": 1790.0,
+"mass_kg": 85.0,
+"n_arms": 2.0,
+"payload_total_kg": 15.0,
+"speed_mps": 1.5,
+"runtime_h": 2.0,
+"notes": "Research humanoid from the Florida Institute for Human and Machine Cognition, built on twenty years of its walking robots. It can be bought on request. The payload is 15 kg or more, held continuously.",
+"work_notes": "The page prints lower limits: 1.5+ m/s, 2+ h, 15+ kg. No picture could be read from the page's code; the pictures found there were icons.",
+"images": [],
+"sources": [
+{
+"url": "https://robots.ihmc.us/alex-humanoid",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"height_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"payload_total_kg": 0,
+"speed_mps": 0,
+"runtime_h": 0
+},
+"flags": [
+"doubt:payload_total_kg one arm or both is not stated"
+],
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"payload_to_mass": 0.1765,
+"n_fields": 6
+},
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: degrees of freedom, reach."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Payload of all arms is doubtful: one arm or both is not stated."
+],
+"fame": 0
 },
 {
 "id": "iit_icub",
@@ -10915,21 +11517,44 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://beta.www.lejurobot.com/docs/roban/product-manual/roban2/",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
 "n_arms": 0,
-"dof": 0
+"dof": 0,
+"speed_mps": 1
 },
 "flags": [
 "read_from_image:dof"
 ],
-"notes": "Small teaching humanoid in four versions, with hot-swap batteries and voice chat.",
+"notes": "Small teaching humanoid in four versions, with hot-swap batteries and voice chat. It walks forward at up to 0.95 m/s in its high gear and 0.75 m/s in the normal one.",
 "drops": [
+"chatgpt_n_robots-fill_20261223",
 "claude_n_famous-robots_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Small teaching humanoid in four versions, with hot-swap batteries and voice chat.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"speed_mps": 0.95,
+"filled_by": {
+"speed_mps": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
-"n_fields": 2
+"n_fields": 3
 },
 "tier": "T5",
 "agree": [],
@@ -10960,14 +11585,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -10979,7 +11603,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: height, reach, speed, runtime."
+"note": "Not published: height, reach, runtime."
 },
 {
 "k": "checked",
@@ -11482,6 +12106,123 @@
 "work_notes": null,
 "fame": 62,
 "co": "LimX Dynamics"
+},
+{
+"id": "lumos_robotics_lus_2",
+"vendor": "Lumos Robotics",
+"name": "LUS 2",
+"category": "humanoid_legs",
+"availability": "for_sale",
+"seller_role": "maker",
+"family": "LUS",
+"country": "CN",
+"base_type": "biped",
+"hand": "optional five-finger hand",
+"sensors": "3D lidar, stereo camera",
+"price_route": "rfq",
+"height_mm": 1600.0,
+"mass_kg": 57.0,
+"n_arms": 2.0,
+"arm_dof": 7.0,
+"dof": 28.0,
+"reach_mm": 520.0,
+"payload_kg": 3.0,
+"battery_Wh": 540.0,
+"runtime_h": 2.0,
+"notes": "Full-size walking robot for research and shows, known for standing up from the floor in one second. Reach is the upper arm plus the forearm, without a hand.",
+"work_notes": "54 V x 10 Ah = 540 Wh. 'Dexterous hand: configurable'. '7-DoF Single-Arm Manipulation: supports 3 kg payload' is per arm.",
+"images": [
+{
+"url": "https://delivery.lumosbot.tech/www/lumos-website/images/products/lus2/front.webp",
+"page": "https://www.lumosbot.tech/products/lus2",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://www.lumosbot.tech/products/lus2",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"height_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"reach_mm": 0,
+"payload_kg": 0,
+"battery_Wh": 0,
+"runtime_h": 0
+},
+"flags": [
+"derived:battery_Wh"
+],
+"compute": "NVIDIA Jetson AGX Orin, 275 TOPS",
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"payload_to_mass": 0.1053,
+"avg_power_W": 270.0,
+"n_fields": 9
+},
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"speed"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.lumosbot.tech/products/lus2",
+"w": 355,
+"h": 1000,
+"src": "photos/d4608c7ebe108ad9.webp",
+"credit": "lumosbot.tech product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: speed."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Battery size worked out from other published figures."
+],
+"fame": 0,
+"co": "Lumos Robotics"
 },
 {
 "id": "magiclab_magicbot_gen1",
@@ -12023,6 +12764,254 @@
 "work_notes": null,
 "fame": 28,
 "co": "MagicLab"
+},
+{
+"id": "matrix_robotics_matrix_1",
+"vendor": "Matrix Robotics",
+"name": "MATRIX-1",
+"category": "humanoid_legs",
+"availability": "announced",
+"seller_role": "maker",
+"family": "MATRIX",
+"base_type": "biped",
+"hand": "five-finger hand, 22 joints",
+"sensors": "8 RGB cameras, optional lidar and ultrasonic",
+"height_mm": 1800.0,
+"mass_kg": 67.0,
+"n_arms": 2.0,
+"hand_dof": 22.0,
+"payload_kg": 10.0,
+"speed_mps": 2.11,
+"battery_Wh": 2280.0,
+"runtime_h": 5.0,
+"notes": "Full-size walking robot for factory work, with 22-joint hands and a dock where it charges itself. The maker announced a third version, MATRIX-3, in January 2026 without giving its size or strength.",
+"work_notes": "7.6 km/h in the table = 2.11 m/s; 1.2 m/s in the headline figures. '55 actuators' not filed as joints: it is unclear whether the hands are included. How it is sold is not stated.",
+"images": [
+{
+"url": "https://matrixrobotics.ai/_next/image?url=%2F11735091876.webp&w=2048&q=100",
+"page": "https://matrixrobotics.ai/matrix-1",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://matrixrobotics.ai/matrix-1",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"height_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"hand_dof": 0,
+"payload_kg": 0,
+"speed_mps": 0,
+"battery_Wh": 0,
+"runtime_h": 0
+},
+"flags": [
+"doubt:speed_mps the same page also says 1.2 m/s"
+],
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"payload_to_mass": 0.2985,
+"avg_power_W": 456.0,
+"n_fields": 8
+},
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"degrees of freedom",
+"reach"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://matrixrobotics.ai/matrix-1",
+"w": 1000,
+"h": 667,
+"src": "photos/ead4899d1e9e6234.webp",
+"credit": "matrixrobotics.ai product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: degrees of freedom, reach."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Speed is doubtful: the same page also says 1.2 m/s."
+],
+"fame": 0
+},
+{
+"id": "menlo_asimov_1",
+"vendor": "Menlo Research",
+"name": "Asimov 1",
+"category": "humanoid_legs",
+"availability": "for_sale",
+"seller_role": "maker",
+"family": "Asimov",
+"base_type": "biped",
+"open_source": true,
+"compute": "Raspberry Pi 5 and Radxa CM5",
+"sensors": "2 MP camera",
+"price_route": "rfq",
+"price_date": "2026-12-24",
+"price_orig": 20000,
+"price_currency_orig": "USD",
+"height_mm": 1200.0,
+"mass_kg": 35.0,
+"n_arms": 2.0,
+"dof": 25.0,
+"payload_kg": 15.0,
+"battery_Wh": 491.0,
+"price_usd": 20000.0,
+"notes": "Child-size walking robot you build yourself in about 20 hours. The parts list, drawings and guides are open, and many parts can be printed at home. The price is the maker's estimate for the kit, before tariffs and shipping; the maker also offers it assembled.",
+"work_notes": "'Lifts up to 15 kg per arm'.",
+"images": [
+{
+"url": "https://asimov.inc/images/asimov/asimov-orange-full-front-cutout.webp",
+"page": "https://asimov.inc/asimov-1",
+"kind": "product"
+},
+{
+"url": "https://asimov.inc/turntable/2560/orange/000.webp",
+"page": "https://asimov.inc/asimov-1",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://asimov.inc/order",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
+"url": "https://asimov.inc/asimov-1",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"height_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"dof": 0,
+"payload_kg": 0,
+"battery_Wh": 1,
+"price_usd": 0
+},
+"flags": [
+"doubt:price_usd the maker calls it an estimate",
+"payload_is_maximum"
+],
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"payload_to_mass": 0.8571,
+"usd_per_dof": 800.0,
+"n_fields": 7
+},
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"reach",
+"speed",
+"runtime"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://asimov.inc/asimov-1",
+"w": 356,
+"h": 1000,
+"src": "photos/9634f817b03ed6aa.webp",
+"credit": "asimov.inc product page"
+},
+{
+"page": "https://asimov.inc/asimov-1",
+"w": 1000,
+"h": 563,
+"src": "photos/d4c328424bfd8225.webp",
+"credit": "asimov.inc product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: reach, speed, runtime."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Price is doubtful: the maker calls it an estimate.",
+"Payload is the maker's maximum, which may need reduced reach or speed."
+],
+"fame": 0
 },
 {
 "id": "mentee_robotics_menteebot_v3",
@@ -14163,6 +15152,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://docs.cloud.robotera.com/manuals/L7/v1.8.0/",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
@@ -14174,12 +15169,13 @@
 "hand_dof": 0,
 "payload_total_kg": 0,
 "speed_mps": 0,
-"battery_Wh": 0
+"battery_Wh": 0,
+"payload_kg": 2
 },
 "flags": [
 "derived:battery_Wh"
 ],
-"notes": "Fast full-size humanoid that runs at 4 m/s, jumps and spins. The two arms lift 20 kg with elbows bent. The weight is without hands. The arms reach across a circle 2.1 m wide.",
+"notes": "Fast full-size humanoid that runs at 4 m/s, jumps and spins. The two arms lift 20 kg with elbows bent. The weight is without hands. The arms reach across a circle 2.1 m wide. One arm carries 10 kg.",
 "work_notes": "60 V x 15 Ah = 900 Wh. Brochure numbers read from the page image.",
 "related": [
 {
@@ -14192,11 +15188,27 @@
 }
 ],
 "drops": [
+"chatgpt_n_robots-fill_20261223",
 "claude_n_famous-robots_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Fast full-size humanoid that runs at 4 m/s, jumps and spins. The two arms lift 20 kg with elbows bent. The weight is without hands. The arms reach across a circle 2.1 m wide.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"payload_kg": 10.0,
+"filled_by": {
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
 "payload_to_mass": 0.3077,
-"n_fields": 9
+"n_fields": 10
 },
 "tier": "T5",
 "agree": [],
@@ -14234,7 +15246,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -14393,6 +15405,137 @@
 "work_notes": null,
 "fame": 77,
 "co": "ROBOTIS"
+},
+{
+"id": "robros_igris_c",
+"vendor": "ROBROS",
+"name": "IGRIS-C",
+"category": "humanoid_legs",
+"availability": "for_sale",
+"seller_role": "maker",
+"family": "IGRIS",
+"country": "KR",
+"base_type": "biped",
+"hand": "five-finger hand, 6 driven and 5 passive joints",
+"interfaces": "Cyclone DDS, C++ and Python, Wi-Fi, Bluetooth",
+"height_mm": 1540.0,
+"mass_kg": 60.0,
+"n_arms": 2.0,
+"arm_dof": 7.0,
+"dof": 31.0,
+"hand_dof": 6.0,
+"payload_total_kg": 6.0,
+"battery_Wh": 816.0,
+"notes": "Korean walking robot about as tall as a teenager, open to developers through C++ and Python. The maker gives a payload of 6 kg without saying whether that is for one arm or both.",
+"work_notes": "48 V x 17 Ah = 816 Wh. Arms 14, neck 2, waist 3, legs 12 = 31. Page: 'Availability: South Korea (Global inquiries welcomed)'.",
+"images": [
+{
+"url": "https://www.robros.co.kr/images/igrisc/igrisc-front.png",
+"page": "https://www.robros.co.kr/en/igrisc",
+"kind": "product"
+},
+{
+"url": "https://www.robros.co.kr/images/igrisc/igrisc-oblique.png",
+"page": "https://www.robros.co.kr/en/igrisc",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://www.robros.co.kr/en/igrisc",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"height_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"hand_dof": 0,
+"payload_total_kg": 0,
+"battery_Wh": 0
+},
+"flags": [
+"derived:battery_Wh",
+"derived:dof",
+"doubt:payload_total_kg one arm or both is not stated"
+],
+"price_route": "rfq",
+"sensors": "stereo RGB camera, depth camera, IMU",
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"payload_to_mass": 0.1,
+"n_fields": 8
+},
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"reach",
+"speed",
+"runtime"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.robros.co.kr/en/igrisc",
+"w": 353,
+"h": 1000,
+"src": "photos/7f40cf2557222174.webp",
+"credit": "robros.co.kr product page"
+},
+{
+"page": "https://www.robros.co.kr/en/igrisc",
+"w": 353,
+"h": 1000,
+"src": "photos/b381666b7091b3e6.webp",
+"credit": "robros.co.kr product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: reach, speed, runtime."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Battery size worked out from other published figures.",
+"Number of driven joints worked out from other published figures.",
+"Payload of all arms is doubtful: one arm or both is not stated."
+],
+"fame": 0
 },
 {
 "id": "softbank_robotics_nao6",
@@ -15348,6 +16491,141 @@
 "fame": 0
 },
 {
+"id": "ubtech_walker",
+"vendor": "UBTECH",
+"family": "Walker",
+"name": "Walker",
+"country": "CN",
+"category": "humanoid_legs",
+"base_type": "biped",
+"availability": "unknown",
+"height_mm": 1450.0,
+"mass_kg": 77.0,
+"n_arms": 2.0,
+"arm_dof": 7.0,
+"hand_dof": 4.0,
+"dof": 28.0,
+"reach_mm": 540.0,
+"payload_kg": 1.5,
+"runtime_h": 2.0,
+"compute": "Intel Core i7-7500U and i5-6200U",
+"sensors": "Force, vision, audio and spatial sensing",
+"interfaces": "Wi-Fi, RJ45 Ethernet, EtherCAT, ROS",
+"images": [
+{
+"url": "https://owebsite-cdn.ubtrobot.com/en/uploadfiles/zwimg56.png",
+"page": "https://www.ubtrobot.com/en/humanoid/products/walker",
+"kind": "product"
+},
+{
+"url": "https://owebsite-cdn.ubtrobot.com/en/uploadfiles/1Walker-Img4.png",
+"page": "https://www.ubtrobot.com/en/humanoid/products/walker",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://www.ubtrobot.com/en/humanoid/products/walker",
+"kind": "product",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
+}
+],
+"field_src": {
+"height_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"hand_dof": 0,
+"dof": 0,
+"reach_mm": 0,
+"payload_kg": 0,
+"runtime_h": 0,
+"battery_Wh": 0
+},
+"flags": [
+"derived:battery_Wh",
+"derived:dof",
+"doubt:reach_mm the maker gives the length of one arm, not its reach"
+],
+"notes": "UBTECH's early home-helper humanoid, 145 cm tall, which came before the smaller Walker X. It holds 1.5 kg on one stretched arm. Reach is the maker's length for a single arm. Each hand has four powered joints. It runs for 2 hours on a charge.",
+"vendor_id": "ubtech-robotics",
+"seller_role": "maker",
+"battery_Wh": 546.0,
+"drops": [
+"chatgpt_n_robots-fill_20261223"
+],
+"derived": {
+"payload_to_mass": 0.039,
+"avg_power_W": 273.0,
+"n_fields": 10
+},
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"speed"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.ubtrobot.com/en/humanoid/products/walker",
+"w": 1000,
+"h": 720,
+"src": "photos/76a895f0f75f7c72.webp",
+"credit": "ubtrobot.com product page"
+},
+{
+"page": "https://www.ubtrobot.com/en/humanoid/products/walker",
+"w": 796,
+"h": 822,
+"src": "photos/39777f01f18650e1.webp",
+"credit": "ubtrobot.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: speed."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Battery size worked out from other published figures.",
+"Number of driven joints worked out from other published figures.",
+"Reach is doubtful: the maker gives the length of one arm, not its reach."
+],
+"work_notes": null,
+"fame": 78,
+"co": "UBTECH"
+},
+{
 "id": "ubtech_walker_c",
 "vendor": "UBTECH",
 "name": "Walker C",
@@ -15919,6 +17197,12 @@
 "drop": "claude_n_humanoids_20261222"
 },
 {
+"url": "https://a.storyblok.com/f/298593/x/3ca9617eee/walker-s2-product-manual1011.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
 "url": "https://www.ubtrobot.com/en/humanoid/products/walker-s2",
 "kind": "product",
 "accessed": "2026-12-22",
@@ -15934,7 +17218,8 @@
 "payload_total_kg": 0,
 "reach_height_mm": 0,
 "speed_mps": 0,
-"payload_kg": 1
+"runtime_h": 1,
+"payload_kg": 2
 },
 "flags": [
 "derived:dof",
@@ -15946,22 +17231,24 @@
 "notes": "Maker's 52 DOF less two 11-DOF hands = 30. 15 kg handled within a 0-1.8 m workspace. Single-hand grasp 7.5 kg. Autonomous battery swap.",
 "drops": [
 "claude_n_humanoids_20261222",
+"claude_n_zz-payload_20261224",
 "claude_round3-robots-b_20261222"
 ],
-"payload_kg": 7.5,
+"runtime_h": 2.5,
 "filled_by": {
+"runtime_h": "claude_n_zz-payload_20261224",
 "payload_kg": "claude_round3-robots-b_20261222"
 },
+"payload_kg": 7.5,
 "derived": {
 "payload_to_mass": 0.2143,
-"n_fields": 9
+"n_fields": 10
 },
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"reach",
-"runtime"
+"reach"
 ],
 "checked": true,
 "photos": [
@@ -15985,14 +17272,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -16004,7 +17290,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: reach, runtime."
+"note": "Not published: reach."
 },
 {
 "k": "checked",
@@ -16211,6 +17497,12 @@
 "drop": "claude_n_humanoids_20261222"
 },
 {
+"url": "https://docs.ubtrobot.com/walker-tienkung/en/docs/user-guide/6",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
 "url": "https://www.ubtrobot.com/en/ai-education/products/walker-tienkung",
 "kind": "product",
 "accessed": "2026-12-22",
@@ -16222,22 +17514,29 @@
 "mass_kg": 0,
 "n_arms": 0,
 "dof": 0,
-"runtime_h": 1
+"battery_Wh": 1,
+"runtime_h": 2
 },
 "flags": [
+"derived:battery_Wh",
+"doubt:battery_Wh the manual covers versions of 64 to 75 kg; the weight on file is 66 kg",
 "read_from_image"
 ],
 "notes": null,
 "drops": [
 "claude_n_humanoids_20261222",
+"claude_n_zz-payload_20261224",
 "claude_round3-robots-b_20261222"
 ],
-"runtime_h": 2.0,
+"battery_Wh": 1584.0,
 "filled_by": {
+"battery_Wh": "claude_n_zz-payload_20261224",
 "runtime_h": "claude_round3-robots-b_20261222"
 },
+"runtime_h": 2.0,
 "derived": {
-"n_fields": 5
+"avg_power_W": 792.0,
+"n_fields": 6
 },
 "tier": "T5",
 "agree": [],
@@ -16267,14 +17566,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -16296,6 +17594,8 @@
 }
 ],
 "doubts": [
+"Battery size worked out from other published figures.",
+"Battery size is doubtful: the manual covers versions of 64 to 75 kg; the weight on file is 66 kg.",
 "Read from image."
 ],
 "work_notes": "Research/education platform. 3 waist and 2 head DOF.",
@@ -17653,6 +18953,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_humanoids_20261222"
+},
+{
+"url": "https://www.docs.mybotshop.de/downloads/H2_User_Manual.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
 }
 ],
 "field_src": {
@@ -17668,25 +18974,31 @@
 "battery_Wh": 0,
 "runtime_h": 0,
 "price_usd": 0,
-"price_orig": 0
+"price_orig": 0,
+"speed_mps": 1
 },
-"flags": [],
+"flags": [
+"doubt:speed_mps the dealer's manual says under 2 m/s; other listings say 3 m/s or more"
+],
 "notes": "Price excludes tax and shipping. Reach is the forearm plus the upper arm. Arm load rated about 7 kg, peak about 15 kg.",
 "drops": [
-"claude_n_humanoids_20261222"
+"claude_n_humanoids_20261222",
+"claude_n_zz-payload_20261224"
 ],
+"speed_mps": 2.0,
+"filled_by": {
+"speed_mps": "claude_n_zz-payload_20261224"
+},
 "derived": {
 "payload_to_mass": 0.2,
 "avg_power_W": 324.0,
 "usd_per_dof": 964.5,
-"n_fields": 12
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"speed"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -17709,14 +19021,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -17727,8 +19038,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: speed."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -17737,7 +19048,9 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Speed is doubtful: the dealer's manual says under 2 m/s; other listings say 3 m/s or more."
+],
 "work_notes": null,
 "fame": 98,
 "co": "Unitree"
@@ -19494,6 +20807,12 @@
 "kind": "encyclopedia",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://analyticsindiamag.com/ai-news-updates/xiaomi-unveils-its-first-humanoid-robot",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
 }
 ],
 "field_src": {
@@ -19505,25 +20824,33 @@
 "hand_dof": 0,
 "speed_mps": 0,
 "battery_Wh": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"payload_kg": 1
 },
 "flags": [
-"derived:dof"
+"derived:dof",
+"payload_is_maximum"
 ],
 "notes": "Xiaomi's humanoid, shown in August 2022. It walks at 3.6 km/h and runs at 7.2 km/h. Not sold; the cost of one was put at $70,000 to $80,000.",
 "work_notes": "21 less 2 gripper = 19",
 "drops": [
-"claude_n_famous-robots_20261222"
+"claude_n_famous-robots_20261222",
+"claude_n_zz-payload_20261224"
 ],
+"payload_kg": 1.5,
+"filled_by": {
+"payload_kg": "claude_n_zz-payload_20261224"
+},
 "derived": {
+"payload_to_mass": 0.0577,
 "avg_power_W": 660.0,
-"n_fields": 9
+"n_fields": 10
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"payload"
+"reach"
 ],
 "checked": true,
 "photos": [
@@ -19547,7 +20874,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -19559,8 +20886,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: payload."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -19576,8 +20903,124 @@
 }
 ],
 "doubts": [
-"Number of driven joints worked out from other published figures."
+"Number of driven joints worked out from other published figures.",
+"Payload is the maker's maximum, which may need reduced reach or speed."
 ],
+"fame": 71,
+"co": "Xiaomi"
+},
+{
+"id": "xiaomi_cyberone_v2",
+"vendor": "Xiaomi",
+"name": "CyberOne V2",
+"category": "humanoid_legs",
+"availability": "announced",
+"seller_role": "maker",
+"family": "CyberOne",
+"country": "CN",
+"base_type": "biped",
+"hand": "five-finger hand with touch sensors",
+"height_mm": null,
+"mass_kg": null,
+"n_arms": 2.0,
+"payload_kg": null,
+"speed_mps": null,
+"notes": "Second version of Xiaomi's humanoid, shown in public in spring 2026, when it shook hands with visitors. Its makers put the effort into the hands, which are the size of an adult's and covered in touch sensors. Xiaomi has not published its size, weight, speed or strength.",
+"work_notes": "Both articles say Xiaomi has released no parameters and repeat figures found online (178 cm, 52 kg, 0.98 m/s, 3 kg one arm): rumour, not filed. Hand joints reported as 22 to 27, not filed.",
+"images": [
+{
+"url": "https://img.36krcdn.com/hsossms/20260430/v2_a41dc8f6ec7f449dadb8f8b7748d4029@6100851_oswg730300oswg1053oswg495_img_png",
+"page": "https://eu.36kr.com/en/p/3789078876151044",
+"kind": "product"
+},
+{
+"url": "https://36kr.jp/uploads/2026/05/20260518113136v2_be7c74fd0f0c4f3d9f7fb8a05775c60c@46958_oswg81813oswg1080oswg930_img_000425.jpeg",
+"page": "https://36kr.jp/494262/",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://eu.36kr.com/en/p/3789078876151044",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
+"url": "https://36kr.jp/494262/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"n_arms": 0
+},
+"flags": [],
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"n_fields": 1
+},
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"mass",
+"payload"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://eu.36kr.com/en/p/3789078876151044",
+"w": 1000,
+"h": 470,
+"src": "photos/2ea492fb30639c5d.webp",
+"credit": "eu.36kr.com product page"
+},
+{
+"page": "https://36kr.jp/494262/",
+"w": 1000,
+"h": 861,
+"src": "photos/3f79991544e0c0ff.webp",
+"credit": "36kr.jp product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: mass, payload."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: height, degrees of freedom, reach, speed, runtime."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
 "fame": 71,
 "co": "Xiaomi"
 },
@@ -19999,6 +21442,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_humanoids_20261222"
+},
+{
+"url": "https://img.hoplongtech.com/hoplong/catalogue/robot-hinh-nguoi/robot-hinh-nguoi-agibot-catalog.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
 }
 ],
 "field_src": {
@@ -20010,27 +21459,33 @@
 "hand_dof": 0,
 "payload_kg": 0,
 "reach_height_mm": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"reach_mm": 1
 },
 "flags": [
+"doubt:reach_mm the catalogue calls it the span of a single arm",
 "spotcheck:unsupported:arm_dof"
 ],
 "notes": "Working height 'over 2 metres'. Arm span 70 cm. Runtime 4 h+.",
 "drops": [
-"claude_n_humanoids_20261222"
+"claude_n_humanoids_20261222",
+"claude_n_zz-payload_20261224"
 ],
+"reach_mm": 700.0,
+"filled_by": {
+"reach_mm": "claude_n_zz-payload_20261224"
+},
 "derived": {
 "payload_to_mass": 0.04,
-"n_fields": 9
+"n_fields": 10
 },
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"reach",
 "speed"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.agibot.com/products/G1",
@@ -20045,14 +21500,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -20064,17 +21518,17 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: reach, speed."
+"note": "Not published: speed."
 },
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
+"Reach is doubtful: the catalogue calls it the span of a single arm.",
 "A spot check could not find joints per arm on the cited page."
 ],
 "work_notes": "Height 130-180 cm (lifting); 180 filed.",
@@ -20249,6 +21703,12 @@
 "drop": "claude_n_humanoids-2_20261222"
 },
 {
+"url": "https://agibot.com/filepage/296.html",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
 "url": "https://openelab.io/products/agibot-g2-wheeled-humanoid-robot",
 "kind": "store",
 "accessed": "2026-12-22",
@@ -20267,10 +21727,12 @@
 "speed_mps": 0,
 "battery_Wh": 0,
 "runtime_h": 0,
-"price_usd": 1
+"reach_mm": 1,
+"price_usd": 2
 },
 "flags": [
 "derived:dof",
+"doubt:reach_mm this is the length of one arm in the user manual, not a stated reach",
 "price_converted_eur",
 "price_includes_vat_19pct",
 "read_from_image"
@@ -20278,8 +21740,14 @@
 "notes": "The maker counts 25 joints, three of them in the driving base, which are left out here. The height adjusts from 1,225 to 1,795 mm. Price is from the reseller OpenELAB in Germany and includes 19 % tax.",
 "drops": [
 "claude_n_humanoids-2_20261222",
+"claude_n_zz-payload_20261224",
 "claude_round3-robots-b_20261222"
 ],
+"reach_mm": 696.0,
+"filled_by": {
+"reach_mm": "claude_n_zz-payload_20261224",
+"price_usd": "claude_round3-robots-b_20261222"
+},
 "superseded": [
 {
 "field": "price_route",
@@ -20299,9 +21767,6 @@
 "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
 },
 "price_usd": 192778.87,
-"filled_by": {
-"price_usd": "claude_round3-robots-b_20261222"
-},
 "price_date": "2026-12-22",
 "price_orig": 178498.95,
 "price_currency_orig": "EUR",
@@ -20309,14 +21774,12 @@
 "payload_to_mass": 0.0541,
 "avg_power_W": 413.0,
 "usd_per_dof": 8762.7,
-"n_fields": 12
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"reach"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -20332,7 +21795,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -20349,8 +21812,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: reach."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -20361,6 +21824,7 @@
 ],
 "doubts": [
 "Number of driven joints worked out from other published figures.",
+"Reach is doubtful: this is the length of one arm in the user manual, not a stated reach.",
 "Price converted from another currency.",
 "The price includes sales tax (19 %).",
 "Read from image."
@@ -20487,6 +21951,141 @@
 "co": "Astribot"
 },
 {
+"id": "astribot_t1",
+"vendor": "Astribot",
+"name": "T1",
+"category": "humanoid_wheels",
+"availability": "for_sale",
+"seller_role": "maker",
+"family": "T1",
+"country": "CN",
+"base_type": "wheels",
+"price_route": "rfq",
+"price_date": "2026-12-24",
+"price_orig": 18000,
+"price_currency_orig": "USD",
+"height_mm": 1550.0,
+"mass_kg": 66.0,
+"n_arms": 2.0,
+"dof": 23.0,
+"payload_kg": 5.0,
+"price_usd": 18000.0,
+"notes": "Smaller and much cheaper sister of Astribot's S1, launched in 2026 for fine handling work. The price is the starting price in the United States; at its launch in China in May the press reported about $14,000.",
+"work_notes": "23 joints without the hands; up to 5 kg per arm. The maker's product page still describes only the S1.",
+"images": [
+{
+"url": "https://roboticsandautomationnews.com/wp-content/uploads/2026/10/astribot-humanoid-t1.jpeg",
+"page": "https://roboticsandautomationnews.com/2026/10/02/astribot-brings-its-t1-humanoid-robot-to-north-america/105448/",
+"kind": "product"
+},
+{
+"url": "https://mikekalil.com/wp-content/uploads/2026/05/astribot-t1-humanoid-robot-with-drill.jpg",
+"page": "https://mikekalil.com/blog/astribot-t1-humanoid-robot/",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://interestingengineering.com/videos/chinas-new-14000-robot-can-handle-delicate-tasks-and-its-on-wheels",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
+"url": "https://roboticsandautomationnews.com/2026/10/02/astribot-brings-its-t1-humanoid-robot-to-north-america/105448/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"height_mm": 1,
+"mass_kg": 1,
+"n_arms": 0,
+"dof": 1,
+"payload_kg": 1,
+"price_usd": 1
+},
+"flags": [
+"doubt:dof may count the wheels",
+"doubt:price_usd starting price reported by the press",
+"payload_is_maximum"
+],
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"payload_to_mass": 0.1515,
+"usd_per_dof": 782.6,
+"n_fields": 6
+},
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"reach",
+"speed",
+"runtime"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://roboticsandautomationnews.com/2026/10/02/astribot-brings-its-t1-humanoid-robot-to-north-america/105448/",
+"w": 800,
+"h": 450,
+"src": "photos/91f2928aaacb936a.webp",
+"credit": "roboticsandautomationnews.com product page"
+},
+{
+"page": "https://mikekalil.com/blog/astribot-t1-humanoid-robot/",
+"w": 1000,
+"h": 563,
+"src": "photos/efe41b42745438b2.webp",
+"credit": "mikekalil.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: reach, speed, runtime."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Number of driven joints is doubtful: may count the wheels.",
+"Price is doubtful: starting price reported by the press.",
+"Payload is the maker's maximum, which may need reduced reach or speed."
+],
+"fame": 62,
+"co": "Astribot"
+},
+{
 "id": "cmu_herb",
 "vendor": "Carnegie Mellon",
 "name": "HERB",
@@ -20527,6 +22126,18 @@
 "kind": "encyclopedia",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://barrett.com/wam",
+"kind": "product",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
+},
+{
+"url": "https://www.cs.cmu.edu/~kiesler/publications/2011/2011_human-preferences.pdf",
+"kind": "press",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
@@ -20539,19 +22150,36 @@
 "dof": 0,
 "hand_dof": 0,
 "speed_mps": 0,
-"battery_Wh": 0
+"battery_Wh": 0,
+"reach_mm": 1
 },
 "flags": [
 "derived:battery_Wh",
 "derived:dof"
 ],
-"notes": "Robot butler research platform made of two Barrett arms on a Segway, started at Carnegie Mellon in 2006 and later moved to the University of Washington. It cleared tables and split Oreo biscuits.",
+"notes": "Robot butler research platform made of two Barrett arms on a Segway, started at Carnegie Mellon in 2006 and later moved to the University of Washington. It cleared tables and split Oreo biscuits. Each of its two Barrett WAM arms reaches 1 m, by the arm maker's figure.",
 "work_notes": "arms 14 + head 2 = 16; 2 x 56 V x 20 Ah arm batteries only",
 "drops": [
+"chatgpt_n_robots-fill_20261223",
 "claude_n_famous-robots_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Robot butler research platform made of two Barrett arms on a Segway, started at Carnegie Mellon in 2006 and later moved to the University of Washington. It cleared tables and split Oreo biscuits.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"reach_mm": 1000.0,
+"filled_by": {
+"reach_mm": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
-"n_fields": 10
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -20581,14 +22209,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -20600,7 +22227,132 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: reach, runtime."
+"note": "Not published: runtime."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Battery size worked out from other published figures.",
+"Number of driven joints worked out from other published figures."
+],
+"fame": 0
+},
+{
+"id": "casbot_w1",
+"vendor": "CASBOT",
+"name": "CASBOT W1",
+"category": "humanoid_wheels",
+"availability": "for_sale",
+"seller_role": "maker",
+"family": "CASBOT",
+"country": "CN",
+"base_type": "two driven wheels and four casters",
+"hand": "gripper; five-finger hand as an option",
+"price_route": "rfq",
+"height_mm": 2100.0,
+"length_mm": 950.0,
+"width_mm": 615.0,
+"mass_kg": 260.0,
+"n_arms": 2.0,
+"arm_dof": 7.0,
+"dof": 18.0,
+"hand_dof": 2.0,
+"reach_mm": 610.0,
+"payload_kg": 5.0,
+"payload_total_kg": 10.0,
+"reach_height_mm": 2100.0,
+"speed_mps": 1.2,
+"battery_Wh": 1200.0,
+"runtime_h": 4.0,
+"notes": "Two-armed robot on wheels with a lifting body, for loading machines, picking stock and data collection. Height is with the body raised; lowered it is 1,120 mm. It runs for 4 to 5 hours and charges itself.",
+"work_notes": "48 V x 25 Ah = 1200 Wh. The maker's 20 joints less 2 for the base = 18.",
+"images": [
+{
+"url": "https://casbot.tech/images/index/casbot_w1.jpg",
+"page": "https://casbot.tech/",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://casbot.tech/product/w1",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"height_mm": 0,
+"length_mm": 0,
+"width_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"hand_dof": 0,
+"reach_mm": 0,
+"payload_kg": 0,
+"payload_total_kg": 0,
+"reach_height_mm": 0,
+"speed_mps": 0,
+"battery_Wh": 0,
+"runtime_h": 0
+},
+"flags": [
+"derived:battery_Wh",
+"derived:dof"
+],
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"payload_to_mass": 0.0385,
+"avg_power_W": 300.0,
+"n_fields": 15
+},
+"tier": "T5",
+"agree": [],
+"level": 2,
+"missing": [],
+"checked": true,
+"photos": [
+{
+"page": "https://casbot.tech/",
+"w": 576,
+"h": 697,
+"src": "photos/c7f9258a553d9beb.webp",
+"credit": "casbot.tech product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -20897,6 +22649,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://elib.dlr.de/99414/1/dietrich2015c.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
@@ -20911,21 +22669,38 @@
 "speed_mps": 1,
 "runtime_h": 0,
 "payload_total_kg": 1,
-"reach_height_mm": 1
+"reach_height_mm": 1,
+"payload_kg": 2
 },
 "flags": [
 "derived:dof"
 ],
-"notes": "Research robot of the German space agency, known for making coffee, catching balls and being steered from the space station. It carries 20 kg. It is built from the light arms that later became the KUKA iiwa.",
+"notes": "Research robot of the German space agency, known for making coffee, catching balls and being steered from the space station. It carries 20 kg. It is built from the light arms that later became the KUKA iiwa. Each arm handles about 7 kg at full speed and 15 kg in slow motion. These are figures for the arm, not for the hand.",
 "work_notes": "DLR: 51 = platform 8, arms 14, hands 24, neck 2, torso 3; less platform and hands = 19",
 "payload_total_kg": 20.0,
 "reach_height_mm": 2700.0,
 "drops": [
+"chatgpt_n_robots-fill_20261223",
 "claude_n_famous-robots_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Research robot of the German space agency, known for making coffee, catching balls and being steered from the space station. It carries 20 kg. It is built from the light arms that later became the KUKA iiwa.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"payload_kg": 7.0,
+"filled_by": {
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
 "payload_to_mass": 0.1,
-"n_fields": 12
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
@@ -20955,14 +22730,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -22408,6 +24182,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_humanoids_20261222"
+},
+{
+"url": "https://developer.galbot.com/docs/s1/2.0.0/zh/s1/",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
@@ -22423,22 +24203,40 @@
 "speed_mps": 0,
 "battery_Wh": 0,
 "runtime_h": 0,
-"arm_dof": 0
+"arm_dof": 0,
+"payload_kg": 1
 },
 "flags": [
 "derived:arm_dof",
 "derived:battery_Wh",
+"doubt:payload_kg the manual says 15 kg per arm, the product page 50 kg with both",
 "payload_is_maximum"
 ],
-"notes": "Arm 920 mm shoulder to wrist. Payload up to 50 kg with both arms. DOF: neck 2, arms 14, lift 1. Battery 48 V 30 Ah x 2.",
+"notes": "Arm 920 mm shoulder to wrist. DOF: neck 2, arms 14, lift 1. Battery 48 V 30 Ah x 2. Each arm is rated for 15 kg, or 30 kg for the pair, in Galbot's manual. Its product page advertises a maximum of 50 kg with both arms.",
 "arm_dof": 7.0,
 "drops": [
+"chatgpt_n_robots-fill_20261223",
 "claude_n_humanoids_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Arm 920 mm shoulder to wrist. Payload up to 50 kg with both arms. DOF: neck 2, arms 14, lift 1. Battery 48 V 30 Ah x 2.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"payload_kg": 15.0,
+"filled_by": {
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
 "payload_to_mass": 0.1562,
 "avg_power_W": 360.0,
-"n_fields": 13
+"n_fields": 14
 },
 "tier": "T5",
 "agree": [],
@@ -22459,13 +24257,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
 "state": "part",
-"note": "The maker's data sheet was read; it is not saved to the archive yet."
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -22489,6 +24287,7 @@
 "doubts": [
 "Joints per arm worked out from other published figures.",
 "Battery size worked out from other published figures.",
+"Payload is doubtful: the manual says 15 kg per arm, the product page 50 kg with both.",
 "Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "work_notes": null,
@@ -23252,6 +25051,12 @@
 "kind": "repo",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://docs.kinovarobotics.com/kinova-movo/Concepts/c_avoiding_damage_equipment.html",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
@@ -23260,25 +25065,46 @@
 "n_arms": 0,
 "arm_dof": 0,
 "dof": 0,
-"hand_dof": 0
+"hand_dof": 0,
+"payload_kg": 2
 },
 "flags": [
 "derived:dof",
-"doubt:hand_dof"
+"doubt:hand_dof",
+"payload_is_maximum"
 ],
-"notes": "Two Jaco arms on a driving, rising body, sold to universities from 2017. Height changes from 1100 to 1580 mm. Kinova no longer sells it; the software is on GitHub.",
+"notes": "Two Jaco arms on a driving, rising body, sold to universities from 2017. Height changes from 1100 to 1580 mm. Kinova no longer sells it; the software is on GitHub. Kinova specifies a 2 kg limit for each MOVO arm.",
 "work_notes": "Page: 20 + grippers, less 3 base DOF = 17",
 "drops": [
+"chatgpt_n_robots-fill_20261223",
 "claude_n_famous-robots_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Two Jaco arms on a driving, rising body, sold to universities from 2017. Height changes from 1100 to 1580 mm. Kinova no longer sells it; the software is on GitHub.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"payload_kg": 2.0,
+"filled_by": {
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
-"n_fields": 6
+"payload_to_mass": 0.0333,
+"n_fields": 7
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"payload"
+"reach",
+"speed",
+"runtime"
 ],
 "checked": true,
 "photos": [
@@ -23295,20 +25121,19 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: payload."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -23325,7 +25150,8 @@
 ],
 "doubts": [
 "Number of driven joints worked out from other published figures.",
-"Joints per hand is doubtful."
+"Joints per hand is doubtful.",
+"Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "fame": 36,
 "co": "Kinova"
@@ -23374,6 +25200,12 @@
 "kind": "encyclopedia",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://h2t.iar.kit.edu/pdf/Asfour2018a.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
@@ -23388,7 +25220,8 @@
 "speed_mps": 0,
 "runtime_h": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"payload_kg": 1
 },
 "flags": [
 "derived:dof",
@@ -23396,21 +25229,38 @@
 "doubt:price_usd",
 "price_converted_eur"
 ],
-"notes": "Maintenance helper from the Karlsruhe Institute of Technology, tested in an Ocado warehouse. The height is with its column fully raised. It runs 2 to 3 hours. Its cost was put at 100,000 to 200,000 euros; the lower figure is shown.",
+"notes": "Maintenance helper from the Karlsruhe Institute of Technology, tested in an Ocado warehouse. The height is with its column fully raised. It runs 2 to 3 hours. Its cost was put at 100,000 to 200,000 euros; the lower figure is shown. Each arm lifts 10 kg, a design target its makers confirmed by experiment. The hands can also hold 10 kg in a hook grip.",
 "work_notes": "head 2 + arms 16 + torso 1 = 19",
 "price_usd": 108000.0,
 "drops": [
+"chatgpt_n_robots-fill_20261223",
 "claude_n_famous-robots_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Maintenance helper from the Karlsruhe Institute of Technology, tested in an Ocado warehouse. The height is with its column fully raised. It runs 2 to 3 hours. Its cost was put at 100,000 to 200,000 euros; the lower figure is shown.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"payload_kg": 10.0,
+"filled_by": {
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
+"payload_to_mass": 0.1333,
 "usd_per_dof": 5684.2,
-"n_fields": 11
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"payload"
+"reach"
 ],
 "checked": true,
 "photos": [
@@ -23434,20 +25284,19 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: payload."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -23660,6 +25509,131 @@
 "doubts": [],
 "work_notes": null,
 "fame": 0
+},
+{
+"id": "lumos_robotics_mos_2",
+"vendor": "Lumos Robotics",
+"name": "MOS 2",
+"category": "humanoid_wheels",
+"availability": "for_sale",
+"seller_role": "maker",
+"family": "MOS",
+"country": "CN",
+"base_type": "omnidirectional steered wheels",
+"compute": "NVIDIA Orin, 275 TOPS",
+"price_route": "rfq",
+"height_mm": 1650.0,
+"length_mm": 735.0,
+"width_mm": 700.0,
+"mass_kg": 350.0,
+"n_arms": 2.0,
+"arm_dof": 7.0,
+"dof": 22.0,
+"payload_total_kg": 30.0,
+"reach_height_mm": 2000.0,
+"speed_mps": 1.5,
+"battery_Wh": 1872.0,
+"runtime_h": 8.0,
+"notes": "Heavy factory robot on wheels. The two arms together are rated for 30 kg and carry 50 kg at most, from the floor to 2 metres up. Batteries swap while it works. The weight is the maker's upper limit.",
+"work_notes": "48 V x 19.5 Ah x 2 = 1872 Wh. The maker's page is headed MOS 2; its address still says mos. An earlier MOS exists.",
+"images": [
+{
+"url": "https://delivery.lumosbot.tech/www/lumos-website/images/products/mos/front.webp",
+"page": "https://www.lumosbot.tech/products/mos",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://www.lumosbot.tech/products/mos",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"height_mm": 0,
+"length_mm": 0,
+"width_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"payload_total_kg": 0,
+"reach_height_mm": 0,
+"speed_mps": 0,
+"battery_Wh": 0,
+"runtime_h": 0
+},
+"flags": [
+"derived:battery_Wh",
+"doubt:dof may count the wheels",
+"doubt:mass_kg the maker says 350 kg or less"
+],
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"payload_to_mass": 0.0857,
+"avg_power_W": 234.0,
+"n_fields": 12
+},
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"reach"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.lumosbot.tech/products/mos",
+"w": 402,
+"h": 1000,
+"src": "photos/ee82c89a2c857e34.webp",
+"credit": "lumosbot.tech product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: reach."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Battery size worked out from other published figures.",
+"Number of driven joints is doubtful: may count the wheels.",
+"Mass is doubtful: the maker says 350 kg or less."
+],
+"fame": 0,
+"co": "Lumos Robotics"
 },
 {
 "id": "magiclab_magicbot_d1",
@@ -24165,6 +26139,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_round2-robots_20261222"
+},
+{
+"url": "https://docs.pal-robotics.com/edge/hardware/tiagopro/hardware-overview",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
 }
 ],
 "field_src": {
@@ -24178,31 +26158,39 @@
 "hand_dof": 0,
 "payload_kg": 0,
 "runtime_h": 0,
-"reach_mm": 1
+"reach_mm": 1,
+"speed_mps": 2,
+"battery_Wh": 2
 },
 "flags": [
+"derived:battery_Wh",
 "derived:dof",
-"doubt:reach_mm"
+"doubt:reach_mm",
+"doubt:speed_mps the maker's data sheet is reported to say 1.5 m/s"
 ],
 "notes": "Height 1200-1550 mm (lifting torso). Runtime 'up to 8 hours'.",
 "drops": [
 "claude_n_humanoids_20261222",
-"claude_n_round2-robots_20261222"
+"claude_n_round2-robots_20261222",
+"claude_n_zz-payload_20261224"
 ],
 "reach_mm": 920.0,
 "filled_by": {
-"reach_mm": "claude_n_round2-robots_20261222"
+"reach_mm": "claude_n_round2-robots_20261222",
+"speed_mps": "claude_n_zz-payload_20261224",
+"battery_Wh": "claude_n_zz-payload_20261224"
 },
+"speed_mps": 1.0,
+"battery_Wh": 1440.0,
 "derived": {
 "payload_to_mass": 0.075,
-"n_fields": 11
+"avg_power_W": 180.0,
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"speed"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -24232,14 +26220,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -24250,8 +26237,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: speed."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -24261,8 +26248,10 @@
 }
 ],
 "doubts": [
+"Battery size worked out from other published figures.",
 "Number of driven joints worked out from other published figures.",
-"Reach is doubtful."
+"Reach is doubtful.",
+"Speed is doubtful: the maker's data sheet is reported to say 1.5 m/s."
 ],
 "work_notes": "Maker's 23 DoF includes 4 base drive and 2 gripper DoF; 17 filed.",
 "fame": 42,
@@ -24362,6 +26351,7 @@
 "interfaces": "ROS 2 Humble, Python SDK",
 "open_source": true,
 "price_route": "rfq",
+"seller_role": "maker",
 "images": [
 {
 "url": "https://pollen-robotics.com/assets/reachy2/vr-teleop.webp",
@@ -25679,6 +27669,12 @@
 "kind": "encyclopedia",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "http://doc.aldebaran.com/2-5/family/pepper_technical/battery_pep.html",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
 }
 ],
 "field_src": {
@@ -25693,7 +27689,8 @@
 "speed_mps": 0,
 "runtime_h": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"battery_Wh": 1
 },
 "flags": [
 "derived:dof",
@@ -25703,11 +27700,17 @@
 "work_notes": "19 less 2 hands less 2 base = 15",
 "price_usd": 18252.0,
 "drops": [
-"claude_n_famous-robots_20261222"
+"claude_n_famous-robots_20261222",
+"claude_n_zz-payload_20261224"
 ],
+"battery_Wh": 795.0,
+"filled_by": {
+"battery_Wh": "claude_n_zz-payload_20261224"
+},
 "derived": {
+"avg_power_W": 66.2,
 "usd_per_dof": 1216.8,
-"n_fields": 11
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
@@ -25737,14 +27740,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -26715,6 +28717,123 @@
 "work_notes": null,
 "fame": 78,
 "co": "UBTECH"
+},
+{
+"id": "ugo_pro",
+"vendor": "ugo",
+"name": "ugo Pro",
+"category": "humanoid_wheels",
+"availability": "for_sale",
+"seller_role": "maker",
+"country": "JP",
+"base_type": "wheels",
+"sensors": "2D lidar, depth and ultrasonic sensors, three HD cameras",
+"price_route": "rfq",
+"height_mm": 1800.0,
+"width_mm": 440.0,
+"length_mm": 580.0,
+"mass_kg": 54.0,
+"n_arms": 2.0,
+"speed_mps": 1.0,
+"runtime_h": 4.0,
+"notes": "Japanese guard and inspection robot. Its two arms press lift buttons and hold access cards, so it can move between floors on its own. It drives for about 4 hours or stands by for about 8.",
+"work_notes": "Top speed 3.6 km/h = 1.0 m/s; runtime at 1.9 km/h. No arm payload or reach published.",
+"images": [
+{
+"url": "https://ugo.plus/wp-content/uploads/2025/04/img_pro_whole_01.png",
+"page": "https://ugo.plus/products/ugo-pro/",
+"kind": "product"
+},
+{
+"url": "https://ugo.plus/wp-content/uploads/2025/04/img_FV_pro.png",
+"page": "https://ugo.plus/products/ugo-pro/",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://ugo.plus/products/ugo-pro/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"height_mm": 0,
+"width_mm": 0,
+"length_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"speed_mps": 0,
+"runtime_h": 0,
+"arm_dof": 0
+},
+"flags": [],
+"arm_dof": 7.0,
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"n_fields": 8
+},
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"payload"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://ugo.plus/products/ugo-pro/",
+"w": 713,
+"h": 1000,
+"src": "photos/bbae71682bb24ed9.webp",
+"credit": "ugo.plus product page"
+},
+{
+"page": "https://ugo.plus/products/ugo-pro/",
+"w": 909,
+"h": 1000,
+"src": "photos/308a4d214efe0091.webp",
+"credit": "ugo.plus product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: payload."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: degrees of freedom, reach."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"fame": 0
 },
 {
 "id": "unitree_g1_d_flagship",
@@ -27970,6 +30089,139 @@
 "co": "Willow Garage"
 },
 {
+"id": "wirobotics_allex_02",
+"vendor": "WIRobotics",
+"name": "ALLEX-02",
+"category": "humanoid_wheels",
+"availability": "announced",
+"seller_role": "maker",
+"family": "ALLEX",
+"country": "KR",
+"base_type": "four driven and steered wheels",
+"hand": "15-joint five-finger hand",
+"n_arms": 2.0,
+"arm_dof": 7.0,
+"dof": 19.0,
+"hand_dof": 15.0,
+"payload_kg": 3.0,
+"notes": "Korean robot with soft-moving arms that feel a push anywhere on the body. This version drives on four steered wheels, works from the floor to over 2 metres up, and has its first showing at CES 2027. The first research robots are planned for 2027.",
+"work_notes": "52 joints less 2 x 15 in the hands and 3 in the base = 19. The 30 kg in the headline is a hook grip of the hand.",
+"images": [
+{
+"url": "https://cms.interestingengineering.com/wp-content/uploads/2026/12/allex-02-humanoid.jpg",
+"page": "https://interestingengineering.com/ai-robotics/humanoid-can-sense-forces-across-its-body",
+"kind": "product"
+},
+{
+"url": "https://mmx.prnasia.com/media/MS2052916/photo.jpg?id=OA3128610&p=medium600",
+"page": "https://www.thailand-business-news.com/pr-news/wirobotics-to-debut-allex-02-mobile-humanoid-at-ces-2027",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://interestingengineering.com/ai-robotics/humanoid-can-sense-forces-across-its-body",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+},
+{
+"url": "https://www.thailand-business-news.com/pr-news/wirobotics-to-debut-allex-02-mobile-humanoid-at-ces-2027",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"n_arms": 1,
+"arm_dof": 1,
+"dof": 1,
+"hand_dof": 1,
+"payload_kg": 1,
+"height_mm": 0,
+"mass_kg": 0,
+"speed_mps": 0
+},
+"flags": [
+"derived:dof",
+"payload_is_maximum"
+],
+"height_mm": 1800.0,
+"mass_kg": 120.0,
+"speed_mps": 1.5,
+"sensors": "stereo RGB-D and depth cameras in the head, three 2D lidars",
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"payload_to_mass": 0.05,
+"n_fields": 8
+},
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"reach",
+"runtime"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://interestingengineering.com/ai-robotics/humanoid-can-sense-forces-across-its-body",
+"w": 1000,
+"h": 563,
+"src": "photos/a48ec1bb2d6ada30.webp",
+"credit": "interestingengineering.com product page"
+},
+{
+"page": "https://www.thailand-business-news.com/pr-news/wirobotics-to-debut-allex-02-mobile-humanoid-at-ces-2027",
+"w": 400,
+"h": 600,
+"src": "photos/b12ad55778b81899.webp",
+"credit": "thailand-business-news.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: reach, runtime."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Number of driven joints worked out from other published figures.",
+"Payload is the maker's maximum, which may need reduced reach or speed."
+],
+"fame": 0,
+"co": "WIRobotics"
+},
+{
 "id": "x_square_robot_quanta_x2",
 "vendor": "X Square Robot",
 "name": "Quanta X2",
@@ -28261,6 +30513,124 @@
 "fame": 0
 },
 {
+"id": "zerith_h1",
+"vendor": "Zerith",
+"name": "H1",
+"category": "humanoid_wheels",
+"availability": "for_sale",
+"seller_role": "maker",
+"country": "CN",
+"base_type": "wheels",
+"price_route": "rfq",
+"n_arms": 2.0,
+"arm_dof": 7.0,
+"dof": 23.0,
+"payload_kg": 1.0,
+"reach_height_mm": 2156.0,
+"speed_mps": 1.0,
+"runtime_h": 4.0,
+"notes": "Wheeled shop and stockroom robot with two light arms. It reaches the floor and 2.16 metres up, and spans 1,788 mm with both arms out. The maker publishes neither its height nor its weight on the product page.",
+"work_notes": "Arm span 1788 mm is both arms, so no reach filed.",
+"images": [
+{
+"url": "https://www.zerith.com/dist/images/img_64.jpg",
+"page": "https://www.zerith.com/product/ZerithH1/",
+"kind": "product"
+},
+{
+"url": "https://www.zerith.com/uploads/%E6%9C%AA%E6%A0%87%E9%A2%98-2_1788939246.png",
+"page": "https://www.zerith.com/product/ZerithH1/",
+"kind": "product"
+}
+],
+"sources": [
+{
+"url": "https://www.zerith.com/product/ZerithH1/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
+}
+],
+"field_src": {
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"payload_kg": 0,
+"reach_height_mm": 0,
+"speed_mps": 0,
+"runtime_h": 0
+},
+"flags": [
+"doubt:dof may count the wheels or hands"
+],
+"drops": [
+"claude_n_zz-payload_20261224"
+],
+"derived": {
+"n_fields": 7
+},
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"mass"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.zerith.com/product/ZerithH1/",
+"w": 1000,
+"h": 1000,
+"src": "photos/ed1a618bb978e95f.webp",
+"credit": "zerith.com product page"
+},
+{
+"page": "https://www.zerith.com/product/ZerithH1/",
+"w": 1000,
+"h": 934,
+"src": "photos/20d6cd871bda13ef.webp",
+"credit": "zerith.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: mass."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: height, reach."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Number of driven joints is doubtful: may count the wheels or hands."
+],
+"fame": 0
+},
+{
 "id": "boston_dynamics_spot_arm",
 "vendor": "Boston Dynamics",
 "name": "Spot with Spot Arm",
@@ -28478,30 +30848,55 @@
 "kind": "maker",
 "accessed": "2026-12-22",
 "drop": "claude_n_mobile-manipulators_20261222"
+},
+{
+"url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
 "n_arms": 0,
 "arm_dof": 0,
 "dof": 0,
-"hand_dof": 0
+"hand_dof": 0,
+"reach_mm": 2,
+"payload_kg": 2
 },
 "flags": [
 "derived:dof"
 ],
-"notes": "Integrator variant of the Unitree Go2.",
+"notes": "Integrator variant of the Unitree Go2. The small ROBOTIS arm on its back lifts 500 g and reaches 380 mm.",
 "drops": [
+"chatgpt_n_robots-fill_20261223",
 "claude_n_mobile-manipulators_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Integrator variant of the Unitree Go2.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"reach_mm": 380.0,
+"filled_by": {
+"reach_mm": "chatgpt_n_robots-fill_20261223",
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
+"payload_kg": 0.5,
 "derived": {
-"n_fields": 4
+"n_fields": 6
 },
 "tier": "T5",
 "agree": [],
 "level": 0,
 "missing": [
-"mass",
-"payload"
+"mass"
 ],
 "checked": true,
 "photos": [
@@ -28525,26 +30920,25 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
 "state": "part",
-"note": "Missing: mass, payload."
+"note": "Missing: mass."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: height, reach, speed, runtime."
+"note": "Not published: height, speed, runtime."
 },
 {
 "k": "checked",
@@ -29074,20 +31468,24 @@
 "dof": 0,
 "hand_dof": 0,
 "payload_kg": 0,
-"price_orig": 0
+"price_orig": 0,
+"price_usd": 0
 },
 "flags": [
 "derived:dof",
-"doubt:payload_kg"
+"doubt:payload_kg",
+"implausible:price_usd"
 ],
 "notes": "Built by NASA and General Motors; in 2011 it became the first humanoid in space, on the International Space Station. It is a torso (1016 mm from waist to head) that was mounted on a post, a rover or a pair of climbing legs. It lifts 9 kg. It cost about $2.5 million.",
 "work_notes": "42 less 2 x 12 = 18",
+"price_usd": 2500000.0,
 "drops": [
 "claude_n_famous-robots_20261222"
 ],
 "derived": {
 "payload_to_mass": 0.1202,
-"n_fields": 7
+"usd_per_dof": 138888.9,
+"n_fields": 8
 },
 "tier": "T5",
 "agree": [],
@@ -29150,7 +31548,8 @@
 ],
 "doubts": [
 "Number of driven joints worked out from other published figures.",
-"Payload is doubtful."
+"Payload is doubtful.",
+"Price looks implausible."
 ],
 "fame": 0
 },
@@ -30412,6 +32811,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://www.universal-robots.com/manuals/EN/HTML/SW10_8/Content/prod-usr-man/complianceUR5e/H_g5_sections/appendix_g5/tech_spec_sheet.htm",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
@@ -30419,10 +32824,14 @@
 "length_mm": 0,
 "n_arms": 0,
 "arm_dof": 0,
-"speed_mps": 0
+"speed_mps": 0,
+"reach_mm": 1,
+"payload_kg": 1
 },
-"flags": [],
-"notes": "Clearpath's indoor research base (now part of Rockwell Automation) fitted with two Universal Robots arms on lifting columns. The base alone weighs 135 kg and carries 100 kg. Other arms can be ordered.",
+"flags": [
+"payload_is_maximum"
+],
+"notes": "Clearpath's indoor research base (now part of Rockwell Automation) fitted with two Universal Robots arms on lifting columns. The base alone weighs 135 kg and carries 100 kg. Other arms can be ordered. Each of the two UR5e arms reaches 850 mm and lifts at most 5 kg. Both are figures for the bare arm, so a gripper takes some of the load.",
 "related": [
 {
 "lib": "arms",
@@ -30434,17 +32843,34 @@
 }
 ],
 "drops": [
+"chatgpt_n_robots-fill_20261223",
 "claude_n_famous-robots_20261222"
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Clearpath's indoor research base (now part of Rockwell Automation) fitted with two Universal Robots arms on lifting columns. The base alone weighs 135 kg and carries 100 kg. Other arms can be ordered.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"reach_mm": 850.0,
+"filled_by": {
+"reach_mm": "chatgpt_n_robots-fill_20261223",
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
+"payload_kg": 5.0,
 "derived": {
-"n_fields": 5
+"n_fields": 7
 },
 "tier": "T5",
 "agree": [],
 "level": 0,
 "missing": [
-"mass",
-"payload"
+"mass"
 ],
 "checked": true,
 "photos": [
@@ -30461,26 +32887,25 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
 "state": "part",
-"note": "Missing: mass, payload."
+"note": "Missing: mass."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: height, degrees of freedom, reach, runtime."
+"note": "Not published: height, degrees of freedom, runtime."
 },
 {
 "k": "checked",
@@ -30489,7 +32914,9 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Payload is the maker's maximum, which may need reduced reach or speed."
+],
 "work_notes": null,
 "fame": 73,
 "co": "Clearpath Robotics"
@@ -31554,6 +33981,12 @@
 "kind": "maker",
 "accessed": "2026-12-22",
 "drop": "claude_n_mobile-manipulators_20261222"
+},
+{
+"url": "https://www.wevolver.com/specs/fetch.mobile.manipulator",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-payload_20261224"
 }
 ],
 "field_src": {
@@ -31568,9 +34001,11 @@
 "mass_kg": 1,
 "n_arms": 1,
 "arm_dof": 1,
-"hand_dof": 1
+"hand_dof": 1,
+"reach_mm": 2
 },
 "flags": [
+"aggregator_source:reach_mm",
 "converted_units",
 "derived:dof",
 "doubt:price_usd",
@@ -31583,14 +34018,16 @@
 "country": "US",
 "drops": [
 "claude_n_famous-robots_20261222",
-"claude_n_mobile-manipulators_20261222"
+"claude_n_mobile-manipulators_20261222",
+"claude_n_zz-payload_20261224"
 ],
 "mass_kg": 113.3,
 "filled_by": {
 "mass_kg": "claude_n_mobile-manipulators_20261222",
 "n_arms": "claude_n_mobile-manipulators_20261222",
 "arm_dof": "claude_n_mobile-manipulators_20261222",
-"hand_dof": "claude_n_mobile-manipulators_20261222"
+"hand_dof": "claude_n_mobile-manipulators_20261222",
+"reach_mm": "claude_n_zz-payload_20261224"
 },
 "n_arms": 1.0,
 "arm_dof": 7.0,
@@ -31600,17 +34037,16 @@
 "compute": "onboard computer running ROS",
 "interfaces": "ROS",
 "price_route": "rfq",
+"reach_mm": 940.5,
 "derived": {
 "payload_to_mass": 0.053,
 "usd_per_dof": 10000.0,
-"n_fields": 11
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"reach"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -31626,14 +34062,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -31644,8 +34079,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: reach."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -31655,6 +34090,7 @@
 }
 ],
 "doubts": [
+"Values come from a third-party listing, not the maker.",
 "Converted from imperial units.",
 "Number of driven joints worked out from other published figures.",
 "Price is doubtful.",
@@ -34142,6 +36578,12 @@
 "kind": "paper",
 "accessed": "2026-12-22",
 "drop": "claude_round3-robots-b_20261222"
+},
+{
+"url": "https://cdn.shopify.com/s/files/1/0551/0630/6141/files/PIPER_Product_User_Manual_EN_1.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
@@ -34156,7 +36598,8 @@
 "battery_Wh": 0,
 "price_usd": 2,
 "payload_kg": 2,
-"runtime_h": 2
+"runtime_h": 2,
+"reach_mm": 3
 },
 "flags": [
 "converted_units",
@@ -34167,8 +36610,9 @@
 "read_from_image:payload_kg",
 "read_from_image:runtime_h"
 ],
-"notes": "Price is the total of the parts list in the paper, which leaves out the navigation computer and camera. It runs 4 to 5 h. The 27 kg is printed beside the base in the paper's first figure and may not include the arms. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah.",
+"notes": "Price is the total of the parts list in the paper, which leaves out the navigation computer and camera. It runs 4 to 5 h. The 27 kg is printed beside the base in the paper's first figure and may not include the arms. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah. Each of the two PiPER arms has a working radius of 626.75 mm. That is the arm maker's figure; this robot carries its own custom grippers.",
 "drops": [
+"chatgpt_n_robots-fill_20261223",
 "claude_n_mobile-manipulators_20261222",
 "claude_round3-robots-b_20261222"
 ],
@@ -34184,30 +36628,37 @@
 "was": "Price is the stated bill of materials, under USD 10,000. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah.",
 "by": "claude_round3-robots-b_20261222",
 "ref": "reviews/20261222c_robots-b_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Price is the total of the parts list in the paper, which leaves out the navigation computer and camera. It runs 4 to 5 h. The 27 kg is printed beside the base in the paper's first figure and may not include the arms. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
 }
 ],
 "supersedes": {
 "price_usd": "reviews/20261222c_robots-b_spotcheck_flags.json",
-"notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
 },
 "payload_kg": 1.5,
 "filled_by": {
 "payload_kg": "claude_round3-robots-b_20261222",
-"runtime_h": "claude_round3-robots-b_20261222"
+"runtime_h": "claude_round3-robots-b_20261222",
+"reach_mm": "chatgpt_n_robots-fill_20261223"
 },
 "runtime_h": 4.0,
+"reach_mm": 626.75,
 "derived": {
 "payload_to_mass": 0.1111,
 "avg_power_W": 120.0,
 "usd_per_dof": 708.3,
-"n_fields": 12
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"height",
-"reach"
+"height"
 ],
 "checked": true,
 "photos": [
@@ -34224,14 +36675,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -34243,7 +36693,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: height, reach."
+"note": "Not published: height."
 },
 {
 "k": "checked",

@@ -14,7 +14,6 @@ The one home for shared agent skills: each folder is a `SKILL.md` plus any scrip
 | [`sketch-geometry`](sketch-geometry/SKILL.md) | cad | Planar outlines built like a CAD sketch |
 | [`onshape-api-tools`](onshape-api-tools/SKILL.md) | cad | Onshape REST API, exports, MCP setup |
 | [`onshape-featurescript`](onshape-featurescript/SKILL.md) | cad | Writing and testing FeatureScript |
-| [`onshape-modeling-workflows`](onshape-modeling-workflows/SKILL.md) | cad | Top-down, skeleton, sheet metal, surfacing in Onshape |
 | [`onshape-design-readiness`](onshape-design-readiness/SKILL.md) | cad | DFM/DFA and release-gate audits |
 | [`onshape-settings-distribution`](onshape-settings-distribution/SKILL.md) | cad | Company settings, templates, materials |
 | [`onshape-industry-pulse`](onshape-industry-pulse/SKILL.md) | cad | Onshape releases and ecosystem news |

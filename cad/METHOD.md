@@ -57,6 +57,7 @@ archived/                   superseded documents, never deleted
 
 - **A composite part stays one document**: anything bonded, overmolded or pressed together for good.
 - **One Derive per part.** Every extra Derive brings the parameters in again.
+- **In Onshape: one Part Studio per part** (owner, 2026-12-23, a standing rule for production CAD). Each one derives the skeleton and holds that part only. An early concept may keep several parts in one Part Studio; split them before the design goes on to production CAD.
 - **Bolt circles get their own sketches**, on the plane of the face they mount to. Their diameters name the layout's dimension, and a circular-pattern constraint places the holes.
 - **A published solid may serve as a cutting tool** when many parts share the same cut (a bolt pattern). That solid is never a final part.
 - **Screws are real parts**: their own documents in `Fasteners/`, modelled with the [`screw-modeling`](../skills/screw-modeling/SKILL.md) skill.
@@ -152,3 +153,4 @@ Answered by the owner on 2026-12-15. "Approved" means the default became the rul
 | 9 | **Live web viewer as well as Fusion screenshots?** | **Approved:** Fusion screenshots; a viewer page only on request. |
 | 10 | **Smaller robot-spec items:** armature (9a), flag-and-never-overwrite (11), actuator housed in its child link. | **Approved:** as built; still marked proposed in the spec. |
 | 11 | **How agent parts follow a skeleton edit.** API Get Latest does not re-solve a part's own sketches. | **Approved:** agent-owned parts and assemblies regenerate (fresh Derive plus recipe, §5); owner-owned parts update through the UI Get Latest. Tested on the demo arm 300 → 350 → 300 mm: every body landed where the edit puts it and back on the first build to 0.0 mm, with no interference. |
+| 12 | **In Onshape, may parts that mate share a Part Studio?** | **Decided** (owner, 2026-12-23): no, one Part Studio per part, for good. Sharing is fine only for early concepts. |

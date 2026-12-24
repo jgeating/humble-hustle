@@ -6,13 +6,13 @@
 .gbar .grow { display: flex; gap: 10px; align-items: center; flex-wrap: wrap }
 .gbar .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden }
 .gbar .seg button { border: 0; border-radius: 0; padding: 5px 12px; background: none; color: var(--muted); cursor: pointer; font: inherit }
-.gbar .seg button.on { background: var(--accent); color: #fff }
+.gbar .seg button.on { background: var(--accent); color: light-dark(#fff,#0f1a18) }
 .gbar .chip { cursor: pointer }
 .gbar input { padding: 5px 9px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--ink); font: inherit; min-width: 180px; margin-left: auto }
 .gchips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px }
 .gchips button { border: 1px solid var(--line); border-radius: 999px; padding: 4px 11px; background: none; color: var(--ink); cursor: pointer; font: inherit; font-size: 12.5px; white-space: nowrap; flex: none }
 .gchips button small { color: var(--muted); font-size: 11px }
-.gchips button.on { background: var(--accent); border-color: var(--accent); color: #fff }
+.gchips button.on { background: var(--accent); border-color: var(--accent); color: light-dark(#fff,#0f1a18) }
 .gchips button.on small { color: #fff; opacity: .8 }
 .ggrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr)); gap: 10px }
 /* beside the gallery the panes are narrower, so the grid keeps room for three columns at 1280 (owner 2026-12-16) */

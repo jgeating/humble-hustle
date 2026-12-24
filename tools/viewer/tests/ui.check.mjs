@@ -42,10 +42,22 @@ const server = http.createServer(async (req, res) => {
       <iframe allow="local-network-access; clipboard-write" src="${src}"></iframe>
       <script>document.addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header');const b=document.createElement('button');b.className='hb-reset';b.textContent='Reset view';h.append(b)})</script></body></html>`);
   }
+  if (u.pathname === '/groups.json') {                // seven groups, long names, several versions
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({ models: ['Now', 'Round 2', 'Round 1', 'Shoulder studies', 'Dec 17 contests', 'First arms', 'Stress'].map((title, i) => ({ id: 'g' + i, title, versions: [1, 2].map((v) => ({ v, file: 'examples/joint.cvz?v=' + v, name: i % 2 ? 'Opus' : 'Current: new clamps, steel stop blocks' })).slice(i === 6 ? 1 : 0) })) }));
+  }
+  if (u.pathname === '/split.json') {                 // one design split over two entries ("of"), and another design
+    res.writeHead(200, { 'Content-Type': 'application/json' }); const f = (v) => [{ v, file: 'examples/joint.cvz?v=' + v }];
+    return res.end(JSON.stringify({ models: [{ id: 'arm', title: 'Now', of: 'The arm', versions: f(2) }, { id: 'old', title: 'Earlier', of: 'The arm', versions: f(1) }, { id: 'other', title: 'Other', versions: f(3) }] }));
+  }
   if (u.pathname === '/two-versions.json') {          // an index with two versions (the same file under two addresses)
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify({ models: [{ id: 'joint', title: 'Joint', versions: [{ v: 1, file: 'examples/joint.cvz?v=1' }, { v: 2, file: 'examples/joint.cvz?v=2' }] }] }));
   }
+  if (u.pathname === '/twin.cvz') u.pathname = '/examples/joint.cvz';
+  if (u.pathname === '/beam.cvz') { res.writeHead(200, { 'Content-Type': 'application/octet-stream' }); return res.end(beam()); }
+  if (u.pathname === '/black.cvz') { res.writeHead(200, { 'Content-Type': 'application/octet-stream' }); return res.end(beam([0, 1, 2].map((m) => ({ n: 'black ' + m, m, c: '#1a1c1f' })))); }
+  if (u.pathname === '/deep.cvz') { res.writeHead(200, { 'Content-Type': 'application/octet-stream' }); return res.end(beam(Array.from({ length: 90 }, (_, i) => ({ n: 'bolt ' + i, m: i % 3, c: '#808080', g: `Arm ${i % 3}/Wrist/Deep ${i % 5}/Set` })))); }
   if (u.pathname === '/article.html') {                // the widget in a scrolling page: the wheel is the page's until full screen
     res.writeHead(200, { 'Content-Type': 'text/html' });
     return res.end(`<!doctype html><body style="margin:0;height:3000px"><script type="module" src="/dist/cadview.js"></script>
@@ -85,7 +97,7 @@ async function run(name, size, url, framed, live = null) {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(url);
   const f = await viewerIn(page, framed);
-  await f.waitForFunction(() => window.cadview?.viewer?.model, null, { timeout: 20000 });
+  await f.waitForFunction(() => window.cadview?.viewer?.model, null, { timeout: LIVE ? 90000 : 20000 });
   const tag = `${name} ${size.width}x${size.height}:`;
 
   // the top row is not a <header> (pages add their own buttons to the first one) and there is one Reset view at most
@@ -100,6 +112,7 @@ async function run(name, size, url, framed, live = null) {
 
   // hide a part, undo brings it back
   const n0 = await f.evaluate(() => window.cadview.viewer.items.filter((i) => i.on).length);
+  if (await f.locator('.cv-side.closed').count()) await f.getByRole('button', { name: 'Parts', exact: true }).click();
   await f.locator('.cv-tree .row .vis').nth(1).click();
   const n1 = await f.evaluate(() => window.cadview.viewer.items.filter((i) => i.on).length);
   await f.locator('.cv-sidehead [data-key="Ctrl+Z"]').click();
@@ -162,7 +175,7 @@ async function versionsAndModes() {
   check(back < 150, `versions: back to one seen before from the cache (${back.toFixed(0)} ms)`);
   await page.goto(`http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&mode=public`);
   await page.waitForFunction(() => window.cadview?.viewer?.model);
-  const pub = await page.evaluate(() => ({ cls: document.querySelector('.cv').classList.contains('cv-public'), sketch: [...document.querySelectorAll('.cv button')].some((b) => /^Sketch/.test(b.textContent) && b.offsetParent) }));
+  const pub = await page.evaluate(() => ({ cls: document.querySelector('.cv').classList.contains('cv-public'), sketch: [...document.querySelectorAll('.cv button')].some((b) => /^Sketch/.test(b.getAttribute('aria-label') || b.textContent) && b.offsetParent) }));
   check(pub.cls && !pub.sketch, 'public mode: no sketch tools');
   const keys = await page.evaluate(() => [...document.querySelectorAll('.cv-keys kbd')].map((k) => k.textContent));
   check(keys.length > 20 && !keys.includes('Shift+S') && !keys.includes('Enter'), 'public mode: no sketch keys in the shortcut list');
@@ -246,11 +259,30 @@ async function widths() {
     const bad = [];
     for (const w of [360, 390, 430, 600, 768, 900, 1024, 1100, 1280]) {
       await page.setViewportSize({ width: w, height: 760 }); await page.waitForTimeout(120);
-      bad.push(...await page.evaluate((w) => [...document.querySelectorAll('.cv-tools button, .cv-corner button')].filter((b) => b.offsetParent && !b.closest('.cv-pop')).filter((b) => { const r = b.getBoundingClientRect(); return [3, r.width / 2, r.width - 3].some((x) => !b.contains(document.elementFromPoint(r.left + x, r.top + r.height / 2))); }).map((b) => `${w}: ${b.textContent || b.getAttribute('aria-label')}`), w));
+      bad.push(...await page.evaluate((w) => [...document.querySelectorAll('.cv-tools button, .cv-chip button, .cv-cube-btn, .cv-flip')].filter((b) => b.offsetParent && !b.closest('.cv-pop')).filter((b) => { const r = b.getBoundingClientRect(); return [3, r.width / 2, r.width - 3].some((x) => !b.contains(document.elementFromPoint(r.left + x, r.top + r.height / 2))); }).map((b) => `${w}: ${b.textContent || b.getAttribute('aria-label')}`), w));
       if (process.env.SHOT && w === 390) await page.screenshot({ path: process.env.SHOT.replace('.png', '-phone.png') });
     }
     check(bad.length === 0, `widths 360 to 1280 (${q.split('=')[0]}): every button is clear of the others (covered: ${bad.join('; ') || 'none'})`); await ctx.close();
   }
+}
+
+// many groups: all their buttons stay whole and reachable, on a row of their own when they do not fit beside the
+// version, and the toolbar, the parts list and the version pictures start below them
+async function groupTabs() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 760 } }), page = await ctx.newPage(), bad = [], rows = [];
+  await page.goto(`http://127.0.0.1:${PORT}/index.html?src=groups.json&ui=full&sketchpad=${DEAD}`); await page.waitForFunction(() => window.cadview?.viewer?.model);
+  await page.getByRole('button', { name: 'Parts', exact: true }).click();
+  for (const w of [768, 1024, 1280, 1440, 1920, 2560]) {
+    await page.setViewportSize({ width: w, height: 760 }); await page.waitForTimeout(150);
+    const r = await page.evaluate(() => { const R = (s) => document.querySelector(s).getBoundingClientRect(), chip = R('.cv-chip'), out = [], t = [...document.querySelectorAll('.cv-tabs button')], hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+      for (const b of [...t, document.querySelector('.cv-verbtn')]) { const q = b.getBoundingClientRect(), k = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); if (!b.contains(k) || q.left < chip.left || q.right > chip.right || q.bottom > chip.bottom || q.top < chip.top) out.push(b.textContent); }
+      if (hit(chip, R('.cv-tools'))) out.push('the toolbar meets the title'); if (hit(chip, R('.cv-side')) || hit(R('.cv-tools'), R('.cv-side'))) out.push('the parts list meets the bars'); return { out, own: document.querySelector('.cv-chip').classList.contains('cv-rows') }; });
+    bad.push(...r.out.map((x) => w + ': ' + x)); rows.push(r.own ? 1 : 0); if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT.replace('.png', `-groups-${w}.png`) });
+  }
+  for (const w of [1280, 1370, 1440, 1520, 1600, 1720]) { await page.setViewportSize({ width: w, height: 760 }); const seen = new Set(); for (const id of ['g0', 'g1', 'g6']) { await page.evaluate((id) => window.cadview.show(id), id); await page.waitForTimeout(120); seen.add(await page.evaluate(() => { const r = document.querySelector('.cv-tabs').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)].join(); })); } if (seen.size > 1) bad.push(w + ': the buttons jump: ' + [...seen].join(' / ')); }
+  await page.evaluate(() => window.cadview.show('g0')); await page.setViewportSize({ width: 1280, height: 760 }); await page.waitForTimeout(150); await page.locator('.cv-verbtn').click(); await page.waitForTimeout(400);
+  if (await page.evaluate(() => document.querySelector('.cv-verfly').getBoundingClientRect().top < document.querySelector('.cv-chip').getBoundingClientRect().bottom)) bad.push('the version pictures cover the groups');
+  check(!bad.length && rows[2] === 1 && rows.at(-1) === 0, `groups: seven are whole and clear at 768 to 2560 px, on their own row only when needed (${rows.join('')}; ${bad.join('; ') || 'none bad'})`); await ctx.close();
 }
 
 // menus: each one, open, lies inside the view and over the view cube, nothing in it is cut off sideways, and every
@@ -263,13 +295,13 @@ async function menus() {
   await page.evaluate(() => {
     const V = window.cadview.viewer, j = Array.from({ length: 7 }, (_, i) => ({ n: 'joint ' + (i + 1), body: 'b' + i, type: 'turn', lo: -170, hi: 170, q: 0 }));
     Object.defineProperty(V, 'joints', { value: j, configurable: true });
-    [...document.querySelectorAll('.cv-menu')].find((m) => /^Pose/.test(m.textContent)).hidden = false;
+    document.querySelector('.cv-mb[aria-label="Pose"]').parentNode.hidden = false;
   });
   const bad = []; let seen = 0;
   for (const [w, h] of [[360, 640], [390, 760], [390, 420], [600, 500], [768, 760], [1024, 460], [1280, 760]]) {
     await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(120);
-    for (const name of ['View', 'Section', 'Display', 'Pose']) {
-      await page.locator('.cv-mb', { hasText: name }).click(); await page.waitForTimeout(60);
+    for (const name of ['View', 'Section', 'Display', 'Pose', 'More']) {
+      await page.locator(`.cv-mb[aria-label="${name}"]`).click(); await page.waitForTimeout(60);
       const r = await page.evaluate(() => {
         const p = [...document.querySelectorAll('.cv-menu > .cv-pop')].find((x) => !x.hidden), out = []; if (!p) return { out: ['did not open'], n: 0 };
         const a = p.getBoundingClientRect(), q = document.querySelector('.cv-view').getBoundingClientRect();
@@ -286,6 +318,190 @@ async function menus() {
   }
   check(bad.length === 0 && seen > 200, `menus 360 to 1280 px wide: inside the view, over the cube, every control reachable (${seen} controls; ${bad.join('; ') || 'none bad'})`);
   await ctx.close();
+}
+
+// the layout (2026-12-23): the model has the whole page, the parts list opens on request and is remembered, menus open
+// on hover, stay while used and close on leaving. Saved views: kept across a reload, put everything back, can be removed
+// and brought back; making the little pictures leaves the view, the address and the undo list alone.
+async function layoutAndViews() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(e.message));
+  const url = `http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&mode=public`, ready = () => page.waitForFunction(() => window.cadview?.viewer?.model);
+  await page.goto(url); await ready();
+  const B = (n) => page.locator(`.cv-mb[aria-label="${n}"]`), open = (n) => B(n).evaluate((b) => !b.nextElementSibling.hidden), st = () => page.evaluate(() => JSON.stringify(window.cadview.viewer.getState()));
+  check(await page.evaluate(() => { const c = document.querySelector('.cv-view').getBoundingClientRect(); return c.width === innerWidth && c.height === innerHeight && document.querySelector('.cv-side').classList.contains('closed'); }), 'layout: the view fills the page, the parts list starts closed');
+  const s0 = await st();
+  await B('View').hover(); await page.waitForTimeout(400); check(await open('View'), 'layout: a menu opens when the mouse rests on it');
+  check(await st() === s0 && await page.locator('.cv-sidehead [data-key="Ctrl+Z"]').isDisabled(), 'saved views: drawing the pictures changes nothing (view, undo)');
+  await page.mouse.move(400, 600); await page.waitForTimeout(500); check(!await open('View'), 'layout: it closes when the mouse leaves');
+  await B('Section').click(); await page.mouse.move(400, 600); await page.waitForTimeout(500); check(await open('Section'), 'layout: a click keeps it open'); await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Parts', exact: true }).click();
+  const n = await page.evaluate(() => { const v = window.cadview.viewer; v.view('left'); v.section({ axis: 'x' }); v.setExplode(0.3); v.show(v.items[2].p.n, false); return v.items.filter((i) => i.on).length; }), want = await st();
+  await B('View').click(); await page.getByRole('button', { name: /Save this view/ }).click(); await page.keyboard.type('My look'); await page.keyboard.press('Enter');
+  await page.goto('about:blank'); await page.goto(url); await ready();
+  check(!await page.evaluate(() => document.querySelector('.cv-side').classList.contains('closed')), 'layout: the parts list is as it was left after a reload');
+  await B('View').click(); await page.getByRole('button', { name: 'My look', exact: true }).click(); const got = await st();
+  check(got === want, `saved views: camera, section, explode and hidden parts come back after a reload (${n} parts shown)`); if (got !== want) console.log(want, got);
+  for (const name of ['Cut in half', 'Pulled apart']) { await B('View').click(); await page.getByRole('button', { name, exact: true }).click(); }
+  const e = await page.evaluate(() => { const s = window.cadview.viewer.getState(); return [s.x, s.s, s.hide.length]; }); check(e[0] === 0.6 && e[1] === null && e[2] === 0, `saved views: Pulled apart starts from everything shown (${JSON.stringify(e)})`);
+  await B('View').click(); await page.locator('.cv-sv', { hasText: 'My look' }).hover(); await page.getByRole('button', { name: 'Remove My look' }).click();
+  const gone = await page.locator('.cv-sv', { hasText: 'My look' }).count(); await page.locator('.cv-banner button').click(); await page.waitForTimeout(100);
+  if (!await open('View')) await B('View').click();
+  check(gone === 0 && await page.locator('.cv-sv', { hasText: 'My look' }).count() === 1, 'saved views: removed, and Undo brings it back');
+  // a search opens groups inside closed groups (2026-12-23: it threw where the group above had not been drawn)
+  await page.goto(url.replace('examples/joint.cvz', 'deep.cvz')); await ready(); await page.locator('.cv-find').fill('bolt 77'); await page.waitForTimeout(200);
+  const found = await page.evaluate(() => [...document.querySelectorAll('.cv-tree .nm:not(.grp)')].filter((e) => e.offsetParent).map((e) => e.textContent)); const rows = () => page.evaluate(() => [...document.querySelectorAll('.cv-tree .nm:not(.grp)')].filter((e) => e.offsetParent).map((e) => e.textContent).join()); await page.locator('.cv-find').fill('77 BOLT'); const turned = await rows(); await page.locator('.cv-find').fill('nothing like it'); const none = await page.locator('.cv-nohit').innerText();
+  await page.locator('.cv-find').fill('bolt'); const word = await page.locator('.cv-sidehead button').filter({ hasText: /^(Expand|Collapse)$/ }).innerText(); check(turned === 'bolt 77' && /No part matches/.test(none) && !await page.locator('.cv-nohit').isVisible() && word === 'Collapse', `parts list: words in any order, a line when nothing matches, the button says what it does (${turned}; ${none}; ${word})`);
+  await page.locator('.cv-find').fill('bolt 77'); const b1 = page.locator('.cv-sidehead button').filter({ hasText: /^(Expand|Collapse)$/ }), w1 = await b1.innerText(); await b1.click(); const shut = await rows(); await b1.click(); check(w1 === 'Collapse' && shut === '' && await rows() === 'bolt 77', `parts list: Expand and Collapse act on what a search shows (${w1}, ${await rows()})`);
+  await page.locator('.cv-tree .row').filter({ hasText: 'bolt 77' }).last().hover(); const lap = await page.evaluate(() => { const r = [...document.querySelectorAll('.cv-tree .row')].find((x) => x.offsetParent && /bolt 77/.test(x.textContent)), a = r.querySelector('.nm').getBoundingClientRect(), o = r.querySelector('.only').getBoundingClientRect(); return o.left >= a.right - 0.5; }); check(lap, 'parts list: the only button never covers a name');
+  check(found.join() === 'bolt 77', `parts list: Find shows only the match, inside closed groups (${found.slice(0, 5).join(', ')}${found.length > 5 ? '…' : ''})`);
+  // another file's model of the same title has its own views; light / dark goes both ways on a dark computer
+  await page.goto(url.replace('examples/joint.cvz', 'twin.cvz')); await ready(); await B('View').click();
+  check(await page.locator('.cv-sv', { hasText: 'My look' }).count() === 0, 'saved views: another file with the same title does not see them');
+  await page.emulateMedia({ colorScheme: 'dark' }); await page.reload(); await ready(); const dark = []; await B('More').click();
+  for (let i = 0; i < 3; i++) { dark.push(await page.evaluate(() => [...document.querySelectorAll('.cv-mi')].find((b) => /^Dark/.test(b.textContent)).getAttribute('aria-checked') + '/' + getComputedStyle(document.querySelector('.cv')).colorScheme)); await page.getByRole('menuitemcheckbox', { name: 'Dark' }).click(); }
+  check(dark.join() === 'true/dark,false/light,true/dark', `layout: Dark switches both ways on a dark computer (${dark.join()})`);
+  check(!errs.length, `layout: no page errors ${errs.join('; ')}`); await ctx.close();
+}
+
+// simulation results: a beam 100 mm long whose stress goes 0 to 600 along x (limit 500), in two load cases, the second half
+// as high; a second part of another metal (limit 100) at 200 all over; and one without values. As results.py writes it.
+function beam(parts = ['beam', 'soft', 'plain'].map((n, m) => ({ n, m, c: '#808080' }))) {
+  const blob = [], put = (a) => { const b = Buffer.from(a.buffer, a.byteOffset, a.byteLength), o = blob.reduce((n, x) => n + x.length, 0); blob.push(b, Buffer.alloc((4 - b.length % 4) % 4)); return [o, b.length]; };
+  const P = [], I = [], N = 20; for (let i = 0; i <= N; i++) for (const [y, z] of [[0, 0], [1, 0], [1, 1], [0, 1]]) P.push(i / N, y, z);
+  for (let i = 0; i < N; i++) for (let k = 0; k < 4; k++) { const a = 4 * i + k, b = 4 * i + (k + 1) % 4; I.push(a, a + 4, b, b, a + 4, b + 4); } I.push(0, 1, 2, 0, 2, 3); const e = 4 * N; I.push(e, e + 2, e + 1, e, e + 3, e + 2);
+  const u16 = (a) => Uint16Array.from(a, (x) => Math.round(x * 65535)), p = put(u16(P)), ix = put(Uint16Array.from(I)), nv = P.length / 3, x = P.filter((_, i) => i % 3 === 0);
+  const val = put(u16(x)), flat = put(new Uint16Array(nv)), d = put(Int16Array.from(P, (_, i) => (i % 3 === 2 ? 32767 * P[i - 2] ** 2 : 0)));
+  const mesh = (y) => ({ bb: [0, y, 0, 100, y + 10, 10], nv, nt: I.length / 3, p, i: ix, w: 2 }), c = (o) => ({ q: 'von Mises stress', u: 'MPa', lo: 0, hi: 500, limit: 500, limitName: 'yield', limits: { 1: 100 }, ...o });
+  const head = Buffer.from(JSON.stringify({ format: 'cvz', version: 1, title: 'Beam', units: 'mm', meshes: [mesh(0), mesh(30), mesh(60)], parts, results: [
+    c({ id: 'a', n: 'Full load', status: 'fails', verdict: 'Past yield at the tip.', amp: 10, look: [0, -1, 0.4], pins: [{ at: [100, 0, 10], t: 'tip: 600 MPa' }], reads: 'Peaks.', f: { 0: [...val, 0, 600], 1: [...flat, 200, 201] }, d: { 0: [...d, 1] } }),
+    c({ id: 'b', n: 'Half load', status: 'holds', verdict: 'Holds.', f: { 0: [...val, 0, 300], 1: [...flat, 50, 51] } })] }));
+  const h = Buffer.concat([head, Buffer.alloc((4 - head.length % 4) % 4, ' ')]), n = Buffer.alloc(4); n.writeUInt32LE(h.length); return Buffer.concat([Buffer.from('CVZ1'), n, h, ...blob]);
+}
+async function results() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (/shader|WebGL/i.test(m.text()) && m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+  await page.goto(`http://127.0.0.1:${PORT}/index.html?src=beam.cvz&ui=full&mode=public`); await page.waitForFunction(() => window.cadview?.viewer?.model);
+  const at = (p) => page.evaluate((p) => { const V = window.cadview.viewer, [x, y] = V.toScreen(new V.THREE.Vector3(...p)), r = V.canvas.getBoundingClientRect(), gl = V.canvas.getContext('webgl2'), k = V.canvas.width / r.width, c = new Uint8Array(4);
+    V.renderNow(); gl.readPixels(x * k, V.canvas.height - y * k, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, c); return { v: V.valueAt(x + r.left, y + r.top), c: [...c].slice(0, 3), x: x + r.left, y: y + r.top }; }, p);
+  const text = (q) => page.locator(q).innerText(), pick = (n) => page.locator('.cv-cases').getByRole('button', { name: n }).click();
+  await page.evaluate(() => window.cadview.viewer.setEdges(false));
+  const lo = await at([5, 0, 5]), mid = await at([50, 0, 5]), hi = await at([95, 0, 5]), red = (c) => c[0] > 1.8 * c[1] && c[0] > 1.8 * c[2], blue = (c) => c[2] > 1.3 * c[0];
+  check(Math.abs(lo.v - 30) < 2 && Math.abs(mid.v - 300) < 2 && Math.abs(hi.v - 570) < 2, `results: the value under the pointer is the file's (${[lo, mid, hi].map((q) => q.v?.toFixed(0))} for 30, 300, 570)`);
+  check(blue(lo.c) && !red(mid.c) && red(hi.c), `results: low is blue, past the limit is red (${lo.c} / ${mid.c} / ${hi.c})`);
+  await page.evaluate(() => window.cadview.viewer.view([0, -1, 1.2])); const soft = await at([50, 35, 10]); check(red(soft.c) && Math.abs(soft.v - 200) < 2, `results: a part of another metal goes red at its own limit (${soft.v?.toFixed(0)} against 100, ${soft.c})`);
+  const plain = await at([50, 65, 10]); check(plain.v === null && !red(plain.c) && !blue(plain.c), 'results: a part without values keeps its own colour');
+  await page.mouse.move(mid.x, 5); const m2 = await at([50, 0, 10]); await page.mouse.move(m2.x, m2.y + 4); await page.waitForTimeout(900); check(/^(29|30)\d MPa von Mises stress, (59|60) % of its limit/.test(await text('.cv-tip')), `results: the hover tip gives the value (${await text('.cv-tip')})`);
+  check(/^Fails/.test(await text('.cv-verdict')) && /Simulated, not tested/.test(await text('.cv-verdict')) && !/false|undefined|null/.test(await text('.cv-scale') + await text('.cv-res')) && /tip: 600 MPa/.test(await text('.cv-pins')), 'results: verdict, scale and labels are shown');
+  const y0 = (await at([100, 0, 10])).v; await page.locator('.cv-bend input').click(); const bent = await page.evaluate(() => window.cadview.viewer.state.bend); await page.locator('.cv-bend input').click(); check(bent && y0 !== undefined, 'results: the bending switches on and off');
+  await pick('Half load'); const half = await at([95, 0, 10]); check(Math.abs(half.v - 285) < 4 && /^Holds/.test(await text('.cv-verdict')) && !await page.locator('.cv-bend').count(), `results: another load case, its own values and verdict (${half.v?.toFixed(0)} for 285)`);
+  await pick('No colours'); const off = await at([95, 0, 10]); check(off.v === null && !await page.locator('.cv-scale').isVisible() && !await page.locator('.cv-verdict').count(), 'results: No colours shows the plain parts');
+  const s = await page.evaluate(() => { const V = window.cadview.viewer; V.setResult(1); const st = V.getState(); V.setResult(-1); V.setState(st); return V.state.result; }); check(s === 1, 'results: the load case is part of the view (links, saved views)');
+  await page.getByRole('button', { name: 'Parts', exact: true }).click(); await pick('Full load'); await page.waitForTimeout(200);
+  const over = await page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(); return b('.cv-side').top >= b('.cv-verdict').bottom && b('.cv-res').right <= b('.cv-tools').left; }); check(over, 'results: the parts list opens below the verdict, clear of the tools');
+  check(!errs.length, `results: no page or shader errors ${errs.join('; ')}`); await ctx.close();
+}
+
+// notes on the model, with a stand-in for the sketches server that can be switched off
+async function notes() {
+  const kept = [], sent = []; let up = true, posts = 0;
+  const pad = http.createServer((req, res) => {
+    const H = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Private-Network': 'true', 'Content-Type': 'application/json' }, u = new URL(req.url, 'http://x');
+    if (!up) return req.socket.destroy(); if (req.method === 'OPTIONS') { res.writeHead(204, H); return res.end(); }
+    let b = ''; req.on('data', (c) => { b += c; }).on('end', () => {
+      const r = b ? JSON.parse(b) : {}, js = (x) => { res.writeHead(200, H); res.end(JSON.stringify(x)); };
+      if (u.pathname === '/api/agents') return js([{ id: 'cad', name: 'CAD', default: true }]);
+      if (u.pathname === '/api/notes' && req.method === 'GET') return js(kept.filter((n) => n.model === u.searchParams.get('model') && !n.deleted));
+      if (u.pathname === '/api/notes') { posts++; const n = { ...r, k: kept.length + 1, id: 'm-' + (kept.length + 1), status: 'open', sent: null, replies: [], time: '2026-12-24 10:00', picture: !!r.picture, _jpg: (r.picture || '').length }; kept.push(n); return js(n); }
+      if (u.pathname === '/api/notes/send') { sent.push(r); for (const n of kept) if (r.ids.includes(n.id)) n.sent = { to: 'CAD', time: '2026-12-24 10:01', told: true }; return js({ ok: true, to: 'CAD', told: true }); }
+      if (u.pathname === '/api/notes/change') { const n = kept.find((x) => x.id === r.id); if (r.do === 'reply') n.replies.push({ by: 'owner', time: '10:02', text: r.text }); else if (r.do === 'delete' || r.do === 'restore') n.deleted = r.do === 'delete'; else n.status = r.do === 'done' ? 'done' : 'open'; return js(n); }
+      js([]);
+    });
+  }); await new Promise((r) => pad.listen(0, '127.0.0.1', r));
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(e.message));
+  const url = `http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&sketchpad=http://127.0.0.1:${pad.address().port}`, ready = async () => { await page.waitForFunction(() => window.cadview?.viewer?.model); await page.waitForTimeout(500); };
+  await page.goto(url); await ready();
+  const spot = (dx = 0) => page.evaluate((dx) => { const V = window.cadview.viewer, r = V.canvas.getBoundingClientRect(); for (let i = 0; i < 900; i++) { const x = r.left + r.width * (0.35 + dx + 0.1 * ((i * 0.618) % 1)), y = r.top + r.height * (0.45 + 0.3 * ((i * 0.37) % 1)), h = V.hitAt(x, y); if (h && h.it.p.a >= 1) return [x, y, h.it.p.n]; } }, dx);
+  const pin = () => page.evaluate(() => { const r = document.querySelector('.cv-notepin').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }), near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const p1 = await spot(); await page.mouse.click(p1[0], p1[1], { button: 'right' }); await page.getByRole('menuitem', { name: 'Write a note here' }).click();
+  await page.keyboard.type('Thinner here, fyi'); await page.getByRole('button', { name: 'Send to CAD' }).click(); await page.waitForTimeout(500);
+  const n = kept[0]; check(kept.length === 1 && n.text === 'Thinner here, fyi' && n.part && n.at.length === 3 && n._jpg > 5000 && sent[0]?.ids[0] === 'm-1' && !JSON.stringify(n.view).includes('undefined'), `notes: written, kept with its part, spot and picture, and sent (${n?.part}, ${n?.at})`);
+  check(near(await pin(), p1) < 3, 'notes: the pin sits on the spot');
+  await page.evaluate(() => { const V = window.cadview.viewer; V.view('front'); V.setExplode(0.5); }); await page.waitForTimeout(300);
+  const want = await page.evaluate((n) => { const V = window.cadview.viewer, it = V.items.find((i) => i.label === n.part || i.p.n === n.part), q = V.toScreen(new V.THREE.Vector3(...n.at).applyMatrix4(it.holder.matrixWorld)), r = V.canvas.getBoundingClientRect(); return [q[0] + r.left, q[1] + r.top]; }, n); check(near(await pin(), want) < 3 && near(want, p1) > 5, 'notes: the pin follows its part when the view turns and the model is pulled apart');
+  await page.getByRole('button', { name: 'Notes', exact: true }).click(); await page.getByRole('button', { name: '+ Write a note' }).click(); await page.mouse.click(30, 780); await page.waitForTimeout(150);
+  await page.evaluate(() => window.cadview.viewer.setExplode(0)); await page.evaluate(() => window.cadview.viewer.view('iso')); await page.waitForTimeout(200);
+  const p2 = await spot(0.12); await page.mouse.click(p2[0], p2[1]); await page.keyboard.type('Second'); await page.getByRole('button', { name: 'Send later' }).click(); await page.waitForTimeout(400);
+  check(kept.length === 2 && sent.length === 1 && !kept[1].sent, 'notes: a click beside the model does not cancel; Send later keeps without sending');
+  n.replies.push({ by: 'CAD', time: '10:03', text: 'It is 2 mm now.' }); await page.getByRole('button', { name: 'Notes', exact: true }).click(); await page.waitForTimeout(500);
+  check(await page.locator('.cv-mb sup.fresh').count() === 1 && await page.locator('.cv-noterow.fresh').count() === 1, 'notes: an answer is marked new');
+  await page.getByRole('button', { name: 'Send 1 to CAD' }).click(); await page.waitForTimeout(400); check(sent.length === 2 && sent[1].ids.join() === 'm-2', 'notes: the menu sends the ones not sent yet');
+  if (!await page.locator('.cv-noterow').first().isVisible()) await page.getByRole('button', { name: 'Notes', exact: true }).click(); await page.locator('.cv-noterow').last().click(); await page.waitForTimeout(300);
+  check(/It is 2 mm now/.test(await page.locator('.cv-notecard').innerText()) && !/false|null|undefined/.test(await page.locator('.cv-notecard').innerText()) && await page.locator('.cv-mb sup.fresh').count() === 0 && Math.abs(await page.evaluate(() => window.cadview.viewer.state.explode)) < 1e-9, 'notes: its card shows the answer, in the view it was written in');
+  await page.locator('.cv-notecard input').fill('Good, thanks'); await page.keyboard.press('Enter'); await page.waitForTimeout(500); check(n.replies.length === 2 && sent.length === 3, 'notes: an answer back is kept and sent');
+  await page.locator('.cv-notecard').getByRole('button', { name: 'Done' }).click(); await page.waitForTimeout(400); check(n.status === 'done' && await page.locator('.cv-notepin').count() === 1, 'notes: Done takes the pin away');
+  // answered and marked done in one go by the agent: the pin, the count and the list keep it until the answer is read
+  n.replies.push({ by: 'CAD', time: '10:09', text: 'Shipped in v5.' }); await page.getByRole('button', { name: 'Notes', exact: true }).click(); await page.waitForTimeout(500);
+  check(n.status === 'done' && await page.locator('.cv-notepin.fresh').count() === 1 && await page.locator('.cv-noterow.fresh').count() === 1 && await page.locator('.cv-mb sup.fresh').innerText() === '2', 'notes: an answer on a done note stays in sight until read');
+  await page.locator('.cv-noterow.fresh').click(); await page.waitForTimeout(300); const read1 = /Shipped in v5/.test(await page.locator('.cv-notecard').innerText()); await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+  check(read1 && await page.locator('.cv-notepin').count() === 1, 'notes: once read and closed, it goes away');
+  up = false; const p3 = await spot(); await page.mouse.click(p3[0], p3[1], { button: 'right' }); await page.getByRole('menuitem', { name: 'Write a note here' }).click(); await page.keyboard.type('Server away'); await page.locator('.cv-notecard .cv-primary').click(); await page.waitForTimeout(600);
+  const held = await page.evaluate(() => JSON.parse(localStorage.getItem('cadview.notes.waiting') || '[]').length); check(held === 1 && kept.length === 2 && await page.locator('.cv-notepin').count() === 1, 'notes: with the server away the note waits in the browser, its pin shown');
+  up = true; posts = 0; await page.reload(); await ready(); check(kept.length === 3 && kept[2].text === 'Server away' && posts === 1 && await page.evaluate(() => JSON.parse(localStorage.getItem('cadview.notes.waiting')).length) === 0, 'notes: it goes over once the server is back, once');
+  await page.goto(url.replace('&sketchpad=', '&mode=public&x=')); await page.waitForFunction(() => window.cadview?.viewer?.model); check(await page.locator('.cv-notes, .cv-notecard, .cv-mb[aria-label="Notes"]').count() === 0, 'notes: none of it on public pages');
+  check(!errs.length, `notes: no page errors ${errs.join('; ')}`); await ctx.close(); pad.close();
+}
+
+// no control ever shows the words null, undefined, false or NaN (append() writes them: three slips on 2026-12-23): every
+// panel and menu, open, in both modes, with and without versions, results and notes
+// 2026-12-24: near-black parts can be read on a dark page (and keep their colour on a light one and in pictures on
+// white); a menu taller than its room says there is more; a section turned off gives the camera back, unless it was turned
+async function darkLongAndCut() {
+  const ctx = await browser.newContext({ viewport: { width: 820, height: 440 }, colorScheme: 'dark' }), page = await ctx.newPage(), url = `http://127.0.0.1:${PORT}/index.html?src=black.cvz&ui=full&mode=public`;
+  const ready = () => page.waitForFunction(() => window.cadview?.viewer?.model); await page.goto(url); await ready();
+  // the middle of the part against the background, as drawn
+  const drawn = () => page.evaluate(() => { const v = window.cadview.viewer; v.renderNow(); const c = document.createElement('canvas'); c.width = v.canvas.width; c.height = v.canvas.height; const g = c.getContext('2d'); g.drawImage(v.canvas, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data, L = (i) => (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255, bg = L(0), far = []; for (let i = 0; i < d.length; i += 4) if (Math.abs(L(i) - bg) > 0.02) far.push(L(i)); far.sort((a, b) => a - b); return { bg, part: far[far.length >> 1] || bg }; });
+  const col = () => page.evaluate(() => { const it = window.cadview.viewer.items[0]; return '#' + it.sm.color.getHexString(window.cadview.viewer.THREE.LinearSRGBColorSpace); }), raw = await page.evaluate(() => '#' + new window.cadview.viewer.THREE.Color('#1a1c1f').getHexString(window.cadview.viewer.THREE.LinearSRGBColorSpace));
+  const dk = await drawn(), c1 = await col(); check(dk.part - dk.bg > 0.05 && c1 !== raw, `dark: a near-black part stands out from the background (${dk.part.toFixed(2)} on ${dk.bg.toFixed(2)})`);
+  await page.evaluate(() => window.cadview.snapshot({ style: 'shaded', scale: 1, background: '#ffffff' })); check(await col() === c1, 'dark: a picture on white leaves the colours on screen as they were');
+  await page.emulateMedia({ colorScheme: 'light' }); await page.reload(); await ready(); check(await col() === raw, 'light: the part keeps the colour from its file');
+  const B = (n) => page.locator(`.cv-mb[aria-label="${n}"]`), foot = page.locator('.cv-pop:not([hidden]) > .cv-foot');
+  await B('View').click(); const f1 = await foot.isVisible(); await page.evaluate(() => { const p = document.querySelector('.cv-pop:not([hidden])'); p.scrollTop = p.scrollHeight; }); await page.waitForTimeout(150); const f2 = await foot.isVisible(); await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(150); await B('View').click(); check(f1 && !f2 && !await foot.isVisible(), 'menus: a long one says to scroll until its end is in sight, a short one does not'); await page.keyboard.press('Escape');
+  const cam = () => page.evaluate(() => { const s = window.cadview.viewer.getState(); return JSON.stringify([s.q, s.t, s.d, s.o]); });
+  await page.evaluate(() => { const v = window.cadview.viewer; v.turn(0.4, 0.2); v.zoom(0.6); v.pan(20, 10); }); const was = await cam();
+  const key = async (k) => { await page.evaluate(() => window.cadview.viewer.canvas.focus()); await page.keyboard.press(k); };
+  await key('Alt+x'); await key('Alt+y'); const cut = await cam(); await B('View').hover(); await page.waitForTimeout(400); await page.mouse.move(400, 700); await page.waitForTimeout(500);       // the menu's little pictures go through a section of their own
+  await key('Alt+0'); check(cut !== was && await cam() === was, 'section: turned off, the view from before it is back');
+  await key('Alt+x'); await page.evaluate(() => window.cadview.viewer.turn(0.5, 0.1)); const mine = await cam(); await key('Alt+0'); check(await cam() === mine, 'section: turned since, the view stays yours');
+  await ctx.close();
+}
+
+// notes, sketches and saved views go by the design ("of"), not by the entry it is listed under
+async function splitDesign() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(), base = `http://127.0.0.1:${PORT}/index.html?src=split.json&ui=full&sketchpad=`, asked = [];
+  await page.route('http://127.0.0.1:9/**', (r) => { const u = new URL(r.request().url()); if (u.pathname === '/api/notes') asked.push(u.searchParams.get('model')); r.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*' }, contentType: 'application/json', body: '[]' }); });
+  await page.goto(base + DEAD); await page.waitForFunction(() => window.cadview?.viewer?.model);
+  await page.evaluate(() => { const s = window.cadview.viewer.getState(); localStorage.setItem('cadview.views./split.json#arm', JSON.stringify([{ n: 'Kept from before', s: { ...s, hide: [], see: [] }, img: '', at: 1 }])); });      // saved under the entry, before it had "of"
+  await page.reload(); await page.waitForFunction(() => window.cadview?.viewer?.model); await page.waitForTimeout(400); asked.length = 0;
+  const views = async () => { await page.locator('.cv-mb[aria-label="View"]').click(); await page.waitForTimeout(150); const n = await page.locator('.cv-sv', { hasText: 'Kept from before' }).count(); await page.keyboard.press('Escape'); return n; };
+  const go = async (id) => { await page.evaluate((id) => window.cadview.show(id), id); await page.waitForTimeout(400); }, a = await views(); await go('old'); const b = await views(); await go('other'); const c = await views();
+  check(a === 1 && b === 1 && c === 0, `split design: saved views are shared by its entries, older ones carried over, another design has none (${a} ${b} ${c})`);
+  check(asked.includes('The arm') && !asked.includes('Now') && !asked.includes('Earlier') && asked.at(-1) === 'Other', `split design: notes are asked for by its name (${[...new Set(asked)].join(', ')})`);
+  await go('old'); await page.evaluate(() => window.cadview.sketchMode()); await page.waitForFunction(() => window.cadview.sketch); const tip = page.locator('.cv-sk'); await tip.waitFor();
+  await page.evaluate(() => window.cadview.sketch.ready.catch(() => {})); check(await page.evaluate(() => window.cadview.sketch.model) === 'The arm', 'split design: its sketches are listed together');
+  await ctx.close();
+}
+
+async function strayWords() {
+  for (const q of ['src=examples/joint.cvz&mode=public', 'src=beam.cvz&mode=public', 'src=two-versions.json&mode=public', `src=beam.cvz&sketchpad=${DEAD}`, 'src=deep.cvz&mode=public']) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(); await page.goto(`http://127.0.0.1:${PORT}/index.html?ui=full&${q}`);
+    await page.waitForFunction(() => window.cadview?.viewer?.model);
+    const scan = () => page.evaluate(() => { const w = document.createTreeWalker(document.querySelector('.cv'), NodeFilter.SHOW_TEXT), out = []; for (let n; (n = w.nextNode());) if (/(^|[^a-z])(null|undefined|false|NaN|\[object)/i.test(n.data) && !/STYLE|SCRIPT/.test(n.parentNode.tagName)) out.push(n.parentNode.className + ': ' + n.data.slice(0, 40)); return out; });
+    const bad = await scan(); await page.getByRole('button', { name: 'Parts', exact: true }).click();
+    for (const b of await page.locator('.cv-mb').all()) if (await b.isVisible()) { await b.click(); await page.waitForTimeout(80); bad.push(...await scan()); await page.keyboard.press('Escape'); }
+    await page.evaluate(() => { const V = window.cadview.viewer; V.setSelection([{ k: 0, kind: 'part' }]); }); await page.keyboard.press('Shift+/'); await page.waitForTimeout(80); bad.push(...await scan());
+    check(!bad.length, `stray words: none in ${q.split('&').join(', ')} (${[...new Set(bad)].join('; ') || 'clean'})`); await ctx.close();
+  }
 }
 
 // thin walls: a ribbed block right behind a 1 mm cover, in a model a metre across, must not show through it, near or
@@ -358,6 +574,13 @@ try {
     thinWalls(),
     widths(),
     menus(),
+    layoutAndViews(),
+    results(),
+    notes(),
+    strayWords(),
+    groupTabs(),
+    splitDesign(),
+    darkLongAndCut(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);

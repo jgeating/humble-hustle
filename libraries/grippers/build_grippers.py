@@ -19,7 +19,7 @@ REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> rep
 FX = {"USD": 1.0, "CNY": 1 / 7.2, "RMB": 1 / 7.2, "EUR": 1.08, "GBP": 1.27, "JPY": 1 / 150, "INR": 1 / 84}
 CATEGORIES = {"parallel_electric", "parallel_pneumatic", "adaptive", "dexterous_hand", "vacuum", "magnetic", "soft", "other"}
 NUM_FIELDS = ["n_fingers", "dof", "joints", "stroke_mm", "grip_force_N", "grip_force_peak_N", "payload_kg", "closing_time_s", "mass_kg", "repeatability_mm", "voltage_V", "price_usd"]
-TEXT_FIELDS = ["family", "country", "comm", "interface", "sensing", "ip_rating", "open_source", "use",
+TEXT_FIELDS = ["seller_role", "work_notes", "family", "country", "comm", "interface", "sensing", "ip_rating", "open_source", "use",
                "thumb_opposable", "tactile", "backdrivable", "price_route", "price_date", "price_orig", "price_currency_orig", "notes"]
 PLAUSIBLE = {"n_fingers": (1, 6), "dof": (0, 30), "joints": (0, 40), "stroke_mm": (0.1, 2000), "grip_force_N": (0.1, 50000), "grip_force_peak_N": (0.1, 100000), "payload_kg": (0.001, 1000), "closing_time_s": (0.005, 30), "mass_kg": (0.005, 200), "repeatability_mm": (0.001, 5), "voltage_V": (3, 600), "price_usd": (1, 1_000_000)}
 COMMERCIAL = {"price_usd"}                           # fields that may differ between sellers without a conflict flag

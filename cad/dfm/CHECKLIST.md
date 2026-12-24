@@ -19,7 +19,7 @@ Fast way: `python cad/dfm/tools/draw_check.py part.step --draw z --min-r 1.6` pr
 | ☐ | Size along the draw axis ≤ a standard plate minus facing? Under the project's billet limit? | B1, B2 |
 | ☐ | Part height + tooling fits the machine's Z daylight? | S8 |
 | ☐ | Material removal ≤ 80 %? | B3 |
-| ☐ | Every internal corner along the draw axis has a radius ≥ 1.3 × the radius of the tool that reaches it? No sharp internal corners? | P1, L2 |
+| ☐ | Every internal corner along the draw axis has a radius of at least the tool's radius + 0.3 mm, for the tool that reaches it? No sharp internal corners? | P1, L2 |
 | ☐ | The deepest feature reachable at ≤ 4 D stick-out with the largest tool that fits? | T1, T3 |
 | ☐ | Floor radii 0 or a stocked bull-nose radius, and ≤ the plan radius? | P2 |
 | ☐ | Walls ≥ 1.5 structural, H / t ≤ 8 (≤ 15 with stepped finishing)? Floors ≥ 2? | W1–W4 |
@@ -47,7 +47,7 @@ One table per review, most costly first. Every finding has a fix that keeps the 
 ```markdown
 | ID | Sev | Conf | Part | Feature (where) | Rule | Measured → limit | Fix that keeps the packaging | Cost if it stays |
 |----|-----|------|------|-----------------|------|------------------|------------------------------|------------------|
-| F01 | blocker | high | L1A | 4 internal corners on the cavity floor (x ±17, z 88) | P1 | R 0 → R ≥ 4.5 | R5 plan fillet, Ø8 tool | Can't be cut |
+| F01 | blocker | high | L1A | 4 internal corners on the cavity floor (x ±17, z 88) | P1 | R 0 → R ≥ 4.3 | R5 plan fillet, Ø8 tool | Can't be cut |
 ```
 
 - **Conf:** high = measured on the exact solid; medium = sampled or inferred from the code; low = a guess about process or intent.

@@ -2,19 +2,19 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-9 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+10 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
 | space | status | drops | by | last | pages read | queries | new records | saturated last time |
 |---|---|---|---|---|---|---|---|---|
-| makers-asia | searched | 1 | gemini | 2026-12-18 | 16 | 3 | 13 | no |
 | shops | searched | 1 | gemini | 2026-12-18 | 12 | 3 | 11 | no |
-| handheld | searched | 3 | claude-subagent (claude-opus-5-6), gemini (antigravity) | 2026-12-22 | 80 | 6 | 41 | no |
-| leader-arms | searched | 3 | claude-subagent (claude-opus-5-6), gemini (antigravity) | 2026-12-22 | 80 | 7 | 57 | no |
-| wearables | searched | 3 | claude-subagent (claude-opus-5-6), gemini | 2026-12-22 | 108 | 15 | 54 | no |
-| vr-mocap | searched | 3 | claude-subagent (claude-opus-5-6), gemini | 2026-12-22 | 115 | 12 | 91 | no |
-| open-designs | searched | 2 | claude-subagent (claude-opus-5-6), gemini | 2026-12-22 | 34 | 3 | 17 | no |
+| makers-asia | searched | 2 | gemini, library@chatgpt (GPT-6) | 2026-12-23 | 22 | 6 | 13 | no |
+| handheld | searched | 4 | claude-subagent (claude-opus-5-6), gemini (antigravity), library@chatgpt (GPT-6) | 2026-12-23 | 89 | 13 | 41 | no |
+| leader-arms | searched | 4 | claude-subagent (claude-opus-5-6), gemini (antigravity), library@chatgpt (GPT-6) | 2026-12-23 | 93 | 16 | 57 | no |
+| wearables | searched | 4 | claude-subagent (claude-opus-5-6), gemini, library@chatgpt (GPT-6) | 2026-12-23 | 116 | 18 | 54 | no |
+| vr-mocap | searched | 4 | claude-subagent (claude-opus-5-6), gemini, library@chatgpt (GPT-6) | 2026-12-23 | 120 | 17 | 91 | no |
+| open-designs | searched | 3 | claude-subagent (claude-opus-5-6), gemini, library@chatgpt (GPT-6) | 2026-12-23 | 39 | 5 | 17 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -68,6 +68,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | docs.ultraleap.com | 403 | 2026-12-22 | 1 |
 | electronics.sony.com | 403 | 2026-12-22 | 1 |
 | en.nokov.com | 403 | 2026-12-22 | 1 |
+| fastumi.com | no connection for the checker, arXiv copy used | 2026-12-23 | 1 |
 | haptx.com | HTTP/2 protocol error on every request | 2026-12-22 | 1 |
 | knoxlabs.com | and manus-metagloves-pro-haptic: 429 during the check | 2026-12-22 | 1 |
 | lumosbot.tech | 504 again | 2026-12-22 | 2 |
@@ -85,6 +86,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | shop.stretchsense.com | 429 local_rate_limited | 2026-12-22 | 1 |
 | shop.wowrobo.com | 429 | 2026-12-22 | 1 |
 | sony.co.uk | 403 | 2026-12-22 | 1 |
+| store.trossenrobotics.com | 403 to the checker | 2026-12-23 | 1 |
+| swanky-sphere-ad1.notion.site | not accessible to the web reader | 2026-12-23 | 1 |
 | therobotreport.com | 403 | 2026-12-22 | 1 |
 | udexreal.com | 429 on the product page | 2026-12-22 | 1 |
 
@@ -96,18 +99,22 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ## How far each space went
 
-### makers-asia (searched)
-
-- **2026-12-18 · gemini · gemini_n_makers-asia_20261218**: 16 pages, 13 new records, saturated no. Covered Chinese, Japanese, Korean, and Singaporean data gloves, IMU mocap kits, force-feedback master arms, and handheld collectors, plus filled ROBOTIS OMY-L100.
-  Queries (3): Wuji Tech Wuji Glove 526 taxels EMF specs price Sharpa AE01 22-DOF 500 Hz · Noitom Perception Neuron Studio PN3 Virdyn mHand Pro VDSuit Full Sony mocopi Rebocap · RealMan GLN-RX75 GLN-RX71 Aloha Local Teleop Galaxea LEMO AgileX PiKA PRO
-
 ### shops (searched)
 
 - **2026-12-18 · gemini · gemini_n_shops_20261218**: 12 pages, 11 new records, saturated no. Covered direct card-checkout teleop arms, dual handheld kits, and LeRobot / Koch retail bundles across Trossen, Seeed, PartaBot, WowRobo, and Waveshare.
   Queries (3): Trossen WidowX AI Leader ALOHA Stationary Solo AI TRumi Dual store prices · Seeed Studio SO-ARM101 PartaBot SO-ARM101 WowRobo SO-ARM101 TwinArm Koch v1.1 prices · Waveshare RoArm-M2-S RoArm-M3-S leader-follower teleop prices
 
+### makers-asia (searched)
+
+- **2026-12-23 · library@chatgpt (GPT-6) · chatgpt_n_collectors-fill_20261223**: 6 pages, 0 new records, saturated no. No rate transferred to the four-camera C4. Under 300 g is a limit, not a mass. Ego 2.0 explicitly lacks spatial trajectory output. Older six-camera documentation does not establish support. Page counts are conservative and exclude search snippets.
+  Queries (3): Virdyn binocular VDEgo frame rate and C2 model identification · GenRobot DAS single-controller encoder feedback topics and jaw travel · GenRobot Ego 2.0 vs Ego 1 pose support, Orbbec EGO-D3B and GI Labs EGO2 headset weights
+- **2026-12-18 · gemini · gemini_n_makers-asia_20261218**: 16 pages, 13 new records, saturated no. Covered Chinese, Japanese, Korean, and Singaporean data gloves, IMU mocap kits, force-feedback master arms, and handheld collectors, plus filled ROBOTIS OMY-L100.
+  Queries (3): Wuji Tech Wuji Glove 526 taxels EMF specs price Sharpa AE01 22-DOF 500 Hz · Noitom Perception Neuron Studio PN3 Virdyn mHand Pro VDSuit Full Sony mocopi Rebocap · RealMan GLN-RX75 GLN-RX71 Aloha Local Teleop Galaxea LEMO AgileX PiKA PRO
+
 ### handheld (searched)
 
+- **2026-12-23 · library@chatgpt (GPT-6) · chatgpt_n_collectors-fill_20261223**: 9 pages, 0 new records, saturated no. For multi-rate devices the recorded motion stream is used, with aligned rates in the notes. ActiveUMI reports 30 Hz for a robot experiment. No separate handheld recording rate verified. Page counts are conservative and exclude search snippets.
+  Queries (7): ForceMimic ForceCapture equipped device weight · ViTaMIn gripper mass and ViTaMIn-B synchronized demonstration frequency · FastUMI raw T265 and video rate before alignment · FreeTacMan pose acquisition vs synchronized data · UMI-FT recorded pose and RGB frequency · YUBI original timestamped Quest controller frequency · ActiveUMI operator vs robot rate and original UMI GoPro settings
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-collectors_20261222**: 45 pages, 18 new records, saturated no. GenRobot, Orbbec, Maniformer, GI Labs, NVIDIA, Hugging Face, PiKA kits.
   Queries (2): UMI-style data collection gripper product 2026 Genrobot DAS · AgiBot MEgo data collection device
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-collectors_20261222**: 14 pages, 3 new records, saturated no. GenRobot's three controllers. Lumos still unreachable.
@@ -117,6 +124,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### leader-arms (searched)
 
+- **2026-12-23 · library@chatgpt (GPT-6) · chatgpt_n_collectors-fill_20261223**: 13 pages, 0 new records, saturated no. Verify C650 tare vs shop weight before publishing.  Multiple Waveshare product tables indexed with the same value. Direct page unavailable to the reader. Software defaults are specific to the cited configuration and are not hardware limits. Page counts are conservative and exclude search snippets.
+  Queries (9): Elephant Robotics C650 tare weight section II vs Americas store · Glide Teleoperation Leader Arm weight without stand · Waveshare RoArm M3 S robotic arm mass without clamp · ALOHA 2 project paper leader and follower recorded joint frequency · JoyLo BEHAVIOR Robot Suite recording rate Appendix A.4 · I2RT YAM-ABC-Reproduce passive YAM leader and bimanual station collection rate · LeRobot SO101Leader recording example FPS and record_loop · Enactic dora-openarm-data-collection leader timing for KER · Force Dimension device vs moving mass, Franka GELLO kit weight, ROBOTIS OMY and OMX camera vs joint frequency, Trossen Solo
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-collectors_20261222**: 35 pages, 26 new records, saturated no. Haptic master arms (Force Dimension, Haption, 3D Systems) added; pictures for leader arms that had none.
   Queries (2): HopeJR LeRobot exoskeleton glove · NuExo exoskeleton
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-collectors_20261222**: 16 pages, 4 new records, saturated no. No mass found in any of Force Dimension's six spec sheets.
@@ -126,6 +135,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### wearables (searched)
 
+- **2026-12-23 · library@chatgpt (GPT-6) · chatgpt_n_collectors-fill_20261223**: 8 pages, 0 new records, saturated no. 30 Hz is the resampling rate, not a published raw capture frequency. No inference from actuator count, wrist-only tracking, motor frequency or package mass. Page counts are conservative and exclude search snippets.
+  Queries (3): RealDexUMI tables 1 and 4 device mass and recorded hand state · Fourier GR-3 teleoperation recorded joint list and data conversion section 6.4 · WEART closure and abduction, StretchSense hand vs wrist channels, Linker MCG mass, Sharpa AE01 mass, bHaptics DK3 mass, AirExo recording rate
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-collectors_20261222**: 60 pages, 33 new records, saturated no. MANUS re-read: nothing new to add, range complete.
   Queries (4): Daimon DM-EXton2, PaXini, Udexreal gloves · StretchSense robotics glove · Genesis AI glove · MaxGlove
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-collectors_20261222**: 30 pages, 5 new records, saturated no. LinkerBot's four gloves and Fourier's exoskeleton added; prices for MANUS and SenseGlove.
@@ -135,6 +146,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### vr-mocap (searched)
 
+- **2026-12-23 · library@chatgpt (GPT-6) · chatgpt_n_collectors-fill_20261223**: 5 pages, 0 new records, saturated no. 251 kg exceeds the generic 100 kg plausibility threshold. Manufacturer explicitly lists 251 kg twice. Ignored parcel weights and radio frequencies. A standalone camera has no fixed count of tracked joints. Page counts are conservative and exclude search snippets.
+  Queries (5): Vicon Valkyrie Reference Guide camera weights with strobe · Miqus Hybrid 2026 product information weight · Shadow Robot complete system mass without ballast · Apple Vision Pro native hand tracking frequency in developer presentation · HTC tracker pose rate, Rokoko worn vs shipping weights, Perception Neuron complete suit weight, Unitree PICO capture axes
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-collectors_20261222**: 55 pages, 50 new records, saturated no. Head-worn first-person recorders are a new, fast-growing group; optical cameras flagged as borderline scope.
   Queries (6): Meta Quest 3 specifications · OptiTrack PrimeX specifications · VIVE Tracker 3.0 · Leap Motion Controller 2 · Xsens body model joints · Project Aria Gen 2
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-collectors_20261222**: 45 pages, 29 new records, saturated no. OptiTrack and Qualisys ranges now complete apart from colour and special-purpose cameras; all are flagged as borderline scope.
@@ -144,6 +157,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### open-designs (searched)
 
+- **2026-12-23 · library@chatgpt (GPT-6) · chatgpt_n_collectors-fill_20261223**: 5 pages, 0 new records, saturated no.  Page counts are conservative and exclude search snippets.No DexUMI weight copied from the RealDexUMI comparison table. 
+  Queries (2): GELLO official run_env.py default rate and control_utils.py recording loop · ARCap hand recording channels, DexUMI own device mass, NuExo timing
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-collectors_20261222**: 20 pages, 8 new records, saturated no. Pictures for 14 research rigs that had none.
 - **2026-12-18 · gemini · gemini_n_open-designs_20261218**: 14 pages, 9 new records, saturated no. Covered open-source handhelds, haptic gloves, isomorphic exoskeletons, and low-cost leader arms with published BOMs, plus filled DexUMI and ALOHA.
   Queries (3): Dobb-E The Stick arXiv:2311.16098 BOM DOGlove arXiv:2502.07730 HOMIE arXiv:2502.13013 · ACE arXiv:2408.11805 ACE-F arXiv:2511.20887 JoyLo arXiv:2503.05555 FACTR arXiv:2502.17432 DexWild arXiv:2505.07813 · TheRobotStudio SO-ARM100 leader BOM servos

@@ -95,7 +95,7 @@ export async function snapshot(v, o = {}) {
   // 4. the shading
   const out = document.createElement('canvas'); out.width = W; out.height = H;
   const ctx = out.getContext('2d', { willReadFrequently: true });
-  scene.background = new THREE.Color(transparent ? '#ffffff' : bg); renderer.toneMapping = tmWas;
+  scene.background = new THREE.Color(transparent ? '#ffffff' : bg); v.tint?.(); renderer.toneMapping = tmWas;
   if (style === 'lines') { ctx.fillStyle = transparent ? '#ffffff' : bg; ctx.fillRect(0, 0, W, H); }
   else {
     const mw = items.map((it) => it.mesh.material), cw2 = items.map((it) => it.cap.material);
@@ -112,7 +112,7 @@ export async function snapshot(v, o = {}) {
     items.forEach((it, k) => { it.mesh.material = mw[k]; it.cap.material = cw2[k]; });
   }
   for (const m of made) m.dispose();
-  scene.background = bgWas; renderer.toneMapping = tmWas; renderer.outputColorSpace = csWas;
+  scene.background = bgWas; v.tint?.(); renderer.toneMapping = tmWas; renderer.outputColorSpace = csWas;
   for (const x of hid) x.visible = true;
   if (o.ortho) v.place();
   else { Object.assign(cam, { left: saved.l, right: saved.r, top: saved.t, bottom: saved.b }); if (saved.a) cam.aspect = saved.a; cam.updateProjectionMatrix(); }

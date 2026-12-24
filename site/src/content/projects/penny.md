@@ -22,8 +22,8 @@ Penny is an electric platform you stand on and steer by shifting your weight. Al
 </div>
 </div>
 
-<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/vid/penny-v4-ride-poster.jpg" aria-label="Josh riding Penny v4 on a running track: fast passes, hard leans and a spin on the spot" width="1280" height="720">
-  <source src="/projects/vid/penny-v4-ride.mp4" type="video/mp4" />
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/vid/penny-v4-turns-poster.jpg" aria-label="Josh riding Penny v4: fast loops around a chair on a basketball court at night, quick changes of direction, and a run at the camera on a running track" width="1280" height="720">
+  <source src="/projects/vid/penny-v4-turns.mp4" type="video/mp4" />
 </video>
 
 *Josh riding the current version, v4, December 2026. No sound.*
@@ -31,11 +31,13 @@ Penny is an electric platform you stand on and steer by shifting your weight. Al
 <div class="pn-split">
 <div>
 
-## Try it: stand on the pads
+## Seen from underneath
 
-Drag the green dots, or use the sliders, to move the pressure under each foot. The orange arrows show the motion you’re asking for, and the wheels turn to make it.
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/vid/penny-v3-underneath-poster.jpg" aria-label="Penny v3 standing on its edge with the underside facing the camera: all four wheels turn together to point in a new direction" width="720" height="800">
+  <source src="/projects/vid/penny-v3-underneath.mp4" type="video/mp4" />
+</video>
 
-<div class="pn-box"><div class="pn-pads"></div><p class="pn-note">Uses the robot’s own formulas for reading your feet. Arrow lengths are only a guide.</p></div>
+*The previous version, v3, stood on its edge in 2023. All four wheels steer together. v3 turned them with belts; on v4 the motors do it directly.*
 
 </div>
 <div>

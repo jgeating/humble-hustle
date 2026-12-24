@@ -101,11 +101,19 @@ one counts as a plane), and edges cannot be picked.
 
 **Right-click** on the model: hide, show only, select the whole part, section through this face, look at this face.
 
-**Toolbar** over the view: **View** (standard views, fit, look at the selected face, square up, parallel),
-**Section** (X, Y, Z, flip, position slider and a typed position, through the selected face, the file's presets),
-**Display** (edges, photo rendering, changes, explode), **Measure**, **Snapshot**, **Sketch**. In the corner: light
-and dark, hover tips on/off (remembered by the browser) and the shortcuts. Tips explain each button and, when the
-pointer rests on the model, say what is under it.
+**Layout.** The model has the whole page. Top left, a small chip: **Parts** (opens the parts list; this browser
+remembers it), the title (its tip says when, what and how big), the version and **Changes**. Top right, one strip of
+icons: **View**, **Section** (X, Y, Z, flip, position slider and a typed position, through the selected face, the file's
+presets), **Display** (edges, photo rendering, changes, explode), **Pose** (files with joints), **Measure**, **Sketch**,
+**Snapshot**, **More** (dark, hover tips, shortcuts) and **Full screen**. Menus open when the mouse rests on an icon and
+close when it leaves; a click, or using the menu, keeps one open. Tips explain each button and, when the pointer rests on
+the model, say what is under it.
+
+**Saved views** (top of the View menu). Pictures to click: suggestions worked out from the parts (Covers off, when parts
+or groups are named cover, shell, textile and the like; Cut in half; Pulled apart), then your own. **Save this view**
+keeps the camera, section, explode, hidden and see-through parts and pose under a name, in this browser, per model (its file, or its entry in
+a list, so two pages' models of the same name stay apart).
+Parts are kept by name, so a saved view works across a model's versions.
 
 **View cube** (top right, as in Fusion and Onshape): click a face to look straight at it, an edge to look from
 between its two faces, a corner for that isometric view; drag the cube to turn the model; the house goes home
@@ -133,12 +141,13 @@ widgets on the site get unless the tag says `mode="internal"`.
 **Undo** for showing and hiding: Ctrl+Z (Ctrl+Y or Ctrl+Shift+Z redoes), or the arrows above the parts tree. Every
 hide, show, isolate and see-through counts, from any button, menu or key, so a part hidden by mistake comes back.
 
-**Parts tree** (left; ☰ on a phone): every level of the assembly, from the Compound labels in build123d. The eye
+**Parts tree** (the Parts button): every level of the assembly, from the Compound labels in build123d. The eye
 shows or hides a part or a whole subassembly; a half-open eye means some of it is hidden. A click on a name selects
 it (Shift-click adds), hovering lights it up in the view, **only** shows just that. Repeated names are numbered
 `<1>`, `<2>`, as in Onshape. Levels are drawn only when opened, and a search box appears on bigger assemblies, so
-thousands of parts stay quick.
+thousands of parts stay quick. The search takes words in any order, from the part's name and its groups.
 
+- Turning a section off gives back the camera from before it, unless the model was turned while cut.
 - Sections keep the side the normal points to and look at it from the other side, in parallel projection, with filled
   cut faces and the cut outline drawn heavier than the edges.
 - Changes: what is new or different from the version before, green; what it replaced, red. Works across live
@@ -147,6 +156,26 @@ thousands of parts stay quick.
   the file, else away from the middle).
 - The address keeps the view (`#view=...`): copy it to send someone exactly what you see.
 - Drop a `.cvz`, `.stl` or `.json` file on the view to open it.
+
+### Simulation results
+
+A file with `results` (FORMAT.md) gets a button per load case under the title. The part is coloured by its value, red past
+its limit; a card gives the verdict, what was solved and when; the scale is at the bottom; labelled points mark the places
+that matter; resting the pointer on the part gives the number there and its share of the limit. **Show the bending** draws
+the movement enlarged. **No colours** goes back to the plain parts. The load case is part of view links and saved views.
+From Python: `cadview/results.py` (`surface`, `from_vtu`, `case`), then `save(items, path, results=[...])`.
+
+### Notes on the model
+
+Internal mode only. Right-click a spot and **Write a note here**, or **Notes** (the pin on the strip) › **+ Write a note** and
+click the spot. **Send** hands it to the agent at once; **Send later** keeps it, and the menu sends several together. The agent
+gets the words, the part, the point and the way its face looks in mm, the version, and a picture with the spot ringed. Its
+answer shows on the pin (a blue dot) and in the card, where you can answer back, mark it **Done** or go to the view it was
+written in. Pins follow their part when the model is posed, pulled apart or a later version opens. The sketches server keeps
+notes for good (`cadview/notes.py`, `<root>/notes/`); when it cannot be reached they wait in the browser and go over later.
+
+Agents read and answer with `python -m cadview notes --root SKETCHES_DIR [ID] [--reply "..."] [--done] [--by NAME]`. An agent's
+entry in `agents.json` can have a `notify` command that tells it, since a mailbox alone reaches only an agent watching it.
 
 ### Kinematics, posing, the two trees
 
@@ -188,6 +217,8 @@ browser ("In this browser" in its toolbar); they move to the server's folder the
 
 Clicking a face selects its part: the part lights faintly and the face strongly, since the face is what measuring
 uses. The sun/moon button switches light and dark over the page's or the system's choice; the browser remembers it.
+On a dark background near-black parts are drawn as a mid grey, so their shape can be read; pictures on white, light
+mode and photo mode keep the file's colours.
 
 ## Big models
 
@@ -283,7 +314,8 @@ From code: `import { mountApp, createViewer, snapshot, parse } from './dist/cadv
 the bare engine (no controls) with the API listed at the end of `src/viewer.js`.
 
 Several versions of several models: give `src` an index file,
-`{"models": [{"id", "title", "versions": [{"v", "file", "name", "note", "time", "thumb"}]}]}`; the page shows a tab per model
+`{"models": [{"id", "title", "versions": [{"v", "file", "name", "note", "time", "thumb"}]}]}`; an entry's optional
+`"of"` names the design it belongs to, so entries that split one design share its notes, sketches and saved views; the page shows a tab per model
 and the versions strip (the view stays put). Pages should load the bundle by its hash (`npm run build` stamps
 `index.html`; for a copy elsewhere, `node scripts/stamp.mjs page.html`) so a refresh never pairs a new page with an old
 cached bundle.

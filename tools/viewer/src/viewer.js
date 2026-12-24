@@ -27,7 +27,7 @@ function welded(P, I) {
 // of the group's first), and each group gets its own copy of the point with their averaged normal. Flat faces stay
 // flat, a cylinder meshed as facets reads as round, and points are copied only at creases, so the geometry stays
 // indexed and small (about a quarter of the memory of three corners per triangle: big assemblies fit).
-export function shaded(P, I0, faces = null) {
+export function shaded(P, I0, faces = null, from = null) {      // from: a list that gets, for each point drawn, the file's point it is a copy of
   const I = welded(P, I0);
   const nt = I.length / 3, nv = P.length / 3, fn = new Float32Array(nt * 3), un = new Float32Array(nt * 3), COS = Math.cos(35 * PI / 180);
   for (let t = 0; t < nt; t++) {
@@ -80,7 +80,7 @@ export function shaded(P, I0, faces = null) {
     if ((n + seed.length) * 3 > pos.length) { const grow = (a) => { const b = new Float32Array(a.length * 2); b.set(a); return b; }; pos = grow(pos); nor = grow(nor); }
     for (let g = 0; g < seed.length; g++) {
       const x = sum[3 * g], y = sum[3 * g + 1], z = sum[3 * g + 2], l = Math.hypot(x, y, z) || 1, o = 3 * n++;
-      pos[o] = P[3 * v]; pos[o + 1] = P[3 * v + 1]; pos[o + 2] = P[3 * v + 2]; nor[o] = x / l; nor[o + 1] = y / l; nor[o + 2] = z / l;
+      pos[o] = P[3 * v]; pos[o + 1] = P[3 * v + 1]; pos[o + 2] = P[3 * v + 2]; nor[o] = x / l; nor[o + 1] = y / l; nor[o + 2] = z / l; from?.push(v);
     }
   }
   const g = new THREE.BufferGeometry();
@@ -97,14 +97,18 @@ function lines(arr) { return new THREE.LineSegmentsGeometry().setPositions(arr);
 
 const EMPTY = new THREE.LineSegmentsGeometry();
 
+// the results scale, low to high, and past the limit
+export const RAMP = ['#2c4a9a', '#3b7dc4', '#4fb0c6', '#7cc79a', '#c5dc7a', '#f2e36b', '#f5b14c', '#ee8a3a'], OVER = '#b3122e';
+
 function geometries(model) {
   if (model._g) return model._g;
   return (model._g = model.meshes.map((m) => {
     // mesh creases (when the file has no CAD edges) are found only when edges are first shown: slow on big meshes
     let edges = m.edges ? lines(m.edges) : null;
     const edgesOf = () => edges || (edges = (() => { const flat = new THREE.BufferGeometry(); flat.setAttribute('position', new THREE.BufferAttribute(m.pos, 3));
-      flat.setIndex(new THREE.BufferAttribute(m.idx, 1)); m.crease = new THREE.EdgesGeometry(flat, 30).attributes.position.array; return lines(m.crease); })());
-    return { geom: shaded(m.pos, m.idx, m.faces), edgesOf, soft: m.soft ? lines(m.soft) : null };
+      flat.setIndex(new THREE.BufferAttribute(m.idx, 1)); m.crease = new THREE.EdgesGeometry(flat, m.res ? 50 : 30).attributes.position.array; return lines(m.crease); })());
+    const from = m.res ? [] : null;
+    return { geom: shaded(m.pos, m.idx, m.faces, from), from, edgesOf, soft: m.soft ? lines(m.soft) : null };
   }));
 }
 
@@ -170,8 +174,8 @@ export function createViewer(host, opts = {}) {
   // CAD lighting: a key light above-left of the eye and a soft fill from the other side, both moving with the camera,
   // over a dimmer sky/ground fill, so curved faces shade from light to dark and read as round (the old even fill
   // made housings look flat). Photo mode has its own (setPhoto).
-  const LIGHT = { hemi: 0.5 * PI, sun: 0.85 * PI, fill: 0.25 * PI };
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x555a60, LIGHT.hemi), sun = new THREE.DirectionalLight(0xffffff, LIGHT.sun), fill = new THREE.DirectionalLight(0xdfe8ff, LIGHT.fill);
+  const LIGHT = { hemi: 0.52 * PI, sun: 0.72 * PI, fill: 0.2 * PI };   // together just under white for a white part square to the light: brighter burnt the pale covers out
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x6b6660, LIGHT.hemi), sun = new THREE.DirectionalLight(0xfffaf3, LIGHT.sun), fill = new THREE.DirectionalLight(0xdfe8ff, LIGHT.fill);
   scene.add(hemi, sun, sun.target, fill, fill.target);
   renderer.shadowMap.type = THREE.PCFSoftShadowMap; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
   const clip = new THREE.Plane(new V3(0, 0, -1), 1e9);
@@ -188,6 +192,26 @@ export function createViewer(host, opts = {}) {
         q = projectionMatrix * q; gl_Position.z = q.z / q.w * gl_Position.w; }`); };
     return m;
   };
+  // Simulation results (FORMAT.md): the part's colour is its value on the scale lo to hi, dark blue to orange, and red
+  // past the limit. Light only shades it a little, so a colour can be read against the scale beside the view.
+  // One material per limit: parts of two metals go red at their own.
+  const resU = { lo: { value: 0 }, hi: { value: 1 }, amp: { value: 0 } }, resMats = new Map();
+  function resMat(limit) {
+    if (resMats.has(limit)) return resMats.get(limit);
+    const mat = std({ color: '#ffffff', metalness: 0, roughness: 0.8 }), resBase = mat.onBeforeCompile; resMats.set(limit, mat);
+    mat.customProgramCacheKey = () => 'cv-result';
+    mat.onBeforeCompile = (sh) => {
+    resBase(sh); Object.assign(sh.uniforms, { rLo: resU.lo, rHi: resU.hi, rLim: { value: limit }, rAmp: resU.amp });
+    sh.vertexShader = 'attribute float rv; attribute vec3 rd; uniform float rAmp; varying float vRv;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRv = rv; transformed += rAmp * rd;');
+    const n = RAMP.length - 1, hex = (c) => { const k = new THREE.Color(c); return `vec3(${[k.r, k.g, k.b].map((x) => x.toFixed(5)).join()})`; };
+    sh.fragmentShader = `uniform float rLo, rHi, rLim; varying float vRv;
+      vec3 ramp( float t ) { vec3 c = ${hex(RAMP[0])}; ${RAMP.slice(1).map((c, i) => `c = mix( c, ${hex(c)}, clamp( t * ${n}.0 - ${i}.0, 0.0, 1.0 ) );`).join(' ')} return c; }
+      ` + sh.fragmentShader.replace('#include <opaque_fragment>', `{ float lit = clamp( dot( outgoingLight, vec3( 0.3333 ) ), 0.0, 1.0 );
+        outgoingLight = ( vRv > rLim ? ${hex(OVER)} : ramp( clamp( ( vRv - rLo ) / ( rHi - rLo ), 0.0, 1.0 ) ) ) * mix( 0.62, 1.04, lit ); }
+      #include <opaque_fragment>`);
+    };
+    return mat;
+  }
   const dpr = () => renderer.getPixelRatio();
   // Lines lie on their faces, and the edge polylines and the faceted faces are sampled at different points, so a line
   // would dip in and out of its face (dashed). Each line is drawn a little towards the eye: about three pixels' worth at
@@ -223,6 +247,8 @@ export function createViewer(host, opts = {}) {
 
   const S = { under: false,           // everything a view link or a reset needs
     edges: opts.edges !== false, tangent: opts.tangent === true, photo: false, ortho: false, explode: 0,
+    bend: false,           // its bending drawn, enlarged
+    result: -1,            // the simulation load case shown on the parts, by number; -1: none, the parts' own colours
     axis: 'off', normal: new V3(1, 0, 0), at: 0, flip: false, preset: -1,
   };
   const cam = { target: new V3(), dist: 100, q: new THREE.Quaternion(), R: 50, C: new V3() };     // C, R: the model's middle and radius
@@ -237,9 +263,21 @@ export function createViewer(host, opts = {}) {
   function theme() {
     const css = getComputedStyle(host), get = (n, d) => css.getPropertyValue(n).trim() || d;
     scene.background = new THREE.Color(opts.background || get('--cv-view', '#dfe3e8'));
-    edgeMat.color.set(get('--cv-edge', '#2b3033')); softMat.color.set(get('--cv-soft-edge', '#9aa3a8')); cutMat.color.set(get('--cv-cut', '#000000')); dirty = true;
+    edgeMat.color.set(get('--cv-edge', '#2b3033')); softMat.color.set(get('--cv-soft-edge', '#9aa3a8')); cutMat.color.set(get('--cv-cut', '#000000')); tint();
   }
-  theme();
+  // Near-black parts on a dark background: drawn as a mid grey of the same hue, darker parts still darker, so their
+  // shape and outlines can be read. Colours from LIFT up are as in the file, and so is everything on a light background,
+  // in photo mode and in pictures on white (snapshot.js calls this again after changing the background).
+  const LIFT = 0.42, FLOOR = 0.27, lum = (c) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+  function shade(hex, dark) {
+    const c = new THREE.Color(hex), L = lum(c); if (!dark || L >= LIFT) return c;
+    const up = FLOOR + L * (LIFT - FLOOR) / LIFT - L; return c.setRGB(Math.min(1, c.r + up), Math.min(1, c.g + up), Math.min(1, c.b + up));
+  }
+  function tint() {
+    const dark = lum(scene.background) < 0.25;
+    for (const it of items) { it.sm.color.copy(shade(it.p.c, dark)); it.capMat.color.copy(shade(it.p.c, dark && !S.photo)).multiplyScalar(0.92); if (S.photo) it.capMat.color.convertSRGBToLinear(); }
+    dirty = true;
+  }
 
   // ---- photorealistic mode
   let envTex = null;
@@ -268,8 +306,8 @@ export function createViewer(host, opts = {}) {
       if (on && !it.pm) it.pm = photoMat(it.p);
       it.base = on ? it.pm : it.sm; if (it.mat !== addMat) it.mat = it.base; it.mesh.material = it.mat;
       it.mesh.castShadow = it.mesh.receiveShadow = on && it.p.a >= 1;
-      it.capMat.color.copy(it.capSrgb); if (on) it.capMat.color.convertSRGBToLinear();
     }
+    tint();
     scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; });
     apply(); place();
   }
@@ -368,11 +406,12 @@ export function createViewer(host, opts = {}) {
     cam.dist = Math.max(D, 1e-3); place();
   }
   // Look square at the cut from the side that was cut away, in parallel projection.
+  let beforeCut = null, cutQ = null;       // the camera before the section, and how faceCut turned it
   function faceCut(refit = false) {
     const back = clip.normal.clone().negate(), right = new V3(), up = new V3();
     if (Math.abs(back.z) < 0.7) { up.set(0, 0, 1); right.crossVectors(up, back).normalize(); up.crossVectors(back, right); }
     else { up.set(0, 1, 0); right.crossVectors(up, back).normalize(); up.crossVectors(back, right); }
-    basis(right, up, back); S.ortho = true; if (refit) fitBox(); else place();
+    basis(right, up, back); cutQ = cam.q.clone(); S.ortho = true; if (refit) fitBox(); else place();
   }
 
   // ---- model
@@ -409,16 +448,14 @@ export function createViewer(host, opts = {}) {
       line.frustumCulled = false; line.renderOrder = 1; if (soft) { soft.frustumCulled = false; soft.renderOrder = 1; }      // after the solid faces they lie on
       const sb = new THREE.Mesh(g.geom, stBack), sf = new THREE.Mesh(g.geom, stFront), ko = (p.t ? k + m.parts.length : k) * 3;   // t: filled after the rest (a tapped part's teeth over a plain screw)
       sb.renderOrder = ko + 1; sf.renderOrder = ko + 2;
-      const capSrgb = new THREE.Color(p.c).multiplyScalar(0.92);
-      const capMat = new THREE.MeshBasicMaterial({ color: capSrgb.clone(), transparent: p.a < 1, opacity: p.a < 1 ? 0.3 : 1, depthWrite: p.a >= 1,
+      const capMat = new THREE.MeshBasicMaterial({ color: p.c, transparent: p.a < 1, opacity: p.a < 1 ? 0.3 : 1, depthWrite: p.a >= 1,
         stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc, stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp,
         stencilZPass: THREE.ReplaceStencilOp, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2, side: THREE.DoubleSide, toneMapped: false });
-      if (S.photo) capMat.color.convertSRGBToLinear();
       const cap = new THREE.Mesh(capGeom, capMat); cap.renderOrder = ko + 3; cap.onAfterRender = (r) => r.clearStencil(); cap.frustumCulled = false;
       inner.add(mesh, line, sb, sf); if (soft) inner.add(soft); holder.add(inner); root.add(holder); capRoot.add(cap);
       let lo = new V3(Infinity, Infinity, Infinity), hi = new V3(-Infinity, -Infinity, -Infinity);
       for (let j = 0; j < world.length; j += 3) { lo.min(new V3(world[j], world[j + 1], world[j + 2])); hi.max(new V3(world[j], world[j + 1], world[j + 2])); }
-      items.push({ k, p, g, holder, inner, mesh, line, soft, sb, sf, cap, capMat, capSrgb, mat: use, base: use, sm, pm, world, idx: m.meshes[p.m].idx, src: m.meshes[p.m],
+      items.push({ k, p, g, holder, inner, mesh, line, soft, sb, sf, cap, capMat, mat: use, base: use, sm, pm, world, idx: m.meshes[p.m].idx, src: m.meshes[p.m],
         center: lo.clone().add(hi).multiplyScalar(0.5), lo, hi, off: new V3(),
         on: keepView && was.has(p.n) ? was.get(p.n) : p.o !== 0 });       // o: 0 = a part that starts hidden
     });
@@ -428,7 +465,7 @@ export function createViewer(host, opts = {}) {
     // when its g group also has a part on that parent (FORMAT.md, Kinematics).
     const onBody = new Set(items.map((it) => it.p.g + '\n' + (it.body?.n ?? '')));
     for (const it of items) { const up = it.body?.parent; it.listedWith = up && it.p.g && onBody.has(it.p.g + '\n' + up.n) ? up : it.body; }
-    poseBodies();
+    tint(); poseBodies();
     root.updateMatrixWorld(true);
     const all = new THREE.Box3(); for (const it of items) { all.expandByPoint(it.lo); all.expandByPoint(it.hi); }
     if (all.isEmpty()) all.set(new V3(-1, -1, -1), new V3(1, 1, 1));
@@ -437,8 +474,9 @@ export function createViewer(host, opts = {}) {
     cam.C.copy(asmCenter); cam.R = size / 2;          // the whole model, hidden parts too: the clip planes never cut a part you show
     capGeom.dispose(); capGeom = new THREE.PlaneGeometry(size * 3, size * 3); for (const it of items) it.cap.geometry = capGeom;
     lineMax = 0.06 * ({ m: 0.001, cm: 0.1, in: 1 / 25.4, inch: 1 / 25.4 }[m.units] || 1);
-    model = m; m._tris = m.parts.reduce((a, p) => a + (m.meshes[p.m]?.idx.length || 0) / 3, 0);
-    if (!keepView) { S.axis = 'off'; S.preset = -1; S.explode = 0; apply(); view('iso'); }
+    model = m; S.result = m.results?.length ? Math.min(keepView && S.result >= 0 ? S.result : 0, m.results.length - 1) : -1; if (S.result >= 0) setResult(S.result);
+    m._tris = m.parts.reduce((a, p) => a + (m.meshes[p.m]?.idx.length || 0) / 3, 0);
+    if (!keepView) { beforeCut = null; S.axis = 'off'; S.preset = -1; S.explode = 0; apply(); view('iso'); }
     else apply();
     emit('load', m);
   }
@@ -486,14 +524,42 @@ export function createViewer(host, opts = {}) {
     it.seeM?.dispose(); it.seeFor = it.mat;
     it.seeM = it.mat.clone(); Object.assign(it.seeM, { transparent: true, opacity: 0.15, depthWrite: false }); return it.seeM;
   }
+  // ---- simulation results
+  const limitOf = (it) => { const c = model.results[S.result]; return c.limits?.[it.p.m] ?? c.limit ?? 1e30; };
+  const resultOn = (it) => S.result >= 0 && !!it.src.res?.[S.result];
+  function setResult(i) {
+    const c = model?.results?.[i]; S.result = c ? i : -1;
+    if (c) {
+      resU.lo.value = c.lo; resU.hi.value = c.hi;
+      const done = new Set();
+      for (const it of items) {
+        const val = it.src.res?.[i], g = it.g; if (!val || done.has(g)) continue; done.add(g);
+        const a = g.geom.getAttribute('rv') || g.geom.setAttribute('rv', new THREE.BufferAttribute(new Float32Array(g.from.length), 1)).getAttribute('rv');
+        for (let k = 0; k < g.from.length; k++) a.array[k] = val[g.from[k]]; a.needsUpdate = true;
+        const d = g.geom.getAttribute('rd') || g.geom.setAttribute('rd', new THREE.BufferAttribute(new Float32Array(3 * g.from.length), 3)).getAttribute('rd'), mv = it.src.mov?.[i];
+        for (let k = 0; k < g.from.length; k++) for (let j = 0; j < 3; j++) d.array[3 * k + j] = mv ? mv[3 * g.from[k] + j] : 0; d.needsUpdate = true;
+      }
+    }
+    if (!c?.bends) S.bend = false; resU.amp.value = S.bend ? c.amp || 1 : 0; apply(); return S.result;
+  }
+  // the bending, drawn amp times larger than it is; the outlines are the unbent shape, so they are hidden
+  function setBend(on) { S.bend = !!on; setResult(S.result); return S.bend; }
+  // the value at a place on the screen, between the corners of the triangle there; null off the coloured parts
+  function valueAt(x, y) {
+    if (S.result < 0) return null; const h = hitAt(x, y); if (!h || !resultOn(h.it) || !h.h.face) return null;
+    if (S.axis !== 'off' && h.h.face.normal.clone().transformDirection(h.it.mesh.matrixWorld).dot(ray.ray.direction) > 0) return null;      // a cut face: only the skin was kept
+    const g = h.it.g.geom, P = g.getAttribute('position'), R = g.getAttribute('rv'), f = h.h.face, w = h.it.mesh.worldToLocal(h.h.point.clone()), b = new V3();
+    const A = [f.a, f.b, f.c].map((k) => new V3().fromBufferAttribute(P, k)); if (!THREE.Triangle.getBarycoord(w, ...A, b)) return null;
+    return b.x * R.getX(f.a) + b.y * R.getX(f.b) + b.z * R.getX(f.c);
+  }
   function apply() {
     const cutting = S.axis !== 'off';
     if (S.under && items.every((it) => it.on)) { S.under = false; emit('side', 'empty'); }      // nothing hidden is left to look at
     for (const it of items) {
       explodeOffset(it, S.explode, it.off); it.holder.matrix.makeTranslation(it.off.x, it.off.y, it.off.z); if (it.body) it.holder.matrix.premultiply(it.body.M);
       it.holder.matrixWorldNeedsUpdate = true; it.holder.visible = shown(it);
-      it.mesh.material = it.vg ? ghostMat(it) : it.see ? seeMat(it) : it.mat;
-      it.line.visible = S.edges && !S.photo && it.p.a >= 1 && !it.see && !it.vg; if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent;
+      it.mesh.material = it.vg ? ghostMat(it) : it.see ? seeMat(it) : resultOn(it) ? resMat(limitOf(it)) : it.mat;
+      it.line.visible = S.edges && !S.photo && it.p.a >= 1 && !it.see && !it.vg && !(S.bend && resultOn(it)); if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent;
       it.sb.visible = it.sf.visible = cutting; it.cap.visible = cutting && solid(it);
     }
     if (sel.some((r) => !shown(items[r.k])) || (hov && !shown(items[hov.k]))) { sel = sel.filter((r) => shown(items[r.k])); if (hov && !shown(items[hov.k])) hov = null; drawMarks(); emit('selection', sel); }
@@ -539,9 +605,15 @@ export function createViewer(host, opts = {}) {
     cutLines.geometry.dispose(); cutLines.geometry = lines(out.slice(0, k)); cutLines.visible = S.axis !== 'off' && k > 0; cutSegs = out.subarray(0, k); dirty = true;
   }
 
+  // Turning a section off goes back to the camera from before it, unless you have turned the model since: then the view is yours.
   // Sections. {axis: 'x'|'y'|'z'} or {normal: [x, y, z]}; at: position along the normal; flip: keep the other side.
   function section(o) {
-    if (!o || o.axis === 'off') { S.axis = 'off'; S.preset = -1; apply(); return; }
+    if (!o || o.axis === 'off') {
+      const b = beforeCut, back = S.axis !== 'off' && b && cutQ && cam.q.angleTo(cutQ) < 1e-3; beforeCut = null; S.axis = 'off'; S.preset = -1;
+      if (back) { cam.q.copy(b.q); cam.target.copy(b.t); cam.dist = b.d; S.ortho = b.o; }
+      apply(); if (back) place(); return;
+    }
+    if (S.axis === 'off') { beforeCut = { q: cam.q.clone(), t: cam.target.clone(), d: cam.dist, o: S.ortho }; cutQ = null; }
     if (o.normal) { S.normal.set(...o.normal).normalize(); S.axis = 'n'; }
     else { S.axis = o.axis; S.normal.copy(AX['xyz'.indexOf(o.axis)]); }
     S.at = o.at ?? 0; S.preset = o.preset ?? -1;
@@ -674,8 +746,9 @@ export function createViewer(host, opts = {}) {
     // a picked face, edge or corner lights its whole part faintly, and the face itself strongly: the part is what is
     // selected, the face is what measuring uses
     const whole = new Set(sel.filter((r) => r.kind !== 'part').map((r) => r.k)); for (const r of sel) if (r.kind === 'part') whole.delete(r.k);
-    for (const k of whole) { const it = items[k]; if (shown(it) && !it.vg) { const o = new THREE.Mesh(it.g.geom, selPart); o.renderOrder = 4; it.inner.add(o); marks.push(o); } }
-    for (const [r, h] of [...sel.map((r) => [r, false]), ...(hov && !sel.some((s) => sameRef(s, hov)) ? [[hov, true]] : [])]) {
+    for (const k of whole) { const it = items[k]; if (shown(it) && !it.vg && !resultOn(it)) { const o = new THREE.Mesh(it.g.geom, selPart); o.renderOrder = 4; it.inner.add(o); marks.push(o); } }
+    // on a part coloured by a simulation nothing washes over the colours while the pointer only passes
+    for (const [r, h] of [...sel.map((r) => [r, false]), ...(hov && !(hov.kind === 'face' && resultOn(items[hov.k])) && !sel.some((s) => sameRef(s, hov)) ? [[hov, true]] : [])]) {
       const m = markOf(r, h); if (m) { m[0].inner.add(m[1]); marks.push(m[1]); }
     }
     picked = sel.length === 1 && sel[0].kind === 'part' ? items[sel[0].k] : null; dirty = true;
@@ -844,17 +917,19 @@ export function createViewer(host, opts = {}) {
   const r4 = (x) => +x.toFixed(4);
   function getState() {
     return { q: cam.q.toArray().map(r4), t: cam.target.toArray().map(r4), d: r4(cam.dist), o: S.ortho ? 1 : 0, e: S.edges ? 1 : 0, te: S.tangent ? 1 : 0, ph: S.photo ? 1 : 0,
-      x: r4(S.explode), s: S.axis === 'off' ? null : { n: S.normal.toArray().map(r4), at: r4(S.at), f: S.flip ? 1 : 0, p: S.preset },
+      r: model?.results?.length ? S.result : undefined, x: r4(S.explode), s: S.axis === 'off' ? null : { n: S.normal.toArray().map(r4), at: r4(S.at), f: S.flip ? 1 : 0, p: S.preset },
       hide: items.filter((it) => !it.on).map((it) => it.k), see: items.filter((it) => it.see).map((it) => it.k),
       pose: posed() ? Object.fromEntries(bodies.filter((b) => b.joint).map((b) => [b.n, r4(b.q)])) : undefined };
   }
   function setState(s) {
     if (!s) return;
+    if (s.s !== undefined) beforeCut = null;       // a saved view or a link: no camera from before its section
     if (s.q) cam.q.fromArray(s.q).normalize(); if (s.t) cam.target.fromArray(s.t); if (s.d) cam.dist = s.d;
     if (s.o !== undefined) S.ortho = !!s.o; if (s.e !== undefined) S.edges = !!s.e; if (s.te !== undefined) S.tangent = !!s.te; if (s.x !== undefined) S.explode = s.x;
     if (s.hide) { const h = new Set(s.hide); for (const it of items) it.on = !h.has(it.k); }
     if (s.see) { const h = new Set(s.see); for (const it of items) it.see = h.has(it.k); }
     for (const b of bodies) if (b.joint) b.q = s.pose?.[b.n] ?? b.joint.home ?? 0; poseBodies();
+    if (s.r !== undefined && s.r !== S.result) setResult(s.r);
     if (s.s) { S.normal.fromArray(s.s.n); S.axis = 'n'; S.at = s.s.at; S.flip = !!s.s.f; S.preset = s.s.p ?? -1; } else if (s.s === null) S.axis = 'off';
     if (s.ph !== undefined && !!s.ph !== S.photo) setPhoto(!!s.ph);
     apply(); place();
@@ -864,7 +939,8 @@ export function createViewer(host, opts = {}) {
     THREE, renderer, scene, canvas, host, get camera() { return camera; }, get model() { return model; }, get items() { return items; },
     state: S, cam, clip, cutLines, get cutRange() { return cutRange; }, edgeMat,
     load(m, o = {}) { build(m, !!o.keepView); },
-    view, fit: fitBox, snap, turn, roll, pan, zoom, faceCut, section, preset, place,
+    view, fit: fitBox, snap, turn, roll, pan, zoom, faceCut, section, preset, place, tint,
+    get beforeCut() { return beforeCut; }, set beforeCut(b) { beforeCut = b; },
     setExplode(f) { S.explode = +f || 0; apply(); place(); },
     setEdges(on) { S.edges = !!on; apply(); },
     setTangent(on) { S.tangent = !!on; apply(); },
@@ -888,7 +964,7 @@ export function createViewer(host, opts = {}) {
     // upside down: look at the hidden parts instead of the shown ones. False when nothing is hidden.
     setUnder(on) { if (on && items.every((it) => it.on)) return false; if (!!on !== S.under) { clearGhosts(); S.under = !!on; apply(); emit('side', S.under ? 'under' : 'up'); } return true; },
     ghostStep(back) { return at ? ghostStep(at.x, at.y, back) : false; }, clearGhosts, get ghosts() { return vgs.map((it) => it.k); },
-    select, hitAt, pointAt, pickAt, toScreen, perPixel, compare, getState, setState, theme,
+    setResult, setBend, valueAt, limitOf, resultOn, select, hitAt, pointAt, pickAt, toScreen, perPixel, compare, getState, setState, theme,
     get picked() { return picked; }, get selection() { return sel; }, setSelection, toggle, hover, entity, marks, facesOf,
     clearSelection() { setSelection([]); },
     on(ev, f) { (listeners[ev] ||= []).push(f); return () => { listeners[ev] = listeners[ev].filter((g) => g !== f); }; },

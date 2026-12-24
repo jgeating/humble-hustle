@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-4 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+9 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -10,11 +10,11 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 |---|---|---|---|---|---|---|---|---|
 | testers | not searched | 0 | – | – | 0 | 0 | 0 | – |
 | marketplaces | not searched | 0 | – | – | 0 | 0 | 0 | – |
-| makers-west | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 28 | 13 | 5 | no |
-| makers-asia | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 265 | 8 | 147 | no |
-| shops | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 30 | 1 | 12 | no |
-| self-balancing board and wheel hubs | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 45 | 1 | 18 | no |
+| shops | searched | 3 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 155 | 10 | 49 | no |
 | measured scooter hubs | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 95 | 1 | 12 | no |
+| makers-west | searched | 4 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 105 | 21 | 11 | no |
+| makers-asia | searched | 6 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 468 | 21 | 190 | no |
+| self-balancing board and wheel hubs | searched | 3 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 65 | 6 | 18 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -38,34 +38,71 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | aifitlab.com | 429 after two product pages | 2026-12-23 | 2 |
 | alienrides.com | 429 | 2026-12-23 | 1 |
 | aliexpress.us | redirected to a login host | 2026-12-23 | 1 |
+| atomicev.co.nz | store data: 406 | 2026-12-24 | 1 |
 | cluw.co.jp | 403 (HSM hub servo) | 2026-12-23 | 1 |
 | core.ac.uk | 403 (scooter hub motor thesis) | 2026-12-23 | 1 |
 | digikey.com | 403 | 2026-12-23 | 1 |
+| digitec.ch | 403 | 2026-12-23 | 1 |
 | directindustry.com | 403 (Ketterer, Honpine, Amer, Jiecang) | 2026-12-23 | 1 |
+| divapps.parker.com | divapps.parker.com: 403 (servo wheel catalogue) | 2026-12-23 | 1 |
+| dualtron.uk | dualtron.uk: 403 on the product list | 2026-12-23 | 2 |
+| e-watts.fr | 403 | 2026-12-23 | 1 |
 | ebikes.ca | 403 (Grin's 8 inch scooter motor page and simulator data not read) | 2026-12-23 | 1 |
 | electric-skateboard.builders | 530 | 2026-12-23 | 1 |
 | electrocraft.com | 403 (MPW140H direct-drive hub, MPW86, MPW52) | 2026-12-23 | 1 |
 | en.developmentscout.com | no answer | 2026-12-23 | 1 |
 | floatwheel.com | no answer (floatwheel.co works) | 2026-12-23 | 1 |
+| fluidfreeride.com | fluidfreeride.com: 403, browser check | 2026-12-23 | 1 |
+| galaxus.ch | 403 | 2026-12-24 | 1 |
+| gyroorboard.com | gyroorboard.com: 403, browser check | 2026-12-23 | 1 |
 | hansbuch.dk | Fulling hub servo PDF: 404 | 2026-12-23 | 1 |
+| hiboy.com | www.hiboy.com: 403, browser check | 2026-12-23 | 1 |
+| howlingmoto.com | 403 | 2026-12-23 | 1 |
 | imall.com | 403 | 2026-12-23 | 1 |
+| inmotionworld.com | inmotionworld.com: 403 | 2026-12-23 | 1 |
+| inokimusa.com | www.inokimusa.com: no answer | 2026-12-23 | 1 |
+| kaabousa.com | kaabousa.com: 403, browser check | 2026-12-23 | 1 |
 | kinco.cn | iWMC page: 404 | 2026-12-23 | 1 |
 | leadwheel.com | 403, the domain is for sale | 2026-12-23 | 1 |
+| lifty.co | www.lifty.co: 403 | 2026-12-23 | 1 |
+| lunyeemobility.com | 403, then 429 on one page | 2026-12-23 | 1 |
 | maxongroup.com | 403 (MW500 wheel drive) | 2026-12-23 | 1 |
 | mdpi.com | 403 | 2026-12-23 | 1 |
+| mercane.us | mercane.us: no answer | 2026-12-23 | 1 |
+| minimotorsusa.com | minimotorsusa.com: 403, browser check | 2026-12-23 | 1 |
 | monsterscooterparts.com | 429 on the hub motor collection (one product page read before) | 2026-12-23 | 1 |
+| mwmotors.cz | 404 on the in-wheel motor test PDF | 2026-12-23 | 1 |
+| nami-usa.com | www.nami-usa.com: no answer | 2026-12-23 | 1 |
+| nanrobot.com | www.nanrobot.com: 403, browser check | 2026-12-23 | 1 |
 | no connection | no connection: makerxmotor.com, unicoolmotor.com, yuyangking.com, wearedualtron.com, zlrobotmotor.com, floatwheel.com, pubmotefloatlife.com | 2026-12-23 | 1 |
 | not asked, refused earlier today | not asked, refused earlier today: ebikes.ca, spintend.com, monsterscooterparts.com | 2026-12-23 | 1 |
+| parts.eevees.com | parts.eevees.com: 403 | 2026-12-23 | 1 |
 | pcvarge.com | listing answers 404 | 2026-12-23 | 1 |
 | peipeiscooter.com | 403 on the one page asked; listing figures come from search-engine text | 2026-12-23 | 1 |
+| ph.parker.com | ph.parker.com: 403 | 2026-12-23 | 1 |
 | reach.dog | Lunyee 10 inch geared hub: 410 | 2026-12-23 | 1 |
+| revrides.com | www.revrides.com: 403, browser check | 2026-12-23 | 1 |
+| ridefatdaddy.com | 403 | 2026-12-23 | 1 |
+| riedis-electric.com | www.riedis-electric.com: 403 | 2026-12-23 | 1 |
 | robotshop.com | 403 (Honpine) | 2026-12-23 | 1 |
 | rollerplausch.com | 403, browser check on three threads | 2026-12-23 | 1 |
+| shop.apolloscooters.co | shop.apolloscooters.co: no answer | 2026-12-23 | 1 |
+| smartwheel.ca | 403 | 2026-12-23 | 1 |
 | spintend.com | 429 | 2026-12-23 | 1 |
+| stormrides.nz | stormrides.nz: 403, browser check | 2026-12-23 | 1 |
+| tecowheel.com | 500 on store data | 2026-12-23 | 1 |
+| teverunusa.com | teverunusa.com: 403, browser check | 2026-12-23 | 1 |
 | thefloatlife.com | 429 | 2026-12-23 | 1 |
 | theses.cz | no document returned | 2026-12-23 | 1 |
 | thevescbible.notion.site | page text needs scripts, nothing readable | 2026-12-23 | 1 |
-| wheelyshop.se | VSETT 10+ motor page answers 404 | 2026-12-23 | 1 |
+| uumotor.com | 404 | 2026-12-24 | 1 |
+| varlascooter.com | varlascooter.com: 403, browser check | 2026-12-23 | 1 |
+| veichi.com | veichi.com: RB100 wheel page: 404 | 2026-12-23 | 1 |
+| voltes.nl | voltes.nl: 403, browser check | 2026-12-23 | 1 |
+| voromotors.com | www.voromotors.com: 403, browser check | 2026-12-23 | 1 |
+| wee-bot.com | www.wee-bot.com: 403 on the collection list | 2026-12-23 | 2 |
+| weped.com | 403 | 2026-12-23 | 1 |
+| wheelyshop.se | 403 | 2026-12-23 | 2 |
 | wxjhmotor.com | 403 on the product page | 2026-12-23 | 1 |
 
 ## Blocked by our own network or tools (may be retried from a session with open network)
@@ -76,32 +113,52 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ## How far each space went
 
-### makers-west (searched)
-
-- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_hub-makers_20261223**: 20 pages, 2 new records, saturated no. Most western wheel drives put the motor behind the wheel. ElectroCraft, Ketterer and maxon refuse automated reading.
-  Queries (10): Heinzmann · Ketterer · ebm-papst · Allient · Amer · ElectroCraft · STXI · Nanotec · maxon · PMW Dynamics
-- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_hub-performance_20261223**: 8 pages, 3 new records, saturated no. 
-  Queries (3): ODrive · Fungineers · Grin (refused)
-
-### makers-asia (searched)
-
-- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_hub-makers_20261223**: 190 pages, 94 new records, saturated no. ZLTECH catalogue read whole up to 10 inch. Uumotor: pages with torque, bench tests or strong data taken; volt-and-watt listings skipped. No Asian maker of servo hubs with an air-filled 10 inch tire and published winding data was found.
-  Queries (4): zlingkj.com product, drawing and catalogue pages · uumotor.com post sitemap, 106 pages · retail.uumotor.com store JSON · ZLTECH, Kinco, DMKE, Genisom, Waveshare, MinebeaMitsumi, CLUW
-- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_hub-performance_20261223**: 75 pages, 53 new records, saturated no. ZLTECH up to 10 inch complete except duplicate shaft versions; UU Motor small solid wheels left as leads
-  Queries (4): ZLTECH drawings · UU Motor lists · Lunyee store · Waveshare DDSM
-
 ### shops (searched)
 
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_hub-performance_20261223**: 30 pages, 12 new records, saturated no. scooter part shops give price and power only, never torque or resistance
   Queries (1): Dualtron, Kaabo, Nami, EMOVE, Apollo parts
-
-### self-balancing board and wheel hubs (searched)
-
-- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zhub-boards_20261223**: 45 pages, 18 new records, saturated no. Winding values are community ranges from VESC motor detection. No stall test and no dynamometer torque found for any of these motors.
-  Queries (1): see searched
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-fill_20261223**: 30 pages, 7 new records, saturated no. Weights exist for VSETT and Kaabo only. Dualtron shops give price and picture.
+  Queries (1): store data of kissmywheels.ch, ebikescooter.com, dualtron-shop.com, vsett-shop.com, voltride.com
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-new_20261223**: 95 pages, 30 new records, saturated no. Scooter part shops give price, watts and volts, never torque. Rage Mechanics adds no-load speed per winding. Many US shops now ask for a browser check.
+  Queries (8): Dualtron rear motor 10 inch 60 V · Teverun Blade / Fighter Mini motor · Segway F2 Pro, ZT3, GT1, P100S rear motor · Kaabo Mantis Pro / V2 / Skywalker motor · NIU KQi, Apollo City motor · Segway parts store hub motor assemblies · InMotion Climber / S1 / RS motor · Weped, Mercane, Hiley, Currus, Teverun motor
 
 ### measured scooter hubs (searched)
 
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zhub-measured_20261223**: 95 pages, 12 new records, saturated no. 5 records carry a resistance; four of them are on air-tire hubs (Zero 10X, Max G30 first generation, Xiaomi M365, Mantis 10 800 W), all from owners' controllers or word of mouth, none from a four-wire meter. Not found: Dualtron 10 inch models, Wolf Warrior, Nami, Weped, Laotie, any hoverboard air wheel, QS or MXUS 10 inch. Not searched for lack of budget: AKM, Tongxin, SilentMotion, Schaeffler, Elaphe, Parvalux, Gefeg, golf trolley and wheelchair hubs, CLUW, Heinzmann, Nidec, Uumotor.
   Queries (1): WebSearch, about 40 queries: VESC detection of Dualtron, Kaabo, Zero 10X, VSETT, Mantis, Nami, Ninebot G30, Xiaomi M365 in English, German and French; scooter hub theses and papers; off-road hoverboard wheels; ferrofluid tests; Grin 8 inch motor; 10 inch hub datasheets with resistance; replacement motor prices
+
+### makers-west (searched)
+
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-tests_20261224**: 32 pages, 0 new records, saturated no. OZO test reports read; the resistance and inductance lines in its datasheets are left empty by the maker. No other maker with an air tire and a published winding resistance or thermal test turned up.
+  Queries (3): ozo-electric.com test reports · Pelonis XR15-W · scooter and wheelchair hub test reports
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_hub-makers_20261223**: 20 pages, 2 new records, saturated no. Most western wheel drives put the motor behind the wheel. ElectroCraft, Ketterer and maxon refuse automated reading.
+  Queries (10): Heinzmann · Ketterer · ebm-papst · Allient · Amer · ElectroCraft · STXI · Nanotec · maxon · PMW Dynamics
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_hub-performance_20261223**: 8 pages, 3 new records, saturated no. 
+  Queries (3): ODrive · Fungineers · Grin (refused)
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-new_20261223**: 45 pages, 6 new records, saturated no. OZO publishes datasheets, 2-D and 3-D files and bench tests without a sign-in; its test reports for the 160, 200 and 220 mm wheels are linked but were not read. No liquid or oil cooled hub at this size was found.
+  Queries (5): OZO · Akrodyn · Volrad · Parker · Livguard
+
+### makers-asia (searched)
+
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-3_20261224**: 45 pages, 14 new records, saturated no. JYX publishes peak torque ranges and drawings for wheels up to 10.5 inch, but no weight, resistance or heat test.
+  Queries (2): WebSearch: 10 inch hub torque, weight, resistance and heat tests in French, Russian, Korean, German, Chinese, Italian, Spanish and Polish (one search each); Onewheel motor torque; JYX hub weights · jyxing.com: five product lists, 26 product pages, 14 drawings
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-tests_20261224**: 78 pages, 8 new records, saturated no. Every UU Motor test sheet linked from a product on file was read. The sheets give torque, current, speed and efficiency on the bench, never winding resistance or temperature. The FLD10GL sheet was found in the check.
+  Queries (5): uumotor.com test sheets and drawings · BeUDMKE · Eriksen · ATO · 3X Motion
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_hub-makers_20261223**: 190 pages, 94 new records, saturated no. ZLTECH catalogue read whole up to 10 inch. Uumotor: pages with torque, bench tests or strong data taken; volt-and-watt listings skipped. No Asian maker of servo hubs with an air-filled 10 inch tire and published winding data was found.
+  Queries (4): zlingkj.com product, drawing and catalogue pages · uumotor.com post sitemap, 106 pages · retail.uumotor.com store JSON · ZLTECH, Kinco, DMKE, Genisom, Waveshare, MinebeaMitsumi, CLUW
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_hub-performance_20261223**: 75 pages, 53 new records, saturated no. ZLTECH up to 10 inch complete except duplicate shaft versions; UU Motor small solid wheels left as leads
+  Queries (4): ZLTECH drawings · UU Motor lists · Lunyee store · Waveshare DDSM
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-fill_20261223**: 45 pages, 4 new records, saturated no. UU Motor's bench sheets give torque at the rated current for the geared 80 and 100 N·m hubs. No maker page gives a winding resistance or a heat path.
+  Queries (2): uumotor.com drawings and test sheets for hubs on file · lyhubmotor.com product pages
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-new_20261223**: 35 pages, 17 new records, saturated no. Torque without test conditions, usually a range over several magnet heights.
+  Queries (4): lunyee.com · lonnyomotor.com · Eriksen · BeUDMKE
+
+### self-balancing board and wheel hubs (searched)
+
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-3_20261224**: 6 pages, 0 new records, saturated no. No 10 inch tire confirmed on Superflux, CannonCore, Sidewinder, Lencore, LonnYo or Lunyee bare hubs. Searches in seven languages gave no motor weight, torque or resistance beyond whole-scooter figures.
+  Queries (3): atomicev.co.nz: Superflux 5 inch page and Onewheel guide · floatgear.one: first Superflux · fungineers.crisp.help: X7 parts list
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zhub-boards_20261223**: 45 pages, 18 new records, saturated no. Winding values are community ranges from VESC motor detection. No stall test and no dynamometer torque found for any of these motors.
+  Queries (1): see searched
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-fill_20261223**: 14 pages, 0 new records, saturated no. A 10.5 inch tire is confirmed on the Pint motor only. No named build with a 10.0 inch tire on a 5 or 6 inch board hub was found.
+  Queries (2): 10 inch tires on 5 and 6 inch hubs · motor weights
 

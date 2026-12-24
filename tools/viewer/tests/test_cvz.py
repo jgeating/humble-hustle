@@ -61,3 +61,28 @@ def test_faces_and_edges():
     assert len(circles) == 2 and all(e[9] == pytest.approx(3) for e in circles)
     d = decode(encode(meshes, parts))
     assert d["meshes"][0]["faces"] == m.faces
+
+
+def test_results():
+    """Load cases: the skin of a tetrahedral cube faces out, values and displacements come back, and mistakes are refused."""
+    from cadview.cvz import Mesh, Part, decode, encode
+    from cadview.results import case, surface
+    c = np.array([[x, y, z] for x in (0, 1) for y in (0, 1) for z in (0, 1)], float)
+    tets = [[0, 1, 3, 7], [0, 3, 2, 7], [0, 2, 6, 7], [0, 6, 4, 7], [0, 4, 5, 7], [0, 5, 1, 7]]
+    pts, tri, keep = surface(np.r_[c, [[9, 9, 9]]], tets)
+    assert len(tri) == 12 and len(pts) == 8 and list(keep) == list(range(8))
+    vol = np.einsum("ij,ij->i", pts[tri[:, 0]], np.cross(pts[tri[:, 1]], pts[tri[:, 2]])).sum() / 6
+    assert abs(vol - 1) < 1e-9
+    a = case("a", "Load", "Holds.", "holds", limit=10)
+    val, mv = pts[:, 0] * 7 + 1, pts * [0.1, 0, -0.2]
+    out = decode(encode([Mesh(pts, tri, values={"a": val}, moves={"a": mv}, limit=5)], [Part("p", 0)], results=[a]))
+    r = out["head"]["results"][0]
+    assert r["limits"] == {"0": 5.0} and r["f"]["0"][2:] == [1.0, 8.0] and abs(r["d"]["0"][2] - 0.2) < 1e-9 and r["f"]["0"][1] == 16
+    for bad in (lambda: encode([Mesh(pts, tri)], [Part("p", 0)], results=[a]), lambda: encode([Mesh(pts, tri, values={"a": val[:3]})], [Part("p", 0)], results=[a]),
+                lambda: encode([Mesh(pts, tri, values={"b": val})], [Part("p", 0)], results=[a]), lambda: case("x", "n", "v", "fine", limit=1), lambda: case("x", "n", " ", "holds", limit=1)):
+        try:
+            bad()
+        except ValueError:
+            continue
+        raise AssertionError("a mistake was accepted")
+

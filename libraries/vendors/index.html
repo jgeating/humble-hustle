@@ -7,6 +7,8 @@
 <meta name="claude:search" content="A filterable table of robotics vendors with a short profile of each: robot parts shops, component suppliers, component makers and marketplaces, marked B2B or B2C and own-products or resale. A collapsible filter pane picks the vendor type, buyer type, region and part categories from a tree; right-click a column or row for options; the right pane shows a vendor's page, a zoomable world map of the filtered vendors, or charts. A supplier directory or vendor explorer.">
 <style>
 /* same tokens and look as the library explorers (common/explorer/scatter.css) */
+.vn{display:flex;align-items:center;gap:8px;min-width:0;height:20px}.vn b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vlg{flex:none;display:inline-grid;place-items:center;width:46px;height:24px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden}.vlg img{max-width:42px;max-height:20px;object-fit:contain;display:block}.vlg svg,.vlg img[src$=".svg"]{width:42px;height:20px}
+.vlg.dk{background:#1d2530}.vlg.no{background:var(--soft);color:var(--mute);font-size:11px;font-weight:600}.vlg.big{display:grid;width:max-content;max-width:100%;height:auto;padding:8px 12px;border-radius:8px;margin:0 0 8px}.vlg.big img{max-width:200px;max-height:64px}.vlg.big img[src$=".svg"]{width:150px;height:52px}
 :root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0a0e0d);--panel:light-dark(#fff,#121816);--soft:light-dark(#eef1f0,#1a2220);--ink:light-dark(#121816,#e8eeeb);--mute:light-dark(#6b7672,#8d9894);--rule:light-dark(#e2e7e5,#222b28);--accent:light-dark(#0e7c74,#3cc2b4);--warn:#c08a0c;--shadow:0 1px 2px rgb(16 24 22/.05),0 6px 24px rgb(16 24 22/.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -15,7 +17,7 @@ body{background:var(--bg);color:var(--ink);font:13px/1.45 system-ui,-apple-syste
 a{color:var(--accent)}
 button,input,select,textarea{font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--rule);border-radius:7px}
 button{cursor:pointer;padding:4px 9px;min-height:30px}
-button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);color:light-dark(#fff,#0f1a18);border-color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:10px 14px}
 header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
@@ -29,17 +31,17 @@ main.nofilt{grid-template-columns:46px 10px minmax(280px,1fr) 10px var(--wr)}mai
 main.noside{grid-template-columns:var(--wf) 10px minmax(280px,1fr) 10px 46px}main.nofilt.noside{grid-template-columns:46px 10px minmax(280px,1fr) 10px 46px}main.noside #hz2{pointer-events:none}main.noside #hz2::after,main.noside #pane{display:none}
 #rtog{flex:none!important;width:34px;min-height:30px;padding:0;display:grid;place-items:center}
 @media(min-width:1021px){main.noside #right{overflow:hidden}main.noside #right .tabs{flex-direction:column;margin:6px 4px;align-self:start}main.noside #right .tabs button{flex:none;writing-mode:vertical-rl;padding:10px 0;width:100%;background:none;box-shadow:none;color:var(--mute)}main.noside #rtog{writing-mode:horizontal-tb!important;height:34px;padding:0!important}}
-.sig{display:inline-block;margin:0 2px 4px 0;padding:2px 9px;border:1px solid var(--accent);border-radius:99px;color:var(--accent);font-size:12px;font-weight:600}.au-research_industrial{background:var(--accent)!important;color:#fff!important}.au-mixed{background:#7c5cc4!important;color:#fff!important}.au-hobby_maker{background:#b06a10!important;color:#fff!important}.au-education_competition{background:#b0413a!important;color:#fff!important}
+.sig{display:inline-block;margin:0 2px 4px 0;padding:2px 9px;border:1px solid var(--accent);border-radius:99px;color:var(--accent);font-size:12px;font-weight:600}.au-research_industrial{background:var(--accent)!important;color:light-dark(#fff,#0f1a18)!important}.au-mixed{background:#7c5cc4!important;color:#fff!important}.au-hobby_maker{background:#b06a10!important;color:#fff!important}.au-education_competition{background:#b0413a!important;color:#fff!important}
 .hz{cursor:col-resize;position:relative;touch-action:none}.hz::after{content:'';position:absolute;left:4px;top:40%;bottom:40%;width:2px;border-radius:2px;background:var(--rule)}.hz:hover::after,.hz.on::after{background:var(--accent);top:10%;bottom:10%}
 .navl{color:var(--mute);font-size:12px;margin-right:-8px}
 .card{background:var(--panel);border-radius:14px;box-shadow:var(--shadow);min-height:0;overflow:auto}
 #filt{padding:10px 12px;display:flex;flex-direction:column;gap:6px}#filt>*{flex:none}
-#filt details{border-top:1px solid var(--rule);padding:2px 0}#filt summary{cursor:pointer;font-weight:600;padding:6px 0;list-style:none;display:flex;align-items:center;gap:6px}#filt summary::-webkit-details-marker{display:none}#filt summary::before{content:'›';color:var(--mute);display:inline-block;width:10px;transition:transform .12s}#filt details[open]>summary::before{transform:rotate(90deg)}#filt summary em{font-style:normal;font-size:11px;font-weight:600;color:#fff;background:var(--accent);border-radius:9px;padding:0 7px;margin-left:auto}#filt summary em:empty{display:none}#filt details>div,#filt details>select,#filt details>label{margin-bottom:6px}
+#filt details{border-top:1px solid var(--rule);padding:2px 0}#filt summary{cursor:pointer;font-weight:600;padding:6px 0;list-style:none;display:flex;align-items:center;gap:6px}#filt summary::-webkit-details-marker{display:none}#filt summary::before{content:'›';color:var(--mute);display:inline-block;width:10px;transition:transform .12s}#filt details[open]>summary::before{transform:rotate(90deg)}#filt summary em{font-style:normal;font-size:11px;font-weight:600;color:light-dark(#fff,#0f1a18);background:var(--accent);border-radius:9px;padding:0 7px;margin-left:auto}#filt summary em:empty{display:none}#filt details>div,#filt details>select,#filt details>label{margin-bottom:6px}
 #filt details.tn{border:0;padding:0}#filt details.tn>summary{font-weight:400;padding:2px 0;display:grid;grid-template-columns:10px 16px 1fr auto;gap:5px}#filt details.tn>summary span:last-child,.tl span:last-child{color:var(--mute);font-size:12px}#filt details.tn>.tk{margin:0 0 0 15px}.tl{display:grid;grid-template-columns:16px 1fr auto;gap:5px;align-items:center;padding:2px 0 2px 15px}#cats>details.tn>summary span:nth-of-type(1){font-weight:600}
 #filt input[type=search],#filt select{width:100%;padding:6px;min-height:32px;font-size:14px}
 .pre{display:flex;flex-direction:column;gap:3px}.pre button{text-align:left;display:flex;justify-content:space-between;gap:8px}.pre button span:last-child{opacity:.7;font-size:12px}
 .blurb{font-size:14px;line-height:1.45;margin:6px 0 8px!important}
-.tg.t-robot_shop{background:#e8a33d;color:#121816}.tg.t-maker{background:var(--accent);color:#fff}.tg.t-marketplace{background:var(--ink);color:var(--panel)}.tg.t-supplier{background:light-dark(#2e6f8e,#6fb3d2);color:#fff}
+.tg.t-robot_shop{background:#e8a33d;color:#121816}.tg.t-maker{background:var(--accent);color:light-dark(#fff,#0f1a18)}.tg.t-marketplace{background:var(--ink);color:var(--panel)}.tg.t-supplier{background:light-dark(#2e6f8e,#6fb3d2);color:light-dark(#fff,#0f1a18)}
 .b2{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;border:1px solid var(--rule)}.b2-B2C{color:light-dark(#0e7c74,#3cc2b4);border-color:currentColor}.b2-B2B{color:light-dark(#7a4bb5,#b493e6);border-color:currentColor}.b2-both{color:var(--ink);border-color:var(--mute)}
 #ctx{position:fixed;z-index:20;min-width:200px;max-height:80vh;overflow:auto;background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow),0 10px 30px rgb(0 0 0/.18);padding:5px;display:flex;flex-direction:column}#ctx b{font-size:11px;text-transform:uppercase;color:var(--mute);padding:5px 8px 3px}#ctx button,#ctx a{border:0;background:none;text-align:left;padding:5px 8px;min-height:28px;border-radius:6px;color:var(--ink);text-decoration:none;font:inherit}#ctx button:hover,#ctx a:hover{background:var(--soft)}#ctx button:disabled{opacity:.4}#ctx hr{border:0;border-top:1px solid var(--rule);margin:4px 0;width:100%}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
@@ -56,7 +58,7 @@ td{padding:4px 6px;border-bottom:1px solid var(--rule);vertical-align:top;white-
 tr.row{cursor:pointer}tr.row:hover td{background:var(--soft)}tr.sel td{background:var(--soft);box-shadow:inset 0 0 0 0 transparent}tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 td.n{text-align:right;font-weight:600}
 .tg{display:inline-block;font-size:11px;font-weight:600;border-radius:5px;padding:0 5px;margin-right:3px;background:var(--soft);color:var(--mute)}
-.tg.mk{background:var(--accent);color:#fff}.tg.rr{background:#e8a33d;color:#121816}.tg.mp{background:var(--ink);color:var(--panel)}
+.tg.mk{background:var(--accent);color:light-dark(#fff,#0f1a18)}.tg.rr{background:#e8a33d;color:#121816}.tg.mp{background:var(--ink);color:var(--panel)}
 .fl{color:var(--warn);font-size:11px;font-weight:600}
 .star{border:0;background:none;min-height:0;padding:0 2px;color:var(--mute);font-size:14px}.star[aria-pressed=true]{background:none;color:var(--accent)}
 #more{margin:6px 10px}
@@ -168,11 +170,13 @@ const fit=v=>{if(vd(v)==='drop')return 0;if(v.rank!=null&&!nonRobot())return Mat
 const nlib=v=>Object.values(v.libraries||{}).reduce((a,b)=>a+b,0);
 const stOf=v=>gone(v)?(vd(v)==='drop'?'hidden':String(v.status).replace(/_/g,' ')):v.lead?'lead':v.status==='ok'?'checked':v.status==='unreachable'?'unreachable':'';
 const tag=r=>`<span class="tg ${r==='maker'?'mk':r==='robot'?'rr':r==='market'?'mp':''}">${{maker:'maker',robot:'robot shop',reseller:'reseller',market:'market',unknown:'?'}[r]}</span>`;
+// the company's own logo, saved once beside the page (fetch_logos.py); white artwork gets a dark tile; none: its initial
+const logo=(v,big)=>v.logo?`<span class="vlg${big?' big':''}${v.logo_dark?' dk':''}"><img src="${esc(v.logo)}" alt="" loading="lazy" decoding="async"></span>`:big?'':`<span class="vlg no" aria-hidden="true">${esc((v.name.match(/[a-z0-9]/i)||['?'])[0].toUpperCase())}</span>`;
 const host=u=>(u||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,'');
 // key: [label, sort value, cell html, td class, shown by default]
 const COL={
  keep:['★',v=>vd(v)==='evaluate'?1:0,v=>`<button class="star" data-k="${esc(v.id)}" aria-pressed="${vd(v)==='evaluate'}" title="Keep">${vd(v)==='evaluate'?'★':'☆'}</button>`,'',1],
- name:['Vendor',v=>v.name.toLowerCase(),v=>`<b>${esc(v.name)}</b>`,'',1],
+ name:['Vendor',v=>v.name.toLowerCase(),v=>`<span class="vn">${logo(v)}<b>${esc(v.name)}</b></span>`,'',1],
  country:['Ctry',v=>v.country||'zz',v=>esc(v.country||''),'',1],
  type:['Type',v=>v.type,v=>`<span class="tg t-${esc(v.type)}">${esc(TL(v.type))}</span>`,'',1],
  b2:['B2B / B2C',v=>v.b2||'zz',v=>v.b2?`<span class="b2 b2-${esc(v.b2)}"${v.b2_basis&&v.b2_basis!=='profile'?` title="${esc(v.b2_basis)}"`:''}>${esc(v.b2==='both'?'Both':v.b2)}</span>`:'<span class="mute">–</span>','',1],
@@ -268,7 +272,7 @@ function vendorPane(){
   const w=safe(v.website),x=v.extrusion,n=(verd[v.id]||{}).note||'',L=Object.entries(v.libraries||{});
   const mb=(v.maker_behind||[]).map((m,i)=>{const id=(v.maker_behind_ids||[])[i];return id?`<a href="#v-${esc(id)}" data-go="${esc(id)}">${esc(m)}</a>`:esc(m)}).join(', ');
   const sold=V.filter(o=>(o.maker_behind_ids||[]).includes(v.id)).slice(0,12);
-  return `<h2>${esc(v.name)}</h2>
+  return `${logo(v,1)}<h2>${esc(v.name)}</h2>
 ${v.blurb?`<p class="blurb">${esc(v.blurb)}</p>`:'<p class="mute">No description yet.</p>'}
 <p><span class="tg t-${esc(v.type)}">${esc(TL(v.type))}</span> ${v.b2?`<span class="b2 b2-${esc(v.b2)}">${esc(v.b2==='both'?'B2B + B2C':v.b2)}</span>`:''} ${v.sells?`<span class="mute">sells ${esc({own:'its own products only',resale:'other makers\' products only',both:'its own products and other makers\''}[v.sells])}</span>`:''}</p>
 ${v.audience?`<p>${audTag(v)} <span class="mute">${esc(audNote(v))}</span>${v.audience_basis&&v.audience_basis.by!=='record'&&safe(v.audience_basis.page)?` <a href="${esc(v.audience_basis.page)}">page</a>`:''}</p>`:''}
@@ -378,7 +382,7 @@ const TIP={fit:'Relevance (0-100), the default order. Up to 35 for a well-known 
  brands:'Major robot and actuator brands the vendor resells, from its own site or the brand\'s where-to-buy page.',known:'How well known the website is: its rank among the top million sites (Tranco list).'};
 function filters(){
   const tc={};for(const v of V)if(!v.hidden)tc[v.type]=(tc[v.type]||0)+1;
-  $('#types').innerHTML=`<button data-type="" aria-pressed="${!F.type}" title="Every vendor"><span>All vendors</span><span>${V.filter(v=>!v.hidden).length.toLocaleString('en-US')}</span></button>`+D.meta.types.map(t=>`<button data-type="${esc(t.id)}" aria-pressed="${F.type===t.id}" title="${esc(t.scope)}"><span>${esc(t.label)}</span><span>${tc[t.id]||0}</span></button>`).join('');
+  $('#types').innerHTML=`<button data-type="" aria-pressed="${!F.type}" title="Every vendor"><span>All vendors</span><span>${V.filter(v=>!v.hidden).length.toLocaleString('en-US')}</span></button>`+D.meta.types.map(t=>`<button data-type="${esc(t.id)}" aria-pressed="${F.type===t.id}" title="${esc(t.scope)}"><span>${esc(t.label)}</span><span>${(tc[t.id]||0).toLocaleString('en-US')}</span></button>`).join('');
   for(const b of $$('[data-g]'))b.setAttribute('aria-pressed',b.dataset.g===F.geo);
   const ck=(name,list,val)=>list.map(([k,l,n])=>`<label class="ck"><input type="checkbox" data-f="${name}" value="${esc(k)}" ${val.includes(k)?'checked':''}><span>${esc(l)}</span><span>${n??''}</span></label>`).join('');
   const cnt=(f)=>{const m={};for(const v of V)if(!v.hidden){const k=f(v)||'none';m[k]=(m[k]||0)+1}return m};const ca=cnt(v=>v.audience),c2=cnt(v=>v.b2),cs=cnt(v=>v.sells);

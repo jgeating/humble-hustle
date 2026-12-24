@@ -16,7 +16,8 @@ def _close(a, b, tol):
 
 
 def _vkey(v):
-    return (v or "").lower().replace(" ", "")[:6]
+    k = (v or "").lower().replace(" ", "")
+    return "harmonicdrive" if k.startswith("harmonicdrive") else k[:6]   # six letters alone made Harmonic Drive the Nanjing firm Harmony-Motor
 
 
 def candidates(acts):
@@ -87,6 +88,8 @@ def attach(acts, drops):
         vsizes[uf_v.find(v)] = vsizes.get(uf_v.find(v), 0) + 1
     for r in acts:
         v = vendors.get(_vkey(r["vendor"]))
+        if v and _vkey(r["vendor"]) == "harmonicdrive" and (v.get("vendor") or "").split("(")[0].strip().lower() != r["vendor"].lower():
+            v = None   # three sister companies: an entry about one says nothing of the others
         r["maker"] = {k: v.get(k) for k in ("legal_entity", "legal_entity_local", "hq", "made_in", "made_in_basis",
                                              "role", "confidence", "drop")} if v else None
         own = sorted(per_id.get(r["id"], []), key=lambda ln: -CONF_RANK.get(ln.get("confidence"), 0))

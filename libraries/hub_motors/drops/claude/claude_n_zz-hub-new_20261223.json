@@ -1,0 +1,3797 @@
+{
+ "drop": "claude_n_zz-hub-new_20261223",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-23",
+ "searched": [
+  "WebSearch: 10 inch pneumatic geared hub, robot, single shaft",
+  "WebSearch: 10 inch scooter hub test report, torque and resistance",
+  "WebSearch: Dualtron rear motor 10 inch 60 V",
+  "WebSearch: Teverun Blade / Fighter Mini motor",
+  "WebSearch: wheelchair hub 8 and 10 inch, geared, brake",
+  "WebSearch: 10 inch tubeless hub, magnet height, Wuxi / Jinhua",
+  "WebSearch: geared hub 13x5.00-6 / 4.10/3.50-4 / 10x4.00-6 robot",
+  "WebSearch: oil, liquid or water cooled 10 inch hub",
+  "WebSearch: wheel module robot pneumatic 8 / 10 inch 80 N·m",
+  "WebSearch: Fulling, Tongxin, AKM scooter hubs",
+  "WebSearch: electric wheelbarrow geared wheel small tire",
+  "WebSearch: Livguard, Lucas TVS 10 inch hub datasheet",
+  "WebSearch: Direct Drive Tech M1505 / M1502",
+  "WebSearch: Damiao, CubeMars, MyActuator, RobStride, LK wheel motors",
+  "WebSearch: Lunyee geared servo hub with encoder",
+  "WebSearch: Radnabenmotor 8/10 Zoll Luftreifen Roboter",
+  "WebSearch: Segway F2 Pro, ZT3, GT1, P100S rear motor",
+  "WebSearch: Eriksen servo hub 10 inch",
+  "WebSearch: Kaabo Mantis Pro / V2 / Skywalker motor",
+  "WebSearch: NIU KQi, Apollo City motor",
+  "WebSearch: Segway parts store hub motor assemblies",
+  "WebSearch: 10 inch 80/65-6 / 90/65-6.5 direct drive torque (extended)",
+  "WebSearch: Unitree Go2-W, DEEP Robotics wheel motor",
+  "WebSearch: InMotion Climber / S1 / RS motor",
+  "WebSearch: Weped, Mercane, Hiley, Currus, Teverun motor",
+  "WebSearch: robot hub with phase resistance and torque constant (extended)",
+  "WebSearch: LonnYo 10 inch motors",
+  "WebSearch: scooter motor teardown and dynamometer, Dualtron Victor / ZT3",
+  "OZO wheel motor categories and their datasheets, drawings and test reports",
+  "Rage Mechanics motor range",
+  "LonnYo 8 and 10 inch categories",
+  "lunyee.com sitemap, every wheel hub up to 10 inch",
+  "Dualtron Nordic motor search, 4 pages",
+  "Wattiz motor category",
+  "Voltride, Scooterworks, E-Scooter Clinic, ERide Hub, Segway store parts"
+ ],
+ "blocked": [
+  "dualtron.uk: 403 on the product list",
+  "www.wee-bot.com: 403 on the collection list",
+  "minimotorsusa.com: 403, browser check",
+  "www.voromotors.com: 403, browser check",
+  "fluidfreeride.com: 403, browser check",
+  "www.revrides.com: 403, browser check",
+  "kaabousa.com: 403, browser check",
+  "teverunusa.com: 403, browser check",
+  "stormrides.nz: 403, browser check",
+  "www.nanrobot.com: 403, browser check",
+  "www.hiboy.com: 403, browser check",
+  "varlascooter.com: 403, browser check",
+  "gyroorboard.com: 403, browser check",
+  "voltes.nl: 403, browser check",
+  "www.riedis-electric.com: 403",
+  "www.lifty.co: 403",
+  "inmotionworld.com: 403",
+  "parts.eevees.com: 403",
+  "ph.parker.com: 403",
+  "divapps.parker.com: 403 (servo wheel catalogue)",
+  "shop.apolloscooters.co: no answer",
+  "mercane.us: no answer",
+  "www.nami-usa.com: no answer",
+  "www.inokimusa.com: no answer",
+  "veichi.com: RB100 wheel page: 404"
+ ],
+ "leads": [
+  {
+   "name": "OZO 600 W single-shaft wheel, removable rim version",
+   "url": "https://ozo-electric.com/en/industrial-wheel-motors/992172-moteur-roue-electrique-200mm-600w-mono-axe.html",
+   "why_not_ingested": "222 mm rim with a 203 mm bead seat (8 inch rim), so an air tire ends up over 10 inch. 25 mm keyed axle on one side, 100 N·m; the rubber version of the same motor is filed."
+  },
+  {
+   "name": "OZO 3 kW geared wheel YM400, 270 N·m",
+   "url": "https://ozo-electric.com/en/agricultural-wheel-motors/992173-3-kw-geared-electric-wheel-270-nm-torque.html",
+   "why_not_ingested": "6 km/h at 85 rpm means about 375 mm across, out of scope. Datasheet, drawings and test report open without a sign-in."
+  },
+  {
+   "name": "OZO 1.5 kW geared hub, 250 N·m, oil-bath planetary 5.8:1",
+   "url": "https://ozo-electric.com/en/agricultural-wheel-motors/992170-3-kw-brushless-geared-electric-hub-motor.html",
+   "why_not_ingested": "12 kg, single shaft, IP67, 10.5 rpm/V; needs a rim larger than 10 inch as far as the page shows. Its 2-D plan was not opened: worth a look for the flange size."
+  },
+  {
+   "name": "OZO wheelbarrow and agricultural hubs 1500 to 3000 W",
+   "url": "https://ozo-electric.com/en/394-moteurs-roues-agricolesbtp",
+   "why_not_ingested": "4.00-10 tires, about 455 mm across: out of scope."
+  },
+  {
+   "name": "OZO small wheels: 5 inch 250 W, 8 inch 250 W, 6 inch geared 250 W",
+   "url": "https://ozo-electric.com/en/393-moteurs-roues-industriels",
+   "why_not_ingested": "Solid tires and no torque on the page; the 6 inch one has a 2-D plan and 3-D file."
+  },
+  {
+   "name": "Rage Mechanics 6.5 inch rim motors: MHT70/MHT75, MHS70/75, SHT60/SHS60, W50, W60, XHT75/80, XHS75/90/100, RM290",
+   "url": "https://rage-mechanics.com/en/25-electric-scooter-motors",
+   "why_not_ingested": "Sold for 11 to 13 inch tires. Good no-load speeds, 4 to 10 mm² leads, 7 to 9 kg; useful if 90/55-6.5 class tires near 10.6 inch come into scope."
+  },
+  {
+   "name": "Weped FS motor",
+   "url": "https://rage-mechanics.com/en/electric-scooter-motors/1200-weped-fs-motor.html",
+   "why_not_ingested": "60 mm magnets, 1758 rpm at 60 V, but made for 11 inch and larger tires."
+  },
+  {
+   "name": "Volrad V-Motion 2.5 kW hub, 48/72/96 V",
+   "url": "https://volrad.com.tr/en/product/bldc-hub-motors-25-kw/",
+   "why_not_ingested": "Full winding data (19.1, 50.6 and 100 mohm phase to phase, 0.47 to 1.13 N·m/A), 27 to 32 N·m continuous, but 275 mm and 13 kg without a tire: out of scope."
+  },
+  {
+   "name": "Eriksen (Dongchuang Pioneer) servo hubs 4 to 10 inch",
+   "url": "https://eriksen.co.th/product/3841.html",
+   "why_not_ingested": "One page with short tables: 10 inch 60 V 800 W over 15 N·m, 10 inch 48 V 350 W over 6 N·m, 6.3 inch 36 V 30 N·m peak. Tire types, sizes and weights not stated and one price range for all."
+  },
+  {
+   "name": "Unitree B2-W and Go2-W wheel motors",
+   "url": "https://unitree.com/b2-w",
+   "why_not_ingested": "B2-W: 50 N·m at the wheel, 57 rad/s; Go2-W: 7 inch air tires. Neither wheel is sold on its own."
+  },
+  {
+   "name": "Direct Drive Tech M1505A, M1505B, M1502E",
+   "url": "https://aifitlab.com/collections/direct-drive-tech-motor",
+   "why_not_ingested": "Seller refused earlier. A search result gives 0.83 N·m/A and 3 N·m rated, 1.3 N·m/A and 2 N·m: weak, and no tire."
+  },
+  {
+   "name": "Parker Servo Wheel 6 and 8 inch (discontinued)",
+   "url": "https://ph.parker.com/au/en/servo-wheel-gearmotors-powered-wheel-drive-system-for-small-battery-powered-electric-vehicles",
+   "why_not_ingested": "Site refused. Search text: 17 to 69 N·m continuous, 51 to 207 N·m peak, sealed. A person could read the catalogue."
+  },
+  {
+   "name": "BeUDMKE DMK-BH-03 and DMK-BH-06 geared hubs",
+   "url": "https://www.dmkmotor.com/bldc-hub-motor/",
+   "why_not_ingested": "24 V, 3 and 6 N·m rated, 10 and 18 N·m peak with resistance in the table; small wheels, tire not checked."
+  },
+  {
+   "name": "Livguard 10 inch two-wheeler hub",
+   "url": "https://www.livguard.com/two-wheeler-motors",
+   "why_not_ingested": "100 N·m peak, but for a 10 inch rim (about 16 inches over the tire)."
+  },
+  {
+   "name": "Lunyee other 10 inch pages: conversion-kit motor with 40 mm magnets, 1300 W, 250-500 W and 500 W geared",
+   "url": "https://www.lunyee.com/all-models/hub-motor/",
+   "why_not_ingested": "Only volts, watts and speed, or the same motor as one already filed."
+  },
+  {
+   "name": "Teverun Fighter Mini and Fighter 10 motors (52 V and 60 V)",
+   "url": "https://www.wee-bot.com/en/products/moteur-52v-pour-trottinette-electrique-fighter-mini-teverun",
+   "why_not_ingested": "Shop refused. A search result gives EUR 279.90; another shop calls them Bosch 1000 W."
+  },
+  {
+   "name": "Dualtron Achilleus, New and X motors",
+   "url": "https://dualtron.uk/collections/dualtron-motors",
+   "why_not_ingested": "Shop refused; Achilleus uses 11 inch tires."
+  },
+  {
+   "name": "Dualtron Mini, Mini Long Body, Spider (first), City; Speedway Mini 4, Leger, 5; Futecher Gun motors",
+   "url": "https://www.dualtronnordic.com/en/shop?search=motor",
+   "why_not_ingested": "Price and picture only on the page; City has a 15 inch wheel."
+  },
+  {
+   "name": "Pure Air 350 W and 500 W motors",
+   "url": "https://escooterclinic.co.uk/spare-parts/motors",
+   "why_not_ingested": "Price, watts and picture only."
+  },
+  {
+   "name": "NIU KQi 300X, Yadea G10, KS5 Pro, Elite Prime X1 motors",
+   "url": "https://www.scooterworks.com/products/niu-rear-wheel-motor-with-tire-niu-kqi-300x",
+   "why_not_ingested": "Genuine parts with a price, but no picture or no power figure."
+  },
+  {
+   "name": "InMotion S1 motor",
+   "url": "https://www.speedwayridersnyc.com/shop/inmotion-part-s1-motor/",
+   "why_not_ingested": "$95, part 360100031, no specifications."
+  },
+  {
+   "name": "VXB 10 inch hubs (48 V 350 W with 80/65-6 knobby air tire, 800 W, 1200 W)",
+   "url": "https://vxb.com/products/no-sweat-10-inch-48v-350w-brushless-hub-motor-whee",
+   "why_not_ingested": "Unbranded reseller, watts only and text that reads machine-written."
+  },
+  {
+   "name": "Tire: PMT Stradale 90/60-6.5 and 100/55-6.5",
+   "url": "https://rage-mechanics.com/en/electric-scooter-tires-rims/1679-pmt-stradale-90-60-65-tire.html",
+   "why_not_ingested": "For the tires library; no Stradale is on file there. By its size name about 273 mm (10.7 inch), a touch over the limit, so measure first."
+  },
+  {
+   "name": "Tire: PMT Junior 90/65-6.5",
+   "url": "https://rage-mechanics.com/en/tires/1597-pmt-junior-90-65-65.html",
+   "why_not_ingested": "For the tires library; not on file there. By its size name about 282 mm (11.1 inch), over the limit."
+  },
+  {
+   "name": "Tire: 10x4.00-6 and 90/70-6 off-road air tires fitted to geared robot hubs",
+   "url": "https://www.lunyee.com/products/10inch-24-48v-500w-dc-electric-geared-hub-motor.html",
+   "why_not_ingested": "For the tires library; these sizes on 6 inch rims are not on file there. 10x4.00-6 measures 240 x 95 mm here. Tire maker not named on the page."
+  },
+  {
+   "name": "Akrodyn AK-BLDC-1000W-F",
+   "url": "https://akrodyn.com/en/shop/ak-bldc-1000w-f",
+   "why_not_ingested": "No rim or tire seat, so it belongs with actuators. Sheet: 21 N·m rated, 48 N·m peak, 0.86 N·m/A, phase resistance 137 mOhm (measuring method not stated), vented covers, 4.7 kg."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "shops",
+   "queries": [
+    "Dualtron rear motor 10 inch 60 V",
+    "Teverun Blade / Fighter Mini motor",
+    "Segway F2 Pro, ZT3, GT1, P100S rear motor",
+    "Kaabo Mantis Pro / V2 / Skywalker motor",
+    "NIU KQi, Apollo City motor",
+    "Segway parts store hub motor assemblies",
+    "InMotion Climber / S1 / RS motor",
+    "Weped, Mercane, Hiley, Currus, Teverun motor"
+   ],
+   "pages_read": 95,
+   "new_records": 30,
+   "new_fields": 4,
+   "saturated": false,
+   "notes": "Scooter part shops give price, watts and volts, never torque. Rage Mechanics adds no-load speed per winding. Many US shops now ask for a browser check."
+  },
+  {
+   "space": "makers-west",
+   "queries": [
+    "OZO",
+    "Akrodyn",
+    "Volrad",
+    "Parker",
+    "Livguard"
+   ],
+   "pages_read": 45,
+   "new_records": 6,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "OZO publishes datasheets, 2-D and 3-D files and bench tests without a sign-in; its test reports for the 160, 200 and 220 mm wheels are linked but were not read. No liquid or oil cooled hub at this size was found."
+  },
+  {
+   "space": "makers-asia",
+   "queries": [
+    "lunyee.com",
+    "lonnyomotor.com",
+    "Eriksen",
+    "BeUDMKE"
+   ],
+   "pages_read": 35,
+   "new_records": 17,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Torque without test conditions, usually a range over several magnet heights."
+  }
+ ],
+ "corrections_wanted": [],
+ "records": [
+  {
+   "id": "ozo_geared_10in_medical_36v",
+   "vendor": "OZO",
+   "name": "Geared 10 inch wheel motor for medical and industry, 36 V",
+   "category": "pneumatic",
+   "tire": "10 inch inflatable; 6 inch rim takes 2.0 to 3.0 inch wide tires",
+   "drive": "geared",
+   "ratio": 4.3,
+   "made_for": "mobility",
+   "mount": "double_sided",
+   "country": "FR",
+   "seller_role": "reseller",
+   "maker": "Tiger Drive Technology (Suzhou)",
+   "nominal_in": 10,
+   "rim_in": 6,
+   "axle_mm": 12,
+   "axle": "M12x1.25 ends, 10 mm across flats, 110 mm between shoulders",
+   "axle_width_mm": 162,
+   "stator_OD_mm": 92,
+   "stator_width_mm": 24,
+   "V_nom": 36,
+   "P_rated_W": 300,
+   "T_peak_Nm": 29.23,
+   "rpm_noload": 500,
+   "I_rated_A": 11.2,
+   "I_peak_A": 20.16,
+   "efficiency_pct": 77,
+   "pole_pairs": 7,
+   "phase_wire_mm2": 1.5,
+   "sensor": "Hall",
+   "ip": "IP54",
+   "brake": "disc mount, six holes",
+   "mass_kg": 3.4,
+   "mass_with_tire": false,
+   "price_orig": 299,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://ozo-electric.com/6183643-medium_default/geared-10-electric-brushless-wheel-motor-for-medical-industry.jpg",
+     "page": "https://ozo-electric.com/en/industrial-wheel-motors/162527-geared-10-electric-brushless-wheel-motor-for-medical-industry.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://ozo-electric.com/6183642-medium_default/geared-10-electric-brushless-wheel-motor-for-medical-industry.jpg",
+     "page": "https://ozo-electric.com/en/industrial-wheel-motors/162527-geared-10-electric-brushless-wheel-motor-for-medical-industry.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://ozo-electric.com/1422771-medium_default/geared-10-electric-brushless-wheel-motor-for-medical-industry.jpg",
+     "page": "https://ozo-electric.com/en/industrial-wheel-motors/162527-geared-10-electric-brushless-wheel-motor-for-medical-industry.html",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=76",
+     "kind": "drawing"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=77",
+     "kind": "cad"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://ozo-electric.com/en/industrial-wheel-motors/162527-geared-10-electric-brushless-wheel-motor-for-medical-industry.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=74",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=75",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=76",
+     "kind": "drawing",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 1,
+    "stator_OD_mm": 1,
+    "rim_in": 1,
+    "axle_mm": 1,
+    "axle_width_mm": 1,
+    "T_peak_Nm": 2,
+    "rpm_noload": 1,
+    "P_rated_W": 1,
+    "V_nom": 1,
+    "I_rated_A": 1,
+    "I_peak_A": 2,
+    "efficiency_pct": 2,
+    "pole_pairs": 1,
+    "phase_wire_mm2": 1,
+    "mass_kg": 1,
+    "price_orig": 0,
+    "ratio": 1
+   },
+   "flags": [
+    "price_includes_vat",
+    "doubt:drive the product page table calls it direct drive with 15 pole pairs and 25 N·m; the datasheet and bench test are followed"
+   ],
+   "notes": "A light geared wheel that comes with an inflatable tire and a six-hole disc brake mount. The shop publishes a bench curve at 36 V: 29.2 N·m at 75 rpm and 20 A, best efficiency 77 % at 8.1 N·m and 388 rpm. The rim comes apart to change the tire. The same motor is wound for 24, 36 or 48 V (330, 500 or 650 rpm with no load). The 3.4 kg figure is for the motor and rim.",
+   "work_notes": "Maker name read from the Chinese header of the test report (Suzhou Industrial Park, Tiger/Taige drive technology); transliteration ours. 3D file is titled 260 mm."
+  },
+  {
+   "id": "ozo_200mm_600w_single_shaft",
+   "vendor": "OZO",
+   "name": "200 mm 600 W single-shaft wheel, rubber tread",
+   "category": "solid",
+   "tire": "200 mm rubber tread",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "country": "FR",
+   "seller_role": "reseller",
+   "maker": "Wuxi Yuma Power Technology",
+   "nominal_in": 8,
+   "OD_mm": 200,
+   "axle_mm": 22,
+   "axle": "22 mm with M22x1.5 thread, 18 mm across flats, one side only",
+   "V_nom": 48,
+   "P_rated_W": 250,
+   "P_peak_W": 600,
+   "T_rated_Nm": 17,
+   "T_peak_Nm": 90,
+   "rpm_noload": 204.7,
+   "efficiency_pct": 88.6,
+   "pole_pairs": 25,
+   "sensor": "ABZ magnetic incremental encoder",
+   "ip": "IP67",
+   "mass_kg": 8,
+   "specs_extra": [
+    {
+     "key": "bench_max_torque",
+     "value": 92.4,
+     "unit": "N·m",
+     "basis": "48 V bench run, 27 rpm, 44.6 A from the battery",
+     "src": 2
+    },
+    {
+     "key": "bench_torque_at_100rpm",
+     "value": 63.4,
+     "unit": "N·m",
+     "basis": "48 V bench run, 45.5 % motor efficiency",
+     "src": 2
+    }
+   ],
+   "drive": "direct",
+   "ratio": 1,
+   "price_orig": 699,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://ozo-electric.com/6191241-medium_default/moteur-roue-electrique-200mm-600w-mono-axe.jpg",
+     "page": "https://ozo-electric.com/en/industrial-wheel-motors/992172-moteur-roue-electrique-200mm-600w-mono-axe.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://ozo-electric.com/6191242-medium_default/moteur-roue-electrique-200mm-600w-mono-axe.jpg",
+     "page": "https://ozo-electric.com/en/industrial-wheel-motors/992172-moteur-roue-electrique-200mm-600w-mono-axe.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://ozo-electric.com/6191238-medium_default/moteur-roue-electrique-200mm-600w-mono-axe.jpg",
+     "page": "https://ozo-electric.com/en/industrial-wheel-motors/992172-moteur-roue-electrique-200mm-600w-mono-axe.html",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=192",
+     "kind": "drawing"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=194",
+     "kind": "cad"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=191",
+     "kind": "drawing"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=193",
+     "kind": "cad"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=195",
+     "kind": "datasheet"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://ozo-electric.com/en/industrial-wheel-motors/992172-moteur-roue-electrique-200mm-600w-mono-axe.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=192",
+     "kind": "drawing",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=190",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=195",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 2,
+    "OD_mm": 1,
+    "axle_mm": 1,
+    "T_rated_Nm": 1,
+    "T_peak_Nm": 1,
+    "rpm_noload": 2,
+    "P_rated_W": 1,
+    "P_peak_W": 1,
+    "V_nom": 1,
+    "efficiency_pct": 2,
+    "pole_pairs": 1,
+    "mass_kg": 0,
+    "price_orig": 0,
+    "ratio": 2
+   },
+   "flags": [
+    "price_includes_vat",
+    "doubt:mass_kg given for the wheel in general, not per version",
+    "doubt:P_rated_W product page says 150 W, drawing says 250 W; the page also says 2.2 rpm/V, but the bench run shows about 4.1, so KV is left out",
+    "doubt:V_nom product page and datasheet say 36 V for the removable-rim version, the rubber-tread drawing 48 V"
+   ],
+   "notes": "A one-sided wheel for robots, held by a 22 mm axle with an M22 nut and sealed to IP67. The maker drew it at 17 N·m rated and 90 N·m maximum; its published bench run at 48 V reached 92 N·m near stall, drawing about 45 A from the battery, and best efficiency was 88.6 % at 13 N·m. It gets hot fast at the top end: at 60 N·m barely half the power reaches the wheel. This version has a 200 mm rubber tread; a second version has a removable 222 mm rim with a valve hole for an inflatable tire, which ends up larger than 10 inch.",
+   "work_notes": "Product page says 150 W rated and 100 N·m maximum; drawing says 250 W and 90 N·m, drawing kept. Direct drive follows from the bench report: 85.2 Hz at 204.7 rpm is 25 pole pairs, the number on the drawing.",
+   "temp_sensor": "KTY84-130"
+  },
+  {
+   "id": "ozo_200mm_kv455",
+   "vendor": "OZO",
+   "name": "Industrial wheel motor 200 mm",
+   "category": "solid",
+   "tire": "polyurethane tread",
+   "drive": "direct",
+   "made_for": "industrial",
+   "mount": "double_sided",
+   "country": "FR",
+   "seller_role": "maker",
+   "nominal_in": 8,
+   "OD_mm": 200,
+   "width_mm": 50,
+   "axle_mm": 14,
+   "axle": "M14x1.5 ends, 10 mm across flats",
+   "axle_width_mm": 201,
+   "V_nom": 36,
+   "P_rated_W": 200,
+   "P_peak_W": 720,
+   "T_peak_Nm": 45,
+   "rpm_rated": 175,
+   "I_rated_A": 10,
+   "I_peak_A": 25,
+   "pole_pairs": 20,
+   "efficiency_pct": 84.1,
+   "sensor": "Hall",
+   "temp_sensor": "KTY84-130",
+   "ip": "IP65",
+   "load_kg": 250,
+   "mass_kg": 6.9,
+   "mass_with_tire": true,
+   "price_orig": 399,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://ozo-electric.com/6187028-medium_default/200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.jpg",
+     "page": "https://ozo-electric.com/en/moteurs-speciaux/991783-200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://ozo-electric.com/6187030-medium_default/200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.jpg",
+     "page": "https://ozo-electric.com/en/moteurs-speciaux/991783-200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://ozo-electric.com/6187031-medium_default/200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.jpg",
+     "page": "https://ozo-electric.com/en/moteurs-speciaux/991783-200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=12",
+     "kind": "drawing"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=14",
+     "kind": "test report"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://ozo-electric.com/en/moteurs-speciaux/991783-200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=11",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=14",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "axle_width_mm": 1,
+    "T_peak_Nm": 1,
+    "rpm_rated": 1,
+    "P_rated_W": 1,
+    "P_peak_W": 1,
+    "V_nom": 1,
+    "I_rated_A": 1,
+    "I_peak_A": 1,
+    "efficiency_pct": 2,
+    "pole_pairs": 1,
+    "load_kg": 1,
+    "mass_kg": 1,
+    "price_orig": 0,
+    "KV": 2,
+    "rpm_noload": 2
+   },
+   "flags": [
+    "price_includes_vat",
+    "doubt:P_rated_W product page says 750 W, datasheet says 200 W",
+    "derived:KV",
+    "sheet_and_bench_disagree: the sheet says 4.55 to 4.85 rpm/V and over 88 %"
+   ],
+   "notes": "A polyurethane-tired 200 mm wheel motor for trolleys and logistics carts, with an axle end on each side and a temperature sensor inside. The datasheet allows 36 to 72 V and gives 45 N·m peak; the bench run reached 45.6 N·m close to standstill. Best measured efficiency was 84 %. No winding resistance is published.",
+   "KV": 5.29,
+   "rpm_noload": 192.8,
+   "specs_extra": [
+    {
+     "key": "bench_torque_max",
+     "value": 45.56,
+     "unit": "N·m",
+     "basis": "35.8 V, 15.1 A from the battery, 3.4 rpm",
+     "src": 2
+    },
+    {
+     "key": "bench_torque_at_max_power",
+     "value": 25.36,
+     "unit": "N·m",
+     "basis": "135 rpm, 359 W, 72 % efficiency",
+     "src": 2
+    },
+    {
+     "key": "nominal_torque_on_page",
+     "value": 20,
+     "unit": "N·m",
+     "basis": "product page only; the page also says 52 N·m maximum",
+     "src": 0
+    }
+   ],
+   "ratio": 1
+  },
+  {
+   "id": "ozo_220mm_kv455",
+   "vendor": "OZO",
+   "name": "Industrial wheel motor 220 mm",
+   "category": "solid",
+   "tire": "polyurethane tread",
+   "drive": "direct",
+   "made_for": "industrial",
+   "mount": "double_sided",
+   "country": "FR",
+   "seller_role": "maker",
+   "nominal_in": 8.7,
+   "OD_mm": 220,
+   "width_mm": 50,
+   "axle_mm": 14,
+   "axle": "M14x1.5 ends, 10 mm across flats",
+   "axle_width_mm": 201,
+   "V_nom": 36,
+   "P_rated_W": 360,
+   "P_peak_W": 900,
+   "T_peak_Nm": 45,
+   "rpm_rated": 175,
+   "I_rated_A": 10,
+   "I_peak_A": 25,
+   "KV": 5.29,
+   "pole_pairs": 20,
+   "efficiency_pct": 84.1,
+   "sensor": "Hall",
+   "temp_sensor": "KTY84-130",
+   "ip": "IP65",
+   "load_kg": 250,
+   "mass_kg": 6.9,
+   "mass_with_tire": true,
+   "price_orig": 399,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://ozo-electric.com/6189866-medium_default/220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.jpg",
+     "page": "https://ozo-electric.com/en/moteurs-speciaux/992034-220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://ozo-electric.com/6189868-medium_default/220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.jpg",
+     "page": "https://ozo-electric.com/en/moteurs-speciaux/992034-220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://ozo-electric.com/6189869-medium_default/220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.jpg",
+     "page": "https://ozo-electric.com/en/moteurs-speciaux/992034-220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=163",
+     "kind": "drawing"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=165",
+     "kind": "test report"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://ozo-electric.com/en/moteurs-speciaux/992034-220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=162",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=165",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "axle_width_mm": 1,
+    "T_peak_Nm": 1,
+    "rpm_rated": 1,
+    "P_rated_W": 1,
+    "P_peak_W": 1,
+    "V_nom": 1,
+    "I_rated_A": 1,
+    "I_peak_A": 1,
+    "efficiency_pct": 2,
+    "KV": 2,
+    "pole_pairs": 1,
+    "load_kg": 1,
+    "mass_kg": 1,
+    "price_orig": 0,
+    "rpm_noload": 2
+   },
+   "flags": [
+    "price_includes_vat",
+    "doubt:P_rated_W product page says 500 W, datasheet says 360 W",
+    "derived:KV",
+    "sheet_and_bench_disagree: the sheet says 4.55 to 4.85 rpm/V and over 88 %",
+    "bench_run_identical_to_200mm_model"
+   ],
+   "notes": "A polyurethane-tired 220 mm wheel motor for trolleys and logistics carts, with an axle end on each side and a temperature sensor inside. The datasheet allows 36 to 72 V and gives 45 N·m peak; the bench run reached 45.6 N·m close to standstill. Best measured efficiency was 84 %. No winding resistance is published. The bench table is the same, line for line, as the one for the 200 mm wheel.",
+   "rpm_noload": 192.8,
+   "specs_extra": [
+    {
+     "key": "bench_torque_max",
+     "value": 45.56,
+     "unit": "N·m",
+     "basis": "35.8 V, 15.1 A from the battery, 3.4 rpm",
+     "src": 2
+    },
+    {
+     "key": "bench_torque_at_max_power",
+     "value": 25.36,
+     "unit": "N·m",
+     "basis": "135 rpm, 359 W, 72 % efficiency",
+     "src": 2
+    }
+   ],
+   "ratio": 1
+  },
+  {
+   "id": "ozo_160mm_kv75",
+   "vendor": "OZO",
+   "name": "Industrial wheel motor 160 mm",
+   "category": "solid",
+   "tire": "polyurethane tread",
+   "drive": "direct",
+   "made_for": "industrial",
+   "mount": "double_sided",
+   "country": "FR",
+   "seller_role": "maker",
+   "nominal_in": 6.3,
+   "OD_mm": 160,
+   "width_mm": 55,
+   "axle_mm": 14,
+   "axle": "M14x1.5 ends, 10 mm across flats",
+   "axle_width_mm": 187,
+   "V_nom": 36,
+   "P_rated_W": 200,
+   "P_peak_W": 900,
+   "T_peak_Nm": 37,
+   "I_rated_A": 8,
+   "I_peak_A": 25,
+   "KV": 5.94,
+   "pole_pairs": 20,
+   "efficiency_pct": 56.4,
+   "sensor": "Hall",
+   "temp_sensor": "NTC 10k",
+   "ip": "IP65",
+   "load_kg": 200,
+   "mass_kg": 5.6,
+   "mass_with_tire": true,
+   "price_orig": 349,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://ozo-electric.com/2961889-medium_default/electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.jpg",
+     "page": "https://ozo-electric.com/en/brushless-electric-motors/440864-electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://ozo-electric.com/2961888-medium_default/electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.jpg",
+     "page": "https://ozo-electric.com/en/brushless-electric-motors/440864-electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://ozo-electric.com/2961890-medium_default/electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.jpg",
+     "page": "https://ozo-electric.com/en/brushless-electric-motors/440864-electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.html",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=25",
+     "kind": "test report"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=73",
+     "kind": "cad"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://ozo-electric.com/en/brushless-electric-motors/440864-electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=26",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=25",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "axle_width_mm": 1,
+    "T_peak_Nm": 1,
+    "P_rated_W": 1,
+    "P_peak_W": 1,
+    "V_nom": 1,
+    "I_rated_A": 1,
+    "I_peak_A": 1,
+    "efficiency_pct": 2,
+    "KV": 2,
+    "pole_pairs": 1,
+    "load_kg": 1,
+    "mass_kg": 1,
+    "price_orig": 0,
+    "rpm_noload": 2
+   },
+   "flags": [
+    "price_includes_vat",
+    "doubt:P_rated_W product page says 600 W, datasheet says 200 W",
+    "derived:KV",
+    "sheet_and_bench_disagree: the sheet says 7.5 rpm/V, 280 rpm and 88 %, the page 4.17 rpm/V"
+   ],
+   "notes": "A polyurethane-tired 160 mm wheel motor for trolleys and logistics carts, with an axle end on each side and a temperature sensor inside. The bench run confirms 37 N·m at standstill, at 24 A from the battery, but it is well short of the datasheet elsewhere: best efficiency 56 % against 88 % claimed. The product page describes a slower winding with 2 ohm resistance.",
+   "rpm_noload": 218.4,
+   "specs_extra": [
+    {
+     "key": "bench_stall_torque",
+     "value": 37.3,
+     "unit": "N·m",
+     "basis": "36.7 V, 24.1 A from the battery, at standstill",
+     "src": 2
+    },
+    {
+     "key": "winding_resistance_on_page",
+     "value": 2,
+     "unit": "ohm",
+     "basis": "page lists the slower 4.17 rpm/V version; how it was measured is not stated",
+     "src": 0
+    },
+    {
+     "key": "winding_inductance_on_page",
+     "value": 5.5,
+     "unit": "mH",
+     "basis": "same",
+     "src": 0
+    }
+   ],
+   "ratio": 1
+  },
+  {
+   "id": "rage_mechanics_fht60",
+   "vendor": "Rage Mechanics",
+   "name": "FHT60 high torque",
+   "category": "bare",
+   "tire": "8.5 or 10 inch with inner tube; not included",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "FR",
+   "seller_role": "reseller",
+   "nominal_in": 10,
+   "rim_in": 6,
+   "stator_width_mm": 60,
+   "V_nom": 60,
+   "P_rated_W": 3500,
+   "rpm_noload": 1380,
+   "phase_wire_mm2": 4,
+   "sensor": "Hall",
+   "mass_kg": 7,
+   "mass_with_tire": false,
+   "drive": "direct",
+   "ratio": 1,
+   "price_orig": 249.17,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://rage-mechanics.com/584-large_default/fht60-motor.jpg",
+     "page": "https://rage-mechanics.com/en/electric-scooter-motors/1409-fht60-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://rage-mechanics.com/412-large_default/fht60-motor.jpg",
+     "page": "https://rage-mechanics.com/en/electric-scooter-motors/1409-fht60-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://rage-mechanics.com/en/electric-scooter-motors/1409-fht60-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "rim_in": 0,
+    "rpm_noload": 0,
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "phase_wire_mm2": 0,
+    "mass_kg": 0,
+    "price_orig": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "price_excludes_vat",
+    "doubt:P_rated_W seller calls 3500 W nominal"
+   ],
+   "notes": "The high-torque winding of the 60 mm trio: the slowest and strongest per amp, for hills and heavy riders. It comes with 6 inch split rims for 8.5 or 10 inch tires with an inner tube, and fits a fork at least 125 mm wide: Kaabo Mantis, Dualtron 2, 3, New, Eagle and Victor among others. No-load speed is 1380 rpm at 60 V and 1656 rpm at 72 V. The shop recommends a controller that can feed it; no torque or resistance is published.",
+   "work_notes": "The shell in the pictures looks the same as the LonnYo LY1060T; the seller does not name the maker."
+  },
+  {
+   "id": "rage_mechanics_fh60",
+   "vendor": "Rage Mechanics",
+   "name": "FH60 all-round",
+   "category": "bare",
+   "tire": "8.5 or 10 inch with inner tube; not included",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "FR",
+   "seller_role": "reseller",
+   "nominal_in": 10,
+   "rim_in": 6,
+   "stator_width_mm": 60,
+   "V_nom": 60,
+   "P_rated_W": 3500,
+   "rpm_noload": 1758,
+   "phase_wire_mm2": 4,
+   "sensor": "Hall",
+   "mass_kg": 7,
+   "mass_with_tire": false,
+   "drive": "direct",
+   "ratio": 1,
+   "price_orig": 249.17,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://rage-mechanics.com/582-large_default/fh60-motor.jpg",
+     "page": "https://rage-mechanics.com/en/electric-scooter-motors/1406-fh60-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://rage-mechanics.com/409-large_default/fh60-motor.jpg",
+     "page": "https://rage-mechanics.com/en/electric-scooter-motors/1406-fh60-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://rage-mechanics.com/en/electric-scooter-motors/1406-fh60-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "rim_in": 0,
+    "rpm_noload": 0,
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "phase_wire_mm2": 0,
+    "mass_kg": 0,
+    "price_orig": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "price_excludes_vat",
+    "doubt:P_rated_W seller calls 3500 W nominal"
+   ],
+   "notes": "The middle winding of the 60 mm trio, between the high-torque and the high-speed versions. It comes with 6 inch split rims for 8.5 or 10 inch tires with an inner tube, and fits a fork at least 125 mm wide: Kaabo Mantis, Dualtron 2, 3, New, Eagle and Victor among others. No-load speed is 1758 rpm at 60 V and 2110 rpm at 72 V. The shop recommends a controller that can feed it; no torque or resistance is published.",
+   "work_notes": "The shell in the pictures looks the same as the LonnYo LY1060T; the seller does not name the maker."
+  },
+  {
+   "id": "rage_mechanics_fhs60",
+   "vendor": "Rage Mechanics",
+   "name": "FHS60 high speed",
+   "category": "bare",
+   "tire": "8.5 or 10 inch with inner tube; not included",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "FR",
+   "seller_role": "reseller",
+   "nominal_in": 10,
+   "rim_in": 6,
+   "stator_width_mm": 60,
+   "V_nom": 60,
+   "P_rated_W": 3500,
+   "rpm_noload": 2900,
+   "phase_wire_mm2": 4,
+   "sensor": "Hall",
+   "mass_kg": 7,
+   "mass_with_tire": false,
+   "drive": "direct",
+   "ratio": 1,
+   "price_orig": 249.17,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://rage-mechanics.com/583-large_default/fhs60-motor.jpg",
+     "page": "https://rage-mechanics.com/en/electric-scooter-motors/1407-fhs60-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://rage-mechanics.com/411-large_default/fhs60-motor.jpg",
+     "page": "https://rage-mechanics.com/en/electric-scooter-motors/1407-fhs60-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://rage-mechanics.com/en/electric-scooter-motors/1407-fhs60-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "rim_in": 0,
+    "rpm_noload": 0,
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "phase_wire_mm2": 0,
+    "mass_kg": 0,
+    "price_orig": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "price_excludes_vat",
+    "doubt:P_rated_W seller calls 3500 W nominal"
+   ],
+   "notes": "The fast winding of the 60 mm trio: more speed per volt, less torque per amp. It comes with 6 inch split rims for 8.5 or 10 inch tires with an inner tube, and fits a fork at least 125 mm wide: Kaabo Mantis, Dualtron 2, 3, New, Eagle and Victor among others. No-load speed is 2900 rpm at 60 V and 3480 rpm at 72 V. The shop recommends a controller that can feed it; no torque or resistance is published.",
+   "work_notes": "The shell in the pictures looks the same as the LonnYo LY1060T; the seller does not name the maker."
+  },
+  {
+   "id": "lonnyo_ly_sh10_60h",
+   "vendor": "LonnYo (LY)",
+   "name": "LY-SH10 60 mm magnets",
+   "category": "bare",
+   "tire": "10x3.0 (80/65-6) or 10x2.5 with inner tube; not included",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "reseller",
+   "nominal_in": 10,
+   "rim_in": 6,
+   "stator_width_mm": 60,
+   "T_peak_Nm": 45,
+   "phase_wire_mm2": 4,
+   "mass_kg": 5.1,
+   "mass_with_tire": false,
+   "heat_path": [
+    "finned"
+   ],
+   "drive": "direct",
+   "ratio": 1,
+   "price_orig": 239.9,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 239.9,
+   "images": [
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1060N.jpg",
+     "page": "https://lonnyomotor.com/product/3000w-10-inch-electric-scooter-motor-60-72v-100km-h/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1060N-1.jpg",
+     "page": "https://lonnyomotor.com/product/3000w-10-inch-electric-scooter-motor-60-72v-100km-h/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1060N-2.jpg",
+     "page": "https://lonnyomotor.com/product/3000w-10-inch-electric-scooter-motor-60-72v-100km-h/",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1060N-drawing.png",
+     "kind": "drawing"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://lonnyomotor.com/product/3000w-10-inch-electric-scooter-motor-60-72v-100km-h/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "rim_in": 0,
+    "T_peak_Nm": 0,
+    "phase_wire_mm2": 0,
+    "mass_kg": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "doubt:T_peak_Nm the page gives 29 to 45 N·m for 40 to 60 mm magnets; this size is matched to its end of that range",
+    "doubt:mass_kg 5.1 kg in the text, 6.5 kg in the shop data",
+    "from_drawing:heat_path",
+    "doubt:mass_kg one weight is given for both magnet heights"
+   ],
+   "notes": "A 10 inch scooter motor on a two-piece rim, sold without a tire, in 40 and 60 mm magnet heights. This one has 60 mm magnets, fits a 145 mm fork and has 4 mm² phase leads. The listed 1000 to 3000 W covers both sizes and 48 to 72 V. The drawing shows a ribbed shell beside the rim."
+  },
+  {
+   "id": "lonnyo_ly_sh10_40h",
+   "vendor": "LonnYo (LY)",
+   "name": "LY-SH10 40 mm magnets",
+   "category": "bare",
+   "tire": "10x3.0 (80/65-6) or 10x2.5 with inner tube; not included",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "reseller",
+   "nominal_in": 10,
+   "rim_in": 6,
+   "stator_width_mm": 40,
+   "T_peak_Nm": 29,
+   "phase_wire_mm2": 2.5,
+   "mass_kg": 5.1,
+   "mass_with_tire": false,
+   "heat_path": [
+    "finned"
+   ],
+   "drive": "direct",
+   "ratio": 1,
+   "price_orig": 239.9,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 239.9,
+   "images": [
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1060N.jpg",
+     "page": "https://lonnyomotor.com/product/3000w-10-inch-electric-scooter-motor-60-72v-100km-h/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1060N-1.jpg",
+     "page": "https://lonnyomotor.com/product/3000w-10-inch-electric-scooter-motor-60-72v-100km-h/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1060N-2.jpg",
+     "page": "https://lonnyomotor.com/product/3000w-10-inch-electric-scooter-motor-60-72v-100km-h/",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1060N-drawing.png",
+     "kind": "drawing"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://lonnyomotor.com/product/3000w-10-inch-electric-scooter-motor-60-72v-100km-h/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "rim_in": 0,
+    "T_peak_Nm": 0,
+    "phase_wire_mm2": 0,
+    "mass_kg": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "doubt:T_peak_Nm the page gives 29 to 45 N·m for 40 to 60 mm magnets; this size is matched to its end of that range",
+    "doubt:mass_kg 5.1 kg in the text, 6.5 kg in the shop data",
+    "from_drawing:heat_path",
+    "doubt:mass_kg one weight is given for both magnet heights"
+   ],
+   "notes": "A 10 inch scooter motor on a two-piece rim, sold without a tire, in 40 and 60 mm magnet heights. This one has 40 mm magnets, fits a 115 mm fork and has 2.5 mm² phase leads. The listed 1000 to 3000 W covers both sizes and 48 to 72 V. The drawing shows a ribbed shell beside the rim."
+  },
+  {
+   "id": "lonnyo_ly1060t",
+   "vendor": "LonnYo (LY)",
+   "name": "LY1060T thin tire 1000-3500W",
+   "category": "bare",
+   "tire": "10x3.0 (80/65-6) or 10x2.5 with inner tube; not included",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "reseller",
+   "nominal_in": 10,
+   "rim_in": 6,
+   "stator_width_mm": 60,
+   "P_peak_W": 3500,
+   "T_peak_Nm": 50,
+   "phase_wire_mm2": 4,
+   "axle_width_mm": 193,
+   "heat_path": [
+    "finned"
+   ],
+   "drive": "direct",
+   "ratio": 1,
+   "price_orig": 210,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 210,
+   "images": [
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1060T.jpg",
+     "page": "https://lonnyomotor.com/product/10-inch-fast-scooter-hub-motor-60-120v-thin-tire-1000-3500w/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1060T-1.jpg",
+     "page": "https://lonnyomotor.com/product/10-inch-fast-scooter-hub-motor-60-120v-thin-tire-1000-3500w/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1060T-2.jpg",
+     "page": "https://lonnyomotor.com/product/10-inch-fast-scooter-hub-motor-60-120v-thin-tire-1000-3500w/",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1060T-drawing.png",
+     "kind": "drawing"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://lonnyomotor.com/product/10-inch-fast-scooter-hub-motor-60-120v-thin-tire-1000-3500w/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "rim_in": 0,
+    "axle_width_mm": 0,
+    "T_peak_Nm": 0,
+    "P_peak_W": 0,
+    "phase_wire_mm2": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "doubt:T_peak_Nm top of a 30 to 50 N·m range for 40 to 60 mm magnets",
+    "from_drawing:axle_width_mm",
+    "from_drawing:heat_path",
+    "doubt:P_peak_W top of a power range the shop calls rated, for all voltages and sizes"
+   ],
+   "notes": "A narrow 10 inch scooter motor on a 165 mm two-piece rim, sold without a tire. The page lists 30 to 50 N·m for 40 to 60 mm magnets and 48 to 120 V; the figures here are for the 60 mm size. The drawing shows a ribbed shell, a 193 mm axle and 130 mm between the fork faces.",
+   "specs_extra": [
+    {
+     "key": "shipping_weight",
+     "value": 6,
+     "unit": "kg",
+     "basis": "shop shipping data, not the motor alone",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "lonnyo_ly_sw10",
+   "vendor": "LonnYo (LY)",
+   "name": "LY-SW10 (LY1065) fat road tire 4000W",
+   "category": "pneumatic",
+   "tire": "10x4.5-6 tubeless",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "reseller",
+   "nominal_in": 10,
+   "rim_in": 6,
+   "stator_width_mm": 65,
+   "P_peak_W": 4000,
+   "T_peak_Nm": 65,
+   "phase_wire_mm2": 4,
+   "axle_width_mm": 211,
+   "drive": "direct",
+   "ratio": 1,
+   "price_orig": 228.2,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 228.2,
+   "images": [
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1065.jpg",
+     "page": "https://lonnyomotor.com/product/4000w-10-inch-fat-road-tire-scooter-motor-48-120v-120km-h/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1065-2.jpg",
+     "page": "https://lonnyomotor.com/product/4000w-10-inch-fat-road-tire-scooter-motor-48-120v-120km-h/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1065-1.jpg",
+     "page": "https://lonnyomotor.com/product/4000w-10-inch-fat-road-tire-scooter-motor-48-120v-120km-h/",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1065-drawing.png",
+     "kind": "drawing"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://lonnyomotor.com/product/4000w-10-inch-fat-road-tire-scooter-motor-48-120v-120km-h/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "rim_in": 0,
+    "axle_width_mm": 0,
+    "T_peak_Nm": 0,
+    "P_peak_W": 0,
+    "phase_wire_mm2": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "doubt:T_peak_Nm published as more than 50 to 65 N·m for 50 to 65 mm magnets; the highest figure is shown",
+    "from_drawing:axle_width_mm",
+    "doubt:P_peak_W top of a power range the shop calls rated, for all voltages and sizes"
+   ],
+   "notes": "A wide 10 inch motor on a split rim for a tubeless road tire, one of the strongest direct-drive 10 inch wheels with a published torque. It comes with 50, 60 or 65 mm magnets; the torque here is the top of the range, for the tallest. The fork needs 138 mm, the axle is 211 mm long. The page names both 10x4.5-6 and 15x6-6 tires, so ask which one ships.",
+   "specs_extra": [
+    {
+     "key": "shipping_weight",
+     "value": 10,
+     "unit": "kg",
+     "basis": "shop shipping data, not the motor alone",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "lonnyo_ly_ss10",
+   "vendor": "LonnYo (LY)",
+   "name": "LY-SS10 single shaft 4000W",
+   "category": "pneumatic",
+   "tire": "10x4.5-6 or 90x70-6",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "country": "CN",
+   "seller_role": "reseller",
+   "nominal_in": 10,
+   "rim_in": 6,
+   "stator_width_mm": 65,
+   "P_peak_W": 4000,
+   "T_peak_Nm": 65,
+   "phase_wire_mm2": 4,
+   "drive": "direct",
+   "ratio": 1,
+   "price_orig": 238,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 238,
+   "images": [
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/12/10inch-Hub-Single-Shaft-Motor-LONNYO-l60-120V-3500w-High-Power-Speed-Two-or-Four-Wheel-3.jpg",
+     "page": "https://lonnyomotor.com/product/10inch-hub-single-shaft-motor-lonnyo-l60-120v-3500w-high-power-speed-two-or-four-wheel-electric-scooter-10inch-hub-single-shaft-motor-lonnyo-l60-120v-3500w-high-power-speed-two-or-four-wheel-electri/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/12/10inch-Hub-Single-Shaft-Motor-LONNYO-l60-120V-3500w-High-Power-Speed-Two-or-Four-Wheel-1.jpg",
+     "page": "https://lonnyomotor.com/product/10inch-hub-single-shaft-motor-lonnyo-l60-120v-3500w-high-power-speed-two-or-four-wheel-electric-scooter-10inch-hub-single-shaft-motor-lonnyo-l60-120v-3500w-high-power-speed-two-or-four-wheel-electri/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://lonnyomotor.com/product/10inch-hub-single-shaft-motor-lonnyo-l60-120v-3500w-high-power-speed-two-or-four-wheel-electric-scooter-10inch-hub-single-shaft-motor-lonnyo-l60-120v-3500w-high-power-speed-two-or-four-wheel-electri/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "rim_in": 0,
+    "T_peak_Nm": 0,
+    "P_peak_W": 0,
+    "phase_wire_mm2": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "doubt:T_peak_Nm published as at least 50 to 65 N·m for 55 to 65 mm magnets; the highest figure is shown",
+    "doubt:P_peak_W top of a power range the shop calls rated, for all voltages and sizes",
+    "pictured_with_larger_tire"
+   ],
+   "notes": "A direct-drive wheel with the axle on one side only, for four-wheeled carts and robots, on a split rim. It takes 10x4.5-6 or 90x70-6 tires at 10 inch size, and 13x5.00-6 for a larger wheel. The page offers 55, 60 or 65 mm magnets and gives 50 to 65 N·m; the figure here is the top one. The pictures show it with the 13 inch tire.",
+   "specs_extra": [
+    {
+     "key": "shipping_weight",
+     "value": 9,
+     "unit": "kg",
+     "basis": "shop shipping data, not the motor alone",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "lonnyo_ly_vw10",
+   "vendor": "LonnYo (LY)",
+   "name": "LY-VW10 fat tubeless 3500W",
+   "category": "pneumatic",
+   "tire": "10x4.0-6 or 90/55-6 tubeless",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "reseller",
+   "nominal_in": 10,
+   "rim_in": 6,
+   "stator_width_mm": 60,
+   "P_peak_W": 3500,
+   "T_peak_Nm": 55,
+   "phase_wire_mm2": 4,
+   "drive": "direct",
+   "ratio": 1,
+   "price_orig": 218,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 218,
+   "images": [
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2023/06/LYN6104.jpg",
+     "page": "https://lonnyomotor.com/product/10-inch-fat-scooter-motor-tubeless-tire-3500w-60-120v-100km-h/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2023/06/LYN6104_1.jpg",
+     "page": "https://lonnyomotor.com/product/10-inch-fat-scooter-motor-tubeless-tire-3500w-60-120v-100km-h/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2023/06/LYN6104_2.jpg",
+     "page": "https://lonnyomotor.com/product/10-inch-fat-scooter-motor-tubeless-tire-3500w-60-120v-100km-h/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2023/06/LYN6104_3.jpg",
+     "page": "https://lonnyomotor.com/product/10-inch-fat-scooter-motor-tubeless-tire-3500w-60-120v-100km-h/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://lonnyomotor.com/product/10-inch-fat-scooter-motor-tubeless-tire-3500w-60-120v-100km-h/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "rim_in": 0,
+    "T_peak_Nm": 0,
+    "P_peak_W": 0,
+    "phase_wire_mm2": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "doubt:T_peak_Nm top of a 25 to 55 N·m range for 40 to 60 mm magnets",
+    "doubt:P_peak_W top of a power range the shop calls rated, for all voltages and sizes"
+   ],
+   "notes": "A 10 inch scooter motor for wide tubeless tires, 10x4.0-6 or 90/55-6, in 40, 50 or 60 mm magnet heights. The torque range is 25 to 55 N·m; the figure here is for the tallest magnets. Voltage from 48 to 120 V by winding.",
+   "specs_extra": [
+    {
+     "key": "shipping_weight",
+     "value": 9,
+     "unit": "kg",
+     "basis": "shop shipping data, not the motor alone",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "lonnyo_ly_so8_5",
+   "vendor": "LonnYo (LY)",
+   "name": "LY-SO8.5 1000W",
+   "category": "solid",
+   "tire": "200x85 solid",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "reseller",
+   "nominal_in": 8.5,
+   "stator_width_mm": 40,
+   "P_rated_W": 1000,
+   "T_peak_Nm": 30,
+   "phase_wire_mm2": 2.5,
+   "drive": "direct",
+   "ratio": 1,
+   "price_orig": 139.1,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 139.1,
+   "images": [
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/12/8-5inch-Hub-Motor-LONNYO-48-72v-2000w-Single-Dual-Shaft-Electric-Scooter-Engines-Brushless-Gearless.jpg",
+     "page": "https://lonnyomotor.com/product/409/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/12/8-5inch-Hub-Motor-LONNYO-48-72v-2000w-Single-Dual-Shaft-Electric-Scooter-Engines-Brushless-Gearless-4.jpg",
+     "page": "https://lonnyomotor.com/product/409/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/12/8-5inch-Hub-Motor-LONNYO-48-72v-2000w-Single-Dual-Shaft-Electric-Scooter-Engines-Brushless-Gearless-3.jpg",
+     "page": "https://lonnyomotor.com/product/409/",
+     "kind": "product"
+    },
+    {
+     "url": "https://lonnyomotor.com/wp-content/uploads/2022/12/8-5inch-Hub-Motor-LONNYO-48-72v-2000w-Single-Dual-Shaft-Electric-Scooter-Engines-Brushless-Gearless-2.jpg",
+     "page": "https://lonnyomotor.com/product/409/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://lonnyomotor.com/product/409/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "T_peak_Nm": 0,
+    "P_rated_W": 0,
+    "phase_wire_mm2": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "doubt:P_rated_W the title says 2000 W, the table 1000 W",
+    "doubt:T_peak_Nm published as at least 25 to 30 N·m; the highest figure is shown"
+   ],
+   "notes": "An 8.5 inch scooter wheel with a solid 200x85 tire and 40 mm magnets, single or double shaft, 36 to 60 V. Strong for its size at 25 to 30 N·m, but the tire is not air-filled."
+  },
+  {
+   "id": "lunyee_ly10_95h",
+   "vendor": "Lunyee",
+   "name": "LY10 board motor 95 mm magnets",
+   "category": "pneumatic",
+   "tire": "10 inch wide street tire",
+   "made_for": "other",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "stator_width_mm": 95,
+   "P_peak_W": 4000,
+   "pole_pairs": 15,
+   "ip": "IPX6",
+   "drive": "direct",
+   "ratio": 1,
+   "images": [
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor-1.webp",
+     "page": "https://www.lunyee.com/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor-2.webp",
+     "page": "https://www.lunyee.com/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor-3.webp",
+     "page": "https://www.lunyee.com/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lunyee.com/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "P_peak_W": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "doubt:P_peak_W top of the power band listed for this size",
+    "published_as_rated:T_peak_Nm"
+   ],
+   "notes": "A very wide 10 inch wheel made for one-wheeled boards, with 95 mm tall magnets, more than any other 10 inch wheel here from this maker. The page lists three sizes in one row: 60, 90 and 95 mm magnets with 50, 75 and 80 N·m. The page calls that rated torque, but the listed power and speed cannot support it continuously, so it is shown as peak. The page shows one price range, $172 to $179, for all sizes.",
+   "T_peak_Nm": 80,
+   "price_route": "rfq"
+  },
+  {
+   "id": "lunyee_ly10_90h",
+   "vendor": "Lunyee",
+   "name": "LY10 board motor 90 mm magnets",
+   "category": "pneumatic",
+   "tire": "10 inch wide street tire",
+   "made_for": "other",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "stator_width_mm": 90,
+   "P_peak_W": 3000,
+   "pole_pairs": 15,
+   "ip": "IPX6",
+   "drive": "direct",
+   "ratio": 1,
+   "images": [
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor-1.webp",
+     "page": "https://www.lunyee.com/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor-2.webp",
+     "page": "https://www.lunyee.com/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor-3.webp",
+     "page": "https://www.lunyee.com/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lunyee.com/products/10inch-800-2000-3000-4000w-36-48-60-72v-30-60km-per-hour-gearless-hub-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "P_peak_W": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "doubt:P_peak_W top of the power band listed for this size",
+    "published_as_rated:T_peak_Nm"
+   ],
+   "notes": "A very wide 10 inch wheel made for one-wheeled boards, with 90 mm tall magnets, the second tallest of the three sizes the maker lists. The page lists three sizes in one row: 60, 90 and 95 mm magnets with 50, 75 and 80 N·m. The page calls that rated torque, but the listed power and speed cannot support it continuously, so it is shown as peak. The page shows one price range, $172 to $179, for all sizes.",
+   "T_peak_Nm": 75,
+   "price_route": "rfq"
+  },
+  {
+   "id": "lunyee_ly10_35h_1500w_disc",
+   "vendor": "Lunyee",
+   "name": "LY10 1500W 35 mm magnets, disc brake",
+   "category": "pneumatic",
+   "tire": "10 inch off-road",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "stator_width_mm": 35,
+   "V_nom": 48,
+   "P_rated_W": 1500,
+   "rpm_rated": 1250,
+   "pole_pairs": 15,
+   "brake": "disc mount",
+   "drive": "direct",
+   "ratio": 1,
+   "images": [
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-1500w-48-60v-50km-per-hour-gearless-hub-motor-1.webp",
+     "page": "https://www.lunyee.com/products/10inch-1500w-48-60v-50km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-1500w-48-60v-50km-per-hour-gearless-hub-motor-2.webp",
+     "page": "https://www.lunyee.com/products/10inch-1500w-48-60v-50km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-1500w-48-60v-50km-per-hour-gearless-hub-motor-3.webp",
+     "page": "https://www.lunyee.com/products/10inch-1500w-48-60v-50km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lunyee.com/products/10inch-1500w-48-60v-50km-per-hour-gearless-hub-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "rpm_rated": 0,
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "published_as_rated:T_peak_Nm"
+   ],
+   "notes": "A plain 10 inch gearless scooter wheel with a knobbly tire and a disc brake mount. Rated speed is 1250 rpm at 48 V and 1500 rpm at 60 V. The page calls 30 N·m rated, but 1500 W at 1250 rpm is about 11 N·m, so it is shown as peak. Listed at $68 to $72.",
+   "T_peak_Nm": 30,
+   "price_route": "rfq"
+  },
+  {
+   "id": "lunyee_ly10_30h_1200w_split",
+   "vendor": "Lunyee",
+   "name": "LY10 1200W split rim 30 mm magnets",
+   "category": "pneumatic",
+   "tire": "10 inch off-road",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "stator_width_mm": 30,
+   "V_nom": 48,
+   "P_rated_W": 1200,
+   "rpm_rated": 1250,
+   "pole_pairs": 15,
+   "drive": "direct",
+   "ratio": 1,
+   "price_orig": 77,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "rfq",
+   "price_usd": 77,
+   "images": [
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-500-1000w-48v-35-40km-per-hour-gearless-hub-motor-1.webp",
+     "page": "https://www.lunyee.com/products/10inch-500-1000w-48v-35-40km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-500-1000w-48v-35-40km-per-hour-gearless-hub-motor-2.webp",
+     "page": "https://www.lunyee.com/products/10inch-500-1000w-48v-35-40km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-500-1000w-48v-35-40km-per-hour-gearless-hub-motor-3.webp",
+     "page": "https://www.lunyee.com/products/10inch-500-1000w-48v-35-40km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lunyee.com/products/10inch-500-1000w-48v-35-40km-per-hour-gearless-hub-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "rpm_rated": 0,
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "pole_pairs": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "ratio": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "doubt:price_usd the text of the page also mentions $310",
+    "published_as_rated:T_peak_Nm"
+   ],
+   "notes": "A 10 inch gearless scooter wheel whose rim comes apart for tire changes, with a disc brake mount and an off-road tire. Rated speed is 1000 rpm at 36 V, 1250 at 48 V and 1500 at 60 V. The page calls 25 N·m rated torque; the listed power cannot support it at speed, so it is shown as peak.",
+   "T_peak_Nm": 25
+  },
+  {
+   "id": "lunyee_ly10_25h_1000w",
+   "vendor": "Lunyee",
+   "name": "LY10 500-1000W 25 mm magnets",
+   "category": "bare",
+   "tire": "10 inch; not included",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "stator_width_mm": 25,
+   "V_nom": 48,
+   "P_rated_W": 1000,
+   "pole_pairs": 15,
+   "brake": "disc mount",
+   "drive": "direct",
+   "ratio": 1,
+   "images": [
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-500-1000w-36-48v-35-40km-per-hour-gearless-hub-motor-1.webp",
+     "page": "https://www.lunyee.com/products/10inch-500-1000w-36-48v-35-40km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-500-1000w-36-48v-35-40km-per-hour-gearless-hub-motor-2.webp",
+     "page": "https://www.lunyee.com/products/10inch-500-1000w-36-48v-35-40km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/10inch-500-1000w-36-48v-35-40km-per-hour-gearless-hub-motor-3.webp",
+     "page": "https://www.lunyee.com/products/10inch-500-1000w-36-48v-35-40km-per-hour-gearless-hub-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lunyee.com/products/10inch-500-1000w-36-48v-35-40km-per-hour-gearless-hub-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "stator_width_mm": 0,
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "pole_pairs": 0,
+    "ratio": 0,
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "published_as_rated:T_peak_Nm"
+   ],
+   "notes": "The slimmest of the maker's 10 inch gearless motors, sold bare with a disc brake mount at $42 to $48. 36 or 48 V, 500 to 1000 W, 35 to 40 km/h. The page calls 21 N·m rated torque; the listed power cannot support it at speed, so it is shown as peak.",
+   "T_peak_Nm": 21,
+   "price_route": "rfq"
+  },
+  {
+   "id": "lunyee_geared_10x4_00_6_500w",
+   "vendor": "Lunyee",
+   "name": "10 inch geared 10x4.00-6 500W 40 N·m",
+   "category": "pneumatic",
+   "tire": "10x4.00-6 off-road",
+   "drive": "geared",
+   "ratio": 4.5,
+   "made_for": "robot",
+   "mount": "unknown",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "rim_in": 6,
+   "OD_mm": 240,
+   "width_mm": 95,
+   "V_nom": 48,
+   "P_rated_W": 500,
+   "T_peak_Nm": 40,
+   "load_kg": 150,
+   "images": [
+    {
+     "url": "https://www.lunyee.com/static/images/products/H33c5e25ec6324330b0b17298377d5293H.webp",
+     "page": "https://www.lunyee.com/products/10inch-24-48v-500w-dc-electric-geared-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/H669157fa2a4e416ab8165da42dd209e1b.webp",
+     "page": "https://www.lunyee.com/products/10inch-24-48v-500w-dc-electric-geared-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/Hb7299f378e354573a9d7429321b561efw.webp",
+     "page": "https://www.lunyee.com/products/10inch-24-48v-500w-dc-electric-geared-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/H1234d2ce8ef5440a870a22aa49178b28y.webp",
+     "page": "https://www.lunyee.com/products/10inch-24-48v-500w-dc-electric-geared-hub-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lunyee.com/products/10inch-24-48v-500w-dc-electric-geared-hub-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "T_peak_Nm": 0,
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "load_kg": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "doubt:T_peak_Nm published only as 30 to 40 N·m across 250 to 500 W; the highest figure is shown"
+   ],
+   "notes": "A geared wheel with a knobbly 10x4.00-6 tire, 240 mm across and 95 mm wide, offered with an axle on one side or both and for 24, 36 or 48 V. It carries 120 to 150 kg and runs at 10 to 17 km/h. Listed at $73 to $77.",
+   "price_route": "rfq"
+  },
+  {
+   "id": "lunyee_ly10g_01",
+   "vendor": "Lunyee",
+   "name": "LY10G-01 300-500W 50 N·m",
+   "category": "pneumatic",
+   "tire": "10 inch off-road, 76 mm wide",
+   "drive": "geared",
+   "made_for": "industrial",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "width_mm": 76,
+   "V_nom": 48,
+   "P_rated_W": 500,
+   "T_peak_Nm": 50,
+   "brake": "disc mount",
+   "axle": "135 mm between fork faces",
+   "images": [
+    {
+     "url": "https://www.lunyee.com/static/images/products/300-500w-24-48v-10inch-3-12km-per-hour-30-50n.m-double-shaft-hub-motor-1.webp",
+     "page": "https://www.lunyee.com/products/300-500w-24-48v-10inch-3-12km-per-hour-30-50n.m-double-shaft-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/300-500w-24-48v-10inch-3-12km-per-hour-30-50n.m-double-shaft-hub-motor-2.webp",
+     "page": "https://www.lunyee.com/products/300-500w-24-48v-10inch-3-12km-per-hour-30-50n.m-double-shaft-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/300-500w-24-48v-10inch-3-12km-per-hour-30-50n.m-double-shaft-hub-motor-3.webp",
+     "page": "https://www.lunyee.com/products/300-500w-24-48v-10inch-3-12km-per-hour-30-50n.m-double-shaft-hub-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lunyee.com/products/300-500w-24-48v-10inch-3-12km-per-hour-30-50n.m-double-shaft-hub-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "width_mm": 0,
+    "T_peak_Nm": 0,
+    "P_rated_W": 0,
+    "V_nom": 0
+   },
+   "flags": [
+    "doubt:T_peak_Nm published as 30 to 50 N·m across 300 to 500 W; the highest figure is shown"
+   ],
+   "notes": "A geared 10 inch wheel with an off-road tire, a disc brake mount and an axle end on each side, for carts at 3 to 12 km/h. Sold for 24, 36 or 48 V at $132.50 to $134.67. The gear ratio is not published.",
+   "price_route": "rfq"
+  },
+  {
+   "id": "lunyee_8in_200x90_48v_1000w",
+   "vendor": "Lunyee",
+   "name": "8 inch 200x90 48V 1000W",
+   "category": "unknown",
+   "tire": "200x90",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 8,
+   "OD_mm": 200,
+   "width_mm": 90,
+   "V_nom": 48,
+   "P_peak_W": 1000,
+   "T_peak_Nm": 11,
+   "I_peak_A": 25,
+   "load_kg": 150,
+   "mass_kg": 5.5,
+   "mass_with_tire": true,
+   "axle": "130 mm between fork faces",
+   "brake": "drum or disc",
+   "drive": "direct",
+   "ratio": 1,
+   "images": [
+    {
+     "url": "https://www.lunyee.com/static/images/products/1000w-48v-8inch-60km-per-hour-wide-tire-wheel-hub-motor-1.webp",
+     "page": "https://www.lunyee.com/products/1000w-48v-8inch-60km-per-hour-wide-tire-wheel-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/1000w-48v-8inch-60km-per-hour-wide-tire-wheel-hub-motor-2.webp",
+     "page": "https://www.lunyee.com/products/1000w-48v-8inch-60km-per-hour-wide-tire-wheel-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/1000w-48v-8inch-60km-per-hour-wide-tire-wheel-hub-motor-3.webp",
+     "page": "https://www.lunyee.com/products/1000w-48v-8inch-60km-per-hour-wide-tire-wheel-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/1000w-48v-8inch-60km-per-hour-wide-tire-wheel-hub-motor-4.webp",
+     "page": "https://www.lunyee.com/products/1000w-48v-8inch-60km-per-hour-wide-tire-wheel-hub-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lunyee.com/products/1000w-48v-8inch-60km-per-hour-wide-tire-wheel-hub-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "width_mm": 0,
+    "T_peak_Nm": 0,
+    "P_peak_W": 0,
+    "V_nom": 0,
+    "I_peak_A": 0,
+    "load_kg": 0,
+    "mass_kg": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "tire_type_not_stated"
+   ],
+   "notes": "A wide 8 inch street wheel for fast scooters: 48 V, up to 1000 W at 25 A, 60 km/h, with a drum or disc brake. Its 11 N·m peak is low for the 5.5 kg it weighs; it is built for speed. The page does not say whether the tire holds air. Listed at $132.50 to $134.67.",
+   "price_route": "rfq"
+  },
+  {
+   "id": "lunyee_6in_geared_24v_200w",
+   "vendor": "Lunyee",
+   "name": "6 inch geared 24V 100-200W",
+   "category": "unknown",
+   "tire": "6 inch",
+   "drive": "geared",
+   "ratio": 5.2,
+   "made_for": "robot",
+   "mount": "unknown",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 6,
+   "V_nom": 24,
+   "P_rated_W": 200,
+   "rpm_rated": 277,
+   "mass_kg": 3,
+   "brake": "disc",
+   "images": [
+    {
+     "url": "https://www.lunyee.com/static/images/products/100-200w-24v-6inch-277rpm-brushless-geared-wheel-hub-motor-1.webp",
+     "page": "https://www.lunyee.com/products/100-200w-24v-6inch-277rpm-brushless-geared-wheel-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/100-200w-24v-6inch-277rpm-brushless-geared-wheel-hub-motor-2.webp",
+     "page": "https://www.lunyee.com/products/100-200w-24v-6inch-277rpm-brushless-geared-wheel-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/100-200w-24v-6inch-277rpm-brushless-geared-wheel-hub-motor-3.webp",
+     "page": "https://www.lunyee.com/products/100-200w-24v-6inch-277rpm-brushless-geared-wheel-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/100-200w-24v-6inch-277rpm-brushless-geared-wheel-hub-motor-4.webp",
+     "page": "https://www.lunyee.com/products/100-200w-24v-6inch-277rpm-brushless-geared-wheel-hub-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lunyee.com/products/100-200w-24v-6inch-277rpm-brushless-geared-wheel-hub-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "rpm_rated": 0,
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "mass_kg": 0,
+    "ratio": 0
+   },
+   "flags": [
+    "tire_type_not_stated"
+   ],
+   "notes": "A small geared 6 inch wheel with a brake disc bolted on, 277 rpm, 3 kg. No torque is published and the page does not say whether the tire holds air. Listed at $92 to $129.",
+   "price_route": "rfq"
+  },
+  {
+   "id": "lunyee_8in_geared_202mm",
+   "vendor": "Lunyee",
+   "name": "8 inch geared 180-500W off-road",
+   "category": "unknown",
+   "tire": "8 inch off-road",
+   "drive": "geared",
+   "made_for": "robot",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 8,
+   "OD_mm": 202,
+   "V_nom": 48,
+   "P_rated_W": 500,
+   "axle": "105 mm between fork faces",
+   "images": [
+    {
+     "url": "https://www.lunyee.com/static/images/products/180-500w-24-48v-8inch-6-20km-per-hour-geared-brake-hub-motor-1.webp",
+     "page": "https://www.lunyee.com/products/180-500w-24-48v-8inch-6-20km-per-hour-geared-brake-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/180-500w-24-48v-8inch-6-20km-per-hour-geared-brake-hub-motor-2.webp",
+     "page": "https://www.lunyee.com/products/180-500w-24-48v-8inch-6-20km-per-hour-geared-brake-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/180-500w-24-48v-8inch-6-20km-per-hour-geared-brake-hub-motor-3.webp",
+     "page": "https://www.lunyee.com/products/180-500w-24-48v-8inch-6-20km-per-hour-geared-brake-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lunyee.com/static/images/products/180-500w-24-48v-8inch-6-20km-per-hour-geared-brake-hub-motor-4.webp",
+     "page": "https://www.lunyee.com/products/180-500w-24-48v-8inch-6-20km-per-hour-geared-brake-hub-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lunyee.com/products/180-500w-24-48v-8inch-6-20km-per-hour-geared-brake-hub-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "P_rated_W": 0,
+    "V_nom": 0
+   },
+   "flags": [
+    "tire_type_not_stated"
+   ],
+   "notes": "A geared 8 inch wheel with a deep off-road tread, 202 mm across, for a 105 mm fork. About 7 km/h at 24 V, 11 at 36 V and 15 at 48 V. No torque or ratio is published. Listed at $98 to $101.",
+   "price_route": "rfq"
+  },
+  {
+   "id": "dualtron_victor",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Victor motor",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "KR",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10x2.7 tubeless; not included",
+   "nominal_in": 10,
+   "V_nom": 60,
+   "P_rated_W": 1200,
+   "price_orig": 3199,
+   "price_currency_orig": "SEK",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://www.dualtronnordic.com/web/image/product.template/586/image_1024",
+     "page": "https://www.dualtronnordic.com/en/shop/02-205-00038-motor-for-dualtron-victor-586",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/02-205-00038-motor-for-dualtron-victor-586",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/electric-scooter-dualtron-920/dualtron-victor-gen-2-136",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "P_rated_W": 1,
+    "V_nom": 1,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "shared_photo: the shop uses one picture for the Eagle, Victor and Speedway 5 motors"
+   ],
+   "notes": "The bare motor of the Dualtron Victor, without rim halves or tire. The scooter has two of them, 1200 W nominal each and 4000 W peak together, on 60 V. No torque or winding data is published."
+  },
+  {
+   "id": "dualtron_spider_2",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Spider 2 motor",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "KR",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10x2.25 air-filled; not included",
+   "nominal_in": 10,
+   "V_nom": 60,
+   "P_rated_W": 1100,
+   "price_orig": 2799,
+   "price_currency_orig": "SEK",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://www.dualtronnordic.com/web/image/product.template/590/image_1024",
+     "page": "https://www.dualtronnordic.com/en/shop/motor-for-dualtron-spider-2-590",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/motor-for-dualtron-spider-2-590",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/electric-scooter-dualtron-920/dualtron-spider-2-gen-2-120",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "P_rated_W": 1,
+    "V_nom": 1,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The front or rear motor of the light Dualtron Spider 2, sold with its rim but no tire. Two of them give 3600 W peak together, 1100 W nominal each, on 60 V."
+  },
+  {
+   "id": "dualtron_popular_dual",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Popular motor (dual-motor version)",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "KR",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "9 inch air-filled with tube; not included",
+   "nominal_in": 9,
+   "V_nom": 52,
+   "P_rated_W": 900,
+   "brake": "drum",
+   "price_orig": 3490,
+   "price_currency_orig": "SEK",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://www.dualtronnordic.com/web/image/product.template/596/image_1024",
+     "page": "https://www.dualtronnordic.com/en/shop/motor-for-dualtron-popular-596",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/motor-for-dualtron-popular-596",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/electric-scooter-dualtron-920/dualtron-popular-dual-motor-114",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "P_rated_W": 1,
+    "V_nom": 1,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "price_is_the_regular_price_not_the_sale"
+   ],
+   "notes": "The motor of the two-motor Dualtron Popular, 900 W nominal each on 52 V, without rim halves or tire. It works with a drum brake."
+  },
+  {
+   "id": "dualtron_aminia",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Aminia Special motor",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "KR",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "9 inch tubeless",
+   "nominal_in": 9,
+   "V_nom": 52,
+   "P_rated_W": 450,
+   "P_peak_W": 1450,
+   "brake": "drum",
+   "price_orig": 2895,
+   "price_currency_orig": "SEK",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://www.dualtronnordic.com/web/image/product.template/601/image_1024",
+     "page": "https://www.dualtronnordic.com/en/shop/02-205-01074-motor-for-dualtron-aminia-601",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/02-205-01074-motor-for-dualtron-aminia-601",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/electric-scooter-dualtron-920/dualtron-aminia-special-220",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "P_rated_W": 1,
+    "P_peak_W": 1,
+    "V_nom": 1,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "doubt:P_rated_W the shop part also names the Aminia without saying which version; it is listed here as the Special"
+   ],
+   "notes": "A complete rear wheel with its 9 inch tubeless tire and drum brake, from the single-motor Dualtron Aminia Special. 450 W rated and 1450 W peak on 52 V."
+  },
+  {
+   "id": "dualtron_togo_plus_48v",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Togo motor 48V",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "KR",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "9 inch air-filled with tube; not included",
+   "nominal_in": 9,
+   "V_nom": 48,
+   "P_rated_W": 650,
+   "brake": "drum",
+   "price_orig": 2495,
+   "price_currency_orig": "SEK",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://www.dualtronnordic.com/web/image/product.template/593/image_1024",
+     "page": "https://www.dualtronnordic.com/en/shop/motor-for-dualtron-togo-593",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/motor-for-dualtron-togo-593",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/electric-scooter-dualtron-920/dualtron-togo-plus-134",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "P_rated_W": 1,
+    "V_nom": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The bare motor of the Dualtron Togo in its 48 V version, 650 W nominal. It takes a 9 inch tire with a tube and a drum brake."
+  },
+  {
+   "id": "dualtron_togo_plus_36v",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Togo motor 36V",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "KR",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "9 inch air-filled with tube; not included",
+   "nominal_in": 9,
+   "V_nom": 36,
+   "P_rated_W": 420,
+   "brake": "drum",
+   "price_orig": 2495,
+   "price_currency_orig": "SEK",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://www.dualtronnordic.com/web/image/product.template/593/image_1024",
+     "page": "https://www.dualtronnordic.com/en/shop/motor-for-dualtron-togo-593",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/motor-for-dualtron-togo-593",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/electric-scooter-dualtron-920/dualtron-togo-plus-134",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "P_rated_W": 1,
+    "V_nom": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The bare motor of the Dualtron Togo in its 36 V version, 420 W nominal. It takes a 9 inch tire with a tube and a drum brake."
+  },
+  {
+   "id": "dualtron_sonic_n",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Sonic N motor",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "KR",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "8 inch tubeless",
+   "nominal_in": 8,
+   "V_nom": 36,
+   "P_rated_W": 350,
+   "price_orig": 2495,
+   "price_currency_orig": "SEK",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://www.dualtronnordic.com/web/image/product.template/602/image_1024",
+     "page": "https://www.dualtronnordic.com/en/shop/motor-for-dualtron-sonic-n-602",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/motor-for-dualtron-sonic-n-602",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/electric-scooter-dualtron-920/dualtron-sonic-model-n-231",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "P_rated_W": 1,
+    "V_nom": 1,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "doubt:tire tubeless and puncture-proof on the same page"
+   ],
+   "notes": "A complete 8 inch wheel, front or rear, from the light Dualtron Sonic Model N. The scooter has two, 350 W nominal each on 36 V. The shop gives the tire as tubeless and also calls it puncture-proof."
+  },
+  {
+   "id": "dualtron_dolphin",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Dolphin motor",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "KR",
+   "seller_role": "maker",
+   "category": "solid",
+   "tire": "9 inch solid",
+   "nominal_in": 9,
+   "V_nom": 36,
+   "P_rated_W": 450,
+   "brake": "drum",
+   "price_orig": 2895,
+   "price_currency_orig": "SEK",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://www.dualtronnordic.com/web/image/product.template/583/image_1024",
+     "page": "https://www.dualtronnordic.com/en/shop/02-205-00079-motor-for-dualtron-dolphin-583",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/02-205-00079-motor-for-dualtron-dolphin-583",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/electric-scooter-dualtron-920/dualtron-dolphin-109",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "P_rated_W": 1,
+    "V_nom": 1,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The rear wheel of the Dualtron Dolphin with its puncture-proof solid tire, 450 W nominal on 36 V."
+  },
+  {
+   "id": "dualtron_eagle",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Eagle motor",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "KR",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10 inch; not included",
+   "nominal_in": 10,
+   "price_orig": 3490,
+   "price_currency_orig": "SEK",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://www.dualtronnordic.com/web/image/product.template/595/image_1024",
+     "page": "https://www.dualtronnordic.com/en/shop/02-205-00002-motor-for-dualtron-eagle-595",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/02-205-00002-motor-for-dualtron-eagle-595",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://rage-mechanics.com/en/electric-scooter-motors/1409-fht60-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "shared_photo: the shop uses one picture for the Eagle, Victor and Speedway 5 motors",
+    "price_is_the_regular_price_not_the_sale",
+    "maybe_same_motor: two shops give the Dualtron 3 and Dualtron Eagle motors the same part number"
+   ],
+   "notes": "The bare motor of the Dualtron Eagle, a two-motor scooter on 10 inch tires. The shop gives a price and a part number, 02.205.00002, but no power, torque or winding data."
+  },
+  {
+   "id": "dualtron_3",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron 3 motor",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "KR",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10 inch; not included",
+   "nominal_in": 10,
+   "price_orig": 2995,
+   "price_currency_orig": "SEK",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://www.dualtronnordic.com/web/image/product.template/594/image_1024",
+     "page": "https://www.dualtronnordic.com/en/shop/sp-d-100-d-20-motor-for-dualtron-3-594",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/sp-d-100-d-20-motor-for-dualtron-3-594",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://rage-mechanics.com/en/electric-scooter-motors/1409-fht60-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.wattiz.fr/fr/moteurs/115663-moteur-speedway-5-3701665905316.html",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "maybe_same_motor: two shops give the Dualtron 3 and Dualtron Eagle motors the same part number"
+   ],
+   "notes": "The bare motor of the Dualtron 3, which a French parts house also sells as the Speedway 5 motor. It takes the same 6 inch split rims and 10 inch tires as the Eagle and Victor. No power, torque or winding data is given."
+  },
+  {
+   "id": "dualtron_forever_front",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Forever front motor",
+   "V_nom": 60,
+   "P_rated_W": 900,
+   "P_peak_W": 1450,
+   "sources": [
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/electric-scooter-dualtron-920/dualtron-forever-111",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "P_rated_W": 0,
+    "P_peak_W": 0,
+    "V_nom": 0
+   },
+   "flags": [],
+   "work_notes": "fills a product on file"
+  },
+  {
+   "id": "dualtron_spider_max_rear",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Spider Max rear motor",
+   "V_nom": 60,
+   "P_rated_W": 1200,
+   "sources": [
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/electric-scooter-dualtron-920/dualtron-spider-max-123",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "P_rated_W": 0,
+    "V_nom": 0
+   },
+   "flags": [],
+   "work_notes": "fills a product on file"
+  },
+  {
+   "id": "dualtron_togo_limited",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Togo Limited motor",
+   "V_nom": 60,
+   "images": [
+    {
+     "url": "https://www.dualtronnordic.com/web/image/product.template/623/image_1024",
+     "page": "https://www.dualtronnordic.com/en/shop/02-205-00081-motor-for-dualtron-togo-limited-60v-623",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.dualtronnordic.com/en/shop/02-205-00081-motor-for-dualtron-togo-limited-60v-623",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0
+   },
+   "flags": [],
+   "work_notes": "fills a product on file"
+  },
+  {
+   "id": "inokim_ox_oxo_type_a",
+   "vendor": "Inokim",
+   "name": "OX / OXO motor type A (800 W)",
+   "V_nom": 60,
+   "price_orig": 360,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://voltride.com/wp-content/uploads/2026/04/inmo000.jpeg",
+     "page": "https://voltride.com/inokim-ox-oxo-rear-motor-60v-800w/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://voltride.com/inokim-ox-oxo-rear-motor-60v-800w/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd the shop sells it as the 800 W OX / OXO rear motor without naming the type"
+   ],
+   "work_notes": "fills a product on file"
+  },
+  {
+   "id": "inokim_light2_36v_350w",
+   "vendor": "Inokim",
+   "name": "Light 2 motor 36V 350W",
+   "category": "unknown",
+   "drive": "unknown",
+   "made_for": "scooter",
+   "mount": "unknown",
+   "country": "IL",
+   "seller_role": "maker",
+   "V_nom": 36,
+   "P_rated_W": 350,
+   "price_orig": 195,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://voltride.com/wp-content/uploads/2026/04/inmo002.jpg",
+     "page": "https://voltride.com/inokim-light2-motor-36v-350w-green/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://voltride.com/inokim-light2-motor-36v-350w-green/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The wheel motor of the Inokim Light 2 and Light Hero, 36 V and 350 W, sold in the frame colour (green here). The shop gives no tire size, torque or winding data."
+  },
+  {
+   "id": "kaabo_mantis_king_gt_rear",
+   "vendor": "Kaabo",
+   "name": "Mantis King GT rear motor 60V 1100W",
+   "category": "bare",
+   "tire": "10 inch; not included",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "V_nom": 60,
+   "P_rated_W": 1100,
+   "price_orig": 449.99,
+   "price_currency_orig": "NZD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0573/7191/8399/files/S3768d233268644cd82c133f04c83a5ae3.webp?v=1720792398",
+     "page": "https://eridehub.co.nz/products/kaabo-mantis-king-gt-60v-1100w-motor-black",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0573/7191/8399/files/S5e17275628fa4a66a0d8799e57744a89L.webp?v=1720792398",
+     "page": "https://eridehub.co.nz/products/kaabo-mantis-king-gt-60v-1100w-motor-black",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0573/7191/8399/files/Sfeae495c9c5f4fccb2644c0000721014E.webp?v=1720792399",
+     "page": "https://eridehub.co.nz/products/kaabo-mantis-king-gt-60v-1100w-motor-black",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://eridehub.co.nz/products/kaabo-mantis-king-gt-60v-1100w-motor-black",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The rear wheel motor of the Kaabo Mantis King GT, 60 V and 1100 W with a 10 inch hub, black or red. The shop gives no torque or winding data. NZ$449.99 in New Zealand."
+  },
+  {
+   "id": "niu_kqi3_max",
+   "vendor": "NIU",
+   "name": "KQi3 Max rear motor with tire",
+   "category": "pneumatic",
+   "tire": "CST 9.5x2.5 tubeless",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 9.5,
+   "V_nom": 48,
+   "P_rated_W": 450,
+   "P_peak_W": 900,
+   "price_orig": 299,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 299,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0782/1728/1816/products/H0201005_8cb92748-8beb-4341-b40b-5c86f3c56d4e.jpg?v=1695360823",
+     "page": "https://www.scooterworks.com/products/motor-with-tire-niu-kqi3-max-h0201005",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.scooterworks.com/products/motor-with-tire-niu-kqi3-max-h0201005",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://eridehero.com/niu-kqi3-max-relectric-scooter-review/",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 1,
+    "P_peak_W": 1,
+    "V_nom": 1,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The original rear wheel of the NIU KQi3 Max, with a CST 9.5x2.5 tubeless air tire fitted. 450 W, 900 W peak, on 48 V, the strongest of the KQi3 family. NIU publishes no torque for it."
+  },
+  {
+   "id": "niu_kqi3_pro",
+   "vendor": "NIU",
+   "name": "KQi3 Pro rear motor with tire",
+   "category": "pneumatic",
+   "tire": "9.5x2.5 tubeless",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 9.5,
+   "V_nom": 48,
+   "P_rated_W": 350,
+   "P_peak_W": 700,
+   "price_orig": 299,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 299,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0782/1728/1816/products/H0201001_01732c1d-daa1-4f22-80c0-74d07631ce5d.jpg?v=1695360814",
+     "page": "https://www.scooterworks.com/products/motor-with-tire-niu-kqi3-pro-h0201001",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0782/1728/1816/products/H0201001_a_a19c58e2-e5ae-4ca0-bb98-8c8f4031a55c.jpg?v=1695360814",
+     "page": "https://www.scooterworks.com/products/motor-with-tire-niu-kqi3-pro-h0201001",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.scooterworks.com/products/motor-with-tire-niu-kqi3-pro-h0201001",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://eridehero.com/niu-kqi3-pro-electric-scooter-review/",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "P_rated_W": 1,
+    "P_peak_W": 1,
+    "V_nom": 1,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The original rear wheel of the NIU KQi3 Pro with its 9.5x2.5 tubeless air tire. 350 W, 700 W peak, on 48 V. No torque is published."
+  },
+  {
+   "id": "yadea_ks6_pro",
+   "vendor": "Yadea",
+   "name": "KS6 Pro rear motor with tire",
+   "category": "unknown",
+   "drive": "unknown",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "P_rated_W": 500,
+   "ip": "IPX5",
+   "price_orig": 163,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 163,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0782/1728/1816/files/YD-0072.webp?v=1771599101",
+     "page": "https://www.scooterworks.com/products/yadea-ks6-pro-motor-set-yd-0072",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0782/1728/1816/files/YD-0072_a.webp?v=1771599101",
+     "page": "https://www.scooterworks.com/products/yadea-ks6-pro-motor-set-yd-0072",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.scooterworks.com/products/yadea-ks6-pro-motor-set-yd-0072",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "P_rated_W": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "tire_type_not_stated"
+   ],
+   "notes": "The original rear wheel of the Yadea KS6 Pro with its tire and disc mount, 500 W nominal and sealed to IPX5. The page gives no tire size, voltage, torque or winding data."
+  },
+  {
+   "id": "yadea_elite_max_x2",
+   "vendor": "Yadea",
+   "name": "Elite Max (X2) rear motor",
+   "category": "unknown",
+   "drive": "unknown",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "P_rated_W": 500,
+   "price_orig": 113,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 113,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0782/1728/1816/files/YD-0106.webp?v=1771599490",
+     "page": "https://www.scooterworks.com/products/yadea-elite-max-x2-motor-assembly-yd-0106",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0782/1728/1816/files/YD-0106_a.webp?v=1771599490",
+     "page": "https://www.scooterworks.com/products/yadea-elite-max-x2-motor-assembly-yd-0106",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.scooterworks.com/products/yadea-elite-max-x2-motor-assembly-yd-0106",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "P_rated_W": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "tire_type_not_stated"
+   ],
+   "notes": "The original rear wheel motor of the Yadea Elite Max, 500 W nominal, pictured with its tire. The page gives no tire size, voltage, torque or winding data."
+  },
+  {
+   "id": "ninebot_max_g2",
+   "vendor": "Segway-Ninebot",
+   "name": "KickScooter Max G2 motor",
+   "category": "pneumatic",
+   "tire": "10 inch tubeless, self-sealing",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "V_nom": 36,
+   "P_rated_W": 450,
+   "P_peak_W": 1000,
+   "price_orig": 146.99,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 146.99,
+   "images": [
+    {
+     "url": "https://segway.imgix.net/catalog/product/cache/d3ec3723470ff918c92e447639eaf984/1/5/15_1_1.png",
+     "page": "https://store.segway.com/wheel-hub-motor-assembly-max-2",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://store.segway.com/wheel-hub-motor-assembly-max-2",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://eridehero.com/segway-ninebot-max-g2-review/",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "P_rated_W": 1,
+    "P_peak_W": 1,
+    "V_nom": 1,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The original rear wheel motor of the Segway Max G2 from Segway's own store, with its 10 inch tubeless tire. 450 W, 1000 W peak, on 36 V. Segway publishes no torque for it."
+  },
+  {
+   "id": "ninebot_f40",
+   "vendor": "Segway-Ninebot",
+   "name": "KickScooter F40 motor",
+   "category": "pneumatic",
+   "tire": "10x2.125 with inner tube",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "P_rated_W": 350,
+   "images": [
+    {
+     "url": "https://www.wattiz.fr/107260-large_default/moteur-ninebot-f40.jpg",
+     "page": "https://www.wattiz.fr/fr/moteurs/107517-moteur-ninebot-f40-3760351018976.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://ebikescooter.com/wp-content/uploads/2022/09/products-42441-6f47ee.jpeg",
+     "page": "https://ebikescooter.com/product/front-wheel-motor-hub-350w-complete-with-tire-for-ninebot-f30-f40/",
+     "kind": "product"
+    },
+    {
+     "url": "https://ebikescooter.com/wp-content/uploads/2022/09/products-42441-3409a4.jpeg",
+     "page": "https://ebikescooter.com/product/front-wheel-motor-hub-350w-complete-with-tire-for-ninebot-f30-f40/",
+     "kind": "product"
+    },
+    {
+     "url": "https://ebikescooter.com/wp-content/uploads/2022/09/products-42441-077927.jpeg",
+     "page": "https://ebikescooter.com/product/front-wheel-motor-hub-350w-complete-with-tire-for-ninebot-f30-f40/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.wattiz.fr/fr/moteurs/107517-moteur-ninebot-f40-3760351018976.html",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ebikescooter.com/product/front-wheel-motor-hub-350w-complete-with-tire-for-ninebot-f30-f40/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "price_usd": 1,
+    "V_nom": 1
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "price_excludes_vat"
+   ],
+   "notes": "The wheel motor of the Segway Ninebot F40 with its air-filled 10x2.125 tire, 36 V and 350 W. One shop also sells it for the F30, whose own motor is rated 250 W. No torque, weight or winding data is given.",
+   "price_usd": 237.48,
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "V_nom": 36
+  },
+  {
+   "id": "ninebot_f30",
+   "vendor": "Segway-Ninebot",
+   "name": "KickScooter F25 / F30 motor",
+   "category": "pneumatic",
+   "tire": "10x2.125 with inner tube",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "P_rated_W": 250,
+   "price_orig": 96.99,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 96.99,
+   "images": [
+    {
+     "url": "https://www.wattiz.fr/107259-large_default/moteur-ninebot-f30.jpg",
+     "page": "https://www.wattiz.fr/fr/moteurs/107516-moteur-ninebot-f30-3760351018969.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.wattiz.fr/fr/moteurs/107516-moteur-ninebot-f30-3760351018969.html",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://store.segway.com/wheel-hub-motor-assembly-accessory-f25-f30",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "price_usd": 1,
+    "price_orig": 1
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The wheel motor of the Segway Ninebot F25 and F30 with its air-filled tire, 250 W. $96.99 at Segway's own store in the US."
+  },
+  {
+   "id": "ninebot_f2_pro",
+   "vendor": "Segway-Ninebot",
+   "name": "KickScooter F2 Pro motor",
+   "category": "unknown",
+   "tire": "10 inch",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "V_nom": 36,
+   "P_rated_W": 450,
+   "images": [
+    {
+     "url": "https://www.wattiz.fr/107296-large_default/moteur-ninebot-f2-pro.jpg",
+     "page": "https://www.wattiz.fr/fr/moteurs/116648-moteur-ninebot-f2-pro-3701665912642.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.wattiz.fr/fr/moteurs/116648-moteur-ninebot-f2-pro-3701665912642.html",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "V_nom": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "read_from_picture: volts, watts and tire size are printed on the product picture"
+   ],
+   "notes": "The original wheel motor of the Segway Ninebot F2 Pro, 36 V and 450 W, with a 10 inch tire. The shop does not say whether the tire holds air. The shop shows prices only to trade customers."
+  },
+  {
+   "id": "zero_8x_rear_52v",
+   "vendor": "Zero",
+   "name": "Zero 8X rear motor 52V 800W",
+   "category": "unknown",
+   "tire": "200x90",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "SG",
+   "seller_role": "maker",
+   "nominal_in": 8,
+   "V_nom": 52,
+   "P_rated_W": 800,
+   "images": [
+    {
+     "url": "https://www.wattiz.fr/107246-large_default/moteur-52v-800w-pour-z8x-arriere.jpg",
+     "page": "https://www.wattiz.fr/fr/moteurs/107150-moteur-52v-800w-pour-z8x-arriere-3760351016422.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.wattiz.fr/fr/moteurs/107150-moteur-52v-800w-pour-z8x-arriere-3760351016422.html",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "V_nom": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The wide 8 inch rear wheel of the two-motor Zero 8X, 52 V and 800 W, with its 200x90 tire and a disc mount. The shop does not say whether the tire holds air. The shop shows prices only to trade customers."
+  },
+  {
+   "id": "zero_9_52v_600w",
+   "vendor": "Zero",
+   "name": "Zero 9 motor 48/52V 600W",
+   "category": "bare",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "SG",
+   "seller_role": "maker",
+   "V_nom": 52,
+   "P_rated_W": 600,
+   "images": [
+    {
+     "url": "https://www.wattiz.fr/111472-large_default/moteur-z9-48v-500w-52v-600w.jpg",
+     "page": "https://www.wattiz.fr/fr/moteurs/116243-moteur-z9-48v-500w-52v-600w-3701665909383.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.wattiz.fr/fr/moteurs/116243-moteur-z9-48v-500w-52v-600w-3701665909383.html",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "P_rated_W": 0,
+    "V_nom": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "picture_label_differs: the shop picture is marked 36 V 350 W"
+   ],
+   "notes": "The bare motor of the Zero 9, 500 W on 48 V or 600 W on 52 V, supplied with its screws. The tire is separate. The shop shows prices only to trade customers."
+  },
+  {
+   "id": "zero_10x_52v",
+   "vendor": "Zero",
+   "name": "Zero 10X motor 52V",
+   "category": "bare",
+   "tire": "10 inch; not included",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "SG",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "V_nom": 52,
+   "images": [
+    {
+     "url": "https://www.wattiz.fr/111792-large_default/moteur-z10x-52v.jpg",
+     "page": "https://www.wattiz.fr/fr/moteurs/116247-moteur-z10x-52v-3701665909345.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.wattiz.fr/fr/moteurs/116247-moteur-z10x-52v-3701665909345.html",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The 52 V version of the Zero 10X motor, sold without a tire, with a 104 cm cable. No power, torque or winding data is given. The shop shows prices only to trade customers."
+  },
+  {
+   "id": "kukirin_g2_max",
+   "vendor": "Kukirin (Kugoo)",
+   "name": "G2 Max motor 48V 1000W",
+   "category": "bare",
+   "tire": "sold without a tire",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "V_nom": 48,
+   "P_rated_W": 1000,
+   "images": [
+    {
+     "url": "https://www.wattiz.fr/104175-large_default/moteur-48v-1000w-kukirin-g2-max.jpg",
+     "page": "https://www.wattiz.fr/fr/moteurs/115931-moteur-48v-1000w-kukirin-g2-max-3701665907525.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.wattiz.fr/fr/moteurs/115931-moteur-48v-1000w-kukirin-g2-max-3701665907525.html",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "P_rated_W": 0,
+    "V_nom": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The bare wheel motor of the Kukirin G2 Max with its rim, 48 V and 1000 W, with a disc mount and a 100 cm cable. The tire is separate. The shop shows prices only to trade customers."
+  },
+  {
+   "id": "pure_advance_500w",
+   "vendor": "Pure Electric",
+   "name": "Pure Advance motor 500W with 10 inch tire",
+   "category": "pneumatic",
+   "tire": "10 inch tubeless",
+   "drive": "direct",
+   "made_for": "scooter",
+   "mount": "unknown",
+   "country": "GB",
+   "seller_role": "maker",
+   "nominal_in": 10,
+   "P_rated_W": 500,
+   "price_orig": 143.99,
+   "price_currency_orig": "GBP",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://escooterclinic.co.uk/media/catalog/product/cache/c831b74073e8f93ee349897f877fc397/m/g/mg-pim-9eb49703956f4d54a931a4f30dde8d66.jpg",
+     "page": "https://escooterclinic.co.uk/500w-motor-with-10-tubeless-tyre-fitted-motor-kit-for-pure-advance-model-scooters-pspur0177-00001",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://escooterclinic.co.uk/500w-motor-with-10-tubeless-tyre-fitted-motor-kit-for-pure-advance-model-scooters-pspur0177-00001",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "The original 500 W wheel of the Pure Advance scooters with a 10 inch tubeless tire already fitted. No voltage, torque or winding data is given."
+  },
+  {
+   "id": "inmotion_climber_rear_750w",
+   "vendor": "InMotion",
+   "name": "Climber rear motor 750W",
+   "category": "unknown",
+   "drive": "unknown",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "country": "CN",
+   "seller_role": "maker",
+   "P_rated_W": 750,
+   "price_orig": 199.95,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "price_usd": 199.95,
+   "images": [
+    {
+     "url": "https://www.speedwayridersnyc.com/wp-content/uploads/2026/11/inmotion-part-750w-motor-for-inmotion-climber-rear-1.jpg",
+     "page": "https://www.speedwayridersnyc.com/shop/inmotion-part-climber-rear-motor/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.speedwayridersnyc.com/shop/inmotion-part-climber-rear-motor/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "P_rated_W": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "tire_type_not_stated"
+   ],
+   "notes": "InMotion's own rear wheel for the two-motor Climber scooter, 750 W, pictured with its tire. The page gives no tire size, voltage, torque or winding data."
+  }
+ ],
+ "corrections": [
+  {
+   "id": "vsett_9_plus_front",
+   "field": "record",
+   "old": "filed",
+   "new": "removed",
+   "why": "same motor as vsett_9_plus_48v_650w in the fill drop; picture and source moved there"
+  },
+  {
+   "id": "ninebot_f40",
+   "field": "price_usd, V_nom",
+   "old": null,
+   "new": "237.48, 36",
+   "why": "from the merged record"
+  },
+  {
+   "id": "akrodyn_ak_bldc_1000w_f",
+   "field": "record",
+   "old": "filed",
+   "new": "removed",
+   "why": "out of scope: a motor a wheel or pulley bolts to, no rim or tire seat"
+  },
+  {
+   "id": "ozo_geared_10in_medical_36v",
+   "field": "field_src.P_rated_W",
+   "old": 0,
+   "new": 1,
+   "why": "300 W at 36 V is on the datasheet; the product page says 600 W and 200 to 1000 W"
+  },
+  {
+   "id": "ozo_200mm_600w_single_shaft",
+   "field": "temp_sensor",
+   "old": null,
+   "new": "KTY84-130",
+   "why": "on the datasheet and product page"
+  },
+  {
+   "id": "ozo_200mm_kv455",
+   "field": "KV",
+   "old": null,
+   "new": 5.29,
+   "why": "the sheet figures (4.55 and 4.85) do not match its bench run: 192.8 rpm at 36.43 V"
+  },
+  {
+   "id": "ozo_200mm_kv455",
+   "field": "rpm_noload",
+   "old": null,
+   "new": 192.8,
+   "why": "bench run"
+  },
+  {
+   "id": "ozo_200mm_kv455",
+   "field": "efficiency_pct",
+   "old": 88,
+   "new": 84.1,
+   "why": "above 88 % claimed, 84.1 % is the best point measured"
+  },
+  {
+   "id": "ozo_200mm_kv455",
+   "field": "flags",
+   "old": "drive_not_stated_by_seller",
+   "new": "removed",
+   "why": "the product page says direct drive"
+  },
+  {
+   "id": "ozo_220mm_kv455",
+   "field": "KV",
+   "old": 4.55,
+   "new": 5.29,
+   "why": "the sheet figures (4.55 and 4.85) do not match its bench run: 192.8 rpm at 36.43 V"
+  },
+  {
+   "id": "ozo_220mm_kv455",
+   "field": "rpm_noload",
+   "old": null,
+   "new": 192.8,
+   "why": "bench run"
+  },
+  {
+   "id": "ozo_220mm_kv455",
+   "field": "efficiency_pct",
+   "old": 88,
+   "new": 84.1,
+   "why": "above 88 % claimed, 84.1 % is the best point measured"
+  },
+  {
+   "id": "ozo_220mm_kv455",
+   "field": "flags",
+   "old": "drive_not_stated_by_seller",
+   "new": "removed",
+   "why": "the product page says direct drive"
+  },
+  {
+   "id": "ozo_160mm_kv75",
+   "field": "KV",
+   "old": 7.5,
+   "new": 5.94,
+   "why": "7.5 on the sheet fails its own bench run: 218.4 rpm at 36.79 V"
+  },
+  {
+   "id": "ozo_160mm_kv75",
+   "field": "rpm_noload",
+   "old": null,
+   "new": 218.4,
+   "why": "bench run"
+  },
+  {
+   "id": "ozo_160mm_kv75",
+   "field": "rpm_rated",
+   "old": 280,
+   "new": null,
+   "why": "280 rpm rated is above the 218 rpm measured with no load"
+  },
+  {
+   "id": "ozo_160mm_kv75",
+   "field": "efficiency_pct",
+   "old": 88,
+   "new": 56.4,
+   "why": "88 % claimed, 56.4 % is the best point measured"
+  },
+  {
+   "id": "ozo_160mm_kv75",
+   "field": "flags",
+   "old": "drive_not_stated_by_seller",
+   "new": "removed",
+   "why": "the product page says direct drive"
+  },
+  {
+   "id": "lonnyo_ly1060t",
+   "field": "mass_kg",
+   "old": 6,
+   "new": null,
+   "why": "the only weight is the shop shipping field"
+  },
+  {
+   "id": "lonnyo_ly_sw10",
+   "field": "mass_kg",
+   "old": 10,
+   "new": null,
+   "why": "the only weight is the shop shipping field"
+  },
+  {
+   "id": "lonnyo_ly_ss10",
+   "field": "mass_kg",
+   "old": 9,
+   "new": null,
+   "why": "the only weight is the shop shipping field"
+  },
+  {
+   "id": "lonnyo_ly_vw10",
+   "field": "mass_kg",
+   "old": 9,
+   "new": null,
+   "why": "the only weight is the shop shipping field"
+  },
+  {
+   "id": "lonnyo_ly_ss10",
+   "field": "flags",
+   "old": null,
+   "new": "pictured_with_larger_tire",
+   "why": "the photos show a 13x5.00-6 tire"
+  },
+  {
+   "id": "lunyee_ly10_95h",
+   "field": "T_rated_Nm",
+   "old": 80,
+   "new": null,
+   "why": "cannot be continuous: rated watts at rated speed give roughly a third of it"
+  },
+  {
+   "id": "lunyee_ly10_95h",
+   "field": "T_peak_Nm",
+   "old": null,
+   "new": 80,
+   "why": "filed as peak like the same maker's motors on file"
+  },
+  {
+   "id": "lunyee_ly10_90h",
+   "field": "T_rated_Nm",
+   "old": 75,
+   "new": null,
+   "why": "cannot be continuous: rated watts at rated speed give roughly a third of it"
+  },
+  {
+   "id": "lunyee_ly10_90h",
+   "field": "T_peak_Nm",
+   "old": null,
+   "new": 75,
+   "why": "filed as peak like the same maker's motors on file"
+  },
+  {
+   "id": "lunyee_ly10_35h_1500w_disc",
+   "field": "T_rated_Nm",
+   "old": 30,
+   "new": null,
+   "why": "cannot be continuous: rated watts at rated speed give roughly a third of it"
+  },
+  {
+   "id": "lunyee_ly10_35h_1500w_disc",
+   "field": "T_peak_Nm",
+   "old": null,
+   "new": 30,
+   "why": "filed as peak like the same maker's motors on file"
+  },
+  {
+   "id": "lunyee_ly10_30h_1200w_split",
+   "field": "T_rated_Nm",
+   "old": 25,
+   "new": null,
+   "why": "cannot be continuous: rated watts at rated speed give roughly a third of it"
+  },
+  {
+   "id": "lunyee_ly10_30h_1200w_split",
+   "field": "T_peak_Nm",
+   "old": null,
+   "new": 25,
+   "why": "filed as peak like the same maker's motors on file"
+  },
+  {
+   "id": "lunyee_ly10_25h_1000w",
+   "field": "T_rated_Nm",
+   "old": 21,
+   "new": null,
+   "why": "cannot be continuous: rated watts at rated speed give roughly a third of it"
+  },
+  {
+   "id": "lunyee_ly10_25h_1000w",
+   "field": "T_peak_Nm",
+   "old": null,
+   "new": 21,
+   "why": "filed as peak like the same maker's motors on file"
+  },
+  {
+   "id": "dualtron_eagle",
+   "field": "price_orig",
+   "old": 2690,
+   "new": 3490,
+   "why": "2690 is a reduced price; 3490 SEK is the regular price shown struck through"
+  },
+  {
+   "id": "zero_9_52v_600w",
+   "field": "flags",
+   "old": null,
+   "new": "picture_label_differs",
+   "why": "picture opened"
+  }
+ ]
+}

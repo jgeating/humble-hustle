@@ -50,7 +50,7 @@ function filtersHTML() {
   ${sec("show", "Show", ck("focus", t.size, t.hint) + ck("hasKm", "Has Km", `only rows with a ${F[t.kmKey][0]} (estimates count while ◌ is on)`)
     + ck("useEst", "◌ Estimates", `values estimated from similar ${t.noun}; drawn dashed, hover for how`) + ck("refd", "◇ Reference", "your reference design (reference.local.json), unvalidated")
     + (S.tab === "motors" ? ck("reflect", "○ Actuators ÷ N", "actuator torque and Km ÷ gear ratio") : ""))}
-  ${S.tab === "motors" ? `<span class="pill warn" title="${esc(S.meta.motor_source || "")}">T5 data</span>` : ""}
+  ${S.tab === "motors" ? `<span class="pill warn" title="${S.M.filter((r) => r.tier === "T4").length} of ${S.M.length.toLocaleString("en-US")} motors have been matched against a second, independent source">Most motors have a single source</span>` : ""}
   <button id="reset" hidden>Clear filters</button>`;
 }
 const FCOUNT = new WeakMap(); // rows array -> per-field counts (the Y, X and colour lists share one count)

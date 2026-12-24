@@ -17,6 +17,7 @@ from pathlib import Path
 from common import spare
 
 OUT = Path(__file__).resolve().parents[1] / "dashboard"
+BLOCKERS = json.loads((Path(__file__).parent / "blockers.json").read_text())   # one sentence per library (owner, 2026-12-23)
 
 
 def _growth(hist, lib):
@@ -93,12 +94,14 @@ def build(libs, hist, sh):
             if g and added == g[-1][1]:
                 g = _new_from_zero(g, first, L.get("built"))
             if "steps" in L:
-                mat = {"steps": L["steps"]}
+                mat = {"steps": L["steps"], "counts": {s_: round(v * n / 100) for s_, v in L["steps"].items()}}
             else:
                 mat = {"steps": {"key specs": round(100 * (L["levels"][1] + L["levels"][2]) / n, 1) if n else 0,
                                  "full set": round(100 * L["levels"][2] / n, 1) if n else 0,
                                  "checked": L["checked_pct"], "priced": L["price_pct"],
                                  "pictured": spare.pictures(k, n)},
+                       "counts": {"key specs": L["levels"][1] + L["levels"][2], "full set": L["levels"][2],
+                                  "checked": L["checked"], "priced": L["priced"], "pictured": spare.pictured(k, n)},
                        "missing": L.get("missing", [])[:5]}
             rows.append({"id": k, "title": L["title"], "page": L["page"], "records": n, "makers": L.get("makers"),
                          "growth": g, "added_7d": added, "last_built": L.get("built"),
@@ -107,7 +110,7 @@ def build(libs, hist, sh):
                          "drops_7d": (None if "drop_dates" in L else
                                       sum(sum(v.values()) for d, v in (L.get("timeline") or {}).items() if d >= since)),
                          "drop_runs_7d": sum(d >= since for d in L.get("drop_dates") or L.get("drop_dates_all") or []),
-                         "maturity_pct": s.get("maturity_pct"), **mat,
+                         "maturity_pct": s.get("maturity_pct"), "blocker": BLOCKERS.get(k), **mat,
                          "spare": {x: s.get(x) for x in ("share_pct", "pinned", "why", "spent_points_30d", "runs_30d")}})
         groups.append({"id": gid, "title": title, "records": sum(r["records"] for r in rows), "libs": rows,
                        "spare": {"share_pct": round(sum((r["spare"]["share_pct"] or 0) for r in rows), 1),

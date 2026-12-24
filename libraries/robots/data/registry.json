@@ -1,6 +1,6 @@
 {
 "built": "2026-12-23",
-"n": 259,
+"n": 274,
 "note": "Already ingested. Same vendor + name merges; fill every 'missing' field the maker publishes.",
 "records": [
 {
@@ -89,7 +89,6 @@
 "width_mm",
 "length_mm",
 "hand_dof",
-"reach_mm",
 "payload_total_kg",
 "reach_height_mm"
 ]
@@ -247,7 +246,6 @@
 "width_mm",
 "length_mm",
 "reach_mm",
-"payload_kg",
 "reach_height_mm",
 "speed_mps",
 "battery_Wh",
@@ -306,7 +304,6 @@
 "payload_kg",
 "payload_total_kg",
 "reach_height_mm",
-"battery_Wh",
 "price_usd"
 ]
 },
@@ -322,8 +319,7 @@
 "reach_mm",
 "payload_kg",
 "payload_total_kg",
-"reach_height_mm",
-"battery_Wh"
+"reach_height_mm"
 ]
 },
 {
@@ -339,7 +335,6 @@
 "payload_kg",
 "payload_total_kg",
 "reach_height_mm",
-"battery_Wh",
 "price_usd"
 ]
 },
@@ -421,6 +416,18 @@
 "reach_height_mm",
 "battery_Wh",
 "runtime_h",
+"price_usd"
+]
+},
+{
+"id": "casbot_02",
+"vendor": "CASBOT",
+"name": "CASBOT 02",
+"category": "humanoid_legs",
+"missing": [
+"reach_mm",
+"payload_total_kg",
+"reach_height_mm",
 "price_usd"
 ]
 },
@@ -863,6 +870,26 @@
 ]
 },
 {
+"id": "honor_d1",
+"vendor": "HONOR",
+"name": "D1",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"arm_dof",
+"dof",
+"hand_dof",
+"reach_mm",
+"payload_kg",
+"payload_total_kg",
+"reach_height_mm",
+"battery_Wh",
+"runtime_h",
+"price_usd"
+]
+},
+{
 "id": "humanoid_hmnd_01_alpha_bipedal",
 "vendor": "Humanoid",
 "name": "HMND 01 Alpha Bipedal",
@@ -871,6 +898,24 @@
 "width_mm",
 "length_mm",
 "arm_dof",
+"hand_dof",
+"reach_mm",
+"payload_kg",
+"reach_height_mm",
+"battery_Wh",
+"price_usd"
+]
+},
+{
+"id": "ihmc_alex",
+"vendor": "IHMC",
+"name": "Alex",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"arm_dof",
+"dof",
 "hand_dof",
 "reach_mm",
 "payload_kg",
@@ -1083,7 +1128,6 @@
 "payload_kg",
 "payload_total_kg",
 "reach_height_mm",
-"speed_mps",
 "battery_Wh",
 "runtime_h",
 "price_usd"
@@ -1127,6 +1171,21 @@
 "mass_kg",
 "payload_total_kg",
 "runtime_h",
+"price_usd"
+]
+},
+{
+"id": "lumos_robotics_lus_2",
+"vendor": "Lumos Robotics",
+"name": "LUS 2",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"hand_dof",
+"payload_total_kg",
+"reach_height_mm",
+"speed_mps",
 "price_usd"
 ]
 },
@@ -1184,6 +1243,39 @@
 "speed_mps",
 "battery_Wh",
 "price_usd"
+]
+},
+{
+"id": "matrix_robotics_matrix_1",
+"vendor": "Matrix Robotics",
+"name": "MATRIX-1",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"arm_dof",
+"dof",
+"reach_mm",
+"payload_total_kg",
+"reach_height_mm",
+"price_usd"
+]
+},
+{
+"id": "menlo_asimov_1",
+"vendor": "Menlo Research",
+"name": "Asimov 1",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"arm_dof",
+"hand_dof",
+"reach_mm",
+"payload_total_kg",
+"reach_height_mm",
+"speed_mps",
+"runtime_h"
 ]
 },
 {
@@ -1426,7 +1518,6 @@
 "width_mm",
 "length_mm",
 "reach_mm",
-"payload_kg",
 "reach_height_mm",
 "runtime_h",
 "price_usd"
@@ -1443,6 +1534,22 @@
 "hand_dof",
 "reach_mm",
 "payload_total_kg",
+"reach_height_mm",
+"speed_mps",
+"runtime_h",
+"price_usd"
+]
+},
+{
+"id": "robros_igris_c",
+"vendor": "ROBROS",
+"name": "IGRIS-C",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"reach_mm",
+"payload_kg",
 "reach_height_mm",
 "speed_mps",
 "runtime_h",
@@ -1592,6 +1699,20 @@
 ]
 },
 {
+"id": "ubtech_walker",
+"vendor": "UBTECH",
+"name": "Walker",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"payload_total_kg",
+"reach_height_mm",
+"speed_mps",
+"price_usd"
+]
+},
+{
 "id": "ubtech_walker_c",
 "vendor": "UBTECH",
 "name": "Walker C",
@@ -1676,7 +1797,6 @@
 "arm_dof",
 "reach_mm",
 "battery_Wh",
-"runtime_h",
 "price_usd"
 ]
 },
@@ -1712,7 +1832,6 @@
 "payload_total_kg",
 "reach_height_mm",
 "speed_mps",
-"battery_Wh",
 "price_usd"
 ]
 },
@@ -1826,8 +1945,7 @@
 "missing": [
 "hand_dof",
 "payload_total_kg",
-"reach_height_mm",
-"speed_mps"
+"reach_height_mm"
 ]
 },
 {
@@ -2015,9 +2133,31 @@
 "width_mm",
 "length_mm",
 "reach_mm",
+"payload_total_kg",
+"reach_height_mm",
+"price_usd"
+]
+},
+{
+"id": "xiaomi_cyberone_v2",
+"vendor": "Xiaomi",
+"name": "CyberOne V2",
+"category": "humanoid_legs",
+"missing": [
+"height_mm",
+"width_mm",
+"length_mm",
+"mass_kg",
+"arm_dof",
+"dof",
+"hand_dof",
+"reach_mm",
 "payload_kg",
 "payload_total_kg",
 "reach_height_mm",
+"speed_mps",
+"battery_Wh",
+"runtime_h",
 "price_usd"
 ]
 },
@@ -2082,7 +2222,6 @@
 "missing": [
 "width_mm",
 "length_mm",
-"reach_mm",
 "payload_total_kg",
 "speed_mps",
 "battery_Wh",
@@ -2110,7 +2249,6 @@
 "category": "humanoid_wheels",
 "missing": [
 "hand_dof",
-"reach_mm",
 "payload_total_kg",
 "reach_height_mm"
 ]
@@ -2134,16 +2272,42 @@
 ]
 },
 {
+"id": "astribot_t1",
+"vendor": "Astribot",
+"name": "T1",
+"category": "humanoid_wheels",
+"missing": [
+"width_mm",
+"length_mm",
+"arm_dof",
+"hand_dof",
+"reach_mm",
+"payload_total_kg",
+"reach_height_mm",
+"speed_mps",
+"battery_Wh",
+"runtime_h"
+]
+},
+{
 "id": "cmu_herb",
 "vendor": "Carnegie Mellon",
 "name": "HERB",
 "category": "humanoid_wheels",
 "missing": [
-"reach_mm",
 "payload_kg",
 "payload_total_kg",
 "reach_height_mm",
 "runtime_h",
+"price_usd"
+]
+},
+{
+"id": "casbot_w1",
+"vendor": "CASBOT",
+"name": "CASBOT W1",
+"category": "humanoid_wheels",
+"missing": [
 "price_usd"
 ]
 },
@@ -2191,7 +2355,6 @@
 "category": "humanoid_wheels",
 "missing": [
 "reach_mm",
-"payload_kg",
 "battery_Wh",
 "price_usd"
 ]
@@ -2342,7 +2505,6 @@
 "category": "humanoid_wheels",
 "missing": [
 "hand_dof",
-"payload_kg",
 "price_usd"
 ]
 },
@@ -2458,7 +2620,6 @@
 "width_mm",
 "length_mm",
 "reach_mm",
-"payload_kg",
 "payload_total_kg",
 "reach_height_mm",
 "speed_mps",
@@ -2474,7 +2635,6 @@
 "category": "humanoid_wheels",
 "missing": [
 "reach_mm",
-"payload_kg",
 "payload_total_kg",
 "reach_height_mm",
 "battery_Wh"
@@ -2519,6 +2679,18 @@
 "speed_mps",
 "battery_Wh",
 "runtime_h",
+"price_usd"
+]
+},
+{
+"id": "lumos_robotics_mos_2",
+"vendor": "Lumos Robotics",
+"name": "MOS 2",
+"category": "humanoid_wheels",
+"missing": [
+"hand_dof",
+"reach_mm",
+"payload_kg",
 "price_usd"
 ]
 },
@@ -2575,8 +2747,6 @@
 "missing": [
 "payload_total_kg",
 "reach_height_mm",
-"speed_mps",
-"battery_Wh",
 "price_usd"
 ]
 },
@@ -2720,8 +2890,7 @@
 "reach_mm",
 "payload_kg",
 "payload_total_kg",
-"reach_height_mm",
-"battery_Wh"
+"reach_height_mm"
 ]
 },
 {
@@ -2838,6 +3007,22 @@
 "hand_dof",
 "payload_kg",
 "speed_mps",
+"battery_Wh",
+"price_usd"
+]
+},
+{
+"id": "ugo_pro",
+"vendor": "ugo",
+"name": "ugo Pro",
+"category": "humanoid_wheels",
+"missing": [
+"dof",
+"hand_dof",
+"reach_mm",
+"payload_kg",
+"payload_total_kg",
+"reach_height_mm",
 "battery_Wh",
 "price_usd"
 ]
@@ -2967,6 +3152,22 @@
 ]
 },
 {
+"id": "wirobotics_allex_02",
+"vendor": "WIRobotics",
+"name": "ALLEX-02",
+"category": "humanoid_wheels",
+"missing": [
+"width_mm",
+"length_mm",
+"reach_mm",
+"payload_total_kg",
+"reach_height_mm",
+"battery_Wh",
+"runtime_h",
+"price_usd"
+]
+},
+{
 "id": "x_square_robot_quanta_x2",
 "vendor": "X Square Robot",
 "name": "Quanta X2",
@@ -2991,6 +3192,23 @@
 ]
 },
 {
+"id": "zerith_h1",
+"vendor": "Zerith",
+"name": "H1",
+"category": "humanoid_wheels",
+"missing": [
+"height_mm",
+"width_mm",
+"length_mm",
+"mass_kg",
+"hand_dof",
+"reach_mm",
+"payload_total_kg",
+"battery_Wh",
+"price_usd"
+]
+},
+{
 "id": "boston_dynamics_spot_arm",
 "vendor": "Boston Dynamics",
 "name": "Spot with Spot Arm",
@@ -3010,8 +3228,6 @@
 "width_mm",
 "length_mm",
 "mass_kg",
-"reach_mm",
-"payload_kg",
 "payload_total_kg",
 "reach_height_mm",
 "speed_mps",
@@ -3070,8 +3286,7 @@
 "reach_height_mm",
 "speed_mps",
 "battery_Wh",
-"runtime_h",
-"price_usd"
+"runtime_h"
 ]
 },
 {
@@ -3233,8 +3448,6 @@
 "mass_kg",
 "dof",
 "hand_dof",
-"reach_mm",
-"payload_kg",
 "payload_total_kg",
 "reach_height_mm",
 "battery_Wh",
@@ -3357,7 +3570,6 @@
 "category": "wheeled_arm",
 "missing": [
 "length_mm",
-"reach_mm",
 "payload_total_kg",
 "reach_height_mm",
 "battery_Wh"
@@ -3595,7 +3807,6 @@
 "category": "wheeled_arm",
 "missing": [
 "height_mm",
-"reach_mm",
 "payload_total_kg",
 "reach_height_mm"
 ]

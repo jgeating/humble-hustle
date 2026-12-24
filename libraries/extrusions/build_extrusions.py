@@ -26,7 +26,8 @@ SVG = os.path.join(HERE, "svg")
 DENSITY = {"6061": 2.70, "6063": 2.69, "6060": 2.69, "6082": 2.70, "6005": 2.70}  # g/cm3 (ASM / EN 573 handbook values)
 DENSITY_DEFAULT = 2.70
 E_GPA = 69.0  # 6xxx wrought alloys, ±1 GPa across 6061/6063
-FX = {"USD": 1.0, "CNY": 1 / 7.2, "RMB": 1 / 7.2, "EUR": 1.08, "GBP": 1.27, "JPY": 1 / 150, "INR": 1 / 84}
+FX = {"USD": 1.0, "CNY": 1 / 7.2, "RMB": 1 / 7.2, "EUR": 1.08, "GBP": 1.27, "JPY": 1 / 150, "INR": 1 / 84,
+      "TRY": 1 / 51.5}  # TRY: Central Bank of Türkiye, 2026-12-24 (51.41 buying, 51.51 selling); the lira moves fast, so renew it with the prices
 KINDS = {"cylinder_barrel", "tie_rod_profile", "corner_hole_structural", "other"}
 ROUTES = {"credit_card", "rfq", "both", "distributor"}
 NUM_FIELDS = ["outer_w_mm", "outer_h_mm", "bore_mm", "inner_w_mm", "inner_h_mm", "wall_mm", "corner_hole_d_mm", "corner_holes",
@@ -45,6 +46,8 @@ def clean(raw, drop):
                              FX, ("price_usd_m", "per_m"))
     if r is None:
         return None, probs
+    if r.get("price_usd_m"):   # converted since the drop was filed: its note that the currency has no rate is no longer true
+        r["flags"] = [f for f in r["flags"] if not f.startswith("price_currency_not_in_FX")]
     probs += pl.enum(r, "kind", KINDS, "other") + pl.enum(r, "purchase_route", ROUTES, None)
     r["ids"] = [r["id"]]
     return r, probs

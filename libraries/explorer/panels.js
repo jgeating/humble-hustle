@@ -33,7 +33,7 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
    <div class="pills"><span class="pill"${r.class_basis ? ` title="${esc(r.class_basis)}"` : ""}><span class="dot" style="background:var(${t.type.col(ty)})"></span>${esc(t.type.txt(ty))}${r.ratio ? " " + fmt(r.ratio) + ":1" : ""}</span>
      <span class="pill ${BUY_CLS[d.sourceability]}" title="${BUY_TIP[d.sourceability]}">${BUY[d.sourceability]}</span>
      <span class="pill ${drvOf(r)[1]}" title="${drvOf(r)[2]}">${drvOf(r)[0]}</span><span class="pill ${holOf(r)[1]}" title="${holOf(r)[2]}">${holOf(r)[0]}</span>${isAct(r) ? `<span class="pill ${encOf(r)[1]}" title="${encOf(r)[2]}">${encOf(r)[0]}</span>` : ""}
-     <span class="pill ${r.tier === "T4" ? "good" : "warn"}" title="${r.tier === "T4" ? "two independent sources agree" : r.tier === "T5" ? esc(S.meta.motor_source || "") : "single source"}">${r.tier}</span>
+     <span class="pill ${r.tier === "T4" ? "good" : "warn"}" title="${r.tier === "T4" ? "Two independent sources agree on its main numbers" : "Its numbers have not been matched against a second, independent source"}">${r.tier === "T4" ? "Two sources agree" : "Single source"}</span>
      ${isMotor(r) ? `<span class="pill ${evc.slice(2)}" title="${esc((r.km_check || {}).badge || "")}">Km ${esc(evl)}</span>` : ""}
      ${rel.length ? `<span class="pill" title="clone / white-label / shared parts">${rel.length} related</span>` : ""}</div>
    <div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>

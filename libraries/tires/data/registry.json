@@ -1,6 +1,6 @@
 {
 "built": "2026-12-23",
-"n": 443,
+"n": 461,
 "note": "Already ingested. Same vendor + name merges; fill every 'missing' field the maker publishes.",
 "records": [
 {
@@ -355,8 +355,7 @@
 "pressure_max_bar",
 "ply",
 "hardness_shoreA",
-"mass_g",
-"price_usd"
+"mass_g"
 ]
 },
 {
@@ -412,8 +411,7 @@
 "pressure_max_bar",
 "ply",
 "hardness_shoreA",
-"mass_g",
-"price_usd"
+"mass_g"
 ]
 },
 {
@@ -534,9 +532,7 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
 "ply",
 "hardness_shoreA"
 ]
@@ -562,7 +558,6 @@
 "name": "H-789 10x2.50-6.5",
 "category": "tubeless",
 "missing": [
-"OD_mm",
 "width_mm",
 "rim_width_mm",
 "tread_depth_mm",
@@ -593,7 +588,6 @@
 "name": "H-860 80/60-6",
 "category": "tubeless",
 "missing": [
-"OD_mm",
 "width_mm",
 "speed_max_kmh",
 "ply",
@@ -896,9 +890,7 @@
 "OD_mm",
 "width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"ply",
 "hardness_shoreA"
 ]
 },
@@ -912,7 +904,6 @@
 "width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
 "ply",
 "hardness_shoreA"
@@ -1047,7 +1038,7 @@
 "id": "cst_c9336_10x2_50",
 "vendor": "CST",
 "name": "C9336 10x2.50",
-"category": "unknown",
+"category": "tubed",
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
@@ -1063,10 +1054,7 @@
 "name": "CM531 10x2.50-6.5",
 "category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
 "hardness_shoreA"
 ]
@@ -1101,7 +1089,6 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
 "ply",
 "hardness_shoreA"
@@ -1115,7 +1102,6 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
 "ply",
 "hardness_shoreA",
@@ -1160,10 +1146,7 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
-"ply",
 "hardness_shoreA",
 "price_usd"
 ]
@@ -1256,9 +1239,7 @@
 "rim_in",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
 "ply",
 "hardness_shoreA",
 "price_usd"
@@ -1274,7 +1255,6 @@
 "tread_depth_mm",
 "load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
 "ply",
 "hardness_shoreA",
 "price_usd"
@@ -1292,8 +1272,7 @@
 "speed_max_kmh",
 "pressure_max_bar",
 "ply",
-"hardness_shoreA",
-"mass_g"
+"hardness_shoreA"
 ]
 },
 {
@@ -2005,6 +1984,44 @@
 ]
 },
 {
+"id": "onewheel_pint_performance_tire_10_5x4_5_6",
+"vendor": "Future Motion (Onewheel)",
+"name": "Pint Performance Tire 10.5x4.5-6",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"OD_mm",
+"width_mm",
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "onewheel_pint_tire_10_5x4_5_6",
+"vendor": "Future Motion (Onewheel)",
+"name": "Pint Tire 10.5x4.5-6",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"OD_mm",
+"width_mm",
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
 "id": "green_line_10x2_0",
 "vendor": "Green Line",
 "name": "10x2.0",
@@ -2108,8 +2125,6 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
-"speed_max_kmh",
 "pressure_max_bar",
 "ply",
 "hardness_shoreA",
@@ -2253,12 +2268,170 @@
 ]
 },
 {
+"id": "hoosier_a35_31_4_5_5",
+"vendor": "Hoosier",
+"name": "A35 31/4.5-5",
+"category": "unknown",
+"missing": [
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "hoosier_a35_32_4_5_5",
+"vendor": "Hoosier",
+"name": "A35 32/4.5-5",
+"category": "unknown",
+"missing": [
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"mass_g"
+]
+},
+{
+"id": "hoosier_a35_ny1_33_5_6",
+"vendor": "Hoosier",
+"name": "A35 NY1 33/5-6",
+"category": "unknown",
+"missing": [
+"nominal_in",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "hoosier_a35_sh_32_4_5_5",
+"vendor": "Hoosier",
+"name": "A35 SH 32/4.5-5",
+"category": "unknown",
+"missing": [
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "hoosier_a40_slick_10_5x5_6",
+"vendor": "Hoosier",
+"name": "A40 slick 10.5x5-6",
+"category": "unknown",
+"missing": [
+"nominal_in",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "hoosier_d10_32_4_5_5",
+"vendor": "Hoosier",
+"name": "D10 32/4.5-5",
+"category": "unknown",
+"missing": [
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "hoosier_d10_33_5_6",
+"vendor": "Hoosier",
+"name": "D10 33/5-6",
+"category": "unknown",
+"missing": [
+"nominal_in",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "hoosier_d20a_slick_10_5x5_6",
+"vendor": "Hoosier",
+"name": "D20A slick 10.5x5-6",
+"category": "unknown",
+"missing": [
+"nominal_in",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "hoosier_monoride_slick_10_5x5_6_eb1",
+"vendor": "Hoosier",
+"name": "MonoRide slick 10.5x5-6 EB1",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "hoosier_monoride_treaded_5_10_5_6_eb1",
+"vendor": "Hoosier",
+"name": "MonoRide treaded 5/10.5-6 EB1",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g",
+"price_usd"
+]
+},
+{
 "id": "hoosier_r55_4_5_10_5",
 "vendor": "Hoosier",
 "name": "R55 4.5/10-5",
 "category": "unknown",
 "missing": [
-"OD_mm",
 "tread_depth_mm",
 "load_kg",
 "speed_max_kmh",
@@ -2275,13 +2448,26 @@
 "name": "R60B 4.5/10-5",
 "category": "unknown",
 "missing": [
-"OD_mm",
 "tread_depth_mm",
 "load_kg",
 "speed_max_kmh",
 "pressure_max_bar",
 "ply",
-"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "hoosier_r60b_enduro_4_5_10_5_6",
+"vendor": "Hoosier",
+"name": "R60B enduro 4.5/10.5-6",
+"category": "unknown",
+"missing": [
+"nominal_in",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
 "mass_g",
 "price_usd"
 ]
@@ -2292,13 +2478,11 @@
 "name": "R70 4.5/10-5",
 "category": "unknown",
 "missing": [
-"OD_mm",
 "tread_depth_mm",
 "load_kg",
 "speed_max_kmh",
 "pressure_max_bar",
 "ply",
-"hardness_shoreA",
 "mass_g",
 "price_usd"
 ]
@@ -2309,7 +2493,6 @@
 "name": "R80 4.5/10-5",
 "category": "unknown",
 "missing": [
-"OD_mm",
 "tread_depth_mm",
 "load_kg",
 "speed_max_kmh",
@@ -2321,18 +2504,32 @@
 ]
 },
 {
-"id": "hoosier_wet_4_5_10_5",
+"id": "hoosier_w3_rain_5_10_5_6",
 "vendor": "Hoosier",
-"name": "WET 4.5/10-5",
+"name": "W3 rain 5/10.5-6",
 "category": "unknown",
 "missing": [
-"OD_mm",
+"nominal_in",
 "tread_depth_mm",
 "load_kg",
 "speed_max_kmh",
 "pressure_max_bar",
 "ply",
-"hardness_shoreA",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "hoosier_wet_4_5_10_5",
+"vendor": "Hoosier",
+"name": "WET 4.5/10-5",
+"category": "unknown",
+"missing": [
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
 "mass_g",
 "price_usd"
 ]
@@ -2427,11 +2624,8 @@
 "name": "A-3051 80/65-6",
 "category": "tubed",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
 "ply",
 "hardness_shoreA"
@@ -2955,10 +3149,7 @@
 "width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
-"ply",
 "hardness_shoreA",
 "mass_g"
 ]
@@ -3003,7 +3194,6 @@
 "width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
 "pressure_max_bar",
 "ply",
@@ -3489,6 +3679,23 @@
 ]
 },
 {
+"id": "maxxis_ht3_10_5x4_50_6",
+"vendor": "Maxxis",
+"name": "HT3 10.5x4.50-6",
+"category": "unknown",
+"missing": [
+"nominal_in",
+"OD_mm",
+"width_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
 "id": "maxxis_ma_sr1_prime_10x4_50_5",
 "vendor": "Maxxis",
 "name": "MA-SR1 Prime 10x4.50-5",
@@ -3662,8 +3869,7 @@
 "name": "SH2 10x4.60-5",
 "category": "tubeless",
 "missing": [
-"hardness_shoreA",
-"price_usd"
+"hardness_shoreA"
 ]
 },
 {
@@ -4575,7 +4781,6 @@
 "width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
 "ply",
 "hardness_shoreA"
@@ -4643,7 +4848,6 @@
 "category": "tubeless",
 "missing": [
 "OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
@@ -4656,8 +4860,6 @@
 "name": "TD-8009 90/55-6.5",
 "category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
 "load_kg",
@@ -4718,7 +4920,6 @@
 "category": "tubeless",
 "missing": [
 "OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
@@ -4732,11 +4933,8 @@
 "name": "TD-8040 10x3.0-6.5",
 "category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
 "ply",
 "hardness_shoreA",
@@ -5019,6 +5217,25 @@
 ]
 },
 {
+"id": "unilli_slick_10_5x4_50_6",
+"vendor": "Unilli",
+"name": "Slick 10.5x4.50-6",
+"category": "unknown",
+"missing": [
+"nominal_in",
+"OD_mm",
+"width_mm",
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
 "id": "vega_awm_all_weather_10x4_60_5",
 "vendor": "Vega",
 "name": "AWM all-weather 10x4.60-5",
@@ -5063,6 +5280,42 @@
 "missing": [
 "hardness_shoreA",
 "price_usd"
+]
+},
+{
+"id": "vega_mcm_10_5x4_50_6",
+"vendor": "Vega",
+"name": "MCM 10.5x4.50-6",
+"category": "unknown",
+"missing": [
+"nominal_in",
+"OD_mm",
+"width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "vega_mcs_10_5x4_50_6",
+"vendor": "Vega",
+"name": "MCS 10.5x4.50-6",
+"category": "unknown",
+"missing": [
+"nominal_in",
+"OD_mm",
+"width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g"
 ]
 },
 {
@@ -5684,8 +5937,6 @@
 "name": "TH-011A DynoGrip 10x2.75-6.5",
 "category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
 "ply",
@@ -5700,9 +5951,7 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"ply",
 "hardness_shoreA"
 ]
 },
@@ -5751,15 +6000,10 @@
 "name": "X8032 70/50-6.1",
 "category": "either",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"ply",
-"hardness_shoreA",
-"mass_g"
+"hardness_shoreA"
 ]
 },
 {
@@ -5769,7 +6013,6 @@
 "category": "tubeless",
 "missing": [
 "OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
 "load_kg",
@@ -6003,7 +6246,6 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
 "ply",
 "hardness_shoreA"
@@ -6032,7 +6274,6 @@
 "tread_depth_mm",
 "load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
 "ply",
 "hardness_shoreA",
 "mass_g"

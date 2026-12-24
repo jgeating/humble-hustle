@@ -26,8 +26,8 @@ const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : nul
 // short names: they must fit the filter pane
 const KIND = { tubeless: "Tubeless", either: "With or without tube", tubed: "Needs a tube", solid: "Solid, no air", unknown: "Not stated" };
 const KC = { tubeless: "#14a596", either: "#3b7be0", tubed: "#e08a3b", solid: "#8d6e4a", unknown: "#9aa4a0" };
-const USE = { racing: "Racing", kart: "Kart, 5 inch rim", street_performance: "Fast street", commuter: "Commuter", off_road: "Off road", winter: "Winter", unknown: "Not stated" };
-const UC = { Racing: "#db3f86", "Kart, 5 inch rim": "#e08a3b", "Fast street": "#a35bd6", Commuter: "#3b7be0", "Off road": "#8d6e4a", Winter: "#14a596", "Not stated": "#9aa4a0" };
+const USE = { racing: "Racing", kart: "Kart", street_performance: "Fast street", commuter: "Commuter", off_road: "Off road", winter: "Winter", unknown: "Not stated" };
+const UC = { Racing: "#db3f86", Kart: "#e08a3b", "Fast street": "#a35bd6", Commuter: "#3b7be0", "Off road": "#8d6e4a", Winter: "#14a596", "Not stated": "#9aa4a0" };
 const TREAD = { slick: "Slick", semi_slick: "Semi-slick", street: "Street", knobby: "Knobby", studded: "Studded", unknown: null };
 const kind = (r) => KIND[r.category] || "Not stated", use = (r) => USE[r.use] || "Not stated", tread = (r) => TREAD[r.tread] || null, j = (a) => a.filter(Boolean).join(" · ");
 const both = (v, m) => m.toLowerCase().startsWith(v.toLowerCase()) ? m : v + " " + m, who = (r) => both(r.vendor, r.name);
@@ -35,6 +35,7 @@ const inch = (r) => r.nominal_in != null ? n(r.nominal_in) + '"' : null, sz = (r
 const psi = (b) => `${n(b, "bar")} (${Math.round(b * 14.504)} psi)`;
 const band = (r) => r.nominal_in == null ? "Not stated" : r.nominal_in >= 9.75 ? '10"' : r.nominal_in >= 9 ? '9 to 9.5"' : r.nominal_in >= 8 ? '8 to 8.5"' : 'Under 8"';
 window.CFG = {
+  sister: { label: "See the hub motors for these tires", href: "/libraries/hub-motors/" },
   data: "tires.json", rows: "tires",
   stamp: (m) => `${m.n.toLocaleString("en-US")} tires · ${m.n_vendors} brands · built ${m.built}`,
   fields: { price_usd: ["Price, one tire", "USD", (r) => r.price_usd], mass_g: ["Weight", "g", (r) => r.mass_g], width_mm: ["Width", "mm", (r) => r.width_mm], OD_mm: ["Outer diameter", "mm", (r) => r.OD_mm],

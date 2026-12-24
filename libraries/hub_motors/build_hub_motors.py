@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 from common import records as rec, coverage as cov, pipeline as pl, searchlog  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> repository root
-FX = {"USD": 1.0, "CNY": 1 / 7.2, "RMB": 1 / 7.2, "EUR": 1.08, "GBP": 1.27, "JPY": 1 / 150, "INR": 1 / 84}
+FX = {"USD": 1.0, "CNY": 1 / 7.2, "RMB": 1 / 7.2, "EUR": 1.08, "GBP": 1.27, "JPY": 1 / 150, "INR": 1 / 84, "SEK": 1 / 10.5, "CHF": 1.15, "NZD": 0.54}
 CATEGORIES = {"pneumatic", "bare", "larger_tire", "solid", "unknown"}   # SCHEMA.md `category`; colours in explorer/index.html
 DRIVES = {"direct", "geared", "unknown"}
 MOUNTS = {"single_sided", "double_sided", "unknown"}

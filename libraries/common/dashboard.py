@@ -185,6 +185,7 @@ def library(cfg: dict) -> dict:
         "levels": [lv.count(0), lv.count(1), lv.count(2)], "plottable": n - lv.count(0),
         "checked": sum(chk), "checked_pct": pct(sum(chk)),
         "l1_fields": fill(L["L1"]), "l2_fields": fill(L["L2"]),
+        "priced": sum(bool(levels.has_price(lib, r)) for r in rows),
         "price_pct": pct(sum(levels.has_price(lib, r) for r in rows)),
         "missing": missing.most_common(6),
         "flagged": flagged, "flags": dict(flags),

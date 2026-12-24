@@ -5,6 +5,7 @@
 // facet: {label, get} (a first-order filter shown above the rest, independent of the colour), also: [{label, get, order}] (more filters
 // under it; one that shares its label with a colorBy group is shown once, as that group, while the colour is on it), hollow(r),
 // hasPic(r) (optional: a record has a picture; else the gallery's pic(r), else r.images), tip(r), detail(r), table: [keys], maker(r) if a maker goes by more than one name, sources(meta) only to replace the shared makers table,
+// sister: {label, href} (a library that belongs with this one: a link at the top of the filter pane),
 // card(r) + noun (a scrollable strip of the filtered records, in x-axis order), family(r) (cards per family),
 // buy(r) -> {price, unit, route: card|distributor|quote|bom|forum|discontinued|none, url, note}: price and how to
 // buy, shown first on every card, hover card, detail and table row, and a "How to buy" colour} and
@@ -56,7 +57,7 @@ const brand = (r) => { const v = String(r.co || r.vendor || r.supplier || "").re
 function pickPts(pts, L, T, X1, Y1, W, keep) {
   const R = pickR(W), by = {}, out = [], nw = (p) => { const b = brand(p.r); return (b.length + (b.match(/[A-Z]/g) || []).length / 2) * 3 + 3; }, hit = (x, y, w, h) => Math.abs(x) < w && Math.abs(y) < h;
   const clash = (a, b) => hit(a.x - b.x, a.y - b.y, 2 * R + 4, 2 * R + 4) || hit(a.x - b.x, a.y - b.y, nw(a) + nw(b), 13) || hit(a.x - b.x, a.y + R + 8 - b.y, nw(a) + R, R + 7) || hit(a.x - b.x, b.y + R + 8 - a.y, nw(b) + R, R + 7);
-  const c = pts.filter((p) => thumbOf(p.r) && (!keep || keep.has(p.r) || p.r === S.sel)).map((p) => [p, (p.r === S.sel ? 1e6 : 0) + ROLE.score(p.r) + (p.r.price_usd ? 3 : 0) + ((p.r.derived || {}).n_fields || 0) / 5]).sort((a, b) => b[1] - a[1]);
+  const sold = (p) => ROLE.now !== "buy" || !CFG.buy || !["none", "discontinued", undefined].includes((CFG.buy(p.r) || {}).route); /* Buying: only what can be bought */ const c = pts.filter((p) => thumbOf(p.r) && (sold(p) || p.r === S.sel) && (!keep || keep.has(p.r) || p.r === S.sel)).map((p) => [p, (p.r === S.sel ? 1e6 : 0) + ROLE.score(p.r) + (p.r.price_usd ? 3 : 0) + ((p.r.derived || {}).n_fields || 0) / 5]).sort((a, b) => b[1] - a[1]);
   const fits = (p) => !(p.y < T + R || p.x < L + Math.max(R, nw(p)) + 2 || p.x > X1 - Math.max(R, nw(p)) - 3 || p.y > Y1 - R - 12 || out.some((o) => clash(o, p)));
   // Where the NUDGE best known makers crowd (humanoids are all about one size) their pictures move out of the crowd, each with a
   // line to its own point; no picture or name may cover another's point or line, so a maker without room is left out
@@ -154,6 +155,7 @@ function _panes() {
   const c = document.createElement("div"); c.id = "sidec"; while (side.firstChild) c.appendChild(side.firstChild);
   side.innerHTML = `<button class="ptog" id="stog" title="Collapse or expand the detail pane" aria-label="Collapse or expand the detail pane">${_ICON}</button>`; side.appendChild(c);
   const hz = (id) => { const h = document.createElement("div"); h.className = "hz"; h.id = id; h.title = "Drag to resize"; return h; };
+  if ($("v-table")) plot.after($("v-table")); // the table sits in the chart's place, beside the filter pane
   m.insertBefore(hz("hz1"), plot); m.insertBefore(hz("hz2"), side);
   const apply = (side) => { m.classList.toggle("nofilt", !!_UI.nofilt); if (side) m.classList.toggle("noside", !!_UI.noside);
     const f = $("ftog"), s = $("stog"); f && f.classList.toggle("float", !!_UI.nofilt); s && s.classList.toggle("float", m.classList.contains("noside"));
@@ -229,8 +231,9 @@ function setPreset(i) { const p = CFG.presets[i]; S.p = i; [, S.x, S.y, S.lx, S.
 function route() {
   const t = (location.hash || "#chart").slice(1);
   document.querySelectorAll("#tabs a").forEach((a) => a.classList.toggle("on", a.dataset.t === t));
-  ["chart", "table", "sources"].forEach((k) => ($("v-" + k).hidden = k !== t && !(k === "chart" && t === "gallery"))); // the gallery sits in the chart's place, beside its panes
-  if (t === "gallery") { rail(); window.gallery && window.gallery.draw(true); } else if (t === "table") table(); else if (t === "sources") $("v-sources").innerHTML = (CFG.sources || makers)(S.meta); else rail(), draw();
+  ["chart", "table", "sources"].forEach((k) => ($("v-" + k).hidden = k !== t && !(k === "chart" && (t === "gallery" || t === "table")))); // the gallery and the table sit in the chart's place, beside the filter pane
+  const pl = document.querySelector("#v-chart .plot"); if (pl) pl.hidden = t === "gallery" || t === "table"; $("v-chart").classList.toggle("tab", t === "table");
+  if (t === "gallery") { rail(); window.gallery && window.gallery.draw(true); } else if (t === "table") { rail(); table(); } else if (t === "sources") $("v-sources").innerHTML = (CFG.sources || makers)(S.meta); else rail(), draw();
 }
 function visible() {
   const q = S.q.toLowerCase();
@@ -253,16 +256,17 @@ function rail() {
   const facet = (CFG.facet ? ticks1(CFG.facet, "facet", "f", S.foff) : "") + (CFG.also || []).map((f, i) => (f.label === G().label ? "" : ticks1(f, "also" + i, "a" + i, S.aoff[i]))).join("");
   const nNo = S.rows.filter((r) => r.checked === false).length, nYes = S.rows.filter((r) => r.checked === true).length;
   const off0 = OFF0(), active = !!(S.q || S.cat.size !== off0.size || [...S.cat].some((g) => !off0.has(g)) || (S.g !== 0 && S.off.size) || S.foff.size || S.aoff.some((s) => s.size) || S.rt || S.ck || S.fam);
-  let buy = "";
+  let buy = ""; const byBuy = G() === BUYG; // coloured by it, this one list carries the colours: its choice outlives the colour
   if (CFG.buy) { const n = {}; S.rows.forEach((r) => { const k = (CFG.buy(r) || {}).route || "none"; n[k] = (n[k] || 0) + 1; });
-    buy = _sec("buy", "How to buy", _pre("r", [["", "Any", S.rows.length, !S.rt], ...Object.keys(ROUTES).filter((k) => n[k]).map((k) => [k, ROUTES[k][0], n[k], S.rt === k])]), S.rt ? "1" : ""); }
+    buy = _sec("buy", "How to buy", _pre("r", [["", "Any", S.rows.length, !S.rt], ...Object.keys(ROUTES).filter((k) => n[k]).map((k) => [k, (byBuy ? `<i class="dot" style="background:${ROUTES[k][1]}"></i>` : "") + ROUTES[k][0], n[k], S.rt === k])]), S.rt ? "1" : ""); }
   $("rail").innerHTML = `<div class="ftop"><button class="ptog" id="ftog" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane">${_ICON}</button><input id="q" type="search" placeholder="Search" aria-label="Search maker or model" value="${esc(S.q)}"></div>
+    ${CFG.sister ? `<a class="sis" href="${esc(CFG.sister.href)}" target="_top">${esc(CFG.sister.label)} ›</a>` : ""}
     ${facet}${_sec("view", "View", _pre("p", CFG.presets.map((p, i) => [i, esc(p[0]), "", i === S.p])))}
     ${_sec("axes", "Axes", `<label>Y <select id="ys">${opts(S.y)}</select><button id="lyb" class="${S.ly ? "on" : ""}" aria-pressed="${S.ly}">log</button></label>
       <label>X <select id="xs">${opts(S.x)}</select><button id="lxb" class="${S.lx ? "on" : ""}" aria-pressed="${S.lx}">log</button></label>`)}
     ${buy}
     ${GS().length > 1 ? _sec("colour", "Colour by", `<div class="seg">${GS().map((g, i) => `<button data-c="${i}" class="${i === S.g ? "on" : ""}" aria-pressed="${i === S.g}">${esc(g.label)}</button>`).join("")}</div>`) : ""}
-    ${_sec("group", G().label, `${_bar("g")}<div class="cks">${groups.map((g) => `<label class="ck"><input type="checkbox" data-g="${esc(g)}"${S.off.has(g) ? "" : " checked"}><span><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span><span>${_n(cnt[g])}</span></label>`).join("")}</div>`, S.off.size ? `${groups.length - S.off.size} of ${groups.length}` : "")}
+    ${byBuy ? "" : _sec("group", G().label, `${_bar("g")}<div class="cks">${groups.map((g) => `<label class="ck"><input type="checkbox" data-g="${esc(g)}"${S.off.has(g) ? "" : " checked"}><span><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span><span>${_n(cnt[g])}</span></label>`).join("")}</div>`, S.off.size ? `${groups.length - S.off.size} of ${groups.length}` : "")}
     ${nNo ? _sec("checked", "Checked", _pre("k", [["", "All", S.rows.length, !S.ck], ["yes", "Checked", nYes, S.ck === "yes"], ["no", "Not checked yet", nNo, S.ck === "no"]]), S.ck ? "1" : "") : ""}
     ${active ? `<button id="reset">Clear filters</button>` : ""}
     <p class="legend"><button type="button" class="keylink" data-key>What do the markers mean?</button>${nNo ? ` <span class="ckl"><i></i>Not checked yet: a second look against the source is still due (${nNo}). Shown, never hidden; their cards carry this mark.</span>` : ""}</p>`;
@@ -300,6 +304,7 @@ function ticks(s) {
 }
 function draw() {
   if (location.hash === "#gallery") { window.gallery && window.gallery.draw(); return; } // the filters drive the gallery when it is on screen
+  if (location.hash === "#table") { table(); return; } // and the table
   const rs = visible().filter((r) => val(r, S.x) != null && val(r, S.y) != null && (!S.lx || val(r, S.x) > 0) && (!S.ly || val(r, S.y) > 0));
   const pk = picking(); picksBtn();
   $("count").textContent = `${rs.length.toLocaleString("en-US")} of ${S.rows.length.toLocaleString("en-US")} shown (the rest lack ${axn(S.y)} or ${axn(S.x)}, or are filtered)`; // before sizing: the count line's height sets the canvas box
@@ -409,12 +414,15 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
 function table() {
   const ks = CFG.table.filter((k) => !(CFG.buy && F(k)[0] === "Price")); // the Price column already says it
   const priced = (r) => CFG.buy && (CFG.buy(r) || {}).price != null, has = (r) => (val(r, ks[0]) == null ? 2 : 0) + (priced(r) ? 0 : 1), rs = visible().sort((a, b) => byFame(a, b) || has(a) - has(b)); // best known makers first, then rows with a size and a price
-  const ROWS = 250, rowOf = (r) => `<tr data-i="${r._i}"><td><i class="dot" style="background:${col(gv(r))}"></i>${esc(gv(r))}</td><td class="mk">${esc(r.vendor || r.supplier)}</td><td class="nm">${esc(r.name || r.part_number)}</td>${CFG.buy ? `<td class="n">${(CFG.buy(r) || {}).price != null ? money(CFG.buy(r).price) + esc(CFG.buy(r).unit || "") : "–"}</td><td><i class="dot" style="background:${RT(r)[1]}"></i>${RT(r)[0]}</td>` : ""}${ks.map((k) => `<td class="n">${fmt(val(r, k), k)}</td>`).join("")}<td class="fl" title="${esc(doubtsOf(r).join("\n"))}">${doubtsOf(r).length || ""}</td></tr>`;
-  $("v-table").innerHTML = `<table id="vt"><thead><tr><th>${esc(G().label)}</th><th>Maker</th><th>Model</th>${CFG.buy ? "<th>Price</th><th>How to buy</th>" : ""}${ks.map((k) => `<th>${esc(F(k)[0])}${F(k)[1] ? "<br><small>" + esc(F(k)[1]) + "</small>" : ""}</th>`).join("")}<th>Doubts</th></tr></thead><tbody>
+  const g1 = G() === BUYG ? CFG.group : G(), g1v = (r) => String(g1.get(r) ?? "unknown"), g1c = (r) => (g1 === G() ? col(gv(r)) : (g1.colors || {})[g1v(r)] || "#9aa4a0"); // How to buy has its own column
+  const more = (CFG.also || []).filter((f) => f.label !== g1.label); // each extra filter is a column too
+  const sig = S.g + "|" + rs.map((r) => r._i).join(); if ($("vt") && S.tsig === sig) return; S.tsig = sig; $("v-table").scrollTop = 0; // same rows: keep the reader's place
+  const ROWS = 250, rowOf = (r) => `<tr data-i="${r._i}"><td><i class="dot" style="background:${g1c(r)}"></i>${esc(g1v(r))}</td><td class="mk">${esc(r.vendor || r.supplier)}</td><td class="nm">${esc(r.name || r.part_number)}</td>${more.map((f) => `<td>${esc(f.get(r) ?? "–")}</td>`).join("")}${CFG.buy ? `<td class="n">${(CFG.buy(r) || {}).price != null ? money(CFG.buy(r).price) + esc(CFG.buy(r).unit || "") : "–"}</td><td><i class="dot" style="background:${RT(r)[1]}"></i>${RT(r)[0]}</td>` : ""}${ks.map((k) => `<td class="n">${fmt(val(r, k), k)}</td>`).join("")}<td class="fl" title="${esc(doubtsOf(r).join("\n"))}">${doubtsOf(r).length || ""}</td></tr>`;
+  $("v-table").innerHTML = `<table id="vt"><thead><tr><th>${esc(g1.label)}</th><th>Maker</th><th>Model</th>${more.map((f) => `<th>${esc(f.label)}</th>`).join("")}${CFG.buy ? "<th>Price</th><th>How to buy</th>" : ""}${ks.map((k) => `<th>${esc(F(k)[0])}${F(k)[1] ? "<br><small>" + esc(F(k)[1]) + "</small>" : ""}</th>`).join("")}<th>Doubts</th></tr></thead><tbody>
     ${rs.slice(0, ROWS).map(rowOf).join("")}</tbody></table><p class="legend" id="vtn"></p>`;
-  const t = $("vt"), o = CFG.buy ? 5 : 3;
+  const t = $("vt"), p = 3 + more.length, o = p + (CFG.buy ? 2 : 0);
   const few = CFG.buy && rs.filter(priced).length < rs.length * 0.3; // hardly any prices: a size tells more
-  fitTable(t, $("v-table"), { text: "Select a row to open its record.", drop: [...new Set([...ks.map((k, i) => o + i).reverse().slice(0, -1), o + ks.length, 0, ...(CFG.buy ? [4] : []), ...(few ? [3] : []), o])] });
+  fitTable(t, $("v-table"), { text: `<b>${rs.length.toLocaleString("en-US")}</b> of ${S.rows.length.toLocaleString("en-US")} ${esc(CFG.noun || "records")}. Select a row to open its record.`, drop: [...new Set([...ks.map((k, i) => o + i).reverse().slice(0, -1), o + ks.length, 0, ...(CFG.buy ? [p + 1] : []), ...(few ? [p] : []), o])] });
   // 15,000 rows at once is 200,000 elements and slows every later click: the first 250, then more as the reader scrolls
   const box = $("v-table"), note = () => { $("vtn").textContent = rs.length > shown ? `Showing the first ${shown.toLocaleString("en-US")} of ${rs.length.toLocaleString("en-US")} rows. Scroll for more, or filter.` : ""; }; let shown = Math.min(ROWS, rs.length); note();
   box.onscroll = () => { if (shown < rs.length && box.scrollTop + box.clientHeight > box.scrollHeight - 700) { t.tBodies[0].insertAdjacentHTML("beforeend", rs.slice(shown, shown + ROWS).map(rowOf).join("")); shown = Math.min(shown + ROWS, rs.length); note(); } };

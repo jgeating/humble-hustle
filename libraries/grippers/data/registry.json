@@ -1,6 +1,6 @@
 {
 "built": "2026-12-23",
-"n": 528,
+"n": 672,
 "note": "Already ingested. Same vendor + name merges; fill every 'missing' field the maker publishes.",
 "records": [
 {
@@ -53,15 +53,41 @@
 ]
 },
 {
-"id": "agibot_agilink_omnihand_3_ultra",
+"id": "agibot_agilink_omnihand_3_lite_s",
 "vendor": "AgiBot (AGILINK)",
-"name": "OmniHand 3 Ultra",
+"name": "OmniHand 3 Lite-S",
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
 "grip_force_N",
 "grip_force_peak_N",
+"payload_kg",
+"mass_kg",
+"repeatability_mm",
 "voltage_V"
+]
+},
+{
+"id": "agibot_agilink_omnihand_3_ultra",
+"vendor": "AgiBot (AGILINK)",
+"name": "OmniHand 3 Ultra",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm"
+]
+},
+{
+"id": "agibot_agilink_omnihand_3_ultra_t",
+"vendor": "AgiBot (AGILINK)",
+"name": "OmniHand 3 Ultra-T",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
 ]
 },
 {
@@ -90,6 +116,32 @@
 ]
 },
 {
+"id": "ajou_university_ilda_hand",
+"vendor": "Ajou University",
+"name": "ILDA Hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "alt_bionics_surge_hand",
+"vendor": "Alt-Bionics",
+"name": "Surge Hand",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
+"repeatability_mm"
+]
+},
+{
 "id": "apptronik_apollo_2_hand",
 "vendor": "Apptronik",
 "name": "Apollo 2 Hand",
@@ -109,19 +161,29 @@
 ]
 },
 {
+"id": "bionit_labs_adam_s_hand_plus_robotics",
+"vendor": "BionIT Labs",
+"name": "Adam's Hand Plus Robotics",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"payload_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "botyard_intelligence_gaoshan_s1_dexterous_hand",
 "vendor": "Botyard Intelligence",
 "name": "GAOSHAN S1 Dexterous Hand",
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
-"payload_kg",
 "closing_time_s",
-"mass_kg",
-"repeatability_mm",
-"voltage_V"
+"repeatability_mm"
 ]
 },
 {
@@ -145,7 +207,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"closing_time_s",
 "repeatability_mm",
 "voltage_V"
 ]
@@ -234,7 +295,6 @@
 "stroke_mm",
 "grip_force_N",
 "grip_force_peak_N",
-"payload_kg",
 "closing_time_s",
 "repeatability_mm",
 "voltage_V",
@@ -278,6 +338,17 @@
 ]
 },
 {
+"id": "changingtek_ctdh5f80",
+"vendor": "ChangingTek",
+"name": "CTDH5F80",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"repeatability_mm"
+]
+},
+{
 "id": "choho_choho_hand",
 "vendor": "CHOHO",
 "name": "CHOHO Hand",
@@ -305,6 +376,35 @@
 "repeatability_mm",
 "voltage_V",
 "price_usd"
+]
+},
+{
+"id": "covvi_robotics_covvi_robotic_hand",
+"vendor": "COVVI Robotics",
+"name": "COVVI Robotic Hand",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "curious_robotics_cr_hand",
+"vendor": "Curious Robotics",
+"name": "CR Hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm"
 ]
 },
 {
@@ -350,13 +450,44 @@
 "name": "DexHand021 Pro",
 "category": "dexterous_hand",
 "missing": [
-"joints",
 "stroke_mm",
 "grip_force_N",
 "grip_force_peak_N",
 "payload_kg",
 "closing_time_s",
 "mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "dh_robotics_adh_5_13",
+"vendor": "DH-Robotics",
+"name": "ADH-5-13",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "dh_robotics_adh_5_6",
+"vendor": "DH-Robotics",
+"name": "ADH-5-6",
+"category": "dexterous_hand",
+"missing": [
+"dof",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
 "repeatability_mm",
 "voltage_V",
 "price_usd"
@@ -384,6 +515,21 @@
 "grip_force_peak_N",
 "closing_time_s",
 "repeatability_mm",
+"price_usd"
+]
+},
+{
+"id": "eth_zurich_faive_hand",
+"vendor": "ETH Zurich",
+"name": "Faive Hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
 "price_usd"
 ]
 },
@@ -467,6 +613,66 @@
 ]
 },
 {
+"id": "gesture_platforms_hw1",
+"vendor": "Gesture Platforms",
+"name": "HW1",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "hitbot_ehand_20",
+"vendor": "Hitbot",
+"name": "eHand-20",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm"
+]
+},
+{
+"id": "hitbot_ehand_6",
+"vendor": "Hitbot",
+"name": "eHand-6",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "university_of_hong_kong_mm_hand_1_0",
+"vendor": "HKU (University of Hong Kong)",
+"name": "MM-Hand 1.0",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "hyperhands_f1",
 "vendor": "Hyperhands",
 "name": "F1",
@@ -498,7 +704,6 @@
 "dof",
 "joints",
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
 "closing_time_s",
 "mass_kg",
@@ -548,7 +753,6 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
 "closing_time_s"
 ]
@@ -587,6 +791,23 @@
 ]
 },
 {
+"id": "inspire_robots_rh5mk1",
+"vendor": "Inspire Robots",
+"name": "RH5MK1",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "jodell_robotics_5_finger_dexterous_hand",
 "vendor": "JODELL Robotics",
 "name": "5-Finger Dexterous Hand",
@@ -598,6 +819,85 @@
 "grip_force_peak_N",
 "closing_time_s",
 "repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "joyson_electronics_telehand_pro_p20",
+"vendor": "Joyson Electronics",
+"name": "TeleHand Pro P20",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "joyson_electronics_telehand_pro_p21",
+"vendor": "Joyson Electronics",
+"name": "TeleHand Pro P21",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "leadshine_dh116",
+"vendor": "Leadshine",
+"name": "DH116",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s",
+"voltage_V"
+]
+},
+{
+"id": "leadshine_dh116_m",
+"vendor": "Leadshine",
+"name": "DH116-M",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s",
+"voltage_V"
+]
+},
+{
+"id": "leadshine_dh116s",
+"vendor": "Leadshine",
+"name": "DH116S",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "leadshine_dh2116",
+"vendor": "Leadshine",
+"name": "DH2116",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
 "voltage_V"
 ]
 },
@@ -750,6 +1050,22 @@
 ]
 },
 {
+"id": "mindsync_tech_lg_603",
+"vendor": "MindSync Tech",
+"name": "LG-603",
+"category": "dexterous_hand",
+"missing": [
+"dof",
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "mindsync_tech_sq_1503",
 "vendor": "MindSync Tech",
 "name": "SQ-1503",
@@ -762,16 +1078,93 @@
 ]
 },
 {
+"id": "new_jersey_institute_of_technology_phd_hand",
+"vendor": "NJIT (New Jersey Institute of Technology)",
+"name": "PHD-Hand",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "northwestern_university_bidexhand",
+"vendor": "Northwestern University",
+"name": "BiDexHand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "national_university_of_singapore_sylink_hand",
+"vendor": "NUS (National University of Singapore)",
+"name": "SyLink Hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
 "id": "nyu_ruka_team_ruka",
 "vendor": "NYU (RUKA team)",
 "name": "RUKA",
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
 "closing_time_s",
 "mass_kg",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "nyu_ruka_team_ruka_v2",
+"vendor": "NYU (RUKA team)",
+"name": "RUKA-v2",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "orca_dexterity_orca_hand_lite",
+"vendor": "ORCA Dexterity",
+"name": "ORCA Hand Lite",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
 "repeatability_mm",
 "voltage_V"
 ]
@@ -865,6 +1258,19 @@
 ]
 },
 {
+"id": "prensilia_ih2_azzurra",
+"vendor": "Prensilia",
+"name": "IH2 Azzurra",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"payload_kg",
+"repeatability_mm",
+"price_usd"
+]
+},
+{
 "id": "prensilia_mia_hand_industrial_mk2",
 "vendor": "Prensilia",
 "name": "Mia Hand Industrial Mk2",
@@ -887,6 +1293,21 @@
 "grip_force_N",
 "payload_kg",
 "repeatability_mm",
+"price_usd"
+]
+},
+{
+"id": "prensilia_nh1era",
+"vendor": "Prensilia",
+"name": "NH1era",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
 "price_usd"
 ]
 },
@@ -984,6 +1405,21 @@
 ]
 },
 {
+"id": "roboparty_rp_hand",
+"vendor": "RoboParty",
+"name": "RP Hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "robotera_xhand1",
 "vendor": "ROBOTERA",
 "name": "XHAND1",
@@ -1071,6 +1507,18 @@
 ]
 },
 {
+"id": "ruiyan_ry_h2_pro",
+"vendor": "Ruiyan",
+"name": "RY-H2 Pro",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "rysen_robotics_apex_hand",
 "vendor": "Rysen Robotics",
 "name": "Apex Hand",
@@ -1098,6 +1546,31 @@
 "mass_kg",
 "repeatability_mm",
 "voltage_V",
+"price_usd"
+]
+},
+{
+"id": "sarcomere_dynamics_artus_dex",
+"vendor": "Sarcomere Dynamics",
+"name": "ARTUS Dex",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"closing_time_s",
+"repeatability_mm",
+"price_usd"
+]
+},
+{
+"id": "sarcomere_dynamics_artus_lite",
+"vendor": "Sarcomere Dynamics",
+"name": "ARTUS Lite",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
 "price_usd"
 ]
 },
@@ -1210,6 +1683,93 @@
 ]
 },
 {
+"id": "stella_robot_gaia_hand_20",
+"vendor": "Stella Robot",
+"name": "Gaia Hand 20",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "stella_robot_gaia_hand_20_pro",
+"vendor": "Stella Robot",
+"name": "Gaia Hand 20 Pro",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "stella_robot_gaia_hand_20_ultra",
+"vendor": "Stella Robot",
+"name": "Gaia Hand 20 Ultra",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "stella_robot_pantheon_hand_20",
+"vendor": "Stella Robot",
+"name": "Pantheon Hand 20",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "sun_yat_sen_university_rapid_hand",
+"vendor": "Sun Yat-sen University",
+"name": "RAPID Hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"payload_kg",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "synapx_octohand",
+"vendor": "SynapX",
+"name": "OctoHand",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "tacta_systems_tacta_hand",
 "vendor": "Tacta Systems",
 "name": "Tacta Hand",
@@ -1219,6 +1779,24 @@
 "grip_force_peak_N",
 "payload_kg",
 "closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "tars_dexhand",
+"vendor": "TARS",
+"name": "DexHand",
+"category": "dexterous_hand",
+"missing": [
+"dof",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
 "repeatability_mm",
 "voltage_V",
 "price_usd"
@@ -1248,7 +1826,6 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
 "closing_time_s",
 "repeatability_mm",
@@ -1262,7 +1839,6 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
 "closing_time_s",
 "repeatability_mm",
@@ -1276,10 +1852,23 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
 "closing_time_s",
 "repeatability_mm",
+"price_usd"
+]
+},
+{
+"id": "tetheria_chestnut_robotics_aero_hand",
+"vendor": "TetherIA (Chestnut Robotics)",
+"name": "Aero Hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"payload_kg",
+"repeatability_mm",
+"voltage_V",
 "price_usd"
 ]
 },
@@ -1290,12 +1879,26 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
 "payload_kg",
 "closing_time_s",
 "repeatability_mm",
 "voltage_V"
+]
+},
+{
+"id": "texas_a_m_university_antagonistic_tendon_hand",
+"vendor": "Texas A&M University",
+"name": "Antagonistic Tendon Hand",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_N",
+"payload_kg",
+"closing_time_s",
+"voltage_V",
+"price_usd"
 ]
 },
 {
@@ -1331,6 +1934,34 @@
 ]
 },
 {
+"id": "torchkernel_robotics_torch_hand_1",
+"vendor": "TorchKernel Robotics",
+"name": "TORCH HAND 1",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s",
+"price_usd"
+]
+},
+{
+"id": "torchkernel_robotics_torch_hand_2",
+"vendor": "TorchKernel Robotics",
+"name": "TORCH HAND 2",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "ubtech_walker_s2_hand",
 "vendor": "UBTECH",
 "name": "Walker S2 Hand (Gen 4)",
@@ -1342,6 +1973,70 @@
 "grip_force_peak_N",
 "closing_time_s",
 "mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "uc_davis_krysalis_hand",
+"vendor": "UC Davis",
+"name": "Krysalis Hand",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "university_of_illinois_craft_hand",
+"vendor": "UIUC (University of Illinois)",
+"name": "CRAFT Hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "uma_hand",
+"vendor": "UMA",
+"name": "UMA Hand",
+"category": "dexterous_hand",
+"missing": [
+"dof",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "unc_chapel_hill_handroid",
+"vendor": "UNC Chapel Hill and Stanford",
+"name": "Handroid",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
 "repeatability_mm",
 "voltage_V",
 "price_usd"
@@ -1413,6 +2108,83 @@
 ]
 },
 {
+"id": "university_of_science_and_technology_of_china_cyj_hand_0",
+"vendor": "USTC (University of Science and Technology of China)",
+"name": "CYJ Hand-0",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "wanna_robotics_eco12",
+"vendor": "Wanna Robotics (万拿)",
+"name": "Eco12",
+"category": "dexterous_hand",
+"missing": [
+"dof",
+"stroke_mm",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "wanna_robotics_nova21",
+"vendor": "Wanna Robotics (万拿)",
+"name": "NOVA21",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "wanna_robotics_std16a",
+"vendor": "Wanna Robotics (万拿)",
+"name": "Std16A",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "wirobotics_allex_hand",
+"vendor": "WIRobotics",
+"name": "ALLEX Hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "wonik_robotics_allegro_hand_v6_f",
 "vendor": "Wonik Robotics",
 "name": "Allegro Hand V6 F",
@@ -1465,6 +2237,37 @@
 ]
 },
 {
+"id": "x_square_robot_artixon_hand",
+"vendor": "X Square Robot",
+"name": "ArtiXon Hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "xiaomi_21_dof_bionic_hand",
+"vendor": "Xiaomi",
+"name": "21-DoF Bionic Hand",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "xpeng_iron_hand",
 "vendor": "XPENG",
 "name": "IRON Hand",
@@ -1477,6 +2280,21 @@
 "payload_kg",
 "closing_time_s",
 "mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "xynova_flex_1",
+"vendor": "Xynova",
+"name": "Flex 1",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s",
 "repeatability_mm",
 "voltage_V",
 "price_usd"
@@ -1503,6 +2321,81 @@
 "stroke_mm",
 "grip_force_peak_N",
 "price_usd"
+]
+},
+{
+"id": "yuequan_bionics_x_hand_m1",
+"vendor": "Yuequan Bionics",
+"name": "X-Hand M1",
+"category": "dexterous_hand",
+"missing": [
+"dof",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "yuequan_bionics_y_hand_m1",
+"vendor": "Yuequan Bionics",
+"name": "Y-Hand M1",
+"category": "dexterous_hand",
+"missing": [
+"dof",
+"stroke_mm",
+"grip_force_peak_N",
+"payload_kg",
+"mass_kg",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "zhongke_huisi_d1",
+"vendor": "Zhongke Huisi (中科慧思)",
+"name": "D1",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "zhongke_huisi_l1",
+"vendor": "Zhongke Huisi (中科慧思)",
+"name": "L1",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "zhejiang_university_dexlink_hand",
+"vendor": "ZJU (Zhejiang University)",
+"name": "DexLink Hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V"
 ]
 },
 {
@@ -1566,15 +2459,33 @@
 ]
 },
 {
+"id": "aidin_robotics_aidin_hand",
+"vendor": "AIDIN Robotics",
+"name": "AIDIN-Hand",
+"category": "dexterous_hand",
+"missing": [
+"n_fingers",
+"dof",
+"joints",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "barrett_technology_barretthand_bh8_282",
 "vendor": "Barrett Technology",
 "name": "BarrettHand BH8-282",
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
-"closing_time_s",
 "repeatability_mm",
 "voltage_V",
 "price_usd"
@@ -1629,6 +2540,54 @@
 ]
 },
 {
+"id": "changingtek_ctdh3f110",
+"vendor": "ChangingTek",
+"name": "CTDH3F110",
+"category": "dexterous_hand",
+"missing": [
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg"
+]
+},
+{
+"id": "changingtek_ctdh4f08d",
+"vendor": "ChangingTek",
+"name": "CTDH4F08D",
+"category": "dexterous_hand",
+"missing": [
+"dof",
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctm3f123e",
+"vendor": "ChangingTek",
+"name": "CTM3F123E",
+"category": "adaptive",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N"
+]
+},
+{
+"id": "changingtek_ctmg3f60",
+"vendor": "ChangingTek",
+"name": "CTMG3F60",
+"category": "adaptive",
+"missing": [
+"dof",
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
 "id": "dexrobot_dexhand021_s",
 "vendor": "DexRobot",
 "name": "DexHand021 S",
@@ -1641,6 +2600,34 @@
 ]
 },
 {
+"id": "dh_robotics_udh_3_7",
+"vendor": "DH-Robotics",
+"name": "UDH-3-7",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s",
+"mass_kg",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "elephant_robotics_mygripper_h100",
+"vendor": "Elephant Robotics",
+"name": "myGripper H100",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm"
+]
+},
+{
 "id": "fairino_usa_dh_3",
 "vendor": "Fairino USA",
 "name": "DH-3",
@@ -1648,8 +2635,21 @@
 "missing": [
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
+]
+},
+{
+"id": "inspire_robots_rh37d1",
+"vendor": "Inspire Robots",
+"name": "RH37D1",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
 ]
 },
 {
@@ -1673,10 +2673,8 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
 "closing_time_s",
-"mass_kg",
 "repeatability_mm",
 "voltage_V"
 ]
@@ -1691,6 +2689,51 @@
 "grip_force_N",
 "grip_force_peak_N",
 "payload_kg",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "lingzhang_robot_lz_explore",
+"vendor": "Lingzhang Robot (灵掌机器人)",
+"name": "LZ-Explore",
+"category": "dexterous_hand",
+"missing": [
+"n_fingers",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "max_planck_institute_isyhand",
+"vendor": "Max Planck Institute",
+"name": "ISyHand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "midas_hand_team_midas_hand",
+"vendor": "MIDAS Hand Team",
+"name": "MIDAS Hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
 "closing_time_s",
 "repeatability_mm",
 "voltage_V"
@@ -1749,7 +2792,6 @@
 "stroke_mm",
 "grip_force_N",
 "grip_force_peak_N",
-"payload_kg",
 "closing_time_s",
 "repeatability_mm",
 "voltage_V"
@@ -1872,13 +2914,30 @@
 ]
 },
 {
+"id": "tactilia_robotics_hand",
+"vendor": "TACTILIA Robotics",
+"name": "TACTILIA Hand",
+"category": "dexterous_hand",
+"missing": [
+"dof",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "tesollo_dg_3f_m",
 "vendor": "Tesollo",
 "name": "DG-3F-M",
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
 "closing_time_s",
 "repeatability_mm",
@@ -1892,8 +2951,21 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"price_usd"
+]
+},
+{
+"id": "tokyo_robotics_torobo_hand",
+"vendor": "Tokyo Robotics",
+"name": "Torobo Hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_peak_N",
+"payload_kg",
 "closing_time_s",
 "repeatability_mm",
 "price_usd"
@@ -1919,7 +2991,6 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
 "closing_time_s",
 "repeatability_mm"
@@ -1965,6 +3036,23 @@
 ]
 },
 {
+"id": "x_square_robot_twindex_hand",
+"vendor": "X Square Robot",
+"name": "TwinDEX hand",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "agilex_pika_gripper",
 "vendor": "AgileX",
 "name": "PiKA Gripper",
@@ -2006,6 +3094,35 @@
 ]
 },
 {
+"id": "university_of_colorado_boulder_magpie_gripper",
+"vendor": "CU Boulder (University of Colorado)",
+"name": "MAGPIE Gripper",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "daimon_robotics_dm_tacclaw",
+"vendor": "Daimon Robotics",
+"name": "DM-TacClaw",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "dexmate_dexgripper_d",
 "vendor": "Dexmate",
 "name": "DexGripper D",
@@ -2036,6 +3153,19 @@
 ]
 },
 {
+"id": "dobot_mini_servo_gripper_for_magician_e6",
+"vendor": "Dobot",
+"name": "Mini Servo Gripper for Magician E6",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"mass_kg",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
 "id": "eka_robotics_eka_force_sensing_gripper",
 "vendor": "Eka Robotics",
 "name": "Eka Force-Sensing Gripper",
@@ -2054,6 +3184,50 @@
 ]
 },
 {
+"id": "elephant_robotics_mygripper_f100",
+"vendor": "Elephant Robotics",
+"name": "myGripper F100",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "enactic_openarm_gripper",
+"vendor": "Enactic",
+"name": "OpenArm Gripper",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "flexiv_grav",
+"vendor": "Flexiv",
+"name": "Grav",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "franka_robotics_franka_hand",
 "vendor": "Franka Robotics",
 "name": "Franka Hand",
@@ -2062,6 +3236,22 @@
 "closing_time_s",
 "repeatability_mm",
 "voltage_V"
+]
+},
+{
+"id": "galaxea_g1_gripper",
+"vendor": "Galaxea",
+"name": "G1 Gripper",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
 ]
 },
 {
@@ -2099,6 +3289,39 @@
 ]
 },
 {
+"id": "google_deepmind_aloha_2_follower_gripper",
+"vendor": "Google DeepMind",
+"name": "ALOHA 2 Follower Gripper",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "hello_robot_stretch_parallel_gripper",
+"vendor": "Hello Robot",
+"name": "Stretch Parallel Gripper",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
 "id": "i2rt_crank_gripper_crank_4310",
 "vendor": "i2rt",
 "name": "Crank Gripper (Crank 4310)",
@@ -2109,6 +3332,24 @@
 "grip_force_peak_N",
 "payload_kg",
 "closing_time_s",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "i2rt_enpire_gripper",
+"vendor": "i2rt",
+"name": "ENPIRE Gripper",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
 "repeatability_mm",
 "voltage_V"
 ]
@@ -2129,6 +3370,40 @@
 ]
 },
 {
+"id": "inspire_robots_eg2_4b2",
+"vendor": "Inspire Robots",
+"name": "EG2-4B2",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"payload_kg"
+]
+},
+{
+"id": "inspire_robots_eg2_4c2",
+"vendor": "Inspire Robots",
+"name": "EG2-4C2",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"payload_kg"
+]
+},
+{
+"id": "inspire_robots_eg2_5c",
+"vendor": "Inspire Robots",
+"name": "EG2-5C",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"price_usd"
+]
+},
+{
 "id": "linkerbot_linker_hand_j42",
 "vendor": "LinkerBot",
 "name": "Linker Hand J42",
@@ -2140,6 +3415,21 @@
 "grip_force_peak_N",
 "payload_kg",
 "closing_time_s"
+]
+},
+{
+"id": "pal_robotics_pal_parallel_gripper",
+"vendor": "PAL Robotics",
+"name": "PAL Parallel Gripper",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
 ]
 },
 {
@@ -2239,7 +3529,6 @@
 "name": "RH-P12-RN",
 "category": "parallel_electric",
 "missing": [
-"grip_force_N",
 "closing_time_s",
 "repeatability_mm"
 ]
@@ -2266,7 +3555,6 @@
 "category": "other",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
 "closing_time_s",
 "repeatability_mm"
@@ -2276,6 +3564,22 @@
 "id": "trossen_robotics_viperx_gripper_aloha",
 "vendor": "Trossen Robotics",
 "name": "ViperX Gripper (ALOHA)",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "trossen_robotics_widowx_250_gripper",
+"vendor": "Trossen Robotics",
+"name": "WidowX 250 Gripper",
 "category": "parallel_electric",
 "missing": [
 "joints",
@@ -2306,6 +3610,38 @@
 ]
 },
 {
+"id": "tu_darmstadt_actuated_umi_gripper",
+"vendor": "TU Darmstadt",
+"name": "Actuated UMI Gripper",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "ufactory_bio_gripper_g2",
+"vendor": "UFACTORY",
+"name": "BIO Gripper G2",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"repeatability_mm",
+"price_usd"
+]
+},
+{
 "id": "ufactory_lite_6_gripper",
 "vendor": "UFACTORY",
 "name": "Lite 6 Gripper",
@@ -2316,6 +3652,20 @@
 "payload_kg",
 "closing_time_s",
 "repeatability_mm"
+]
+},
+{
+"id": "ufactory_xarm_gripper_first_generation",
+"vendor": "UFACTORY",
+"name": "xArm Gripper (first generation)",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"repeatability_mm",
+"price_usd"
 ]
 },
 {
@@ -2340,6 +3690,21 @@
 ]
 },
 {
+"id": "university_of_virginia_tf_gripper",
+"vendor": "UVA (University of Virginia)",
+"name": "TF-Gripper",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
 "id": "weiss_robotics_wsg_32_068",
 "vendor": "Weiss Robotics",
 "name": "WSG 32-068",
@@ -2358,6 +3723,17 @@
 "missing": [
 "grip_force_peak_N",
 "closing_time_s",
+"price_usd"
+]
+},
+{
+"id": "xense_robotics_aurora_lite",
+"vendor": "Xense Robotics",
+"name": "Aurora Lite",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
 "price_usd"
 ]
 },
@@ -2395,6 +3771,149 @@
 "payload_kg",
 "closing_time_s",
 "mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "changingtek_ctag2f120d",
+"vendor": "ChangingTek",
+"name": "CTAG2F120D",
+"category": "adaptive",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N"
+]
+},
+{
+"id": "changingtek_ctag2f120s",
+"vendor": "ChangingTek",
+"name": "CTAG2F120S",
+"category": "adaptive",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctag2f120sd",
+"vendor": "ChangingTek",
+"name": "CTAG2F120SD",
+"category": "adaptive",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctag2f85",
+"vendor": "ChangingTek",
+"name": "CTAG2F85",
+"category": "adaptive",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N"
+]
+},
+{
+"id": "changingtek_ctag2f90",
+"vendor": "ChangingTek",
+"name": "CTAG2F90",
+"category": "adaptive",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctag2f90_c",
+"vendor": "ChangingTek",
+"name": "CTAG2F90-C",
+"category": "adaptive",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctag2f90_d",
+"vendor": "ChangingTek",
+"name": "CTAG2F90-D",
+"category": "adaptive",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctm2f110e",
+"vendor": "ChangingTek",
+"name": "CTM2F110E",
+"category": "adaptive",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N"
+]
+},
+{
+"id": "contactile_gal2",
+"vendor": "Contactile",
+"name": "GAL2",
+"category": "adaptive",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"closing_time_s",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "flexiv_grav_enhanced",
+"vendor": "Flexiv",
+"name": "Grav Enhanced",
+"category": "adaptive",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "hello_robot_stretch_3_compliant_gripper",
+"vendor": "Hello Robot",
+"name": "Stretch 3 Compliant Gripper",
+"category": "adaptive",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
 "repeatability_mm",
 "voltage_V",
 "price_usd"
@@ -2513,6 +4032,36 @@
 ]
 },
 {
+"id": "sake_robotics_ezgripper",
+"vendor": "SAKE Robotics",
+"name": "EZGripper",
+"category": "adaptive",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "yale_openhand_model_t42",
+"vendor": "Yale OpenHand",
+"name": "Model T42",
+"category": "adaptive",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
 "id": "onrobot_sg_a_h",
 "vendor": "OnRobot",
 "name": "SG-a-H",
@@ -2560,6 +4109,23 @@
 ]
 },
 {
+"id": "pollen_robotics_hugging_face_pinc_open",
+"vendor": "Pollen Robotics (Hugging Face)",
+"name": "Pinc'Open",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
 "id": "pololu_micro_gripper_kit_with_position_feedback_servo_3551",
 "vendor": "Pololu",
 "name": "Micro Gripper Kit with Position Feedback Servo #3551",
@@ -2570,6 +4136,35 @@
 "grip_force_peak_N",
 "payload_kg",
 "closing_time_s",
+"repeatability_mm",
+"voltage_V"
+]
+},
+{
+"id": "robonine_so_arm100_101_parallel_gripper",
+"vendor": "Robonine",
+"name": "SO-ARM100/101 Parallel Gripper",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"voltage_V"
+]
+},
+{
+"id": "seeed_studio_rebot_arm_b601_rs_gripper_kit",
+"vendor": "Seeed Studio",
+"name": "reBot Arm B601-RS Gripper Kit",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_N",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
 "repeatability_mm",
 "voltage_V"
 ]
@@ -2641,6 +4236,311 @@
 ]
 },
 {
+"id": "changingtek_ctim2f20",
+"vendor": "ChangingTek",
+"name": "CTIM2F20",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctpm2f120",
+"vendor": "ChangingTek",
+"name": "CTPM2F120",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctpm2f14",
+"vendor": "ChangingTek",
+"name": "CTPM2F14",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctpm2f14s",
+"vendor": "ChangingTek",
+"name": "CTPM2F14S",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctpm2f185",
+"vendor": "ChangingTek",
+"name": "CTPM2F185",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctpm2f20",
+"vendor": "ChangingTek",
+"name": "CTPM2F20",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctpm2f26",
+"vendor": "ChangingTek",
+"name": "CTPM2F26",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctpm2f30",
+"vendor": "ChangingTek",
+"name": "CTPM2F30",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctpm2f40",
+"vendor": "ChangingTek",
+"name": "CTPM2F40",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctpm2f40sd",
+"vendor": "ChangingTek",
+"name": "CTPM2F40SD",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N"
+]
+},
+{
+"id": "changingtek_ctpm2f50f",
+"vendor": "ChangingTek",
+"name": "CTPM2F50F",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctpm2f50f_d",
+"vendor": "ChangingTek",
+"name": "CTPM2F50F-D",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctpm2f60l_d",
+"vendor": "ChangingTek",
+"name": "CTPM2F60L-D",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N"
+]
+},
+{
+"id": "changingtek_ctpm2f60sd",
+"vendor": "ChangingTek",
+"name": "CTPM2F60SD",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N"
+]
+},
+{
+"id": "changingtek_ctpm2f8s",
+"vendor": "ChangingTek",
+"name": "CTPM2F8S",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "changingtek_ctpm3f10",
+"vendor": "ChangingTek",
+"name": "CTPM3F10",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"closing_time_s",
+"mass_kg"
+]
+},
+{
+"id": "changingtek_ctpm3f20",
+"vendor": "ChangingTek",
+"name": "CTPM3F20",
+"category": "parallel_electric",
+"missing": [
+"dof",
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s"
+]
+},
+{
+"id": "dh_robotics_pgea_100_26",
+"vendor": "DH-Robotics",
+"name": "PGEA-100-26",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "dh_robotics_pgea_100_40",
+"vendor": "DH-Robotics",
+"name": "PGEA-100-40",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"closing_time_s",
+"mass_kg"
+]
+},
+{
+"id": "dh_robotics_pgea_15_10",
+"vendor": "DH-Robotics",
+"name": "PGEA-15-10",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "dh_robotics_pgea_15_26",
+"vendor": "DH-Robotics",
+"name": "PGEA-15-26",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "dh_robotics_pgea_2_10",
+"vendor": "DH-Robotics",
+"name": "PGEA-2-10",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "dh_robotics_pgea_50_26",
+"vendor": "DH-Robotics",
+"name": "PGEA-50-26",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "dh_robotics_pgea_50_40",
+"vendor": "DH-Robotics",
+"name": "PGEA-50-40",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "dh_robotics_pghl_400_80",
+"vendor": "DH-Robotics",
+"name": "PGHL-400-80",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N"
+]
+},
+{
+"id": "dh_robotics_pgia_140_80",
+"vendor": "DH-Robotics",
+"name": "PGIA-140-80",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
 "id": "dh_robotics_pgs_5_5",
 "vendor": "DH-Robotics",
 "name": "PGS-5-5",
@@ -2649,9 +4549,24 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "price_usd"
+]
+},
+{
+"id": "dobot_mini_electric_servo_gripper",
+"vendor": "Dobot",
+"name": "Mini Electric Servo Gripper",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V"
 ]
 },
 {
@@ -2663,7 +4578,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -2676,7 +4590,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -2689,7 +4602,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -3314,6 +5226,40 @@
 ]
 },
 {
+"id": "jodell_robotics_epg40_050",
+"vendor": "JODELL Robotics",
+"name": "EPG40-050",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"closing_time_s"
+]
+},
+{
+"id": "jodell_robotics_rg52_050",
+"vendor": "JODELL Robotics",
+"name": "RG52-050",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"repeatability_mm",
+"price_usd"
+]
+},
+{
+"id": "jodell_robotics_rg75_300",
+"vendor": "JODELL Robotics",
+"name": "RG75-300",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N"
+]
+},
+{
 "id": "onrobot_2fg14",
 "vendor": "OnRobot",
 "name": "2FG14",
@@ -3322,8 +5268,7 @@
 "dof",
 "joints",
 "grip_force_peak_N",
-"closing_time_s",
-"price_usd"
+"closing_time_s"
 ]
 },
 {
@@ -3334,8 +5279,7 @@
 "missing": [
 "dof",
 "joints",
-"grip_force_peak_N",
-"price_usd"
+"grip_force_peak_N"
 ]
 },
 {
@@ -3347,8 +5291,7 @@
 "dof",
 "joints",
 "grip_force_peak_N",
-"closing_time_s",
-"price_usd"
+"closing_time_s"
 ]
 },
 {
@@ -3373,8 +5316,7 @@
 "dof",
 "joints",
 "grip_force_peak_N",
-"closing_time_s",
-"price_usd"
+"closing_time_s"
 ]
 },
 {
@@ -3495,6 +5437,20 @@
 "joints",
 "grip_force_peak_N",
 "price_usd"
+]
+},
+{
+"id": "schunk_egh",
+"vendor": "SCHUNK",
+"name": "EGH",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm"
 ]
 },
 {
@@ -3697,6 +5653,19 @@
 "grip_force_peak_N",
 "payload_kg",
 "price_usd"
+]
+},
+{
+"id": "schunk_egk_40",
+"vendor": "SCHUNK",
+"name": "EGK 40",
+"category": "parallel_electric",
+"missing": [
+"joints",
+"grip_force_peak_N",
+"payload_kg",
+"closing_time_s",
+"repeatability_mm"
 ]
 },
 {
@@ -4709,7 +6678,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "price_usd"
 ]
@@ -4723,7 +6691,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "price_usd"
 ]
@@ -4737,7 +6704,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "price_usd"
 ]
@@ -4751,7 +6717,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "price_usd"
 ]
@@ -4765,7 +6730,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -4778,7 +6742,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "price_usd"
 ]
@@ -4792,7 +6755,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "price_usd"
 ]
@@ -4806,7 +6768,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -4819,7 +6780,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "price_usd"
 ]
@@ -4833,7 +6793,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "repeatability_mm"
 ]
@@ -5700,7 +7659,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "price_usd"
 ]
@@ -5713,7 +7671,6 @@
 "missing": [
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -5725,7 +7682,6 @@
 "missing": [
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -5738,7 +7694,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -5751,7 +7706,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -6218,8 +8172,7 @@
 "missing": [
 "dof",
 "joints",
-"grip_force_peak_N",
-"price_usd"
+"grip_force_peak_N"
 ]
 },
 {
@@ -6231,8 +8184,7 @@
 "dof",
 "joints",
 "stroke_mm",
-"grip_force_peak_N",
-"price_usd"
+"grip_force_peak_N"
 ]
 },
 {
@@ -6693,7 +8645,6 @@
 "dof",
 "joints",
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -6706,7 +8657,6 @@
 "dof",
 "joints",
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -6719,7 +8669,6 @@
 "dof",
 "joints",
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -6732,7 +8681,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -6745,7 +8693,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -6758,7 +8705,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -6771,7 +8717,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -6784,7 +8729,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -6797,7 +8741,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -6810,7 +8753,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "price_usd"
 ]
@@ -6824,7 +8766,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -6837,7 +8778,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },
@@ -6850,7 +8790,6 @@
 "n_fingers",
 "dof",
 "joints",
-"grip_force_N",
 "grip_force_peak_N"
 ]
 },

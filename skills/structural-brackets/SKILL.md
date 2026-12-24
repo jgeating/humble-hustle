@@ -37,8 +37,8 @@ passes the clash check.
   ends land on a wall, boss or fastener. Never end a rib in the middle of a panel.
 - **Webs.** A web joins two flanges and carries shear. Lighten it only near the neutral axis, with round or filleted
   openings, and leave a full web between any two fasteners that share load.
-- **Fillets by cutter.** Every inside corner has the radius of a cutter on the shop list plus 10 %: 3.3 (6 mm),
-  4.4 (8 mm), 6.6 (12 mm). Pocket depth up to 4 x cutter diameter (3 x preferred). Outside edges 0.5 chamfer.
+- **Fillets by cutter.** Every inside corner is at least the radius of a cutter on the shop list plus 0.3 mm: 3.3 (6 mm),
+  4.3 (8 mm), 6.3 (12 mm). Pocket depth up to 4 x cutter diameter (3 x preferred). Outside edges 0.5 chamfer.
   State the tool direction for every pocket; no undercuts for a 3-axis mill.
 - **Lightening comes last**, where the section numbers say material is idle. Compare the candidates' numbers first;
   a cored part can be heavier and weaker than a plain one.

@@ -1,0 +1,551 @@
+{
+ "drop": "claude_n_zz-hand-force_20261224",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-24",
+ "fills": true,
+ "searched": [
+  "Allegro Hand V5 fingertip force",
+  "Tesollo DG hardware manuals (tesollo.com product pages)",
+  "SCHUNK SVH fingertip and grip force",
+  "World Robot Conference 2026 hand data",
+  "Unitree Dex3-1 fingertip force",
+  "Shadow, Allegro and LEAP fingertip force compared",
+  "ORCA hand v2.1 force and load",
+  "Amazing Hand grip force",
+  "qb SoftHand2 grip force",
+  "LEAP Hand v2 and v2 Advanced force and weight",
+  "UMI and OpenArm gripper force",
+  "Hello Robot Stretch gripper force",
+  "Kinova Gen3 lite gripper force",
+  "PaXini DexH5, DexH13 and GMH18 force",
+  "DexHand021 Pro force and weight",
+  "ZWHAND A17 and B20 force",
+  "DH-Robotics ADH-5-13, Encos and JODELL hand force",
+  "WIRobotics ALLEX hand force",
+  "OnRobot SG grip force",
+  "Faive and mimic hand force",
+  "humanoid.guide hand pages",
+  "about 160 source pages already on file, reread for closing times"
+ ],
+ "blocked": [
+  "https://www.sharpa.com/pages/w02: 403",
+  "https://typeset.io/: 403 (paper on the SCHUNK SVH)",
+  "https://store.agibot.com/products/omnihand3-lite-s: 403",
+  "https://i2rt.com/products/yam-gripper-1: 403",
+  "https://epaper.cena.com.cn/: no answer",
+  "https://www.maxongroup.com/ (ALLEX article): 403",
+  "https://humanoid.guide/product/dexhand021-pro/: 404",
+  "https://openelab.io/products/dobot-e6-mini-servo-gripper: 429, host stopped"
+ ],
+ "leads": [
+  {
+   "name": "ORCA Hand (first version, 2025)",
+   "url": "https://arxiv.org/html/2504.04259v2",
+   "why_not_ingested": "The paper measured 103 N with four fingers and 19.6 N with the index finger on a grip tester. That was the first hand, not the v2.1 on file, so it was not copied over."
+  },
+  {
+   "name": "DexRobot DexHand021",
+   "url": "https://arxiv.org/html/2511.03481v1",
+   "why_not_ingested": "Fingertip force 50 N (manipulation fingers) and 10 N (grasping fingers), 1 kg, 12 motors. It is the plain model, not the Pro on file."
+  },
+  {
+   "name": "Cable-driven hand with a remote drive, 18 N at the fingertip",
+   "url": "https://arxiv.org/html/2512.24657v1",
+   "why_not_ingested": "A new research hand; its weight and joints were not read in full."
+  },
+  {
+   "name": "Honda multi-fingered hand",
+   "url": "https://global.honda/en/RandD/field/hgrx/honda-multi-fingered-hand/",
+   "why_not_ingested": "A search result gives 50 N at the fingertip; the host refused in an earlier round, so the page was not opened again."
+  },
+  {
+   "name": "DH-Robotics ADH-5-13 fingertip force",
+   "url": "https://en.prnasia.com/releases/global/dh-robotics-debuts-13-dof-direct-drive-dexterous-hand-at-iros-2026-550237.shtml",
+   "why_not_ingested": "The 50 N in this release belongs to the three-finger UDH-3-7. The five-finger hand has no published force."
+  },
+  {
+   "name": "OYMotion AP001, AP002, AP003 hands",
+   "url": "https://www.worldrobotconference.com/",
+   "why_not_ingested": "Seen only in a search summary of the World Robot Conference 2026 (640 g; 0.7 s stroke); no page read."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "hands",
+   "queries": [
+    "see searched"
+   ],
+   "pages_read": 230,
+   "new_records": 0,
+   "new_fields": 17,
+   "saturated": false,
+   "notes": "Gap filling only, page count approximate. Tesollo's hardware manuals give a force for all six of its hands; papers give a force for RUKA, LEAP, Allegro V4, InMoov and ISyHand. A finger load of 10 N for Shadow and SCHUNK SVH in the DexHand 021 paper was checked and left out: it is a load, not a force. No newton figure was found for the newer Allegro hands, LEAP v2, qb SoftHand, ORCA v2.1, Dex3-1, Dex5-S, UMI, the Stretch and Kinova Gen3 lite grippers, or the hands of Tesla, Figure, XPENG, Apptronik and Boston Dynamics. OnRobot gives only the force of the SG spindle, not of the fingers. Robotiq, ROBOTIS, Weiss, UFACTORY and Contactile give a closing speed, not a closing time; it was not converted."
+  }
+ ],
+ "corrections_wanted": [],
+ "records": [
+  {
+   "id": "tesollo_dg_5f_m",
+   "vendor": "Tesollo",
+   "name": "DG-5F-M",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/08/738c9abb-7714-4abf-bd38-4e6734cd544b.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/08/7643767b-4d2e-4905-b0b8-9b647f7197ee.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "grip_force_is_maximum"
+   ],
+   "grip_force_N": 97,
+   "drawings": [
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/08/738c9abb-7714-4abf-bd38-4e6734cd544b.pdf",
+     "kind": "pdf"
+    },
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/08/7643767b-4d2e-4905-b0b8-9b647f7197ee.pdf",
+     "kind": "pdf"
+    }
+   ]
+  },
+  {
+   "id": "tesollo_dg_5f_s_20_dof",
+   "vendor": "Tesollo",
+   "name": "DG-5F-S (20 DoF)",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/08/10a30190-9e90-4732-8254-378badcdc4b0.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "grip_force_is_maximum"
+   ],
+   "grip_force_N": 19.4,
+   "drawings": [
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/08/10a30190-9e90-4732-8254-378badcdc4b0.pdf",
+     "kind": "pdf"
+    }
+   ]
+  },
+  {
+   "id": "tesollo_dg_5f_s_15_dof",
+   "vendor": "Tesollo",
+   "name": "DG-5F-S (15 DoF)",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/08/10a30190-9e90-4732-8254-378badcdc4b0.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "grip_force_is_maximum"
+   ],
+   "grip_force_N": 14.5,
+   "drawings": [
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/08/10a30190-9e90-4732-8254-378badcdc4b0.pdf",
+     "kind": "pdf"
+    }
+   ]
+  },
+  {
+   "id": "tesollo_dg_4f",
+   "vendor": "Tesollo",
+   "name": "DG-4F",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/08/4bbc03a3-52aa-4ae7-a7f2-a08eb374a9c9.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "grip_force_is_maximum"
+   ],
+   "grip_force_N": 97,
+   "drawings": [
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/08/4bbc03a3-52aa-4ae7-a7f2-a08eb374a9c9.pdf",
+     "kind": "pdf"
+    }
+   ]
+  },
+  {
+   "id": "tesollo_dg_3f_m",
+   "vendor": "Tesollo",
+   "name": "DG-3F-M",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/08/dc86d511-b5d0-47c5-9379-cab9b6e7eaa5.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "grip_force_is_maximum"
+   ],
+   "grip_force_N": 40,
+   "drawings": [
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/08/dc86d511-b5d0-47c5-9379-cab9b6e7eaa5.pdf",
+     "kind": "pdf"
+    }
+   ]
+  },
+  {
+   "id": "tesollo_dg_2f",
+   "vendor": "Tesollo",
+   "name": "DG-2F",
+   "category": "other",
+   "sources": [
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/10/39fc6c83-7589-41ef-8964-94c8b6e5fe80.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "grip_force_is_maximum"
+   ],
+   "grip_force_N": 25,
+   "drawings": [
+    {
+     "url": "https://cdn.tesollo.com/site/docs/2026/10/39fc6c83-7589-41ef-8964-94c8b6e5fe80.pdf",
+     "kind": "pdf"
+    }
+   ]
+  },
+  {
+   "id": "nyu_ruka_team_ruka",
+   "vendor": "NYU (RUKA team)",
+   "name": "RUKA",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2504.13165v1",
+     "kind": "press",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "grip_force_is_maximum",
+    "doubt:grip_force_N pinch force between thumb and index finger in the RUKA team's own test (best of three tries, mean of left and right hand), not a rated force"
+   ],
+   "grip_force_N": 2.74
+  },
+  {
+   "id": "leap_hand_team_cmu_leap_hand",
+   "vendor": "LEAP Hand Team (CMU)",
+   "name": "LEAP Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2504.13165v1",
+     "kind": "press",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "grip_force_is_maximum",
+    "doubt:grip_force_N thumb and index finger pinch force measured by the RUKA team, not the maker's rating"
+   ],
+   "grip_force_N": 2.45
+  },
+  {
+   "id": "inmoov_gael_langevin_inmoov_hand_and_forearm",
+   "vendor": "InMoov (Gael Langevin)",
+   "name": "InMoov Hand and Forearm",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2504.13165v1",
+     "kind": "press",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "grip_force_is_maximum",
+    "doubt:grip_force_N thumb and index finger pinch force measured by the RUKA team, not the maker's rating"
+   ],
+   "grip_force_N": 2.72
+  },
+  {
+   "id": "wonik_robotics_allegro_hand_v4",
+   "vendor": "Wonik Robotics",
+   "name": "Allegro Hand V4",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2504.13165v1",
+     "kind": "press",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "grip_force_is_maximum",
+    "doubt:grip_force_N thumb and index finger pinch force measured by the RUKA team, not the maker's rating",
+    "doubt:grip_force_N the paper says only Allegro hand, taken as V4, the version with four fingers and 16 motors sold at the time"
+   ],
+   "grip_force_N": 1.6
+  },
+  {
+   "id": "max_planck_institute_isyhand",
+   "vendor": "Max Planck Institute",
+   "name": "ISyHand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2509.26236",
+     "kind": "press",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "grip_force_is_maximum",
+    "doubt:grip_force_N pinch of thumb, index and middle finger with the palm, mean of five trials; 3.5 N with thumb and index finger alone",
+    "doubt:payload_kg the most the team tried, lifting a bucket by its handle without a failure; not a rating"
+   ],
+   "grip_force_N": 5.6,
+   "payload_kg": 9
+  },
+  {
+   "id": "eth_zurich_faive_hand",
+   "vendor": "ETH Zurich",
+   "name": "Faive Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2308.02453",
+     "kind": "press",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "doubt:payload_kg the most the team showed, a dumbbell held with the palm down; not a rating"
+   ],
+   "payload_kg": 10
+  },
+  {
+   "id": "bytedance_seed_bytedexter_v2",
+   "vendor": "ByteDance Seed",
+   "name": "ByteDexter V2",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/bytedexter/",
+     "kind": "press",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "aggregator_source:payload_kg",
+    "doubt:payload_kg a catalogue's strength figure; the maker's own page gives no load"
+   ],
+   "payload_kg": 5
+  },
+  {
+   "id": "pollen_robotics_hugging_face_amazing_hand",
+   "vendor": "Pollen Robotics (Hugging Face)",
+   "name": "Amazing Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/amazing-hand/",
+     "kind": "press",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "aggregator_source:payload_kg",
+    "doubt:payload_kg a catalogue's strength figure; the maker's own page gives no load"
+   ],
+   "payload_kg": 2
+  },
+  {
+   "id": "gesture_platforms_hw1",
+   "vendor": "Gesture Platforms",
+   "name": "HW1",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/hw1/",
+     "kind": "press",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://gestureplatforms.com/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "aggregator_source:payload_kg",
+    "aggregator_source:mass_kg",
+    "doubt:payload_kg a catalogue's strength figure; the maker's own page gives no load",
+    "doubt:mass_kg from a catalogue, not the maker's page"
+   ],
+   "payload_kg": 3,
+   "mass_kg": 0.475,
+   "images": [
+    {
+     "url": "https://gestureplatforms.com/assets/p1-1-og.webp",
+     "page": "https://gestureplatforms.com/",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "id": "onrobot_sg_a_s",
+   "vendor": "OnRobot",
+   "name": "SG-a-S",
+   "category": "soft",
+   "sources": [
+    {
+     "url": "https://onrobot.com/en/products/soft-gripper",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "drawings": [
+    {
+     "url": "https://onrobot.com/storage/sg-a_v1.step",
+     "kind": "step"
+    }
+   ]
+  },
+  {
+   "id": "onrobot_sg_a_h",
+   "vendor": "OnRobot",
+   "name": "SG-a-H",
+   "category": "soft",
+   "sources": [
+    {
+     "url": "https://onrobot.com/en/products/soft-gripper",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "drawings": [
+    {
+     "url": "https://onrobot.com/storage/sg-a_v1.step",
+     "kind": "step"
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "id": "shadow_robot_company_shadow_dexterous_hand",
+   "field": "grip_force_N",
+   "old": 10,
+   "new": null,
+   "why": "the cited table calls it finger load, and the same paper's load test shows it is a weight carried per finger (1 kg), not a grip force; record removed, nothing left in it"
+  },
+  {
+   "id": "schunk_svh_5_finger_hand",
+   "field": "grip_force_N",
+   "old": 10,
+   "new": null,
+   "why": "same finger load column, not a grip force"
+  },
+  {
+   "id": "schunk_svh_5_finger_hand",
+   "field": "payload_kg",
+   "old": 3,
+   "new": null,
+   "why": "the cited table gives this five-finger hand three fingers and 1 kg of weight (the record has 1.3 kg), so its row cannot be trusted; record removed, nothing left in it"
+  },
+  {
+   "id": "nyu_ruka_team_ruka",
+   "field": "flags",
+   "old": "highest pinch force",
+   "new": "best of three tries, mean of left and right hand",
+   "why": "the paper's own description of the test"
+  },
+  {
+   "id": "bytedance_seed_bytedexter_v2, pollen_robotics_hugging_face_amazing_hand, gesture_platforms_hw1",
+   "field": "flags",
+   "old": null,
+   "new": "aggregator_source",
+   "why": "the figures come from a catalogue site"
+  }
+ ]
+}

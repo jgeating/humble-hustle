@@ -48,7 +48,7 @@ ZOOM = re.compile(r'data-(?:large_image|zoom-image|zoom|full|large|original)=["\
 SRCSET = re.compile(r'srcset=["\']([^"\']+)["\']', re.I)
 IMGEXT = re.compile(r"\.(jpe?g|png|webp)(\?|$)", re.I)
 WORKERS = int(os.environ.get("PHOTO_WORKERS", "1"))  # hosts fetched at once while saving photos
-MIN_LONG, MAX_N, LONG, Q = 500, 8, 1000, 75   # site budget (site manager 2026-12-16): all photos under 250 MB
+MIN_LONG, MAX_N, LONG, Q = 500, 8, 1000, 75   # site budget (site manager 2026-12-23): all photos under PHOTO_MB in common/pipeline.py
 KEEP = {"arms": 3, "actuators": 2, "motors": 2, "fans": 2, "extrusions": 2, "gearboxes": 2, "linear_transmissions": 2, "robots": 4, "grippers": 3, "collectors": 3, "encoders": 2, "tires": 3, "hub_motors": 3, "controllers": 1, "printers": 3}
 
 

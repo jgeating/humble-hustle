@@ -39,6 +39,7 @@ NUM_FIELDS = [
 TEXT_FIELDS = [
     "family", "country", "maker", "vendor_id", "seller_role", "packaging", "ip_rating",
     "price_route", "price_date", "price_orig", "price_currency_orig", "buy", "notes",
+    "hollow", "backdrivable",  # yes/no fields merge like text: left out, a later drop without them blanked them
 ]
 PLAUSIBLE = {
     "ratio": (1.5, 5000), "stages": (1, 6), "OD_mm": (6, 800), "width_mm": (6, 800), "height_mm": (6, 800),

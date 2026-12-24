@@ -52,3 +52,7 @@ distributor; the rule behind the first list is in `drops/claude/claude_n_roles_2
   derived data only.
 - This repository is not pushed to any public remote or made public from this work.
 - Metric units. Null beats a guess. No accounts, no accepting terms, no RFQs, no seller chats: the owner does those.
+
+## Logos
+
+`fetch_logos.py` visits each company's home page once and saves its own icon or logo in `logos/`; `logos.json` says what happened per company, `logo_rejects.json` lists pictures seen and found wrong. Look at a contact sheet of the new ones before a release: partners' logos, stock icons and product photos slip through. `build_vendors.py` puts `logo` on the record.

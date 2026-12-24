@@ -64,6 +64,11 @@ function cvz(buf) {
       edgeInfo: m.g ? runs(m.g) : null,        // CAD edges: {t0, n, type, size (length), v}, segments t0 .. (sharp edges, then soft)
     };
   });
+  // results: a load case each, its values per point of the meshes it covers (Float32, on the mesh as `res[case number]`)
+  (h.results || []).forEach((c, i) => {
+    for (const [m, [o, n, a, b]] of Object.entries(c.f || {})) (meshes[m].res ||= [])[i] = Float32Array.from(view([o, n], Uint16Array), (q) => a + q / 65535 * (b - a));
+    for (const [m, [o, n, k]] of Object.entries(c.d || {})) (meshes[m].mov ||= [])[i] = Float32Array.from(view([o, n], Int16Array), (q) => q / 32767 * k);
+  });
   return model(h, meshes);
 }
 
@@ -89,7 +94,7 @@ function legacy(j) {
 function model(h, meshes) {
   return {
     title: h.title || '', units: h.units || 'mm', note: h.note || '', time: h.time || '', v: h.v,
-    views: h.views || [], meta: h.meta || {}, out: h.out, bodies: h.bodies || [],
+    views: h.views || [], meta: h.meta || {}, out: h.out, bodies: h.bodies || [], results: (h.results || []).map(({ f, d, ...c }) => ({ ...c, bends: !!d })),
     meshes,
     parts: h.parts.map((p, k) => ({
       n: p.n || `part ${k + 1}`, g: p.g || '', c: p.c || '#a8adb3', a: p.a ?? 1, m: p.m ?? k,

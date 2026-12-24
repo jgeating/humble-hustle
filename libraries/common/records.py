@@ -31,7 +31,7 @@ def host(u):
 
 
 def load_drops(globs, repo):
-    """Every JSON drop matched by globs, sorted by path; unreadable files come back as {"path", "error"}."""
+    """Every JSON drop matched by globs, sorted by path ("fills" drops last); unreadable files come back as {"path", "error"}."""
     drops = []
     paths = sorted({p for g in globs for p in glob.glob(g, recursive=True)})
     for p in paths:
@@ -45,7 +45,9 @@ def load_drops(globs, repo):
         d["path"] = os.path.relpath(p, repo) if p.startswith(repo) else "~/" + os.path.relpath(p, os.path.expanduser("~"))
         d.setdefault("drop", os.path.splitext(os.path.basename(p))[0])
         drops.append(d)
-    return drops
+    # a drop marked "fills": true only adds to products on file, so it loads last: the full record stays the base, with its own
+    # first source (the link beside the price), kind and status
+    return sorted(drops, key=lambda d: bool(d.get("fills")))
 
 
 def implausible(r, plausible):
@@ -98,8 +100,15 @@ def merge(base, new, num_fields, text_fields, commercial, agree_tol, basis_field
             base.setdefault("price_alt", []).append({"usd": b, "drop": new["drops"][0],
                                                      "route": new.get("price_route")})
     for f in text_fields + ["price_breaks"]:
-        if base.get(f) in (None, "", []) and new.get(f) not in (None, "", []):
+        a, b = base.get(f), new.get(f)
+        if b not in (None, "", []) and (a in (None, "", []) or (a == "unknown" and f not in basis_fields)):   # "unknown" says nothing, so a stated value wins
             base[f] = new[f]
+    # a field no list names (related, vendor_id, seller_role, a yes/no) is still kept when the row lacks it, whichever drop came first
+    own = {"id", "name", "vendor", "field_src", "field_src_null", "sources", "images", "flags", "drops", "supersedes", "superseded", "clears",
+           "specs_extra", "agree", "filled_by", "tier", "derived", "work_notes", *num_fields, *text_fields, *basis_fields, *done}
+    for f, v in new.items():
+        if f not in own and v not in (None, "", [], {}) and base.get(f) in (None, "", [], {}, "unknown"):
+            base[f] = v
     if new.get("images"):  # pictures from every drop are kept, first seen first (SCHEMA_COMMON.md)
         seen = {i.get("url") for i in base.get("images") or [] if isinstance(i, dict)}
         base["images"] = list(base.get("images") or []) + [i for i in new["images"] if isinstance(i, dict) and i.get("url") not in seen]

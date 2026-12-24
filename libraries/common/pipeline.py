@@ -44,12 +44,13 @@ def clean_base(raw, drop, num_fields, required, id_parts, fx=None, price=None):
     if fx and price:
         usd, unit = price
         cur, p = (r.get("price_currency_orig") or "").upper(), rec.num(r.get("price_orig"))
-        if r.get(usd) is None and p and cur in fx and cur != "USD" and (unit is None or (r.get("price_unit") or "") == unit):
+        if r.get(usd) is None and p and cur in fx and (unit is None or (r.get("price_unit") or "") == unit):
             r[usd] = round(p * fx[cur], 2)
             src = r.get("field_src") or {}
             if isinstance(src.get("price_orig"), int):
                 src.setdefault(usd, src["price_orig"])   # the converted price rests on the same page
-            r.setdefault("flags", []).append(f"price_converted_{cur.lower()}")
+            if cur != "USD":
+                r.setdefault("flags", []).append(f"price_converted_{cur.lower()}")
     srcs = r.get("sources") or []
     if not srcs:
         probs.append("no sources")
@@ -167,7 +168,7 @@ def copy_viewer(explorer_dir, files=VIEWER):
 
 
 SHARD = 128
-PHOTO_MB = 250   # all <lib>/photos together (site manager 2026-12-16: GitHub Pages caps the site at 1 GB)
+PHOTO_MB = 350   # all <lib>/photos together (site manager 2026-12-23: GitHub Pages caps the whole site at 1 GB)
 TABLE_FLAGS = ("implausible", "conflict", "basis", "check")  # the flags the explorer table shows; the rest wait in the shards
 
 
