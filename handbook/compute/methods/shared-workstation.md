@@ -11,7 +11,7 @@ sources:
 **Use it when:** the owner has invited you to run jobs on the simulation workstation.
 **Result you get:** a login, your own software, and jobs running in the queue.
 
-`HOST` is the machine's address and `YOU` is your login. Both come with your invite; they are not published here.
+`p620` is the name your set-up gives the machine, and `YOU` is your login.
 
 | | |
 |---|---|
@@ -25,9 +25,9 @@ sources:
 
 ### 1. Get in (once)
 
-Paste your invite message at [humblehustle.dev/p620](https://humblehustle.dev/p620/) and give the prompt it makes to your AI
-assistant, or follow the steps by hand at the bottom of that page. After that, `ssh p620` gets you in, and `README.md` in your
-home folder has the rules. The live dashboard is at `http://HOST:8090`.
+Enter your code at [humblehustle.dev/p620](https://humblehustle.dev/p620/) and paste the prompt it makes into your AI assistant,
+or follow the steps by hand on that page. After that, `ssh p620` gets you in, and `README.md` in your home folder has the
+rules. For the live dashboard, keep `ssh -N -L 8090:localhost:8090 p620` running and open `http://localhost:8090`.
 
 ### 2. Run a job
 
@@ -97,7 +97,7 @@ Run it headless, in a job with `--gres=gpu:1`. The first start asks you to accep
 
 ### 5. Copy files
 
-`rsync -av ./case/ YOU@HOST:case/` sends a folder. Swap the two paths to bring results home.
+`rsync -av ./case/ p620:case/` sends a folder. Swap the two paths to bring results home.
 
 ## Check it worked
 
@@ -116,7 +116,7 @@ Run it headless, in a job with `--gres=gpu:1`. The first start asks you to accep
 ```text
 Help me run compute jobs on a shared Linux workstation. Read this guide first:
 https://github.com/jgeating/humble-hustle/blob/main/handbook/compute/methods/shared-workstation.md
-My login: YOU. Address: HOST (over Tailscale, SSH key only).
+My login: YOU. I get in with: ssh p620
 Rules: all computing goes through Slurm (sbatch or srun), never in the login shell. Use --qos=medium or low. Ask only for
 the cores and memory the code uses. Use --gres=gpu:1 only for GPU work, and end interactive GPU sessions when finished.
 Never install what is already there: check "sim-env list" and "sim-env find <package>" first, then add to a small sim-env
