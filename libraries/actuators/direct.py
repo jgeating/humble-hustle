@@ -172,6 +172,17 @@ def tq_notes(motors):
     for m in motors:
         q = m.get("tq_ref") or {}
         note = q.get("note") or ""
+        if m.get("notes"):   # old remarks that quote TQ's figures as they were: the comparison has its own panel
+            t = re.sub(r";?\s*if Kt [^!]*TQ ILM[^!]*!", ".", m["notes"])
+            t = re.sub(r"\s*\(vs TQ ILM[^)]*\)", "", t)
+            m["notes"] = re.sub(r";\s*exceeds ILM \S+ FoM1 \([^)]*\)", "", t)
+        if "unavailable" in note:   # it listed what was missing then; with a figure now, compare with the TQ motor nearest in size
+            near = min((x for x in by.values() if x.get("FoM1") and x.get("OD_mm")), key=lambda x: abs(x["OD_mm"] - (m.get("OD_mm") or 0)), default=None)
+            if not (m.get("FoM1") and m.get("OD_mm") and near):
+                m["tq_ref"] = {}
+                continue
+            note = f"Below near-OD TQ RoboDrive {near['name'].replace('TQ RoboDrive ', '')} on FoM1 (0 vs 0)"
+            m["tq_ref"] = q = {"name": "", "note": note, "beats": False}
         refs = [by.get(x) for x in re.findall(TQ_NAME + r"(?= on FoM1| \()", note)]
         f = m.get("FoM1")
         if not refs or not all(refs) or not all(x.get("FoM1") for x in refs):
