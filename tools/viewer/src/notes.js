@@ -26,7 +26,9 @@ export function mountNotes({ v, view, el, btn, api, say, model, what, now, apply
   const itemOf = (n) => v.items.find((it) => keyOf(it) === (n.group || '') + '/' + n.part);
   const spot = (n) => { const it = itemOf(n); return it && n.at ? new THREE.Vector3(...n.at).applyMatrix4(it.holder.matrix) : null; };
   const seenOf = (n) => read(SEEN, {})[n.id] || 0, answers = (n) => (n.replies || []).filter((r) => r.by !== 'owner').length, fresh = (n) => n.id && answers(n) > seenOf(n);
-  const shownNotes = () => list.filter((n) => showDone || n.status !== 'done' || n === open);
+  // an agent may answer and mark a note done in one go: it stays in sight, pin and list, until its answer has been read
+  const live = (n) => n.status !== 'done' || fresh(n);
+  const shownNotes = () => list.filter((n) => showDone || live(n) || n === open);
 
   // ---- the server: what it has for this model, and what waited here goes over first
   async function load() {
@@ -47,7 +49,7 @@ export function mountNotes({ v, view, el, btn, api, say, model, what, now, apply
   let pinT = 0;
   function draw() {
     layer.textContent = '';
-    for (const n of shownNotes()) { n._pin = el('button', { type: 'button', class: 'cv-notepin' + (n.status === 'done' ? ' done' : '') + (fresh(n) ? ' fresh' : '') + (n === open ? ' on' : ''), 'aria-label': `Note ${n.k ?? ''}: ${n.text.slice(0, 60)}`, text: n.k ?? '•', onclick: () => show(n) }); layer.append(n._pin); }
+    for (const n of shownNotes()) { n._pin = el('button', { type: 'button', class: 'cv-notepin' + (n.status === 'done' && !fresh(n) ? ' done' : '') + (fresh(n) ? ' fresh' : '') + (n === open ? ' on' : ''), 'aria-label': `Note ${n.k ?? ''}: ${n.text.slice(0, 60)}`, text: n.k ?? '•', onclick: () => show(n) }); layer.append(n._pin); }
     if (draft) { draft._pin = el('i', { class: 'cv-notepin on', text: '+' }); layer.append(draft._pin); }
     place(); if (box) fillMenu(); onChange?.();
   }
@@ -128,12 +130,12 @@ export function mountNotes({ v, view, el, btn, api, say, model, what, now, apply
     }
     placeCard();
   }
-  const state = (n) => (n.status === 'done' ? 'Done' : !n.id ? 'Waits in this browser' : answers(n) ? `${answers(n)} answer${answers(n) > 1 ? 's' : ''}` : n.sent ? (n.sent.told === false ? `In ${n.sent.to}'s mailbox` : `Sent to ${n.sent.to}, ${n.sent.time.slice(5)}`) : 'Not sent');
+  const state = (n) => (n.status === 'done' ? (fresh(n) ? 'Done, with an answer' : 'Done') : !n.id ? 'Waits in this browser' : answers(n) ? `${answers(n)} answer${answers(n) > 1 ? 's' : ''}` : n.sent ? (n.sent.told === false ? `In ${n.sent.to}'s mailbox` : `Sent to ${n.sent.to}, ${n.sent.time.slice(5)}`) : 'Not sent');
   function cancel() { const was = arming || draft || open; if (arming) arm(false); draft = open = null; card.hidden = true; draw(); return !!was; }
 
   // ---- the Notes menu
   function fillMenu() {
-    box.textContent = ''; const open2 = list.filter((n) => n.status !== 'done'), rows = showDone ? list : open2, unsent = open2.filter((n) => n.id && !n.sent), a = who();
+    box.textContent = ''; const open2 = list.filter(live), rows = showDone ? list : open2, unsent = open2.filter((n) => n.id && !n.sent), a = who();
     box.append(btn('+ Write a note', 'Then click the spot it is about. Or right-click a part', { class: 'cv-primary cv-noteadd', onclick: () => { menuClose?.(); arm(true); } }));
     if (!rows.length) box.append(el('p', { class: 'cv-none1', text: 'No notes on this model yet. Click a spot, say what should change, and the agent gets it with a picture.' }));
     box.append(el('div', { class: 'cv-noterows' }, ...[...rows].reverse().map((n) => el('button', { type: 'button', class: 'cv-noterow' + (fresh(n) ? ' fresh' : ''), onclick: () => { menuClose?.(); show(n, true); } }, el('i', { text: n.k ?? '•', class: n.status === 'done' ? 'done' : '' }), el('span', {}, el('b', { text: n.text }), el('small', { text: `${n.part}${n.version != null ? ' · v' + n.version : ''} · ${state(n)}${itemOf(n) ? '' : ' · not in this version'}` }))))));
@@ -143,6 +145,6 @@ export function mountNotes({ v, view, el, btn, api, say, model, what, now, apply
   }
   let menuClose = null;
   return { arm, at, load, cancel, place, get arming() { return arming; }, get busy() { return !!(draft || open || arming); }, get list() { return list; }, get online() { return online; },
-    get count() { return list.filter((n) => n.status !== 'done').length; }, get fresh() { return list.some(fresh); }, menu(b, close) { box = b; menuClose = close; fillMenu(); },
+    get count() { return list.filter(live).length; }, get fresh() { return list.some(fresh); }, menu(b, close) { box = b; menuClose = close; fillMenu(); },
     forget() { seq++; list = []; open = draft = null; arming = false; card.hidden = true; draw(); load(); } };
 }

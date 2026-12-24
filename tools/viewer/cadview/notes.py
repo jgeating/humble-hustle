@@ -144,7 +144,7 @@ class Notes:
         s = "s" if len(ns) > 1 else ""
         body = "\n".join(self.describe(n, rel) for n in ns)
         how = (f"The owner wrote {'these' if s else 'this'} on the 3-D model. Answer each where they read it, in the viewer: "
-               f"`{agent.get('answer') or f'python -m cadview notes --root {rel(root)}'} <note id> --reply \"...\"` (add `--done` when it is dealt with).")
+               f"`{agent.get('answer') or f'python -m cadview notes --root {rel(root)}'} <note id> --reply \"...\" --by \"{agent['name']}\"` (add `--done` when it is dealt with).")
         box = root / "mail" / agent["id"]
         box.mkdir(parents=True, exist_ok=True)
         f = box / f"{time.strftime('%Y%m%d-%H%M%S')}_notes_{ns[0]['id']}.md"
