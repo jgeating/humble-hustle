@@ -57,7 +57,7 @@ const brand = (r) => { const v = String(r.co || r.vendor || r.supplier || "").re
 function pickPts(pts, L, T, X1, Y1, W, keep) {
   const R = pickR(W), by = {}, out = [], nw = (p) => { const b = brand(p.r); return (b.length + (b.match(/[A-Z]/g) || []).length / 2) * 3 + 3; }, hit = (x, y, w, h) => Math.abs(x) < w && Math.abs(y) < h;
   const clash = (a, b) => hit(a.x - b.x, a.y - b.y, 2 * R + 4, 2 * R + 4) || hit(a.x - b.x, a.y - b.y, nw(a) + nw(b), 13) || hit(a.x - b.x, a.y + R + 8 - b.y, nw(a) + R, R + 7) || hit(a.x - b.x, b.y + R + 8 - a.y, nw(b) + R, R + 7);
-  const c = pts.filter((p) => thumbOf(p.r) && (!keep || keep.has(p.r) || p.r === S.sel)).map((p) => [p, (p.r === S.sel ? 1e6 : 0) + ROLE.score(p.r) + (p.r.price_usd ? 3 : 0) + ((p.r.derived || {}).n_fields || 0) / 5]).sort((a, b) => b[1] - a[1]);
+  const sold = (p) => ROLE.now !== "buy" || !CFG.buy || !["none", "discontinued", undefined].includes((CFG.buy(p.r) || {}).route); /* Buying: only what can be bought */ const c = pts.filter((p) => thumbOf(p.r) && (sold(p) || p.r === S.sel) && (!keep || keep.has(p.r) || p.r === S.sel)).map((p) => [p, (p.r === S.sel ? 1e6 : 0) + ROLE.score(p.r) + (p.r.price_usd ? 3 : 0) + ((p.r.derived || {}).n_fields || 0) / 5]).sort((a, b) => b[1] - a[1]);
   const fits = (p) => !(p.y < T + R || p.x < L + Math.max(R, nw(p)) + 2 || p.x > X1 - Math.max(R, nw(p)) - 3 || p.y > Y1 - R - 12 || out.some((o) => clash(o, p)));
   // Where the NUDGE best known makers crowd (humanoids are all about one size) their pictures move out of the crowd, each with a
   // line to its own point; no picture or name may cover another's point or line, so a maker without room is left out
