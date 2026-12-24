@@ -319,7 +319,7 @@ def build(check=False):
                        "author": d.get("author"), "date": d.get("date"),
                        "blocked": d.get("blocked", []), "leads": d.get("leads", [])} for d in drops],
             "progress": progress.summary(acts), "progress_motors": progress.summary(motors), "reference": REFERENCE, "reference_motor": REFERENCE_MOTOR, "cny_per_usd": CNY_PER_USD,
-            "motor_source": "Gemini motor base v3.1 (2026-11-06), read as-is: T5, not re-verified by Claude"}
+            "motor_source": "Most motors have a single source; a record says so when two independent sources agree."}
     os.makedirs(OUT, exist_ok=True)
     meta["companies"], meta["companies_motors"] = renown.stamp("actuators", acts), renown.stamp("motors", motors)   # best known makers first
     privacy.check(acts, "actuators")   # no email that names a person (public repo)

@@ -378,7 +378,7 @@ const TIP={fit:'Relevance (0-100), the default order. Up to 35 for a well-known 
  brands:'Major robot and actuator brands the vendor resells, from its own site or the brand\'s where-to-buy page.',known:'How well known the website is: its rank among the top million sites (Tranco list).'};
 function filters(){
   const tc={};for(const v of V)if(!v.hidden)tc[v.type]=(tc[v.type]||0)+1;
-  $('#types').innerHTML=`<button data-type="" aria-pressed="${!F.type}" title="Every vendor"><span>All vendors</span><span>${V.filter(v=>!v.hidden).length.toLocaleString('en-US')}</span></button>`+D.meta.types.map(t=>`<button data-type="${esc(t.id)}" aria-pressed="${F.type===t.id}" title="${esc(t.scope)}"><span>${esc(t.label)}</span><span>${tc[t.id]||0}</span></button>`).join('');
+  $('#types').innerHTML=`<button data-type="" aria-pressed="${!F.type}" title="Every vendor"><span>All vendors</span><span>${V.filter(v=>!v.hidden).length.toLocaleString('en-US')}</span></button>`+D.meta.types.map(t=>`<button data-type="${esc(t.id)}" aria-pressed="${F.type===t.id}" title="${esc(t.scope)}"><span>${esc(t.label)}</span><span>${(tc[t.id]||0).toLocaleString('en-US')}</span></button>`).join('');
   for(const b of $$('[data-g]'))b.setAttribute('aria-pressed',b.dataset.g===F.geo);
   const ck=(name,list,val)=>list.map(([k,l,n])=>`<label class="ck"><input type="checkbox" data-f="${name}" value="${esc(k)}" ${val.includes(k)?'checked':''}><span>${esc(l)}</span><span>${n??''}</span></label>`).join('');
   const cnt=(f)=>{const m={};for(const v of V)if(!v.hidden){const k=f(v)||'none';m[k]=(m[k]||0)+1}return m};const ca=cnt(v=>v.audience),c2=cnt(v=>v.b2),cs=cnt(v=>v.sells);
