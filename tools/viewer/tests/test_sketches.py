@@ -89,11 +89,16 @@ def test_notes(tmp_path):
     assert s["told"] is True and "$(x)" in told.read_text() and "(1.00, 2.50, 3.00)" in (tmp_path / s["mail"]).read_text()
     s = store.send_notes({"ids": [n["id"]], "agent": "mute"})                     # kept and mailed all the same
     assert s["told"] is False and "no room" in s["why"] and (tmp_path / s["mail"]).exists()
+    long = [store.notes.add({**r, "key": f"L{i}", "text": "line\n" * 900})["id"] for i in range(6)]                    # {short} fits a chat's limit
+    (root / "agents.json").write_text(json.dumps({"agents": [{"id": "cad", "name": "CAD", "answer": "x" * 150, "notify": [*tell[:-1], "{short}"]}]}))
+    store.send_notes({"ids": long, "agent": "cad"})
+    short = told.read_text().split("|", 1)[1]
+    assert len(short) <= 1400 and len(short.splitlines()) <= 7 and "and 2 more" in short and "mail/cad/" in short
     main(root, n["id"], "Done in v5", True, "CAD")
     got = store.notes.of("Arm; rm -rf")[0]
-    assert got["status"] == "done" and got["replies"][0]["by"] == "CAD" and got["replies"][0]["text"] == "Done in v5"
+    assert got["id"] == n["id"] and got["status"] == "done" and got["replies"][0]["by"] == "CAD" and got["replies"][0]["text"] == "Done in v5"
     store.notes.change(n["id"], "delete")
-    assert store.notes.of("Arm; rm -rf") == [] and store.notes.picture(n).exists() and store.notes.get(n["id"])["deleted"]
+    assert n["id"] not in [x["id"] for x in store.notes.of("Arm; rm -rf")] and store.notes.picture(n).exists() and store.notes.get(n["id"])["deleted"]
     for bad in ("../x-1", "arm-9", ""):
         try:
             store.notes.change(bad, "done")

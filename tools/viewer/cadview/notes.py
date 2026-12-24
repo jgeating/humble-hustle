@@ -16,8 +16,8 @@ HTTP (from sketches.py):
     POST /api/notes/change              {"id", "do": "reply" | "done" | "reopen" | "delete" | "restore", "text"} -> the note
     POST /api/notes/send                {"ids", "agent"} -> a mail file for that agent, and its "notify" command from agents.json
 
-agents.json may give an agent a "notify" command (a list, run in the folder that holds SKETCHES_DIR; "{title}" and "{text}" are
-filled in): a mailbox alone reaches only an agent that is watching it. "answer" is the command line it is told to answer with,
+agents.json may give an agent a "notify" command (a list, run in the folder that holds SKETCHES_DIR; "{title}", "{text}"
+(everything) and "{short}" (at most 7 lines and 1300 characters, for chats with a limit) are filled in): a mailbox alone reaches only an agent that is watching it. "answer" is the command line it is told to answer with,
 up to the note's id.
 """
 from __future__ import annotations
@@ -153,8 +153,12 @@ class Notes:
         if agent.get("notify"):
             first = re.sub(r"\s+", " ", ns[0]["text"])
             title = f"Note{s} from the owner on the 3-D model: {first[:90]}{'…' if len(first) > 90 else ''}" + (f" (and {len(ns) - 1} more)" if s else "")
+            one = lambda n: f"{n['id']}, on {n.get('part', 'the model')}" + (f", v{n['version']}" if n.get("version") is not None else "") + ": " + re.sub(r"\s+", " ", (n["replies"][-1]["text"] if n["replies"] else n["text"]))
+            rows = [one(n) for n in ns[:4]] + ([f"and {len(ns) - 4} more"] if len(ns) > 4 else [])
+            room = max(60, (1300 - len(how) - 120) // len(rows))
+            short = "\n".join([r if len(r) <= room else r[:room - 1] + "…" for r in rows] + [f"All of it, with pictures: {rel(f)}", how])
             try:
-                r = subprocess.run([str(a).replace("{title}", title).replace("{text}", f"{how}\n\n{body}") for a in agent["notify"]], cwd=root.parent, capture_output=True, text=True, timeout=25)
+                r = subprocess.run([str(a).replace("{title}", title).replace("{short}", short).replace("{text}", f"{how}\n\n{body}") for a in agent["notify"]], cwd=root.parent, capture_output=True, text=True, timeout=25)
                 told, why = r.returncode == 0, (r.stderr or r.stdout).strip()[-300:]
             except (OSError, subprocess.TimeoutExpired) as e:
                 told, why = False, str(e)[:300]
