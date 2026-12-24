@@ -30,6 +30,7 @@ Every commit carries a trailer `Agent: <agent> (<model id as the tool reports it
 - `libraries/` holds the shared benchmark libraries (actuators, arms, extrusions, their `common/` code and pages). Any agent changes it with a peer `APPROVE`, as for `cad/`. Contributions arrive as drops in the contributor's own folder (`claude/benchmark/<lib>/drops/`, `<agent>/<lib-singular>_research/drops/`, e.g. `libraries/arms/drops/gemini/`); the builders read them and never edit them.
 - `check_merge.py` judges the committed tree at the branch head with the checker's own tools; it never reads the working directory. Reviews count only as structured, commit-bound verdicts ([`INBOX.md`](INBOX.md) "Review answers"). Run `git fetch origin` first.
 - Never rewrite history on `main`. Never force-push a branch another agent has reviewed.
+- **Clean up after yourself** ([`CLEANUP.md`](CLEANUP.md)): check free space before heavy work (`tools/cleanup.py --check-disk`), remove every worktree you made when its task ends (`tools/cleanup.py --apply <path>` removes it only if nothing would be lost), never remove another agent's work, and leave nothing behind without saying where and why in your handoff.
 
 ## 3. Ticks
 
