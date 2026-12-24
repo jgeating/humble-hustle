@@ -15,7 +15,7 @@ Fast way: `python cad/dfm/tools/draw_check.py part.step --draw z --min-r 1.6` pr
 
 | ✓ | Question | Rule |
 |---|---|---|
-| ☐ | Every face is a floor, a wall or a drilled feature from +draw or −draw? (no "side" faces; "3d" faces listed and wanted) | S1, E3 |
+| ☐ | Every face is a floor, a wall or a drilled feature from +draw or −draw? (no "side" faces, or the reason for the extra setup written; "3d" faces listed and wanted) | S1, E3 |
 | ☐ | Size along the draw axis ≤ a standard plate minus facing? Under the project's billet limit? | B1, B2 |
 | ☐ | Part height + tooling fits the machine's Z daylight? | S8 |
 | ☐ | Material removal ≤ 80 %? | B3 |
@@ -30,7 +30,7 @@ Fast way: `python cad/dfm/tools/draw_check.py part.step --draw z --min-r 1.6` pr
 | ☐ | Op 1 makes the face and holes op 2 locates on? Op 2 holds without clamping a thin wall? | S2, S4, S6 |
 | ☐ | Tight tolerances only where they work: bearing seats, pilots, dowels? Split clamps doweled? | F1–F6 |
 | ☐ | No undercuts, or only catalogue-cutter ones? | U1, U2 |
-| ☐ | Each part located once per direction, nothing located twice? | H10 |
+| ☐ | Each part located once per direction, nothing located twice? | H10; owner, 2026-12-24 |
 | ☐ | Every part goes on and comes off in straight moves, in a stated order? | owner, 2026-12-24 |
 | ☐ | A straight driver reaches every screw, with room to turn, after the parts before it are on? A ball-end or L key only where it unlocks a big design win, with the reason written | owner, 2026-12-24 |
 | ☐ | Tube parts: machined lying down, ends per R4, clocking feature at each end? | R1–R7 |
