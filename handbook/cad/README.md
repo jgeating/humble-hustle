@@ -23,6 +23,8 @@ Agentic CAD: Fusion, Onshape and FeatureScript, build123d; skeleton method, fast
 | Add a screw, insert, pin or hole | [`screw-modeling`](../../skills/screw-modeling/SKILL.md) |
 | Design a bracket, clamp or link that carries load | [`structural-brackets`](../../skills/structural-brackets/SKILL.md) |
 | Design a milled part, or call a part done | [`cad/dfm/CHECKLIST.md`](../../cad/dfm/CHECKLIST.md); a blind pass by the [DFM reviewer](../../cad/agents/cad-dfm-review.md) and the [clearance critic](../../cad/agents/cad-clearance-critic.md) |
+| Draw or check a 3D-printed part | [printing](methods/printing.md) |
+| Model from the owner's sketch or a drawing | write back what you read first ([METHOD §8](../../cad/METHOD.md#8-quality-bar-for-agent-cad)) |
 | Change geometry another stream owns | [interface change](methods/interface-change.md) |
 | Show a model to the owner or hand it over | [handover hygiene](methods/handover-hygiene.md); [cadview](../../tools/viewer/README.md) for script-built geometry |
 | Use the Onshape API or FeatureScript MCP | [`tools/cad/README.md`](../../tools/cad/README.md) first: nothing runs without spend approval |
