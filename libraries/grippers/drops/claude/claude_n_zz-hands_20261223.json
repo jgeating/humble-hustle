@@ -260,7 +260,7 @@
     "voltage_V": 0
    },
    "flags": [
-    "converted_units"
+    "force_from_kilograms"
    ],
    "work_notes": "Maker page: steady-state grip 6 kg, peak grip 7.5 kg, converted at 9.8 N per kg. 20 to 67.2 V, rated 48 V."
   },
@@ -709,8 +709,8 @@
    },
    "images": [],
    "flags": [
-    "converted_units",
-    "doubt:joints"
+    "force_from_kilograms",
+    "joint_count_disagrees: one copy of the maker's sheet says 24 joints, another 22 degrees of freedom"
    ],
    "notes": "Sarcomere's top hand, with a two-axis wrist built in. 24 degrees of freedom, four of them passive fingertip joints. A fingertip pushes with 3.5 kg of force all day (34 N) and 8 kg briefly (78 N). Carries 10 kg while manipulating and up to 20 kg in simple lifting. 2.3 kg, 24 V.",
    "work_notes": "Maker's data sheet on a trade-fair site; forces at the fingertip converted at 9.81 N per kg. Another copy of the sheet says 22 degrees of freedom. A catalogue gives 0.8 kg."
@@ -751,7 +751,7 @@
    },
    "images": [],
    "flags": [
-    "converted_units",
+    "force_from_kilograms",
     "payload_is_maximum"
    ],
    "notes": "Sarcomere's first hand for sale, made of carbon fibre, aluminium and silicone. 20 joints, 16 of them driven on their own. 1.1 kg, 1.5 kg of force at a fingertip (15 N), carries up to 5 kg. Opens and closes about 0.6 times a second. Runs on 12 V.",
@@ -1954,7 +1954,7 @@
     }
    ],
    "flags": [
-    "converted_units"
+    "force_from_kilograms"
    ],
    "notes": "A hand built like a human one, with artificial muscles in the forearm pulling tendons. 38 degrees of freedom. The whole hand grips with 28.7 kg of force (281 N), closes in 0.2 s and places a fingertip within 0.04 mm. Touch sensing covers the whole hand. Shown in August 2025.",
    "work_notes": "28.7 kg converted at 9.81 N per kg. The number of motors is not said, so the 38 may count joints. 0.04 mm read from the chart on the page.",
@@ -2185,7 +2185,6 @@
    "interface": "ISO 9409-1",
    "price_usd": 900,
    "price_date": "2026-12-23",
-   "price_route": "card",
    "sources": [
     {
      "url": "https://www.orcahand.com/models/lite",
@@ -2234,7 +2233,6 @@
    "price_usd": 3000,
    "open_source": true,
    "price_date": "2026-12-23",
-   "price_route": "card",
    "sources": [
     {
      "url": "https://arxiv.org/html/2607.14487",
@@ -2267,7 +2265,7 @@
   },
   {
    "id": "university_of_illinois_craft_hand",
-   "vendor": "University of Illinois",
+   "vendor": "UIUC (University of Illinois)",
    "name": "CRAFT Hand",
    "country": "US",
    "category": "dexterous_hand",
@@ -2283,7 +2281,6 @@
    "tactile": false,
    "price_usd": 600,
    "price_date": "2026-12-23",
-   "price_route": "card",
    "sources": [
     {
      "url": "https://arxiv.org/html/2603.12120",
@@ -2333,7 +2330,6 @@
    "price_usd": 1500,
    "open_source": true,
    "price_date": "2026-12-23",
-   "price_route": "card",
    "sources": [
     {
      "url": "https://arxiv.org/html/2603.26660v2",
@@ -2372,7 +2368,7 @@
   },
   {
    "id": "zhejiang_university_dexlink_hand",
-   "vendor": "Zhejiang University",
+   "vendor": "Zhejiang Univ. (Zhejiang University)",
    "name": "DexLink Hand",
    "country": "CN",
    "category": "dexterous_hand",
@@ -2389,7 +2385,6 @@
    "thumb_opposable": true,
    "price_usd": 400,
    "price_date": "2026-12-23",
-   "price_route": "card",
    "sources": [
     {
      "url": "https://arxiv.org/html/2606.17418",
@@ -2427,7 +2422,7 @@
   },
   {
    "id": "national_university_of_singapore_sylink_hand",
-   "vendor": "National University of Singapore",
+   "vendor": "NUS (National University of Singapore)",
    "name": "SyLink Hand",
    "country": "SG",
    "category": "dexterous_hand",
@@ -2443,7 +2438,6 @@
    "mass_kg": 0.52,
    "price_usd": 400,
    "price_date": "2026-12-23",
-   "price_route": "card",
    "sources": [
     {
      "url": "https://arxiv.org/html/2606.14250",
@@ -2469,14 +2463,14 @@
    ],
    "flags": [
     "price_is_parts_cost",
-    "converted_units"
+    "load_from_newtons"
    ],
    "notes": "A research hand whose links copy how human fingers move together. 11 motors move 19 joints. 520 g, up to 5 N at a fingertip, carries over 25 N (about 2.5 kg). Parts cost about 400 US dollars.",
    "work_notes": "Load of 25 N converted at 9.81 N per kg; fingertip force is a peak. Made with Zhejiang University."
   },
   {
    "id": "max_planck_institute_isyhand",
-   "vendor": "Max Planck Institute",
+   "vendor": "Max Planck (Max Planck Institute)",
    "name": "ISyHand",
    "country": "DE",
    "category": "dexterous_hand",
@@ -2492,7 +2486,6 @@
    "price_usd": 1300,
    "open_source": true,
    "price_date": "2026-12-23",
-   "price_route": "card",
    "sources": [
     {
      "url": "https://arxiv.org/html/2509.26236",
@@ -2526,7 +2519,7 @@
   },
   {
    "id": "northwestern_university_bidexhand",
-   "vendor": "Northwestern University",
+   "vendor": "Northwestern (Northwestern University)",
    "name": "BiDexHand",
    "country": "US",
    "category": "dexterous_hand",
@@ -2575,7 +2568,7 @@
   },
   {
    "id": "university_of_hong_kong_mm_hand_1_0",
-   "vendor": "University of Hong Kong",
+   "vendor": "HKU (University of Hong Kong)",
    "name": "MM-Hand 1.0",
    "country": "CN",
    "category": "dexterous_hand",
@@ -2612,7 +2605,7 @@
   },
   {
    "id": "texas_a_m_university_antagonistic_tendon_hand",
-   "vendor": "Texas A&M University",
+   "vendor": "Texas A&M (Texas A&M University)",
    "name": "Antagonistic Tendon Hand",
    "country": "US",
    "category": "dexterous_hand",
@@ -2650,7 +2643,7 @@
   },
   {
    "id": "sun_yat_sen_university_rapid_hand",
-   "vendor": "Sun Yat-sen University",
+   "vendor": "Sun Yat-sen (Sun Yat-sen University)",
    "name": "RAPID Hand",
    "country": "CN",
    "category": "dexterous_hand",
@@ -2724,7 +2717,7 @@
   },
   {
    "id": "university_of_science_and_technology_of_china_cyj_hand_0",
-   "vendor": "University of Science and Technology of China",
+   "vendor": "USTC (University of Science and Technology of China)",
    "name": "CYJ Hand-0",
    "country": "CN",
    "category": "dexterous_hand",
@@ -2756,7 +2749,7 @@
   },
   {
    "id": "ajou_university_ilda_hand",
-   "vendor": "Ajou University",
+   "vendor": "Ajou Univ. (Ajou University)",
    "name": "ILDA Hand",
    "country": "KR",
    "category": "dexterous_hand",
@@ -2850,7 +2843,7 @@
   },
   {
    "id": "new_jersey_institute_of_technology_phd_hand",
-   "vendor": "New Jersey Institute of Technology",
+   "vendor": "NJIT (New Jersey Institute of Technology)",
    "name": "PHD-Hand",
    "country": "US",
    "category": "dexterous_hand",

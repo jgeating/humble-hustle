@@ -857,7 +857,7 @@
 ],
 "url": "https://stockanalysis.com/stocks/aglt/"
 },
-"Ajou University": {
+"Ajou Univ. (Ajou University)": {
 "s": 28,
 "country": "KR",
 "why": "University research group",
@@ -947,6 +947,13 @@
 "s": 28,
 "country": "GB",
 "why": "Maker of a bionic hand sold for people and robots",
+"as_of": "2026-12",
+"money": []
+},
+"CU Boulder (University of Colorado)": {
+"s": 28,
+"country": "US",
+"why": "University research group",
 "as_of": "2026-12",
 "money": []
 },
@@ -1177,6 +1184,13 @@
 "as_of": "2026-12",
 "money": []
 },
+"HKU (University of Hong Kong)": {
+"s": 28,
+"country": "HK",
+"why": "University research group",
+"as_of": "2026-12",
+"money": []
+},
 "Hello Robot": {
 "s": 28,
 "country": "US",
@@ -1294,7 +1308,7 @@
 "money": [],
 "url": "https://pandaily.com/magic-lab-bags-68-5-m-unveils-1-37-b-fund-for-embodied-ai"
 },
-"Max Planck Institute": {
+"Max Planck (Max Planck Institute)": {
 "s": 42,
 "country": "DE",
 "why": "German research institute",
@@ -1309,21 +1323,21 @@
 "money": [],
 "url": "https://humanoid.guide/?p=11082"
 },
-"National University of Singapore": {
-"s": 28,
-"country": "SG",
-"why": "University research group",
-"as_of": "2026-12",
-"money": []
-},
-"New Jersey Institute of Technology": {
+"NJIT (New Jersey Institute of Technology)": {
 "s": 28,
 "country": "US",
 "why": "University research group",
 "as_of": "2026-12",
 "money": []
 },
-"Northwestern University": {
+"NUS (National University of Singapore)": {
+"s": 28,
+"country": "SG",
+"why": "University research group",
+"as_of": "2026-12",
+"money": []
+},
+"Northwestern (Northwestern University)": {
 "s": 28,
 "country": "US",
 "why": "University research group",
@@ -1615,7 +1629,7 @@
 "as_of": "2026-12",
 "money": []
 },
-"Sun Yat-sen University": {
+"Sun Yat-sen (Sun Yat-sen University)": {
 "s": 28,
 "country": "CN",
 "why": "University research group",
@@ -1663,7 +1677,7 @@
 "as_of": "2026-12",
 "money": []
 },
-"Texas A&M University": {
+"Texas A&M (Texas A&M University)": {
 "s": 28,
 "country": "US",
 "why": "University research group",
@@ -1741,6 +1755,27 @@
 "as_of": "2026-12",
 "money": []
 },
+"UIUC (University of Illinois)": {
+"s": 28,
+"country": "US",
+"why": "University research group",
+"as_of": "2026-12",
+"money": []
+},
+"USTC (University of Science and Technology of China)": {
+"s": 28,
+"country": "CN",
+"why": "University research group",
+"as_of": "2026-12",
+"money": []
+},
+"UVA (University of Virginia)": {
+"s": 28,
+"country": "US",
+"why": "University research group",
+"as_of": "2026-12",
+"money": []
+},
 "Unitree": {
 "s": 70,
 "country": "CN",
@@ -1760,41 +1795,6 @@
 ]
 ],
 "url": "https://stockanalysis.com/quote/sha/688836/"
-},
-"University of Colorado Boulder": {
-"s": 28,
-"country": "US",
-"why": "University research group",
-"as_of": "2026-12",
-"money": []
-},
-"University of Hong Kong": {
-"s": 28,
-"country": "HK",
-"why": "University research group",
-"as_of": "2026-12",
-"money": []
-},
-"University of Illinois": {
-"s": 28,
-"country": "US",
-"why": "University research group",
-"as_of": "2026-12",
-"money": []
-},
-"University of Science and Technology of China": {
-"s": 28,
-"country": "CN",
-"why": "University research group",
-"as_of": "2026-12",
-"money": []
-},
-"University of Virginia": {
-"s": 28,
-"country": "US",
-"why": "University research group",
-"as_of": "2026-12",
-"money": []
 },
 "WIRobotics": {
 "s": 28,
@@ -1915,7 +1915,7 @@
 "as_of": "2026-12",
 "money": []
 },
-"Zhejiang University": {
+"Zhejiang Univ. (Zhejiang University)": {
 "s": 28,
 "country": "CN",
 "why": "University research group",
@@ -2685,10 +2685,10 @@
 }
 ],
 "flags": [
-"converted_units",
 "doubt:closing_time_s",
 "doubt:mass_kg",
-"doubt:payload_kg"
+"doubt:payload_kg",
+"force_from_kilograms"
 ],
 "notes": "AGILINK's top hand (the AgiBot family): 21 joints, each with its own motor, opening or closing in 0.3 s. Cameras in the fingertips feel texture and force down to 0.005 N. The maker's leaflet of October 2026 says 630 g, 5 kg of load and 0.3 s; its product page still says at most 900 g, at least 3 kg and 0.2 s.",
 "price_usd": 35699.0,
@@ -2767,10 +2767,10 @@
 }
 ],
 "doubts": [
-"Converted from imperial units.",
 "Closing time is doubtful.",
 "Mass is doubtful.",
-"Payload is doubtful."
+"Payload is doubtful.",
+"The grip force is worked out from a figure in kilograms."
 ],
 "fame": 52,
 "co": "AgiBot"
@@ -3036,7 +3036,7 @@
 },
 {
 "id": "ajou_university_ilda_hand",
-"vendor": "Ajou University",
+"vendor": "Ajou Univ. (Ajou University)",
 "name": "ILDA Hand",
 "country": "KR",
 "category": "dexterous_hand",
@@ -3152,7 +3152,7 @@
 "Mass is published only as a limit, such as \"under\" or \"up to\"."
 ],
 "fame": 28,
-"co": "Ajou University"
+"co": "Ajou Univ. (Ajou University)"
 },
 {
 "id": "alt_bionics_surge_hand",
@@ -7548,6 +7548,104 @@
 "co": "Gesture Platforms"
 },
 {
+"id": "university_of_hong_kong_mm_hand_1_0",
+"vendor": "HKU (University of Hong Kong)",
+"name": "MM-Hand 1.0",
+"country": "CN",
+"category": "dexterous_hand",
+"use": "research",
+"seller_role": "maker",
+"n_fingers": 5.0,
+"dof": 21.0,
+"tactile": true,
+"sensing": "joint angle, touch, two palm cameras",
+"open_source": true,
+"sources": [
+{
+"url": "https://arxiv.org/html/2604.17245",
+"kind": "press",
+"accessed": "2026-12-23",
+"drop": "claude_n_zz-hands_20261223"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"dof": 0,
+"grip_force_peak_N": 0
+},
+"images": [
+{
+"url": "https://arxiv.org/html/2604.17245v1/figure/overview.jpg",
+"page": "https://arxiv.org/html/2604.17245",
+"kind": "product"
+}
+],
+"flags": [],
+"notes": "A hand with its motors in a box beside the robot: tendons run through sheaths up to 1 m long. 21 degrees of freedom, 3D-printed. Up to 25 N at a fingertip through a 1 m sheath. Two cameras in the palm see in depth, with touch and joint-angle sensors. The design is open.",
+"work_notes": "25 N is a peak at the fingertip; 33 N with a 0.1 m sheath.",
+"grip_force_peak_N": 25.0,
+"drops": [
+"claude_n_zz-hands_20261223"
+],
+"derived": {
+"n_fields": 3,
+"human_like": 5
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://arxiv.org/html/2604.17245",
+"w": 1000,
+"h": 857,
+"src": "photos/0140dacf79bbb97e.webp",
+"credit": "arxiv.org product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: mass, closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"fame": 28,
+"co": "HKU (University of Hong Kong)"
+},
+{
 "id": "hyperhands_f1",
 "vendor": "Hyperhands",
 "name": "F1",
@@ -11909,122 +12007,8 @@
 "fame": 0
 },
 {
-"id": "national_university_of_singapore_sylink_hand",
-"vendor": "National University of Singapore",
-"name": "SyLink Hand",
-"country": "SG",
-"category": "dexterous_hand",
-"use": "research",
-"seller_role": "maker",
-"price_orig": 400,
-"price_currency_orig": "USD",
-"n_fingers": 5.0,
-"dof": 11.0,
-"joints": 19.0,
-"grip_force_peak_N": 5.0,
-"payload_kg": 2.55,
-"mass_kg": 0.52,
-"price_usd": 400.0,
-"price_date": "2026-12-23",
-"price_route": "card",
-"sources": [
-{
-"url": "https://arxiv.org/html/2606.14250",
-"kind": "press",
-"accessed": "2026-12-23",
-"drop": "claude_n_zz-hands_20261223"
-}
-],
-"field_src": {
-"n_fingers": 0,
-"dof": 0,
-"joints": 0,
-"grip_force_peak_N": 0,
-"payload_kg": 0,
-"mass_kg": 0,
-"price_usd": 0
-},
-"images": [
-{
-"url": "https://arxiv.org/html/2606.14250v1/fig/Hand_Prototype.png",
-"page": "https://arxiv.org/html/2606.14250",
-"kind": "product"
-}
-],
-"flags": [
-"converted_units",
-"price_is_parts_cost"
-],
-"notes": "A research hand whose links copy how human fingers move together. 11 motors move 19 joints. 520 g, up to 5 N at a fingertip, carries over 25 N (about 2.5 kg). Parts cost about 400 US dollars.",
-"work_notes": "Load of 25 N converted at 9.81 N per kg; fingertip force is a peak. Made with Zhejiang University.",
-"drops": [
-"claude_n_zz-hands_20261223"
-],
-"derived": {
-"usd_per_kg": 769.23,
-"n_fields": 7,
-"human_like": 4
-},
-"kind": "hand5",
-"tier": "T5",
-"agree": [],
-"level": 0,
-"missing": [
-"grip force"
-],
-"checked": true,
-"photos": [
-{
-"page": "https://arxiv.org/html/2606.14250",
-"w": 1000,
-"h": 421,
-"src": "photos/af84d465549ebc71.webp",
-"credit": "arxiv.org product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 1 source."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: closing time."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "done",
-"note": "Confirmed by a second source or a reviewer."
-}
-],
-"doubts": [
-"Converted from imperial units.",
-"The price is what the parts cost to build one; nobody sells it assembled."
-],
-"fame": 28,
-"co": "National University of Singapore"
-},
-{
 "id": "new_jersey_institute_of_technology_phd_hand",
-"vendor": "New Jersey Institute of Technology",
+"vendor": "NJIT (New Jersey Institute of Technology)",
 "name": "PHD-Hand",
 "country": "US",
 "category": "dexterous_hand",
@@ -12127,11 +12111,11 @@
 "doubts": [],
 "work_notes": null,
 "fame": 28,
-"co": "New Jersey Institute of Technology"
+"co": "NJIT (New Jersey Institute of Technology)"
 },
 {
 "id": "northwestern_university_bidexhand",
-"vendor": "Northwestern University",
+"vendor": "Northwestern (Northwestern University)",
 "name": "BiDexHand",
 "country": "US",
 "category": "dexterous_hand",
@@ -12242,7 +12226,120 @@
 "Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "fame": 28,
-"co": "Northwestern University"
+"co": "Northwestern (Northwestern University)"
+},
+{
+"id": "national_university_of_singapore_sylink_hand",
+"vendor": "NUS (National University of Singapore)",
+"name": "SyLink Hand",
+"country": "SG",
+"category": "dexterous_hand",
+"use": "research",
+"seller_role": "maker",
+"price_orig": 400,
+"price_currency_orig": "USD",
+"n_fingers": 5.0,
+"dof": 11.0,
+"joints": 19.0,
+"grip_force_peak_N": 5.0,
+"payload_kg": 2.55,
+"mass_kg": 0.52,
+"price_usd": 400.0,
+"price_date": "2026-12-23",
+"sources": [
+{
+"url": "https://arxiv.org/html/2606.14250",
+"kind": "press",
+"accessed": "2026-12-23",
+"drop": "claude_n_zz-hands_20261223"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"dof": 0,
+"joints": 0,
+"grip_force_peak_N": 0,
+"payload_kg": 0,
+"mass_kg": 0,
+"price_usd": 0
+},
+"images": [
+{
+"url": "https://arxiv.org/html/2606.14250v1/fig/Hand_Prototype.png",
+"page": "https://arxiv.org/html/2606.14250",
+"kind": "product"
+}
+],
+"flags": [
+"load_from_newtons",
+"price_is_parts_cost"
+],
+"notes": "A research hand whose links copy how human fingers move together. 11 motors move 19 joints. 520 g, up to 5 N at a fingertip, carries over 25 N (about 2.5 kg). Parts cost about 400 US dollars.",
+"work_notes": "Load of 25 N converted at 9.81 N per kg; fingertip force is a peak. Made with Zhejiang University.",
+"drops": [
+"claude_n_zz-hands_20261223"
+],
+"derived": {
+"usd_per_kg": 769.23,
+"n_fields": 7,
+"human_like": 4
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://arxiv.org/html/2606.14250",
+"w": 1000,
+"h": 421,
+"src": "photos/af84d465549ebc71.webp",
+"credit": "arxiv.org product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"The load is worked out from a figure in newtons.",
+"The price is what the parts cost to build one; nobody sells it assembled."
+],
+"fame": 28,
+"co": "NUS (National University of Singapore)"
 },
 {
 "id": "nyu_ruka_team_ruka",
@@ -12390,7 +12487,6 @@
 "price_usd": 1500.0,
 "open_source": true,
 "price_date": "2026-12-23",
-"price_route": "card",
 "sources": [
 {
 "url": "https://arxiv.org/html/2603.26660v2",
@@ -12515,7 +12611,6 @@
 "interface": "ISO 9409-1",
 "price_usd": 900.0,
 "price_date": "2026-12-23",
-"price_route": "card",
 "sources": [
 {
 "url": "https://www.orcahand.com/models/lite",
@@ -16683,8 +16778,8 @@
 },
 "images": [],
 "flags": [
-"converted_units",
-"doubt:joints"
+"force_from_kilograms",
+"joint_count_disagrees: one copy of the maker's sheet says 24 joints, another 22 degrees of freedom"
 ],
 "notes": "Sarcomere's top hand, with a two-axis wrist built in. 24 degrees of freedom, four of them passive fingertip joints. A fingertip pushes with 3.5 kg of force all day (34 N) and 8 kg briefly (78 N). Carries 10 kg while manipulating and up to 20 kg in simple lifting. 2.3 kg, 24 V.",
 "work_notes": "Maker's data sheet on a trade-fair site; forces at the fingertip converted at 9.81 N per kg. Another copy of the sheet says 22 degrees of freedom. A catalogue gives 0.8 kg.",
@@ -16737,8 +16832,8 @@
 }
 ],
 "doubts": [
-"Converted from imperial units.",
-"Joint ranges is doubtful."
+"The grip force is worked out from a figure in kilograms.",
+"The number of joints is unclear: one copy of the maker's sheet says 24 joints, another 22 degrees of freedom."
 ],
 "fame": 28,
 "co": "Sarcomere Dynamics"
@@ -16780,7 +16875,7 @@
 },
 "images": [],
 "flags": [
-"converted_units",
+"force_from_kilograms",
 "payload_is_maximum"
 ],
 "notes": "Sarcomere's first hand for sale, made of carbon fibre, aluminium and silicone. 20 joints, 16 of them driven on their own. 1.1 kg, 1.5 kg of force at a fingertip (15 N), carries up to 5 kg. Opens and closes about 0.6 times a second. Runs on 12 V.",
@@ -16834,7 +16929,7 @@
 }
 ],
 "doubts": [
-"Converted from imperial units.",
+"The grip force is worked out from a figure in kilograms.",
 "Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "fame": 28,
@@ -18564,7 +18659,7 @@
 },
 {
 "id": "sun_yat_sen_university_rapid_hand",
-"vendor": "Sun Yat-sen University",
+"vendor": "Sun Yat-sen (Sun Yat-sen University)",
 "name": "RAPID Hand",
 "country": "CN",
 "category": "dexterous_hand",
@@ -18662,7 +18757,7 @@
 "doubts": [],
 "work_notes": null,
 "fame": 28,
-"co": "Sun Yat-sen University"
+"co": "Sun Yat-sen (Sun Yat-sen University)"
 },
 {
 "id": "synapx_octohand",
@@ -19808,7 +19903,7 @@
 },
 {
 "id": "texas_a_m_university_antagonistic_tendon_hand",
-"vendor": "Texas A&M University",
+"vendor": "Texas A&M (Texas A&M University)",
 "name": "Antagonistic Tendon Hand",
 "country": "US",
 "category": "dexterous_hand",
@@ -19903,7 +19998,7 @@
 ],
 "doubts": [],
 "fame": 28,
-"co": "Texas A&M University"
+"co": "Texas A&M (Texas A&M University)"
 },
 {
 "id": "the_robot_studio_dexhand_v1_0",
@@ -20534,6 +20629,129 @@
 ],
 "fame": 28,
 "co": "UC Davis"
+},
+{
+"id": "university_of_illinois_craft_hand",
+"vendor": "UIUC (University of Illinois)",
+"name": "CRAFT Hand",
+"country": "US",
+"category": "dexterous_hand",
+"use": "research",
+"seller_role": "maker",
+"price_orig": 600,
+"price_currency_orig": "USD",
+"n_fingers": 5.0,
+"dof": 15.0,
+"joints": 20.0,
+"mass_kg": 0.8,
+"thumb_opposable": true,
+"tactile": false,
+"price_usd": 600.0,
+"price_date": "2026-12-23",
+"sources": [
+{
+"url": "https://arxiv.org/html/2603.12120",
+"kind": "press",
+"accessed": "2026-12-23",
+"drop": "claude_n_zz-hands_20261223"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"dof": 0,
+"joints": 0,
+"mass_kg": 0,
+"price_usd": 0
+},
+"images": [
+{
+"url": "https://arxiv.org/html/2603.12120v2/figure2.png",
+"page": "https://arxiv.org/html/2603.12120",
+"kind": "product"
+},
+{
+"url": "https://arxiv.org/html/2603.12120v2/teaser1.png",
+"page": "https://arxiv.org/html/2603.12120",
+"kind": "product"
+}
+],
+"flags": [
+"price_is_parts_cost",
+"upper_bound:price_usd"
+],
+"notes": "A 3D-printed hand with stiff bones and soft joints that roll on each other. 15 motors in the forearm move 20 joints by tendons. 800 g. A bent finger resists a 15 N pull, nearly twice the LEAP Hand in the same test. It manages all 33 standard grasps. Parts cost under 600 US dollars, and the team says the plans will be released.",
+"work_notes": "The 15.29 N pull-out figure is not a grip force and is not filed.",
+"drops": [
+"claude_n_zz-hands_20261223"
+],
+"derived": {
+"usd_per_kg": 750.0,
+"n_fields": 5,
+"human_like": 4
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://arxiv.org/html/2603.12120",
+"w": 662,
+"h": 795,
+"src": "photos/c667de0a12be29bf.webp",
+"credit": "arxiv.org product page"
+},
+{
+"page": "https://arxiv.org/html/2603.12120",
+"w": 904,
+"h": 257,
+"src": "photos/d5e8f5aaa5f2b07b.webp",
+"credit": "arxiv.org product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"The price is what the parts cost to build one; nobody sells it assembled.",
+"Price is published only as a limit, such as \"under\" or \"up to\"."
+],
+"fame": 28,
+"co": "UIUC (University of Illinois)"
 },
 {
 "id": "unitree_robotics_dex2_5",
@@ -21274,230 +21492,8 @@
 "co": "Unitree"
 },
 {
-"id": "university_of_hong_kong_mm_hand_1_0",
-"vendor": "University of Hong Kong",
-"name": "MM-Hand 1.0",
-"country": "CN",
-"category": "dexterous_hand",
-"use": "research",
-"seller_role": "maker",
-"n_fingers": 5.0,
-"dof": 21.0,
-"tactile": true,
-"sensing": "joint angle, touch, two palm cameras",
-"open_source": true,
-"sources": [
-{
-"url": "https://arxiv.org/html/2604.17245",
-"kind": "press",
-"accessed": "2026-12-23",
-"drop": "claude_n_zz-hands_20261223"
-}
-],
-"field_src": {
-"n_fingers": 0,
-"dof": 0,
-"grip_force_peak_N": 0
-},
-"images": [
-{
-"url": "https://arxiv.org/html/2604.17245v1/figure/overview.jpg",
-"page": "https://arxiv.org/html/2604.17245",
-"kind": "product"
-}
-],
-"flags": [],
-"notes": "A hand with its motors in a box beside the robot: tendons run through sheaths up to 1 m long. 21 degrees of freedom, 3D-printed. Up to 25 N at a fingertip through a 1 m sheath. Two cameras in the palm see in depth, with touch and joint-angle sensors. The design is open.",
-"work_notes": "25 N is a peak at the fingertip; 33 N with a 0.1 m sheath.",
-"grip_force_peak_N": 25.0,
-"drops": [
-"claude_n_zz-hands_20261223"
-],
-"derived": {
-"n_fields": 3,
-"human_like": 5
-},
-"kind": "hand5",
-"tier": "T5",
-"agree": [],
-"level": 0,
-"missing": [
-"grip force"
-],
-"checked": true,
-"photos": [
-{
-"page": "https://arxiv.org/html/2604.17245",
-"w": 1000,
-"h": 857,
-"src": "photos/0140dacf79bbb97e.webp",
-"credit": "arxiv.org product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 1 source."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: mass, closing time, payload."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "done",
-"note": "Confirmed by a second source or a reviewer."
-}
-],
-"doubts": [],
-"fame": 28,
-"co": "University of Hong Kong"
-},
-{
-"id": "university_of_illinois_craft_hand",
-"vendor": "University of Illinois",
-"name": "CRAFT Hand",
-"country": "US",
-"category": "dexterous_hand",
-"use": "research",
-"seller_role": "maker",
-"price_orig": 600,
-"price_currency_orig": "USD",
-"n_fingers": 5.0,
-"dof": 15.0,
-"joints": 20.0,
-"mass_kg": 0.8,
-"thumb_opposable": true,
-"tactile": false,
-"price_usd": 600.0,
-"price_date": "2026-12-23",
-"price_route": "card",
-"sources": [
-{
-"url": "https://arxiv.org/html/2603.12120",
-"kind": "press",
-"accessed": "2026-12-23",
-"drop": "claude_n_zz-hands_20261223"
-}
-],
-"field_src": {
-"n_fingers": 0,
-"dof": 0,
-"joints": 0,
-"mass_kg": 0,
-"price_usd": 0
-},
-"images": [
-{
-"url": "https://arxiv.org/html/2603.12120v2/figure2.png",
-"page": "https://arxiv.org/html/2603.12120",
-"kind": "product"
-},
-{
-"url": "https://arxiv.org/html/2603.12120v2/teaser1.png",
-"page": "https://arxiv.org/html/2603.12120",
-"kind": "product"
-}
-],
-"flags": [
-"price_is_parts_cost",
-"upper_bound:price_usd"
-],
-"notes": "A 3D-printed hand with stiff bones and soft joints that roll on each other. 15 motors in the forearm move 20 joints by tendons. 800 g. A bent finger resists a 15 N pull, nearly twice the LEAP Hand in the same test. It manages all 33 standard grasps. Parts cost under 600 US dollars, and the team says the plans will be released.",
-"work_notes": "The 15.29 N pull-out figure is not a grip force and is not filed.",
-"drops": [
-"claude_n_zz-hands_20261223"
-],
-"derived": {
-"usd_per_kg": 750.0,
-"n_fields": 5,
-"human_like": 4
-},
-"kind": "hand5",
-"tier": "T5",
-"agree": [],
-"level": 0,
-"missing": [
-"grip force"
-],
-"checked": true,
-"photos": [
-{
-"page": "https://arxiv.org/html/2603.12120",
-"w": 662,
-"h": 795,
-"src": "photos/c667de0a12be29bf.webp",
-"credit": "arxiv.org product page"
-},
-{
-"page": "https://arxiv.org/html/2603.12120",
-"w": 904,
-"h": 257,
-"src": "photos/d5e8f5aaa5f2b07b.webp",
-"credit": "arxiv.org product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 1 source."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: closing time, payload."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "done",
-"note": "Confirmed by a second source or a reviewer."
-}
-],
-"doubts": [
-"The price is what the parts cost to build one; nobody sells it assembled.",
-"Price is published only as a limit, such as \"under\" or \"up to\"."
-],
-"fame": 28,
-"co": "University of Illinois"
-},
-{
 "id": "university_of_science_and_technology_of_china_cyj_hand_0",
-"vendor": "University of Science and Technology of China",
+"vendor": "USTC (University of Science and Technology of China)",
 "name": "CYJ Hand-0",
 "country": "CN",
 "category": "dexterous_hand",
@@ -21580,7 +21576,7 @@
 "Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "fame": 28,
-"co": "University of Science and Technology of China"
+"co": "USTC (University of Science and Technology of China)"
 },
 {
 "id": "wirobotics_allex_hand",
@@ -23139,7 +23135,7 @@
 }
 ],
 "flags": [
-"converted_units"
+"force_from_kilograms"
 ],
 "notes": "A hand built like a human one, with artificial muscles in the forearm pulling tendons. 38 degrees of freedom. The whole hand grips with 28.7 kg of force (281 N), closes in 0.2 s and places a fingertip within 0.04 mm. Touch sensing covers the whole hand. Shown in August 2025.",
 "work_notes": "28.7 kg converted at 9.81 N per kg. The number of motors is not said, so the 38 may count joints. 0.04 mm read from the chart on the page.",
@@ -23202,14 +23198,14 @@
 }
 ],
 "doubts": [
-"Converted from imperial units."
+"The grip force is worked out from a figure in kilograms."
 ],
 "fame": 14,
 "co": "Yuequan Bionics"
 },
 {
 "id": "zhejiang_university_dexlink_hand",
-"vendor": "Zhejiang University",
+"vendor": "Zhejiang Univ. (Zhejiang University)",
 "name": "DexLink Hand",
 "country": "CN",
 "category": "dexterous_hand",
@@ -23226,7 +23222,6 @@
 "thumb_opposable": true,
 "price_usd": 400.0,
 "price_date": "2026-12-23",
-"price_route": "card",
 "sources": [
 {
 "url": "https://arxiv.org/html/2606.17418",
@@ -23327,7 +23322,7 @@
 "Price is published only as a limit, such as \"under\" or \"up to\"."
 ],
 "fame": 28,
-"co": "Zhejiang University"
+"co": "Zhejiang Univ. (Zhejiang University)"
 },
 {
 "id": "zwhand_a17",
@@ -26010,7 +26005,7 @@
 },
 {
 "id": "max_planck_institute_isyhand",
-"vendor": "Max Planck Institute",
+"vendor": "Max Planck (Max Planck Institute)",
 "name": "ISyHand",
 "country": "DE",
 "category": "dexterous_hand",
@@ -26026,7 +26021,6 @@
 "price_usd": 1300.0,
 "open_source": true,
 "price_date": "2026-12-23",
-"price_route": "card",
 "sources": [
 {
 "url": "https://arxiv.org/html/2509.26236",
@@ -26128,7 +26122,7 @@
 ],
 "work_notes": null,
 "fame": 42,
-"co": "Max Planck Institute"
+"co": "Max Planck (Max Planck Institute)"
 },
 {
 "id": "midas_hand_team_midas_hand",
@@ -26152,7 +26146,6 @@
 "price_usd": 3000.0,
 "open_source": true,
 "price_date": "2026-12-23",
-"price_route": "card",
 "sources": [
 {
 "url": "https://arxiv.org/html/2607.14487",
@@ -29435,6 +29428,126 @@
 "work_notes": null,
 "fame": 63,
 "co": "Boston Dynamics"
+},
+{
+"id": "university_of_colorado_boulder_magpie_gripper",
+"vendor": "CU Boulder (University of Colorado)",
+"name": "MAGPIE Gripper",
+"category": "parallel_electric",
+"use": "research",
+"seller_role": "maker",
+"maker": null,
+"country": "US",
+"n_fingers": 2.0,
+"dof": 2.0,
+"stroke_mm": 106.24,
+"grip_force_N": 32.0,
+"mass_kg": 0.414,
+"price_usd": 458.63,
+"open_source": true,
+"sensing": "depth camera in the palm, motor force",
+"sources": [
+{
+"url": "https://arxiv.org/pdf/2402.06018",
+"kind": "press",
+"accessed": "2026-12-23",
+"drop": "claude_n_zz-learning-grippers_20261223"
+},
+{
+"url": "https://github.com/correlllab/MAGPIE",
+"kind": "product",
+"accessed": "2026-12-23",
+"drop": "claude_n_zz-learning-grippers_20261223"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"dof": 0,
+"stroke_mm": 0,
+"grip_force_N": 0,
+"mass_kg": 0,
+"price_usd": 0
+},
+"price_date": "2026-12-23",
+"images": [
+{
+"url": "https://raw.githubusercontent.com/correlllab/MAGPIE/main/Magpie-2.png",
+"page": "https://github.com/correlllab/MAGPIE",
+"kind": "product"
+}
+],
+"flags": [
+"grip_force_is_maximum",
+"price_is_build_cost"
+],
+"notes": "An open design for researchers, with a depth camera in the palm and one motor per finger, so each finger can push with its own force. Opens to 106 mm and grips with up to 32 N in steps of 0.08 N. 414 g. The parts cost about 459 dollars, camera included.",
+"drops": [
+"claude_n_zz-learning-grippers_20261223"
+],
+"derived": {
+"usd_per_kg": 1107.8,
+"force_per_kg": 77.3,
+"n_fields": 6,
+"human_like": 0
+},
+"kind": "research_jaw",
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"closing time",
+"payload"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://github.com/correlllab/MAGPIE",
+"w": 1000,
+"h": 734,
+"src": "photos/e13b2b59f5418107.webp",
+"credit": "github.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Grip force is maximum.",
+"The price is what the parts cost to build one; nobody sells it assembled."
+],
+"work_notes": null,
+"fame": 28,
+"co": "CU Boulder (University of Colorado)"
 },
 {
 "id": "daimon_robotics_dm_tacclaw",
@@ -34916,128 +35029,8 @@
 "co": "Unitree"
 },
 {
-"id": "university_of_colorado_boulder_magpie_gripper",
-"vendor": "University of Colorado Boulder",
-"name": "MAGPIE Gripper",
-"category": "parallel_electric",
-"use": "research",
-"seller_role": "maker",
-"maker": null,
-"country": "US",
-"n_fingers": 2.0,
-"dof": 2.0,
-"stroke_mm": 106.24,
-"grip_force_N": 32.0,
-"mass_kg": 0.414,
-"price_usd": 458.63,
-"open_source": true,
-"sensing": "depth camera in the palm, motor force",
-"sources": [
-{
-"url": "https://arxiv.org/pdf/2402.06018",
-"kind": "press",
-"accessed": "2026-12-23",
-"drop": "claude_n_zz-learning-grippers_20261223"
-},
-{
-"url": "https://github.com/correlllab/MAGPIE",
-"kind": "product",
-"accessed": "2026-12-23",
-"drop": "claude_n_zz-learning-grippers_20261223"
-}
-],
-"field_src": {
-"n_fingers": 0,
-"dof": 0,
-"stroke_mm": 0,
-"grip_force_N": 0,
-"mass_kg": 0,
-"price_usd": 0
-},
-"price_date": "2026-12-23",
-"images": [
-{
-"url": "https://raw.githubusercontent.com/correlllab/MAGPIE/main/Magpie-2.png",
-"page": "https://github.com/correlllab/MAGPIE",
-"kind": "product"
-}
-],
-"flags": [
-"grip_force_is_maximum",
-"price_is_build_cost"
-],
-"notes": "An open design for researchers, with a depth camera in the palm and one motor per finger, so each finger can push with its own force. Opens to 106 mm and grips with up to 32 N in steps of 0.08 N. 414 g. The parts cost about 459 dollars, camera included.",
-"drops": [
-"claude_n_zz-learning-grippers_20261223"
-],
-"derived": {
-"usd_per_kg": 1107.8,
-"force_per_kg": 77.3,
-"n_fields": 6,
-"human_like": 0
-},
-"kind": "research_jaw",
-"tier": "T5",
-"agree": [],
-"level": 1,
-"missing": [
-"closing time",
-"payload"
-],
-"checked": true,
-"photos": [
-{
-"page": "https://github.com/correlllab/MAGPIE",
-"w": 1000,
-"h": 734,
-"src": "photos/e13b2b59f5418107.webp",
-"credit": "github.com product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 2 sources."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "done",
-"note": "Every number needed to plot it is on file."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "none",
-"note": "Not published: closing time, payload."
-},
-{
-"k": "checked",
-"label": "Checked",
-"state": "done",
-"note": "Confirmed by a second source or a reviewer."
-}
-],
-"doubts": [
-"Grip force is maximum.",
-"The price is what the parts cost to build one; nobody sells it assembled."
-],
-"work_notes": null,
-"fame": 28,
-"co": "University of Colorado Boulder"
-},
-{
 "id": "university_of_virginia_tf_gripper",
-"vendor": "University of Virginia",
+"vendor": "UVA (University of Virginia)",
 "name": "TF-Gripper",
 "category": "parallel_electric",
 "use": "research",
@@ -35151,7 +35144,7 @@
 "The price is what the parts cost to build one; nobody sells it assembled."
 ],
 "fame": 28,
-"co": "University of Virginia"
+"co": "UVA (University of Virginia)"
 },
 {
 "id": "weiss_robotics_wsg_32_068",

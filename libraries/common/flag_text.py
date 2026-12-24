@@ -79,6 +79,9 @@ def _cap(s):
 
 RULES = [  # (pattern on the whole flag, sentence maker from the match)
     # hub motors and grippers, fourth round (2026-12-23)
+    (r"^load_from_newtons$", lambda m: "The load is worked out from a figure in newtons"),
+    (r"^force_from_kilograms$", lambda m: "The grip force is worked out from a figure in kilograms"),
+    (r"^joint_count_disagrees:\s*(.+)$", lambda m: f"The number of joints is unclear: {m[1]}"),
     (r"^maybe_same_motor:\s*(.+)$", lambda m: f"This may be the same motor as another entry: {m[1]}"),
     (r"^shared_photo:\s*(.+)$", lambda m: f"The picture may show another version: {m[1]}"),
     (r"^price_is_(?:the_)?regular_(?:price_)?not_(?:the_)?sale$", lambda m: "The price is the regular one; the shop had a sale on when checked"),
