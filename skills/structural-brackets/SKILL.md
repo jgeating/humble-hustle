@@ -12,7 +12,8 @@ passes the clash check.
 
 0. Fix the tool directions. Default (owner, 2026-12-18): a two-setup 3-axis part, cut from the two sides along the
    direction the mounting bolts go in. Every wall, rib and pocket is then a wall along that axis on a floor; say so
-   in the docstring. A shape that needs a third direction is rejected before it is drawn.
+   in the docstring. A third direction needs a
+   reason worth the setup, written down (owner, 2026-12-24: the default is held lightly).
 1. Name the loads at the part: forces and moments, each direction, at the design factor (e.g. 3 x actuator peak).
 2. Mark where load enters and where it leaves (seats, bolt circles). Draw the straight lines between them. Material
    goes on those lines; anything off them needs a reason.

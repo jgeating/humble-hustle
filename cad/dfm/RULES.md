@@ -62,7 +62,7 @@ Every extra tool is a tool change, a holder or collet, a length offset to set, a
 
 | # | Rule | Ideal | Hard limit | Check in CAD |
 |---|---|---|---|---|
-| W1 | Minimum wall | ≥ 1.5 mm structural, ≥ 1.0 elsewhere | 0.8 mm, short walls only | Section slices, distance between opposite faces |
+| W1 | Minimum wall | ≥ 1.5 mm structural, ≥ 1.0 elsewhere | 0.8 mm, only as a small local thin spot (owner, 2026-12-24) | Section slices, distance between opposite faces |
 | W2 | Unsupported wall height over thickness | H / t ≤ 8 | H / t ≤ 15 with stepped finishing (finish in depth steps, leave stock on the other side until last); above 15–20 not on a light machine | Wall height and thickness in section |
 | W3 | Floors | ≥ 2 mm; span / thickness ≤ 30 | 1.0 mm over a small span; thin floors drum and lift when the last stock is removed | Floor thickness and the largest unsupported span |
 | W4 | Ribs | Thickness ≥ 2 × the finishing tool's radial step; H / t per W2; ribs meet walls with a P1 radius | — | Same as W2 |
@@ -100,7 +100,7 @@ Every extra tool is a tool change, a holder or collet, a length offset to set, a
 
 | # | Rule | Ideal | Hard limit | Check in CAD |
 |---|---|---|---|---|
-| S1 | Every feature is reached from +Z or −Z of one part orientation (two ops) | All faces classify as floor, wall or drill along one axis | Features from a third direction (side holes, side bores) need a third setup (costly) or a fixture; fourth-axis features are out | `draw_check.py`: "side" and "3d" faces |
+| S1 | Every feature is reached from +Z or −Z of one part orientation (two ops) | All faces classify as floor, wall or drill along one axis | Features from a third direction (side holes, side bores) need a third setup (costly) or a fixture; fourth-axis features are out. Two setups is the default, held lightly (owner, 2026-12-24): an exception is fine with its reason | `draw_check.py`: "side" and "3d" faces |
 | S2 | Op 1 makes what op 2 locates on | Op 1 finishes the datum face and the holes or bore op 2 locates on | — | Name the op 2 locating features on the drawing |
 | S3 | Holding op 1 | Oversize stock, 3–5 mm of grip in the jaws, part top ≥ deepest feature + 2 mm above the jaws | — | Stock size against part size |
 | S4 | Vise or fixture plate | Vise for blocks within the jaw opening; fixture plate (dowels + screws through the part's own holes) for plates, shells and repeat batches | — | Part's own holes that could hold it in op 2 |

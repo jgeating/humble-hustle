@@ -131,6 +131,7 @@ Every part document carries an **owner attribute** on its root component (attrib
 - `cad-clearance-critic` checks interference and clearances through motion. `cad-dfm-review` checks walls, makeability, tool access and detail.
 - Each finding reports facts only: the measured value, the rule it breaks, the parts and location, a severity in the reviewer's own domain, and a confidence.
 - Each finding comes with a check that reruns after every CAD round.
+- **Outside packages** (owner, 2026-12-24): their good rules are rewritten into our pages with credit; their programs stay separate at a fixed version. No paid tools.
 - **An outside checker only measures; our limits give the verdict** (owner, 2026-12-23: our rules always override it). Its own OK never replaces ours, and "not checked" is never a pass. Log each kind of disagreement for the owner to settle.
 - **Reviewers never rank or fix.** The CAD agent triages each finding by impact (blocks the next build, blocks a later build, blocks nothing) and effort. It closes a finding only when the reviewer's rerun agrees.
 
