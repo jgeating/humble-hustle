@@ -27,15 +27,14 @@ passes the clash check.
 - **Floor, walls, ribs.** The machined-fitting form: a thin floor on the bolt circle, a wall just outside the bolts,
   ribs across it under each seat, bolt heads on the floor beside the ribs. Not a block with a hole in it.
 - **Wheelbase.** Grip each interface over its full usable width in both directions. Use the whole bolt circle and the
-  whole seat length (both bands of a housing, not one groove). Tilt stiffness goes with wheelbase squared.
+  whole seat length (both bands of a housing, not one groove).
 - **A fastener under every wall.** Every bolt sits directly under a wall, rib or boss that carries its load upward.
-  A bolt in the middle of a bare plate bends the plate.
-- **No joints in the load path** when one part can do it. Each bolted joint costs stiffness and tolerance.
+- **No joints in the load path** when one part can do it.
 - **Depth first.** Put material at the edge of the allowed envelope. Prefer closed cells (tube, box) for twist.
   Thin walls far apart beat a thick wall in the middle, until the walls reach the floor (1.5 mm structural).
 - **Ribs.** Thickness 0.6-1.0 x the wall they stiffen; height up to 5 x their thickness; run along the load line; both
   ends land on a wall, boss or fastener. Never end a rib in the middle of a panel.
-- **Webs.** A web joins two flanges and carries shear. Lighten it only near the neutral axis, with round or filleted
+- **Webs.** Lighten a web only near the neutral axis, with round or filleted
   openings, and leave a full web between any two fasteners that share load.
 - **Fillets by cutter.** Every inside corner is at least the radius of a cutter on the shop list plus 0.3 mm: 3.3 (6 mm),
   4.3 (8 mm), 6.3 (12 mm). Pocket depth up to 4 x cutter diameter (3 x preferred). Outside edges 0.5 chamfer.
