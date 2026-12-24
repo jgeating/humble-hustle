@@ -96,7 +96,7 @@ export function mountApp(host, o = {}) {
   view.append(msg, rim, triad, overlay, mlabel, panel, note, errBox);
 
   const v = createViewer(view, { wheel: o.wheel, edges: o.edges, tangent: o.tangent, rim: ui === 'full', hover: interactive && o.hover !== false });
-  let index = null, entry = null, doc = null, prevDoc = null, changes = false, measuring = false, loadSeq = 0, title = o.title || '';
+  let index = null, fileAt = '', entry = null, doc = null, prevDoc = null, changes = false, measuring = false, loadSeq = 0, title = o.title || '';
   const mpts = [], docs = new Map(), B = {};
 
   // ---- frame: header (title, models, versions), parts panel, and the view with its toolbar
@@ -113,7 +113,7 @@ export function mountApp(host, o = {}) {
     B.parts = ibtn('list', 'Parts: show, hide and find them', { class: 'cv-ib cv-partsbtn', label: 'Parts', 'aria-pressed': 'false', 'aria-expanded': 'false' });
     B.parts.append(el('span', { text: 'Parts' }));
     // when, what and how big: the title's tip. Its own line only while it says something about the screen (changes, a stopped server)
-    stamp = el('div', { class: 'cv-stamp', role: 'status' });
+    stamp = el('div', { class: 'cv-stamp', role: 'status', hidden: true });
     // not a <header>: pages that add their own controls to the first <header> (the lab's Reset view) leave this alone
     const header = el('div', { class: 'cv-head', role: 'banner' }, el('div', { class: 'cv-chip' }, B.parts, h1, tabs, verBox, chg), stamp);
     view.append(header);
@@ -289,10 +289,14 @@ export function mountApp(host, o = {}) {
   document.addEventListener('pointerdown', (e) => { if (openMenu && !openMenu.pop.parentNode.contains(e.target)) closeMenus(); if (ctx && !ctx.contains(e.target)) closeCtx(); }, true);
 
   // ---- saved views (savedviews.js), at the top of the View menu: suggestions, then the ones saved in this browser
-  let sugImg = new Map(), sugFor = null;
+  let sugImg = new Map(), sugFor = null, sugLook = '';
+  // whose views these are: the model in its list (every version shares them), or the file; two pages' models of the same
+  // name stay apart. A model with neither (pushed live, dropped in) goes by its title.
+  const viewsKey = () => { const at = index && entry ? index.base : fileAt; return (at ? new URL(at, location.href).pathname + '#' : '') + (index && entry ? entry.id || entry.title : title); };
   function drawSaved() {
-    if (!savedBox || !v.model) return; savedBox.textContent = ''; saved.open(title);
-    if (sugFor !== v.model) { sugFor = v.model; sugImg = new Map(); }
+    if (!savedBox || !v.model) return; savedBox.textContent = ''; saved.open(viewsKey(), title);
+    const look = getComputedStyle(view).backgroundColor;          // the pictures are of this model in this light or dark
+    if (sugFor !== v.model || sugLook !== look) { sugFor = v.model; sugLook = look; sugImg = new Map(); }
     const go = (f) => () => { closeMenus(); if (v.under) v.setUnder(false); f(); sync(); };
     const card = (n, img, f, onX) => el('div', { class: 'cv-sv' }, el('button', { type: 'button', class: 'cv-svb', 'aria-label': n, onclick: go(f) }, img ? el('img', { src: img, alt: '' }) : el('em', { text: '3-D' }), el('span', { text: n })),
       onX && btn('✕', 'Remove this view', { label: 'Remove ' + n, class: 'cv-svx', onclick: onX }));
@@ -726,7 +730,7 @@ export function mountApp(host, o = {}) {
       const name = typeof src === 'string' ? src : (src && src.name) || '';
       const r = await parse(await bytesOf(src, progress), name); if (seq !== loadSeq) return;
       if (r.kind === 'index') { index = { ...r.index, base: typeof src === 'string' ? resolve(src) : location.href }; drawTabs(); await show(hashModel() || o.model || index.models[0].id); }
-      else { index = null; entry = null; if (tabs) tabs.hidden = true; if (verBox) { verBox.hidden = true; chg.hidden = true; } setModel(r.model, keepView, name); }
+      else { index = null; entry = null; fileAt = typeof src === 'string' ? resolve(src) : ''; if (tabs) { tabs.hidden = true; h1.hidden = false; } if (verBox) { verBox.hidden = true; chg.hidden = true; } setModel(r.model, keepView, name); }
     } catch (e) { if (seq === loadSeq) failed('This model could not be loaded: ' + e.message); console.error(e); }
   }
   // a failure with a model on screen leaves it there and says so; with none, the overlay says it
@@ -746,6 +750,7 @@ export function mountApp(host, o = {}) {
       if (keep.length) v.setSelection(keep.filter((r) => v.items[r.k]?.p.n === r.n).map(({ n: _, ...r }) => r));      // the same part keeps its selection
       if (ver) drawVersions(vs, e.v);
       if (tabs) for (const b of tabs.children) press(b, b.dataset.id === m.id);
+      if (tabs && h1) { h1.hidden = !tabs.hidden && title === (m.title || m.id); for (const b of tabs.children) b.dataset.tip = b.dataset.id === m.id ? h1.dataset.tip : 'Open ' + b.textContent; }          // the pressed tab already says it
       if (o.hash && index.models.length > 1 && hashModel() !== m.id) { const p = new URLSearchParams(location.hash.slice(1)); p.set('m', m.id); p.delete('view'); location.hash = p.toString(); }
     } catch (x) { if (seq === loadSeq) failed('This model could not be loaded: ' + x.message); }
   }

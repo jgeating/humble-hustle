@@ -1,6 +1,6 @@
 // Saved views (the View menu): a name, a small picture and everything that makes the view up: the camera, section,
-// explode, hidden and see-through parts, pose. Kept in this browser, per model title, so they work across a model's
-// versions: parts are stored by their name in the tree, not by number, and a part a version lacks is skipped.
+// explode, hidden and see-through parts, pose. Kept in this browser, per model (ui.js viewsKey), so they work across a
+// model's versions: parts are stored by their name in the tree, not by number, and a part a version lacks is skipped.
 // Every model also gets suggestions worked out from its parts: covers off, cut in half, pulled apart.
 const PRE = 'cadview.views.', COVER = /\b(cover|covers|shell|shells|skin|textile|fabric|sleeve|cloth|fairing|fairings)\b/i;
 const keyOf = (it) => (it.p.g || '') + '/' + (it.label || it.p.n);
@@ -49,7 +49,11 @@ export function savedViews(v) {
     return out.toDataURL('image/jpeg', 0.8);
   }
   return {
-    open(title) { if (title !== name) { name = title; list = read(); } }, get list() { return list; }, suggested, picture, apply,
+    open(key, title) {
+      if (key === name) return;
+      try { const was = localStorage.getItem(PRE + title); if (was && key !== title && !localStorage.getItem(PRE + key)) { localStorage.setItem(PRE + key, was); localStorage.removeItem(PRE + title); } } catch (e) { /* private mode */ }      // the first day's views were kept by title
+      name = key; list = read();
+    }, get list() { return list; }, suggested, picture, apply,
     add(n) { const x = { n, s: now(), img: shoot(), at: Date.now() }; list.push(x); if (!write()) { list.pop(); return null; } return x; },
     nextName() { let i = list.length + 1; while (list.some((x) => x.n === 'View ' + i)) i++; return 'View ' + i; },
     remove(x) { const i = list.indexOf(x); if (i < 0) return () => {}; list.splice(i, 1); write(); return () => { list.splice(i, 0, x); write(); }; },

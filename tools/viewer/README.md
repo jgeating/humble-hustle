@@ -111,7 +111,8 @@ the model, say what is under it.
 
 **Saved views** (top of the View menu). Pictures to click: suggestions worked out from the parts (Covers off, when parts
 or groups are named cover, shell, textile and the like; Cut in half; Pulled apart), then your own. **Save this view**
-keeps the camera, section, explode, hidden and see-through parts and pose under a name, in this browser, per model title.
+keeps the camera, section, explode, hidden and see-through parts and pose under a name, in this browser, per model (its file, or its entry in
+a list, so two pages' models of the same name stay apart).
 Parts are kept by name, so a saved view works across a model's versions.
 
 **View cube** (top right, as in Fusion and Onshape): click a face to look straight at it, an edge to look from

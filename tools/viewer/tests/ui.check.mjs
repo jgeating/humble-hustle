@@ -46,6 +46,7 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify({ models: [{ id: 'joint', title: 'Joint', versions: [{ v: 1, file: 'examples/joint.cvz?v=1' }, { v: 2, file: 'examples/joint.cvz?v=2' }] }] }));
   }
+  if (u.pathname === '/twin.cvz') u.pathname = '/examples/joint.cvz';
   if (u.pathname === '/article.html') {                // the widget in a scrolling page: the wheel is the page's until full screen
     res.writeHead(200, { 'Content-Type': 'text/html' });
     return res.end(`<!doctype html><body style="margin:0;height:3000px"><script type="module" src="/dist/cadview.js"></script>
@@ -85,7 +86,7 @@ async function run(name, size, url, framed, live = null) {
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(url);
   const f = await viewerIn(page, framed);
-  await f.waitForFunction(() => window.cadview?.viewer?.model, null, { timeout: 20000 });
+  await f.waitForFunction(() => window.cadview?.viewer?.model, null, { timeout: LIVE ? 90000 : 20000 });
   const tag = `${name} ${size.width}x${size.height}:`;
 
   // the top row is not a <header> (pages add their own buttons to the first one) and there is one Reset view at most
@@ -316,6 +317,12 @@ async function layoutAndViews() {
   const gone = await page.locator('.cv-sv', { hasText: 'My look' }).count(); await page.locator('.cv-banner button').click(); await page.waitForTimeout(100);
   if (!await open('View')) await B('View').click();
   check(gone === 0 && await page.locator('.cv-sv', { hasText: 'My look' }).count() === 1, 'saved views: removed, and Undo brings it back');
+  // another file's model of the same title has its own views; light / dark goes both ways on a dark computer
+  await page.goto(url.replace('examples/joint.cvz', 'twin.cvz')); await ready(); await B('View').click();
+  check(await page.locator('.cv-sv', { hasText: 'My look' }).count() === 0, 'saved views: another file with the same title does not see them');
+  await page.emulateMedia({ colorScheme: 'dark' }); await page.reload(); await ready(); const dark = []; await B('More').click();
+  for (let i = 0; i < 3; i++) { dark.push(await page.evaluate(() => [...document.querySelectorAll('.cv-mi')].find((b) => /^Dark/.test(b.textContent)).getAttribute('aria-checked') + '/' + getComputedStyle(document.querySelector('.cv')).colorScheme)); await page.getByRole('menuitemcheckbox', { name: 'Dark' }).click(); }
+  check(dark.join() === 'true/dark,false/light,true/dark', `layout: Dark switches both ways on a dark computer (${dark.join()})`);
   check(!errs.length, `layout: no page errors ${errs.join('; ')}`); await ctx.close();
 }
 

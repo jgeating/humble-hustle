@@ -16,6 +16,8 @@
 :root[data-theme="dark"] .cv:not(.cv-light), .cv.cv-dark {
   --cv-bg: #0a0e0d; --cv-panel: #121816; --cv-soft: #1a2220; --cv-ink: #e8eeeb; --cv-muted: #8d9894; --cv-line: #222b28; --cv-accent: #3cc2b4; --cv-accent-ink: #06110f;
   --cv-view: #1a2120; --cv-edge: #15191b; --cv-soft-edge: #6d777c; --cv-cut: #000000; --cv-sel: #4a4116; --cv-add: #4cc483; --cv-del: #f06e62; color-scheme: dark }
+/* the viewer's own switch set to light on a dark page or computer: what is dark is read from color-scheme */
+.cv.cv-light { color-scheme: light; }
 .cv [hidden] { display: none !important; }
 .cv button { font: 500 12.5px/1 var(--cv-f); color: var(--cv-ink); background: var(--cv-soft); border: 1px solid var(--cv-line); border-radius: 7px; padding: 6px 9px; cursor: pointer; white-space: nowrap; }
 .cv button:hover { border-color: var(--cv-muted); }
