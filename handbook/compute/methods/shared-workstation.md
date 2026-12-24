@@ -107,7 +107,8 @@ Run it headless, in a job with `--gres=gpu:1`. The first start asks you to accep
 ## Known limits
 
 - One GPU, so GPU jobs run one after another.
-- Your account cannot reach the owner's other devices. The internet is open.
+- Your programs are kept away from the owner's other devices by default. With full `sudo` you could change that: please don't.
+  The internet is open.
 - Other people with a login can see job names and the comment line.
 
 ## Prompt for your AI assistant
