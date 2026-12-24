@@ -31,7 +31,7 @@ def host(u):
 
 
 def load_drops(globs, repo):
-    """Every JSON drop matched by globs, sorted by path; unreadable files come back as {"path", "error"}."""
+    """Every JSON drop matched by globs, sorted by path ("fills" drops last); unreadable files come back as {"path", "error"}."""
     drops = []
     paths = sorted({p for g in globs for p in glob.glob(g, recursive=True)})
     for p in paths:
@@ -45,7 +45,9 @@ def load_drops(globs, repo):
         d["path"] = os.path.relpath(p, repo) if p.startswith(repo) else "~/" + os.path.relpath(p, os.path.expanduser("~"))
         d.setdefault("drop", os.path.splitext(os.path.basename(p))[0])
         drops.append(d)
-    return drops
+    # a drop marked "fills": true only adds to products on file, so it loads last: the full record stays the base, with its own
+    # first source (the link beside the price), kind and status
+    return sorted(drops, key=lambda d: bool(d.get("fills")))
 
 
 def implausible(r, plausible):

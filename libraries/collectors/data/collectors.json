@@ -104,45 +104,6 @@
 },
 "drops": [
 {
-"drop": "chatgpt_n_collectors-fill_20261223",
-"path": "libraries/collectors/drops/chatgpt/chatgpt_n_collectors-fill_20261223.json",
-"n": 24,
-"author": "library@chatgpt (GPT-6)",
-"date": "2026-12-23",
-"blocked": [
-"https://swanky-sphere-ad1.notion.site/UMI-Data-Collection-Tutorial-4db1a1f0f2aa4a2e84d9742720428b4c: not accessible to the web reader",
-"https://store.trossenrobotics.com/products/glide-leader-arm: 403 to the checker",
-"https://fastumi.com/FastUMI.pdf: no connection for the checker, arXiv copy used"
-],
-"leads": [
-{
-"name": "Stanford UMI",
-"url": "https://github.com/real-stanford/universal_manipulation_interface",
-"why_not_ingested": "Confirm the original camera recording mode from the authors’ data collection tutorial."
-},
-{
-"name": "WEART TouchDIVER G1 and Pro",
-"url": "https://github.com/WEARTHaptics/WEART-SDK-Python",
-"why_not_ingested": "Confirm the tracked fingers per model and distinguish measured channels from the generated hand skeleton."
-},
-{
-"name": "GenRobot DAS Ego 2.0",
-"url": "https://www.genrobot.ai/products/ego2",
-"why_not_ingested": "The product page says trajectory output is unsupported. The original Ego manual describes different cameras."
-},
-{
-"name": "DAS Ego older model",
-"url": "https://docs.genrobot.ai/guides/das-ego-data-introduction",
-"why_not_ingested": "The older six-axis pose stream should not be transferred to Ego 2.0."
-},
-{
-"name": "Trossen Robotics Glide (Single Arm)",
-"url": "https://store.trossenrobotics.com/products/glide-leader-arm",
-"why_not_ingested": "weight seen only in a search summary; the shop refused the visit"
-}
-]
-},
-{
 "drop": "claude_n_famous-collectors_20261222",
 "path": "libraries/collectors/drops/claude/claude_n_famous-collectors_20261222.json",
 "n": 169,
@@ -384,6 +345,45 @@
 "date": "2026-12-18",
 "blocked": [],
 "leads": []
+},
+{
+"drop": "chatgpt_n_collectors-fill_20261223",
+"path": "libraries/collectors/drops/chatgpt/chatgpt_n_collectors-fill_20261223.json",
+"n": 24,
+"author": "library@chatgpt (GPT-6)",
+"date": "2026-12-23",
+"blocked": [
+"https://swanky-sphere-ad1.notion.site/UMI-Data-Collection-Tutorial-4db1a1f0f2aa4a2e84d9742720428b4c: not accessible to the web reader",
+"https://store.trossenrobotics.com/products/glide-leader-arm: 403 to the checker",
+"https://fastumi.com/FastUMI.pdf: no connection for the checker, arXiv copy used"
+],
+"leads": [
+{
+"name": "Stanford UMI",
+"url": "https://github.com/real-stanford/universal_manipulation_interface",
+"why_not_ingested": "Confirm the original camera recording mode from the authors’ data collection tutorial."
+},
+{
+"name": "WEART TouchDIVER G1 and Pro",
+"url": "https://github.com/WEARTHaptics/WEART-SDK-Python",
+"why_not_ingested": "Confirm the tracked fingers per model and distinguish measured channels from the generated hand skeleton."
+},
+{
+"name": "GenRobot DAS Ego 2.0",
+"url": "https://www.genrobot.ai/products/ego2",
+"why_not_ingested": "The product page says trajectory output is unsupported. The original Ego manual describes different cameras."
+},
+{
+"name": "DAS Ego older model",
+"url": "https://docs.genrobot.ai/guides/das-ego-data-introduction",
+"why_not_ingested": "The older six-axis pose stream should not be transferred to Ego 2.0."
+},
+{
+"name": "Trossen Robotics Glide (Single Arm)",
+"url": "https://store.trossenrobotics.com/products/glide-leader-arm",
+"why_not_ingested": "weight seen only in a search summary; the shop refused the visit"
+}
+]
 }
 ],
 "levels": {
@@ -1220,7 +1220,7 @@
 ],
 "doubts": [
 "Axes counted: position and rotation of the device.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Values come from a reseller's page."
 ],
 "work_notes": null,
@@ -1742,7 +1742,7 @@
 ],
 "doubts": [
 "Axes counted: position and rotation of the device.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Values come from a reseller's page."
 ],
 "work_notes": null,
@@ -1847,7 +1847,7 @@
 ],
 "doubts": [
 "Axes counted: position and rotation of the device.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Values come from a reseller's page."
 ],
 "work_notes": null,
@@ -1973,7 +1973,7 @@
 ],
 "doubts": [
 "Axes counted: position and rotation of the device.",
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 0
@@ -2309,7 +2309,7 @@
 ],
 "doubts": [
 "Axes counted: position and rotation of the device.",
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 0
@@ -3003,7 +3003,7 @@
 ],
 "doubts": [
 "Axes counted: head position and rotation.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Mass is doubtful.",
 "Mass: about 75 g depending on size.",
 "Rate: colour camera at full 12 MP resolution."
@@ -3112,7 +3112,7 @@
 ],
 "doubts": [
 "Axes counted: position and rotation of the device.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "The photo shows the series, not this exact model.",
 "Mass: maker says under 130 g."
 ],
@@ -3219,7 +3219,7 @@
 ],
 "doubts": [
 "Axes counted: position and rotation of the device.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "The photo shows the series, not this exact model.",
 "Mass: maker says under 130 g."
 ],
@@ -3326,7 +3326,7 @@
 ],
 "doubts": [
 "Axes counted: position and rotation of the device.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "The photo shows the series, not this exact model.",
 "Mass: maker says under 120 g."
 ],
@@ -3416,7 +3416,7 @@
 ],
 "doubts": [
 "Axes counted: position and rotation of the device.",
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 0
@@ -4041,8 +4041,26 @@
 "co": "Ultraleap"
 },
 {
-"rate_hz": 60.0,
+"id": "virdyn_vdego_c2",
+"vendor": "Virdyn",
+"name": "VDEgo-C2",
+"category": "camera_rig",
+"seller_role": "maker",
+"n_cameras": 2.0,
+"country": "CN",
+"family": "VDEgo",
+"camera": "Stereo pair",
+"tracking": "First-person video with motion data",
+"robots": "Robot-independent",
+"open_source": false,
+"price_route": "card",
 "sources": [
+{
+"url": "https://www.virdynm.com/vdego-egocentric-video-data-collection-service-at-scale-first-person-vision-product/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-collectors_20261222"
+},
 {
 "url": "https://www.virdynm.com/news/choose-the-best-wearable-cameras-for-egocentric-data-collection-a-step-by-step-guide/",
 "kind": "product",
@@ -4054,43 +4072,12 @@
 "accessed": "2026-12-23",
 "kind": "product",
 "drop": "chatgpt_n_collectors-fill_20261223"
-},
-{
-"url": "https://www.virdynm.com/vdego-egocentric-video-data-collection-service-at-scale-first-person-vision-product/",
-"kind": "product",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-collectors_20261222"
 }
 ],
 "field_src": {
-"rate_hz": 0,
-"n_cameras": 2
+"n_cameras": 0,
+"rate_hz": 1
 },
-"notes": "The two-camera version of Virdyn's cap-mounted recorder, which films what the wearer's hands do and files each task as its own data package. The maker lists the VDEgo at 1,100 USD without saying for which version. Films at 30 or 60 frames a second.",
-"flags": [
-"image:series_level",
-"rate:camera_rate,_30_or_60_selectable"
-],
-"id": "virdyn_vdego_c2",
-"name": "VDEgo-C2",
-"vendor": "Virdyn",
-"category": "camera_rig",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"claude_n_famous-collectors_20261222"
-],
-"n_cameras": 2.0,
-"filled_by": {
-"n_cameras": "claude_n_famous-collectors_20261222"
-},
-"family": "VDEgo",
-"country": "CN",
-"camera": "Stereo pair",
-"tracking": "First-person video with motion data",
-"robots": "Robot-independent",
-"open_source": false,
-"price_route": "card",
-"seller_role": "maker",
 "images": [
 {
 "url": "https://cdnus.globalso.com/virdynm/755080553_57a49cebf36e4cb6b4dae6cc214462891.png",
@@ -4098,6 +4085,30 @@
 "kind": "product"
 }
 ],
+"flags": [
+"image:series_level",
+"rate:camera_rate,_30_or_60_selectable"
+],
+"notes": "The two-camera version of Virdyn's cap-mounted recorder, which films what the wearer's hands do and files each task as its own data package. The maker lists the VDEgo at 1,100 USD without saying for which version. Films at 30 or 60 frames a second.",
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"claude_n_famous-collectors_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "The two-camera version of Virdyn's cap-mounted recorder, which films what the wearer's hands do and files each task as its own data package. The maker lists the VDEgo at 1,100 USD without saying for which version.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"rate_hz": 60.0,
+"filled_by": {
+"rate_hz": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 2
 },
@@ -5151,38 +5162,11 @@
 "co": "ENCOS"
 },
 {
-"dof_captured": 31.0,
-"sources": [
-{
-"url": "https://support.fftai.com/en/gr3/development/teleoperation-daq-and-data-conversion",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
-{
-"url": "https://support.fftai.com/en/gr3/development/teleoperation-daq-and-data-conversion",
-"kind": "product",
-"accessed": "2026-12-22",
-"drop": "claude_n_round2-collectors_20261222"
-}
-],
-"field_src": {
-"dof_captured": 0
-},
-"notes": "Backpack frame with two jointed arms and hand grips that drives the whole body of Fourier's GR-3 humanoid: walking, squatting, turning, arms and hands. Motion, posture, camera pictures and depth are recorded at the same time on a local PC. The arm sections adjust to the wearer. Each recording holds 31 joints of the robot: 19 in the body and 12 in the hands.",
-"flags": [
-"axes_counted:robot_joints_recorded,_19_body_and_12_hand",
-"derived:dof_captured",
-"not_published:axes_rate_mass"
-],
 "id": "fourier_gr3_exoskeleton_teleoperation",
-"name": "GR-3 Exoskeleton Teleoperation System",
 "vendor": "Fourier",
+"name": "GR-3 Exoskeleton Teleoperation System",
 "category": "exoskeleton",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"claude_n_round2-collectors_20261222"
-],
+"seller_role": "maker",
 "family": "GR-3",
 "country": "CN",
 "tracking": "Joint angles of a worn two-arm frame",
@@ -5190,7 +5174,6 @@
 "robots": "Fourier GR-3",
 "open_source": false,
 "price_route": "rfq",
-"seller_role": "maker",
 "related": [
 {
 "lib": "robots",
@@ -5201,6 +5184,23 @@
 "source": "https://support.fftai.com/en/gr3/development/teleoperation-daq-and-data-conversion"
 }
 ],
+"sources": [
+{
+"url": "https://support.fftai.com/en/gr3/development/teleoperation-daq-and-data-conversion",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_round2-collectors_20261222"
+},
+{
+"url": "https://support.fftai.com/en/gr3/development/teleoperation-daq-and-data-conversion",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
+}
+],
+"field_src": {
+"dof_captured": 1
+},
 "images": [
 {
 "url": "https://support.fftai.com/assets/images/exoskeleton-wearing-1169425f0b5e668fc4d9f311f0592a6d.png",
@@ -5213,6 +5213,32 @@
 "kind": "product"
 }
 ],
+"flags": [
+"axes_counted:robot_joints_recorded,_19_body_and_12_hand",
+"derived:dof_captured",
+"not_published:axes_rate_mass"
+],
+"notes": "Backpack frame with two jointed arms and hand grips that drives the whole body of Fourier's GR-3 humanoid: walking, squatting, turning, arms and hands. Motion, posture, camera pictures and depth are recorded at the same time on a local PC. The arm sections adjust to the wearer. Each recording holds 31 joints of the robot: 19 in the body and 12 in the hands.",
+"work_notes": "The name is descriptive: the guide gives the exoskeleton no product name. The conversion script resamples to 30 Hz; that is not the device's rate, so none is filed.",
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"claude_n_round2-collectors_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Backpack frame with two jointed arms and hand grips that drives the whole body of Fourier's GR-3 humanoid: walking, squatting, turning, arms and hands. Motion, posture, camera pictures and depth are recorded at the same time on a local PC. The arm sections adjust to the wearer.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"dof_captured": 31.0,
+"filled_by": {
+"dof_captured": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 1
 },
@@ -5274,10 +5300,9 @@
 ],
 "doubts": [
 "Axes counted: robot joints recorded, 19 body and 12 hand.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Not published: axes rate mass."
 ],
-"work_notes": null,
 "fame": 28,
 "co": "Fourier"
 },
@@ -5965,7 +5990,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 0
@@ -6189,49 +6214,51 @@
 "co": "PaXini"
 },
 {
-"mass_kg": 0.68,
+"id": "realdexumi_system",
+"vendor": "RealDexUMI Team",
+"maker": null,
+"seller_role": "maker",
+"name": "RealDexUMI",
+"category": "exoskeleton",
+"dof_captured": 11.0,
+"n_cameras": 1.0,
 "rate_hz": 100.0,
+"latency_ms": null,
+"mass_kg": 0.68,
+"price_usd": null,
+"family": "UMI",
+"country": null,
+"camera": "In-hand RGB camera",
+"tracking": "6-DoF wrist tracker",
+"sensors": "11-DoF wearable dexterous hand module + fingertip piezoresistive tactile arrays + palm isomorphic teleop glove",
+"output": null,
+"robots": null,
+"open_source": null,
+"price_route": null,
+"price_date": null,
+"price_orig": null,
+"price_currency_orig": null,
+"notes": "Wearable dexterous UMI reusing the deployable PC-shell 11-DoF hand directly during human demo collection (arXiv:2606.06033). The device weighs 680 g. It records hand position and wrist pose about 100 times a second, glove commands at 200 Hz, video at 30 Hz and touch at 20 Hz.",
 "sources": [
-{
-"url": "https://arxiv.org/pdf/2606.06033",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
 {
 "url": "https://arxiv.org/html/2606.06033v2",
 "kind": "paper",
 "accessed": "2026-12-17",
 "drop": "gemini_1_handheld_20261217"
+},
+{
+"url": "https://arxiv.org/pdf/2606.06033",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
 }
 ],
 "field_src": {
-"mass_kg": 0,
-"rate_hz": 0,
-"dof_captured": 1,
-"n_cameras": 1
+"dof_captured": 0,
+"n_cameras": 0,
+"rate_hz": 1,
+"mass_kg": 1
 },
-"notes": "Wearable dexterous UMI reusing the deployable PC-shell 11-DoF hand directly during human demo collection (arXiv:2606.06033). The device weighs 680 g. It records hand position and wrist pose about 100 times a second, glove commands at 200 Hz, video at 30 Hz and touch at 20 Hz.",
-"flags": [],
-"id": "realdexumi_system",
-"name": "RealDexUMI",
-"vendor": "RealDexUMI Team",
-"category": "exoskeleton",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"gemini_1_handheld_20261217"
-],
-"dof_captured": 11.0,
-"filled_by": {
-"dof_captured": "gemini_1_handheld_20261217",
-"n_cameras": "gemini_1_handheld_20261217"
-},
-"n_cameras": 1.0,
-"family": "UMI",
-"camera": "In-hand RGB camera",
-"tracking": "6-DoF wrist tracker",
-"sensors": "11-DoF wearable dexterous hand module + fingertip piezoresistive tactile arrays + palm isomorphic teleop glove",
-"seller_role": "maker",
 "images": [
 {
 "url": "https://arxiv.org/html/2606.06033v2/system.png",
@@ -6239,6 +6266,27 @@
 "kind": "product"
 }
 ],
+"flags": [],
+"related": [],
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"gemini_1_handheld_20261217"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Wearable dexterous UMI reusing the deployable PC-shell 11-DoF hand directly during human demo collection (arXiv:2606.06033).",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"filled_by": {
+"rate_hz": "chatgpt_n_collectors-fill_20261223",
+"mass_kg": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 4
 },
@@ -7006,7 +7054,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 28,
@@ -7120,7 +7168,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 42,
@@ -7263,7 +7311,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 42,
@@ -7715,7 +7763,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 42,
@@ -9019,7 +9067,7 @@
 "doubts": [
 "Axes counted: five fingertip modules position and rotation.",
 "Delay: under 10 ms wired.",
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 49,
@@ -9133,7 +9181,7 @@
 ],
 "doubts": [
 "Axes counted: seven sensors with three rotations each.",
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 49,
@@ -9479,7 +9527,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 70,
@@ -9575,7 +9623,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 70,
@@ -9793,7 +9841,7 @@
 ],
 "doubts": [
 "Axes counted: seven sensors with three rotations each.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Mass: about 100 g per glove."
 ],
 "work_notes": null,
@@ -10571,7 +10619,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 42,
@@ -11169,7 +11217,7 @@
 ],
 "doubts": [
 "Axes counted: axes of the robot hand it drives.",
-"Dof captured read from a picture of the spec sheet, not from text."
+"Number of joints recorded read from a picture of the spec sheet, not from text."
 ],
 "work_notes": null,
 "fame": 56,
@@ -11294,7 +11342,7 @@
 ],
 "doubts": [
 "Delay: wireless, 10 ms wired.",
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 28,
@@ -11750,7 +11798,7 @@
 ],
 "doubts": [
 "Delay: maker says 10 ms or less.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "The photo shows the series, not this exact model.",
 "Picture is a drawing."
 ],
@@ -11865,7 +11913,7 @@
 ],
 "doubts": [
 "Delay: maker says 10 ms or less.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "The photo shows the series, not this exact model.",
 "Picture is a drawing."
 ],
@@ -11971,7 +12019,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Values come from a reseller's page."
 ],
 "work_notes": null,
@@ -12082,7 +12130,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "The photo shows the series, not this exact model.",
 "Values come from a reseller's page."
 ],
@@ -12582,50 +12630,60 @@
 "co": "Columbia / Stanford"
 },
 {
+"id": "fastumi",
+"vendor": "FastUMI Team",
+"maker": null,
+"seller_role": "maker",
+"name": "FastUMI",
+"category": "handheld_gripper",
+"dof_captured": 7.0,
+"n_cameras": 2.0,
 "rate_hz": 200.0,
+"latency_ms": null,
+"mass_kg": null,
+"price_usd": null,
+"family": "UMI",
+"country": "CN",
+"camera": "GoPro 155 deg RGB + RealSense T265",
+"tracking": "Hardware RealSense T265 visual-inertial tracking (replaces offline SLAM)",
+"sensors": null,
+"output": null,
+"robots": "UFactory xArm Gripper, general cobots",
+"open_source": null,
+"price_route": null,
+"price_date": null,
+"price_orig": null,
+"price_currency_orig": null,
+"notes": "Decouples wrist pose capture into an off-the-shelf T265 module + standardized plug-in fingertips; 10,000+ demo trajectories dataset. Tracks its position 200 times a second and films at 60 frames a second. Training data is thinned to 20 Hz.",
 "sources": [
-{
-"url": "https://arxiv.org/pdf/2409.19499#page=5",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
 {
 "url": "https://arxiv.org/html/2409.19499v2",
 "kind": "paper",
 "accessed": "2026-12-17",
 "drop": "gemini_1_handheld_20261217"
+},
+{
+"url": "https://arxiv.org/pdf/2409.19499#page=5",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
 }
 ],
 "field_src": {
-"rate_hz": 0,
-"dof_captured": 1,
-"n_cameras": 1
+"dof_captured": 0,
+"n_cameras": 0,
+"rate_hz": 1
 },
-"notes": "Decouples wrist pose capture into an off-the-shelf T265 module + standardized plug-in fingertips; 10,000+ demo trajectories dataset. Tracks its position 200 times a second and films at 60 frames a second. Training data is thinned to 20 Hz.",
+"images": [
+{
+"url": "https://arxiv.org/html/2409.19499v2/fig_overview.png",
+"page": "https://arxiv.org/html/2409.19499v2",
+"kind": "product"
+}
+],
 "flags": [
 "rate:position_tracking_rate"
 ],
-"id": "fastumi",
-"name": "FastUMI",
-"vendor": "FastUMI Team",
-"category": "handheld_gripper",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"gemini_1_handheld_20261217"
-],
-"dof_captured": 7.0,
-"filled_by": {
-"dof_captured": "gemini_1_handheld_20261217",
-"n_cameras": "gemini_1_handheld_20261217"
-},
-"n_cameras": 2.0,
-"family": "UMI",
-"country": "CN",
-"camera": "GoPro 155 deg RGB + RealSense T265",
-"tracking": "Hardware RealSense T265 visual-inertial tracking (replaces offline SLAM)",
-"robots": "UFactory xArm Gripper, general cobots",
-"seller_role": "maker",
 "related": [
 {
 "lib": "grippers",
@@ -12643,13 +12701,24 @@
 "id": "ufactory_xarm_7"
 }
 ],
-"images": [
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"gemini_1_handheld_20261217"
+],
+"superseded": [
 {
-"url": "https://arxiv.org/html/2409.19499v2/fig_overview.png",
-"page": "https://arxiv.org/html/2409.19499v2",
-"kind": "product"
+"field": "notes",
+"was": "Decouples wrist pose capture into an off-the-shelf T265 module + standardized plug-in fingertips; 10,000+ demo trajectories dataset.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
 }
 ],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"filled_by": {
+"rate_hz": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 3
 },
@@ -12709,55 +12778,52 @@
 "co": "FastUMI Team"
 },
 {
+"id": "forcemimic_forcecapture",
+"vendor": "ForceMimic Team",
+"maker": null,
+"seller_role": "maker",
+"name": "ForceCapture",
+"category": "handheld_gripper",
+"dof_captured": 7.0,
+"n_cameras": 2.0,
+"rate_hz": 1000.0,
+"latency_ms": null,
 "mass_kg": 0.8,
+"price_usd": 50.0,
+"family": "ForceMimic",
+"country": null,
+"camera": "RealSense T265 (200 Hz) + external RealSense L515 (30 Hz)",
+"tracking": "RealSense T265 6-DoF VIO @ 200 Hz",
+"sensors": "6-axis F/T sensor @ 1000 Hz (isolated by unidirectional locking handle) + jaw encoder",
+"output": null,
+"robots": null,
+"open_source": null,
+"price_route": "diy",
+"price_date": "2026-12-17",
+"price_orig": null,
+"price_currency_orig": null,
+"notes": "~$50 printed body + encoder BOM (excl. commercial sensors); fixed-tool and movable gripper versions (arXiv:2410.07554). The version with a gripper weighs 0.8 kg, of which the force sensor is 0.5 kg.",
 "sources": [
-{
-"url": "https://arxiv.org/pdf/2410.07554#page=4",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
 {
 "url": "https://arxiv.org/html/2410.07554v3",
 "kind": "paper",
 "accessed": "2026-12-17",
 "drop": "gemini_1_handheld_20261217"
+},
+{
+"url": "https://arxiv.org/pdf/2410.07554#page=4",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
 }
 ],
 "field_src": {
-"mass_kg": 0,
-"dof_captured": 1,
-"n_cameras": 1,
-"rate_hz": 1,
-"price_usd": 1
+"dof_captured": 0,
+"n_cameras": 0,
+"rate_hz": 0,
+"price_usd": 0,
+"mass_kg": 1
 },
-"notes": "~$50 printed body + encoder BOM (excl. commercial sensors); fixed-tool and movable gripper versions (arXiv:2410.07554). The version with a gripper weighs 0.8 kg, of which the force sensor is 0.5 kg.",
-"flags": [],
-"id": "forcemimic_forcecapture",
-"name": "ForceCapture",
-"vendor": "ForceMimic Team",
-"category": "handheld_gripper",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"gemini_1_handheld_20261217"
-],
-"dof_captured": 7.0,
-"filled_by": {
-"dof_captured": "gemini_1_handheld_20261217",
-"n_cameras": "gemini_1_handheld_20261217",
-"rate_hz": "gemini_1_handheld_20261217",
-"price_usd": "gemini_1_handheld_20261217"
-},
-"n_cameras": 2.0,
-"rate_hz": 1000.0,
-"price_usd": 50.0,
-"family": "ForceMimic",
-"camera": "RealSense T265 (200 Hz) + external RealSense L515 (30 Hz)",
-"tracking": "RealSense T265 6-DoF VIO @ 200 Hz",
-"sensors": "6-axis F/T sensor @ 1000 Hz (isolated by unidirectional locking handle) + jaw encoder",
-"price_route": "diy",
-"price_date": "2026-12-17",
-"seller_role": "maker",
 "images": [
 {
 "url": "https://arxiv.org/html/2410.07554v3/hardware.png",
@@ -12765,6 +12831,26 @@
 "kind": "product"
 }
 ],
+"flags": [],
+"related": [],
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"gemini_1_handheld_20261217"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "~$50 printed body + encoder BOM (excl. commercial sensors); fixed-tool and movable gripper versions (arXiv:2410.07554).",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"filled_by": {
+"mass_kg": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 62.5,
 "usd_per_dof": 7.1,
@@ -12920,7 +13006,7 @@
 ],
 "doubts": [
 "Cameras: two or four depending on version.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Number of cameras worked out from other published figures.",
 "Values come from a reseller's page."
 ],
@@ -13028,7 +13114,7 @@
 ],
 "doubts": [
 "Cameras: two or four depending on version.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Mass worked out from other published figures.",
 "Number of cameras worked out from other published figures.",
 "Values come from a reseller's page."
@@ -13158,7 +13244,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Price note: starting price at a reseller.",
 "Rate: motion sensor rate."
 ],
@@ -13263,7 +13349,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Mass: the same page also says 450 g."
 ],
 "work_notes": null,
@@ -13383,7 +13469,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Price: parts cost about 490 EUR."
 ],
 "work_notes": null,
@@ -13756,7 +13842,7 @@
 ],
 "doubts": [
 "Cameras: iPhone position tracker not counted.",
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 72,
@@ -13901,14 +13987,32 @@
 "co": "NYU CILVR (Dobb-E)"
 },
 {
+"id": "opendrivelab_freetacman",
+"vendor": "OpenDriveLab",
+"maker": null,
+"seller_role": "maker",
+"name": "FreeTacMan",
+"category": "handheld_gripper",
+"dof_captured": 7.0,
+"n_cameras": 1.0,
 "rate_hz": 240.0,
+"latency_ms": null,
+"mass_kg": null,
+"price_usd": null,
+"family": null,
+"country": "CN",
+"camera": "Wrist camera + visuo-tactile fingertip cameras",
+"tracking": "Motion capture rig (NOKOV / OptiTrack)",
+"sensors": "Modular in-situ visuo-tactile fingertip sensors",
+"output": null,
+"robots": null,
+"open_source": "yes (hardware guide, code, >10k trajectory dataset)",
+"price_route": null,
+"price_date": null,
+"price_orig": null,
+"price_currency_orig": null,
+"notes": "In-situ handheld visuo-tactile gripper with direct human finger force feedback and identical sensorized fingers on robot follower (arXiv:2506.01941). Outside motion-capture cameras track the gripper at 240 Hz. Its own cameras film at 30 frames a second, and finished recordings run at 30 Hz.",
 "sources": [
-{
-"url": "https://arxiv.org/html/2506.01941v4",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
 {
 "url": "https://arxiv.org/html/2506.01941v4",
 "kind": "paper",
@@ -13920,37 +14024,19 @@
 "kind": "repo",
 "accessed": "2026-12-17",
 "drop": "gemini_1_handheld_20261217"
+},
+{
+"url": "https://arxiv.org/html/2506.01941v4",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
 }
 ],
 "field_src": {
-"rate_hz": 0,
-"dof_captured": 1,
-"n_cameras": 1
+"dof_captured": 0,
+"n_cameras": 0,
+"rate_hz": 2
 },
-"notes": "In-situ handheld visuo-tactile gripper with direct human finger force feedback and identical sensorized fingers on robot follower (arXiv:2506.01941). Outside motion-capture cameras track the gripper at 240 Hz. Its own cameras film at 30 frames a second, and finished recordings run at 30 Hz.",
-"flags": [
-"rate:position_tracking_rate_of_an_external_motion_capture_system"
-],
-"id": "opendrivelab_freetacman",
-"name": "FreeTacMan",
-"vendor": "OpenDriveLab",
-"category": "handheld_gripper",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"gemini_1_handheld_20261217"
-],
-"dof_captured": 7.0,
-"filled_by": {
-"dof_captured": "gemini_1_handheld_20261217",
-"n_cameras": "gemini_1_handheld_20261217"
-},
-"n_cameras": 1.0,
-"country": "CN",
-"camera": "Wrist camera + visuo-tactile fingertip cameras",
-"tracking": "Motion capture rig (NOKOV / OptiTrack)",
-"sensors": "Modular in-situ visuo-tactile fingertip sensors",
-"open_source": "yes (hardware guide, code, >10k trajectory dataset)",
-"seller_role": "maker",
 "images": [
 {
 "url": "https://arxiv.org/html/2506.01941v4/HardwareDesign.png",
@@ -13958,6 +14044,28 @@
 "kind": "product"
 }
 ],
+"flags": [
+"rate:position_tracking_rate_of_an_external_motion_capture_system"
+],
+"related": [],
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"gemini_1_handheld_20261217"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "In-situ handheld visuo-tactile gripper with direct human finger force feedback and identical sensorized fingers on robot follower (arXiv:2506.01941).",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"filled_by": {
+"rate_hz": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 3
 },
@@ -14120,7 +14228,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Number of cameras read from a picture of the spec sheet, not from text."
 ],
 "work_notes": null,
@@ -14271,49 +14379,50 @@
 "co": "Stanford (Chi et al.)"
 },
 {
+"id": "stanford_umi_ft",
+"vendor": "Stanford REAL Lab",
+"maker": null,
+"seller_role": "maker",
+"name": "UMI-FT",
+"category": "handheld_gripper",
+"dof_captured": 7.0,
+"n_cameras": 1.0,
 "rate_hz": 60.0,
+"latency_ms": null,
+"mass_kg": null,
+"price_usd": null,
+"family": "UMI",
+"country": "US",
+"camera": "Wrist fisheye camera",
+"tracking": null,
+"sensors": "Dual finger-mounted CoinFT 6-axis capacitive F/T sensors ($10 BOM/sensor) + depth + 6-DoF pose",
+"output": null,
+"robots": null,
+"open_source": null,
+"price_route": null,
+"price_date": null,
+"price_orig": null,
+"price_currency_orig": null,
+"notes": "Integrates compact CoinFT 6-axis F/T sensor per finger (bypasses gripper inertia) for Adaptive Compliance Policy training (arXiv:2601.09988). An iPhone records position and the main video at 60 Hz, depth at 30 Hz and ultrawide video at 10 Hz. The finger force sensors run at 360 Hz.",
 "sources": [
-{
-"url": "https://arxiv.org/html/2601.09988v1",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
 {
 "url": "https://arxiv.org/html/2601.09988v1",
 "kind": "paper",
 "accessed": "2026-12-17",
 "drop": "gemini_1_handheld_20261217"
+},
+{
+"url": "https://arxiv.org/html/2601.09988v1",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
 }
 ],
 "field_src": {
-"rate_hz": 0,
-"dof_captured": 1,
-"n_cameras": 1
+"dof_captured": 0,
+"n_cameras": 0,
+"rate_hz": 1
 },
-"notes": "Integrates compact CoinFT 6-axis F/T sensor per finger (bypasses gripper inertia) for Adaptive Compliance Policy training (arXiv:2601.09988). An iPhone records position and the main video at 60 Hz, depth at 30 Hz and ultrawide video at 10 Hz. The finger force sensors run at 360 Hz.",
-"flags": [
-"rate:position_and_main_camera_rate"
-],
-"id": "stanford_umi_ft",
-"name": "UMI-FT",
-"vendor": "Stanford REAL Lab",
-"category": "handheld_gripper",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"gemini_1_handheld_20261217"
-],
-"dof_captured": 7.0,
-"filled_by": {
-"dof_captured": "gemini_1_handheld_20261217",
-"n_cameras": "gemini_1_handheld_20261217"
-},
-"n_cameras": 1.0,
-"family": "UMI",
-"country": "US",
-"camera": "Wrist fisheye camera",
-"sensors": "Dual finger-mounted CoinFT 6-axis capacitive F/T sensors ($10 BOM/sensor) + depth + 6-DoF pose",
-"seller_role": "maker",
 "images": [
 {
 "url": "https://arxiv.org/html/2601.09988v1/umift_finger_calibration-compressed.png",
@@ -14321,6 +14430,28 @@
 "kind": "product"
 }
 ],
+"flags": [
+"rate:position_and_main_camera_rate"
+],
+"related": [],
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"gemini_1_handheld_20261217"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Integrates compact CoinFT 6-axis F/T sensor per finger (bypasses gripper inertia) for Adaptive Compliance Policy training (arXiv:2601.09988).",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"filled_by": {
+"rate_hz": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 3
 },
@@ -14472,64 +14603,45 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Rate: common rate set by the touch sensor."
 ],
 "work_notes": null,
 "fame": 0
 },
 {
-"rate_hz": 80.0,
+"id": "yubi_gripper",
+"vendor": "Toyota / AIST / AIRoA (YUBI)",
+"name": "YUBI",
+"category": "handheld_gripper",
+"seller_role": "maker",
+"dof_captured": 7.0,
+"country": "JP",
+"family": "YUBI",
+"tracking": "VR controllers tracked by a fixed headset",
+"camera": "Wrist camera",
+"open_source": true,
+"price_route": "diy",
 "sources": [
-{
-"url": "https://arxiv.org/html/2606.10244v1",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
 {
 "url": "https://arxiv.org/html/2606.10244",
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-collectors_20261222"
+},
+{
+"url": "https://arxiv.org/html/2606.10244v1",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
 }
 ],
 "field_src": {
-"rate_hz": 0,
-"dof_captured": 1,
-"n_cameras": 1,
-"mass_kg": 1
+"dof_captured": 0,
+"mass_kg": 0,
+"n_cameras": 0,
+"rate_hz": 1
 },
-"notes": "Open Japanese design that moves the UMI idea from a pistol grip to the thumb and finger, for lighter, finer two-handed work. Each gripper costs under 200 USD to build; a VR headset on a stand tracks both. The Quest controller tracks position at 80 Hz. The wrist camera and the jaw sensor run at 100 Hz, and finished recordings are at 30 Hz.",
-"flags": [
-"derived:dof_captured",
-"maker:joint_team_of_Japanese_institutions",
-"mass:200_g_gripper_plus_119_g_VR_controller",
-"rate:position_tracking_rate"
-],
-"id": "yubi_gripper",
-"name": "YUBI",
-"vendor": "Toyota / AIST / AIRoA (YUBI)",
-"category": "handheld_gripper",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"claude_n_famous-collectors_20261222"
-],
-"dof_captured": 7.0,
-"filled_by": {
-"dof_captured": "claude_n_famous-collectors_20261222",
-"n_cameras": "claude_n_famous-collectors_20261222",
-"mass_kg": "claude_n_famous-collectors_20261222"
-},
-"n_cameras": 1.0,
-"mass_kg": 0.319,
-"family": "YUBI",
-"country": "JP",
-"camera": "Wrist camera",
-"tracking": "VR controllers tracked by a fixed headset",
-"open_source": true,
-"price_route": "diy",
-"seller_role": "maker",
 "images": [
 {
 "url": "https://arxiv.org/html/2606.10244v3/teaser_v4_compressed.png",
@@ -14537,6 +14649,34 @@
 "kind": "product"
 }
 ],
+"flags": [
+"derived:dof_captured",
+"maker:joint_team_of_Japanese_institutions",
+"mass:200_g_gripper_plus_119_g_VR_controller",
+"rate:position_tracking_rate"
+],
+"notes": "Open Japanese design that moves the UMI idea from a pistol grip to the thumb and finger, for lighter, finer two-handed work. Each gripper costs under 200 USD to build; a VR headset on a stand tracks both. The Quest controller tracks position at 80 Hz. The wrist camera and the jaw sensor run at 100 Hz, and finished recordings are at 30 Hz.",
+"mass_kg": 0.319,
+"n_cameras": 1.0,
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"claude_n_famous-collectors_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Open Japanese design that moves the UMI idea from a pistol grip to the thumb and finger, for lighter, finer two-handed work. Each gripper costs under 200 USD to build; a VR headset on a stand tracks both.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"rate_hz": 80.0,
+"filled_by": {
+"rate_hz": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 4
 },
@@ -14587,7 +14727,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Maker: joint team of Japanese institutions.",
 "Mass: 200 g gripper plus 119 g VR controller.",
 "Rate: position tracking rate."
@@ -14946,14 +15086,32 @@
 "co": "Trossen Robotics"
 },
 {
+"id": "vitamin_b_handheld",
+"vendor": "Tsinghua / Berkeley",
+"maker": null,
+"seller_role": "maker",
+"name": "ViTaMIn-B",
+"category": "handheld_gripper",
+"dof_captured": 14.0,
+"n_cameras": 2.0,
 "rate_hz": 72.0,
+"latency_ms": null,
+"mass_kg": null,
+"price_usd": null,
+"family": "ViTaMIn",
+"country": "CN",
+"camera": null,
+"tracking": "Unified bimanual 6-DoF Meta Quest 3 controllers (eliminates SLAM drift)",
+"sensors": "DuoTact compliant visuotactile fingers reconstructing 3D deformation point clouds",
+"output": "Zarr",
+"robots": null,
+"open_source": "yes (code + hardware setup)",
+"price_route": null,
+"price_date": null,
+"price_orig": null,
+"price_currency_orig": null,
+"notes": "Bimanual visuo-tactile handheld interface using Meta Quest 3 controllers + DuoTact compliant sensors (arXiv:2511.05858). The Quest controllers report position at 72 Hz. The video and touch cameras run at 30 Hz.",
 "sources": [
-{
-"url": "https://arxiv.org/pdf/2511.05858#page=5",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
 {
 "url": "https://arxiv.org/html/2511.05858v2",
 "kind": "paper",
@@ -14965,38 +15123,19 @@
 "kind": "repo",
 "accessed": "2026-12-17",
 "drop": "gemini_1_handheld_20261217"
+},
+{
+"url": "https://arxiv.org/pdf/2511.05858#page=5",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
 }
 ],
 "field_src": {
-"rate_hz": 0,
-"dof_captured": 1,
-"n_cameras": 1
+"dof_captured": 0,
+"n_cameras": 0,
+"rate_hz": 2
 },
-"notes": "Bimanual visuo-tactile handheld interface using Meta Quest 3 controllers + DuoTact compliant sensors (arXiv:2511.05858). The Quest controllers report position at 72 Hz. The video and touch cameras run at 30 Hz.",
-"flags": [
-"rate:position_tracking_rate"
-],
-"id": "vitamin_b_handheld",
-"name": "ViTaMIn-B",
-"vendor": "Tsinghua / Berkeley",
-"category": "handheld_gripper",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"gemini_1_handheld_20261217"
-],
-"dof_captured": 14.0,
-"filled_by": {
-"dof_captured": "gemini_1_handheld_20261217",
-"n_cameras": "gemini_1_handheld_20261217"
-},
-"n_cameras": 2.0,
-"family": "ViTaMIn",
-"country": "CN",
-"tracking": "Unified bimanual 6-DoF Meta Quest 3 controllers (eliminates SLAM drift)",
-"sensors": "DuoTact compliant visuotactile fingers reconstructing 3D deformation point clouds",
-"output": "Zarr",
-"open_source": "yes (code + hardware setup)",
-"seller_role": "maker",
 "images": [
 {
 "url": "https://arxiv.org/html/2511.05858v2/data_collection_device.png",
@@ -15004,6 +15143,28 @@
 "kind": "product"
 }
 ],
+"flags": [
+"rate:position_tracking_rate"
+],
+"related": [],
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"gemini_1_handheld_20261217"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Bimanual visuo-tactile handheld interface using Meta Quest 3 controllers + DuoTact compliant sensors (arXiv:2511.05858).",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"filled_by": {
+"rate_hz": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 3
 },
@@ -15063,53 +15224,51 @@
 "co": "Tsinghua / Berkeley"
 },
 {
-"mass_kg": 1.96,
-"sources": [
-{
-"url": "https://arxiv.org/pdf/2504.06156#page=3",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
-{
-"url": "https://arxiv.org/html/2504.06156v2",
-"kind": "paper",
-"accessed": "2026-12-17",
-"drop": "gemini_1_handheld_20261217"
-}
-],
-"field_src": {
-"mass_kg": 0,
-"dof_captured": 1,
-"n_cameras": 1,
-"rate_hz": 1
-},
-"notes": "Embodiment-free visuo-tactile handheld gripper pairing AllTact compliant tactile fingers with GoPro 60 fps RGB (arXiv:2504.06156). The whole handheld gripper weighs about 1.96 kg.",
-"flags": [
-"mass:authors_say_approximately"
-],
 "id": "vitamin_handheld",
-"name": "ViTaMIn",
 "vendor": "Tsinghua / ViTaMIn",
+"maker": null,
+"seller_role": "maker",
+"name": "ViTaMIn",
 "category": "handheld_gripper",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"gemini_1_handheld_20261217"
-],
 "dof_captured": 7.0,
-"filled_by": {
-"dof_captured": "gemini_1_handheld_20261217",
-"n_cameras": "gemini_1_handheld_20261217",
-"rate_hz": "gemini_1_handheld_20261217"
-},
 "n_cameras": 2.0,
 "rate_hz": 60.0,
+"latency_ms": null,
+"mass_kg": 1.96,
+"price_usd": null,
 "family": "ViTaMIn",
 "country": "CN",
 "camera": "GoPro Hero 10 155 deg fisheye (2704x2028 @ 60 fps) + tactile sync camera",
 "tracking": "GoPro IMU + ArUco SLAM",
 "sensors": "Dual compliant AllTact Fin-Ray visuotactile sensors",
-"seller_role": "maker",
+"output": null,
+"robots": null,
+"open_source": null,
+"price_route": null,
+"price_date": null,
+"price_orig": null,
+"price_currency_orig": null,
+"notes": "Embodiment-free visuo-tactile handheld gripper pairing AllTact compliant tactile fingers with GoPro 60 fps RGB (arXiv:2504.06156). The whole handheld gripper weighs about 1.96 kg.",
+"sources": [
+{
+"url": "https://arxiv.org/html/2504.06156v2",
+"kind": "paper",
+"accessed": "2026-12-17",
+"drop": "gemini_1_handheld_20261217"
+},
+{
+"url": "https://arxiv.org/pdf/2504.06156#page=3",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
+}
+],
+"field_src": {
+"dof_captured": 0,
+"n_cameras": 0,
+"rate_hz": 0,
+"mass_kg": 1
+},
 "images": [
 {
 "url": "https://arxiv.org/html/2504.06156v2/system-8.0.png",
@@ -15117,6 +15276,28 @@
 "kind": "product"
 }
 ],
+"flags": [
+"mass:authors_say_approximately"
+],
+"related": [],
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"gemini_1_handheld_20261217"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Embodiment-free visuo-tactile handheld gripper pairing AllTact compliant tactile fingers with GoPro 60 fps RGB (arXiv:2504.06156).",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"filled_by": {
+"mass_kg": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 4
 },
@@ -15583,7 +15764,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Values come from a reseller's page."
 ],
 "work_notes": null,
@@ -16193,57 +16374,63 @@
 "co": "CMU (OmniH2O)"
 },
 {
+"id": "elephant_myarm_c650",
+"vendor": "Elephant Robotics",
+"maker": null,
+"seller_role": "maker",
+"vendor_id": "elephant-robotics",
+"name": "myArm C650",
+"category": "leader_arm",
+"dof_captured": 7.0,
+"n_cameras": null,
+"rate_hz": 50.0,
+"latency_ms": null,
 "mass_kg": 1.8,
+"price_usd": 859.0,
+"family": "myArm M&C",
+"country": "CN",
+"camera": null,
+"tracking": null,
+"sensors": "6-DOF joint encoders + fingertip controller + 2 smart buttons",
+"output": null,
+"robots": "Elephant myArm M750",
+"open_source": null,
+"price_route": "direct_shop",
+"price_date": "2026-12-17",
+"price_orig": null,
+"price_currency_orig": null,
+"notes": null,
 "sources": [
-{
-"url": "https://docs.elephantrobotics.com/docs/myarm-MC-embodied-en/2-ProductInformation/2-ProductParameters/2-ProductParameters.html",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
 {
 "url": "https://shop.elephantrobotics.com/products/myarm-c650",
 "kind": "shop",
 "accessed": "2026-12-17",
 "drop": "gemini_2_leader-arms_20261217"
+},
+{
+"url": "https://docs.elephantrobotics.com/docs/myarm-MC-embodied-en/2-ProductInformation/2-ProductParameters/2-ProductParameters.html",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
 }
 ],
 "field_src": {
-"mass_kg": 0,
-"dof_captured": 1,
-"rate_hz": 1,
-"price_usd": 1
+"dof_captured": 0,
+"rate_hz": 0,
+"price_usd": 0,
+"mass_kg": 1
 },
-"notes": "The maker's manual gives a weight of 1.8 kg.",
+"images": [
+{
+"url": "https://cdn.shopify.com/s/files/1/0055/1826/2358/files/myArm-C650.jpg?v=1788246929",
+"page": "https://shop.elephantrobotics.com/products/myarm-c650",
+"kind": "product"
+}
+],
 "flags": [
 "doubt:mass_kg",
 "mass:some_shops_say_1.95_kg"
 ],
-"id": "elephant_myarm_c650",
-"name": "myArm C650",
-"vendor": "Elephant Robotics",
-"work_notes": "Shops (ThinkRobotics, Openelab) show 1.95 kg in search summaries; their pages and the maker's shop refused (403).",
-"category": "leader_arm",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"gemini_2_leader-arms_20261217"
-],
-"dof_captured": 7.0,
-"filled_by": {
-"dof_captured": "gemini_2_leader-arms_20261217",
-"rate_hz": "gemini_2_leader-arms_20261217",
-"price_usd": "gemini_2_leader-arms_20261217"
-},
-"rate_hz": 50.0,
-"price_usd": 859.0,
-"family": "myArm M&C",
-"country": "CN",
-"sensors": "6-DOF joint encoders + fingertip controller + 2 smart buttons",
-"robots": "Elephant myArm M750",
-"price_route": "direct_shop",
-"price_date": "2026-12-17",
-"seller_role": "maker",
-"vendor_id": "elephant-robotics",
 "related": [
 {
 "lib": "arms",
@@ -16253,13 +16440,13 @@
 "id": "elephant_myarm_m750"
 }
 ],
-"images": [
-{
-"url": "https://cdn.shopify.com/s/files/1/0055/1826/2358/files/myArm-C650.jpg?v=1788246929",
-"page": "https://shop.elephantrobotics.com/products/myarm-c650",
-"kind": "product"
-}
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"gemini_2_leader-arms_20261217"
 ],
+"filled_by": {
+"mass_kg": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 477.22,
 "usd_per_dof": 122.7,
@@ -16317,12 +16504,50 @@
 "Mass is doubtful.",
 "Mass: some shops say 1.95 kg."
 ],
+"work_notes": "Universal 6-DOF leader collector (expandable to 7 DOF) outputting joint angles or endpoint coordinates at 50 Hz.",
 "fame": 28,
 "co": "Elephant Robotics"
 },
 {
+"id": "enactic_openarm_ker",
+"vendor": "Enactic",
+"maker": null,
+"seller_role": "maker",
+"vendor_id": "enactic",
+"name": "OpenArm KER (Kinematic Equivalent Replica)",
+"category": "leader_arm",
+"dof_captured": 7.0,
+"n_cameras": null,
 "rate_hz": 250.0,
+"latency_ms": null,
+"mass_kg": 1.7,
+"price_usd": null,
+"family": "OpenArm",
+"country": "JP",
+"camera": null,
+"tracking": "70%-scale motorless CFRP/aluminum leader arm with TLE5012B 15-bit magnetic encoders",
+"sensors": null,
+"output": null,
+"robots": "Enactic OpenArm 2.0",
+"open_source": "yes (CERN-OHL-S v2 CAD + BOM)",
+"price_route": null,
+"price_date": null,
+"price_orig": null,
+"price_currency_orig": null,
+"notes": "1.7 kg passive kinematic equivalent replica with zero retargeting required for OpenArm 2.0. The arm sends its joint angles to the computer about 250 times a second.",
 "sources": [
+{
+"url": "https://docs.openarm.dev/hardware/openarm-ker/general",
+"kind": "docs",
+"accessed": "2026-12-17",
+"drop": "gemini_2_leader-arms_20261217"
+},
+{
+"url": "https://github.com/enactic/openarm",
+"kind": "repo",
+"accessed": "2026-12-17",
+"drop": "gemini_2_leader-arms_20261217"
+},
 {
 "url": "https://github.com/enactic/dora-openarm-data-collection/blob/main/dataflow.yaml",
 "kind": "repo",
@@ -16340,48 +16565,21 @@
 "kind": "repo",
 "accessed": "2026-12-23",
 "drop": "chatgpt_n_collectors-fill_20261223"
-},
-{
-"url": "https://docs.openarm.dev/hardware/openarm-ker/general",
-"kind": "docs",
-"accessed": "2026-12-17",
-"drop": "gemini_2_leader-arms_20261217"
-},
-{
-"url": "https://github.com/enactic/openarm",
-"kind": "repo",
-"accessed": "2026-12-17",
-"drop": "gemini_2_leader-arms_20261217"
 }
 ],
 "field_src": {
-"rate_hz": 0,
-"dof_captured": 3,
-"mass_kg": 3
+"dof_captured": 0,
+"mass_kg": 0,
+"rate_hz": 2
 },
-"notes": "1.7 kg passive kinematic equivalent replica with zero retargeting required for OpenArm 2.0. The arm sends its joint angles to the computer about 250 times a second.",
-"flags": [],
-"id": "enactic_openarm_ker",
-"name": "OpenArm KER (Kinematic Equivalent Replica)",
-"vendor": "Enactic",
-"category": "leader_arm",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"gemini_2_leader-arms_20261217"
+"images": [
+{
+"url": "https://docs.openarm.dev/assets/images/openarm-ker-4cc8f7e80484702d6c9f4d2e4990fd62.png",
+"page": "https://docs.openarm.dev/hardware/openarm-ker/general",
+"kind": "product"
+}
 ],
-"dof_captured": 7.0,
-"filled_by": {
-"dof_captured": "gemini_2_leader-arms_20261217",
-"mass_kg": "gemini_2_leader-arms_20261217"
-},
-"mass_kg": 1.7,
-"family": "OpenArm",
-"country": "JP",
-"tracking": "70%-scale motorless CFRP/aluminum leader arm with TLE5012B 15-bit magnetic encoders",
-"robots": "Enactic OpenArm 2.0",
-"open_source": "yes (CERN-OHL-S v2 CAD + BOM)",
-"seller_role": "maker",
-"vendor_id": "enactic",
+"flags": [],
 "related": [
 {
 "lib": "arms",
@@ -16391,13 +16589,24 @@
 "id": "enactic_openarm"
 }
 ],
-"images": [
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"gemini_2_leader-arms_20261217"
+],
+"superseded": [
 {
-"url": "https://docs.openarm.dev/assets/images/openarm-ker-4cc8f7e80484702d6c9f4d2e4990fd62.png",
-"page": "https://docs.openarm.dev/hardware/openarm-ker/general",
-"kind": "product"
+"field": "notes",
+"was": "1.7 kg passive kinematic equivalent replica with zero retargeting required for OpenArm 2.0.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
 }
 ],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"filled_by": {
+"rate_hz": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 3
 },
@@ -17256,7 +17465,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "The photo shows the series, not this exact model."
 ],
 "work_notes": null,
@@ -17510,48 +17719,43 @@
 "co": "Galaxea"
 },
 {
-"rate_hz": 50.0,
+"id": "google_deepmind_aloha_2",
+"vendor": "Google DeepMind / Stanford",
+"name": "ALOHA 2",
+"category": "leader_arm",
+"seller_role": "maker",
+"dof_captured": 14.0,
+"country": "US",
+"family": "ALOHA",
+"tracking": "Joint encoders in the leader arms",
+"robots": "Two ViperX 300 6DOF follower arms",
+"camera": "RealSense D405 cameras",
+"open_source": true,
 "sources": [
-{
-"url": "https://aloha-2.github.io/assets/aloha2.pdf#page=6",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
 {
 "url": "https://arxiv.org/html/2405.02292",
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-collectors_20261222"
+},
+{
+"url": "https://aloha-2.github.io/assets/aloha2.pdf#page=6",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
 }
 ],
 "field_src": {
-"rate_hz": 0,
-"dof_captured": 1
+"dof_captured": 0,
+"rate_hz": 1
 },
-"notes": "Google DeepMind's sturdier version of the Stanford ALOHA station, used to collect data at scale. Smoother scissor-free leader grips, springs that carry the leader arms' weight and smaller cameras. All drawings and a simulation model are public. Both leader and follower joint positions are recorded at 50 Hz.",
-"flags": [
-"derived:dof_captured"
+"images": [
+{
+"url": "https://arxiv.org/html/2405.02292v1/figure1.png",
+"page": "https://arxiv.org/html/2405.02292",
+"kind": "product"
+}
 ],
-"id": "google_deepmind_aloha_2",
-"name": "ALOHA 2",
-"vendor": "Google DeepMind / Stanford",
-"category": "leader_arm",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"claude_n_famous-collectors_20261222"
-],
-"dof_captured": 14.0,
-"filled_by": {
-"dof_captured": "claude_n_famous-collectors_20261222"
-},
-"family": "ALOHA",
-"country": "US",
-"camera": "RealSense D405 cameras",
-"tracking": "Joint encoders in the leader arms",
-"robots": "Two ViperX 300 6DOF follower arms",
-"open_source": true,
-"seller_role": "maker",
 "related": [
 {
 "lib": "arms",
@@ -17562,13 +17766,29 @@
 "source": "https://arxiv.org/html/2405.02292"
 }
 ],
-"images": [
+"flags": [
+"derived:dof_captured"
+],
+"notes": "Google DeepMind's sturdier version of the Stanford ALOHA station, used to collect data at scale. Smoother scissor-free leader grips, springs that carry the leader arms' weight and smaller cameras. All drawings and a simulation model are public. Both leader and follower joint positions are recorded at 50 Hz.",
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"claude_n_famous-collectors_20261222"
+],
+"superseded": [
 {
-"url": "https://arxiv.org/html/2405.02292v1/figure1.png",
-"page": "https://arxiv.org/html/2405.02292",
-"kind": "product"
+"field": "notes",
+"was": "Google DeepMind's sturdier version of the Stanford ALOHA station, used to collect data at scale. Smoother scissor-free leader grips, springs that carry the leader arms' weight and smaller cameras. All drawings and a simulation model are public.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
 }
 ],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"rate_hz": 50.0,
+"filled_by": {
+"rate_hz": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 2
 },
@@ -17621,7 +17841,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 0
@@ -18353,7 +18573,7 @@
 ],
 "doubts": [
 "Axes counted: joints of the BIG YAM arm it copies.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Mass: store net weight.",
 "Values come from a reseller's page."
 ],
@@ -18599,7 +18819,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Mass: store net weight.",
 "Values come from a reseller's page."
 ],
@@ -19296,7 +19516,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 0
@@ -20694,14 +20914,12 @@
 "co": "Stanford Mobile ALOHA"
 },
 {
-"rate_hz": 10.0,
+"id": "stanford_joylo_brs",
+"vendor": "Stanford SVL (BEHAVIOR Robot Suite)",
+"name": "JoyLo Whole-Body Leader Interface",
+"category": "leader_arm",
+"seller_role": "maker",
 "sources": [
-{
-"url": "https://behavior-robot-suite.github.io/assets/pdf/brs_paper.pdf#page=29",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
 {
 "url": "https://behavior-robot-suite.github.io/",
 "kind": "product",
@@ -20719,29 +20937,20 @@
 "kind": "product",
 "accessed": "2026-12-18",
 "drop": "gemini_n_open-designs_20261218"
+},
+{
+"url": "https://behavior-robot-suite.github.io/assets/pdf/brs_paper.pdf#page=29",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
 }
 ],
 "field_src": {
-"rate_hz": 0,
-"dof_captured": 2,
-"n_cameras": 2,
-"price_usd": 2
+"dof_captured": 1,
+"n_cameras": 1,
+"price_usd": 1,
+"rate_hz": 3
 },
-"notes": "Published BOM = $499.50 ($382.40 for 16x XL330-M288-T + $70 Joy-Con + $32.10 U2D2 + $15 PLA/PSU); controls 16 upper-body/torso joints + mobile base axes. Demonstrations are recorded at 10 Hz while the robot itself is controlled at 100 Hz.",
-"flags": [
-"derived:dof_captured",
-"rate:rate_the_data_is_recorded_at"
-],
-"id": "stanford_joylo_brs",
-"name": "JoyLo Whole-Body Leader Interface",
-"vendor": "Stanford SVL (BEHAVIOR Robot Suite)",
-"category": "leader_arm",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"claude_n_famous-collectors_20261222",
-"gemini_n_open-designs_20261218"
-],
-"seller_role": "maker",
 "images": [
 {
 "url": "https://behavior-robot-suite.github.io/assets/img/system_overview.png",
@@ -20749,11 +20958,22 @@
 "kind": "product"
 }
 ],
+"flags": [
+"derived:dof_captured",
+"rate:rate_the_data_is_recorded_at"
+],
+"notes": "Published BOM = $499.50 ($382.40 for 16x XL330-M288-T + $70 Joy-Con + $32.10 U2D2 + $15 PLA/PSU); controls 16 upper-body/torso joints + mobile base axes. Demonstrations are recorded at 10 Hz while the robot itself is controlled at 100 Hz.",
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"claude_n_famous-collectors_20261222",
+"gemini_n_open-designs_20261218"
+],
 "dof_captured": 18.0,
 "filled_by": {
 "dof_captured": "gemini_n_open-designs_20261218",
 "n_cameras": "gemini_n_open-designs_20261218",
-"price_usd": "gemini_n_open-designs_20261218"
+"price_usd": "gemini_n_open-designs_20261218",
+"rate_hz": "chatgpt_n_collectors-fill_20261223"
 },
 "n_cameras": 0.0,
 "price_usd": 499.5,
@@ -20775,6 +20995,18 @@
 "source": "https://github.com/behavior-robot-suite/brs-ctrl"
 }
 ],
+"superseded": [
+{
+"field": "notes",
+"was": "Published BOM = $499.50 ($382.40 for 16x XL330-M288-T + $70 Joy-Con + $32.10 U2D2 + $15 PLA/PSU); controls 16 upper-body/torso joints + mobile base axes.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"rate_hz": 10.0,
 "derived": {
 "usd_per_dof": 27.8,
 "n_fields": 4
@@ -20828,7 +21060,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Rate: rate the data is recorded at."
 ],
 "work_notes": null,
@@ -21193,7 +21425,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 56,
@@ -22097,55 +22329,42 @@
 "co": "Waveshare"
 },
 {
+"id": "waveshare_roarm_m3_s_leader",
+"vendor": "Waveshare",
+"maker": null,
+"seller_role": "maker",
+"name": "RoArm-M3-S 5+1 DOF Leader Teleop Arm",
+"family": "RoArm-M3",
+"country": "CN",
+"category": "leader_arm",
+"dof_captured": 6.0,
+"n_cameras": 0.0,
+"camera": null,
+"rate_hz": null,
+"latency_ms": null,
+"tracking": "6x ST3215 12-bit magnetic serial-bus servo encoders over ESP-NOW / USB",
+"sensors": "12-bit magnetic absolute encoders",
 "mass_kg": 0.9735,
+"output": "LeRobot / ROS 2 / ESP-NOW wireless leader-follower JSON",
+"robots": "Waveshare RoArm-M3-S / RoArm-M3-Pro Follower",
+"open_source": true,
+"price_usd": 299.99,
+"price_date": "2026-12-18",
+"price_route": "card",
 "sources": [
-{
-"url": "https://www.waveshare.com/product/robotics/roarm-m3.htm",
-"kind": "product",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
 {
 "url": "https://www.waveshare.com/roarm-m3-s.htm",
 "kind": "store",
 "accessed": "2026-12-18",
 "drop": "gemini_n_shops_20261218"
+},
+{
+"url": "https://www.waveshare.com/product/robotics/roarm-m3.htm",
+"kind": "product",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
 }
 ],
-"field_src": {
-"mass_kg": 0,
-"dof_captured": 1,
-"n_cameras": 1,
-"price_usd": 1
-},
-"notes": "Direct card checkout at waveshare.com ($299.99 single 5+1 DOF arm supporting LeRobot leader-follower teleoperation). The arm weighs 973.5 g, give or take 15 g. The clamp that fixes it to a table edge adds about 290 g.",
-"flags": [],
-"id": "waveshare_roarm_m3_s_leader",
-"name": "RoArm-M3-S 5+1 DOF Leader Teleop Arm",
-"vendor": "Waveshare",
-"category": "leader_arm",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"gemini_n_shops_20261218"
-],
-"dof_captured": 6.0,
-"filled_by": {
-"dof_captured": "gemini_n_shops_20261218",
-"n_cameras": "gemini_n_shops_20261218",
-"price_usd": "gemini_n_shops_20261218"
-},
-"n_cameras": 0.0,
-"price_usd": 299.99,
-"family": "RoArm-M3",
-"country": "CN",
-"tracking": "6x ST3215 12-bit magnetic serial-bus servo encoders over ESP-NOW / USB",
-"sensors": "12-bit magnetic absolute encoders",
-"output": "LeRobot / ROS 2 / ESP-NOW wireless leader-follower JSON",
-"robots": "Waveshare RoArm-M3-S / RoArm-M3-Pro Follower",
-"open_source": true,
-"price_route": "card",
-"price_date": "2026-12-18",
-"seller_role": "maker",
 "images": [
 {
 "url": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/r/o/roarm-m3-s-1.jpg",
@@ -22153,6 +22372,33 @@
 "kind": "product"
 }
 ],
+"flags": [],
+"notes": "Direct card checkout at waveshare.com ($299.99 single 5+1 DOF arm supporting LeRobot leader-follower teleoperation). The arm weighs 973.5 g, give or take 15 g. The clamp that fixes it to a table edge adds about 290 g.",
+"related": [],
+"field_src": {
+"dof_captured": 0,
+"n_cameras": 0,
+"price_usd": 0,
+"mass_kg": 1
+},
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"gemini_n_shops_20261218"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Direct card checkout at waveshare.com ($299.99 single 5+1 DOF arm supporting LeRobot leader-follower teleoperation).",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"filled_by": {
+"mass_kg": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 308.16,
 "usd_per_dof": 50.0,
@@ -22539,7 +22785,7 @@
 ],
 "doubts": [
 "Axes counted: 22 joints with 3 axes each in the Xsens body model.",
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 70,
@@ -22650,7 +22896,7 @@
 ],
 "doubts": [
 "Axes counted: 22 joints with 3 axes each in the Xsens body model.",
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 70,
@@ -22781,7 +23027,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 70,
@@ -22877,7 +23123,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 70,
@@ -23002,7 +23248,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 56,
@@ -23218,7 +23464,7 @@
 ],
 "doubts": [
 "Rate: maker says 400 Hz or more.",
-"Rate hz read from a picture of the spec sheet, not from text."
+"Sampling rate read from a picture of the spec sheet, not from text."
 ],
 "work_notes": null,
 "fame": 56,
@@ -23342,7 +23588,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 56,
@@ -27901,54 +28147,40 @@
 "fame": 0
 },
 {
-"mass_kg": 0.7,
-"sources": [
-{
-"url": "https://cdn-content.qualisys.com/2026/10/PI_Miqus_Hybrid.pdf#page=2",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
-{
-"url": "https://www.qualisys.com/cameras/miqus-hybrid/",
-"kind": "product",
-"accessed": "2026-12-22",
-"drop": "claude_n_round2-collectors_20261222"
-}
-],
-"field_src": {
-"mass_kg": 0,
-"n_cameras": 1,
-"rate_hz": 1
-},
-"notes": "One camera that either follows markers or films in colour, so people can be tracked with or without a suit using the same set-up. Several are needed. The camera weighs 700 g.",
-"flags": [
-"out_of_scope:general_motion_capture_camera",
-"rate:marker_mode,_85_hz_in_full_hd_colour_video"
-],
 "id": "qualisys_miqus_hybrid",
-"name": "Miqus Hybrid",
 "vendor": "Qualisys",
+"name": "Miqus Hybrid",
 "category": "mocap",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"claude_n_round2-collectors_20261222"
-],
+"seller_role": "maker",
 "n_cameras": 1.0,
-"filled_by": {
-"n_cameras": "claude_n_round2-collectors_20261222",
-"rate_hz": "claude_n_round2-collectors_20261222"
-},
 "rate_hz": 340.0,
 "family": "Miqus",
-"country": "SE",
 "camera": "2 MP colour (1920 x 1088), 61 x 37 degree view",
+"country": "SE",
 "tracking": "Optical, markers or markerless video",
 "output": "Qualisys Track Manager, real-time SDK",
 "robots": "Any, through the real-time protocol",
 "open_source": false,
 "price_route": "rfq",
-"seller_role": "maker",
+"sources": [
+{
+"url": "https://www.qualisys.com/cameras/miqus-hybrid/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_round2-collectors_20261222"
+},
+{
+"url": "https://cdn-content.qualisys.com/2026/10/PI_Miqus_Hybrid.pdf#page=2",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
+}
+],
+"field_src": {
+"n_cameras": 0,
+"rate_hz": 0,
+"mass_kg": 1
+},
 "images": [
 {
 "url": "https://cdn-content.qualisys.com/2020/09/miqus-hybrid-45-view.jpg",
@@ -27961,6 +28193,30 @@
 "kind": "product"
 }
 ],
+"flags": [
+"out_of_scope:general_motion_capture_camera",
+"rate:marker_mode,_85_hz_in_full_hd_colour_video"
+],
+"notes": "One camera that either follows markers or films in colour, so people can be tracked with or without a suit using the same set-up. Several are needed. The camera weighs 700 g.",
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"claude_n_round2-collectors_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "One camera that either follows markers or films in colour, so people can be tracked with or without a suit using the same set-up. Several are needed.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"mass_kg": 0.7,
+"filled_by": {
+"mass_kg": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 3
 },
@@ -28483,7 +28739,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Mass worked out from other published figures."
 ],
 "work_notes": null,
@@ -28613,7 +28869,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 56,
@@ -28734,7 +28990,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 86,
@@ -28996,8 +29252,8 @@
 }
 ],
 "doubts": [
-"Sources disagree on rate hz (60.0 vs 30.0).",
-"Dof captured worked out from other published figures."
+"Sources disagree on sampling rate (60.0 vs 30.0).",
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 42,
@@ -29126,63 +29382,54 @@
 ],
 "doubts": [
 "Axes counted: 15 sensors with three rotations each.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Latency read from a picture of the spec sheet, not from text.",
-"Rate hz read from a picture of the spec sheet, not from text."
+"Sampling rate read from a picture of the spec sheet, not from text."
 ],
 "work_notes": null,
 "fame": 56,
 "co": "Unitree"
 },
 {
-"mass_kg": 2.87,
-"sources": [
-{
-"url": "https://help.vicon.com/download/attachments/1746862/Vicon%20Valkyrie%20Reference%20Guide.pdf#page=112",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
-{
-"url": "https://www.vicon.com/hardware/cameras/valkyrie/",
-"kind": "product",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-collectors_20261222"
-}
-],
-"field_src": {
-"mass_kg": 0,
-"n_cameras": 1,
-"rate_hz": 1
-},
-"notes": "Vicon's top camera line. This one records 16.1 megapixels at 240 frames a second at full size. One camera of an optical marker system; several are needed. The 2.87 kg includes the ring of infrared lights but not the lens.",
-"flags": [
-"image:series_level",
-"out_of_scope:general_motion_capture_camera"
-],
 "id": "vicon_valkyrie_vk16",
-"name": "Valkyrie VK16",
 "vendor": "Vicon",
+"name": "Valkyrie VK16",
 "category": "mocap",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"claude_n_famous-collectors_20261222"
-],
+"seller_role": "maker",
 "n_cameras": 1.0,
-"filled_by": {
-"n_cameras": "claude_n_famous-collectors_20261222",
-"rate_hz": "claude_n_famous-collectors_20261222"
-},
 "rate_hz": 240.0,
-"family": "Valkyrie",
 "country": "GB",
+"family": "Valkyrie",
 "camera": "16.1 MP infrared",
 "tracking": "Optical, reflective markers",
 "output": "Vicon Tracker, Nexus, Shogun",
 "robots": "Any, through Vicon Tracker",
 "open_source": false,
 "price_route": "rfq",
-"seller_role": "maker",
+"sources": [
+{
+"url": "https://www.vicon.com/hardware/cameras/valkyrie/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-collectors_20261222"
+},
+{
+"url": "https://help.vicon.com/download/attachments/1746862/Vicon%20Valkyrie%20Reference%20Guide.pdf#page=112",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
+}
+],
+"field_src": {
+"n_cameras": 0,
+"rate_hz": 0,
+"mass_kg": 1
+},
+"flags": [
+"image:series_level",
+"out_of_scope:general_motion_capture_camera"
+],
+"notes": "Vicon's top camera line. This one records 16.1 megapixels at 240 frames a second at full size. One camera of an optical marker system; several are needed. The 2.87 kg includes the ring of infrared lights but not the lens.",
 "images": [
 {
 "url": "https://www.vicon.com/wp-content/uploads/2022/07/Valkyrie_Flat_Right_Angle_10K_V2.png",
@@ -29190,6 +29437,25 @@
 "kind": "product"
 }
 ],
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"claude_n_famous-collectors_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Vicon's top camera line. This one records 16.1 megapixels at 240 frames a second at full size. One camera of an optical marker system; several are needed.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"mass_kg": 2.87,
+"filled_by": {
+"mass_kg": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 3
 },
@@ -29250,54 +29516,45 @@
 "co": "Vicon"
 },
 {
-"mass_kg": 2.87,
-"sources": [
-{
-"url": "https://help.vicon.com/download/attachments/1746862/Vicon%20Valkyrie%20Reference%20Guide.pdf#page=107",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
-{
-"url": "https://www.vicon.com/hardware/cameras/valkyrie/",
-"kind": "product",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-collectors_20261222"
-}
-],
-"field_src": {
-"mass_kg": 0,
-"n_cameras": 1,
-"rate_hz": 1
-},
-"notes": "Vicon's top camera line. This one records 26.2 megapixels at 150 frames a second at full size. One camera of an optical marker system; several are needed. The 2.87 kg includes the ring of infrared lights but not the lens.",
-"flags": [
-"image:series_level",
-"out_of_scope:general_motion_capture_camera"
-],
 "id": "vicon_valkyrie_vk26",
-"name": "Valkyrie VK26",
 "vendor": "Vicon",
+"name": "Valkyrie VK26",
 "category": "mocap",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"claude_n_famous-collectors_20261222"
-],
+"seller_role": "maker",
 "n_cameras": 1.0,
-"filled_by": {
-"n_cameras": "claude_n_famous-collectors_20261222",
-"rate_hz": "claude_n_famous-collectors_20261222"
-},
 "rate_hz": 150.0,
-"family": "Valkyrie",
 "country": "GB",
+"family": "Valkyrie",
 "camera": "26.2 MP infrared",
 "tracking": "Optical, reflective markers",
 "output": "Vicon Tracker, Nexus, Shogun",
 "robots": "Any, through Vicon Tracker",
 "open_source": false,
 "price_route": "rfq",
-"seller_role": "maker",
+"sources": [
+{
+"url": "https://www.vicon.com/hardware/cameras/valkyrie/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-collectors_20261222"
+},
+{
+"url": "https://help.vicon.com/download/attachments/1746862/Vicon%20Valkyrie%20Reference%20Guide.pdf#page=107",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
+}
+],
+"field_src": {
+"n_cameras": 0,
+"rate_hz": 0,
+"mass_kg": 1
+},
+"flags": [
+"image:series_level",
+"out_of_scope:general_motion_capture_camera"
+],
+"notes": "Vicon's top camera line. This one records 26.2 megapixels at 150 frames a second at full size. One camera of an optical marker system; several are needed. The 2.87 kg includes the ring of infrared lights but not the lens.",
 "images": [
 {
 "url": "https://www.vicon.com/wp-content/uploads/2022/07/Valkyrie_Flat_Right_Angle_10K_V2.png",
@@ -29305,6 +29562,25 @@
 "kind": "product"
 }
 ],
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"claude_n_famous-collectors_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Vicon's top camera line. This one records 26.2 megapixels at 150 frames a second at full size. One camera of an optical marker system; several are needed.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"mass_kg": 2.87,
+"filled_by": {
+"mass_kg": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 3
 },
@@ -29365,54 +29641,45 @@
 "co": "Vicon"
 },
 {
-"mass_kg": 2.87,
-"sources": [
-{
-"url": "https://help.vicon.com/download/attachments/1746862/Vicon%20Valkyrie%20Reference%20Guide.pdf#page=122",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
-{
-"url": "https://www.vicon.com/hardware/cameras/valkyrie/",
-"kind": "product",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-collectors_20261222"
-}
-],
-"field_src": {
-"mass_kg": 0,
-"n_cameras": 1,
-"rate_hz": 1
-},
-"notes": "Vicon's top camera line. This one records 6.1 megapixels at 720 frames a second at full size. One camera of an optical marker system; several are needed. The 2.87 kg includes the ring of infrared lights but not the lens.",
-"flags": [
-"image:series_level",
-"out_of_scope:general_motion_capture_camera"
-],
 "id": "vicon_valkyrie_vk6",
-"name": "Valkyrie VK6",
 "vendor": "Vicon",
+"name": "Valkyrie VK6",
 "category": "mocap",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"claude_n_famous-collectors_20261222"
-],
+"seller_role": "maker",
 "n_cameras": 1.0,
-"filled_by": {
-"n_cameras": "claude_n_famous-collectors_20261222",
-"rate_hz": "claude_n_famous-collectors_20261222"
-},
 "rate_hz": 720.0,
-"family": "Valkyrie",
 "country": "GB",
+"family": "Valkyrie",
 "camera": "6.1 MP infrared",
 "tracking": "Optical, reflective markers",
 "output": "Vicon Tracker, Nexus, Shogun",
 "robots": "Any, through Vicon Tracker",
 "open_source": false,
 "price_route": "rfq",
-"seller_role": "maker",
+"sources": [
+{
+"url": "https://www.vicon.com/hardware/cameras/valkyrie/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-collectors_20261222"
+},
+{
+"url": "https://help.vicon.com/download/attachments/1746862/Vicon%20Valkyrie%20Reference%20Guide.pdf#page=122",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
+}
+],
+"field_src": {
+"n_cameras": 0,
+"rate_hz": 0,
+"mass_kg": 1
+},
+"flags": [
+"image:series_level",
+"out_of_scope:general_motion_capture_camera"
+],
+"notes": "Vicon's top camera line. This one records 6.1 megapixels at 720 frames a second at full size. One camera of an optical marker system; several are needed. The 2.87 kg includes the ring of infrared lights but not the lens.",
 "images": [
 {
 "url": "https://www.vicon.com/wp-content/uploads/2022/07/Valkyrie_Flat_Right_Angle_10K_V2.png",
@@ -29420,6 +29687,25 @@
 "kind": "product"
 }
 ],
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"claude_n_famous-collectors_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Vicon's top camera line. This one records 6.1 megapixels at 720 frames a second at full size. One camera of an optical marker system; several are needed.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"mass_kg": 2.87,
+"filled_by": {
+"mass_kg": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 3
 },
@@ -29480,54 +29766,45 @@
 "co": "Vicon"
 },
 {
-"mass_kg": 2.87,
-"sources": [
-{
-"url": "https://help.vicon.com/download/attachments/1746862/Vicon%20Valkyrie%20Reference%20Guide.pdf#page=117",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
-{
-"url": "https://www.vicon.com/hardware/cameras/valkyrie/",
-"kind": "product",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-collectors_20261222"
-}
-],
-"field_src": {
-"mass_kg": 0,
-"n_cameras": 1,
-"rate_hz": 1
-},
-"notes": "Vicon's top camera line. This one records 8.0 megapixels at 500 frames a second at full size. One camera of an optical marker system; several are needed. The 2.87 kg includes the ring of infrared lights but not the lens.",
-"flags": [
-"image:series_level",
-"out_of_scope:general_motion_capture_camera"
-],
 "id": "vicon_valkyrie_vk8",
-"name": "Valkyrie VK8",
 "vendor": "Vicon",
+"name": "Valkyrie VK8",
 "category": "mocap",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"claude_n_famous-collectors_20261222"
-],
+"seller_role": "maker",
 "n_cameras": 1.0,
-"filled_by": {
-"n_cameras": "claude_n_famous-collectors_20261222",
-"rate_hz": "claude_n_famous-collectors_20261222"
-},
 "rate_hz": 500.0,
-"family": "Valkyrie",
 "country": "GB",
+"family": "Valkyrie",
 "camera": "8.0 MP infrared",
 "tracking": "Optical, reflective markers",
 "output": "Vicon Tracker, Nexus, Shogun",
 "robots": "Any, through Vicon Tracker",
 "open_source": false,
 "price_route": "rfq",
-"seller_role": "maker",
+"sources": [
+{
+"url": "https://www.vicon.com/hardware/cameras/valkyrie/",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-collectors_20261222"
+},
+{
+"url": "https://help.vicon.com/download/attachments/1746862/Vicon%20Valkyrie%20Reference%20Guide.pdf#page=117",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
+}
+],
+"field_src": {
+"n_cameras": 0,
+"rate_hz": 0,
+"mass_kg": 1
+},
+"flags": [
+"image:series_level",
+"out_of_scope:general_motion_capture_camera"
+],
+"notes": "Vicon's top camera line. This one records 8.0 megapixels at 500 frames a second at full size. One camera of an optical marker system; several are needed. The 2.87 kg includes the ring of infrared lights but not the lens.",
 "images": [
 {
 "url": "https://www.vicon.com/wp-content/uploads/2022/07/Valkyrie_Flat_Right_Angle_10K_V2.png",
@@ -29535,6 +29812,25 @@
 "kind": "product"
 }
 ],
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"claude_n_famous-collectors_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Vicon's top camera line. This one records 8.0 megapixels at 500 frames a second at full size. One camera of an optical marker system; several are needed.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"mass_kg": 2.87,
+"filled_by": {
+"mass_kg": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 3
 },
@@ -30339,7 +30635,7 @@
 "doubts": [
 "Axes counted: 31 sensors with three rotations each.",
 "Delay: under 16 ms.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Rate: highest of five settings."
 ],
 "work_notes": null,
@@ -30482,7 +30778,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Price converted from another currency."
 ],
 "work_notes": null,
@@ -31142,61 +31438,17 @@
 "co": "Generalist AI"
 },
 {
-"dof_captured": 1.0,
-"sources": [
-{
-"url": "https://docs.genrobot.ai/products/das-finger-controller",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
-{
-"url": "https://www.genrobot.ai/products/finger-controller",
-"kind": "product",
-"accessed": "2026-12-22",
-"drop": "claude_n_round2-collectors_20261222"
-}
-],
-"field_src": {
-"dof_captured": 0,
-"n_cameras": 1,
-"rate_hz": 1,
-"latency_ms": 1,
-"mass_kg": 1
-},
-"notes": "Robot-side gripper matching GenRobot's DAS Fingers recorder: two long blue fingers with one very wide camera above them. Runs from 24 V and sends its picture to a Linux PC over USB. Reports one movement: how far the jaws are open.",
-"flags": [
-"delay:camera_signal",
-"derived:dof_captured",
-"out_of_scope:robot_side_gripper",
-"rate:camera_rate",
-"read_from_image:n_cameras"
-],
 "id": "genrobot_das_finger_controller",
-"name": "DAS Finger Controller",
 "vendor": "GenRobot",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"claude_n_round2-collectors_20261222"
-],
+"name": "DAS Finger Controller",
 "category": "other",
+"seller_role": "maker",
 "n_cameras": 1.0,
-"filled_by": {
-"n_cameras": "claude_n_round2-collectors_20261222",
-"rate_hz": "claude_n_round2-collectors_20261222",
-"latency_ms": "claude_n_round2-collectors_20261222",
-"mass_kg": "claude_n_round2-collectors_20261222"
-},
 "rate_hz": 30.0,
 "latency_ms": 70.0,
 "mass_kg": 0.55,
-"family": "DAS",
-"country": "CN",
 "camera": "1600 x 1296, 204 degree diagonal view",
 "robots": "Robot arms, through a PC",
-"open_source": false,
-"price_route": "rfq",
-"seller_role": "maker",
 "related": [
 {
 "lib": "collectors",
@@ -31207,6 +31459,31 @@
 "source": "https://www.genrobot.ai/products/finger-controller"
 }
 ],
+"country": "CN",
+"family": "DAS",
+"open_source": false,
+"price_route": "rfq",
+"sources": [
+{
+"url": "https://www.genrobot.ai/products/finger-controller",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_round2-collectors_20261222"
+},
+{
+"url": "https://docs.genrobot.ai/products/das-finger-controller",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
+}
+],
+"field_src": {
+"n_cameras": 0,
+"rate_hz": 0,
+"latency_ms": 0,
+"mass_kg": 0,
+"dof_captured": 1
+},
 "images": [
 {
 "url": "https://www.genrobot.ai/api/static/s3_manager?path=images/products/finger-controller/hero-01.png",
@@ -31219,6 +31496,33 @@
 "kind": "product"
 }
 ],
+"flags": [
+"delay:camera_signal",
+"derived:dof_captured",
+"out_of_scope:robot_side_gripper",
+"rate:camera_rate",
+"read_from_image:n_cameras"
+],
+"notes": "Robot-side gripper matching GenRobot's DAS Fingers recorder: two long blue fingers with one very wide camera above them. Runs from 24 V and sends its picture to a Linux PC over USB. Reports one movement: how far the jaws are open.",
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"claude_n_round2-collectors_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Robot-side gripper matching GenRobot's DAS Fingers recorder: two long blue fingers with one very wide camera above them. Runs from 24 V and sends its picture to a Linux PC over USB.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"dof_captured": 1.0,
+"filled_by": {
+"dof_captured": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 5
 },
@@ -31279,7 +31583,7 @@
 ],
 "doubts": [
 "Delay: camera signal.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Outside this library's scope (robot side gripper).",
 "Rate: camera rate.",
 "Number of cameras read from a picture of the spec sheet, not from text."
@@ -31288,57 +31592,17 @@
 "fame": 0
 },
 {
-"dof_captured": 1.0,
-"sources": [
-{
-"url": "https://docs.genrobot.ai/products/das-controller",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
-{
-"url": "https://www.genrobot.ai/products/controller",
-"kind": "product",
-"accessed": "2026-12-22",
-"drop": "claude_n_round2-collectors_20261222"
-}
-],
-"field_src": {
-"dof_captured": 0,
-"n_cameras": 1,
-"rate_hz": 1,
-"mass_kg": 1
-},
-"notes": "The robot-side twin of the handheld DAS Gripper: a gripper that bolts to a robot arm and sees and feels the same way, so skills recorded by hand carry over. It opens to 103 mm, grips with up to 2 kg and can take hard, soft or touch-sensing fingers. Reports one movement: how far the jaws are open.",
-"flags": [
-"derived:dof_captured",
-"out_of_scope:robot_side_gripper",
-"rate:camera_rate,_touch_sensing_is_50_hz"
-],
 "id": "genrobot_das_controller",
-"name": "DAS Gripper Controller",
 "vendor": "GenRobot",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"claude_n_round2-collectors_20261222"
-],
+"name": "DAS Gripper Controller",
 "category": "other",
+"seller_role": "maker",
 "n_cameras": 3.0,
-"filled_by": {
-"n_cameras": "claude_n_round2-collectors_20261222",
-"rate_hz": "claude_n_round2-collectors_20261222",
-"mass_kg": "claude_n_round2-collectors_20261222"
-},
 "rate_hz": 30.0,
 "mass_kg": 0.61,
-"family": "DAS",
-"country": "CN",
 "camera": "1 fisheye (200 degree view) and 2 wide-angle (170 degree view)",
 "sensors": "Touch sensing with 448 points, 1 mm spacing",
 "robots": "Any arm with a standard flange",
-"open_source": false,
-"price_route": "rfq",
-"seller_role": "maker",
 "related": [
 {
 "lib": "collectors",
@@ -31349,6 +31613,56 @@
 "source": "https://www.genrobot.ai/products/controller"
 }
 ],
+"country": "CN",
+"family": "DAS",
+"open_source": false,
+"price_route": "rfq",
+"sources": [
+{
+"url": "https://www.genrobot.ai/products/controller",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_round2-collectors_20261222"
+},
+{
+"url": "https://docs.genrobot.ai/products/das-controller",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
+}
+],
+"field_src": {
+"n_cameras": 0,
+"rate_hz": 0,
+"mass_kg": 0,
+"dof_captured": 1
+},
+"flags": [
+"derived:dof_captured",
+"out_of_scope:robot_side_gripper",
+"rate:camera_rate,_touch_sensing_is_50_hz"
+],
+"notes": "The robot-side twin of the handheld DAS Gripper: a gripper that bolts to a robot arm and sees and feels the same way, so skills recorded by hand carry over. It opens to 103 mm, grips with up to 2 kg and can take hard, soft or touch-sensing fingers. Reports one movement: how far the jaws are open.",
+"work_notes": "Maker page shows it only as a video and a 3-D model, so no picture. Page heading is 'DAS Controller', the menu says 'DAS Gripper Controller'.",
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"claude_n_round2-collectors_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "The robot-side twin of the handheld DAS Gripper: a gripper that bolts to a robot arm and sees and feels the same way, so skills recorded by hand carry over. It opens to 103 mm, grips with up to 2 kg and can take hard, soft or touch-sensing fingers.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"dof_captured": 1.0,
+"filled_by": {
+"dof_captured": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 4
 },
@@ -31392,11 +31706,10 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Outside this library's scope (robot side gripper).",
 "Rate: camera rate, touch sensing is 50 hz."
 ],
-"work_notes": null,
 "fame": 0
 },
 {
@@ -31493,7 +31806,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 74,
@@ -31831,14 +32144,23 @@
 "co": "ActiveUMI Team"
 },
 {
-"rate_hz": 90.0,
+"id": "apple_vision_pro_m5",
+"vendor": "Apple",
+"name": "Vision Pro (M5)",
+"category": "vr_kit",
+"seller_role": "maker",
+"n_cameras": 12.0,
+"mass_kg": 0.75,
+"latency_ms": 12.0,
+"country": "US",
+"family": "Vision Pro",
+"camera": "2 main (6.5 stereo megapixels), 6 world-facing, 4 eye tracking, plus LiDAR",
+"tracking": "Camera and LiDAR head and hand tracking",
+"sensors": "4 IMUs, LiDAR, TrueDepth camera",
+"output": "visionOS apps; WebXR",
+"robots": "Unitree G1 and H1, Fourier GR-1 and others through open software",
+"open_source": false,
 "sources": [
-{
-"url": "https://developer.apple.com/videos/play/meet-with-apple/238/",
-"kind": "product",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
 {
 "url": "https://www.apple.com/apple-vision-pro/specs/",
 "kind": "product",
@@ -31850,16 +32172,28 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-collectors_20261222"
+},
+{
+"url": "https://developer.apple.com/videos/play/meet-with-apple/238/",
+"kind": "product",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
 }
 ],
 "field_src": {
-"rate_hz": 0,
-"dof_captured": 2,
-"n_cameras": 1,
-"latency_ms": 1,
-"mass_kg": 1
+"n_cameras": 0,
+"mass_kg": 0,
+"latency_ms": 0,
+"dof_captured": 1,
+"rate_hz": 2
 },
-"notes": "A general headset whose hand tracking drives robots in Open-TeleVision, Bunny-VisionPro, Unitree's teleoperation software and others. The free VisionProTeleop app streams headset position, both wrists and 25 joints per hand. The headset weighs 750 to 800 g and the battery adds 353 g. The 12 ms delay is camera to display. The headset follows the hands at 90 Hz. Apps may record less often.",
+"images": [
+{
+"url": "https://www.apple.com/v/apple-vision-pro/l/images/specs/hero__cvgr5aj1ttsi_large_2x.jpg",
+"page": "https://www.apple.com/apple-vision-pro/specs/",
+"kind": "product"
+}
+],
 "flags": [
 "axes_counted:headset_and_two_wrists,_finger_joints_not_counted",
 "delay:camera_to_display_not_hand_tracking",
@@ -31868,40 +32202,27 @@
 "out_of_scope:general_headset_used_for_teleoperation",
 "rate:hand_tracking_rate"
 ],
-"id": "apple_vision_pro_m5",
-"name": "Vision Pro (M5)",
-"vendor": "Apple",
-"category": "vr_kit",
+"notes": "A general headset whose hand tracking drives robots in Open-TeleVision, Bunny-VisionPro, Unitree's teleoperation software and others. The free VisionProTeleop app streams headset position, both wrists and 25 joints per hand. The headset weighs 750 to 800 g and the battery adds 353 g. The 12 ms delay is camera to display. The headset follows the hands at 90 Hz. Apps may record less often.",
+"dof_captured": 18.0,
 "drops": [
 "chatgpt_n_collectors-fill_20261223",
 "claude_n_famous-collectors_20261222"
 ],
-"dof_captured": 18.0,
-"filled_by": {
-"dof_captured": "claude_n_famous-collectors_20261222",
-"n_cameras": "claude_n_famous-collectors_20261222",
-"latency_ms": "claude_n_famous-collectors_20261222",
-"mass_kg": "claude_n_famous-collectors_20261222"
-},
-"n_cameras": 12.0,
-"latency_ms": 12.0,
-"mass_kg": 0.75,
-"family": "Vision Pro",
-"country": "US",
-"camera": "2 main (6.5 stereo megapixels), 6 world-facing, 4 eye tracking, plus LiDAR",
-"tracking": "Camera and LiDAR head and hand tracking",
-"sensors": "4 IMUs, LiDAR, TrueDepth camera",
-"output": "visionOS apps; WebXR",
-"robots": "Unitree G1 and H1, Fourier GR-1 and others through open software",
-"open_source": false,
-"seller_role": "maker",
-"images": [
+"superseded": [
 {
-"url": "https://www.apple.com/v/apple-vision-pro/l/images/specs/hero__cvgr5aj1ttsi_large_2x.jpg",
-"page": "https://www.apple.com/apple-vision-pro/specs/",
-"kind": "product"
+"field": "notes",
+"was": "A general headset whose hand tracking drives robots in Open-TeleVision, Bunny-VisionPro, Unitree's teleoperation software and others. The free VisionProTeleop app streams headset position, both wrists and 25 joints per hand. The headset weighs 750 to 800 g and the battery adds 353 g. The 12 ms delay is camera to display.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
 }
 ],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"rate_hz": 90.0,
+"filled_by": {
+"rate_hz": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 5
 },
@@ -31954,7 +32275,7 @@
 "doubts": [
 "Axes counted: headset and two wrists, finger joints not counted.",
 "Delay: camera to display not hand tracking.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Number of cameras worked out from other published figures.",
 "Outside this library's scope (general headset used for teleoperation).",
 "Rate: hand tracking rate."
@@ -32211,7 +32532,7 @@
 ],
 "doubts": [
 "Axes counted: two controllers position and rotation.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Price is doubtful.",
 "Outside this library's scope (general headset used for teleoperation)."
 ],
@@ -32349,7 +32670,7 @@
 ],
 "doubts": [
 "Axes counted: two controllers position and rotation.",
-"Dof captured worked out from other published figures.",
+"Number of joints recorded worked out from other published figures.",
 "Price is doubtful.",
 "Outside this library's scope (general headset used for teleoperation)."
 ],
@@ -32607,14 +32928,20 @@
 "co": "Phospho"
 },
 {
-"mass_kg": 251.0,
+"id": "shadow_robot_teleoperation_system",
+"vendor": "Shadow Robot Company",
+"name": "Shadow Teleoperation System (Bimanual)",
+"category": "vr_kit",
+"seller_role": "maker",
+"dof_captured": 52.0,
+"country": "GB",
+"family": "Shadow Teleoperation",
+"tracking": "Magnetic gloves for the fingers, HTC Vive trackers for the arms",
+"output": "ROS",
+"robots": "Universal Robots UR10e with Shadow Dexterous Hand",
+"open_source": false,
+"price_route": "rfq",
 "sources": [
-{
-"url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_teleop_technical_specification.pdf#page=7",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_collectors-fill_20261223"
-},
 {
 "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_teleop_technical_specification.pdf",
 "kind": "datasheet",
@@ -32626,41 +32953,31 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-collectors_20261222"
+},
+{
+"url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_teleop_technical_specification.pdf#page=7",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_collectors-fill_20261223"
 }
 ],
 "field_src": {
-"mass_kg": 0,
-"dof_captured": 1,
-"latency_ms": 1
+"dof_captured": 0,
+"latency_ms": 0,
+"mass_kg": 2
 },
-"notes": "Complete two-armed station: two UR10e arms, two Shadow Dexterous Hands, two gloves and Vive trackers for the forearms, 52 driven axes in all. A HaptX or MANUS glove can replace the Shadow Glove. A one-armed version is also sold. The whole station weighs 251 kg, and the robot follows the operator after about 50 ms. The 251 kg covers two robot arms, their control boxes, two robot hands and two 75 kg stands. If the stands cannot be bolted down, each needs another 75 kg of ballast.",
-"flags": [
-"axes_counted:robot_degrees_of_freedom_driven",
-"delay:user_to_robot",
-"mass:whole_station_with_two_robot_arms_and_stands"
-],
-"id": "shadow_robot_teleoperation_system",
-"name": "Shadow Teleoperation System (Bimanual)",
-"vendor": "Shadow Robot Company",
-"category": "vr_kit",
-"drops": [
-"chatgpt_n_collectors-fill_20261223",
-"claude_n_famous-collectors_20261222"
-],
-"dof_captured": 52.0,
-"filled_by": {
-"dof_captured": "claude_n_famous-collectors_20261222",
-"latency_ms": "claude_n_famous-collectors_20261222"
+"images": [
+{
+"url": "https://shadowrobot.com/wp-content/uploads/2022/10/Teleoperation-Shadow-Glove-bimanual-3-OK.png",
+"page": "https://shadowrobot.com/teleoperation/",
+"kind": "product"
 },
-"latency_ms": 50.0,
-"family": "Shadow Teleoperation",
-"country": "GB",
-"tracking": "Magnetic gloves for the fingers, HTC Vive trackers for the arms",
-"output": "ROS",
-"robots": "Universal Robots UR10e with Shadow Dexterous Hand",
-"open_source": false,
-"price_route": "rfq",
-"seller_role": "maker",
+{
+"url": "https://shadowrobot.com/wp-content/uploads/2023/09/bi-manual-e1649425257414.webp",
+"page": "https://shadowrobot.com/teleoperation/",
+"kind": "product"
+}
+],
 "related": [
 {
 "lib": "grippers",
@@ -32679,18 +32996,32 @@
 "source": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_teleop_technical_specification.pdf"
 }
 ],
-"images": [
+"flags": [
+"axes_counted:robot_degrees_of_freedom_driven",
+"delay:user_to_robot",
+"mass:whole_station_with_two_robot_arms_and_stands"
+],
+"notes": "Complete two-armed station: two UR10e arms, two Shadow Dexterous Hands, two gloves and Vive trackers for the forearms, 52 driven axes in all. A HaptX or MANUS glove can replace the Shadow Glove. A one-armed version is also sold. The whole station weighs 251 kg, and the robot follows the operator after about 50 ms. The 251 kg covers two robot arms, their control boxes, two robot hands and two 75 kg stands. If the stands cannot be bolted down, each needs another 75 kg of ballast.",
+"latency_ms": 50.0,
+"drops": [
+"chatgpt_n_collectors-fill_20261223",
+"claude_n_famous-collectors_20261222"
+],
+"superseded": [
 {
-"url": "https://shadowrobot.com/wp-content/uploads/2022/10/Teleoperation-Shadow-Glove-bimanual-3-OK.png",
-"page": "https://shadowrobot.com/teleoperation/",
-"kind": "product"
-},
-{
-"url": "https://shadowrobot.com/wp-content/uploads/2023/09/bi-manual-e1649425257414.webp",
-"page": "https://shadowrobot.com/teleoperation/",
-"kind": "product"
+"field": "notes",
+"was": "Complete two-armed station: two UR10e arms, two Shadow Dexterous Hands, two gloves and Vive trackers for the forearms, 52 driven axes in all. A HaptX or MANUS glove can replace the Shadow Glove. A one-armed version is also sold. The whole station weighs 251 kg, and the robot follows the operator after about 50 ms.",
+"by": "chatgpt_n_collectors-fill_20261223",
+"ref": "reviews/20261223_collectors_spotcheck_flags.json"
 }
 ],
+"supersedes": {
+"notes": "reviews/20261223_collectors_spotcheck_flags.json"
+},
+"mass_kg": 251.0,
+"filled_by": {
+"mass_kg": "chatgpt_n_collectors-fill_20261223"
+},
 "derived": {
 "n_fields": 3
 },
@@ -33089,7 +33420,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": null,
 "fame": 42,
@@ -33220,7 +33551,7 @@
 }
 ],
 "doubts": [
-"Dof captured worked out from other published figures."
+"Number of joints recorded worked out from other published figures."
 ],
 "work_notes": "2x (6-DOF wrist + 12-DOF dexterous hand) + 2-DOF active head gimbal = 38 DOFs tracked across humanoid teleop configurations (arXiv:2407.01512).",
 "fame": 42,
@@ -33342,7 +33673,7 @@
 "doubts": [
 "Delay: maker says under 100 ms for the whole system.",
 "Latency read from a picture of the spec sheet, not from text.",
-"Rate hz read from a picture of the spec sheet, not from text."
+"Sampling rate read from a picture of the spec sheet, not from text."
 ],
 "work_notes": null,
 "fame": 56,

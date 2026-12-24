@@ -8,7 +8,7 @@ underscores and field names put into words, so a new flag code never reaches a r
 """
 import re
 
-FIELD = {"closing_time_s": "closing time", "R_ll_mohm": "winding resistance", "L_ll_uH": "winding inductance", "KV": "speed per volt (KV)", "Kt_Nm_A": "torque constant", "rpm_noload": "no-load speed", "rpm_rated": "rated speed", "I_rated_A": "rated current",
+FIELD = {"dof_captured": "number of joints recorded", "rate_hz": "sampling rate", "closing_time_s": "closing time", "R_ll_mohm": "winding resistance", "L_ll_uH": "winding inductance", "KV": "speed per volt (KV)", "Kt_Nm_A": "torque constant", "rpm_noload": "no-load speed", "rpm_rated": "rated speed", "I_rated_A": "rated current",
          "I_peak_A": "peak current", "I_cont_A": "continuous current", "I_cont_cooled_A": "continuous current with cooling", "I_basis": "whether current is rms or peak", "I_cont_condition": "the cooling the current needs", "P_rated_W": "rated power", "P_cont_W": "continuous power",
          "P_peak_W": "peak power", "V_nom": "voltage", "V_max": "highest voltage", "V_min": "lowest voltage", "axle_mm": "axle size", "axle_width_mm": "axle length", "width_mm": "width", "stator_width_mm": "stator length", "phase_wire_mm2": "wire size", "temp_max_C": "highest temperature",
          "tire": "the tire", "motor_OD_mm": "motor diameter",

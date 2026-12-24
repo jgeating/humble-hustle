@@ -1,5 +1,6 @@
 {
  "drop": "chatgpt_n_robots-fill_20261223",
+ "fills": true,
  "author": "library@chatgpt (GPT-6)",
  "date": "2026-12-23",
  "searched": [
@@ -174,7 +175,10 @@
    "notes": "Clearpath's indoor research base (now part of Rockwell Automation) fitted with two Universal Robots arms on lifting columns. The base alone weighs 135 kg and carries 100 kg. Other arms can be ordered. Each of the two UR5e arms reaches 850 mm and lifts at most 5 kg. Both are figures for the bare arm, so a gripper takes some of the load.",
    "vendor": "Clearpath Robotics",
    "name": "Ridgeback with two UR5e arms",
-   "category": "wheeled_arm"
+   "category": "wheeled_arm",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
   },
   {
    "id": "kinova_movo",
@@ -195,7 +199,10 @@
    "notes": "Two Jaco arms on a driving, rising body, sold to universities from 2017. Height changes from 1100 to 1580 mm. Kinova no longer sells it; the software is on GitHub. Kinova specifies a 2 kg limit for each MOVO arm.",
    "vendor": "Kinova",
    "name": "MOVO",
-   "category": "humanoid_wheels"
+   "category": "humanoid_wheels",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
   },
   {
    "id": "aist_hrp_5p",
@@ -216,7 +223,10 @@
    "notes": "Japanese research humanoid (2018) that carries and screws on full sheets of plasterboard by itself. It handles about 13 kg. Each arm can hold 2.9 kg when stretched straight out horizontally.",
    "vendor": "AIST",
    "name": "HRP-5P",
-   "category": "humanoid_legs"
+   "category": "humanoid_legs",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
   },
   {
    "id": "kit_armar_6",
@@ -235,7 +245,10 @@
    "notes": "Maintenance helper from the Karlsruhe Institute of Technology, tested in an Ocado warehouse. The height is with its column fully raised. It runs 2 to 3 hours. Its cost was put at 100,000 to 200,000 euros; the lower figure is shown. Each arm lifts 10 kg, a design target its makers confirmed by experiment. The hands can also hold 10 kg in a hook grip.",
    "vendor": "KIT",
    "name": "ARMAR-6",
-   "category": "humanoid_wheels"
+   "category": "humanoid_wheels",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
   },
   {
    "id": "dlr_rollin_justin",
@@ -254,7 +267,10 @@
    "notes": "Research robot of the German space agency, known for making coffee, catching balls and being steered from the space station. It carries 20 kg. It is built from the light arms that later became the KUKA iiwa. Each arm handles about 7 kg at full speed and 15 kg in slow motion. These are figures for the arm, not for the hand.",
    "vendor": "DLR",
    "name": "Rollin' Justin",
-   "category": "humanoid_wheels"
+   "category": "humanoid_wheels",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
   },
   {
    "id": "robotera_l7",
@@ -273,7 +289,10 @@
    "notes": "Fast full-size humanoid that runs at 4 m/s, jumps and spins. The two arms lift 20 kg with elbows bent. The weight is without hands. The arms reach across a circle 2.1 m wide. One arm carries 10 kg.",
    "vendor": "Robotera",
    "name": "L7",
-   "category": "humanoid_legs"
+   "category": "humanoid_legs",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
   },
   {
    "id": "galbot_s1",
@@ -291,10 +310,13 @@
    "flags": [
     "doubt:payload_kg the manual says 15 kg per arm, the product page 50 kg with both"
    ],
-   "notes": "Arm 920 mm shoulder to wrist. Payload up to 50 kg with both arms. DOF: neck 2, arms 14, lift 1. Battery 48 V 30 Ah x 2. Each arm is rated for 15 kg, or 30 kg for the pair, in Galbot's manual. Its product page advertises a maximum of 50 kg with both arms.",
+   "notes": "Arm 920 mm shoulder to wrist. DOF: neck 2, arms 14, lift 1. Battery 48 V 30 Ah x 2. Each arm is rated for 15 kg, or 30 kg for the pair, in Galbot's manual. Its product page advertises a maximum of 50 kg with both arms.",
    "vendor": "Galbot",
    "name": "S1",
-   "category": "humanoid_wheels"
+   "category": "humanoid_wheels",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
   },
   {
    "id": "yor_mobile_manipulator",
@@ -313,7 +335,10 @@
    "notes": "Price is the total of the parts list in the paper, which leaves out the navigation computer and camera. It runs 4 to 5 h. The 27 kg is printed beside the base in the paper's first figure and may not include the arms. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah. Each of the two PiPER arms has a working radius of 626.75 mm. That is the arm maker's figure; this robot carries its own custom grippers.",
    "vendor": "NYU and collaborators",
    "name": "YOR",
-   "category": "wheeled_arm"
+   "category": "wheeled_arm",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
   },
   {
    "id": "mybotshop_go2_open_manipulator",
@@ -334,7 +359,10 @@
    "notes": "Integrator variant of the Unitree Go2. The small ROBOTIS arm on its back lifts 500 g and reaches 380 mm.",
    "vendor": "MYBOTSHOP",
    "name": "Go2 with OpenManipulator-X",
-   "category": "legged_arm"
+   "category": "legged_arm",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
   },
   {
    "id": "ubtech_walker",
@@ -390,7 +418,7 @@
    },
    "flags": [
     "derived:dof",
-    "doubt:reach_mm",
+    "doubt:reach_mm the maker gives the length of one arm, not its reach",
     "derived:battery_Wh"
    ],
    "notes": "UBTECH's early home-helper humanoid, 145 cm tall, which came before the smaller Walker X. It holds 1.5 kg on one stretched arm. Reach is the maker's length for a single arm. Each hand has four powered joints. It runs for 2 hours on a charge.",
@@ -420,7 +448,10 @@
    "notes": "Robot butler research platform made of two Barrett arms on a Segway, started at Carnegie Mellon in 2006 and later moved to the University of Washington. It cleared tables and split Oreo biscuits. Each of its two Barrett WAM arms reaches 1 m, by the arm maker's figure.",
    "vendor": "Carnegie Mellon",
    "name": "HERB",
-   "category": "humanoid_wheels"
+   "category": "humanoid_wheels",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
   },
   {
    "id": "leju_robotics_roban_2",
@@ -439,7 +470,10 @@
    "notes": "Small teaching humanoid in four versions, with hot-swap batteries and voice chat. It walks forward at up to 0.95 m/s in its high gear and 0.75 m/s in the normal one.",
    "vendor": "Leju Robotics",
    "name": "Roban 2",
-   "category": "humanoid_legs"
+   "category": "humanoid_legs",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
   }
  ],
  "corrections": [

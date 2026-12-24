@@ -101,70 +101,6 @@
 },
 "drops": [
 {
-"drop": "chatgpt_n_robots-fill_20261223",
-"path": "libraries/robots/drops/chatgpt/chatgpt_n_robots-fill_20261223.json",
-"n": 12,
-"author": "library@chatgpt (GPT-6)",
-"date": "2026-12-23",
-"blocked": [
-"https://bostondynamics.com/robots.txt: HTTP 403, stopped",
-"https://pal-robotics.com/robots.txt: HTTP 403, stopped",
-"https://www.waseda.jp/robots.txt: HTTP 403, stopped",
-"https://www.kuka-robotics.com/robots.txt: HTTP 403, stopped",
-"https://www.fourierintelligence.com/robots.txt: HTTP 403, stopped",
-"https://docs.hello-robot.com/robots.txt: HTTP 403, stopped",
-"https://www.neura-robotics.com/robots.txt: HTTP 403, stopped",
-"https://www.waveshare.com/robots.txt: HTTP 403, stopped",
-"https://www.flir.com/robots.txt: HTTP 403, stopped",
-"https://www.robotemi.com/robots.txt: HTTP 403, stopped",
-"https://www.willowgarage.com/robots.txt: TLS certificate verification failed",
-"https://docs.faunarobotics.com/: sign-in page, no login",
-"https://www.deeprobotics.cn/robots.txt: HTTP 520"
-],
-"leads": [
-{
-"name": "NASA Robonaut 2",
-"url": "https://www.nasa.gov/wp-content/uploads/2016/09/robonaut2_508.pdf",
-"why_not_ingested": "Page 4 gives total arm length including wingspan context, without locating the wrist. Speed is not identified as base speed."
-},
-{
-"name": "Unitree R1-A5-D and R1-A7-D",
-"url": "https://www.unitree.com/R1-D/",
-"why_not_ingested": "Need a chassis speed specific to the two wheeled versions."
-},
-{
-"name": "Kinova MOVO",
-"url": "https://docs.kinovarobotics.com/kinova-movo/Concepts/c_movo_hardware_overview.html",
-"why_not_ingested": "Reach still open. Check the seven-joint JACO option, as the six-joint version was also available."
-},
-{
-"name": "Faraday Future FF Futurist",
-"url": "https://shop.ff.com/products/ff-all-new-futurist",
-"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
-},
-{
-"name": "Faraday Future FF Master Mini",
-"url": "https://shop.ff.com/products/ff-master-mini",
-"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
-},
-{
-"name": "Faraday Future FF Master Mini Pro",
-"url": "https://shop.ff.com/products/ff-master-mini?variant=47674872103074",
-"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
-},
-{
-"name": "Faraday Future FF Master Mini Ultra",
-"url": "https://shop.ff.com/products/ff-master-mini?variant=47674872135842",
-"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
-},
-{
-"name": "Faraday Future FF Faber U",
-"url": "https://shop.ff.com/products/faber-u",
-"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
-}
-]
-},
-{
 "drop": "claude_n_famous-robots_20261222",
 "path": "libraries/robots/drops/claude/claude_n_famous-robots_20261222.json",
 "n": 133,
@@ -776,6 +712,70 @@
 "name": "Devanthro is now Plim Robotics",
 "url": "https://www.devanthro.com/",
 "why_not_ingested": "banner on the maker page; new site not opened"
+}
+]
+},
+{
+"drop": "chatgpt_n_robots-fill_20261223",
+"path": "libraries/robots/drops/chatgpt/chatgpt_n_robots-fill_20261223.json",
+"n": 12,
+"author": "library@chatgpt (GPT-6)",
+"date": "2026-12-23",
+"blocked": [
+"https://bostondynamics.com/robots.txt: HTTP 403, stopped",
+"https://pal-robotics.com/robots.txt: HTTP 403, stopped",
+"https://www.waseda.jp/robots.txt: HTTP 403, stopped",
+"https://www.kuka-robotics.com/robots.txt: HTTP 403, stopped",
+"https://www.fourierintelligence.com/robots.txt: HTTP 403, stopped",
+"https://docs.hello-robot.com/robots.txt: HTTP 403, stopped",
+"https://www.neura-robotics.com/robots.txt: HTTP 403, stopped",
+"https://www.waveshare.com/robots.txt: HTTP 403, stopped",
+"https://www.flir.com/robots.txt: HTTP 403, stopped",
+"https://www.robotemi.com/robots.txt: HTTP 403, stopped",
+"https://www.willowgarage.com/robots.txt: TLS certificate verification failed",
+"https://docs.faunarobotics.com/: sign-in page, no login",
+"https://www.deeprobotics.cn/robots.txt: HTTP 520"
+],
+"leads": [
+{
+"name": "NASA Robonaut 2",
+"url": "https://www.nasa.gov/wp-content/uploads/2016/09/robonaut2_508.pdf",
+"why_not_ingested": "Page 4 gives total arm length including wingspan context, without locating the wrist. Speed is not identified as base speed."
+},
+{
+"name": "Unitree R1-A5-D and R1-A7-D",
+"url": "https://www.unitree.com/R1-D/",
+"why_not_ingested": "Need a chassis speed specific to the two wheeled versions."
+},
+{
+"name": "Kinova MOVO",
+"url": "https://docs.kinovarobotics.com/kinova-movo/Concepts/c_movo_hardware_overview.html",
+"why_not_ingested": "Reach still open. Check the seven-joint JACO option, as the six-joint version was also available."
+},
+{
+"name": "Faraday Future FF Futurist",
+"url": "https://shop.ff.com/products/ff-all-new-futurist",
+"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+},
+{
+"name": "Faraday Future FF Master Mini",
+"url": "https://shop.ff.com/products/ff-master-mini",
+"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+},
+{
+"name": "Faraday Future FF Master Mini Pro",
+"url": "https://shop.ff.com/products/ff-master-mini?variant=47674872103074",
+"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+},
+{
+"name": "Faraday Future FF Master Mini Ultra",
+"url": "https://shop.ff.com/products/ff-master-mini?variant=47674872135842",
+"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+},
+{
+"name": "Faraday Future FF Faber U",
+"url": "https://shop.ff.com/products/faber-u",
+"why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
 }
 ]
 }
@@ -4196,67 +4196,23 @@
 },
 {
 "id": "aist_hrp_5p",
-"payload_kg": 2.9,
-"sources": [
-{
-"url": "https://www.aist.go.jp/aist_e/list/latest_research/2018/20181116/en20181116.html",
-"kind": "press",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_robots-fill_20261223"
-},
-{
-"url": "https://robotsguide.com/robots/hrp5p",
-"kind": "encyclopedia",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-robots_20261222"
-}
-],
-"field_src": {
-"payload_kg": 0,
-"height_mm": 1,
-"mass_kg": 1,
-"n_arms": 1,
-"arm_dof": 1,
-"dof": 1,
-"hand_dof": 1,
-"payload_total_kg": 1
-},
-"flags": [
-"derived:dof",
-"doubt:payload_total_kg",
-"payload_is_maximum"
-],
-"notes": "Japanese research humanoid (2018) that carries and screws on full sheets of plasterboard by itself. It handles about 13 kg. Each arm can hold 2.9 kg when stretched straight out horizontally.",
 "vendor": "AIST",
 "name": "HRP-5P",
+"family": "HRP",
+"country": "JP",
 "category": "humanoid_legs",
-"drops": [
-"chatgpt_n_robots-fill_20261223",
-"claude_n_famous-robots_20261222"
-],
 "availability": "announced",
+"seller_role": "maker",
+"base_type": "biped",
 "height_mm": 1820.0,
-"filled_by": {
-"height_mm": "claude_n_famous-robots_20261222",
-"mass_kg": "claude_n_famous-robots_20261222",
-"n_arms": "claude_n_famous-robots_20261222",
-"arm_dof": "claude_n_famous-robots_20261222",
-"dof": "claude_n_famous-robots_20261222",
-"hand_dof": "claude_n_famous-robots_20261222",
-"payload_total_kg": "claude_n_famous-robots_20261222"
-},
 "mass_kg": 101.0,
 "n_arms": 2.0,
 "arm_dof": 8.0,
 "dof": 33.0,
+"hand": "gripper hand with palm camera",
 "hand_dof": 2.0,
 "payload_total_kg": 13.0,
-"family": "HRP",
-"country": "JP",
-"base_type": "biped",
-"hand": "gripper hand with palm camera",
 "sensors": "stereo vision, lidar, 3D sensors, palm cameras",
-"seller_role": "maker",
 "images": [
 {
 "url": "https://assets.robotsguide.com/images/7p2whiua/production/bc6965a78c24495cc1c01e05ed4115ee0bd7a34d-2048x1536.jpg",
@@ -4269,6 +4225,56 @@
 "kind": "product"
 }
 ],
+"sources": [
+{
+"url": "https://robotsguide.com/robots/hrp5p",
+"kind": "encyclopedia",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://www.aist.go.jp/aist_e/list/latest_research/2018/20181116/en20181116.html",
+"kind": "press",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
+}
+],
+"field_src": {
+"height_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"hand_dof": 0,
+"payload_total_kg": 0,
+"payload_kg": 1
+},
+"flags": [
+"derived:dof",
+"doubt:payload_total_kg",
+"payload_is_maximum"
+],
+"notes": "Japanese research humanoid (2018) that carries and screws on full sheets of plasterboard by itself. It handles about 13 kg. Each arm can hold 2.9 kg when stretched straight out horizontally.",
+"work_notes": "37 less 4 = 33",
+"drops": [
+"chatgpt_n_robots-fill_20261223",
+"claude_n_famous-robots_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Japanese research humanoid (2018) that carries and screws on full sheets of plasterboard by itself. It handles about 13 kg.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"payload_kg": 2.9,
+"filled_by": {
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
 "payload_to_mass": 0.1287,
 "n_fields": 8
@@ -4336,7 +4342,6 @@
 "Payload of all arms is doubtful.",
 "Payload is the maker's maximum, which may need reduced reach or speed."
 ],
-"work_notes": null,
 "fame": 0
 },
 {
@@ -10967,52 +10972,20 @@
 },
 {
 "id": "leju_robotics_roban_2",
-"speed_mps": 0.95,
-"sources": [
-{
-"url": "https://beta.www.lejurobot.com/docs/roban/product-manual/roban2/",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_robots-fill_20261223"
-},
-{
-"url": "https://www.lejurobot.com/en/products/roban2",
-"kind": "product",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-robots_20261222"
-}
-],
-"field_src": {
-"speed_mps": 0,
-"n_arms": 1,
-"dof": 1
-},
-"flags": [
-"read_from_image:dof"
-],
-"notes": "Small teaching humanoid in four versions, with hot-swap batteries and voice chat. It walks forward at up to 0.95 m/s in its high gear and 0.75 m/s in the normal one.",
 "vendor": "Leju Robotics",
 "name": "Roban 2",
-"category": "humanoid_legs",
-"drops": [
-"chatgpt_n_robots-fill_20261223",
-"claude_n_famous-robots_20261222"
-],
-"availability": "for_sale",
-"n_arms": 2.0,
-"filled_by": {
-"n_arms": "claude_n_famous-robots_20261222",
-"dof": "claude_n_famous-robots_20261222"
-},
-"dof": 23.0,
 "family": "Roban",
 "country": "CN",
+"category": "humanoid_legs",
+"availability": "for_sale",
+"seller_role": "maker",
 "base_type": "biped",
+"n_arms": 2.0,
+"dof": 23.0,
 "hand": "fixed five-finger hand; two-finger gripper or dexterous hand on dearer versions",
 "compute": "RK3588; 117 TOPS module on the A, B and C versions",
 "sensors": "depth camera and lidar on the A, B and C versions",
 "price_route": "rfq",
-"seller_role": "maker",
 "images": [
 {
 "url": "https://website-file.lejugym.com/images/db0c40c9142db25d8827c52e1dc898d8.jpg",
@@ -11025,6 +10998,48 @@
 "kind": "product"
 }
 ],
+"sources": [
+{
+"url": "https://www.lejurobot.com/en/products/roban2",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://beta.www.lejurobot.com/docs/roban/product-manual/roban2/",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
+}
+],
+"field_src": {
+"n_arms": 0,
+"dof": 0,
+"speed_mps": 1
+},
+"flags": [
+"read_from_image:dof"
+],
+"notes": "Small teaching humanoid in four versions, with hot-swap batteries and voice chat. It walks forward at up to 0.95 m/s in its high gear and 0.75 m/s in the normal one.",
+"drops": [
+"chatgpt_n_robots-fill_20261223",
+"claude_n_famous-robots_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Small teaching humanoid in four versions, with hot-swap batteries and voice chat.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"speed_mps": 0.95,
+"filled_by": {
+"speed_mps": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
 "n_fields": 3
 },
@@ -14209,89 +14224,27 @@
 },
 {
 "id": "robotera_l7",
-"payload_kg": 10.0,
-"sources": [
-{
-"url": "https://docs.cloud.robotera.com/manuals/L7/v1.8.0/",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_robots-fill_20261223"
-},
-{
-"url": "https://a.storyblok.com/f/298593/x/b1a97fd4c5/l7-brochure-robotera-en.pdf",
-"kind": "datasheet",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-robots_20261222"
-},
-{
-"url": "https://www.robotera.com/en/#/product/L7",
-"kind": "product",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-robots_20261222"
-}
-],
-"field_src": {
-"payload_kg": 0,
-"height_mm": 1,
-"mass_kg": 1,
-"n_arms": 1,
-"arm_dof": 1,
-"dof": 1,
-"hand_dof": 1,
-"payload_total_kg": 1,
-"speed_mps": 1,
-"battery_Wh": 1
-},
-"flags": [
-"derived:battery_Wh"
-],
-"notes": "Fast full-size humanoid that runs at 4 m/s, jumps and spins. The two arms lift 20 kg with elbows bent. The weight is without hands. The arms reach across a circle 2.1 m wide. One arm carries 10 kg.",
 "vendor": "Robotera",
 "name": "L7",
+"family": "L7",
+"country": "CN",
 "category": "humanoid_legs",
-"drops": [
-"chatgpt_n_robots-fill_20261223",
-"claude_n_famous-robots_20261222"
-],
 "availability": "for_sale",
+"seller_role": "maker",
+"base_type": "biped",
 "height_mm": 1710.0,
-"filled_by": {
-"height_mm": "claude_n_famous-robots_20261222",
-"mass_kg": "claude_n_famous-robots_20261222",
-"n_arms": "claude_n_famous-robots_20261222",
-"arm_dof": "claude_n_famous-robots_20261222",
-"dof": "claude_n_famous-robots_20261222",
-"hand_dof": "claude_n_famous-robots_20261222",
-"payload_total_kg": "claude_n_famous-robots_20261222",
-"speed_mps": "claude_n_famous-robots_20261222",
-"battery_Wh": "claude_n_famous-robots_20261222"
-},
 "mass_kg": 65.0,
 "n_arms": 2.0,
 "arm_dof": 7.0,
 "dof": 31.0,
+"hand": "XHAND 1 direct-drive five-finger hand",
 "hand_dof": 12.0,
 "payload_total_kg": 20.0,
 "speed_mps": 4.0,
 "battery_Wh": 900.0,
-"family": "L7",
-"country": "CN",
-"base_type": "biped",
-"hand": "XHAND 1 direct-drive five-finger hand",
 "compute": "80 TOPS x86 and 275 TOPS Orin",
 "sensors": "stereo camera, 3D lidar, microphones",
 "price_route": "rfq",
-"seller_role": "maker",
-"related": [
-{
-"lib": "grippers",
-"vendor": "Robotera",
-"name": "XHAND 1",
-"kind": "includes",
-"note": "Two XHAND 1 hands.",
-"source": "https://www.robotera.com/en/#/product/L7"
-}
-],
 "images": [
 {
 "url": "https://www.robotera.com/img/1.C2nE0WuS.png",
@@ -14309,6 +14262,72 @@
 "kind": "product"
 }
 ],
+"sources": [
+{
+"url": "https://a.storyblok.com/f/298593/x/b1a97fd4c5/l7-brochure-robotera-en.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://www.robotera.com/en/#/product/L7",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://docs.cloud.robotera.com/manuals/L7/v1.8.0/",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
+}
+],
+"field_src": {
+"height_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"hand_dof": 0,
+"payload_total_kg": 0,
+"speed_mps": 0,
+"battery_Wh": 0,
+"payload_kg": 2
+},
+"flags": [
+"derived:battery_Wh"
+],
+"notes": "Fast full-size humanoid that runs at 4 m/s, jumps and spins. The two arms lift 20 kg with elbows bent. The weight is without hands. The arms reach across a circle 2.1 m wide. One arm carries 10 kg.",
+"work_notes": "60 V x 15 Ah = 900 Wh. Brochure numbers read from the page image.",
+"related": [
+{
+"lib": "grippers",
+"vendor": "Robotera",
+"name": "XHAND 1",
+"kind": "includes",
+"note": "Two XHAND 1 hands.",
+"source": "https://www.robotera.com/en/#/product/L7"
+}
+],
+"drops": [
+"chatgpt_n_robots-fill_20261223",
+"claude_n_famous-robots_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Fast full-size humanoid that runs at 4 m/s, jumps and spins. The two arms lift 20 kg with elbows bent. The weight is without hands. The arms reach across a circle 2.1 m wide.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"payload_kg": 10.0,
+"filled_by": {
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
 "payload_to_mass": 0.3077,
 "n_fields": 10
@@ -14379,7 +14398,6 @@
 "doubts": [
 "Battery size worked out from other published figures."
 ],
-"work_notes": null,
 "fame": 61,
 "co": "ROBOTERA"
 },
@@ -15519,7 +15537,7 @@
 "flags": [
 "derived:battery_Wh",
 "derived:dof",
-"doubt:reach_mm"
+"doubt:reach_mm the maker gives the length of one arm, not its reach"
 ],
 "notes": "UBTECH's early home-helper humanoid, 145 cm tall, which came before the smaller Walker X. It holds 1.5 kg on one stretched arm. Reach is the maker's length for a single arm. Each hand has four powered joints. It runs for 2 hours on a charge.",
 "vendor_id": "ubtech-robotics",
@@ -15592,7 +15610,7 @@
 "doubts": [
 "Battery size worked out from other published figures.",
 "Number of driven joints worked out from other published figures.",
-"Reach is doubtful."
+"Reach is doubtful: the maker gives the length of one arm, not its reach."
 ],
 "work_notes": null,
 "fame": 78,
@@ -20739,82 +20757,27 @@
 },
 {
 "id": "cmu_herb",
-"reach_mm": 1000.0,
-"sources": [
-{
-"url": "https://barrett.com/wam",
-"kind": "product",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_robots-fill_20261223"
-},
-{
-"url": "https://www.cs.cmu.edu/~kiesler/publications/2011/2011_human-preferences.pdf",
-"kind": "press",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_robots-fill_20261223"
-},
-{
-"url": "https://robotsguide.com/robots/herb",
-"kind": "encyclopedia",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-robots_20261222"
-}
-],
-"field_src": {
-"reach_mm": 0,
-"height_mm": 2,
-"width_mm": 2,
-"length_mm": 2,
-"mass_kg": 2,
-"n_arms": 2,
-"arm_dof": 2,
-"dof": 2,
-"hand_dof": 2,
-"speed_mps": 2,
-"battery_Wh": 2
-},
-"flags": [
-"derived:battery_Wh",
-"derived:dof"
-],
-"notes": "Robot butler research platform made of two Barrett arms on a Segway, started at Carnegie Mellon in 2006 and later moved to the University of Washington. It cleared tables and split Oreo biscuits. Each of its two Barrett WAM arms reaches 1 m, by the arm maker's figure.",
 "vendor": "Carnegie Mellon",
 "name": "HERB",
+"family": "HERB",
+"country": "US",
 "category": "humanoid_wheels",
-"drops": [
-"chatgpt_n_robots-fill_20261223",
-"claude_n_famous-robots_20261222"
-],
 "availability": "pilot",
+"seller_role": "maker",
+"base_type": "two-wheel Segway base",
 "height_mm": 1400.0,
-"filled_by": {
-"height_mm": "claude_n_famous-robots_20261222",
-"width_mm": "claude_n_famous-robots_20261222",
-"length_mm": "claude_n_famous-robots_20261222",
-"mass_kg": "claude_n_famous-robots_20261222",
-"n_arms": "claude_n_famous-robots_20261222",
-"arm_dof": "claude_n_famous-robots_20261222",
-"dof": "claude_n_famous-robots_20261222",
-"hand_dof": "claude_n_famous-robots_20261222",
-"speed_mps": "claude_n_famous-robots_20261222",
-"battery_Wh": "claude_n_famous-robots_20261222"
-},
 "width_mm": 655.0,
 "length_mm": 620.0,
 "mass_kg": 127.0,
 "n_arms": 2.0,
 "arm_dof": 7.0,
 "dof": 16.0,
+"hand": "Barrett three-finger hand",
 "hand_dof": 4.0,
 "speed_mps": 1.5,
 "battery_Wh": 2240.0,
-"family": "HERB",
-"country": "US",
-"base_type": "two-wheel Segway base",
-"hand": "Barrett three-finger hand",
 "compute": "3 mobile workstations",
 "sensors": "3D laser, RGB-D camera, high-resolution cameras, touch and force sensors",
-"seller_role": "maker",
 "images": [
 {
 "url": "https://assets.robotsguide.com/images/7p2whiua/production/6b3459f09a6c39a1541a61f7978f3634264f4d95-2048x1536.jpg",
@@ -20827,6 +20790,64 @@
 "kind": "product"
 }
 ],
+"sources": [
+{
+"url": "https://robotsguide.com/robots/herb",
+"kind": "encyclopedia",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://barrett.com/wam",
+"kind": "product",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
+},
+{
+"url": "https://www.cs.cmu.edu/~kiesler/publications/2011/2011_human-preferences.pdf",
+"kind": "press",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
+}
+],
+"field_src": {
+"height_mm": 0,
+"width_mm": 0,
+"length_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"hand_dof": 0,
+"speed_mps": 0,
+"battery_Wh": 0,
+"reach_mm": 1
+},
+"flags": [
+"derived:battery_Wh",
+"derived:dof"
+],
+"notes": "Robot butler research platform made of two Barrett arms on a Segway, started at Carnegie Mellon in 2006 and later moved to the University of Washington. It cleared tables and split Oreo biscuits. Each of its two Barrett WAM arms reaches 1 m, by the arm maker's figure.",
+"work_notes": "arms 14 + head 2 = 16; 2 x 56 V x 20 Ah arm batteries only",
+"drops": [
+"chatgpt_n_robots-fill_20261223",
+"claude_n_famous-robots_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Robot butler research platform made of two Barrett arms on a Segway, started at Carnegie Mellon in 2006 and later moved to the University of Washington. It cleared tables and split Oreo biscuits.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"reach_mm": 1000.0,
+"filled_by": {
+"reach_mm": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
 "n_fields": 11
 },
@@ -20889,7 +20910,6 @@
 "Battery size worked out from other published figures.",
 "Number of driven joints worked out from other published figures."
 ],
-"work_notes": null,
 "fame": 0
 },
 {
@@ -21129,87 +21149,27 @@
 },
 {
 "id": "dlr_rollin_justin",
-"payload_kg": 7.0,
-"sources": [
-{
-"url": "https://elib.dlr.de/99414/1/dietrich2015c.pdf",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_robots-fill_20261223"
-},
-{
-"url": "https://robotsguide.com/robots/justin",
-"kind": "encyclopedia",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-robots_20261222"
-},
-{
-"url": "https://www.dlr.de/en/rm/research/robotic-systems/humanoids/rollin-justin",
-"kind": "product",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-robots_20261222"
-}
-],
-"field_src": {
-"payload_kg": 0,
-"height_mm": 2,
-"width_mm": 1,
-"length_mm": 1,
-"mass_kg": 2,
-"n_arms": 1,
-"arm_dof": 2,
-"dof": 2,
-"hand_dof": 2,
-"payload_total_kg": 2,
-"reach_height_mm": 2,
-"speed_mps": 2,
-"runtime_h": 1
-},
-"flags": [
-"derived:dof"
-],
-"notes": "Research robot of the German space agency, known for making coffee, catching balls and being steered from the space station. It carries 20 kg. It is built from the light arms that later became the KUKA iiwa. Each arm handles about 7 kg at full speed and 15 kg in slow motion. These are figures for the arm, not for the hand.",
 "vendor": "DLR",
 "name": "Rollin' Justin",
+"family": "Justin",
+"country": "DE",
 "category": "humanoid_wheels",
-"drops": [
-"chatgpt_n_robots-fill_20261223",
-"claude_n_famous-robots_20261222"
-],
 "availability": "pilot",
+"seller_role": "maker",
+"base_type": "four steered wheels on extending legs",
 "height_mm": 1910.0,
-"filled_by": {
-"height_mm": "claude_n_famous-robots_20261222",
-"width_mm": "claude_n_famous-robots_20261222",
-"length_mm": "claude_n_famous-robots_20261222",
-"mass_kg": "claude_n_famous-robots_20261222",
-"n_arms": "claude_n_famous-robots_20261222",
-"arm_dof": "claude_n_famous-robots_20261222",
-"dof": "claude_n_famous-robots_20261222",
-"hand_dof": "claude_n_famous-robots_20261222",
-"payload_total_kg": "claude_n_famous-robots_20261222",
-"reach_height_mm": "claude_n_famous-robots_20261222",
-"speed_mps": "claude_n_famous-robots_20261222",
-"runtime_h": "claude_n_famous-robots_20261222"
-},
 "width_mm": 820.0,
 "length_mm": 820.0,
 "mass_kg": 200.0,
 "n_arms": 2.0,
 "arm_dof": 7.0,
 "dof": 19.0,
+"hand": "four-finger DLR hand",
 "hand_dof": 12.0,
-"payload_total_kg": 20.0,
-"reach_height_mm": 2700.0,
 "speed_mps": 2.0,
 "runtime_h": 1.5,
-"family": "Justin",
-"country": "DE",
-"base_type": "four steered wheels on extending legs",
-"hand": "four-finger DLR hand",
 "compute": "4 Intel Core i7 boards",
 "sensors": "stereo cameras, gyroscope, joint torque sensors",
-"seller_role": "maker",
 "images": [
 {
 "url": "https://assets.robotsguide.com/images/7p2whiua/production/02c6d79e9e6ba78931fe362868a5a337e5228c78-2048x1536.jpg",
@@ -21222,6 +21182,67 @@
 "kind": "product"
 }
 ],
+"sources": [
+{
+"url": "https://robotsguide.com/robots/justin",
+"kind": "encyclopedia",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://www.dlr.de/en/rm/research/robotic-systems/humanoids/rollin-justin",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://elib.dlr.de/99414/1/dietrich2015c.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
+}
+],
+"field_src": {
+"height_mm": 1,
+"width_mm": 0,
+"length_mm": 0,
+"mass_kg": 1,
+"n_arms": 0,
+"arm_dof": 1,
+"dof": 1,
+"hand_dof": 1,
+"speed_mps": 1,
+"runtime_h": 0,
+"payload_total_kg": 1,
+"reach_height_mm": 1,
+"payload_kg": 2
+},
+"flags": [
+"derived:dof"
+],
+"notes": "Research robot of the German space agency, known for making coffee, catching balls and being steered from the space station. It carries 20 kg. It is built from the light arms that later became the KUKA iiwa. Each arm handles about 7 kg at full speed and 15 kg in slow motion. These are figures for the arm, not for the hand.",
+"work_notes": "DLR: 51 = platform 8, arms 14, hands 24, neck 2, torso 3; less platform and hands = 19",
+"payload_total_kg": 20.0,
+"reach_height_mm": 2700.0,
+"drops": [
+"chatgpt_n_robots-fill_20261223",
+"claude_n_famous-robots_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Research robot of the German space agency, known for making coffee, catching balls and being steered from the space station. It carries 20 kg. It is built from the light arms that later became the KUKA iiwa.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"payload_kg": 7.0,
+"filled_by": {
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
 "payload_to_mass": 0.1,
 "n_fields": 13
@@ -21284,7 +21305,6 @@
 "doubts": [
 "Number of driven joints worked out from other published figures."
 ],
-"work_notes": null,
 "fame": 0
 },
 {
@@ -22670,73 +22690,19 @@
 },
 {
 "id": "galbot_s1",
-"payload_kg": 15.0,
-"sources": [
-{
-"url": "https://developer.galbot.com/docs/s1/2.0.0/zh/s1/",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_robots-fill_20261223"
-},
-{
-"url": "https://www.galbot.com/s1",
-"kind": "product",
-"accessed": "2026-12-22",
-"drop": "claude_n_humanoids_20261222"
-}
-],
-"field_src": {
-"payload_kg": 0,
-"height_mm": 1,
-"width_mm": 1,
-"length_mm": 1,
-"mass_kg": 1,
-"n_arms": 1,
-"arm_dof": 1,
-"dof": 1,
-"reach_mm": 1,
-"payload_total_kg": 1,
-"reach_height_mm": 1,
-"speed_mps": 1,
-"battery_Wh": 1,
-"runtime_h": 1
-},
-"flags": [
-"derived:arm_dof",
-"derived:battery_Wh",
-"doubt:payload_kg the manual says 15 kg per arm, the product page 50 kg with both",
-"payload_is_maximum"
-],
-"notes": "Arm 920 mm shoulder to wrist. Payload up to 50 kg with both arms. DOF: neck 2, arms 14, lift 1. Battery 48 V 30 Ah x 2. Each arm is rated for 15 kg, or 30 kg for the pair, in Galbot's manual. Its product page advertises a maximum of 50 kg with both arms.",
 "vendor": "Galbot",
 "name": "S1",
+"family": "S1",
+"country": "CN",
 "category": "humanoid_wheels",
-"drops": [
-"chatgpt_n_robots-fill_20261223",
-"claude_n_humanoids_20261222"
-],
 "availability": "for_sale",
+"seller_role": "maker",
+"base_type": "four-wheel steering omnidirectional chassis with lift",
 "height_mm": 1793.0,
-"filled_by": {
-"height_mm": "claude_n_humanoids_20261222",
-"width_mm": "claude_n_humanoids_20261222",
-"length_mm": "claude_n_humanoids_20261222",
-"mass_kg": "claude_n_humanoids_20261222",
-"n_arms": "claude_n_humanoids_20261222",
-"arm_dof": "claude_n_humanoids_20261222",
-"dof": "claude_n_humanoids_20261222",
-"reach_mm": "claude_n_humanoids_20261222",
-"payload_total_kg": "claude_n_humanoids_20261222",
-"reach_height_mm": "claude_n_humanoids_20261222",
-"speed_mps": "claude_n_humanoids_20261222",
-"battery_Wh": "claude_n_humanoids_20261222",
-"runtime_h": "claude_n_humanoids_20261222"
-},
 "width_mm": 730.0,
 "length_mm": 730.0,
 "mass_kg": 320.0,
 "n_arms": 2.0,
-"arm_dof": 7.0,
 "dof": 17.0,
 "reach_mm": 920.0,
 "payload_total_kg": 50.0,
@@ -22744,14 +22710,10 @@
 "speed_mps": 1.5,
 "battery_Wh": 2880.0,
 "runtime_h": 8.0,
-"family": "S1",
-"country": "CN",
-"base_type": "four-wheel steering omnidirectional chassis with lift",
 "compute": "NVIDIA AGX Orin 64 GB, 275 TOPS",
 "sensors": "stereo head camera, 3 lidars, 2 chest depth cameras, 2 six-axis F/T sensors",
 "interfaces": "Wi-Fi, Bluetooth 5.2, USB 3.0, Ethernet",
 "price_route": "rfq",
-"seller_role": "maker",
 "images": [
 {
 "url": "https://oss-cn-beijing.galbot.com/online/portal/website/posters/s1-hero.webp",
@@ -22759,6 +22721,63 @@
 "kind": "product"
 }
 ],
+"sources": [
+{
+"url": "https://www.galbot.com/s1",
+"kind": "product",
+"accessed": "2026-12-22",
+"drop": "claude_n_humanoids_20261222"
+},
+{
+"url": "https://developer.galbot.com/docs/s1/2.0.0/zh/s1/",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
+}
+],
+"field_src": {
+"height_mm": 0,
+"width_mm": 0,
+"length_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"dof": 0,
+"reach_mm": 0,
+"payload_total_kg": 0,
+"reach_height_mm": 0,
+"speed_mps": 0,
+"battery_Wh": 0,
+"runtime_h": 0,
+"arm_dof": 0,
+"payload_kg": 1
+},
+"flags": [
+"derived:arm_dof",
+"derived:battery_Wh",
+"doubt:payload_kg the manual says 15 kg per arm, the product page 50 kg with both",
+"payload_is_maximum"
+],
+"notes": "Arm 920 mm shoulder to wrist. DOF: neck 2, arms 14, lift 1. Battery 48 V 30 Ah x 2. Each arm is rated for 15 kg, or 30 kg for the pair, in Galbot's manual. Its product page advertises a maximum of 50 kg with both arms.",
+"arm_dof": 7.0,
+"drops": [
+"chatgpt_n_robots-fill_20261223",
+"claude_n_humanoids_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Arm 920 mm shoulder to wrist. Payload up to 50 kg with both arms. DOF: neck 2, arms 14, lift 1. Battery 48 V 30 Ah x 2.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"payload_kg": 15.0,
+"filled_by": {
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
 "payload_to_mass": 0.1562,
 "avg_power_W": 360.0,
@@ -23540,14 +23559,32 @@
 },
 {
 "id": "kinova_movo",
-"payload_kg": 2.0,
-"sources": [
+"vendor": "Kinova",
+"name": "MOVO",
+"family": "MOVO",
+"country": "CA",
+"category": "humanoid_wheels",
+"availability": "discontinued",
+"seller_role": "maker",
+"base_type": "omnidirectional wheeled base with a lifting body",
+"height_mm": 1580.0,
+"mass_kg": 120.0,
+"n_arms": 2.0,
+"arm_dof": 7.0,
+"dof": 17.0,
+"hand": "three-finger gripper",
+"hand_dof": 3.0,
+"sensors": "Kinect One on a pan-tilt head, front and rear lidars",
+"interfaces": "ROS",
+"open_source": true,
+"images": [
 {
-"url": "https://docs.kinovarobotics.com/kinova-movo/Concepts/c_avoiding_damage_equipment.html",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_robots-fill_20261223"
-},
+"url": "https://uwaterloo.ca/robohub/sites/default/files/uploads/images/movo_screen_grab.jpg",
+"page": "https://uwaterloo.ca/robohub/profiles/movo",
+"kind": "product"
+}
+],
+"sources": [
 {
 "url": "https://uwaterloo.ca/robohub/profiles/movo",
 "kind": "press",
@@ -23559,16 +23596,22 @@
 "kind": "repo",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://docs.kinovarobotics.com/kinova-movo/Concepts/c_avoiding_damage_equipment.html",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
-"payload_kg": 0,
-"height_mm": 1,
-"mass_kg": 1,
-"n_arms": 1,
-"arm_dof": 1,
-"dof": 1,
-"hand_dof": 1
+"height_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"hand_dof": 0,
+"payload_kg": 2
 },
 "flags": [
 "derived:dof",
@@ -23576,43 +23619,26 @@
 "payload_is_maximum"
 ],
 "notes": "Two Jaco arms on a driving, rising body, sold to universities from 2017. Height changes from 1100 to 1580 mm. Kinova no longer sells it; the software is on GitHub. Kinova specifies a 2 kg limit for each MOVO arm.",
-"vendor": "Kinova",
-"name": "MOVO",
-"category": "humanoid_wheels",
+"work_notes": "Page: 20 + grippers, less 3 base DOF = 17",
 "drops": [
 "chatgpt_n_robots-fill_20261223",
 "claude_n_famous-robots_20261222"
 ],
-"availability": "discontinued",
-"height_mm": 1580.0,
-"filled_by": {
-"height_mm": "claude_n_famous-robots_20261222",
-"mass_kg": "claude_n_famous-robots_20261222",
-"n_arms": "claude_n_famous-robots_20261222",
-"arm_dof": "claude_n_famous-robots_20261222",
-"dof": "claude_n_famous-robots_20261222",
-"hand_dof": "claude_n_famous-robots_20261222"
-},
-"mass_kg": 120.0,
-"n_arms": 2.0,
-"arm_dof": 7.0,
-"dof": 17.0,
-"hand_dof": 3.0,
-"family": "MOVO",
-"country": "CA",
-"base_type": "omnidirectional wheeled base with a lifting body",
-"hand": "three-finger gripper",
-"sensors": "Kinect One on a pan-tilt head, front and rear lidars",
-"interfaces": "ROS",
-"open_source": true,
-"seller_role": "maker",
-"images": [
+"superseded": [
 {
-"url": "https://uwaterloo.ca/robohub/sites/default/files/uploads/images/movo_screen_grab.jpg",
-"page": "https://uwaterloo.ca/robohub/profiles/movo",
-"kind": "product"
+"field": "notes",
+"was": "Two Jaco arms on a driving, rising body, sold to universities from 2017. Height changes from 1100 to 1580 mm. Kinova no longer sells it; the software is on GitHub.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
 }
 ],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"payload_kg": 2.0,
+"filled_by": {
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
 "payload_to_mass": 0.0333,
 "n_fields": 7
@@ -23672,90 +23698,35 @@
 "Joints per hand is doubtful.",
 "Payload is the maker's maximum, which may need reduced reach or speed."
 ],
-"work_notes": null,
 "fame": 36,
 "co": "Kinova"
 },
 {
 "id": "kit_armar_6",
-"payload_kg": 10.0,
-"sources": [
-{
-"url": "https://h2t.iar.kit.edu/pdf/Asfour2018a.pdf",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_robots-fill_20261223"
-},
-{
-"url": "https://robotsguide.com/robots/armar",
-"kind": "encyclopedia",
-"accessed": "2026-12-22",
-"drop": "claude_n_famous-robots_20261222"
-}
-],
-"field_src": {
-"payload_kg": 0,
-"height_mm": 1,
-"width_mm": 1,
-"length_mm": 1,
-"mass_kg": 1,
-"n_arms": 1,
-"arm_dof": 1,
-"dof": 1,
-"hand_dof": 1,
-"speed_mps": 1,
-"runtime_h": 1,
-"price_usd": 1
-},
-"flags": [
-"derived:dof",
-"doubt:height_mm",
-"doubt:price_usd",
-"price_converted_eur"
-],
-"notes": "Maintenance helper from the Karlsruhe Institute of Technology, tested in an Ocado warehouse. The height is with its column fully raised. It runs 2 to 3 hours. Its cost was put at 100,000 to 200,000 euros; the lower figure is shown. Each arm lifts 10 kg, a design target its makers confirmed by experiment. The hands can also hold 10 kg in a hook grip.",
 "vendor": "KIT",
 "name": "ARMAR-6",
+"family": "ARMAR",
+"country": "DE",
 "category": "humanoid_wheels",
-"drops": [
-"chatgpt_n_robots-fill_20261223",
-"claude_n_famous-robots_20261222"
-],
 "availability": "pilot",
-"height_mm": 2400.0,
-"filled_by": {
-"height_mm": "claude_n_famous-robots_20261222",
-"width_mm": "claude_n_famous-robots_20261222",
-"length_mm": "claude_n_famous-robots_20261222",
-"mass_kg": "claude_n_famous-robots_20261222",
-"n_arms": "claude_n_famous-robots_20261222",
-"arm_dof": "claude_n_famous-robots_20261222",
-"dof": "claude_n_famous-robots_20261222",
-"hand_dof": "claude_n_famous-robots_20261222",
-"speed_mps": "claude_n_famous-robots_20261222",
-"runtime_h": "claude_n_famous-robots_20261222",
-"price_usd": "claude_n_famous-robots_20261222"
-},
+"seller_role": "maker",
+"base_type": "omnidirectional wheels",
 "width_mm": 600.0,
 "length_mm": 600.0,
+"height_mm": 2400.0,
 "mass_kg": 150.0,
 "n_arms": 2.0,
 "arm_dof": 8.0,
 "dof": 19.0,
+"hand": "five-finger hand driven by two motors",
 "hand_dof": 2.0,
 "speed_mps": 1.0,
 "runtime_h": 2.0,
-"price_usd": 108000.0,
-"family": "ARMAR",
-"country": "DE",
-"base_type": "omnidirectional wheels",
-"hand": "five-finger hand driven by two motors",
 "compute": "4 PCs (Core i7), GTX 1080",
 "sensors": "2 stereo systems, RGB-D camera, wrist force sensors, 2 base lidars",
-"price_date": "2026-12-22",
 "price_orig": 100000,
 "price_currency_orig": "EUR",
-"seller_role": "maker",
+"price_date": "2026-12-22",
 "images": [
 {
 "url": "https://assets.robotsguide.com/images/7p2whiua/production/22d747314db30274e58f6411c0e8c5a7d816ec6c-2048x1536.jpg",
@@ -23768,6 +23739,63 @@
 "kind": "product"
 }
 ],
+"sources": [
+{
+"url": "https://robotsguide.com/robots/armar",
+"kind": "encyclopedia",
+"accessed": "2026-12-22",
+"drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://h2t.iar.kit.edu/pdf/Asfour2018a.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
+}
+],
+"field_src": {
+"height_mm": 0,
+"width_mm": 0,
+"length_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"hand_dof": 0,
+"speed_mps": 0,
+"runtime_h": 0,
+"price_orig": 0,
+"price_usd": 0,
+"payload_kg": 1
+},
+"flags": [
+"derived:dof",
+"doubt:height_mm",
+"doubt:price_usd",
+"price_converted_eur"
+],
+"notes": "Maintenance helper from the Karlsruhe Institute of Technology, tested in an Ocado warehouse. The height is with its column fully raised. It runs 2 to 3 hours. Its cost was put at 100,000 to 200,000 euros; the lower figure is shown. Each arm lifts 10 kg, a design target its makers confirmed by experiment. The hands can also hold 10 kg in a hook grip.",
+"work_notes": "head 2 + arms 16 + torso 1 = 19",
+"price_usd": 108000.0,
+"drops": [
+"chatgpt_n_robots-fill_20261223",
+"claude_n_famous-robots_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Maintenance helper from the Karlsruhe Institute of Technology, tested in an Ocado warehouse. The height is with its column fully raised. It runs 2 to 3 hours. Its cost was put at 100,000 to 200,000 euros; the lower figure is shown.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"payload_kg": 10.0,
+"filled_by": {
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
 "derived": {
 "payload_to_mass": 0.1333,
 "usd_per_dof": 5684.2,
@@ -23834,7 +23862,6 @@
 "Price is doubtful.",
 "Price converted from another currency."
 ],
-"work_notes": null,
 "fame": 0
 },
 {
@@ -28798,74 +28825,20 @@
 },
 {
 "id": "mybotshop_go2_open_manipulator",
-"payload_kg": 0.5,
-"reach_mm": 380.0,
-"sources": [
-{
-"url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_robots-fill_20261223"
-},
-{
-"url": "https://www.docs.mybotshop.de/go2.html",
-"kind": "integrator",
-"accessed": "2026-12-22",
-"drop": "claude_n_mobile-manipulators_20261222"
-},
-{
-"url": "https://www.unitree.com/go2/",
-"kind": "maker",
-"accessed": "2026-12-22",
-"drop": "claude_n_mobile-manipulators_20261222"
-}
-],
-"field_src": {
-"payload_kg": 0,
-"reach_mm": 0,
-"n_arms": 1,
-"arm_dof": 1,
-"dof": 1,
-"hand_dof": 1
-},
-"flags": [
-"derived:dof"
-],
-"notes": "Integrator variant of the Unitree Go2. The small ROBOTIS arm on its back lifts 500 g and reaches 380 mm.",
 "vendor": "MYBOTSHOP",
 "name": "Go2 with OpenManipulator-X",
 "category": "legged_arm",
-"drops": [
-"chatgpt_n_robots-fill_20261223",
-"claude_n_mobile-manipulators_20261222"
-],
+"country": "DE",
 "availability": "for_sale",
+"family": "Unitree Go2",
+"base_type": "quadruped",
 "n_arms": 1.0,
-"filled_by": {
-"n_arms": "claude_n_mobile-manipulators_20261222",
-"arm_dof": "claude_n_mobile-manipulators_20261222",
-"dof": "claude_n_mobile-manipulators_20261222",
-"hand_dof": "claude_n_mobile-manipulators_20261222"
-},
 "arm_dof": 4.0,
 "dof": 16.0,
-"hand_dof": 1.0,
-"family": "Unitree Go2",
-"country": "DE",
-"base_type": "quadruped",
 "hand": "parallel gripper",
+"hand_dof": 1.0,
 "interfaces": "ROS 2, Steam Deck teleop",
 "price_route": "rfq",
-"related": [
-{
-"lib": "arms",
-"vendor": "ROBOTIS",
-"name": "OpenMANIPULATOR-X RM-X52-TNM",
-"kind": "includes",
-"note": "integrator arm variant",
-"source": "https://www.docs.mybotshop.de/go2.html"
-}
-],
 "images": [
 {
 "url": "https://www.docs.mybotshop.de/assets/img/go2-go2_gripper_ready_pose.jpg",
@@ -28878,6 +28851,69 @@
 "kind": "product"
 }
 ],
+"related": [
+{
+"lib": "arms",
+"vendor": "ROBOTIS",
+"name": "OpenMANIPULATOR-X RM-X52-TNM",
+"kind": "includes",
+"note": "integrator arm variant",
+"source": "https://www.docs.mybotshop.de/go2.html"
+}
+],
+"sources": [
+{
+"url": "https://www.docs.mybotshop.de/go2.html",
+"kind": "integrator",
+"accessed": "2026-12-22",
+"drop": "claude_n_mobile-manipulators_20261222"
+},
+{
+"url": "https://www.unitree.com/go2/",
+"kind": "maker",
+"accessed": "2026-12-22",
+"drop": "claude_n_mobile-manipulators_20261222"
+},
+{
+"url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
+}
+],
+"field_src": {
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"hand_dof": 0,
+"reach_mm": 2,
+"payload_kg": 2
+},
+"flags": [
+"derived:dof"
+],
+"notes": "Integrator variant of the Unitree Go2. The small ROBOTIS arm on its back lifts 500 g and reaches 380 mm.",
+"drops": [
+"chatgpt_n_robots-fill_20261223",
+"claude_n_mobile-manipulators_20261222"
+],
+"superseded": [
+{
+"field": "notes",
+"was": "Integrator variant of the Unitree Go2.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+}
+],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"reach_mm": 380.0,
+"filled_by": {
+"reach_mm": "chatgpt_n_robots-fill_20261223",
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
+"payload_kg": 0.5,
 "derived": {
 "n_fields": 6
 },
@@ -30767,61 +30803,55 @@
 },
 {
 "id": "clearpath_ridgeback_dual_ur5e",
-"payload_kg": 5.0,
-"reach_mm": 850.0,
-"sources": [
+"vendor": "Clearpath Robotics",
+"name": "Ridgeback with two UR5e arms",
+"family": "Ridgeback",
+"country": "CA",
+"category": "wheeled_arm",
+"availability": "for_sale",
+"seller_role": "maker",
+"base_type": "omnidirectional Mecanum wheels",
+"width_mm": 793.0,
+"length_mm": 960.0,
+"n_arms": 2.0,
+"arm_dof": 6.0,
+"speed_mps": 1.1,
+"interfaces": "ROS",
+"price_route": "rfq",
+"images": [
 {
-"url": "https://www.universal-robots.com/manuals/EN/HTML/SW10_8/Content/prod-usr-man/complianceUR5e/H_g5_sections/appendix_g5/tech_spec_sheet.htm",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_robots-fill_20261223"
-},
+"url": "https://clearpathrobotics.com/wp-content/uploads/2024/02/Ridgeback-Dual-UR5e-Liftkits.73.png",
+"page": "https://clearpathrobotics.com/ridgeback-indoor-robot-platform/",
+"kind": "product"
+}
+],
+"sources": [
 {
 "url": "https://clearpathrobotics.com/ridgeback-indoor-robot-platform/",
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://www.universal-robots.com/manuals/EN/HTML/SW10_8/Content/prod-usr-man/complianceUR5e/H_g5_sections/appendix_g5/tech_spec_sheet.htm",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
-"payload_kg": 0,
-"reach_mm": 0,
-"width_mm": 1,
-"length_mm": 1,
-"n_arms": 1,
-"arm_dof": 1,
-"speed_mps": 1
+"width_mm": 0,
+"length_mm": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"speed_mps": 0,
+"reach_mm": 1,
+"payload_kg": 1
 },
 "flags": [
 "payload_is_maximum"
 ],
 "notes": "Clearpath's indoor research base (now part of Rockwell Automation) fitted with two Universal Robots arms on lifting columns. The base alone weighs 135 kg and carries 100 kg. Other arms can be ordered. Each of the two UR5e arms reaches 850 mm and lifts at most 5 kg. Both are figures for the bare arm, so a gripper takes some of the load.",
-"vendor": "Clearpath Robotics",
-"name": "Ridgeback with two UR5e arms",
-"category": "wheeled_arm",
-"drops": [
-"chatgpt_n_robots-fill_20261223",
-"claude_n_famous-robots_20261222"
-],
-"availability": "for_sale",
-"width_mm": 793.0,
-"filled_by": {
-"width_mm": "claude_n_famous-robots_20261222",
-"length_mm": "claude_n_famous-robots_20261222",
-"n_arms": "claude_n_famous-robots_20261222",
-"arm_dof": "claude_n_famous-robots_20261222",
-"speed_mps": "claude_n_famous-robots_20261222"
-},
-"length_mm": 960.0,
-"n_arms": 2.0,
-"arm_dof": 6.0,
-"speed_mps": 1.1,
-"family": "Ridgeback",
-"country": "CA",
-"base_type": "omnidirectional Mecanum wheels",
-"interfaces": "ROS",
-"price_route": "rfq",
-"seller_role": "maker",
 "related": [
 {
 "lib": "arms",
@@ -30832,13 +30862,27 @@
 "source": "https://clearpathrobotics.com/ridgeback-indoor-robot-platform/"
 }
 ],
-"images": [
+"drops": [
+"chatgpt_n_robots-fill_20261223",
+"claude_n_famous-robots_20261222"
+],
+"superseded": [
 {
-"url": "https://clearpathrobotics.com/wp-content/uploads/2024/02/Ridgeback-Dual-UR5e-Liftkits.73.png",
-"page": "https://clearpathrobotics.com/ridgeback-indoor-robot-platform/",
-"kind": "product"
+"field": "notes",
+"was": "Clearpath's indoor research base (now part of Rockwell Automation) fitted with two Universal Robots arms on lifting columns. The base alone weighs 135 kg and carries 100 kg. Other arms can be ordered.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
 }
 ],
+"supersedes": {
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+"reach_mm": 850.0,
+"filled_by": {
+"reach_mm": "chatgpt_n_robots-fill_20261223",
+"payload_kg": "chatgpt_n_robots-fill_20261223"
+},
+"payload_kg": 5.0,
 "derived": {
 "n_fields": 7
 },
@@ -34488,14 +34532,46 @@
 },
 {
 "id": "yor_mobile_manipulator",
-"reach_mm": 626.75,
-"sources": [
+"vendor": "NYU and collaborators",
+"name": "YOR",
+"category": "wheeled_arm",
+"country": "US",
+"availability": "open_design",
+"base_type": "swerve drive, 4 modules",
+"width_mm": 430.0,
+"length_mm": 345.0,
+"mass_kg": 27.0,
+"n_arms": 2.0,
+"arm_dof": 6.0,
+"dof": 13.0,
+"hand": "custom parallel grippers",
+"hand_dof": 1.0,
+"speed_mps": 1.5,
+"battery_Wh": 480.0,
+"compute": "NVIDIA Jetson AGX Orin / Thor and Raspberry Pi 5",
+"sensors": "ZED 2i stereo camera, 2x iPhone wrist cameras",
+"open_source": true,
+"price_usd": 9207.52,
+"price_route": "diy",
+"price_date": "2026-12-22",
+"images": [
 {
-"url": "https://cdn.shopify.com/s/files/1/0551/0630/6141/files/PIPER_Product_User_Manual_EN_1.pdf",
-"kind": "datasheet",
-"accessed": "2026-12-23",
-"drop": "chatgpt_n_robots-fill_20261223"
-},
+"url": "https://arxiv.org/html/2602.11150v1/figure_1_yor.png",
+"page": "https://arxiv.org/html/2602.11150v1",
+"kind": "product"
+}
+],
+"related": [
+{
+"lib": "arms",
+"vendor": "AgileX Robotics",
+"name": "PiPER",
+"kind": "includes",
+"note": "two PiPER arms",
+"source": "https://arxiv.org/html/2602.11150v1"
+}
+],
+"sources": [
 {
 "url": "https://arxiv.org/html/2602.11150v1",
 "kind": "paper",
@@ -34513,22 +34589,28 @@
 "kind": "paper",
 "accessed": "2026-12-22",
 "drop": "claude_round3-robots-b_20261222"
+},
+{
+"url": "https://cdn.shopify.com/s/files/1/0551/0630/6141/files/PIPER_Product_User_Manual_EN_1.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-23",
+"drop": "chatgpt_n_robots-fill_20261223"
 }
 ],
 "field_src": {
-"reach_mm": 0,
-"width_mm": 1,
-"length_mm": 1,
-"mass_kg": 1,
-"n_arms": 1,
-"arm_dof": 1,
-"dof": 1,
-"hand_dof": 1,
-"speed_mps": 1,
-"battery_Wh": 1,
-"price_usd": 3,
-"payload_kg": 3,
-"runtime_h": 3
+"width_mm": 0,
+"length_mm": 0,
+"mass_kg": 0,
+"n_arms": 0,
+"arm_dof": 0,
+"dof": 0,
+"hand_dof": 0,
+"speed_mps": 0,
+"battery_Wh": 0,
+"price_usd": 2,
+"payload_kg": 2,
+"runtime_h": 2,
+"reach_mm": 3
 },
 "flags": [
 "converted_units",
@@ -34539,64 +34621,11 @@
 "read_from_image:payload_kg",
 "read_from_image:runtime_h"
 ],
-"notes": "Price is the total of the parts list in the paper, which leaves out the navigation computer and camera. It runs 4 to 5 h. The 27 kg is printed beside the base in the paper's first figure and may not include the arms. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah.",
-"vendor": "NYU and collaborators",
-"name": "YOR",
-"category": "wheeled_arm",
+"notes": "Price is the total of the parts list in the paper, which leaves out the navigation computer and camera. It runs 4 to 5 h. The 27 kg is printed beside the base in the paper's first figure and may not include the arms. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah. Each of the two PiPER arms has a working radius of 626.75 mm. That is the arm maker's figure; this robot carries its own custom grippers.",
 "drops": [
 "chatgpt_n_robots-fill_20261223",
 "claude_n_mobile-manipulators_20261222",
 "claude_round3-robots-b_20261222"
-],
-"availability": "open_design",
-"width_mm": 430.0,
-"filled_by": {
-"width_mm": "claude_n_mobile-manipulators_20261222",
-"length_mm": "claude_n_mobile-manipulators_20261222",
-"mass_kg": "claude_n_mobile-manipulators_20261222",
-"n_arms": "claude_n_mobile-manipulators_20261222",
-"arm_dof": "claude_n_mobile-manipulators_20261222",
-"dof": "claude_n_mobile-manipulators_20261222",
-"hand_dof": "claude_n_mobile-manipulators_20261222",
-"speed_mps": "claude_n_mobile-manipulators_20261222",
-"battery_Wh": "claude_n_mobile-manipulators_20261222",
-"price_usd": "claude_n_mobile-manipulators_20261222",
-"payload_kg": "claude_round3-robots-b_20261222",
-"runtime_h": "claude_round3-robots-b_20261222"
-},
-"length_mm": 345.0,
-"mass_kg": 27.0,
-"n_arms": 2.0,
-"arm_dof": 6.0,
-"dof": 13.0,
-"hand_dof": 1.0,
-"speed_mps": 1.5,
-"battery_Wh": 480.0,
-"price_usd": 9207.52,
-"country": "US",
-"base_type": "swerve drive, 4 modules",
-"hand": "custom parallel grippers",
-"compute": "NVIDIA Jetson AGX Orin / Thor and Raspberry Pi 5",
-"sensors": "ZED 2i stereo camera, 2x iPhone wrist cameras",
-"open_source": true,
-"price_route": "diy",
-"price_date": "2026-12-22",
-"related": [
-{
-"lib": "arms",
-"vendor": "AgileX Robotics",
-"name": "PiPER",
-"kind": "includes",
-"note": "two PiPER arms",
-"source": "https://arxiv.org/html/2602.11150v1"
-}
-],
-"images": [
-{
-"url": "https://arxiv.org/html/2602.11150v1/figure_1_yor.png",
-"page": "https://arxiv.org/html/2602.11150v1",
-"kind": "product"
-}
 ],
 "superseded": [
 {
@@ -34607,17 +34636,29 @@
 },
 {
 "field": "notes",
-"was": "Price is the total of the parts list in the paper, which leaves out the navigation computer and camera. It runs 4 to 5 h. The 27 kg is printed beside the base in the paper's first figure and may not include the arms. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah. Each of the two PiPER arms has a working radius of 626.75 mm. That is the arm maker's figure; this robot carries its own custom grippers.",
+"was": "Price is the stated bill of materials, under USD 10,000. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah.",
 "by": "claude_round3-robots-b_20261222",
 "ref": "reviews/20261222c_robots-b_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Price is the total of the parts list in the paper, which leaves out the navigation computer and camera. It runs 4 to 5 h. The 27 kg is printed beside the base in the paper's first figure and may not include the arms. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
 }
 ],
 "supersedes": {
 "price_usd": "reviews/20261222c_robots-b_spotcheck_flags.json",
-"notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
+"notes": "reviews/20261223c_robots_spotcheck_flags.json"
 },
 "payload_kg": 1.5,
+"filled_by": {
+"payload_kg": "claude_round3-robots-b_20261222",
+"runtime_h": "claude_round3-robots-b_20261222",
+"reach_mm": "chatgpt_n_robots-fill_20261223"
+},
 "runtime_h": 4.0,
+"reach_mm": 626.75,
 "derived": {
 "payload_to_mass": 0.1111,
 "avg_power_W": 120.0,
