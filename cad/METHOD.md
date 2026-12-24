@@ -117,6 +117,7 @@ Every part document carries an **owner attribute** on its root component (attrib
 - **Holes as they would be made:** tap drill, countersink, tap lead and relief, a 118° drill point, and an engagement check. Model male and female threads when the model needs them.
 - **Odd counts for repeated features** (pins, dowels, screws) where the mechanics allow. Then one section shows the feature on one side of the axis and the plain seat on the other. When the count is fixed, use an aligned section and say which half shows what.
 - **Hand-feel parts have no clearance in the torque path.** Use flexures, bonded joints or press fits, never keys in loose slots.
+- **Read a sketch back before modelling it** (owner, 2026-12-24). Write what you read as a short list: features, dimensions in mm, what mates with what, and anything unclear. The owner corrects it, then you model.
 - **Build only on the owner's word.** Show a taste of a skeleton before building it out. Ask the few questions that change what gets drawn before a large build from an owner sketch.
 
 ## 9. Review

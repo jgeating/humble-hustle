@@ -33,6 +33,7 @@ sources:
    - **Unknown:** the solve can't say. The mesh has not settled, the solver stopped early, or the joint, contact or material that decides it was not in the model. **Unknown is never a pass.**
 5. **Never loosen a limit, a safety allowance or a material figure after seeing the result.** If a limit was wrong, write the new one with its reason beside the old one, and leave both in the report. If the design changes material, its limits change by the same rule: write the new ones, dated, before reading the next result.
 6. Put the finished table at the top of the report.
+7. **Keep one or two load cases hidden from the agent designing the part** (owner, 2026-12-24). The reviewer picks them (a different direction, a modest overload, a misuse), writes them and their limits before the design is done, and runs them at the end. If one fails, tell the designer what failed, fix it, and pick a fresh hidden case. Use this when a decision rests on the part, not on first coarse runs. A hidden case must follow from the brief or from how the part will really be used, with its source written like any other limit. Once it has run, pass or fail, it joins the visible table for good.
 
 ## Check it worked
 
