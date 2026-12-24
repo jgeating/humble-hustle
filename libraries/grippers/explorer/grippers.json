@@ -114,10 +114,10 @@
 {
 "space": "hands",
 "what": "dexterous hands (Inspire, Psyonic, Shadow, Unitree, Linkerbot, Sharpa, Wuji, Ability, open",
-"nights": 2,
-"last": "2026-12-23",
+"nights": 3,
+"last": "2026-12-24",
 "records": 247,
-"fields": 236,
+"fields": 253,
 "status": "searched"
 },
 {
@@ -763,33 +763,82 @@
 "date": "2026-12-23",
 "blocked": [],
 "leads": []
+},
+{
+"drop": "claude_n_zz-hand-force_20261224",
+"path": "libraries/grippers/drops/claude/claude_n_zz-hand-force_20261224.json",
+"n": 17,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-24",
+"blocked": [
+"https://www.sharpa.com/pages/w02: 403",
+"https://typeset.io/: 403 (paper on the SCHUNK SVH)",
+"https://store.agibot.com/products/omnihand3-lite-s: 403",
+"https://i2rt.com/products/yam-gripper-1: 403",
+"https://epaper.cena.com.cn/: no answer",
+"https://www.maxongroup.com/ (ALLEX article): 403",
+"https://humanoid.guide/product/dexhand021-pro/: 404",
+"https://openelab.io/products/dobot-e6-mini-servo-gripper: 429, host stopped"
+],
+"leads": [
+{
+"name": "ORCA Hand (first version, 2025)",
+"url": "https://arxiv.org/html/2504.04259v2",
+"why_not_ingested": "The paper measured 103 N with four fingers and 19.6 N with the index finger on a grip tester. That was the first hand, not the v2.1 on file, so it was not copied over."
+},
+{
+"name": "DexRobot DexHand021",
+"url": "https://arxiv.org/html/2511.03481v1",
+"why_not_ingested": "Fingertip force 50 N (manipulation fingers) and 10 N (grasping fingers), 1 kg, 12 motors. It is the plain model, not the Pro on file."
+},
+{
+"name": "Cable-driven hand with a remote drive, 18 N at the fingertip",
+"url": "https://arxiv.org/html/2512.24657v1",
+"why_not_ingested": "A new research hand; its weight and joints were not read in full."
+},
+{
+"name": "Honda multi-fingered hand",
+"url": "https://global.honda/en/RandD/field/hgrx/honda-multi-fingered-hand/",
+"why_not_ingested": "A search result gives 50 N at the fingertip; the host refused in an earlier round, so the page was not opened again."
+},
+{
+"name": "DH-Robotics ADH-5-13 fingertip force",
+"url": "https://en.prnasia.com/releases/global/dh-robotics-debuts-13-dof-direct-drive-dexterous-hand-at-iros-2026-550237.shtml",
+"why_not_ingested": "The 50 N in this release belongs to the three-finger UDH-3-7. The five-finger hand has no published force."
+},
+{
+"name": "OYMotion AP001, AP002, AP003 hands",
+"url": "https://www.worldrobotconference.com/",
+"why_not_ingested": "Seen only in a search summary of the World Robot Conference 2026 (640 g; 0.7 s stroke); no page read."
+}
+]
 }
 ],
 "levels": {
-"0": 310,
-"1": 199,
+"0": 300,
+"1": 209,
 "2": 145
 },
-"checked": 330,
+"checked": 337,
 "progress": {
 "found": {
 "done": 654
 },
 "datasheet": {
-"todo": 271,
-"part": 383
+"todo": 266,
+"part": 388
 },
 "specs": {
-"done": 344,
-"part": 310
+"done": 354,
+"part": 300
 },
 "deep": {
 "none": 468,
 "done": 186
 },
 "checked": {
-"done": 330,
-"todo": 324
+"done": 337,
+"todo": 317
 }
 },
 "companies": {
@@ -4821,13 +4870,20 @@
 "kind": "catalog",
 "accessed": "2026-12-22",
 "drop": "claude_n_round2-grippers_20261222"
+},
+{
+"url": "https://humanoid.guide/product/bytedexter/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "field_src": {
 "n_fingers": 1,
 "dof": 1,
 "joints": 1,
-"mass_kg": 2
+"mass_kg": 2,
+"payload_kg": 3
 },
 "images": [
 {
@@ -4838,16 +4894,23 @@
 ],
 "flags": [
 "aggregator_source:mass_kg",
+"aggregator_source:payload_kg",
 "doubt:mass_kg",
+"doubt:payload_kg a catalogue's strength figure; the maker's own page gives no load",
 "image_has_text",
 "not_sold_alone"
 ],
 "notes": "A research hand built by ByteDance, TikTok's parent, to train its robot-learning models. 16 motors in the palm drive 21 joints through links; the last joint of each finger follows the one before it. Touch sensors wrap each fingertip. 219 mm tall and 108 mm wide. ByteDance does not sell it or publish its force.",
 "drops": [
-"claude_n_round2-grippers_20261222"
+"claude_n_round2-grippers_20261222",
+"claude_n_zz-hand-force_20261224"
 ],
+"payload_kg": 5.0,
+"filled_by": {
+"payload_kg": "claude_n_zz-hand-force_20261224"
+},
 "derived": {
-"n_fields": 4,
+"n_fields": 5,
 "human_like": 5
 },
 "kind": "hand5",
@@ -4872,7 +4935,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -4890,7 +4953,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: closing time, payload."
+"note": "Not published: closing time."
 },
 {
 "k": "checked",
@@ -4902,6 +4965,7 @@
 "doubts": [
 "Values come from a third-party listing, not the maker.",
 "Mass is doubtful.",
+"Payload is doubtful: a catalogue's strength figure; the maker's own page gives no load.",
 "Image has text.",
 "Not sold alone."
 ],
@@ -6810,13 +6874,20 @@
 "kind": "press",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://arxiv.org/pdf/2308.02453",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "field_src": {
 "n_fingers": 0,
 "dof": 0,
 "joints": 0,
-"mass_kg": 0
+"mass_kg": 0,
+"payload_kg": 2
 },
 "images": [
 {
@@ -6825,14 +6896,21 @@
 "kind": "product"
 }
 ],
-"flags": [],
+"flags": [
+"doubt:payload_kg the most the team showed, a dumbbell held with the palm down; not a rating"
+],
 "notes": "A research hand from the Zurich lab that later made the ORCA hand. 11 motors pull tendons that move 16 joints; the joints roll on each other, held by ligaments. 1.1 kg, 3D-printed. In 2023 it learned in simulation to roll a ball in its palm.",
 "work_notes": "Figures from a 2026 review table of hands.",
 "drops": [
+"claude_n_zz-hand-force_20261224",
 "claude_n_zz-hands_20261223"
 ],
+"payload_kg": 10.0,
+"filled_by": {
+"payload_kg": "claude_n_zz-hand-force_20261224"
+},
 "derived": {
-"n_fields": 4,
+"n_fields": 5,
 "human_like": 4
 },
 "kind": "hand5",
@@ -6857,7 +6935,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -6876,7 +6954,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: closing time, payload."
+"note": "Not published: closing time."
 },
 {
 "k": "checked",
@@ -6885,7 +6963,9 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Payload is doubtful: the most the team showed, a dumbbell held with the palm down; not a rating."
+],
 "fame": 56,
 "co": "ETH Zurich"
 },
@@ -7481,22 +7561,54 @@
 "kind": "press",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://humanoid.guide/product/hw1/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
+},
+{
+"url": "https://gestureplatforms.com/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "field_src": {
 "n_fingers": 1,
 "dof": 0,
-"joints": 0
+"joints": 0,
+"payload_kg": 2,
+"mass_kg": 2
 },
-"images": [],
-"flags": [],
+"images": [
+{
+"url": "https://gestureplatforms.com/assets/p1-1-og.webp",
+"page": "https://gestureplatforms.com/",
+"kind": "product"
+}
+],
+"flags": [
+"aggregator_source:mass_kg",
+"aggregator_source:payload_kg",
+"doubt:mass_kg from a catalogue, not the maker's page",
+"doubt:payload_kg a catalogue's strength figure; the maker's own page gives no load"
+],
 "notes": "A low-cost hand with its own wrist, first sold through a crowdfunding campaign. Ten motors move 19 joints.",
 "work_notes": "The campaign page refused the visit, so weight and price are missing. Finger count from a catalogue. Campaign page refused the visit; finger count from a catalogue.",
 "drops": [
+"claude_n_zz-hand-force_20261224",
 "claude_n_zz-hands_20261223"
 ],
+"payload_kg": 3.0,
+"filled_by": {
+"payload_kg": "claude_n_zz-hand-force_20261224",
+"mass_kg": "claude_n_zz-hand-force_20261224"
+},
+"mass_kg": 0.475,
 "derived": {
-"n_fields": 3,
+"n_fields": 5,
 "human_like": 4
 },
 "kind": "hand5",
@@ -7504,16 +7616,24 @@
 "agree": [],
 "level": 0,
 "missing": [
-"grip force",
-"image"
+"grip force"
 ],
-"checked": false,
+"checked": true,
+"photos": [
+{
+"page": "https://gestureplatforms.com/",
+"w": 1000,
+"h": 605,
+"src": "photos/238c49d9b231d47c.webp",
+"credit": "gestureplatforms.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -7526,23 +7646,26 @@
 "k": "specs",
 "label": "Key specs",
 "state": "part",
-"note": "Missing: grip force, image."
+"note": "Missing: grip force."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: mass, closing time, payload."
+"note": "Not published: closing time."
 },
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Values come from a third-party listing, not the maker.",
+"Mass is doubtful: from a catalogue, not the maker's page.",
+"Payload is doubtful: a catalogue's strength figure; the maker's own page gives no load."
+],
 "fame": 14,
 "co": "Gesture Platforms"
 },
@@ -7973,11 +8096,18 @@
 "kind": "datasheet",
 "accessed": "2026-12-22",
 "drop": "claude_n_round2-grippers_20261222"
+},
+{
+"url": "https://arxiv.org/html/2504.13165v1",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "field_src": {
 "n_fingers": 0,
-"payload_kg": 1
+"payload_kg": 1,
+"grip_force_N": 2
 },
 "images": [
 {
@@ -7987,20 +8117,26 @@
 }
 ],
 "flags": [
+"doubt:grip_force_N thumb and index finger pinch force measured by the RUKA team, not the maker's rating",
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"grip_force_is_maximum",
 "third_party_test:payload_kg"
 ],
 "notes": "The 3D-printed hand of the first open-source life-size humanoid, built by hobbyists, schools and labs all over the world. Hobby servos in the forearm pull fishing line to the fingers.",
 "drops": [
 "claude_n_famous-grippers_20261222",
-"claude_n_round2-grippers_20261222"
+"claude_n_round2-grippers_20261222",
+"claude_n_zz-hand-force_20261224"
 ],
 "payload_kg": 3.2,
 "filled_by": {
-"payload_kg": "claude_n_round2-grippers_20261222"
+"payload_kg": "claude_n_round2-grippers_20261222",
+"grip_force_N": "claude_n_zz-hand-force_20261224"
 },
 "work_notes": "Measured by the RUKA team at New York University: weight hung in a cloth bag until a joint was more than 15 degrees off. Not the maker's rating.",
+"grip_force_N": 2.72,
 "derived": {
-"n_fields": 2,
+"n_fields": 3,
 "human_like": 3
 },
 "kind": "hand5",
@@ -8008,8 +8144,7 @@
 "agree": [],
 "level": 0,
 "missing": [
-"stroke or joints",
-"grip force"
+"stroke or joints"
 ],
 "checked": true,
 "photos": [
@@ -8026,7 +8161,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -8038,7 +8173,7 @@
 "k": "specs",
 "label": "Key specs",
 "state": "part",
-"note": "Missing: stroke or joints, grip force."
+"note": "Missing: stroke or joints."
 },
 {
 "k": "deep",
@@ -8054,6 +8189,9 @@
 }
 ],
 "doubts": [
+"Grip force is doubtful: thumb and index finger pinch force measured by the RUKA team, not the maker's rating.",
+"Fingertip force not whole hand grip: grip force.",
+"Grip force is maximum.",
 "Payload comes from someone else's test, not the maker."
 ],
 "fame": 0
@@ -12369,6 +12507,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-22",
 "drop": "claude_n_round2-grippers_20261222"
+},
+{
+"url": "https://arxiv.org/html/2504.13165v1",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "field_src": {
@@ -12376,7 +12520,8 @@
 "joints": 0,
 "payload_kg": 0,
 "price_usd": 0,
-"dof": 1
+"dof": 1,
+"grip_force_N": 2
 },
 "images": [
 {
@@ -12396,6 +12541,9 @@
 }
 ],
 "flags": [
+"doubt:grip_force_N pinch force between thumb and index finger in the RUKA team's own test (best of three tries, mean of left and right hand), not a rated force",
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"grip_force_is_maximum",
 "image_has_text",
 "price_is_build_cost",
 "read_from_image:payload_kg"
@@ -12403,23 +12551,27 @@
 "notes": "An open-source tendon hand from New York University: 3D-printed, human size, 15 joints, built in under seven hours. Held 6 kg in the team's own test, more than the LEAP and Allegro hands beside it. Parts cost 500 to 1,300 US dollars depending on the motors.",
 "drops": [
 "claude_n_famous-grippers_20261222",
-"claude_n_round2-grippers_20261222"
+"claude_n_round2-grippers_20261222",
+"claude_n_zz-hand-force_20261224"
 ],
 "dof": 11.0,
 "filled_by": {
-"dof": "claude_n_round2-grippers_20261222"
+"dof": "claude_n_round2-grippers_20261222",
+"grip_force_N": "claude_n_zz-hand-force_20261224"
 },
 "work_notes": "11 motors: three in the thumb, two for each other finger.",
+"grip_force_N": 2.74,
 "derived": {
-"n_fields": 5,
+"n_fields": 6,
 "human_like": 4
 },
 "kind": "hand5",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"grip force"
+"mass",
+"closing time"
 ],
 "checked": true,
 "photos": [
@@ -12436,7 +12588,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -12447,8 +12599,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -12464,6 +12616,9 @@
 }
 ],
 "doubts": [
+"Grip force is doubtful: pinch force between thumb and index finger in the RUKA team's own test, not a rated force.",
+"Fingertip force not whole hand grip: grip force.",
+"Grip force is maximum.",
 "Image has text.",
 "The price is what the parts cost to build one; nobody sells it assembled.",
 "Payload read from a picture of the spec sheet, not from text."
@@ -19139,6 +19294,18 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_round3-hands-a_20261222"
+},
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/08/738c9abb-7714-4abf-bd38-4e6734cd544b.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
+},
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/08/7643767b-4d2e-4905-b0b8-9b647f7197ee.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "n_fingers": 5.0,
@@ -19159,7 +19326,8 @@
 "joints": 0,
 "mass_kg": 1,
 "payload_kg": 1,
-"voltage_V": 1
+"voltage_V": 1,
+"grip_force_N": 3
 },
 "images": [
 {
@@ -19179,12 +19347,15 @@
 }
 ],
 "flags": [
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"grip_force_is_maximum",
 "specs_from_reseller"
 ],
 "notes": "Four joints per finger. Payload 10 kg is the rated enveloping figure (pinching 2.5 kg rated / 5 kg max; enveloping max 20 kg). 250 Hz control. Optional fingertip F/T and tactile sensors. Specs from the reseller table; maker page confirms the DOF.",
 "backdrivable": null,
 "open_source": null,
 "drops": [
+"claude_n_zz-hand-force_20261224",
 "claude_research_grippers_20261221",
 "claude_round3-hands-a_20261222"
 ],
@@ -19214,18 +19385,23 @@
 "price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
 },
 "work_notes": "Tesollo's own page confirms joints, weight, load and voltage. On 2026-12-22 the shop page itself says 'Pricing on request'; so the amount read on 2026-12-21 was withdrawn.",
+"grip_force_N": 97.0,
+"filled_by": {
+"grip_force_N": "claude_n_zz-hand-force_20261224"
+},
 "derived": {
-"n_fields": 6,
+"force_per_kg": 55.0,
+"n_fields": 7,
 "human_like": 5
 },
 "kind": "hand5",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"grip force"
+"closing time"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.knoxlabs.com/products/dg-5f-m-robotic-hand",
@@ -19254,20 +19430,19 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -19278,12 +19453,13 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
+"Fingertip force not whole hand grip: grip force.",
+"Grip force is maximum.",
 "Specs from reseller."
 ],
 "fame": 42,
@@ -19317,6 +19493,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-22",
 "drop": "claude_round3-hands-a_20261222"
+},
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/08/10a30190-9e90-4732-8254-378badcdc4b0.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "n_fingers": 5.0,
@@ -19337,7 +19519,8 @@
 "joints": 0,
 "voltage_V": 1,
 "payload_kg": 2,
-"mass_kg": 2
+"mass_kg": 2,
+"grip_force_N": 3
 },
 "images": [
 {
@@ -19347,12 +19530,15 @@
 }
 ],
 "flags": [
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"grip_force_is_maximum",
 "specs_from_reseller"
 ],
 "notes": "The smaller version of the DG-5F-S, with three joints per finger instead of four. Tesollo's manual gives 780 g and a rated load of 5.6 kg in a wrapped grasp (9.6 kg at most), or 0.8 kg in a pinch (1.6 kg at most). Each fingertip pushes with up to 14.5 N. It is updated 500 times a second.",
 "backdrivable": null,
 "open_source": null,
 "drops": [
+"claude_n_zz-hand-force_20261224",
 "claude_research_grippers_20261221",
 "claude_round3-hands-a_20261222"
 ],
@@ -19390,21 +19576,24 @@
 },
 "filled_by": {
 "payload_kg": "claude_round3-hands-a_20261222",
-"mass_kg": "claude_round3-hands-a_20261222"
+"mass_kg": "claude_round3-hands-a_20261222",
+"grip_force_N": "claude_n_zz-hand-force_20261224"
 },
 "work_notes": "Table for the 15-DoF version in the DG-5F-S hardware manual. On 2026-12-22 the shop page itself says 'Pricing on request'; so the amount read on 2026-12-21 was withdrawn.",
+"grip_force_N": 14.5,
 "derived": {
-"n_fields": 6,
+"force_per_kg": 18.6,
+"n_fields": 7,
 "human_like": 4
 },
 "kind": "hand5",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"grip force"
+"closing time"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.knoxlabs.com/products/dg-5f-s-15-dof-robotic-hand-right",
@@ -19419,7 +19608,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -19430,8 +19619,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -19442,12 +19631,13 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
+"Fingertip force not whole hand grip: grip force.",
+"Grip force is maximum.",
 "Specs from reseller."
 ],
 "fame": 42,
@@ -19481,6 +19671,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_round3-hands-a_20261222"
+},
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/08/10a30190-9e90-4732-8254-378badcdc4b0.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "n_fingers": 5.0,
@@ -19501,7 +19697,8 @@
 "joints": 0,
 "mass_kg": 1,
 "payload_kg": 1,
-"voltage_V": 1
+"voltage_V": 1,
+"grip_force_N": 3
 },
 "images": [
 {
@@ -19521,12 +19718,15 @@
 }
 ],
 "flags": [
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"grip_force_is_maximum",
 "specs_from_reseller"
 ],
 "notes": "Compact five-finger; payload 7 kg rated enveloping (12 kg max); pinching 1/2 kg. 500 Hz control. Specs from the reseller table; maker page confirms the DOF.",
 "backdrivable": null,
 "open_source": null,
 "drops": [
+"claude_n_zz-hand-force_20261224",
 "claude_research_grippers_20261221",
 "claude_round3-hands-a_20261222"
 ],
@@ -19556,18 +19756,23 @@
 "price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
 },
 "work_notes": "Tesollo's own page confirms joints, weight, load and voltage. On 2026-12-22 the shop page itself says 'Pricing on request'; so the amount read on 2026-12-21 was withdrawn.",
+"grip_force_N": 19.4,
+"filled_by": {
+"grip_force_N": "claude_n_zz-hand-force_20261224"
+},
 "derived": {
-"n_fields": 6,
+"force_per_kg": 22.0,
+"n_fields": 7,
 "human_like": 5
 },
 "kind": "hand5",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"grip force"
+"closing time"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.knoxlabs.com/products/dg-5f-s-robotic-hand",
@@ -19596,20 +19801,19 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -19620,12 +19824,13 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
+"Fingertip force not whole hand grip: grip force.",
+"Grip force is maximum.",
 "Specs from reseller."
 ],
 "fame": 42,
@@ -25766,6 +25971,12 @@
 "kind": "product",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://arxiv.org/html/2504.13165v1",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "field_src": {
@@ -25774,15 +25985,20 @@
 "mass_kg": 3,
 "n_fingers": 4,
 "dof": 4,
-"joints": 4
+"joints": 4,
+"grip_force_N": 6
 },
 "flags": [
+"doubt:grip_force_N thumb and index finger pinch force measured by the RUKA team, not the maker's rating",
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"grip_force_is_maximum",
 "third_party_test:payload_kg"
 ],
 "notes": "The best known low-cost research hand, from Carnegie Mellon. Four fingers with four Dynamixel motors each, 3D-printed, put together in three to four hours. Parts cost about 2,000 US dollars; a boxed kit is 2,066.",
 "drops": [
 "claude_n_famous-grippers_20261222",
 "claude_n_round2-grippers_20261222",
+"claude_n_zz-hand-force_20261224",
 "claude_n_zz-hands_20261223",
 "claude_research_grippers_20261221"
 ],
@@ -25792,7 +26008,8 @@
 "mass_kg": "claude_n_zz-hands_20261223",
 "n_fingers": "claude_research_grippers_20261221",
 "dof": "claude_research_grippers_20261221",
-"joints": "claude_research_grippers_20261221"
+"joints": "claude_research_grippers_20261221",
+"grip_force_N": "claude_n_zz-hand-force_20261224"
 },
 "work_notes": "Measured by the RUKA team at New York University: weight hung in a cloth bag until a joint was more than 15 degrees off. Not the maker's rating.",
 "mass_kg": 0.595,
@@ -25813,17 +26030,19 @@
 "kind": "product"
 }
 ],
+"grip_force_N": 2.45,
 "derived": {
 "usd_per_kg": 3472.27,
-"n_fields": 6,
+"force_per_kg": 4.1,
+"n_fields": 7,
 "human_like": 3.0
 },
 "kind": "hand",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"grip force"
+"closing time"
 ],
 "checked": true,
 "photos": [
@@ -25840,7 +26059,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 6 sources."
+"note": "Found on 7 sources."
 },
 {
 "k": "datasheet",
@@ -25851,8 +26070,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -25868,6 +26087,9 @@
 }
 ],
 "doubts": [
+"Grip force is doubtful: thumb and index finger pinch force measured by the RUKA team, not the maker's rating.",
+"Fingertip force not whole hand grip: grip force.",
+"Grip force is maximum.",
 "Payload comes from someone else's test, not the maker."
 ],
 "fame": 56,
@@ -26027,6 +26249,12 @@
 "kind": "press",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://arxiv.org/html/2509.26236",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "field_src": {
@@ -26034,7 +26262,9 @@
 "dof": 0,
 "joints": 0,
 "mass_kg": 0,
-"price_usd": 0
+"price_usd": 0,
+"grip_force_N": 1,
+"payload_kg": 1
 },
 "images": [
 {
@@ -26049,23 +26279,35 @@
 }
 ],
 "flags": [
+"doubt:grip_force_N pinch of thumb, index and middle finger with the palm, mean of five trials; 3.5 N with thumb and index finger alone",
+"doubt:payload_kg the most the team tried, lifting a bucket by its handle without a failure; not a rating",
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"grip_force_is_maximum",
 "price_is_parts_cost"
 ],
 "notes": "An open hand with three fingers, a thumb and a palm that folds. That palm makes it better at turning objects than the same hand with a flat one. 18 motors, one per joint. About 620 g, 255 x 130 x 38 mm. Parts cost about 1,300 US dollars and it goes together in four hours.",
 "drops": [
+"claude_n_zz-hand-force_20261224",
 "claude_n_zz-hands_20261223"
 ],
+"grip_force_N": 5.6,
+"filled_by": {
+"grip_force_N": "claude_n_zz-hand-force_20261224",
+"payload_kg": "claude_n_zz-hand-force_20261224"
+},
+"payload_kg": 9.0,
 "derived": {
 "usd_per_kg": 2096.77,
-"n_fields": 5,
+"force_per_kg": 9.0,
+"n_fields": 7,
 "human_like": 3.0
 },
 "kind": "hand",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"grip force"
+"closing time"
 ],
 "checked": true,
 "photos": [
@@ -26089,7 +26331,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -26101,14 +26343,14 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: closing time, payload."
+"note": "Not published: closing time."
 },
 {
 "k": "checked",
@@ -26118,6 +26360,10 @@
 }
 ],
 "doubts": [
+"Grip force is doubtful: pinch of thumb, index and middle finger with the palm, mean of five trials; 3.5 N with thumb and index finger alone.",
+"Payload is doubtful: the most the team tried, lifting a bucket by its handle without a failure; not a rating.",
+"Fingertip force not whole hand grip: grip force.",
+"Grip force is maximum.",
 "The price is what the parts cost to build one; nobody sells it assembled."
 ],
 "work_notes": null,
@@ -26715,6 +26961,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_round3-hands-a_20261222"
+},
+{
+"url": "https://humanoid.guide/product/amazing-hand/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "n_fingers": 4.0,
@@ -26730,7 +26982,8 @@
 "n_fingers": 0,
 "dof": 0,
 "mass_kg": 0,
-"price_usd": 1
+"price_usd": 1,
+"payload_kg": 3
 },
 "images": [
 {
@@ -26745,6 +26998,8 @@
 }
 ],
 "flags": [
+"aggregator_source:payload_kg",
+"doubt:payload_kg a catalogue's strength figure; the maker's own page gives no load",
 "price_converted_eur",
 "price_from_reseller",
 "price_includes_VAT",
@@ -26754,6 +27009,7 @@
 "joints": null,
 "backdrivable": null,
 "drops": [
+"claude_n_zz-hand-force_20261224",
 "claude_research_grippers_20261221",
 "claude_round3-hands-a_20261222"
 ],
@@ -26776,15 +27032,17 @@
 "price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
 },
 "filled_by": {
-"price_usd": "claude_round3-hands-a_20261222"
+"price_usd": "claude_round3-hands-a_20261222",
+"payload_kg": "claude_n_zz-hand-force_20261224"
 },
 "work_notes": "Seeed Studio kit at the shop OpenELAB: regular price 156.40 EUR, on offer at 124.90 EUR on 2026-12-22, both with VAT. The parts list includes the eight servos, driver board, power supply and printed structure.",
 "price_date": "2026-12-22",
 "price_orig": 156.4,
 "price_currency_orig": "EUR",
+"payload_kg": 2.0,
 "derived": {
 "usd_per_kg": 422.27,
-"n_fields": 4,
+"n_fields": 5,
 "human_like": 2.0
 },
 "kind": "hand",
@@ -26816,7 +27074,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -26835,7 +27093,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: closing time, payload."
+"note": "Not published: closing time."
 },
 {
 "k": "checked",
@@ -26845,6 +27103,8 @@
 }
 ],
 "doubts": [
+"Values come from a third-party listing, not the maker.",
+"Payload is doubtful: a catalogue's strength figure; the maker's own page gives no load.",
 "Price converted from another currency.",
 "The price is a reseller's.",
 "The price includes sales tax.",
@@ -27943,6 +28203,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_round3-hands-a_20261222"
+},
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/08/dc86d511-b5d0-47c5-9379-cab9b6e7eaa5.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "n_fingers": 3.0,
@@ -27963,7 +28229,8 @@
 "joints": 0,
 "mass_kg": 1,
 "payload_kg": 1,
-"voltage_V": 1
+"voltage_V": 1,
+"grip_force_N": 3
 },
 "images": [
 {
@@ -27978,12 +28245,15 @@
 }
 ],
 "flags": [
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"grip_force_is_maximum",
 "specs_from_reseller"
 ],
 "notes": "Three fingers with four independent joints each; payload 10 kg rated enveloping (15 max), pinching 2.5/5 kg. 333 Hz. Specs from the reseller table; maker page confirms the DOF.",
 "backdrivable": null,
 "open_source": null,
 "drops": [
+"claude_n_zz-hand-force_20261224",
 "claude_research_grippers_20261221",
 "claude_round3-hands-a_20261222"
 ],
@@ -28013,18 +28283,23 @@
 "price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
 },
 "work_notes": "Tesollo's own page confirms joints, weight, load and voltage. On 2026-12-22 the shop page itself says 'Pricing on request'; so the amount read on 2026-12-21 was withdrawn.",
+"grip_force_N": 40.0,
+"filled_by": {
+"grip_force_N": "claude_n_zz-hand-force_20261224"
+},
 "derived": {
-"n_fields": 6,
+"force_per_kg": 35.9,
+"n_fields": 7,
 "human_like": 1.0
 },
 "kind": "hand",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"grip force"
+"closing time"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.knoxlabs.com/products/tesollo-delto-gripper-dg-3f-m",
@@ -28046,20 +28321,19 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -28070,12 +28344,13 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
+"Fingertip force not whole hand grip: grip force.",
+"Grip force is maximum.",
 "Specs from reseller."
 ],
 "fame": 42,
@@ -28109,6 +28384,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_round3-hands-a_20261222"
+},
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/08/4bbc03a3-52aa-4ae7-a7f2-a08eb374a9c9.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "n_fingers": 4.0,
@@ -28129,7 +28410,8 @@
 "joints": 0,
 "mass_kg": 1,
 "payload_kg": 1,
-"voltage_V": 1
+"voltage_V": 1,
+"grip_force_N": 3
 },
 "images": [
 {
@@ -28144,12 +28426,15 @@
 }
 ],
 "flags": [
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"grip_force_is_maximum",
 "specs_from_reseller"
 ],
 "notes": "Four fingers with configurable base joints (hand-like or gripper-style). Payload 10 kg rated enveloping (20 max). 333 Hz. Specs from the reseller table; maker page confirms the DOF.",
 "backdrivable": null,
 "open_source": null,
 "drops": [
+"claude_n_zz-hand-force_20261224",
 "claude_research_grippers_20261221",
 "claude_round3-hands-a_20261222"
 ],
@@ -28179,18 +28464,23 @@
 "price_route": "reviews/20261222c_hands-a_spotcheck_flags.json"
 },
 "work_notes": "Tesollo's own page confirms joints, weight, load and voltage. On 2026-12-22 the shop page itself says 'Pricing on request'; so the amount read on 2026-12-21 was withdrawn.",
+"grip_force_N": 97.0,
+"filled_by": {
+"grip_force_N": "claude_n_zz-hand-force_20261224"
+},
 "derived": {
-"n_fields": 6,
+"force_per_kg": 64.9,
+"n_fields": 7,
 "human_like": 3.0
 },
 "kind": "hand",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"grip force"
+"closing time"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.knoxlabs.com/products/tesollo-delto-gripper-dg-4f",
@@ -28212,20 +28502,19 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -28236,12 +28525,13 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
+"Fingertip force not whole hand grip: grip force.",
+"Grip force is maximum.",
 "Specs from reseller."
 ],
 "fame": 42,
@@ -28432,6 +28722,12 @@
 "kind": "store",
 "accessed": "2026-12-21",
 "drop": "claude_research_grippers_20261221"
+},
+{
+"url": "https://arxiv.org/html/2504.13165v1",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "field_src": {
@@ -28441,9 +28737,14 @@
 "dof": 1,
 "joints": 1,
 "mass_kg": 2,
-"price_usd": 2
+"price_usd": 2,
+"grip_force_N": 3
 },
 "flags": [
+"doubt:grip_force_N the paper says only Allegro hand, taken as V4, the version with four fingers and 16 motors sold at the time",
+"doubt:grip_force_N thumb and index finger pinch force measured by the RUKA team, not the maker's rating",
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"grip_force_is_maximum",
 "specs_from_reseller"
 ],
 "notes": "The four-finger hand that much dexterity research was built on. 16 motors, four per finger, 0.70 N·m at most per joint, joint angles read by potentiometers. 1.08 kg, holds 5 kg, talks over CAN at 333 Hz, needs 24 V and 100 W. No touch sensing.",
@@ -28471,6 +28772,7 @@
 ],
 "drops": [
 "claude_n_famous-grippers_20261222",
+"claude_n_zz-hand-force_20261224",
 "claude_research_grippers_20261221"
 ],
 "n_fingers": 4.0,
@@ -28479,7 +28781,8 @@
 "dof": "claude_research_grippers_20261221",
 "joints": "claude_research_grippers_20261221",
 "mass_kg": "claude_research_grippers_20261221",
-"price_usd": "claude_research_grippers_20261221"
+"price_usd": "claude_research_grippers_20261221",
+"grip_force_N": "claude_n_zz-hand-force_20261224"
 },
 "dof": 16.0,
 "joints": 16.0,
@@ -28493,17 +28796,19 @@
 "tactile": false,
 "price_route": "distributor",
 "price_date": "2026-12-21",
+"grip_force_N": 1.6,
 "derived": {
 "usd_per_kg": 9175.93,
-"n_fields": 7,
+"force_per_kg": 1.5,
+"n_fields": 8,
 "human_like": 3.0
 },
 "kind": "hand",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"grip force"
+"closing time"
 ],
 "checked": true,
 "photos": [
@@ -28534,7 +28839,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -28546,8 +28851,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -28563,6 +28868,10 @@
 }
 ],
 "doubts": [
+"Grip force is doubtful: the paper says only Allegro hand, taken as V4, the version with four fingers and 16 motors sold at the time.",
+"Grip force is doubtful: thumb and index finger pinch force measured by the RUKA team, not the maker's rating.",
+"Fingertip force not whole hand grip: grip force.",
+"Grip force is maximum.",
 "Specs from reseller."
 ],
 "work_notes": null,
@@ -33746,6 +34055,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_round3-hands-a_20261222"
+},
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/10/39fc6c83-7589-41ef-8964-94c8b6e5fe80.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "n_fingers": 2.0,
@@ -33767,7 +34082,8 @@
 "mass_kg": 1,
 "payload_kg": 1,
 "voltage_V": 1,
-"price_usd": 1
+"price_usd": 1,
+"grip_force_N": 3
 },
 "images": [
 {
@@ -33777,29 +34093,37 @@
 }
 ],
 "flags": [
+"fingertip_force_not_whole_hand_grip:grip_force_N",
+"grip_force_is_maximum",
 "specs_from_reseller"
 ],
 "notes": "Articulated two-finger gripper, three joints per finger (not a parallel jaw). Payload 5 kg rated enveloping (10 max). 500 Hz. Specs from the reseller table; maker page confirms the DOF.",
 "backdrivable": null,
 "open_source": null,
 "drops": [
+"claude_n_zz-hand-force_20261224",
 "claude_research_grippers_20261221",
 "claude_round3-hands-a_20261222"
 ],
 "work_notes": "Tesollo's page confirms 6 degrees of freedom, 770 g, 5 kg rated in a wrapped grasp and 24 V. The shop page that carries the price answered 429, so the price was not checked.",
+"grip_force_N": 25.0,
+"filled_by": {
+"grip_force_N": "claude_n_zz-hand-force_20261224"
+},
 "derived": {
 "usd_per_kg": 5194.81,
-"n_fields": 7,
+"force_per_kg": 32.5,
+"n_fields": 8,
 "human_like": 0
 },
 "kind": "research_jaw",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"grip force"
+"closing time"
 ],
-"checked": false,
+"checked": true,
 "photos": [
 {
 "page": "https://www.knoxlabs.com/products/tesollo-delto-gripper-dg-2f",
@@ -33814,20 +34138,19 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: grip force."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -33838,12 +34161,13 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
+"Fingertip force not whole hand grip: grip force.",
+"Grip force is maximum.",
 "Specs from reseller."
 ],
 "fame": 42,
@@ -38854,6 +39178,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-22",
 "drop": "claude_round3-hands-b_20261222"
+},
+{
+"url": "https://onrobot.com/en/products/soft-gripper",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "field_src": {
@@ -38879,6 +39209,7 @@
 "related": [],
 "drops": [
 "chatgpt_n_makers-cobot_20261217",
+"claude_n_zz-hand-force_20261224",
 "claude_round3-hands-b_20261222"
 ],
 "superseded": [
@@ -38932,7 +39263,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -39013,6 +39344,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-22",
 "drop": "claude_round3-hands-b_20261222"
+},
+{
+"url": "https://onrobot.com/en/products/soft-gripper",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hand-force_20261224"
 }
 ],
 "field_src": {
@@ -39032,6 +39369,7 @@
 "related": [],
 "drops": [
 "chatgpt_n_makers-cobot_20261217",
+"claude_n_zz-hand-force_20261224",
 "claude_round3-hands-b_20261222"
 ],
 "superseded": [
@@ -39068,7 +39406,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -49747,7 +50085,7 @@
 ],
 "doubts": [
 "Grip force is maximum.",
-"The picture shows the whole family.",
+"The picture is shared by the whole series, so this version may look a little different.",
 "Specs from reseller."
 ],
 "work_notes": null,

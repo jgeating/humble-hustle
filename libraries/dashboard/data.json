@@ -2023,66 +2023,66 @@
    "page": "hub_motors/explorer/",
    "focus": true,
    "built": "2026-12-23",
-   "records": 221,
+   "records": 229,
    "makers": 37,
    "levels": [
-    92,
-    128,
+    96,
+    132,
     1
    ],
-   "plottable": 129,
-   "checked": 216,
-   "checked_pct": 97.7,
+   "plottable": 133,
+   "checked": 224,
+   "checked_pct": 97.8,
    "l1_fields": [
     {
      "label": "wheel size",
-     "pct": 87.3
+     "pct": 87.8
     },
     {
      "label": "torque",
-     "pct": 63.3
+     "pct": 62.9
     },
     {
      "label": "image",
-     "pct": 95.0
+     "pct": 95.2
     }
    ],
    "l2_fields": [
     {
      "label": "motor constant",
-     "pct": 23.5
+     "pct": 22.7
     },
     {
      "label": "weight",
-     "pct": 60.2
+     "pct": 59.0
     },
     {
      "label": "voltage",
-     "pct": 79.6
+     "pct": 80.3
     },
     {
      "label": "heat path",
-     "pct": 8.1
+     "pct": 7.9
     }
    ],
-   "priced": 153,
-   "price_pct": 69.2,
+   "priced": 161,
+   "price_pct": 70.3,
    "missing": [
     [
      "heat path",
-     121
+     125
     ],
     [
      "motor constant",
-     99
+     103
     ],
     [
      "torque",
-     81
+     85
     ],
     [
      "weight",
-     32
+     35
     ],
     [
      "wheel size",
@@ -2097,21 +2097,24 @@
    "flags": {
     "implausible": 1
    },
-   "drops": 7,
+   "drops": 8,
    "by_agent": {
     "claude": {
-     "drops": 7,
-     "filed": 274,
-     "records": 221,
-     "l1": 129,
-     "checked": 216,
-     "only": 221
+     "drops": 8,
+     "filed": 301,
+     "records": 229,
+     "l1": 133,
+     "checked": 224,
+     "only": 229
     }
    },
-   "open_leads": 90,
+   "open_leads": 99,
    "timeline": {
     "2026-12-23": {
      "claude": 274
+    },
+    "2026-12-24": {
+     "claude": 27
     }
    },
    "drop_dates_all": [
@@ -2121,7 +2124,8 @@
     "2026-12-23",
     "2026-12-23",
     "2026-12-23",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "spaces": [
     {
@@ -2137,20 +2141,6 @@
      "nights": 0,
      "last": null,
      "records": 0
-    },
-    {
-     "space": "makers-west",
-     "status": "searched",
-     "nights": 1,
-     "last": "2026-12-23",
-     "records": 11
-    },
-    {
-     "space": "makers-asia",
-     "status": "searched",
-     "nights": 1,
-     "last": "2026-12-23",
-     "records": 168
     },
     {
      "space": "shops",
@@ -2172,6 +2162,20 @@
      "nights": 1,
      "last": "2026-12-23",
      "records": 12
+    },
+    {
+     "space": "makers-west",
+     "status": "searched",
+     "nights": 2,
+     "last": "2026-12-24",
+     "records": 11
+    },
+    {
+     "space": "makers-asia",
+     "status": "searched",
+     "nights": 2,
+     "last": "2026-12-24",
+     "records": 176
     },
     {
      "space": "cn-taobao",
@@ -2199,13 +2203,13 @@
    "records": 484,
    "makers": 40,
    "levels": [
-    166,
-    110,
-    208
+    56,
+    149,
+    279
    ],
-   "plottable": 318,
-   "checked": 480,
-   "checked_pct": 99.2,
+   "plottable": 428,
+   "checked": 482,
+   "checked_pct": 99.6,
    "l1_fields": [
     {
      "label": "continuous current",
@@ -2217,7 +2221,7 @@
     },
     {
      "label": "image",
-     "pct": 68.8
+     "pct": 91.9
     }
    ],
    "l2_fields": [
@@ -2227,11 +2231,11 @@
     },
     {
      "label": "size",
-     "pct": 88.8
+     "pct": 90.9
     },
     {
      "label": "weight",
-     "pct": 80.4
+     "pct": 83.7
     },
     {
      "label": "data bus",
@@ -2242,28 +2246,28 @@
      "pct": 93.6
     }
    ],
-   "priced": 146,
-   "price_pct": 30.2,
+   "priced": 147,
+   "price_pct": 30.4,
    "missing": [
     [
-     "image",
-     151
-    ],
-    [
      "weight",
-     42
+     61
     ],
     [
      "peak current",
-     34
+     56
+    ],
+    [
+     "image",
+     39
     ],
     [
      "size",
-     31
+     36
     ],
     [
      "encoder inputs",
-     25
+     31
     ],
     [
      "continuous current",
@@ -2272,26 +2276,30 @@
    ],
    "flagged": 0,
    "flags": {},
-   "drops": 2,
+   "drops": 3,
    "by_agent": {
     "claude": {
-     "drops": 2,
-     "filed": 484,
+     "drops": 3,
+     "filed": 596,
      "records": 484,
-     "l1": 318,
-     "checked": 480,
+     "l1": 428,
+     "checked": 482,
      "only": 484
     }
    },
-   "open_leads": 35,
+   "open_leads": 43,
    "timeline": {
     "2026-12-23": {
      "claude": 484
+    },
+    "2026-12-24": {
+     "claude": 112
     }
    },
    "drop_dates_all": [
     "2026-12-23",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "spaces": [
     {
@@ -2311,15 +2319,15 @@
     {
      "space": "makers-west",
      "status": "searched",
-     "nights": 1,
-     "last": "2026-12-23",
+     "nights": 2,
+     "last": "2026-12-24",
      "records": 442
     },
     {
      "space": "makers-asia",
      "status": "searched",
-     "nights": 1,
-     "last": "2026-12-23",
+     "nights": 2,
+     "last": "2026-12-24",
      "records": 65
     },
     {
@@ -2869,13 +2877,13 @@
    "records": 654,
    "makers": 139,
    "levels": [
-    310,
-    199,
+    300,
+    209,
     145
    ],
-   "plottable": 344,
-   "checked": 330,
-   "checked_pct": 50.5,
+   "plottable": 354,
+   "checked": 337,
+   "checked_pct": 51.5,
    "l1_fields": [
     {
      "label": "stroke or joints",
@@ -2883,17 +2891,17 @@
     },
     {
      "label": "grip force",
-     "pct": 68.7
+     "pct": 70.3
     },
     {
      "label": "image",
-     "pct": 83.3
+     "pct": 83.5
     }
    ],
    "l2_fields": [
     {
      "label": "mass",
-     "pct": 87.5
+     "pct": 87.6
     },
     {
      "label": "closing time",
@@ -2901,7 +2909,7 @@
     },
     {
      "label": "payload",
-     "pct": 52.6
+     "pct": 53.4
     }
    ],
    "priced": 212,
@@ -2909,11 +2917,11 @@
    "missing": [
     [
      "grip force",
-     205
+     194
     ],
     [
      "closing time",
-     153
+     163
     ],
     [
      "payload",
@@ -2921,7 +2929,7 @@
     ],
     [
      "image",
-     109
+     108
     ],
     [
      "stroke or joints",
@@ -2929,7 +2937,7 @@
     ],
     [
      "mass",
-     20
+     21
     ]
    ],
    "flagged": 5,
@@ -2938,7 +2946,7 @@
     "conflict": 1,
     "implausible": 1
    },
-   "drops": 13,
+   "drops": 14,
    "by_agent": {
     "chatgpt": {
      "drops": 4,
@@ -2949,15 +2957,15 @@
      "only": 297
     },
     "claude": {
-     "drops": 9,
-     "filed": 477,
+     "drops": 10,
+     "filed": 494,
      "records": 357,
-     "l1": 208,
-     "checked": 329,
+     "l1": 218,
+     "checked": 336,
      "only": 303
     }
    },
-   "open_leads": 84,
+   "open_leads": 90,
    "timeline": {
     "2026-12-18": {
      "chatgpt": 351
@@ -2970,6 +2978,9 @@
     },
     "2026-12-23": {
      "claude": 185
+    },
+    "2026-12-24": {
+     "claude": 17
     }
    },
    "drop_dates_all": [
@@ -2985,7 +2996,8 @@
     "2026-12-23",
     "2026-12-23",
     "2026-12-23",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "spaces": [
     {
@@ -3033,8 +3045,8 @@
     {
      "space": "hands",
      "status": "searched",
-     "nights": 2,
-     "last": "2026-12-23",
+     "nights": 3,
+     "last": "2026-12-24",
      "records": 247
     },
     {
@@ -3742,16 +3754,16 @@
      "checked": 477
     },
     "hub_motors": {
-     "records": 221,
-     "plottable": 129,
+     "records": 229,
+     "plottable": 133,
      "l2": 1,
-     "checked": 216
+     "checked": 224
     },
     "controllers": {
      "records": 484,
-     "plottable": 318,
-     "l2": 208,
-     "checked": 480
+     "plottable": 428,
+     "l2": 279,
+     "checked": 482
     },
     "tires": {
      "records": 443,
@@ -3773,9 +3785,9 @@
     },
     "grippers": {
      "records": 654,
-     "plottable": 344,
+     "plottable": 354,
      "l2": 145,
-     "checked": 330
+     "checked": 337
     },
     "collectors": {
      "records": 281,

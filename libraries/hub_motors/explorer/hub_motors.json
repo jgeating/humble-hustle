@@ -1,14 +1,14 @@
 {
 "meta": {
 "built": "2026-12-23",
-"n": 221,
+"n": 229,
 "n_vendors": 37,
 "by_category": {
 "bare": 52,
 "larger_tire": 2,
-"pneumatic": 61,
+"pneumatic": 68,
 "solid": 83,
-"unknown": 23
+"unknown": 24
 },
 "fx_to_usd": {
 "USD": 1.0,
@@ -43,24 +43,6 @@
 "status": "not searched"
 },
 {
-"space": "makers-west",
-"what": "makers headquartered in Europe and the Americas",
-"nights": 1,
-"last": "2026-12-23",
-"records": 11,
-"fields": 0,
-"status": "searched"
-},
-{
-"space": "makers-asia",
-"what": "makers in Japan, Korea, Taiwan and China",
-"nights": 1,
-"last": "2026-12-23",
-"records": 168,
-"fields": 25,
-"status": "searched"
-},
-{
 "space": "shops",
 "what": "online shops and distributors that sell by card",
 "nights": 1,
@@ -85,6 +67,24 @@
 "last": "2026-12-23",
 "records": 12,
 "fields": 0,
+"status": "searched"
+},
+{
+"space": "makers-west",
+"what": "makers headquartered in Europe and the Americas",
+"nights": 2,
+"last": "2026-12-24",
+"records": 11,
+"fields": 0,
+"status": "searched"
+},
+{
+"space": "makers-asia",
+"what": "makers in Japan, Korea, Taiwan and China",
+"nights": 2,
+"last": "2026-12-24",
+"records": 176,
+"fields": 63,
 "status": "searched"
 },
 {
@@ -690,6 +690,64 @@
 ]
 },
 {
+"drop": "claude_n_zz-hub-tests_20261224",
+"path": "libraries/hub_motors/drops/claude/claude_n_zz-hub-tests_20261224.json",
+"n": 27,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-24",
+"blocked": [
+"https://www.uumotor.com/wp-content/uploads/2019/01/8inchmotordata.png: 404",
+"https://www.uumotor.com/wp-content/uploads/2019/01/YQ-9.5-datasheet.jpg: 404"
+],
+"leads": [
+{
+"name": "UU Motor P185T4 in-wheel motor, 400 N·m, 4:1",
+"url": "https://www.uumotor.com/strong-high-torque-low-speed-geared-in-wheel-hub-motor.html",
+"why_not_ingested": "Winding data on the page (Rm 59.95 mohm, Lq 144.4 uH, Ld 107.6 uH, flux 21.364 mWb, 20 pole pairs), 48 V 2 kW, 12.1 kg, IPx7, four studs. The body is 185 mm across and 165 mm long and it is sold for large wheels, so no 10 inch tire fits a rim around it as far as the page shows."
+},
+{
+"name": "UU Motor KX T2 in-wheel motor, 200 N·m, 10:1",
+"url": "https://www.uumotor.com/200nm-high-gear-ratio-low-speed-in-wheel-motor.html",
+"why_not_ingested": "170 mm body on four studs at 100 mm, made for large wheels; test sheet at https://www.uumotor.com/wp-content/uploads/2025/01/48VKX16-DATA.pdf."
+},
+{
+"name": "UU Motor FL10S geared single shaft, 48 V 350 W, 70/65-6.5 tube tire",
+"url": "https://www.uumotor.com/10-inch-mobility-scooter-hub-motor.html",
+"why_not_ingested": "The page says it is not available now."
+},
+{
+"name": "OZO 1.5 kW geared hub, oil bath, 5.8:1",
+"url": "https://ozo-electric.com/en/agricultural-wheel-motors/992170-3-kw-brushless-geared-electric-hub-motor.html",
+"why_not_ingested": "Plan opened: the finned body alone is 210 mm across and 137 mm long, so no 10 inch tire fits. 56 N·m rated, 220 N·m peak, 72 V, bench run to 81 to 84 % efficiency at 5 to 6 kW."
+},
+{
+"name": "BeUDMKE DMK-BH-03 and DMK-BH-06 geared hubs",
+"url": "https://www.dmkmotor.com/bldc-hub-motor/",
+"why_not_ingested": "Page read: 24 V, 3 and 6 N·m rated, 10 and 18 N·m peak, 9.75:1, 99 mm plastic housing, 0.78 and 1.1 kg, IP67. The winding figures (0.82 and 0.57) carry a garbled unit, and no tire or rim is named."
+},
+{
+"name": "Eriksen (Dongchuang Pioneer) 10 inch servo hubs",
+"url": "https://eriksen.co.th/product/3841.html",
+"why_not_ingested": "Read again: 800 W over 15 N·m and 48 V 350 W over 6 N·m, with no tire type, size, current or weight."
+},
+{
+"name": "ATO-105-10 10 inch 350 W hub",
+"url": "https://www.ato.com/10-inch-hub-motor",
+"why_not_ingested": "Called gearless with a 1:4.4 gear on the same page, 30 N·m; sold only as a kit with controller, brake and throttle, and described for bicycles."
+},
+{
+"name": "3X Motion servo hub wheels, 4.7 to 8 inch",
+"url": "https://datasheets.globalspec.com/ds/54/3XMotionTechnologies",
+"why_not_ingested": "Search text only: the 8 inch wheel is given 25 N·m and 50 N·m peak, a 6.5 inch one 0.238 ohm and 1.588 mH. The pages sit on a site that refused earlier; no air tire is mentioned."
+},
+{
+"name": "Ninebot Max G2 motor constants",
+"url": "https://vesc-project.com/node/4963",
+"why_not_ingested": "One owner reports about 67 mohm and 998 uH from a controller, and calls the run inconsistent; the flux figure is far too high to trust."
+}
+]
+},
+{
 "drop": "claude_n_zzz-corrections_20261223",
 "path": "libraries/hub_motors/drops/claude/claude_n_zzz-corrections_20261223.json",
 "n": 1,
@@ -700,29 +758,29 @@
 }
 ],
 "levels": {
-"0": 92,
-"1": 128,
+"0": 96,
+"1": 132,
 "2": 1
 },
-"checked": 216,
+"checked": 224,
 "progress": {
 "found": {
-"done": 221
+"done": 229
 },
 "datasheet": {
 "todo": 149,
-"part": 72
+"part": 80
 },
 "specs": {
-"part": 92,
-"done": 129
+"part": 96,
+"done": 133
 },
 "deep": {
-"none": 220,
+"none": 228,
 "done": 1
 },
 "checked": {
-"done": 216,
+"done": 224,
 "todo": 5
 }
 },
@@ -13983,6 +14041,12 @@
 "kind": "drawing",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hub-new_20261223"
+},
+{
+"url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=75",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "field_src": {
@@ -14015,9 +14079,26 @@
 "work_notes": "Maker name read from the Chinese header of the test report (Suzhou Industrial Park, Tiger/Taige drive technology); transliteration ours. 3D file is titled 260 mm.",
 "price_usd": 322.92,
 "drops": [
-"claude_n_zz-hub-new_20261223"
+"claude_n_zz-hub-new_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
+"specs_extra": [
+{
+"key": "torque_at_best_efficiency",
+"value": 8.13,
+"unit": "N·m",
+"basis": "36 V bench run, 388 rpm, 11.9 A, 77 %",
+"src": 4
+},
+{
+"key": "bench_max_output",
+"value": 438.18,
+"unit": "W",
+"basis": "36 V bench run, 16.25 N·m at 257 rpm, 17.1 A",
+"src": 4
+}
+],
 "derived": {
 "Nm_per_kg": 8.6,
 "push_N": 230,
@@ -14060,7 +14141,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -15493,7 +15574,11 @@
 "price_usd": 145.0,
 "price_route": "card",
 "price_date": "2026-12-23",
-"flags": [],
+"flags": [
+"from_drawing:axle_mm",
+"from_drawing:axle_width_mm",
+"from_drawing:width_mm"
+],
 "notes": "Geared 10 inch wheel for carts, about 10 km/h at 48 V.",
 "sources": [
 {
@@ -15501,6 +15586,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-makers_20261223"
+},
+{
+"url": "https://retail.uumotor.com/wp-content/uploads/2021/02/10inchroaddrawing.jpg",
+"kind": "drawing",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -15531,16 +15622,29 @@
 "pole_pairs": 0,
 "load_kg": 0,
 "mass_kg": 0,
-"price_usd": 0
+"price_usd": 0,
+"width_mm": 1,
+"axle_mm": 1,
+"axle_width_mm": 1
 },
 "drops": [
-"claude_n_hub-makers_20261223"
+"claude_n_hub-makers_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
+"width_mm": 90.0,
+"filled_by": {
+"width_mm": "claude_n_zz-hub-tests_20261224",
+"axle_mm": "claude_n_zz-hub-tests_20261224",
+"axle_width_mm": "claude_n_zz-hub-tests_20261224"
+},
+"axle_mm": 14.0,
+"axle_width_mm": 198.0,
+"axle": "M14x1.5 ends, 10 mm across flats, 135 mm between shoulders",
 "derived": {
 "Nm_per_kg": 9.83,
 "push_N": 472,
-"n_fields": 11
+"n_fields": 14
 },
 "rank": 0,
 "tier": "T5",
@@ -15579,7 +15683,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -15607,7 +15711,11 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Axle size measured from a drawing.",
+"Axle length measured from a drawing.",
+"Width measured from a drawing."
+],
 "work_notes": null,
 "fame": 114,
 "co": "UU Motor"
@@ -15637,6 +15745,8 @@
 "price_usd": 155.0,
 "flags": [
 "derived:KV",
+"doubt:OD_mm the drawing gives 265 mm across the tire, the page 250 mm",
+"from_drawing:width_mm",
 "load_is_top_of_range"
 ],
 "notes": "Geared single-axle wheel with a winding thermistor, sold for 24, 36 or 48 V. Top speed 7 to 15 km/h depending on the winding.",
@@ -15669,6 +15779,18 @@
 "kind": "drawing",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hub-fill_20261223"
+},
+{
+"url": "https://retail.uumotor.com/wp-content/uploads/2021/05/10inch-road-tire-drawing.jpg",
+"kind": "drawing",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2020/06/36V-48v-e-wheelbarrow-testing-data.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -15703,11 +15825,13 @@
 "rpm_noload": 2,
 "I_peak_A": 2,
 "KV": 2,
-"efficiency_pct": 2
+"efficiency_pct": 2,
+"width_mm": 4
 },
 "drops": [
 "claude_n_hub-makers_20261223",
-"claude_n_zz-hub-fill_20261223"
+"claude_n_zz-hub-fill_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
 "rpm_noload": 201.6,
@@ -15715,7 +15839,8 @@
 "rpm_noload": "claude_n_zz-hub-fill_20261223",
 "I_peak_A": "claude_n_zz-hub-fill_20261223",
 "KV": "claude_n_zz-hub-fill_20261223",
-"efficiency_pct": "claude_n_zz-hub-fill_20261223"
+"efficiency_pct": "claude_n_zz-hub-fill_20261223",
+"width_mm": "claude_n_zz-hub-tests_20261224"
 },
 "I_peak_A": 25.6,
 "KV": 4.08,
@@ -15748,12 +15873,20 @@
 "unit": "mm",
 "basis": "drawing, shaft end to brake face",
 "src": 3
+},
+{
+"key": "bench_max_output",
+"value": 676.2,
+"unit": "W",
+"basis": "48 V bench run, 53.13 N·m at 122 rpm",
+"src": 5
 }
 ],
+"width_mm": 76.0,
 "derived": {
 "Nm_per_kg": 9.83,
 "push_N": 472,
-"n_fields": 15
+"n_fields": 16
 },
 "rank": 0,
 "tier": "T5",
@@ -15792,7 +15925,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 6 sources."
 },
 {
 "k": "datasheet",
@@ -15821,6 +15954,8 @@
 ],
 "doubts": [
 "Speed per volt (KV) worked out from other published figures.",
+"Outer diameter is doubtful: the drawing gives 265 mm across the tire, the page 250 mm.",
+"Width measured from a drawing.",
 "Load is the top of a published range."
 ],
 "work_notes": null,
@@ -15855,6 +15990,7 @@
 "price_route": "card",
 "price_date": "2026-12-23",
 "flags": [
+"from_drawing:width_mm",
 "load_is_top_of_range"
 ],
 "notes": "The same 6:1 geared hub on a wider 265 mm off-road tire, sold for 24, 36 or 48 V.",
@@ -15864,6 +16000,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-makers_20261223"
+},
+{
+"url": "https://retail.uumotor.com/wp-content/uploads/2021/05/11inchdrawing.jpg",
+"kind": "drawing",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -15894,16 +16036,22 @@
 "pole_pairs": 0,
 "load_kg": 0,
 "mass_kg": 0,
-"price_usd": 0
+"price_usd": 0,
+"width_mm": 1
 },
 "drops": [
-"claude_n_hub-makers_20261223"
+"claude_n_hub-makers_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
+"width_mm": 94.0,
+"filled_by": {
+"width_mm": "claude_n_zz-hub-tests_20261224"
+},
 "derived": {
 "Nm_per_kg": 9.83,
 "push_N": 445,
-"n_fields": 11
+"n_fields": 12
 },
 "rank": 0,
 "tier": "T5",
@@ -15942,7 +16090,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -15971,10 +16119,340 @@
 }
 ],
 "doubts": [
+"Width measured from a drawing.",
 "Load is the top of a published range."
 ],
 "work_notes": null,
 "fame": 114,
+"co": "UU Motor"
+},
+{
+"id": "uumotor_fl10u",
+"vendor": "UU Motor",
+"name": "FL10U 48 V 350 W geared",
+"country": "CN",
+"seller_role": "maker",
+"mount": "double_sided",
+"price_currency_orig": "USD",
+"price_route": "card",
+"price_date": "2026-12-24",
+"family": "FL10",
+"category": "pneumatic",
+"tire": "80/60-6 tubeless",
+"drive": "geared",
+"ratio": 4.0,
+"made_for": "mobility",
+"nominal_in": 10.0,
+"rim_in": 6.0,
+"V_nom": 48.0,
+"P_rated_W": 350.0,
+"sensor": "Hall",
+"brake": "disc or electronic",
+"load_kg": 100.0,
+"price_usd": 135.0,
+"price_orig": 135,
+"images": [
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2013/07/48v-350w-geared-hub-motor-2.jpg",
+"page": "https://www.uumotor.com/10-inch-e-scooter-hub-motor-brushless-200w-to-350w.html",
+"kind": "product"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2013/07/48v-350w-geared-hub-motor-5.jpg",
+"page": "https://www.uumotor.com/10-inch-e-scooter-hub-motor-brushless-200w-to-350w.html",
+"kind": "product"
+}
+],
+"drawings": [],
+"sources": [
+{
+"url": "https://www.uumotor.com/10-inch-e-scooter-hub-motor-brushless-200w-to-350w.html",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+}
+],
+"field_src": {
+"ratio": 0,
+"nominal_in": 0,
+"rim_in": 0,
+"V_nom": 0,
+"P_rated_W": 0,
+"load_kg": 0,
+"price_usd": 0
+},
+"flags": [],
+"notes": "Slow geared wheel for mobility scooters, 15 km/h, able to run backwards, with a fat tubeless tire. No torque is published.",
+"drops": [
+"claude_n_zz-hub-tests_20261224"
+],
+"heat_path": null,
+"derived": {
+"n_fields": 7
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"torque"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.uumotor.com/10-inch-e-scooter-hub-motor-brushless-200w-to-350w.html",
+"w": 750,
+"h": 750,
+"src": "photos/c862e7c518343961.webp",
+"credit": "uumotor.com product page"
+},
+{
+"page": "https://www.uumotor.com/10-inch-e-scooter-hub-motor-brushless-200w-to-350w.html",
+"w": 750,
+"h": 750,
+"src": "photos/13ac23b5676e4ace.webp",
+"credit": "uumotor.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: torque."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: motor constant, weight, heat path."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"work_notes": null,
+"fame": 96,
+"co": "UU Motor"
+},
+{
+"id": "uumotor_fld10gl",
+"vendor": "UU Motor",
+"name": "FLD10GL dual shaft",
+"country": "CN",
+"seller_role": "maker",
+"mount": "double_sided",
+"price_currency_orig": "USD",
+"price_route": "card",
+"price_date": "2026-12-24",
+"family": "FLD10",
+"category": "pneumatic",
+"tire": "10x4-6 tubeless",
+"drive": "direct",
+"ratio": 1.0,
+"made_for": "scooter",
+"nominal_in": 10.0,
+"rim_in": 6.0,
+"axle_mm": 14.0,
+"axle": "M14x1.5 ends, 139 mm between shoulders",
+"axle_width_mm": 225.0,
+"V_nom": 48.0,
+"P_rated_W": 800.0,
+"brake": "disc mount",
+"price_usd": 135.0,
+"price_orig": 135,
+"images": [
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2014/11/10inch-fat-tire-motor-2.jpg",
+"page": "https://www.uumotor.com/10-inch-scooter-hub-motor-tubless-air-tyre.html",
+"kind": "product"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2014/11/10inch-fat-tire-motor-4.jpg",
+"page": "https://www.uumotor.com/10-inch-scooter-hub-motor-tubless-air-tyre.html",
+"kind": "product"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2014/11/10inch-fat-tire-motor-5.jpg",
+"page": "https://www.uumotor.com/10-inch-scooter-hub-motor-tubless-air-tyre.html",
+"kind": "product"
+}
+],
+"drawings": [
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2014/11/6hubmotor-drawing.jpg",
+"kind": "drawing"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2013/03/48v800w-curving.jpg",
+"kind": "test report"
+}
+],
+"sources": [
+{
+"url": "https://www.uumotor.com/10-inch-scooter-hub-motor-tubless-air-tyre.html",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2014/11/6hubmotor-drawing.jpg",
+"kind": "drawing",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2013/03/48v800w-curving.jpg",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+}
+],
+"field_src": {
+"ratio": 0,
+"nominal_in": 0,
+"rim_in": 0,
+"axle_mm": 1,
+"axle_width_mm": 1,
+"V_nom": 0,
+"P_rated_W": 0,
+"price_usd": 0,
+"T_peak_Nm": 2,
+"rpm_noload": 2,
+"I_peak_A": 2,
+"efficiency_pct": 2
+},
+"flags": [
+"doubt:I_peak_A highest battery current in the bench run, not a limit the maker states",
+"doubt:T_peak_Nm highest point of the bench run, not a limit the maker states",
+"doubt:rpm_noload the bench speed is faster than the 40 km/h on the page",
+"from_drawing:axle_mm",
+"from_drawing:axle_width_mm",
+"test_sheet_is_for_the_series",
+"top_of_range:P_rated_W"
+],
+"notes": "Gearless wheel with a wide tubeless tire and an axle end on each side. Sold from 24 V 350 W to 48 V 800 W; the strongest is shown. On the maker bench it gave 5.7 N·m at its best efficiency and 10.2 N·m when the run ended.",
+"T_peak_Nm": 10.21,
+"rpm_noload": 1154.9,
+"I_peak_A": 25.8,
+"efficiency_pct": 84.9,
+"specs_extra": [
+{
+"key": "torque_at_best_efficiency",
+"value": 5.69,
+"unit": "N·m",
+"basis": "48 V bench run, 988 rpm, 15.2 A, 589 W out",
+"src": 2
+},
+{
+"key": "bench_max_output",
+"value": 914,
+"unit": "W",
+"basis": "48 V bench run, 10.21 N·m at 855 rpm, 25.8 A",
+"src": 2
+}
+],
+"drops": [
+"claude_n_zz-hub-tests_20261224"
+],
+"heat_path": null,
+"derived": {
+"push_N": 80,
+"n_fields": 12
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"motor constant",
+"weight",
+"heat path"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.uumotor.com/10-inch-scooter-hub-motor-tubless-air-tyre.html",
+"w": 750,
+"h": 750,
+"src": "photos/dbfede47ae06b4c1.webp",
+"credit": "uumotor.com product page"
+},
+{
+"page": "https://www.uumotor.com/10-inch-scooter-hub-motor-tubless-air-tyre.html",
+"w": 750,
+"h": 750,
+"src": "photos/855ebd3a92e7bb58.webp",
+"credit": "uumotor.com product page"
+},
+{
+"page": "https://www.uumotor.com/10-inch-scooter-hub-motor-tubless-air-tyre.html",
+"w": 750,
+"h": 750,
+"src": "photos/56ea52e4f62025f5.webp",
+"credit": "uumotor.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 3 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: motor constant, weight, heat path."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Peak current is doubtful: highest battery current in the bench run, not a limit the maker states.",
+"Peak torque is doubtful: highest point of the bench run, not a limit the maker states.",
+"No-load speed is doubtful: the bench speed is faster than the 40 km/h on the page.",
+"Axle size measured from a drawing.",
+"Axle length measured from a drawing.",
+"The maker's test sheet covers the series, not this exact model.",
+"Rated power is the top of a published range."
+],
+"work_notes": null,
+"fame": 106,
 "co": "UU Motor"
 },
 {
@@ -16129,6 +16607,141 @@
 "Axle size measured from a drawing.",
 "Rated power is the top of a published range.",
 "No-load speed is the top of a published range."
+],
+"work_notes": null,
+"fame": 96,
+"co": "UU Motor"
+},
+{
+"id": "uumotor_fld9gl",
+"vendor": "UU Motor",
+"name": "FLD9GL dual shaft",
+"country": "CN",
+"seller_role": "maker",
+"mount": "double_sided",
+"price_currency_orig": "USD",
+"price_route": "card",
+"price_date": "2026-12-24",
+"family": "FLD9",
+"category": "pneumatic",
+"tire": "9x3.0-6 tubeless",
+"drive": "direct",
+"ratio": 1.0,
+"made_for": "scooter",
+"nominal_in": 9.0,
+"rim_in": 6.0,
+"V_nom": 48.0,
+"P_rated_W": 800.0,
+"brake": "disc mount",
+"price_usd": 135.0,
+"price_orig": 135,
+"images": [
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2015/12/HUB9GL_6.jpg",
+"page": "https://www.uumotor.com/9-inch-electric-scooter-hub-motor-tubless-air-tyre.html",
+"kind": "product"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2015/12/9-inch-hub-motor_4.jpg",
+"page": "https://www.uumotor.com/9-inch-electric-scooter-hub-motor-tubless-air-tyre.html",
+"kind": "product"
+}
+],
+"drawings": [],
+"sources": [
+{
+"url": "https://www.uumotor.com/9-inch-electric-scooter-hub-motor-tubless-air-tyre.html",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+},
+{
+"url": "https://www.uumotor.com/9-10-13-15-350w-500w-800w-mono-shaft-motor.html",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+}
+],
+"field_src": {
+"ratio": 1,
+"nominal_in": 0,
+"rim_in": 0,
+"V_nom": 0,
+"P_rated_W": 0,
+"price_usd": 0
+},
+"flags": [
+"doubt:drive gearless is stated for the single-shaft version of this motor, not on this page",
+"top_of_range:P_rated_W"
+],
+"notes": "Gearless scooter wheel with a tubeless tire, 135 to 140 mm between the fork ends. Sold from 24 V 350 W to 48 V 800 W; the strongest is shown. No torque is published.",
+"drops": [
+"claude_n_zz-hub-tests_20261224"
+],
+"heat_path": null,
+"derived": {
+"n_fields": 6
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"torque"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.uumotor.com/9-inch-electric-scooter-hub-motor-tubless-air-tyre.html",
+"w": 800,
+"h": 800,
+"src": "photos/2e6ee241eb4695cb.webp",
+"credit": "uumotor.com product page"
+},
+{
+"page": "https://www.uumotor.com/9-inch-electric-scooter-hub-motor-tubless-air-tyre.html",
+"w": 750,
+"h": 750,
+"src": "photos/e9fa7013a69762c7.webp",
+"credit": "uumotor.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: torque."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: motor constant, weight, heat path."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Geared or not is unclear: gearless is stated for the single-shaft version of this motor, not on this page.",
+"Rated power is the top of a published range."
 ],
 "work_notes": null,
 "fame": 96,
@@ -16300,6 +16913,173 @@
 "co": "UU Motor"
 },
 {
+"id": "uumotor_hg8d",
+"vendor": "UU Motor",
+"name": "HG8D 36 V 350 W drum brake",
+"country": "CN",
+"seller_role": "maker",
+"mount": "double_sided",
+"price_currency_orig": "USD",
+"price_route": "rfq",
+"price_date": "2026-12-24",
+"family": "HG8D",
+"category": "pneumatic",
+"tire": "8x2.00-5 tubeless",
+"drive": "direct",
+"ratio": 1.0,
+"made_for": "scooter",
+"nominal_in": 8.0,
+"OD_mm": 200.0,
+"width_mm": 50.0,
+"rim_in": 5.0,
+"axle_mm": 14.0,
+"axle": "M14x1.5 ends, 10 mm across flats",
+"axle_width_mm": 170.0,
+"V_nom": 36.0,
+"P_rated_W": 350.0,
+"brake": "drum",
+"price_usd": 135.0,
+"price_orig": 135,
+"images": [
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2015/04/HG8D.jpg",
+"page": "https://www.uumotor.com/gearless-pneumatic-tire-8-inch-brushless-dc-hub-motor-for-e-scooter.html",
+"kind": "product"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2015/04/HG8D-1-1.jpg",
+"page": "https://www.uumotor.com/gearless-pneumatic-tire-8-inch-brushless-dc-hub-motor-for-e-scooter.html",
+"kind": "product"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2015/04/HG8D-2.jpg",
+"page": "https://www.uumotor.com/gearless-pneumatic-tire-8-inch-brushless-dc-hub-motor-for-e-scooter.html",
+"kind": "product"
+}
+],
+"drawings": [
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2015/04/HG8D-drawing.pdf",
+"kind": "drawing"
+}
+],
+"sources": [
+{
+"url": "https://www.uumotor.com/gearless-pneumatic-tire-8-inch-brushless-dc-hub-motor-for-e-scooter.html",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2015/04/HG8D-drawing.pdf",
+"kind": "drawing",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+}
+],
+"field_src": {
+"ratio": 0,
+"nominal_in": 0,
+"OD_mm": 1,
+"width_mm": 1,
+"rim_in": 0,
+"axle_mm": 1,
+"axle_width_mm": 1,
+"V_nom": 0,
+"P_rated_W": 0,
+"price_usd": 0,
+"mass_kg": 0
+},
+"flags": [
+"from_drawing:OD_mm",
+"from_drawing:axle_mm",
+"from_drawing:axle_width_mm",
+"from_drawing:width_mm"
+],
+"notes": "Gearless scooter wheel with an air tire and a drum brake, 40 km/h by the maker. Also sold for 24 V at 250 W and 48 V at 350 W. The page gives a price, but the maker says orders go by email. No torque is published.",
+"mass_kg": 3.5,
+"mass_with_tire": true,
+"drops": [
+"claude_n_zz-hub-tests_20261224"
+],
+"heat_path": null,
+"derived": {
+"n_fields": 11
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"torque"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.uumotor.com/gearless-pneumatic-tire-8-inch-brushless-dc-hub-motor-for-e-scooter.html",
+"w": 800,
+"h": 800,
+"src": "photos/b2c36b20fc696279.webp",
+"credit": "uumotor.com product page"
+},
+{
+"page": "https://www.uumotor.com/gearless-pneumatic-tire-8-inch-brushless-dc-hub-motor-for-e-scooter.html",
+"w": 800,
+"h": 800,
+"src": "photos/1df25a6d0f763235.webp",
+"credit": "uumotor.com product page"
+},
+{
+"page": "https://www.uumotor.com/gearless-pneumatic-tire-8-inch-brushless-dc-hub-motor-for-e-scooter.html",
+"w": 800,
+"h": 800,
+"src": "photos/c028e900a63ef084.webp",
+"credit": "uumotor.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: torque."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: motor constant, heat path."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Outer diameter measured from a drawing.",
+"Axle size measured from a drawing.",
+"Axle length measured from a drawing.",
+"Width measured from a drawing."
+],
+"work_notes": null,
+"fame": 96,
+"co": "UU Motor"
+},
+{
 "id": "uumotor_hub8ew_36v",
 "vendor": "UU Motor",
 "name": "HUB8EW 36 V",
@@ -16450,6 +17230,358 @@
 "co": "UU Motor"
 },
 {
+"id": "uumotor_hub8ew_36v_200rpm",
+"vendor": "UU Motor",
+"name": "HUB8EW 36 V 200 rpm",
+"country": "CN",
+"seller_role": "maker",
+"mount": "double_sided",
+"price_currency_orig": "USD",
+"price_route": "card",
+"price_date": "2026-12-24",
+"family": "HUB8EW",
+"category": "pneumatic",
+"tire": "8 inch air tire, tubed",
+"drive": "geared",
+"ratio": null,
+"made_for": "mobility",
+"nominal_in": 8.0,
+"OD_mm": 196.0,
+"width_mm": 50.0,
+"axle_width_mm": 153.8,
+"V_nom": 36.0,
+"T_peak_Nm": 12.31,
+"rpm_noload": 211.2,
+"I_peak_A": 7.78,
+"efficiency_pct": 80.0,
+"sensor": "Hall",
+"price_usd": 135.0,
+"price_orig": 135.0,
+"images": [
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2013/03/HUB8EW_3.jpg",
+"page": "https://www.uumotor.com/8-inch-electric-wheelchair-motor-pneumatic-tyre.html",
+"kind": "product"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2013/03/HUB8EW_4.jpg",
+"page": "https://www.uumotor.com/8-inch-electric-wheelchair-motor-pneumatic-tyre.html",
+"kind": "product"
+}
+],
+"drawings": [
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2013/03/HUB8EW-36v-200rpm.pdf",
+"kind": "test report"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2018/11/HUB8EW-drawing_p.jpg",
+"kind": "drawing"
+}
+],
+"specs_extra": [
+{
+"key": "torque_at_best_efficiency",
+"value": 3.27,
+"unit": "N·m",
+"basis": "36 V bench run, 187 rpm, 2.2 A",
+"src": 1
+}
+],
+"sources": [
+{
+"url": "https://www.uumotor.com/8-inch-electric-wheelchair-motor-pneumatic-tyre.html",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2013/03/HUB8EW-36v-200rpm.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2018/11/HUB8EW-drawing_p.jpg",
+"kind": "drawing",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+}
+],
+"field_src": {
+"nominal_in": 0,
+"price_usd": 0,
+"V_nom": 1,
+"T_peak_Nm": 1,
+"rpm_noload": 1,
+"I_peak_A": 1,
+"efficiency_pct": 1,
+"OD_mm": 2,
+"width_mm": 2,
+"axle_width_mm": 2
+},
+"flags": [
+"doubt:I_peak_A highest battery current in the bench run, not a limit the maker states",
+"doubt:T_peak_Nm highest point of the bench run, not a limit the maker states",
+"from_drawing:OD_mm",
+"from_drawing:axle_width_mm",
+"from_drawing:width_mm"
+],
+"notes": "Slower winding of the 8 inch geared wheelchair wheel with an air tire. On the maker bench it ran at 211 rpm unloaded and reached 12.3 N·m at 130 rpm and 7.8 A before the run ended. A freewheel in the standard version keeps it from driving backwards or braking through the motor.",
+"drops": [
+"claude_n_zz-hub-tests_20261224"
+],
+"heat_path": null,
+"derived": {
+"push_N": 126,
+"n_fields": 10
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"motor constant",
+"weight",
+"heat path"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.uumotor.com/8-inch-electric-wheelchair-motor-pneumatic-tyre.html",
+"w": 800,
+"h": 600,
+"src": "photos/e2fa58a948af00b1.webp",
+"credit": "uumotor.com product page"
+},
+{
+"page": "https://www.uumotor.com/8-inch-electric-wheelchair-motor-pneumatic-tyre.html",
+"w": 800,
+"h": 600,
+"src": "photos/640401082e4ce86c.webp",
+"credit": "uumotor.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 3 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: motor constant, weight, heat path."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Peak current is doubtful: highest battery current in the bench run, not a limit the maker states.",
+"Peak torque is doubtful: highest point of the bench run, not a limit the maker states.",
+"Outer diameter measured from a drawing.",
+"Axle length measured from a drawing.",
+"Width measured from a drawing."
+],
+"work_notes": null,
+"fame": 107,
+"co": "UU Motor"
+},
+{
+"id": "uumotor_hub8ew_36v_320rpm",
+"vendor": "UU Motor",
+"name": "HUB8EW 36 V 320 rpm",
+"country": "CN",
+"seller_role": "maker",
+"mount": "double_sided",
+"price_currency_orig": "USD",
+"price_route": "card",
+"price_date": "2026-12-24",
+"family": "HUB8EW",
+"category": "pneumatic",
+"tire": "8 inch air tire, tubed",
+"drive": "geared",
+"ratio": null,
+"made_for": "mobility",
+"nominal_in": 8.0,
+"OD_mm": 196.0,
+"width_mm": 50.0,
+"axle_width_mm": 153.8,
+"V_nom": 36.0,
+"T_peak_Nm": 10.89,
+"rpm_noload": 331.1,
+"I_peak_A": 10.57,
+"efficiency_pct": 82.5,
+"sensor": "Hall",
+"price_usd": 135.0,
+"price_orig": 135.0,
+"images": [
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2013/03/HUB8EW_3.jpg",
+"page": "https://www.uumotor.com/8-inch-electric-wheelchair-motor-pneumatic-tyre.html",
+"kind": "product"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2013/03/HUB8EW_4.jpg",
+"page": "https://www.uumotor.com/8-inch-electric-wheelchair-motor-pneumatic-tyre.html",
+"kind": "product"
+}
+],
+"drawings": [
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2013/03/HUB8EW-36v-320rpm.pdf",
+"kind": "test report"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2018/11/HUB8EW-drawing_p.jpg",
+"kind": "drawing"
+}
+],
+"specs_extra": [
+{
+"key": "torque_at_best_efficiency",
+"value": 4.61,
+"unit": "N·m",
+"basis": "36 V bench run, 287 rpm, 4.7 A",
+"src": 1
+}
+],
+"sources": [
+{
+"url": "https://www.uumotor.com/8-inch-electric-wheelchair-motor-pneumatic-tyre.html",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2013/03/HUB8EW-36v-320rpm.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2018/11/HUB8EW-drawing_p.jpg",
+"kind": "drawing",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+}
+],
+"field_src": {
+"nominal_in": 0,
+"price_usd": 0,
+"V_nom": 1,
+"T_peak_Nm": 1,
+"rpm_noload": 1,
+"I_peak_A": 1,
+"efficiency_pct": 1,
+"OD_mm": 2,
+"width_mm": 2,
+"axle_width_mm": 2
+},
+"flags": [
+"doubt:I_peak_A highest battery current in the bench run, not a limit the maker states",
+"doubt:T_peak_Nm highest point of the bench run, not a limit the maker states",
+"from_drawing:OD_mm",
+"from_drawing:axle_width_mm",
+"from_drawing:width_mm"
+],
+"notes": "Slower winding of the 8 inch geared wheelchair wheel with an air tire. On the maker bench it ran at 331 rpm unloaded and reached 10.9 N·m at 239 rpm and 10.6 A before the run ended. A freewheel in the standard version keeps it from driving backwards or braking through the motor.",
+"drops": [
+"claude_n_zz-hub-tests_20261224"
+],
+"heat_path": null,
+"derived": {
+"push_N": 111,
+"n_fields": 10
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"motor constant",
+"weight",
+"heat path"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.uumotor.com/8-inch-electric-wheelchair-motor-pneumatic-tyre.html",
+"w": 800,
+"h": 600,
+"src": "photos/e2fa58a948af00b1.webp",
+"credit": "uumotor.com product page"
+},
+{
+"page": "https://www.uumotor.com/8-inch-electric-wheelchair-motor-pneumatic-tyre.html",
+"w": 800,
+"h": 600,
+"src": "photos/640401082e4ce86c.webp",
+"credit": "uumotor.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 3 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: motor constant, weight, heat path."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Peak current is doubtful: highest battery current in the bench run, not a limit the maker states.",
+"Peak torque is doubtful: highest point of the bench run, not a limit the maker states.",
+"Outer diameter measured from a drawing.",
+"Axle length measured from a drawing.",
+"Width measured from a drawing."
+],
+"work_notes": null,
+"fame": 106,
+"co": "UU Motor"
+},
+{
 "id": "uumotor_hub8gl",
 "vendor": "UU Motor",
 "name": "HUB8GL 36 V 350 W",
@@ -16505,6 +17637,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hub-fill_20261223"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2013/05/HUB8GL36v350wdata.jpg",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -16536,7 +17674,8 @@
 },
 "drops": [
 "claude_n_hub-makers_20261223",
-"claude_n_zz-hub-fill_20261223"
+"claude_n_zz-hub-fill_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
 "I_peak_A": 23.44,
@@ -16552,6 +17691,13 @@
 "unit": "N·m",
 "basis": "639.8 rpm, 36.3 V, 75 % efficiency",
 "src": 2
+},
+{
+"key": "torque_near_rated_power",
+"value": 4.54,
+"unit": "N·m",
+"basis": "36 V bench run, 338 W out at 709.6 rpm, 11.2 A from the battery",
+"src": 3
 }
 ],
 "derived": {
@@ -16589,7 +17735,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -17577,10 +18723,13 @@
 "temp_sensor": "optional",
 "price_usd": 165.0,
 "flags": [
+"doubt:T_rated_Nm the sheet covers the maker's KN6 series; this product's own page links an older 59 N·m sheet",
 "from_drawing:axle_mm",
 "from_drawing:axle_width_mm",
 "from_drawing:width_mm",
-"rpm_noload_is_max_speed"
+"read_at_rated_current:T_rated_Nm",
+"rpm_noload_is_max_speed",
+"test_sheet_is_for_the_series"
 ],
 "notes": "Planetary-geared 10 inch hub; steel gears, an encoder, a temperature sensor and 100 or 150 N·m versions are options. It weighs 5.3 kg without the tire.",
 "country": "CN",
@@ -17600,6 +18749,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-makers_20261223"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2023/04/KN6-series-testing-data.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -17636,20 +18791,41 @@
 "price_usd": 0,
 "width_mm": 0,
 "axle_mm": 0,
-"axle_width_mm": 0
+"axle_width_mm": 0,
+"T_rated_Nm": 1,
+"rpm_rated": 1,
+"I_rated_A": 1
 },
 "width_mm": 80.0,
 "axle_mm": 14.0,
 "axle": "14 mm, 114 mm between shoulders",
 "axle_width_mm": 164.0,
 "drops": [
-"claude_n_hub-makers_20261223"
+"claude_n_hub-makers_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
+"T_rated_Nm": 35.3,
+"filled_by": {
+"T_rated_Nm": "claude_n_zz-hub-tests_20261224",
+"rpm_rated": "claude_n_zz-hub-tests_20261224",
+"I_rated_A": "claude_n_zz-hub-tests_20261224"
+},
+"rpm_rated": 170.0,
+"I_rated_A": 16.0,
+"specs_extra": [
+{
+"key": "bench_max_torque",
+"value": 85.2,
+"unit": "N·m",
+"basis": "48 V bench run of the series, 99 rpm, 36 A from the battery",
+"src": 1
+}
+],
 "derived": {
 "Nm_per_kg": 11.43,
 "push_N": 593,
-"n_fields": 12
+"n_fields": 15
 },
 "rank": 0,
 "tier": "T5",
@@ -17688,14 +18864,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -17717,10 +18892,13 @@
 }
 ],
 "doubts": [
+"Rated torque is doubtful: the sheet covers the maker's KN6 series; this product's own page links an older 59 N·m sheet.",
 "Axle size measured from a drawing.",
 "Axle length measured from a drawing.",
 "Width measured from a drawing.",
-"The no-load speed is the maker's top speed."
+"The rated torque is a bench reading at the rated current, not a proven continuous torque.",
+"The no-load speed is the maker's top speed.",
+"The maker's test sheet covers the series, not this exact model."
 ],
 "work_notes": null,
 "fame": 115,
@@ -18124,6 +19302,176 @@
 ],
 "work_notes": null,
 "fame": 109,
+"co": "UU Motor"
+},
+{
+"id": "uumotor_ygc_8_5_drum",
+"vendor": "UU Motor",
+"name": "YGC-8.5 drum brake",
+"country": "CN",
+"seller_role": "maker",
+"mount": "double_sided",
+"price_currency_orig": "USD",
+"price_route": "card",
+"price_date": "2026-12-24",
+"family": "YGC-8.5",
+"category": "pneumatic",
+"tire": "8.5 inch air tire, tubed",
+"drive": "geared",
+"made_for": "scooter",
+"nominal_in": 8.5,
+"OD_mm": 216.0,
+"width_mm": 47.0,
+"axle_mm": 12.0,
+"axle": "M12x1.25 ends, 10 mm across flats",
+"axle_width_mm": 185.0,
+"V_nom": 48.0,
+"P_rated_W": 500.0,
+"T_peak_Nm": 35.0,
+"rpm_noload": 600.0,
+"efficiency_pct": 86.0,
+"mass_kg": 2.4,
+"brake": "drum",
+"price_usd": 145.0,
+"price_orig": 145,
+"images": [
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2015/03/85drumbrake.jpg",
+"page": "https://www.uumotor.com/8-5-inch-air-tube-tire-drum-brake-hub-motor.html",
+"kind": "product"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2015/03/85drumbrake-2.jpg",
+"page": "https://www.uumotor.com/8-5-inch-air-tube-tire-drum-brake-hub-motor.html",
+"kind": "product"
+}
+],
+"drawings": [
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2015/03/85drumbrake-drawing.jpg",
+"kind": "drawing"
+}
+],
+"sources": [
+{
+"url": "https://www.uumotor.com/8-5-inch-air-tube-tire-drum-brake-hub-motor.html",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2015/03/85drumbrake-drawing.jpg",
+"kind": "drawing",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+}
+],
+"field_src": {
+"nominal_in": 0,
+"OD_mm": 1,
+"width_mm": 1,
+"axle_mm": 1,
+"axle_width_mm": 1,
+"V_nom": 0,
+"P_rated_W": 0,
+"T_peak_Nm": 0,
+"rpm_noload": 0,
+"efficiency_pct": 0,
+"mass_kg": 0,
+"price_usd": 0
+},
+"flags": [
+"doubt:mass_kg the page also gives 1.9 kg net",
+"from_drawing:OD_mm",
+"from_drawing:axle_mm",
+"from_drawing:axle_width_mm",
+"from_drawing:width_mm",
+"top_of_range:P_rated_W",
+"top_of_range:T_peak_Nm",
+"top_of_range:efficiency_pct",
+"top_of_range:rpm_noload"
+],
+"notes": "Geared scooter wheel with a drum brake and a tubed air tire; it can run backwards. The page gives ranges for windings from 12 to 48 V, and the top values are shown.",
+"drops": [
+"claude_n_zz-hub-tests_20261224"
+],
+"heat_path": null,
+"derived": {
+"Nm_per_kg": 14.58,
+"push_N": 324,
+"n_fields": 12
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"motor constant",
+"heat path"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.uumotor.com/8-5-inch-air-tube-tire-drum-brake-hub-motor.html",
+"w": 750,
+"h": 750,
+"src": "photos/9148c30c0614ce37.webp",
+"credit": "uumotor.com product page"
+},
+{
+"page": "https://www.uumotor.com/8-5-inch-air-tube-tire-drum-brake-hub-motor.html",
+"w": 750,
+"h": 750,
+"src": "photos/965f772a6cef6814.webp",
+"credit": "uumotor.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: motor constant, heat path."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Mass is doubtful: the page also gives 1.9 kg net.",
+"Outer diameter measured from a drawing.",
+"Axle size measured from a drawing.",
+"Axle length measured from a drawing.",
+"Width measured from a drawing.",
+"Rated power is the top of a published range.",
+"Peak torque is the top of a published range.",
+"Forward efficiency is the top of a published range.",
+"No-load speed is the top of a published range."
+],
+"work_notes": null,
+"fame": 111,
 "co": "UU Motor"
 },
 {
@@ -20056,6 +21404,20 @@
 "unit": "N·m",
 "basis": "48 V bench run, 45.5 % motor efficiency",
 "src": 2
+},
+{
+"key": "motor_efficiency_at_20Nm",
+"value": 84.5,
+"unit": "%",
+"basis": "48 V bench run, 180.7 rpm, 7.2 A of phase current",
+"src": 5
+},
+{
+"key": "phase_current_at_40Nm",
+"value": 14.673,
+"unit": "A",
+"basis": "48 V bench run, 141.7 rpm, 70 % motor efficiency",
+"src": 5
 }
 ],
 "drive": "direct",
@@ -20127,6 +21489,18 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hub-new_20261223"
+},
+{
+"url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=192",
+"kind": "drawing",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+},
+{
+"url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=190",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "field_src": {
@@ -20158,7 +21532,8 @@
 "temp_sensor": "KTY84-130",
 "price_usd": 754.92,
 "drops": [
-"claude_n_zz-hub-new_20261223"
+"claude_n_zz-hub-new_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
 "derived": {
@@ -20203,7 +21578,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 6 sources."
 },
 {
 "k": "datasheet",
@@ -20321,6 +21696,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hub-new_20261223"
+},
+{
+"url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=25",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "field_src": {
@@ -20342,11 +21723,14 @@
 "mass_kg": 1,
 "price_orig": 0,
 "rpm_noload": 2,
-"price_usd": 0
+"price_usd": 0,
+"T_rated_Nm": 3,
+"rpm_rated": 3
 },
 "flags": [
 "derived:KV",
 "doubt:P_rated_W product page says 600 W, datasheet says 200 W",
+"doubt:T_rated_Nm the test report marks 5.3 N·m at 5.7 A as the rated point; the datasheet rates the motor at 8 A",
 "price_converted_eur",
 "price_includes_vat",
 "sheet_and_bench_disagree: the sheet says 7.5 rpm/V, 280 rpm and 88 %, the page 4.17 rpm/V"
@@ -20374,18 +21758,32 @@
 "unit": "mH",
 "basis": "same",
 "src": 0
+},
+{
+"key": "torque_near_datasheet_rated_current",
+"value": 10.3,
+"unit": "N·m",
+"basis": "36 V bench run, 8.4 A from the battery, 160 rpm, 56 %",
+"src": 3
 }
 ],
 "ratio": 1.0,
 "price_usd": 376.92,
 "drops": [
-"claude_n_zz-hub-new_20261223"
+"claude_n_zz-hub-new_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
+"T_rated_Nm": 5.3,
+"filled_by": {
+"T_rated_Nm": "claude_n_zz-hub-tests_20261224",
+"rpm_rated": "claude_n_zz-hub-tests_20261224"
+},
+"rpm_rated": 182.0,
 "derived": {
 "Nm_per_kg": 6.61,
 "push_N": 462,
-"n_fields": 19
+"n_fields": 21
 },
 "rank": 3,
 "tier": "T5",
@@ -20424,7 +21822,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -20454,6 +21852,7 @@
 "doubts": [
 "Speed per volt (KV) worked out from other published figures.",
 "Rated power is doubtful: product page says 600 W, datasheet says 200 W.",
+"Rated torque is doubtful: the test report marks 5.3 N·m at 5.7 A as the rated point; the datasheet rates the motor at 8 A.",
 "Price converted from another currency.",
 "The price includes sales tax.",
 "The data sheet and the bench test disagree: the sheet says 7.5 rpm/V, 280 rpm and 88 %, the page 4.17 rpm/V."
@@ -20543,6 +21942,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hub-new_20261223"
+},
+{
+"url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=14",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "field_src": {
@@ -20565,13 +21970,16 @@
 "price_orig": 0,
 "KV": 2,
 "rpm_noload": 2,
-"price_usd": 0
+"price_usd": 0,
+"T_rated_Nm": 3
 },
 "flags": [
 "derived:KV",
 "doubt:P_rated_W product page says 750 W, datasheet says 200 W",
+"doubt:rpm_rated the bench turned 154 rpm at 17 N·m, the datasheet rates 175 rpm",
 "price_converted_eur",
 "price_includes_vat",
+"read_at_rated_current:T_rated_Nm",
 "sheet_and_bench_disagree: the sheet says 4.55 to 4.85 rpm/V and over 88 %"
 ],
 "notes": "A polyurethane-tired 200 mm wheel motor for trolleys and logistics carts, with an axle end on each side and a temperature sensor inside. The datasheet allows 36 to 72 V and gives 45 N·m peak; the bench run reached 45.6 N·m close to standstill. Best measured efficiency was 84 %. No winding resistance is published.",
@@ -20598,18 +22006,30 @@
 "unit": "N·m",
 "basis": "product page only; the page also says 52 N·m maximum",
 "src": 0
+},
+{
+"key": "torque_at_best_efficiency",
+"value": 8.33,
+"unit": "N·m",
+"basis": "36 V, 174 rpm, 5.0 A, 84.1 %",
+"src": 3
 }
 ],
 "ratio": 1.0,
 "price_usd": 430.92,
 "drops": [
-"claude_n_zz-hub-new_20261223"
+"claude_n_zz-hub-new_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
+"T_rated_Nm": 17.0,
+"filled_by": {
+"T_rated_Nm": "claude_n_zz-hub-tests_20261224"
+},
 "derived": {
 "Nm_per_kg": 6.52,
 "push_N": 450,
-"n_fields": 20
+"n_fields": 21
 },
 "rank": 3,
 "tier": "T5",
@@ -20648,7 +22068,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -20678,8 +22098,10 @@
 "doubts": [
 "Speed per volt (KV) worked out from other published figures.",
 "Rated power is doubtful: product page says 750 W, datasheet says 200 W.",
+"Rated speed is doubtful: the bench turned 154 rpm at 17 N·m, the datasheet rates 175 rpm.",
 "Price converted from another currency.",
 "The price includes sales tax.",
+"The rated torque is a bench reading at the rated current, not a proven continuous torque.",
 "The data sheet and the bench test disagree: the sheet says 4.55 to 4.85 rpm/V and over 88 %."
 ],
 "work_notes": null,
@@ -20768,6 +22190,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hub-new_20261223"
+},
+{
+"url": "https://ozo-electric.com/en/index.php?controller=attachment&id_attachment=165",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "field_src": {
@@ -20790,14 +22218,18 @@
 "mass_kg": 1,
 "price_orig": 0,
 "rpm_noload": 2,
-"price_usd": 0
+"price_usd": 0,
+"T_rated_Nm": 3
 },
 "flags": [
 "bench_run_identical_to_200mm_model",
 "derived:KV",
 "doubt:P_rated_W product page says 500 W, datasheet says 360 W",
+"doubt:T_rated_Nm the 220 mm wheel's test report repeats the 200 mm wheel's numbers line for line",
+"doubt:rpm_rated the bench turned 154 rpm at 17 N·m, the datasheet rates 175 rpm",
 "price_converted_eur",
 "price_includes_vat",
+"read_at_rated_current:T_rated_Nm",
 "sheet_and_bench_disagree: the sheet says 4.55 to 4.85 rpm/V and over 88 %"
 ],
 "notes": "A polyurethane-tired 220 mm wheel motor for trolleys and logistics carts, with an axle end on each side and a temperature sensor inside. The datasheet allows 36 to 72 V and gives 45 N·m peak; the bench run reached 45.6 N·m close to standstill. Best measured efficiency was 84 %. No winding resistance is published. The bench table is the same, line for line, as the one for the 200 mm wheel.",
@@ -20816,18 +22248,30 @@
 "unit": "N·m",
 "basis": "135 rpm, 359 W, 72 % efficiency",
 "src": 2
+},
+{
+"key": "torque_at_best_efficiency",
+"value": 8.33,
+"unit": "N·m",
+"basis": "36 V, 174 rpm, 5.0 A, 84.1 %",
+"src": 3
 }
 ],
 "ratio": 1.0,
 "price_usd": 430.92,
 "drops": [
-"claude_n_zz-hub-new_20261223"
+"claude_n_zz-hub-new_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
+"T_rated_Nm": 17.0,
+"filled_by": {
+"T_rated_Nm": "claude_n_zz-hub-tests_20261224"
+},
 "derived": {
 "Nm_per_kg": 6.52,
 "push_N": 409,
-"n_fields": 20
+"n_fields": 21
 },
 "rank": 3,
 "tier": "T5",
@@ -20866,7 +22310,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -20897,8 +22341,11 @@
 "The bench test is identical to the 200 mm model's.",
 "Speed per volt (KV) worked out from other published figures.",
 "Rated power is doubtful: product page says 500 W, datasheet says 360 W.",
+"Rated torque is doubtful: the 220 mm wheel's test report repeats the 200 mm wheel's numbers line for line.",
+"Rated speed is doubtful: the bench turned 154 rpm at 17 N·m, the datasheet rates 175 rpm.",
 "Price converted from another currency.",
 "The price includes sales tax.",
+"The rated torque is a bench reading at the rated current, not a proven continuous torque.",
 "The data sheet and the bench test disagree: the sheet says 4.55 to 4.85 rpm/V and over 88 %."
 ],
 "work_notes": null,
@@ -21150,12 +22597,20 @@
 "unit": "N·m",
 "basis": "245 rpm, 30 A from the supply",
 "src": 6
+},
+{
+"key": "torque_at_best_efficiency",
+"value": 16.4,
+"unit": "N·m",
+"basis": "48 V, 325 rpm, 86.8 %",
+"src": 8
 }
 ],
 "flags": [
 "from_drawing:axle_width_mm",
 "from_drawing:width_mm",
 "range_upper_end:P_rated_W",
+"read_at_rated_current:T_rated_Nm",
 "rpm_noload_from_light_load_test",
 "top_of_range:P_rated_W"
 ],
@@ -21221,6 +22676,12 @@
 "kind": "drawing",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-performance_20261223"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2020/04/60-48V.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -21251,19 +22712,31 @@
 "efficiency_pct": 1,
 "load_kg": 0,
 "mass_kg": 0,
-"price_usd": 0
+"price_usd": 0,
+"T_rated_Nm": 8,
+"rpm_rated": 8,
+"I_rated_A": 8
 },
 "drops": [
 "claude_n_hub-makers_20261223",
-"claude_n_hub-performance_20261223"
+"claude_n_hub-performance_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
 "price_orig": 185.0,
 "price_currency_orig": "USD",
+"T_rated_Nm": 40.6,
+"filled_by": {
+"T_rated_Nm": "claude_n_zz-hub-tests_20261224",
+"rpm_rated": "claude_n_zz-hub-tests_20261224",
+"I_rated_A": "claude_n_zz-hub-tests_20261224"
+},
+"rpm_rated": 245.0,
+"I_rated_A": 30.0,
 "derived": {
 "Nm_per_kg": 7.95,
 "push_N": 857,
-"n_fields": 16
+"n_fields": 19
 },
 "rank": 3,
 "tier": "T5",
@@ -21295,7 +22768,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 8 sources."
+"note": "Found on 9 sources."
 },
 {
 "k": "datasheet",
@@ -21326,6 +22799,7 @@
 "Axle length measured from a drawing.",
 "Width measured from a drawing.",
 "Rated power is the top of a published range.",
+"The rated torque is a bench reading at the rated current, not a proven continuous torque.",
 "The no-load speed comes from a test at light load."
 ],
 "work_notes": null,
@@ -21351,6 +22825,7 @@
 "mass_kg": 3.6,
 "price_usd": 95.0,
 "flags": [
+"doubt:I_peak_A highest battery current in the bench run, not a limit the maker states",
 "tire_type_from_photo"
 ],
 "notes": "Small reversible geared wheel, about 10 km/h.",
@@ -21365,6 +22840,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-makers_20261223"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2017/11/HB45G-testing-data-3-649x1024.jpg",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -21393,16 +22874,37 @@
 "pole_pairs": 0,
 "load_kg": 0,
 "mass_kg": 0,
-"price_usd": 0
+"price_usd": 0,
+"rpm_noload": 1,
+"I_peak_A": 1,
+"efficiency_pct": 1
 },
 "drops": [
-"claude_n_hub-makers_20261223"
+"claude_n_hub-makers_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
+"rpm_noload": 301.3,
+"filled_by": {
+"rpm_noload": "claude_n_zz-hub-tests_20261224",
+"I_peak_A": "claude_n_zz-hub-tests_20261224",
+"efficiency_pct": "claude_n_zz-hub-tests_20261224"
+},
+"I_peak_A": 12.59,
+"efficiency_pct": 78.9,
+"specs_extra": [
+{
+"key": "bench_max_torque",
+"value": 16.9,
+"unit": "N·m",
+"basis": "24 V supply sagging to 20.6 V, 18 rpm, 12.4 A",
+"src": 1
+}
+],
 "derived": {
 "Nm_per_kg": 4.44,
 "push_N": 280,
-"n_fields": 9
+"n_fields": 12
 },
 "rank": 3,
 "tier": "T5",
@@ -21441,14 +22943,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -21470,6 +22971,7 @@
 }
 ],
 "doubts": [
+"Peak current is doubtful: highest battery current in the bench run, not a limit the maker states.",
 "Whether the tire holds air is read from the photo."
 ],
 "work_notes": null,
@@ -21977,6 +23479,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-makers_20261223"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2021/07/48V350W-27H.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -22000,7 +23508,8 @@
 "from_drawing:OD_mm",
 "from_drawing:axle_mm",
 "from_drawing:axle_width_mm",
-"from_drawing:width_mm"
+"from_drawing:width_mm",
+"test_sheet_is_for_the_series"
 ],
 "field_src": {
 "nominal_in": 0,
@@ -22019,9 +23528,26 @@
 "axle": "14 mm, 10 mm across flats",
 "axle_width_mm": 152.0,
 "drops": [
-"claude_n_hub-makers_20261223"
+"claude_n_hub-makers_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
+"specs_extra": [
+{
+"key": "torque_at_rated_current_48V",
+"value": 18.49,
+"unit": "N·m",
+"basis": "48 V version of this motor family, 9.2 A from the battery, 179 rpm",
+"src": 1
+},
+{
+"key": "bench_max_torque_48V",
+"value": 56.36,
+"unit": "N·m",
+"basis": "48 V version, 53 rpm, 28.5 A",
+"src": 1
+}
+],
 "derived": {
 "push_N": 625,
 "n_fields": 9
@@ -22064,14 +23590,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -22096,7 +23621,8 @@
 "Outer diameter measured from a drawing.",
 "Axle size measured from a drawing.",
 "Axle length measured from a drawing.",
-"Width measured from a drawing."
+"Width measured from a drawing.",
+"The maker's test sheet covers the series, not this exact model."
 ],
 "work_notes": null,
 "fame": 73,
@@ -22272,7 +23798,9 @@
 "price_usd": 145.0,
 "flags": [
 "load_is_top_of_range",
-"stator_width_from_file_name"
+"read_at_rated_current:T_rated_Nm",
+"stator_width_from_file_name",
+"test_sheet_is_for_the_series"
 ],
 "notes": "Off-road geared wheel, made with one or two axle ends. The maker bench test at 48 V reached 56 N·m at 28.5 A.",
 "country": "CN",
@@ -22298,6 +23826,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-makers_20261223"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2021/07/48V350W-27H.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -22330,16 +23864,44 @@
 "efficiency_pct": 1,
 "load_kg": 0,
 "mass_kg": 0,
-"price_usd": 0
+"price_usd": 0,
+"T_rated_Nm": 3,
+"rpm_rated": 3,
+"I_rated_A": 3
 },
 "drops": [
-"claude_n_hub-makers_20261223"
+"claude_n_hub-makers_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
+"T_rated_Nm": 18.49,
+"filled_by": {
+"T_rated_Nm": "claude_n_zz-hub-tests_20261224",
+"rpm_rated": "claude_n_zz-hub-tests_20261224",
+"I_rated_A": "claude_n_zz-hub-tests_20261224"
+},
+"rpm_rated": 179.0,
+"I_rated_A": 9.0,
+"specs_extra": [
+{
+"key": "bench_max_torque",
+"value": 56.36,
+"unit": "N·m",
+"basis": "48 V bench run of about a minute, 53 rpm, 28.5 A from the battery",
+"src": 3
+},
+{
+"key": "bench_max_output",
+"value": 540.09,
+"unit": "W",
+"basis": "48 V bench run, 45.24 N·m at 114 rpm",
+"src": 3
+}
+],
 "derived": {
 "Nm_per_kg": 12.25,
 "push_N": 558,
-"n_fields": 13
+"n_fields": 16
 },
 "rank": 3,
 "tier": "T5",
@@ -22378,7 +23940,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -22407,7 +23969,9 @@
 ],
 "doubts": [
 "Load is the top of a published range.",
-"The stator length comes from the drawing's file name."
+"The rated torque is a bench reading at the rated current, not a proven continuous torque.",
+"The stator length comes from the drawing's file name.",
+"The maker's test sheet covers the series, not this exact model."
 ],
 "work_notes": null,
 "fame": 74,
@@ -22613,6 +24177,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-makers_20261223"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2018/05/24v-testing-data.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -22660,9 +24230,19 @@
 "axle": "14 mm, 10 mm across flats",
 "axle_width_mm": 218.0,
 "drops": [
-"claude_n_hub-makers_20261223"
+"claude_n_hub-makers_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
+"specs_extra": [
+{
+"key": "bench_max_torque_24V",
+"value": 20.25,
+"unit": "N·m",
+"basis": "a much faster 24 V 8 inch motor (346 rpm unloaded) whose sheet the page links, 110.5 rpm, 16.9 A; not the 48 V 100 N·m winding",
+"src": 1
+}
+],
 "derived": {
 "Nm_per_kg": 15.04,
 "push_N": 1000,
@@ -22705,14 +24285,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -22761,9 +24340,11 @@
 "brake": "electric parking brake, holds with the power off",
 "price_usd": 160.0,
 "flags": [
+"doubt:I_peak_A highest battery current in the bench run, not a limit the maker states",
 "from_drawing:OD_mm",
 "from_drawing:axle_width_mm",
 "from_drawing:width_mm",
+"read_at_rated_current:T_rated_Nm",
 "test_sheet_is_for_the_series",
 "top_of_range:P_rated_W"
 ],
@@ -22803,6 +24384,12 @@
 "kind": "drawing",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-performance_20261223"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2021/07/48V350W-27H.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -22830,14 +24417,18 @@
 "stator_width_mm": 2,
 "rpm_noload": 2,
 "I_rated_A": 2,
-"efficiency_pct": 2
+"efficiency_pct": 2,
+"T_rated_Nm": 4,
+"rpm_rated": 4,
+"I_peak_A": 4
 },
 "OD_mm": 200.0,
 "width_mm": 60.0,
 "axle_width_mm": 218.0,
 "drops": [
 "claude_n_hub-makers_20261223",
-"claude_n_hub-performance_20261223"
+"claude_n_hub-performance_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
 "stator_width_mm": 27.0,
@@ -22845,7 +24436,10 @@
 "stator_width_mm": "claude_n_hub-performance_20261223",
 "rpm_noload": "claude_n_hub-performance_20261223",
 "I_rated_A": "claude_n_hub-performance_20261223",
-"efficiency_pct": "claude_n_hub-performance_20261223"
+"efficiency_pct": "claude_n_hub-performance_20261223",
+"T_rated_Nm": "claude_n_zz-hub-tests_20261224",
+"rpm_rated": "claude_n_zz-hub-tests_20261224",
+"I_peak_A": "claude_n_zz-hub-tests_20261224"
 },
 "rpm_noload": 227.0,
 "I_rated_A": 9.0,
@@ -22860,11 +24454,21 @@
 "unit": "N·m",
 "basis": "53 rpm, 47.4 V, 28.5 A from the supply",
 "src": 2
+},
+{
+"key": "bench_max_output",
+"value": 540.09,
+"unit": "W",
+"basis": "48 V bench run, 45.24 N·m at 114 rpm",
+"src": 4
 }
 ],
+"T_rated_Nm": 18.49,
+"rpm_rated": 179.0,
+"I_peak_A": 28.685,
 "derived": {
 "push_N": 500,
-"n_fields": 13
+"n_fields": 16
 },
 "rank": 3,
 "tier": "T5",
@@ -22897,7 +24501,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -22925,9 +24529,11 @@
 }
 ],
 "doubts": [
+"Peak current is doubtful: highest battery current in the bench run, not a limit the maker states.",
 "Outer diameter measured from a drawing.",
 "Axle length measured from a drawing.",
 "Width measured from a drawing.",
+"The rated torque is a bench reading at the rated current, not a proven continuous torque.",
 "The maker's test sheet covers the series, not this exact model.",
 "Rated power is the top of a published range."
 ],
@@ -22952,11 +24558,14 @@
 "efficiency_pct": 88.0,
 "price_usd": 155.0,
 "flags": [
+"doubt:I_peak_A highest battery current in the bench run, not a limit the maker states",
 "from_drawing:OD_mm",
 "from_drawing:axle_width_mm",
 "from_drawing:mass_kg",
 "from_drawing:width_mm",
-"rpm_noload_from_light_load_test"
+"read_at_rated_current:T_rated_Nm",
+"rpm_noload_from_light_load_test",
+"test_sheet_is_for_the_series"
 ],
 "specs_extra": [
 {
@@ -23012,6 +24621,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-makers_20261223"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2026/01/4inch-5inch-testdata-curving.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -23043,20 +24658,38 @@
 "OD_mm": 0,
 "width_mm": 0,
 "axle_width_mm": 0,
-"mass_kg": 0
+"mass_kg": 0,
+"P_rated_W": 2,
+"T_rated_Nm": 2,
+"rpm_rated": 2,
+"I_rated_A": 2,
+"I_peak_A": 2
 },
 "OD_mm": 129.0,
 "width_mm": 58.0,
 "axle_width_mm": 150.0,
 "mass_kg": 2.4,
 "drops": [
-"claude_n_hub-makers_20261223"
+"claude_n_hub-makers_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
+"P_rated_W": 500.0,
+"filled_by": {
+"P_rated_W": "claude_n_zz-hub-tests_20261224",
+"T_rated_Nm": "claude_n_zz-hub-tests_20261224",
+"rpm_rated": "claude_n_zz-hub-tests_20261224",
+"I_rated_A": "claude_n_zz-hub-tests_20261224",
+"I_peak_A": "claude_n_zz-hub-tests_20261224"
+},
+"T_rated_Nm": 14.8,
+"rpm_rated": 385.0,
+"I_rated_A": 15.0,
+"I_peak_A": 41.86,
 "derived": {
 "Nm_per_kg": 20.83,
 "push_N": 775,
-"n_fields": 12
+"n_fields": 17
 },
 "rank": 3,
 "tier": "T5",
@@ -23095,7 +24728,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -23123,11 +24756,14 @@
 }
 ],
 "doubts": [
+"Peak current is doubtful: highest battery current in the bench run, not a limit the maker states.",
 "Outer diameter measured from a drawing.",
 "Axle length measured from a drawing.",
 "Mass measured from a drawing.",
 "Width measured from a drawing.",
-"The no-load speed comes from a test at light load."
+"The rated torque is a bench reading at the rated current, not a proven continuous torque.",
+"The no-load speed comes from a test at light load.",
+"The maker's test sheet covers the series, not this exact model."
 ],
 "work_notes": null,
 "fame": 73,
@@ -23153,11 +24789,14 @@
 "mass_with_tire": true,
 "price_usd": 155.0,
 "flags": [
+"doubt:I_peak_A highest battery current in the bench run, not a limit the maker states",
 "from_drawing:OD_mm",
 "from_drawing:axle_width_mm",
 "from_drawing:mass_kg",
 "from_drawing:width_mm",
-"rpm_noload_from_light_load_test"
+"read_at_rated_current:T_rated_Nm",
+"rpm_noload_from_light_load_test",
+"test_sheet_is_for_the_series"
 ],
 "specs_extra": [
 {
@@ -23217,6 +24856,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-performance_20261223"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2026/01/4inch-5inch-testdata-curving.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -23250,28 +24895,38 @@
 "width_mm": 0,
 "axle_width_mm": 0,
 "P_rated_W": 4,
-"I_rated_A": 4
+"I_rated_A": 4,
+"T_rated_Nm": 5,
+"rpm_rated": 5,
+"I_peak_A": 5
 },
 "OD_mm": 116.0,
 "width_mm": 58.0,
 "axle_width_mm": 150.0,
 "drops": [
 "claude_n_hub-makers_20261223",
-"claude_n_hub-performance_20261223"
+"claude_n_hub-performance_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
 "P_rated_W": 500.0,
 "filled_by": {
 "P_rated_W": "claude_n_hub-performance_20261223",
-"I_rated_A": "claude_n_hub-performance_20261223"
+"I_rated_A": "claude_n_hub-performance_20261223",
+"T_rated_Nm": "claude_n_zz-hub-tests_20261224",
+"rpm_rated": "claude_n_zz-hub-tests_20261224",
+"I_peak_A": "claude_n_zz-hub-tests_20261224"
 },
 "I_rated_A": 15.0,
 "price_orig": 155.0,
 "price_currency_orig": "USD",
+"T_rated_Nm": 14.8,
+"rpm_rated": 385.0,
+"I_peak_A": 41.86,
 "derived": {
 "Nm_per_kg": 20.83,
 "push_N": 862,
-"n_fields": 14
+"n_fields": 17
 },
 "rank": 3,
 "tier": "T5",
@@ -23310,7 +24965,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 5 sources."
+"note": "Found on 6 sources."
 },
 {
 "k": "datasheet",
@@ -23338,11 +24993,14 @@
 }
 ],
 "doubts": [
+"Peak current is doubtful: highest battery current in the bench run, not a limit the maker states.",
 "Outer diameter measured from a drawing.",
 "Axle length measured from a drawing.",
 "Mass measured from a drawing.",
 "Width measured from a drawing.",
-"The no-load speed comes from a test at light load."
+"The rated torque is a bench reading at the rated current, not a proven continuous torque.",
+"The no-load speed comes from a test at light load.",
+"The maker's test sheet covers the series, not this exact model."
 ],
 "work_notes": null,
 "fame": 73,
@@ -35854,6 +37512,130 @@
 "co": "UU Motor"
 },
 {
+"id": "uumotor_fl10d",
+"vendor": "UU Motor",
+"name": "FL10D 24 V 150 W geared",
+"country": "CN",
+"seller_role": "maker",
+"mount": "double_sided",
+"price_currency_orig": "USD",
+"price_route": "card",
+"price_date": "2026-12-24",
+"family": "FL10",
+"category": "unknown",
+"tire": "10 inch fat tire, type not stated",
+"drive": "geared",
+"ratio": 4.0,
+"made_for": "mobility",
+"nominal_in": 10.0,
+"V_nom": 24.0,
+"P_rated_W": 150.0,
+"sensor": "Hall",
+"brake": "disc or electronic",
+"load_kg": 100.0,
+"price_usd": 95.0,
+"price_orig": 95,
+"images": [
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2020/03/24v-180w-gear-hub-motor-1.jpg",
+"page": "https://www.uumotor.com/24v-150w-10-inch-fat-tire-gear-hub-motor.html",
+"kind": "product"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2020/03/24v-180w-gear-hub-motor-3.jpg",
+"page": "https://www.uumotor.com/24v-150w-10-inch-fat-tire-gear-hub-motor.html",
+"kind": "product"
+}
+],
+"drawings": [],
+"sources": [
+{
+"url": "https://www.uumotor.com/24v-150w-10-inch-fat-tire-gear-hub-motor.html",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
+}
+],
+"field_src": {
+"ratio": 0,
+"nominal_in": 0,
+"V_nom": 0,
+"P_rated_W": 0,
+"load_kg": 0,
+"price_usd": 0
+},
+"flags": [],
+"notes": "Low-cost slow geared wheel for mobility scooters and wheelchairs, 8 to 10 km/h, able to run backwards. The maker does not say whether the tire holds air, and publishes no torque.",
+"drops": [
+"claude_n_zz-hub-tests_20261224"
+],
+"heat_path": null,
+"derived": {
+"n_fields": 6
+},
+"rank": 2,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"torque"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.uumotor.com/24v-150w-10-inch-fat-tire-gear-hub-motor.html",
+"w": 750,
+"h": 750,
+"src": "photos/8af3880e31681f15.webp",
+"credit": "uumotor.com product page"
+},
+{
+"page": "https://www.uumotor.com/24v-150w-10-inch-fat-tire-gear-hub-motor.html",
+"w": 750,
+"h": 750,
+"src": "photos/d15c4599b6d9f8ba.webp",
+"credit": "uumotor.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: torque."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: motor constant, weight, heat path."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"work_notes": null,
+"fame": 56,
+"co": "UU Motor"
+},
+{
 "id": "uumotor_kk8wh",
 "vendor": "UU Motor",
 "name": "KK8WH 24V 180W",
@@ -36194,6 +37976,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-makers_20261223"
+},
+{
+"url": "https://www.uumotor.com/wp-content/uploads/2019/01/TG805-drawing.pdf",
+"kind": "drawing",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tests_20261224"
 }
 ],
 "images": [
@@ -36213,7 +38001,12 @@
 "kind": "product"
 }
 ],
-"flags": [],
+"flags": [
+"from_drawing:OD_mm",
+"from_drawing:axle_mm",
+"from_drawing:axle_width_mm",
+"from_drawing:width_mm"
+],
 "field_src": {
 "ratio": 0,
 "nominal_in": 0,
@@ -36223,16 +38016,32 @@
 "rpm_noload": 1,
 "efficiency_pct": 1,
 "mass_kg": 0,
-"price_usd": 0
+"price_usd": 0,
+"OD_mm": 2,
+"width_mm": 2,
+"axle_mm": 2,
+"axle_width_mm": 2
 },
 "drops": [
-"claude_n_hub-makers_20261223"
+"claude_n_hub-makers_20261223",
+"claude_n_zz-hub-tests_20261224"
 ],
 "heat_path": null,
+"OD_mm": 214.0,
+"filled_by": {
+"OD_mm": "claude_n_zz-hub-tests_20261224",
+"width_mm": "claude_n_zz-hub-tests_20261224",
+"axle_mm": "claude_n_zz-hub-tests_20261224",
+"axle_width_mm": "claude_n_zz-hub-tests_20261224"
+},
+"width_mm": 51.0,
+"axle_mm": 17.0,
+"axle_width_mm": 110.7,
+"axle": "17 mm, 12 mm across flats at each end, M8 threaded holes",
 "derived": {
 "Nm_per_kg": 4.25,
-"push_N": 151,
-"n_fields": 9
+"push_N": 143,
+"n_fields": 13
 },
 "rank": 2,
 "tier": "T5",
@@ -36271,7 +38080,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -36298,7 +38107,12 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Outer diameter measured from a drawing.",
+"Axle size measured from a drawing.",
+"Axle length measured from a drawing.",
+"Width measured from a drawing."
+],
 "work_notes": null,
 "fame": 68,
 "co": "UU Motor"

@@ -1,0 +1,3117 @@
+{
+ "drop": "claude_n_zz-pictures_20261224",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-24",
+ "fills": true,
+ "searched": [
+  "maker sites: copleycontrols.com, nanotec.com, drives.novantamotion.com, novanta.com, stxim.com, servosila.com, leadshine.com, granitedevices.com, docs.freeflysystems.com, docs.simplefoc.com, the Open Dynamic Robot Initiative repository, maxonmotoraust.wordpress.com (blog of maxon Australia)",
+  "sellers: e-motionsupply.com (Elmo), oem.co.uk (Technosoft), motioncontrolproducts.com (Leadshine), electromate.com (maxon, until it refused)",
+  "ethercat.org product guide (EPOS4, Gold DC Whistle, ATOMI)",
+  "web search: 18 queries on maxon EPOS4 and ESCON2 sellers, Elmo Whistle and Twitter, Technosoft iPOS, Titan, Rayon, TMCM-1636, SteadyWin, ATOMI, 2ELD2, ARC200, Nanotec N10/N15/N30"
+ ],
+ "blocked": [
+  "www.electromate.com: 429 after about a dozen pages",
+  "www.digikey.co.uk: 403",
+  "www.motioncontroltips.com: 403",
+  "www.globalspec.com: 403",
+  "openelab.io: 403"
+ ],
+ "leads": [
+  {
+   "name": "maxon ESCON2 Compact 60/2, 60/5, 60/30 and Module 60/30",
+   "url": "https://www.electromate.com/escon2-compact-60-30-servo-controller/",
+   "why_not_ingested": "each has its own page and picture at Electromate (also escon2-compact-60-2-, escon2-compact-60-5- and escon2-module-60-30-servo-controller/); the site refused before the pictures could be checked"
+  },
+  {
+   "name": "maxon EPOS4 Module 24/1.5, 50/5, 50/8, 50/15 and Micro 24/5 pictures",
+   "url": "https://www.electromate.com/epos4-positioning-controller/",
+   "why_not_ingested": "one picture per version on this page, not checked because the site refused; two of the file names (534130, 536630) look swapped against their captions"
+  },
+  {
+   "name": "maxon EPOS4 Disk pictures",
+   "url": "https://www.electromate.com/epos4-high-integration-disc-positioning-controllers/",
+   "why_not_ingested": "family page found, not opened because the site refused"
+  },
+  {
+   "name": "maxon EPOS4 Compact and housed 50/5, 70/15 pictures",
+   "url": "https://www.electromate.com/epos4-ready-to-connect-housed-positioning-controllers/",
+   "why_not_ingested": "family page found, not opened because the site refused; the Compact family is at epos4-ready-to-connect-positioning-controllers/"
+  },
+  {
+   "name": "maxon EPOS4 70/15 picture",
+   "url": "https://www.expo21xx.com/news/maxon-epos4-70-15-controller/",
+   "why_not_ingested": "news page with a maxon photo, not a maker or seller page; not opened"
+  },
+  {
+   "name": "maxon shops at shop.kwapil.com and tiendaonline.maxonmotoriberica.es",
+   "url": "https://shop.kwapil.com/kwapil_en/epos4-50-15-520886.html",
+   "why_not_ingested": "no answer from either host; search results show prices of 475 euro for the EPOS4 Compact 50/15 CAN"
+  },
+  {
+   "name": "Technosoft iPOS4810 peak current",
+   "url": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos4810-_-p1886433",
+   "why_not_ingested": "settled: the maker's data sheet says 28 A rms at peak and 40 A as the amplitude of the same sine, so the 28 A rms on file is right and the seller's 40 A is the amplitude"
+  },
+  {
+   "name": "Trinamic TMCM-1636 picture",
+   "url": "https://www.digikey.co.uk/en/product-highlight/t/trinamic/tmcm-1636-single-axis-servo-driver",
+   "why_not_ingested": "site refused"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "makers-west",
+   "queries": [
+    "see searched"
+   ],
+   "pages_read": 75,
+   "new_records": 0,
+   "new_fields": 163,
+   "saturated": false,
+   "notes": "Pictures for records that had none. Copley picture files answer with a server error when asked for directly, so the smaller copy its product pages display is linked. Still without: maxon_epos4_50_5, maxon_epos4_70_15, maxon_epos4_compact_24_1p5_can, maxon_epos4_compact_24_1p5_ethercat, maxon_epos4_compact_24_5_ethercat_3axes, maxon_epos4_compact_50_15_can, maxon_epos4_compact_50_5_ethercat, maxon_epos4_compact_60_20_can, maxon_epos4_disk_60_12_can, maxon_epos4_disk_60_12_ethercat, maxon_epos4_disk_60_8_can, maxon_epos4_disk_60_8_ethercat, maxon_epos4_module_50_15, maxon_epos4_module_50_5, maxon_epos4_module_60_20, maxon_epos4_module_60_20_sto, maxon_escon2_60_12, maxon_escon2_compact_60_12, maxon_escon2_compact_60_2, maxon_escon2_compact_60_30, maxon_escon2_compact_60_5, maxon_escon2_micro_60_5, maxon_escon2_module_60_12, maxon_escon2_module_60_30, maxon_escon2_nano_24_2, nanotec_n10, nanotec_n15, nanotec_n30, novanta_titan_150_200, novanta_titan_65_400, servosila_sc_120r, steadywin_gds6, steadywin_gds68, steadywin_gdz468, technosoft_ipos8015_bz, trampa_vesc_6_edu, trampa_vesc_6_mkvi, trinamic_tmcm_1636_24v, trinamic_tmcm_1636_48v."
+  },
+  {
+   "space": "makers-asia",
+   "queries": [
+    "Leadshine 2ELD2-RS7020B",
+    "SteadyWin GDZ468 GDS68 GDS6"
+   ],
+   "pages_read": 4,
+   "new_records": 0,
+   "new_fields": 5,
+   "saturated": false,
+   "notes": "Leadshine 2ELD2-RS7020B picture, size and drawing; SteadyWin pictures not found."
+  }
+ ],
+ "corrections_wanted": [
+  {
+   "id": "elmo_gold_solo_double_twitter_d140_100",
+   "field": "price_route",
+   "old": "rfq",
+   "new": "distributor",
+   "source": "https://www.e-motionsupply.com/Elmo_Gold_Solo_Double_Twitter_G_SOLTWID140_100EESD_p/g-soltwid140-100eesd.htm",
+   "confirmed": true
+  }
+ ],
+ "records": [
+  {
+   "id": "elmo_gold_solo_twitter_1_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter 1/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_10_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter 10/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_10_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter 10/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_15_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter 15/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_25_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter 25/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_3_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter 3/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_3_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter 3/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_30_60",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter 30/60",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_6_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter 6/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_6_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter 6/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_r15_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter R15/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_r45_150",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter R45/150",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_r50_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter R50/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_r50_60",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter R50/60",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_r70_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter R70/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_twitter_r80_80",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Twitter R80/80",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Line_Servo_Drives_Gold_Solo_Twitter_p/gold-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_double_twitter_d140_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Double Twitter D140/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Double-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Double_Twitter_p/gold-double-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Double_Twitter_p/gold-double-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_double_twitter_d160_80",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Double Twitter D160/80",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Double-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Double_Twitter_p/gold-double-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Double_Twitter_p/gold-double-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_double_twitter_d40_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Double Twitter D40/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Double-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Double_Twitter_p/gold-double-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Double_Twitter_p/gold-double-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_double_twitter_d140_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Double Twitter D140/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Double-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Double_Twitter_p/gold-solo-double-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Double_Twitter_p/gold-solo-double-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Gold_Solo_Double_Twitter_G_SOLTWID140_100EESD_p/g-soltwid140-100eesd.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "price_usd": 1,
+    "price_orig": 1
+   },
+   "flags": [
+    "image_is_family"
+   ],
+   "price_usd": 3359.0,
+   "price_route": "distributor",
+   "price_orig": 3359.0,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-24",
+   "work_notes": "Price is for order code G-SOLTWID140/100EESD (EtherCAT and USB); other order codes of the same rating have no price shown.",
+   "supersedes": {
+    "price_route": "reviews/20261224_controllers_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "elmo_gold_solo_double_twitter_d160_80",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Double Twitter D160/80",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Double-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Double_Twitter_p/gold-solo-double-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Double_Twitter_p/gold-solo-double-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_double_twitter_d40_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Double Twitter D40/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Double-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Double_Twitter_p/gold-solo-double-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Double_Twitter_p/gold-solo-double-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_triple_twitter_t100_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Triple Twitter T100/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Triple-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Tripple_Twitter_p/gold-solo-triple-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Tripple_Twitter_p/gold-solo-triple-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_triple_twitter_t210_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Triple Twitter T210/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Triple-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Tripple_Twitter_p/gold-solo-triple-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Tripple_Twitter_p/gold-solo-triple-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_triple_twitter_t240_80",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Triple Twitter T240/80",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Triple-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Tripple_Twitter_p/gold-solo-triple-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Tripple_Twitter_p/gold-solo-triple-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_triple_twitter_t270_60",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Triple Twitter T270/60",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Triple-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Tripple_Twitter_p/gold-solo-triple-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Tripple_Twitter_p/gold-solo-triple-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_whistle_10_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Whistle 10/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_whistle_15_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Whistle 15/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_whistle_2p5_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Whistle 2.5/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_whistle_20_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Whistle 20/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_whistle_3_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Whistle 3/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_whistle_5_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Whistle 5/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_whistle_6_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Whistle 6/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_solo_whistle_9_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Solo Whistle 9/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Solo-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Solo_Whistle_p/gold-solo-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_whistle_1_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Whistle 1/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_whistle_10_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Whistle 10/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_whistle_15_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Whistle 15/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_whistle_2p5_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Whistle 2.5/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_whistle_20_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Whistle 20/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_whistle_3_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Whistle 3/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_whistle_5_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Whistle 5/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_whistle_6_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Whistle 6/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_gold_whistle_9_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Gold Whistle 9/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Gold-Whistle-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Gold_Whistle_p/gold-whistle.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_platinum_solo_twitter_r70_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Platinum Solo Twitter R70/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Platinum-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Platinum_Solo_Twitter_p/platinum-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Platinum_Solo_Twitter_p/platinum-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_platinum_solo_twitter_r80_80",
+   "vendor": "Elmo Motion Control",
+   "name": "Platinum Solo Twitter R80/80",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Platinum-Solo-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Platinum_Solo_Twitter_p/platinum-solo-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Platinum_Solo_Twitter_p/platinum-solo-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_platinum_solo_triple_twitter_r100_200",
+   "vendor": "Elmo Motion Control",
+   "name": "Platinum Solo Triple Twitter R100/200",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Platinum-Solo-Triple-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Platinum_Solo_Triple_Twitter_p/platinum-solo-triple-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Platinum_Solo_Triple_Twitter_p/platinum-solo-triple-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_platinum_solo_triple_twitter_r210_100",
+   "vendor": "Elmo Motion Control",
+   "name": "Platinum Solo Triple Twitter R210/100",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Platinum-Solo-Triple-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Platinum_Solo_Triple_Twitter_p/platinum-solo-triple-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Platinum_Solo_Triple_Twitter_p/platinum-solo-triple-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_platinum_solo_triple_twitter_r240_80",
+   "vendor": "Elmo Motion Control",
+   "name": "Platinum Solo Triple Twitter R240/80",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Platinum-Solo-Triple-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Platinum_Solo_Triple_Twitter_p/platinum-solo-triple-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Platinum_Solo_Triple_Twitter_p/platinum-solo-triple-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "elmo_platinum_solo_triple_twitter_r270_60",
+   "vendor": "Elmo Motion Control",
+   "name": "Platinum Solo Triple Twitter R270/60",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.e-motionsupply.com/v/vspfiles/photos/Platinum-Solo-Triple-Twitter-2.png",
+     "page": "https://www.e-motionsupply.com/Elmo_Motion_Control_Platinum_Solo_Triple_Twitter_p/platinum-solo-triple-twitter.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.e-motionsupply.com/Elmo_Motion_Control_Platinum_Solo_Triple_Twitter_p/platinum-solo-triple-twitter.htm",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "maxon_epos4_micro_24_5_can",
+   "vendor": "maxon",
+   "name": "EPOS4 Micro 24/5 CAN",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/wp-content/uploads/2020/02/epos4-micro-motor-controller.jpg",
+     "page": "https://maxonmotoraust.wordpress.com/2020/02/12/new-tiny-motor-controller-from-maxon/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/2020/02/12/new-tiny-motor-controller-from-maxon/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "maxon_epos4_micro_24_5_ethercat",
+   "vendor": "maxon",
+   "name": "EPOS4 Micro 24/5 EtherCAT",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/wp-content/uploads/2021/01/the-size-of-the-epos4-micro-vs-usb.jpg",
+     "page": "https://maxonmotoraust.wordpress.com/2021/01/29/epos4-really-micro/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/2021/01/29/epos4-really-micro/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "The page presents the CANopen and EtherCAT versions together and does not say which one is in the picture."
+  },
+  {
+   "id": "maxon_epos4_compact_50_5_can",
+   "vendor": "maxon",
+   "name": "EPOS4 Compact 50/5 CAN",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/wp-content/uploads/2016/11/epos4-compact-50-5.jpg",
+     "page": "https://maxonmotoraust.wordpress.com/2016/11/22/maxon-release-two-new-dc-motors-and-epos-controllers/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/2016/11/22/maxon-release-two-new-dc-motors-and-epos-controllers/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "maxon_epos4_module_24_1p5",
+   "vendor": "maxon",
+   "name": "EPOS4 Module 24/1.5",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/wp-content/uploads/2016/11/epos4-module-24-1.jpg",
+     "page": "https://maxonmotoraust.wordpress.com/2016/11/22/maxon-release-two-new-dc-motors-and-epos-controllers/",
+     "kind": "product"
+    },
+    {
+     "url": "https://maxonmotoraust.wordpress.com/wp-content/uploads/2017/03/epos4_24_1-5_450px.jpg",
+     "page": "https://maxonmotoraust.wordpress.com/2017/03/09/new-motion-controller-design-for-speed-and-position-control-of-dc-motors/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/2016/11/22/maxon-release-two-new-dc-motors-and-epos-controllers/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "maxon_epos4_compact_50_8_ethercat",
+   "vendor": "maxon",
+   "name": "EPOS4 Compact 50/8 EtherCAT",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/wp-content/uploads/2018/08/epos4-compact-50-8-ethercat.jpg",
+     "page": "https://maxonmotoraust.wordpress.com/2019/01/17/new-functionality-from-maxons-epos4-compact-dc-motor-positioning-controller-2/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/2019/01/17/new-functionality-from-maxons-epos4-compact-dc-motor-positioning-controller-2/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "maxon_epos4_compact_50_15_ethercat",
+   "vendor": "maxon",
+   "name": "EPOS4 Compact 50/15 EtherCAT",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/wp-content/uploads/2018/08/epos4-compact-50-8-ethercat.jpg",
+     "page": "https://maxonmotoraust.wordpress.com/2019/01/17/new-functionality-from-maxons-epos4-compact-dc-motor-positioning-controller-2/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/2019/01/17/new-functionality-from-maxons-epos4-compact-dc-motor-positioning-controller-2/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "The page names the 50/8 and 50/15 versions; the picture file is named for the 50/8."
+  },
+  {
+   "id": "maxon_epos4_module_50_8",
+   "vendor": "maxon",
+   "name": "EPOS4 Module 50/8",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/wp-content/uploads/2016/04/epos4_module_300dpi.jpg",
+     "page": "https://maxonmotoraust.wordpress.com/2016/04/26/new-dc-motor-position-controller/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/2016/04/26/new-dc-motor-position-controller/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "The page and picture name only the EPOS4 Module series, not the current version; assigned to the 50/8 by its look, not confirmed."
+  },
+  {
+   "id": "maxon_epos4_compact_50_8_can",
+   "vendor": "maxon",
+   "name": "EPOS4 Compact 50/8 CAN",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/wp-content/uploads/2016/04/epos4_compact_300dpi.jpg",
+     "page": "https://maxonmotoraust.wordpress.com/2016/04/26/new-dc-motor-position-controller/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://maxonmotoraust.wordpress.com/2016/04/26/new-dc-motor-position-controller/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "The page and picture name only the EPOS4 Compact series, not the current version; assigned to the 50/8 by its look, not confirmed."
+  },
+  {
+   "id": "copley_acm_055_18",
+   "vendor": "Copley Controls",
+   "name": "ACM-055-18",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2Fbdb21242-f2b3-431e-839f-055fe03dd83a%3Fmodified_on%3D2026-06-01T19%3A13%3A57.731Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/module-drives/accelnet-module-acm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/module-drives/accelnet-module-acm",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "copley_acm_090_09",
+   "vendor": "Copley Controls",
+   "name": "ACM-090-09",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2Fbdb21242-f2b3-431e-839f-055fe03dd83a%3Fmodified_on%3D2026-06-01T19%3A13%3A57.731Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/module-drives/accelnet-module-acm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/module-drives/accelnet-module-acm",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "copley_acm_090_24",
+   "vendor": "Copley Controls",
+   "name": "ACM-090-24",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2Fbdb21242-f2b3-431e-839f-055fe03dd83a%3Fmodified_on%3D2026-06-01T19%3A13%3A57.731Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/module-drives/accelnet-module-acm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/module-drives/accelnet-module-acm",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "copley_acm_090_60",
+   "vendor": "Copley Controls",
+   "name": "ACM-090-60",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2Fbdb21242-f2b3-431e-839f-055fe03dd83a%3Fmodified_on%3D2026-06-01T19%3A13%3A57.731Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/module-drives/accelnet-module-acm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/module-drives/accelnet-module-acm",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "copley_acm_180_09",
+   "vendor": "Copley Controls",
+   "name": "ACM-180-09",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2Fbdb21242-f2b3-431e-839f-055fe03dd83a%3Fmodified_on%3D2026-06-01T19%3A13%3A57.731Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/module-drives/accelnet-module-acm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/module-drives/accelnet-module-acm",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "copley_acm_180_20",
+   "vendor": "Copley Controls",
+   "name": "ACM-180-20",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2Fbdb21242-f2b3-431e-839f-055fe03dd83a%3Fmodified_on%3D2026-06-01T19%3A13%3A57.731Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/module-drives/accelnet-module-acm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/module-drives/accelnet-module-acm",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "copley_be2_090_06",
+   "vendor": "Copley Controls",
+   "name": "BE2-090-06 / BP2-090-06",
+   "category": "multi_axis",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2F6ca66c81-b88a-40e5-90bd-1cc4956962ba%3Fmodified_on%3D2026-06-01T19%3A10%3A24.817Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/panel-drives/accelnet-plus-dual-axis-panel-be2-bp2",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/panel-drives/accelnet-plus-dual-axis-panel-be2-bp2",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "copley_be2_090_14",
+   "vendor": "Copley Controls",
+   "name": "BE2-090-14 / BP2-090-14",
+   "category": "multi_axis",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2F6ca66c81-b88a-40e5-90bd-1cc4956962ba%3Fmodified_on%3D2026-06-01T19%3A10%3A24.817Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/panel-drives/accelnet-plus-dual-axis-panel-be2-bp2",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/panel-drives/accelnet-plus-dual-axis-panel-be2-bp2",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "copley_be2_090_20",
+   "vendor": "Copley Controls",
+   "name": "BE2-090-20 / BP2-090-20",
+   "category": "multi_axis",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2F6ca66c81-b88a-40e5-90bd-1cc4956962ba%3Fmodified_on%3D2026-06-01T19%3A10%3A24.817Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/panel-drives/accelnet-plus-dual-axis-panel-be2-bp2",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/panel-drives/accelnet-plus-dual-axis-panel-be2-bp2",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "copley_bel_090_06",
+   "vendor": "Copley Controls",
+   "name": "BEL-090-06 / BPL-090-06",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2Fb376dfd1-0ab5-49b6-a991-6abebb8815d6%3Fmodified_on%3D2026-06-01T19%3A11%3A49.200Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/panel-drives/accelnet-plus-panel-bel-bpl-bml",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/panel-drives/accelnet-plus-panel-bel-bpl-bml",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "copley_bel_090_14",
+   "vendor": "Copley Controls",
+   "name": "BEL-090-14 / BPL-090-14",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2Fb376dfd1-0ab5-49b6-a991-6abebb8815d6%3Fmodified_on%3D2026-06-01T19%3A11%3A49.200Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/panel-drives/accelnet-plus-panel-bel-bpl-bml",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/panel-drives/accelnet-plus-panel-bel-bpl-bml",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "copley_bel_090_30",
+   "vendor": "Copley Controls",
+   "name": "BEL-090-30 / BPL-090-30",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2Fb376dfd1-0ab5-49b6-a991-6abebb8815d6%3Fmodified_on%3D2026-06-01T19%3A11%3A49.200Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/panel-drives/accelnet-plus-panel-bel-bpl-bml",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/panel-drives/accelnet-plus-panel-bel-bpl-bml",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "copley_gem_055_60",
+   "vendor": "Copley Controls",
+   "name": "GEM-055-60 / GPM-055-60",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2Fb0a9cb9b-96e8-46cd-9ac6-bb16bad2d237%3Fmodified_on%3D2026-06-01T19%3A11%3A51.642Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/module-drives/argus-plus-gem-gpm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/module-drives/argus-plus-gem-gpm",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "copley_gem_090_60",
+   "vendor": "Copley Controls",
+   "name": "GEM-090-60 / GPM-090-60",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://copleycontrols.com/_next/image?url=https%3A%2F%2Fcopleycontrols.directus.app%2Fassets%2Fb0a9cb9b-96e8-46cd-9ac6-bb16bad2d237%3Fmodified_on%3D2026-06-01T19%3A11%3A51.642Z&w=1080&q=75",
+     "page": "https://www.copleycontrols.com/products/servo-drives/module-drives/argus-plus-gem-gpm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.copleycontrols.com/products/servo-drives/module-drives/argus-plus-gem-gpm",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "nanotec_clc3",
+   "vendor": "Nanotec",
+   "name": "CLC3",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Fotos/Motorsteuerungen/3A-rated-current-servo-drive-clc3.jpg",
+     "page": "https://www.nanotec.com/eu/en/products/13784-clc-servo-drives",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/eu/en/products/13784-clc-servo-drives",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.nanotec.com/eu/en/products/13797-clc3-2-5",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "size_x_mm": 1,
+    "size_y_mm": 1,
+    "size_z_mm": 1,
+    "mass_g": 1
+   },
+   "size_x_mm": 57,
+   "size_y_mm": 46,
+   "size_z_mm": 36.4,
+   "mass_g": 72,
+   "drawings": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/_processed_/4/8/csm_CLC3-x-05_9cb267247c.gif",
+     "kind": "dimension drawing"
+    },
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/Motorsteuerungen/clc/CLC3-x-05.stp",
+     "kind": "CAD (STEP)"
+    }
+   ],
+   "work_notes": "Size and weight are read from the page of the order code named in the sources (weight is given there in kilograms); order codes with another data bus were not checked. Size comes from the dimension drawing on that page."
+  },
+  {
+   "id": "nanotec_clc6",
+   "vendor": "Nanotec",
+   "name": "CLC6",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Fotos/Motorsteuerungen/6A-rated-current-servo-drive-clc6.jpg",
+     "page": "https://www.nanotec.com/eu/en/products/13784-clc-servo-drives",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/eu/en/products/13784-clc-servo-drives",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.nanotec.com/eu/en/products/13789-clc6-2-5",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "size_x_mm": 1,
+    "size_y_mm": 1,
+    "size_z_mm": 1,
+    "mass_g": 1
+   },
+   "size_x_mm": 57.75,
+   "size_y_mm": 46,
+   "size_z_mm": 36.48,
+   "mass_g": 84,
+   "drawings": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/_processed_/4/f/csm_CLC6-x-05_d99892b846.gif",
+     "kind": "dimension drawing"
+    },
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/Motorsteuerungen/clc/CLC6-x-05.stp",
+     "kind": "CAD (STEP)"
+    }
+   ],
+   "work_notes": "Size and weight are read from the page of the order code named in the sources (weight is given there in kilograms); order codes with another data bus were not checked. Size comes from the dimension drawing on that page."
+  },
+  {
+   "id": "nanotec_clc15",
+   "vendor": "Nanotec",
+   "name": "CLC15",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Fotos/Motorsteuerungen/15A-rated-current-servo-drive-clc15.jpg",
+     "page": "https://www.nanotec.com/eu/en/products/13784-clc-servo-drives",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/eu/en/products/13784-clc-servo-drives",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.nanotec.com/eu/en/products/13785-clc15-2-5",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "size_x_mm": 1,
+    "size_y_mm": 1,
+    "size_z_mm": 1,
+    "mass_g": 1
+   },
+   "size_x_mm": 75,
+   "size_y_mm": 59,
+   "size_z_mm": 39.13,
+   "mass_g": 140,
+   "drawings": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/_processed_/1/3/csm_CLC15-x-05_aa84ff7bd0.gif",
+     "kind": "dimension drawing"
+    },
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/Motorsteuerungen/clc/CLC15-x-05.stp",
+     "kind": "CAD (STEP)"
+    }
+   ],
+   "work_notes": "Size and weight are read from the page of the order code named in the sources (weight is given there in kilograms); order codes with another data bus were not checked. Size comes from the dimension drawing on that page."
+  },
+  {
+   "id": "nanotec_n5_1",
+   "vendor": "Nanotec",
+   "name": "N5 low current",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Fotos/Motorsteuerungen/Motorsteuerung_N5.jpg",
+     "page": "https://www.nanotec.com/eu/en/products/1597-1597-n5-motor-controller-a-vdc",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/eu/en/products/1597-1597-n5-motor-controller-a-vdc",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.nanotec.com/eu/en/products/1600-n5-1-1-motor-controller-for-ethercat",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "size_x_mm": 1,
+    "size_y_mm": 1,
+    "size_z_mm": 1,
+    "mass_g": 1
+   },
+   "size_x_mm": 149,
+   "size_y_mm": 74,
+   "size_z_mm": 44,
+   "mass_g": 380,
+   "drawings": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/_processed_/e/0/csm_N5_EtherCAT_1b4af04d2f.gif",
+     "kind": "dimension drawing"
+    },
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/Motorsteuerungen/N5/N5_EtherCat.stp",
+     "kind": "CAD (STEP)"
+    }
+   ],
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Size and weight are read from the page of the order code named in the sources (weight is given there in kilograms); order codes with another data bus were not checked. Size comes from the dimension drawing on that page."
+  },
+  {
+   "id": "nanotec_n5_2",
+   "vendor": "Nanotec",
+   "name": "N5 high current",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Fotos/Motorsteuerungen/Motorsteuerung_N5.jpg",
+     "page": "https://www.nanotec.com/eu/en/products/1597-1597-n5-motor-controller-a-vdc",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/eu/en/products/1597-1597-n5-motor-controller-a-vdc",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.nanotec.com/eu/en/products/1603-n5-2-1-motor-controller-for-ethercat",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "size_x_mm": 1,
+    "size_y_mm": 1,
+    "size_z_mm": 1,
+    "mass_g": 1
+   },
+   "size_x_mm": 149,
+   "size_y_mm": 74,
+   "size_z_mm": 44,
+   "mass_g": 380,
+   "drawings": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/_processed_/e/0/csm_N5_EtherCAT_1b4af04d2f.gif",
+     "kind": "dimension drawing"
+    },
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/Motorsteuerungen/N5/N5_EtherCat.stp",
+     "kind": "CAD (STEP)"
+    }
+   ],
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Size and weight are read from the page of the order code named in the sources (weight is given there in kilograms); order codes with another data bus were not checked. Size comes from the dimension drawing on that page."
+  },
+  {
+   "id": "nanotec_c5_e_1",
+   "vendor": "Nanotec",
+   "name": "C5-E low current",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Fotos/Motorsteuerungen/C5_E.jpg",
+     "page": "https://www.nanotec.com/eu/en/products/1764-c5-e-controller-for-stepper-motors-bldc",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/eu/en/products/1764-c5-e-controller-for-stepper-motors-bldc",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.nanotec.com/eu/en/products/1765-c5-e-1-09-motor-controller-drive-for-canopen-or-usb",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "size_x_mm": 1,
+    "size_y_mm": 1,
+    "size_z_mm": 1,
+    "mass_g": 1
+   },
+   "size_x_mm": 140,
+   "size_y_mm": 74,
+   "size_z_mm": 28,
+   "mass_g": 270,
+   "drawings": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/_processed_/8/d/csm_C5-E_37c5768e1a.gif",
+     "kind": "dimension drawing"
+    },
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/Motorsteuerungen/C5-E/C5-E.stp",
+     "kind": "CAD (STEP)"
+    }
+   ],
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Size and weight are read from the page of the order code named in the sources (weight is given there in kilograms); order codes with another data bus were not checked. Size comes from the dimension drawing on that page."
+  },
+  {
+   "id": "nanotec_c5_e_2",
+   "vendor": "Nanotec",
+   "name": "C5-E high current",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Fotos/Motorsteuerungen/C5_E.jpg",
+     "page": "https://www.nanotec.com/eu/en/products/1764-c5-e-controller-for-stepper-motors-bldc",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/eu/en/products/1764-c5-e-controller-for-stepper-motors-bldc",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.nanotec.com/eu/en/products/1768-c5-e-2-09-motor-controller-drive-for-canopen-or-usb",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "size_x_mm": 1,
+    "size_y_mm": 1,
+    "size_z_mm": 1,
+    "mass_g": 1
+   },
+   "size_x_mm": 140,
+   "size_y_mm": 74,
+   "size_z_mm": 28,
+   "mass_g": 270,
+   "drawings": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/_processed_/8/d/csm_C5-E_37c5768e1a.gif",
+     "kind": "dimension drawing"
+    },
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/Motorsteuerungen/C5-E/C5-E.stp",
+     "kind": "CAD (STEP)"
+    }
+   ],
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Size and weight are read from the page of the order code named in the sources (weight is given there in kilograms); order codes with another data bus were not checked. Size comes from the dimension drawing on that page."
+  },
+  {
+   "id": "nanotec_cl3_e_1",
+   "vendor": "Nanotec",
+   "name": "CL3-E low current",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Fotos/Motorsteuerungen/CL3-E.jpg",
+     "page": "https://www.nanotec.com/eu/en/products/1755-cl3-e-mm-controller-board-laboratory-automation",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/eu/en/products/1755-cl3-e-mm-controller-board-laboratory-automation",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.nanotec.com/eu/en/products/1758-cl3-e-1-0f",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "size_x_mm": 1,
+    "size_y_mm": 1,
+    "mass_g": 1
+   },
+   "size_x_mm": 60,
+   "size_y_mm": 42,
+   "mass_g": 20,
+   "drawings": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/_processed_/7/5/csm_CL3-E_4fb8536c82.gif",
+     "kind": "dimension drawing"
+    },
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/Motorsteuerungen/CL3-E/CL3-E.stp",
+     "kind": "CAD (STEP)"
+    }
+   ],
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Size and weight are read from the page of the order code named in the sources (weight is given there in kilograms); order codes with another data bus were not checked. Size comes from the dimension drawing on that page. The drawing gives no height."
+  },
+  {
+   "id": "nanotec_cl3_e_2",
+   "vendor": "Nanotec",
+   "name": "CL3-E high current",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Fotos/Motorsteuerungen/CL3-E.jpg",
+     "page": "https://www.nanotec.com/eu/en/products/1755-cl3-e-mm-controller-board-laboratory-automation",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/eu/en/products/1755-cl3-e-mm-controller-board-laboratory-automation",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.nanotec.com/eu/en/products/1771-cl3-e-2-0f",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "size_x_mm": 1,
+    "size_y_mm": 1,
+    "mass_g": 1
+   },
+   "size_x_mm": 60,
+   "size_y_mm": 42,
+   "mass_g": 20,
+   "drawings": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/_processed_/7/5/csm_CL3-E_4fb8536c82.gif",
+     "kind": "dimension drawing"
+    },
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/Motorsteuerungen/CL3-E/CL3-E.stp",
+     "kind": "CAD (STEP)"
+    }
+   ],
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Size and weight are read from the page of the order code named in the sources (weight is given there in kilograms); order codes with another data bus were not checked. Size comes from the dimension drawing on that page. The drawing gives no height."
+  },
+  {
+   "id": "nanotec_cpb3",
+   "vendor": "Nanotec",
+   "name": "CPB3",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/_processed_/d/e/csm_150-watt-plug-in-motor-controller-drive-cpb3_3cd9112cbb.webp",
+     "page": "https://www.nanotec.com/eu/en/products/cpb-plug-in-motor-controllers",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/eu/en/products/cpb-plug-in-motor-controllers",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "nanotec_cpb6",
+   "vendor": "Nanotec",
+   "name": "CPB6",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/_processed_/3/0/csm_300-watt-plug-in-motor-controller-drive-cpb6_f2348f576c.webp",
+     "page": "https://www.nanotec.com/eu/en/products/cpb-plug-in-motor-controllers",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/eu/en/products/cpb-plug-in-motor-controllers",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "nanotec_cpb15",
+   "vendor": "Nanotec",
+   "name": "CPB15",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/_processed_/3/3/csm_750-watt-plug-in-motor-controller-drive-cpb15_152671e4eb.webp",
+     "page": "https://www.nanotec.com/eu/en/products/cpb-plug-in-motor-controllers",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/eu/en/products/cpb-plug-in-motor-controllers",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "novanta_den_safe_net",
+   "vendor": "Novanta",
+   "name": "Denali Safe NET",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://drives.novantamotion.com/__attachments/a_54b832145fd12e9eeaa52d09af8654a89a68571e640c88d0eceba6f8a18327e2/DEN-S-NET.png",
+     "page": "https://drives.novantamotion.com/den-safe-net/product-description",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://drives.novantamotion.com/den-safe-net/product-description",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "novanta_eve_net",
+   "vendor": "Novanta",
+   "name": "Everest NET (first generation)",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://drives.novantamotion.com/__attachments/a_6ca85dcec8ffdb45f295ffa7a3b43b8cbb3c2dca5021b7587c09884ef8ecf284/EVEREST_NET_REDUX.png",
+     "page": "https://drives.novantamotion.com/eve-net/product-description",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://drives.novantamotion.com/eve-net/product-description",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "novanta_eve_xcr",
+   "vendor": "Novanta",
+   "name": "Everest XCR (first generation)",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://drives.novantamotion.com/__attachments/a_9dbb8255e612ac06be9b8442fe429aa67695cd279ea11d4bd8ff5ddda408b424/Everest%20XCR.png",
+     "page": "https://drives.novantamotion.com/eve-xcr/product-description",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://drives.novantamotion.com/eve-xcr/product-description",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "novanta_jupiter_15_130",
+   "vendor": "Novanta",
+   "name": "Jupiter 15/130",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://drives.novantamotion.com/__attachments/a_3bfdc98727a4bdac9380e5cf80a82c4ffa5f2565768edcfa2df2d0d00e5755cd/Jupiter-Servo-Drive.png",
+     "page": "https://drives.novantamotion.com/jup/product-description",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://drives.novantamotion.com/jup/product-description",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "novanta_jupiter_20_80",
+   "vendor": "Novanta",
+   "name": "Jupiter 20/80",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://drives.novantamotion.com/__attachments/a_3bfdc98727a4bdac9380e5cf80a82c4ffa5f2565768edcfa2df2d0d00e5755cd/Jupiter-Servo-Drive.png",
+     "page": "https://drives.novantamotion.com/jup/product-description",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://drives.novantamotion.com/jup/product-description",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "novanta_jupiter_30_130",
+   "vendor": "Novanta",
+   "name": "Jupiter 30/130",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://drives.novantamotion.com/__attachments/a_3bfdc98727a4bdac9380e5cf80a82c4ffa5f2565768edcfa2df2d0d00e5755cd/Jupiter-Servo-Drive.png",
+     "page": "https://drives.novantamotion.com/jup/product-description",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://drives.novantamotion.com/jup/product-description",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "novanta_jupiter_40_80",
+   "vendor": "Novanta",
+   "name": "Jupiter 40/80",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://drives.novantamotion.com/__attachments/a_3bfdc98727a4bdac9380e5cf80a82c4ffa5f2565768edcfa2df2d0d00e5755cd/Jupiter-Servo-Drive.png",
+     "page": "https://drives.novantamotion.com/jup/product-description",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://drives.novantamotion.com/jup/product-description",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "technosoft_igvd",
+   "vendor": "Technosoft",
+   "name": "iGVD CAN STO",
+   "category": "mobile_base",
+   "images": [
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/igvd71-bx-can-tif-_-803637.jpg",
+     "page": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft---igvd71-_-p1886136",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft---igvd71-_-p1886136",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/p025-027-e201-dsh--pdf-_-775775.pdf?att=False&hash=CD887404D8A84DA6C1A53102F1ADBF52",
+     "kind": "datasheet",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "mass_g": 1,
+    "I_basis": 1
+   },
+   "mass_g": 300,
+   "work_notes": "The seller calls it iGVD71 BX-CAN, order code P025.027.E201; voltage and currents match the record.",
+   "I_basis": "peak"
+  },
+  {
+   "id": "technosoft_ipos4850_bx",
+   "vendor": "Technosoft",
+   "name": "iPOS4850 BX",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/ipos4850-bx-can-tif-_-803668.jpg",
+     "page": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft---ipos4850-_-p1886435",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft---ipos4850-_-p1886435",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/p029-200-e201-dsh-ipos4850-bx-can-pdf-pdf-_-775803.pdf?att=False&hash=DE18B2CA3883A6BBE319E50CA47ACADF",
+     "kind": "datasheet",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "mass_g": 1,
+    "I_basis": 1
+   },
+   "mass_g": 240,
+   "I_basis": "peak"
+  },
+  {
+   "id": "technosoft_ipos8010_bx",
+   "vendor": "Technosoft",
+   "name": "iPOS8010 BX",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/technosoft-ipos8010-motion-controller-drive-10a-_-731070.jpg",
+     "page": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos8010-_-p1780740",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos8010-_-p1780740",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/p029-025-e201-ipos8010-bx-can-dsh-pdf-_-775792.pdf?att=False&hash=7C035E2E01E36E8AF34CD153EED638BE",
+     "kind": "datasheet",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "mass_g": 1,
+    "I_basis": 1
+   },
+   "mass_g": 240,
+   "I_basis": "peak"
+  },
+  {
+   "id": "technosoft_imotioncube",
+   "vendor": "Technosoft",
+   "name": "iMOTIONCUBE",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/imotioncube--tif-_-803639.jpg",
+     "page": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft--imotioncube-_-p1712020",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft--imotioncube-_-p1712020",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/p025-126-e101-dsh-imotioncube-pdf-_-775776.pdf?att=False&hash=FE501547916687ECC8C5B8A76ECE4CB8",
+     "kind": "datasheet",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "mass_g": 1,
+    "I_basis": 1
+   },
+   "mass_g": 45,
+   "work_notes": "The picture shows the module plugged into a carrier board with connectors. Weight is for the pin-plug CAN version.",
+   "I_basis": "peak"
+  },
+  {
+   "id": "technosoft_ipos3602",
+   "vendor": "Technosoft",
+   "name": "iPOS3602 VX / MX",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/technosoft-ipos3602-motion-controller-drive-2a-_-722932.jpg",
+     "page": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos3602-_-p1832290",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/technosoft-ipos3604-motion-controller-drive-4a-_-722931.jpg",
+     "page": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos3602-_-p1832290",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos3602-_-p1832290",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "First picture is the upright VX, second the pin version MX; the seller shows the same pictures for the 3602 and 3604. The seller's 70 g is for a boxed version, so it was not used."
+  },
+  {
+   "id": "technosoft_ipos3604",
+   "vendor": "Technosoft",
+   "name": "iPOS3604 VX / MX",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/technosoft-ipos3602-motion-controller-drive-2a-_-722932.jpg",
+     "page": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos3604-_-p1832297",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/technosoft-ipos3604-motion-controller-drive-4a-_-722931.jpg",
+     "page": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos3604-_-p1832297",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos3604-_-p1832297",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "First picture is the upright VX, second the pin version MX; the seller shows the same pictures for the 3602 and 3604. The seller's 70 g is for a boxed version, so it was not used."
+  },
+  {
+   "id": "technosoft_ipos4803_p",
+   "vendor": "Technosoft",
+   "name": "iPOS4803 P",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/ipos4803p-microdrive-ethercat-jpg-_-803648.jpg",
+     "page": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos4803-_-p1899521",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos4803-_-p1899521",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/ipos4803p-p020-001-e122-datasheet-pdf-_-803650.pdf?att=False&hash=AEF40CBB5777BFB1A5F4FB978D91FCF5",
+     "kind": "datasheet",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "mass_g": 1
+   },
+   "mass_g": 8
+  },
+  {
+   "id": "technosoft_ipos4808_vx_my",
+   "vendor": "Technosoft",
+   "name": "iPOS4808 VX / MY",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/4808-vx-jpg-_-725046.jpg",
+     "page": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos4808-_-p1757794",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos4808-_-p1757794",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "work_notes": "The picture is the VX; the flat MY looks different."
+  },
+  {
+   "id": "technosoft_ipos4810_mz",
+   "vendor": "Technosoft",
+   "name": "iPOS4810 MZ",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/technosoft-ipos4810-motion-controller-drive---10a-_-803655.jpg",
+     "page": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos4810-_-p1886433",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos4810-_-p1886433",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0
+   },
+   "mass_g": 20,
+   "flags": [
+    "doubt:mass_g from the seller; the maker's data sheet leaves the weight open"
+   ]
+  },
+  {
+   "id": "technosoft_ipos4815_mz",
+   "vendor": "Technosoft",
+   "name": "iPOS4815 MZ",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/technosoft-ipos4815-motion-controller-15a-_-803660.jpg",
+     "page": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos4815-_-p1901708",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.oem.co.uk/products/motors/motion-control-and-intelligent-drives/technosoft-ipos4815-_-p1901708",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.oem.co.uk/ui/product-resources/oem/ipos4815-mz-cat-datasheet-pdf-_-803662.pdf?att=False&hash=19C0FCE3028666CDF1DE52ADFA63963C",
+     "kind": "datasheet",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "mass_g": 1
+   },
+   "mass_g": 36.3,
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "The picture is the stand-alone XZ version with connectors; the MZ itself is not pictured. Weight is for the MZ-CAT."
+  },
+  {
+   "id": "stxi_cdhd2_lv_003",
+   "vendor": "STXI Motion",
+   "name": "CDHD2 LV 003",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://stxim.com/wp-content/uploads/2024/03/CDHD2-0031D-scaled.jpg",
+     "page": "https://stxim.com/product/cdhd2-lv-low-voltage-high-performance-servo-drives/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://stxim.com/product/cdhd2-lv-low-voltage-high-performance-servo-drives/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "stxi_cdhd2_lv_006",
+   "vendor": "STXI Motion",
+   "name": "CDHD2 LV 006",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://stxim.com/wp-content/uploads/2024/03/CDHD2-0031D-scaled.jpg",
+     "page": "https://stxim.com/product/cdhd2-lv-low-voltage-high-performance-servo-drives/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://stxim.com/product/cdhd2-lv-low-voltage-high-performance-servo-drives/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "stxi_cdhd2_lv_012",
+   "vendor": "STXI Motion",
+   "name": "CDHD2 LV 012",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://stxim.com/wp-content/uploads/2024/03/CDHD2-0031D-scaled.jpg",
+     "page": "https://stxim.com/product/cdhd2-lv-low-voltage-high-performance-servo-drives/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://stxim.com/product/cdhd2-lv-low-voltage-high-performance-servo-drives/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "stxi_cdhd2_lv_015",
+   "vendor": "STXI Motion",
+   "name": "CDHD2 LV 015",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://stxim.com/wp-content/uploads/2024/03/CDHD2-0031D-scaled.jpg",
+     "page": "https://stxim.com/product/cdhd2-lv-low-voltage-high-performance-servo-drives/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://stxim.com/product/cdhd2-lv-low-voltage-high-performance-servo-drives/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "stxi_rayon_micro",
+   "vendor": "STXI Motion",
+   "name": "Rayon Micro (RD000133 / RD000135)",
+   "category": "compact_foc",
+   "images": [
+    {
+     "url": "https://stxim.com/wp-content/uploads/2024/01/Embedded-Modules-All-2-1536x749-1-e1747647188250.png",
+     "page": "https://stxim.com/product/rayon-embedded-modules/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://stxim.com/product/rayon-embedded-modules/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "One picture of the whole Rayon module family."
+  },
+  {
+   "id": "stxi_rayon_single_board",
+   "vendor": "STXI Motion",
+   "name": "Rayon Single-Board (RD000121 / RD000181)",
+   "category": "compact_foc",
+   "images": [
+    {
+     "url": "https://stxim.com/wp-content/uploads/2024/01/Embedded-Modules-All-2-1536x749-1-e1747647188250.png",
+     "page": "https://stxim.com/product/rayon-embedded-modules/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://stxim.com/product/rayon-embedded-modules/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "One picture of the whole Rayon module family."
+  },
+  {
+   "id": "stxi_zed_sd02_065",
+   "vendor": "STXI Motion",
+   "name": "ZED SD02-065",
+   "category": "mobile_base",
+   "images": [
+    {
+     "url": "https://stxim.com/wp-content/uploads/2024/02/ZED_servodrive_015030.png",
+     "page": "https://stxim.com/product/zed-ultra-compact-servo-drives/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://stxim.com/product/zed-ultra-compact-servo-drives/",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "The picture file is named for the 15 A and 30 A sizes; the 65 A size may look different."
+  },
+  {
+   "id": "granite_atomi",
+   "vendor": "Granite Devices",
+   "name": "ATOMI",
+   "category": "servo_drive",
+   "images": [
+    {
+     "url": "https://www.ethercat.org/images/product/GraniteDevices_ATOMI_EtherCAT.jpg",
+     "page": "https://www.ethercat.org/en/products/D83C1701BD6D4220B9753FADA80E7B22.htm",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ethercat.org/en/products/D83C1701BD6D4220B9753FADA80E7B22.htm",
+     "kind": "catalog",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "work_notes": "Small picture (200 x 150) from the EtherCAT product guide entry."
+  },
+  {
+   "id": "simplefoc_microspora",
+   "vendor": "SimpleFOC",
+   "name": "SimpleFOC-microspora v1.7",
+   "category": "compact_foc",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/simplefoc/SimpleFOC-microspora/main/images/top.png",
+     "page": "https://docs.simplefoc.com/boards",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.simplefoc.com/boards",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "odri_micro_driver_v2",
+   "vendor": "Open Dynamic Robot Initiative",
+   "name": "Micro Driver v2",
+   "category": "multi_axis",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/master/electronics/micro_driver_electronics/images/micro_driver_v2_1.jpg",
+     "page": "https://raw.githubusercontent.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/master/electronics/micro_driver_electronics/README.md",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/open-dynamic-robot-initiative/open_robot_actuator_hardware/master/electronics/micro_driver_electronics/README.md",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "freefly_arc200",
+   "vendor": "Freefly Systems",
+   "name": "ARC200",
+   "category": "mobile_base",
+   "images": [
+    {
+     "url": "https://docs.freeflysystems.com/~gitbook/image?url=https%3A%2F%2F3429200414-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-legacy-files%2Fo%2Fassets%252Ffreefly-public%252F-M2KyAFYzih4aAveK9rb%252F-M2KyWocMWrHDCaXUIqx%252F269942788.png%3Fgeneration%3D1584137933770166%26alt%3Dmedia&width=768&dpr=1&quality=100&sign=a43befdb7eeed16ec62e2523d95ca420&sv=3",
+     "page": "https://docs.freeflysystems.com/products/products/motor-drives/arc200",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.freeflysystems.com/products/products/motor-drives/arc200",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "leadshine_2eld2_rs7020b",
+   "vendor": "Leadshine",
+   "name": "2ELD2-RS7020B",
+   "category": "mobile_base",
+   "images": [
+    {
+     "url": "https://motioncontrolproducts.com/wp-content/uploads/2026/02/2ELD2-RS7030B.png",
+     "page": "https://motioncontrolproducts.com/leadshine-2eld2-two-axis-dc-servo-drives/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://motioncontrolproducts.com/leadshine-2eld2-two-axis-dc-servo-drives/",
+     "kind": "store",
+     "accessed": "2026-12-24"
+    },
+    {
+     "url": "https://www.leadshine.com/product-detail/servo-motor/servo/2ELD2-RS7020B.html",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {
+    "size_x_mm": 1,
+    "size_y_mm": 1,
+    "size_z_mm": 1
+   },
+   "size_x_mm": 194,
+   "size_y_mm": 103,
+   "size_z_mm": 41,
+   "drawings": [
+    {
+     "url": "https://www.leadshine.com/downUeditor/image/20220505/66c970043bfdff20e5e6fb48afef0ca1.png",
+     "kind": "dimension drawing"
+    }
+   ],
+   "work_notes": "The picture file is named for the 7030B but the label on the drive reads 2ELD2-RS7020B. Peak current differs by source: the maker page says 80 A crest, this seller 60 A rms; the value on file was left alone."
+  }
+ ],
+ "corrections": [
+  {
+   "id": "technosoft_ipos4850_bx",
+   "field": "I_basis",
+   "old": null,
+   "new": "peak",
+   "why": "the maker's data sheet gives the continuous current on file as the amplitude of the sine"
+  },
+  {
+   "id": "technosoft_ipos8010_bx",
+   "field": "I_basis",
+   "old": null,
+   "new": "peak",
+   "why": "the maker's data sheet gives the continuous current on file as the amplitude of the sine"
+  },
+  {
+   "id": "technosoft_igvd",
+   "field": "I_basis",
+   "old": null,
+   "new": "peak",
+   "why": "the maker's data sheet gives the continuous current on file as the amplitude of the sine"
+  },
+  {
+   "id": "technosoft_imotioncube",
+   "field": "I_basis",
+   "old": null,
+   "new": "peak",
+   "why": "the maker's data sheet gives the continuous current on file as the amplitude of the sine"
+  },
+  {
+   "id": "technosoft_ipos4815_mz",
+   "field": "mass_g",
+   "old": 36,
+   "new": 36.3,
+   "why": "the maker's data sheet"
+  },
+  {
+   "id": "technosoft_ipos4850_bx",
+   "field": "flags",
+   "old": "doubt:mass_g",
+   "new": null,
+   "why": "the maker's own data sheet of this drive says 240 g without mating connectors"
+  },
+  {
+   "id": "technosoft_ipos8010_bx",
+   "field": "flags",
+   "old": "doubt:mass_g",
+   "new": null,
+   "why": "the maker's own data sheet of this drive says 240 g without mating connectors"
+  },
+  {
+   "id": "technosoft_ipos4810_mz",
+   "field": "flags",
+   "old": null,
+   "new": "doubt:mass_g",
+   "why": "the maker's data sheet says TBD"
+  }
+ ]
+}

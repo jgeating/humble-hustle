@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-2 drops · 4 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+3 drops · 4 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -10,8 +10,8 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 |---|---|---|---|---|---|---|---|---|
 | shops | not searched | 0 | – | – | 0 | 0 | 0 | – |
 | marketplaces | not searched | 0 | – | – | 0 | 0 | 0 | – |
-| makers-west | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 525 | 2 | 442 | no |
-| makers-asia | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 60 | 2 | 65 | no |
+| makers-west | searched | 3 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 600 | 3 | 442 | no |
+| makers-asia | searched | 3 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 64 | 4 | 65 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -36,12 +36,17 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | analog.com | www.analog.com: connection closed on TMCM-1640 | 2026-12-23 | 2 |
 | automate.org | www.automate.org: 403 (challenge page) | 2026-12-23 | 1 |
 | cytron.io | product pages: 403 | 2026-12-23 | 1 |
+| digikey.co.uk | www.digikey.co.uk: 403 | 2026-12-24 | 1 |
 | dunkermotoren.com | www.dunkermotoren.com: 403 | 2026-12-23 | 1 |
+| electromate.com | www.electromate.com: 429 after about a dozen pages | 2026-12-24 | 1 |
 | elmomc.com | www.elmomc.com: 403 | 2026-12-23 | 1 |
 | farnell.com | no answer | 2026-12-23 | 1 |
+| globalspec.com | www.globalspec.com: 403 | 2026-12-24 | 1 |
 | im-tek.com | 403 | 2026-12-23 | 1 |
 | manuals.plus | security check page | 2026-12-23 | 1 |
 | maxongroup.com | www.maxongroup.com: 403 | 2026-12-23 | 1 |
+| motioncontroltips.com | www.motioncontroltips.com: 403 | 2026-12-24 | 1 |
+| openelab.io | openelab.io: 403 | 2026-12-24 | 1 |
 | pdf.directindustry.com | pdf.directindustry.com: 403 | 2026-12-23 | 1 |
 | steadywin.com | and www.steadywin.com: bot check page | 2026-12-23 | 1 |
 | store.tmotor.com | no store data in the feed | 2026-12-23 | 1 |
@@ -59,6 +64,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### makers-west (searched)
 
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-pictures_20261224**: 75 pages, 0 new records, saturated no. Pictures for records that had none. Copley picture files answer with a server error when asked for directly, so the smaller copy its product pages display is linked. Still without: maxon_epos4_50_5, maxon_epos4_70_15, maxon_epos4_compact_24_1p5_can, maxon_epos4_compact_24_1p5_ethercat, maxon_epos4_compact_24_5_ethercat_3axes, maxon_epos4_compact_50_15_can, maxon_epos4_compact_50_5_ethercat, maxon_epos4_compact_60_20_can, maxon_epos4_disk_60_12_can, maxon_epos4_disk_60_12_ethercat, maxon_epos4_disk_60_8_can, maxon_epos4_disk_60_8_ethercat, maxon_epos4_module_50_15, maxon_epos4_module_50_5, maxon_epos4_module_60_20, maxon_epos4_module_60_20_sto, maxon_escon2_60_12, maxon_escon2_compact_60_12, maxon_escon2_compact_60_2, maxon_escon2_compact_60_30, maxon_escon2_compact_60_5, maxon_escon2_micro_60_5, maxon_escon2_module_60_12, maxon_escon2_module_60_30, maxon_escon2_nano_24_2, nanotec_n10, nanotec_n15, nanotec_n30, novanta_titan_150_200, novanta_titan_65_400, servosila_sc_120r, steadywin_gds6, steadywin_gds68, steadywin_gdz468, technosoft_ipos8015_bz, trampa_vesc_6_edu, trampa_vesc_6_mkvi, trinamic_tmcm_1636_24v, trinamic_tmcm_1636_48v.
+  Queries (1): see searched
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_controllers-compact_20261223**: 95 pages, 115 new records, saturated no. compact, open and maker-community drives only
   Queries (1): maker stores and documentation of mjbots, ODrive, SOLO, VESC Labs, Trampa, Zubax, Roboteq, Basicmicro, Dimension Engineering, Pololu, Freefly, Faulhaber, Trinamic
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_controllers-servo_20261223**: 430 pages, 327 new records, saturated no. Copley and AMC: every DC-fed servo drive with a data bus on the maker's site (AMC development boards, extended-environment twins and analogue-only AxCent drives are not records). Novanta: every current product page except Volcano.
@@ -66,6 +73,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### makers-asia (searched)
 
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-pictures_20261224**: 4 pages, 0 new records, saturated no. Leadshine 2ELD2-RS7020B picture, size and drawing; SteadyWin pictures not found.
+  Queries (2): Leadshine 2ELD2-RS7020B · SteadyWin GDZ468 GDS68 GDS6
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_controllers-compact_20261223**: 35 pages, 41 new records, saturated no. SteadyWin, ZLTECH and Makerbase still thin
   Queries (1): maker stores of Flipsky, MakerX, Spintend, CubeMars, Holybro, ZLTECH, Bluewhale, Banana Pi, SteadyWin
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_controllers-servo_20261223**: 25 pages, 24 new records, saturated no. Kinco and Leadshine low-voltage ranges only.

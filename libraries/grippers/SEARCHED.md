@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-13 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+14 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -14,7 +14,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | makers-asia | searched | 1 | chatgpt | 2026-12-18 | 60 | 11 | 95 | no |
 | open-designs | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-22 | 14 | 7 | 10 | no |
 | shops | searched | 1 | chatgpt | 2026-12-18 | 8 | 7 | 4 | no |
-| hands | searched | 6 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 1057 | 63 | 247 | no |
+| hands | searched | 7 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 1287 | 64 | 247 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -52,6 +52,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | docs.rs-online.com | 403 | 2026-12-18 | 1 |
 | electronics360.globalspec.com | 403 | 2026-12-22 | 1 |
 | en.dh-robotics.com | 403 | 2026-12-23 | 1 |
+| epaper.cena.com.cn | no answer | 2026-12-24 | 1 |
 | eweek.com | 403 | 2026-12-22 | 1 |
 | festo.com | 403 | 2026-12-18 | 1 |
 | fftai.com | 404, hand pages removed | 2026-12-22 | 1 |
@@ -60,7 +61,9 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | global.honda | 403 | 2026-12-23 | 1 |
 | hackster.io | (article on the myGripper F100): 403 | 2026-12-23 | 1 |
 | hiwonder.com | 429 | 2026-12-18 | 1 |
+| humanoid.guide | 404 | 2026-12-24 | 1 |
 | humanoidroboticstechnology.com | HTTP 403 | 2026-12-22 | 1 |
+| i2rt.com | 403 | 2026-12-24 | 1 |
 | ia.omron.com | 403 | 2026-12-18 | 1 |
 | iawpcontupl.s3.us-west-2.amazonaws.com | 403 | 2026-12-18 | 1 |
 | kickstarter.com | 403 | 2026-12-23 | 1 |
@@ -68,7 +71,9 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | linkerbot.cn | no product text or photos in static HTML | 2026-12-21 | 1 |
 | magiclabglobal.com | no answer | 2026-12-23 | 1 |
 | mand.ro | no answer | 2026-12-23 | 1 |
+| maxongroup.com | (ALLEX article): 403 | 2026-12-24 | 1 |
 | media-pim.rubix.com | 403 | 2026-12-18 | 1 |
+| openelab.io | 429, host stopped | 2026-12-24 | 1 |
 | rcdrone.top | (product page of the Inspire EG2-4C2): 403 to the page reader; the listing file had opened before | 2026-12-23 | 1 |
 | roboticstomorrow.com | 503 | 2026-12-23 | 1 |
 | robotis.us | 429 when re-opened by the checker; the price was compared only with the page copy saved by the researcher | 2026-12-22 | 1 |
@@ -79,15 +84,18 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | schmalz.com | login required for store pricing, product specifications public | 2026-12-18 | 1 |
 | scmp.com | HTTP 403 | 2026-12-22 | 1 |
 | seeedstudio.com | 403 | 2026-12-22 | 1 |
+| sharpa.com | 403 | 2026-12-24 | 1 |
 | shop.elephantrobotics.com | 429 | 2026-12-18 | 1 |
 | smcusa.com | GPTBot disallowed, stopped at robots.txt | 2026-12-18 | 1 |
 | smcworld.com | GPTBot disallowed, stopped at robots.txt | 2026-12-18 | 1 |
 | sourcing.hktdc.com | 403 | 2026-12-22 | 1 |
+| store.agibot.com | 403 | 2026-12-24 | 1 |
 | store.clearpathrobotics.com | 429 | 2026-12-22 | 1 |
 | technode.global | 403 | 2026-12-22 | 1 |
 | thepneumaticstore.com | HTTP 409 for this listing | 2026-12-18 | 1 |
 | therobotreport.com | HTTP 403 | 2026-12-22 | 1 |
 | thinkbotsolutions.com | 429 | 2026-12-18 | 1 |
+| typeset.io | 403 (paper on the SCHUNK SVH) | 2026-12-24 | 1 |
 | uk.rs-online.com | 403 | 2026-12-18 | 1 |
 | waveshare.com | ChatGPT-User disallowed | 2026-12-18 | 1 |
 | wevolver-project-images.s3.amazonaws.com | picture files refused | 2026-12-22 | 1 |
@@ -131,6 +139,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### hands (searched)
 
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-hand-force_20261224**: 230 pages, 0 new records, saturated no. Gap filling only, page count approximate. Tesollo's hardware manuals give a force for all six of its hands; papers give a force for RUKA, LEAP, Allegro V4, InMoov and ISyHand. A finger load of 10 N for Shadow and SCHUNK SVH in the DexHand 021 paper was checked and left out: it is a load, not a force. No newton figure was found for the newer Allegro hands, LEAP v2, qb SoftHand, ORCA v2.1, Dex3-1, Dex5-S, UMI, the Stretch and Kinova Gen3 lite grippers, or the hands of Tesla, Figure, XPENG, Apptronik and Boston Dynamics. OnRobot gives only the force of the SG spindle, not of the fingers. Robotiq, ROBOTIS, Weiss, UFACTORY and Contactile give a closing speed, not a closing time; it was not converted.
+  Queries (1): see searched
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-hands_20261223**: 241 pages, 56 new records, saturated no. New hands of 2025 and 2026 and published research hands. The hands of Tesla, Figure, Apptronik, XPENG and Boston Dynamics still have no published weight or force.
   Queries (1): see searched
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-learning-grippers_20261223**: 190 pages, 72 new records, saturated no. Learning-lab parallel, adaptive and two- or three-finger grippers. Page count is approximate. New ranges: ChangingTek, DH-Robotics PGEA, PGIA and PGHL, Inspire EG2, tactile grippers and published research designs. Not reached: Fetch, Toyota HSR, Rainbow RB-Y1, ARX and AgiBot beyond what is on file.
