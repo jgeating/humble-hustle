@@ -105,7 +105,7 @@ def merge(base, new, num_fields, text_fields, commercial, agree_tol, basis_field
             base[f] = new[f]
     # a field no list names (related, vendor_id, seller_role, a yes/no) is still kept when the row lacks it, whichever drop came first
     own = {"id", "name", "vendor", "field_src", "field_src_null", "sources", "images", "flags", "drops", "supersedes", "superseded", "clears",
-           "specs_extra", "drawings", "agree", "filled_by", "tier", "derived", "work_notes", *num_fields, *text_fields, *basis_fields, *done}
+           "specs_extra", "agree", "filled_by", "tier", "derived", "work_notes", *num_fields, *text_fields, *basis_fields, *done}
     for f, v in new.items():
         if f not in own and v not in (None, "", [], {}) and base.get(f) in (None, "", [], {}, "unknown"):
             base[f] = v

@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-14 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+15 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -14,7 +14,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | makers-asia | searched | 1 | chatgpt | 2026-12-18 | 60 | 11 | 95 | no |
 | open-designs | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-22 | 14 | 7 | 10 | no |
 | shops | searched | 1 | chatgpt | 2026-12-18 | 8 | 7 | 4 | no |
-| hands | searched | 7 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 1287 | 64 | 247 | no |
+| hands | searched | 8 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 1717 | 65 | 265 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -35,6 +35,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 | host | why (latest) | when | drops |
 |---|---|---|---|
+| agibot.com | 404 | 2026-12-24 | 1 |
 | aifitlab.com | 429, host stopped; prices come from its listing page read earlier | 2026-12-22 | 2 |
 | aiwiki.ai | 429 | 2026-12-22 | 1 |
 | altbionics.com | 403 | 2026-12-23 | 1 |
@@ -42,9 +43,12 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | automate.org | 403 | 2026-12-22 | 1 |
 | autonews.gasgoo.com | 403 | 2026-12-22, 2026-12-23 | 2 |
 | barrett.com | 404; only logo image found | 2026-12-21 | 1 |
+| bionitlabs.com | no answer | 2026-12-24 | 1 |
 | changingtek.com | no answer | 2026-12-23 | 1 |
+| contactile.com | no answer | 2026-12-24 | 1 |
 | cryptobriefing.com | HTTP 403 | 2026-12-22 | 1 |
 | daimonrobotics.com | no answer | 2026-12-22 | 1 |
+| datasheets.globalspec.com | 403 | 2026-12-24 | 1 |
 | dh-robotics.com | 403 to automated fetch | 2026-12-18, 2026-12-21 | 2 |
 | digtaitechwarehouse.com | 403 | 2026-12-18 | 1 |
 | docs.fetchrobotics.com | no answer | 2026-12-23 | 1 |
@@ -58,7 +62,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | fftai.com | 404, hand pages removed | 2026-12-22 | 1 |
 | geeky-gadgets.com | HTTP 403 | 2026-12-22 | 1 |
 | gimatic.s3.eu-central-1.amazonaws.com | 403 | 2026-12-18 | 1 |
-| global.honda | 403 | 2026-12-23 | 1 |
+| global.agilex.ai | 429 | 2026-12-24 | 1 |
+| global.honda | opened, but the host had refused before and should not have been asked again; nothing from it was used | 2026-12-23, 2026-12-24 | 2 |
 | hackster.io | (article on the myGripper F100): 403 | 2026-12-23 | 1 |
 | hiwonder.com | 429 | 2026-12-18 | 1 |
 | humanoid.guide | 404 | 2026-12-24 | 1 |
@@ -66,17 +71,23 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | i2rt.com | 403 | 2026-12-24 | 1 |
 | ia.omron.com | 403 | 2026-12-18 | 1 |
 | iawpcontupl.s3.us-west-2.amazonaws.com | 403 | 2026-12-18 | 1 |
+| img.ne-time.cn | pictures did not answer | 2026-12-24 | 1 |
+| inspire-robots.store | 429, host stopped | 2026-12-24 | 1 |
 | kickstarter.com | 403 | 2026-12-23 | 1 |
 | knoxlabs.com | 429. Three more pages of that store (RH8D, RH8D with force sensors, GAOSHAN S1) were fetched by the same batch before it was stopped; nothin | 2026-12-22 | 3 |
 | linkerbot.cn | no product text or photos in static HTML | 2026-12-21 | 1 |
+| linkerbot.us | 403 | 2026-12-24 | 1 |
+| machinery.co.uk | 403 | 2026-12-24 | 1 |
 | magiclabglobal.com | no answer | 2026-12-23 | 1 |
 | mand.ro | no answer | 2026-12-23 | 1 |
 | maxongroup.com | (ALLEX article): 403 | 2026-12-24 | 1 |
 | media-pim.rubix.com | 403 | 2026-12-18 | 1 |
 | openelab.io | 429, host stopped | 2026-12-24 | 1 |
+| prensilia.com | no answer | 2026-12-24 | 1 |
 | rcdrone.top | (product page of the Inspire EG2-4C2): 403 to the page reader; the listing file had opened before | 2026-12-23 | 1 |
+| roboticscenter.ai | 429, host stopped (its product pages had opened earlier the same day) | 2026-12-24 | 1 |
 | roboticstomorrow.com | 503 | 2026-12-23 | 1 |
-| robotis.us | 429 when re-opened by the checker; the price was compared only with the page copy saved by the researcher | 2026-12-22 | 1 |
+| robotis.us | 429 when re-opened by the checker; the price was compared only with the page copy saved by the researcher | 2026-12-22, 2026-12-24 | 2 |
 | robotnanohand.com | 403 | 2026-12-23 | 1 |
 | robotshop.com | and  refused in round one, not opened again | 2026-12-18, 2026-12-22 | 3 |
 | sarcomeredynamics.com | page is empty without a browser | 2026-12-23 | 1 |
@@ -86,11 +97,14 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | seeedstudio.com | 403 | 2026-12-22 | 1 |
 | sharpa.com | 403 | 2026-12-24 | 1 |
 | shop.elephantrobotics.com | 429 | 2026-12-18 | 1 |
+| shop.tetheria.ai | 429 | 2026-12-24 | 1 |
+| shop.wowrobo.com | 429 | 2026-12-24 | 1 |
 | smcusa.com | GPTBot disallowed, stopped at robots.txt | 2026-12-18 | 1 |
 | smcworld.com | GPTBot disallowed, stopped at robots.txt | 2026-12-18 | 1 |
 | sourcing.hktdc.com | 403 | 2026-12-22 | 1 |
 | store.agibot.com | 403 | 2026-12-24 | 1 |
 | store.clearpathrobotics.com | 429 | 2026-12-22 | 1 |
+| store.leadshine.com | 429, host stopped | 2026-12-24 | 1 |
 | technode.global | 403 | 2026-12-22 | 1 |
 | thepneumaticstore.com | HTTP 409 for this listing | 2026-12-18 | 1 |
 | therobotreport.com | HTTP 403 | 2026-12-22 | 1 |
@@ -139,6 +153,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### hands (searched)
 
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zzy-hands-2_20261224**: 430 pages, 18 new records, saturated no. 18 new hands and 25 filled values, 5 missing pictures; page count approximate. No iREX, Humanoids 2026 or new Shopify hand was found; most stores answered 429 or 403. Many 2026 hands appear only in press reports, so the makers' own figures still need checking. No new price, closing time or weight was found for hands on file: makers give cycles per second or finger speed, which were not converted. Hands with touch sensing only as an option were left empty.
+  Queries (1): see searched
 - **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-hand-force_20261224**: 230 pages, 0 new records, saturated no. Gap filling only, page count approximate. Tesollo's hardware manuals give a force for all six of its hands; papers give a force for RUKA, LEAP, Allegro V4, InMoov and ISyHand. A finger load of 10 N for Shadow and SCHUNK SVH in the DexHand 021 paper was checked and left out: it is a load, not a force. No newton figure was found for the newer Allegro hands, LEAP v2, qb SoftHand, ORCA v2.1, Dex3-1, Dex5-S, UMI, the Stretch and Kinova Gen3 lite grippers, or the hands of Tesla, Figure, XPENG, Apptronik and Boston Dynamics. OnRobot gives only the force of the SG spindle, not of the fingers. Robotiq, ROBOTIS, Weiss, UFACTORY and Contactile give a closing speed, not a closing time; it was not converted.
   Queries (1): see searched
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-hands_20261223**: 241 pages, 56 new records, saturated no. New hands of 2025 and 2026 and published research hands. The hands of Tesla, Figure, Apptronik, XPENG and Boston Dynamics still have no published weight or force.

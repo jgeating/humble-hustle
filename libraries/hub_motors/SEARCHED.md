@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-8 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+9 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -11,10 +11,10 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | testers | not searched | 0 | – | – | 0 | 0 | 0 | – |
 | marketplaces | not searched | 0 | – | – | 0 | 0 | 0 | – |
 | shops | searched | 3 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 155 | 10 | 49 | no |
-| self-balancing board and wheel hubs | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 59 | 3 | 18 | no |
 | measured scooter hubs | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 95 | 1 | 12 | no |
 | makers-west | searched | 4 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 105 | 21 | 11 | no |
-| makers-asia | searched | 5 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 423 | 19 | 176 | no |
+| makers-asia | searched | 6 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 468 | 21 | 190 | no |
+| self-balancing board and wheel hubs | searched | 3 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 65 | 6 | 18 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -38,6 +38,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | aifitlab.com | 429 after two product pages | 2026-12-23 | 2 |
 | alienrides.com | 429 | 2026-12-23 | 1 |
 | aliexpress.us | redirected to a login host | 2026-12-23 | 1 |
+| atomicev.co.nz | store data: 406 | 2026-12-24 | 1 |
 | cluw.co.jp | 403 (HSM hub servo) | 2026-12-23 | 1 |
 | core.ac.uk | 403 (scooter hub motor thesis) | 2026-12-23 | 1 |
 | digikey.com | 403 | 2026-12-23 | 1 |
@@ -52,6 +53,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | en.developmentscout.com | no answer | 2026-12-23 | 1 |
 | floatwheel.com | no answer (floatwheel.co works) | 2026-12-23 | 1 |
 | fluidfreeride.com | fluidfreeride.com: 403, browser check | 2026-12-23 | 1 |
+| galaxus.ch | 403 | 2026-12-24 | 1 |
 | gyroorboard.com | gyroorboard.com: 403, browser check | 2026-12-23 | 1 |
 | hansbuch.dk | Fulling hub servo PDF: 404 | 2026-12-23 | 1 |
 | hiboy.com | www.hiboy.com: 403, browser check | 2026-12-23 | 1 |
@@ -120,13 +122,6 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-new_20261223**: 95 pages, 30 new records, saturated no. Scooter part shops give price, watts and volts, never torque. Rage Mechanics adds no-load speed per winding. Many US shops now ask for a browser check.
   Queries (8): Dualtron rear motor 10 inch 60 V · Teverun Blade / Fighter Mini motor · Segway F2 Pro, ZT3, GT1, P100S rear motor · Kaabo Mantis Pro / V2 / Skywalker motor · NIU KQi, Apollo City motor · Segway parts store hub motor assemblies · InMotion Climber / S1 / RS motor · Weped, Mercane, Hiley, Currus, Teverun motor
 
-### self-balancing board and wheel hubs (searched)
-
-- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zhub-boards_20261223**: 45 pages, 18 new records, saturated no. Winding values are community ranges from VESC motor detection. No stall test and no dynamometer torque found for any of these motors.
-  Queries (1): see searched
-- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-fill_20261223**: 14 pages, 0 new records, saturated no. A 10.5 inch tire is confirmed on the Pint motor only. No named build with a 10.0 inch tire on a 5 or 6 inch board hub was found.
-  Queries (2): 10 inch tires on 5 and 6 inch hubs · motor weights
-
 ### measured scooter hubs (searched)
 
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zhub-measured_20261223**: 95 pages, 12 new records, saturated no. 5 records carry a resistance; four of them are on air-tire hubs (Zero 10X, Max G30 first generation, Xiaomi M365, Mantis 10 800 W), all from owners' controllers or word of mouth, none from a four-wire meter. Not found: Dualtron 10 inch models, Wolf Warrior, Nami, Weped, Laotie, any hoverboard air wheel, QS or MXUS 10 inch. Not searched for lack of budget: AKM, Tongxin, SilentMotion, Schaeffler, Elaphe, Parvalux, Gefeg, golf trolley and wheelchair hubs, CLUW, Heinzmann, Nidec, Uumotor.
@@ -145,6 +140,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### makers-asia (searched)
 
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-3_20261224**: 45 pages, 14 new records, saturated no. JYX publishes peak torque ranges and drawings for wheels up to 10.5 inch, but no weight, resistance or heat test.
+  Queries (2): WebSearch: 10 inch hub torque, weight, resistance and heat tests in French, Russian, Korean, German, Chinese, Italian, Spanish and Polish (one search each); Onewheel motor torque; JYX hub weights · jyxing.com: five product lists, 26 product pages, 14 drawings
 - **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-tests_20261224**: 78 pages, 8 new records, saturated no. Every UU Motor test sheet linked from a product on file was read. The sheets give torque, current, speed and efficiency on the bench, never winding resistance or temperature. The FLD10GL sheet was found in the check.
   Queries (5): uumotor.com test sheets and drawings · BeUDMKE · Eriksen · ATO · 3X Motion
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_hub-makers_20261223**: 190 pages, 94 new records, saturated no. ZLTECH catalogue read whole up to 10 inch. Uumotor: pages with torque, bench tests or strong data taken; volt-and-watt listings skipped. No Asian maker of servo hubs with an air-filled 10 inch tire and published winding data was found.
@@ -155,4 +152,13 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
   Queries (2): uumotor.com drawings and test sheets for hubs on file · lyhubmotor.com product pages
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-new_20261223**: 35 pages, 17 new records, saturated no. Torque without test conditions, usually a range over several magnet heights.
   Queries (4): lunyee.com · lonnyomotor.com · Eriksen · BeUDMKE
+
+### self-balancing board and wheel hubs (searched)
+
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-3_20261224**: 6 pages, 0 new records, saturated no. No 10 inch tire confirmed on Superflux, CannonCore, Sidewinder, Lencore, LonnYo or Lunyee bare hubs. Searches in seven languages gave no motor weight, torque or resistance beyond whole-scooter figures.
+  Queries (3): atomicev.co.nz: Superflux 5 inch page and Onewheel guide · floatgear.one: first Superflux · fungineers.crisp.help: X7 parts list
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zhub-boards_20261223**: 45 pages, 18 new records, saturated no. Winding values are community ranges from VESC motor detection. No stall test and no dynamometer torque found for any of these motors.
+  Queries (1): see searched
+- **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-fill_20261223**: 14 pages, 0 new records, saturated no. A 10.5 inch tire is confirmed on the Pint motor only. No named build with a 10.0 inch tire on a 5 or 6 inch board hub was found.
+  Queries (2): 10 inch tires on 5 and 6 inch hubs · motor weights
 

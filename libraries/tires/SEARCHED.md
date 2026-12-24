@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-5 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+6 drops · 8 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -15,6 +15,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | sizes | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 300 | 1 | 208 | no |
 | small high-load air tires | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 110 | 25 | 72 | no |
 | solid tires | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 45 | 2 | 15 | no |
+| tires for 5 and 6 inch board hubs | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 62 | 4 | 18 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -42,9 +43,11 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 | host | why (latest) | when | drops |
 |---|---|---|---|
+| 9012.dev.myracepass.com | bot check | 2026-12-24 | 1 |
 | aio.lv | 403 | 2026-12-23 | 1 |
 | alienrides.com | 429 on the catalogue | 2026-12-23 | 2 |
 | antegowheels.com | 403 (data sheets on the file host were readable) | 2026-12-23 | 1 |
+| benbucklerboards.com.au | 429 | 2026-12-24 | 1 |
 | bigtyres.co.uk | 403 on the shop (the Duro catalogue PDF had been read before that; no Duro pictures) | 2026-12-23 | 1 |
 | bunnings.com.au | 403 | 2026-12-23 | 1 |
 | cart.electricscooterparts.com | 403 | 2026-12-23 | 1 |
@@ -62,26 +65,39 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | emmo.ca | 429 | 2026-12-23 | 1 |
 | escootervision.eu | 429 (all Shopify stores answered 429 to this address; stopped) | 2026-12-23 | 1 |
 | ewheels.com | 429 | 2026-12-23 | 1 |
+| ezeryders.com | 429 | 2026-12-24 | 1 |
 | fluidfreeride.com | 429 | 2026-12-23 | 1 |
+| ggcracing.com | 429 | 2026-12-24 | 1 |
 | hoosiertire.com | old kart FAQ and R55 news pages: redirect to the new site, durometer figures gone | 2026-12-23 | 1 |
-| jegs.com | 403 | 2026-12-23 | 1 |
+| jegs.com | 403 | 2026-12-23, 2026-12-24 | 2 |
 | liftyelectric.com | 429 to earlier contributors, not tried again (Pirelli 10x2.5-6.5) | 2026-12-23 | 2 |
+| longboarderlabs.com | bot check | 2026-12-24 | 1 |
 | maxiscoot.com | 403 | 2026-12-23 | 1 |
+| maxxis.com | 403 | 2026-12-24 | 1 |
 | mitas-moto.com | mitas-moto.com kart leaflet and kart page: 404 | 2026-12-23 | 1 |
 | mondokart.com | 403 | 2026-12-23 | 1 |
 | monsterscooterparts.com | 429 | 2026-12-23 | 1 |
+| onestopboardshop.com | 429 | 2026-12-24 | 1 |
+| onewheel.com | 429 | 2026-12-24 | 1 |
 | pbtech.co.nz | 403 | 2026-12-23 | 1 |
 | pccomponentes.it | 403 | 2026-12-23 | 1 |
 | pointkarting.com | 429 on checking (price not confirmed) | 2026-12-23 | 1 |
 | raderides.com | 429 | 2026-12-23 | 1 |
+| reach.dog | 410 | 2026-12-24 | 1 |
 | reifen.com | product pages: request rejected (CST C-920 3.00-4) | 2026-12-23 | 1 |
 | revrides.com | 429 | 2026-12-23 | 2 |
 | riedis-electric.com | 403 | 2026-12-23 | 1 |
 | scooterworks.com | 429 on the first catalogue request (its range was read at mototecusa.com) | 2026-12-23 | 1 |
+| shop.hoosiertire.com | password page | 2026-12-24 | 1 |
+| shopabunda.com | 403 | 2026-12-24 | 1 |
 | smartwheel.ca | 403 | 2026-12-23 | 1 |
 | stormrides.nz | 429 (all Shopify stores answered 429 to this address; stopped) | 2026-12-23 | 1 |
+| summitracing.com | empty answer | 2026-12-24 | 1 |
+| tacticalsurplususa.com | 403 | 2026-12-24 | 1 |
+| twelveboardstore.com.au | 429 | 2026-12-24 | 1 |
 | upzy.com | 429 (all Shopify stores answered 429 to this address; stopped) | 2026-12-23 | 1 |
 | vegatyres.com | (Vega Mini data sheet): 403 | 2026-12-23 | 1 |
+| walmart.com | bot check | 2026-12-24 | 1 |
 | wee-bot.com | 429 to earlier contributors, not tried again | 2026-12-23 | 3 |
 | woolworths.com.au | 403 | 2026-12-23 | 1 |
 | xmi.ee | 403 after about 18 pages; the script sent 7 more requests before it stopped | 2026-12-23 | 1 |
@@ -121,4 +137,9 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zsolid_20261223**: 45 pages, 15 new records, saturated no. Only tires with weight, load or hardness were filed, plus the PMT airless tire.
   Queries (2): solid honeycomb tire Shore A · Greentyre solid
+
+### tires for 5 and 6 inch board hubs (searched)
+
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-hub-tires_20261224**: 62 pages, 18 new records, saturated no. Hoosier publishes measured size and rim width for every tire and has a line made for one-wheeled electric boards. No load, pressure limit or weight is published for these. Nothing new in 80/60-6, 90/65-6, 10x6.00-5, 10x4.00-6 or 10x4.50-6 with real documentation: those listings sit on sites that refuse.
+  Queries (4): WebSearch: Onewheel Pint 10.5x4.5-6 tires (English, German) · WebSearch: 10x4.50-5 on 5 inch board hubs; Superflux 5 inch, BabyCore Atom, MTE hub tires · WebSearch: 10x6.00-5; 90/65-6 and 90/70-6; 10x4.00-6 and 10x4.50-6 (English, Chinese); 80/60-6 road · WebSearch: Hoosier quarter midget, enduro, Whisper Wide and MonoRide; Burris; Vega and Maxxis 4.50-6 oval tires
 

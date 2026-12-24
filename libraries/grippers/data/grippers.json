@@ -1,11 +1,11 @@
 {
 "meta": {
 "built": "2026-12-23",
-"n": 654,
-"n_vendors": 139,
+"n": 672,
+"n_vendors": 148,
 "by_category": {
 "adaptive": 33,
-"dexterous_hand": 197,
+"dexterous_hand": 215,
 "magnetic": 1,
 "other": 88,
 "parallel_electric": 244,
@@ -23,8 +23,8 @@
 "INR": 0.011904761904761904
 },
 "by_kind": {
-"hand5": 166,
-"hand": 38,
+"hand5": 180,
+"hand": 42,
 "research_jaw": 49,
 "adaptive": 24,
 "soft": 3,
@@ -116,8 +116,8 @@
 "what": "dexterous hands (Inspire, Psyonic, Shadow, Unitree, Linkerbot, Sharpa, Wuji, Ability, open",
 "nights": 3,
 "last": "2026-12-24",
-"records": 247,
-"fields": 253,
+"records": 265,
+"fields": 278,
 "status": "searched"
 },
 {
@@ -588,6 +588,83 @@
 ]
 },
 {
+"drop": "claude_n_zzy-hands-2_20261224",
+"path": "libraries/grippers/drops/claude/claude_n_zzy-hands-2_20261224.json",
+"n": 48,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-24",
+"blocked": [
+"https://store.leadshine.com/: 429, host stopped",
+"https://www.machinery.co.uk/: 403",
+"https://datasheets.globalspec.com/: 403",
+"https://inspire-robots.store/: 429, host stopped",
+"https://bionitlabs.com/: no answer",
+"https://www.prensilia.com/: no answer",
+"https://contactile.com/: no answer",
+"https://www.roboticscenter.ai/sitemap.xml: 429, host stopped (its product pages had opened earlier the same day)",
+"https://shop.tetheria.ai/products.json: 429",
+"https://shop.wowrobo.com/products.json: 429",
+"https://global.agilex.ai/products.json: 429",
+"https://www.linkerbot.us/products.json: 403",
+"https://robotis.us/craft-hand-bundle/: 429. This host had refused before and should not have been asked again",
+"https://global.honda/jp/RandD/field/hgrx/honda-multi-fingered-hand/: opened, but the host had refused before and should not have been asked again; nothing from it was used",
+"https://agibot.com/file/ueditor/php/upload/file/20260804/1785833573511380.pdf: 404",
+"https://img.ne-time.cn/: pictures did not answer"
+],
+"leads": [
+{
+"name": "OYMotion ROH-AP003",
+"url": "https://www.aibangbots.com/a/11624",
+"why_not_ingested": "3D magnetic touch hand shown in July 2026; no figures published on any page read"
+},
+{
+"name": "Zhongke Huisi M1 and F series",
+"url": "https://tech.ifeng.com/c/8vPG7pwB4ra",
+"why_not_ingested": "M1 has swappable fingertips but no figures; the F series (37 joints, tendons) was only announced"
+},
+{
+"name": "Honda multi-fingered hand",
+"url": "https://humanoid.guide/product/honda-hand/",
+"why_not_ingested": "Maker's host refused in earlier rounds; only a catalogue: 16 joints, 50 N at a fingertip, 288 touch channels, 4 fingers"
+},
+{
+"name": "MagicHand H01, PDH01 (Persona AI), Talos Hand (Sarcomere), Y-Hand M2, Yeah Hand v1.2, NANO HAND, FlexHand V1, Allonic Hand MK2, Rochu Hand",
+"url": "https://humanoid.guide/product-category/hands/",
+"why_not_ingested": "Catalogue entries; the maker pages opened give no figures"
+},
+{
+"name": "Shuqiao X2 (ChangingTek)",
+"url": "https://www.originofbots.com/humanoid-robot-hand/shuqiao-x2-adaptive-hand-by-changingtek-robotics-robot-hand-specifications",
+"why_not_ingested": "February 2026; switches between left and right hand; 16 degrees of freedom, 1.2 kg, 50 N, only a catalogue"
+},
+{
+"name": "DLR-HIT Hand II, RBO Hand 3 (TU Berlin), GelSight Svelte Hand (MIT), detachable crawling hand (EPFL), AR10, Mark 7X (Mand.ro)",
+"url": "https://www.originofbots.com/humanoid-robot-hands",
+"why_not_ingested": "Older research hands not on file; outside this round, papers exist"
+},
+{
+"name": "LeFlexiTac tactile jaw for the SO-100 and SO-101",
+"url": "https://tna001-ai.github.io/LeFlexiTac/",
+"why_not_ingested": "Open tactile add-on jaw for a gripper on file, page not read"
+},
+{
+"name": "ROBOTIS CRAFT Hand Bundle, 471.12 US dollars",
+"url": "https://robotis.us/craft-hand-bundle/",
+"why_not_ingested": "Price seen only in a search result; the shop answered 429"
+},
+{
+"name": "Kinova KG-2 and KG-3 bus",
+"url": "https://brussels.autonomia.org/pdf/docs/605/KINO-2018-TechSpecs-07-Jaco6DS-EN-Web.pdf",
+"why_not_ingested": "RS-485 is stated for the arm, not the gripper"
+},
+{
+"name": "Weiss WSG 32 closing time",
+"url": "https://weiss-robotics.com/en/servo-electric/wsg-series/",
+"why_not_ingested": "0.2 s is a cycle over a 4 mm stroke, not a full close"
+}
+]
+},
+{
 "drop": "claude_n_zzz-corrections_20261223",
 "path": "libraries/grippers/drops/claude/claude_n_zzz-corrections_20261223.json",
 "n": 3,
@@ -815,30 +892,30 @@
 }
 ],
 "levels": {
-"0": 300,
-"1": 209,
+"0": 314,
+"1": 213,
 "2": 145
 },
-"checked": 337,
+"checked": 353,
 "progress": {
 "found": {
-"done": 654
+"done": 672
 },
 "datasheet": {
-"todo": 266,
-"part": 388
+"todo": 278,
+"part": 394
 },
 "specs": {
-"done": 354,
-"part": 300
+"done": 358,
+"part": 314
 },
 "deep": {
-"none": 468,
-"done": 186
+"none": 484,
+"done": 188
 },
 "checked": {
-"done": 337,
-"todo": 317
+"done": 353,
+"todo": 319
 }
 },
 "companies": {
@@ -1248,6 +1325,13 @@
 "as_of": "2026-12",
 "money": [],
 "url": "https://www.hello-robot.com/about"
+},
+"Hitbot": {
+"s": 0,
+"country": "CN",
+"why": "Chinese maker of the Z-Arm collaborative SCARA arms",
+"as_of": "2026-12",
+"money": []
 },
 "I2RT": {
 "s": 14,
@@ -2825,6 +2909,126 @@
 "co": "AgiBot"
 },
 {
+"id": "agibot_agilink_omnihand_3_ultra_t",
+"vendor": "AgiBot (AGILINK)",
+"name": "OmniHand 3 Ultra-T",
+"category": "dexterous_hand",
+"country": "CN",
+"n_fingers": 5.0,
+"joints": 25.0,
+"mass_kg": 0.5,
+"payload_kg": 5.0,
+"tactile": true,
+"family": "OmniHand",
+"use": "research",
+"sources": [
+{
+"url": "https://humanoid.guide/product/omnihand-3-ultra-t/",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
+"url": "https://www.aibangbots.com/a/11624",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"joints": 0,
+"mass_kg": 0,
+"payload_kg": 0,
+"tactile": 0,
+"dof": 0,
+"closing_time_s": 0
+},
+"images": [
+{
+"url": "https://humanoid.guide/wp-content/uploads/2026/09/OmniHand-3-Ultra-T-by-Agilink-AI-humanoid-guide.webp",
+"page": "https://humanoid.guide/product/omnihand-3-ultra-t/",
+"kind": "product"
+}
+],
+"flags": [
+"aggregator_source:closing_time_s",
+"aggregator_source:dof",
+"aggregator_source:joints",
+"aggregator_source:mass_kg",
+"aggregator_source:payload_kg",
+"doubt:dof 22 is the hand alone; the three wrist joints are counted only in the 25",
+"image_has_text"
+],
+"notes": "The tendon version of AGILINK's top hand, 2026, with the motors behind the wrist. A catalogue gives 500 g, 25 degrees of freedom (three of them in the wrist), a 5 kg load, a camera in the palm and touch sensing down to 0.01 N over the whole hand.",
+"work_notes": "The maker's own page for it did not open; the show report confirms the tendon drive only. The catalogue text gives 22 active joints plus a three-axis wrist, and about 0.3 s to open or close.",
+"dof": 22.0,
+"closing_time_s": 0.3,
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"n_fields": 6,
+"human_like": 5
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://humanoid.guide/product/omnihand-3-ultra-t/",
+"w": 1000,
+"h": 1000,
+"src": "photos/afe9e06f2f091c3b.webp",
+"credit": "humanoid.guide product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "done",
+"note": "Mass, closing time and payload all on file."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Values come from a third-party listing, not the maker.",
+"Number of driven joints is doubtful: 22 is the hand alone; the three wrist joints are counted only in the 25.",
+"Image has text."
+],
+"fame": 52,
+"co": "AgiBot"
+},
+{
 "id": "agibot_agilink_omnihand_pro_2025",
 "vendor": "AgiBot (AGILINK)",
 "name": "OmniHand Pro 2025",
@@ -3112,6 +3316,12 @@
 "kind": "press",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8671524/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -3137,8 +3347,10 @@
 "notes": "A well-known Korean research hand from 2021 that keeps all motors and links inside the hand. 15 motors move 20 joints. Up to 34 N at a fingertip, strong enough to crush a can yet fine enough for tweezers and scissors. Under 1.1 kg, 218 mm long, holds 18 kg.",
 "work_notes": "34 N is fingertip force. Load from a comparison table in a later paper.",
 "drops": [
-"claude_n_zz-hands_20261223"
+"claude_n_zz-hands_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
+"comm": "CAN",
 "derived": {
 "force_per_kg": 30.9,
 "n_fields": 6,
@@ -3166,7 +3378,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -5908,6 +6120,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://humanoid.guide/product/cr-hand/",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -5917,12 +6135,21 @@
 "voltage_V": 0,
 "price_usd": 0
 },
-"images": [],
-"flags": [],
+"images": [
+{
+"url": "https://humanoid.guide/wp-content/uploads/2026/10/Curious-Robotics-CR-Hand-dextereous-hand-by-Curious-Robotics-at-Humanoid-Guide.webp",
+"page": "https://humanoid.guide/product/cr-hand/",
+"kind": "product"
+}
+],
+"flags": [
+"image_has_text"
+],
 "notes": "A low-cost Japanese hand at true human size, 172 mm from wrist to fingertip, for teaching and research. Six small motors move 13 joints, and springs in the joints give way in a collision. All electronics are inside; it needs only USB and its 6 V adapter, which come with it. A flange for common robot arms is included. 1,500 US dollars with shipping.",
 "work_notes": "The maker offers the 3-D files and a robot model for download.",
 "drops": [
-"claude_n_zz-hands_20261223"
+"claude_n_zz-hands_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
 "derived": {
 "n_fields": 5,
@@ -5933,29 +6160,36 @@
 "agree": [],
 "level": 0,
 "missing": [
-"grip force",
-"image"
+"grip force"
 ],
 "checked": true,
+"photos": [
+{
+"page": "https://humanoid.guide/product/cr-hand/",
+"w": 1000,
+"h": 1000,
+"src": "photos/a953bc5d386cfb3f.webp",
+"credit": "humanoid.guide product page"
+}
+],
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
 "state": "part",
-"note": "Missing: grip force, image."
+"note": "Missing: grip force."
 },
 {
 "k": "deep",
@@ -5970,7 +6204,9 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Image has text."
+],
 "fame": 14,
 "co": "Curious Robotics"
 },
@@ -6596,6 +6832,93 @@
 "Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "work_notes": null,
+"fame": 56,
+"co": "DH-Robotics"
+},
+{
+"id": "dh_robotics_adh_5_6",
+"vendor": "DH-Robotics",
+"name": "ADH-5-6",
+"category": "dexterous_hand",
+"country": "CN",
+"n_fingers": 5.0,
+"joints": 11.0,
+"mass_kg": 0.6,
+"use": "research",
+"sources": [
+{
+"url": "https://www.aibangbots.com/a/11624",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"joints": 0,
+"mass_kg": 0
+},
+"flags": [
+"mass_is_upper_bound",
+"specs_from_press"
+],
+"notes": "A light five-finger hand from a Chinese maker of electric grippers, shown in Shanghai in July 2026. 11 degrees of freedom, under 600 g. Force, load and price are not published.",
+"work_notes": "The name suggests six motors; not stated, so left empty.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"n_fields": 3,
+"human_like": 3
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"stroke or joints",
+"grip force",
+"image"
+],
+"checked": false,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: stroke or joints, grip force, image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "todo",
+"note": "Not yet confirmed by a second source.",
+"who": "agent"
+}
+],
+"doubts": [
+"Mass is upper bound.",
+"Specs from press."
+],
 "fame": 56,
 "co": "DH-Robotics"
 },
@@ -7670,6 +7993,254 @@
 "co": "Gesture Platforms"
 },
 {
+"id": "hitbot_ehand_20",
+"vendor": "Hitbot",
+"name": "eHand-20",
+"category": "dexterous_hand",
+"country": "CN",
+"n_fingers": 5.0,
+"dof": 20.0,
+"joints": 20.0,
+"mass_kg": 0.65,
+"payload_kg": 5.0,
+"voltage_V": 12.0,
+"comm": "Ethernet 100BASE-TX, 1000 Hz",
+"backdrivable": true,
+"price_orig": 9999,
+"price_currency_orig": "CNY",
+"price_date": "2026-10-12",
+"price_route": "rfq",
+"use": "research",
+"sources": [
+{
+"url": "https://finance.ifeng.com/c/8xAKEpRV2cT",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"dof": 0,
+"joints": 0,
+"mass_kg": 0,
+"payload_kg": 0,
+"voltage_V": 0,
+"comm": 0,
+"backdrivable": 0,
+"price_orig": 0,
+"price_usd": 0
+},
+"images": [
+{
+"url": "https://x0.ifengimg.com/ucms/2026_42/7F72383F3066D3B0B63814808EEE3068A89F2CEF_size156_w640_h712.gif",
+"page": "https://finance.ifeng.com/c/8xAKEpRV2cT",
+"kind": "product"
+}
+],
+"flags": [
+"payload_is_maximum",
+"price_converted_cny",
+"price_is_starting_price",
+"read_from_image:payload_kg",
+"specs_from_press"
+],
+"notes": "One of the cheapest hands with a motor in every joint: 20 direct-drive joints, four per finger, all easy to push back, from 9,999 yuan. 650 g, 196 x 87 x 40 mm, lifts up to 5 kg. Shown in Shanghai in October 2026. No touch sensing is mentioned.",
+"work_notes": "Maker's release of 12 October 2026 on ifeng, with the maker's parameter sheet as a picture (load, joints, 11 to 13 V).",
+"price_usd": 1388.75,
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"usd_per_kg": 2136.54,
+"n_fields": 7,
+"human_like": 5
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://finance.ifeng.com/c/8xAKEpRV2cT",
+"w": 640,
+"h": 712,
+"src": "photos/73857d66b7510c55.webp",
+"credit": "finance.ifeng.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Payload is the maker's maximum, which may need reduced reach or speed.",
+"Price converted from another currency.",
+"The price is where this product starts.",
+"Payload read from a picture of the spec sheet, not from text.",
+"Specs from press."
+],
+"fame": 0,
+"co": "Hitbot"
+},
+{
+"id": "hitbot_ehand_6",
+"vendor": "Hitbot",
+"name": "eHand-6",
+"category": "dexterous_hand",
+"country": "CN",
+"n_fingers": 5.0,
+"dof": 6.0,
+"mass_kg": 0.51,
+"payload_kg": 5.0,
+"price_orig": 2999,
+"price_currency_orig": "CNY",
+"price_date": "2026-10-12",
+"price_route": "rfq",
+"use": "research",
+"sources": [
+{
+"url": "https://finance.ifeng.com/c/8xAKEpRV2cT",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
+"url": "https://humanoid.guide/product/ehand-6/",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 1,
+"dof": 0,
+"mass_kg": 1,
+"payload_kg": 1,
+"price_orig": 0,
+"price_usd": 0
+},
+"images": [
+{
+"url": "https://humanoid.guide/wp-content/uploads/2026/10/HITBOT-eHand-6-dextereous-hand-by-HITBOT-at-Humanoid-Guide.webp",
+"page": "https://humanoid.guide/product/ehand-6/",
+"kind": "product"
+}
+],
+"flags": [
+"aggregator_source:mass_kg",
+"aggregator_source:payload_kg",
+"doubt:price_orig another shop asks 1,650 US dollars",
+"doubt:price_orig the catalogue gives 420 US dollars at launch in May 2025, close to the 2,999 yuan",
+"image_has_text",
+"price_converted_cny",
+"read_from_image:price_orig"
+],
+"notes": "The low-cost hand before the eHand-20: six motors, 2,999 yuan in China. A catalogue gives about 510 g and a 5 kg lift.",
+"work_notes": "Price and motor count from the maker's comparison table in its October 2026 release; weight and load only from a catalogue.",
+"price_usd": 416.53,
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"usd_per_kg": 816.73,
+"n_fields": 5,
+"human_like": 4
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://humanoid.guide/product/ehand-6/",
+"w": 1000,
+"h": 1000,
+"src": "photos/3ecb29d2e7d8f255.webp",
+"credit": "humanoid.guide product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Values come from a third-party listing, not the maker.",
+"Price is doubtful: another shop asks 1,650 US dollars.",
+"Price is doubtful: the catalogue gives 420 US dollars at launch in May 2025, close to the 2,999 yuan.",
+"Image has text.",
+"Price converted from another currency.",
+"Price read from a picture of the spec sheet, not from text."
+],
+"fame": 0,
+"co": "Hitbot"
+},
+{
 "id": "university_of_hong_kong_mm_hand_1_0",
 "vendor": "HKU (University of Hong Kong)",
 "name": "MM-Hand 1.0",
@@ -8215,6 +8786,12 @@
 "drop": "claude_n_famous-grippers_20261222"
 },
 {
+"url": "https://en.inspire-robots.com/product/rh56bfx/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
 "url": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh56bfx/",
 "kind": "product",
 "accessed": "2026-12-21",
@@ -8231,11 +8808,11 @@
 "mass_kg": 0,
 "repeatability_mm": 0,
 "voltage_V": 0,
-"n_fingers": 1,
-"dof": 2,
-"joints": 2,
-"grip_force_N": 2,
-"price_usd": 2
+"n_fingers": 2,
+"dof": 3,
+"joints": 3,
+"grip_force_N": 3,
+"price_usd": 3
 },
 "images": [
 {
@@ -8265,8 +8842,10 @@
 "notes": "Inspire's fast hand, nicknamed the piano hand: fingers bend at up to 570 degrees a second. Six motors move 12 joints. 540 g, or 650 g with the optional two-joint wrist (sold as RH56BFXW). Force at the thumb tip 6 N, at a fingertip 4 N. Accepts 12 to 48 V.",
 "drops": [
 "claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224",
 "claude_research_grippers_20261221"
 ],
+"tactile": false,
 "n_fingers": 5.0,
 "filled_by": {
 "n_fingers": "claude_research_grippers_20261221",
@@ -8328,7 +8907,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -8382,6 +8961,12 @@
 "drop": "claude_n_famous-grippers_20261222"
 },
 {
+"url": "https://en.inspire-robots.com/product/rh56dfx/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
 "url": "https://en.inspire-robots.com/product-category/the-dexterous-hands/rh56dfx/",
 "kind": "product",
 "accessed": "2026-12-21",
@@ -8398,11 +8983,11 @@
 "mass_kg": 0,
 "repeatability_mm": 0,
 "voltage_V": 0,
-"n_fingers": 1,
-"dof": 2,
-"joints": 2,
-"grip_force_N": 2,
-"price_usd": 2
+"n_fingers": 2,
+"dof": 3,
+"joints": 3,
+"grip_force_N": 3,
+"price_usd": 3
 },
 "images": [
 {
@@ -8432,8 +9017,10 @@
 "notes": "Inspire's strong hand and one of the most used on humanoid robots. Six motors move 12 joints. 540 g, or 650 g with the optional two-joint wrist (RH56DFXW). Force at the thumb tip 15 N, at a fingertip 10 N. Fingers bend at 260 degrees a second. Accepts 12 to 48 V.",
 "drops": [
 "claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224",
 "claude_research_grippers_20261221"
 ],
+"tactile": false,
 "n_fingers": 5.0,
 "filled_by": {
 "n_fingers": "claude_research_grippers_20261221",
@@ -8495,7 +9082,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -9563,6 +10150,117 @@
 "fame": 0
 },
 {
+"id": "joyson_electronics_telehand_pro_p20",
+"vendor": "Joyson Electronics",
+"name": "TeleHand Pro P20",
+"category": "dexterous_hand",
+"country": "CN",
+"n_fingers": 5.0,
+"dof": 16.0,
+"joints": 20.0,
+"mass_kg": 0.65,
+"payload_kg": 15.0,
+"tactile": true,
+"use": "research",
+"sources": [
+{
+"url": "https://humanoid.guide/product/telehand-pro-p20/",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
+"url": "https://www.aibangbots.com/a/11624",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"dof": 0,
+"joints": 1,
+"mass_kg": 0,
+"payload_kg": 0,
+"tactile": 1
+},
+"images": [
+{
+"url": "https://file.aibangbots.com/131/uploads/2026/07/6bdb5546c23ecf5f968bdb52ef1682c9.jpeg",
+"page": "https://www.aibangbots.com/a/11624",
+"kind": "product"
+}
+],
+"flags": [
+"aggregator_source:dof",
+"aggregator_source:mass_kg",
+"aggregator_source:payload_kg"
+],
+"notes": "The first hand of a large car-parts supplier, shown in Shanghai in July 2026. 16 motors in the palm move 20 joints by a mix of direct drive, tendons and links. A touch skin feels force in three directions. A catalogue gives 650 g, 185 x 90 x 40 mm and a 15 kg lift. The P21 of December 2026 follows it.",
+"work_notes": "20 degrees of freedom and the touch skin also in the show report.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"n_fields": 5,
+"human_like": 5
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.aibangbots.com/a/11624",
+"w": 900,
+"h": 600,
+"src": "photos/efe2745d8af1eb99.webp",
+"credit": "aibangbots.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Values come from a third-party listing, not the maker."
+],
+"fame": 28,
+"co": "Joyson Electronics"
+},
+{
 "id": "joyson_electronics_telehand_pro_p21",
 "vendor": "Joyson Electronics",
 "name": "TeleHand Pro P21",
@@ -9584,6 +10282,12 @@
 "kind": "press",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://www.originofbots.com/humanoid-robot-hand/telehand-pro-p21-robot-hand-by-joyson-electronics",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -9592,13 +10296,23 @@
 "joints": 0,
 "mass_kg": 0
 },
-"images": [],
-"flags": [],
+"images": [
+{
+"url": "https://img.originofbots.com/db8jz0ojq/image/upload/v1796456670/robots/telehand-pro-p21-by-joyson-electronics/kkqozqiebpuygghefhk3.webp",
+"page": "https://www.originofbots.com/humanoid-robot-hand/telehand-pro-p21-robot-hand-by-joyson-electronics",
+"kind": "product"
+}
+],
+"flags": [
+"aggregator_source:comm"
+],
 "notes": "A hand from a large car-parts supplier, shown in December 2026 and meant for factory stations. 16 motors in the palm move 21 joints by a mix of direct drive, tendons and links. About 590 g, 30 g less than the version of July 2026. Fingertips feel force in three directions.",
 "work_notes": "From a catalogue; the maker's announcement on a news site refused the visit.",
 "drops": [
-"claude_n_zz-hands_20261223"
+"claude_n_zz-hands_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
+"comm": "RS-485, CAN FD, EtherCAT",
 "derived": {
 "n_fields": 4,
 "human_like": 5
@@ -9608,16 +10322,24 @@
 "agree": [],
 "level": 0,
 "missing": [
-"grip force",
-"image"
+"grip force"
 ],
 "checked": true,
+"photos": [
+{
+"page": "https://www.originofbots.com/humanoid-robot-hand/telehand-pro-p21-robot-hand-by-joyson-electronics",
+"w": 1000,
+"h": 1000,
+"src": "photos/2026732313cb3a1f.webp",
+"credit": "originofbots.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -9630,7 +10352,7 @@
 "k": "specs",
 "label": "Key specs",
 "state": "part",
-"note": "Missing: grip force, image."
+"note": "Missing: grip force."
 },
 {
 "k": "deep",
@@ -9645,7 +10367,9 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Values come from a third-party listing, not the maker."
+],
 "fame": 28,
 "co": "Joyson Electronics"
 },
@@ -11907,6 +12631,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://www.roboticscenter.ai/store/product/mindsync-tech-lg-601-robotic-hand",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -11941,8 +12671,10 @@
 ],
 "notes": "A light hand with six motors for 16 joints, plus a two-joint wrist. 540 g, 10 N of grip, 3 N at a fingertip, holds 20 kg still. Runs on 12 V.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224"
 ],
+"tactile": true,
 "derived": {
 "force_per_kg": 18.5,
 "n_fields": 8,
@@ -11984,7 +12716,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -12016,6 +12748,126 @@
 "Specs from reseller."
 ],
 "work_notes": null,
+"fame": 0
+},
+{
+"id": "mindsync_tech_lg_603",
+"vendor": "MindSync Tech",
+"name": "LG-603",
+"category": "dexterous_hand",
+"country": "CN",
+"n_fingers": 5.0,
+"mass_kg": 0.51,
+"grip_force_N": 85.0,
+"payload_kg": 25.0,
+"tactile": true,
+"use": "research",
+"sources": [
+{
+"url": "https://m.tech.china.com/hea/articles/20260822/202608221947226.html",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"mass_kg": 0,
+"grip_force_N": 0,
+"payload_kg": 0,
+"tactile": 0
+},
+"images": [
+{
+"url": "http://objectmc2026.oss-cn-shenzhen.aliyuncs.com/yhdoc/202608/20/202608201340361947471858.png",
+"page": "https://m.tech.china.com/hea/articles/20260822/202608221947226.html",
+"kind": "product"
+},
+{
+"url": "http://objectmc2026.oss-cn-shenzhen.aliyuncs.com/yhdoc/202608/20/20260820134050316209814.png",
+"page": "https://m.tech.china.com/hea/articles/20260822/202608221947226.html",
+"kind": "product"
+}
+],
+"flags": [
+"grip_force_is_maximum",
+"image_has_text",
+"payload_is_maximum",
+"specs_from_press"
+],
+"notes": "The follow-up to the LG-601 for factory work, August 2026. 510 g, 203 x 82 x 40 mm. Grips with up to 85 N and holds 25 kg still. Picks up things 1 to 2 mm thick. Has touch sensors. The number of motors is not given.",
+"work_notes": "Maker's release. The 25 kg is a static load.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"force_per_kg": 166.7,
+"n_fields": 4,
+"human_like": 3
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"stroke or joints"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://m.tech.china.com/hea/articles/20260822/202608221947226.html",
+"w": 750,
+"h": 1000,
+"src": "photos/b99aeee5c0cc6a78.webp",
+"credit": "m.tech.china.com product page"
+},
+{
+"page": "https://m.tech.china.com/hea/articles/20260822/202608221947226.html",
+"w": 1000,
+"h": 563,
+"src": "photos/e855f53cb0902e64.webp",
+"credit": "m.tech.china.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: stroke or joints."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Grip force is maximum.",
+"Image has text.",
+"Payload is the maker's maximum, which may need reduced reach or speed.",
+"Specs from press."
+],
 "fame": 0
 },
 {
@@ -12389,6 +13241,12 @@
 "kind": "press",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://arxiv.org/html/2606.14250",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -12414,8 +13272,10 @@
 "notes": "A research hand whose links copy how human fingers move together. 11 motors move 19 joints. 520 g, up to 5 N at a fingertip, carries over 25 N (about 2.5 kg). Parts cost about 400 US dollars.",
 "work_notes": "Load of 25 N converted at 9.81 N per kg; fingertip force is a peak. Made with Zhejiang University.",
 "drops": [
-"claude_n_zz-hands_20261223"
+"claude_n_zz-hands_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
+"tactile": true,
 "derived": {
 "usd_per_kg": 769.23,
 "n_fields": 7,
@@ -12443,7 +13303,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -14313,6 +15173,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://roboticsandautomationnews.com/2026/11/27/prensilia-launches-new-robotic-hand-for-industrial-humanoids-and-cobots/107822/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -14327,6 +15193,16 @@
 "url": "https://www.prensilia.com/wp-content/uploads/2026/11/mano-testi-1024x624.jpg",
 "page": "https://www.prensilia.com/nh1era/",
 "kind": "product"
+},
+{
+"url": "https://roboticsandautomationnews.com/wp-content/uploads/2026/11/NH1_Era_16_9.jpeg",
+"page": "https://roboticsandautomationnews.com/2026/11/27/prensilia-launches-new-robotic-hand-for-industrial-humanoids-and-cobots/107822/",
+"kind": "product"
+},
+{
+"url": "https://roboticsandautomationnews.com/wp-content/uploads/2026/11/prensilia-nh1-era-1.jpg",
+"page": "https://roboticsandautomationnews.com/2026/11/27/prensilia-launches-new-robotic-hand-for-industrial-humanoids-and-cobots/107822/",
+"kind": "product"
 }
 ],
 "drawings": [
@@ -14337,12 +15213,14 @@
 ],
 "flags": [
 "grip_force_is_maximum",
+"image_has_text",
 "payload_is_maximum"
 ],
 "notes": "Prensilia's new hand for factories, open for pre-order since late 2026. Four motors: two for the thumb, one for the index finger and one for the other three, which adapt to the object by themselves. Up to 70 N at the thumb tip, and it holds 36 kg hanging. 750 g. Three-direction force sensors in the fingertips.",
 "work_notes": "70 N is thumb fingertip force; weight read from the maker's drawing; motor count from the maker's annotated picture. Supply up to 48 V.",
 "drops": [
-"claude_n_zz-hands_20261223"
+"claude_n_zz-hands_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
 "derived": {
 "force_per_kg": 93.3,
@@ -14371,7 +15249,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -14401,6 +15279,7 @@
 ],
 "doubts": [
 "Grip force is maximum.",
+"Image has text.",
 "Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "fame": 28,
@@ -14714,6 +15593,12 @@
 "drop": "claude_n_famous-grippers_20261222"
 },
 {
+"url": "https://www.psyonic.io/s/Robotics-Spec-Sheet_06-000006.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
 "url": "https://www.psyonic.io/ability-hand",
 "kind": "product",
 "accessed": "2026-12-21",
@@ -14740,12 +15625,12 @@
 ],
 "field_src": {
 "closing_time_s": 0,
-"n_fingers": 2,
-"dof": 3,
-"grip_force_N": 3,
-"mass_kg": 3,
-"voltage_V": 3,
-"payload_kg": 5
+"n_fingers": 3,
+"dof": 4,
+"grip_force_N": 4,
+"mass_kg": 4,
+"voltage_V": 4,
+"payload_kg": 6
 },
 "images": [
 {
@@ -14781,6 +15666,7 @@
 ],
 "flags": [
 "conflict_note:mass 0.49 maker vs 0.47 reseller",
+"doubt:backdrivable the four fingers cannot be pushed back, the thumb rotation can",
 "doubt:payload_kg",
 "grip_force_is_maximum",
 "payload_is_maximum",
@@ -14790,9 +15676,11 @@
 "notes": "A prosthetic hand also sold to robotics labs. Six motors, one per finger and two for the thumb. The large size weighs 470 g, the small one 440 g. Greatest power grasp 78 N, pinch 8 N, key grip 17 N; a finger closes in 0.2 s. Thirty touch sensors, six per finger. Splash-proof (IP64). Runs on 6 to 12 V and works with Python, C++ and ROS 2.",
 "drops": [
 "claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224",
 "claude_research_grippers_20261221",
 "claude_round3-hands-b_20261222"
 ],
+"backdrivable": false,
 "n_fingers": 5.0,
 "filled_by": {
 "n_fingers": "claude_research_grippers_20261221",
@@ -14848,7 +15736,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 6 sources."
+"note": "Found on 7 sources."
 },
 {
 "k": "datasheet",
@@ -14877,6 +15765,7 @@
 ],
 "doubts": [
 "Sources disagree on note (mass 0.49 maker vs 0.47 reseller).",
+"Whether it can be pushed back is doubtful: the four fingers cannot be pushed back, the thumb rotation can.",
 "Payload is doubtful.",
 "Grip force is maximum.",
 "Payload is the maker's maximum, which may need reduced reach or speed.",
@@ -14911,6 +15800,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://qbrobotics.com/product/qb-softhand-industry/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -14941,8 +15836,10 @@
 "flags": [],
 "notes": "The factory version of the qb SoftHand: one motor closes all five fingers, which shape themselves around the object. 990 g, holds 2 kg in a full grasp and 0.6 kg in a pinch, closes in 1.2 s.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224"
 ],
+"comm": "EtherCAT, UDP",
 "derived": {
 "n_fields": 6,
 "human_like": 3
@@ -14983,7 +15880,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -15368,6 +16265,12 @@
 "drop": "claude_n_famous-grippers_20261222"
 },
 {
+"url": "https://qbrobotics.com/product/qb-softhand-2-research/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
 "url": "https://humanoid.guide/product/softhand2/",
 "kind": "catalog",
 "accessed": "2026-12-22",
@@ -15404,8 +16307,10 @@
 "closing_time_s": 1.0,
 "drops": [
 "claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224",
 "claude_round3-hands-b_20261222"
 ],
+"comm": "USB, RS485",
 "work_notes": "Price is the figure a robot catalogue shows for this hand, not a store listing; the maker publishes none. A figure from the humanoid.guide catalogue was left out: its prices are two to four times too low for several hands whose shop price is known.",
 "derived": {
 "n_fields": 6,
@@ -15447,7 +16352,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -16539,6 +17444,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/15/睿研产品手册7.11_20250715154305_20250715154333A175.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -16559,8 +17470,10 @@
 "notes": "The RY-H2 with more joints per finger: six motors move 16 joints instead of 11. 600 g, grips with up to 140 N, 10 N at a straight fingertip, holds 10 kg and closes in 0.4 s. A version with touch sensing is sold too. Accepts 24 to 60 V.",
 "work_notes": "Maker's 2025 brochure on the World Robot Conference site.",
 "drops": [
-"claude_n_zz-hands_20261223"
+"claude_n_zz-hands_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
+"comm": "CAN FD, CAN, RS485",
 "derived": {
 "force_per_kg": 233.3,
 "n_fields": 8,
@@ -16579,7 +17492,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -16918,6 +17831,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://humanoid.guide/product/artus-dex/",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -16930,15 +17849,23 @@
 "mass_kg": 0,
 "voltage_V": 0
 },
-"images": [],
+"images": [
+{
+"url": "https://humanoid.guide/wp-content/uploads/2026/12/ARTUS-Dex-Dexterous-Hand-by-Sarcomere-Dynamics-at-Humanoid-Guide.webp",
+"page": "https://humanoid.guide/product/artus-dex/",
+"kind": "product"
+}
+],
 "flags": [
 "force_from_kilograms",
+"image_has_text",
 "joint_count_disagrees: one copy of the maker's sheet says 24 joints, another 22 degrees of freedom"
 ],
 "notes": "Sarcomere's top hand, with a two-axis wrist built in. 24 degrees of freedom, four of them passive fingertip joints. A fingertip pushes with 3.5 kg of force all day (34 N) and 8 kg briefly (78 N). Carries 10 kg while manipulating and up to 20 kg in simple lifting. 2.3 kg, 24 V.",
 "work_notes": "Maker's data sheet on a trade-fair site; forces at the fingertip converted at 9.81 N per kg. Another copy of the sheet says 22 degrees of freedom. A catalogue gives 0.8 kg.",
 "drops": [
-"claude_n_zz-hands_20261223"
+"claude_n_zz-hands_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
 "derived": {
 "force_per_kg": 14.9,
@@ -16948,17 +17875,26 @@
 "kind": "hand5",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"closing time"
 ],
 "checked": true,
+"photos": [
+{
+"page": "https://humanoid.guide/product/artus-dex/",
+"w": 1000,
+"h": 1000,
+"src": "photos/9fb4fb6ffd96ebc8.webp",
+"credit": "humanoid.guide product page"
+}
+],
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -16969,8 +17905,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -16987,6 +17923,7 @@
 ],
 "doubts": [
 "The grip force is worked out from a figure in kilograms.",
+"Image has text.",
 "The number of joints is unclear: one copy of the maker's sheet says 24 joints, another 22 degrees of freedom."
 ],
 "fame": 28,
@@ -17016,6 +17953,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://humanoid.guide/product/artus-lite/",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -17027,15 +17970,23 @@
 "mass_kg": 0,
 "voltage_V": 0
 },
-"images": [],
+"images": [
+{
+"url": "https://humanoid.guide/wp-content/uploads/2025/12/ARTUS-Lite-humanoid-dexterous-hand-by-Sarcomere-Dynamics-humanoid-guide.webp",
+"page": "https://humanoid.guide/product/artus-lite/",
+"kind": "product"
+}
+],
 "flags": [
 "force_from_kilograms",
+"image_has_text",
 "payload_is_maximum"
 ],
 "notes": "Sarcomere's first hand for sale, made of carbon fibre, aluminium and silicone. 20 joints, 16 of them driven on their own. 1.1 kg, 1.5 kg of force at a fingertip (15 N), carries up to 5 kg. Opens and closes about 0.6 times a second. Runs on 12 V.",
 "work_notes": "Data sheet of March 2024; force at the fingertips converted from 1.5 kg.",
 "drops": [
-"claude_n_zz-hands_20261223"
+"claude_n_zz-hands_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
 "derived": {
 "force_per_kg": 13.4,
@@ -17045,17 +17996,26 @@
 "kind": "hand5",
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"closing time"
 ],
 "checked": true,
+"photos": [
+{
+"page": "https://humanoid.guide/product/artus-lite/",
+"w": 1000,
+"h": 1000,
+"src": "photos/47a6f2df4c5f1a0a.webp",
+"credit": "humanoid.guide product page"
+}
+],
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -17066,8 +18026,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -17084,6 +18044,7 @@
 ],
 "doubts": [
 "The grip force is worked out from a figure in kilograms.",
+"Image has text.",
 "Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "fame": 28,
@@ -17776,6 +18737,12 @@
 "drop": "claude_n_famous-grippers_20261222"
 },
 {
+"url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_e_technical_specification.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
 "url": "https://www.shadowrobot.com/dexterous-hand-series/",
 "kind": "product",
 "accessed": "2026-12-21",
@@ -17792,10 +18759,10 @@
 "mass_kg": 0,
 "payload_kg": 1,
 "voltage_V": 1,
-"n_fingers": 2,
-"dof": 2,
-"joints": 2,
-"price_usd": 3
+"n_fingers": 3,
+"dof": 3,
+"joints": 3,
+"price_usd": 4
 },
 "images": [
 {
@@ -17810,6 +18777,7 @@
 }
 ],
 "flags": [
+"doubt:backdrivable only in the control mode that sets the tendon force to zero",
 "doubt:price_usd",
 "price_converted_eur",
 "price_from_the_makers_article_of_December_2022",
@@ -17818,9 +18786,11 @@
 "notes": "The best known research hand, used by OpenAI and Google DeepMind. 20 motors in the forearm pull tendons that move 24 joints, including a two-joint wrist. 4.3 kg with the forearm; it holds up to 4 kg in a full grasp. Over 100 sensors, read up to 1,000 times a second over EtherCAT. Two fingertips have touch sensors as standard, all five as an option. The price is what Shadow quoted in a December 2022 article, 110,000 euros with shipping, installation, training and support.",
 "drops": [
 "claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224",
 "claude_research_grippers_20261221",
 "claude_round3-hands-a_20261222"
 ],
+"backdrivable": true,
 "n_fingers": 5.0,
 "filled_by": {
 "n_fingers": "claude_research_grippers_20261221",
@@ -17880,7 +18850,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -17908,6 +18878,7 @@
 }
 ],
 "doubts": [
+"Whether it can be pushed back is doubtful: only in the control mode that sets the tendon force to zero.",
 "Price is doubtful.",
 "Price converted from another currency.",
 "Price note: from the makers article of December 2022.",
@@ -19154,6 +20125,114 @@
 "fame": 0
 },
 {
+"id": "tars_dexhand",
+"vendor": "TARS",
+"name": "DexHand",
+"category": "dexterous_hand",
+"country": "CN",
+"n_fingers": 5.0,
+"joints": 21.0,
+"tactile": true,
+"use": "research",
+"sources": [
+{
+"url": "https://theaiinsider.tech/2026/06/09/chinas-tars-debuts-humanoid-robotic-dexhand/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
+"url": "https://www.ne-time.cn/web/article/38936",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"joints": 0,
+"tactile": 0
+},
+"images": [
+{
+"url": "https://theaiinsider.tech/wp-content/uploads/2026/06/TARS_1.jpg",
+"page": "https://theaiinsider.tech/2026/06/09/chinas-tars-debuts-humanoid-robotic-dexhand/",
+"kind": "product"
+}
+],
+"flags": [
+"doubt:joints given as 21 degrees of freedom, how many are driven is not said",
+"image_has_text",
+"specs_from_press"
+],
+"notes": "The hand of a Chinese robot-learning company, first shown in Vienna in June 2026. 21 degrees of freedom at human size and proportions, with low-gear motors instead of tendons. Cameras in the fingertips sense texture and slip. No weight, force or price is published.",
+"work_notes": "Not to be confused with DexRobot's DexHand 021 or The Robot Studio's DexHand.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"n_fields": 2,
+"human_like": 3
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"stroke or joints",
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://theaiinsider.tech/2026/06/09/chinas-tars-debuts-humanoid-robotic-dexhand/",
+"w": 1000,
+"h": 668,
+"src": "photos/8bd84fa5b273d16a.webp",
+"credit": "theaiinsider.tech product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: stroke or joints, grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: mass, closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Joint ranges is doubtful: given as 21 degrees of freedom, how many are driven is not said.",
+"Image has text.",
+"Specs from press."
+],
+"fame": 0
+},
+{
 "id": "tesla_optimus_hand_22_dof",
 "vendor": "Tesla",
 "name": "Optimus Hand (22 DoF)",
@@ -19389,6 +20468,16 @@
 "filled_by": {
 "grip_force_N": "claude_n_zz-hand-force_20261224"
 },
+"drawings": [
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/08/738c9abb-7714-4abf-bd38-4e6734cd544b.pdf",
+"kind": "pdf"
+},
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/08/7643767b-4d2e-4905-b0b8-9b647f7197ee.pdf",
+"kind": "pdf"
+}
+],
 "derived": {
 "force_per_kg": 55.0,
 "n_fields": 7,
@@ -19581,6 +20670,12 @@
 },
 "work_notes": "Table for the 15-DoF version in the DG-5F-S hardware manual. On 2026-12-22 the shop page itself says 'Pricing on request'; so the amount read on 2026-12-21 was withdrawn.",
 "grip_force_N": 14.5,
+"drawings": [
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/08/10a30190-9e90-4732-8254-378badcdc4b0.pdf",
+"kind": "pdf"
+}
+],
 "derived": {
 "force_per_kg": 18.6,
 "n_fields": 7,
@@ -19760,6 +20855,12 @@
 "filled_by": {
 "grip_force_N": "claude_n_zz-hand-force_20261224"
 },
+"drawings": [
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/08/10a30190-9e90-4732-8254-378badcdc4b0.pdf",
+"kind": "pdf"
+}
+],
 "derived": {
 "force_per_kg": 22.0,
 "n_fields": 7,
@@ -20858,6 +21959,12 @@
 "kind": "press",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://arxiv.org/html/2603.12120",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -20880,14 +21987,17 @@
 }
 ],
 "flags": [
+"doubt:backdrivable stated for the finger base joints only",
 "price_is_parts_cost",
 "upper_bound:price_usd"
 ],
 "notes": "A 3D-printed hand with stiff bones and soft joints that roll on each other. 15 motors in the forearm move 20 joints by tendons. 800 g. A bent finger resists a 15 N pull, nearly twice the LEAP Hand in the same test. It manages all 33 standard grasps. Parts cost under 600 US dollars, and the team says the plans will be released.",
 "work_notes": "The 15.29 N pull-out figure is not a grip force and is not filed.",
 "drops": [
-"claude_n_zz-hands_20261223"
+"claude_n_zz-hands_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
+"backdrivable": true,
 "derived": {
 "usd_per_kg": 750.0,
 "n_fields": 5,
@@ -20922,7 +22032,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -20951,11 +22061,233 @@
 }
 ],
 "doubts": [
+"Whether it can be pushed back is doubtful: stated for the finger base joints only.",
 "The price is what the parts cost to build one; nobody sells it assembled.",
 "Price is published only as a limit, such as \"under\" or \"up to\"."
 ],
 "fame": 28,
 "co": "UIUC (University of Illinois)"
+},
+{
+"id": "uma_hand",
+"vendor": "UMA",
+"name": "UMA Hand",
+"category": "dexterous_hand",
+"country": "FR",
+"n_fingers": 5.0,
+"joints": 21.0,
+"use": "research",
+"sources": [
+{
+"url": "https://www.humanoidsdaily.com/news/uma-tendon-driven-hand-astro-humanoid",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
+"url": "https://interestingengineering.com/ai-robotics/tendon-driven-robotic-hand",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"joints": 0
+},
+"images": [
+{
+"url": "https://7jopx6ax2qhwmgqx.public.blob.vercel-storage.com/images/uma-tendon-driven-hand-studio-iIIELZNFBCmSY8Ly0nSygBKmljS9ai.webp",
+"page": "https://www.humanoidsdaily.com/news/uma-tendon-driven-hand-astro-humanoid",
+"kind": "product"
+}
+],
+"flags": [
+"not_sold_alone",
+"specs_from_press"
+],
+"notes": "The hand of the French humanoid start-up UMA, shown in December 2026. 21 degrees of freedom without the wrist, moved by tendons and some direct drive, with every motor in the palm or forearm. A broken finger swaps out with simple tools. In a video it lifts a 32 kg kettlebell. No weight, grip force, motor count or price is published. In the picture it wears a work glove.",
+"work_notes": "21 counts the degrees of freedom in the hand; the chief executive says 23, probably with the wrist. The 32 kg lift is a demonstration, not a rating, so payload is left empty.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"n_fields": 2,
+"human_like": 3
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"stroke or joints",
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.humanoidsdaily.com/news/uma-tendon-driven-hand-astro-humanoid",
+"w": 1000,
+"h": 477,
+"src": "photos/0eaf50a868aeabeb.webp",
+"credit": "humanoidsdaily.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: stroke or joints, grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: mass, closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Not sold alone.",
+"Specs from press."
+],
+"fame": 0
+},
+{
+"id": "unc_chapel_hill_handroid",
+"vendor": "UNC Chapel Hill and Stanford",
+"name": "Handroid",
+"category": "dexterous_hand",
+"country": "US",
+"n_fingers": 5.0,
+"dof": 20.0,
+"joints": 20.0,
+"mass_kg": 2.05,
+"comm": "TTL (Dynamixel)",
+"open_source": true,
+"use": "research",
+"sources": [
+{
+"url": "https://arxiv.org/pdf/2607.16187",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
+"url": "https://handroid.org/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"dof": 0,
+"joints": 0,
+"mass_kg": 0,
+"comm": 0,
+"open_source": 1
+},
+"images": [
+{
+"url": "https://handroid.org/assets/images/hero-switching-poster.jpg",
+"page": "https://handroid.org/",
+"kind": "product"
+},
+{
+"url": "https://handroid.org/assets/images/design/structure-design.png",
+"page": "https://handroid.org/",
+"kind": "product"
+}
+],
+"flags": [],
+"notes": "A robot that is a hand and a small humanoid in one body, from two American universities, July 2026. As a hand it has five fingers and 20 driven joints; the other seven move the base and turn it into a walking figure 33 cm tall. 2.05 kg, so heavy for a hand. 3D-printed, with drawings, parts list and code published.",
+"work_notes": "Paper arXiv 2607.16187 and the project page, which links the Onshape model, parts list and code. The weight is the whole robot.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"n_fields": 4,
+"human_like": 5
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://handroid.org/",
+"w": 1000,
+"h": 714,
+"src": "photos/8e8e296537653391.webp",
+"credit": "handroid.org product page"
+},
+{
+"page": "https://handroid.org/",
+"w": 1000,
+"h": 600,
+"src": "photos/5f5762019f194d4b.webp",
+"credit": "handroid.org product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"fame": 0
 },
 {
 "id": "unitree_robotics_dex2_5",
@@ -21782,6 +23114,360 @@
 ],
 "fame": 28,
 "co": "USTC (University of Science and Technology of China)"
+},
+{
+"id": "wanna_robotics_eco12",
+"vendor": "Wanna Robotics (万拿)",
+"name": "Eco12",
+"category": "dexterous_hand",
+"country": "CN",
+"n_fingers": 5.0,
+"joints": 12.0,
+"mass_kg": 0.5,
+"grip_force_N": 45.0,
+"repeatability_mm": 0.2,
+"comm": "RS485, EtherCAT",
+"tactile": true,
+"use": "research",
+"sources": [
+{
+"url": "https://wap.stockstar.com/detail/IG2026071900010459",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
+"url": "https://www.aibangbots.com/a/11624",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"joints": 0,
+"mass_kg": 0,
+"grip_force_N": 0,
+"repeatability_mm": 0,
+"comm": 0,
+"tactile": 1
+},
+"images": [
+{
+"url": "https://file.aibangbots.com/131/uploads/2026/07/1c257f0c8db64065be2e670e28ab29ae.png",
+"page": "https://www.aibangbots.com/a/11624",
+"kind": "product"
+},
+{
+"url": "https://file.aibangbots.com/131/uploads/2026/07/39ac98d5985fb4dc77c0d1c5f9d38d81.png",
+"page": "https://www.aibangbots.com/a/11624",
+"kind": "product"
+}
+],
+"flags": [
+"grip_force_is_maximum",
+"specs_from_press"
+],
+"notes": "A light hand for remote control, teaching and demonstrations, on sale since July 2026. 12 degrees of freedom moved by small motors and links, 500 g, 185 x 112 x 62 mm. Four fingers grip with at least 45 N. Over 250 touch points.",
+"work_notes": "The company's own English name was not found; Wanna is the sound of its Chinese name, 万拿. The 12 is the total; the number of motors is not given.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"force_per_kg": 90.0,
+"n_fields": 5,
+"human_like": 3
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"stroke or joints"
+],
+"checked": false,
+"photos": [
+{
+"page": "https://www.aibangbots.com/a/11624",
+"w": 830,
+"h": 556,
+"src": "photos/c3bd19883d858141.webp",
+"credit": "aibangbots.com product page"
+},
+{
+"page": "https://www.aibangbots.com/a/11624",
+"w": 1000,
+"h": 560,
+"src": "photos/cc1e7e5fcb886b1d.webp",
+"credit": "aibangbots.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: stroke or joints."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "todo",
+"note": "Not yet confirmed by a second source.",
+"who": "agent"
+}
+],
+"doubts": [
+"Grip force is maximum.",
+"Specs from press."
+],
+"fame": 0
+},
+{
+"id": "wanna_robotics_nova21",
+"vendor": "Wanna Robotics (万拿)",
+"name": "NOVA21",
+"category": "dexterous_hand",
+"country": "CN",
+"n_fingers": 5.0,
+"dof": 21.0,
+"joints": 21.0,
+"grip_force_N": 200.0,
+"repeatability_mm": 0.2,
+"comm": "RS485, CAN FD, EtherCAT, TCP/IP",
+"tactile": true,
+"backdrivable": true,
+"use": "research",
+"sources": [
+{
+"url": "https://cn.chinadaily.com.cn/a/202610/16/WS6ad1b4f3e4b09a165c78f9f4.html",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
+"url": "https://wap.stockstar.com/detail/IG2026101500030234",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"dof": 0,
+"joints": 0,
+"grip_force_N": 0,
+"repeatability_mm": 0,
+"comm": 0,
+"tactile": 0,
+"backdrivable": 0
+},
+"images": [
+{
+"url": "https://i.ssimg.cn/ssimages/2026/10/15/0ebed978a6ba47a3b3f9b1ead3ab80dd.png",
+"page": "https://wap.stockstar.com/detail/IG2026101500030234",
+"kind": "product"
+},
+{
+"url": "https://i.ssimg.cn/ssimages/2026/10/15/9f055fa9a7e44453884120b20607a749.png",
+"page": "https://wap.stockstar.com/detail/IG2026101500030234",
+"kind": "product"
+}
+],
+"flags": [
+"grip_force_is_maximum",
+"specs_from_press"
+],
+"notes": "A strong research hand first shown in Hong Kong in October 2026. 21 direct-drive joints, five of them in the thumb, all able to give way when pushed. Four fingers together grip with at least 200 N, one fingertip pushes with at least 20 N. 16 touch sensors read down to 0.1 N. 195 x 105 x 71 mm; the weight is not published.",
+"work_notes": "The company's own English name was not found; Wanna is the sound of its Chinese name, 万拿. The 200 N is the maximum of the four fingers.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"n_fields": 5,
+"human_like": 5
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"mass",
+"closing time",
+"payload"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://wap.stockstar.com/detail/IG2026101500030234",
+"w": 750,
+"h": 374,
+"src": "photos/19c5ec406c33c8b6.webp",
+"credit": "wap.stockstar.com product page"
+},
+{
+"page": "https://wap.stockstar.com/detail/IG2026101500030234",
+"w": 750,
+"h": 562,
+"src": "photos/353997f948686ad2.webp",
+"credit": "wap.stockstar.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: mass, closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Grip force is maximum.",
+"Specs from press."
+],
+"fame": 0
+},
+{
+"id": "wanna_robotics_std16a",
+"vendor": "Wanna Robotics (万拿)",
+"name": "Std16A",
+"category": "dexterous_hand",
+"country": "CN",
+"n_fingers": 5.0,
+"dof": 16.0,
+"mass_kg": 1.1,
+"grip_force_N": 60.0,
+"repeatability_mm": 0.2,
+"comm": "RS485, EtherCAT",
+"use": "research",
+"sources": [
+{
+"url": "https://wap.stockstar.com/detail/IG2026071900010459",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
+"url": "https://stcn.com/article/detail/4027761.html",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"dof": 0,
+"mass_kg": 0,
+"grip_force_N": 0,
+"repeatability_mm": 0,
+"comm": 0
+},
+"flags": [
+"grip_force_is_maximum",
+"mass_is_upper_bound",
+"specs_from_press"
+],
+"notes": "A larger hand for factory and warehouse work, shown in Shanghai in July 2026. 16 small linear motors drive 16 joints. Up to 1.1 kg, 245 x 139 x 79 mm. Four fingers grip with at least 60 N. A second version adds touch sensors in the five fingertips.",
+"work_notes": "The company's own English name was not found; Wanna is the sound of its Chinese name, 万拿. Touch sensing only on the second version, so it is left empty.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"force_per_kg": 54.5,
+"n_fields": 5,
+"human_like": 5
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Grip force is maximum.",
+"Mass is upper bound.",
+"Specs from press."
+],
+"fame": 0
 },
 {
 "id": "wirobotics_allex_hand",
@@ -23238,18 +24924,33 @@
 "kind": "press",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://humanoid.guide/product/x-hand-m1/",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
 "n_fingers": 0,
 "joints": 0
 },
-"images": [],
-"flags": [],
+"images": [
+{
+"url": "https://humanoid.guide/wp-content/uploads/2026/10/X-HAND-M1-Dexterous-Hand-by-YQBionics-at-Humanoid-Guide.webp",
+"page": "https://humanoid.guide/product/x-hand-m1/",
+"kind": "product"
+}
+],
+"flags": [
+"image_has_text"
+],
 "notes": "The simpler, stiff-jointed hand of the same maker: 11 degrees of freedom and 530 touch points.",
 "work_notes": "The number of motors is not said.",
 "drops": [
-"claude_n_zz-hands_20261223"
+"claude_n_zz-hands_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
 "derived": {
 "n_fields": 2,
@@ -23261,29 +24962,36 @@
 "level": 0,
 "missing": [
 "stroke or joints",
-"grip force",
-"image"
+"grip force"
 ],
 "checked": true,
+"photos": [
+{
+"page": "https://humanoid.guide/product/x-hand-m1/",
+"w": 1000,
+"h": 1000,
+"src": "photos/c327b5439034246f.webp",
+"credit": "humanoid.guide product page"
+}
+],
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
 "state": "part",
-"note": "Missing: stroke or joints, grip force, image."
+"note": "Missing: stroke or joints, grip force."
 },
 {
 "k": "deep",
@@ -23298,7 +25006,9 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Image has text."
+],
 "fame": 14,
 "co": "Yuequan Bionics"
 },
@@ -23407,6 +25117,204 @@
 ],
 "fame": 14,
 "co": "Yuequan Bionics"
+},
+{
+"id": "zhongke_huisi_d1",
+"vendor": "Zhongke Huisi (中科慧思)",
+"name": "D1",
+"category": "dexterous_hand",
+"country": "CN",
+"n_fingers": 5.0,
+"dof": 16.0,
+"joints": 20.0,
+"mass_kg": 0.9,
+"payload_kg": 10.0,
+"tactile": true,
+"use": "research",
+"sources": [
+{
+"url": "https://tech.ifeng.com/c/8vPG7pwB4ra",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"dof": 0,
+"joints": 0,
+"mass_kg": 0,
+"payload_kg": 0,
+"tactile": 0
+},
+"images": [
+{
+"url": "https://x0.ifengimg.com/res/2026/AF8434E59CD6132BC62A3CD924DAC14EE0A5FDDD_size62_w1000_h750.jpg",
+"page": "https://tech.ifeng.com/c/8vPG7pwB4ra",
+"kind": "product"
+}
+],
+"flags": [
+"mass_is_upper_bound",
+"specs_from_press"
+],
+"notes": "A five-finger hand for collecting training data, August 2026. 16 motors move 20 joints. Up to 900 g, carries 10 kg, with pressure sensors in the fingertips.",
+"work_notes": "Company founded in 2026 by the maker of the CASBOT robots, Lens Technology and an investor. Its English name was not found; Zhongke Huisi is the sound of 中科慧思.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"n_fields": 5,
+"human_like": 5
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://tech.ifeng.com/c/8vPG7pwB4ra",
+"w": 1000,
+"h": 750,
+"src": "photos/bb9bb24380effab8.webp",
+"credit": "tech.ifeng.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Mass is upper bound.",
+"Specs from press."
+],
+"fame": 0
+},
+{
+"id": "zhongke_huisi_l1",
+"vendor": "Zhongke Huisi (中科慧思)",
+"name": "L1",
+"category": "dexterous_hand",
+"country": "CN",
+"n_fingers": 5.0,
+"dof": 6.0,
+"joints": 11.0,
+"mass_kg": 0.61,
+"payload_kg": 25.0,
+"closing_time_s": 0.2,
+"use": "research",
+"sources": [
+{
+"url": "https://tech.ifeng.com/c/8vPG7pwB4ra",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"dof": 0,
+"joints": 0,
+"mass_kg": 0,
+"payload_kg": 0,
+"closing_time_s": 0
+},
+"flags": [
+"doubt:closing_time_s given as the time for the whole hand to open and close",
+"doubt:name may be the CASBOT Handle-L1 already on file under a new company name",
+"payload_is_maximum",
+"specs_from_press"
+],
+"notes": "A light, quick hand, August 2026. Six motors move 11 joints. 610 g, lifts up to 25 kg, opens and closes in 0.2 s, fast enough to play guitar and keyboard in the maker's robot band. The maker says it will cost a few thousand yuan. It matches the older CASBOT Handle-L1 in weight, motors, joints and lift, so it may be the same hand improved.",
+"work_notes": "Company founded in 2026 by the maker of the CASBOT robots, Lens Technology and an investor. Its English name was not found; Zhongke Huisi is the sound of 中科慧思. Same weight, joints and load as the CASBOT Handle-L1 on file, probably its successor.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"n_fields": 6,
+"human_like": 4
+},
+"kind": "hand5",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force",
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force, image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "done",
+"note": "Mass, closing time and payload all on file."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Closing time is doubtful: given as the time for the whole hand to open and close.",
+"Name is doubtful: may be the CASBOT Handle-L1 already on file under a new company name.",
+"Payload is the maker's maximum, which may need reduced reach or speed.",
+"Specs from press."
+],
+"fame": 0
 },
 {
 "id": "zhejiang_university_dexlink_hand",
@@ -24390,6 +26298,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -24414,8 +26328,10 @@
 ],
 "notes": "The new hand of the Atlas humanoid, shown in October 2026. Three fingers with three joints each and a thumb with four; every joint has its own identical motor. About the size of a large human hand. Atlas has carried a loaded mini fridge of over 100 lb (45 kg) with a pair of them. Built to work drills and other factory tools. Comes with the robot, not on its own.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224"
 ],
+"tactile": true,
 "derived": {
 "n_fields": 3,
 "human_like": 3.0
@@ -24449,7 +26365,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -26226,6 +28142,94 @@
 "co": "LEAP Hand Team (CMU)"
 },
 {
+"id": "lingzhang_robot_lz_explore",
+"vendor": "Lingzhang Robot (灵掌机器人)",
+"name": "LZ-Explore",
+"category": "dexterous_hand",
+"country": "CN",
+"dof": 19.0,
+"joints": 23.0,
+"tactile": true,
+"use": "research",
+"sources": [
+{
+"url": "https://www.yzwb.net/news/ch/202611/t20261120_414459.html",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
+"url": "https://www.ne-time.cn/web/article/38936",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"dof": 0,
+"joints": 0,
+"tactile": 0
+},
+"flags": [
+"specs_from_press"
+],
+"notes": "A human-like hand with a two-axis wrist for universities and robot makers, from a company tied to Beihang University, 2026. 19 of its 23 joints are driven, by tendons and direct drive, with the motors in the forearm. Touch sensors and a small camera in the palm. No weight, force or price is published.",
+"work_notes": "English company name not found; romanised. Finger count not stated in either source.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"n_fields": 2,
+"human_like": null
+},
+"kind": "hand",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force",
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force, image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: mass, closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Specs from press."
+],
+"fame": 0
+},
+{
 "id": "max_planck_institute_isyhand",
 "vendor": "Max Planck Institute",
 "name": "ISyHand",
@@ -26398,6 +28402,12 @@
 "kind": "press",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-hands_20261223"
+},
+{
+"url": "https://arxiv.org/html/2607.14487",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -26423,8 +28433,10 @@
 "notes": "An open research hand published in July 2026. Three fingers and a thumb, 13 motors for 16 joints, driven through links without tendons, so it is easy to push back by hand. 283 touch points that feel force in three directions. 700 g; it lifted 9.5 kg in the team's test, and one fingertip lifted 1.2 kg. Parts cost under 3,000 US dollars and it goes together in three hours.",
 "work_notes": "The paper lists it as sixteen joints with thirteen active; load is a single lift test.",
 "drops": [
-"claude_n_zz-hands_20261223"
+"claude_n_zz-hands_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
+"comm": "TTL (Dynamixel)",
 "derived": {
 "usd_per_kg": 4285.71,
 "n_fields": 6,
@@ -26452,7 +28464,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -27506,6 +29518,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://shadowrobot.com/wp-content/uploads/2026/05/Shadow-DEX-EE-Series-Technical-Specifications.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -27539,8 +29557,10 @@
 "notes": "Built with Google DeepMind to survive long robot-learning runs: three identical fingers in a ring. Each finger has four joints pulled by five motors and can be swapped by the user. 350 mm tall, 4.1 kg, at least 8 N at a fingertip, up to 180 degrees a second per joint, 155 sensor channels per finger.",
 "voltage_V": 48.0,
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224"
 ],
+"comm": "EtherCAT (USB for the fingertip cameras)",
 "derived": {
 "force_per_kg": 2.0,
 "n_fields": 6,
@@ -27583,7 +29603,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -27648,6 +29668,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://shadowrobot.com/wp-content/uploads/2026/05/Shadow-DEX-EE-Series-Technical-Specifications.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -27681,8 +29707,10 @@
 "notes": "Built with Google DeepMind to survive long robot-learning runs: the third finger moved down and to the side so it works like a thumb, sold left, right or as a pair. Each finger has four joints pulled by five motors and can be swapped by the user. 350 mm tall, 4.1 kg, at least 8 N at a fingertip, up to 180 degrees a second per joint, 155 sensor channels per finger.",
 "voltage_V": 48.0,
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224"
 ],
+"comm": "EtherCAT (USB for the fingertip cameras)",
 "derived": {
 "force_per_kg": 2.0,
 "n_fields": 6,
@@ -27725,7 +29753,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -27790,6 +29818,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_lite_technical_specification-2025.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -27812,13 +29846,16 @@
 }
 ],
 "flags": [
+"doubt:backdrivable only in the control mode that sets the tendon force to zero",
 "doubt:mass_kg"
 ],
 "notes": "A lighter cut of the Shadow Dexterous Hand: two fingers and a thumb, no wrist. 10 motors in the forearm drive 12 joints through tendons, and it weighs 2.1 kg with the forearm. It holds up to 3 kg. Shadow's data sheet of 2025 gives 1.8 kg for the weight.",
 "payload_kg": 3.0,
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224"
 ],
+"backdrivable": true,
 "derived": {
 "n_fields": 5,
 "human_like": 2.0
@@ -27852,7 +29889,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -27880,6 +29917,7 @@
 }
 ],
 "doubts": [
+"Whether it can be pushed back is doubtful: only in the control mode that sets the tendon force to zero.",
 "Mass is doubtful."
 ],
 "work_notes": null,
@@ -27919,6 +29957,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_lite_technical_specification-2025.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -27941,11 +29985,15 @@
 "kind": "product"
 }
 ],
-"flags": [],
+"flags": [
+"doubt:backdrivable only in the control mode that sets the tendon force to zero"
+],
 "notes": "A lighter cut of the Shadow Dexterous Hand: three fingers and a thumb, no wrist. 13 motors in the forearm drive 16 joints through tendons, and it weighs 2.4 kg with the forearm. It holds up to 4 kg in a full grasp.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224"
 ],
+"backdrivable": true,
 "derived": {
 "n_fields": 6,
 "human_like": 3.0
@@ -27979,7 +30027,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -28006,7 +30054,9 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Whether it can be pushed back is doubtful: only in the control mode that sets the tendon force to zero."
+],
 "work_notes": null,
 "fame": 78,
 "co": "Shadow Robot Company"
@@ -28044,6 +30094,12 @@
 "drop": "claude_n_famous-grippers_20261222"
 },
 {
+"url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_lite_technical_specification-2025.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+},
+{
 "url": "https://shadowrobot.com/how-much-does-a-robot-hand-cost/",
 "kind": "product",
 "accessed": "2026-12-22",
@@ -28056,7 +30112,7 @@
 "joints": 0,
 "mass_kg": 0,
 "payload_kg": 1,
-"price_usd": 2
+"price_usd": 3
 },
 "images": [
 {
@@ -28071,6 +30127,7 @@
 }
 ],
 "flags": [
+"doubt:backdrivable only in the control mode that sets the tendon force to zero",
 "doubt:mass_kg",
 "doubt:price_usd",
 "price_approximate",
@@ -28082,8 +30139,10 @@
 "payload_kg": 2.0,
 "drops": [
 "claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224",
 "claude_round3-hands-a_20261222"
 ],
+"backdrivable": true,
 "superseded": [
 {
 "field": "notes",
@@ -28137,7 +30196,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -28165,6 +30224,7 @@
 }
 ],
 "doubts": [
+"Whether it can be pushed back is doubtful: only in the control mode that sets the tendon force to zero.",
 "Mass is doubtful.",
 "Price is doubtful.",
 "Price note: approximate.",
@@ -28174,6 +30234,91 @@
 ],
 "fame": 78,
 "co": "Shadow Robot Company"
+},
+{
+"id": "tactilia_robotics_hand",
+"vendor": "TACTILIA Robotics",
+"name": "TACTILIA Hand",
+"category": "dexterous_hand",
+"country": "DE",
+"n_fingers": 4.0,
+"joints": 16.0,
+"tactile": true,
+"use": "research",
+"sources": [
+{
+"url": "https://www.humanoidsdaily.com/news/tactilia-schunk-robot-hand-swappable-fingers-interview",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"joints": 0,
+"tactile": 0
+},
+"flags": [
+"doubt:joints given as 16 degrees of freedom, how many are driven is not said",
+"specs_from_press"
+],
+"notes": "A hand from a spin-off of the gripper maker SCHUNK, named in November 2026. Four fingers and 16 degrees of freedom; it can be ordered with two to five fingers, and a worn finger unscrews. It feels touch. Sales are planned for spring 2027; weight, load and price come then.",
+"work_notes": "The company was SCHUNK Humanoid Robotics GmbH until 18 November 2026. No picture of the hand alone found.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"n_fields": 2,
+"human_like": 2.0
+},
+"kind": "hand",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"stroke or joints",
+"grip force",
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: stroke or joints, grip force, image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: mass, closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Joint ranges is doubtful: given as 16 degrees of freedom, how many are driven is not said.",
+"Specs from press."
+],
+"fame": 0
 },
 {
 "vendor": "Tesollo",
@@ -28287,6 +30432,12 @@
 "filled_by": {
 "grip_force_N": "claude_n_zz-hand-force_20261224"
 },
+"drawings": [
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/08/dc86d511-b5d0-47c5-9379-cab9b6e7eaa5.pdf",
+"kind": "pdf"
+}
+],
 "derived": {
 "force_per_kg": 35.9,
 "n_fields": 7,
@@ -28468,6 +30619,12 @@
 "filled_by": {
 "grip_force_N": "claude_n_zz-hand-force_20261224"
 },
+"drawings": [
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/08/4bbc03a3-52aa-4ae7-a7f2-a08eb374a9c9.pdf",
+"kind": "pdf"
+}
+],
 "derived": {
 "force_per_kg": 64.9,
 "n_fields": 7,
@@ -28536,6 +30693,128 @@
 ],
 "fame": 42,
 "co": "Tesollo"
+},
+{
+"id": "tokyo_robotics_torobo_hand",
+"vendor": "Tokyo Robotics",
+"name": "Torobo Hand",
+"category": "dexterous_hand",
+"country": "JP",
+"n_fingers": 4.0,
+"dof": 12.0,
+"joints": 16.0,
+"mass_kg": 2.0,
+"grip_force_N": 10.0,
+"voltage_V": 24.0,
+"tactile": true,
+"backdrivable": true,
+"sensing": "197 pressure points, joint encoders",
+"use": "research",
+"sources": [
+{
+"url": "https://robotics.tokyo/technologies/hand",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"dof": 0,
+"joints": 0,
+"mass_kg": 0,
+"grip_force_N": 0,
+"voltage_V": 0,
+"tactile": 0,
+"backdrivable": 0
+},
+"images": [
+{
+"url": "https://robotics.tokyo/_astro/torobo_hand_4_finger_ver2_top.DZbuSA9v_1KC2N5.webp",
+"page": "https://robotics.tokyo/technologies/hand",
+"kind": "product"
+},
+{
+"url": "https://robotics.tokyo/_astro/torobo_hand_4_finger_ver2_multi_posture.j6vOUo0w_1amXnR.webp",
+"page": "https://robotics.tokyo/technologies/hand",
+"kind": "product"
+}
+],
+"flags": [
+"fingertip_force_not_whole_hand_grip:grip_force_N"
+],
+"notes": "A strong four-finger research hand. 12 joints have their own torque-controlled motor and can be pushed back by hand; four more follow along. 197 pressure points cover the fingers and palm. About 2 kg, about 10 N at each fingertip. The maker marks it as under development.",
+"work_notes": "Maker page. Four fingers counted from the joint table and pictures.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"force_per_kg": 5.0,
+"n_fields": 6,
+"human_like": 2.0
+},
+"kind": "hand",
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"closing time",
+"payload"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://robotics.tokyo/technologies/hand",
+"w": 965,
+"h": 1000,
+"src": "photos/7141a04e23d02e94.webp",
+"credit": "robotics.tokyo product page"
+},
+{
+"page": "https://robotics.tokyo/technologies/hand",
+"w": 1000,
+"h": 310,
+"src": "photos/f07c43c9daf13e30.webp",
+"credit": "robotics.tokyo product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Fingertip force not whole hand grip: grip force."
+],
+"fame": 0
 },
 {
 "id": "unitree_robotics_dex3_1",
@@ -29379,6 +31658,108 @@
 "co": "Wonik Robotics"
 },
 {
+"id": "x_square_robot_twindex_hand",
+"vendor": "X Square Robot",
+"name": "TwinDEX hand",
+"category": "dexterous_hand",
+"country": "CN",
+"n_fingers": 3.0,
+"dof": 7.0,
+"joints": 9.0,
+"tactile": true,
+"use": "research",
+"sources": [
+{
+"url": "https://theaiinsider.tech/2026/09/02/x-square-robot-launches-twindex-for-robot-free-dexterous-manipulation-training/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
+}
+],
+"field_src": {
+"n_fingers": 0,
+"dof": 0,
+"joints": 0,
+"tactile": 0
+},
+"images": [
+{
+"url": "https://theaiinsider.tech/wp-content/uploads/2026/09/X-square-arms.jpg",
+"page": "https://theaiinsider.tech/2026/09/02/x-square-robot-launches-twindex-for-robot-free-dexterous-manipulation-training/",
+"kind": "product"
+}
+],
+"flags": [
+"image_not_gripper_alone",
+"specs_from_press"
+],
+"notes": "A three-finger robot hand built as the twin of a wearable that records a person's fingers, September 2026. Both have nine joints, seven of them driven, in the same proportions, so recorded movements carry over directly. Fingertips feel touch. No weight, force or price is published.",
+"work_notes": "Both devices share the design: seven active and two passive degrees of freedom.",
+"drops": [
+"claude_n_zzy-hands-2_20261224"
+],
+"derived": {
+"n_fields": 3,
+"human_like": 1.0
+},
+"kind": "hand",
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"grip force"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://theaiinsider.tech/2026/09/02/x-square-robot-launches-twindex-for-robot-free-dexterous-manipulation-training/",
+"w": 1000,
+"h": 551,
+"src": "photos/2b845d5147066a73.webp",
+"credit": "theaiinsider.tech product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: grip force."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: mass, closing time, payload."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Image not gripper alone.",
+"Specs from press."
+],
+"fame": 6,
+"co": "X Square Robot"
+},
+{
 "id": "agilex_pika_gripper",
 "vendor": "AgileX",
 "name": "PiKA Gripper",
@@ -29768,6 +32149,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-learning-grippers_20261223"
+},
+{
+"url": "https://arxiv.org/pdf/2402.06018",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -29792,8 +32179,10 @@
 ],
 "notes": "An open design for researchers, with a depth camera in the palm and one motor per finger, so each finger can push with its own force. Opens to 106 mm and grips with up to 32 N in steps of 0.08 N. 414 g. The parts cost about 459 dollars, camera included.",
 "drops": [
-"claude_n_zz-learning-grippers_20261223"
+"claude_n_zz-learning-grippers_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
+"comm": "USB 2.0",
 "derived": {
 "usd_per_kg": 1107.8,
 "force_per_kg": 77.3,
@@ -29823,7 +32212,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -32240,6 +34629,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-learning-grippers_20261223"
+},
+{
+"url": "https://en.inspire-robots.com/product/eg2-4c/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -32272,8 +34667,10 @@
 ],
 "notes": "A small, light two-jaw gripper for lab arms and humanoids. Opens to 70 mm, grips with up to 20 N, 231 g, closes fully in 1.3 s. It keeps its grip if the power fails and notices when something is dropped.",
 "drops": [
-"claude_n_zz-learning-grippers_20261223"
+"claude_n_zz-learning-grippers_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
+"tactile": false,
 "derived": {
 "usd_per_kg": 15151.47,
 "force_per_kg": 86.6,
@@ -32309,7 +34706,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -34110,6 +36507,12 @@
 "filled_by": {
 "grip_force_N": "claude_n_zz-hand-force_20261224"
 },
+"drawings": [
+{
+"url": "https://cdn.tesollo.com/site/docs/2026/10/39fc6c83-7589-41ef-8964-94c8b6e5fe80.pdf",
+"kind": "pdf"
+}
+],
 "derived": {
 "usd_per_kg": 5194.81,
 "force_per_kg": 32.5,
@@ -34566,6 +36969,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-learning-grippers_20261223"
+},
+{
+"url": "https://github.com/actuated-umi/actuated-umi-gripper",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -34582,8 +36991,10 @@
 "flags": [],
 "notes": "A powered version of the popular hand-held UMI gripper, so the robot can use the same soft fingers that people used to record the demonstrations. One Dynamixel XL430 motor pulls two printed jaws along small rails with a flat belt. The plans, parts list and a Franka mount are published. No force or weight is given.",
 "drops": [
-"claude_n_zz-learning-grippers_20261223"
+"claude_n_zz-learning-grippers_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
+"comm": "Dynamixel (U2D2)",
 "derived": {
 "n_fields": 2,
 "human_like": 0
@@ -34610,7 +37021,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -37578,6 +39989,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-learning-grippers_20261223"
+},
+{
+"url": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -37597,8 +40014,10 @@
 ],
 "notes": "The springy gripper that comes on the Stretch 3 robot. One Dynamixel motor pulls two bent metal strips together, so rubber cups close softly around the object. A depth camera watches the fingertips. 240 g. The maker gives no opening or force.",
 "drops": [
-"claude_n_zz-learning-grippers_20261223"
+"claude_n_zz-learning-grippers_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
+"comm": "Dynamixel TTL",
 "derived": {
 "n_fields": 3,
 "human_like": 0
@@ -37625,7 +40044,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -38107,6 +40526,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-grippers_20261222"
+},
+{
+"url": "https://qbrobotics.com/product/qb-softclaw/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -38139,8 +40564,10 @@
 ],
 "notes": "A two-finger clamp whose stiffness can be changed on the fly, so it handles delicate things without a force sensor. One finger is fixed, the other swings. 860 g, up to 75 N and 5 kg, closes in 0.5 s.",
 "drops": [
-"claude_n_famous-grippers_20261222"
+"claude_n_famous-grippers_20261222",
+"claude_n_zzy-hands-2_20261224"
 ],
+"comm": "RS485",
 "derived": {
 "force_per_kg": 87.2,
 "n_fields": 5,
@@ -38182,7 +40609,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -39236,6 +41663,12 @@
 },
 "work_notes": "The store sells one \"Soft Gripper\", lists \"3 interchangeable\" cup sizes and does not name the silicone tool, so the price may cover more than one tool. Its 2.2 kg load matches the SG-a-H.",
 "use": "research",
+"drawings": [
+{
+"url": "https://onrobot.com/storage/sg-a_v1.step",
+"kind": "step"
+}
+],
 "derived": {
 "usd_per_kg": 4789.7,
 "n_fields": 5,
@@ -39388,6 +41821,12 @@
 },
 "work_notes": "One motor drives the spindle that closes the silicone tool. Priced only as part of an unspecified Soft Gripper set.",
 "use": "research",
+"drawings": [
+{
+"url": "https://onrobot.com/storage/sg-a_v1.step",
+"kind": "step"
+}
+],
 "derived": {
 "n_fields": 4,
 "human_like": null
@@ -39881,6 +42320,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "claude_n_zz-learning-grippers_20261223"
+},
+{
+"url": "https://raw.githubusercontent.com/roboninecom/SO-ARM100-101-Parallel-Gripper/main/docs/specifications.md",
+"kind": "datasheet",
+"accessed": "2026-12-24",
+"drop": "claude_n_zzy-hands-2_20261224"
 }
 ],
 "field_src": {
@@ -39912,8 +42357,10 @@
 ],
 "notes": "A printed parallel gripper that replaces the hinged jaw on the SO-100 and SO-101 learning arms. Opens to 84 mm, 170 g, with a mount for a RealSense or USB camera. The designer claims up to 120 N, which is a lot for its one small servo, and it closes slowly, at 14 mm a second. About 50 dollars in parts.",
 "drops": [
-"claude_n_zz-learning-grippers_20261223"
+"claude_n_zz-learning-grippers_20261223",
+"claude_n_zzy-hands-2_20261224"
 ],
+"comm": "RS485 or TTL, 1 Mbps",
 "derived": {
 "usd_per_kg": 294.12,
 "force_per_kg": 705.9,
@@ -39950,7 +42397,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",

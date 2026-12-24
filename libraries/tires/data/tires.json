@@ -1,14 +1,14 @@
 {
 "meta": {
 "built": "2026-12-23",
-"n": 443,
-"n_vendors": 56,
+"n": 461,
+"n_vendors": 58,
 "by_use": {
 "commuter": 261,
-"kart": 76,
+"kart": 90,
 "off_road": 70,
 "racing": 5,
-"street_performance": 29,
+"street_performance": 33,
 "unknown": 1,
 "winter": 1
 },
@@ -16,8 +16,8 @@
 "either": 9,
 "solid": 15,
 "tubed": 114,
-"tubeless": 214,
-"unknown": 91
+"tubeless": 218,
+"unknown": 105
 },
 "fx_to_usd": {
 "USD": 1.0,
@@ -102,6 +102,15 @@
 "status": "searched"
 },
 {
+"space": "tires for 5 and 6 inch board hubs",
+"what": "(new space)",
+"nights": 1,
+"last": "2026-12-24",
+"records": 18,
+"fields": 10,
+"status": "searched"
+},
+{
 "space": "cn-taobao",
 "what": "login wall",
 "nights": 0,
@@ -111,7 +120,7 @@
 "status": "unsearchable"
 }
 ],
-"n_spaces": 7,
+"n_spaces": 8,
 "n_exhausted": 0,
 "n_unsearchable": 1,
 "rule": "stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md)"
@@ -478,6 +487,68 @@
 ]
 },
 {
+"drop": "claude_n_zz-hub-tires_20261224",
+"path": "libraries/tires/drops/claude/claude_n_zz-hub-tires_20261224.json",
+"n": 25,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-24",
+"blocked": [
+"https://onewheel.com: 429",
+"https://onestopboardshop.com: 429",
+"https://www.longboarderlabs.com: bot check",
+"https://reach.dog: 410",
+"https://ezeryders.com: 429",
+"https://twelveboardstore.com.au: 429",
+"https://benbucklerboards.com.au: 429",
+"https://ggcracing.com: 429",
+"https://tacticalsurplususa.com: 403",
+"https://www.maxxis.com: 403",
+"https://www.walmart.com: bot check",
+"https://www.jegs.com: 403",
+"https://www.summitracing.com: empty answer",
+"https://www.shopabunda.com: 403",
+"https://9012.dev.myracepass.com: bot check",
+"https://shop.hoosiertire.com: password page"
+],
+"leads": [
+{
+"name": "Prices of the two Hoosier MonoRide tires, 92 and 102 USD",
+"url": "https://9012.dev.myracepass.com/shopping/?ic=17686",
+"why_not_ingested": "Seen only in a search summary of a shop's test site; the page refused."
+},
+{
+"name": "Hoosier Whisper Wide 10.5x5-6 FF for the Pint",
+"url": "https://twelveboardstore.com.au/products/hoosier-whisper-wide-replacement-tyre-pint-x-105x5-6-ff",
+"why_not_ingested": "Store answers 429; no size, weight or hardness in the search summary."
+},
+{
+"name": "Burris 11x5.0-5, Burris 11x5.0-6, TFL Enduro and Hellarad for the Pint",
+"url": "https://trailwheel.com/pint-pint-x-px-tire-guide/",
+"why_not_ingested": "Sold as 11 inch: outside the size limit."
+},
+{
+"name": "Maxxis EL 10.5x4.50-6 and Vega MDH 10.5x4.50-6",
+"url": "https://pittalks.com/go-kart-tire-size-chart/",
+"why_not_ingested": "Only a size chart row (circumference 32.5 inches, rim 6.5 inches wide); no maker or shop page read."
+},
+{
+"name": "Vega XHE 10.5x4.50-6",
+"url": "https://pittalks.com/go-kart-tire-size-chart/",
+"why_not_ingested": "Circumference 34 inches, about 275 mm across: over the limit."
+},
+{
+"name": "10x4.00-6 and 10x4.50-6 scooter tires on Walmart",
+"url": "https://www.walmart.com/ip/15320754910",
+"why_not_ingested": "Bot check; the search summary gives price only, about 43 to 47 USD."
+},
+{
+"name": "Hoosier D30A treaded 5.0/10.5-6",
+"url": "https://trailwheel.com/pint-pint-x-px-tire-guide/",
+"why_not_ingested": "Not in the 2027 catalogue, which lists this size only as the MonoRide and the W3 rain tire."
+}
+]
+},
+{
 "drop": "gemini_n_tubeless-fill_20261223",
 "path": "libraries/tires/drops/gemini/gemini_n_tubeless-fill_20261223.json",
 "n": 27,
@@ -549,30 +620,30 @@
 }
 ],
 "levels": {
-"0": 126,
-"1": 218,
+"0": 142,
+"1": 220,
 "2": 99
 },
-"checked": 437,
+"checked": 456,
 "progress": {
 "found": {
-"done": 443
+"done": 461
 },
 "datasheet": {
-"part": 165,
-"todo": 278
+"part": 177,
+"todo": 284
 },
 "specs": {
-"part": 126,
-"done": 317
+"part": 142,
+"done": 319
 },
 "deep": {
-"none": 330,
+"none": 348,
 "done": 113
 },
 "checked": {
-"done": 439,
-"todo": 4
+"done": 458,
+"todo": 3
 }
 },
 "companies": {
@@ -675,6 +746,14 @@
 "why": "Little-known brand of scooter road tires, one of them self-sealing",
 "as_of": "2026-12",
 "money": []
+},
+"Future Motion (Onewheel)": {
+"s": 28,
+"country": "US",
+"why": "US maker of the Onewheel self-balancing board",
+"as_of": "2026-12",
+"money": [],
+"url": "https://onewheel.com"
 },
 "Green Line": {
 "s": 28,
@@ -3855,13 +3934,24 @@
 "kind": "press",
 "accessed": "2026-12-23",
 "drop": "claude_n_zperformance2_20261223"
+},
+{
+"url": "https://jj-motorsports.com/bridgestone-yds450-10-x-4-50-x-5/",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
 }
 ],
 "images": [],
 "id": "bridgestone_yds_4_5_10_0_5",
 "drops": [
-"claude_n_zperformance2_20261223"
+"claude_n_zperformance2_20261223",
+"claude_n_zz-hub-tires_20261224"
 ],
+"price_route": "card",
+"price_date": "2026-12-24",
+"price_orig": 55.0,
+"price_currency_orig": "USD",
 "derived": {
 "n_fields": 2
 },
@@ -3879,7 +3969,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -4146,13 +4236,24 @@
 "kind": "press",
 "accessed": "2026-12-23",
 "drop": "claude_n_zperformance2_20261223"
+},
+{
+"url": "https://jj-motorsports.com/bridgestone-ynp450-10-x-4-50-x-5-rain-tire/",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
 }
 ],
 "images": [],
 "id": "bridgestone_ynp_wet_4_5_10_0_5",
 "drops": [
-"claude_n_zperformance2_20261223"
+"claude_n_zperformance2_20261223",
+"claude_n_zz-hub-tires_20261224"
 ],
+"price_route": "card",
+"price_date": "2026-12-24",
+"price_orig": 65.0,
+"price_currency_orig": "USD",
 "derived": {
 "n_fields": 2
 },
@@ -4170,7 +4271,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -19033,6 +19134,240 @@
 "co": "Feleko"
 },
 {
+"vendor": "Future Motion (Onewheel)",
+"country": "US",
+"seller_role": "maker",
+"size": "10.5x4.5-6",
+"category": "tubeless",
+"rim_in": 6.0,
+"fits": "Onewheel Pint, Pint X, Pint S",
+"id": "onewheel_pint_performance_tire_10_5x4_5_6",
+"name": "Pint Performance Tire 10.5x4.5-6",
+"family": "Pint Performance",
+"use": "street_performance",
+"tread": "street",
+"compound": "soft",
+"sources": [
+{
+"url": "https://e-craft.at/en/produkt/onewheel-pint-performance-tire/sw10571",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://atomicev.co.nz/everything-to-know-about-onewheels/",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"rim_in": 0,
+"price_orig": 0,
+"price_usd": 0
+},
+"flags": [
+"price_converted_eur",
+"price_includes_vat"
+],
+"images": [
+{
+"url": "https://www.e-craft.at/media/f9/2d/cc/1728461737/Onewheel%20Pint%20Performance%20Tire_1920x1920.png",
+"page": "https://e-craft.at/en/produkt/onewheel-pint-performance-tire/sw10571",
+"kind": "product"
+}
+],
+"notes": "The treaded tire Onewheel sells for its Pint boards, for a 6 inch hub motor. The sidewalls are thinner and the rubber softer, for grip and comfort on mixed ground. The size name says 10.5 inches across.",
+"work_notes": "Nominal size is 10.5 inches, so nominal_in is left empty. No measured size, weight or pressure is published. The shop price includes 20 % Austrian VAT.",
+"price_orig": 169.95,
+"price_currency_orig": "EUR",
+"price_date": "2026-12-24",
+"price_route": "card",
+"price_usd": 183.55,
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"n_fields": 2
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"measured size",
+"weight",
+"load",
+"pressure"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://e-craft.at/en/produkt/onewheel-pint-performance-tire/sw10571",
+"w": 710,
+"h": 479,
+"src": "photos/2e70b0c528702555.webp",
+"credit": "e-craft.at product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: measured size, weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Price converted from another currency.",
+"The price includes sales tax."
+],
+"fame": 98,
+"co": "Future Motion (Onewheel)"
+},
+{
+"vendor": "Future Motion (Onewheel)",
+"country": "US",
+"seller_role": "maker",
+"size": "10.5x4.5-6",
+"category": "tubeless",
+"rim_in": 6.0,
+"fits": "Onewheel Pint, Pint X, Pint S",
+"id": "onewheel_pint_tire_10_5x4_5_6",
+"name": "Pint Tire 10.5x4.5-6",
+"family": "Pint",
+"use": "street_performance",
+"tread": "slick",
+"compound": "durable",
+"sources": [
+{
+"url": "https://www.e-craft.at/en/produkt/onewheel-pint-tire/onewheel-pint-tire",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://atomicev.co.nz/everything-to-know-about-onewheels/",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"rim_in": 0,
+"price_orig": 0,
+"price_usd": 0
+},
+"flags": [
+"price_converted_eur",
+"price_includes_vat"
+],
+"images": [
+{
+"url": "https://www.e-craft.at/media/dd/f5/73/1706199537/16220.jpg",
+"page": "https://www.e-craft.at/en/produkt/onewheel-pint-tire/onewheel-pint-tire",
+"kind": "product"
+}
+],
+"notes": "The original smooth tire of the Onewheel Pint boards, for a 6 inch hub motor. Its strongly rounded profile makes the board turn easily. The shop calls the rubber especially durable. The size name says 10.5 inches across.",
+"work_notes": "Nominal size is 10.5 inches, so nominal_in is left empty. No measured size, weight or pressure is published. The shop price includes 20 % Austrian VAT. The maker lists it at 70 USD, read in a search result only.",
+"price_orig": 119.95,
+"price_currency_orig": "EUR",
+"price_date": "2026-12-24",
+"price_route": "card",
+"price_usd": 129.55,
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"n_fields": 2
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 1,
+"missing": [
+"measured size",
+"weight",
+"load",
+"pressure"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.e-craft.at/en/produkt/onewheel-pint-tire/onewheel-pint-tire",
+"w": 411,
+"h": 438,
+"src": "photos/7b2e15ea91801a16.webp",
+"credit": "e-craft.at product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: measured size, weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Price converted from another currency.",
+"The price includes sales tax."
+],
+"fame": 98,
+"co": "Future Motion (Onewheel)"
+},
+{
 "id": "green_line_10x2_0",
 "vendor": "Green Line",
 "name": "10x2.0",
@@ -20766,63 +21101,820 @@
 "fame": 0
 },
 {
+"id": "hoosier_a35_31_4_5_5",
 "vendor": "Hoosier",
-"name": "R55 4.5/10-5",
+"name": "A35 31/4.5-5",
+"family": "A35",
+"country": "US",
 "seller_role": "maker",
+"size": "31/4.5-5",
+"size_alt": "31.0/4.5-5",
 "category": "unknown",
 "use": "kart",
-"family": "R55",
-"country": "US",
-"size": "4.5/10-5",
-"size_alt": "10x4.50-5",
 "tread": "slick",
 "construction": null,
-"compound": "R55",
-"flags": [
-"converted_units"
+"OD_mm": 260.0,
+"width_mm": 140.0,
+"rim_in": 5.0,
+"rim_width_mm": 139.7,
+"compound": "A35",
+"sources": [
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://web.archive.org/web/20251217211908/https://www.hoosiertire.com/tires/karting_and_quarter_midgets/faq/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
 ],
-"work_notes": "Item number 22149. Tubeless follows from the tire type; the catalogue does not say it. Diameter left empty: only an approximate 10 inches is published; the circumference gives about 259 mm.",
+"field_src": {
+"OD_mm": 0,
+"width_mm": 0,
+"rim_in": 0,
+"rim_width_mm": 0,
+"nominal_in": 0,
+"hardness_shoreA": 1
+},
+"flags": [
+"converted_units",
+"doubt:OD_mm the maker's web page says 9.9 inches (251 mm), which agrees better with the circumference",
+"doubt:hardness_shoreA the maker gives a cold durometer range without naming the scale",
+"midpoint_of_range:hardness_shoreA"
+],
 "specs_extra": [
 {
 "key": "circumference",
-"value": 812.8,
+"value": 787,
 "unit": "mm",
-"basis": "catalogue, approximate, 32 inches",
+"basis": "catalogue, approximate",
 "src": 0
 },
 {
 "key": "tread_width",
-"value": 108,
+"value": 114,
 "unit": "mm",
-"basis": "catalogue, 4.25 inches",
+"basis": "catalogue",
 "src": 0
 }
 ],
-"notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. The lowest-numbered of Hoosier's four dry compounds in this size; lower numbers are normally softer. Made in the USA. Hoosier lists it as about 10 inches across, 5.5 inches wide and 32 inches around (which works out at about 259 mm across), item 22149.",
-"width_mm": 139.7,
-"rim_in": 5.0,
-"rim_width_mm": 127.0,
+"notes": "The smallest of Hoosier's slicks for small oval racers, on a 5 inch rim. The first number is the distance around in inches, not the diameter. The maker recommends a rim 5 to 6 inches wide.",
+"work_notes": "Item number 15031, Hoosier 2027 catalogue, metric edition. The diameter is the maker's approximate figure. The catalogue does not say tubeless.  Hardness published as 54 to 56.",
 "nominal_in": 10.0,
+"hardness_shoreA": 55.0,
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"width_to_OD": 0.538,
+"n_fields": 6
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed",
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed, image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"Outer diameter is doubtful: the maker's web page says 9.9 inches (251 mm), which agrees better with the circumference.",
+"Rubber hardness is doubtful: the maker gives a cold durometer range without naming the scale.",
+"Rubber hardness is the middle of a published range."
+],
+"fame": 62,
+"co": "Hoosier"
+},
+{
+"id": "hoosier_a35_32_4_5_5",
+"vendor": "Hoosier",
+"name": "A35 32/4.5-5",
+"family": "A35",
+"country": "US",
+"seller_role": "maker",
+"size": "32/4.5-5",
+"size_alt": "32.0/4.5-5",
+"category": "unknown",
+"use": "kart",
+"tread": "slick",
+"construction": null,
+"OD_mm": 260.0,
+"width_mm": 140.0,
+"rim_in": 5.0,
+"rim_width_mm": 139.7,
+"compound": "A35",
+"sources": [
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://web.archive.org/web/20251217211908/https://www.hoosiertire.com/tires/karting_and_quarter_midgets/faq/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://jj-motorsports.com/32-0-4-5-5-a35-qm-left-tire-hoo15032a35/",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://thefloatlife.com/products/mte-5-hub-xr-compatible",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
 "field_src": {
+"OD_mm": 0,
+"width_mm": 0,
+"rim_in": 0,
+"rim_width_mm": 0,
+"nominal_in": 0,
+"hardness_shoreA": 1,
+"price_orig": 2
+},
+"flags": [
+"converted_units",
+"doubt:hardness_shoreA the maker gives a cold durometer range without naming the scale",
+"midpoint_of_range:hardness_shoreA",
+"read_in_search_result:fits"
+],
+"specs_extra": [
+{
+"key": "circumference",
+"value": 813,
+"unit": "mm",
+"basis": "catalogue, approximate",
+"src": 0
+},
+{
+"key": "tread_width",
+"value": 114,
+"unit": "mm",
+"basis": "catalogue",
+"src": 0
+}
+],
+"notes": "A slick for small oval racers, about 10 inches across, on a 5 inch rim. The first number is the distance around in inches, not the diameter. A board shop lists a Hoosier 32.0/4.5-5 as a fit on its 5 inch hub for the Onewheel Pint. The maker recommends a rim 5 to 6 inches wide.",
+"work_notes": "Item number 15032, Hoosier 2027 catalogue, metric edition. The diameter is the maker's approximate figure. The catalogue does not say tubeless.  Hardness published as 54 to 56. The dealer lists 2.10 lb, probably a shipping weight, so no weight is filed. The shop with the 5 inch hub does not name the compound; its page was read through the search tool only.",
+"nominal_in": 10.0,
+"hardness_shoreA": 55.0,
+"fits": "5 inch hub from The Float Life on the Onewheel Pint",
+"price_orig": 76.99,
+"price_currency_orig": "USD",
+"price_date": "2026-12-24",
+"price_route": "card",
+"images": [
+{
+"url": "https://cdn11.bigcommerce.com/s-bww8pl8b01/products/175321/images/208049/HOO15032A35__66326.1623460786.386.513.jpg",
+"page": "https://jj-motorsports.com/32-0-4-5-5-a35-qm-left-tire-hoo15032a35/",
+"kind": "product"
+}
+],
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"width_to_OD": 0.538,
+"n_fields": 6
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://jj-motorsports.com/32-0-4-5-5-a35-qm-left-tire-hoo15032a35/",
+"w": 386,
+"h": 290,
+"src": "photos/8d65f255251c3d85.webp",
+"credit": "jj-motorsports.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 4 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"Rubber hardness is doubtful: the maker gives a cold durometer range without naming the scale.",
+"Rubber hardness is the middle of a published range.",
+"The list of scooters it fits was read in search results, because the page could not be opened."
+],
+"fame": 62,
+"co": "Hoosier"
+},
+{
+"id": "hoosier_a35_ny1_33_5_6",
+"vendor": "Hoosier",
+"name": "A35 NY1 33/5-6",
+"family": "A35",
+"country": "US",
+"seller_role": "maker",
+"size": "33/5-6",
+"size_alt": "33.0/5.0-6",
+"category": "unknown",
+"use": "kart",
+"tread": "slick",
+"construction": null,
+"OD_mm": 267.0,
+"width_mm": 159.0,
+"rim_in": 6.0,
+"rim_width_mm": 152.4,
+"compound": "A35",
+"sources": [
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://web.archive.org/web/20251217211908/https://www.hoosiertire.com/tires/karting_and_quarter_midgets/faq/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"width_mm": 0,
+"rim_in": 0,
+"rim_width_mm": 0,
+"hardness_shoreA": 1
+},
+"flags": [
+"converted_units",
+"doubt:hardness_shoreA the maker gives a cold durometer range without naming the scale",
+"midpoint_of_range:hardness_shoreA"
+],
+"specs_extra": [
+{
+"key": "circumference",
+"value": 842,
+"unit": "mm",
+"basis": "catalogue, approximate",
+"src": 0
+},
+{
+"key": "tread_width",
+"value": 114,
+"unit": "mm",
+"basis": "catalogue",
+"src": 0
+}
+],
+"notes": "A medium-hard slick for small oval racers on a 6 inch rim, the same size as Hoosier's slick for one-wheeled electric boards. The maker recommends a rim 6 to 6.5 inches wide.",
+"work_notes": "Item number 15325, Hoosier 2027 catalogue, metric edition. The diameter is the maker's approximate figure. The catalogue does not say tubeless.  Nominal size is 10.5 inches, so nominal_in is left empty; the published diameter is 267 mm (10.5 inches). Hardness published as 54 to 56.",
+"hardness_shoreA": 55.0,
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"width_to_OD": 0.596,
+"n_fields": 5
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed",
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed, image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"Rubber hardness is doubtful: the maker gives a cold durometer range without naming the scale.",
+"Rubber hardness is the middle of a published range."
+],
+"fame": 62,
+"co": "Hoosier"
+},
+{
+"id": "hoosier_a35_sh_32_4_5_5",
+"vendor": "Hoosier",
+"name": "A35 SH 32/4.5-5",
+"family": "A35",
+"country": "US",
+"seller_role": "maker",
+"size": "32/4.5-5 SH",
+"size_alt": "32.0/4.5-5 SH",
+"category": "unknown",
+"use": "kart",
+"tread": "slick",
+"construction": null,
+"OD_mm": 260.0,
+"width_mm": 140.0,
+"rim_in": 5.0,
+"rim_width_mm": 139.7,
+"compound": "A35",
+"sources": [
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://web.archive.org/web/20251217211908/https://www.hoosiertire.com/tires/karting_and_quarter_midgets/faq/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"width_mm": 0,
+"rim_in": 0,
+"rim_width_mm": 0,
+"nominal_in": 0,
+"hardness_shoreA": 1
+},
+"flags": [
+"converted_units",
+"doubt:OD_mm the maker's web page says 10 inches (254 mm), which agrees better with the circumference",
+"doubt:hardness_shoreA the maker gives a cold durometer range without naming the scale",
+"midpoint_of_range:hardness_shoreA"
+],
+"specs_extra": [
+{
+"key": "circumference",
+"value": 800,
+"unit": "mm",
+"basis": "catalogue, approximate",
+"src": 0
+},
+{
+"key": "tread_width",
+"value": 114,
+"unit": "mm",
+"basis": "catalogue",
+"src": 0
+}
+],
+"notes": "A slightly smaller-around version of Hoosier's 32/4.5-5 slick for small oval racers, on a 5 inch rim. The maker recommends a rim 5 to 6 inches wide.",
+"work_notes": "Item number 15033, Hoosier 2027 catalogue, metric edition. The diameter is the maker's approximate figure. The catalogue does not say tubeless.  Hardness published as 54 to 56.",
+"nominal_in": 10.0,
+"hardness_shoreA": 55.0,
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"width_to_OD": 0.538,
+"n_fields": 6
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed",
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed, image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"Outer diameter is doubtful: the maker's web page says 10 inches (254 mm), which agrees better with the circumference.",
+"Rubber hardness is doubtful: the maker gives a cold durometer range without naming the scale.",
+"Rubber hardness is the middle of a published range."
+],
+"fame": 62,
+"co": "Hoosier"
+},
+{
+"id": "hoosier_a40_slick_10_5x5_6",
+"vendor": "Hoosier",
+"name": "A40 slick 10.5x5-6",
+"family": "A40",
+"country": "US",
+"seller_role": "maker",
+"size": "10.5x5-6",
+"size_alt": "10.5x5.0-6",
+"category": "unknown",
+"use": "kart",
+"tread": "slick",
+"construction": null,
+"OD_mm": 267.0,
+"width_mm": 168.0,
+"rim_in": 6.0,
+"rim_width_mm": 165.1,
+"compound": "A40",
+"sources": [
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://web.archive.org/web/20251217211908/https://www.hoosiertire.com/tires/karting_and_quarter_midgets/faq/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"width_mm": 0,
+"rim_in": 0,
+"rim_width_mm": 0,
+"hardness_shoreA": 1
+},
+"flags": [
+"converted_units",
+"doubt:hardness_shoreA the maker gives a cold durometer range without naming the scale",
+"midpoint_of_range:hardness_shoreA"
+],
+"specs_extra": [
+{
+"key": "circumference",
+"value": 832,
+"unit": "mm",
+"basis": "catalogue, approximate",
+"src": 0
+},
+{
+"key": "tread_width",
+"value": 121,
+"unit": "mm",
+"basis": "catalogue",
+"src": 0
+}
+],
+"notes": "A medium-hard go-kart slick for a 6 inch rim, the firmer version of the soft slick that Onewheel Pint riders use. The maker recommends a rim 6.5 (dirt) or 6 to 6.5 (asphalt) inches wide.",
+"work_notes": "Item number 15500, Hoosier 2027 catalogue, metric edition. The diameter is the maker's approximate figure. The catalogue does not say tubeless. The asphalt table lists the same item on a 6 inch wide rim: 159 mm wide, 842 mm around. Nominal size is 10.5 inches, so nominal_in is left empty; the published diameter is 267 mm (10.5 inches). Hardness published as 55 to 57.",
+"hardness_shoreA": 56.0,
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"width_to_OD": 0.629,
+"n_fields": 5
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed",
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed, image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"Rubber hardness is doubtful: the maker gives a cold durometer range without naming the scale.",
+"Rubber hardness is the middle of a published range."
+],
+"fame": 62,
+"co": "Hoosier"
+},
+{
+"id": "hoosier_d10_32_4_5_5",
+"vendor": "Hoosier",
+"name": "D10 32/4.5-5",
+"family": "D10",
+"country": "US",
+"seller_role": "maker",
+"size": "32/4.5-5",
+"size_alt": "32.0/4.5-5",
+"category": "unknown",
+"use": "kart",
+"tread": "slick",
+"construction": null,
+"OD_mm": 260.0,
+"width_mm": 140.0,
+"rim_in": 5.0,
+"rim_width_mm": 139.7,
+"compound": "D10",
+"sources": [
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://thefloatlife.com/products/mte-5-hub-xr-compatible",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"OD_mm": 0,
 "width_mm": 0,
 "rim_in": 0,
 "rim_width_mm": 0,
 "nominal_in": 0
 },
-"sources": [
+"flags": [
+"converted_units",
+"read_in_search_result:notes"
+],
+"specs_extra": [
 {
-"url": "https://hoosiertirecatalog.com/products/karting-quarter-midget/",
-"kind": "catalog",
-"accessed": "2026-12-23",
-"drop": "claude_n_zperformance2_20261223"
+"key": "circumference",
+"value": 813,
+"unit": "mm",
+"basis": "catalogue, approximate",
+"src": 0
+},
+{
+"key": "tread_width",
+"value": 114,
+"unit": "mm",
+"basis": "catalogue",
+"src": 0
 }
 ],
-"images": [],
-"id": "hoosier_r55_4_5_10_5",
+"notes": "The softest Hoosier slick on file for a 5 inch rim, made for small racers on dirt. A board shop lists a Hoosier 32.0/4.5-5 as a fit on its 5 inch hub for the Onewheel Pint. The shop does not name the compound. The maker recommends a rim 5 to 6 inches wide.",
+"work_notes": "Item number 11032, Hoosier 2027 catalogue, metric edition. The diameter is the maker's approximate figure. The catalogue does not say tubeless. ",
+"nominal_in": 10.0,
 "drops": [
-"claude_n_zperformance2_20261223"
+"claude_n_zz-hub-tires_20261224"
 ],
 "derived": {
+"width_to_OD": 0.538,
+"n_fields": 5
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed",
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed, image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"The description rests on search results, because the page could not be opened."
+],
+"fame": 62,
+"co": "Hoosier"
+},
+{
+"id": "hoosier_d10_33_5_6",
+"vendor": "Hoosier",
+"name": "D10 33/5-6",
+"family": "D10",
+"country": "US",
+"seller_role": "maker",
+"size": "33/5-6",
+"size_alt": "33.0/5.0-6",
+"category": "unknown",
+"use": "kart",
+"tread": "slick",
+"construction": null,
+"OD_mm": 267.0,
+"width_mm": 159.0,
+"rim_in": 6.0,
+"rim_width_mm": 152.4,
+"compound": "D10",
+"sources": [
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"width_mm": 0,
+"rim_in": 0,
+"rim_width_mm": 0
+},
+"flags": [
+"converted_units"
+],
+"specs_extra": [
+{
+"key": "circumference",
+"value": 842,
+"unit": "mm",
+"basis": "catalogue, approximate",
+"src": 0
+},
+{
+"key": "tread_width",
+"value": 114,
+"unit": "mm",
+"basis": "catalogue",
+"src": 0
+}
+],
+"notes": "A very soft slick for small racers on dirt, on a 6 inch rim, the same size as Hoosier's slick for one-wheeled electric boards. The maker recommends a rim 6 to 6.5 inches wide.",
+"work_notes": "Item number 11175, Hoosier 2027 catalogue, metric edition. The diameter is the maker's approximate figure. The catalogue does not say tubeless.  Nominal size is 10.5 inches, so nominal_in is left empty; the published diameter is 267 mm (10.5 inches).",
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"width_to_OD": 0.596,
 "n_fields": 4
 },
 "rank": 0,
@@ -20857,7 +21949,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: measured size, weight, load, pressure."
+"note": "Not published: weight, load, pressure."
 },
 {
 "k": "checked",
@@ -20868,6 +21960,479 @@
 ],
 "doubts": [
 "Converted from imperial units."
+],
+"fame": 62,
+"co": "Hoosier"
+},
+{
+"id": "hoosier_d20a_slick_10_5x5_6",
+"vendor": "Hoosier",
+"name": "D20A slick 10.5x5-6",
+"family": "D20A",
+"country": "US",
+"seller_role": "maker",
+"size": "10.5x5-6",
+"size_alt": "10.5x5.0-6",
+"category": "unknown",
+"use": "kart",
+"tread": "slick",
+"construction": null,
+"OD_mm": 267.0,
+"width_mm": 168.0,
+"rim_in": 6.0,
+"rim_width_mm": 165.1,
+"compound": "D20A",
+"sources": [
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://web.archive.org/web/20251217211908/https://www.hoosiertire.com/tires/karting_and_quarter_midgets/faq/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://trailwheel.com/pint-pint-x-px-tire-guide/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"width_mm": 0,
+"rim_in": 0,
+"rim_width_mm": 0,
+"hardness_shoreA": 1
+},
+"flags": [
+"converted_units",
+"doubt:hardness_shoreA the maker gives a cold durometer range without naming the scale",
+"midpoint_of_range:hardness_shoreA"
+],
+"specs_extra": [
+{
+"key": "circumference",
+"value": 832,
+"unit": "mm",
+"basis": "catalogue, approximate",
+"src": 0
+},
+{
+"key": "tread_width",
+"value": 121,
+"unit": "mm",
+"basis": "catalogue",
+"src": 0
+}
+],
+"notes": "A soft go-kart slick for a 6 inch rim that riders also use on the Onewheel Pint and Pint X. A Pint tire guide lists it as a fit with a slightly wider, more stable footprint than the original tire. The maker recommends a rim 6.5 inches wide.",
+"work_notes": "Item number 11325, Hoosier 2027 catalogue, metric edition. The diameter is the maker's approximate figure. The catalogue does not say tubeless.  Nominal size is 10.5 inches, so nominal_in is left empty; the published diameter is 267 mm (10.5 inches). Hardness published as 43 to 46. The guide gives 42 for the hardness of this compound.",
+"hardness_shoreA": 44.5,
+"fits": "Onewheel Pint, Pint X",
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"width_to_OD": 0.629,
+"n_fields": 5
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed",
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 3 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed, image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"Rubber hardness is doubtful: the maker gives a cold durometer range without naming the scale.",
+"Rubber hardness is the middle of a published range."
+],
+"fame": 62,
+"co": "Hoosier"
+},
+{
+"id": "hoosier_monoride_slick_10_5x5_6_eb1",
+"vendor": "Hoosier",
+"name": "MonoRide slick 10.5x5-6 EB1",
+"family": "MonoRide",
+"country": "US",
+"seller_role": "maker",
+"size": "10.5x5-6",
+"size_alt": "33/5-6",
+"category": "tubeless",
+"use": "street_performance",
+"tread": "slick",
+"construction": null,
+"OD_mm": 267.0,
+"width_mm": 159.0,
+"rim_in": 6.0,
+"rim_width_mm": 152.4,
+"compound": "EB1",
+"sources": [
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://trailwheel.com/pint-pint-x-px-tire-guide/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"width_mm": 0,
+"rim_in": 0,
+"rim_width_mm": 0
+},
+"flags": [
+"converted_units",
+"doubt:category these board hubs run tubeless; the maker does not print it"
+],
+"specs_extra": [
+{
+"key": "circumference",
+"value": 842,
+"unit": "mm",
+"basis": "catalogue, approximate",
+"src": 0
+},
+{
+"key": "tread_width",
+"value": 114,
+"unit": "mm",
+"basis": "catalogue",
+"src": 0
+}
+],
+"notes": "Hoosier's own tire for one-wheeled electric boards, a smooth slick for a 6 inch hub. The Onewheel Pint takes Hoosier tires of this size, according to a Pint tire guide. The rubber sits toward the soft end of the maker's scale. The maker recommends a rim 6 to 6.5 inches wide.",
+"work_notes": "Item number 12325, Hoosier 2027 catalogue, metric edition. The diameter is the maker's approximate figure. The catalogue does not say tubeless.  Nominal size is 10.5 inches, so nominal_in is left empty; the published diameter is 267 mm (10.5 inches). The guide lists the D20A version of the same size.",
+"fits": "Onewheel Pint, Pint X",
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"width_to_OD": 0.596,
+"n_fields": 4
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"Its kind is doubtful: these board hubs run tubeless; the maker does not print it."
+],
+"fame": 112,
+"co": "Hoosier"
+},
+{
+"id": "hoosier_monoride_treaded_5_10_5_6_eb1",
+"vendor": "Hoosier",
+"name": "MonoRide treaded 5/10.5-6 EB1",
+"family": "MonoRide",
+"country": "US",
+"seller_role": "maker",
+"size": "5/10.5-6",
+"size_alt": "5.0/10.5-6",
+"category": "tubeless",
+"use": "street_performance",
+"tread": "street",
+"construction": null,
+"OD_mm": 267.0,
+"width_mm": 146.0,
+"rim_in": 6.0,
+"rim_width_mm": 120.6,
+"compound": "EB1",
+"sources": [
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"width_mm": 0,
+"rim_in": 0,
+"rim_width_mm": 0
+},
+"flags": [
+"converted_units",
+"doubt:OD_mm the published circumference works out at about 273 mm, a little over 10.6 inches",
+"doubt:category these board hubs run tubeless; the maker does not print it"
+],
+"specs_extra": [
+{
+"key": "circumference",
+"value": 857,
+"unit": "mm",
+"basis": "catalogue, approximate",
+"src": 0
+},
+{
+"key": "tread_width",
+"value": 114,
+"unit": "mm",
+"basis": "catalogue",
+"src": 0
+}
+],
+"notes": "Hoosier's treaded tire for one-wheeled electric boards with a 6 inch hub, with a road-style pattern that also works on trails. It wants a narrower rim than the slick. The maker recommends a rim 4.75 inches wide.",
+"work_notes": "Item number 12505, Hoosier 2027 catalogue, metric edition. The diameter is the maker's approximate figure. The catalogue does not say tubeless.  Nominal size is 10.5 inches, so nominal_in is left empty; the published diameter is 267 mm (10.5 inches).",
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"width_to_OD": 0.547,
+"n_fields": 4
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"Outer diameter is doubtful: the published circumference works out at about 273 mm, a little over 10.6 inches.",
+"Its kind is doubtful: these board hubs run tubeless; the maker does not print it."
+],
+"fame": 112,
+"co": "Hoosier"
+},
+{
+"vendor": "Hoosier",
+"name": "R55 4.5/10-5",
+"seller_role": "maker",
+"category": "unknown",
+"use": "kart",
+"family": "R55",
+"country": "US",
+"size": "4.5/10-5",
+"size_alt": "10x4.50-5",
+"tread": "slick",
+"construction": null,
+"compound": "R55",
+"flags": [
+"converted_units",
+"doubt:OD_mm approximate in the catalogue; the circumference works out at about 259 mm"
+],
+"work_notes": "Item number 22149. Tubeless follows from the tire type; the catalogue does not say it. Diameter left empty: only an approximate 10 inches is published; the circumference gives about 259 mm.",
+"specs_extra": [
+{
+"key": "circumference",
+"value": 812.8,
+"unit": "mm",
+"basis": "catalogue, approximate, 32 inches",
+"src": 0
+},
+{
+"key": "tread_width",
+"value": 108,
+"unit": "mm",
+"basis": "catalogue, 4.25 inches",
+"src": 0
+}
+],
+"notes": "A go-kart front tire for a 5 inch kart rim, much wider than a scooter tire, so it does not fit a normal scooter wheel. The lowest-numbered of Hoosier's four dry compounds in this size; lower numbers are normally softer. Made in the USA. Hoosier lists it as about 10 inches across, 5.5 inches wide and 32 inches around (which works out at about 259 mm across), item 22149.",
+"width_mm": 139.7,
+"rim_in": 5.0,
+"rim_width_mm": 127.0,
+"nominal_in": 10.0,
+"field_src": {
+"width_mm": 0,
+"rim_in": 0,
+"rim_width_mm": 0,
+"nominal_in": 0,
+"OD_mm": 1
+},
+"sources": [
+{
+"url": "https://hoosiertirecatalog.com/products/karting-quarter-midget/",
+"kind": "catalog",
+"accessed": "2026-12-23",
+"drop": "claude_n_zperformance2_20261223"
+},
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"images": [],
+"id": "hoosier_r55_4_5_10_5",
+"drops": [
+"claude_n_zperformance2_20261223",
+"claude_n_zz-hub-tires_20261224"
+],
+"OD_mm": 254.0,
+"filled_by": {
+"OD_mm": "claude_n_zz-hub-tires_20261224"
+},
+"derived": {
+"width_to_OD": 0.55,
+"n_fields": 5
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed",
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed, image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"Outer diameter is doubtful: approximate in the catalogue; the circumference works out at about 259 mm."
 ],
 "fame": 62,
 "co": "Hoosier"
@@ -20887,7 +22452,10 @@
 "compound": "R60B",
 "flags": [
 "converted_units",
-"doubt:price_orig"
+"doubt:OD_mm approximate in the catalogue; the circumference works out at about 259 mm",
+"doubt:hardness_shoreA the maker gives a cold durometer range without naming the scale",
+"doubt:price_orig",
+"midpoint_of_range:hardness_shoreA"
 ],
 "work_notes": "Item number 22150. Tubeless follows from the tire type; the catalogue does not say it. Diameter left empty: only an approximate 10 inches is published; the circumference gives about 259 mm.",
 "specs_extra": [
@@ -20918,7 +22486,9 @@
 "rim_in": 0,
 "rim_width_mm": 0,
 "nominal_in": 0,
-"price_orig": 1
+"price_orig": 1,
+"OD_mm": 3,
+"hardness_shoreA": 2
 },
 "sources": [
 {
@@ -20932,6 +22502,18 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_zperformance2_20261223"
+},
+{
+"url": "https://web.archive.org/web/20251217211908/https://www.hoosiertire.com/tires/karting_and_quarter_midgets/faq/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
 }
 ],
 "images": [],
@@ -20939,10 +22521,18 @@
 "price_date": "2026-12-23",
 "id": "hoosier_r60b_4_5_10_5",
 "drops": [
-"claude_n_zperformance2_20261223"
+"claude_n_zperformance2_20261223",
+"claude_n_zz-hub-tires_20261224"
 ],
+"OD_mm": 254.0,
+"filled_by": {
+"OD_mm": "claude_n_zz-hub-tires_20261224",
+"hardness_shoreA": "claude_n_zz-hub-tires_20261224"
+},
+"hardness_shoreA": 61.0,
 "derived": {
-"n_fields": 4
+"width_to_OD": 0.55,
+"n_fields": 6
 },
 "rank": 0,
 "tier": "T5",
@@ -20952,7 +22542,129 @@
 "tubeless or tubed",
 "image"
 ],
-"checked": false,
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 4 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed, image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"Outer diameter is doubtful: approximate in the catalogue; the circumference works out at about 259 mm.",
+"Rubber hardness is doubtful: the maker gives a cold durometer range without naming the scale.",
+"Price is doubtful.",
+"Rubber hardness is the middle of a published range."
+],
+"fame": 62,
+"co": "Hoosier"
+},
+{
+"id": "hoosier_r60b_enduro_4_5_10_5_6",
+"vendor": "Hoosier",
+"name": "R60B enduro 4.5/10.5-6",
+"family": "R60B",
+"country": "US",
+"seller_role": "maker",
+"size": "4.5/10.5-6",
+"size_alt": "10.5x4.5-6",
+"category": "unknown",
+"use": "kart",
+"tread": "slick",
+"construction": null,
+"OD_mm": 267.0,
+"width_mm": 140.0,
+"rim_in": 6.0,
+"rim_width_mm": 127.0,
+"compound": "R60B",
+"sources": [
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://web.archive.org/web/20251217211908/https://www.hoosiertire.com/tires/karting_and_quarter_midgets/faq/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"width_mm": 0,
+"rim_in": 0,
+"rim_width_mm": 0,
+"hardness_shoreA": 1
+},
+"flags": [
+"converted_units",
+"doubt:OD_mm the published circumference works out at about 273 mm, a little over 10.6 inches",
+"doubt:hardness_shoreA the maker gives a cold durometer range without naming the scale",
+"midpoint_of_range:hardness_shoreA"
+],
+"specs_extra": [
+{
+"key": "circumference",
+"value": 857,
+"unit": "mm",
+"basis": "catalogue, approximate",
+"src": 0
+},
+{
+"key": "tread_width",
+"value": 111,
+"unit": "mm",
+"basis": "catalogue",
+"src": 0
+}
+],
+"notes": "A firm endurance go-kart slick for a 6 inch rim, close in size to the 10.5x4.5-6 tire of the Onewheel Pint. No fit on a board hub is confirmed. The maker recommends a rim 5 to 6 inches wide.",
+"work_notes": "Item number 22450, Hoosier 2027 catalogue, metric edition. The diameter is the maker's approximate figure. The catalogue does not say tubeless.  Nominal size is 10.5 inches, so nominal_in is left empty; the published diameter is 267 mm (10.5 inches). Hardness published as 60 to 62. The FAQ calls this compound R60B-CIK in this size.",
+"hardness_shoreA": 61.0,
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"width_to_OD": 0.524,
+"n_fields": 5
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed",
+"image"
+],
+"checked": true,
 "progress": [
 {
 "k": "found",
@@ -20976,19 +22688,20 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: measured size, weight, load, pressure."
+"note": "Not published: weight, load, pressure."
 },
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [
 "Converted from imperial units.",
-"Price is doubtful."
+"Outer diameter is doubtful: the published circumference works out at about 273 mm, a little over 10.6 inches.",
+"Rubber hardness is doubtful: the maker gives a cold durometer range without naming the scale.",
+"Rubber hardness is the middle of a published range."
 ],
 "fame": 62,
 "co": "Hoosier"
@@ -21007,7 +22720,10 @@
 "construction": null,
 "compound": "R70",
 "flags": [
-"converted_units"
+"converted_units",
+"doubt:OD_mm approximate in the catalogue; the circumference works out at about 259 mm",
+"doubt:hardness_shoreA the maker gives a cold durometer range without naming the scale",
+"midpoint_of_range:hardness_shoreA"
 ],
 "work_notes": "Item number 22155. Tubeless follows from the tire type; the catalogue does not say it. Diameter left empty: only an approximate 10 inches is published; the circumference gives about 259 mm.",
 "specs_extra": [
@@ -21035,7 +22751,9 @@
 "width_mm": 0,
 "rim_in": 0,
 "rim_width_mm": 0,
-"nominal_in": 0
+"nominal_in": 0,
+"OD_mm": 2,
+"hardness_shoreA": 1
 },
 "sources": [
 {
@@ -21043,15 +22761,35 @@
 "kind": "catalog",
 "accessed": "2026-12-23",
 "drop": "claude_n_zperformance2_20261223"
+},
+{
+"url": "https://web.archive.org/web/20251217211908/https://www.hoosiertire.com/tires/karting_and_quarter_midgets/faq/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
 }
 ],
 "images": [],
 "id": "hoosier_r70_4_5_10_5",
 "drops": [
-"claude_n_zperformance2_20261223"
+"claude_n_zperformance2_20261223",
+"claude_n_zz-hub-tires_20261224"
 ],
+"OD_mm": 254.0,
+"filled_by": {
+"OD_mm": "claude_n_zz-hub-tires_20261224",
+"hardness_shoreA": "claude_n_zz-hub-tires_20261224"
+},
+"hardness_shoreA": 67.0,
 "derived": {
-"n_fields": 4
+"width_to_OD": 0.55,
+"n_fields": 6
 },
 "rank": 0,
 "tier": "T5",
@@ -21067,7 +22805,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -21085,7 +22823,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: measured size, weight, load, pressure."
+"note": "Not published: weight, load, pressure."
 },
 {
 "k": "checked",
@@ -21095,7 +22833,10 @@
 }
 ],
 "doubts": [
-"Converted from imperial units."
+"Converted from imperial units.",
+"Outer diameter is doubtful: approximate in the catalogue; the circumference works out at about 259 mm.",
+"Rubber hardness is doubtful: the maker gives a cold durometer range without naming the scale.",
+"Rubber hardness is the middle of a published range."
 ],
 "fame": 62,
 "co": "Hoosier"
@@ -21114,7 +22855,8 @@
 "construction": null,
 "compound": "R80",
 "flags": [
-"converted_units"
+"converted_units",
+"doubt:OD_mm approximate in the catalogue; the circumference works out at about 259 mm"
 ],
 "work_notes": "Item number 22180. Tubeless follows from the tire type; the catalogue does not say it. Diameter left empty: only an approximate 10 inches is published; the circumference gives about 259 mm.",
 "specs_extra": [
@@ -21142,7 +22884,8 @@
 "width_mm": 0,
 "rim_in": 0,
 "rim_width_mm": 0,
-"nominal_in": 0
+"nominal_in": 0,
+"OD_mm": 1
 },
 "sources": [
 {
@@ -21150,15 +22893,27 @@
 "kind": "catalog",
 "accessed": "2026-12-23",
 "drop": "claude_n_zperformance2_20261223"
+},
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
 }
 ],
 "images": [],
 "id": "hoosier_r80_4_5_10_5",
 "drops": [
-"claude_n_zperformance2_20261223"
+"claude_n_zperformance2_20261223",
+"claude_n_zz-hub-tires_20261224"
 ],
+"OD_mm": 254.0,
+"filled_by": {
+"OD_mm": "claude_n_zz-hub-tires_20261224"
+},
 "derived": {
-"n_fields": 4
+"width_to_OD": 0.55,
+"n_fields": 5
 },
 "rank": 0,
 "tier": "T5",
@@ -21174,7 +22929,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -21192,7 +22947,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: measured size, weight, load, pressure."
+"note": "Not published: weight, load, pressure."
 },
 {
 "k": "checked",
@@ -21202,7 +22957,137 @@
 }
 ],
 "doubts": [
-"Converted from imperial units."
+"Converted from imperial units.",
+"Outer diameter is doubtful: approximate in the catalogue; the circumference works out at about 259 mm."
+],
+"fame": 62,
+"co": "Hoosier"
+},
+{
+"id": "hoosier_w3_rain_5_10_5_6",
+"vendor": "Hoosier",
+"name": "W3 rain 5/10.5-6",
+"family": "W3",
+"country": "US",
+"seller_role": "maker",
+"size": "5/10.5-6",
+"size_alt": "5.0/10.5-6",
+"category": "unknown",
+"use": "kart",
+"tread": "street",
+"construction": null,
+"OD_mm": 267.0,
+"width_mm": 146.0,
+"rim_in": 6.0,
+"rim_width_mm": 120.6,
+"compound": "W3",
+"sources": [
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://web.archive.org/web/20251217211908/https://www.hoosiertire.com/tires/karting_and_quarter_midgets/faq/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://benbucklerboards.com.au/products/hoosier-tires",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"OD_mm": 0,
+"width_mm": 0,
+"rim_in": 0,
+"rim_width_mm": 0,
+"hardness_shoreA": 1
+},
+"flags": [
+"converted_units",
+"doubt:OD_mm the published circumference works out at about 273 mm, a little over 10.6 inches",
+"doubt:hardness_shoreA the maker gives a cold durometer range without naming the scale",
+"midpoint_of_range:hardness_shoreA",
+"read_in_search_result:notes"
+],
+"specs_extra": [
+{
+"key": "circumference",
+"value": 857,
+"unit": "mm",
+"basis": "catalogue, approximate",
+"src": 0
+},
+{
+"key": "tread_width",
+"value": 114,
+"unit": "mm",
+"basis": "catalogue",
+"src": 0
+}
+],
+"notes": "A soft rain tire for racing karts with a 6 inch rim. Its deep road-style grooves suit wet pavement. An Australian board shop sells a Hoosier wet tire of this size for the Onewheel Pint. The maker recommends a rim 4.75 inches wide.",
+"work_notes": "Item number 22505, Hoosier 2027 catalogue, metric edition. The diameter is the maker's approximate figure. The catalogue does not say tubeless.  Nominal size is 10.5 inches, so nominal_in is left empty; the published diameter is 267 mm (10.5 inches). Hardness published as 45 to 47. The FAQ calls this compound WET-CIK in this size. The shop page itself refused; the fit was read in the search result.",
+"hardness_shoreA": 46.0,
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"width_to_OD": 0.547,
+"n_fields": 5
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed",
+"image"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 3 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed, image."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units.",
+"Outer diameter is doubtful: the published circumference works out at about 273 mm, a little over 10.6 inches.",
+"Rubber hardness is doubtful: the maker gives a cold durometer range without naming the scale.",
+"Rubber hardness is the middle of a published range.",
+"The description rests on search results, because the page could not be opened."
 ],
 "fame": 62,
 "co": "Hoosier"
@@ -21221,7 +23106,11 @@
 "construction": null,
 "compound": "WET",
 "flags": [
-"converted_units"
+"converted_units",
+"doubt:OD_mm approximate in the catalogue; the circumference works out at about 260 mm",
+"doubt:hardness_shoreA the maker gives a cold durometer range without naming the scale",
+"midpoint_of_range:hardness_shoreA",
+"read_in_search_result:fits"
 ],
 "work_notes": "Item number 22405. Tubeless follows from the tire type; the catalogue does not say it. Diameter left empty: only an approximate 10 inches is published; the circumference gives about 260 mm.",
 "specs_extra": [
@@ -21249,7 +23138,9 @@
 "width_mm": 0,
 "rim_in": 0,
 "rim_width_mm": 0,
-"nominal_in": 0
+"nominal_in": 0,
+"OD_mm": 2,
+"hardness_shoreA": 1
 },
 "sources": [
 {
@@ -21257,31 +23148,72 @@
 "kind": "catalog",
 "accessed": "2026-12-23",
 "drop": "claude_n_zperformance2_20261223"
+},
+{
+"url": "https://web.archive.org/web/20251217211908/https://www.hoosiertire.com/tires/karting_and_quarter_midgets/faq/",
+"kind": "product",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://www.hoosiertire.com/hubfs/26-0040_HOO_Spec-Cat_2027_metric_digital.pdf",
+"kind": "catalog",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://thefloatlife.com/products/mte-5-hub-xr-compatible",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
 }
 ],
-"images": [],
+"images": [
+{
+"url": "https://www.hoosiertire.com/hubfs/Tires%20(Sized)/KART-RAIN-FRONT--22405WET_5x5_15_sized.png",
+"page": "https://www.hoosiertire.com/tires/karting-quarter-midget",
+"kind": "product"
+}
+],
 "id": "hoosier_wet_4_5_10_5",
 "drops": [
-"claude_n_zperformance2_20261223"
+"claude_n_zperformance2_20261223",
+"claude_n_zz-hub-tires_20261224"
 ],
+"OD_mm": 254.0,
+"filled_by": {
+"OD_mm": "claude_n_zz-hub-tires_20261224",
+"hardness_shoreA": "claude_n_zz-hub-tires_20261224"
+},
+"hardness_shoreA": 44.0,
+"fits": "5 inch hub from The Float Life on the Onewheel Pint",
 "derived": {
-"n_fields": 4
+"width_to_OD": 0.525,
+"n_fields": 6
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
 "level": 0,
 "missing": [
-"tubeless or tubed",
-"image"
+"tubeless or tubed"
 ],
 "checked": true,
+"photos": [
+{
+"page": "https://www.hoosiertire.com/tires/karting-quarter-midget",
+"w": 400,
+"h": 400,
+"src": "photos/de55d2ea5484dd20.webp",
+"credit": "hoosiertire.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -21293,13 +23225,13 @@
 "k": "specs",
 "label": "Key specs",
 "state": "part",
-"note": "Missing: tubeless or tubed, image."
+"note": "Missing: tubeless or tubed."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: measured size, weight, load, pressure."
+"note": "Not published: weight, load, pressure."
 },
 {
 "k": "checked",
@@ -21309,7 +23241,11 @@
 }
 ],
 "doubts": [
-"Converted from imperial units."
+"Converted from imperial units.",
+"Outer diameter is doubtful: approximate in the catalogue; the circumference works out at about 260 mm.",
+"Rubber hardness is doubtful: the maker gives a cold durometer range without naming the scale.",
+"Rubber hardness is the middle of a published range.",
+"The list of scooters it fits was read in search results, because the page could not be opened."
 ],
 "fame": 62,
 "co": "Hoosier"
@@ -31783,6 +33719,129 @@
 ],
 "fame": 76,
 "co": "LeCont"
+},
+{
+"id": "maxxis_ht3_10_5x4_50_6",
+"vendor": "Maxxis",
+"name": "HT3 10.5x4.50-6",
+"family": "HT3",
+"country": "TW",
+"seller_role": "maker",
+"size": "10.5x4.50-6",
+"size_alt": "4.50-6",
+"category": "unknown",
+"use": "kart",
+"tread": "slick",
+"rim_in": 6.0,
+"rim_width_mm": 165.1,
+"sources": [
+{
+"url": "https://pittalks.com/go-kart-tire-size-chart/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://jj-motorsports.com/maxxis-ht3-4-50-x-6-blue/",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"rim_in": 0,
+"rim_width_mm": 0,
+"price_orig": 1,
+"tread_depth_mm": 0
+},
+"flags": [
+"converted_units"
+],
+"images": [
+{
+"url": "https://cdn11.bigcommerce.com/s-bww8pl8b01/products/213880/images/227845/dlht34506__04484.1627742216.386.513.jpg",
+"page": "https://jj-motorsports.com/maxxis-ht3-4-50-x-6-blue/",
+"kind": "product"
+}
+],
+"specs_extra": [
+{
+"key": "circumference",
+"value": 825.5,
+"unit": "mm",
+"basis": "size chart, 32.5 inches",
+"src": 0
+}
+],
+"notes": "A go-kart oval-racing slick for a 6 inch rim, listed for dry tracks. Its size name matches the Onewheel Pint tire, but the chart measures it on a rim 6.5 inches wide and no fit on a board hub is confirmed.",
+"work_notes": "Chart item 86104. Rim 6.5 inches wide, tread depth 0.040 inch in the chart. Nominal size is 10.5 inches, so nominal_in is left empty. The dealer lists every kart tire at 2.00 lb, a placeholder, so no weight is filed.",
+"price_orig": 65.0,
+"price_currency_orig": "USD",
+"price_date": "2026-12-24",
+"price_route": "card",
+"maker": "Cheng Shin (CST)",
+"tread_depth_mm": 1.0,
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"n_fields": 3
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://jj-motorsports.com/maxxis-ht3-4-50-x-6-blue/",
+"w": 386,
+"h": 290,
+"src": "photos/dbb6cee35c174245.webp",
+"credit": "jj-motorsports.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: measured size, weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units."
+],
+"fame": 76,
+"co": "Maxxis"
 },
 {
 "vendor": "Maxxis",
@@ -46555,6 +48614,103 @@
 "co": "ULIP"
 },
 {
+"id": "unilli_slick_10_5x4_50_6",
+"vendor": "Unilli",
+"name": "Slick 10.5x4.50-6",
+"family": "Slick",
+"country": null,
+"seller_role": "maker",
+"size": "10.5x4.50-6",
+"category": "unknown",
+"use": "kart",
+"tread": "slick",
+"rim_in": 6.0,
+"sources": [
+{
+"url": "https://www.gopowersports.com/10-5-x-4-50-6-unilli-slick-tire/",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"rim_in": 0,
+"price_orig": 0
+},
+"flags": [],
+"images": [
+{
+"url": "https://cdn11.bigcommerce.com/s-q7337/images/stencil/original/products/1718/3987/DSC_0008__18499.1706303821.jpg",
+"page": "https://www.gopowersports.com/10-5-x-4-50-6-unilli-slick-tire/",
+"kind": "product"
+}
+],
+"notes": "A low-cost go-kart slick for a 6 inch rim. The shop says it fits rims 4, 5 and 6.5 inches wide and gives 10.5 inches across and 4.5 inches wide. No fit on a board hub is confirmed.",
+"work_notes": "The shop sizes are the size name in inches, so no millimetres are filed. Shop part KDUNI4.5; list price 41.95, sale price 30.95. The shop lists 2 lb, probably a shipping weight, so no weight is filed.",
+"price_orig": 41.95,
+"price_currency_orig": "USD",
+"price_date": "2026-12-24",
+"price_route": "card",
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"n_fields": 1
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.gopowersports.com/10-5-x-4-50-6-unilli-slick-tire/",
+"w": 1000,
+"h": 927,
+"src": "photos/b1a7f14bc4d959c1.webp",
+"credit": "gopowersports.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: measured size, weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"fame": 20
+},
+{
 "vendor": "Vega",
 "name": "AWM all-weather 10x4.60-5",
 "seller_role": "maker",
@@ -47258,6 +49414,247 @@
 }
 ],
 "doubts": [],
+"fame": 76,
+"co": "Vega"
+},
+{
+"id": "vega_mcm_10_5x4_50_6",
+"vendor": "Vega",
+"name": "MCM 10.5x4.50-6",
+"family": "MCM",
+"country": "IT",
+"seller_role": "maker",
+"size": "10.5x4.50-6",
+"size_alt": "4.50-6",
+"category": "unknown",
+"use": "kart",
+"tread": "slick",
+"rim_in": 6.0,
+"rim_width_mm": 165.1,
+"sources": [
+{
+"url": "https://pittalks.com/go-kart-tire-size-chart/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://jj-motorsports.com/vega-mcm-tire-white-4-50-x-6/",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"rim_in": 0,
+"rim_width_mm": 0,
+"price_orig": 1
+},
+"flags": [
+"converted_units"
+],
+"images": [
+{
+"url": "https://cdn11.bigcommerce.com/s-bww8pl8b01/products/213868/images/227833/dlmbm4506__16609.1627739061.386.513.jpg",
+"page": "https://jj-motorsports.com/vega-mcm-tire-white-4-50-x-6/",
+"kind": "product"
+}
+],
+"specs_extra": [
+{
+"key": "circumference",
+"value": 825.5,
+"unit": "mm",
+"basis": "size chart, 32.5 inches",
+"src": 0
+}
+],
+"notes": "A go-kart oval-racing slick with a medium compound for a 6 inch rim, marked in white. Its size name matches the Onewheel Pint tire, but the chart measures it on a rim 6.5 inches wide and no fit on a board hub is confirmed.",
+"work_notes": "Chart item MCM 450-6. Rim 6.5 inches wide, tread depth 0.050 or 0.060 inch in the chart. Nominal size is 10.5 inches, so nominal_in is left empty. The dealer lists every kart tire at 2.00 lb, a placeholder, so no weight is filed.",
+"price_orig": 109.95,
+"price_currency_orig": "USD",
+"price_date": "2026-12-24",
+"price_route": "card",
+"compound": "medium",
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"n_fields": 2
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://jj-motorsports.com/vega-mcm-tire-white-4-50-x-6/",
+"w": 386,
+"h": 290,
+"src": "photos/f7ec757ce443e8cc.webp",
+"credit": "jj-motorsports.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: measured size, weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units."
+],
+"fame": 76,
+"co": "Vega"
+},
+{
+"id": "vega_mcs_10_5x4_50_6",
+"vendor": "Vega",
+"name": "MCS 10.5x4.50-6",
+"family": "MCS",
+"country": "IT",
+"seller_role": "maker",
+"size": "10.5x4.50-6",
+"size_alt": "4.50-6",
+"category": "unknown",
+"use": "kart",
+"tread": "slick",
+"rim_in": 6.0,
+"rim_width_mm": 165.1,
+"sources": [
+{
+"url": "https://pittalks.com/go-kart-tire-size-chart/",
+"kind": "press",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+},
+{
+"url": "https://jj-motorsports.com/vega-mcs-yellow-tire-4-50-x-6/",
+"kind": "store",
+"accessed": "2026-12-24",
+"drop": "claude_n_zz-hub-tires_20261224"
+}
+],
+"field_src": {
+"rim_in": 0,
+"rim_width_mm": 0,
+"price_orig": 1
+},
+"flags": [
+"converted_units"
+],
+"images": [
+{
+"url": "https://cdn11.bigcommerce.com/s-bww8pl8b01/products/213872/images/227837/dlmcs4506__38615.1627740267.386.513.jpg",
+"page": "https://jj-motorsports.com/vega-mcs-yellow-tire-4-50-x-6/",
+"kind": "product"
+}
+],
+"specs_extra": [
+{
+"key": "circumference",
+"value": 825.5,
+"unit": "mm",
+"basis": "size chart, 32.5 inches",
+"src": 0
+}
+],
+"notes": "A go-kart oval-racing slick for a 6 inch rim, marked in yellow. Its size name matches the Onewheel Pint tire, but the chart measures it on a rim 6.5 inches wide and no fit on a board hub is confirmed.",
+"work_notes": "Chart item MCS 450-6. Rim 6.5 inches wide, tread depth 0.050 or 0.060 inch in the chart. Nominal size is 10.5 inches, so nominal_in is left empty. The dealer lists every kart tire at 2.00 lb, a placeholder, so no weight is filed.",
+"price_orig": 92.95,
+"price_currency_orig": "USD",
+"price_date": "2026-12-24",
+"price_route": "card",
+"drops": [
+"claude_n_zz-hub-tires_20261224"
+],
+"derived": {
+"n_fields": 2
+},
+"rank": 0,
+"tier": "T5",
+"agree": [],
+"level": 0,
+"missing": [
+"tubeless or tubed"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://jj-motorsports.com/vega-mcs-yellow-tire-4-50-x-6/",
+"w": 386,
+"h": 290,
+"src": "photos/a237875b13c2a8a1.webp",
+"credit": "jj-motorsports.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "part",
+"note": "Missing: tubeless or tubed."
+},
+{
+"k": "deep",
+"label": "Full specs",
+"state": "none",
+"note": "Not published: measured size, weight, load, pressure."
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Converted from imperial units."
+],
 "fame": 76,
 "co": "Vega"
 },

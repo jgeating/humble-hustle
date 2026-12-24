@@ -1,6 +1,6 @@
 {
 "built": "2026-12-23",
-"n": 260,
+"n": 274,
 "note": "Already ingested. Same vendor + name merges; fill every 'missing' field the maker publishes.",
 "records": [
 {
@@ -89,7 +89,6 @@
 "width_mm",
 "length_mm",
 "hand_dof",
-"reach_mm",
 "payload_total_kg",
 "reach_height_mm"
 ]
@@ -305,7 +304,6 @@
 "payload_kg",
 "payload_total_kg",
 "reach_height_mm",
-"battery_Wh",
 "price_usd"
 ]
 },
@@ -321,8 +319,7 @@
 "reach_mm",
 "payload_kg",
 "payload_total_kg",
-"reach_height_mm",
-"battery_Wh"
+"reach_height_mm"
 ]
 },
 {
@@ -338,7 +335,6 @@
 "payload_kg",
 "payload_total_kg",
 "reach_height_mm",
-"battery_Wh",
 "price_usd"
 ]
 },
@@ -420,6 +416,18 @@
 "reach_height_mm",
 "battery_Wh",
 "runtime_h",
+"price_usd"
+]
+},
+{
+"id": "casbot_02",
+"vendor": "CASBOT",
+"name": "CASBOT 02",
+"category": "humanoid_legs",
+"missing": [
+"reach_mm",
+"payload_total_kg",
+"reach_height_mm",
 "price_usd"
 ]
 },
@@ -862,6 +870,26 @@
 ]
 },
 {
+"id": "honor_d1",
+"vendor": "HONOR",
+"name": "D1",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"arm_dof",
+"dof",
+"hand_dof",
+"reach_mm",
+"payload_kg",
+"payload_total_kg",
+"reach_height_mm",
+"battery_Wh",
+"runtime_h",
+"price_usd"
+]
+},
+{
 "id": "humanoid_hmnd_01_alpha_bipedal",
 "vendor": "Humanoid",
 "name": "HMND 01 Alpha Bipedal",
@@ -870,6 +898,24 @@
 "width_mm",
 "length_mm",
 "arm_dof",
+"hand_dof",
+"reach_mm",
+"payload_kg",
+"reach_height_mm",
+"battery_Wh",
+"price_usd"
+]
+},
+{
+"id": "ihmc_alex",
+"vendor": "IHMC",
+"name": "Alex",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"arm_dof",
+"dof",
 "hand_dof",
 "reach_mm",
 "payload_kg",
@@ -1129,6 +1175,21 @@
 ]
 },
 {
+"id": "lumos_robotics_lus_2",
+"vendor": "Lumos Robotics",
+"name": "LUS 2",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"hand_dof",
+"payload_total_kg",
+"reach_height_mm",
+"speed_mps",
+"price_usd"
+]
+},
+{
 "id": "magiclab_magicbot_gen1",
 "vendor": "MagicLab",
 "name": "MagicBot Gen1",
@@ -1182,6 +1243,39 @@
 "speed_mps",
 "battery_Wh",
 "price_usd"
+]
+},
+{
+"id": "matrix_robotics_matrix_1",
+"vendor": "Matrix Robotics",
+"name": "MATRIX-1",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"arm_dof",
+"dof",
+"reach_mm",
+"payload_total_kg",
+"reach_height_mm",
+"price_usd"
+]
+},
+{
+"id": "menlo_asimov_1",
+"vendor": "Menlo Research",
+"name": "Asimov 1",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"arm_dof",
+"hand_dof",
+"reach_mm",
+"payload_total_kg",
+"reach_height_mm",
+"speed_mps",
+"runtime_h"
 ]
 },
 {
@@ -1447,6 +1541,22 @@
 ]
 },
 {
+"id": "robros_igris_c",
+"vendor": "ROBROS",
+"name": "IGRIS-C",
+"category": "humanoid_legs",
+"missing": [
+"width_mm",
+"length_mm",
+"reach_mm",
+"payload_kg",
+"reach_height_mm",
+"speed_mps",
+"runtime_h",
+"price_usd"
+]
+},
+{
 "id": "softbank_robotics_nao6",
 "vendor": "SoftBank Robotics",
 "name": "NAO6",
@@ -1687,7 +1797,6 @@
 "arm_dof",
 "reach_mm",
 "battery_Wh",
-"runtime_h",
 "price_usd"
 ]
 },
@@ -1723,7 +1832,6 @@
 "payload_total_kg",
 "reach_height_mm",
 "speed_mps",
-"battery_Wh",
 "price_usd"
 ]
 },
@@ -1837,8 +1945,7 @@
 "missing": [
 "hand_dof",
 "payload_total_kg",
-"reach_height_mm",
-"speed_mps"
+"reach_height_mm"
 ]
 },
 {
@@ -2026,9 +2133,31 @@
 "width_mm",
 "length_mm",
 "reach_mm",
+"payload_total_kg",
+"reach_height_mm",
+"price_usd"
+]
+},
+{
+"id": "xiaomi_cyberone_v2",
+"vendor": "Xiaomi",
+"name": "CyberOne V2",
+"category": "humanoid_legs",
+"missing": [
+"height_mm",
+"width_mm",
+"length_mm",
+"mass_kg",
+"arm_dof",
+"dof",
+"hand_dof",
+"reach_mm",
 "payload_kg",
 "payload_total_kg",
 "reach_height_mm",
+"speed_mps",
+"battery_Wh",
+"runtime_h",
 "price_usd"
 ]
 },
@@ -2093,7 +2222,6 @@
 "missing": [
 "width_mm",
 "length_mm",
-"reach_mm",
 "payload_total_kg",
 "speed_mps",
 "battery_Wh",
@@ -2121,7 +2249,6 @@
 "category": "humanoid_wheels",
 "missing": [
 "hand_dof",
-"reach_mm",
 "payload_total_kg",
 "reach_height_mm"
 ]
@@ -2145,6 +2272,24 @@
 ]
 },
 {
+"id": "astribot_t1",
+"vendor": "Astribot",
+"name": "T1",
+"category": "humanoid_wheels",
+"missing": [
+"width_mm",
+"length_mm",
+"arm_dof",
+"hand_dof",
+"reach_mm",
+"payload_total_kg",
+"reach_height_mm",
+"speed_mps",
+"battery_Wh",
+"runtime_h"
+]
+},
+{
 "id": "cmu_herb",
 "vendor": "Carnegie Mellon",
 "name": "HERB",
@@ -2154,6 +2299,15 @@
 "payload_total_kg",
 "reach_height_mm",
 "runtime_h",
+"price_usd"
+]
+},
+{
+"id": "casbot_w1",
+"vendor": "CASBOT",
+"name": "CASBOT W1",
+"category": "humanoid_wheels",
+"missing": [
 "price_usd"
 ]
 },
@@ -2529,6 +2683,18 @@
 ]
 },
 {
+"id": "lumos_robotics_mos_2",
+"vendor": "Lumos Robotics",
+"name": "MOS 2",
+"category": "humanoid_wheels",
+"missing": [
+"hand_dof",
+"reach_mm",
+"payload_kg",
+"price_usd"
+]
+},
+{
 "id": "magiclab_magicbot_d1",
 "vendor": "MagicLab",
 "name": "MagicBot D1",
@@ -2581,8 +2747,6 @@
 "missing": [
 "payload_total_kg",
 "reach_height_mm",
-"speed_mps",
-"battery_Wh",
 "price_usd"
 ]
 },
@@ -2726,8 +2890,7 @@
 "reach_mm",
 "payload_kg",
 "payload_total_kg",
-"reach_height_mm",
-"battery_Wh"
+"reach_height_mm"
 ]
 },
 {
@@ -2844,6 +3007,22 @@
 "hand_dof",
 "payload_kg",
 "speed_mps",
+"battery_Wh",
+"price_usd"
+]
+},
+{
+"id": "ugo_pro",
+"vendor": "ugo",
+"name": "ugo Pro",
+"category": "humanoid_wheels",
+"missing": [
+"dof",
+"hand_dof",
+"reach_mm",
+"payload_kg",
+"payload_total_kg",
+"reach_height_mm",
 "battery_Wh",
 "price_usd"
 ]
@@ -2973,6 +3152,22 @@
 ]
 },
 {
+"id": "wirobotics_allex_02",
+"vendor": "WIRobotics",
+"name": "ALLEX-02",
+"category": "humanoid_wheels",
+"missing": [
+"width_mm",
+"length_mm",
+"reach_mm",
+"payload_total_kg",
+"reach_height_mm",
+"battery_Wh",
+"runtime_h",
+"price_usd"
+]
+},
+{
 "id": "x_square_robot_quanta_x2",
 "vendor": "X Square Robot",
 "name": "Quanta X2",
@@ -2993,6 +3188,23 @@
 "length_mm",
 "payload_total_kg",
 "reach_height_mm",
+"price_usd"
+]
+},
+{
+"id": "zerith_h1",
+"vendor": "Zerith",
+"name": "H1",
+"category": "humanoid_wheels",
+"missing": [
+"height_mm",
+"width_mm",
+"length_mm",
+"mass_kg",
+"hand_dof",
+"reach_mm",
+"payload_total_kg",
+"battery_Wh",
 "price_usd"
 ]
 },
@@ -3359,7 +3571,6 @@
 "category": "wheeled_arm",
 "missing": [
 "length_mm",
-"reach_mm",
 "payload_total_kg",
 "reach_height_mm",
 "battery_Wh"

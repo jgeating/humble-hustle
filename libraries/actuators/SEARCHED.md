@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-165 drops · 18 searchable spaces, 2 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+167 drops · 19 searchable spaces, 2 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -10,6 +10,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 |---|---|---|---|---|---|---|---|---|
 | over 200 N*m output torque | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-22 | 55 | 29 | 145 | no |
 | round2-actuators | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-22 | 76 | 1 | 22 | no |
+| actuators-checked | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 228 | 1 | 6 | no |
 | aliexpress-makers | searched | 3 | claude-subagent, claude-subagent (claude-opus-5-5) | 2026-12-16 | 61 | 32 | 57 | no |
 | region-eu-us-other | searched | 17 | chatgpt, claude-subagent, gemini | 2026-12-12 | 435 | 259 | 552 | no |
 | alibaba-mic | searched | 16 | chatgpt, claude-subagent, gemini | 2026-12-13 | 454 | 110 | 1063 | no |
@@ -23,7 +24,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | trade-shows | searched | 21 | chatgpt, claude-subagent, claude-subagent (claude-opus-5-5), gemini | 2026-12-15 | 757 | 230 | 492 | no |
 | open-boms | searched | 21 | chatgpt, claude-subagent, gemini | 2026-12-13 | 712 | 267 | 492 | no |
 | servo-class | searched | 25 | chatgpt, claude-subagent, gemini | 2026-12-13 | 885 | 194 | 609 | no |
-| completeness | searched | 53 | chatgpt, claude, claude-subagent, claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), gemini | 2026-12-22 | 4220 | 2070 | 1252 | no |
+| completeness | searched | 54 | chatgpt, claude, claude-subagent, claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), gemini | 2026-12-24 | 4305 | 2070 | 1252 | no |
 | cn-b2b-portals | exhausted | 17 | chatgpt, claude-subagent, gemini | 2026-12-09 | 442 | 326 | 28 | yes |
 | public-procurement | exhausted | 15 | chatgpt, claude-subagent, gemini | 2026-12-08 | 301 | 310 | 14 | yes |
 | cn-taobao | unsearchable | 6 | claude-subagent, gemini | 2026-12-02 | 36 | 43 | 0 | no |
@@ -396,19 +397,19 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | hannovermesse.de | www.hannovermesse.de/de/product/... detail page: HTTP 500 (search pages work, HM 2026 lists no longer online, 2027 list partial) | 2026-12-03, 2026-12-15 | 2 |
 | haozhihs.com | haozhihs.com/show.php?id=814: HTTP 403 to urllib/curl (direct spec PNG fetched cleanly) | 2026-11-29, 2026-12-02 | 2 |
 | haozhihs.net | T-housing drawing did not render. A–J, P and Q table symbols remain undimensioned by axis. | 2026-12-03 | 1 |
-| harmonicdrive.de | not refused by the site; exceeds the 10 MB WebFetch limit | 2026-12-04, 2026-12-13, 2026-12-14 | 3 |
-| harmonicdrive.net | 25s timeout; resolved via fha-c-miniature-spec-sheet-24v_0909.pdf | 2026-11-26, 2026-11-30, 2026-12-02, 2026-12-13, 2026-12-22 | 6 |
+| harmonicdrive.de | harmonicdrive.de ED_FHA_C_mini PDF: address now answers 404; the current catalogue was used instead | 2026-12-04, 2026-12-13, 2026-12-14, 2026-12-24 | 4 |
+| harmonicdrive.net | 25s timeout; resolved via fha-c-miniature-spec-sheet-24v_0909.pdf | 2026-11-26, 2026-11-30, 2026-12-02, 2026-12-13, 2026-12-22, 2026-12-24 | 7 |
 | harmonicdrive.partcommunity.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | harmony-motor.com | Hosted reader returned no readable document. | 2026-12-07 | 1 |
 | hc360.com | hc360.com: curl DNS error (rc=6) | 2026-11-30, 2026-12-02, 2026-12-05 | 3 |
-| hds.co.jp | HTTP 404 Not Found (Harmonic Drive Systems JP) | 2026-11-28, 2026-12-02 | 2 |
+| hds.co.jp | HTTP 404 Not Found (Harmonic Drive Systems JP) | 2026-11-28, 2026-12-02, 2026-12-24 | 3 |
 | hexfellow.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | higenrnm.com | Direct JS/SPA catalog endpoint partially unscrapable without headless click-through; 18 models recovered from inline script object | 2026-11-27, 2026-12-02, 2026-12-13 | 3 |
 | hightorque.cn | www.hightorque.cn/download: HTTP 404 | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02 | 4 |
 | hirobotmap.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | hiteccs.com | Product page inaccessible through hosted reader. | 2026-12-07 | 1 |
 | hitecrcd.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
-| hiwin.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04, 2026-12-12 | 2 |
+| hiwin.co.jp | hiwin.co.jp 20240827 PDF: 404; the current r3 PDF was used instead | 2026-12-04, 2026-12-12, 2026-12-24 | 3 |
 | hiwin.tw | HTTP Error 403: Forbidden | 2026-11-27, 2026-12-02 | 2 |
 | hiwinvnno1.blogspot.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | hiwonder.com | HTTP Error 429: Too Many Requests | 2026-11-27, 2026-12-01, 2026-12-02 | 3 |
@@ -457,6 +458,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | iqmotion.readthedocs.io | iqmotion.readthedocs.io: WebFetch DNS failure | 2026-12-12 | 1 |
 | irex.nikkan.co.jp | irex.nikkan.co.jp   Exhibitor/report paths return 403 Forbidden. | 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-06, 2026-12-07 | 5 |
 | iris.santannapisa.it | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
+| irlock.com | HTTP 429, not retried | 2026-12-24 | 1 |
 | irrobotweb.cafe24.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | it.servotecnica.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | item.taobao.com | (official Taobao links from lkmotor.cn): login wall, CNY prices not read | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02 | 4 |
@@ -556,7 +558,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | manuzoid.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | map.finhot.fun | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | marutsu.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| maxongroup.com | HTTP 403 Forbidden (Maxon HEJ PDFs recovered directly via zj-motor mirror) | 2026-11-28, 2026-12-02, 2026-12-22 | 3 |
+| maxongroup.com | HTTP 403 Forbidden (Maxon HEJ PDFs recovered directly via zj-motor mirror) | 2026-11-28, 2026-12-02, 2026-12-22, 2026-12-24 | 5 |
 | me.buaa.edu.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | mechacube.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | med.hqu.edu.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -570,6 +572,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | micro-semiconductor.sg | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | microduck-robot.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | micronixmotor.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| mikrocontroller.net | a browser check instead of the PDF, left | 2026-12-24 | 1 |
 | minishop.gmarket.co.kr | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | miraipick.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | mjbots.com | HTTP Error 429: Too Many Requests | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-22 | 8 |
@@ -611,6 +614,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | ntsaler.en.made-in-china.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | oa.upm.es | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
 | oddityrc.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| odriverobotics.com | HTTP 429, not retried | 2026-12-24 | 1 |
 | offthegridsun.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | oldwp.robu.in | oldwp.robu.in: WebFetch DNS failure (outside session allowlist) | 2026-12-12 | 1 |
 | omnicstech.github.io | omnicstech.github.io: WebFetch DNS failure | 2026-12-12 | 1 |
@@ -702,7 +706,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | robotis-emanual.aidil.dev | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotis-shop-en.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotis.com | (XM430/XH430 Moment of Inertia.pdf), no=718 (XM540/XH540), no=2005 (DYNAMIXEL-PH Moment of Inertia.pdf), no=2006 (DYNAMIXEL-PM): www.robotis | 2026-12-13 | 1 |
-| robotis.us | Previously rate-limited HTTP 429; left unretried | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-06 | 9 |
+| robotis.us | Previously rate-limited HTTP 429; left unretried | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-06, 2026-12-24 | 10 |
 | robotisproshop.cart.fc2.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotkingdom.com.tw | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotonomous.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -734,7 +738,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | savox.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
 | sbb.co.kr | SSL certificate verification failed (self-signed chain) | 2026-11-27, 2026-12-02 | 2 |
 | schaeffler-engineering.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| schaeffler.com | WebFetch DNS failure (host outside session network allowlist) | 2026-12-04, 2026-12-06 | 2 |
+| schaeffler.com | www.schaeffler.com: HTTP 403 on the humanoid robot page; stopped | 2026-12-04, 2026-12-06, 2026-12-24 | 3 |
 | schunk.com | HTTP 404 Not Found | 2026-11-28, 2026-12-02 | 2 |
 | sciengine.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
 | scribd.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-30, 2026-12-02, 2026-12-13 | 3 |
@@ -756,7 +760,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | shop.jw-tech.eu | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | shop.movella.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | shop.odriverobotics.com | HTTP 429, stopped | 2026-12-22 | 1 |
-| shop.unitree.com | HTTP Error 429: Too Many Requests | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02 | 6 |
+| shop.unitree.com | HTTP Error 429: Too Many Requests | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02, 2026-12-24 | 7 |
 | shop.vaxor-motor.cn | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
 | shopactuators.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | shophebi.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -792,11 +796,12 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | store.foxtech.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | store.hightorque.cn | HTTP 429 rate-limited; resolved via official hightorque.cn/product?id=2938 and spec PNG | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02 | 6 |
 | store.leadshine.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-30, 2026-12-02 | 2 |
-| store.tmotor.com | HTTP 403; used the maker drone site uav-en.tmotor.com | 2026-12-22 | 1 |
+| store.tmotor.com | refused in earlier rounds, not asked | 2026-12-22, 2026-12-24 | 2 |
 | store.trossenrobotics.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | sumitomodrive.com | sumitomodrive.com: HTTP 403 | 2026-12-14 | 1 |
 | support.fftai.com | support.fftai.com: HTTP 404 on the GR-1, GR-2 and GR-3 pages | 2026-12-22 | 1 |
 | support.industry.siemens.com | HTTP 403 | 2026-12-22 | 1 |
+| support.unitree.com | support.unitree.com: HTTP 567 (page refused) | 2026-12-24 | 1 |
 | sv.seamotioncontrol.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | switch-science.com | HTTP 429 | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-04, 2026-12-13 | 6 |
 | synapticon.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -992,12 +997,12 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | gobilda.com | curl no connection (session network policy), one try each | 2026-12-01, 2026-12-02, 2026-12-08, 2026-12-11 | 4 |
 | goofish.com | not fetched; cloud session network policy blocks marketplace hosts (DNS failure / proxy 403, our policy, not the site); per caller no fetch  | 2026-11-27, 2026-11-28, 2026-11-29, 2026-12-02 | 5 |
 | hackaday.io | cloud network policy: DNS does not resolve in this session (WebFetch) | 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02 | 4 |
-| harmonicdrive.de | harmonicdrive.de: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13, 2026-12-14 | 3 |
-| harmonicdrive.net | www.harmonicdrive.net (RSF Mini.pdf, RSF-Bmini_manual.pdf, RSA-8_RSF-5-IDT_Brochure.pdf): proxy connect_rejected HTTP 403 | 2026-11-26, 2026-11-30, 2026-12-02, 2026-12-13, 2026-12-22 | 6 |
+| harmonicdrive.de | harmonicdrive.de: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13, 2026-12-14, 2026-12-24 | 4 |
+| harmonicdrive.net | www.harmonicdrive.net (RSF Mini.pdf, RSF-Bmini_manual.pdf, RSA-8_RSF-5-IDT_Brochure.pdf): proxy connect_rejected HTTP 403 | 2026-11-26, 2026-11-30, 2026-12-02, 2026-12-13, 2026-12-22, 2026-12-24 | 7 |
 | hcfa.cn | proxy HTTP 403 | 2026-12-13 | 1 |
 | higenrnm.com | (2026.04 'Smart Actuator for Humanoid' brochure listed in snippets): proxy HTTP 403 | 2026-11-27, 2026-12-02, 2026-12-13 | 3 |
 | hitecrcd.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
-| hiwin.co.jp | www.hiwin.co.jp, www.hiwin.tw, www.hiwin.com, www.hiwin.it (DRA_HIWIN 2022.pdf): proxy 403 / ENOTFOUND (session network policy) | 2026-12-04, 2026-12-12 | 2 |
+| hiwin.co.jp | www.hiwin.co.jp, www.hiwin.tw, www.hiwin.com, www.hiwin.it (DRA_HIWIN 2022.pdf): proxy 403 / ENOTFOUND (session network policy) | 2026-12-04, 2026-12-12, 2026-12-24 | 3 |
 | hiwonder.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-27, 2026-12-01, 2026-12-02 | 3 |
 | hlaboratories.com | WebFetch ENOTFOUND (session network policy, not refused by site) | 2026-12-07 | 1 |
 | huxiu.com | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-12-02, 2026-12-05 | 3 |
@@ -1043,7 +1048,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | robotics.zhinno.com | proxy HTTP 403 connect_rejected (session network policy) | 2026-12-04, 2026-12-13 | 2 |
 | roboticscenter.ai | WebFetch ENOTFOUND (session network policy) | 2026-12-04, 2026-12-07 | 2 |
 | roboticstomorrow.com | host does not resolve in this sandbox; not retried | 2026-12-02 | 1 |
-| robotis.us | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-06 | 9 |
+| robotis.us | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-06, 2026-12-24 | 10 |
 | robotopian.cn | www.robotopian.cn: proxy 502 Bad Gateway (host unreachable) | 2026-12-14 | 1 |
 | robotshop.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-06, 2026-12-13, 2026-12-22 | 11 |
 | s.taobao.com | and item.taobao.com: not fetched; cloud session network policy blocks marketplace hosts (DNS failure / proxy 403, our policy, not the site); | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-12-02 | 8 |
@@ -1054,7 +1059,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | servocity.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
 | servodatabase.com | WebFetch ENOTFOUND (session network policy) | 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-07, 2026-12-13 | 5 |
 | sgmechatronics.mycafe24.com | DNS ENOTFOUND (sandbox egress) | 2026-11-30, 2026-12-02 | 2 |
-| shop.unitree.com | cloud network policy: no connection | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02 | 6 |
+| shop.unitree.com | cloud network policy: no connection | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02, 2026-12-24 | 7 |
 | simplexitypd.com | host does not resolve in this sandbox; not retried. Per the tool hint, no further web hosts were fetched; every other number below came from | 2026-11-30, 2026-12-02 | 3 |
 | sinofaraday.com | sinofaraday.com: WebFetch DNS refusal (host outside this session's allowed network domains; cloud proxy policy) | 2026-12-03, 2026-12-11 | 2 |
 | sitodrive.com | sitodrive.com / www.sitodrive.com: proxy connect_rejected HTTP 403 | 2026-12-13 | 1 |
@@ -1107,6 +1112,11 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 ### round2-actuators (searched)
 
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-actuators_20261222**: 76 pages, 22 new records, saturated no. Second pass over the checker's list of missing famous names. EYOU, Hitec, Leaderdrive, Waveshare, Synapticon, Xiaomi and DAMIAO already have pictures on nearly every row; no new figures were sought for them.
+  Queries (1): see searched
+
+### actuators-checked (searched)
+
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-actuators-checked_20261224**: 228 pages, 6 new records, saturated no. Mostly a check of records on file against the makers own pages. Not reached: Harmonic Drive LLC and Systems SHA, FHA-C and integrated-driver rows (maker sites refuse or need a membership), Beckhoff (publishes only the ratio), Schaeffler (refused), and the EYOU PH series (no longer on the maker site). 205 records carry a correction after the second check.
   Queries (1): see searched
 
 ### aliexpress-makers (searched)
@@ -1582,6 +1592,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### completeness (searched)
 
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-motors-checked_20261224**: 85 pages, 0 new records, saturated no. A check of motors on file, not a search for new ones: 189 compared with the maker, 65 of them corrected.
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-actuators_20261222**: 560 pages, 223 new records, saturated no. Famous makers first: pictures and missing numbers for rows already on file, then missing series. CubeMars, RobStride, DAMIAO, HighTorque and Feetech ranges were compared with the makers' own current lists and hold no missing model. Westwood Robotics is on file twice for most models (ids westwood_* and westwood_robotics_*); they should be merged. The maker shown for Harmonic Drive SE rows is a Nanjing company taken from a lineage drop about Harmony-Motor; that link looks wrong.
   Queries (40): Schaeffler humanoid robot planetary gear actuator datasheet · Tesla Optimus rotary actuator specifications (2 searches EN, 1 CN) · Hyundai Mobis Boston Dynamics Atlas actuator specifications · Universal Robots joint size maximum torque · Genesis LiveDrive / Allient / Celera / Mobis humanoid actuator 2026 · Schaeffler quasi-direct drive actuator Hermes Award · LG AXIUM actuator CES 2026 · UBTECH servo joint actuator Walker torque · 1X Revo motor actuator torque density · Bosch Rexroth / Parker / Moog / Allient humanoid joint module · FAULHABER 9317 BXI G (faulhaber.com) · Fourier FSA 2.0 specifications · RomoDynamics ROMOMO RMM series · Nidec / Minebea / Denso / ebm-papst humanoid joint module · Unitree G1 joint motor N7520 N5020 W4010 M107 · Pollen Robotics Orbita specifications · myactuator.com sitemap, product and download pages; 2026 catalogue and V2, V4, QDD, RH, HM manuals · robotis.com product pages (Q, Y, P, XD, XH, XL, XC, XM, XW, MX, AX) · harmonicdrive.de product pages, Mechatronics catalogue, FHA-C, CHA, PMA, BDA engineering data · hds.co.jp rotary list and web viewer (FHA-C mini LW, FPA) · docs.hebi.us, hebirobotics.com · global.maxongroup.com · sensodrive.de · zeroerr.com · cubemars.com (all 25 geared product pages) · robstride.com and RobStride/Product_Information (2026-12-08 sheet) · ftservo.github.io wiki (170 models) · hightorquerobotics.com · damiaokeji.com model lists · unitree.com, unitreerobotics/unitree_rl_lab · Roboparty/ROMOMO and ROMOMO-edu · docs.ubtrobot.com · docs.pollen-robotics.com · lg.com robot actuator page · nsk.com, nskeurope.com · universal-robots.com joint torque articles · agibot.com X1 · igus.com · westwoodrobotics.io · faulhaber.com
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-motors_20261222**: 600 pages, 0 new records, saturated no. Seed list worked maker by maker; Siemens, Parker, Yaskawa, KDE, ABB, Nidec, Portescap, Johnson Electric, Hacker and Turnigy still empty or as before.

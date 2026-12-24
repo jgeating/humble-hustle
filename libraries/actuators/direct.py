@@ -115,6 +115,85 @@ def as_motors(direct, motors, key):
     return out, dup
 
 
+BASE_SKIP = {"id", "name", "vendor", "category", "gear", "ratio", "sources", "field_src", "flags", "supersedes", "specs_extra", "drops", "notes",
+             "work_notes", "images", "derived", "motor_ref", "agree", "tier", "price_alt", "superseded", "filled_by", "clears"}
+
+
+def fill_base(motors, drops):
+    """The motor base (drops/motors.json) takes what later drops say about its motors, matched by id: a corrected value
+    ("supersedes" names the review) replaces the old one, a blank is filled, anything else stays. Km and the figures of
+    merit follow the corrected numbers. Returns (motors touched, values corrected, values filled)."""
+    by, touched, fixed, filled = {m["id"]: m for m in motors}, set(), 0, 0
+    for d in drops:
+        for r in d.get("records") or []:
+            m = by.get(r.get("id"))
+            if m is None or not is_direct(r):
+                continue
+            sup, off = r.get("supersedes") or {}, len(m["sources"])
+            srcs = [dict(s, drop=d.get("drop")) if isinstance(s, dict) else {"url": str(s)} for s in r.get("sources") or []]
+            new = {}
+            for k, v in r.items():
+                if k in BASE_SKIP and k not in sup:
+                    continue
+                if k in sup and m.get(k) != v:
+                    m.setdefault("superseded", []).append({"field": k, "was": m.get(k), "by": d.get("drop"), "ref": sup[k]})
+                    new[k], fixed = v, fixed + 1
+                elif m.get(k) in (None, "", []) and v not in (None, "", []):
+                    new[k], filled = v, filled + 1
+            if "R_ohm" in new and r.get("R_basis"):
+                new["R_basis"] = r["R_basis"]
+            extra = r.get("specs_extra") or []
+            if not new and not extra:
+                continue
+            fs = r.get("field_src") or {}
+            m["sources"] += srcs
+            for k, v in new.items():
+                m[k] = v
+                m["field_src"].pop(k, None)
+                if isinstance(fs.get(k), int):
+                    m["field_src"][k] = fs[k] + off
+            have = {(e.get("key"), e.get("basis")) for e in m.get("specs_extra") or []}
+            for e in extra:
+                if (e.get("key"), e.get("basis")) not in have:
+                    m.setdefault("specs_extra", []).append(dict(e, src=e["src"] + off) if isinstance(e.get("src"), int) else e)
+            m["flags"] = sorted(set(m["flags"]) | {f for f in r.get("flags") or []})
+            _figures(m, new)
+            touched.add(m["id"])
+    return len(touched), fixed, filled
+
+
+def _figures(m, new):
+    """Km from the maker, else from the torque constant and resistance now on file; then what is worked out from it."""
+    own = next((e["value"] for e in m.get("specs_extra") or [] if e.get("key") == "motor_constant_Km" and "√W" in str(e.get("unit"))), None)
+    kt, R, kb, rb = m.get("Kt_motor_NmA"), m.get("R_ohm"), m.get("Kt_basis") or "", m.get("R_basis") or ""
+    calc = None
+    if kt and R and rb in ("LL", "phase") and kb in ("out_Arms", "out_Apk") and not any(DOUBTED.match(f) for f in m["flags"]):
+        calc = round(kt / ((1.5 if kb == "out_Arms" else 0.75) * (R if rb == "LL" else 2 * R)) ** 0.5, 4)
+    # A maker's printed Km is often its torque constant over the root of the resistance with the kind of ampere left unsaid (up to 22 %
+    # too high), so it fills a blank, with a flag, or follows a corrected winding; it never replaces a Km worked out on a stated basis.
+    moved = any(k in new and any(s["field"] == k for s in m.get("superseded") or []) for k in ("R_ohm", "Kt_motor_NmA", "Kv_rpm_per_V"))
+    kv = m.get("Kv_rpm_per_V")   # with no stated basis, the speed constant settles it: 60 / (2 pi KV sqrt(R line to line))
+    by_kv = round(9.549 / (kv * (R if rb != "phase" else 2 * R) ** 0.5), 4) if kv and R else None
+    best = calc or (by_kv if m.get("Km") else own)
+    if "Km" not in new and best and (not m.get("Km") or (moved and abs(best / m["Km"] - 1) > 0.12)):
+        if best is own:
+            m["flags"] = sorted(set(m["flags"]) | {"Km as the maker prints it: the kind of current behind it is not stated"})
+        if m.get("Km"):
+            m.setdefault("superseded", []).append({"field": "Km", "was": m["Km"], "by": "worked out again", "ref": "direct.fill_base"})
+        m["Km"] = float(f"{best:.4g}")
+        new["Km"] = m["Km"]
+    if new.keys() & {"Km", "mass_g", "OD_mm", "J_rotor_kgm2"}:
+        km, kg, r, j = m.get("Km"), (m.get("mass_g") or 0) / 1000, (m.get("OD_mm") or 0) / 2000, m.get("J_rotor_kgm2")
+        m["FoM1"] = round(km / (r * kg ** 0.5), 3) if km and kg and r else None
+        m["FoM2"] = round(km / j, 1) if km and j else None
+        m["FoM3"] = round(m["FoM1"] * m["FoM2"], 1) if m["FoM1"] and m["FoM2"] else None
+    if "Km" in new:   # the old cross-check was about the old number
+        m["km_check"] = {"status": None, "cls": ""}
+        m["flags"] = [f for f in m["flags"] if not f.startswith("Km check:")]
+    m["_buy"] = m["derived"].get("sourceability", 1)
+    m["derived"] = motorlib.derive(m)
+
+
 def merged_ledger(*ledgers):
     out = {"entries": [], "by_url": {}, "by_rid": {}}
     for lg in ledgers:

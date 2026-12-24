@@ -8,7 +8,7 @@ underscores and field names put into words, so a new flag code never reaches a r
 """
 import re
 
-FIELD = {"dof_captured": "number of joints recorded", "rate_hz": "sampling rate", "closing_time_s": "closing time", "R_ll_mohm": "winding resistance", "L_ll_uH": "winding inductance", "KV": "speed per volt (KV)", "Kt_Nm_A": "torque constant", "rpm_noload": "no-load speed", "rpm_rated": "rated speed", "I_rated_A": "rated current",
+FIELD = {"axle": "axle", "backdrivable": "whether it can be pushed back", "dof_captured": "number of joints recorded", "rate_hz": "sampling rate", "closing_time_s": "closing time", "R_ll_mohm": "winding resistance", "L_ll_uH": "winding inductance", "KV": "speed per volt (KV)", "Kt_Nm_A": "torque constant", "rpm_noload": "no-load speed", "rpm_rated": "rated speed", "I_rated_A": "rated current",
          "I_peak_A": "peak current", "I_cont_A": "continuous current", "I_cont_cooled_A": "continuous current with cooling", "I_basis": "whether current is rms or peak", "I_cont_condition": "the cooling the current needs", "P_rated_W": "rated power", "P_cont_W": "continuous power",
          "P_peak_W": "peak power", "V_nom": "voltage", "V_max": "highest voltage", "V_min": "lowest voltage", "axle_mm": "axle size", "axle_width_mm": "axle length", "width_mm": "width", "stator_width_mm": "stator length", "phase_wire_mm2": "wire size", "temp_max_C": "highest temperature",
          "tire": "the tire", "motor_OD_mm": "motor diameter",
@@ -79,6 +79,10 @@ def _cap(s):
 
 RULES = [  # (pattern on the whole flag, sentence maker from the match)
     # hub motors and grippers, fourth round (2026-12-23)
+    (r"^(?:drive_read_from_drawing|from_drawing:drive)$", lambda m: "Geared or not was read from the drawing"),
+    (r"^(?:category_from_(drawing|photo)|from_(drawing|photo):category)$", lambda m: f"The kind of tire was read from the {m[1] or m[2]}"),
+    (r"^published_as_minimum:(.+)$", lambda m: f"{_f(m[1])} is published as a minimum"),
+    (r"^read_in_search_result:notes$", lambda m: "The description rests on search results, because the page could not be opened"),
     (r"^load_from_newtons$", lambda m: "The load is worked out from a figure in newtons"),
     (r"^force_from_kilograms$", lambda m: "The grip force is worked out from a figure in kilograms"),
     (r"^joint_count_disagrees:\s*(.+)$", lambda m: f"The number of joints is unclear: {m[1]}"),

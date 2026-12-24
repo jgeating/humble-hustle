@@ -1250,16 +1250,16 @@
    "page": "explorer/",
    "focus": false,
    "built": "2026-12-23",
-   "records": 6379,
+   "records": 6355,
    "makers": 291,
    "levels": [
-    1709,
-    2520,
-    2150
+    1703,
+    2499,
+    2153
    ],
-   "plottable": 4670,
-   "checked": 839,
-   "checked_pct": 13.2,
+   "plottable": 4652,
+   "checked": 1226,
+   "checked_pct": 19.3,
    "l1_fields": [
     {
      "label": "mass",
@@ -1281,79 +1281,79 @@
     },
     {
      "label": "rated torque",
-     "pct": 82.5
+     "pct": 82.6
     },
     {
      "label": "peak torque",
-     "pct": 79.4
+     "pct": 79.5
     },
     {
      "label": "image",
-     "pct": 61.2
+     "pct": 61.5
     }
    ],
-   "priced": 2242,
-   "price_pct": 35.1,
+   "priced": 2215,
+   "price_pct": 34.9,
    "missing": [
     [
      "image",
-     1774
+     1755
     ],
     [
      "diameter",
-     993
+     991
     ],
     [
      "mass",
-     951
+     950
     ],
     [
      "ratio",
-     938
+     933
     ],
     [
      "torque",
-     684
+     682
     ],
     [
      "rated torque",
-     310
+     302
     ]
    ],
-   "flagged": 1638,
+   "flagged": 1622,
    "flags": {
-    "conflict": 1472,
-    "implausible": 237,
+    "conflict": 1458,
+    "implausible": 233,
     "check": 1
    },
-   "drops": 165,
+   "drops": 167,
    "by_agent": {
     "chatgpt": {
      "drops": 21,
      "filed": 5716,
-     "records": 3878,
-     "l1": 2703,
-     "checked": 415,
-     "only": 1488
+     "records": 3870,
+     "l1": 2696,
+     "checked": 672,
+     "only": 1486
     },
     "claude": {
-     "drops": 107,
-     "filed": 6572,
-     "records": 3287,
-     "l1": 2559,
-     "checked": 737,
-     "only": 708
+     "drops": 109,
+     "filed": 7152,
+     "records": 3283,
+     "l1": 2556,
+     "checked": 1080,
+     "only": 714
     },
     "gemini": {
      "drops": 37,
      "filed": 5304,
-     "records": 3528,
-     "l1": 2913,
-     "checked": 310,
-     "only": 1060
+     "records": 3499,
+     "l1": 2886,
+     "checked": 562,
+     "only": 1056
     }
    },
-   "open_leads": 1678,
+   "open_leads": 1690,
    "timeline": {
     "2026-11-26": {
      "claude": 1077,
@@ -1445,6 +1445,9 @@
     },
     "2026-12-23": {
      "claude": 292
+    },
+    "2026-12-24": {
+     "claude": 580
     }
    },
    "drop_dates_all": [
@@ -1612,7 +1615,9 @@
     "2026-12-22",
     "2026-12-22",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-24"
    ],
    "spaces": [
     {
@@ -1628,6 +1633,13 @@
      "nights": 1,
      "last": "2026-12-22",
      "records": 22
+    },
+    {
+     "space": "actuators-checked",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-24",
+     "records": 6
     },
     {
      "space": "aliexpress-makers",
@@ -1723,8 +1735,8 @@
     {
      "space": "completeness",
      "status": "searched",
-     "nights": 20,
-     "last": "2026-12-22",
+     "nights": 21,
+     "last": "2026-12-24",
      "records": 1252
     },
     {
@@ -1763,7 +1775,7 @@
      "records": 16
     }
    ],
-   "searchable": 18,
+   "searchable": 19,
    "exhausted": 2,
    "links": null,
    "reviews": {
@@ -1781,21 +1793,21 @@
    "records": 1922,
    "makers": 101,
    "levels": [
-    236,
-    935,
-    751
+    181,
+    976,
+    765
    ],
-   "plottable": 1686,
+   "plottable": 1741,
    "checked": 18,
    "checked_pct": 0.9,
    "l1_fields": [
     {
      "label": "diameter",
-     "pct": 93.5
+     "pct": 95.7
     },
     {
      "label": "torque",
-     "pct": 94.9
+     "pct": 95.6
     },
     {
      "label": "mass",
@@ -1805,48 +1817,48 @@
    "l2_fields": [
     {
      "label": "Km",
-     "pct": 42.7
+     "pct": 43.1
     },
     {
      "label": "length",
-     "pct": 88.3
+     "pct": 91.3
     },
     {
      "label": "image",
      "pct": 86.6
     }
    ],
-   "priced": 517,
-   "price_pct": 26.9,
+   "priced": 519,
+   "price_pct": 27.0,
    "missing": [
     [
      "Km",
-     893
+     933
     ],
     [
      "image",
-     197
-    ],
-    [
-     "diameter",
-     124
+     225
     ],
     [
      "length",
-     113
+     98
     ],
     [
      "torque",
-     98
+     84
+    ],
+    [
+     "diameter",
+     83
     ],
     [
      "mass",
      71
     ]
    ],
-   "flagged": 331,
+   "flagged": 332,
    "flags": {
-    "conflict": 88,
+    "conflict": 89,
     "implausible": 248
    },
    "drops": 1,
@@ -2023,98 +2035,98 @@
    "page": "hub_motors/explorer/",
    "focus": true,
    "built": "2026-12-23",
-   "records": 229,
-   "makers": 37,
+   "records": 243,
+   "makers": 38,
    "levels": [
     96,
-    132,
+    146,
     1
    ],
-   "plottable": 133,
-   "checked": 224,
-   "checked_pct": 97.8,
+   "plottable": 147,
+   "checked": 238,
+   "checked_pct": 97.9,
    "l1_fields": [
     {
      "label": "wheel size",
-     "pct": 87.8
+     "pct": 88.5
     },
     {
      "label": "torque",
-     "pct": 62.9
+     "pct": 65.4
     },
     {
      "label": "image",
-     "pct": 95.2
+     "pct": 95.9
     }
    ],
    "l2_fields": [
     {
      "label": "motor constant",
-     "pct": 22.7
+     "pct": 21.4
     },
     {
      "label": "weight",
-     "pct": 59.0
+     "pct": 55.6
     },
     {
      "label": "voltage",
-     "pct": 80.3
+     "pct": 75.7
     },
     {
      "label": "heat path",
-     "pct": 7.9
+     "pct": 7.8
     }
    ],
    "priced": 161,
-   "price_pct": 70.3,
+   "price_pct": 66.3,
    "missing": [
     [
      "heat path",
-     125
+     138
     ],
     [
      "motor constant",
-     103
+     117
     ],
     [
      "torque",
-     85
+     84
     ],
     [
      "weight",
-     35
+     49
     ],
     [
      "wheel size",
      28
     ],
     [
-     "image",
-     11
+     "voltage",
+     23
     ]
    ],
    "flagged": 1,
    "flags": {
     "implausible": 1
    },
-   "drops": 8,
+   "drops": 9,
    "by_agent": {
     "claude": {
-     "drops": 8,
-     "filed": 301,
-     "records": 229,
-     "l1": 133,
-     "checked": 224,
-     "only": 229
+     "drops": 9,
+     "filed": 318,
+     "records": 243,
+     "l1": 147,
+     "checked": 238,
+     "only": 243
     }
    },
-   "open_leads": 99,
+   "open_leads": 105,
    "timeline": {
     "2026-12-23": {
      "claude": 274
     },
     "2026-12-24": {
-     "claude": 27
+     "claude": 44
     }
    },
    "drop_dates_all": [
@@ -2125,6 +2137,7 @@
     "2026-12-23",
     "2026-12-23",
     "2026-12-23",
+    "2026-12-24",
     "2026-12-24"
    ],
    "spaces": [
@@ -2150,13 +2163,6 @@
      "records": 49
     },
     {
-     "space": "self-balancing board and wheel hubs",
-     "status": "searched",
-     "nights": 1,
-     "last": "2026-12-23",
-     "records": 18
-    },
-    {
      "space": "measured scooter hubs",
      "status": "searched",
      "nights": 1,
@@ -2175,7 +2181,14 @@
      "status": "searched",
      "nights": 2,
      "last": "2026-12-24",
-     "records": 176
+     "records": 190
+    },
+    {
+     "space": "self-balancing board and wheel hubs",
+     "status": "searched",
+     "nights": 2,
+     "last": "2026-12-24",
+     "records": 18
     },
     {
      "space": "cn-taobao",
@@ -2353,16 +2366,16 @@
    "page": "tires/explorer/",
    "focus": true,
    "built": "2026-12-23",
-   "records": 443,
-   "makers": 56,
+   "records": 461,
+   "makers": 58,
    "levels": [
-    126,
-    218,
+    142,
+    220,
     99
    ],
-   "plottable": 317,
-   "checked": 437,
-   "checked_pct": 98.6,
+   "plottable": 319,
+   "checked": 456,
+   "checked_pct": 98.9,
    "l1_fields": [
     {
      "label": "size",
@@ -2370,57 +2383,57 @@
     },
     {
      "label": "tubeless or tubed",
-     "pct": 79.5
+     "pct": 77.2
     },
     {
      "label": "image",
-     "pct": 79.5
+     "pct": 78.1
     }
    ],
    "l2_fields": [
     {
      "label": "measured size",
-     "pct": 67.7
+     "pct": 68.8
     },
     {
      "label": "weight",
-     "pct": 58.5
+     "pct": 56.2
     },
     {
      "label": "load",
-     "pct": 51.9
+     "pct": 49.9
     },
     {
      "label": "pressure",
-     "pct": 67.9
+     "pct": 65.3
     }
    ],
-   "priced": 227,
-   "price_pct": 51.2,
+   "priced": 229,
+   "price_pct": 49.7,
    "missing": [
     [
      "load",
-     161
-    ],
-    [
-     "pressure",
-     103
-    ],
-    [
-     "measured size",
-     100
+     163
     ],
     [
      "tubeless or tubed",
-     91
+     105
+    ],
+    [
+     "pressure",
+     105
+    ],
+    [
+     "measured size",
+     102
     ],
     [
      "image",
-     91
+     101
     ],
     [
      "weight",
-     90
+     92
     ]
    ],
    "flagged": 4,
@@ -2428,15 +2441,15 @@
     "implausible": 1,
     "conflict": 3
    },
-   "drops": 5,
+   "drops": 6,
    "by_agent": {
     "claude": {
-     "drops": 4,
-     "filed": 459,
-     "records": 443,
-     "l1": 317,
-     "checked": 437,
-     "only": 416
+     "drops": 5,
+     "filed": 484,
+     "records": 461,
+     "l1": 319,
+     "checked": 456,
+     "only": 434
     },
     "gemini": {
      "drops": 1,
@@ -2447,11 +2460,14 @@
      "only": 0
     }
    },
-   "open_leads": 65,
+   "open_leads": 72,
    "timeline": {
     "2026-12-23": {
      "claude": 459,
      "gemini": 27
+    },
+    "2026-12-24": {
+     "claude": 25
     }
    },
    "drop_dates_all": [
@@ -2459,7 +2475,8 @@
     "2026-12-23",
     "2026-12-23",
     "2026-12-23",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "spaces": [
     {
@@ -2512,6 +2529,13 @@
      "records": 15
     },
     {
+     "space": "tires for 5 and 6 inch board hubs",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-24",
+     "records": 18
+    },
+    {
      "space": "cn-taobao",
      "status": "unsearchable",
      "nights": 0,
@@ -2519,7 +2543,7 @@
      "records": 0
     }
    ],
-   "searchable": 7,
+   "searchable": 8,
    "exhausted": 0,
    "links": null,
    "reviews": {
@@ -2689,78 +2713,78 @@
    "page": "robots/explorer/",
    "focus": true,
    "built": "2026-12-23",
-   "records": 260,
-   "makers": 115,
+   "records": 274,
+   "makers": 125,
    "levels": [
-    115,
-    116,
-    29
+    119,
+    121,
+    34
    ],
-   "plottable": 145,
-   "checked": 254,
-   "checked_pct": 97.7,
+   "plottable": 155,
+   "checked": 269,
+   "checked_pct": 98.2,
    "l1_fields": [
     {
      "label": "image",
-     "pct": 98.5
+     "pct": 98.2
     },
     {
      "label": "mass",
-     "pct": 81.9
+     "pct": 82.1
     },
     {
      "label": "payload",
-     "pct": 66.9
+     "pct": 67.9
     }
    ],
    "l2_fields": [
     {
      "label": "height",
-     "pct": 82.7
+     "pct": 82.8
     },
     {
      "label": "degrees of freedom",
-     "pct": 80.0
+     "pct": 79.2
     },
     {
      "label": "reach",
-     "pct": 36.9
+     "pct": 37.2
     },
     {
      "label": "speed",
-     "pct": 61.2
+     "pct": 62.0
     },
     {
      "label": "runtime",
-     "pct": 65.4
+     "pct": 65.3
     }
    ],
-   "priced": 96,
-   "price_pct": 36.9,
+   "priced": 98,
+   "price_pct": 35.8,
    "missing": [
     [
      "payload",
-     86
+     88
     ],
     [
      "reach",
-     76
+     81
     ],
     [
      "speed",
-     53
+     55
     ],
     [
      "mass",
-     47
+     49
     ],
     [
      "runtime",
-     37
+     40
     ],
     [
      "degrees of freedom",
-     18
+     19
     ]
    ],
    "flagged": 5,
@@ -2768,15 +2792,15 @@
     "spotcheck": 4,
     "implausible": 1
    },
-   "drops": 10,
+   "drops": 11,
    "by_agent": {
     "claude": {
-     "drops": 9,
-     "filed": 396,
-     "records": 259,
-     "l1": 144,
-     "checked": 253,
-     "only": 248
+     "drops": 10,
+     "filed": 423,
+     "records": 273,
+     "l1": 154,
+     "checked": 268,
+     "only": 262
     },
     "chatgpt": {
      "drops": 1,
@@ -2787,13 +2811,16 @@
      "only": 1
     }
    },
-   "open_leads": 106,
+   "open_leads": 119,
    "timeline": {
     "2026-12-22": {
      "claude": 396
     },
     "2026-12-23": {
      "chatgpt": 12
+    },
+    "2026-12-24": {
+     "claude": 27
     }
    },
    "drop_dates_all": [
@@ -2806,7 +2833,8 @@
     "2026-12-22",
     "2026-12-22",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
    ],
    "spaces": [
     {
@@ -2815,27 +2843,6 @@
      "nights": 1,
      "last": "2026-12-22",
      "records": 0
-    },
-    {
-     "space": "humanoids-west",
-     "status": "searched",
-     "nights": 2,
-     "last": "2026-12-23",
-     "records": 69
-    },
-    {
-     "space": "humanoids-asia",
-     "status": "searched",
-     "nights": 2,
-     "last": "2026-12-23",
-     "records": 119
-    },
-    {
-     "space": "wheeled-arms",
-     "status": "searched",
-     "nights": 2,
-     "last": "2026-12-23",
-     "records": 56
     },
     {
      "space": "legged-arms",
@@ -2850,6 +2857,27 @@
      "nights": 2,
      "last": "2026-12-23",
      "records": 0
+    },
+    {
+     "space": "humanoids-west",
+     "status": "searched",
+     "nights": 3,
+     "last": "2026-12-24",
+     "records": 70
+    },
+    {
+     "space": "humanoids-asia",
+     "status": "searched",
+     "nights": 3,
+     "last": "2026-12-24",
+     "records": 132
+    },
+    {
+     "space": "wheeled-arms",
+     "status": "searched",
+     "nights": 3,
+     "last": "2026-12-24",
+     "records": 56
     },
     {
      "space": "cn-taobao",
@@ -2874,58 +2902,58 @@
    "page": "grippers/explorer/",
    "focus": true,
    "built": "2026-12-23",
-   "records": 654,
-   "makers": 139,
+   "records": 672,
+   "makers": 148,
    "levels": [
-    300,
-    209,
+    314,
+    213,
     145
    ],
-   "plottable": 354,
-   "checked": 337,
-   "checked_pct": 51.5,
+   "plottable": 358,
+   "checked": 353,
+   "checked_pct": 52.5,
    "l1_fields": [
     {
      "label": "stroke or joints",
-     "pct": 85.8
+     "pct": 85.3
     },
     {
      "label": "grip force",
-     "pct": 70.3
+     "pct": 69.2
     },
     {
      "label": "image",
-     "pct": 83.5
+     "pct": 83.9
     }
    ],
    "l2_fields": [
     {
      "label": "mass",
-     "pct": 87.6
+     "pct": 87.1
     },
     {
      "label": "closing time",
-     "pct": 44.3
+     "pct": 43.5
     },
     {
      "label": "payload",
-     "pct": 53.4
+     "pct": 53.0
     }
    ],
-   "priced": 212,
-   "price_pct": 32.4,
+   "priced": 214,
+   "price_pct": 31.8,
    "missing": [
     [
      "grip force",
-     194
+     207
     ],
     [
      "closing time",
-     163
+     167
     ],
     [
      "payload",
-     111
+     113
     ],
     [
      "image",
@@ -2933,11 +2961,11 @@
     ],
     [
      "stroke or joints",
-     93
+     99
     ],
     [
      "mass",
-     21
+     22
     ]
    ],
    "flagged": 5,
@@ -2946,7 +2974,7 @@
     "conflict": 1,
     "implausible": 1
    },
-   "drops": 14,
+   "drops": 15,
    "by_agent": {
     "chatgpt": {
      "drops": 4,
@@ -2957,15 +2985,15 @@
      "only": 297
     },
     "claude": {
-     "drops": 10,
-     "filed": 494,
-     "records": 357,
-     "l1": 218,
-     "checked": 336,
-     "only": 303
+     "drops": 11,
+     "filed": 542,
+     "records": 375,
+     "l1": 222,
+     "checked": 352,
+     "only": 321
     }
    },
-   "open_leads": 90,
+   "open_leads": 100,
    "timeline": {
     "2026-12-18": {
      "chatgpt": 351
@@ -2980,7 +3008,7 @@
      "claude": 185
     },
     "2026-12-24": {
-     "claude": 17
+     "claude": 65
     }
    },
    "drop_dates_all": [
@@ -2997,6 +3025,7 @@
     "2026-12-23",
     "2026-12-23",
     "2026-12-23",
+    "2026-12-24",
     "2026-12-24"
    ],
    "spaces": [
@@ -3047,7 +3076,7 @@
      "status": "searched",
      "nights": 3,
      "last": "2026-12-24",
-     "records": 247
+     "records": 265
     },
     {
      "space": "cn-taobao",
@@ -3736,15 +3765,15 @@
      "checked": 2368
     },
     "actuators": {
-     "records": 6379,
-     "plottable": 4670,
-     "l2": 2150,
-     "checked": 839
+     "records": 6355,
+     "plottable": 4652,
+     "l2": 2153,
+     "checked": 1226
     },
     "motors": {
      "records": 1922,
-     "plottable": 1686,
-     "l2": 751,
+     "plottable": 1741,
+     "l2": 765,
      "checked": 18
     },
     "printers": {
@@ -3754,10 +3783,10 @@
      "checked": 477
     },
     "hub_motors": {
-     "records": 229,
-     "plottable": 133,
+     "records": 243,
+     "plottable": 147,
      "l2": 1,
-     "checked": 224
+     "checked": 238
     },
     "controllers": {
      "records": 484,
@@ -3766,10 +3795,10 @@
      "checked": 482
     },
     "tires": {
-     "records": 443,
-     "plottable": 317,
+     "records": 461,
+     "plottable": 319,
      "l2": 99,
-     "checked": 437
+     "checked": 456
     },
     "encoders": {
      "records": 1235,
@@ -3778,16 +3807,16 @@
      "checked": 1045
     },
     "robots": {
-     "records": 260,
-     "plottable": 145,
-     "l2": 29,
-     "checked": 254
+     "records": 274,
+     "plottable": 155,
+     "l2": 34,
+     "checked": 269
     },
     "grippers": {
-     "records": 654,
-     "plottable": 354,
+     "records": 672,
+     "plottable": 358,
      "l2": 145,
-     "checked": 337
+     "checked": 353
     },
     "collectors": {
      "records": 281,
