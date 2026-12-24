@@ -1,0 +1,1526 @@
+{
+ "drop": "claude_n_zz-hub-fill_20261223",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-23",
+ "searched": [
+  "uumotor.com product pages, drawings and bench test sheets for the air-tire hubs on file",
+  "lyhubmotor.com (Lunyee maker site): 13 product pages with drawings and one bench test",
+  "kissmywheels.ch store data (46 motor entries)",
+  "ebikescooter.com, dualtron-shop.com, vsett-shop.com, voltride.com store data",
+  "pev.dev topics 241, 199, 2181, 2406, 2086",
+  "owforum.co.uk topics 246, 375 and posts 3438, 3960",
+  "forum.esk8.news topics 18862, 12024, 20866",
+  "fungineers.us, onewheel.com, trailwheel.com, freshlycharged.com, escooternerds.com",
+  "WebSearch, about 35 queries: Dualtron, Spider Max, Forever, VSETT 10+, Zero 10X, Kaabo Mantis, Nami Klima, EMOVE Cruiser, Inokim OX, Lencore, Superflux, Hypercore, CannonCore, phub-188, Xiaomi, Ninebot G30 motor weight, torque, resistance, axle; 10 inch tires on 5 and 6 inch board hubs; public controller configuration files; dynamometer and heat tests"
+ ],
+ "blocked": [
+  "https://www.wee-bot.com: 403 (its spare-part pages give some weights in search results)",
+  "https://dualtron.uk: 403",
+  "https://howlingmoto.com: 403",
+  "https://lunyeemobility.com: 403, then 429 on one page",
+  "https://www.wheelyshop.se: 403",
+  "https://www.digitec.ch: 403",
+  "https://www.e-watts.fr: 403",
+  "https://ridefatdaddy.com: 403",
+  "https://smartwheel.ca: 403",
+  "https://weped.com: 403",
+  "https://tecowheel.com: 500 on store data",
+  "https://mwmotors.cz: 404 on the in-wheel motor test PDF"
+ ],
+ "leads": [
+  {
+   "name": "Dualtron 3 / Eagle / Speedway 5 motor",
+   "url": "https://dualtron-shop.com/product/front-or-rear-motor-for-dualtron-3-and-eagle-and-speedway-5/",
+   "why_not_ingested": "EUR 329 with a picture, but no weight, size or winding data."
+  },
+  {
+   "name": "Dualtron Victor front motor",
+   "url": "https://dualtron-shop.com/product/front-motor-93-cm-cable-for-dualtron-victor-luxury-luxury-plus-luxury-2024-victor-ltd/",
+   "why_not_ingested": "EUR 279, picture only, no numbers."
+  },
+  {
+   "name": "Dualtron Spider motor 1500W",
+   "url": "https://ebikescooter.com/product/motor-hub-f-r-1500w-dualtron-spider/",
+   "why_not_ingested": "USD 213.08 and 1500 W, no other numbers."
+  },
+  {
+   "name": "Dualtron Forever complete motor",
+   "url": "https://www.wee-bot.com/products/moteur-complet-pour-trottinette-electrique-dualtron-forever",
+   "why_not_ingested": "Search text says 3000 W and 5 kg, the same figures the shop gives for other Dualtron motors, so they look like a template; not filed."
+  },
+  {
+   "name": "Nami Klima Max",
+   "url": "https://freshlycharged.com/products/137/nami-klima-max",
+   "why_not_ingested": "A US shop lists 40 N·m motor torque for the scooter; per motor or for both is not said, and the Klima Max motor is not on file."
+  },
+  {
+   "name": "Lunyee LY10G geared hub 250-350 W",
+   "url": "https://www.lyhubmotor.com/products/24-36-48v-250-350w-10-inch-gearless-hub-motor.html",
+   "why_not_ingested": "3.5 kg, 1:4.5 gears, 80 %, IP54, fork opening 113 mm; no tire type, torque or picture of its own."
+  },
+  {
+   "name": "Lunyee TX-10 hub 250-1000 W",
+   "url": "https://www.lyhubmotor.com/products/36-48v-250-1000w-10-inch-gearless-hub-motor.html",
+   "why_not_ingested": "3.2 kg, axle 160 mm; tire not stated."
+  },
+  {
+   "name": "Lunyee 500-1000 W 10 inch",
+   "url": "https://www.lyhubmotor.com/products/500w-1000w-48-72v-10-inch-brushless-dc-pneumatic-tire-scooter-motor.html",
+   "why_not_ingested": "252 x 63 mm, M14 axle 170 mm, 15 to 25 N·m, 500 to 800 rpm. Called pneumatic, but every picture shows a honeycomb solid tire."
+  },
+  {
+   "name": "Mukuta 10+ motors",
+   "url": "https://kissmywheels.ch/en/spare-parts/front-motor-mukuta-10/",
+   "why_not_ingested": "CHF 350, 1400 W unlocked, 48 to 60 V; no weight or size."
+  },
+  {
+   "name": "UU Motor HUB8EW 200 and 320 rpm windings",
+   "url": "https://www.uumotor.com/8-inch-electric-wheelchair-motor-pneumatic-tyre.html",
+   "why_not_ingested": "Bench sheet for the 320 rpm winding reaches 10.89 N·m at 238 rpm, 10.6 A; slower windings than the one on file."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "makers-asia",
+   "queries": [
+    "uumotor.com drawings and test sheets for hubs on file",
+    "lyhubmotor.com product pages"
+   ],
+   "pages_read": 45,
+   "new_records": 4,
+   "new_fields": 25,
+   "saturated": false,
+   "notes": "UU Motor's bench sheets give torque at the rated current for the geared 80 and 100 N·m hubs. No maker page gives a winding resistance or a heat path."
+  },
+  {
+   "space": "shops",
+   "queries": [
+    "store data of kissmywheels.ch, ebikescooter.com, dualtron-shop.com, vsett-shop.com, voltride.com"
+   ],
+   "pages_read": 30,
+   "new_records": 7,
+   "new_fields": 3,
+   "saturated": false,
+   "notes": "Weights exist for VSETT and Kaabo only. Dualtron shops give price and picture."
+  },
+  {
+   "space": "self-balancing board and wheel hubs",
+   "queries": [
+    "10 inch tires on 5 and 6 inch hubs",
+    "motor weights"
+   ],
+   "pages_read": 14,
+   "new_records": 0,
+   "new_fields": 2,
+   "saturated": false,
+   "notes": "A 10.5 inch tire is confirmed on the Pint motor only. No named build with a 10.0 inch tire on a 5 or 6 inch board hub was found."
+  }
+ ],
+ "corrections_wanted": [
+  {
+   "id": "uumotor_tg10",
+   "field": "I_peak_A",
+   "old": 15.0,
+   "new": 16.33,
+   "source": "https://www.uumotor.com/wp-content/uploads/2014/03/tg10-36v-350w-testing-data.pdf",
+   "why": "15.0 A is the best-efficiency row; the sheet's highest current is 16.33 A at 9.15 N·m",
+   "confirmed": true,
+   "checked": "sheet opened: maximum current 16.33 A at 9.15 N·m"
+  },
+  {
+   "id": "onewheel_hypercore_pint",
+   "field": "flags",
+   "old": "tire_fit_not_confirmed",
+   "new": "remove the flag",
+   "source": "https://onewheel.com/products/pint-tire",
+   "why": "the maker's own tire for this motor is 10.5x4.5-6; also drop the sentence in the note that nobody confirms a pairing, or limit it to 10.0 inch tires",
+   "confirmed": true,
+   "checked": "trailwheel.com guide opened: stock tire 10.5x4.5-6. The maker's own page refused this check; its product data saved earlier the same day says 10.5x4.5-6 for Pint and Pint X"
+  }
+ ],
+ "records": [
+  {
+   "id": "uumotor_kn6104",
+   "vendor": "UU Motor",
+   "name": "KN6104 80 N·m dual shaft",
+   "T_rated_Nm": 35.3,
+   "rpm_rated": 170,
+   "I_rated_A": 16,
+   "KV": 4.43,
+   "drawings": [
+    {
+     "url": "https://www.uumotor.com/wp-content/uploads/2023/04/KN6104D-drawing.jpg",
+     "kind": "drawing"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "bench_24V_at_13A",
+     "value": 28.9,
+     "unit": "N·m",
+     "basis": "13.0 A, 81 rpm, 24 V supply",
+     "src": 0
+    },
+    {
+     "key": "bench_36V_at_12.7A",
+     "value": 27.7,
+     "unit": "N·m",
+     "basis": "12.7 A, 130 rpm, 36 V supply",
+     "src": 0
+    },
+    {
+     "key": "bench_power_out_max_48V",
+     "value": 984,
+     "unit": "W",
+     "basis": "73.9 N·m at 127 rpm, 32.8 A, 48 V",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.uumotor.com/wp-content/uploads/2023/04/KN6-series-testing-data.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "rpm_rated": 0,
+    "I_rated_A": 0,
+    "KV": 0
+   },
+   "flags": [
+    "read_at_rated_current:T_rated_Nm",
+    "derived:KV",
+    "rated_power_differs_between_page_and_test_sheet"
+   ],
+   "notes": "The maker's 48 V test sheet, which rates this series at 16 A and 800 W, shows 35 N·m at 170 rpm at that current. The product page rates it lower, at 500 W, so ask how long it can hold 35 N·m.",
+   "work_notes": "T_rated is the bench row at 15.83 A (170 rpm); sheet heading 48 V, 16.0 A, 800 W, 160 rpm. KV from 215 rpm at 48.5 V, no load, at the wheel."
+  },
+  {
+   "id": "uumotor_kn69070s",
+   "vendor": "UU Motor",
+   "name": "KN69070S WB10S 80 N·m single shaft",
+   "T_rated_Nm": 35.3,
+   "rpm_rated": 170,
+   "I_rated_A": 16,
+   "KV": 4.43,
+   "specs_extra": [
+    {
+     "key": "bench_24V_at_13A",
+     "value": 28.9,
+     "unit": "N·m",
+     "basis": "13.0 A, 81 rpm, 24 V supply",
+     "src": 0
+    },
+    {
+     "key": "bench_36V_at_12.7A",
+     "value": 27.7,
+     "unit": "N·m",
+     "basis": "12.7 A, 130 rpm, 36 V supply",
+     "src": 0
+    },
+    {
+     "key": "bench_power_out_max_48V",
+     "value": 984,
+     "unit": "W",
+     "basis": "73.9 N·m at 127 rpm, 32.8 A, 48 V",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.uumotor.com/wp-content/uploads/2023/04/KN6-series-testing-data.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "rpm_rated": 0,
+    "I_rated_A": 0,
+    "KV": 0
+   },
+   "flags": [
+    "read_at_rated_current:T_rated_Nm",
+    "derived:KV",
+    "rated_power_differs_between_page_and_test_sheet",
+    "test_sheet_is_for_the_series"
+   ],
+   "notes": "The maker's 48 V test sheet, which rates this series at 16 A and 800 W, shows 35 N·m at 170 rpm at that current. The product page rates it lower, at 500 W, so ask how long it can hold 35 N·m.",
+   "work_notes": "Series sheet linked from this product's page; same rows as KN6104."
+  },
+  {
+   "id": "uumotor_kk69070",
+   "vendor": "UU Motor",
+   "name": "KK69070 48V 100 N·m",
+   "T_rated_Nm": 30.84,
+   "rpm_rated": 207,
+   "KV": 4.97,
+   "specs_extra": [
+    {
+     "key": "bench_torque_max",
+     "value": 96.15,
+     "unit": "N·m",
+     "basis": "16 rpm, 23.4 A battery current, 49.0 V, 179 s into the run",
+     "src": 0
+    },
+    {
+     "key": "bench_power_out_max",
+     "value": 876,
+     "unit": "W",
+     "basis": "44.0 N·m at 190 rpm, 23.4 A",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.uumotor.com/en/wp-content/uploads/2021/11/48v-100nm-testing-data.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "rpm_rated": 0,
+    "KV": 0
+   },
+   "flags": [
+    "read_at_rated_current:T_rated_Nm",
+    "derived:KV"
+   ],
+   "notes": "On the maker's test sheet it gives 31 N·m at 207 rpm at its rated 17 A, and still 96 N·m close to standstill with the controller limiting at 23 A.",
+   "work_notes": "Sheet heading 48 V, 17 A, 650 W; row 62 is 17.016 A, 30.84 N·m, 207 rpm. KV from 247 rpm at 49.66 V, no load."
+  },
+  {
+   "id": "uumotor_10x4_6_59nm_single",
+   "vendor": "UU Motor",
+   "name": "10x4-6 road tire 59 N·m single shaft",
+   "rpm_noload": 201.6,
+   "I_peak_A": 25.6,
+   "efficiency_pct": 79.0,
+   "KV": 4.08,
+   "drawings": [
+    {
+     "url": "https://www.uumotor.com/en/wp-content/uploads/2020/06/motor-drawing.jpg",
+     "kind": "drawing"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "bench_torque_max_48V",
+     "value": 59.33,
+     "unit": "N·m",
+     "basis": "106.6 rpm, 25.6 A, 48 V, 54 % efficiency",
+     "src": 0
+    },
+    {
+     "key": "bench_torque_max_36V",
+     "value": 59.44,
+     "unit": "N·m",
+     "basis": "82.5 rpm, 31.0 A, 36 V winding, 46 % efficiency",
+     "src": 0
+    },
+    {
+     "key": "bench_torque_best_efficiency_48V",
+     "value": 17.69,
+     "unit": "N·m",
+     "basis": "174 rpm, 8.3 A",
+     "src": 0
+    },
+    {
+     "key": "overall_depth",
+     "value": 168,
+     "unit": "mm",
+     "basis": "drawing, shaft end to brake face",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.uumotor.com/en/wp-content/uploads/2020/06/36V-48v-e-wheelbarrow-testing-data.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.uumotor.com/en/wp-content/uploads/2020/06/motor-drawing.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rpm_noload": 0,
+    "I_peak_A": 0,
+    "efficiency_pct": 0,
+    "KV": 0
+   },
+   "flags": [
+    "derived:KV"
+   ],
+   "notes": "The maker's test sheet confirms 59 N·m at both 36 V and 48 V, but only about half the power reaches the wheel at that point; it runs best near 18 N·m. The 168 mm in the drawing is the whole depth, from the end of the single axle to the far side of the hub.",
+   "work_notes": "48 V sheet values. KV from 201.6 rpm at 49.43 V with 1.04 N·m drag."
+  },
+  {
+   "id": "uumotor_tg10",
+   "vendor": "UU Motor",
+   "name": "TG10 36 V 350 W",
+   "axle": "M12x1.25 ends, 10 mm across flats",
+   "KV": 15.56,
+   "axle_mm": 12,
+   "drawings": [
+    {
+     "url": "https://www.uumotor.com/en/wp-content/uploads/2014/03/tg10-36v-350w-drawing.pdf",
+     "kind": "drawing"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "bench_torque_best_efficiency",
+     "value": 8.25,
+     "unit": "N·m",
+     "basis": "481.5 rpm, 15.0 A, 36.1 V",
+     "src": 0
+    },
+    {
+     "key": "axle_length_long_version",
+     "value": 210,
+     "unit": "mm",
+     "basis": "second drawing, axle end to end",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.uumotor.com/wp-content/uploads/2014/03/tg10-36v-350w-testing-data.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.uumotor.com/en/wp-content/uploads/2014/03/tg10-36v-350w-drawing.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "KV": 0,
+    "axle_mm": 1
+   },
+   "flags": [
+    "derived:KV",
+    "from_drawing:axle_mm",
+    "two_axle_lengths_published"
+   ],
+   "notes": "The maker shows two drawings, one with a 167.5 mm axle and one with a 210 mm axle, the longer with M12 ends.",
+   "work_notes": "KV from 561.9 rpm at 36.1 V, no load."
+  },
+  {
+   "id": "uumotor_hub8gl",
+   "vendor": "UU Motor",
+   "name": "HUB8GL 36 V 350 W",
+   "KV": 23.47,
+   "I_peak_A": 23.44,
+   "specs_extra": [
+    {
+     "key": "bench_torque_at_17.5A",
+     "value": 7.1,
+     "unit": "N·m",
+     "basis": "639.8 rpm, 36.3 V, 75 % efficiency",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.uumotor.com/wp-content/uploads/2013/05/HUB8GL36v350wdata.jpg",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "KV": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "derived:KV"
+   ],
+   "work_notes": "KV from 853.1 rpm at 36.35 V, no load. Replaces nothing on file."
+  },
+  {
+   "id": "uumotor_mi250",
+   "vendor": "UU Motor",
+   "name": "MI250 36 V 350 W",
+   "rpm_noload": 941.7,
+   "KV": 25.98,
+   "efficiency_pct": 86.3,
+   "I_peak_A": 14.09,
+   "specs_extra": [
+    {
+     "key": "bench_torque_max",
+     "value": 15.43,
+     "unit": "N·m",
+     "basis": "28 rpm, 13.1 A",
+     "src": 0
+    },
+    {
+     "key": "bench_torque_best_efficiency",
+     "value": 4.22,
+     "unit": "N·m",
+     "basis": "815 rpm, 11.5 A",
+     "src": 0
+    },
+    {
+     "key": "bench_power_out_max",
+     "value": 403.9,
+     "unit": "W",
+     "basis": "6.21 N·m at 621 rpm",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.uumotor.com/wp-content/uploads/2020/04/testingdata.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "rpm_noload": 0,
+    "KV": 0,
+    "efficiency_pct": 0,
+    "I_peak_A": 0
+   },
+   "flags": [
+    "derived:KV",
+    "bench_sheet_has_no_model_name"
+   ],
+   "notes": "The maker's test curve reaches 15.4 N·m close to standstill, near the 16 N·m it advertises.",
+   "work_notes": "KV from 941.7 rpm at 36.24 V, 0.09 N·m."
+  },
+  {
+   "id": "uumotor_ly10d",
+   "vendor": "UU Motor",
+   "name": "LY10D 60 V 3000 W",
+   "KV": 31.7,
+   "sources": [
+    {
+     "url": "https://www.uumotor.com/80km-h-10-inch-60v-3000w-electric-scooter-hub-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   },
+   "flags": [
+    "derived:KV"
+   ],
+   "work_notes": "KV from the page's 1900 rpm at 60 V, nominal voltage."
+  },
+  {
+   "id": "lunyee_ly10_48v_1500w",
+   "vendor": "Lunyee",
+   "name": "LY10 48V 1500W",
+   "family": "LY10",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "unknown",
+   "tire": "10 inch wide road tire; air-filled or solid not stated",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "axle": "M14 ends, 10 mm across flats, 135 mm between shoulders",
+   "brake": "disc mount, 6 x M5",
+   "price_route": "rfq",
+   "nominal_in": 10,
+   "OD_mm": 260,
+   "width_mm": 113,
+   "axle_mm": 14,
+   "axle_width_mm": 211,
+   "V_nom": 48,
+   "P_rated_W": 1500,
+   "T_peak_Nm": 19.46,
+   "rpm_noload": 1594.8,
+   "I_peak_A": 25.46,
+   "efficiency_pct": 92.6,
+   "KV": 33.35,
+   "images": [
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/1500-3000w-48-60v-10-inch-gearless-electric-motorcycle-hub-motor-kit-7.webp",
+     "page": "https://www.lyhubmotor.com/products/1500-3000w-48-60v-10-inch-gearless-electric-motorcycle-hub-motor-kit.html",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/1500-3000w-48-60v-10-inch-gearless-electric-motorcycle-hub-motor-kit-5.webp",
+     "kind": "drawing"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "bench_power_out_max",
+     "value": 1074,
+     "unit": "W",
+     "basis": "7.66 N·m at 1338.1 rpm, 25.46 A",
+     "src": 1
+    },
+    {
+     "key": "torque_claimed_on_page",
+     "value": 10,
+     "unit": "N·m",
+     "basis": "listed as \"Torque\" with no basis",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lyhubmotor.com/products/1500-3000w-48-60v-10-inch-gearless-electric-motorcycle-hub-motor-kit.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/1500-3000w-48-60v-10-inch-gearless-electric-motorcycle-hub-motor-kit-6.webp",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/1500-3000w-48-60v-10-inch-gearless-electric-motorcycle-hub-motor-kit-5.webp",
+     "kind": "drawing",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 2,
+    "width_mm": 2,
+    "axle_mm": 2,
+    "axle_width_mm": 2,
+    "V_nom": 1,
+    "P_rated_W": 0,
+    "T_peak_Nm": 1,
+    "rpm_noload": 1,
+    "I_peak_A": 1,
+    "efficiency_pct": 1,
+    "KV": 1
+   },
+   "flags": [
+    "derived:KV",
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_width_mm",
+    "bench_power_below_rated_power",
+    "tire_fill_not_stated",
+    "bench_current_limited:T_peak_Nm"
+   ],
+   "notes": "A wide gearless scooter wheel with the maker's own bench test. It is sold as 1500 W, but the test reached only 1074 W because the current was held to about 25 A. The highest torque measured was 19.46 N·m at low speed. The same page also lists 10 N·m without saying what it means.",
+   "work_notes": "Same size class as the 10x4.5-6 Lunyee motors already on file, whose shop page claims 50 N·m; possibly the same motor, the maker does not say. KV from the no-load row."
+  },
+  {
+   "id": "lunyee_ly10_60v_3000w",
+   "vendor": "Lunyee",
+   "name": "LY10 60V 3000W",
+   "family": "LY10",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "unknown",
+   "tire": "10 inch wide road tire; air-filled or solid not stated",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "axle": "M14 ends, 10 mm across flats, 135 mm between shoulders",
+   "brake": "disc mount, 6 x M5",
+   "price_route": "rfq",
+   "nominal_in": 10,
+   "OD_mm": 260,
+   "width_mm": 113,
+   "axle_mm": 14,
+   "axle_width_mm": 211,
+   "V_nom": 60,
+   "P_rated_W": 3000,
+   "T_peak_Nm": 19.51,
+   "rpm_noload": 1942.0,
+   "I_peak_A": 25.41,
+   "efficiency_pct": 90.9,
+   "KV": 32.34,
+   "images": [
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/1500-3000w-48-60v-10-inch-gearless-electric-motorcycle-hub-motor-kit-7.webp",
+     "page": "https://www.lyhubmotor.com/products/1500-3000w-48-60v-10-inch-gearless-electric-motorcycle-hub-motor-kit.html",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/1500-3000w-48-60v-10-inch-gearless-electric-motorcycle-hub-motor-kit-5.webp",
+     "kind": "drawing"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "bench_power_out_max",
+     "value": 1387,
+     "unit": "W",
+     "basis": "8.11 N·m at 1633.5 rpm, 25.41 A",
+     "src": 1
+    },
+    {
+     "key": "torque_claimed_on_page",
+     "value": 10,
+     "unit": "N·m",
+     "basis": "listed as \"Torque\" with no basis",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lyhubmotor.com/products/1500-3000w-48-60v-10-inch-gearless-electric-motorcycle-hub-motor-kit.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/1500-3000w-48-60v-10-inch-gearless-electric-motorcycle-hub-motor-kit-6.webp",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/1500-3000w-48-60v-10-inch-gearless-electric-motorcycle-hub-motor-kit-5.webp",
+     "kind": "drawing",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 2,
+    "width_mm": 2,
+    "axle_mm": 2,
+    "axle_width_mm": 2,
+    "V_nom": 1,
+    "P_rated_W": 0,
+    "T_peak_Nm": 1,
+    "rpm_noload": 1,
+    "I_peak_A": 1,
+    "efficiency_pct": 1,
+    "KV": 1
+   },
+   "flags": [
+    "derived:KV",
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_width_mm",
+    "bench_power_below_rated_power",
+    "tire_fill_not_stated",
+    "bench_current_limited:T_peak_Nm"
+   ],
+   "notes": "A wide gearless scooter wheel with the maker's own bench test. It is sold as 3000 W, but the test reached only 1387 W because the current was held to about 25 A. The highest torque measured was 19.51 N·m at low speed. The same page also lists 10 N·m without saying what it means.",
+   "work_notes": "Same size class as the 10x4.5-6 Lunyee motors already on file, whose shop page claims 50 N·m; possibly the same motor, the maker does not say. KV from the no-load row."
+  },
+  {
+   "id": "lunyee_10x3_48v_1200w",
+   "vendor": "Lunyee",
+   "name": "10x3.0-6 scooter motor 48V 1200W",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "10x3.0-6 tubeless",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "sensor": "Hall",
+   "price_route": "rfq",
+   "nominal_in": 10,
+   "OD_mm": 254,
+   "width_mm": 65,
+   "rim_in": 6,
+   "V_nom": 48,
+   "P_rated_W": 1200,
+   "images": [
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/1200-3000w-48-60v-10-inch-scooter-hub-motor-5.webp",
+     "page": "https://www.lyhubmotor.com/products/1200-3000w-48-60v-10-inch-scooter-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/1200-3000w-48-60v-10-inch-scooter-hub-motor-6.webp",
+     "page": "https://www.lyhubmotor.com/products/1200-3000w-48-60v-10-inch-scooter-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/1200-3000w-48-60v-10-inch-scooter-hub-motor-7.webp",
+     "page": "https://www.lyhubmotor.com/products/1200-3000w-48-60v-10-inch-scooter-hub-motor.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lyhubmotor.com/products/1200-3000w-48-60v-10-inch-scooter-hub-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "V_nom": 0,
+    "P_rated_W": 0
+   },
+   "flags": [],
+   "notes": "A gearless scooter wheel on a tubeless off-road tire, 254 mm across, that needs 115 mm between the fork ends. It is also sold for 60 V and up to 3000 W. No torque or weight is published.",
+   "work_notes": "Open size 115 mm is the fork opening, not the axle length."
+  },
+  {
+   "id": "lunyee_9x3_250_800w",
+   "vendor": "Lunyee",
+   "name": "9x3.00-6 scooter motor 250-800W",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "9x3.00-6 tubeless",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "mass_with_tire": true,
+   "sensor": "Hall",
+   "axle": "M14x1.5, 139 mm between shoulders",
+   "price_route": "rfq",
+   "nominal_in": 9,
+   "OD_mm": 240,
+   "rim_in": 6,
+   "V_nom": 48,
+   "P_rated_W": 800,
+   "rpm_noload": 1200,
+   "efficiency_pct": 83,
+   "mass_kg": 5.5,
+   "axle_mm": 14,
+   "axle_width_mm": 225,
+   "images": [
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/250-800w-24-48v-300-1200rpm-9-inch-electric-wheel-scooter-hub-motor-6.webp",
+     "page": "https://www.lyhubmotor.com/products/250-800w-24-48v-300-1200rpm-9-inch-electric-wheel-scooter-hub-motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/250-800w-24-48v-300-1200rpm-9-inch-electric-wheel-scooter-hub-motor-7.webp",
+     "page": "https://www.lyhubmotor.com/products/250-800w-24-48v-300-1200rpm-9-inch-electric-wheel-scooter-hub-motor.html",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/250-800w-24-48v-300-1200rpm-9-inch-electric-wheel-scooter-hub-motor-5.webp",
+     "kind": "drawing"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.lyhubmotor.com/products/250-800w-24-48v-300-1200rpm-9-inch-electric-wheel-scooter-hub-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.lyhubmotor.com/skin/lunyee/images/products/content/250-800w-24-48v-300-1200rpm-9-inch-electric-wheel-scooter-hub-motor-5.webp",
+     "kind": "drawing",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "rim_in": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "rpm_noload": 0,
+    "efficiency_pct": 0,
+    "mass_kg": 0,
+    "axle_mm": 1,
+    "axle_width_mm": 1
+   },
+   "flags": [
+    "top_of_range:P_rated_W",
+    "top_of_range:rpm_noload",
+    "top_of_range:V_nom",
+    "from_drawing:axle_width_mm",
+    "from_drawing:axle_mm",
+    "half_of_pair_weight:mass_kg"
+   ],
+   "notes": "A gearless wheel on a tubeless 9 inch tire, wound to order for 24 to 48 V, 250 to 800 W and 300 to 1200 rpm; the figures shown are the top of each range. Two weigh 11 kg with their tires. No torque is published."
+  },
+  {
+   "id": "kaabo_mantis_10_60v_1000w",
+   "vendor": "Kaabo",
+   "name": "Mantis 10 motor 60V 1000W",
+   "axle_mm": 12,
+   "axle_width_mm": 180,
+   "images": [
+    {
+     "url": "https://kissmywheels.ch/wp-content/uploads/2024/12/TL10.005.jpg",
+     "page": "https://kissmywheels.ch/en/spare-parts/motor-60v-1000w-for-kaabo-mantis-pro-gt/",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "weight_second_shop",
+     "value": 4.1,
+     "unit": "kg",
+     "basis": "Swiss parts shop",
+     "src": 0
+    },
+    {
+     "key": "cable_length",
+     "value": 700,
+     "unit": "mm",
+     "basis": "power cord",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://kissmywheels.ch/en/spare-parts/motor-60v-1000w-for-kaabo-mantis-pro-gt/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "axle_mm": 0,
+    "axle_width_mm": 0
+   },
+   "flags": [
+    "wheel_size_on_shop_page_looks_like_the_rim"
+   ],
+   "notes": "A Swiss parts shop lists the same motor at 4.1 kg with a 12 mm axle 180 mm long.",
+   "work_notes": "Shop fits it to Mantis 10 PRO and GT. Its 6.5 inch wheel diameter is most likely the rim flange."
+  },
+  {
+   "id": "kaabo_mantis_10_48v_500w",
+   "vendor": "Kaabo",
+   "name": "Mantis motor 48V 500W",
+   "family": "Mantis",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "sold without a tire; for 10 inch front or rear wheels",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "mass_with_tire": false,
+   "brake": "6-bolt disc mount",
+   "axle": "12 mm",
+   "price_currency_orig": "CHF",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "nominal_in": 10,
+   "V_nom": 48,
+   "P_rated_W": 500,
+   "mass_kg": 4.1,
+   "axle_mm": 12,
+   "axle_width_mm": 180,
+   "price_orig": 210,
+   "images": [
+    {
+     "url": "https://kissmywheels.ch/wp-content/uploads/2024/12/TL10.005-1.jpg",
+     "page": "https://kissmywheels.ch/en/spare-parts/spare-parts-for-e-scooter/e-scooter-motors/48v-500w-motor-for-kaabo-mantis/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://kissmywheels.ch/en/spare-parts/spare-parts-for-e-scooter/e-scooter-motors/48v-500w-motor-for-kaabo-mantis/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "mass_kg": 0,
+    "axle_mm": 0,
+    "axle_width_mm": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "same_weight_listed_for_60V_motor"
+   ],
+   "notes": "The lower-power 48 V motor of the Kaabo Mantis, for a front or rear 10 inch wheel. The shop lists the same weight and axle as for the 60 V 1000 W motor, so they probably share a housing. No torque or winding data is published."
+  },
+  {
+   "id": "kaabo_mantis_x_plus_rear",
+   "vendor": "Kaabo",
+   "name": "Mantis X Plus rear motor 48V",
+   "family": "Mantis",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "sold without a tire",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "mass_with_tire": false,
+   "price_currency_orig": "CHF",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "V_nom": 48,
+   "P_rated_W": 250,
+   "mass_kg": 3.8,
+   "price_orig": 185,
+   "images": [
+    {
+     "url": "https://kissmywheels.ch/wp-content/uploads/2024/12/KaaboMantisXPlusE-Scooter500WFrontMotor_1400x-1.webp",
+     "page": "https://kissmywheels.ch/en/spare-parts/spare-parts-for-e-scooter/e-scooter-motors/rear-motor-for-kaabo-mantis-x-plus/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://kissmywheels.ch/en/spare-parts/spare-parts-for-e-scooter/e-scooter-motors/rear-motor-for-kaabo-mantis-x-plus/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "mass_kg": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "approximate:mass_kg",
+    "legal_limit_rating:P_rated_W",
+    "wheel_size_not_stated"
+   ],
+   "notes": "The rear motor of the Kaabo Mantis X Plus, about 3.8 kg without a tire. The Swiss shop rates it at 250 W, but its own picture is named as a 500 W motor, so 250 W looks like a road-legal limit. No torque or winding data is published, and the page does not give the wheel size."
+  },
+  {
+   "id": "kaabo_mantis_x_plus_front",
+   "vendor": "Kaabo",
+   "name": "Mantis X Plus front motor 48V",
+   "family": "Mantis",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "sold without a tire",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "mass_with_tire": false,
+   "price_currency_orig": "CHF",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "V_nom": 48,
+   "P_rated_W": 250,
+   "mass_kg": 3.5,
+   "price_orig": 185,
+   "images": [
+    {
+     "url": "https://kissmywheels.ch/wp-content/uploads/2024/12/KaaboMantisXPlusE-Scooter500WFrontMotor_1400x.webp",
+     "page": "https://kissmywheels.ch/en/spare-parts/front-motor-kaabo-mantis-x-plus/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://kissmywheels.ch/en/spare-parts/front-motor-kaabo-mantis-x-plus/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "mass_kg": 0,
+    "price_orig": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "approximate:mass_kg",
+    "legal_limit_rating:P_rated_W",
+    "wheel_size_not_stated"
+   ],
+   "notes": "The front motor of the Kaabo Mantis X Plus, about 3.5 kg without a tire. The Swiss shop rates it at 250 W, but its own picture is named as a 500 W motor, so 250 W looks like a road-legal limit. No torque or winding data is published, and the page does not give the wheel size."
+  },
+  {
+   "id": "vsett_9_52v_650w",
+   "name": "VSETT 9 motor 52V 650W",
+   "vendor": "VSETT",
+   "family": "VSETT 9",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "takes 8.5x2 to 8.5x3 air tires with tubes, on a split rim; sold without a tire",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "mass_with_tire": false,
+   "brake": "disc mount",
+   "heat_path": [
+    "finned"
+   ],
+   "cooling": "ribbed aluminium side cover (seen in the shop's pictures)",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "nominal_in": 8.5,
+   "V_nom": 52,
+   "P_rated_W": 650,
+   "stator_width_mm": 40,
+   "mass_kg": 3.25,
+   "price_usd": 164.11,
+   "images": [
+    {
+     "url": "https://ebikescooter.com/wp-content/uploads/2022/05/products-39320-aa83fb.jpeg",
+     "page": "https://ebikescooter.com/product/vsett-9-9-8-5-inch-motor-hub-split-type/",
+     "kind": "product"
+    },
+    {
+     "url": "https://ebikescooter.com/wp-content/uploads/2022/05/products-39320-2yk9ew.jpg",
+     "page": "https://ebikescooter.com/product/vsett-9-9-8-5-inch-motor-hub-split-type/",
+     "kind": "product"
+    },
+    {
+     "url": "https://ebikescooter.com/wp-content/uploads/2022/05/products-39320-7iavae.jpg",
+     "page": "https://ebikescooter.com/product/vsett-9-9-8-5-inch-motor-hub-split-type/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://ebikescooter.com/product/vsett-9-9-8-5-inch-motor-hub-split-type/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "stator_width_mm": 0,
+    "mass_kg": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "finned_from_photo",
+    "drive_not_stated_by_seller",
+    "approximate:mass_kg",
+    "price_excludes_vat"
+   ],
+   "notes": "The 8.5 inch motor of the VSETT 9, with 40 mm magnets and a removable rim ring that makes tire changes easy. The seller says the 52 V 650 W version is for the front only. One owner's teardown gives a 92 mm stator; no resistance was found.",
+   "work_notes": "Teardown figure is from the lead already recorded on the earlier drop, not entered as a field."
+  },
+  {
+   "id": "vsett_9_plus_48v_650w",
+   "name": "VSETT 9+ motor 48V 650W",
+   "vendor": "VSETT",
+   "family": "VSETT 9",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "takes 8.5x2 to 8.5x3 air tires with tubes, on a split rim; sold without a tire",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "mass_with_tire": false,
+   "brake": "disc mount",
+   "heat_path": [
+    "finned"
+   ],
+   "cooling": "ribbed aluminium side cover (seen in the shop's pictures)",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "nominal_in": 8.5,
+   "V_nom": 48,
+   "P_rated_W": 650,
+   "stator_width_mm": 40,
+   "mass_kg": 3.25,
+   "price_usd": 164.11,
+   "images": [
+    {
+     "url": "https://ebikescooter.com/wp-content/uploads/2022/05/products-39320-aa83fb.jpeg",
+     "page": "https://ebikescooter.com/product/vsett-9-9-8-5-inch-motor-hub-split-type/",
+     "kind": "product"
+    },
+    {
+     "url": "https://ebikescooter.com/wp-content/uploads/2022/05/products-39320-2yk9ew.jpg",
+     "page": "https://ebikescooter.com/product/vsett-9-9-8-5-inch-motor-hub-split-type/",
+     "kind": "product"
+    },
+    {
+     "url": "https://ebikescooter.com/wp-content/uploads/2022/05/products-39320-7iavae.jpg",
+     "page": "https://ebikescooter.com/product/vsett-9-9-8-5-inch-motor-hub-split-type/",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.wattiz.fr/107261-large_default/moteur-avant-vsett9.jpg",
+     "page": "https://www.wattiz.fr/fr/moteurs/115138-moteur-avant-vsett9-3701665900403.html",
+     "kind": "product"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "weight_second_shop",
+     "value": 2.561,
+     "unit": "kg",
+     "basis": "Swiss parts shop, perhaps without the rim ring",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://ebikescooter.com/product/vsett-9-9-8-5-inch-motor-hub-split-type/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://kissmywheels.ch/en/spare-parts/front-motor-48v-650w-for-vsett-9/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.wattiz.fr/fr/moteurs/115138-moteur-avant-vsett9-3701665900403.html",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "stator_width_mm": 0,
+    "mass_kg": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "finned_from_photo",
+    "drive_not_stated_by_seller",
+    "approximate:mass_kg",
+    "doubt:mass_kg",
+    "price_excludes_vat"
+   ],
+   "notes": "The 48 V version of the 8.5 inch VSETT motor, sold for front or rear, with 40 mm magnets and a removable rim ring. One shop gives about 3.25 kg, another 2.56 kg, perhaps without the ring."
+  },
+  {
+   "id": "vsett_10_plus_60v_1400w",
+   "vendor": "VSETT",
+   "name": "VSETT 10+ motor 60V 1400W",
+   "mass_kg": 4.39,
+   "sources": [
+    {
+     "url": "https://www.wheelyshop.se/en/products/motorhjul-1400w-vsett-10",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "read_in_search_result:mass_kg",
+    "mass_basis_not_stated"
+   ],
+   "notes": "A Swedish parts shop gives 4390 g for the motor wheel.",
+   "work_notes": "The shop refuses automated reading; the figure is from the search engine's text of the page. A French shop's page, also seen only in search text, says 4.5 kg. The shop does not say whether a tire is included; assumed not."
+  },
+  {
+   "id": "hx_x8_36v_350w",
+   "vendor": "HX (TurboAnt X7 Pro)",
+   "name": "X8 front motor 36V 350W",
+   "family": "X8",
+   "country": "CN",
+   "seller_role": "reseller",
+   "category": "pneumatic",
+   "tire": "10x2.125 with inner tube",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "price_date": "2026-12-23",
+   "price_route": "card",
+   "moq": 1,
+   "nominal_in": 10,
+   "V_nom": 36,
+   "P_rated_W": 350,
+   "P_peak_W": 700,
+   "price_usd": 123.6,
+   "images": [
+    {
+     "url": "https://ebikescooter.com/wp-content/uploads/2023/01/products-X8-350w-Motor-1.jpg",
+     "page": "https://ebikescooter.com/product/front-wheel-motor-turboant-x7-pro-smartkick-x7-x8-slidgo-x7-x8-pro-decent-one/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://ebikescooter.com/product/front-wheel-motor-turboant-x7-pro-smartkick-x7-x8-slidgo-x7-x8-pro-decent-one/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "P_peak_W": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "drive_not_stated_by_seller",
+    "price_excludes_vat"
+   ],
+   "notes": "A cheap front wheel motor with an air tire, shared by several commuter scooters built on the HX X8, among them the TurboAnt X7 Pro and Levy Plus. No torque or weight is published."
+  },
+  {
+   "id": "onewheel_hypercore_xr",
+   "vendor": "Future Motion (Onewheel)",
+   "name": "XR motor (Hypercore)",
+   "specs_extra": [
+    {
+     "key": "mass_min",
+     "value": 5.6,
+     "unit": "kg",
+     "basis": "12.4 lb, any Hypercore",
+     "src": 0
+    },
+    {
+     "key": "mass_max",
+     "value": 6.2,
+     "unit": "kg",
+     "basis": "13.6 lb, any Hypercore",
+     "src": 0
+    },
+    {
+     "key": "mass_with_enduro_tire",
+     "value": 6.84,
+     "unit": "kg",
+     "basis": "weighed by an owner, 15 lb 1.3 oz",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://thevescbible.notion.site/Hypercore-c6beda6023aa46e58f030fecf91c66b6",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://pev.dev/t/superflux-weight-comparison/241",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "read_in_search_result:specs_extra"
+   ],
+   "notes": "An owners' reference page gives Hypercore motors as about 12.4 to 13.6 lb (5.6 to 6.2 kg), without naming the XR version. One owner weighed his Hypercore wheel at 6.84 kg with its tire on.",
+   "work_notes": "The owner's post does not name the board. The range was read only in the search engine's text."
+  },
+  {
+   "id": "onewheel_hypercore_pint",
+   "vendor": "Future Motion (Onewheel)",
+   "name": "Pint / Pint X motor (Hypercore N42)",
+   "mass_kg": 5.9,
+   "specs_extra": [
+    {
+     "key": "mass_min",
+     "value": 5.6,
+     "unit": "kg",
+     "basis": "12.4 lb, any Hypercore",
+     "src": 0
+    },
+    {
+     "key": "mass_max",
+     "value": 6.2,
+     "unit": "kg",
+     "basis": "13.6 lb, any Hypercore",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://thevescbible.notion.site/Hypercore-c6beda6023aa46e58f030fecf91c66b6",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://onewheel.com/products/pint-tire",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://trailwheel.com/pint-pint-x-px-tire-guide/",
+     "kind": "press",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "midpoint_of_range:mass_kg",
+    "converted_units:mass_kg",
+    "read_in_search_result:mass_kg",
+    "mass_is_for_the_motor_family"
+   ],
+   "notes": "An owners' reference page says all Hypercore motors weigh about 12.4 to 13.6 lb (5.6 to 6.2 kg). The maker's own Pint and Pint X tire is 10.5x4.5-6, so a 10.5 inch tire is known to fit; a tire guide also lists a Hoosier 10.5x5.0-6 for it. No one is on record fitting a true 10.0 inch tire.",
+   "work_notes": "Tire fit now confirmed at 10.5 inch nominal; measured diameter not published by the maker."
+  },
+  {
+   "id": "floatwheel_cannoncore_v1",
+   "vendor": "Floatwheel",
+   "name": "CannonCore V1",
+   "specs_extra": [
+    {
+     "key": "mass_reported_in_teardown",
+     "value": 8.8,
+     "unit": "kg",
+     "basis": "19.5 lb with tire and mounting blocks, second hand from a teardown video",
+     "src": 0
+    },
+    {
+     "key": "mass_weighed_by_owner",
+     "value": 9.2,
+     "unit": "kg",
+     "basis": "with mounting blocks, same post; 20 lb 5 oz as printed",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pev.dev/t/superflux-weight-comparison/241",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "version_not_stated:mass_with_tire"
+   ],
+   "notes": "A shop's teardown video is quoted at about 19.5 lb (8.8 kg) with a tire and mounting blocks. The same owner weighed his own CannonCore at 9.2 kg with mounting blocks. The post does not say which version."
+  },
+  {
+   "id": "fungineers_superflux6_mk1",
+   "vendor": "Fungineers",
+   "name": "Superflux 6 inch Mk1",
+   "specs_extra": [
+    {
+     "key": "mass_with_tire",
+     "value": 9.67,
+     "unit": "kg",
+     "basis": "weighed by an owner, with tire, rim protectors and some sealant",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://pev.dev/t/superflux-weight-comparison/241",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "notes": "An owner weighed his at 9.67 kg with an Enduro tire, rim protectors and some sealant."
+  }
+ ],
+ "corrections": [
+  {
+   "id": "uumotor_10x4_6_59nm_single",
+   "field": "axle_width_mm",
+   "old": 168,
+   "new": null,
+   "why": "168 mm is the whole depth of motor plus shaft, not an axle length"
+  },
+  {
+   "id": "onewheel_hypercore_xr",
+   "field": "mass_kg",
+   "old": 5.9,
+   "new": null,
+   "why": "the page lists the range under GT-S and Pint, not XR; a midpoint of it is not a published XR weight"
+  },
+  {
+   "id": "floatwheel_cannoncore_v1",
+   "field": "specs_extra",
+   "old": "8.8 kg only",
+   "new": "added 9.2 kg weighed by the poster",
+   "why": "same source"
+  },
+  {
+   "id": "kaabo_mantis_10_48v_500w",
+   "field": "seller_role",
+   "old": "reseller",
+   "new": "maker",
+   "why": "the vendor field names the brand, as on every other Kaabo and VSETT record"
+  },
+  {
+   "id": "kaabo_mantis_x_plus_rear",
+   "field": "seller_role",
+   "old": "reseller",
+   "new": "maker",
+   "why": "the vendor field names the brand, as on every other Kaabo and VSETT record"
+  },
+  {
+   "id": "kaabo_mantis_x_plus_front",
+   "field": "seller_role",
+   "old": "reseller",
+   "new": "maker",
+   "why": "the vendor field names the brand, as on every other Kaabo and VSETT record"
+  },
+  {
+   "id": "vsett_9_52v_650w",
+   "field": "seller_role",
+   "old": "reseller",
+   "new": "maker",
+   "why": "the vendor field names the brand, as on every other Kaabo and VSETT record"
+  },
+  {
+   "id": "vsett_9_plus_48v_650w",
+   "field": "seller_role",
+   "old": "reseller",
+   "new": "maker",
+   "why": "the vendor field names the brand, as on every other Kaabo and VSETT record"
+  },
+  {
+   "id": "vsett_9_52v_650w",
+   "field": "flags",
+   "old": null,
+   "new": "price_excludes_vat",
+   "why": "the shop page says so"
+  },
+  {
+   "id": "vsett_9_plus_48v_650w",
+   "field": "flags",
+   "old": null,
+   "new": "price_excludes_vat",
+   "why": "the shop page says so"
+  },
+  {
+   "id": "hx_x8_36v_350w",
+   "field": "flags",
+   "old": null,
+   "new": "price_excludes_vat",
+   "why": "the shop page says so"
+  },
+  {
+   "id": "ninebot_f30_f40_350w",
+   "field": "record",
+   "old": "filed",
+   "new": "removed",
+   "why": "the shop gives its model as F40 motor: same product as ninebot_f40; price, volts and pictures moved there"
+  }
+ ]
+}

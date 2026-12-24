@@ -71,7 +71,7 @@
 "nights": 1,
 "last": "2026-12-23",
 "records": 75,
-"fields": 0,
+"fields": 66,
 "status": "searched"
 },
 {
@@ -476,12 +476,82 @@
 "why_not_ingested": "Found by the checker in the maker's brochure; not filed because the check only corrects what is there."
 }
 ]
+},
+{
+"drop": "gemini_n_tubeless-fill_20261223",
+"path": "libraries/tires/drops/gemini/gemini_n_tubeless-fill_20261223.json",
+"n": 27,
+"author": "library@gemini (Gemini high-effort Antigravity model)",
+"date": "2026-12-23",
+"blocked": [],
+"leads": [
+{
+"name": "PMT E-Fire / T41 / R Rain / e-Splora load_kg",
+"url": "https://www.pmt-tyres.it/",
+"why_not_ingested": "PMT does not publish DOT/ETRTO load index or scalar max load kg on E-Fire or minimoto racing tires"
+},
+{
+"name": "Primo Alpha Lite / Striker & Trampa 200x50 load_kg",
+"url": "https://trampaboards.com/",
+"why_not_ingested": "Lightweight 2-ply mountainboard tires publish max PSI only, no static max load kg"
+},
+{
+"name": "Kenda wheelchair-division 3.00-4 / 200x50 (K301, K372, K462, K909) load_kg & OD_mm",
+"url": "https://wheelchair.kendatire.com/",
+"why_not_ingested": "Wheelchair catalog lists size, ply and PSI only; load/OD omitted on those SKUs"
+},
+{
+"name": "Innova IA-1277 8x3.00-5 load_kg",
+"url": "https://www.imore.cz/p/35696203-innova-8x3-00-5-bezdusova-pneumatika-kaabo-mantis-8",
+"why_not_ingested": "Not filed in this drop. A shop page quotes the sidewall of the IA-1277-01 as 4PR, max load 175 kg (385 lb at 50 psi), so the figure is not only from a marketplace listing; needs a second source."
+},
+{
+"name": "92 unknown-category records (Duro, iMPAC, Dunlop, Kenda, Hoosier, Bridgestone, Maxxis)",
+"url": "https://humblehustle.dev/libraries/tires/",
+"why_not_ingested": "build_tires.py merge_dup does not pass category in basis_fields, so fill drops cannot promote category='unknown' without a builder change"
+},
+{
+"name": "CST C-9287-1 V3 reinforced 8.5x2",
+"url": "https://www.imore.cz/p/16318074-cst-8-5x2-pneumatika-plast-xiaomi-m365-pro-pro2-1s-dualtron-mini-popular-togo",
+"why_not_ingested": "the page describes a close variant or names no model, so the match is not sure"
+},
+{
+"name": "CST C-9361 8.5x2",
+"url": "https://www.imore.cz/p/41467120-cst-230x50-pneumatika-plast-xiaomi-electric-scooter-4-lite-3-lite-3",
+"why_not_ingested": "the page describes a close variant or names no model, so the match is not sure"
+},
+{
+"name": "Innova IA-2146-01 60/70-6.5",
+"url": "https://www.imore.cz/p/15341504-innova-60-70-6-5-samoopravna-pneumatika-ninebot-g30-e2-pro-xiaomi-4-pro-2nd-gen",
+"why_not_ingested": "the page describes a close variant or names no model, so the match is not sure"
+},
+{
+"name": "Chaoyang H-790 8.5x2",
+"url": "https://www.imore.cz/p/15027846-chaoyang-50-75-6-1-8-5x2-pneumatika-plast",
+"why_not_ingested": "the page describes a close variant or names no model, so the match is not sure"
+},
+{
+"name": "TUOVT 10x3.0 off-road tubeless",
+"url": "https://www.imore.cz/p/14996896-tuovt-10x3-0-terenni-bezdusova-pneumatika-zero10x-kugoo-m4-m4-pro-kukirin-g1-vsett-10",
+"why_not_ingested": "the page describes a close variant or names no model, so the match is not sure"
+},
+{
+"name": "YuanXing self-sealing 60/70-6.5",
+"url": "https://www.imore.cz/p/23302925-ninebot-60-70-6-5-bezdusova-samoopravna-pneumatika-ninebot-max-g30-g30d-g30p-e2-pro",
+"why_not_ingested": "the page describes a close variant or names no model, so the match is not sure"
+},
+{
+"name": "Chaoyang anti-puncture strip 8.5x2",
+"url": "https://www.imore.cz/p/55836500-chaoyang-50-75-6-1-8-5x2-aramid-odolna-bezdusova-silnicni-pneumatika",
+"why_not_ingested": "the page describes a close variant or names no model, so the match is not sure"
+}
+]
 }
 ],
 "levels": {
 "0": 127,
-"1": 228,
-"2": 88
+"1": 217,
+"2": 99
 },
 "checked": 437,
 "progress": {
@@ -489,16 +559,16 @@
 "done": 443
 },
 "datasheet": {
-"part": 154,
-"todo": 289
+"part": 165,
+"todo": 278
 },
 "specs": {
 "part": 127,
 "done": 316
 },
 "deep": {
-"none": 341,
-"done": 102
+"none": 330,
+"done": 113
 },
 "checked": {
 "done": 439,
@@ -5314,9 +5384,9 @@
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": 363.0,
-"load_kg": null,
+"load_kg": 75.0,
 "speed_max_kmh": null,
-"pressure_max_bar": null,
+"pressure_max_bar": 3.45,
 "ply": null,
 "hardness_shoreA": null,
 "compound": null,
@@ -5349,6 +5419,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/15027846-chaoyang-50-75-6-1-8-5x2-pneumatika-plast",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -5357,9 +5433,12 @@
 "rim_in": 0,
 "mass_g": 0,
 "price_orig": 1,
-"price_usd": 1
+"price_usd": 1,
+"load_kg": 2,
+"pressure_max_bar": 2
 },
 "flags": [
+"converted_units",
 "doubt:OD_mm",
 "doubt:category",
 "doubt:mass_g",
@@ -5369,21 +5448,24 @@
 "notes": "Popular tubeless conversion tire for Xiaomi scooters, with a firm sidewall and a thick bead. The 205 mm diameter was taken by a shop off the rim. The sidewall does not say tubeless; the shop goes by what the factory agent told it.",
 "work_notes": "Picture shows the Wanda and Chaoyang versions side by side.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"load_kg": "gemini_n_tubeless-fill_20261223",
+"pressure_max_bar": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 59.5,
+"load_per_kg": 206.6,
 "width_to_OD": 0.307,
-"n_fields": 6
+"n_fields": 8
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"load",
-"pressure"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -5399,14 +5481,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -5417,8 +5498,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: load, pressure."
+"state": "done",
+"note": "Measured size, weight, load and pressure all on file."
 },
 {
 "k": "checked",
@@ -5428,6 +5509,7 @@
 }
 ],
 "doubts": [
+"Converted from imperial units.",
 "Outer diameter is doubtful.",
 "Its kind is doubtful.",
 "Mass is doubtful.",
@@ -5614,7 +5696,7 @@
 "tread": "street",
 "construction": null,
 "nominal_in": 10.0,
-"OD_mm": null,
+"OD_mm": 235.0,
 "width_mm": null,
 "rim_in": 6.5,
 "rim_width_mm": null,
@@ -5664,6 +5746,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/51610100-chaoyang-10x2-50-6-5-bezdusova-silnicni-pneumatika-kugoo-m4-pro",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -5672,7 +5760,8 @@
 "pressure_max_bar": 0,
 "price_orig": 0,
 "load_kg": 0,
-"price_usd": 0
+"price_usd": 0,
+"OD_mm": 1
 },
 "flags": [
 "converted_units",
@@ -5682,12 +5771,16 @@
 ],
 "notes": "Factory tire of the InMotion S1. Softer and easier to fit than most in this size. Maximum pressure is published as 44 psi. The sidewall reads 71 kg.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"OD_mm": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 39.3,
 "load_per_kg": 122.4,
-"n_fields": 6
+"n_fields": 7
 },
 "rank": 0,
 "tier": "T5",
@@ -5725,7 +5818,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -5897,7 +5990,7 @@
 "tread": "knobby",
 "construction": null,
 "nominal_in": 10.0,
-"OD_mm": null,
+"OD_mm": 246.0,
 "width_mm": null,
 "rim_in": 6.0,
 "rim_width_mm": 54.0,
@@ -5947,6 +6040,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://escootnow.com.au/products/tyre-80/60-6-chaoyang-h-860",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -5957,7 +6056,8 @@
 "pressure_max_bar": 0,
 "price_orig": 0,
 "load_kg": 0,
-"price_usd": 0
+"price_usd": 0,
+"OD_mm": 1
 },
 "flags": [
 "converted_units",
@@ -5967,12 +6067,16 @@
 ],
 "notes": "Semi off-road factory tire of the Dragon GTR. The shop gives a 9.7 inch diameter and a 75 mm bead. The 3 mm tread is thin and wears fast on hard roads. Maximum pressure is published as 41 psi. The sidewall reads 87.5 kg (195 lb).",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"OD_mm": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 31.2,
 "load_per_kg": 116.7,
-"n_fields": 8
+"n_fields": 9
 },
 "rank": 0,
 "tier": "T5",
@@ -6010,7 +6114,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -8935,10 +9039,10 @@
 "rim_width_mm": 27.5,
 "tread_depth_mm": null,
 "mass_g": 330.0,
-"load_kg": null,
+"load_kg": 45.0,
 "speed_max_kmh": null,
 "pressure_max_bar": 2.48,
-"ply": null,
+"ply": 4.0,
 "hardness_shoreA": null,
 "compound": null,
 "self_sealing": null,
@@ -8979,6 +9083,18 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.escooter.de/200x50-Reifen-C-9349-3-Profil-CST/14507",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
+},
+{
+"url": "https://mototecusa.com/CST-200x50-Tube-Type-Tire-8x2-for-Razor-E-Scooters-0600-6024",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -8987,28 +9103,36 @@
 "mass_g": 0,
 "pressure_max_bar": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"load_kg": 1,
+"ply": 2
 },
 "flags": [
 "converted_units",
+"doubt:load_kg",
 "price_converted_aud",
 "price_ex_tax"
 ],
 "notes": "Road tire for 93 mm rims, used with an inner tube. The sidewall gives a standard rim of 27.5 x 93 mm. Maximum pressure is published as 36 psi.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"load_kg": "gemini_n_tubeless-fill_20261223",
+"ply": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 52.7,
-"n_fields": 6
+"load_per_kg": 136.4,
+"n_fields": 8
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"measured size",
-"load"
+"measured size"
 ],
 "checked": true,
 "photos": [
@@ -9039,7 +9163,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -9058,7 +9182,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: measured size, load."
+"note": "Not published: measured size."
 },
 {
 "k": "checked",
@@ -9069,6 +9193,7 @@
 ],
 "doubts": [
 "Converted from imperial units.",
+"Load is doubtful.",
 "Price converted from another currency.",
 "The price leaves out sales tax."
 ],
@@ -9095,7 +9220,7 @@
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": 770.0,
-"load_kg": null,
+"load_kg": 100.0,
 "speed_max_kmh": null,
 "pressure_max_bar": 3.79,
 "ply": null,
@@ -9134,6 +9259,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/35699395-cst-duragel-60-70-6-5-samoopravna-pneumatika-xiaomi-4-pro-2nd-gen-ninebot-g30-e2-pro",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -9141,7 +9272,8 @@
 "mass_g": 0,
 "pressure_max_bar": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"load_kg": 1
 },
 "flags": [
 "converted_units",
@@ -9152,19 +9284,23 @@
 "notes": "The tire CST makes as the factory fit for the Ninebot Max, sold here without Ninebot branding. A gel layer plugs small punctures. The soft sidewall makes it easy to fit on a solid rim. Maximum pressure is published as 55 psi.",
 "work_notes": "Price is the listed base price plus the listed variant surcharge. Pictures: the unlabelled CST ones after the labelled Xuancheng ones on the page.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"load_kg": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 43.6,
-"n_fields": 5
+"load_per_kg": 129.9,
+"n_fields": 6
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"measured size",
-"load"
+"measured size"
 ],
 "checked": true,
 "photos": [
@@ -9195,7 +9331,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -9214,7 +9350,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: measured size, load."
+"note": "Not published: measured size."
 },
 {
 "k": "checked",
@@ -10695,13 +10831,13 @@
 "tread": "street",
 "construction": null,
 "nominal_in": 10.0,
-"OD_mm": null,
-"width_mm": null,
+"OD_mm": 230.0,
+"width_mm": 68.0,
 "rim_in": 6.5,
 "rim_width_mm": 41.9,
 "tread_depth_mm": null,
 "mass_g": 635.0,
-"load_kg": null,
+"load_kg": 100.0,
 "speed_max_kmh": null,
 "pressure_max_bar": 3.45,
 "ply": 6.0,
@@ -10751,6 +10887,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/16374813-cst-bezdusova-pneumatika-10x2-50-6-5-pro-kugoo-m4-pro-a-dalsi",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -10760,30 +10902,39 @@
 "ply": 1,
 "price_orig": 0,
 "rim_width_mm": 0,
-"price_usd": 0
+"price_usd": 0,
+"OD_mm": 2,
+"width_mm": 2,
+"load_kg": 2
 },
 "flags": [
 "converted_units",
+"doubt:load_kg",
 "price_converted_aud",
 "price_ex_tax",
 "read_from_image:rim_width_mm"
 ],
 "notes": "A tougher replacement for the Ninebot Max tire, with a 62 mm wide bead. The shop says it lasts longer than the factory tire. A second shop lists the same pattern as C531 with a 6 ply rating. Maximum pressure is published as 50 psi.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"OD_mm": "gemini_n_tubeless-fill_20261223",
+"width_mm": "gemini_n_tubeless-fill_20261223",
+"load_kg": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 43.5,
-"n_fields": 7
+"load_per_kg": 157.5,
+"width_to_OD": 0.296,
+"n_fields": 10
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"measured size",
-"load"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -10813,14 +10964,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -10831,8 +10981,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: measured size, load."
+"state": "done",
+"note": "Measured size, weight, load and pressure all on file."
 },
 {
 "k": "checked",
@@ -10843,6 +10993,7 @@
 ],
 "doubts": [
 "Converted from imperial units.",
+"Load is doubtful.",
 "Price converted from another currency.",
 "The price leaves out sales tax.",
 "Rim width read from a picture of the spec sheet, not from text."
@@ -11281,7 +11432,7 @@
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": 1040.0,
-"load_kg": null,
+"load_kg": 95.0,
 "speed_max_kmh": null,
 "pressure_max_bar": 3.45,
 "ply": null,
@@ -11331,6 +11482,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/53196290-cst-duragel-10x3-00-6-samoopravna-silnicni-pneumatika-dualtron-zero-speedway-kugoo-kaabo",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -11340,7 +11497,8 @@
 "price_orig": 0,
 "OD_mm": 1,
 "width_mm": 1,
-"price_usd": 0
+"price_usd": 0,
+"load_kg": 2
 },
 "flags": [
 "converted_units",
@@ -11352,20 +11510,23 @@
 ],
 "notes": "The CST CM560 road tire with a self-healing layer, about 290 g heavier than the plain version. A thick sticky gel layer inside plugs small punctures; the tire cannot be run with an inner tube. Maximum pressure is published as 50 psi. The French parts shop measured it off the rim: 236 mm across, 86 mm wide, 1100 g, give or take 5 mm and 50 g. It grows when inflated.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"load_kg": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 32.3,
+"load_per_kg": 91.3,
 "width_to_OD": 0.364,
-"n_fields": 7
+"n_fields": 8
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"load"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -11395,14 +11556,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -11413,8 +11573,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: load."
+"state": "done",
+"note": "Measured size, weight, load and pressure all on file."
 },
 {
 "k": "checked",
@@ -11454,7 +11614,7 @@
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": 705.0,
-"load_kg": null,
+"load_kg": 80.0,
 "speed_max_kmh": null,
 "pressure_max_bar": 3.45,
 "ply": null,
@@ -11499,6 +11659,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://agmcreate.com/product/9x2-50-6-road-tubeless-tire-with-gel/",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -11506,7 +11672,8 @@
 "pressure_max_bar": 1,
 "OD_mm": 0,
 "width_mm": 0,
-"mass_g": 0
+"mass_g": 0,
+"load_kg": 2
 },
 "flags": [
 "converted_units",
@@ -11518,19 +11685,22 @@
 "notes": "The Nami Stellar road tire with a factory layer of anti-puncture gel. Maximum pressure is published as 50 psi. The French parts shop measured it off the rim: 211 mm across, 70 mm wide, 705 g, give or take 5 mm and 50 g. It grows when inflated.",
 "work_notes": "wattiz.fr does not print the pattern code; matched to CM560 by size, brand and scooter.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"load_kg": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
+"load_per_kg": 113.5,
 "width_to_OD": 0.332,
-"n_fields": 6
+"n_fields": 7
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"load"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -11560,14 +11730,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -11578,8 +11747,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: load."
+"state": "done",
+"note": "Measured size, weight, load and pressure all on file."
 },
 {
 "k": "checked",
@@ -11880,10 +12049,10 @@
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": 790.0,
-"load_kg": null,
+"load_kg": 80.0,
 "speed_max_kmh": null,
-"pressure_max_bar": null,
-"ply": null,
+"pressure_max_bar": 3.45,
+"ply": 4.0,
 "hardness_shoreA": null,
 "compound": null,
 "self_sealing": null,
@@ -11919,15 +12088,25 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://mototecusa.com/CST-105x250-Tubeless-Tire-OEM-NIU-KQi-300PX-H0701006",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
 "rim_in": 0,
 "OD_mm": 0,
 "width_mm": 0,
-"mass_g": 0
+"mass_g": 0,
+"load_kg": 1,
+"pressure_max_bar": 1,
+"ply": 1
 },
 "flags": [
+"converted_units",
 "measured_unmounted:OD_mm",
 "read_from_image:OD_mm",
 "read_from_image:mass_g",
@@ -11935,20 +12114,24 @@
 ],
 "notes": "CST road tire for the 7 inch rim of the NIU KQi 300. The French parts shop measured it off the rim: 253 mm across, 68 mm wide, 790 g, give or take 5 mm and 50 g. It grows when inflated.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"load_kg": "gemini_n_tubeless-fill_20261223",
+"pressure_max_bar": "gemini_n_tubeless-fill_20261223",
+"ply": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
+"load_per_kg": 101.3,
 "width_to_OD": 0.269,
-"n_fields": 5
+"n_fields": 8
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"load",
-"pressure"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -11978,14 +12161,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -11996,8 +12178,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: load, pressure."
+"state": "done",
+"note": "Measured size, weight, load and pressure all on file."
 },
 {
 "k": "checked",
@@ -12007,6 +12189,7 @@
 }
 ],
 "doubts": [
+"Converted from imperial units.",
 "The outer diameter was measured off the rim; mounted and inflated it is a little larger.",
 "Outer diameter read from a picture of the spec sheet, not from text.",
 "Mass read from a picture of the spec sheet, not from text.",
@@ -12694,9 +12877,9 @@
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": 410.0,
-"load_kg": null,
+"load_kg": 75.0,
 "speed_max_kmh": null,
-"pressure_max_bar": null,
+"pressure_max_bar": 3.45,
 "ply": null,
 "hardness_shoreA": null,
 "compound": null,
@@ -12733,14 +12916,23 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/41467120-cst-230x50-pneumatika-plast-xiaomi-electric-scooter-4-lite-3-lite-3",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
 "OD_mm": 0,
 "width_mm": 0,
-"mass_g": 0
+"mass_g": 0,
+"load_kg": 1,
+"pressure_max_bar": 1
 },
 "flags": [
+"converted_units",
 "measured_unmounted:OD_mm",
 "read_from_image:OD_mm",
 "read_from_image:mass_g",
@@ -12748,20 +12940,23 @@
 ],
 "notes": "CST road tire used with an inner tube. The French parts shop measured it off the rim: 208 mm across, 63 mm wide, 410 g, give or take 5 mm and 50 g. It grows when inflated.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"load_kg": "gemini_n_tubeless-fill_20261223",
+"pressure_max_bar": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
+"load_per_kg": 182.9,
 "width_to_OD": 0.303,
-"n_fields": 4
+"n_fields": 6
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"load",
-"pressure"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -12791,14 +12986,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -12809,8 +13003,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: load, pressure."
+"state": "done",
+"note": "Measured size, weight, load and pressure all on file."
 },
 {
 "k": "checked",
@@ -12820,6 +13014,7 @@
 }
 ],
 "doubts": [
+"Converted from imperial units.",
 "The outer diameter was measured off the rim; mounted and inflated it is a little larger.",
 "Outer diameter read from a picture of the spec sheet, not from text.",
 "Mass read from a picture of the spec sheet, not from text.",
@@ -12850,7 +13045,7 @@
 "mass_g": 555.0,
 "load_kg": null,
 "speed_max_kmh": null,
-"pressure_max_bar": null,
+"pressure_max_bar": 3.45,
 "ply": null,
 "hardness_shoreA": null,
 "compound": null,
@@ -12887,15 +13082,23 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/41467831-cst-250x54-bezdusova-pneumatika-plast-xiaomi-scooter-4",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
 "OD_mm": 0,
 "width_mm": 0,
 "rim_in": 0,
-"mass_g": 0
+"mass_g": 0,
+"pressure_max_bar": 1
 },
 "flags": [
+"converted_units",
 "measured_unmounted:OD_mm",
 "read_from_image:OD_mm",
 "read_from_image:mass_g",
@@ -12903,19 +13106,22 @@
 ],
 "notes": "CST road tire for the Xiaomi Mi4. The French parts shop measured it off the rim: 233 mm across, 64 mm wide, 555 g, give or take 5 mm and 50 g. It grows when inflated.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"pressure_max_bar": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "width_to_OD": 0.275,
-"n_fields": 5
+"n_fields": 6
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"load",
-"pressure"
+"load"
 ],
 "checked": true,
 "photos": [
@@ -12946,7 +13152,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -12965,7 +13171,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: load, pressure."
+"note": "Not published: load."
 },
 {
 "k": "checked",
@@ -12975,6 +13181,7 @@
 }
 ],
 "doubts": [
+"Converted from imperial units.",
 "The outer diameter was measured off the rim; mounted and inflated it is a little larger.",
 "Outer diameter read from a picture of the spec sheet, not from text.",
 "Mass read from a picture of the spec sheet, not from text.",
@@ -13002,7 +13209,7 @@
 "rim_in": 5.0,
 "rim_width_mm": null,
 "tread_depth_mm": null,
-"mass_g": null,
+"mass_g": 757.0,
 "load_kg": null,
 "speed_max_kmh": null,
 "pressure_max_bar": null,
@@ -13026,6 +13233,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/23105156-cst-80-60-5-bezdusova-pneumatika-plast-pro-ninebot-gokart",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -13033,7 +13246,8 @@
 "width_mm": 0,
 "rim_in": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"mass_g": 1
 },
 "flags": [
 "doubt:nominal_in",
@@ -13042,11 +13256,16 @@
 ],
 "notes": "Small tubeless kart tire for a 5 inch rim. The shop measured 21 cm across and 8 cm wide.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"mass_g": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
+"usd_per_kg": 78.5,
 "width_to_OD": 0.381,
-"n_fields": 5
+"n_fields": 6
 },
 "rank": 0,
 "tier": "T5",
@@ -13061,7 +13280,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -13080,7 +13299,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: weight, load, pressure."
+"note": "Not published: load, pressure."
 },
 {
 "k": "checked",
@@ -19570,8 +19789,8 @@
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": null,
-"load_kg": null,
-"speed_max_kmh": null,
+"load_kg": 77.5,
+"speed_max_kmh": 120.0,
 "pressure_max_bar": null,
 "ply": null,
 "hardness_shoreA": null,
@@ -19599,6 +19818,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://mototecusa.com/Green-Line-8565-65-Tubeless-eScooter-Tire-10x3-65-040020036",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -19606,7 +19831,9 @@
 "width_mm": 0,
 "rim_in": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"load_kg": 1,
+"speed_max_kmh": 1
 },
 "flags": [
 "doubt:width_mm"
@@ -19614,11 +19841,16 @@
 "notes": "Wide interlocking tread for dirt and road. The shop gives a load and speed index of 19L (120 km/h), which looks optimistic for this tire.",
 "work_notes": "Load and speed index 19L on the page not filed as numbers.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"load_kg": "gemini_n_tubeless-fill_20261223",
+"speed_max_kmh": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "width_to_OD": 0.417,
-"n_fields": 5
+"n_fields": 7
 },
 "rank": 0,
 "tier": "T5",
@@ -19626,7 +19858,6 @@
 "level": 1,
 "missing": [
 "weight",
-"load",
 "pressure"
 ],
 "checked": true,
@@ -19644,7 +19875,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -19663,7 +19894,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: weight, load, pressure."
+"note": "Not published: weight, pressure."
 },
 {
 "k": "checked",
@@ -22006,13 +22237,13 @@
 "tread": "street",
 "construction": null,
 "nominal_in": 10.0,
-"OD_mm": null,
-"width_mm": null,
+"OD_mm": 247.0,
+"width_mm": 82.0,
 "rim_in": 6.0,
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": 680.0,
-"load_kg": null,
+"load_kg": 85.0,
 "speed_max_kmh": null,
 "pressure_max_bar": 3.45,
 "ply": null,
@@ -22062,6 +22293,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/31910583-hota-tyre-80-65-6-10x3-pneumatika-zero-10x-kugoo-m4-m4-pro-kukirin-g1-g2-master-g2-max-vsett-10",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -22069,7 +22306,10 @@
 "mass_g": 0,
 "pressure_max_bar": 0,
 "price_orig": 1,
-"price_usd": 1
+"price_usd": 1,
+"OD_mm": 2,
+"width_mm": 2,
+"load_kg": 2
 },
 "flags": [
 "converted_units",
@@ -22078,20 +22318,25 @@
 "notes": "One of the factory tires of the VSETT 10+, with texture close to the tread edges. Used with a tube. Maximum pressure is published as 50 psi.",
 "work_notes": "The importer page for this tire carries the description of another product; only its price and pictures were used.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"OD_mm": "gemini_n_tubeless-fill_20261223",
+"width_mm": "gemini_n_tubeless-fill_20261223",
+"load_kg": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 20.0,
-"n_fields": 5
+"load_per_kg": 125.0,
+"width_to_OD": 0.332,
+"n_fields": 8
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"measured size",
-"load"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -22121,14 +22366,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -22139,8 +22383,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: measured size, load."
+"state": "done",
+"note": "Measured size, weight, load and pressure all on file."
 },
 {
 "k": "checked",
@@ -26584,10 +26828,10 @@
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": null,
-"load_kg": null,
+"load_kg": 70.0,
 "speed_max_kmh": null,
-"pressure_max_bar": null,
-"ply": null,
+"pressure_max_bar": 2.1,
+"ply": 4.0,
 "hardness_shoreA": null,
 "compound": null,
 "self_sealing": true,
@@ -26618,22 +26862,37 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/15341504-innova-60-70-6-5-samoopravna-pneumatika-ninebot-g30-e2-pro-xiaomi-4-pro-2nd-gen",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
 "rim_in": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"load_kg": 1,
+"pressure_max_bar": 1,
+"ply": 1
 },
 "flags": [
 "price_converted_aud"
 ],
 "notes": "Tubeless tire with a self-healing layer for the Ninebot Max.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"load_kg": "gemini_n_tubeless-fill_20261223",
+"pressure_max_bar": "gemini_n_tubeless-fill_20261223",
+"ply": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
-"n_fields": 3
+"n_fields": 6
 },
 "rank": 0,
 "tier": "T5",
@@ -26641,9 +26900,7 @@
 "level": 1,
 "missing": [
 "measured size",
-"weight",
-"load",
-"pressure"
+"weight"
 ],
 "checked": true,
 "photos": [
@@ -26667,7 +26924,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -26686,7 +26943,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: measured size, weight, load, pressure."
+"note": "Not published: measured size, weight."
 },
 {
 "k": "checked",
@@ -26984,7 +27241,7 @@
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": null,
-"load_kg": null,
+"load_kg": 85.0,
 "speed_max_kmh": null,
 "pressure_max_bar": null,
 "ply": null,
@@ -27023,22 +27280,33 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://escooterclinic.co.uk/tyre-zero-10x-tyre-8065-hybri-innov-z1",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
 "rim_in": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"load_kg": 1
 },
 "flags": [
 "price_converted_gbp"
 ],
 "notes": "Tubeless tire sold for paved and rough roads.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"load_kg": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
-"n_fields": 3
+"n_fields": 4
 },
 "rank": 0,
 "tier": "T5",
@@ -27047,7 +27315,6 @@
 "missing": [
 "measured size",
 "weight",
-"load",
 "pressure"
 ],
 "checked": true,
@@ -27079,7 +27346,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -27098,7 +27365,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: measured size, weight, load, pressure."
+"note": "Not published: measured size, weight, pressure."
 },
 {
 "k": "checked",
@@ -41863,7 +42130,7 @@
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": 750.0,
-"load_kg": null,
+"load_kg": 85.0,
 "speed_max_kmh": null,
 "pressure_max_bar": 3.45,
 "ply": null,
@@ -41907,6 +42174,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/14996896-tuovt-10x3-0-terenni-bezdusova-pneumatika-zero10x-kugoo-m4-m4-pro-kukirin-g1-vsett-10",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -41914,7 +42187,8 @@
 "mass_g": 0,
 "pressure_max_bar": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"load_kg": 1
 },
 "flags": [
 "converted_units",
@@ -41923,19 +42197,23 @@
 ],
 "notes": "Full off-road knobs. A tubeless tire, but usually fitted with a tube on split rims. Sold out at the shop on the day read. Maximum pressure is published as 50 psi.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"load_kg": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 30.4,
-"n_fields": 5
+"load_per_kg": 113.3,
+"n_fields": 6
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"measured size",
-"load"
+"measured size"
 ],
 "checked": true,
 "photos": [
@@ -41966,7 +42244,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -41985,7 +42263,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: measured size, load."
+"note": "Not published: measured size."
 },
 {
 "k": "checked",
@@ -42655,7 +42933,7 @@
 "construction": null,
 "nominal_in": 10.0,
 "OD_mm": null,
-"width_mm": null,
+"width_mm": 96.0,
 "rim_in": 6.0,
 "rim_width_mm": null,
 "tread_depth_mm": null,
@@ -42704,6 +42982,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/16418625-tuovt-90-55-6-bezdusova-terenni-pneumatika-kugoo-g2-max",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -42713,7 +42997,8 @@
 "price_orig": 0,
 "load_kg": 0,
 "ply": 0,
-"price_usd": 0
+"price_usd": 0,
+"width_mm": 1
 },
 "flags": [
 "converted_units",
@@ -42724,12 +43009,16 @@
 ],
 "notes": "Semi off-road tread for wide tubeless rims, with a 68 mm bead. The shop has seen it bubble with heat on heavy scooters. Maximum pressure is published as 50 psi. The sidewall reads 85 kg.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"width_mm": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 27.4,
 "load_per_kg": 97.1,
-"n_fields": 7
+"n_fields": 8
 },
 "rank": 0,
 "tier": "T5",
@@ -42767,7 +43056,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -42819,8 +43108,8 @@
 "tread": "knobby",
 "construction": null,
 "nominal_in": 10.0,
-"OD_mm": null,
-"width_mm": null,
+"OD_mm": 252.0,
+"width_mm": 95.0,
 "rim_in": 6.5,
 "rim_width_mm": null,
 "tread_depth_mm": null,
@@ -42864,6 +43153,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/48096020-tuovt-90-55-6-5-6pr-bezdusova-terenni-off-road-pneumatika-plast",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -42871,7 +43166,9 @@
 "mass_g": 0,
 "pressure_max_bar": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"OD_mm": 1,
+"width_mm": 1
 },
 "flags": [
 "converted_units",
@@ -42882,18 +43179,23 @@
 ],
 "notes": "Factory semi off-road tire of the Dragon Predator. Its square edge protects the rim. The shop warns that it can bubble under motor, brake and road heat, so keep it well inflated. It works out at 10.4 inches across. Maximum pressure is published as 50 psi.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"OD_mm": "gemini_n_tubeless-fill_20261223",
+"width_mm": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 29.3,
-"n_fields": 5
+"width_to_OD": 0.377,
+"n_fields": 7
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"measured size",
 "load"
 ],
 "checked": true,
@@ -42925,7 +43227,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -42944,7 +43246,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: measured size, load."
+"note": "Not published: load."
 },
 {
 "k": "checked",
@@ -43528,7 +43830,8 @@
 "load_kg": 0,
 "pressure_max_bar": 0,
 "price_usd": 0,
-"mass_g": 1
+"mass_g": 1,
+"width_mm": 2
 },
 "sources": [
 {
@@ -43542,6 +43845,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/45366310-tuovt-9x3-0-6-bezdusova-silnicni-pneumatika-plast-pro-kintech-venom-9-a-dalsi",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "id": "tuovt_9x3_0_6_street",
@@ -43550,7 +43859,8 @@
 "pressure_max_bar": 3.45,
 "drops": [
 "claude_n_performance_20261223",
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
 "agree": [
 "load_kg",
@@ -43560,13 +43870,15 @@
 ],
 "mass_g": 660.0,
 "filled_by": {
-"mass_g": "claude_n_sizes_20261223"
+"mass_g": "claude_n_sizes_20261223",
+"width_mm": "gemini_n_tubeless-fill_20261223"
 },
 "family": "TD-8031",
+"width_mm": 74.0,
 "derived": {
 "usd_per_kg": 38.6,
 "load_per_kg": 113.6,
-"n_fields": 6
+"n_fields": 7
 },
 "rank": 0,
 "tier": "T4",
@@ -43603,7 +43915,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -43657,13 +43969,13 @@
 "tread": "street",
 "construction": null,
 "nominal_in": 10.0,
-"OD_mm": null,
-"width_mm": null,
+"OD_mm": 254.0,
+"width_mm": 78.0,
 "rim_in": 6.5,
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": null,
-"load_kg": null,
+"load_kg": 85.0,
 "speed_max_kmh": null,
 "pressure_max_bar": 3.45,
 "ply": null,
@@ -43692,13 +44004,22 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/56032552-tuovt-10x3-0-6-5-6pr-semi-terenni-bezdusova-pneumatika-kugoo-m4-m4-pro",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
 "rim_in": 0,
 "pressure_max_bar": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"OD_mm": 1,
+"width_mm": 1,
+"load_kg": 1
 },
 "flags": [
 "converted_units",
@@ -43707,19 +44028,24 @@
 ],
 "notes": "Road tire in the newer 10 x 3 size for 6.5 inch rims. Also sold with a self-healing layer. Sold out at the shop on the day read. Maximum pressure is published as 50 psi.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"OD_mm": "gemini_n_tubeless-fill_20261223",
+"width_mm": "gemini_n_tubeless-fill_20261223",
+"load_kg": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
-"n_fields": 4
+"width_to_OD": 0.307,
+"n_fields": 7
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"measured size",
-"weight",
-"load"
+"weight"
 ],
 "checked": true,
 "photos": [
@@ -43736,7 +44062,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -43755,7 +44081,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: measured size, weight, load."
+"note": "Not published: weight."
 },
 {
 "k": "checked",
@@ -52885,8 +53211,8 @@
 "tread": "knobby",
 "construction": null,
 "nominal_in": 10.0,
-"OD_mm": null,
-"width_mm": null,
+"OD_mm": 235.0,
+"width_mm": 78.0,
 "rim_in": 6.5,
 "rim_width_mm": 63.5,
 "tread_depth_mm": null,
@@ -52935,6 +53261,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/16374900-xuancheng-10x2-75-6-5-10x2-70-6-5-70-65-6-5-bezdusova-pneumatika",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -52944,7 +53276,9 @@
 "pressure_max_bar": 0,
 "price_orig": 0,
 "rim_width_mm": 0,
-"price_usd": 0
+"price_usd": 0,
+"OD_mm": 1,
+"width_mm": 1
 },
 "flags": [
 "converted_units",
@@ -52953,20 +53287,24 @@
 ],
 "notes": "Semi off-road tire for narrow 6.5 inch rims, with a 56 mm bead. Maximum pressure is published as 36 psi. The standard rim is 2.5 inches wide.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"OD_mm": "gemini_n_tubeless-fill_20261223",
+"width_mm": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 35.8,
 "load_per_kg": 92.7,
-"n_fields": 7
+"width_to_OD": 0.332,
+"n_fields": 9
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"measured size"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -52996,14 +53334,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -53014,8 +53351,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: measured size."
+"state": "done",
+"note": "Measured size, weight, load and pressure all on file."
 },
 {
 "k": "checked",
@@ -53052,10 +53389,10 @@
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": 950.0,
-"load_kg": null,
+"load_kg": 85.0,
 "speed_max_kmh": null,
 "pressure_max_bar": 3.45,
-"ply": null,
+"ply": 4.0,
 "hardness_shoreA": null,
 "compound": null,
 "self_sealing": null,
@@ -53097,6 +53434,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/35707675-xuancheng-90-55-6-bezdusova-silnicni-pneumatika-kugoo-g2-max",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -53106,7 +53449,9 @@
 "price_orig": 0,
 "OD_mm": 1,
 "width_mm": 1,
-"price_usd": 0
+"price_usd": 0,
+"load_kg": 2,
+"ply": 2
 },
 "flags": [
 "converted_units",
@@ -53119,20 +53464,24 @@
 ],
 "notes": "Wide road tire with a softer sidewall than the Tuovt TD-8016, so it is easier to fit. One shop calls it 10 inch, another 11 inch; the same size from Tuovt measures 252 mm. Maximum pressure is published as 50 psi. The French parts shop measured it off the rim: 234 mm across, 93.4 mm wide, 985 g, give or take 5 mm and 50 g. It grows when inflated.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"load_kg": "gemini_n_tubeless-fill_20261223",
+"ply": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 24.6,
+"load_per_kg": 89.5,
 "width_to_OD": 0.399,
-"n_fields": 7
+"n_fields": 9
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"load"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -53162,14 +53511,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -53180,8 +53528,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: load."
+"state": "done",
+"note": "Measured size, weight, load and pressure all on file."
 },
 {
 "k": "checked",
@@ -53710,16 +54058,16 @@
 "tread": "street",
 "construction": null,
 "nominal_in": 8.5,
-"OD_mm": null,
-"width_mm": null,
+"OD_mm": 217.0,
+"width_mm": 73.0,
 "rim_in": 6.1,
 "rim_width_mm": null,
 "tread_depth_mm": null,
-"mass_g": null,
-"load_kg": null,
+"mass_g": 534.0,
+"load_kg": 75.0,
 "speed_max_kmh": null,
 "pressure_max_bar": 3.45,
-"ply": null,
+"ply": 4.0,
 "hardness_shoreA": null,
 "compound": null,
 "self_sealing": null,
@@ -53755,13 +54103,24 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/60468549-xuancheng-70-50-6-1-bezdusova-silnicni-pneumatika-pro-dualtron-popular-mini",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
 "rim_in": 0,
 "pressure_max_bar": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"OD_mm": 1,
+"width_mm": 1,
+"load_kg": 1,
+"ply": 1,
+"mass_g": 1
 },
 "flags": [
 "converted_units",
@@ -53771,20 +54130,27 @@
 ],
 "notes": "The shop recommends this one for the Dualtron Popular. The sidewall allows tubeless use, and it can take a tube. Some shops call this size 8.5 inch, others 9 inch. Maximum pressure is published as 50 psi.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"OD_mm": "gemini_n_tubeless-fill_20261223",
+"width_mm": "gemini_n_tubeless-fill_20261223",
+"load_kg": "gemini_n_tubeless-fill_20261223",
+"ply": "gemini_n_tubeless-fill_20261223",
+"mass_g": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
-"n_fields": 4
+"usd_per_kg": 46.1,
+"load_per_kg": 140.4,
+"width_to_OD": 0.336,
+"n_fields": 9
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"measured size",
-"weight",
-"load"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -53814,14 +54180,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -53832,8 +54197,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: measured size, weight, load."
+"state": "done",
+"note": "Measured size, weight, load and pressure all on file."
 },
 {
 "k": "checked",
@@ -53866,7 +54231,7 @@
 "construction": null,
 "nominal_in": 10.0,
 "OD_mm": null,
-"width_mm": null,
+"width_mm": 62.0,
 "rim_in": 6.5,
 "rim_width_mm": null,
 "tread_depth_mm": null,
@@ -53910,6 +54275,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/31910670-xuancheng-60-70-6-5-pneumatika-plast-ninebot-g30-e2-pro-xiaomi-4-pro-2nd-gen",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -53917,7 +54288,8 @@
 "mass_g": 0,
 "pressure_max_bar": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"width_mm": 1
 },
 "flags": [
 "converted_units",
@@ -53927,11 +54299,15 @@
 ],
 "notes": "Low-cost Ninebot Max replacement without the gel layer. At 400 g it is very light for the size. Maximum pressure is published as 55 psi.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"width_mm": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 72.0,
-"n_fields": 5
+"n_fields": 6
 },
 "rank": 0,
 "tier": "T5",
@@ -53970,7 +54346,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -56089,7 +56465,7 @@
 "rim_width_mm": null,
 "tread_depth_mm": null,
 "mass_g": 750.0,
-"load_kg": null,
+"load_kg": 100.0,
 "speed_max_kmh": null,
 "pressure_max_bar": 3.79,
 "ply": null,
@@ -56140,6 +56516,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/34026344-yuan-xing-60-65-6-9-samoopravna-pneumatika-ninebot-segway-max-g2",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -56149,7 +56531,8 @@
 "mass_g": 0,
 "pressure_max_bar": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"load_kg": 3
 },
 "flags": [
 "converted_units",
@@ -56160,20 +56543,23 @@
 ],
 "notes": "The Ninebot Max G2 rear tire with its gel layer. Over several years the gel can break down and corrode the rim. The 235 mm diameter was taken by a shop off the rim. Maximum pressure is published as 55 psi. The French parts shop measured one at 242 mm across, 66 mm wide and 835 g.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"load_kg": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "usd_per_kg": 44.0,
+"load_per_kg": 133.3,
 "width_to_OD": 0.277,
-"n_fields": 7
+"n_fields": 8
 },
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"load"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -56203,14 +56589,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -56221,8 +56606,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: load."
+"state": "done",
+"note": "Measured size, weight, load and pressure all on file."
 },
 {
 "k": "checked",
@@ -56433,7 +56818,7 @@
 "mass_g": null,
 "load_kg": null,
 "speed_max_kmh": null,
-"pressure_max_bar": null,
+"pressure_max_bar": 3.45,
 "ply": null,
 "hardness_shoreA": null,
 "compound": null,
@@ -56454,6 +56839,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://www.imore.cz/p/22607386-yuanxing-60-70-7-0-bezdusova-pneumatika-xiaomi-4-pro-4-pro-max-4-pro-plus",
+"kind": "store",
+"accessed": "2026-12-23",
+"drop": "gemini_n_tubeless-fill_20261223"
 }
 ],
 "field_src": {
@@ -56461,18 +56852,24 @@
 "width_mm": 0,
 "rim_in": 0,
 "price_orig": 0,
-"price_usd": 0
+"price_usd": 0,
+"pressure_max_bar": 1
 },
 "flags": [
+"converted_units",
 "price_converted_eur"
 ],
 "notes": "Tubeless tire for the 7 inch rim of the Xiaomi 4 Pro. The shop measured 25 cm across and 6 cm wide.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"gemini_n_tubeless-fill_20261223"
 ],
+"filled_by": {
+"pressure_max_bar": "gemini_n_tubeless-fill_20261223"
+},
 "derived": {
 "width_to_OD": 0.24,
-"n_fields": 5
+"n_fields": 6
 },
 "rank": 0,
 "tier": "T5",
@@ -56487,7 +56884,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -56506,7 +56903,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: weight, load, pressure."
+"note": "Not published: weight, load."
 },
 {
 "k": "checked",
@@ -56516,6 +56913,7 @@
 }
 ],
 "doubts": [
+"Converted from imperial units.",
 "Price converted from another currency."
 ],
 "work_notes": null,

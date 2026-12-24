@@ -1,0 +1,4929 @@
+{
+ "drop": "claude_n_zz-learning-grippers_20261223",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-23",
+ "searched": [
+  "UFACTORY xArm Gripper specifications stroke gripping force weight BIO gripper G2",
+  "I2RT YAM linear gripper LINEAR_4310 crank gripper max gripping force",
+  "DH-Robotics AG-95 adaptive gripper specifications",
+  "Inspire Robots EG2-4C2 EG2-4B2 electric gripper specifications; maker's own product pages",
+  "JODELL RG75-300 EPG40-050 electric gripper",
+  "DROID dataset Robotiq 2F-85; Open X-Embodiment grippers",
+  "open-source robot learning gripper parallel jaw paper 2025 2026 Dynamixel (extended)",
+  "ALOHA 2 low-friction gripper force 27.9 N 12.8 N",
+  "Flexiv Grav specifications",
+  "Elephant Robotics myGripper F100 H100",
+  "Xense visuotactile gripper",
+  "ChangingTek CTAG2F90-C",
+  "Hello Robot Stretch 3 gripper",
+  "OpenArm gripper opening and force",
+  "SAKE EZGripper specifications",
+  "ARX R5 X5 gripper force and weight",
+  "BridgeData V2 WidowX 250 gripper",
+  "Rainbow Robotics RB-Y1 gripper",
+  "GelSight, DIGIT, ViTai, Tashan parallel gripper sold as a product (extended)",
+  "open source UMI style actuated gripper Dynamixel (extended)",
+  "SO-101 LeRobot gripper opening and force",
+  "Soft Bubble, GET, DexWrist, MAGPIE grippers (extended)",
+  "new physical AI parallel gripper 2026 (extended)",
+  "Galaxea G1 gripper",
+  "Toyota HSR, PAL TIAGo, Fetch gripper",
+  "roboticscenter.ai sitemap and about 32 gripper pages",
+  "openelab.io product files (11 pages)",
+  "i2rt.com product file",
+  "store.trossenrobotics.com product file",
+  "inspire-robots.store product file",
+  "DH-Robotics 2024 catalogue at ztec.dk",
+  "docs.accessories.ufactory.cc",
+  "xenserobotics.com",
+  "genrobot.ai",
+  "contactile.com",
+  "sakerobotics.com",
+  "welectron.com Jodell pages"
+ ],
+ "blocked": [
+  "https://www.hackster.io (article on the myGripper F100): 403",
+  "https://rcdrone.top (product page of the Inspire EG2-4C2): 403 to the page reader; the listing file had opened before",
+  "https://docs.fetchrobotics.com: no answer",
+  "https://docs.galaxea-ai.com: 503; the older user guide on github.io opened"
+ ],
+ "leads": [
+  {
+   "name": "YUBI gripper (AIRoA, Toyota, AIST)",
+   "url": "https://yubi.airoa.io/",
+   "why_not_ingested": "CoRL 2026 hand-held recorder with a matching Dynamixel-driven robot gripper; no opening, force or weight published"
+  },
+  {
+   "name": "GET gripper (Grasp EveryThing)",
+   "url": "https://arxiv.org/pdf/2505.09771",
+   "why_not_ingested": "three-finger tactile jaws for a parallel gripper, under 100 dollars; the paper gives no grip force or weight for the gripper itself"
+  },
+  {
+   "name": "OpenJaws",
+   "url": "https://arxiv.org/pdf/2610.36598v1",
+   "why_not_ingested": "open UMI-style gripper with a powered version; no force, opening or weight found in the paper text"
+  },
+  {
+   "name": "GenRobot DAS Gripper Controller",
+   "url": "https://www.genrobot.ai/products/controller",
+   "why_not_ingested": "610 g, 0-103 mm, 2 kg maximum grip, but the page does not make clear whether it is the robot-side gripper or a hand-held one"
+  },
+  {
+   "name": "i2rt Linear 3507 gripper",
+   "url": "https://github.com/i2rt-robotics/i2rt",
+   "why_not_ingested": "lighter version of the linear YAM gripper, named in the software only; no figures and not in the store"
+  },
+  {
+   "name": "i2rt Yumi, GenRobot DAS Gripper, Daimon DM-DataClaw, Maniformer MEgo, ChangingTek CTAG2F90-U and CTAG2F120S-K, Xense XTac UMI G1",
+   "url": "https://i2rt.com/products/yumi",
+   "why_not_ingested": "hand-held data recorders, belong in collectors"
+  },
+  {
+   "name": "ChangingTek CTDH5F80, CTDH4F08D, CTAG1F55",
+   "url": "https://openelab.io/products/changingtek-ctdh5f80-robotic-hand",
+   "why_not_ingested": "five-, four- and one-finger hands with full spec tables at OpenELAB; outside this part, ready to file with the hands"
+  },
+  {
+   "name": "ROBOTIS RH-P12-RN(A)",
+   "url": "https://emanual.robotis.com/docs/en/platform/rh_p12_rna/",
+   "why_not_ingested": "newer version of the RH-P12-RN: 106 mm, 170 N maximum, 5 kg, 500 g; the library merges names that differ only in brackets, so it needs its own name first"
+  },
+  {
+   "name": "Jodell EPG, ERG, EPG-HP, WEPG and other series",
+   "url": "https://www.roboticscenter.ai/store/product/jodell-epg-gripper",
+   "why_not_ingested": "the reseller lists whole series with ranges, not single models"
+  },
+  {
+   "name": "ARX X5 gripper",
+   "url": "https://www.roboticscenter.ai/store/product/arx-arm-x5",
+   "why_not_ingested": "still no opening, force or weight for the gripper"
+  },
+  {
+   "name": "FastGripper for SO-101",
+   "url": "https://pypi.org/project/lerobot-robot-fastgripper/",
+   "why_not_ingested": "worm-gear LeRobot gripper; page needs a browser, no figures read"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "hands",
+   "queries": [
+    "see searched"
+   ],
+   "pages_read": 190,
+   "new_records": 72,
+   "new_fields": 41,
+   "saturated": false,
+   "notes": "Learning-lab parallel, adaptive and two- or three-finger grippers. Page count is approximate. New ranges: ChangingTek, DH-Robotics PGEA, PGIA and PGHL, Inspire EG2, tactile grippers and published research designs. Not reached: Fetch, Toyota HSR, Rainbow RB-Y1, ARX and AgiBot beyond what is on file."
+  }
+ ],
+ "corrections_wanted": [
+  {
+   "id": "ufactory_xarm_gripper_g2",
+   "field": "mass_kg",
+   "old": 0.8,
+   "new": 0.82,
+   "source": "https://docs.accessories.ufactory.cc/xArm_Gripper_G2/6.Technical_Specifications.html",
+   "why": "the maker's current specification table says 820 g",
+   "confirmed": true,
+   "checker_note": "The maker table says 820 g."
+  },
+  {
+   "id": "agilex_piper_gripper",
+   "field": "stroke_mm",
+   "old": 100.0,
+   "new": 70.0,
+   "source": "https://openelab.io/products/agilex-piper-robotic-arm-gripper",
+   "why": "two resellers disagree: Robotics Center says 0-100 mm, OpenELAB says 0-70 mm for both the PiPER and the NERO gripper. Needs the maker's own page before changing",
+   "confirmed": false,
+   "checker_note": "The OpenELAB page refused the visit (429); not checked."
+  },
+  {
+   "id": "fairino_usa_dh_3",
+   "field": "price_usd",
+   "old": 9950.0,
+   "new": null,
+   "source": "https://www.roboticscenter.ai/store/product/dahuan-dh-3",
+   "why": "another reseller asks 4,940 USD for the same gripper; OpenELAB asks 9,259.95 EUR. Kept as is, for a reviewer to weigh",
+   "confirmed": false,
+   "checker_note": "The other reseller does ask 4,940 dollars, but that does not show the filed price to be wrong; no reason to blank it."
+  }
+ ],
+ "records": [
+  {
+   "id": "fairino_usa_dh_3",
+   "vendor": "Fairino USA",
+   "name": "DH-3",
+   "category": "adaptive",
+   "grip_force_N": 65.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 82, read again and matched to the note on file."
+  },
+  {
+   "id": "dh_robotics_pgs_5_5",
+   "vendor": "DH-Robotics",
+   "name": "PGS-5-5",
+   "category": "parallel_electric",
+   "grip_force_N": 5.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 66, read again and matched to the note on file."
+  },
+  {
+   "id": "fairino_usa_pgc_140_50",
+   "vendor": "Fairino USA",
+   "name": "PGC-140-50",
+   "category": "parallel_electric",
+   "grip_force_N": 140.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 72, read again and matched to the note on file."
+  },
+  {
+   "id": "fairino_usa_pgc_300_60",
+   "vendor": "Fairino USA",
+   "name": "PGC-300-60",
+   "category": "parallel_electric",
+   "grip_force_N": 300.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 74, read again and matched to the note on file."
+  },
+  {
+   "id": "fairino_usa_pgc_50_35",
+   "vendor": "Fairino USA",
+   "name": "PGC-50-35",
+   "category": "parallel_electric",
+   "grip_force_N": 50.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 70, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_pge_100_26_o",
+   "vendor": "ZTEC",
+   "name": "PGE-100-26-O",
+   "category": "parallel_electric",
+   "grip_force_N": 100.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 32, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_pge_15_10_o",
+   "vendor": "ZTEC",
+   "name": "PGE-15-10-O",
+   "category": "parallel_electric",
+   "grip_force_N": 15.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 24, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_pge_15_26_o",
+   "vendor": "ZTEC",
+   "name": "PGE-15-26-O",
+   "category": "parallel_electric",
+   "grip_force_N": 15.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 26, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_pge_2_12_o",
+   "vendor": "ZTEC",
+   "name": "PGE-2-12-O",
+   "category": "parallel_electric",
+   "grip_force_N": 2.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 18, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_pge_5_26_o",
+   "vendor": "ZTEC",
+   "name": "PGE-5-26-O",
+   "category": "parallel_electric",
+   "grip_force_N": 5.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 20, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_pge_50_26_o",
+   "vendor": "ZTEC",
+   "name": "PGE-50-26-O",
+   "category": "parallel_electric",
+   "grip_force_N": 50.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 28, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_pge_50_40_o",
+   "vendor": "ZTEC",
+   "name": "PGE-50-40-O",
+   "category": "parallel_electric",
+   "grip_force_N": 50.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 30, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_pge_8_14_o",
+   "vendor": "ZTEC",
+   "name": "PGE-8-14-O",
+   "category": "parallel_electric",
+   "grip_force_N": 8.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 22, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_pgi_140_80_w",
+   "vendor": "ZTEC",
+   "name": "PGI-140-80-W",
+   "category": "parallel_electric",
+   "grip_force_N": 140.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 58, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_pgse_15_7_o",
+   "vendor": "ZTEC",
+   "name": "PGSE-15-7-O",
+   "category": "parallel_electric",
+   "grip_force_N": 15.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 36, read again and matched to the note on file."
+  },
+  {
+   "id": "dh_robotics_rgd_5_30_w",
+   "vendor": "DH-Robotics",
+   "name": "RGD-5-30-W",
+   "category": "other",
+   "grip_force_N": 5.5,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 51, read again and matched to the note on file."
+  },
+  {
+   "id": "fairino_usa_ag_105_145",
+   "vendor": "Fairino USA",
+   "name": "AG-105-145",
+   "category": "adaptive",
+   "grip_force_N": 105.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 80, read again and matched to the note on file."
+  },
+  {
+   "id": "fairino_usa_ag_160_95",
+   "vendor": "Fairino USA",
+   "name": "AG-160-95",
+   "category": "adaptive",
+   "grip_force_N": 160.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 78, read again and matched to the note on file."
+  },
+  {
+   "id": "fairino_usa_rgi_100_30",
+   "vendor": "Fairino USA",
+   "name": "RGI-100-30",
+   "category": "other",
+   "grip_force_N": 100.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 42, read again and matched to the note on file."
+  },
+  {
+   "id": "fairino_usa_rgic_35_12",
+   "vendor": "Fairino USA",
+   "name": "RGIC-35-12",
+   "category": "other",
+   "grip_force_N": 35.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 44, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_cgc_80_10_w",
+   "vendor": "ZTEC",
+   "name": "CGC-80-10-W",
+   "category": "other",
+   "grip_force_N": 80.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 90, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_cge_10_10_o",
+   "vendor": "ZTEC",
+   "name": "CGE-10-10-O",
+   "category": "other",
+   "grip_force_N": 10.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 86, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_cgi_100_170_w",
+   "vendor": "ZTEC",
+   "name": "CGI-100-170-W",
+   "category": "other",
+   "grip_force_N": 100.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 88, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_rgd_35_14_o",
+   "vendor": "ZTEC",
+   "name": "RGD-35-14-O",
+   "category": "other",
+   "grip_force_N": 35.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 53, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_rgd_35_14_w",
+   "vendor": "ZTEC",
+   "name": "RGD-35-14-W",
+   "category": "other",
+   "grip_force_N": 35.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 53, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_rgd_35_30_o",
+   "vendor": "ZTEC",
+   "name": "RGD-35-30-O",
+   "category": "other",
+   "grip_force_N": 35.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 54, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_rgd_35_30_w",
+   "vendor": "ZTEC",
+   "name": "RGD-35-30-W",
+   "category": "other",
+   "grip_force_N": 35.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 54, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_rgd_5_14_o",
+   "vendor": "ZTEC",
+   "name": "RGD-5-14-O",
+   "category": "other",
+   "grip_force_N": 5.5,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 50, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_rgd_5_14_w",
+   "vendor": "ZTEC",
+   "name": "RGD-5-14-W",
+   "category": "other",
+   "grip_force_N": 5.5,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 50, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_rgd_5_30_o",
+   "vendor": "ZTEC",
+   "name": "RGD-5-30-O",
+   "category": "other",
+   "grip_force_N": 5.5,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 51, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_rgi_100_14_o",
+   "vendor": "ZTEC",
+   "name": "RGI-100-14-O",
+   "category": "other",
+   "grip_force_N": 100.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 40, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_rgi_100_22_o",
+   "vendor": "ZTEC",
+   "name": "RGI-100-22-O",
+   "category": "other",
+   "grip_force_N": 100.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 41, read again and matched to the note on file."
+  },
+  {
+   "id": "ztec_rgic_100_35_o",
+   "vendor": "ZTEC",
+   "name": "RGIC-100-35-O",
+   "category": "other",
+   "grip_force_N": 100.0,
+   "sources": [
+    {
+     "url": "https://www.ztec.dk/shop/dh-robotics-pge-50-40-o-parallel-electric-gripper-pge-50-40-o-49059/document/726",
+     "kind": "catalog",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "Top of the adjustable range per jaw, catalogue PDF page 46, read again and matched to the note on file."
+  },
+  {
+   "id": "onrobot_rg2",
+   "vendor": "OnRobot",
+   "name": "RG2",
+   "category": "parallel_electric",
+   "price_usd": 6342,
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/onrobot-rg2-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-rg2-gripper/onrobot-rg2-gripper.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-rg2-gripper",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-rg2-gripper/rc-ee-onrobot-rg2-n-a01.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-rg2-gripper",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-rg2-gripper/rc-ee-onrobot-rg2-n-a02.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-rg2-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "work_notes": "Reseller price for one unit; shown as back-ordered."
+  },
+  {
+   "id": "onrobot_rg6",
+   "vendor": "OnRobot",
+   "name": "RG6",
+   "category": "parallel_electric",
+   "price_usd": 7594,
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/onrobot-onrobot-rg6",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-onrobot-rg6/onrobot-rg6.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-onrobot-rg6",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-onrobot-rg6/rc-ee-onrobot-rg6-n-a01.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-onrobot-rg6",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-onrobot-rg6/rc-ee-onrobot-rg6-n-a02.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-onrobot-rg6",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "work_notes": "Reseller price for one unit; shown as back-ordered."
+  },
+  {
+   "id": "onrobot_2fg7",
+   "vendor": "OnRobot",
+   "name": "2FG7",
+   "category": "parallel_electric",
+   "price_usd": 4843,
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/onrobot-onrobot-2fg7",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-onrobot-2fg7/onrobot-2fg7.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-onrobot-2fg7",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-onrobot-2fg7/rc-ee-onrobot-2fg7-n-a01.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-onrobot-2fg7",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-onrobot-2fg7/rc-ee-onrobot-2fg7-n-a02.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-onrobot-2fg7",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "work_notes": "Reseller price for one unit; shown as back-ordered."
+  },
+  {
+   "id": "onrobot_2fg14",
+   "vendor": "OnRobot",
+   "name": "2FG14",
+   "category": "parallel_electric",
+   "price_usd": 5938,
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/onrobot-2fg14",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-2fg14/onrobot-2fg14.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-2fg14",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-2fg14/rc-ee-onrobot-2fg14-n-a01.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-2fg14",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-2fg14/rc-ee-onrobot-2fg14-n-a02.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-2fg14",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "work_notes": "Reseller price for one unit; shown as back-ordered."
+  },
+  {
+   "id": "onrobot_3fg15",
+   "vendor": "OnRobot",
+   "name": "3FG15",
+   "category": "other",
+   "price_usd": 5882,
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/onrobot-3fg15",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-3fg15/onrobot-3fg15.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-3fg15",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-3fg15/rc-ee-onrobot-3fg15-n-a01.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-3fg15",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-3fg15/rc-ee-onrobot-3fg15-n-a02.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-3fg15",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "work_notes": "Reseller price for one unit; shown as back-ordered."
+  },
+  {
+   "id": "onrobot_3fg25",
+   "vendor": "OnRobot",
+   "name": "3FG25",
+   "category": "other",
+   "price_usd": 6988,
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/onrobot-3fg25",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-3fg25/onrobot-3fg25.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-3fg25",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-3fg25/rc-ee-onrobot-3fg25-n-a01.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-3fg25",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/onrobot/products/onrobot-3fg25/rc-ee-onrobot-3fg25-n-a02.png",
+     "page": "https://www.roboticscenter.ai/store/product/onrobot-3fg25",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "work_notes": "Reseller price for one unit; shown as back-ordered."
+  },
+  {
+   "id": "robotis_rh_p12_rn",
+   "vendor": "ROBOTIS",
+   "name": "RH-P12-RN",
+   "category": "parallel_electric",
+   "grip_force_N": 170,
+   "sources": [
+    {
+     "url": "https://emanual.robotis.com/docs/en/platform/rh_p12_rn/",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "work_notes": "The maker states only a maximum gripping force."
+  },
+  {
+   "id": "trossen_robotics_viperx_gripper_aloha",
+   "vendor": "Trossen Robotics",
+   "name": "ViperX Gripper (ALOHA)",
+   "category": "parallel_electric",
+   "grip_force_N": 12.8,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2405.02292v1",
+     "kind": "press",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "third_party_test:grip_force_N"
+   ],
+   "work_notes": "Closing force at the tip of the original ALOHA follower gripper, as measured in the ALOHA 2 paper, figure 4."
+  },
+  {
+   "id": "stanford_chi_et_al_umi_gripper",
+   "vendor": "Stanford (Chi et al.)",
+   "name": "UMI Gripper",
+   "category": "other",
+   "sources": [
+    {
+     "url": "https://umi-gripper.github.io",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "notes": "The hand-held 3D-printed gripper of the Universal Manipulation Interface, a project led by Stanford. A person carries it to record demonstrations; a robot with a matching powered gripper then learns from them. The price is the cost of the printed parts and hardware."
+  },
+  {
+   "id": "ufactory_xarm_gripper_g2",
+   "vendor": "UFACTORY",
+   "name": "xArm Gripper G2",
+   "category": "parallel_electric",
+   "ip_rating": "IP40",
+   "sensing": "position",
+   "sources": [
+    {
+     "url": "https://docs.accessories.ufactory.cc/xArm_Gripper_G2/6.Technical_Specifications.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.ufactory.cc/products/official-accessories",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.ufactory.cc/upfiles/accessories/202612/0M46CCKEJ5AJ.webp",
+     "page": "https://www.ufactory.cc/products/official-accessories",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "UFACTORY's two-jaw gripper for its xArm and 850 arms, often used in robot-learning labs. Opens to 84 mm, grips with 10 to 50 N and closes at 15 to 225 mm a second. The fingers can be swapped, and it reports its position back to the arm."
+  },
+  {
+   "id": "ufactory_lite_6_gripper",
+   "vendor": "UFACTORY",
+   "name": "Lite 6 Gripper",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://www.ufactory.cc/products/official-accessories",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {},
+   "images": [
+    {
+     "url": "https://www.ufactory.cc/upfiles/accessories/202606/XB1WMU0TKWJ9.webp",
+     "page": "https://www.ufactory.cc/products/official-accessories",
+     "kind": "product"
+    }
+   ],
+   "flags": []
+  },
+  {
+   "id": "ufactory_bio_gripper_g2",
+   "vendor": "UFACTORY",
+   "name": "BIO Gripper G2",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 80,
+   "grip_force_N": 20,
+   "mass_kg": 0.79,
+   "voltage_V": 24,
+   "comm": "RS-485, Modbus RTU",
+   "sensing": "position, pick-up and drop detection",
+   "sources": [
+    {
+     "url": "https://docs.accessories.ufactory.cc/Bio_Gripper_G2/6.technical_specifications.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.ufactory.cc/products/official-accessories",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://www.ufactory.cc/upfiles/accessories/202608/YMC4T4JB3GDX.webp",
+     "page": "https://www.ufactory.cc/products/official-accessories",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "notes": "A two-jaw gripper for lab work, shaped to pick up well plates. The jaws travel 80 mm: 71 to 150 mm with the standard fingers, or 4 to 83 mm with the fingers turned round. Grips with up to 20 N and tells the arm when it has picked up or dropped something. 790 g with its adapter."
+  },
+  {
+   "id": "ufactory_xarm_gripper_first_generation",
+   "vendor": "UFACTORY",
+   "name": "xArm Gripper (first generation)",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 84,
+   "grip_force_N": 30,
+   "voltage_V": 24,
+   "sensing": "position",
+   "sources": [
+    {
+     "url": "https://docs.xarm.ufactory.cc/8.technical_specifications.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "voltage_V": 0,
+    "mass_kg": 0
+   },
+   "images": [],
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "notes": "The original two-jaw gripper for UFACTORY's xArm, since followed by the Gripper G2. Opens to 84 mm and grips with up to 30 N. 802 g. You can set position and speed, but not force.",
+   "mass_kg": 0.802
+  },
+  {
+   "id": "google_deepmind_aloha_2_follower_gripper",
+   "vendor": "Google DeepMind",
+   "name": "ALOHA 2 Follower Gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "US",
+   "n_fingers": 2,
+   "dof": 1,
+   "grip_force_N": 27.9,
+   "open_source": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2405.02292v1",
+     "kind": "press",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://aloha-2.github.io",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "grip_force_N": 0
+   },
+   "images": [
+    {
+     "url": "https://aloha-2.github.io/assets/gripper_leader_follower.png",
+     "page": "https://aloha-2.github.io",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "measured_by_authors:grip_force_N"
+   ],
+   "notes": "The redesigned follower gripper of ALOHA 2, the two-armed teleoperation rig used for much imitation-learning work. A low-friction rail replaced the earlier design. The authors measured 27.9 N of closing force at the fingertip, against 12.8 N for the first ALOHA gripper. The design is published for anyone to build."
+  },
+  {
+   "id": "university_of_virginia_tf_gripper",
+   "vendor": "University of Virginia",
+   "name": "TF-Gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "US",
+   "n_fingers": 2,
+   "dof": 2,
+   "stroke_mm": 95,
+   "grip_force_N": 45,
+   "price_usd": 150,
+   "tactile": true,
+   "sensing": "tactile, motor current",
+   "open_source": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2602.10013",
+     "kind": "press",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://force-gripper.github.io/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2602.10013v2/TF-Gripper.png",
+     "page": "https://arxiv.org/html/2602.10013",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "price_is_build_cost"
+   ],
+   "notes": "A low-cost gripper built to study gentle, force-controlled grasping. Two hobby-grade smart servos drive the jaws through a timing belt, and touch sensors at the fingers close the loop. It opens to 95 mm and holds a set force from about 0.45 to 45 N. The authors recorded 50 demonstrations per task with it and trained force-control policies. About 150 dollars in parts.",
+   "work_notes": "dof = two Dynamixel XL430-W250-T motors."
+  },
+  {
+   "id": "university_of_colorado_boulder_magpie_gripper",
+   "vendor": "University of Colorado Boulder",
+   "name": "MAGPIE Gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "US",
+   "n_fingers": 2,
+   "dof": 2,
+   "stroke_mm": 106.24,
+   "grip_force_N": 32,
+   "mass_kg": 0.414,
+   "price_usd": 458.63,
+   "open_source": true,
+   "sensing": "depth camera in the palm, motor force",
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2402.06018",
+     "kind": "press",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://github.com/correlllab/MAGPIE",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/correlllab/MAGPIE/main/Magpie-2.png",
+     "page": "https://github.com/correlllab/MAGPIE",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "price_is_build_cost"
+   ],
+   "notes": "An open design for researchers, with a depth camera in the palm and one motor per finger, so each finger can push with its own force. Opens to 106 mm and grips with up to 32 N in steps of 0.08 N. 414 g. The parts cost about 459 dollars, camera included."
+  },
+  {
+   "id": "tu_darmstadt_actuated_umi_gripper",
+   "vendor": "TU Darmstadt",
+   "name": "Actuated UMI Gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "DE",
+   "n_fingers": 2,
+   "dof": 1,
+   "open_source": true,
+   "related": [
+    {
+     "lib": "grippers",
+     "id": "stanford_chi_et_al_umi_gripper",
+     "vendor": "Stanford (Chi et al.)",
+     "name": "UMI Gripper",
+     "kind": "pairs_with",
+     "note": "A motor-driven version of the hand-held UMI gripper.",
+     "source": "https://github.com/actuated-umi/actuated-umi-gripper"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/actuated-umi/actuated-umi-gripper",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://actuated-umi.github.io/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/actuated-umi/actuated-umi-gripper/HEAD/assets/actuated-UMI.png",
+     "page": "https://github.com/actuated-umi/actuated-umi-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A powered version of the popular hand-held UMI gripper, so the robot can use the same soft fingers that people used to record the demonstrations. One Dynamixel XL430 motor pulls two printed jaws along small rails with a flat belt. The plans, parts list and a Franka mount are published. No force or weight is given."
+  },
+  {
+   "id": "pollen_robotics_hugging_face_pinc_open",
+   "vendor": "Pollen Robotics (Hugging Face)",
+   "name": "Pinc'Open",
+   "category": "parallel_electric",
+   "use": "hobby",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "FR",
+   "n_fingers": 2,
+   "dof": 1,
+   "price_orig": 25,
+   "price_currency_orig": "EUR",
+   "open_source": true,
+   "sources": [
+    {
+     "url": "https://github.com/pollen-robotics/PincOpen",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/pollen-robotics/PincOpen/HEAD/assets/images/pincopen_onshape.png",
+     "page": "https://github.com/pollen-robotics/PincOpen",
+     "kind": "product"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/pollen-robotics/PincOpen/HEAD/assets/images/pincopen_weight.jpg",
+     "page": "https://github.com/pollen-robotics/PincOpen",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "price_is_build_cost"
+   ],
+   "notes": "An open, printable two-finger gripper derived from the one on Pollen's Reachy 2 robot. The fingers stay parallel as they close. It uses the same low-cost motor as the SO-100 arm, so it can replace that arm's own jaw. About 25 euros in parts, motor included."
+  },
+  {
+   "id": "robonine_so_arm100_101_parallel_gripper",
+   "vendor": "Robonine",
+   "name": "SO-ARM100/101 Parallel Gripper",
+   "category": "parallel_electric",
+   "use": "hobby",
+   "seller_role": "maker",
+   "maker": null,
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 84,
+   "grip_force_N": 120,
+   "mass_kg": 0.17,
+   "repeatability_mm": 0.5,
+   "price_usd": 50,
+   "open_source": true,
+   "related": [
+    {
+     "lib": "arms",
+     "id": "hiwonder_lerobot_so_arm101",
+     "vendor": "Hiwonder",
+     "name": "LeRobot SO-ARM101",
+     "kind": "pairs_with",
+     "note": "Made to fit the SO-ARM100 and SO-ARM101 arms.",
+     "source": "https://raw.githubusercontent.com/roboninecom/SO-ARM100-101-Parallel-Gripper/main/docs/specifications.md"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/roboninecom/SO-ARM100-101-Parallel-Gripper/main/docs/specifications.md",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/roboninecom/SO-ARM100-101-Parallel-Gripper/main/assets/images/specification/08-gripper-dimensions-3d.png",
+     "page": "https://raw.githubusercontent.com/roboninecom/SO-ARM100-101-Parallel-Gripper/main/docs/specifications.md",
+     "kind": "product"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/roboninecom/SO-ARM100-101-Parallel-Gripper/main/assets/images/specification/07-gripper-on-so-arm100.jpg",
+     "page": "https://raw.githubusercontent.com/roboninecom/SO-ARM100-101-Parallel-Gripper/main/docs/specifications.md",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "price_is_build_cost",
+    "doubt:grip_force_N"
+   ],
+   "notes": "A printed parallel gripper that replaces the hinged jaw on the SO-100 and SO-101 learning arms. Opens to 84 mm, 170 g, with a mount for a RealSense or USB camera. The designer claims up to 120 N, which is a lot for its one small servo, and it closes slowly, at 14 mm a second. About 50 dollars in parts."
+  },
+  {
+   "id": "yale_openhand_model_t42",
+   "vendor": "Yale OpenHand",
+   "name": "Model T42",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "US",
+   "n_fingers": 2,
+   "dof": 2,
+   "grip_force_N": 10,
+   "mass_kg": 0.4,
+   "open_source": true,
+   "sources": [
+    {
+     "url": "https://www.eng.yale.edu/grablab/openhand/model_t42.html",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.eng.yale.edu/grablab/openhand/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.eng.yale.edu/grablab/openhand/images/hand%20-%20t42.jpg",
+     "page": "https://www.eng.yale.edu/grablab/openhand/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A two-finger open design from Yale, long used to study grasping and moving an object within the hand. Each finger has its own motor and bends around the object by a tendon. Holds with 10 N, weighs 400 g, and the plans are free."
+  },
+  {
+   "id": "enactic_openarm_gripper",
+   "vendor": "Enactic",
+   "name": "OpenArm Gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "JP",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 88,
+   "open_source": true,
+   "related": [
+    {
+     "lib": "arms",
+     "id": "enactic_openarm",
+     "vendor": "Enactic",
+     "name": "OpenArm",
+     "kind": "includes",
+     "note": "The gripper that comes on the OpenArm.",
+     "source": "https://daipom.github.io/OpenArm/hardware/specifications/gripper/"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://daipom.github.io/OpenArm/hardware/specifications/gripper/",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://daipom.github.io/OpenArm/assets/images/fully-opened-187c3c72ce585e6ae9593af311b28f4e.png",
+     "page": "https://daipom.github.io/OpenArm/hardware/specifications/gripper/",
+     "kind": "product"
+    },
+    {
+     "url": "https://daipom.github.io/OpenArm/assets/images/fully-closed-6e8bb8d3d6303863b72a085e7ef6a939.png",
+     "page": "https://daipom.github.io/OpenArm/hardware/specifications/gripper/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doc_copy_not_maker_host"
+   ],
+   "notes": "The two-jaw gripper of OpenArm, an open seven-joint arm built for robot learning. The jaws open to 88 mm as the motor turns 60 degrees. It can be swapped for your own tool. No force or weight is published.",
+   "work_notes": "Read from a contributor copy of the OpenArm documents; first version of the arm. The 2.0 arm has a redesigned gripper without figures."
+  },
+  {
+   "id": "trossen_robotics_widowx_250_gripper",
+   "vendor": "Trossen Robotics",
+   "name": "WidowX 250 Gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "US",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 44,
+   "sources": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2308.12952",
+     "kind": "press",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/_images/wx250s.png",
+     "page": "https://docs.trossenrobotics.com/interbotix_xsarms_docs/specifications/wx250s.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:stroke_mm",
+    "image_not_gripper_alone",
+    "not_sold_alone"
+   ],
+   "notes": "The gripper on the WidowX 250 arm, which was used to record BridgeData V2, a public set of about 60,000 robot demonstrations. The gap between the fingers goes from 30 to 74 mm, driven by one Dynamixel XL430 motor. The picture shows the whole arm.",
+   "work_notes": "Stroke is 74 minus 30 mm, the way the ViperX gripper is filed."
+  },
+  {
+   "id": "flexiv_grav",
+   "vendor": "Flexiv",
+   "name": "Grav",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 100,
+   "grip_force_N": 100,
+   "mass_kg": 0.9,
+   "repeatability_mm": 0.1,
+   "ip_rating": "IP67",
+   "sensing": "grip force",
+   "related": [
+    {
+     "lib": "arms",
+     "id": "flexiv_rizon_4",
+     "vendor": "Flexiv",
+     "name": "Rizon 4",
+     "kind": "pairs_with",
+     "note": "Made for Flexiv's own arms.",
+     "source": "https://www.flexiv.com/product/grav"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.flexiv.com/product/grav",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://oss-flexiv-web-com.flexiv.com/image/product/grav/point.png",
+     "page": "https://www.flexiv.com/product/grav",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "notes": "Flexiv's two-finger gripper for its force-controlled Rizon arms. Opens to 100 mm, holds anything from 1 to 100 N and moves at up to 200 mm a second. 0.9 kg and sealed against water."
+  },
+  {
+   "id": "flexiv_grav_enhanced",
+   "vendor": "Flexiv",
+   "name": "Grav Enhanced",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 100,
+   "grip_force_N": 45,
+   "mass_kg": 1.3,
+   "repeatability_mm": 0.1,
+   "ip_rating": "IP65",
+   "sensing": "grip force",
+   "related": [
+    {
+     "lib": "arms",
+     "id": "flexiv_rizon_4",
+     "vendor": "Flexiv",
+     "name": "Rizon 4",
+     "kind": "pairs_with",
+     "note": "Made for Flexiv's own arms.",
+     "source": "https://www.flexiv.com/product/grav"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.flexiv.com/product/grav",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://oss-flexiv-web-com.flexiv.com/image/product/grav/bg-grav-enhanced.jpg",
+     "page": "https://www.flexiv.com/product/grav",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "notes": "The Grav gripper with a gecko-inspired sticky pad between the fingers. Pinching, it opens to 100 mm and grips with 1 to 45 N; folded back, the pads cling to round or awkward things. 1.3 kg."
+  },
+  {
+   "id": "hello_robot_stretch_parallel_gripper",
+   "vendor": "Hello Robot",
+   "name": "Stretch Parallel Gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "US",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 80,
+   "price_usd": 1495,
+   "price_route": "card",
+   "related": [
+    {
+     "lib": "robots",
+     "id": "hello_robot_stretch_4",
+     "vendor": "Hello Robot",
+     "name": "Stretch 4",
+     "kind": "pairs_with",
+     "note": "An accessory for the Stretch robot.",
+     "source": "https://hello-robot.com/product-accessories/parallel-gripper/"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://hello-robot.com/product-accessories/parallel-gripper/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://hello-robot.com/wp-content/uploads/2026/05/Stretch_Parallel_Gripper.jpg",
+     "page": "https://hello-robot.com/product-accessories/parallel-gripper/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:stroke_mm"
+   ],
+   "notes": "A two-jaw gripper for Hello Robot's Stretch home robot. It comes with ALOHA-style fingers, which can be swapped for your own. Opens to 80 mm. Markers on the fingers help the camera find them.",
+   "work_notes": "The page prints the opening as \"80m\"; taken as 80 mm."
+  },
+  {
+   "id": "hello_robot_stretch_3_compliant_gripper",
+   "vendor": "Hello Robot",
+   "name": "Stretch 3 Compliant Gripper",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "US",
+   "n_fingers": 2,
+   "dof": 1,
+   "mass_kg": 0.24,
+   "sensing": "depth camera at the fingertips",
+   "related": [
+    {
+     "lib": "robots",
+     "id": "hello_robot_stretch_3",
+     "vendor": "Hello Robot",
+     "name": "Stretch 3",
+     "kind": "includes",
+     "note": "Fitted to the Stretch 3 robot.",
+     "source": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://docs-arch.hello-robot.com/0.3/hardware/images/Stretch_3_HW_Guide_Gripper_Diagram.png",
+     "page": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "not_sold_alone"
+   ],
+   "notes": "The springy gripper that comes on the Stretch 3 robot. One Dynamixel motor pulls two bent metal strips together, so rubber cups close softly around the object. A depth camera watches the fingertips. 240 g. The maker gives no opening or force."
+  },
+  {
+   "id": "pal_robotics_pal_parallel_gripper",
+   "vendor": "PAL Robotics",
+   "name": "PAL Parallel Gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "ES",
+   "n_fingers": 2,
+   "dof": 2,
+   "stroke_mm": 80,
+   "payload_kg": 2,
+   "mass_kg": 0.8,
+   "related": [
+    {
+     "lib": "robots",
+     "id": "pal_robotics_tiago",
+     "vendor": "PAL Robotics",
+     "name": "TIAGo",
+     "kind": "pairs_with",
+     "note": "One of the hands offered for TIAGo.",
+     "source": "https://docs.pal-robotics.com/edge/hardware/end-effectors/end-effector-pal-parallel-gripper"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://docs.pal-robotics.com/edge/hardware/end-effectors/end-effector-pal-parallel-gripper",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.pal-robotics.com/edge/_images/Parallel_gripper.png",
+     "page": "https://docs.pal-robotics.com/edge/hardware/end-effectors/end-effector-pal-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:stroke_mm"
+   ],
+   "notes": "The two-finger gripper of PAL's TIAGo research robot. Each finger has its own motor and moves 40 mm, so it opens to 80 mm. The fingers can be changed. Holds 2 kg and weighs 800 g; the maker gives no grip force."
+  },
+  {
+   "id": "galaxea_g1_gripper",
+   "vendor": "Galaxea",
+   "name": "G1 Gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 100,
+   "grip_force_N": 100,
+   "sources": [
+    {
+     "url": "https://userguide-galaxea.github.io/Product_User_Guide/Guide/A1/Hardware_Guide/",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0
+   },
+   "images": [
+    {
+     "url": "https://userguide-galaxea.github.io/Product_User_Guide/Guide/A1/assets/G1_size.png",
+     "page": "https://userguide-galaxea.github.io/Product_User_Guide/Guide/A1/Hardware_Guide/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "The two-jaw gripper for Galaxea's A1 arm and R1 robots, driven by one motor. Opens to 100 mm and grips with 100 N. Sold separately from the arm.",
+   "work_notes": "The maker's table labels both the opening and the 100 N figure \"Gripper Operating Range\"; the unit makes the second one a force."
+  },
+  {
+   "id": "contactile_gal2",
+   "vendor": "Contactile",
+   "name": "GAL2",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "AU",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 175,
+   "grip_force_N": 30,
+   "payload_kg": 2,
+   "mass_kg": 0.785,
+   "repeatability_mm": 0.2,
+   "tactile": true,
+   "sensing": "3-axis tactile arrays in both fingertips, slip and friction, position",
+   "comm": "RS-485, USB",
+   "interface": "ISO 9409-1-50-4-M6, 40-4-M6 or 31.5-4-M5",
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://contactile.com/gal2/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://contactile.com/wp-content/uploads/2025/09/FullyOpen-scaled.png",
+     "page": "https://contactile.com/gal2/",
+     "kind": "product"
+    },
+    {
+     "url": "https://contactile.com/wp-content/uploads/2025/09/HalfOpen-scaled.png",
+     "page": "https://contactile.com/gal2/",
+     "kind": "product"
+    },
+    {
+     "url": "https://contactile.com/wp-content/uploads/2025/09/FullyClosed-scaled.png",
+     "page": "https://contactile.com/gal2/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "notes": "A two-finger gripper with touch sensors built into both fingertips. It feels how slippery an object is and squeezes just hard enough to stop it sliding, with no programming per object. Opens to 175 mm, grips with 1.5 to 30 N, carries 2 kg and weighs 785 g."
+  },
+  {
+   "id": "xense_robotics_aurora_lite",
+   "vendor": "Xense Robotics",
+   "name": "Aurora Lite",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 85,
+   "grip_force_N": 40,
+   "payload_kg": 2,
+   "closing_time_s": 0.3,
+   "mass_kg": 0.615,
+   "voltage_V": 24,
+   "repeatability_mm": 0.01,
+   "tactile": true,
+   "sensing": "camera-based tactile sensors, force, slip",
+   "sources": [
+    {
+     "url": "https://www.xenserobotics.com/product/385222/detail/17",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://www.xenserobotics.com/storage/images/20251212/0f862355b5fdc13057e135c7ac610da4.png",
+     "page": "https://www.xenserobotics.com/product/385222/detail/17",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "notes": "A two-jaw gripper with camera-based touch sensors in both fingers, made for robot learning. It feels force, surface shape and the start of slipping. Opens to 85 mm, pushes with up to 40 N on each side, carries 2 kg and closes in 0.3 s at most. 615 g."
+  },
+  {
+   "id": "daimon_robotics_dm_tacclaw",
+   "vendor": "Daimon Robotics",
+   "name": "DM-TacClaw",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 100,
+   "grip_force_N": 24,
+   "mass_kg": 1.01,
+   "repeatability_mm": 0.05,
+   "tactile": true,
+   "sensing": "camera-based tactile with six-axis force, fisheye camera",
+   "comm": "Ethernet (gRPC, UDP)",
+   "price_route": "rfq",
+   "seller": "Robotics Center",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/dm-robot-dm-tacclaw",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/dm-robot/products/dm-robot-dm-tacclaw/rc-ee-daimon-dm-tacclaw-n-a01.jpg",
+     "page": "https://www.roboticscenter.ai/store/product/dm-robot-dm-tacclaw",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller"
+   ],
+   "notes": "A two-finger gripper with a wide-angle camera and camera-based touch sensors in both fingers. It has the same layout as Daimon's hand-held recording gripper, so a policy trained on hand-recorded data can run on the robot. Opens to 100 mm, grips with 4 to 24 N, 1.01 kg."
+  },
+  {
+   "id": "sake_robotics_ezgripper",
+   "vendor": "SAKE Robotics",
+   "name": "EZGripper",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "US",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 145,
+   "grip_force_N": 35,
+   "payload_kg": 5,
+   "mass_kg": 0.365,
+   "sources": [
+    {
+     "url": "https://sakerobotics.com/?wpdmdl=543",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://sakerobotics.com/store/",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://d2j6dbq0eux0bg.cloudfront.net/images/9493033/2544068898.jpg",
+     "page": "https://sakerobotics.com/store/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "image_is_dual_set"
+   ],
+   "notes": "A tough moulded gripper whose two fingers are pulled by tendons and wrap around the object. Opens to 145 mm, grips with up to 35 N, and holds 5 kg wrapped or 2.5 kg pinched. 365 g without its mount. A set of two with mount, cables and power supply is 3,000 dollars, and there is a kit for the Unitree G1 humanoid.",
+   "work_notes": "Price left out: only sets of two are sold."
+  },
+  {
+   "id": "inspire_robots_eg2_4c2",
+   "vendor": "Inspire Robots",
+   "name": "EG2-4C2",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 70,
+   "grip_force_N": 20,
+   "mass_kg": 0.231,
+   "closing_time_s": 1.3,
+   "repeatability_mm": 0.5,
+   "comm": "RS485, RS232 or CAN",
+   "voltage_V": 24,
+   "ip_rating": "IP40",
+   "sensing": "position, force, drop detection",
+   "drawings": [
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/%E5%A4%B9%E7%88%AA_4C2-%E5%B0%BA%E5%AF%B8%E5%9B%BE.jpg",
+     "kind": "dimension drawing"
+    }
+   ],
+   "price_usd": 3499.99,
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product/eg2-4c/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://inspire-robots.store/products/eg2-4c-series",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_usd": 1
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/%E5%A4%B9%E7%88%AA_4C2-1.jpg",
+     "page": "https://en.inspire-robots.com/product/eg2-4c/",
+     "kind": "product"
+    },
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/%E5%A4%B9%E7%88%AA_4C2-2.jpg",
+     "page": "https://en.inspire-robots.com/product/eg2-4c/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "price_is_regular_not_sale"
+   ],
+   "notes": "A small, light two-jaw gripper for lab arms and humanoids. Opens to 70 mm, grips with up to 20 N, 231 g, closes fully in 1.3 s. It keeps its grip if the power fails and notices when something is dropped."
+  },
+  {
+   "id": "inspire_robots_eg2_4b2",
+   "vendor": "Inspire Robots",
+   "name": "EG2-4B2",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 70,
+   "grip_force_N": 15,
+   "mass_kg": 0.223,
+   "closing_time_s": 0.85,
+   "repeatability_mm": 0.5,
+   "comm": "RS485, RS232 or CAN",
+   "voltage_V": 24,
+   "ip_rating": "IP40",
+   "sensing": "position, force",
+   "drawings": [
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/07/%E5%A4%B9%E7%88%AA_4B2-%E5%B0%BA%E5%AF%B8%E5%9B%BE-1-scaled.jpg",
+     "kind": "dimension drawing"
+    }
+   ],
+   "price_usd": 3299.0,
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product/eg2-4b/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://inspire-robots.store/products/eg2-4b-series",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_usd": 1
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/07/%E5%A4%B9%E7%88%AA_4B2-1.jpg",
+     "page": "https://en.inspire-robots.com/product/eg2-4b/",
+     "kind": "product"
+    },
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/07/%E5%A4%B9%E7%88%AA_4B2-2.jpg",
+     "page": "https://en.inspire-robots.com/product/eg2-4b/",
+     "kind": "product"
+    },
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/07/%E5%A4%B9%E7%88%AA_4B2-3.jpg",
+     "page": "https://en.inspire-robots.com/product/eg2-4b/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "price_is_regular_not_sale"
+   ],
+   "notes": "The faster, slightly weaker sister of the EG2-4C2. Opens to 70 mm, grips with up to 15 N, 223 g, closes fully in 0.85 s."
+  },
+  {
+   "id": "inspire_robots_eg2_5c",
+   "vendor": "Inspire Robots",
+   "name": "EG2-5C",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 100,
+   "grip_force_N": 20,
+   "mass_kg": 0.364,
+   "closing_time_s": 0.6,
+   "repeatability_mm": 0.2,
+   "comm": "RS485 or CAN FD",
+   "voltage_V": 24,
+   "ip_rating": "IP40",
+   "sensing": "position, force",
+   "drawings": [
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/%E5%A4%B9%E7%88%AA_5C-4%E5%B0%BA%E5%AF%B8%E5%9B%BE.png",
+     "kind": "dimension drawing"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product/eg2-5c/",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/%E5%A4%B9%E7%88%AA_5C-1.png",
+     "page": "https://en.inspire-robots.com/product/eg2-5c/",
+     "kind": "product"
+    },
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/%E5%A4%B9%E7%88%AA_5C-2.png",
+     "page": "https://en.inspire-robots.com/product/eg2-5c/",
+     "kind": "product"
+    },
+    {
+     "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/%E5%A4%B9%E7%88%AA_5C-3.png",
+     "page": "https://en.inspire-robots.com/product/eg2-5c/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "notes": "Inspire's newer two-jaw gripper. Opens to 100 mm, grips with up to 20 N, 364 g, closes fully in 0.6 s. Runs on 24 to 70 V, so it can share a humanoid's battery. Sold with RS485 or CAN FD."
+  },
+  {
+   "id": "jodell_robotics_rg75_300",
+   "vendor": "JODELL Robotics",
+   "name": "RG75-300",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 75,
+   "grip_force_N": 300,
+   "payload_kg": 6,
+   "closing_time_s": 0.55,
+   "mass_kg": 1.5,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "comm": "Modbus RTU (RS485)",
+   "ip_rating": "IP65",
+   "price_orig": 1744.54,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://www.welectron.com/jodell-rg75-300-cobot-gripper-fairino",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.roboticscenter.ai/store/product/jodell-rg-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 1,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://www.welectron.com/media/image/product/31576/lg/jodell-rg75-300-cobot-greifer-fairino.jpg",
+     "page": "https://www.welectron.com/jodell-rg75-300-cobot-gripper-fairino",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller"
+   ],
+   "notes": "A strong two-jaw gripper for cobots. Opens to 75 mm, pushes with 40 to 300 N per finger, carries 6 kg and closes in 0.55 s. 1.5 kg. It locks in place if the power fails.",
+   "work_notes": "Price before German VAT."
+  },
+  {
+   "id": "jodell_robotics_rg52_050",
+   "vendor": "JODELL Robotics",
+   "name": "RG52-050",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 52,
+   "grip_force_N": 50,
+   "closing_time_s": 0.65,
+   "mass_kg": 0.75,
+   "voltage_V": 24,
+   "comm": "RS485, digital I/O",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/jodell-rg-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/jodell/products/jodell-rg-gripper/jodell-rg-gripper.jpg",
+     "page": "https://www.roboticscenter.ai/store/product/jodell-rg-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "image_is_family"
+   ],
+   "notes": "The smaller of two Jodell cobot grippers. Opens to 52 mm, grips with 3 to 50 N, closes in 0.65 s and weighs 0.75 kg. It stays locked without power and notices a dropped part."
+  },
+  {
+   "id": "jodell_robotics_epg40_050",
+   "vendor": "JODELL Robotics",
+   "name": "EPG40-050",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 40,
+   "grip_force_N": 50,
+   "payload_kg": 0.8,
+   "mass_kg": 0.36,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "comm": "Modbus RTU (RS485), digital I/O",
+   "ip_rating": "IP40",
+   "price_orig": 634.45,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://www.welectron.com/Jodell-Cobot-Gripper-EPG40-050-for-Fairino",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://www.welectron.com/media/image/product/31575/lg/jodell-cobot-greifer-epg40-050-fuer-fairino.jpg",
+     "page": "https://www.welectron.com/Jodell-Cobot-Gripper-EPG40-050-for-Fairino",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller"
+   ],
+   "notes": "A slim, light two-jaw gripper for small cobots and lab arms. Opens to 40 mm, pushes with 2 to 50 N per finger, carries 0.8 kg and weighs 0.36 kg. It keeps its grip without power.",
+   "work_notes": "Price before German VAT."
+  },
+  {
+   "id": "schunk_egk_40",
+   "vendor": "SCHUNK",
+   "name": "EGK 40",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "DE",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 83,
+   "grip_force_N": 150,
+   "mass_kg": 0.97,
+   "voltage_V": 24,
+   "comm": "EtherCAT, Modbus RTU, IO-Link, EtherNet/IP",
+   "price_usd": 4584,
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/schunk-egk-40",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/schunk/products/schunk-egk-40/schunk-egk-40.jpg",
+     "page": "https://www.roboticscenter.ai/store/product/schunk-egk-40",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "derived:stroke_mm"
+   ],
+   "notes": "The middle size of SCHUNK's EGK electric grippers, for small and medium parts. Each jaw moves 41.5 mm and it grips with 55 to 150 N.",
+   "work_notes": "Stroke is twice the travel per jaw. Series figures; the reseller does not name the exact variant."
+  },
+  {
+   "id": "schunk_egh",
+   "vendor": "SCHUNK",
+   "name": "EGH",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "DE",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 80,
+   "grip_force_N": 100,
+   "voltage_V": 24,
+   "comm": "IO-Link",
+   "price_usd": 6150,
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/schunk-egh",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "voltage_V": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/schunk/products/schunk-egh/schunk-egh.jpg",
+     "page": "https://www.roboticscenter.ai/store/product/schunk-egh",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "derived:stroke_mm"
+   ],
+   "notes": "A ready-to-run electric gripper for Universal Robots and other cobots, with a wide opening. Each jaw moves 40 mm and it grips with 50 to 100 N.",
+   "work_notes": "Stroke is twice the travel per jaw. Series figures; the reseller does not name the exact variant."
+  },
+  {
+   "id": "i2rt_enpire_gripper",
+   "vendor": "i2rt",
+   "name": "ENPIRE Gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "price_usd": 499,
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://i2rt.com/products/enpire-gripper-by-i2rt-robotics",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "price_usd": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0733/1276/4161/files/ENPIREGripper1.png",
+     "page": "https://i2rt.com/products/enpire-gripper-by-i2rt-robotics",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0733/1276/4161/files/ENPIREGripper2.png",
+     "page": "https://i2rt.com/products/enpire-gripper-by-i2rt-robotics",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0733/1276/4161/files/ENPIREGripper3.png",
+     "page": "https://i2rt.com/products/enpire-gripper-by-i2rt-robotics",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Long, slim fingers for i2rt's YAM arms, for reaching into connectors, slots and bins. The shape comes from ENPIRE, a 2026 research project by NVIDIA, Carnegie Mellon and UC Berkeley in which coding agents improved robot policies on real YAM arms. i2rt gives no opening, force or weight."
+  },
+  {
+   "id": "changingtek_ctag2f120d",
+   "vendor": "ChangingTek",
+   "name": "CTAG2F120D",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 120.0,
+   "grip_force_N": 160.0,
+   "payload_kg": 4.0,
+   "closing_time_s": 0.8,
+   "mass_kg": 1.5,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24.0,
+   "comm": "RS485",
+   "ip_rating": "IP40",
+   "price_orig": 4360.6,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctag2f120d-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTAG2F120D-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctag2f120d-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An adaptive two-finger gripper for cobots; the fingers close in parallel or wrap around the object. Opens to 120 mm, grips with up to 160 N, carries up to 4 kg, closes in 0.8 s, weighs 1.5 kg."
+  },
+  {
+   "id": "changingtek_ctag2f120s",
+   "vendor": "ChangingTek",
+   "name": "CTAG2F120S",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 120.0,
+   "grip_force_N": 40.0,
+   "mass_kg": 1.1,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU (RS485)",
+   "price_orig": 3019.75,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctag2f120s-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTAG2F120S-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctag2f120s-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An adaptive two-finger gripper for cobots; the fingers close in parallel or wrap around the object. Opens to 120 mm, grips with up to 40 N, weighs 1.1 kg."
+  },
+  {
+   "id": "changingtek_ctag2f120sd",
+   "vendor": "ChangingTek",
+   "name": "CTAG2F120SD",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 120.0,
+   "grip_force_N": 50.0,
+   "mass_kg": 1.1,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU",
+   "price_orig": 3469.15,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctag2f120sd-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTAG2F120SD-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctag2f120sd-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An adaptive two-finger gripper for cobots; the fingers close in parallel or wrap around the object. Opens to 120 mm, grips with up to 50 N, weighs 1.1 kg."
+  },
+  {
+   "id": "changingtek_ctag2f85",
+   "vendor": "ChangingTek",
+   "name": "CTAG2F85",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 85.0,
+   "grip_force_N": 120.0,
+   "payload_kg": 3.0,
+   "closing_time_s": 1.2,
+   "mass_kg": 0.7,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24.0,
+   "comm": "RS485",
+   "ip_rating": "IP54",
+   "price_orig": 3375.7,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctag2f85-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTAG2F85-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctag2f85-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "ChangingTek's adaptive two-finger gripper for robots that learn from demonstrations and AI models. Opens to 85 mm, grips with up to 120 N, carries up to 3 kg, closes in 1.2 s, weighs 0.7 kg."
+  },
+  {
+   "id": "changingtek_ctag2f90_c",
+   "vendor": "ChangingTek",
+   "name": "CTAG2F90-C",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 90.0,
+   "grip_force_N": 25.0,
+   "mass_kg": 0.8,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU",
+   "price_orig": 1304.05,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctag2f90-c-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTAG2F90-C-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctag2f90-c-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An adaptive two-finger gripper for cobots; the fingers close in parallel or wrap around the object. Opens to 90 mm, grips with up to 25 N, weighs 0.8 kg."
+  },
+  {
+   "id": "changingtek_ctag2f90_d",
+   "vendor": "ChangingTek",
+   "name": "CTAG2F90-D",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 90.0,
+   "grip_force_N": 25.0,
+   "mass_kg": 0.8,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU",
+   "price_orig": 1304.05,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctag2f90-d-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTAG2F90-D-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctag2f90-d-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An adaptive two-finger gripper for cobots; the fingers close in parallel or wrap around the object. Opens to 90 mm, grips with up to 25 N, weighs 0.8 kg."
+  },
+  {
+   "id": "changingtek_ctag2f90",
+   "vendor": "ChangingTek",
+   "name": "CTAG2F90",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 90.0,
+   "grip_force_N": 23.0,
+   "mass_kg": 0.7,
+   "repeatability_mm": 0.05,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU",
+   "price_orig": 1304.05,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctag2f90-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTAG2F90-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctag2f90-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An adaptive two-finger gripper for cobots; the fingers close in parallel or wrap around the object. Opens to 90 mm, grips with up to 23 N, weighs 0.7 kg."
+  },
+  {
+   "id": "changingtek_ctim2f20",
+   "vendor": "ChangingTek",
+   "name": "CTIM2F20",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 20.0,
+   "grip_force_N": 10.0,
+   "mass_kg": 0.4,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU",
+   "price_orig": 692.95,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctim2f20-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTIM2F20-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctim2f20-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An electric two-jaw gripper for small and medium parts. Opens to 20 mm, grips with up to 10 N, weighs 0.4 kg."
+  },
+  {
+   "id": "changingtek_ctm2f110e",
+   "vendor": "ChangingTek",
+   "name": "CTM2F110E",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 100.0,
+   "grip_force_N": 25.0,
+   "payload_kg": 0.8,
+   "closing_time_s": 1.2,
+   "mass_kg": 0.75,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24.0,
+   "comm": "RS485",
+   "ip_rating": "IP40",
+   "price_orig": 4997.95,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctm2f110e-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTM2F110E-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctm2f110e-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A two-finger gripper for cobots, built from swappable modules. Opens to 100 mm, grips with up to 25 N, carries up to 0.8 kg, closes in 1.2 s, weighs 0.75 kg."
+  },
+  {
+   "id": "changingtek_ctm3f123e",
+   "vendor": "ChangingTek",
+   "name": "CTM3F123E",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 3,
+   "stroke_mm": 123.0,
+   "grip_force_N": 40.0,
+   "payload_kg": 1.5,
+   "closing_time_s": 0.9,
+   "mass_kg": 1.2,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24.0,
+   "comm": "RS485",
+   "ip_rating": "IP40",
+   "price_orig": 7783.6,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctm3f123e-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTM3F123E-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctm3f123e-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A three-finger gripper for cobots, built from swappable modules. Opens to 123 mm, grips with up to 40 N, carries up to 1.5 kg, closes in 0.9 s, weighs 1.2 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f120",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F120",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 120.0,
+   "grip_force_N": 250.0,
+   "payload_kg": 5.0,
+   "mass_kg": 2.8,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU (RS485)",
+   "price_orig": 2639.65,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f120-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM2F120-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f120-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A long-stroke electric two-jaw gripper. Opens to 120 mm, grips with up to 250 N, carries up to 5 kg, weighs 2.8 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f14",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F14",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 14.0,
+   "grip_force_N": 24.0,
+   "payload_kg": 0.5,
+   "mass_kg": 0.54,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU (RS485)",
+   "price_orig": 810.55,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f14-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM2F14-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f14-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An electric two-jaw gripper for small and medium parts. Opens to 14 mm, grips with up to 24 N, carries up to 0.5 kg, weighs 0.54 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f14s",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F14S",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 14.0,
+   "grip_force_N": 18.0,
+   "payload_kg": 0.35,
+   "mass_kg": 0.4,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU (RS485)",
+   "price_orig": 785.35,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f14s-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM2F14S-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f14s-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An electric two-jaw gripper for small and medium parts. Opens to 14 mm, grips with up to 18 N, carries up to 0.35 kg, weighs 0.4 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f185",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F185",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 185.0,
+   "grip_force_N": 800.0,
+   "payload_kg": 10.0,
+   "mass_kg": 3.5,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU (RS485)",
+   "price_orig": 3399.85,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f185-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM2F185-1000x1000_eea7b5c4-f2b0-417b-a84d-3a0899c1c00d.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f185-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A long-stroke electric two-jaw gripper. Opens to 185 mm, grips with up to 800 N, carries up to 10 kg, weighs 3.5 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f20",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F20",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 20.0,
+   "grip_force_N": 24.0,
+   "payload_kg": 0.5,
+   "mass_kg": 0.74,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU (RS485)",
+   "price_orig": 842.05,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f20-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM2F20-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f20-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An electric two-jaw gripper for small and medium parts. Opens to 20 mm, grips with up to 24 N, carries up to 0.5 kg, weighs 0.74 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f26",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F26",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 26.0,
+   "grip_force_N": 35.0,
+   "payload_kg": 0.7,
+   "mass_kg": 0.9,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU (RS485)",
+   "price_orig": 893.5,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f26-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM2F26-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f26-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An electric two-jaw gripper for small and medium parts. Opens to 26 mm, grips with up to 35 N, carries up to 0.7 kg, weighs 0.9 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f30",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F30",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 30.0,
+   "grip_force_N": 35.0,
+   "payload_kg": 0.7,
+   "mass_kg": 1.2,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU (RS485)",
+   "price_orig": 1273.6,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f30-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM2F30-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f30-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An electric two-jaw gripper for small and medium parts. Opens to 30 mm, grips with up to 35 N, carries up to 0.7 kg, weighs 1.2 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f40",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F40",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 40.0,
+   "grip_force_N": 100.0,
+   "payload_kg": 1.5,
+   "mass_kg": 1.2,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU (RS485)",
+   "price_orig": 1355.5,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f40-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM2F40-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f40-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An electric two-jaw gripper for small and medium parts. Opens to 40 mm, grips with up to 100 N, carries up to 1.5 kg, weighs 1.2 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f40sd",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F40SD",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 40.0,
+   "grip_force_N": 350.0,
+   "payload_kg": 8.0,
+   "closing_time_s": 0.8,
+   "mass_kg": 1.2,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "RS485",
+   "price_orig": 1098.25,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f40sd-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM2F40SD-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f40sd-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An electric two-jaw gripper for small and medium parts. Opens to 40 mm, grips with up to 350 N, carries up to 8 kg, closes in 0.8 s, weighs 1.2 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f50f_d",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F50F-D",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 50.0,
+   "grip_force_N": 60.0,
+   "mass_kg": 1.3,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU",
+   "price_orig": 2506.3,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f50f-d-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM2F50F-D-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f50f-d-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An electric two-jaw gripper for small and medium parts. Opens to 50 mm, grips with up to 60 N, weighs 1.3 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f50f",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F50F",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 50.0,
+   "grip_force_N": 50.0,
+   "mass_kg": 1.3,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU",
+   "price_orig": 2506.3,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f50f-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM2F50F-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f50f-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An electric two-jaw gripper for small and medium parts. Opens to 50 mm, grips with up to 50 N, weighs 1.3 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f60l_d",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F60L-D",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 60.0,
+   "grip_force_N": 200.0,
+   "payload_kg": 5.0,
+   "closing_time_s": 0.8,
+   "mass_kg": 1.4,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "RS485",
+   "price_orig": 1592.8,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f60l-d-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM2F60L-D-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f60l-d-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An electric two-jaw gripper for small and medium parts. Opens to 60 mm, grips with up to 200 N, carries up to 5 kg, closes in 0.8 s, weighs 1.4 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f60sd",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F60SD",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 60.0,
+   "grip_force_N": 700.0,
+   "payload_kg": 15.0,
+   "closing_time_s": 1.2,
+   "mass_kg": 2.3,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "RS485",
+   "price_orig": 1780.75,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f60sd-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM2F60SD-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f60sd-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An electric two-jaw gripper for small and medium parts. Opens to 60 mm, grips with up to 700 N, carries up to 15 kg, closes in 1.2 s, weighs 2.3 kg."
+  },
+  {
+   "id": "changingtek_ctpm2f8s",
+   "vendor": "ChangingTek",
+   "name": "CTPM2F8S",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 8.0,
+   "grip_force_N": 3.0,
+   "payload_kg": 0.1,
+   "mass_kg": 0.3,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU (RS485)",
+   "price_orig": 687.7,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm2f8s-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/changingtek-ctpm2f8s-1000x1000-white.png",
+     "page": "https://openelab.io/products/changingtek-ctpm2f8s-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "An electric two-jaw gripper for small and medium parts. Opens to 8 mm, grips with up to 3 N, carries up to 0.1 kg, weighs 0.3 kg."
+  },
+  {
+   "id": "changingtek_ctpm3f10",
+   "vendor": "ChangingTek",
+   "name": "CTPM3F10",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 3,
+   "stroke_mm": 10.0,
+   "grip_force_N": 15.0,
+   "payload_kg": 0.5,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU (RS485)",
+   "price_orig": 1046.8,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm3f10-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM3F10-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm3f10-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A compact three-jaw electric gripper that centres round parts. Opens to 10 mm, grips with up to 15 N, carries up to 0.5 kg."
+  },
+  {
+   "id": "changingtek_ctpm3f20",
+   "vendor": "ChangingTek",
+   "name": "CTPM3F20",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 3,
+   "stroke_mm": 20.0,
+   "grip_force_N": 40.0,
+   "mass_kg": 1.2,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24.0,
+   "comm": "Modbus RTU",
+   "price_orig": 1971.85,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/changingtek-ctpm3f20-robotic-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/CTPM3F20-1000x1000.png",
+     "page": "https://openelab.io/products/changingtek-ctpm3f20-robotic-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A compact three-jaw electric gripper that centres round parts. Opens to 20 mm, grips with up to 40 N, weighs 1.2 kg."
+  },
+  {
+   "id": "dh_robotics_pgea_100_26",
+   "vendor": "DH-Robotics",
+   "name": "PGEA-100-26",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 26.0,
+   "grip_force_N": 100.0,
+   "payload_kg": 2.0,
+   "mass_kg": 0.53,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "comm": "Modbus RTU (RS485), digital I/O",
+   "ip_rating": "IP40",
+   "price_orig": 765.45,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/dhrobotics-pgea100-26-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/dhrobotics-pgea100-26-parallel-gripper-pgea-100-26-primary-1785927576268.jpg",
+     "page": "https://openelab.io/products/dhrobotics-pgea100-26-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A slim electric two-jaw gripper from DH-Robotics. Opens to 26 mm, pushes with 30 to 100 N per jaw and carries 2 kg. It weighs 0.53 kg. Also sold with a brake that holds the jaws when the power is off.",
+   "work_notes": "Price is for the version without brake where there are two."
+  },
+  {
+   "id": "dh_robotics_pgea_100_40",
+   "vendor": "DH-Robotics",
+   "name": "PGEA-100-40",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 40.0,
+   "grip_force_N": 100.0,
+   "payload_kg": 2.0,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "comm": "Modbus RTU (RS485), digital I/O",
+   "ip_rating": "IP40",
+   "price_orig": 765.45,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/dhrobotics-pgea100-40-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/dhrobotics-pgea100-40-parallel-gripper-pgea-100-40-primary-1785927580991.jpg",
+     "page": "https://openelab.io/products/dhrobotics-pgea100-40-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A slim electric two-jaw gripper from DH-Robotics. Opens to 40 mm, pushes with 30 to 100 N per jaw and carries 2 kg. Also sold with a brake that holds the jaws when the power is off.",
+   "work_notes": "Price is for the version without brake where there are two."
+  },
+  {
+   "id": "dh_robotics_pgea_15_10",
+   "vendor": "DH-Robotics",
+   "name": "PGEA-15-10",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 10.0,
+   "grip_force_N": 15.0,
+   "payload_kg": 0.1,
+   "mass_kg": 0.15,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "comm": "Modbus RTU (RS485), digital I/O",
+   "ip_rating": "IP40",
+   "price_orig": 626.8,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/dhrobotics-pgea15-10-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/dhrobotics-pgea15-10-parallel-gripper-pgea-15-10-o-primary-1785925139532.jpg",
+     "page": "https://openelab.io/products/dhrobotics-pgea15-10-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A slim electric two-jaw gripper from DH-Robotics. Opens to 10 mm, pushes with 6 to 15 N per jaw and carries 0.1 kg. It weighs 0.15 kg.",
+   "work_notes": "Price is for the version without brake where there are two."
+  },
+  {
+   "id": "dh_robotics_pgea_15_26",
+   "vendor": "DH-Robotics",
+   "name": "PGEA-15-26",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 26.0,
+   "grip_force_N": 15.0,
+   "payload_kg": 0.25,
+   "mass_kg": 0.5,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "comm": "Modbus RTU (RS485), digital I/O",
+   "ip_rating": "IP40",
+   "price_orig": 626.8,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/dhrobotics-pgea15-26-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/dhrobotics-pgea15-26-parallel-gripper-pgea-15-26-primary-1785925145061.jpg",
+     "page": "https://openelab.io/products/dhrobotics-pgea15-26-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A slim electric two-jaw gripper from DH-Robotics. Opens to 26 mm, pushes with 6 to 15 N per jaw and carries 0.25 kg. It weighs 0.5 kg. Also sold with a brake that holds the jaws when the power is off.",
+   "work_notes": "Price is for the version without brake where there are two."
+  },
+  {
+   "id": "dh_robotics_pgea_2_10",
+   "vendor": "DH-Robotics",
+   "name": "PGEA-2-10",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 10.0,
+   "grip_force_N": 2.0,
+   "payload_kg": 0.05,
+   "mass_kg": 0.15,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "comm": "Modbus RTU (RS485), digital I/O",
+   "ip_rating": "IP40",
+   "price_orig": 626.8,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/dhrobotics-pgea2-10-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/dhrobotics-pgea2-10-parallel-gripper-pgea-2-10-o-primary-1785925133253.jpg",
+     "page": "https://openelab.io/products/dhrobotics-pgea2-10-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A slim electric two-jaw gripper from DH-Robotics. Opens to 10 mm, pushes with 0.8 to 2 N per jaw and carries 0.05 kg. It weighs 0.15 kg.",
+   "work_notes": "Price is for the version without brake where there are two."
+  },
+  {
+   "id": "dh_robotics_pgea_50_26",
+   "vendor": "DH-Robotics",
+   "name": "PGEA-50-26",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 26.0,
+   "grip_force_N": 50.0,
+   "payload_kg": 1.0,
+   "mass_kg": 0.5,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "comm": "Modbus RTU (RS485), digital I/O",
+   "ip_rating": "IP40",
+   "price_orig": 626.8,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/dhrobotics-pgea50-26-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/dhrobotics-pgea50-26-parallel-gripper-pgea-50-26-primary-1785925152403.jpg",
+     "page": "https://openelab.io/products/dhrobotics-pgea50-26-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A slim electric two-jaw gripper from DH-Robotics. Opens to 26 mm, pushes with 15 to 50 N per jaw and carries 1 kg. It weighs 0.5 kg. Also sold with a brake that holds the jaws when the power is off.",
+   "work_notes": "Price is for the version without brake where there are two."
+  },
+  {
+   "id": "dh_robotics_pgea_50_40",
+   "vendor": "DH-Robotics",
+   "name": "PGEA-50-40",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 40.0,
+   "grip_force_N": 50.0,
+   "payload_kg": 1.0,
+   "mass_kg": 0.6,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "comm": "Modbus RTU (RS485), digital I/O",
+   "ip_rating": "IP40",
+   "price_orig": 786.45,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/dhrobotics-pgea50-40-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/dhrobotics-pgea50-40-parallel-gripper-pgea-50-40-primary-1785927571216.jpg",
+     "page": "https://openelab.io/products/dhrobotics-pgea50-40-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear",
+    "doubt:mass_kg"
+   ],
+   "notes": "A slim electric two-jaw gripper from DH-Robotics. Opens to 40 mm, pushes with 15 to 50 N per jaw and carries 1 kg. It weighs 0.6 kg.",
+   "work_notes": "Price is for the version without brake where there are two."
+  },
+  {
+   "id": "dh_robotics_pghl_400_80",
+   "vendor": "DH-Robotics",
+   "name": "PGHL-400-80",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 80.0,
+   "grip_force_N": 400.0,
+   "payload_kg": 8.0,
+   "closing_time_s": 1.1,
+   "mass_kg": 2.2,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "comm": "Modbus RTU (RS485), digital I/O",
+   "ip_rating": "IP40",
+   "price_orig": 1783.95,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/dhrobotics-pghl40080-long-stroke-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/dhrobotics-pghl40080-long-stroke-gripper-pghl-400-80-w-primary-1785928882760.jpg",
+     "page": "https://openelab.io/products/dhrobotics-pghl40080-long-stroke-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A strong, long-stroke electric two-jaw gripper from DH-Robotics. Opens to 80 mm, pushes with 140 to 400 N per jaw and carries 8 kg. It weighs 2.2 kg.",
+   "work_notes": "Price is for the version without brake where there are two."
+  },
+  {
+   "id": "dh_robotics_pgia_140_80",
+   "vendor": "DH-Robotics",
+   "name": "PGIA-140-80",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 80.0,
+   "grip_force_N": 140.0,
+   "payload_kg": 3.0,
+   "mass_kg": 1.0,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "comm": "Modbus RTU (RS485), digital I/O",
+   "ip_rating": "IP54",
+   "price_orig": 1269.45,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/dhrobotics-pgia140-80-parallel-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/dhrobotics-pgia140-80-parallel-gripper-pgia-140-80-primary-1785927591289.jpg",
+     "page": "https://openelab.io/products/dhrobotics-pgia140-80-parallel-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A cobot-sized electric two-jaw gripper from DH-Robotics. Opens to 80 mm, pushes with 40 to 140 N per jaw and carries 3 kg. It weighs 1 kg. Also sold with a brake that holds the jaws when the power is off.",
+   "work_notes": "Price is for the version without brake where there are two."
+  },
+  {
+   "id": "elephant_robotics_mygripper_f100",
+   "vendor": "Elephant Robotics",
+   "name": "myGripper F100",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 100,
+   "payload_kg": 0.5,
+   "mass_kg": 0.34,
+   "repeatability_mm": 0.5,
+   "voltage_V": 24,
+   "comm": "RS485, digital I/O",
+   "related": [
+    {
+     "lib": "arms",
+     "id": "elephant_mycobot_320_m5",
+     "vendor": "Elephant Robotics",
+     "name": "myCobot 320 M5",
+     "kind": "pairs_with",
+     "note": "Made for the myCobot 320 series.",
+     "source": "https://openelab.io/products/mygripper-f100-force-gripper"
+    }
+   ],
+   "price_orig": 1111.06,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/mygripper-f100-force-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/mygripper-f100.jpg",
+     "page": "https://openelab.io/products/mygripper-f100-force-gripper",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/mygripper-f100_1.jpg",
+     "page": "https://openelab.io/products/mygripper-f100-force-gripper",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/mygripper-f100_2.webp",
+     "page": "https://openelab.io/products/mygripper-f100-force-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "Elephant Robotics' force-controlled two-jaw gripper for its myCobot 320, Pro 630 and Mercury arms. Opens to 100 mm, carries 0.5 kg and weighs 340 g. You set the squeeze as a motor torque; no force in newtons is given. Soft fingertips can be fitted."
+  },
+  {
+   "id": "elephant_robotics_mygripper_h100",
+   "vendor": "Elephant Robotics",
+   "name": "myGripper H100",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 3,
+   "dof": 6,
+   "stroke_mm": 130,
+   "payload_kg": 0.5,
+   "mass_kg": 0.78,
+   "voltage_V": 24,
+   "comm": "RS485 (Modbus)",
+   "price_orig": 1363.95,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "related": [
+    {
+     "lib": "arms",
+     "id": "elephant_robotics_mycobot_pro_630",
+     "vendor": "Elephant Robotics",
+     "name": "myCobot Pro 630",
+     "kind": "pairs_with",
+     "note": "Made for the myCobot Pro 630.",
+     "source": "https://openelab.io/products/elephant-robotics-mygripper-h100-finger"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://openelab.io/products/elephant-robotics-mygripper-h100-finger",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/H100-2_650x_1_cfcaaa77-4130-47a6-ad4d-a6f42c56ecc7.webp",
+     "page": "https://openelab.io/products/elephant-robotics-mygripper-h100-finger",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/H100-5_650x_d2328447-616c-4a1f-85ec-1681dd1d5961.webp",
+     "page": "https://openelab.io/products/elephant-robotics-mygripper-h100-finger",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/H100-1_650x_71b952af-783b-4cf9-be4b-ce59e91f9563.webp",
+     "page": "https://openelab.io/products/elephant-robotics-mygripper-h100-finger",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A three-finger hand with six motors for the myCobot Pro 630 and Mercury robots, meant for teaching and lab work. Holds round things up to 130 mm across, carries 0.5 kg and weighs 780 g. It reports joint angles and speed for data collection."
+  },
+  {
+   "id": "dobot_mini_servo_gripper_for_magician_e6",
+   "vendor": "Dobot",
+   "name": "Mini Servo Gripper for Magician E6",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 7,
+   "grip_force_N": 15,
+   "payload_kg": 0.25,
+   "closing_time_s": 0.15,
+   "related": [
+    {
+     "lib": "arms",
+     "id": "dobot_magician_e6",
+     "vendor": "Dobot",
+     "name": "Magician E6",
+     "kind": "pairs_with",
+     "note": "Made for the Magician E6 arm.",
+     "source": "https://openelab.io/products/dobot-e6-mini-servo-gripper"
+    }
+   ],
+   "price_orig": 469.3,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/dobot-e6-mini-servo-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/e6-mini-servo-gripper-primary-1785402045350.jpg",
+     "page": "https://openelab.io/products/dobot-e6-mini-servo-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A small two-jaw gripper for DOBOT's Magician E6 teaching arm. The jaws move 7 mm in 0.15 s, push with about 15 N each and carry 0.25 kg. Position, speed and force can be set."
+  },
+  {
+   "id": "dobot_mini_electric_servo_gripper",
+   "vendor": "Dobot",
+   "name": "Mini Electric Servo Gripper",
+   "category": "parallel_electric",
+   "use": "industrial",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "grip_force_N": 2,
+   "price_orig": 1123.45,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/dobot-mini-electric-servo-gripper",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "grip_force_N": 0,
+    "price_orig": 0
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/mg400-accessory-electric-gripper-servo-type-2.webp",
+     "page": "https://openelab.io/products/dobot-mini-electric-servo-gripper",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/mini-electric-servo-gripper-primary-1785406066006.jpg",
+     "page": "https://openelab.io/products/dobot-mini-electric-servo-gripper",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "specs_from_reseller",
+    "price_tax_basis_unclear"
+   ],
+   "notes": "A very light-touch two-jaw gripper for DOBOT's MG400 desktop arm. Each jaw pushes with 0.8 to 2 N. The seller gives no opening or weight."
+  },
+  {
+   "id": "seeed_studio_rebot_arm_b601_rs_gripper_kit",
+   "vendor": "Seeed Studio",
+   "name": "reBot Arm B601-RS Gripper Kit",
+   "category": "parallel_electric",
+   "use": "hobby",
+   "seller_role": "maker",
+   "maker": null,
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 100,
+   "open_source": true,
+   "price_route": "card",
+   "sources": [
+    {
+     "url": "https://openelab.io/products/seeed-studio-rebot-arm-b601-rs-gripper-kit",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://github.com/Seeed-Projects/reBot-DevArm",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://files.seeedstudio.com/Bazaar/product_pdf/100034154.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 1,
+    "price_usd": 2
+   },
+   "price_date": "2026-12-23",
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/seeed-100034154-global-media-01-20260717a.webp",
+     "page": "https://openelab.io/products/seeed-studio-rebot-arm-b601-rs-gripper-kit",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/seeed-100034154-global-media-02-20260717a.webp",
+     "page": "https://openelab.io/products/seeed-studio-rebot-arm-b601-rs-gripper-kit",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0621/0050/4774/files/seeed-100034154-global-media-03-20260717a.webp",
+     "page": "https://openelab.io/products/seeed-studio-rebot-arm-b601-rs-gripper-kit",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:stroke_mm",
+    "specs_from_reseller"
+   ],
+   "notes": "The gripper of Seeed's open reBot arm, sold as a kit to assemble. A RobStride 00 motor drives two jaws through a rack and gear. Each finger travels 50 mm, so it opens to about 100 mm. Works with LeRobot, ROS and Isaac Sim. No grip force is given. The maker lists it at 199 US dollars before tax.",
+   "work_notes": "Finger travel from the maker's robot model (0 to 50 mm per finger). The kit weight at the store is only an estimate, left out.",
+   "price_usd": 199
+  }
+ ],
+ "corrections": [
+  {
+   "id": "changingtek_ctdh3f110",
+   "field": "record",
+   "old": "filed",
+   "new": "removed",
+   "why": "same product and same store page are in the hands drop"
+  },
+  {
+   "id": "changingtek_ctmg3f60",
+   "field": "record",
+   "old": "filed",
+   "new": "removed",
+   "why": "same product and same store page are in the hands drop"
+  },
+  {
+   "id": "ufactory_xarm_gripper_first_generation",
+   "field": "mass_kg",
+   "old": null,
+   "new": 0.802,
+   "why": "in the cited specification table"
+  },
+  {
+   "id": "seeed_studio_rebot_arm_b601_rs_gripper_kit",
+   "field": "price",
+   "old": "304.45 EUR (reseller)",
+   "new": "199 USD",
+   "why": "the maker's own data sheet, updated 2026-12-18, without VAT"
+  },
+  {
+   "id": "dh_robotics_pgea_50_40",
+   "field": "flags",
+   "old": null,
+   "new": "doubt:mass_kg",
+   "why": "a search summary of the Dobot accessory page reads 0.5 kg against the store's 0.6 kg"
+  }
+ ]
+}

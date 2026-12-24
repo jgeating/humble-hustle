@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-4 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+5 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -11,7 +11,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | makers-asia | not searched | 0 | – | – | 0 | 0 | 0 | – |
 | marketplaces | not searched | 0 | – | – | 0 | 0 | 0 | – |
 | makers-west | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 30 | 2 | 5 | no |
-| shops | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 130 | 1 | 75 | no |
+| shops | searched | 2 | claude-subagent (claude-opus-5-6), library@gemini (Gemini high-effort Antigravity model) | 2026-12-23 | 245 | 6 | 75 | no |
 | sizes | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 300 | 1 | 208 | no |
 | small high-load air tires | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 110 | 25 | 72 | no |
 | solid tires | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 45 | 2 | 15 | no |
@@ -104,6 +104,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_performance_20261223**: 130 pages, 75 new records, saturated no. Every Shopify scooter shop was rate-limited (429) and still to be read.
   Queries (1): Hungarian, Danish, Spanish, Austrian, Polish shops
+- **2026-12-23 · library@gemini (Gemini high-effort Antigravity model) · gemini_n_tubeless-fill_20261223**: 115 pages, 0 new records, saturated no. Gap-fill pass, cut off before it finished. Checked against the sources 2026-12-23: 66 fields on 34 of 64 records stand; the rest were removed (see corrections).
+  Queries (5): CST C-9351 / C-9368 / CM531 / CM560 / NIU / Xiaomi tubeless load, pressure, mm · Innova IA-2146 / IA-1189 / IA-1277 / 70/65-6.5 / 80/65-6 load, pressure, mm · Chaoyang H-689 / H-789 / H-790 / H-860 / 50/75-6.1 / 10x2.50-6.5 load, pressure, mm · TUOVT TD-8006..TD-8056, Xuancheng TH-011A/TH-018/X8032/XC-060, YuanXing CY-329/YX-P318A/250x54/85/65-6.5/60/70-6.5 · AoXin, Green Line, Feleko, CityRoad, HOTA A-3051, Kenda K473, Heidenau MSC1, Wanda P1069A, PMT E-Fire 60/70
 
 ### sizes (searched)
 
