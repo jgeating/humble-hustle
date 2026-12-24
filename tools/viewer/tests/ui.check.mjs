@@ -42,6 +42,10 @@ const server = http.createServer(async (req, res) => {
       <iframe allow="local-network-access; clipboard-write" src="${src}"></iframe>
       <script>document.addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header');const b=document.createElement('button');b.className='hb-reset';b.textContent='Reset view';h.append(b)})</script></body></html>`);
   }
+  if (u.pathname === '/split.json') {                 // one design split over two entries ("of"), and another design
+    res.writeHead(200, { 'Content-Type': 'application/json' }); const f = (v) => [{ v, file: 'examples/joint.cvz?v=' + v }];
+    return res.end(JSON.stringify({ models: [{ id: 'arm', title: 'Now', of: 'The arm', versions: f(2) }, { id: 'old', title: 'Earlier', of: 'The arm', versions: f(1) }, { id: 'other', title: 'Other', versions: f(3) }] }));
+  }
   if (u.pathname === '/two-versions.json') {          // an index with two versions (the same file under two addresses)
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify({ models: [{ id: 'joint', title: 'Joint', versions: [{ v: 1, file: 'examples/joint.cvz?v=1' }, { v: 2, file: 'examples/joint.cvz?v=2' }] }] }));
@@ -449,6 +453,22 @@ async function darkLongAndCut() {
   await ctx.close();
 }
 
+// notes, sketches and saved views go by the design ("of"), not by the entry it is listed under
+async function splitDesign() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(), base = `http://127.0.0.1:${PORT}/index.html?src=split.json&ui=full&sketchpad=`, asked = [];
+  await page.route('http://127.0.0.1:9/**', (r) => { const u = new URL(r.request().url()); if (u.pathname === '/api/notes') asked.push(u.searchParams.get('model')); r.fulfill({ status: 200, headers: { 'Access-Control-Allow-Origin': '*' }, contentType: 'application/json', body: '[]' }); });
+  await page.goto(base + DEAD); await page.waitForFunction(() => window.cadview?.viewer?.model);
+  await page.evaluate(() => { const s = window.cadview.viewer.getState(); localStorage.setItem('cadview.views./split.json#arm', JSON.stringify([{ n: 'Kept from before', s: { ...s, hide: [], see: [] }, img: '', at: 1 }])); });      // saved under the entry, before it had "of"
+  await page.reload(); await page.waitForFunction(() => window.cadview?.viewer?.model); await page.waitForTimeout(400); asked.length = 0;
+  const views = async () => { await page.locator('.cv-mb[aria-label="View"]').click(); await page.waitForTimeout(150); const n = await page.locator('.cv-sv', { hasText: 'Kept from before' }).count(); await page.keyboard.press('Escape'); return n; };
+  const go = async (id) => { await page.evaluate((id) => window.cadview.show(id), id); await page.waitForTimeout(400); }, a = await views(); await go('old'); const b = await views(); await go('other'); const c = await views();
+  check(a === 1 && b === 1 && c === 0, `split design: saved views are shared by its entries, older ones carried over, another design has none (${a} ${b} ${c})`);
+  check(asked.includes('The arm') && !asked.includes('Now') && !asked.includes('Earlier') && asked.at(-1) === 'Other', `split design: notes are asked for by its name (${[...new Set(asked)].join(', ')})`);
+  await go('old'); await page.evaluate(() => window.cadview.sketchMode()); await page.waitForFunction(() => window.cadview.sketch); const tip = page.locator('.cv-sk'); await tip.waitFor();
+  await page.evaluate(() => window.cadview.sketch.ready.catch(() => {})); check(await page.evaluate(() => window.cadview.sketch.model) === 'The arm', 'split design: its sketches are listed together');
+  await ctx.close();
+}
+
 async function strayWords() {
   for (const q of ['src=examples/joint.cvz&mode=public', 'src=beam.cvz&mode=public', 'src=two-versions.json&mode=public', `src=beam.cvz&sketchpad=${DEAD}`, 'src=deep.cvz&mode=public']) {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(); await page.goto(`http://127.0.0.1:${PORT}/index.html?ui=full&${q}`);
@@ -535,6 +555,7 @@ try {
     results(),
     notes(),
     strayWords(),
+    splitDesign(),
     darkLongAndCut(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),

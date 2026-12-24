@@ -237,7 +237,7 @@ export function mountApp(host, o = {}) {
   // notes on the model go to an agent through the sketches server: internal mode only (notes.js)
   let mNotes = null, noteBox = null;
   const notes = ui === 'full' && o.sketchpad ? mountNotes({ v, view, el, btn, api: o.sketchpad === true ? '' : o.sketchpad, say: (...a) => flash(...a), now: () => saved.now(), apply: (s) => { if (v.under) v.setUnder(false); saved.apply(s); sync(); drawResults(); },
-    model: () => ({ title, version: doc?.v ?? null, name: (entry?.versions || []).find((x) => x.v === doc?.v)?.name || '' }),
+    model: () => ({ title: family(), version: doc?.v ?? null, name: (entry?.versions || []).find((x) => x.v === doc?.v)?.name || '' }),
     what: (x, y) => { const r = v.pickAt(x, y), e = r && v.entity(r); if (!e) return ''; return describe(e).toLowerCase() + ((e.kind === 'face' && (e.type === 'c' || e.type === 's')) || (e.kind === 'edge' && e.type === 'c') ? ` ⌀${f2(2 * e.r)}` : ''); },
     onChange: () => { if (!mNotes) return; const b = mNotes.firstChild; let c = b.querySelector('sup'); if (!c) b.append(c = el('sup')); c.textContent = notes.count || ''; c.hidden = !notes.count; c.classList.toggle('fresh', notes.fresh); } }) : null;
   if (ui === 'full') {
@@ -354,9 +354,12 @@ export function mountApp(host, o = {}) {
   let sugImg = new Map(), sugFor = null, sugLook = '';
   // whose views these are: the model in its list (every version shares them), or the file; two pages' models of the same
   // name stay apart. A model with neither (pushed live, dropped in) goes by its title.
-  const viewsKey = () => { const at = index && entry ? index.base : fileAt; return (at ? new URL(at, location.href).pathname + '#' : '') + (index && entry ? entry.id || entry.title : title); };
+  // One design split over several entries of an index ("of" in the entry): notes, sketches and saved views go by that name,
+  // so they stay with it when a version moves to another entry or an entry is renamed.
+  const family = () => (index && entry?.of) || title;
+  const viewsKey = () => { const at = index && entry ? index.base : fileAt; return (at ? new URL(at, location.href).pathname + '#' : '') + (index && entry ? entry.of || entry.id || entry.title : title); };
   function drawSaved() {
-    if (!savedBox || !v.model) return; savedBox.textContent = ''; saved.open(viewsKey(), title);
+    if (!savedBox || !v.model) return; savedBox.textContent = ''; saved.open(viewsKey(), index && entry?.of ? viewsKey().replace(/#.*$/, '#') + entry.id : title);
     const look = getComputedStyle(view).backgroundColor;          // the pictures are of this model in this light or dark
     if (sugFor !== v.model || sugLook !== look) { sugFor = v.model; sugLook = look; sugImg = new Map(); }
     const go = (f) => () => { closeMenus(); if (v.under) v.setUnder(false); f(); sync(); };
@@ -427,7 +430,7 @@ export function mountApp(host, o = {}) {
     const vname = (entry?.versions || []).find((x) => x.v === doc?.v)?.name || '';
     const req = { source: 'cadview', name: [title || 'model', doc?.v ? 'v' + doc.v : ''].filter(Boolean).join(' '), view: 'cadview', width_px: s.width, height_px: s.height, to_scale: !!s.pxPerUnit,
       px_per_mm: s.pxPerUnit || null, right: f.right, up: f.up, look: f.look, center_uv_mm: [dot(f.centre, f.right), dot(f.centre, f.up)], plane_point_mm: f.centre,
-      units: U(), model: title || '', version: doc?.v ?? null, version_name: vname, hidden: v.items.filter((it) => !v.shown(it)).map((it) => it.p.n),
+      units: U(), model: family() || '', version: doc?.v ?? null, version_name: vname, hidden: v.items.filter((it) => !v.shown(it)).map((it) => it.p.n),
       section: v.state.axis && v.state.axis !== 'off' ? v.state.axis : null };
     return { req, blob: s.blob };
   }
@@ -445,7 +448,7 @@ export function mountApp(host, o = {}) {
       toggleShot(false);
     }
     host.classList.add('cv-sketching'); closeMenus?.(); hideTip();
-    sketch = openSketch(host, { api: o.sketchpad === true ? '' : o.sketchpad, shot, set, view, model: title, say: flash, tips: attachTips,
+    sketch = openSketch(host, { api: o.sketchpad === true ? '' : o.sketchpad, shot, set, view, model: family(), say: flash, tips: attachTips,
       onClose: () => { sketch = null; app.sketch = null; host.classList.remove('cv-sketching'); } });
     app.sketch = sketch;
   }

@@ -314,7 +314,8 @@ From code: `import { mountApp, createViewer, snapshot, parse } from './dist/cadv
 the bare engine (no controls) with the API listed at the end of `src/viewer.js`.
 
 Several versions of several models: give `src` an index file,
-`{"models": [{"id", "title", "versions": [{"v", "file", "name", "note", "time", "thumb"}]}]}`; the page shows a tab per model
+`{"models": [{"id", "title", "versions": [{"v", "file", "name", "note", "time", "thumb"}]}]}`; an entry's optional
+`"of"` names the design it belongs to, so entries that split one design share its notes, sketches and saved views; the page shows a tab per model
 and the versions strip (the view stays put). Pages should load the bundle by its hash (`npm run build` stamps
 `index.html`; for a copy elsewhere, `node scripts/stamp.mjs page.html`) so a refresh never pairs a new page with an old
 cached bundle.
