@@ -66,8 +66,8 @@ sim-env run walking -- python3 train.py          # use it, inside a job
 
 - **Your layer stays small.** It reads everything else from its base. Example: stable-baselines3 on `ml` added 2 MB and
   used the PyTorch already there.
-- **Bases:** `ml` (GPU PyTorch, MuJoCo), `geats` (finite elements, CAD), `calculix`, any environment in the list, or
-  `python3.12` for a clean start.
+- **Bases:** `ml` (GPU PyTorch, MuJoCo), `calculix`, the finite-element and CAD one (`sim-env list` shows its name), any
+  other environment in the list, or `python3.12` for a clean start.
 - **Yours is safe.** Others can run it or build on it; only you can change it. Need theirs with one thing different? Build
   a new one on top.
 - If you ask for a different version of something the base has, your layer stores its own copy. Avoid that when you can.
