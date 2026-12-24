@@ -170,8 +170,8 @@ export function createViewer(host, opts = {}) {
   // CAD lighting: a key light above-left of the eye and a soft fill from the other side, both moving with the camera,
   // over a dimmer sky/ground fill, so curved faces shade from light to dark and read as round (the old even fill
   // made housings look flat). Photo mode has its own (setPhoto).
-  const LIGHT = { hemi: 0.5 * PI, sun: 0.85 * PI, fill: 0.25 * PI };
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x555a60, LIGHT.hemi), sun = new THREE.DirectionalLight(0xffffff, LIGHT.sun), fill = new THREE.DirectionalLight(0xdfe8ff, LIGHT.fill);
+  const LIGHT = { hemi: 0.52 * PI, sun: 0.72 * PI, fill: 0.2 * PI };   // together just under white for a white part square to the light: brighter burnt the pale covers out
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x6b6660, LIGHT.hemi), sun = new THREE.DirectionalLight(0xfffaf3, LIGHT.sun), fill = new THREE.DirectionalLight(0xdfe8ff, LIGHT.fill);
   scene.add(hemi, sun, sun.target, fill, fill.target);
   renderer.shadowMap.type = THREE.PCFSoftShadowMap; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.04;
   const clip = new THREE.Plane(new V3(0, 0, -1), 1e9);

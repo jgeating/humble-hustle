@@ -1,5 +1,6 @@
 // The controls around the engine. mountApp(host, options) builds the viewer into `host`:
-//   ui: 'full'  title bar, parts tree, toolbar of menus over the view, measuring, snapshots (the default)
+//   ui: 'full'  the model fills the page; over it a title chip (top left), one strip of icons whose menus open on hover
+//               (top right) and a parts list that opens from the chip; measuring, snapshots (the default)
 //       'min'   the view and a few round buttons: for a widget inside an article
 //       'none'  the view only (headless renders)
 // Selecting and measuring work as in Onshape in 'full' and 'min': a click adds a face, edge or corner to the
@@ -16,6 +17,7 @@ import { bytesOf, parse } from './format.js';
 import { measure, describe } from './measure.js';
 import { openSketch } from './sketch.js';
 import { viewCube } from './viewcube.js';
+import { savedViews } from './savedviews.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const el = (tag, attrs = {}, ...kids) => {
@@ -42,6 +44,13 @@ ICON.flip = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M5 5.
 ICON.undo = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 4 2.5 7.5 6 11M2.5 7.5h7a4 4 0 0 1 0 8H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ICON.redo = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 4l3.5 3.5L10 11M13.5 7.5h-7a4 4 0 0 0 0 8H8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 ICON.moon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 10.2A6 6 0 0 1 5.8 2.5a6 6 0 1 0 7.7 7.7z" fill="currentColor"/></svg>';
+ICON.cube = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8 13.5 5v6L8 14.2 2.5 11V5zM2.5 5 8 8.1 13.5 5M8 8.1v6.1" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+ICON.look = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 2.4a5.6 5.6 0 0 1 0 11.2z" fill="currentColor" opacity=".55"/></svg>';
+ICON.joint = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12.5 7 6.2M8.8 5.6l4 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="7.6" cy="4.4" r="1.9" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="13" cy="9.4" r="1.2" fill="currentColor"/><path d="M1.8 13.6h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+ICON.rule = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 11 11 1.8 14.2 5 5 14.2zM4.4 8.4l1.5 1.5M6.6 6.2l2 2M8.8 4l1.5 1.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+ICON.pen = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l.8-3.2L11 2.6l2.4 2.4-7.7 7.7zM9.5 4.1l2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+ICON.more = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.2" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.8" cy="8" r="1.4" fill="currentColor"/></svg>';
+ICON.list = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h2M6 3.5h8M4 8h2M8 8h6M4 12.5h2M8 12.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 const ibtn = (icon, tip, extra = {}) => { const b = btn('', tip, { class: 'cv-ib', ...extra }); b.innerHTML = ICON[icon]; return b; };
 
 // Shortcuts: Onshape's where it has one (views, F, N, Z, Space), else the viewer's own. Shown by ? and the help button.
@@ -101,10 +110,13 @@ export function mountApp(host, o = {}) {
     ver = btn('v1 ▾', 'Versions: pick one to load it; the view, the section and the hidden parts stay', { class: 'cv-verbtn', 'data-key': 'PageUp / PageDown', 'aria-expanded': 'false', onclick: () => toggleVersions() });
     verBox = el('div', { class: 'cv-ver', role: 'group', 'aria-label': 'Versions', hidden: true }, ver);
     chg = btn('Changes', 'Colour what changed since the version before: new or altered parts green, what they replaced red', { 'data-key': 'C', 'aria-pressed': 'false', hidden: true });
-    B.parts = btn('☰', 'Parts list', { class: 'cv-partsbtn', label: 'Parts list', 'aria-pressed': 'false' });
-    stamp = el('div', { class: 'cv-stamp' });
+    B.parts = ibtn('list', 'Parts: show, hide and find them', { class: 'cv-ib cv-partsbtn', label: 'Parts', 'aria-pressed': 'false', 'aria-expanded': 'false' });
+    B.parts.append(el('span', { text: 'Parts' }));
+    // when, what and how big: the title's tip. Its own line only while it says something about the screen (changes, a stopped server)
+    stamp = el('div', { class: 'cv-stamp', role: 'status' });
     // not a <header>: pages that add their own controls to the first <header> (the lab's Reset view) leave this alone
-    const header = el('div', { class: 'cv-bar cv-head', role: 'banner' }, B.parts, h1, tabs, verBox, chg, stamp);
+    const header = el('div', { class: 'cv-head', role: 'banner' }, el('div', { class: 'cv-chip' }, B.parts, h1, tabs, verBox, chg), stamp);
+    view.append(header);
     tree = el('div', { class: 'cv-tree', role: 'tree', 'aria-label': 'Parts' });
     search = el('input', { type: 'search', placeholder: 'Find a part', 'aria-label': 'Find a part', class: 'cv-find', hidden: true });
     B.showAll = btn('Show all', 'Show every part', { 'data-key': 'Shift+Y' }); B.expand = btn('Expand', 'Open every level of the tree (click again to close them)');
@@ -117,13 +129,21 @@ export function mountApp(host, o = {}) {
     B.redoVis = ibtn('redo', 'Redo it', { 'data-key': 'Ctrl+Y', onclick: () => undoVis(true) });
     side = el('aside', { class: 'cv-side', 'aria-label': 'Parts' }, el('div', { class: 'cv-sidehead' }, B.treeTitle, modeBox, B.undoVis, B.redoVis, B.expand, B.showAll), search, tree);
     B.modeBox = modeBox;
-    host.append(header, el('main', { class: 'cv-main' }, side, view));
+    host.append(el('main', { class: 'cv-main' }, side, view));
   } else host.append(view);
   if (interactive) {
     view.append(bar, corner);
     // the toolbar wraps before it reaches the corner buttons, however many there are and however narrow the view
-    const fitBars = () => { view.classList.toggle('cv-tight', view.clientWidth < 860); view.style.setProperty('--cv-corner', corner.offsetWidth + 'px'); placeMenu(); };
-    const barsRo = new ResizeObserver(fitBars); barsRo.observe(view); barsRo.observe(corner);
+    // (full: one strip, top right; it drops under the title chip where the two would meet, and what hangs below follows)
+    const fitBars = () => {
+      view.classList.toggle('cv-tight', view.clientWidth < 860); view.style.setProperty('--cv-corner', corner.offsetWidth + 'px');
+      if (ui === 'full') {
+        view.classList.toggle('cv-stack', view.clientWidth < bar.offsetWidth + 380);
+        view.style.setProperty('--cv-strip', bar.offsetWidth + 'px'); host.style.setProperty('--cv-top', bar.offsetTop + bar.offsetHeight + 8 + 'px');
+      }
+      placeMenu();
+    };
+    const barsRo = new ResizeObserver(fitBars); barsRo.observe(view); barsRo.observe(corner); barsRo.observe(bar);
   }
   // the view cube (top right) and upside down (bottom right): full viewer only
   let cube = null;
@@ -172,8 +192,8 @@ export function mountApp(host, o = {}) {
   }
 
   // ---- toolbar: menus (View, Section, Display) and buttons (Measure, Snapshot); tips and shortcuts in the corner
-  let openMenu = null, ctx = null;
-  const closeMenus = () => { if (openMenu) { openMenu.pop.hidden = true; press(openMenu.b, false); openMenu = null; bar.classList.remove('cv-open'); } };
+  let openMenu = null, ctx = null, pinned = false;
+  const closeMenus = () => { if (openMenu) { openMenu.pop.hidden = true; press(openMenu.b, false); openMenu = null; bar.classList.remove('cv-open'); } pinned = false; };
   // an open menu stays inside the view: under its button, moved left if it would pass the right edge, scrolling if it is
   // taller than the room below. With next to no room below (a short view, a wrapped toolbar) it moves up instead.
   function placeMenu() {
@@ -187,23 +207,32 @@ export function mountApp(host, o = {}) {
     s.top = Math.min(b.getBoundingClientRect().bottom + 5, r.bottom - m - h) - a.top + 'px';
   }
   const closeCtx = () => { ctx?.remove(); ctx = null; };
-  function menu(label, tipText, key, build) {
-    const b = btn(label + ' ▾', tipText, { 'data-key': key || null, 'aria-haspopup': 'true', 'aria-pressed': 'false', class: 'cv-mb' }), pop = el('div', { class: 'cv-pop', hidden: true, role: 'menu' });
-    build(pop); const wrap = el('div', { class: 'cv-menu' }, b, pop);
-    b.onclick = () => { const was = openMenu?.pop === pop; closeMenus(); if (!was) { pop.hidden = false; press(b, true); openMenu = { pop, b }; reflect(); placeMenu(); } };
+  // A menu opens when the mouse rests on its icon and closes when it leaves; a click (or using the menu) keeps it open
+  // until the next click outside, Esc or a click on the icon. Touch and pen: clicks only.
+  function menu(label, icon, key, build, cls = '', onOpen = null) {
+    const b = ibtn(icon, null, { class: 'cv-ib cv-mb', label, 'aria-haspopup': 'true', 'aria-pressed': 'false' }), pop = el('div', { class: 'cv-pop ' + cls, hidden: true, role: cls ? 'dialog' : 'menu', 'aria-label': label });
+    const wrap = el('div', { class: 'cv-menu' }, b, pop), head = () => el('div', { class: 'cv-poph' }, el('b', { text: label }), key ? el('kbd', { text: key }) : null);
+    pop.append(head()); build(pop, head); let t = 0;
+    const show = (pin) => { if (openMenu?.pop !== pop) { closeMenus(); hideTip(); onOpen?.(); pop.hidden = false; press(b, true); openMenu = { pop, b }; reflect(); placeMenu(); } pinned = pinned || pin; };
+    b.onclick = () => { clearTimeout(t); if (openMenu?.pop === pop && pinned) closeMenus(); else show(true); };
+    pop.addEventListener('pointerdown', () => { if (openMenu?.pop === pop) pinned = true; });
+    wrap.addEventListener('pointerenter', (e) => { clearTimeout(t); if (e.pointerType === 'mouse' && !e.buttons && !pinned) t = setTimeout(() => { if (!pinned) show(false); }, openMenu ? 60 : 140); });
+    wrap.addEventListener('pointerleave', () => { clearTimeout(t); t = setTimeout(() => { if (openMenu?.pop === pop && !pinned) closeMenus(); }, 280); });
     return wrap;
   }
   const item = (text, key, onclick, extra = {}) => el('button', { type: 'button', role: 'menuitem', class: 'cv-mi', onclick, ...extra }, el('span', { text }), key ? el('kbd', { text: key }) : null);
   const check = (text, key, onclick) => { const b = item(text, key, onclick, { role: 'menuitemcheckbox', 'aria-checked': 'false' }); b.prepend(el('i', { class: 'ck', 'aria-hidden': 'true' })); return b; };
   let posePop = null, treeMode = 'type';
-  let secAxis, cut, cutOut, presetsBox, explode, explodeOut, cEdges, cTan, cPhoto, cOrtho, cChg, secFace, mSec, mDisp, mView;
+  let secAxis, cut, cutOut, presetsBox, explode, explodeOut, cEdges, cTan, cPhoto, cOrtho, cChg, secFace, mSec, mDisp, mView, mMore, cDark, cTips, savedBox;
+  const saved = savedViews(v);
   if (ui === 'full') {
-    bar.append(mView = menu('View', 'Standard views, fit, projection', 'Shift+V', (p) => {
-      for (const [n, t, k] of VIEWS) p.append(item(n, k, () => { closeMenus(); v.section(null); v.view(t); }));
+    bar.append(mView = menu('View', 'cube', 'Shift+V', (p) => {
+      savedBox = el('div', { class: 'cv-saved' });
+      p.append(savedBox, el('i', { text: 'Look from' }), el('div', { class: 'cv-from' }, ...VIEWS.map(([n, t, k]) => btn(n, null, { 'data-tip': n + ' view', 'data-key': k, onclick: () => { closeMenus(); v.section(null); v.view(t); } }))));
       p.append(el('hr'), item('Fit everything', 'F', () => { closeMenus(); v.fit(); }), item('Look at the selected face', 'N', () => { closeMenus(); normalTo(); }),
         item('Zoom to a box', 'W', () => { closeMenus(); v.zoomBox(true); }), item('Square up', 'Shift+N', () => { closeMenus(); v.snap(); }), el('hr'), cOrtho = check('Parallel projection', 'O', () => v.setOrtho(!v.state.ortho)));
-    }));
-    bar.append(mSec = menu('Section', 'Cut the model open along a plane', 'Shift+X', (p) => {
+    }, '', () => drawSaved()));
+    bar.append(mSec = menu('Section', 'cut', 'Shift+X', (p) => {
       secAxis = el('div', { class: 'cv-seg', role: 'group', 'aria-label': 'Section plane' });
       for (const a of ['off', 'x', 'y', 'z']) secAxis.append(btn(a === 'off' ? 'Off' : a.toUpperCase(), a === 'off' ? 'No section' : `Section across ${a.toUpperCase()}; press again to flip which side stays`, { 'data-key': a === 'off' ? 'Alt+0' : 'Alt+' + a.toUpperCase(), 'data-ax': a, 'aria-pressed': 'false', onclick: () => setAxis(a) }));
       cut = el('input', { type: 'range', min: 0, max: 1, step: 0.001, value: 0.5, 'aria-label': 'Section position', 'data-tip': 'Move the plane. Double-click: back to 0', oninput: () => { const [lo, hi] = v.cutRange; v.setCut(lo + (hi - lo) * +cut.value); }, ondblclick: () => v.setCut(0) });
@@ -214,36 +243,39 @@ export function mountApp(host, o = {}) {
         el('div', { class: 'cv-row' }, btn('Flip', 'Keep the other side', { onclick: () => { v.flipCut(); v.faceCut(); } }), btn('Look at the cut', 'Square on to the cut face, in parallel projection', { onclick: () => v.faceCut() })),
         secFace, presetsBox);
     }));
-    bar.append(mDisp = menu('Display', 'Edges, photo rendering, explode', '', (p) => {
+    bar.append(mDisp = menu('Display', 'look', '', (p) => {
       cEdges = check('Edges', 'E', () => v.setEdges(!v.state.edges)); cTan = check('Tangent edges', '', () => v.setTangent(!v.state.tangent)); cTan.dataset.tip = 'Where faces meet smoothly, such as the ends of a fillet. Off by default, as in Onshape'; cPhoto = check('Photo rendering', 'G', () => v.setPhoto(!v.state.photo));
       explode = el('input', { type: 'range', min: 0, max: 1, step: 0.01, value: 0, 'aria-label': 'Explode', oninput: () => v.setExplode(+explode.value) }); explodeOut = el('output', { text: '0%' });
       cChg = check('Show changes', 'C', () => toggleChanges()); cChg.hidden = true;
       p.append(cEdges, cTan, cPhoto, cChg, el('label', { class: 'cv-sl', 'data-tip': 'Move the parts apart' }, 'Explode ', explode, explodeOut));
     }));
-    B.measure = btn('Measure', 'Measure between two points, snapped to corners and to the section outline. Selecting faces and edges measures them too.', { 'data-key': '[', 'aria-pressed': 'false', onclick: () => toggleMeasure() });
-    B.shot = btn('Snapshot', 'A picture of this view to sketch on: light shading, inked outlines, to scale in parallel views', { 'data-key': 'R', 'aria-pressed': 'false', onclick: () => toggleShot() });
+    B.measure = ibtn('rule', 'Measure between two points, snapped to corners and to the section outline. Selecting faces and edges measures them too.', { label: 'Measure', 'data-key': '[', 'aria-pressed': 'false', onclick: () => toggleMeasure() });
+    B.shot = ibtn('shot', 'Snapshot: a picture of this view to download or copy, light shading, inked outlines, to scale in parallel views', { label: 'Snapshot', 'data-key': 'R', 'aria-pressed': 'false', onclick: () => toggleShot() });
     // Pose: a slider per joint (files with kinematic bodies only)
-    B.pose = el('div', { class: 'cv-menu', hidden: true });
-    const poseBtn = btn('Pose ▾', 'Move the joints: a slider each, Home puts them back', { class: 'cv-mb', 'aria-haspopup': 'true', 'aria-pressed': 'false' });
-    posePop = el('div', { class: 'cv-pop cv-posepop', hidden: true, role: 'dialog', 'aria-label': 'Pose' });
-    poseBtn.onclick = () => { const was = openMenu?.pop === posePop; closeMenus(); if (!was) { drawPose(); posePop.hidden = false; press(poseBtn, true); openMenu = { pop: posePop, b: poseBtn }; placeMenu(); } };
-    B.pose.append(poseBtn, posePop);
-    B.sketch = btn('Sketch', 'Sketch over this view with a pen: lasso, sheets, kept for good with this model and version', { 'data-key': 'Shift+S', hidden: !o.sketchpad, onclick: () => sketchMode() });
-    bar.append(B.measure, B.shot, B.sketch, B.pose);
+    B.pose = menu('Pose', 'joint', '', (p) => { posePop = p; }, 'cv-posepop', () => drawPose()); B.pose.hidden = true;
+    B.sketch = ibtn('pen', 'Sketch over this view with a pen: lasso, sheets, kept for good with this model and version', { label: 'Sketch', 'data-key': 'Shift+S', hidden: !o.sketchpad, onclick: () => sketchMode() });
+    bar.append(B.pose, el('span', { class: 'cv-sep' }), B.measure, B.sketch, B.shot);
   } else if (ui === 'min') {
     B.fit = ibtn('fit', 'Back to the starting view', { onclick: () => { v.section(null); applyView(o.view || 'iso'); } });
     B.sec = ibtn('cut', 'Section on / off', { 'aria-pressed': 'false', onclick: () => (v.state.axis === 'off' ? (v.model?.views?.length ? v.preset(0) : v.section({ axis: 'x' })) : (v.section(null), applyView(o.view || 'iso'))) });
     B.shot = ibtn('shot', 'Snapshot to download', { 'aria-pressed': 'false', onclick: () => toggleShot() });
     bar.append(B.fit, B.sec, B.shot);
   }
+  const darkNow = () => getComputedStyle(host).colorScheme === 'dark';
   if (interactive) {
-    B.tips = ibtn('tip', 'Hover tips on / off', { 'aria-pressed': String(tipsOn), onclick: () => { tipsOn = !tipsOn; press(B.tips, tipsOn); try { localStorage.setItem('cadview.tips', tipsOn ? '1' : '0'); } catch (e) { /* private mode */ } hideTip(); } });
-    B.keys = ibtn('help', 'Mouse and keyboard shortcuts', { 'data-key': '?', 'aria-pressed': 'false', onclick: () => toggleKeys() });
+    const setTips = () => { tipsOn = !tipsOn; press(B.tips, tipsOn); reflect(); try { localStorage.setItem('cadview.tips', tipsOn ? '1' : '0'); } catch (e) { /* private mode */ } hideTip(); };
     // light / dark: the viewer's own switch over the page's or the system's choice, remembered in this browser
-    const darkNow = () => getComputedStyle(host).colorScheme === 'dark';
-    const setTheme = (t) => { host.classList.toggle('cv-dark', t === 'dark'); host.classList.toggle('cv-light', t === 'light'); B.theme.innerHTML = ICON[darkNow() ? 'sun' : 'moon']; v.theme(); };
-    B.theme = ibtn('moon', 'Light / dark', { onclick: () => { const t = darkNow() ? 'light' : 'dark'; try { localStorage.setItem('cadview.theme', t); } catch (e) { /* private mode */ } setTheme(t); } });
-    corner.append(B.theme, B.tips, B.keys);
+    const setTheme = (t) => { host.classList.toggle('cv-dark', t === 'dark'); host.classList.toggle('cv-light', t === 'light'); if (B.theme) B.theme.innerHTML = ICON[darkNow() ? 'sun' : 'moon']; v.theme(); reflect(); };
+    const flipTheme = () => { const t = darkNow() ? 'light' : 'dark'; try { localStorage.setItem('cadview.theme', t); } catch (e) { /* private mode */ } setTheme(t); };
+    if (ui === 'full') {
+      mMore = menu('More', 'more', '', (p) => { p.append(cDark = check('Dark', '', flipTheme), cTips = check('Hover tips', '', setTips), el('hr'), item('Mouse and keyboard shortcuts', '?', () => { closeMenus(); toggleKeys(); })); });
+      corner.append(el('span', { class: 'cv-sep' }), mMore);
+    } else {
+      B.tips = ibtn('tip', 'Hover tips on / off', { 'aria-pressed': String(tipsOn), onclick: setTips });
+      B.keys = ibtn('help', 'Mouse and keyboard shortcuts', { 'data-key': '?', 'aria-pressed': 'false', onclick: () => toggleKeys() });
+      B.theme = ibtn('moon', 'Light / dark', { onclick: flipTheme });
+      corner.append(B.theme, B.tips, B.keys);
+    }
     // full screen (full viewer only). Hidden where the browser does not allow it: a frame without allow="fullscreen", an iPhone
     if (ui === 'full' && document.fullscreenEnabled) {
       const isFull = () => !!document.fullscreenElement?.contains(host);      // also when the page put a wrapper round us in full screen
@@ -251,9 +283,33 @@ export function mountApp(host, o = {}) {
       document.addEventListener('fullscreenchange', () => press(B.full, isFull()));
       B.full.append(el('span', { text: 'Full screen' })); corner.append(B.full);
     }
+    if (ui === 'full') bar.append(corner);           // last on the strip
     try { const t = localStorage.getItem('cadview.theme'); requestAnimationFrame(() => setTheme(t || '')); } catch (e) { requestAnimationFrame(() => setTheme('')); }
   }
   document.addEventListener('pointerdown', (e) => { if (openMenu && !openMenu.pop.parentNode.contains(e.target)) closeMenus(); if (ctx && !ctx.contains(e.target)) closeCtx(); }, true);
+
+  // ---- saved views (savedviews.js), at the top of the View menu: suggestions, then the ones saved in this browser
+  let sugImg = new Map(), sugFor = null;
+  function drawSaved() {
+    if (!savedBox || !v.model) return; savedBox.textContent = ''; saved.open(title);
+    if (sugFor !== v.model) { sugFor = v.model; sugImg = new Map(); }
+    const go = (f) => () => { closeMenus(); if (v.under) v.setUnder(false); f(); sync(); };
+    const card = (n, img, f, onX) => el('div', { class: 'cv-sv' }, el('button', { type: 'button', class: 'cv-svb', 'aria-label': n, onclick: go(f) }, img ? el('img', { src: img, alt: '' }) : el('em', { text: '3-D' }), el('span', { text: n })),
+      onX && btn('✕', 'Remove this view', { label: 'Remove ' + n, class: 'cv-svx', onclick: onX }));
+    const grid = el('div', { class: 'cv-svgrid' });
+    for (const s of saved.suggested()) {
+      if (!sugImg.has(s.n) && !v.under) quietly(() => sugImg.set(s.n, saved.picture(s.go)));
+      grid.append(card(s.n, sugImg.get(s.n), s.go));
+    }
+    for (const x of saved.list) grid.append(card(x.n, x.img, () => saved.apply(x.s), () => { const undo = saved.remove(x); drawSaved(); placeMenu(); flash(`Removed “${x.n}”`, ['Undo', () => { undo(); drawSaved(); placeMenu(); }]); }));
+    const name = el('input', { type: 'text', class: 'cv-find cv-svname', 'aria-label': 'Name of the view', maxlength: 40, hidden: true, value: saved.nextName() });
+    const add = btn('+ Save this view', 'Keep the camera, section, hidden parts, explode and pose under a name, in this browser', { class: 'cv-svadd', onclick: () => { if (name.hidden) { name.hidden = false; add.textContent = 'Save'; name.focus(); name.select(); placeMenu(); } else keep(); } });
+    const keep = () => { const x = saved.add(name.value.trim() || saved.nextName()); drawSaved(); placeMenu(); flash(x ? `Saved “${x.n}” in this browser` : 'This browser has no room or does not allow saving'); };
+    name.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') keep(); else if (e.key === 'Escape') { drawSaved(); placeMenu(); } };
+    savedBox.append(grid, el('div', { class: 'cv-row cv-svrow' }, name, add));
+  }
+  // change the view and put it back without the address, the undo list or the tree noticing
+  function quietly(f) { const b = visHist.busy, r = restoring; visHist.busy = restoring = true; try { f(); } finally { visHist.busy = b; restoring = r; } }
 
   // ---- shortcuts panel
   const keysPanel = el('div', { class: 'cv-keys', hidden: true, role: 'dialog', 'aria-label': 'Shortcuts' },
@@ -277,7 +333,7 @@ export function mountApp(host, o = {}) {
   const sOrtho = el('input', { type: 'checkbox', checked: true });
   const sSave = btn('Download PNG', 'Save the picture'), sCopy = btn('Copy', 'Copy the picture to the clipboard'), sNote = el('div', { class: 'cv-note' });
   const sPad = btn('Sketch on it', 'Draw on this picture (sketch mode); it is kept with this model and version, and a parallel view keeps its scale so the ink reads back in mm', { 'data-key': 'Enter', class: 'cv-primary', hidden: !o.sketchpad, onclick: () => sketchMode() });
-  shotPanel.append(el('div', { class: 'cv-khead' }, el('b', { text: 'Snapshot to sketch on' }), btn('✕', 'Close', { label: 'Close', class: 'cv-x', onclick: () => toggleShot(false) })),
+  shotPanel.append(el('div', { class: 'cv-khead' }, el('b', { text: 'Snapshot' }), btn('✕', 'Close', { label: 'Close', class: 'cv-x', onclick: () => toggleShot(false) })),
     el('div', { class: 'cv-row' }, el('span', { text: 'Style' }), sStyle), el('div', { class: 'cv-row' }, el('span', { text: 'Size' }), sScale),
     el('div', { class: 'cv-row' }, el('span', { text: 'Background' }), sBg),
     el('label', { class: 'cv-row', 'data-tip': 'To scale: the panel says how many pixels make a millimetre' }, sOrtho, el('span', { text: 'Parallel projection, with a scale bar' })), el('div', { class: 'cv-row' }, sSave, sCopy, sPad), sNote);
@@ -436,7 +492,7 @@ export function mountApp(host, o = {}) {
   function sectionAt(e) { v.section({ normal: e.n.toArray(), at: e.n.dot(e.o), flip: true }); }
   function sectionAtFace() { const e = v.selection.map((r) => v.entity(r)).find((x) => x && x.kind === 'face' && x.type === 'p'); if (e) sectionAt(e); else flash('Select a flat face first'); }
   let flashT = 0;
-  function flash(t) { note.textContent = t; note.hidden = false; note.classList.add('brief'); clearTimeout(flashT); flashT = setTimeout(() => { note.hidden = true; note.classList.remove('brief'); }, 2600); }
+  function flash(t, act) { note.textContent = t; if (act) note.append(btn(act[0], null, { onclick: () => { note.hidden = true; act[1](); } })); note.hidden = false; note.classList.add('brief'); clearTimeout(flashT); flashT = setTimeout(() => { note.hidden = true; note.classList.remove('brief'); }, act ? 6000 : 2600); }
 
   // ---- parts tree: every level of the assembly, drawn when opened (fast for thousands of parts), an eye to show or
   // hide a part or a whole subassembly, a click to select. Repeated names get <1>, <2>..., as in Onshape.
@@ -568,7 +624,7 @@ export function mountApp(host, o = {}) {
     const S = v.state;
     press(B.sec, S.axis !== 'off');
     const ck = (b, on) => b && b.setAttribute('aria-checked', String(!!on));
-    ck(cOrtho, S.ortho); ck(cEdges, S.edges); ck(cTan, S.tangent); if (cTan) cTan.disabled = !S.edges; ck(cPhoto, S.photo); ck(cChg, changes);
+    ck(cOrtho, S.ortho); ck(cEdges, S.edges); ck(cTan, S.tangent); if (cTan) cTan.disabled = !S.edges; ck(cPhoto, S.photo); ck(cChg, changes); if (cDark) { ck(cDark, darkNow()); ck(cTips, tipsOn); }
     if (explode) { explode.value = S.explode; explodeOut.textContent = Math.round(S.explode * 100) + '%'; }
     if (secAxis) for (const b of secAxis.children) { const a = b.dataset.ax, on = a === S.axis || (a === 'off' && S.axis === 'off'); press(b, on); if (a !== 'off') b.textContent = (on && S.flip ? '−' : '') + a.toUpperCase(); }
     if (presetsBox) for (const b of presetsBox.children) b.classList.toggle('on', +b.dataset.i === S.preset);
@@ -632,12 +688,12 @@ export function mountApp(host, o = {}) {
     buildTree(m); drawPresets(m); resetVis();
     if (first) { const s = o.hash ? readHash() : null; if (s) { restoring = true; v.setState(s); restoring = false; sync(); } else if (o.view) applyView(o.view); }
     const tris = m._tris || 0;
-    if (stamp) { stamp.textContent = [m.v ? 'v' + m.v : '', m.time, m.note, m.parts.length + (m.parts.length === 1 ? ' body' : ' bodies'), tris >= 1e5 ? (tris / 1e6).toFixed(1) + ' M triangles' : ''].filter(Boolean).join(' · '); stamp.dataset.tip = stamp.textContent; }
+    if (stamp) { stamp.textContent = [m.v ? 'v' + m.v : '', m.time, m.note, m.parts.length + (m.parts.length === 1 ? ' body' : ' bodies'), tris >= 1e5 ? (tris / 1e6).toFixed(1) + ' M triangles' : ''].filter(Boolean).join(' · '); h1.dataset.tip = stamp.textContent; stamp.hidden = true; }
     if (tris > BIG_TRIS && ui === 'full') {
       note.textContent = '';
       note.append(el('b', { text: 'Large model' }), `: ${(tris / 1e6).toFixed(1)} million triangles. It works, but turns slowly on small computers and is heavy for a web page. For the site, export it lighter (detail="coarse", fasteners hidden, or only the parts that matter).${tris > 1e7 ? ' Highlighting under the pointer is off at this size.' : ''} `,
         btn('OK', 'Close this note', { onclick: () => { note.hidden = true; } }));
-      note.hidden = false; note.classList.remove('brief');
+      note.hidden = false; note.classList.remove('brief'); clearTimeout(flashT); flashT = setTimeout(() => { note.hidden = true; }, 7000);
     } else if (!note.classList.contains('brief')) note.hidden = true;
     if (changes) markChanges(); reflect(); drawMeasure(); done();
     post({ event: 'load', title, parts: m.parts.length, src });
@@ -725,6 +781,7 @@ export function mountApp(host, o = {}) {
     if (entry?.versions) { const vs = entry.versions, k = vs.findIndex((e) => e.v === doc.v); prev = k > 0 ? await fetchDoc(resolve(vs[k - 1].file, index.base)) : null; }
     const r = v.compare(prev);
     if (stamp && r) stamp.innerHTML = esc(stamp.textContent.split(' · changes')[0]) + ` · changes: <span class="add">${r.added} new or changed (green)</span>, <span class="del">${r.removed} as they were (red)</span>`;
+    if (stamp) stamp.hidden = !r;
   }
   const toggleChanges = () => { if (!chg || chg.hidden) return; changes = !changes; press(chg, changes); markChanges(); reflect(); };
 
@@ -751,7 +808,7 @@ export function mountApp(host, o = {}) {
       errBox.hidden = true;
     });
     es.addEventListener('log', (e) => { const l = JSON.parse(e.data); if (l.level === 'error') { errBox.textContent = l.text; errBox.hidden = false; done(); } });
-    es.onerror = () => { if (stamp && !stamp.textContent.includes('(server stopped?)')) stamp.textContent += ' (server stopped?)'; };
+    es.onerror = () => { if (stamp && !stamp.textContent.includes('(server stopped?)')) { stamp.textContent += ' (server stopped?)'; stamp.hidden = false; } };
     return es;
   }
 
@@ -765,8 +822,10 @@ export function mountApp(host, o = {}) {
     B.showAll.onclick = showAll;
     B.expand.onclick = () => { const open = !nodes.slice(1).every((n) => n.open); for (const n of nodes) if (n !== rootNode) setOpen(n, open); B.expand.textContent = open ? 'Collapse' : 'Expand'; };
     search.oninput = () => filterTree(search.value);
-    const wide = matchMedia('(min-width: 761px)'), drawer = (on) => { side.classList.toggle('closed', !on); press(B.parts, on); };
-    B.parts.onclick = () => drawer(side.classList.contains('closed')); drawer(wide.matches); wide.addEventListener('change', () => drawer(wide.matches));
+// closed until asked for, then as this browser left it (never open by itself on a narrow page: it would cover the model)
+    const drawer = (on, keep) => { side.classList.toggle('closed', !on); press(B.parts, on); B.parts.setAttribute('aria-expanded', String(on)); if (keep) try { localStorage.setItem('cadview.parts', on ? '1' : '0'); } catch (e) { /* private mode */ } };
+    B.parts.onclick = () => drawer(side.classList.contains('closed'), true);
+    let was = false; try { was = localStorage.getItem('cadview.parts') === '1'; } catch (e) { /* private mode */ } drawer(was && host.clientWidth > 760);
   }
   function setAxis(a) { if (a === 'off') return v.section(null); if (a === v.state.axis) { v.flipCut(); v.faceCut(); } else v.section({ axis: a }); }
 

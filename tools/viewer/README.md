@@ -101,11 +101,18 @@ one counts as a plane), and edges cannot be picked.
 
 **Right-click** on the model: hide, show only, select the whole part, section through this face, look at this face.
 
-**Toolbar** over the view: **View** (standard views, fit, look at the selected face, square up, parallel),
-**Section** (X, Y, Z, flip, position slider and a typed position, through the selected face, the file's presets),
-**Display** (edges, photo rendering, changes, explode), **Measure**, **Snapshot**, **Sketch**. In the corner: light
-and dark, hover tips on/off (remembered by the browser) and the shortcuts. Tips explain each button and, when the
-pointer rests on the model, say what is under it.
+**Layout.** The model has the whole page. Top left, a small chip: **Parts** (opens the parts list; this browser
+remembers it), the title (its tip says when, what and how big), the version and **Changes**. Top right, one strip of
+icons: **View**, **Section** (X, Y, Z, flip, position slider and a typed position, through the selected face, the file's
+presets), **Display** (edges, photo rendering, changes, explode), **Pose** (files with joints), **Measure**, **Sketch**,
+**Snapshot**, **More** (dark, hover tips, shortcuts) and **Full screen**. Menus open when the mouse rests on an icon and
+close when it leaves; a click, or using the menu, keeps one open. Tips explain each button and, when the pointer rests on
+the model, say what is under it.
+
+**Saved views** (top of the View menu). Pictures to click: suggestions worked out from the parts (Covers off, when parts
+or groups are named cover, shell, textile and the like; Cut in half; Pulled apart), then your own. **Save this view**
+keeps the camera, section, explode, hidden and see-through parts and pose under a name, in this browser, per model title.
+Parts are kept by name, so a saved view works across a model's versions.
 
 **View cube** (top right, as in Fusion and Onshape): click a face to look straight at it, an edge to look from
 between its two faces, a corner for that isometric view; drag the cube to turn the model; the house goes home
@@ -133,7 +140,7 @@ widgets on the site get unless the tag says `mode="internal"`.
 **Undo** for showing and hiding: Ctrl+Z (Ctrl+Y or Ctrl+Shift+Z redoes), or the arrows above the parts tree. Every
 hide, show, isolate and see-through counts, from any button, menu or key, so a part hidden by mistake comes back.
 
-**Parts tree** (left; ☰ on a phone): every level of the assembly, from the Compound labels in build123d. The eye
+**Parts tree** (the Parts button): every level of the assembly, from the Compound labels in build123d. The eye
 shows or hides a part or a whole subassembly; a half-open eye means some of it is hidden. A click on a name selects
 it (Shift-click adds), hovering lights it up in the view, **only** shows just that. Repeated names are numbered
 `<1>`, `<2>`, as in Onshape. Levels are drawn only when opened, and a search box appears on bigger assemblies, so

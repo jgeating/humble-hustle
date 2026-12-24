@@ -54,6 +54,7 @@ mate connectors, sketch tools) the viewer lacks.
 | sketch mode: pen, strokes, sheets, the Sketches list (by model and version) | `src/sketch.js` `openSketch`; the lasso's geometry `src/sketchlasso.js`; opened by `src/ui.js` `sketchMode` |
 | where sketches are kept: the sketches server, or this browser until it can be reached (then moved over) | `src/sketchstore.js` `pickStore`, `serverStore`, `browserStore` (`syncTo`) |
 | view cube (top right) | `src/viewcube.js` `viewCube` |
+| saved views (View menu) | `src/savedviews.js` `savedViews`; drawn by `src/ui.js` `drawSaved` |
 | upside down (the hidden parts; bottom right), ghosting (Alt + wheel) | `src/viewer.js` `shown`, `setUnder`, `ghostStep`; `src/ui.js` `turnOver`. `it.on` is the real state: to ask what is drawn use `v.shown(it)` |
 | undo / redo of show, hide and see-through | `src/ui.js` `noteVis`, `undoVis` (Ctrl+Z, Ctrl+Y, the arrows above the tree) |
 | the UI check (real Chrome, framed, big screen, server out of reach) | `tests/ui.check.mjs`, `npm run check` |
@@ -89,6 +90,12 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 
 ## Traps already found
 
+- **Layout and hover menus (2026-12-23).** The owner asked for a layout as clean as Claude's 3D Builds: no header rows,
+  the parts list closed until asked for, one strip of icons. A new control goes in a menu, not on the strip. Menus go
+  through `menu()` (hover, pin, `placeMenu`); what hangs below the strip uses `--cv-top`. Everything in `.cv-main` floats,
+  so it needs its own `height: 100%`: without it the viewer was 0 px high where a page sets `display: block` on the tag.
+  `picture()` (savedviews.js) changes the view, draws and puts it back in one go: always inside `quietly()`, or the undo
+  list and the address see it. `LIGHT` adds up to just under white: brighter burnt pale covers out. Check: `layoutAndViews`.
 - **Menus ran past the viewer's edge and under the view cube (2026-12-22).** Their height followed the window, not the
   view, and the toolbar's layer was below the cube's. `placeMenu` now fits an open menu inside the view (left, up or
   scrolling) and `cv-open` lifts the toolbar over the cube. `menus` in the UI check opens every menu at seven sizes;

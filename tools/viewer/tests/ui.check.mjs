@@ -100,6 +100,7 @@ async function run(name, size, url, framed, live = null) {
 
   // hide a part, undo brings it back
   const n0 = await f.evaluate(() => window.cadview.viewer.items.filter((i) => i.on).length);
+  if (await f.locator('.cv-side.closed').count()) await f.getByRole('button', { name: 'Parts', exact: true }).click();
   await f.locator('.cv-tree .row .vis').nth(1).click();
   const n1 = await f.evaluate(() => window.cadview.viewer.items.filter((i) => i.on).length);
   await f.locator('.cv-sidehead [data-key="Ctrl+Z"]').click();
@@ -162,7 +163,7 @@ async function versionsAndModes() {
   check(back < 150, `versions: back to one seen before from the cache (${back.toFixed(0)} ms)`);
   await page.goto(`http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&mode=public`);
   await page.waitForFunction(() => window.cadview?.viewer?.model);
-  const pub = await page.evaluate(() => ({ cls: document.querySelector('.cv').classList.contains('cv-public'), sketch: [...document.querySelectorAll('.cv button')].some((b) => /^Sketch/.test(b.textContent) && b.offsetParent) }));
+  const pub = await page.evaluate(() => ({ cls: document.querySelector('.cv').classList.contains('cv-public'), sketch: [...document.querySelectorAll('.cv button')].some((b) => /^Sketch/.test(b.getAttribute('aria-label') || b.textContent) && b.offsetParent) }));
   check(pub.cls && !pub.sketch, 'public mode: no sketch tools');
   const keys = await page.evaluate(() => [...document.querySelectorAll('.cv-keys kbd')].map((k) => k.textContent));
   check(keys.length > 20 && !keys.includes('Shift+S') && !keys.includes('Enter'), 'public mode: no sketch keys in the shortcut list');
@@ -246,7 +247,7 @@ async function widths() {
     const bad = [];
     for (const w of [360, 390, 430, 600, 768, 900, 1024, 1100, 1280]) {
       await page.setViewportSize({ width: w, height: 760 }); await page.waitForTimeout(120);
-      bad.push(...await page.evaluate((w) => [...document.querySelectorAll('.cv-tools button, .cv-corner button')].filter((b) => b.offsetParent && !b.closest('.cv-pop')).filter((b) => { const r = b.getBoundingClientRect(); return [3, r.width / 2, r.width - 3].some((x) => !b.contains(document.elementFromPoint(r.left + x, r.top + r.height / 2))); }).map((b) => `${w}: ${b.textContent || b.getAttribute('aria-label')}`), w));
+      bad.push(...await page.evaluate((w) => [...document.querySelectorAll('.cv-tools button, .cv-chip button, .cv-cube-btn, .cv-flip')].filter((b) => b.offsetParent && !b.closest('.cv-pop')).filter((b) => { const r = b.getBoundingClientRect(); return [3, r.width / 2, r.width - 3].some((x) => !b.contains(document.elementFromPoint(r.left + x, r.top + r.height / 2))); }).map((b) => `${w}: ${b.textContent || b.getAttribute('aria-label')}`), w));
       if (process.env.SHOT && w === 390) await page.screenshot({ path: process.env.SHOT.replace('.png', '-phone.png') });
     }
     check(bad.length === 0, `widths 360 to 1280 (${q.split('=')[0]}): every button is clear of the others (covered: ${bad.join('; ') || 'none'})`); await ctx.close();
@@ -263,13 +264,13 @@ async function menus() {
   await page.evaluate(() => {
     const V = window.cadview.viewer, j = Array.from({ length: 7 }, (_, i) => ({ n: 'joint ' + (i + 1), body: 'b' + i, type: 'turn', lo: -170, hi: 170, q: 0 }));
     Object.defineProperty(V, 'joints', { value: j, configurable: true });
-    [...document.querySelectorAll('.cv-menu')].find((m) => /^Pose/.test(m.textContent)).hidden = false;
+    document.querySelector('.cv-mb[aria-label="Pose"]').parentNode.hidden = false;
   });
   const bad = []; let seen = 0;
   for (const [w, h] of [[360, 640], [390, 760], [390, 420], [600, 500], [768, 760], [1024, 460], [1280, 760]]) {
     await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(120);
-    for (const name of ['View', 'Section', 'Display', 'Pose']) {
-      await page.locator('.cv-mb', { hasText: name }).click(); await page.waitForTimeout(60);
+    for (const name of ['View', 'Section', 'Display', 'Pose', 'More']) {
+      await page.locator(`.cv-mb[aria-label="${name}"]`).click(); await page.waitForTimeout(60);
       const r = await page.evaluate(() => {
         const p = [...document.querySelectorAll('.cv-menu > .cv-pop')].find((x) => !x.hidden), out = []; if (!p) return { out: ['did not open'], n: 0 };
         const a = p.getBoundingClientRect(), q = document.querySelector('.cv-view').getBoundingClientRect();
@@ -286,6 +287,36 @@ async function menus() {
   }
   check(bad.length === 0 && seen > 200, `menus 360 to 1280 px wide: inside the view, over the cube, every control reachable (${seen} controls; ${bad.join('; ') || 'none bad'})`);
   await ctx.close();
+}
+
+// the layout (2026-12-23): the model has the whole page, the parts list opens on request and is remembered, menus open
+// on hover, stay while used and close on leaving. Saved views: kept across a reload, put everything back, can be removed
+// and brought back; making the little pictures leaves the view, the address and the undo list alone.
+async function layoutAndViews() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(e.message));
+  const url = `http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&mode=public`, ready = () => page.waitForFunction(() => window.cadview?.viewer?.model);
+  await page.goto(url); await ready();
+  const B = (n) => page.locator(`.cv-mb[aria-label="${n}"]`), open = (n) => B(n).evaluate((b) => !b.nextElementSibling.hidden), st = () => page.evaluate(() => JSON.stringify(window.cadview.viewer.getState()));
+  check(await page.evaluate(() => { const c = document.querySelector('.cv-view').getBoundingClientRect(); return c.width === innerWidth && c.height === innerHeight && document.querySelector('.cv-side').classList.contains('closed'); }), 'layout: the view fills the page, the parts list starts closed');
+  const s0 = await st();
+  await B('View').hover(); await page.waitForTimeout(400); check(await open('View'), 'layout: a menu opens when the mouse rests on it');
+  check(await st() === s0 && await page.locator('.cv-sidehead [data-key="Ctrl+Z"]').isDisabled(), 'saved views: drawing the pictures changes nothing (view, undo)');
+  await page.mouse.move(400, 600); await page.waitForTimeout(500); check(!await open('View'), 'layout: it closes when the mouse leaves');
+  await B('Section').click(); await page.mouse.move(400, 600); await page.waitForTimeout(500); check(await open('Section'), 'layout: a click keeps it open'); await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Parts', exact: true }).click();
+  const n = await page.evaluate(() => { const v = window.cadview.viewer; v.view('left'); v.section({ axis: 'x' }); v.setExplode(0.3); v.show(v.items[2].p.n, false); return v.items.filter((i) => i.on).length; }), want = await st();
+  await B('View').click(); await page.getByRole('button', { name: /Save this view/ }).click(); await page.keyboard.type('My look'); await page.keyboard.press('Enter');
+  await page.goto('about:blank'); await page.goto(url); await ready();
+  check(!await page.evaluate(() => document.querySelector('.cv-side').classList.contains('closed')), 'layout: the parts list is as it was left after a reload');
+  await B('View').click(); await page.getByRole('button', { name: 'My look', exact: true }).click(); const got = await st();
+  check(got === want, `saved views: camera, section, explode and hidden parts come back after a reload (${n} parts shown)`); if (got !== want) console.log(want, got);
+  for (const name of ['Cut in half', 'Pulled apart']) { await B('View').click(); await page.getByRole('button', { name, exact: true }).click(); }
+  const e = await page.evaluate(() => { const s = window.cadview.viewer.getState(); return [s.x, s.s, s.hide.length]; }); check(e[0] === 0.6 && e[1] === null && e[2] === 0, `saved views: Pulled apart starts from everything shown (${JSON.stringify(e)})`);
+  await B('View').click(); await page.locator('.cv-sv', { hasText: 'My look' }).hover(); await page.getByRole('button', { name: 'Remove My look' }).click();
+  const gone = await page.locator('.cv-sv', { hasText: 'My look' }).count(); await page.locator('.cv-banner button').click(); await page.waitForTimeout(100);
+  if (!await open('View')) await B('View').click();
+  check(gone === 0 && await page.locator('.cv-sv', { hasText: 'My look' }).count() === 1, 'saved views: removed, and Undo brings it back');
+  check(!errs.length, `layout: no page errors ${errs.join('; ')}`); await ctx.close();
 }
 
 // thin walls: a ribbed block right behind a 1 mm cover, in a model a metre across, must not show through it, near or
@@ -358,6 +389,7 @@ try {
     thinWalls(),
     widths(),
     menus(),
+    layoutAndViews(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);
