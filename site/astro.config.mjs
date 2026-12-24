@@ -60,7 +60,7 @@ export default defineConfig({
     '/libraries/components/schema': at('/libraries/components/'),
     '/libraries/components/comments': at('/libraries/components/'),
   },
-  integrations: [mdx(), sitemap()],
+  integrations: [mdx(), sitemap({ filter: (page) => !/\/p620\/?$/.test(page) /* unlisted (owner, 2026-12-23) */ })],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],

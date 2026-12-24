@@ -1,0 +1,86 @@
+---
+// Unlisted: friends the owner invites to his workstation (owner, 2026-12-23). In no menu, search engine or sitemap.
+// It holds nothing secret: the address and the one-time code are in the message he texts, and never leave the browser.
+import Shell from '../layouts/Page.astro';
+---
+<Shell title="Join the P620" section="p620" heading="Join the P620" description="Set-up page for invited friends." robots="noindex, nofollow">
+  <p>A workstation you can run jobs on: 30 cores, 107 GB of memory and an RTX 3090. All you need is the message with your invite.</p>
+  <div class="join">
+    <section>
+      <h2><b>1</b> Paste your invite message</h2>
+      <textarea id="invite" rows="4" spellcheck="false" autocomplete="off" aria-label="Your invite message" placeholder="Paste the whole message here"></textarea>
+      <p class="note" id="state" role="status">It stays in your browser. Nothing is sent to this site.</p>
+    </section>
+    <section>
+      <h2><b>2</b> Copy this prompt into your AI assistant</h2>
+      <p class="note">Best with one that can run commands on your computer, such as Claude Code, Codex or Gemini CLI. A chat app works too: it will give you the commands one at a time.</p>
+      <pre id="prompt" tabindex="0"></pre>
+      <div class="row"><button type="button" id="copy" disabled>Copy the prompt</button><span class="note" id="done" role="status"></span></div>
+    </section>
+    <section>
+      <h2><b>3</b> Say yes twice</h2>
+      <p>It will ask you to sign in to Tailscale, the private network the machine is on (free, any account), and to accept the share. The rest runs by itself: your key, your account and a first test job.</p>
+    </section>
+    <details>
+      <summary>I'd rather do it by hand</summary>
+      <ol>
+        <li>Install <a href="https://tailscale.com/download">Tailscale</a>, sign in, then open the Tailscale link in your message and accept.</li>
+        <li>In a terminal (on Windows, use Git Bash), run this. It makes a key on your computer and sends only the public half:
+          <pre id="hand"></pre></li>
+        <li>The reply shows a few lines to add to two files. Then <code>ssh p620</code>, and read <code>README.md</code> there.</li>
+      </ol>
+    </details>
+  </div>
+  <p class="note">Stuck, or the invite says it was used? Ask for a new one. More detail, if you want it: <a href="https://github.com/jgeating/humble-hustle/blob/main/handbook/compute/methods/shared-workstation.md">the full guide</a>.</p>
+</Shell>
+<style>
+  .join { display: grid; gap: 14px; max-width: 760px; margin: 18px 0; }
+  .join section, .join details { padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  h2 { font-size: 16px; margin: 0 0 10px; } h2 b { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 6px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; }
+  textarea { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); resize: vertical; }
+  pre { margin: 8px 0 0; padding: 12px; max-height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
+  .note { font-size: 13px; color: var(--muted); margin: 8px 0 0; } .note:global(.ok) { color: var(--accent); font-weight: 600; } .note:global(.err) { color: #d0453a; }
+  .join section > p:last-child { margin-bottom: 0; } .row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  button { font: inherit; font-weight: 600; padding: 9px 20px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; } button[disabled] { opacity: .5; cursor: default; }
+  summary { cursor: pointer; font-weight: 600; } ol { margin: 10px 0 0; padding-left: 20px; } li { margin: 6px 0; }
+</style>
+<script is:inline>
+  (() => {
+    const $ = (id) => document.getElementById(id); if (!$('invite') || $('invite').dataset.ready) return; $('invite').dataset.ready = '1';
+    const join = (code, host) => `mkdir -p ~/.ssh; [ -f ~/.ssh/p620 ] || ssh-keygen -q -t ed25519 -N "" -f ~/.ssh/p620\nprintf '%s\\n%s\\n' '${code}' "$(cat ~/.ssh/p620.pub)" | curl -sS -m 60 --data-binary @- http://${host}:8090/join`;
+    const text = (link, code, host) => `Help me get into a friend's Linux workstation, the P620, and run a first test job. The owner invited me.
+Do the steps yourself, check each one worked, and tell me in a line before the next. If you can't run commands on my computer, give me one command at a time to paste, for my system.
+
+Tailscale share link: ${link}
+Invite code (works once): ${code}
+Address: ${host}
+
+1. Tailscale, the private network the machine is on. If it isn't installed, install it from https://tailscale.com/download (Homebrew, winget or the Linux install script are fine). Ask me to sign in, with any account. Then open the share link in my browser and ask me to accept it. Go on when this prints JSON:
+   curl -sS -m 10 http://${host}:8090/api/now
+   If the name isn't found, look up ${host.split('.')[0]} in "tailscale status" and use its 100.x address instead of the name everywhere below, also in the SSH files.
+2. Make an SSH key for this machine only, and join with the code. This sends only the public half. Never show or send ~/.ssh/p620 itself.
+${join(code, host).replace(/^/gm, '   ')}
+   On Windows, do the same with PowerShell or Git Bash. If the reply says the invite was used or expired, stop and tell me to ask for a new one.
+3. The reply has lines for ~/.ssh/config and ~/.ssh/known_hosts. Add them and keep what is already there. Then check: ssh p620 hostname
+4. Read the rules for using the machine: ssh p620 cat README.md
+   Follow them from now on. Computing goes through the job queue, and before installing anything check whether it is already there.
+5. Send the test job: ssh p620 'cd ~/examples && sbatch hello.sbatch'
+   It may wait in the queue. Show me its output file when it is done, or its place in the queue.
+6. Tell me in three lines: how to get in, the dashboard address, and what is already installed (ssh p620 sim-env list; ssh p620 sim-exec --list). Then ask me what I want to run first.`;
+    const draw = () => {
+      const v = $('invite').value, i = v.match(/\b([a-z][a-z0-9-]{1,30}\.[a-z2-7]{26})@([a-z0-9][a-z0-9.-]*\.ts\.net)\b/), l = v.match(/https:\/\/login\.tailscale\.com\/[\w\-./?=&]+/);
+      const ok = !!(i && l), s = $('state');
+      $('prompt').textContent = text(l ? l[0] : '(from your message)', i ? i[1] : '(from your message)', i ? i[2] : 'ADDRESS');
+      $('hand').textContent = join(i ? i[1] : 'CODE', i ? i[2] : 'ADDRESS');
+      $('copy').disabled = !ok; $('done').textContent = '';
+      s.className = 'note' + (ok ? ' ok' : v.trim() ? ' err' : '');
+      s.textContent = ok ? `Invite found for ${i[1].split('.')[0]}. The prompt below is ready.` : !v.trim() ? 'It stays in your browser. Nothing is sent to this site.'
+        : i ? 'The Tailscale link is missing. Paste the whole message.' : 'No invite code found. Paste the whole message.';
+    };
+    $('invite').addEventListener('input', draw); draw();
+    $('copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($('prompt').textContent); $('done').textContent = 'Copied. Paste it into your AI assistant.'; }
+      catch { getSelection().selectAllChildren($('prompt')); $('done').textContent = 'Selected. Press Ctrl+C or Cmd+C.'; }
+    });
+  })();
+</script>
