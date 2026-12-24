@@ -279,6 +279,7 @@ def build(check=False):
     acts = [r for r in acts if r["id"] and r["id"] not in same["not_an_actuator"]]
     motors = motors_compact()
     base_fill = direct.fill_base(motors, drops)   # corrections and fills for the motor base (2026-12-24)
+    direct.tq_notes(motors)
     acts, d11 = direct.split(acts)  # a motor is 1:1, an actuator is > 1:1 (owner 2026-12-18)
     link_motors(acts, motors)
     for r in acts:

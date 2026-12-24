@@ -31468,20 +31468,24 @@
 "dof": 0,
 "hand_dof": 0,
 "payload_kg": 0,
-"price_orig": 0
+"price_orig": 0,
+"price_usd": 0
 },
 "flags": [
 "derived:dof",
-"doubt:payload_kg"
+"doubt:payload_kg",
+"implausible:price_usd"
 ],
 "notes": "Built by NASA and General Motors; in 2011 it became the first humanoid in space, on the International Space Station. It is a torso (1016 mm from waist to head) that was mounted on a post, a rover or a pair of climbing legs. It lifts 9 kg. It cost about $2.5 million.",
 "work_notes": "42 less 2 x 12 = 18",
+"price_usd": 2500000.0,
 "drops": [
 "claude_n_famous-robots_20261222"
 ],
 "derived": {
 "payload_to_mass": 0.1202,
-"n_fields": 7
+"usd_per_dof": 138888.9,
+"n_fields": 8
 },
 "tier": "T5",
 "agree": [],
@@ -31544,7 +31548,8 @@
 ],
 "doubts": [
 "Number of driven joints worked out from other published figures.",
-"Payload is doubtful."
+"Payload is doubtful.",
+"Price looks implausible."
 ],
 "fame": 0
 },

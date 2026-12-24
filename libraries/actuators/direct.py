@@ -162,6 +162,40 @@ def fill_base(motors, drops):
     return len(touched), fixed, filled
 
 
+TQ_NAME = r"TQ RoboDrive (ILM[\w-]*(?: \S+?)?)"
+
+
+def tq_notes(motors):
+    """The "next to TQ" sentence and mark, written again from the numbers now on file (the base's own text quotes the old ones)."""
+    by = {m["name"].replace("TQ RoboDrive ", ""): m for m in motors if str(m.get("vendor")).startswith("TQ")}
+    n = 0
+    for m in motors:
+        q = m.get("tq_ref") or {}
+        note = q.get("note") or ""
+        refs = [by.get(x) for x in re.findall(TQ_NAME + r"(?= on FoM1| \()", note)]
+        f = m.get("FoM1")
+        if not refs or not all(refs) or not all(x.get("FoM1") for x in refs):
+            continue
+        if not f:
+            q["note"], q["beats"] = "", False
+            continue
+        near, best = refs[0], max(refs, key=lambda x: x["FoM1"])
+        nm = lambda x: "TQ RoboDrive " + x["name"].replace("TQ RoboDrive ", "")
+        if f > best["FoM1"] and (len(refs) > 1 or "BEST" in note or f > near["FoM1"]):
+            t = f"Exceeds BEST near-OD {nm(best)} on FoM1 ({f:.2f} vs {best['FoM1']:.2f}, +{100 * (f / best['FoM1'] - 1):.1f}%)"
+            q["beats"] = True
+        elif len(refs) > 1 and f > near["FoM1"]:
+            t = f"Exceeds short-stack {nm(near)} on FoM1 ({f:.2f} vs {near['FoM1']:.2f}), below {nm(best)} ({best['FoM1']:.2f})"
+            q["beats"] = False
+        else:
+            t = f"Below near-OD {nm(near)} on FoM1 ({f:.2f} vs {near['FoM1']:.2f})" + (f"; Km = {m['Km']:.3f} vs {near['Km']:.3f}" if m.get("Km") and near.get("Km") else "")
+            q["beats"] = False
+        if t != note:
+            q["note"], n = t, n + 1
+            q["name"] = nm(best if q["beats"] else near)
+    return n
+
+
 def _figures(m, new):
     """Km from the maker, else from the torque constant and resistance now on file; then what is worked out from it."""
     own = next((e["value"] for e in m.get("specs_extra") or [] if e.get("key") == "motor_constant_Km" and "√W" in str(e.get("unit"))), None)

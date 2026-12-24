@@ -38,7 +38,7 @@ One record per tire model AND size. A front/rear or tread variant sold under its
 | Group | Fields |
 |---|---|
 | Kind | `category`: `tubeless`, `tubed`, `either` (the maker says it runs with or without a tube), `solid` (needs no air), `unknown` (not stated) |
-| | `use`: `racing`, `kart` (kart and mini-kart tires for a 5 inch rim: the stickiest tubeless rubber this size, but no scooter rim takes them), `street_performance` (sold on grip or speed), `commuter`, `off_road`, `winter` |
+| | `use`: `racing`, `kart` (kart and mini-kart tires, for 5 and 6 inch rims: the stickiest tubeless rubber this size, but no scooter rim takes them), `street_performance` (sold on grip or speed), `commuter`, `off_road`, `winter` |
 | | `tread`: `slick`, `semi_slick`, `street`, `knobby`, `studded`; `construction`: `radial`, `bias`, or null when not stated |
 | Size | `size` (as moulded or sold), `size_alt` (the other marking for the same tire), `nominal_in` (outer diameter in inches as sold, 10 at most), `OD_mm` and `width_mm` (measured or published in millimetres; never worked out from the nominal inches), `rim_in` (bead seat diameter), `rim_width_mm` (recommended or measuring rim), `tread_depth_mm` |
 | Rating | `load_kg`, `speed_max_kmh` (from the speed letter: J 100, K 110, L 120, M 130 ..., the letter goes in `notes`), `pressure_max_bar` (the sidewall maximum; 1 psi = 0.06895 bar), `ply`, `road_legal` (text: E-mark, DOT) |
