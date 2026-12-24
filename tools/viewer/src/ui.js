@@ -211,15 +211,17 @@ export function mountApp(host, o = {}) {
     const h = Math.min(full, Math.max(below, Math.min(220, r.height - 2 * m)));
     s.maxHeight = h + 'px';
     s.left = Math.max(r.left + m, Math.min(a.left, r.right - m - pop.offsetWidth)) - a.left + 'px';
-    s.top = Math.min(b.getBoundingClientRect().bottom + 5, r.bottom - m - h) - a.top + 'px';
+    s.top = Math.min(b.getBoundingClientRect().bottom + 5, r.bottom - m - h) - a.top + 'px'; moreBelow(pop);
   }
+  // a menu taller than the room it has says so at its foot, until its end is in sight
+  const moreBelow = (pop) => pop.classList.toggle('cv-below', pop.scrollHeight - pop.clientHeight - pop.scrollTop > 6);
   const closeCtx = () => { ctx?.remove(); ctx = null; };
   // A menu opens when the mouse rests on its icon and closes when it leaves; a click (or using the menu) keeps it open
   // until the next click outside, Esc or a click on the icon. Touch and pen: clicks only.
   function menu(label, icon, key, build, cls = '', onOpen = null) {
     const b = ibtn(icon, null, { class: 'cv-ib cv-mb', label, 'aria-haspopup': 'true', 'aria-pressed': 'false' }), pop = el('div', { class: 'cv-pop ' + cls, hidden: true, role: cls ? 'dialog' : 'menu', 'aria-label': label });
     const wrap = el('div', { class: 'cv-menu' }, b, pop), head = () => el('div', { class: 'cv-poph' }, el('b', { text: label }), key ? el('kbd', { text: key }) : null);
-    pop.append(head()); build(pop, head); let t = 0;
+    pop.append(head()); build(pop, head); pop.append(el('div', { class: 'cv-foot', 'aria-hidden': 'true', text: 'Scroll for more ↓' })); pop.addEventListener('scroll', () => moreBelow(pop)); let t = 0;
     const show = (pin) => { if (openMenu?.pop !== pop) { closeMenus(); hideTip(); onOpen?.(); pop.hidden = false; press(b, true); openMenu = { pop, b }; reflect(); placeMenu(); } pinned = pinned || pin; };
     b.onclick = () => { clearTimeout(t); if (openMenu?.pop === pop && pinned) closeMenus(); else show(true); };
     pop.addEventListener('pointerdown', () => { if (openMenu?.pop === pop) pinned = true; });

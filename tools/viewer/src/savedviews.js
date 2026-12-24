@@ -30,8 +30,8 @@ export function savedViews(v) {
   }
   // a small picture of a view that is not on screen: go there, draw, come back, all before the browser paints
   function picture(go, w = 132, h = 88) {
-    const was = v.getState();
-    try { go(); return shoot(w, h, true); } finally { v.setState(was); v.renderNow(); }
+    const was = v.getState(), cut = v.beforeCut;
+    try { go(); return shoot(w, h, true); } finally { v.setState(was); v.beforeCut = cut; v.renderNow(); }
   }
   // close: crop to what is drawn, so the model fills the picture; else the view as it is on screen, its middle
   function shoot(w = 132, h = 88, close = false) {

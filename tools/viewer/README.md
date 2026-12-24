@@ -147,6 +147,7 @@ it (Shift-click adds), hovering lights it up in the view, **only** shows just th
 `<1>`, `<2>`, as in Onshape. Levels are drawn only when opened, and a search box appears on bigger assemblies, so
 thousands of parts stay quick. The search takes words in any order, from the part's name and its groups.
 
+- Turning a section off gives back the camera from before it, unless the model was turned while cut.
 - Sections keep the side the normal points to and look at it from the other side, in parallel projection, with filled
   cut faces and the cut outline drawn heavier than the edges.
 - Changes: what is new or different from the version before, green; what it replaced, red. Works across live
@@ -216,6 +217,8 @@ browser ("In this browser" in its toolbar); they move to the server's folder the
 
 Clicking a face selects its part: the part lights faintly and the face strongly, since the face is what measuring
 uses. The sun/moon button switches light and dark over the page's or the system's choice; the browser remembers it.
+On a dark background near-black parts are drawn as a mid grey, so their shape can be read; pictures on white, light
+mode and photo mode keep the file's colours.
 
 ## Big models
 

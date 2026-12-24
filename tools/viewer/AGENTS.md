@@ -154,6 +154,9 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
   an environment map washed dark parts out. Photo mode has its own studio.
 - **Line bias.** Edges are pulled toward the eye by about three pixels at their own depth (`lineK`), capped at
   `0.004 R`. A bias in model units shows edges of parts just behind a face on big assemblies.
+- **Part colours.** `it.sm` and `it.capMat` take their colour from `tint()`, which lifts near-black on a dark background.
+  After changing `scene.background`, call `v.tint()`; do not set those colours elsewhere.
+- **Camera before a section** (`beforeCut`) is not in `getState`. Code that goes to a view and back must keep it (`picture`).
 - **Section views** fit after switching to parallel projection (`faceCut(true)`), not before.
 - **Picking cost.** `pickAt` raycasts only the parts the ray reaches and tests the hit part's edges in screen space.
   Hover runs it once per frame at most and stops above 10 M triangles.

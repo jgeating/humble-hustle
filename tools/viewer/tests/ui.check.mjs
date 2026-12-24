@@ -48,6 +48,7 @@ const server = http.createServer(async (req, res) => {
   }
   if (u.pathname === '/twin.cvz') u.pathname = '/examples/joint.cvz';
   if (u.pathname === '/beam.cvz') { res.writeHead(200, { 'Content-Type': 'application/octet-stream' }); return res.end(beam()); }
+  if (u.pathname === '/black.cvz') { res.writeHead(200, { 'Content-Type': 'application/octet-stream' }); return res.end(beam([0, 1, 2].map((m) => ({ n: 'black ' + m, m, c: '#1a1c1f' })))); }
   if (u.pathname === '/deep.cvz') { res.writeHead(200, { 'Content-Type': 'application/octet-stream' }); return res.end(beam(Array.from({ length: 90 }, (_, i) => ({ n: 'bolt ' + i, m: i % 3, c: '#808080', g: `Arm ${i % 3}/Wrist/Deep ${i % 5}/Set` })))); }
   if (u.pathname === '/article.html') {                // the widget in a scrolling page: the wheel is the page's until full screen
     res.writeHead(200, { 'Content-Type': 'text/html' });
@@ -424,6 +425,30 @@ async function notes() {
 
 // no control ever shows the words null, undefined, false or NaN (append() writes them: three slips on 2026-12-23): every
 // panel and menu, open, in both modes, with and without versions, results and notes
+// 2026-12-24: near-black parts can be read on a dark page (and keep their colour on a light one and in pictures on
+// white); a menu taller than its room says there is more; a section turned off gives the camera back, unless it was turned
+async function darkLongAndCut() {
+  const ctx = await browser.newContext({ viewport: { width: 820, height: 440 }, colorScheme: 'dark' }), page = await ctx.newPage(), url = `http://127.0.0.1:${PORT}/index.html?src=black.cvz&ui=full&mode=public`;
+  const ready = () => page.waitForFunction(() => window.cadview?.viewer?.model); await page.goto(url); await ready();
+  // the middle of the part against the background, as drawn
+  const drawn = () => page.evaluate(() => { const v = window.cadview.viewer; v.renderNow(); const c = document.createElement('canvas'); c.width = v.canvas.width; c.height = v.canvas.height; const g = c.getContext('2d'); g.drawImage(v.canvas, 0, 0);
+    const d = g.getImageData(0, 0, c.width, c.height).data, L = (i) => (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]) / 255, bg = L(0), far = []; for (let i = 0; i < d.length; i += 4) if (Math.abs(L(i) - bg) > 0.02) far.push(L(i)); far.sort((a, b) => a - b); return { bg, part: far[far.length >> 1] || bg }; });
+  const col = () => page.evaluate(() => { const it = window.cadview.viewer.items[0]; return '#' + it.sm.color.getHexString(window.cadview.viewer.THREE.LinearSRGBColorSpace); }), raw = await page.evaluate(() => '#' + new window.cadview.viewer.THREE.Color('#1a1c1f').getHexString(window.cadview.viewer.THREE.LinearSRGBColorSpace));
+  const dk = await drawn(), c1 = await col(); check(dk.part - dk.bg > 0.05 && c1 !== raw, `dark: a near-black part stands out from the background (${dk.part.toFixed(2)} on ${dk.bg.toFixed(2)})`);
+  await page.evaluate(() => window.cadview.snapshot({ style: 'shaded', scale: 1, background: '#ffffff' })); check(await col() === c1, 'dark: a picture on white leaves the colours on screen as they were');
+  await page.emulateMedia({ colorScheme: 'light' }); await page.reload(); await ready(); check(await col() === raw, 'light: the part keeps the colour from its file');
+  const B = (n) => page.locator(`.cv-mb[aria-label="${n}"]`), foot = page.locator('.cv-pop:not([hidden]) > .cv-foot');
+  await B('View').click(); const f1 = await foot.isVisible(); await page.evaluate(() => { const p = document.querySelector('.cv-pop:not([hidden])'); p.scrollTop = p.scrollHeight; }); await page.waitForTimeout(150); const f2 = await foot.isVisible(); await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1280, height: 900 }); await page.waitForTimeout(150); await B('View').click(); check(f1 && !f2 && !await foot.isVisible(), 'menus: a long one says to scroll until its end is in sight, a short one does not'); await page.keyboard.press('Escape');
+  const cam = () => page.evaluate(() => { const s = window.cadview.viewer.getState(); return JSON.stringify([s.q, s.t, s.d, s.o]); });
+  await page.evaluate(() => { const v = window.cadview.viewer; v.turn(0.4, 0.2); v.zoom(0.6); v.pan(20, 10); }); const was = await cam();
+  const key = async (k) => { await page.evaluate(() => window.cadview.viewer.canvas.focus()); await page.keyboard.press(k); };
+  await key('Alt+x'); await key('Alt+y'); const cut = await cam(); await B('View').hover(); await page.waitForTimeout(400); await page.mouse.move(400, 700); await page.waitForTimeout(500);       // the menu's little pictures go through a section of their own
+  await key('Alt+0'); check(cut !== was && await cam() === was, 'section: turned off, the view from before it is back');
+  await key('Alt+x'); await page.evaluate(() => window.cadview.viewer.turn(0.5, 0.1)); const mine = await cam(); await key('Alt+0'); check(await cam() === mine, 'section: turned since, the view stays yours');
+  await ctx.close();
+}
+
 async function strayWords() {
   for (const q of ['src=examples/joint.cvz&mode=public', 'src=beam.cvz&mode=public', 'src=two-versions.json&mode=public', `src=beam.cvz&sketchpad=${DEAD}`, 'src=deep.cvz&mode=public']) {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(); await page.goto(`http://127.0.0.1:${PORT}/index.html?ui=full&${q}`);
@@ -510,6 +535,7 @@ try {
     results(),
     notes(),
     strayWords(),
+    darkLongAndCut(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);
