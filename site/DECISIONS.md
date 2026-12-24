@@ -4,6 +4,7 @@ What the owner has decided about humblehustle.dev, newest first. One line each, 
 manager adds a line whenever the owner settles something that should hold for later pages.
 
 - 2026-12-23 **/p620/ is public but unlisted** (owner, in chat: "a public but not listed site on the humble hustle domain"): set-up page for friends he invites to his workstation. No menu entry, search engine or sitemap, and nothing secret on it.
+- 2026-12-24 **The supplier list shows company logos** (owner, 2026-12-21: pictures everywhere, logos for vendors): each company's own icon, best known first; no logo shows its initial.
 - 2026-12-23 **Overview pages count entries, not percentages** (owner, in chat): a bar per library on one scale (listed, key specs, full set), counts beside every bar, and one sentence on the main blocker of each library (`libraries/common/blockers.json`) and of each record.
 - 2026-12-23 **Hub motors and tires sit together** (owner, in chat: one library, or at least one after another): next to each other in the menu, each with a link to the other at the top of its filter pane. They keep separate charts, because a tire has no torque and a motor has no load rating to compare.
 - 2026-12-23 **Visitors can suggest things** (owner, in chat): the form at `/suggest/` emails the owner; ticking "Feed directly to an AI agent, pending approval" skips the email, and an agent asks the owner first. Nothing sent is shown on the site.

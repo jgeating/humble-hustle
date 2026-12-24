@@ -575,6 +575,13 @@ def main():
             "audiences": dict(Counter(v["audience"] or "none" for v in out).most_common())}
     privacy.check(out, "vendors")   # no email or named person (public repo)
     (HERE / "data").mkdir(exist_ok=True)
+    logos = json.loads((HERE / "logos.json").read_text()) if (HERE / "logos.json").exists() else {}   # fetch_logos.py
+    for v in out:
+        lg = logos.get(v["id"]) or {}
+        if lg.get("file") and (HERE / lg["file"]).exists():
+            v["logo"] = lg["file"]
+            if lg.get("bg") == "dark":
+                v["logo_dark"] = True
     (HERE / "data" / "vendors.json").write_text(json.dumps({"meta": meta, "categories": CATS, "vendors": out},
                                                            indent=1, ensure_ascii=False) + "\n")
     with open(HERE / "data" / "vendors.csv", "w", newline="") as f:

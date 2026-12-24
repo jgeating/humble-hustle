@@ -7,6 +7,8 @@
 <meta name="claude:search" content="A filterable table of robotics vendors with a short profile of each: robot parts shops, component suppliers, component makers and marketplaces, marked B2B or B2C and own-products or resale. A collapsible filter pane picks the vendor type, buyer type, region and part categories from a tree; right-click a column or row for options; the right pane shows a vendor's page, a zoomable world map of the filtered vendors, or charts. A supplier directory or vendor explorer.">
 <style>
 /* same tokens and look as the library explorers (common/explorer/scatter.css) */
+.vn{display:inline-flex;align-items:center;gap:8px}.vlg{flex:none;display:inline-grid;place-items:center;width:46px;height:24px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden}.vlg img{max-width:42px;max-height:20px;object-fit:contain;display:block}.vlg svg,.vlg img[src$=".svg"]{width:42px;height:20px}
+.vlg.dk{background:#1d2530}.vlg.no{background:var(--soft);color:var(--mute);font-size:11px;font-weight:600}.vlg.big{display:grid;width:max-content;max-width:100%;height:auto;padding:8px 12px;border-radius:8px;margin:0 0 8px}.vlg.big img{max-width:200px;max-height:64px}.vlg.big img[src$=".svg"]{width:150px;height:52px}
 :root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0a0e0d);--panel:light-dark(#fff,#121816);--soft:light-dark(#eef1f0,#1a2220);--ink:light-dark(#121816,#e8eeeb);--mute:light-dark(#6b7672,#8d9894);--rule:light-dark(#e2e7e5,#222b28);--accent:light-dark(#0e7c74,#3cc2b4);--warn:#c08a0c;--shadow:0 1px 2px rgb(16 24 22/.05),0 6px 24px rgb(16 24 22/.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -168,11 +170,13 @@ const fit=v=>{if(vd(v)==='drop')return 0;if(v.rank!=null&&!nonRobot())return Mat
 const nlib=v=>Object.values(v.libraries||{}).reduce((a,b)=>a+b,0);
 const stOf=v=>gone(v)?(vd(v)==='drop'?'hidden':String(v.status).replace(/_/g,' ')):v.lead?'lead':v.status==='ok'?'checked':v.status==='unreachable'?'unreachable':'';
 const tag=r=>`<span class="tg ${r==='maker'?'mk':r==='robot'?'rr':r==='market'?'mp':''}">${{maker:'maker',robot:'robot shop',reseller:'reseller',market:'market',unknown:'?'}[r]}</span>`;
+// the company's own logo, saved once beside the page (fetch_logos.py); white artwork gets a dark tile; none: its initial
+const logo=(v,big)=>v.logo?`<span class="vlg${big?' big':''}${v.logo_dark?' dk':''}"><img src="${esc(v.logo)}" alt="" loading="lazy" decoding="async"></span>`:big?'':`<span class="vlg no" aria-hidden="true">${esc((v.name.match(/[a-z0-9]/i)||['?'])[0].toUpperCase())}</span>`;
 const host=u=>(u||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,'');
 // key: [label, sort value, cell html, td class, shown by default]
 const COL={
  keep:['★',v=>vd(v)==='evaluate'?1:0,v=>`<button class="star" data-k="${esc(v.id)}" aria-pressed="${vd(v)==='evaluate'}" title="Keep">${vd(v)==='evaluate'?'★':'☆'}</button>`,'',1],
- name:['Vendor',v=>v.name.toLowerCase(),v=>`<b>${esc(v.name)}</b>`,'',1],
+ name:['Vendor',v=>v.name.toLowerCase(),v=>`<span class="vn">${logo(v)}<b>${esc(v.name)}</b></span>`,'',1],
  country:['Ctry',v=>v.country||'zz',v=>esc(v.country||''),'',1],
  type:['Type',v=>v.type,v=>`<span class="tg t-${esc(v.type)}">${esc(TL(v.type))}</span>`,'',1],
  b2:['B2B / B2C',v=>v.b2||'zz',v=>v.b2?`<span class="b2 b2-${esc(v.b2)}"${v.b2_basis&&v.b2_basis!=='profile'?` title="${esc(v.b2_basis)}"`:''}>${esc(v.b2==='both'?'Both':v.b2)}</span>`:'<span class="mute">–</span>','',1],
@@ -268,7 +272,7 @@ function vendorPane(){
   const w=safe(v.website),x=v.extrusion,n=(verd[v.id]||{}).note||'',L=Object.entries(v.libraries||{});
   const mb=(v.maker_behind||[]).map((m,i)=>{const id=(v.maker_behind_ids||[])[i];return id?`<a href="#v-${esc(id)}" data-go="${esc(id)}">${esc(m)}</a>`:esc(m)}).join(', ');
   const sold=V.filter(o=>(o.maker_behind_ids||[]).includes(v.id)).slice(0,12);
-  return `<h2>${esc(v.name)}</h2>
+  return `${logo(v,1)}<h2>${esc(v.name)}</h2>
 ${v.blurb?`<p class="blurb">${esc(v.blurb)}</p>`:'<p class="mute">No description yet.</p>'}
 <p><span class="tg t-${esc(v.type)}">${esc(TL(v.type))}</span> ${v.b2?`<span class="b2 b2-${esc(v.b2)}">${esc(v.b2==='both'?'B2B + B2C':v.b2)}</span>`:''} ${v.sells?`<span class="mute">sells ${esc({own:'its own products only',resale:'other makers\' products only',both:'its own products and other makers\''}[v.sells])}</span>`:''}</p>
 ${v.audience?`<p>${audTag(v)} <span class="mute">${esc(audNote(v))}</span>${v.audience_basis&&v.audience_basis.by!=='record'&&safe(v.audience_basis.page)?` <a href="${esc(v.audience_basis.page)}">page</a>`:''}</p>`:''}
