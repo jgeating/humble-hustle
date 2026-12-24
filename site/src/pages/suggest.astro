@@ -35,7 +35,7 @@ const libs = SECTIONS.find((s) => s.slug === 'libraries')!.pages;
   .hint { margin: -6px 0 0; font-size: 12.5px; color: var(--muted); }
   .s-form .tick { grid-template-columns: 18px 1fr; gap: 8px; align-items: start; cursor: pointer; } .tick input { margin: 3px 0 0; } .tick small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .row { display: flex; align-items: center; gap: 12px; } .row button { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 8px; border: 0; background: var(--accent); color: #fff; cursor: pointer; } .row button[disabled] { opacity: .6; cursor: default; }
+  .row { display: flex; align-items: center; gap: 12px; } .row button { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 8px; border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; } .row button[disabled] { opacity: .6; cursor: default; }
   .msg { font-size: 14px; color: var(--muted); } .msg:global(.err) { color: #d0453a; } .msg:global(.ok) { color: var(--accent); }
 </style>
 <script is:inline>

@@ -36,12 +36,12 @@ import Shell from '../layouts/Page.astro';
 <style>
   .join { display: grid; gap: 14px; max-width: 760px; margin: 18px 0; }
   .join section, .join details { padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
-  h2 { font-size: 16px; margin: 0 0 10px; } h2 b { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 6px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; }
+  h2 { font-size: 16px; margin: 0 0 10px; } h2 b { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 6px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 13px; }
   textarea { font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); resize: vertical; }
   pre { margin: 8px 0 0; padding: 12px; max-height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
   .note { font-size: 13px; color: var(--muted); margin: 8px 0 0; } .note:global(.ok) { color: var(--accent); font-weight: 600; } .note:global(.err) { color: #d0453a; }
   .join section > p:last-child { margin-bottom: 0; } .row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
-  button { font: inherit; font-weight: 600; padding: 9px 20px; border: 0; border-radius: 8px; background: var(--accent); color: #fff; cursor: pointer; } button[disabled] { opacity: .5; cursor: default; }
+  button { font: inherit; font-weight: 600; padding: 9px 20px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); cursor: pointer; } button[disabled] { opacity: .5; cursor: default; }
   summary { cursor: pointer; font-weight: 600; } ol { margin: 10px 0 0; padding-left: 20px; } li { margin: 6px 0; }
 </style>
 <script is:inline>

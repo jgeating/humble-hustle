@@ -3,7 +3,7 @@
    or a drawer on phones (html[data-drawer]). */
 :root {
   --bg: #f3f5f4; --panel: #ffffff; --soft: #eef1f0; --ink: #121816; --muted: #67726e; --line: #e2e7e5;
-  --accent: #0e7c74; --accent-soft: #e2f1ef; --code-bg: #eef1f0;
+  --accent: #0e7c74; --on-accent: #fff; --accent-soft: #e2f1ef; --code-bg: #eef1f0;
   --private: #c23a2f; --private-soft: #fbe9e5; /* the one colour of everything only the owner sees */
   --shadow: 0 1px 2px rgb(16 24 22 / .05), 0 6px 24px rgb(16 24 22 / .06);
   --nav-w: 244px; --rail-w: 53px; --top-h: 52px; --corner: 52px; --prose: 46rem;
@@ -13,11 +13,11 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0a0e0d; --panel: #121816; --soft: #1a2220; --ink: #e8eeeb; --muted: #8d9894; --line: #222b28;
-  --accent: #3cc2b4; --accent-soft: #15302d; --code-bg: #1a2220; --private: #ff8a73; --private-soft: #3a1a14;
+  --accent: #3cc2b4; --on-accent: #0f1a18; --accent-soft: #15302d; --code-bg: #1a2220; --private: #ff8a73; --private-soft: #3a1a14;
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 24px rgb(0 0 0 / .25); color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0a0e0d; --panel: #121816; --soft: #1a2220; --ink: #e8eeeb; --muted: #8d9894; --line: #222b28;
-  --accent: #3cc2b4; --accent-soft: #15302d; --code-bg: #1a2220; --private: #ff8a73; --private-soft: #3a1a14;
+  --accent: #3cc2b4; --on-accent: #0f1a18; --accent-soft: #15302d; --code-bg: #1a2220; --private: #ff8a73; --private-soft: #3a1a14;
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 24px rgb(0 0 0 / .25); color-scheme: dark }
 
 * { box-sizing: border-box; }
