@@ -47,6 +47,7 @@ netgen/ngsolve (two Open CASCADE builds segfault).
   (owner, 2026-11-30). Lock a set screw / plunger with a jam nut; where no wrench fits, a round socket nut
   (`SOCKET_NUT`, `socket_nut`) on the far end in a counterbore.
 - Clearance: ISO 273 medium (`CLEARANCE`); counterbore sized to the real head plus 0.2-0.4. Countersink: size it from the *theoretical* head diameter (cone to d: d + 2k for 90°, ISO 15065), plus 2 × the depth you want the head below the face. Sizing it from the actual (rounded-rim) dk leaves the head proud by about (theoretical − actual)/2 (RP50L 2026-12-08: Ø4.0 for an M2 ISO 7046 left it 0.2 proud; Ø4.6 sits 0.1 below).
+- Shoulder screws, O-rings and O-ring glands: tables in [`data/`](data/README.md).
 - Edge distance: at least 1 d of wall from a tapped hole's major diameter to any face; say where it is less.
 
 ## In assemblies
