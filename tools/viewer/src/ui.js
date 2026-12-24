@@ -11,7 +11,7 @@
 //   toolbar + menus ... "toolbar"      tips ................ "tips"        shortcuts ... KEYS, keysPanel
 //   measure panel ..... drawMeasure()  right-click menu .... v.on('menu')  tree ........ buildTree()
 //   snapshot panel .... shotPanel      loading, big files .. open(), gate()  keys ...... onKey()
-import { createViewer } from './viewer.js';
+import { createViewer, RAMP, OVER } from './viewer.js';
 import { snapshot } from './snapshot.js';
 import { bytesOf, parse } from './format.js';
 import { measure, describe } from './measure.js';
@@ -100,7 +100,7 @@ export function mountApp(host, o = {}) {
   const mpts = [], docs = new Map(), B = {};
 
   // ---- frame: header (title, models, versions), parts panel, and the view with its toolbar
-  let h1, tabs, verBox, ver, verPrev, verNext, chg, stamp, side, tree, search;
+  let h1, tabs, verBox, ver, verPrev, verNext, chg, stamp, side, tree, search, resBox = null, resHead = null;
   const bar = el('div', { class: 'cv-tools', role: 'toolbar', 'aria-label': 'View tools' });
   const corner = el('div', { class: 'cv-corner' });
   if (ui === 'full') {
@@ -114,9 +114,10 @@ export function mountApp(host, o = {}) {
     B.parts.append(el('span', { text: 'Parts' }));
     // when, what and how big: the title's tip. Its own line only while it says something about the screen (changes, a stopped server)
     stamp = el('div', { class: 'cv-stamp', role: 'status', hidden: true });
+    resBox = el('div', { class: 'cv-res', hidden: true });         // simulation results: drawResults
     // not a <header>: pages that add their own controls to the first <header> (the lab's Reset view) leave this alone
-    const header = el('div', { class: 'cv-head', role: 'banner' }, el('div', { class: 'cv-chip' }, B.parts, h1, tabs, verBox, chg), stamp);
-    view.append(header);
+    const header = el('div', { class: 'cv-head', role: 'banner' }, el('div', { class: 'cv-chip' }, B.parts, h1, tabs, verBox, chg), stamp, resBox);
+    view.append(header); resHead = header;
     tree = el('div', { class: 'cv-tree', role: 'tree', 'aria-label': 'Parts' });
     search = el('input', { type: 'search', placeholder: 'Find a part', 'aria-label': 'Find a part', class: 'cv-find', hidden: true });
     B.showAll = btn('Show all', 'Show every part', { 'data-key': 'Shift+Y' }); B.expand = btn('Expand', 'Open every level of the tree (click again to close them)');
@@ -140,10 +141,11 @@ export function mountApp(host, o = {}) {
       if (ui === 'full') {
         view.classList.toggle('cv-stack', view.clientWidth < bar.offsetWidth + 380);
         view.style.setProperty('--cv-strip', bar.offsetWidth + 'px'); host.style.setProperty('--cv-top', bar.offsetTop + bar.offsetHeight + 8 + 'px');
+        if (resHead) host.style.setProperty('--cv-head', resHead.offsetTop + resHead.offsetHeight + 8 + 'px');
       }
       placeMenu();
     };
-    const barsRo = new ResizeObserver(fitBars); barsRo.observe(view); barsRo.observe(corner); barsRo.observe(bar);
+    const barsRo = new ResizeObserver(fitBars); barsRo.observe(view); barsRo.observe(corner); barsRo.observe(bar); if (resHead) barsRo.observe(resHead);
   }
   // the view cube (top right) and upside down (bottom right): full viewer only
   let cube = null;
@@ -188,6 +190,8 @@ export function mountApp(host, o = {}) {
     const it = v.items[ref.k], round = (e.kind === 'face' && (e.type === 'c' || e.type === 's')) || (e.kind === 'edge' && e.type === 'c');
     const extra = round ? ` ⌀${f2(2 * e.r)}` : e.kind === 'edge' ? ` ${f2(e.length)} ${U()}` : '';
     const chosen = v.selection.some((s) => s.k === ref.k && s.kind === ref.kind && s.i === ref.i);
+    const val = viewTipAt && v.valueAt(...viewTipAt), rc = v.model.results?.[v.state.result];
+    if (val !== null && val !== undefined && rc) return `${num(val)} ${rc.u} ${rc.q}${rc.limit !== undefined ? `, ${Math.round(100 * val / v.limitOf(it))} % of ${rc.limits ? 'its limit' : rc.limitName || 'the limit'}` : ''} · ${it.label || it.p.n}`;
     return `${it.label || it.p.n} · ${ref.cut ? 'cut face' : describe(e)}${extra} · ${chosen ? 'click to deselect' : 'click to select'}`;
   }
 
@@ -287,6 +291,53 @@ export function mountApp(host, o = {}) {
     try { const t = localStorage.getItem('cadview.theme'); requestAnimationFrame(() => setTheme(t || '')); } catch (e) { requestAnimationFrame(() => setTheme('')); }
   }
   document.addEventListener('pointerdown', (e) => { if (openMenu && !openMenu.pop.parentNode.contains(e.target)) closeMenus(); if (ctx && !ctx.contains(e.target)) closeCtx(); }, true);
+
+  // ---- simulation results (FORMAT.md, Results): a button per load case under the title, the verdict of whoever ran it,
+  // the scale at the bottom, labelled points on the part, and the value under the pointer in the hover tip
+  const scale = el('div', { class: 'cv-scale', hidden: true }), pinBox = el('div', { class: 'cv-pins', hidden: true });
+  if (ui === 'full') view.append(scale, pinBox);
+  const num = (x) => (Math.abs(x) >= 100 ? Math.round(x) : +x.toPrecision(3)).toString();
+  const WORD = { holds: 'Holds', marginal: 'Marginal', fails: 'Fails', 'not judged': 'Not judged' };
+  function drawResults() {
+    if (!resBox) return; const list = v.model?.results || [], i = v.state.result, c = list[i]; resBox.hidden = !list.length; scale.hidden = pinBox.hidden = !c;
+    host.classList.toggle('cv-hasres', !!c); if (!list.length) return;
+    resBox.textContent = '';
+    resBox.append(el('div', { class: 'cv-cases', role: 'group', 'aria-label': 'Load case' }, ...list.map((x, k) => btn(x.n, x.load || null, { 'aria-pressed': String(k === i), 'data-s': x.status, onclick: () => pick(k) })),
+      btn('No colours', 'The parts in their own colours', { 'aria-pressed': String(!c), onclick: () => pick(-1) })));
+    pinBox.textContent = '';
+    if (!c) return;
+    const facts = [c.tested ? 'Tested' : 'Simulated, not tested', c.shape, c.mesh, c.date].filter(Boolean).join(' · ');
+    resBox.append(el('div', { class: 'cv-verdict', role: 'status' }, el('b', { class: 'cv-stat', 'data-s': c.status, text: WORD[c.status] || c.status }), el('p', { text: c.verdict }), el('small', { text: facts }),
+      c.bends && el('label', { class: 'cv-bend' }, el('input', { type: 'checkbox', checked: v.state.bend, onchange: (e) => { v.setBend(e.target.checked); drawResults(); } }), `Show the bending, ${num(c.amp || 1)} times larger than it is`)));
+    const past = c.limit !== undefined, w = (x) => Math.max(0, Math.min(100, (x - c.lo) / (c.hi - c.lo) * 100)), step = (c.hi - c.lo) / 5;
+    const limits = [...new Set(Object.values(c.limits || {}))].filter((x) => x !== c.limit);
+    scale.textContent = '';
+    scale.append(...[el('b', { text: `${c.q}, ${c.u}` }), el('div', { class: 'cv-ramp' }, el('i', { style: `background: linear-gradient(90deg, ${RAMP.join(', ')})` }), past && el('i', { class: 'over', style: `background: ${OVER}` })),
+      el('div', { class: 'cv-ticks' }, ...[0, 1, 2, 3, 4].map((k) => el('span', { style: `left: ${w(c.lo + k * step)}%`, text: num(c.lo + k * step) })), el('span', { style: 'left: 100%', text: num(c.hi) })),
+      past && el('small', { text: `Red: past ${num(c.limit)}${c.limitName ? `, ${c.limitName}` : ''}${limits.length ? ` (other metals at their own: ${limits.map(num).join(', ')})` : ''}.${c.reads ? ' ' + c.reads : ''}` }), !past && c.reads && el('small', { text: c.reads })].filter(Boolean));
+    for (const p of c.pins || []) pinBox.append(el('div', { class: 'cv-pin' }, el('i'), el('span', { text: p.t })));
+    placePins(); seePins();
+  }
+  const pick = (k) => { v.setResult(k); drawResults(); };
+  // a label sits up and out from its point, on the side with room; it fades when the point is behind something
+  const pinAt = (p) => { const it = v.items.find((x) => v.resultOn(x)), q = new v.THREE.Vector3(...p.at); return it ? q.applyMatrix4(it.holder.matrix) : q; };
+  function placePins() {
+    const c = v.model?.results?.[v.state.result]; if (!c || pinBox.hidden) return; const W = view.clientWidth, H = view.clientHeight, used = [];
+    (c.pins || []).forEach((p, k) => {
+      const d = pinBox.children[k], s = v.toScreen(pinAt(p)); if (!d || !s) return; const [x, y] = s, out = x < 0 || y < 0 || x > W || y > H; d.hidden = out; if (out) return;
+      const t = d.lastChild, w = t.offsetWidth, h = t.offsetHeight, right = x > W / 2 ? x + 46 + w < W - 8 : x - 46 - w < 8; let ty = Math.max(8, Math.min(H - h - 8, y - 46 - h / 2));
+      while (used.some((u) => u.right === right && Math.abs(u.y - ty) < h + 6)) ty += h + 6; used.push({ right, y: ty });
+      const tx = right ? x + 46 : x - 46 - w, ex = right ? tx : tx + w, ey = ty + h / 2;
+      d.firstChild.style.cssText = `left:${x}px;top:${y}px;width:${Math.hypot(ex - x, ey - y)}px;transform:rotate(${Math.atan2(ey - y, ex - x)}rad)`; t.style.cssText = `left:${tx}px;top:${ty}px`;
+    });
+  }
+  let pinT = 0;
+  function seePins() {
+    clearTimeout(pinT); pinT = setTimeout(() => { const c = v.model?.results?.[v.state.result]; if (!c || pinBox.hidden) return;
+      const r = v.canvas.getBoundingClientRect();
+      (c.pins || []).forEach((p, k) => { const q = pinAt(p), s = v.toScreen(q), h = v.hitAt(s[0] + r.left, s[1] + r.top); pinBox.children[k]?.classList.toggle('back', !!h && h.h.point.distanceTo(v.camera.position) < q.distanceTo(v.camera.position) - 0.03 * v.cam.R); }); }, 180);
+  }
+  v.on('change', () => { placePins(); seePins(); });
 
   // ---- saved views (savedviews.js), at the top of the View menu: suggestions, then the ones saved in this browser
   let sugImg = new Map(), sugFor = null, sugLook = '';
@@ -689,8 +740,9 @@ export function mountApp(host, o = {}) {
     doc = m; const first = !v.model; v.load(m, { keepView });
     title = o.title || (index && entry ? entry.title : '') || m.title || title;
     if (h1) h1.textContent = title; if (ui !== 'full' && title) view.setAttribute('aria-label', title + ' (3-D view)');
-    buildTree(m); drawPresets(m); resetVis();
-    if (first) { const s = o.hash ? readHash() : null; if (s) { restoring = true; v.setState(s); restoring = false; sync(); } else if (o.view) applyView(o.view); }
+    buildTree(m); drawPresets(m); resetVis(); drawResults();
+    const look = m.results?.[0]?.look;            // results open facing where the first load case matters
+    if (first) { const s = o.hash ? readHash() : null; if (s) { restoring = true; v.setState(s); restoring = false; sync(); } else if (o.view) applyView(o.view); else if (look) v.view(look); }
     const tris = m._tris || 0;
     if (stamp) { stamp.textContent = [m.v ? 'v' + m.v : '', m.time, m.note, m.parts.length + (m.parts.length === 1 ? ' body' : ' bodies'), tris >= 1e5 ? (tris / 1e6).toFixed(1) + ' M triangles' : ''].filter(Boolean).join(' · '); h1.dataset.tip = stamp.textContent; stamp.hidden = true; }
     if (tris > BIG_TRIS && ui === 'full') {
@@ -746,7 +798,9 @@ export function mountApp(host, o = {}) {
       const d = await fetchDoc(resolve(e.file, index.base)); if (seq !== loadSeq) return;
       const keep = same ? v.selection.map((r) => ({ ...r, n: v.items[r.k]?.p.n })) : [];
       entry = m; d.v = d.v ?? e.v; d.note = d.note || e.note || ''; d.time = d.time || e.time || '';
+      const other = v.model && !same ? v.cam.R : 0;
       setModel(d, !!doc || (!!o.hash && !!readHash()));         // any model on screen: the next one opens in the same view
+      if (other && (v.cam.R > 2 * other || v.cam.R < other / 2)) { v.section(null); v.view(d.results?.[0]?.look || 'iso'); }      // a model of quite another size: the old view would miss it
       if (keep.length) v.setSelection(keep.filter((r) => v.items[r.k]?.p.n === r.n).map(({ n: _, ...r }) => r));      // the same part keeps its selection
       if (ver) drawVersions(vs, e.v);
       if (tabs) for (const b of tabs.children) press(b, b.dataset.id === m.id);

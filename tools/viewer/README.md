@@ -156,6 +156,14 @@ thousands of parts stay quick.
 - The address keeps the view (`#view=...`): copy it to send someone exactly what you see.
 - Drop a `.cvz`, `.stl` or `.json` file on the view to open it.
 
+### Simulation results
+
+A file with `results` (FORMAT.md) gets a button per load case under the title. The part is coloured by its value, red past
+its limit; a card gives the verdict, what was solved and when; the scale is at the bottom; labelled points mark the places
+that matter; resting the pointer on the part gives the number there and its share of the limit. **Show the bending** draws
+the movement enlarged. **No colours** goes back to the plain parts. The load case is part of view links and saved views.
+From Python: `cadview/results.py` (`surface`, `from_vtu`, `case`), then `save(items, path, results=[...])`.
+
 ### Kinematics, posing, the two trees
 
 A file with kinematic `bodies` (FORMAT.md) gets a **Pose** menu, a slider per joint and **Home**, and the parts panel

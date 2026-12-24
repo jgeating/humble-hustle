@@ -70,6 +70,24 @@ There a part is listed with its body's parent when its `g` group also has a part
 output moves with the next link but is shown and hidden with its housing, so showing one link alone never shows
 an actuator cut open. Give an actuator's two halves the same `g` and nothing else needs marking.
 
+**Results** (optional): simulation load cases, one number per point. `results` is a list of cases; `cadview/results.py`
+writes them from a solver's nodes and tetrahedra, or from a `.vtu`:
+
+```json
+{ "id": "hit", "n": "Plus 90 N·m", "q": "von Mises stress", "u": "MPa", "lo": 0, "hi": 503, "limit": 503, "limitName": "7075-T6 yield",
+  "status": "marginal", "verdict": "Hole edges go just past yield.", "load": "...", "reads": "...", "shape": "...", "mesh": "...", "date": "...",
+  "amp": 30, "look": [0.6, 1, 1.5], "pins": [{ "at": [8.5, 29, 3.2], "t": "thin strip: 196 MPa" }], "src": "run name",
+  "f": { "0": [offset, bytes, a, b] }, "d": { "0": [offset, bytes, k] }, "limits": { "2": 276 } }
+```
+
+- `f`: per mesh number, a uint16 per point of that mesh; the value is `a + q / 65535 × (b − a)`. Meshes not listed are context.
+- `d`: optional displacement, int16 ×3 per point, `q / 32767 × k` in model units; `amp` is how many times larger it is drawn.
+- `limit` and `limits`: past it the colour is red; `limits` gives a mesh its own (another metal). `lo`, `hi`: ends of the scale.
+- `status` is `holds`, `marginal`, `fails` or `not judged`, and `verdict` one line: the words of whoever ran the simulation,
+  never worked out from the numbers. `reads` stands by the scale: peaks or averages, corner artefacts. `tested: true` when
+  measured on a real part, else the viewer says "Simulated, not tested".
+- Only the skin is kept, so a section shows the shape inside, not the stress inside.
+
 Views are section presets. `normal` and `at` place the plane; the part on the side the normal points to stays and
 is seen from the other side; `flip` keeps the other side.
 

@@ -23,6 +23,9 @@ class Mesh:
     soft: np.ndarray | None = None     # (k, 2, 3) tangent edges (fillet boundaries), hidden by default
     faces: list | None = None          # per CAD face, in triangle order: [triangles, type, area, ...] (FORMAT.md)
     edge_info: list | None = None      # per CAD edge, sharp then soft, in segment order: [segments, type, length, ...]
+    values: dict | None = None         # simulation results: load case id -> one number per point (results.py)
+    moves: dict | None = None          # load case id -> displacement of each point, (n, 3), model units
+    limit: float | None = None         # this part's own limit (another metal), over the load case's
 
 
 @dataclass
@@ -47,10 +50,11 @@ def _quant(a: np.ndarray, lo: np.ndarray, ext: np.ndarray) -> np.ndarray:
 
 def encode(meshes: list[Mesh], parts: list[Part], title: str = "", units: str = "mm", views: list | None = None,
            meta: dict | None = None, note: str = "", time: str = "", version: int | None = None, level: int = 1,
-           bodies: list | None = None) -> bytes:
+           bodies: list | None = None, results: list | None = None) -> bytes:
     """level: gzip level. 1 (default) is within about 1 % of 9 in size on meshes and several times faster;
     0 writes the file uncompressed (the viewer reads both), for local renders where size does not matter."""
     blob, hm = bytearray(), []
+    res = {c["id"]: {**c, "f": {}} for c in results or []}
 
     def put(arr: np.ndarray) -> list[int]:
         b = arr.tobytes()
@@ -81,6 +85,22 @@ def encode(meshes: list[Mesh], parts: list[Part], title: str = "", units: str = 
         if m.edge_info:
             rec["g"] = m.edge_info
         hm.append(rec)
+        for cid, val in (m.values or {}).items():
+            if cid not in res:
+                raise ValueError(f"values for load case {cid!r}, which is not in results")
+            val = np.asarray(val, np.float64).reshape(-1)
+            if len(val) != len(pos) or not np.isfinite(val).all():
+                raise ValueError(f"load case {cid!r}: {len(val)} values for {len(pos)} points, all must be numbers")
+            a, b = float(val.min()), float(val.max())
+            res[cid]["f"][str(len(hm) - 1)] = [*put(np.rint((val - a) / max(b - a, 1e-12) * 65535).astype("<u2")), a, b]
+            if m.limit is not None:
+                res[cid].setdefault("limits", {})[str(len(hm) - 1)] = float(m.limit)
+            if m.moves and cid in m.moves:
+                d = np.asarray(m.moves[cid], np.float64).reshape(-1, 3)
+                if len(d) != len(pos) or not np.isfinite(d).all():
+                    raise ValueError(f"load case {cid!r}: {len(d)} displacements for {len(pos)} points, all must be numbers")
+                k = max(float(np.abs(d).max()), 1e-12)
+                res[cid].setdefault("d", {})[str(len(hm) - 1)] = [*put(np.rint(d / k * 32767).astype("<i2")), k]
 
     hp = []
     for p in parts:
@@ -99,6 +119,11 @@ def encode(meshes: list[Mesh], parts: list[Part], title: str = "", units: str = 
     head = {"format": "cvz", "version": 1, "title": title, "units": units, "meshes": hm, "parts": hp}
     if views: head["views"] = views
     if bodies: head["bodies"] = bodies
+    if res:
+        empty = [k for k, c in res.items() if not c["f"]]
+        if empty:
+            raise ValueError(f"load cases without values: {', '.join(empty)}")
+        head["results"] = list(res.values())
     if meta: head["meta"] = meta
     if note: head["note"] = note
     if time: head["time"] = time

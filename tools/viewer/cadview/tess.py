@@ -262,7 +262,10 @@ def collect(items, tol: float = 0.02, ang: float = 0.25, edges: bool = True, ins
     def add(obj, spec: dict):
         k = len(parts)
         if isinstance(obj, tuple) and len(obj) == 2:                 # (points, triangles)
-            mi = add_mesh(Mesh(np.asarray(obj[0], np.float32), np.asarray(obj[1], np.int64)))
+            o = spec.get("outline")                                  # the CAD shape a solver's mesh was made from: its true edges
+            o = mesh_shape(o.wrapped, tol, ang) if o is not None else Mesh(None, None)
+            mi = add_mesh(Mesh(np.asarray(obj[0], np.float32), np.asarray(obj[1], np.int64), edges=o.edges, soft=o.soft, edge_info=o.edge_info, values=spec.get("values"),
+                               moves=spec.get("moves"), limit=spec.get("limit")))
             parts.append(Part(name=spec.get("name") or f"mesh {k + 1}", mesh=mi, color=spec.get("color") or PALETTE[k % len(PALETTE)],
                               alpha=spec.get("alpha", 1.0), group=spec.get("group", ""), explode=spec.get("explode"), mat=spec.get("mat", ""),
                               hidden=spec.get("hidden", False), body=spec.get("body", "")))

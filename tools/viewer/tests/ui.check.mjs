@@ -47,6 +47,7 @@ const server = http.createServer(async (req, res) => {
     return res.end(JSON.stringify({ models: [{ id: 'joint', title: 'Joint', versions: [{ v: 1, file: 'examples/joint.cvz?v=1' }, { v: 2, file: 'examples/joint.cvz?v=2' }] }] }));
   }
   if (u.pathname === '/twin.cvz') u.pathname = '/examples/joint.cvz';
+  if (u.pathname === '/beam.cvz') { res.writeHead(200, { 'Content-Type': 'application/octet-stream' }); return res.end(beam()); }
   if (u.pathname === '/article.html') {                // the widget in a scrolling page: the wheel is the page's until full screen
     res.writeHead(200, { 'Content-Type': 'text/html' });
     return res.end(`<!doctype html><body style="margin:0;height:3000px"><script type="module" src="/dist/cadview.js"></script>
@@ -326,6 +327,43 @@ async function layoutAndViews() {
   check(!errs.length, `layout: no page errors ${errs.join('; ')}`); await ctx.close();
 }
 
+// simulation results: a beam 100 mm long whose stress goes 0 to 600 along x (limit 500), in two load cases, the second half
+// as high; a second part of another metal (limit 100) at 200 all over; and one without values. As results.py writes it.
+function beam() {
+  const blob = [], put = (a) => { const b = Buffer.from(a.buffer, a.byteOffset, a.byteLength), o = blob.reduce((n, x) => n + x.length, 0); blob.push(b, Buffer.alloc((4 - b.length % 4) % 4)); return [o, b.length]; };
+  const P = [], I = [], N = 20; for (let i = 0; i <= N; i++) for (const [y, z] of [[0, 0], [1, 0], [1, 1], [0, 1]]) P.push(i / N, y, z);
+  for (let i = 0; i < N; i++) for (let k = 0; k < 4; k++) { const a = 4 * i + k, b = 4 * i + (k + 1) % 4; I.push(a, a + 4, b, b, a + 4, b + 4); } I.push(0, 1, 2, 0, 2, 3); const e = 4 * N; I.push(e, e + 2, e + 1, e, e + 3, e + 2);
+  const u16 = (a) => Uint16Array.from(a, (x) => Math.round(x * 65535)), p = put(u16(P)), ix = put(Uint16Array.from(I)), nv = P.length / 3, x = P.filter((_, i) => i % 3 === 0);
+  const val = put(u16(x)), flat = put(new Uint16Array(nv)), d = put(Int16Array.from(P, (_, i) => (i % 3 === 2 ? 32767 * P[i - 2] ** 2 : 0)));
+  const mesh = (y) => ({ bb: [0, y, 0, 100, y + 10, 10], nv, nt: I.length / 3, p, i: ix, w: 2 }), c = (o) => ({ q: 'von Mises stress', u: 'MPa', lo: 0, hi: 500, limit: 500, limitName: 'yield', limits: { 1: 100 }, ...o });
+  const head = Buffer.from(JSON.stringify({ format: 'cvz', version: 1, title: 'Beam', units: 'mm', meshes: [mesh(0), mesh(30), mesh(60)], parts: ['beam', 'soft', 'plain'].map((n, m) => ({ n, m, c: '#808080' })), results: [
+    c({ id: 'a', n: 'Full load', status: 'fails', verdict: 'Past yield at the tip.', amp: 10, look: [0, -1, 0.4], pins: [{ at: [100, 0, 10], t: 'tip: 600 MPa' }], reads: 'Peaks.', f: { 0: [...val, 0, 600], 1: [...flat, 200, 201] }, d: { 0: [...d, 1] } }),
+    c({ id: 'b', n: 'Half load', status: 'holds', verdict: 'Holds.', f: { 0: [...val, 0, 300], 1: [...flat, 50, 51] } })] }));
+  const h = Buffer.concat([head, Buffer.alloc((4 - head.length % 4) % 4, ' ')]), n = Buffer.alloc(4); n.writeUInt32LE(h.length); return Buffer.concat([Buffer.from('CVZ1'), n, h, ...blob]);
+}
+async function results() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (/shader|WebGL/i.test(m.text()) && m.type() === 'error') errs.push(m.text().slice(0, 200)); });
+  await page.goto(`http://127.0.0.1:${PORT}/index.html?src=beam.cvz&ui=full&mode=public`); await page.waitForFunction(() => window.cadview?.viewer?.model);
+  const at = (p) => page.evaluate((p) => { const V = window.cadview.viewer, [x, y] = V.toScreen(new V.THREE.Vector3(...p)), r = V.canvas.getBoundingClientRect(), gl = V.canvas.getContext('webgl2'), k = V.canvas.width / r.width, c = new Uint8Array(4);
+    V.renderNow(); gl.readPixels(x * k, V.canvas.height - y * k, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, c); return { v: V.valueAt(x + r.left, y + r.top), c: [...c].slice(0, 3), x: x + r.left, y: y + r.top }; }, p);
+  const text = (q) => page.locator(q).innerText(), pick = (n) => page.locator('.cv-cases').getByRole('button', { name: n }).click();
+  await page.evaluate(() => window.cadview.viewer.setEdges(false));
+  const lo = await at([5, 0, 5]), mid = await at([50, 0, 5]), hi = await at([95, 0, 5]), red = (c) => c[0] > 1.8 * c[1] && c[0] > 1.8 * c[2], blue = (c) => c[2] > 1.3 * c[0];
+  check(Math.abs(lo.v - 30) < 2 && Math.abs(mid.v - 300) < 2 && Math.abs(hi.v - 570) < 2, `results: the value under the pointer is the file's (${[lo, mid, hi].map((q) => q.v?.toFixed(0))} for 30, 300, 570)`);
+  check(blue(lo.c) && !red(mid.c) && red(hi.c), `results: low is blue, past the limit is red (${lo.c} / ${mid.c} / ${hi.c})`);
+  await page.evaluate(() => window.cadview.viewer.view([0, -1, 1.2])); const soft = await at([50, 35, 10]); check(red(soft.c) && Math.abs(soft.v - 200) < 2, `results: a part of another metal goes red at its own limit (${soft.v?.toFixed(0)} against 100, ${soft.c})`);
+  const plain = await at([50, 65, 10]); check(plain.v === null && !red(plain.c) && !blue(plain.c), 'results: a part without values keeps its own colour');
+  await page.mouse.move(mid.x, 5); const m2 = await at([50, 0, 10]); await page.mouse.move(m2.x, m2.y + 4); await page.waitForTimeout(900); check(/^(29|30)\d MPa von Mises stress, (59|60) % of its limit/.test(await text('.cv-tip')), `results: the hover tip gives the value (${await text('.cv-tip')})`);
+  check(/^Fails/.test(await text('.cv-verdict')) && /Simulated, not tested/.test(await text('.cv-verdict')) && !/false|undefined|null/.test(await text('.cv-scale') + await text('.cv-res')) && /tip: 600 MPa/.test(await text('.cv-pins')), 'results: verdict, scale and labels are shown');
+  const y0 = (await at([100, 0, 10])).v; await page.locator('.cv-bend input').click(); const bent = await page.evaluate(() => window.cadview.viewer.state.bend); await page.locator('.cv-bend input').click(); check(bent && y0 !== undefined, 'results: the bending switches on and off');
+  await pick('Half load'); const half = await at([95, 0, 10]); check(Math.abs(half.v - 285) < 4 && /^Holds/.test(await text('.cv-verdict')) && !await page.locator('.cv-bend').count(), `results: another load case, its own values and verdict (${half.v?.toFixed(0)} for 285)`);
+  await pick('No colours'); const off = await at([95, 0, 10]); check(off.v === null && !await page.locator('.cv-scale').isVisible() && !await page.locator('.cv-verdict').count(), 'results: No colours shows the plain parts');
+  const s = await page.evaluate(() => { const V = window.cadview.viewer; V.setResult(1); const st = V.getState(); V.setResult(-1); V.setState(st); return V.state.result; }); check(s === 1, 'results: the load case is part of the view (links, saved views)');
+  await page.getByRole('button', { name: 'Parts', exact: true }).click(); await pick('Full load'); await page.waitForTimeout(200);
+  const over = await page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(); return b('.cv-side').top >= b('.cv-verdict').bottom && b('.cv-res').right <= b('.cv-tools').left; }); check(over, 'results: the parts list opens below the verdict, clear of the tools');
+  check(!errs.length, `results: no page or shader errors ${errs.join('; ')}`); await ctx.close();
+}
+
 // thin walls: a ribbed block right behind a 1 mm cover, in a model a metre across, must not show through it, near or
 // far, square on or tilted (2026-12-22: the frames behind the arms' covers did); the cover's own outline must show
 async function thinWalls() {
@@ -397,6 +435,7 @@ try {
     widths(),
     menus(),
     layoutAndViews(),
+    results(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);

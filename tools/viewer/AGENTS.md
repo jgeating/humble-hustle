@@ -54,6 +54,7 @@ mate connectors, sketch tools) the viewer lacks.
 | sketch mode: pen, strokes, sheets, the Sketches list (by model and version) | `src/sketch.js` `openSketch`; the lasso's geometry `src/sketchlasso.js`; opened by `src/ui.js` `sketchMode` |
 | where sketches are kept: the sketches server, or this browser until it can be reached (then moved over) | `src/sketchstore.js` `pickStore`, `serverStore`, `browserStore` (`syncTo`) |
 | view cube (top right) | `src/viewcube.js` `viewCube` |
+| simulation results | file `cadview/results.py`, `src/format.js`; colours `src/viewer.js` `resMat`, `setResult`, `valueAt`; panel `src/ui.js` `drawResults`; check `results` |
 | saved views (View menu) | `src/savedviews.js` `savedViews`; drawn by `src/ui.js` `drawSaved` |
 | upside down (the hidden parts; bottom right), ghosting (Alt + wheel) | `src/viewer.js` `shown`, `setUnder`, `ghostStep`; `src/ui.js` `turnOver`. `it.on` is the real state: to ask what is drawn use `v.shown(it)` |
 | undo / redo of show, hide and see-through | `src/ui.js` `noteVis`, `undoVis` (Ctrl+Z, Ctrl+Y, the arrows above the tree) |
