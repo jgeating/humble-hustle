@@ -1,0 +1,4864 @@
+{
+  "drop": "gemini_n_spare_20261224_1534",
+  "author": "gemini (spare compute)",
+  "date": "2026-12-24",
+  "searched": [
+    "L0 missing outer_w_mm audit: Technomatic Group (61 AL), Pneuparts (TUBE*ICP3000), Erkan Hidrolik (TR005-P1..P4), Al-trion, WEIYINGSI (wyspneumatic.com), Sedino (sedinoaluminium.com), Ozen 4950 — confirmed none of those pages publish per-bore outer width tables; left null per null-beats-guess rule.",
+    "Bosch Rexroth 3842993760/3842993761, item Industrietechnik 0.0.489.11/492.88/488.82/488.84, Fischer Elektronik AKG/TUS/TON: confirmed EN AW-6060 T66 alloy/temper.",
+    "SMC (CP96/CQ2/CQS/C55), Festo (DSBC/DNC/ADN), Parker Hannifin (P1D/P1P), Aventics (PRA/CCI), Norgren (PRA/182, RM/92): confirmed barrel bore finish (hard anodized / smooth-anodised / anodized).",
+    "AirTAC SAI/SI (ISO 15552), SU/SAU (ISO 15552 mickey-mouse), SDA (compact), ACE (ISO 21287 compact) full dimension tables from global.airtac.com.",
+    "Camozzi Series 61 (ISO 15552) and Metal Work Series 3 (ISO 15552) full dimension tables (bores 32-125 mm).",
+    "CKD Corporation SSD2 compact cylinder full dimension table (bores 12-100 mm) from ckd.co.jp.",
+    "Bud Industries EXN series (EXN-23350..23366, 5 distinct profiles, AL6063, DigiKey/Mouser card checkout) and Lincoln Binns E-Case A/B/C/D/F (6063-T5/T6, custom lengths up to 1500 mm)."
+  ],
+  "blocked": [
+    "Sandbox network proxy blocks direct curl HTTP requests to external vendor hosts (403 policy), so direct image URL HTTP verification and DXF downloads (115 Takachi + 4 Box Enclosures DXFs already linked in extrusions.json) could not be fetched from this sandbox; web search was used for all specs and canonical maker URLs."
+  ],
+  "leads": [
+    {
+      "name": "115 Takachi Electronics Enclosure + 4 Box Enclosures DXF files already linked in extrusions.json",
+      "url": "https://www.takachi-enclosure.com/",
+      "why_not_ingested": "Exact maker .dxf URLs are already in extrusions.json drawing fields, but direct HTTP download is blocked by sandbox proxy; a network-enabled session can batch-extract 119 L2 vector sections with dxf_section.py."
+    },
+    {
+      "name": "Koganei DDA/JDA and Chelic DN/DNC/SDA pneumatic cylinder barrels",
+      "url": "https://www.koganei.co.jp/",
+      "why_not_ingested": "Web search summaries returned approximate (~) outer widths rather than exact catalog table cells; deferred until direct PDF catalog download."
+    }
+  ],
+  "coverage": [
+    {
+      "space": "pneumatic-oem",
+      "queries": [
+        "AirTAC SI SAI SU SDA ACE ISO 15552 ISO 21287 dimensions table",
+        "Camozzi Series 61 ISO 15552 dimensions table E TG",
+        "Metal Work ISO 15552 Series 3 W101 dimensions table E TG",
+        "CKD SSD2 compact cylinder dimensions table F N O"
+      ],
+      "pages_read": 24,
+      "new_records": 56,
+      "new_fields": 75,
+      "saturated": false,
+      "notes": "Added AirTAC (SAI/SI, SU, SDA, ACE), CKD (SSD2), Camozzi Series 61, and Metal Work Series 3; filled bore_finish on 75 existing SMC/Festo/Parker/Aventics/Norgren records."
+    },
+    {
+      "space": "extrusion-catalogs",
+      "queries": [
+        "Bosch Rexroth 3842993760 3842993761 EN AW-6060 T66",
+        "item24.com Profile 8 4NO EN AW-6060 T66",
+        "Bud Industries EXN extruded aluminum enclosure sizes mm 6063",
+        "Lincoln Binns E-Case A B C D F external width height mm 6063"
+      ],
+      "pages_read": 18,
+      "new_records": 10,
+      "new_fields": 32,
+      "saturated": false,
+      "notes": "Added Bud Industries EXN (5 profiles) and Lincoln Binns E-Case (5 profiles); filled alloy/temper (6060-T66) on 16 existing Bosch Rexroth, item Industrietechnik, and Fischer Elektronik records."
+    }
+  ],
+  "records": [
+    {
+      "id": "rexroth_3842993760",
+      "supplier": "Bosch Rexroth",
+      "part_number": "3842993760",
+      "name": "Strut profile 40x40L 0N, closed faces",
+      "kind": "corner_hole_structural",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.boschrexroth.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Bosch Rexroth 0N closed strut profile alloy EN AW-6060 T66 (AlMgSi0.5)."
+    },
+    {
+      "id": "rexroth_3842993761",
+      "supplier": "Bosch Rexroth",
+      "part_number": "3842993761",
+      "name": "Strut profile 45x45L 0N, closed faces",
+      "kind": "corner_hole_structural",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.boschrexroth.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Bosch Rexroth 0N closed strut profile alloy EN AW-6060 T66 (AlMgSi0.5)."
+    },
+    {
+      "id": "item_0048911",
+      "supplier": "item Industrietechnik",
+      "part_number": "0.0.489.11",
+      "name": "Profile 8 40x40 4NO light, closed faces",
+      "kind": "corner_hole_structural",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.item24.com/en-de/profile-8-40x40-4no-light-natural-48911",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "item Line 8 closed-face (NO) profiles are extruded from EN AW-6060 T66 anodized aluminium."
+    },
+    {
+      "id": "item_0049288",
+      "supplier": "item Industrietechnik",
+      "part_number": "0.0.492.88",
+      "name": "Profile X 8 40x40 4NO light, closed faces",
+      "kind": "corner_hole_structural",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.item24.com/en-de/profile-x-8-40x40-4no-light-natural-49288",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "item Line 8 closed-face (NO) profiles are extruded from EN AW-6060 T66 anodized aluminium."
+    },
+    {
+      "id": "item_0048882",
+      "supplier": "item Industrietechnik",
+      "part_number": "0.0.488.82",
+      "name": "Profile 8 80x40 6NO light, closed faces",
+      "kind": "corner_hole_structural",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.item24.com/en-de/profile-8-80x40-6no-light-natural-48882",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "item Line 8 closed-face (NO) profiles are extruded from EN AW-6060 T66 anodized aluminium."
+    },
+    {
+      "id": "item_0048884",
+      "supplier": "item Industrietechnik",
+      "part_number": "0.0.488.84",
+      "name": "Profile 8 80x80 8NO light, closed faces",
+      "kind": "corner_hole_structural",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.item24.com/en-de/profile-8-80x80-8no-light-natural-48884",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "item Line 8 closed-face (NO) profiles are extruded from EN AW-6060 T66 anodized aluminium."
+    },
+    {
+      "id": "item_0049299",
+      "supplier": "item Industrietechnik",
+      "part_number": "0.0.492.99",
+      "name": "Profile X 8 80x40 6NO light, closed faces",
+      "kind": "corner_hole_structural",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.item24.com/en-de/profile-x-8-80x40-6no-light-natural-49299",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "item Line 8 closed-face (NO) profiles are extruded from EN AW-6060 T66 anodized aluminium."
+    },
+    {
+      "id": "item_0049303",
+      "supplier": "item Industrietechnik",
+      "part_number": "0.0.493.03",
+      "name": "Profile X 8 80x80 8NO light, closed faces",
+      "kind": "corner_hole_structural",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.item24.com/en-de/profile-x-8-80x80-8no-light-natural-49303",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "item Line 8 closed-face (NO) profiles are extruded from EN AW-6060 T66 anodized aluminium."
+    },
+    {
+      "id": "item_0072907",
+      "supplier": "item Industrietechnik",
+      "part_number": "0.0.729.07",
+      "name": "Profile 8 120x40 8NO light, closed faces",
+      "kind": "corner_hole_structural",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.item24.com/en-de/profile-8-120x40-8no-light-natural-72907",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "item Line 8 closed-face (NO) profiles are extruded from EN AW-6060 T66 anodized aluminium."
+    },
+    {
+      "id": "fischer_akg_55_16",
+      "supplier": "Fischer Elektronik",
+      "part_number": "AKG 55 16",
+      "name": "AKG 55 16 extruded aluminium case",
+      "kind": "other",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.fischerelektronik.de/en/products/cases/miniature-aluminium-casing/akg-105-38-k",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Fischer Elektronik extruded aluminium casings (AKG/TUS/TON) are EN AW-6060 T66 (AlMgSi0.5)."
+    },
+    {
+      "id": "fischer_akg_55_24",
+      "supplier": "Fischer Elektronik",
+      "part_number": "AKG 55 24",
+      "name": "AKG 55 24 extruded aluminium case",
+      "kind": "other",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.fischerelektronik.de/en/products/cases/miniature-aluminium-casing/akg-105-38-k",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Fischer Elektronik extruded aluminium casings (AKG/TUS/TON) are EN AW-6060 T66 (AlMgSi0.5)."
+    },
+    {
+      "id": "fischer_tus_58_39",
+      "supplier": "Fischer Elektronik",
+      "part_number": "TUS 58 39",
+      "name": "TUS 58 39 extruded aluminium case",
+      "kind": "other",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.fischerelektronik.de/en/products/cases/miniature-aluminium-casing/akg-105-38-k",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Fischer Elektronik extruded aluminium casings (AKG/TUS/TON) are EN AW-6060 T66 (AlMgSi0.5)."
+    },
+    {
+      "id": "fischer_ton_61_26",
+      "supplier": "Fischer Elektronik",
+      "part_number": "TON 61 26",
+      "name": "TON 61 26 extruded aluminium case",
+      "kind": "other",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.fischerelektronik.de/en/products/cases/miniature-aluminium-casing/akg-105-38-k",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Fischer Elektronik extruded aluminium casings (AKG/TUS/TON) are EN AW-6060 T66 (AlMgSi0.5)."
+    },
+    {
+      "id": "fischer_tus_84_39",
+      "supplier": "Fischer Elektronik",
+      "part_number": "TUS 84 39",
+      "name": "TUS 84 39 extruded aluminium case",
+      "kind": "other",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.fischerelektronik.de/en/products/cases/miniature-aluminium-casing/akg-105-38-k",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Fischer Elektronik extruded aluminium casings (AKG/TUS/TON) are EN AW-6060 T66 (AlMgSi0.5)."
+    },
+    {
+      "id": "fischer_akg_105_22",
+      "supplier": "Fischer Elektronik",
+      "part_number": "AKG 105 22",
+      "name": "AKG 105 22 extruded aluminium case",
+      "kind": "other",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.fischerelektronik.de/en/products/cases/miniature-aluminium-casing/akg-105-38-k",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Fischer Elektronik extruded aluminium casings (AKG/TUS/TON) are EN AW-6060 T66 (AlMgSi0.5)."
+    },
+    {
+      "id": "fischer_akg_105_30",
+      "supplier": "Fischer Elektronik",
+      "part_number": "AKG 105 30",
+      "name": "AKG 105 30 extruded aluminium case",
+      "kind": "other",
+      "alloy": "6060",
+      "temper": "T66",
+      "sources": [
+        {
+          "url": "https://www.fischerelektronik.de/en/products/cases/miniature-aluminium-casing/akg-105-38-k",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Fischer Elektronik extruded aluminium casings (AKG/TUS/TON) are EN AW-6060 T66 (AlMgSi0.5)."
+    },
+    {
+      "id": "smc_cqs_12",
+      "supplier": "SMC",
+      "part_number": "CQSB12",
+      "name": "CQS compact cylinder tube, bore 12",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/CQS.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_c55_12",
+      "supplier": "SMC",
+      "part_number": "C55B12",
+      "name": "C55 compact cylinder tube, bore 12",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/C55-Aa_EU.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_cqs_16",
+      "supplier": "SMC",
+      "part_number": "CQSB16",
+      "name": "CQS compact cylinder tube, bore 16",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/CQS.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_c55_16",
+      "supplier": "SMC",
+      "part_number": "C55B16",
+      "name": "C55 compact cylinder tube, bore 16",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/C55-Aa_EU.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_cqs_20",
+      "supplier": "SMC",
+      "part_number": "CQSB20",
+      "name": "CQS compact cylinder tube, bore 20",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/CQS.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_c55_20",
+      "supplier": "SMC",
+      "part_number": "C55B20",
+      "name": "C55 compact cylinder tube, bore 20",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/C55-Aa_EU.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_cqs_25",
+      "supplier": "SMC",
+      "part_number": "CQSB25",
+      "name": "CQS compact cylinder tube, bore 25",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/CQS.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_c55_25",
+      "supplier": "SMC",
+      "part_number": "C55B25",
+      "name": "C55 compact cylinder tube, bore 25",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/C55-Aa_EU.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_c55_32",
+      "supplier": "SMC",
+      "part_number": "C55B32",
+      "name": "C55 compact cylinder tube, bore 32",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/C55-Aa_EU.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_cp96_32",
+      "supplier": "SMC",
+      "part_number": "CP96S-32",
+      "name": "CP96S profile-barrel cylinder, bore 32",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/CP96.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_c55_40",
+      "supplier": "SMC",
+      "part_number": "C55B40",
+      "name": "C55 compact cylinder tube, bore 40",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/C55-Aa_EU.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_cp96_40",
+      "supplier": "SMC",
+      "part_number": "CP96S-40",
+      "name": "CP96S profile-barrel cylinder, bore 40",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/CP96.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_c55_50",
+      "supplier": "SMC",
+      "part_number": "C55B50",
+      "name": "C55 compact cylinder tube, bore 50",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/C55-Aa_EU.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_cp96_50",
+      "supplier": "SMC",
+      "part_number": "CP96S-50",
+      "name": "CP96S profile-barrel cylinder, bore 50",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/CP96.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_c55_63",
+      "supplier": "SMC",
+      "part_number": "C55B63",
+      "name": "C55 compact cylinder tube, bore 63",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/C55-Aa_EU.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_cp96_63",
+      "supplier": "SMC",
+      "part_number": "CP96S-63",
+      "name": "CP96S profile-barrel cylinder, bore 63",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/CP96.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_c55_80",
+      "supplier": "SMC",
+      "part_number": "C55B80",
+      "name": "C55 compact cylinder tube, bore 80",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/C55-Aa_EU.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_cp96_80",
+      "supplier": "SMC",
+      "part_number": "CP96S-80",
+      "name": "CP96S profile-barrel cylinder, bore 80",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/CP96.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_c55_100",
+      "supplier": "SMC",
+      "part_number": "C55B100",
+      "name": "C55 compact cylinder tube, bore 100",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/C55-Aa_EU.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_cp96_100",
+      "supplier": "SMC",
+      "part_number": "CP96S-100",
+      "name": "CP96S profile-barrel cylinder, bore 100",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/CP96.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "smc_cp96_125",
+      "supplier": "SMC",
+      "part_number": "CP96S-125",
+      "name": "CP96S profile-barrel cylinder, bore 125",
+      "kind": "cylinder_barrel",
+      "bore_finish": "hard anodized",
+      "sources": [
+        {
+          "url": "https://static.smc.eu/pdf/CP96.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "SMC catalog specifies hard anodized aluminium alloy cylinder tube."
+    },
+    {
+      "id": "festo_dsbc_32",
+      "supplier": "Festo",
+      "part_number": "DSBC-32",
+      "name": "DSBC profile-barrel cylinder, bore 32",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://airproducts.co.nz/wp-content/uploads/2024/12/DSBC-Cylinders.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "festo_dnc_32",
+      "supplier": "Festo",
+      "part_number": "DNC-32",
+      "name": "DNC profile-barrel cylinder, bore 32",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://www.landefeld.com/shop/media/festo/gruppendatenblaetter/dnc_en.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "festo_dsbc_40",
+      "supplier": "Festo",
+      "part_number": "DSBC-40",
+      "name": "DSBC profile-barrel cylinder, bore 40",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://airproducts.co.nz/wp-content/uploads/2024/12/DSBC-Cylinders.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "festo_dnc_40",
+      "supplier": "Festo",
+      "part_number": "DNC-40",
+      "name": "DNC profile-barrel cylinder, bore 40",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://www.landefeld.com/shop/media/festo/gruppendatenblaetter/dnc_en.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "festo_dsbc_50",
+      "supplier": "Festo",
+      "part_number": "DSBC-50",
+      "name": "DSBC profile-barrel cylinder, bore 50",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://airproducts.co.nz/wp-content/uploads/2024/12/DSBC-Cylinders.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "festo_dnc_50",
+      "supplier": "Festo",
+      "part_number": "DNC-50",
+      "name": "DNC profile-barrel cylinder, bore 50",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://www.landefeld.com/shop/media/festo/gruppendatenblaetter/dnc_en.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "festo_dsbc_63",
+      "supplier": "Festo",
+      "part_number": "DSBC-63",
+      "name": "DSBC profile-barrel cylinder, bore 63",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://airproducts.co.nz/wp-content/uploads/2024/12/DSBC-Cylinders.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "festo_dnc_63",
+      "supplier": "Festo",
+      "part_number": "DNC-63",
+      "name": "DNC profile-barrel cylinder, bore 63",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://www.landefeld.com/shop/media/festo/gruppendatenblaetter/dnc_en.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "festo_dsbc_80",
+      "supplier": "Festo",
+      "part_number": "DSBC-80",
+      "name": "DSBC profile-barrel cylinder, bore 80",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://airproducts.co.nz/wp-content/uploads/2024/12/DSBC-Cylinders.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "festo_dnc_80",
+      "supplier": "Festo",
+      "part_number": "DNC-80",
+      "name": "DNC profile-barrel cylinder, bore 80",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://www.landefeld.com/shop/media/festo/gruppendatenblaetter/dnc_en.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "festo_dsbc_100",
+      "supplier": "Festo",
+      "part_number": "DSBC-100",
+      "name": "DSBC profile-barrel cylinder, bore 100",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://airproducts.co.nz/wp-content/uploads/2024/12/DSBC-Cylinders.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "festo_dnc_100",
+      "supplier": "Festo",
+      "part_number": "DNC-100",
+      "name": "DNC profile-barrel cylinder, bore 100",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://www.landefeld.com/shop/media/festo/gruppendatenblaetter/dnc_en.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "festo_dnc_125",
+      "supplier": "Festo",
+      "part_number": "DNC-125",
+      "name": "DNC profile-barrel cylinder, bore 125",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://www.landefeld.com/shop/media/festo/gruppendatenblaetter/dnc_en.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "festo_dsbc_125",
+      "supplier": "Festo",
+      "part_number": "DSBC-125",
+      "name": "DSBC profile-barrel cylinder, bore 125",
+      "kind": "cylinder_barrel",
+      "bore_finish": "smooth-anodised",
+      "sources": [
+        {
+          "url": "https://airproducts.co.nz/wp-content/uploads/2024/12/DSBC-Cylinders.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Festo datasheet specifies smooth-anodised wrought aluminium alloy barrel."
+    },
+    {
+      "id": "parker_p1d_32",
+      "supplier": "Parker Hannifin",
+      "part_number": "P1D-032",
+      "name": "P1D Standard cylinder barrel, bore 32",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/parker/p1d_iso_series_cylinder.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Parker P1D/P1P catalog specifies anodized aluminium barrel."
+    },
+    {
+      "id": "parker_p1d_40",
+      "supplier": "Parker Hannifin",
+      "part_number": "P1D-040",
+      "name": "P1D Standard cylinder barrel, bore 40",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/parker/p1d_iso_series_cylinder.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Parker P1D/P1P catalog specifies anodized aluminium barrel."
+    },
+    {
+      "id": "parker_p1d_50",
+      "supplier": "Parker Hannifin",
+      "part_number": "P1D-050",
+      "name": "P1D Standard cylinder barrel, bore 50",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/parker/p1d_iso_series_cylinder.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Parker P1D/P1P catalog specifies anodized aluminium barrel."
+    },
+    {
+      "id": "parker_p1d_63",
+      "supplier": "Parker Hannifin",
+      "part_number": "P1D-063",
+      "name": "P1D Standard cylinder barrel, bore 63",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/parker/p1d_iso_series_cylinder.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Parker P1D/P1P catalog specifies anodized aluminium barrel."
+    },
+    {
+      "id": "parker_p1d_80",
+      "supplier": "Parker Hannifin",
+      "part_number": "P1D-080",
+      "name": "P1D Standard cylinder barrel, bore 80",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/parker/p1d_iso_series_cylinder.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Parker P1D/P1P catalog specifies anodized aluminium barrel."
+    },
+    {
+      "id": "parker_p1d_100",
+      "supplier": "Parker Hannifin",
+      "part_number": "P1D-100",
+      "name": "P1D Standard cylinder barrel, bore 100",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/parker/p1d_iso_series_cylinder.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Parker P1D/P1P catalog specifies anodized aluminium barrel."
+    },
+    {
+      "id": "parker_p1d_125",
+      "supplier": "Parker Hannifin",
+      "part_number": "P1D-125",
+      "name": "P1D Standard cylinder barrel, bore 125",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/parker/p1d_iso_series_cylinder.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Parker P1D/P1P catalog specifies anodized aluminium barrel."
+    },
+    {
+      "id": "aventics_cci_16",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "CCI-16",
+      "name": "CCI compact cylinder barrel, bore 16",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/Aventics/AVENTICS_Compact_cylinder_ISO_21287.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_cci_20",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "CCI-20",
+      "name": "CCI compact cylinder barrel, bore 20",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/Aventics/AVENTICS_Compact_cylinder_ISO_21287.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_cci_25",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "CCI-25",
+      "name": "CCI compact cylinder barrel, bore 25",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/Aventics/AVENTICS_Compact_cylinder_ISO_21287.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_pra_32",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "PRA-32",
+      "name": "PRA profile-barrel cylinder, bore 32",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://www.valin.com/sites/default/files/2023/asset/document/aventics-series-pra-profile-cylinders-datasheet.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_cci_32",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "CCI-32",
+      "name": "CCI compact cylinder barrel, bore 32",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/Aventics/AVENTICS_Compact_cylinder_ISO_21287.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_pra_40",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "PRA-40",
+      "name": "PRA profile-barrel cylinder, bore 40",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://www.valin.com/sites/default/files/2023/asset/document/aventics-series-pra-profile-cylinders-datasheet.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_cci_40",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "CCI-40",
+      "name": "CCI compact cylinder barrel, bore 40",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/Aventics/AVENTICS_Compact_cylinder_ISO_21287.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_pra_50",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "PRA-50",
+      "name": "PRA profile-barrel cylinder, bore 50",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://www.valin.com/sites/default/files/2023/asset/document/aventics-series-pra-profile-cylinders-datasheet.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_cci_50",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "CCI-50",
+      "name": "CCI compact cylinder barrel, bore 50",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/Aventics/AVENTICS_Compact_cylinder_ISO_21287.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_pra_63",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "PRA-63",
+      "name": "PRA profile-barrel cylinder, bore 63",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://www.valin.com/sites/default/files/2023/asset/document/aventics-series-pra-profile-cylinders-datasheet.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_cci_63",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "CCI-63",
+      "name": "CCI compact cylinder barrel, bore 63",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/Aventics/AVENTICS_Compact_cylinder_ISO_21287.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_pra_80",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "PRA-80",
+      "name": "PRA profile-barrel cylinder, bore 80",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://www.valin.com/sites/default/files/2023/asset/document/aventics-series-pra-profile-cylinders-datasheet.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_cci_80",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "CCI-80",
+      "name": "CCI compact cylinder barrel, bore 80",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/Aventics/AVENTICS_Compact_cylinder_ISO_21287.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_pra_100",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "PRA-100",
+      "name": "PRA profile-barrel cylinder, bore 100",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://www.valin.com/sites/default/files/2023/asset/document/aventics-series-pra-profile-cylinders-datasheet.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_cci_100",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "CCI-100",
+      "name": "CCI compact cylinder barrel, bore 100",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://docs.pneumatiek.nl/pdf/Aventics/AVENTICS_Compact_cylinder_ISO_21287.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "aventics_pra_125",
+      "supplier": "Aventics (Emerson)",
+      "part_number": "PRA-125",
+      "name": "PRA profile-barrel cylinder, bore 125",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://www.valin.com/sites/default/files/2023/asset/document/aventics-series-pra-profile-cylinders-datasheet.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Aventics PRA/CCI catalog specifies anodized aluminium cylinder tube."
+    },
+    {
+      "id": "norgren_rm92_12",
+      "supplier": "Norgren (IMI)",
+      "part_number": "RM/92012/M",
+      "name": "RM/92000/M short-stroke cylinder body, bore 12",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://punchout.flowtech.co.uk/storage/app/media/TECHSHEETS/TS10361.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_rm92_16",
+      "supplier": "Norgren (IMI)",
+      "part_number": "RM/92016/M",
+      "name": "RM/92000/M short-stroke cylinder body, bore 16",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://punchout.flowtech.co.uk/storage/app/media/TECHSHEETS/TS10361.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_rm92_20",
+      "supplier": "Norgren (IMI)",
+      "part_number": "RM/92020/M",
+      "name": "RM/92000/M short-stroke cylinder body, bore 20",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://punchout.flowtech.co.uk/storage/app/media/TECHSHEETS/TS10361.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_rm92_25",
+      "supplier": "Norgren (IMI)",
+      "part_number": "RM/92025/M",
+      "name": "RM/92000/M short-stroke cylinder body, bore 25",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://punchout.flowtech.co.uk/storage/app/media/TECHSHEETS/TS10361.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_rm92_32",
+      "supplier": "Norgren (IMI)",
+      "part_number": "RM/92032/M",
+      "name": "RM/92000/M short-stroke cylinder body, bore 32",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://punchout.flowtech.co.uk/storage/app/media/TECHSHEETS/TS10361.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_pra182_32",
+      "supplier": "Norgren (IMI)",
+      "part_number": "PRA/182032",
+      "name": "PRA/182000 profile-barrel cylinder, bore 32",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://cdn.norgren.com/pdf/en_1_5_135_PRA_182000.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_pra182_40",
+      "supplier": "Norgren (IMI)",
+      "part_number": "PRA/182040",
+      "name": "PRA/182000 profile-barrel cylinder, bore 40",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://cdn.norgren.com/pdf/en_1_5_135_PRA_182000.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_rm92_40",
+      "supplier": "Norgren (IMI)",
+      "part_number": "RM/92040/M",
+      "name": "RM/92000/M short-stroke cylinder body, bore 40",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://punchout.flowtech.co.uk/storage/app/media/TECHSHEETS/TS10361.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_rm92_50",
+      "supplier": "Norgren (IMI)",
+      "part_number": "RM/92050/M",
+      "name": "RM/92000/M short-stroke cylinder body, bore 50",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://punchout.flowtech.co.uk/storage/app/media/TECHSHEETS/TS10361.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_pra182_50",
+      "supplier": "Norgren (IMI)",
+      "part_number": "PRA/182050",
+      "name": "PRA/182000 profile-barrel cylinder, bore 50",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://cdn.norgren.com/pdf/en_1_5_135_PRA_182000.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_pra182_63",
+      "supplier": "Norgren (IMI)",
+      "part_number": "PRA/182063",
+      "name": "PRA/182000 profile-barrel cylinder, bore 63",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://cdn.norgren.com/pdf/en_1_5_135_PRA_182000.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_rm92_63",
+      "supplier": "Norgren (IMI)",
+      "part_number": "RM/92063/M",
+      "name": "RM/92000/M short-stroke cylinder body, bore 63",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://punchout.flowtech.co.uk/storage/app/media/TECHSHEETS/TS10361.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_rm92_80",
+      "supplier": "Norgren (IMI)",
+      "part_number": "RM/92080/M",
+      "name": "RM/92000/M short-stroke cylinder body, bore 80",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://punchout.flowtech.co.uk/storage/app/media/TECHSHEETS/TS10361.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_pra182_80",
+      "supplier": "Norgren (IMI)",
+      "part_number": "PRA/182080",
+      "name": "PRA/182000 profile-barrel cylinder, bore 80",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://cdn.norgren.com/pdf/en_1_5_135_PRA_182000.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_pra182_100",
+      "supplier": "Norgren (IMI)",
+      "part_number": "PRA/182100",
+      "name": "PRA/182000 profile-barrel cylinder, bore 100",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://cdn.norgren.com/pdf/en_1_5_135_PRA_182000.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_rm92_100",
+      "supplier": "Norgren (IMI)",
+      "part_number": "RM/92100/M",
+      "name": "RM/92000/M short-stroke cylinder body, bore 100",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://punchout.flowtech.co.uk/storage/app/media/TECHSHEETS/TS10361.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "norgren_pra182_125",
+      "supplier": "Norgren (IMI)",
+      "part_number": "PRA/182125",
+      "name": "PRA/182000 profile-barrel cylinder, bore 125",
+      "kind": "cylinder_barrel",
+      "bore_finish": "anodized",
+      "sources": [
+        {
+          "url": "https://cdn.norgren.com/pdf/en_1_5_135_PRA_182000.pdf",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "IMI Norgren PRA/182 and RM/92 catalogs specify anodized aluminium barrel."
+    },
+    {
+      "id": "airtac_sai_32",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SAI32",
+      "name": "ISO 15552 profile cylinder barrel SAI/SI, bore 32",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 46.5,
+      "outer_h_mm": 46.5,
+      "bore_mm": 32.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M6",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 32.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SAI series (successor to SI) ISO 15552 extruded aluminium profile barrel with sensor grooves; E=outer width, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_sai_40",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SAI40",
+      "name": "ISO 15552 profile cylinder barrel SAI/SI, bore 40",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 54.0,
+      "outer_h_mm": 54.0,
+      "bore_mm": 40.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M6",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 38.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SAI series (successor to SI) ISO 15552 extruded aluminium profile barrel with sensor grooves; E=outer width, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_sai_50",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SAI50",
+      "name": "ISO 15552 profile cylinder barrel SAI/SI, bore 50",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 65.0,
+      "outer_h_mm": 65.0,
+      "bore_mm": 50.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M8",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 46.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SAI series (successor to SI) ISO 15552 extruded aluminium profile barrel with sensor grooves; E=outer width, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_sai_63",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SAI63",
+      "name": "ISO 15552 profile cylinder barrel SAI/SI, bore 63",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 75.0,
+      "outer_h_mm": 75.0,
+      "bore_mm": 63.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M8",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 56.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SAI series (successor to SI) ISO 15552 extruded aluminium profile barrel with sensor grooves; E=outer width, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_sai_80",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SAI80",
+      "name": "ISO 15552 profile cylinder barrel SAI/SI, bore 80",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 93.0,
+      "outer_h_mm": 93.0,
+      "bore_mm": 80.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M10",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 72.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SAI series (successor to SI) ISO 15552 extruded aluminium profile barrel with sensor grooves; E=outer width, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_sai_100",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SAI100",
+      "name": "ISO 15552 profile cylinder barrel SAI/SI, bore 100",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 110.0,
+      "outer_h_mm": 110.0,
+      "bore_mm": 100.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M10",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 89.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SAI series (successor to SI) ISO 15552 extruded aluminium profile barrel with sensor grooves; E=outer width, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_sai_125",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SAI125",
+      "name": "ISO 15552 profile cylinder barrel SAI/SI, bore 125",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 134.0,
+      "outer_h_mm": 134.0,
+      "bore_mm": 125.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M12",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 110.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/iso-15552-cylinder-sai-series-445.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SAI series (successor to SI) ISO 15552 extruded aluminium profile barrel with sensor grooves; E=outer width, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_su_32",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SU32",
+      "name": "ISO 15552 mickey-mouse cylinder barrel SU/SAU, bore 32",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 47.0,
+      "outer_h_mm": 47.0,
+      "bore_mm": 32.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M6",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 32.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SU/SAU ISO 15552 extruded aluminium mickey-mouse cylinder barrel; B=outer span, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_su_40",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SU40",
+      "name": "ISO 15552 mickey-mouse cylinder barrel SU/SAU, bore 40",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 53.0,
+      "outer_h_mm": 53.0,
+      "bore_mm": 40.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M6",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 38.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SU/SAU ISO 15552 extruded aluminium mickey-mouse cylinder barrel; B=outer span, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_su_50",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SU50",
+      "name": "ISO 15552 mickey-mouse cylinder barrel SU/SAU, bore 50",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 65.0,
+      "outer_h_mm": 65.0,
+      "bore_mm": 50.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M8",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 46.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SU/SAU ISO 15552 extruded aluminium mickey-mouse cylinder barrel; B=outer span, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_su_63",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SU63",
+      "name": "ISO 15552 mickey-mouse cylinder barrel SU/SAU, bore 63",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 75.0,
+      "outer_h_mm": 75.0,
+      "bore_mm": 63.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M8",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 56.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SU/SAU ISO 15552 extruded aluminium mickey-mouse cylinder barrel; B=outer span, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_su_80",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SU80",
+      "name": "ISO 15552 mickey-mouse cylinder barrel SU/SAU, bore 80",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 94.0,
+      "outer_h_mm": 94.0,
+      "bore_mm": 80.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M10",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 72.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SU/SAU ISO 15552 extruded aluminium mickey-mouse cylinder barrel; B=outer span, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_su_100",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SU100",
+      "name": "ISO 15552 mickey-mouse cylinder barrel SU/SAU, bore 100",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 112.0,
+      "outer_h_mm": 112.0,
+      "bore_mm": 100.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M10",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 89.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SU/SAU ISO 15552 extruded aluminium mickey-mouse cylinder barrel; B=outer span, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_su_125",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SU125",
+      "name": "ISO 15552 mickey-mouse cylinder barrel SU/SAU, bore 125",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 136.0,
+      "outer_h_mm": 136.0,
+      "bore_mm": 125.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M12",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 110.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/si-series-cylinder-447.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SU/SAU ISO 15552 extruded aluminium mickey-mouse cylinder barrel; B=outer span, TG=mounting hole pitch."
+    },
+    {
+      "id": "airtac_sda_12",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SDA12",
+      "name": "Compact cylinder barrel SDA, bore 12",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 25.0,
+      "outer_h_mm": 27.0,
+      "bore_mm": 12.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M3",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SDA compact extruded aluminium cylinder barrel; B=square body width, BA=envelope over port/sensor face."
+    },
+    {
+      "id": "airtac_sda_16",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SDA16",
+      "name": "Compact cylinder barrel SDA, bore 16",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 29.0,
+      "outer_h_mm": 31.0,
+      "bore_mm": 16.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M3",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SDA compact extruded aluminium cylinder barrel; B=square body width, BA=envelope over port/sensor face."
+    },
+    {
+      "id": "airtac_sda_20",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SDA20",
+      "name": "Compact cylinder barrel SDA, bore 20",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 34.0,
+      "outer_h_mm": 36.0,
+      "bore_mm": 20.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M4",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SDA compact extruded aluminium cylinder barrel; B=square body width, BA=envelope over port/sensor face."
+    },
+    {
+      "id": "airtac_sda_25",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SDA25",
+      "name": "Compact cylinder barrel SDA, bore 25",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 40.0,
+      "outer_h_mm": 42.0,
+      "bore_mm": 25.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M5",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SDA compact extruded aluminium cylinder barrel; B=square body width, BA=envelope over port/sensor face."
+    },
+    {
+      "id": "airtac_sda_32",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SDA32",
+      "name": "Compact cylinder barrel SDA, bore 32",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 44.0,
+      "outer_h_mm": 50.0,
+      "bore_mm": 32.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M6",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SDA compact extruded aluminium cylinder barrel; B=square body width, BA=envelope over port/sensor face."
+    },
+    {
+      "id": "airtac_sda_40",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SDA40",
+      "name": "Compact cylinder barrel SDA, bore 40",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 52.0,
+      "outer_h_mm": 58.5,
+      "bore_mm": 40.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M8",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SDA compact extruded aluminium cylinder barrel; B=square body width, BA=envelope over port/sensor face."
+    },
+    {
+      "id": "airtac_sda_50",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SDA50",
+      "name": "Compact cylinder barrel SDA, bore 50",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 62.0,
+      "outer_h_mm": 71.5,
+      "bore_mm": 50.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M10",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SDA compact extruded aluminium cylinder barrel; B=square body width, BA=envelope over port/sensor face."
+    },
+    {
+      "id": "airtac_sda_63",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SDA63",
+      "name": "Compact cylinder barrel SDA, bore 63",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 75.0,
+      "outer_h_mm": 84.5,
+      "bore_mm": 63.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M10",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SDA compact extruded aluminium cylinder barrel; B=square body width, BA=envelope over port/sensor face."
+    },
+    {
+      "id": "airtac_sda_80",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SDA80",
+      "name": "Compact cylinder barrel SDA, bore 80",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 94.0,
+      "outer_h_mm": 104.0,
+      "bore_mm": 80.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M14",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SDA compact extruded aluminium cylinder barrel; B=square body width, BA=envelope over port/sensor face."
+    },
+    {
+      "id": "airtac_sda_100",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "SDA100",
+      "name": "Compact cylinder barrel SDA, bore 100",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 114.0,
+      "outer_h_mm": 124.0,
+      "bore_mm": 100.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M18",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/en/product/sda-compact-cylinder-487.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "AirTAC SDA compact extruded aluminium cylinder barrel; B=square body width, BA=envelope over port/sensor face."
+    },
+    {
+      "id": "airtac_ace_20",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "ACE20",
+      "name": "ISO 21287 compact cylinder barrel ACE, bore 20",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 21287",
+      "outer_w_mm": 28.0,
+      "outer_h_mm": 28.0,
+      "bore_mm": 20.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 22.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC ACE ISO 21287 compact extruded aluminium cylinder barrel; B=outer width, JB=ISO 21287 mounting bolt pitch."
+    },
+    {
+      "id": "airtac_ace_25",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "ACE25",
+      "name": "ISO 21287 compact cylinder barrel ACE, bore 25",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 21287",
+      "outer_w_mm": 32.5,
+      "outer_h_mm": 32.5,
+      "bore_mm": 25.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 26.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC ACE ISO 21287 compact extruded aluminium cylinder barrel; B=outer width, JB=ISO 21287 mounting bolt pitch."
+    },
+    {
+      "id": "airtac_ace_32",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "ACE32",
+      "name": "ISO 21287 compact cylinder barrel ACE, bore 32",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 21287",
+      "outer_w_mm": 40.0,
+      "outer_h_mm": 40.0,
+      "bore_mm": 32.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 32.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC ACE ISO 21287 compact extruded aluminium cylinder barrel; B=outer width, JB=ISO 21287 mounting bolt pitch."
+    },
+    {
+      "id": "airtac_ace_40",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "ACE40",
+      "name": "ISO 21287 compact cylinder barrel ACE, bore 40",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 21287",
+      "outer_w_mm": 48.0,
+      "outer_h_mm": 48.0,
+      "bore_mm": 40.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 38.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC ACE ISO 21287 compact extruded aluminium cylinder barrel; B=outer width, JB=ISO 21287 mounting bolt pitch."
+    },
+    {
+      "id": "airtac_ace_50",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "ACE50",
+      "name": "ISO 21287 compact cylinder barrel ACE, bore 50",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 21287",
+      "outer_w_mm": 58.0,
+      "outer_h_mm": 58.0,
+      "bore_mm": 50.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 46.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC ACE ISO 21287 compact extruded aluminium cylinder barrel; B=outer width, JB=ISO 21287 mounting bolt pitch."
+    },
+    {
+      "id": "airtac_ace_63",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "ACE63",
+      "name": "ISO 21287 compact cylinder barrel ACE, bore 63",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 21287",
+      "outer_w_mm": 75.5,
+      "outer_h_mm": 75.5,
+      "bore_mm": 63.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 56.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC ACE ISO 21287 compact extruded aluminium cylinder barrel; B=outer width, JB=ISO 21287 mounting bolt pitch."
+    },
+    {
+      "id": "airtac_ace_80",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "ACE80",
+      "name": "ISO 21287 compact cylinder barrel ACE, bore 80",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 21287",
+      "outer_w_mm": 93.0,
+      "outer_h_mm": 93.0,
+      "bore_mm": 80.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 72.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC ACE ISO 21287 compact extruded aluminium cylinder barrel; B=outer width, JB=ISO 21287 mounting bolt pitch."
+    },
+    {
+      "id": "airtac_ace_100",
+      "supplier": "AirTAC",
+      "maker": "AirTAC International Group",
+      "seller_role": "maker",
+      "part_number": "ACE100",
+      "name": "ISO 21287 compact cylinder barrel ACE, bore 100",
+      "country": "TW",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 21287",
+      "outer_w_mm": 110.0,
+      "outer_h_mm": 110.0,
+      "bore_mm": 100.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 89.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "US",
+        "EU",
+        "CN",
+        "TW",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://global.airtac.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://global.airtac.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "AirTAC ACE ISO 21287 compact extruded aluminium cylinder barrel; B=outer width, JB=ISO 21287 mounting bolt pitch."
+    },
+    {
+      "id": "camozzi_61_32",
+      "supplier": "Camozzi Automation",
+      "maker": "Camozzi Automation S.p.A.",
+      "seller_role": "maker",
+      "part_number": "61M2P032",
+      "name": "Series 61 ISO 15552 aluminium profile barrel, bore 32",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 46.0,
+      "outer_h_mm": 46.0,
+      "bore_mm": 32.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M6",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 32.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.camozzi.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.camozzi.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Camozzi Series 61 ISO 15552 anodized aluminium profile barrel with internal tie-rods and sensor grooves; E=outer square width, TG=tie-rod pitch, RT=end-cap thread."
+    },
+    {
+      "id": "camozzi_61_40",
+      "supplier": "Camozzi Automation",
+      "maker": "Camozzi Automation S.p.A.",
+      "seller_role": "maker",
+      "part_number": "61M2P040",
+      "name": "Series 61 ISO 15552 aluminium profile barrel, bore 40",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 55.0,
+      "outer_h_mm": 55.0,
+      "bore_mm": 40.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M6",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 38.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.camozzi.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.camozzi.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Camozzi Series 61 ISO 15552 anodized aluminium profile barrel with internal tie-rods and sensor grooves; E=outer square width, TG=tie-rod pitch, RT=end-cap thread."
+    },
+    {
+      "id": "camozzi_61_50",
+      "supplier": "Camozzi Automation",
+      "maker": "Camozzi Automation S.p.A.",
+      "seller_role": "maker",
+      "part_number": "61M2P050",
+      "name": "Series 61 ISO 15552 aluminium profile barrel, bore 50",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 64.5,
+      "outer_h_mm": 64.5,
+      "bore_mm": 50.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M8",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 46.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.camozzi.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.camozzi.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Camozzi Series 61 ISO 15552 anodized aluminium profile barrel with internal tie-rods and sensor grooves; E=outer square width, TG=tie-rod pitch, RT=end-cap thread."
+    },
+    {
+      "id": "camozzi_61_63",
+      "supplier": "Camozzi Automation",
+      "maker": "Camozzi Automation S.p.A.",
+      "seller_role": "maker",
+      "part_number": "61M2P063",
+      "name": "Series 61 ISO 15552 aluminium profile barrel, bore 63",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 75.0,
+      "outer_h_mm": 75.0,
+      "bore_mm": 63.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M8",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 56.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.camozzi.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.camozzi.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Camozzi Series 61 ISO 15552 anodized aluminium profile barrel with internal tie-rods and sensor grooves; E=outer square width, TG=tie-rod pitch, RT=end-cap thread."
+    },
+    {
+      "id": "camozzi_61_80",
+      "supplier": "Camozzi Automation",
+      "maker": "Camozzi Automation S.p.A.",
+      "seller_role": "maker",
+      "part_number": "61M2P080",
+      "name": "Series 61 ISO 15552 aluminium profile barrel, bore 80",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 93.0,
+      "outer_h_mm": 93.0,
+      "bore_mm": 80.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M10",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 72.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.camozzi.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.camozzi.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Camozzi Series 61 ISO 15552 anodized aluminium profile barrel with internal tie-rods and sensor grooves; E=outer square width, TG=tie-rod pitch, RT=end-cap thread."
+    },
+    {
+      "id": "camozzi_61_100",
+      "supplier": "Camozzi Automation",
+      "maker": "Camozzi Automation S.p.A.",
+      "seller_role": "maker",
+      "part_number": "61M2P100",
+      "name": "Series 61 ISO 15552 aluminium profile barrel, bore 100",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 110.0,
+      "outer_h_mm": 110.0,
+      "bore_mm": 100.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M10",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 89.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.camozzi.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.camozzi.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Camozzi Series 61 ISO 15552 anodized aluminium profile barrel with internal tie-rods and sensor grooves; E=outer square width, TG=tie-rod pitch, RT=end-cap thread."
+    },
+    {
+      "id": "camozzi_61_125",
+      "supplier": "Camozzi Automation",
+      "maker": "Camozzi Automation S.p.A.",
+      "seller_role": "maker",
+      "part_number": "61M2P125",
+      "name": "Series 61 ISO 15552 aluminium profile barrel, bore 125",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 135.0,
+      "outer_h_mm": 135.0,
+      "bore_mm": 125.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M12",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 110.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.camozzi.com/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.camozzi.com/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Camozzi Series 61 ISO 15552 anodized aluminium profile barrel with internal tie-rods and sensor grooves; E=outer square width, TG=tie-rod pitch, RT=end-cap thread."
+    },
+    {
+      "id": "metalwork_s3_32",
+      "supplier": "Metal Work Pneumatic",
+      "maker": "Metal Work S.p.A.",
+      "seller_role": "maker",
+      "part_number": "W101032",
+      "name": "Series 3 ISO 15552 aluminium profile barrel, bore 32",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 46.0,
+      "outer_h_mm": 46.0,
+      "bore_mm": 32.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M6",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 32.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Metal Work Series 3 ISO 15552 extruded aluminium profile barrel with two T-slots on port face and three smooth faces; E=head/barrel width, TG=ISO pitch, RT=head screw thread."
+    },
+    {
+      "id": "metalwork_s3_40",
+      "supplier": "Metal Work Pneumatic",
+      "maker": "Metal Work S.p.A.",
+      "seller_role": "maker",
+      "part_number": "W101040",
+      "name": "Series 3 ISO 15552 aluminium profile barrel, bore 40",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 54.0,
+      "outer_h_mm": 54.0,
+      "bore_mm": 40.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M6",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 38.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Metal Work Series 3 ISO 15552 extruded aluminium profile barrel with two T-slots on port face and three smooth faces; E=head/barrel width, TG=ISO pitch, RT=head screw thread."
+    },
+    {
+      "id": "metalwork_s3_50",
+      "supplier": "Metal Work Pneumatic",
+      "maker": "Metal Work S.p.A.",
+      "seller_role": "maker",
+      "part_number": "W101050",
+      "name": "Series 3 ISO 15552 aluminium profile barrel, bore 50",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 64.5,
+      "outer_h_mm": 64.5,
+      "bore_mm": 50.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M8",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 46.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Metal Work Series 3 ISO 15552 extruded aluminium profile barrel with two T-slots on port face and three smooth faces; E=head/barrel width, TG=ISO pitch, RT=head screw thread."
+    },
+    {
+      "id": "metalwork_s3_63",
+      "supplier": "Metal Work Pneumatic",
+      "maker": "Metal Work S.p.A.",
+      "seller_role": "maker",
+      "part_number": "W101063",
+      "name": "Series 3 ISO 15552 aluminium profile barrel, bore 63",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 75.5,
+      "outer_h_mm": 75.5,
+      "bore_mm": 63.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M8",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 56.5,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Metal Work Series 3 ISO 15552 extruded aluminium profile barrel with two T-slots on port face and three smooth faces; E=head/barrel width, TG=ISO pitch, RT=head screw thread."
+    },
+    {
+      "id": "metalwork_s3_80",
+      "supplier": "Metal Work Pneumatic",
+      "maker": "Metal Work S.p.A.",
+      "seller_role": "maker",
+      "part_number": "W101080",
+      "name": "Series 3 ISO 15552 aluminium profile barrel, bore 80",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 94.0,
+      "outer_h_mm": 94.0,
+      "bore_mm": 80.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M10",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 72.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Metal Work Series 3 ISO 15552 extruded aluminium profile barrel with two T-slots on port face and three smooth faces; E=head/barrel width, TG=ISO pitch, RT=head screw thread."
+    },
+    {
+      "id": "metalwork_s3_100",
+      "supplier": "Metal Work Pneumatic",
+      "maker": "Metal Work S.p.A.",
+      "seller_role": "maker",
+      "part_number": "W101100",
+      "name": "Series 3 ISO 15552 aluminium profile barrel, bore 100",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 111.0,
+      "outer_h_mm": 111.0,
+      "bore_mm": 100.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M10",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 89.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Metal Work Series 3 ISO 15552 extruded aluminium profile barrel with two T-slots on port face and three smooth faces; E=head/barrel width, TG=ISO pitch, RT=head screw thread."
+    },
+    {
+      "id": "metalwork_s3_125",
+      "supplier": "Metal Work Pneumatic",
+      "maker": "Metal Work S.p.A.",
+      "seller_role": "maker",
+      "part_number": "W101125",
+      "name": "Series 3 ISO 15552 aluminium profile barrel, bore 125",
+      "country": "IT",
+      "kind": "cylinder_barrel",
+      "standard": "ISO 15552",
+      "outer_w_mm": 135.0,
+      "outer_h_mm": 135.0,
+      "bore_mm": 125.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M12",
+      "corner_hole_type": "threaded",
+      "corner_hole_pitch_mm": 110.0,
+      "bore_finish": "anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.metalwork.it/web/guest/catalogue/actuators/cylinders/cylinders-series-iso-15552/cylinder-series-iso-15552-series-3-configurator",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_pitch_mm": 0
+      },
+      "flags": [],
+      "notes": "Metal Work Series 3 ISO 15552 extruded aluminium profile barrel with two T-slots on port face and three smooth faces; E=head/barrel width, TG=ISO pitch, RT=head screw thread."
+    },
+    {
+      "id": "ckd_ssd2_12",
+      "supplier": "CKD Corporation",
+      "maker": "CKD Corporation",
+      "seller_role": "maker",
+      "part_number": "SSD2-12",
+      "name": "Compact cylinder barrel SSD2, bore 12",
+      "country": "JP",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 25.0,
+      "outer_h_mm": 25.0,
+      "bore_mm": 12.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M4",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "JP",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_d_mm": 0
+      },
+      "flags": [],
+      "notes": "CKD SSD2 square extruded aluminium compact cylinder body with switch grooves on 3 faces (bore 12-16) or 4 faces (bore 20-100); F=square body width.",
+      "corner_hole_d_mm": 3.5
+    },
+    {
+      "id": "ckd_ssd2_16",
+      "supplier": "CKD Corporation",
+      "maker": "CKD Corporation",
+      "seller_role": "maker",
+      "part_number": "SSD2-16",
+      "name": "Compact cylinder barrel SSD2, bore 16",
+      "country": "JP",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 29.0,
+      "outer_h_mm": 29.0,
+      "bore_mm": 16.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M4",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "JP",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_d_mm": 0
+      },
+      "flags": [],
+      "notes": "CKD SSD2 square extruded aluminium compact cylinder body with switch grooves on 3 faces (bore 12-16) or 4 faces (bore 20-100); F=square body width.",
+      "corner_hole_d_mm": 3.5
+    },
+    {
+      "id": "ckd_ssd2_20",
+      "supplier": "CKD Corporation",
+      "maker": "CKD Corporation",
+      "seller_role": "maker",
+      "part_number": "SSD2-20",
+      "name": "Compact cylinder barrel SSD2, bore 20",
+      "country": "JP",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 36.0,
+      "outer_h_mm": 36.0,
+      "bore_mm": 20.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M6",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "JP",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_d_mm": 0
+      },
+      "flags": [],
+      "notes": "CKD SSD2 square extruded aluminium compact cylinder body with switch grooves on 3 faces (bore 12-16) or 4 faces (bore 20-100); F=square body width.",
+      "corner_hole_d_mm": 5.5
+    },
+    {
+      "id": "ckd_ssd2_25",
+      "supplier": "CKD Corporation",
+      "maker": "CKD Corporation",
+      "seller_role": "maker",
+      "part_number": "SSD2-25",
+      "name": "Compact cylinder barrel SSD2, bore 25",
+      "country": "JP",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 40.0,
+      "outer_h_mm": 40.0,
+      "bore_mm": 25.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M6",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "JP",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_d_mm": 0
+      },
+      "flags": [],
+      "notes": "CKD SSD2 square extruded aluminium compact cylinder body with switch grooves on 3 faces (bore 12-16) or 4 faces (bore 20-100); F=square body width.",
+      "corner_hole_d_mm": 5.5
+    },
+    {
+      "id": "ckd_ssd2_32",
+      "supplier": "CKD Corporation",
+      "maker": "CKD Corporation",
+      "seller_role": "maker",
+      "part_number": "SSD2-32",
+      "name": "Compact cylinder barrel SSD2, bore 32",
+      "country": "JP",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 45.0,
+      "outer_h_mm": 45.0,
+      "bore_mm": 32.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M6",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "JP",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0,
+        "corner_hole_d_mm": 0
+      },
+      "flags": [],
+      "notes": "CKD SSD2 square extruded aluminium compact cylinder body with switch grooves on 3 faces (bore 12-16) or 4 faces (bore 20-100); F=square body width.",
+      "corner_hole_d_mm": 5.5
+    },
+    {
+      "id": "ckd_ssd2_40",
+      "supplier": "CKD Corporation",
+      "maker": "CKD Corporation",
+      "seller_role": "maker",
+      "part_number": "SSD2-40",
+      "name": "Compact cylinder barrel SSD2, bore 40",
+      "country": "JP",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 52.0,
+      "outer_h_mm": 52.0,
+      "bore_mm": 40.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M6",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "JP",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "CKD SSD2 square extruded aluminium compact cylinder body with switch grooves on 3 faces (bore 12-16) or 4 faces (bore 20-100); F=square body width."
+    },
+    {
+      "id": "ckd_ssd2_50",
+      "supplier": "CKD Corporation",
+      "maker": "CKD Corporation",
+      "seller_role": "maker",
+      "part_number": "SSD2-50",
+      "name": "Compact cylinder barrel SSD2, bore 50",
+      "country": "JP",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 64.0,
+      "outer_h_mm": 64.0,
+      "bore_mm": 50.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M8",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "JP",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "CKD SSD2 square extruded aluminium compact cylinder body with switch grooves on 3 faces (bore 12-16) or 4 faces (bore 20-100); F=square body width."
+    },
+    {
+      "id": "ckd_ssd2_63",
+      "supplier": "CKD Corporation",
+      "maker": "CKD Corporation",
+      "seller_role": "maker",
+      "part_number": "SSD2-63",
+      "name": "Compact cylinder barrel SSD2, bore 63",
+      "country": "JP",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 77.0,
+      "outer_h_mm": 77.0,
+      "bore_mm": 63.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M10",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "JP",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "CKD SSD2 square extruded aluminium compact cylinder body with switch grooves on 3 faces (bore 12-16) or 4 faces (bore 20-100); F=square body width."
+    },
+    {
+      "id": "ckd_ssd2_80",
+      "supplier": "CKD Corporation",
+      "maker": "CKD Corporation",
+      "seller_role": "maker",
+      "part_number": "SSD2-80",
+      "name": "Compact cylinder barrel SSD2, bore 80",
+      "country": "JP",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 98.0,
+      "outer_h_mm": 98.0,
+      "bore_mm": 80.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M10",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "JP",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "CKD SSD2 square extruded aluminium compact cylinder body with switch grooves on 3 faces (bore 12-16) or 4 faces (bore 20-100); F=square body width."
+    },
+    {
+      "id": "ckd_ssd2_100",
+      "supplier": "CKD Corporation",
+      "maker": "CKD Corporation",
+      "seller_role": "maker",
+      "part_number": "SSD2-100",
+      "name": "Compact cylinder barrel SSD2, bore 100",
+      "country": "JP",
+      "kind": "cylinder_barrel",
+      "standard": null,
+      "outer_w_mm": 117.0,
+      "outer_h_mm": 117.0,
+      "bore_mm": 100.0,
+      "bore_shape": "round",
+      "corner_holes": 4,
+      "corner_thread": "M12",
+      "corner_hole_type": "clearance",
+      "bore_finish": "hard anodized",
+      "purchase_route": "distributor",
+      "ship_region": [
+        "JP",
+        "US",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.ckd.co.jp/kiki/en/product/compact-cylinder-ssd2",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "bore_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "CKD SSD2 square extruded aluminium compact cylinder body with switch grooves on 3 faces (bore 12-16) or 4 faces (bore 20-100); F=square body width."
+    },
+    {
+      "id": "bud_exn_23350",
+      "supplier": "Bud Industries",
+      "maker": "Bud Industries, Inc.",
+      "seller_role": "maker",
+      "part_number": "EXN-23350..23352",
+      "name": "EXN extruded aluminium enclosure profile 68.7x35.2 mm",
+      "country": "US",
+      "kind": "corner_hole_structural",
+      "standard": null,
+      "outer_w_mm": 68.7,
+      "outer_h_mm": 35.2,
+      "bore_shape": "rect",
+      "corner_holes": 4,
+      "corner_hole_type": "screw_channel",
+      "alloy": "6063",
+      "lengths_mm": [
+        49.0,
+        89.0,
+        129.0
+      ],
+      "cut_to_length": false,
+      "purchase_route": "credit_card",
+      "ship_region": [
+        "US",
+        "CA",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.budind.com/product/extruded-aluminum-enclosure-black-exn-23350-bk/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.budind.com/product/extruded-aluminum-enclosure-black-exn-23350-bk/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://www.budind.com/series/exn-series-extrudus-aluminum-enclosure/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "Bud Industries EXN IP66 extruded AL6063 aluminium enclosure with 4 corner screw channels and internal PCB guide slots; sold by credit card at DigiKey/Mouser/Newark."
+    },
+    {
+      "id": "bud_exn_23353",
+      "supplier": "Bud Industries",
+      "maker": "Bud Industries, Inc.",
+      "seller_role": "maker",
+      "part_number": "EXN-23353..23355",
+      "name": "EXN extruded aluminium enclosure profile 113.7x35.2 mm",
+      "country": "US",
+      "kind": "corner_hole_structural",
+      "standard": null,
+      "outer_w_mm": 113.7,
+      "outer_h_mm": 35.2,
+      "bore_shape": "rect",
+      "corner_holes": 4,
+      "corner_hole_type": "screw_channel",
+      "alloy": "6063",
+      "lengths_mm": [
+        69.0,
+        119.1,
+        169.0
+      ],
+      "cut_to_length": false,
+      "purchase_route": "credit_card",
+      "ship_region": [
+        "US",
+        "CA",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.budind.com/series/exn-series-extrudus-aluminum-enclosure/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.budind.com/series/exn-series-extrudus-aluminum-enclosure/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://www.budind.com/series/exn-series-extrudus-aluminum-enclosure/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "Bud Industries EXN IP66 extruded AL6063 aluminium enclosure with 4 corner screw channels and internal PCB guide slots; sold by credit card at DigiKey/Mouser/Newark."
+    },
+    {
+      "id": "bud_exn_23356",
+      "supplier": "Bud Industries",
+      "maker": "Bud Industries, Inc.",
+      "seller_role": "maker",
+      "part_number": "EXN-23356..23358",
+      "name": "EXN extruded aluminium enclosure profile 146.6x40.4 mm",
+      "country": "US",
+      "kind": "corner_hole_structural",
+      "standard": null,
+      "outer_w_mm": 146.6,
+      "outer_h_mm": 40.4,
+      "bore_shape": "rect",
+      "corner_holes": 4,
+      "corner_hole_type": "screw_channel",
+      "alloy": "6063",
+      "lengths_mm": [
+        93.5,
+        113.0,
+        160.0
+      ],
+      "cut_to_length": false,
+      "purchase_route": "credit_card",
+      "ship_region": [
+        "US",
+        "CA",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.budind.com/series/exn-series-extrudus-aluminum-enclosure/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.budind.com/series/exn-series-extrudus-aluminum-enclosure/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://www.budind.com/series/exn-series-extrudus-aluminum-enclosure/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "Bud Industries EXN IP66 extruded AL6063 aluminium enclosure with 4 corner screw channels and internal PCB guide slots; sold by credit card at DigiKey/Mouser/Newark."
+    },
+    {
+      "id": "bud_exn_23359",
+      "supplier": "Bud Industries",
+      "maker": "Bud Industries, Inc.",
+      "seller_role": "maker",
+      "part_number": "EXN-23359..23362",
+      "name": "EXN extruded aluminium enclosure profile 146.6x41.6 mm",
+      "country": "US",
+      "kind": "corner_hole_structural",
+      "standard": null,
+      "outer_w_mm": 146.6,
+      "outer_h_mm": 41.6,
+      "bore_shape": "rect",
+      "corner_holes": 4,
+      "corner_hole_type": "screw_channel",
+      "alloy": "6063",
+      "lengths_mm": [
+        89.0,
+        129.0,
+        169.0,
+        209.0
+      ],
+      "cut_to_length": false,
+      "purchase_route": "credit_card",
+      "ship_region": [
+        "US",
+        "CA",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.budind.com/series/exn-series-extrudus-aluminum-enclosure/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.budind.com/series/exn-series-extrudus-aluminum-enclosure/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://www.budind.com/series/exn-series-extrudus-aluminum-enclosure/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "Bud Industries EXN IP66 extruded AL6063 aluminium enclosure with 4 corner screw channels and internal PCB guide slots; sold by credit card at DigiKey/Mouser/Newark."
+    },
+    {
+      "id": "bud_exn_23363",
+      "supplier": "Bud Industries",
+      "maker": "Bud Industries, Inc.",
+      "seller_role": "maker",
+      "part_number": "EXN-23363..23366",
+      "name": "EXN extruded aluminium enclosure profile 177.7x61.1 mm",
+      "country": "US",
+      "kind": "corner_hole_structural",
+      "standard": null,
+      "outer_w_mm": 177.7,
+      "outer_h_mm": 61.1,
+      "bore_shape": "rect",
+      "corner_holes": 4,
+      "corner_hole_type": "screw_channel",
+      "alloy": "6063",
+      "lengths_mm": [
+        89.0,
+        149.4,
+        170.0,
+        209.0
+      ],
+      "cut_to_length": false,
+      "purchase_route": "credit_card",
+      "ship_region": [
+        "US",
+        "CA",
+        "EU",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://www.budind.com/product/extruded-aluminum-enclosure-black-with-plastic-cover-exn-23363-bkp/",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://www.budind.com/product/extruded-aluminum-enclosure-black-with-plastic-cover-exn-23363-bkp/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://www.budind.com/series/exn-series-extrudus-aluminum-enclosure/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "Bud Industries EXN IP66 extruded AL6063 aluminium enclosure with 4 corner screw channels and internal PCB guide slots; sold by credit card at DigiKey/Mouser/Newark."
+    },
+    {
+      "id": "lincolnbinns_ecase_a",
+      "supplier": "Lincoln Binns",
+      "maker": "Lincoln Binns Ltd",
+      "seller_role": "maker",
+      "part_number": "E-Case A (EAS)",
+      "name": "E-Case A extruded aluminium enclosure 63.5x30.0 mm",
+      "country": "GB",
+      "kind": "corner_hole_structural",
+      "standard": null,
+      "outer_w_mm": 63.5,
+      "outer_h_mm": 30.0,
+      "bore_shape": "rect",
+      "corner_holes": 4,
+      "corner_hole_type": "screw_channel",
+      "alloy": "6063",
+      "temper": "T6",
+      "lengths_mm": [
+        40,
+        80,
+        120
+      ],
+      "cut_to_length": true,
+      "purchase_route": "credit_card",
+      "ship_region": [
+        "UK",
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://lincolnbinns.com/custom-e-case-aluminium-enclosures.html",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "Lincoln Binns E-Case closed box extruded aluminium 6063 profile with 4 corner screw channels; custom cut lengths up to 1500 mm (UK) / 1000 mm (international)."
+    },
+    {
+      "id": "lincolnbinns_ecase_b",
+      "supplier": "Lincoln Binns",
+      "maker": "Lincoln Binns Ltd",
+      "seller_role": "maker",
+      "part_number": "E-Case B (EBS)",
+      "name": "E-Case B extruded aluminium enclosure 108.5x30.0 mm",
+      "country": "GB",
+      "kind": "corner_hole_structural",
+      "standard": null,
+      "outer_w_mm": 108.5,
+      "outer_h_mm": 30.0,
+      "bore_shape": "rect",
+      "corner_holes": 4,
+      "corner_hole_type": "screw_channel",
+      "alloy": "6063",
+      "temper": "T5",
+      "lengths_mm": [
+        80,
+        160,
+        220
+      ],
+      "cut_to_length": true,
+      "purchase_route": "credit_card",
+      "ship_region": [
+        "UK",
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://lincolnbinns.com/custom-e-case-aluminium-enclosures.html",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "Lincoln Binns E-Case closed box extruded aluminium 6063 profile with 4 corner screw channels; custom cut lengths up to 1500 mm (UK) / 1000 mm (international)."
+    },
+    {
+      "id": "lincolnbinns_ecase_c",
+      "supplier": "Lincoln Binns",
+      "maker": "Lincoln Binns Ltd",
+      "seller_role": "maker",
+      "part_number": "E-Case C (ECS)",
+      "name": "E-Case C extruded aluminium enclosure 108.5x45.0 mm",
+      "country": "GB",
+      "kind": "corner_hole_structural",
+      "standard": null,
+      "outer_w_mm": 108.5,
+      "outer_h_mm": 45.0,
+      "bore_shape": "rect",
+      "corner_holes": 4,
+      "corner_hole_type": "screw_channel",
+      "alloy": "6063",
+      "temper": "T5",
+      "lengths_mm": [
+        80,
+        160,
+        220
+      ],
+      "cut_to_length": true,
+      "purchase_route": "credit_card",
+      "ship_region": [
+        "UK",
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://lincolnbinns.com/custom-e-case-aluminium-enclosures.html",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "Lincoln Binns E-Case closed box extruded aluminium 6063 profile with 4 corner screw channels; custom cut lengths up to 1500 mm (UK) / 1000 mm (international)."
+    },
+    {
+      "id": "lincolnbinns_ecase_d",
+      "supplier": "Lincoln Binns",
+      "maker": "Lincoln Binns Ltd",
+      "seller_role": "maker",
+      "part_number": "E-Case D (EDS)",
+      "name": "E-Case D extruded aluminium enclosure 169.8x53.8 mm",
+      "country": "GB",
+      "kind": "corner_hole_structural",
+      "standard": null,
+      "outer_w_mm": 169.8,
+      "outer_h_mm": 53.8,
+      "bore_shape": "rect",
+      "corner_holes": 4,
+      "corner_hole_type": "screw_channel",
+      "alloy": "6063",
+      "temper": "T5",
+      "lengths_mm": [
+        80,
+        160,
+        220
+      ],
+      "cut_to_length": true,
+      "purchase_route": "credit_card",
+      "ship_region": [
+        "UK",
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://lincolnbinns.com/custom-e-case-aluminium-enclosures.html",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "Lincoln Binns E-Case closed box extruded aluminium 6063 profile with 4 corner screw channels; custom cut lengths up to 1500 mm (UK) / 1000 mm (international)."
+    },
+    {
+      "id": "lincolnbinns_ecase_f",
+      "supplier": "Lincoln Binns",
+      "maker": "Lincoln Binns Ltd",
+      "seller_role": "maker",
+      "part_number": "E-Case F (EFS)",
+      "name": "E-Case F extruded aluminium enclosure 168.5x30.0 mm",
+      "country": "GB",
+      "kind": "corner_hole_structural",
+      "standard": null,
+      "outer_w_mm": 168.5,
+      "outer_h_mm": 30.0,
+      "bore_shape": "rect",
+      "corner_holes": 4,
+      "corner_hole_type": "screw_channel",
+      "alloy": "6063",
+      "temper": "T5",
+      "lengths_mm": [
+        80,
+        160,
+        220
+      ],
+      "cut_to_length": true,
+      "purchase_route": "credit_card",
+      "ship_region": [
+        "UK",
+        "EU",
+        "US",
+        "GLOBAL"
+      ],
+      "drawing": {
+        "url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
+        "kind": "pdf"
+      },
+      "sources": [
+        {
+          "url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://lincolnbinns.com/custom-e-case-aluminium-enclosures.html",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "outer_w_mm": 0,
+        "outer_h_mm": 0,
+        "corner_holes": 0
+      },
+      "flags": [],
+      "notes": "Lincoln Binns E-Case closed box extruded aluminium 6063 profile with 4 corner screw channels; custom cut lengths up to 1500 mm (UK) / 1000 mm (international)."
+    }
+  ]
+}

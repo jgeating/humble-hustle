@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-30 drops · 23 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+31 drops · 23 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -22,12 +22,12 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | fill-outer-size | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-17 | 3 | 0 | 0 | no |
 | pneumatic-tube-world | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 130 | 34 | 129 | no |
 | vector-sections | searched | 1 | claude-subagent (claude-sonnet-5-5), extrusions brief vector-sections | 2026-12-17 | 36 | 3 | 67 | no |
-| pneumatic-oem | searched | 2 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-22 | 88 | 19 | 174 | no |
 | metals-shops | searched | 2 | claude-subagent (claude-sonnet-5-5), library@gemini (Gemini 4 Carbon) | 2026-12-17 | 31 | 6 | 1 | no |
-| extrusion-catalogs | searched | 2 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-22 | 78 | 6 | 15 | no |
 | enclosure-extrusions-2 | searched | 2 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6) | 2026-12-22 | 320 | 16 | 43 | no |
 | fixes | searched | 2 | claude (library agent), claude-subagent (claude-opus-5-5), extrusions collector round 2 | 2026-12-16 | 8 | 2 | 0 | yes |
+| pneumatic-oem | searched | 3 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), gemini (spare compute) | 2026-12-24 | 112 | 23 | 230 | no |
 | pneumatic-tube-cn | searched | 6 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 530 | 16 | 319 | no |
+| extrusion-catalogs | searched | 3 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), gemini (spare compute) | 2026-12-24 | 96 | 10 | 25 | no |
 | aliexpress | searched | 3 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 45 | 37 | 1 | yes |
 | marketplaces | searched | 3 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 46 | 11 | 36 | no |
 | pneumatic-tube-eu | searched | 5 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5), library@gemini (Gemini 4 Carbon) | 2026-12-17 | 69 | 16 | 104 | no |
@@ -355,6 +355,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 |---|---|---|---|
 | ftp.festo.com | and Documentation/2014/EN/DNC_EN.PDF: curl exit 000 (TLS handshake fails, unknown CA via proxy, even with proxy CA bundle); not an HTTP refu | 2026-12-13 | 1 |
 | inometa.de | and  HTTP 403 from sandboxed shell client (stopped immediately, not retried; indexed public AGB and cached datasheet citations used) | 2026-12-17 | 1 |
+| sandbox network proxy blocks direct curl | Sandbox network proxy blocks direct curl HTTP requests to external vendor hosts (403 policy), so direct image URL HTTP verification and DXF  | 2026-12-24 | 1 |
 
 ## How far each space went
 
@@ -425,26 +426,12 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-17 · claude-subagent (claude-sonnet-5-5), extrusions brief vector-sections · claude_n_vector-sections_20261217**: 36 pages, 67 new records, saturated no. Every filed section: single connected outline with at least one void, bounding box equal to the two printed envelope numbers within 1.2 % of the mass-derived scale, published kg/m within 1 % of the section at 2.70 g/cm3 (max 0.96 %).
   Queries (3): Jindal PSC-JA.pdf: page.get_drawings() fills on every kg/m page, union per cell, closed and hollow, matched to the printed envelope and kg/m · pump body and actuator body (PDF pages 1192-1212) · motor body (PDF pages 1213-1227)
 
-### pneumatic-oem (searched)
-
-- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-extrusions_20261222**: 85 pages, 151 new records, saturated no. First dimension tables from the big cylinder brands. Barrels are sold only inside complete cylinders. None of these makers prints a barrel mass; notes give an estimate where the maker splits moving and total weight per stroke.
-  Queries (12): Festo ADN ISO 21287 catalogue PDF dimensions · Festo DSBC ISO 15552 catalogue PDF · SMC CQ2 catalog PDF dimensions · SMC C55 / CP96 catalogue PDF · Parker P1D ISO 15552 catalogue PDF · Aventics PRA; Norgren PRA/182000 datasheet · Norgren RM/92000/M dimensions · Aventics CCI; Parker P1P ISO 21287 · Metal Work compact cylinder ISO 21287 · AirTAC SDA / ACQ catalogue PDF · Festo DNC datasheet · Camozzi / Univer / Pneumax / Bimba ISO 15552 profile tube
-- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_pneumatic-oem_20261213**: 3 pages, 23 new records, saturated no. Only Chalco published section tables (outer, bore, corner hole d). No OEM (Festo, SMC, Airtac, Metal Work etc.) sells bare barrel or shows tube mass/price; Camozzi/Parker/Mecafluid/DirectIndustry 403, ftp.festo.com unreachable. No prices or mass found; Chalco is RFQ, MOQ 500 kg.
-  Queries (7): ISO 15552 aluminium profile tube barrel price per metre · Festo DNC profile barrel dimensions corner hole datasheet · pneumatic cylinder profile tube ISO 15552 buy by the metre · ISO 15552 aluminium cylinder profile tube bore 32-63 per metre price buy · pneumatic cylinder barrel extrusion profile ISO 15552 section drawing weight kg/m · Festo DNC-40 barrel profile mass per metre drawing pdf · aluminum cylinder tube ISO 15552 DSBC supplier price per meter 6063 T5
-
 ### metals-shops (searched)
 
 - **2026-12-17 · library@gemini (Gemini 4 Carbon) · gemini_n_buyability_20261217**: 22 pages, 1 new records, saturated no. Zero US online metals/MRO shops sell bare ISO 15552 cylinder barrel extrusions by credit card without a quote; for non-barrel closed corner-channel profiles, Bopla Alubos 1000 mm Meterware bars (ABP 600-1000..ABP 2070-1000) are buyable today by US consumer credit card on Mouser ($205.43/m in stock for ABP 1000-1000) and Newark ($199.43/m).
   Queries (4): Bopla 84060000 84080000 84820000 84090001 84100000 84040000 84130000 84680000 84207000 Mouser Newark 1000 mm · site:amazon.com pneumatic cylinder tube ISO 15552 DNC aluminum profile · site:tameson.com cylinder barrel profile tube ISO 15552 · site:boxenclosures.com custom length minimum; Takachi 1000 mm custom length MOQ
 - **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_metals-shops_20261213**: 9 pages, 0 new records, saturated no. Web search worked, but WebFetch cannot resolve any shop host (Misumi, Metals Depot, directindustry, Bimba). No shop page read. Search found no per-metre shop listing of ISO 15552 barrel profile; Misumi corner holes appear only as an end-tapping alteration on plain tube. Second attempt 2026-12-13: hosts mcmaster, metalsdepot, onlinemetals, misumi (us), directindustry, drp.hydro.com all ENOTFOUND in WebFetch; still zero pages read. Curl pass 2026-12-13: McMaster 200 but JS-rendered shell, no data; Metals Depot, OnlineMetals, directindustry, Misumi US 403 (recorded blocked); Hydro PDF connect failure. Zero records. Curl sweep: Speedy Metals, alu-verkauf, McMaster (JS shell) read: only plain tube, no corner-bore closed profile; Metals Depot, OnlineMetals, Misumi US, Metals4U, RS 403; Aluminium Warehouse no connect. Honest zero yield; no shop sells ISO 15552 barrel profile by the metre in what was reachable.
   Queries (2): aluminium profile ISO 15552 cylinder tube extrusion bore 40 corner holes buy per metre · Misumi aluminum square pipe with corner holes extrusion hollow profile
-
-### extrusion-catalogs (searched)
-
-- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-extrusions_20261222**: 70 pages, 15 new records, saturated no. Fully closed (no open slot) members of the big T-slot systems, all with published kg/m and inertia. Faztek has no fully closed profile.
-  Queries (5): item Profile 8 closed grooves · Bosch Rexroth strut profile 0N · RK Rose+Krieger BLOCAN closed profile · Kanya / MayTec / Alusic closed profile · 80/20 metric closed profile
-- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_metals-shops_20261213**: 8 pages, 0 new records, saturated no. Not searched beyond one query; fetching blocked by network allowlist. Hydro/Alumil/Bonnell/Gutmann/item24 not attempted. Second attempt 2026-12-13: hosts mcmaster, metalsdepot, onlinemetals, misumi (us), directindustry, drp.hydro.com all ENOTFOUND in WebFetch; still zero pages read. Curl pass 2026-12-13: McMaster 200 but JS-rendered shell, no data; Metals Depot, OnlineMetals, directindustry, Misumi US 403 (recorded blocked); Hydro PDF connect failure. Zero records. Curl sweep: item24, Bosch Rexroth, Minitec, Alumil, Bonnell, Gutmann home/search pages fetched (200), no closed corner-hole section found (item24 only round D30 tubes and open T-slot); Hydro PDFs unreachable; directindustry 403. Zero yield.
-  Queries (1): cylinder barrel profile aluminium extruded ISO 15552 tube cut to length shop price
 
 ### enclosure-extrusions-2 (searched)
 
@@ -460,6 +447,15 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-15 · claude-subagent (claude-opus-5-5), extrusions collector round 2 · claude_n_fixes_20261215b**: 7 pages, 0 new records, saturated yes. all checker findings listed in the brief addressed; INOMETA compact 50/63, Honest Prosper d63 and Yee Young wall doubts left for the library agent (no better source)
   Queries (1): reviews/20261215b_spotcheck.md
 
+### pneumatic-oem (searched)
+
+- **2026-12-24 · gemini (spare compute) · gemini_n_spare_20261224_1534**: 24 pages, 56 new records, saturated no. Added AirTAC (SAI/SI, SU, SDA, ACE), CKD (SSD2), Camozzi Series 61, and Metal Work Series 3; filled bore_finish on 75 existing SMC/Festo/Parker/Aventics/Norgren records.
+  Queries (4): AirTAC SI SAI SU SDA ACE ISO 15552 ISO 21287 dimensions table · Camozzi Series 61 ISO 15552 dimensions table E TG · Metal Work ISO 15552 Series 3 W101 dimensions table E TG · CKD SSD2 compact cylinder dimensions table F N O
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-extrusions_20261222**: 85 pages, 151 new records, saturated no. First dimension tables from the big cylinder brands. Barrels are sold only inside complete cylinders. None of these makers prints a barrel mass; notes give an estimate where the maker splits moving and total weight per stroke.
+  Queries (12): Festo ADN ISO 21287 catalogue PDF dimensions · Festo DSBC ISO 15552 catalogue PDF · SMC CQ2 catalog PDF dimensions · SMC C55 / CP96 catalogue PDF · Parker P1D ISO 15552 catalogue PDF · Aventics PRA; Norgren PRA/182000 datasheet · Norgren RM/92000/M dimensions · Aventics CCI; Parker P1P ISO 21287 · Metal Work compact cylinder ISO 21287 · AirTAC SDA / ACQ catalogue PDF · Festo DNC datasheet · Camozzi / Univer / Pneumax / Bimba ISO 15552 profile tube
+- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_pneumatic-oem_20261213**: 3 pages, 23 new records, saturated no. Only Chalco published section tables (outer, bore, corner hole d). No OEM (Festo, SMC, Airtac, Metal Work etc.) sells bare barrel or shows tube mass/price; Camozzi/Parker/Mecafluid/DirectIndustry 403, ftp.festo.com unreachable. No prices or mass found; Chalco is RFQ, MOQ 500 kg.
+  Queries (7): ISO 15552 aluminium profile tube barrel price per metre · Festo DNC profile barrel dimensions corner hole datasheet · pneumatic cylinder profile tube ISO 15552 buy by the metre · ISO 15552 aluminium cylinder profile tube bore 32-63 per metre price buy · pneumatic cylinder barrel extrusion profile ISO 15552 section drawing weight kg/m · Festo DNC-40 barrel profile mass per metre drawing pdf · aluminum cylinder tube ISO 15552 DSBC supplier price per meter 6063 T5
+
 ### pneumatic-tube-cn (searched)
 
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_fill-images_20261215**: 1 pages, 0 new records, saturated no. HTS page back up; section images matched to their tables by position.
@@ -474,6 +470,15 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
   Queries (5): Ningbo pneumatic cylinder aluminium profile tube manufacturer SC SI DNC · 气缸型材 缸筒 铝型材 SI SC 规格表 · "cylinder tube" aluminium profile "kg/m" SI SC DNC table · "4-d1" cylinder tube aluminum profile table · MIC hot-china-products x17 terms
 - **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_pneumatic-tube_20261213**: 8 pages, 66 new records, saturated no. Chalco, HTS Alu dimension tables ingested (no wall, mass or price); Eastai MIC page gives only USD 4.3/kg MOQ 1000 kg; Chinese-language queries and Alibaba not tried
   Queries (3): ISO 15552 cylinder tube price per meter made-in-china · Ningbo aluminum cylinder tube DNC SI manufacturer · indiamart pneumatic cylinder aluminium profile tube
+
+### extrusion-catalogs (searched)
+
+- **2026-12-24 · gemini (spare compute) · gemini_n_spare_20261224_1534**: 18 pages, 10 new records, saturated no. Added Bud Industries EXN (5 profiles) and Lincoln Binns E-Case (5 profiles); filled alloy/temper (6060-T66) on 16 existing Bosch Rexroth, item Industrietechnik, and Fischer Elektronik records.
+  Queries (4): Bosch Rexroth 3842993760 3842993761 EN AW-6060 T66 · item24.com Profile 8 4NO EN AW-6060 T66 · Bud Industries EXN extruded aluminum enclosure sizes mm 6063 · Lincoln Binns E-Case A B C D F external width height mm 6063
+- **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-extrusions_20261222**: 70 pages, 15 new records, saturated no. Fully closed (no open slot) members of the big T-slot systems, all with published kg/m and inertia. Faztek has no fully closed profile.
+  Queries (5): item Profile 8 closed grooves · Bosch Rexroth strut profile 0N · RK Rose+Krieger BLOCAN closed profile · Kanya / MayTec / Alusic closed profile · 80/20 metric closed profile
+- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_metals-shops_20261213**: 8 pages, 0 new records, saturated no. Not searched beyond one query; fetching blocked by network allowlist. Hydro/Alumil/Bonnell/Gutmann/item24 not attempted. Second attempt 2026-12-13: hosts mcmaster, metalsdepot, onlinemetals, misumi (us), directindustry, drp.hydro.com all ENOTFOUND in WebFetch; still zero pages read. Curl pass 2026-12-13: McMaster 200 but JS-rendered shell, no data; Metals Depot, OnlineMetals, directindustry, Misumi US 403 (recorded blocked); Hydro PDF connect failure. Zero records. Curl sweep: item24, Bosch Rexroth, Minitec, Alumil, Bonnell, Gutmann home/search pages fetched (200), no closed corner-hole section found (item24 only round D30 tubes and open T-slot); Hydro PDFs unreachable; directindustry 403. Zero yield.
+  Queries (1): cylinder barrel profile aluminium extruded ISO 15552 tube cut to length shop price
 
 ### aliexpress (searched)
 
