@@ -15,8 +15,9 @@ if (!existsSync(src)) { console.error(`no libraries at ${src}`); process.exit(1)
 const skip = new Set(['__pycache__', '.DS_Store', '.gitignore', 'drops', 'prompts', 'reviews', 'tools', 'work', 'recad', 'dashboard', 'skills',
   'registry.json', 'ids.json', 'clone_candidates.json']);
 const inputs = (p) => /^(?!explorer\/)[^/]+\/[^/]+\.json$/.test(relative(src, p).split(sep).join('/')); // <library>/<name>.json: build inputs; what pages load sits in data/ or explorer/
+const wholeData = (p) => /^(?!shops\/|vendors\/)[^/]+\/data\/[^/]+\.json$/.test(relative(src, p).split(sep).join('/')); // the full record files: pages load the split copy in explorer/ (shops and vendors do load data/)
 const ownIndex = resolve(src, 'index.html'); // the site's own /libraries/ page replaces it
-cpSync(src, dst, { recursive: true, force: false, filter: (p) => p !== ownIndex && !skip.has(basename(p)) && !inputs(p) && !/\.(py|pyc|sh|md|txt|jsonl)$/.test(p) /* working notes stay in the repository */ });
+cpSync(src, dst, { recursive: true, force: false, filter: (p) => p !== ownIndex && !skip.has(basename(p)) && !inputs(p) && !wholeData(p) && !/\.(py|pyc|sh|md|txt|jsonl)$/.test(p) /* working notes stay in the repository */ });
 
 // single-file pages shown in a tab (nav.ts `embed: 'embed/...'`)
 const EMBEDS = {}; // 'cad/workflows.html': 'cad-workflows.html' returns when Workflows → Agentic MCAD is released (nav.ts RELEASED)
@@ -77,3 +78,9 @@ const walk = (dir) => {
 };
 walk(dst); if (existsSync(resolve(here, '../dist/embed'))) walk(resolve(here, '../dist/embed'));
 console.log(`copied libraries and embeds; theme switch added to ${n} page(s); ${pics} pictures unpacked from thumbs.json`);
+
+// GitHub Pages caps a site at 1 GB; stop well before it (photos, data, video and models all count).
+const CAP_MB = 900, size = (d) => readdirSync(d, { withFileTypes: true }).reduce((s, e) => s + (e.isDirectory() ? size(join(d, e.name)) : statSync(join(d, e.name)).size), 0);
+const mb = Math.round(size(resolve(here, '../dist')) / 1e6);
+console.log(`whole site: ${mb} MB (limit ${CAP_MB})`);
+if (mb > CAP_MB) { console.error(`the site is ${mb} MB, over ${CAP_MB}: GitHub Pages stops at 1 GB`); process.exit(1); }

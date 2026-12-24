@@ -167,7 +167,7 @@ def copy_viewer(explorer_dir, files=VIEWER):
 
 
 SHARD = 128
-PHOTO_MB = 250   # all <lib>/photos together (site manager 2026-12-16: GitHub Pages caps the site at 1 GB)
+PHOTO_MB = 350   # all <lib>/photos together (site manager 2026-12-23: GitHub Pages caps the whole site at 1 GB)
 TABLE_FLAGS = ("implausible", "conflict", "basis", "check")  # the flags the explorer table shows; the rest wait in the shards
 
 
