@@ -23,7 +23,7 @@ from html import unescape
 from pathlib import Path
 
 import requests
-from PIL import Image
+from PIL import Image, ImageChops
 
 HERE = Path(__file__).resolve().parent
 OUT, LOG = HERE / "logos", HERE / "logos.json"
@@ -113,6 +113,12 @@ def picture(b):
     if not box:
         return None
     im = im.crop(box)
+    c = im.getpixel((0, 0))   # a logo adrift in a plain square: the margin goes, a small one stays
+    if c[3] > 250 and all(im.getpixel(p) == c for p in ((im.size[0] - 1, 0), (0, im.size[1] - 1), (im.size[0] - 1, im.size[1] - 1))):
+        art = ImageChops.difference(im.convert("RGB"), Image.new("RGB", im.size, c[:3])).convert("L").point(lambda v: 255 if v > 18 else 0).getbbox()
+        if art and (art[3] - art[1]) < 0.45 * im.size[1] and min(c[:3]) > 235:
+            m = im.size[1] // 40
+            im = im.crop((max(0, art[0] - m), max(0, art[1] - m), min(im.size[0], art[2] + m), min(im.size[1], art[3] + m)))
     if max(im.size) < SMALLEST or max(im.size) / max(1, min(im.size)) > 9:
         return None
     im.thumbnail((SIDE * 2 if im.size[0] > 2 * im.size[1] else SIDE, SIDE), Image.LANCZOS)
