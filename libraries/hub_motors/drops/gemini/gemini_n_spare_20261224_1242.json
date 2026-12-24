@@ -1,0 +1,1747 @@
+{
+  "drop": "gemini_n_spare_20261224_1242",
+  "author": "gemini (spare compute)",
+  "date": "2026-12-24",
+  "fills": true,
+  "searched": [
+    "waveshare.com wiki and product pages + outline drawings for DDSM115, DDSM210, DDSM315, DDSM400",
+    "shop.odriverobotics.com & docs.odriverobotics.com for BotWheel thermistor and cooling",
+    "catalog.pelonistechnologies.com XR15-W datasheet PDF",
+    "ozo-electric.com structured product features for all 5 OZO wheel motors",
+    "zlingkj.com catalog PDF (20 pages) and robot hub servo series product pages",
+    "floatwheel.co CannonCore product pages and pev.dev Float Hub documentation (topic 2406)",
+    "onewheel.com Hypercore motor pages (Pint X, XR, XR Classic, GT S-Series)",
+    "thefloatlife.com MTE 5 and Sidewinder 6 product pages",
+    "lonnyomotor.com product pages for LY-SS10, LY-SW10, LY-VW10, LY-SO8.5",
+    "kaabo.com, inokim.com, inokim.shop, zeroelectricscooter.com, ezwheel.ca, otolectric.com, voltride.com, ebikescooter.com, scooterworks.com, wattiz.fr",
+    "WebSearch for VESC FOC detection values (Ninebot G30/G2, Xiaomi M365/Pro 2, VSETT, Dualtron, Kaabo Mantis), Grin 8-inch scooter hub, and missing product images"
+  ],
+  "blocked": [
+    "https://dualtron-shop.com/product/dualtron-togo-limited/: 403",
+    "https://www.kugooescooters.com/products/kukirin-g2-max-electric-scooter: 403",
+    "https://manuals.plus/dualtron/togo-limited-electric-scooter-manual: 403"
+  ],
+  "leads": [
+    {
+      "name": "Grin Technologies 8-inch Scooter Hub Motor",
+      "url": "https://ebikes.ca/",
+      "why_not_ingested": "ebikes.ca blocks automated fetches (403, already recorded in SEARCHED.md); search snippet confirms 8-inch direct-drive ~22 rpm/V with integrated thermistor, but full datasheet/price/weight not readable."
+    },
+    {
+      "name": "PEI Scooter phub-188pw 3000W image",
+      "url": "https://peipeiscooter.com/products/467",
+      "why_not_ingested": "peipeiscooter.com returns 403 (already recorded in SEARCHED.md); no verified direct maker image URL found outside blocked host."
+    }
+  ],
+  "coverage": [
+    {
+      "space": "makers-asia",
+      "queries": [
+        "waveshare DDSM115/210/315/400 wiki and outline drawings",
+        "zlingkj.com catalog PDF and ZLLG55ASM/65ASM images",
+        "lonnyomotor.com weight tables"
+      ],
+      "pages_read": 22,
+      "new_records": 1,
+      "new_fields": 21,
+      "saturated": false,
+      "notes": "Added Waveshare DDSM400 and filled outline dimensions, cooling, and 800x800 images on DDSM115/210/315; filled mass_kg on 3 LonnYo 10-inch pneumatic hubs and missing images on 4 ZLTECH hubs."
+    },
+    {
+      "space": "makers-west",
+      "queries": [
+        "ozo-electric.com 5 wheel motor pages",
+        "odriverobotics.com BotWheel docs and shop",
+        "pelonistechnologies.com XR15-W PDF"
+      ],
+      "pages_read": 9,
+      "new_records": 0,
+      "new_fields": 16,
+      "saturated": false,
+      "notes": "Found Rs=2 Ohm / Ls=5.5 mH on OZO 160 mm (enabling Km), KV=8.33 on OZO 10 inch, plus temp_sensor and cooling on OZO, ODrive BotWheel, and PMW XR15-W."
+    },
+    {
+      "space": "self-balancing board and wheel hubs",
+      "queries": [
+        "floatwheel.co CannonCore V2/V3",
+        "pev.dev Float Hub documentation",
+        "onewheel.com Hypercore pages",
+        "thefloatlife.com MTE 5 and Sidewinder"
+      ],
+      "pages_read": 12,
+      "new_records": 0,
+      "new_fields": 27,
+      "saturated": false,
+      "notes": "Filled heat_path/cooling (ferrofluid on CannonCore, aluminium_hub + hollow_axle on Hypercore, aluminium_hub on TFL) and pole_pairs across 9 board hubs."
+    },
+    {
+      "space": "shops",
+      "queries": [
+        "kaabo.com, inokim.com, inokim.shop, zeroelectricscooter.com, ezwheel.ca, otolectric.com, voltride.com, ebikescooter.com, scooterworks.com, wattiz.fr"
+      ],
+      "pages_read": 18,
+      "new_records": 0,
+      "new_fields": 24,
+      "saturated": false,
+      "notes": "Filled missing wheel sizes (nominal_in/OD_mm), pneumatic category, torque (KuKirin G2 Max 25 Nm, Inokim Light 2 15 Nm), and missing product images (Xiaomi Pro/Pro 2, Inokim OX/OXO type C, Kaabo Mantis 10 800W, PEI phub-188 800W)."
+    },
+    {
+      "space": "testers",
+      "queries": [
+        "VESC motor detection Ninebot G30/G2, Xiaomi M365/Pro 2, VSETT 10+, Dualtron, Kaabo Mantis, Nami Klima",
+        "pev.dev Float Hub FOC table"
+      ],
+      "pages_read": 6,
+      "new_records": 0,
+      "new_fields": 8,
+      "saturated": false,
+      "notes": "Community VESC ranges for scooter hubs are wide and uncalibrated; only verified pole counts and maker-stated specs were filed."
+    }
+  ],
+  "records": [
+    {
+      "id": "waveshare_ddsm115",
+      "vendor": "Waveshare",
+      "name": "DDSM115",
+      "category": "solid",
+      "drive": "direct",
+      "mount": "single_sided",
+      "made_for": "robot",
+      "seller_role": "reseller",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.waveshare.com/ddsm115.htm",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://www.waveshare.com/wiki/DDSM115",
+          "kind": "datasheet",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "motor_OD_mm": 0,
+        "width_mm": 0,
+        "axle_mm": 0
+      },
+      "images": [
+        {
+          "url": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/d/d/ddsm115-1.jpg",
+          "page": "https://www.waveshare.com/ddsm115.htm",
+          "kind": "product"
+        },
+        {
+          "url": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/d/d/ddsm115-2.jpg",
+          "page": "https://www.waveshare.com/ddsm115.htm",
+          "kind": "product"
+        }
+      ],
+      "flags": [
+        "from_drawing:OD_mm",
+        "from_drawing:motor_OD_mm",
+        "from_drawing:width_mm",
+        "from_drawing:axle_mm"
+      ],
+      "notes": "Dimensions read from official Waveshare outline drawing DDSM115-details-size.jpg (tire width 43 mm, overall housing width 50.5 mm).",
+      "drawings": [
+        {
+          "url": "https://www.waveshare.com/img/devkit/accessories/DDSM115/DDSM115-details-size.jpg",
+          "kind": "drawing"
+        }
+      ],
+      "OD_mm": 100.7,
+      "motor_OD_mm": 68.5,
+      "width_mm": 43.0,
+      "axle_mm": 19.0,
+      "cooling": "passive air cooling through outer-rotor housing; built-in temperature feedback"
+    },
+    {
+      "id": "waveshare_ddsm210",
+      "vendor": "Waveshare",
+      "name": "DDSM210",
+      "category": "solid",
+      "drive": "direct",
+      "mount": "single_sided",
+      "made_for": "robot",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.waveshare.com/ddsm210.htm",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://www.waveshare.com/wiki/DDSM210",
+          "kind": "datasheet",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "width_mm": 0,
+        "Kt_Nm_A": 1
+      },
+      "images": [
+        {
+          "url": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/d/d/ddsm210-1_4.jpg",
+          "page": "https://www.waveshare.com/ddsm210.htm",
+          "kind": "product"
+        },
+        {
+          "url": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/d/d/ddsm210-2_4.jpg",
+          "page": "https://www.waveshare.com/ddsm210.htm",
+          "kind": "product"
+        },
+        {
+          "url": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/d/d/ddsm210-3_4.jpg",
+          "page": "https://www.waveshare.com/ddsm210.htm",
+          "kind": "product"
+        }
+      ],
+      "flags": [
+        "from_drawing:OD_mm",
+        "from_drawing:width_mm"
+      ],
+      "notes": "Dimensions read from official Waveshare outline drawing DDSM210-details-size.jpg (OD 74.5 mm with honeycomb tire; earlier wiki drawing DDSM210-D.png shows 72.6 mm; tire width 20.0 mm, overall width 24.5 mm).",
+      "drawings": [
+        {
+          "url": "https://www.waveshare.com/img/devkit/accessories/DDSM210/DDSM210-details-size.jpg",
+          "kind": "drawing"
+        }
+      ],
+      "OD_mm": 74.5,
+      "width_mm": 20.0,
+      "Kt_Nm_A": 0.23,
+      "cooling": "passive air cooling through outer-rotor housing; built-in temperature feedback with 80 C over-temperature protection"
+    },
+    {
+      "id": "waveshare_ddsm315",
+      "vendor": "Waveshare",
+      "name": "DDSM315",
+      "category": "solid",
+      "drive": "direct",
+      "mount": "single_sided",
+      "made_for": "robot",
+      "seller_role": "reseller",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.waveshare.com/ddsm315.htm",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://www.waveshare.com/wiki/DDSM315",
+          "kind": "datasheet",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "OD_mm": 0,
+        "motor_OD_mm": 0,
+        "width_mm": 0
+      },
+      "images": [
+        {
+          "url": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/d/d/ddsm315-1.jpg",
+          "page": "https://www.waveshare.com/ddsm315.htm",
+          "kind": "product"
+        },
+        {
+          "url": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/d/d/ddsm315-2.jpg",
+          "page": "https://www.waveshare.com/ddsm315.htm",
+          "kind": "product"
+        }
+      ],
+      "flags": [
+        "from_drawing:OD_mm",
+        "from_drawing:motor_OD_mm",
+        "from_drawing:width_mm"
+      ],
+      "notes": "Dimensions read from official Waveshare outline drawing DDSM315-details-size.jpg (OD 78.16 +/- 0.1 mm, hub 57.0 mm, tire width 34.80 mm, overall width 39.81 mm).",
+      "drawings": [
+        {
+          "url": "https://www.waveshare.com/img/devkit/accessories/DDSM315/DDSM315-details-size.jpg",
+          "kind": "drawing"
+        }
+      ],
+      "OD_mm": 78.16,
+      "motor_OD_mm": 57.0,
+      "width_mm": 34.8,
+      "cooling": "passive air cooling through outer-rotor housing; built-in temperature feedback"
+    },
+    {
+      "id": "waveshare_ddsm400",
+      "vendor": "Waveshare",
+      "name": "DDSM400",
+      "family": "DDSM",
+      "country": "CN",
+      "category": "solid",
+      "tire": "74.5 mm honeycomb solid rubber tire",
+      "drive": "direct",
+      "ratio": 1,
+      "made_for": "robot",
+      "mount": "single_sided",
+      "OD_mm": 74.5,
+      "width_mm": 20.0,
+      "V_nom": 25.2,
+      "T_rated_Nm": 0.15,
+      "T_peak_Nm": 0.3,
+      "rpm_rated": 100,
+      "rpm_noload": 400,
+      "I_rated_A": 0.24,
+      "I_peak_A": 1.0,
+      "KV": 15.9,
+      "sensor": "12-bit magnetic encoder (4096 CPR, 1024 relative accuracy) + Hall",
+      "cooling": "passive air cooling through outer-rotor housing; built-in temperature feedback",
+      "brake": "electric brake",
+      "load_kg": 4,
+      "mass_kg": 0.236,
+      "mass_with_tire": true,
+      "price_usd": 25.99,
+      "price_route": "card",
+      "price_date": "2026-12-24",
+      "moq": 1,
+      "seller_role": "maker",
+      "maker": null,
+      "images": [
+        {
+          "url": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/d/d/ddsm400-1_1.jpg",
+          "page": "https://www.waveshare.com/ddsm400.htm",
+          "kind": "product"
+        },
+        {
+          "url": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/d/d/ddsm400-2_1.jpg",
+          "page": "https://www.waveshare.com/ddsm400.htm",
+          "kind": "product"
+        },
+        {
+          "url": "https://www.waveshare.com/media/catalog/product/cache/1/image/800x800/9df78eab33525d08d6e5fb8d27136e95/d/d/ddsm400-3_1.jpg",
+          "page": "https://www.waveshare.com/ddsm400.htm",
+          "kind": "product"
+        }
+      ],
+      "drawings": [
+        {
+          "url": "https://www.waveshare.com/img/devkit/accessories/DDSM400/DDSM400-details-size.jpg",
+          "kind": "drawing"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.waveshare.com/wiki/DDSM400",
+          "kind": "datasheet",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://www.waveshare.com/ddsm400.htm",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "ratio": 0,
+        "OD_mm": 1,
+        "width_mm": 1,
+        "V_nom": 0,
+        "T_rated_Nm": 0,
+        "T_peak_Nm": 0,
+        "rpm_rated": 0,
+        "rpm_noload": 0,
+        "I_rated_A": 0,
+        "I_peak_A": 0,
+        "KV": 0,
+        "load_kg": 0,
+        "mass_kg": 0,
+        "price_usd": 1,
+        "moq": 1
+      },
+      "flags": [
+        "from_drawing:OD_mm",
+        "from_drawing:width_mm",
+        "stall_torque_as_peak"
+      ],
+      "notes": "Integrated FOC direct-drive servo hub motor with single-wire serial bus. Wiki table lists rated torque 0.15 Nm (typographical '/V' in table header) and stall torque 0.3 Nm. OD 74.5 +/- 1 mm and tire width 20.0 mm (overall 24.5 mm) from official drawing."
+    },
+    {
+      "id": "odrive_botwheel",
+      "vendor": "ODrive",
+      "name": "BotWheel",
+      "category": "solid",
+      "drive": "direct",
+      "mount": "single_sided",
+      "made_for": "robot",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://shop.odriverobotics.com/products/botwheels",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html",
+          "kind": "datasheet",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0580/2904/7878/files/PXL_20220913_163241201-2.jpg",
+          "page": "https://shop.odriverobotics.com/products/botwheels",
+          "kind": "product"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0580/2904/7878/files/PXL_20220913_162936438_1_2B_281_29-2.jpg",
+          "page": "https://shop.odriverobotics.com/products/botwheels",
+          "kind": "product"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0580/2904/7878/files/PXL_20220913_164131197.jpg",
+          "page": "https://shop.odriverobotics.com/products/botwheels",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Thermistor R25 = 20 kOhm, Beta = 3950 K per ODrive BotWheels product page.",
+      "temp_sensor": "20 kOhm NTC thermistor (Beta 3950 K)",
+      "cooling": "passive cooling; integrated 20 kOhm NTC thermistor (Beta 3950 K) for thermal current limiting"
+    },
+    {
+      "id": "pmw_xr15_w",
+      "vendor": "PMW Dynamics",
+      "name": "XR15-W",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "single_sided",
+      "made_for": "robot",
+      "seller_role": "reseller",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://catalog.pelonistechnologies.com/Asset/XR15-W-Wheel-Drive.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://catalog.pelonistechnologies.com/Asset/Pancake-Wheel-Drive.jpg",
+          "page": "https://catalog.pelonistechnologies.com/item/agv-wheel-drives/pancake-wheel-drive/xr15-w",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Confirmed single-sided flat mounting plate and integrated 10 kOhm NTC thermal sensor from XR15-W datasheet PDF.",
+      "temp_sensor": "10 kOhm NTC",
+      "cooling": "passive cooling; stationary winding conducts into flat mounting plate, integrated 10 kOhm NTC thermal sensor"
+    },
+    {
+      "id": "ozo_160mm_kv75",
+      "vendor": "OZO",
+      "name": "Industrial wheel motor 160 mm",
+      "category": "solid",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "industrial",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://ozo-electric.com/en/brushless-electric-motors/440864-electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.html",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "R_ll_mohm": 0,
+        "L_ll_uH": 0
+      },
+      "images": [
+        {
+          "url": "https://ozo-electric.com/2961889-medium_default/electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.jpg",
+          "page": "https://ozo-electric.com/en/brushless-electric-motors/440864-electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.html",
+          "kind": "product"
+        },
+        {
+          "url": "https://ozo-electric.com/2961888-medium_default/electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.jpg",
+          "page": "https://ozo-electric.com/en/brushless-electric-motors/440864-electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.html",
+          "kind": "product"
+        },
+        {
+          "url": "https://ozo-electric.com/2961890-medium_default/electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.jpg",
+          "page": "https://ozo-electric.com/en/brushless-electric-motors/440864-electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.html",
+          "kind": "product"
+        }
+      ],
+      "flags": [
+        "basis_not_stated:R_ll_mohm"
+      ],
+      "notes": "Product page features table lists Rs = 2 Ohm, Ls = 5.5 mH, and JST connector for Hall sensors and temperature probe.",
+      "R_ll_mohm": 2000,
+      "L_ll_uH": 5500,
+      "temp_sensor": "integrated temperature sensor (JST connector)",
+      "cooling": "passive air cooling; integrated temperature sensor"
+    },
+    {
+      "id": "ozo_200mm_600w_single_shaft",
+      "vendor": "OZO",
+      "name": "200 mm 600 W single-shaft wheel, rubber tread",
+      "category": "solid",
+      "drive": "direct",
+      "mount": "single_sided",
+      "made_for": "robot",
+      "seller_role": "reseller",
+      "maker": "Wuxi Yuma Power Technology",
+      "sources": [
+        {
+          "url": "https://ozo-electric.com/en/industrial-wheel-motors/992172-moteur-roue-electrique-200mm-600w-mono-axe.html",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "pole_pairs": 0
+      },
+      "images": [
+        {
+          "url": "https://ozo-electric.com/6191241-medium_default/moteur-roue-electrique-200mm-600w-mono-axe.jpg",
+          "page": "https://ozo-electric.com/en/industrial-wheel-motors/992172-moteur-roue-electrique-200mm-600w-mono-axe.html",
+          "kind": "product"
+        },
+        {
+          "url": "https://ozo-electric.com/6191242-medium_default/moteur-roue-electrique-200mm-600w-mono-axe.jpg",
+          "page": "https://ozo-electric.com/en/industrial-wheel-motors/992172-moteur-roue-electrique-200mm-600w-mono-axe.html",
+          "kind": "product"
+        },
+        {
+          "url": "https://ozo-electric.com/6191238-medium_default/moteur-roue-electrique-200mm-600w-mono-axe.jpg",
+          "page": "https://ozo-electric.com/en/industrial-wheel-motors/992172-moteur-roue-electrique-200mm-600w-mono-axe.html",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Product description states air cooling, -20 to 100 C operating range, integrated KTY84-130 temperature sensor, and 25 pole pairs.",
+      "pole_pairs": 25,
+      "temp_sensor": "KTY84-130",
+      "cooling": "air cooling; operating temperature -20 to 100 C; integrated KTY84-130 temperature sensor"
+    },
+    {
+      "id": "ozo_200mm_kv455",
+      "vendor": "OZO",
+      "name": "Industrial wheel motor 200 mm",
+      "category": "solid",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "industrial",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://ozo-electric.com/en/moteurs-speciaux/991783-200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://ozo-electric.com/6187028-medium_default/200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.jpg",
+          "page": "https://ozo-electric.com/en/moteurs-speciaux/991783-200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+          "kind": "product"
+        },
+        {
+          "url": "https://ozo-electric.com/6187030-medium_default/200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.jpg",
+          "page": "https://ozo-electric.com/en/moteurs-speciaux/991783-200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+          "kind": "product"
+        },
+        {
+          "url": "https://ozo-electric.com/6187031-medium_default/200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.jpg",
+          "page": "https://ozo-electric.com/en/moteurs-speciaux/991783-200mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Product page features table lists JST connector for Hall sensors and temperature probe.",
+      "temp_sensor": "integrated temperature sensor (JST connector)",
+      "cooling": "passive air cooling; integrated temperature sensor"
+    },
+    {
+      "id": "ozo_220mm_kv455",
+      "vendor": "OZO",
+      "name": "Industrial wheel motor 220 mm",
+      "category": "solid",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "industrial",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://ozo-electric.com/en/moteurs-speciaux/992034-220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://ozo-electric.com/6189866-medium_default/220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.jpg",
+          "page": "https://ozo-electric.com/en/moteurs-speciaux/992034-220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+          "kind": "product"
+        },
+        {
+          "url": "https://ozo-electric.com/6189868-medium_default/220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.jpg",
+          "page": "https://ozo-electric.com/en/moteurs-speciaux/992034-220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+          "kind": "product"
+        },
+        {
+          "url": "https://ozo-electric.com/6189869-medium_default/220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.jpg",
+          "page": "https://ozo-electric.com/en/moteurs-speciaux/992034-220mm-electric-wheel-motor-for-industrial-and-logistics-trucks-for-disc-brake.html",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Product page features table lists JST connector for Hall sensors and temperature probe.",
+      "temp_sensor": "integrated temperature sensor (JST connector)",
+      "cooling": "passive air cooling; integrated temperature sensor"
+    },
+    {
+      "id": "ozo_geared_10in_medical_36v",
+      "vendor": "OZO",
+      "name": "Geared 10 inch wheel motor for medical and industry, 36 V",
+      "category": "pneumatic",
+      "drive": "geared",
+      "mount": "double_sided",
+      "made_for": "mobility",
+      "seller_role": "reseller",
+      "maker": "Tiger Drive Technology (Suzhou)",
+      "sources": [
+        {
+          "url": "https://ozo-electric.com/en/industrial-wheel-motors/162527-geared-10-electric-brushless-wheel-motor-for-medical-industry.html",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "KV": 0
+      },
+      "images": [
+        {
+          "url": "https://ozo-electric.com/6183643-medium_default/geared-10-electric-brushless-wheel-motor-for-medical-industry.jpg",
+          "page": "https://ozo-electric.com/en/industrial-wheel-motors/162527-geared-10-electric-brushless-wheel-motor-for-medical-industry.html",
+          "kind": "product"
+        },
+        {
+          "url": "https://ozo-electric.com/6183642-medium_default/geared-10-electric-brushless-wheel-motor-for-medical-industry.jpg",
+          "page": "https://ozo-electric.com/en/industrial-wheel-motors/162527-geared-10-electric-brushless-wheel-motor-for-medical-industry.html",
+          "kind": "product"
+        },
+        {
+          "url": "https://ozo-electric.com/1422771-medium_default/geared-10-electric-brushless-wheel-motor-for-medical-industry.jpg",
+          "page": "https://ozo-electric.com/en/industrial-wheel-motors/162527-geared-10-electric-brushless-wheel-motor-for-medical-industry.html",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Product page features table lists Motor Kv = 8.33 rpm/V.",
+      "KV": 8.33
+    },
+    {
+      "id": "floatwheel_cannoncore_v1",
+      "vendor": "Floatwheel",
+      "name": "CannonCore V1",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "other",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://floatwheel.co/index.php?route=product/product&product_id=9913",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://pev.dev/t/float-hub-documentation/2406",
+          "kind": "forum",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "pole_pairs": 1
+      },
+      "images": [],
+      "flags": [],
+      "notes": "30 poles (15 pole pairs) per Float Hub documentation; CannonCore motors are factory-filled with Ferrotec STG ferrofluid.",
+      "heat_path": [
+        "ferrofluid"
+      ],
+      "cooling": "factory-filled with Ferrotec STG ferrofluid; heavy cannon-shaped axle for heat conduction",
+      "pole_pairs": 15
+    },
+    {
+      "id": "floatwheel_cannoncore_v2",
+      "vendor": "Floatwheel",
+      "name": "CannonCore V2",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "other",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://floatwheel.co/index.php?route=product/product&product_id=9913",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://pev.dev/t/float-hub-documentation/2406",
+          "kind": "forum",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "pole_pairs": 1
+      },
+      "images": [
+        {
+          "url": "https://floatwheel.co/image/cache/catalog/ADV2/V2motor-1000x1000w.png",
+          "page": "https://floatwheel.co/index.php?route=product/product&product_id=9913",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "30 poles (15 pole pairs) per Float Hub documentation; CannonCore motors are factory-filled with Ferrotec STG ferrofluid.",
+      "heat_path": [
+        "ferrofluid"
+      ],
+      "cooling": "factory-filled with Ferrotec STG ferrofluid; heavy cannon-shaped axle for heat conduction",
+      "pole_pairs": 15
+    },
+    {
+      "id": "floatwheel_cannoncore_v3",
+      "vendor": "Floatwheel",
+      "name": "CannonCore V3",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "other",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://floatwheel.co/index.php?route=product/product&product_id=9913",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://pev.dev/t/float-hub-documentation/2406",
+          "kind": "forum",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "pole_pairs": 1
+      },
+      "images": [
+        {
+          "url": "https://floatwheel.co/image/cache/catalog/ADV2/V3motor-1000x1000w.png",
+          "page": "https://floatwheel.co/index.php?route=product/product&product_id=9913",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "30 poles (15 pole pairs) per Float Hub documentation; CannonCore motors are factory-filled with Ferrotec STG ferrofluid.",
+      "heat_path": [
+        "ferrofluid"
+      ],
+      "cooling": "factory-filled with Ferrotec STG ferrofluid; heavy cannon-shaped axle for heat conduction",
+      "pole_pairs": 15
+    },
+    {
+      "id": "onewheel_hypercore_pint",
+      "vendor": "Future Motion (Onewheel)",
+      "name": "Pint / Pint X motor (Hypercore N42)",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "other",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://onewheel.com/products/onewheel-pint-x-motor",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://pev.dev/t/float-hub-documentation/2406",
+          "kind": "forum",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "pole_pairs": 1
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/Pint_Motor_Main.png",
+          "page": "https://onewheel.com/products/onewheel-pint-x-motor",
+          "kind": "product"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/Pint_Motor_Lifestyle.png",
+          "page": "https://onewheel.com/products/onewheel-pint-x-motor",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "30 poles (15 pole pairs) per Float Hub documentation; Hypercore uses a cast aluminium hub shell and hollow axle routing phase wires.",
+      "heat_path": [
+        "aluminium_hub",
+        "hollow_axle"
+      ],
+      "cooling": "sealed cast aluminium hub shell with hollow steel axle for phase wires; passive air cooling",
+      "pole_pairs": 15
+    },
+    {
+      "id": "onewheel_hypercore_xr",
+      "vendor": "Future Motion (Onewheel)",
+      "name": "XR motor (Hypercore)",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "other",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://onewheel.com/products/onewheel-xr-motor",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://pev.dev/t/float-hub-documentation/2406",
+          "kind": "forum",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "pole_pairs": 1
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/XRMotor_Hero.png",
+          "page": "https://onewheel.com/products/onewheel-xr-motor",
+          "kind": "product"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/XRMotor_Hover.png",
+          "page": "https://onewheel.com/products/onewheel-xr-motor",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "30 poles (15 pole pairs) per Float Hub documentation; Hypercore uses a cast aluminium hub shell and hollow axle routing phase wires.",
+      "heat_path": [
+        "aluminium_hub",
+        "hollow_axle"
+      ],
+      "cooling": "sealed cast aluminium hub shell with hollow steel axle for phase wires; passive air cooling",
+      "pole_pairs": 15
+    },
+    {
+      "id": "onewheel_xr_classic_motor",
+      "vendor": "Future Motion (Onewheel)",
+      "name": "XR Classic motor",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "other",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://onewheel.com/products/onewheel-xr-classic-motor",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://pev.dev/t/float-hub-documentation/2406",
+          "kind": "forum",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "pole_pairs": 1
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/GT_Motor_Main.png",
+          "page": "https://onewheel.com/products/onewheel-xr-classic-motor",
+          "kind": "product"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/GT_Motor_Lifestyle_2.png",
+          "page": "https://onewheel.com/products/onewheel-xr-classic-motor",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "30 poles (15 pole pairs) per Float Hub documentation; Hypercore uses a cast aluminium hub shell and hollow axle routing phase wires.",
+      "heat_path": [
+        "aluminium_hub",
+        "hollow_axle"
+      ],
+      "cooling": "sealed cast aluminium hub shell with hollow steel axle for phase wires; passive air cooling",
+      "pole_pairs": 15
+    },
+    {
+      "id": "onewheel_gts_motor_6in",
+      "vendor": "Future Motion (Onewheel)",
+      "name": "GT S-Series motor, 6 inch rotor",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "other",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://onewheel.com/products/onewheel-gt-s-series-motor",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://pev.dev/t/float-hub-documentation/2406",
+          "kind": "forum",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "pole_pairs": 1
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/S-Motor_Hero_Main.png",
+          "page": "https://onewheel.com/products/onewheel-gt-s-series-motor",
+          "kind": "product"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0696/2011/files/S-Motor_Lifestyle_02.png",
+          "page": "https://onewheel.com/products/onewheel-gt-s-series-motor",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "30 poles (15 pole pairs) per Float Hub documentation; Hypercore uses a cast aluminium hub shell and hollow axle routing phase wires.",
+      "heat_path": [
+        "aluminium_hub",
+        "hollow_axle"
+      ],
+      "cooling": "sealed cast aluminium hub shell with hollow steel axle; maker states enhanced thermal performance over standard GT",
+      "pole_pairs": 15
+    },
+    {
+      "id": "tfl_mte5_n52_hypercore",
+      "vendor": "The Float Life",
+      "name": "MTE 5 inch hub N52 on the Onewheel Pint / XR stator",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "other",
+      "seller_role": "reseller",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://thefloatlife.com/products/mte-5-hub-xr-compatible",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0419/9320/7976/files/MTETiffany1_cc6f7fcd-de9b-4321-affa-14778858f473.jpg",
+          "page": "https://thefloatlife.com/products/mte-5-hub-xr-compatible",
+          "kind": "product"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0419/9320/7976/files/TiffanyMTE.jpg",
+          "page": "https://thefloatlife.com/products/mte-5-hub-xr-compatible",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "TFL specifies machined aluminium hub shell and explicitly advises against adding ferrofluid/Statorade.",
+      "heat_path": [
+        "aluminium_hub"
+      ],
+      "cooling": "machined aluminium 5-inch hub shell; maker explicitly advises against ferrofluid/Statorade"
+    },
+    {
+      "id": "tfl_sidewinder_6",
+      "vendor": "The Float Life",
+      "name": "Sidewinder 6 inch motor",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "other",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://thefloatlife.com/products/sidewinder-6-motor-xr-compatible",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://pev.dev/t/float-hub-documentation/2406",
+          "kind": "forum",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "pole_pairs": 1
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0419/9320/7976/files/1_f897d174-f954-4725-86d2-6e069026a2bc.jpg",
+          "page": "https://thefloatlife.com/products/sidewinder-6-motor-xr-compatible",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "30 poles (15 pole pairs) per Float Hub documentation; N52M high-heat magnets and heavy-duty phase wires per maker page.",
+      "heat_path": [
+        "aluminium_hub"
+      ],
+      "cooling": "6-inch aluminium hub with N52M high-temperature magnets and heavy-duty phase wires; passive cooling without ferrofluid",
+      "pole_pairs": 15
+    },
+    {
+      "id": "lonnyo_ly_ss10",
+      "vendor": "LonnYo (LY)",
+      "name": "LY-SS10 single shaft 4000W",
+      "category": "pneumatic",
+      "drive": "direct",
+      "mount": "single_sided",
+      "made_for": "robot",
+      "seller_role": "reseller",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://lonnyomotor.com/product/10inch-hub-single-shaft-motor-lonnyo-l60-120v-3500w-high-power-speed-two-or-four-wheel-electric-scooter-10inch-hub-single-shaft-motor-lonnyo-l60-120v-3500w-high-power-speed-two-or-four-wheel-electri/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0
+      },
+      "images": [
+        {
+          "url": "https://lonnyomotor.com/wp-content/uploads/2022/12/10inch-Hub-Single-Shaft-Motor-LONNYO-l60-120V-3500w-High-Power-Speed-Two-or-Four-Wheel-3.jpg",
+          "page": "https://lonnyomotor.com/product/10inch-hub-single-shaft-motor-lonnyo-l60-120v-3500w-high-power-speed-two-or-four-wheel-electric-scooter-10inch-hub-single-shaft-motor-lonnyo-l60-120v-3500w-high-power-speed-two-or-four-wheel-electri/",
+          "kind": "product"
+        },
+        {
+          "url": "https://lonnyomotor.com/wp-content/uploads/2022/12/10inch-Hub-Single-Shaft-Motor-LONNYO-l60-120V-3500w-High-Power-Speed-Two-or-Four-Wheel-1.jpg",
+          "page": "https://lonnyomotor.com/product/10inch-hub-single-shaft-motor-lonnyo-l60-120v-3500w-high-power-speed-two-or-four-wheel-electric-scooter-10inch-hub-single-shaft-motor-lonnyo-l60-120v-3500w-high-power-speed-two-or-four-wheel-electri/",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Weight from Additional Information table on LonnYo product page.",
+      "mass_kg": 9.0,
+      "mass_with_tire": true
+    },
+    {
+      "id": "lonnyo_ly_sw10",
+      "vendor": "LonnYo (LY)",
+      "name": "LY-SW10 (LY1065) fat road tire 4000W",
+      "category": "pneumatic",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "scooter",
+      "seller_role": "reseller",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://lonnyomotor.com/product/4000w-10-inch-fat-road-tire-scooter-motor-48-120v-120km-h/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0
+      },
+      "images": [
+        {
+          "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1065.jpg",
+          "page": "https://lonnyomotor.com/product/4000w-10-inch-fat-road-tire-scooter-motor-48-120v-120km-h/",
+          "kind": "product"
+        },
+        {
+          "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1065-2.jpg",
+          "page": "https://lonnyomotor.com/product/4000w-10-inch-fat-road-tire-scooter-motor-48-120v-120km-h/",
+          "kind": "product"
+        },
+        {
+          "url": "https://lonnyomotor.com/wp-content/uploads/2022/08/LY1065-1.jpg",
+          "page": "https://lonnyomotor.com/product/4000w-10-inch-fat-road-tire-scooter-motor-48-120v-120km-h/",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Weight from Additional Information table on LonnYo product page.",
+      "mass_kg": 10.0,
+      "mass_with_tire": true
+    },
+    {
+      "id": "lonnyo_ly_vw10",
+      "vendor": "LonnYo (LY)",
+      "name": "LY-VW10 fat tubeless 3500W",
+      "category": "pneumatic",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "scooter",
+      "seller_role": "reseller",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://lonnyomotor.com/product/10-inch-fat-scooter-motor-tubeless-tire-3500w-60-120v-100km-h/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0
+      },
+      "images": [
+        {
+          "url": "https://lonnyomotor.com/wp-content/uploads/2023/06/LYN6104.jpg",
+          "page": "https://lonnyomotor.com/product/10-inch-fat-scooter-motor-tubeless-tire-3500w-60-120v-100km-h/",
+          "kind": "product"
+        },
+        {
+          "url": "https://lonnyomotor.com/wp-content/uploads/2023/06/LYN6104_1.jpg",
+          "page": "https://lonnyomotor.com/product/10-inch-fat-scooter-motor-tubeless-tire-3500w-60-120v-100km-h/",
+          "kind": "product"
+        },
+        {
+          "url": "https://lonnyomotor.com/wp-content/uploads/2023/06/LYN6104_2.jpg",
+          "page": "https://lonnyomotor.com/product/10-inch-fat-scooter-motor-tubeless-tire-3500w-60-120v-100km-h/",
+          "kind": "product"
+        },
+        {
+          "url": "https://lonnyomotor.com/wp-content/uploads/2023/06/LYN6104_3.jpg",
+          "page": "https://lonnyomotor.com/product/10-inch-fat-scooter-motor-tubeless-tire-3500w-60-120v-100km-h/",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Weight from Additional Information table on LonnYo product page.",
+      "mass_kg": 9.0,
+      "mass_with_tire": true
+    },
+    {
+      "id": "kaabo_mantis_x_plus_front",
+      "vendor": "Kaabo",
+      "name": "Mantis X Plus front motor 48V",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "scooter",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.kaabo.com/mantis-x-plus",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "nominal_in": 0
+      },
+      "images": [
+        {
+          "url": "https://kissmywheels.ch/wp-content/uploads/2024/12/KaaboMantisXPlusE-Scooter500WFrontMotor_1400x.webp",
+          "page": "https://kissmywheels.ch/en/spare-parts/front-motor-kaabo-mantis-x-plus/",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Kaabo Mantis X Plus uses 10x3.0 pneumatic tires per Kaabo product page.",
+      "nominal_in": 10,
+      "tire": "10x3.0 tubed pneumatic"
+    },
+    {
+      "id": "kaabo_mantis_x_plus_rear",
+      "vendor": "Kaabo",
+      "name": "Mantis X Plus rear motor 48V",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "scooter",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.kaabo.com/mantis-x-plus",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "nominal_in": 0
+      },
+      "images": [
+        {
+          "url": "https://kissmywheels.ch/wp-content/uploads/2024/12/KaaboMantisXPlusE-Scooter500WFrontMotor_1400x-1.webp",
+          "page": "https://kissmywheels.ch/en/spare-parts/spare-parts-for-e-scooter/e-scooter-motors/rear-motor-for-kaabo-mantis-x-plus/",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Kaabo Mantis X Plus uses 10x3.0 pneumatic tires per Kaabo product page.",
+      "nominal_in": 10,
+      "tire": "10x3.0 tubed pneumatic"
+    },
+    {
+      "id": "kaabo_mantis_10_800w",
+      "vendor": "Kaabo",
+      "name": "Mantis 10 motor 800W (older version)",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "scooter",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://ebikescooter.com/",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://ebikescooter.com/wp-content/uploads/2021/08/products-28063-dbb412.jpeg",
+          "page": "https://ebikescooter.com/",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Added product image of Kaabo Mantis 10 800W hub motor from ebikescooter.com."
+    },
+    {
+      "id": "kukirin_g2_max",
+      "vendor": "Kukirin (Kugoo)",
+      "name": "G2 Max motor 48V 1000W",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "scooter",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.wattiz.fr/fr/moteurs/115931-moteur-48v-1000w-kukirin-g2-max-3701665907525.html",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://www.kukirin-officiel.com/en/products/kukirin-g2-max",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "nominal_in": 1,
+        "OD_mm": 1,
+        "width_mm": 1,
+        "T_peak_Nm": 1
+      },
+      "images": [
+        {
+          "url": "https://www.wattiz.fr/104175-large_default/moteur-48v-1000w-kukirin-g2-max.jpg",
+          "page": "https://www.wattiz.fr/fr/moteurs/115931-moteur-48v-1000w-kukirin-g2-max-3701665907525.html",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "KuKirin G2 Max official specs: 10-inch (255x80 mm) pneumatic off-road tire and 25 N.m max torque.",
+      "nominal_in": 10,
+      "OD_mm": 255,
+      "width_mm": 80,
+      "T_peak_Nm": 25,
+      "tire": "10 inch pneumatic off-road (255x80 mm)"
+    },
+    {
+      "id": "zero_9_52v_600w",
+      "vendor": "Zero",
+      "name": "Zero 9 motor 48/52V 600W",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "scooter",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.zeroelectricscooter.com/products/zero-9",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "nominal_in": 0
+      },
+      "images": [
+        {
+          "url": "https://www.wattiz.fr/111472-large_default/moteur-z9-48v-500w-52v-600w.jpg",
+          "page": "https://www.wattiz.fr/fr/moteurs/116243-moteur-z9-48v-500w-52v-600w-3701665909383.html",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Zero 9 uses 9-inch pneumatic tires per Zero Electric Scooter product page.",
+      "nominal_in": 9,
+      "tire": "9 inch pneumatic"
+    },
+    {
+      "id": "dualtron_togo_limited",
+      "vendor": "Dualtron (Minimotors)",
+      "name": "Dualtron Togo Limited motor",
+      "category": "pneumatic",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "scooter",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://ezwheel.ca/products/dualtron-togo-limited",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "nominal_in": 0
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0018/7616/4681/files/TogoLtdmotor1.webp",
+          "page": "https://minimotorsusa.com/products/dualtron-togo-limited-motor",
+          "kind": "product"
+        },
+        {
+          "url": "https://www.dualtronnordic.com/web/image/product.template/623/image_1024",
+          "page": "https://www.dualtronnordic.com/en/shop/02-205-00081-motor-for-dualtron-togo-limited-60v-623",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Dualtron Togo Limited uses 10x3.0 pneumatic tires.",
+      "nominal_in": 10,
+      "tire": "10x3.0 pneumatic"
+    },
+    {
+      "id": "inmotion_climber_rear_750w",
+      "vendor": "InMotion",
+      "name": "Climber rear motor 750W",
+      "category": "pneumatic",
+      "drive": "unknown",
+      "mount": "double_sided",
+      "made_for": "scooter",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.speedwayridersnyc.com/shop/inmotion-part-climber-rear-motor/",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "nominal_in": 0
+      },
+      "images": [
+        {
+          "url": "https://www.speedwayridersnyc.com/wp-content/uploads/2026/11/inmotion-part-750w-motor-for-inmotion-climber-rear-1.jpg",
+          "page": "https://www.speedwayridersnyc.com/shop/inmotion-part-climber-rear-motor/",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "InMotion Climber uses 10-inch pneumatic tires with split-rim hub motors.",
+      "nominal_in": 10,
+      "tire": "10 inch pneumatic"
+    },
+    {
+      "id": "inokim_light2_36v_350w",
+      "vendor": "Inokim",
+      "name": "Light 2 motor 36V 350W",
+      "category": "pneumatic",
+      "drive": "unknown",
+      "mount": "unknown",
+      "made_for": "scooter",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://inokim.com/products/inokim-light-2",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://inokim.com.au/products/inokim-light-2-super",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "nominal_in": 0,
+        "T_peak_Nm": 1
+      },
+      "images": [
+        {
+          "url": "https://voltride.com/wp-content/uploads/2026/04/inmo002.jpg",
+          "page": "https://voltride.com/inokim-light2-motor-36v-350w-green/",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Inokim Light 2 uses 8.5-inch pneumatic tires (inokim.com) and 15 N.m max motor torque (inokim.com.au).",
+      "nominal_in": 8.5,
+      "T_peak_Nm": 15,
+      "tire": "8.5 inch pneumatic"
+    },
+    {
+      "id": "inokim_ox_oxo_type_c",
+      "vendor": "Inokim",
+      "name": "OX / OXO motor type C (1200 W)",
+      "category": "bare",
+      "drive": "direct",
+      "mount": "unknown",
+      "made_for": "scooter",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://inokim.shop/",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://inokim.shop/cdn/shop/files/NEW_2_6a01b1af-cbde-444e-8840-d9771bc9646a.png?v=1771838439&width=1920",
+          "page": "https://inokim.shop/",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Added official Inokim OX/OXO OEM brushless hub motor photo from inokim.shop."
+    },
+    {
+      "id": "yadea_elite_max_x2",
+      "vendor": "Yadea",
+      "name": "Elite Max (X2) rear motor",
+      "category": "pneumatic",
+      "drive": "unknown",
+      "mount": "double_sided",
+      "made_for": "scooter",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.scooterworks.com/products/yadea-elite-max-x2-motor-assembly-yd-0106",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "nominal_in": 0
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0782/1728/1816/files/YD-0106.webp?v=1771599490",
+          "page": "https://www.scooterworks.com/products/yadea-elite-max-x2-motor-assembly-yd-0106",
+          "kind": "product"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0782/1728/1816/files/YD-0106_a.webp?v=1771599490",
+          "page": "https://www.scooterworks.com/products/yadea-elite-max-x2-motor-assembly-yd-0106",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Yadea Elite Max (X2) uses 10-inch tubeless self-healing pneumatic tires.",
+      "nominal_in": 10,
+      "tire": "10 inch tubeless self-healing pneumatic"
+    },
+    {
+      "id": "yadea_ks6_pro",
+      "vendor": "Yadea",
+      "name": "KS6 Pro rear motor with tire",
+      "category": "pneumatic",
+      "drive": "unknown",
+      "mount": "double_sided",
+      "made_for": "scooter",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://otolectric.com/products/yadea-ks6-pro",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "nominal_in": 0
+      },
+      "images": [
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0782/1728/1816/files/YD-0072.webp?v=1771599101",
+          "page": "https://www.scooterworks.com/products/yadea-ks6-pro-motor-set-yd-0072",
+          "kind": "product"
+        },
+        {
+          "url": "https://cdn.shopify.com/s/files/1/0782/1728/1816/files/YD-0072_a.webp?v=1771599101",
+          "page": "https://www.scooterworks.com/products/yadea-ks6-pro-motor-set-yd-0072",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Yadea KS6 Pro uses 10-inch self-healing tubeless pneumatic tires.",
+      "nominal_in": 10,
+      "tire": "10 inch self-healing tubeless pneumatic"
+    },
+    {
+      "id": "ninebot_f2_pro",
+      "vendor": "Segway-Ninebot",
+      "name": "KickScooter F2 Pro motor",
+      "category": "pneumatic",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "scooter",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.wattiz.fr/fr/moteurs/116648-moteur-ninebot-f2-pro-3701665912642.html",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://www.wattiz.fr/107296-large_default/moteur-ninebot-f2-pro.jpg",
+          "page": "https://www.wattiz.fr/fr/moteurs/116648-moteur-ninebot-f2-pro-3701665912642.html",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Segway-Ninebot KickScooter F2 Pro uses 10-inch self-sealing tubeless pneumatic tires.",
+      "tire": "10 inch self-sealing tubeless pneumatic"
+    },
+    {
+      "id": "xiaomi_m365_pro_pro2",
+      "vendor": "Xiaomi",
+      "name": "Mi Scooter Pro / Pro 2 motor",
+      "category": "pneumatic",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "scooter",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://voltride.com/xiaomi-pro-motor-36v-350w/",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://voltride.com/wp-content/uploads/2026/04/2886-64edb93e29f38025872864-https-erplys3amazonawscom-505789-pictures-2886-5e6252283fba9866150513-2886-0.png",
+          "page": "https://voltride.com/xiaomi-pro-motor-36v-350w/",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Added Xiaomi Pro / Pro 2 36V 350W motor photo from Voltride."
+    },
+    {
+      "id": "pei_phub_188_800w",
+      "vendor": "PEI Scooter",
+      "name": "phub-188 800W",
+      "category": "pneumatic",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "other",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://forum.esk8.news/t/redstar-diy-onewheel/10595/73",
+          "kind": "forum",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/c/c/ccba5be13f2f82a11d4145a72b3cfdf0b3d9bce9.jpeg",
+          "page": "https://forum.esk8.news/t/redstar-diy-onewheel/10595/73",
+          "kind": "product"
+        },
+        {
+          "url": "https://esk8-news-objects.s3.dualstack.us-east-1.amazonaws.com/uploads/original/3X/5/7/576b0b5e6cef542d39c2f59a3d947c9798faa7e2.jpeg",
+          "page": "https://forum.esk8.news/t/redstar-diy-onewheel/10595/73",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Added verified phub-188 product photos (same physical hub assembly as phub-188 600W)."
+    },
+    {
+      "id": "zltech_zllg55asm150_19_pole_pairs_single",
+      "vendor": "ZLTECH",
+      "name": "ZLLG55ASM150 19 pole pairs single shaft",
+      "category": "solid",
+      "drive": "direct",
+      "mount": "single_sided",
+      "made_for": "robot",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.zlingkj.com/robot-hub-servo-motor-series",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://www.zlingkj.com/Data/zlingkj/upload/image/20240102/19-2.jpg",
+          "page": "https://www.zlingkj.com/robot-hub-servo-motor-series",
+          "kind": "product"
+        },
+        {
+          "url": "https://www.zlingkj.com/Data/zlingkj/upload/image/20240102/12-1.jpg",
+          "page": "https://www.zlingkj.com/robot-hub-servo-motor-series",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Added official ZLTECH ZLLG55ASM150 single-shaft product photos from zlingkj.com."
+    },
+    {
+      "id": "zltech_zllg55asm500_dual",
+      "vendor": "ZLTECH",
+      "name": "ZLLG55ASM500 dual shaft",
+      "category": "solid",
+      "drive": "direct",
+      "mount": "double_sided",
+      "made_for": "robot",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.zlingkj.com/robot-hub-servo-motor-series",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://www.zlingkj.com/Data/zlingkj/upload/image/20240102/13-1.jpg",
+          "page": "https://www.zlingkj.com/robot-hub-servo-motor-series",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Added official ZLTECH ZLLG55ASM500 product photo from zlingkj.com."
+    },
+    {
+      "id": "zltech_zllg55asm500_single",
+      "vendor": "ZLTECH",
+      "name": "ZLLG55ASM500 single shaft",
+      "category": "solid",
+      "drive": "direct",
+      "mount": "single_sided",
+      "made_for": "robot",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.zlingkj.com/robot-hub-servo-motor-series",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://www.zlingkj.com/Data/zlingkj/upload/image/20240102/13-1.jpg",
+          "page": "https://www.zlingkj.com/robot-hub-servo-motor-series",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Added official ZLTECH ZLLG55ASM500 product photo from zlingkj.com."
+    },
+    {
+      "id": "zltech_zllg65asm250_19_pole_pairs_single",
+      "vendor": "ZLTECH",
+      "name": "ZLLG65ASM250 19 pole pairs single shaft",
+      "category": "solid",
+      "drive": "direct",
+      "mount": "single_sided",
+      "made_for": "robot",
+      "seller_role": "maker",
+      "maker": null,
+      "sources": [
+        {
+          "url": "https://www.zlingkj.com/robot-hub-servo-motor-series",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "images": [
+        {
+          "url": "https://www.zlingkj.com/Data/zlingkj/upload/image/20240102/19-3.jpg",
+          "page": "https://www.zlingkj.com/robot-hub-servo-motor-series",
+          "kind": "product"
+        },
+        {
+          "url": "https://www.zlingkj.com/Data/zlingkj/upload/image/20240102/11-1.jpg",
+          "page": "https://www.zlingkj.com/robot-hub-servo-motor-series",
+          "kind": "product"
+        }
+      ],
+      "flags": [],
+      "notes": "Added official ZLTECH ZLLG65ASM250 single-shaft product photos from zlingkj.com."
+    }
+  ]
+}
