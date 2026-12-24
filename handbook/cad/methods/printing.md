@@ -28,7 +28,7 @@ sources:
    Printed housings start at about 3 mm ([METHOD §8](../../../cad/METHOD.md#8-quality-bar-for-agent-cad)).
 4. **Holes lying flat** print unsupported to about 10 mm; wider, use a teardrop or turn the part.
 5. **Screws:** a heat-set insert where a thread is short or used often ([screw-modeling](../../../skills/screw-modeling/SKILL.md)).
-6. **Fits come from a test print,** per printer and material. Print a small gauge with several gaps, measure, and write the result below. Until then use about 0.3 mm total for a loose FDM fit, and say it is a guess.
+6. **Fits come from a test print,** per printer and material. Print a small gauge with several gaps, measure, and write the result below. Until then use about 0.3 mm on the diameter (0.15 a side) for a loose fit in FDM PETG, and say it is a guess: it is common practice, not a measurement. It does not carry over to SLA, SLS or MJF.
 
    | Printer | Material | Slides | Presses | Date |
    |---|---|---|---|---|
