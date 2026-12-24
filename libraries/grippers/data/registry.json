@@ -1,6 +1,6 @@
 {
-"built": "2026-12-23",
-"n": 672,
+"built": "2026-12-24",
+"n": 673,
 "note": "Already ingested. Same vendor + name merges; fill every 'missing' field the maker publishes.",
 "records": [
 {
@@ -59,10 +59,7 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
-"payload_kg",
-"mass_kg",
 "repeatability_mm",
 "voltage_V"
 ]
@@ -109,6 +106,21 @@
 "stroke_mm",
 "grip_force_peak_N",
 "payload_kg",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "aidin_robotics_aidin_hand",
+"vendor": "AIDIN Robotics",
+"name": "AIDIN-Hand",
+"category": "dexterous_hand",
+"missing": [
+"joints",
+"stroke_mm",
+"grip_force_peak_N",
 "closing_time_s",
 "repeatability_mm",
 "voltage_V",
@@ -168,7 +180,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"payload_kg",
 "repeatability_mm",
 "voltage_V",
 "price_usd"
@@ -182,7 +193,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"closing_time_s",
 "repeatability_mm"
 ]
 },
@@ -194,7 +204,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"closing_time_s",
 "repeatability_mm",
 "voltage_V"
 ]
@@ -219,7 +228,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"mass_kg",
 "repeatability_mm"
 ]
 },
@@ -231,7 +239,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"mass_kg",
 "repeatability_mm",
 "price_usd"
 ]
@@ -244,7 +251,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"mass_kg",
 "repeatability_mm"
 ]
 },
@@ -256,7 +262,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"mass_kg",
 "repeatability_mm"
 ]
 },
@@ -268,7 +273,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"closing_time_s",
 "repeatability_mm",
 "voltage_V"
 ]
@@ -281,7 +285,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"closing_time_s",
 "repeatability_mm",
 "voltage_V"
 ]
@@ -440,8 +443,7 @@
 "missing": [
 "joints",
 "stroke_mm",
-"grip_force_peak_N",
-"closing_time_s"
+"grip_force_peak_N"
 ]
 },
 {
@@ -482,12 +484,8 @@
 "name": "ADH-5-6",
 "category": "dexterous_hand",
 "missing": [
-"dof",
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
-"payload_kg",
-"closing_time_s",
 "repeatability_mm",
 "voltage_V",
 "price_usd"
@@ -527,6 +525,20 @@
 "stroke_mm",
 "grip_force_N",
 "grip_force_peak_N",
+"closing_time_s",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
+]
+},
+{
+"id": "eth_zurich_orca_hand_v1",
+"vendor": "ETH Zurich",
+"name": "ORCA Hand (v1)",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"payload_kg",
 "closing_time_s",
 "repeatability_mm",
 "voltage_V",
@@ -648,9 +660,7 @@
 "missing": [
 "joints",
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
-"closing_time_s",
 "repeatability_mm",
 "voltage_V"
 ]
@@ -701,8 +711,6 @@
 "name": "InMoov Hand and Forearm",
 "category": "dexterous_hand",
 "missing": [
-"dof",
-"joints",
 "stroke_mm",
 "grip_force_peak_N",
 "closing_time_s",
@@ -719,9 +727,7 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_peak_N",
-"payload_kg",
-"closing_time_s"
+"grip_force_peak_N"
 ]
 },
 {
@@ -731,9 +737,7 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_peak_N",
-"payload_kg",
-"closing_time_s"
+"grip_force_peak_N"
 ]
 },
 {
@@ -753,8 +757,7 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_peak_N",
-"closing_time_s"
+"grip_force_peak_N"
 ]
 },
 {
@@ -775,8 +778,7 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_peak_N",
-"payload_kg"
+"grip_force_peak_N"
 ]
 },
 {
@@ -861,7 +863,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"closing_time_s",
 "voltage_V"
 ]
 },
@@ -873,7 +874,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"closing_time_s",
 "voltage_V"
 ]
 },
@@ -884,9 +884,7 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
-"closing_time_s",
 "repeatability_mm",
 "voltage_V"
 ]
@@ -915,6 +913,22 @@
 "mass_kg",
 "repeatability_mm",
 "voltage_V"
+]
+},
+{
+"id": "lingzhang_robot_lz_explore",
+"vendor": "Lingzhang Robot (灵掌机器人)",
+"name": "LZ-Explore",
+"category": "dexterous_hand",
+"missing": [
+"stroke_mm",
+"grip_force_N",
+"grip_force_peak_N",
+"closing_time_s",
+"mass_kg",
+"repeatability_mm",
+"voltage_V",
+"price_usd"
 ]
 },
 {
@@ -1277,7 +1291,6 @@
 "category": "adaptive",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "payload_kg",
 "repeatability_mm",
 "price_usd"
@@ -1290,7 +1303,6 @@
 "category": "adaptive",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "payload_kg",
 "repeatability_mm",
 "price_usd"
@@ -1731,7 +1743,6 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
 "closing_time_s",
 "voltage_V",
@@ -2129,7 +2140,6 @@
 "name": "Eco12",
 "category": "dexterous_hand",
 "missing": [
-"dof",
 "stroke_mm",
 "grip_force_peak_N",
 "payload_kg",
@@ -2161,8 +2171,6 @@
 "missing": [
 "joints",
 "stroke_mm",
-"grip_force_peak_N",
-"payload_kg",
 "closing_time_s",
 "voltage_V",
 "price_usd"
@@ -2219,7 +2227,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"closing_time_s",
 "voltage_V"
 ]
 },
@@ -2230,8 +2237,6 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
-"payload_kg",
 "closing_time_s",
 "repeatability_mm"
 ]
@@ -2378,9 +2383,7 @@
 "category": "dexterous_hand",
 "missing": [
 "stroke_mm",
-"grip_force_N",
 "grip_force_peak_N",
-"repeatability_mm",
 "voltage_V",
 "price_usd"
 ]
@@ -2450,29 +2453,7 @@
 "missing": [
 "joints",
 "stroke_mm",
-"grip_force_N",
-"grip_force_peak_N",
 "closing_time_s",
-"repeatability_mm",
-"voltage_V",
-"price_usd"
-]
-},
-{
-"id": "aidin_robotics_aidin_hand",
-"vendor": "AIDIN Robotics",
-"name": "AIDIN-Hand",
-"category": "dexterous_hand",
-"missing": [
-"n_fingers",
-"dof",
-"joints",
-"stroke_mm",
-"grip_force_N",
-"grip_force_peak_N",
-"payload_kg",
-"closing_time_s",
-"mass_kg",
 "repeatability_mm",
 "voltage_V",
 "price_usd"
@@ -2545,9 +2526,7 @@
 "name": "CTDH3F110",
 "category": "dexterous_hand",
 "missing": [
-"grip_force_N",
-"grip_force_peak_N",
-"payload_kg"
+"grip_force_peak_N"
 ]
 },
 {
@@ -2558,7 +2537,6 @@
 "missing": [
 "dof",
 "joints",
-"stroke_mm",
 "grip_force_peak_N",
 "closing_time_s"
 ]
@@ -2582,7 +2560,6 @@
 "missing": [
 "dof",
 "joints",
-"stroke_mm",
 "grip_force_peak_N",
 "closing_time_s"
 ]
@@ -2609,7 +2586,6 @@
 "stroke_mm",
 "grip_force_peak_N",
 "closing_time_s",
-"mass_kg",
 "voltage_V",
 "price_usd"
 ]
@@ -2660,7 +2636,6 @@
 "missing": [
 "joints",
 "grip_force_peak_N",
-"payload_kg",
 "repeatability_mm",
 "voltage_V",
 "price_usd"
@@ -2695,24 +2670,6 @@
 ]
 },
 {
-"id": "lingzhang_robot_lz_explore",
-"vendor": "Lingzhang Robot (灵掌机器人)",
-"name": "LZ-Explore",
-"category": "dexterous_hand",
-"missing": [
-"n_fingers",
-"stroke_mm",
-"grip_force_N",
-"grip_force_peak_N",
-"payload_kg",
-"closing_time_s",
-"mass_kg",
-"repeatability_mm",
-"voltage_V",
-"price_usd"
-]
-},
-{
 "id": "max_planck_institute_isyhand",
 "vendor": "Max Planck Institute",
 "name": "ISyHand",
@@ -2720,7 +2677,6 @@
 "missing": [
 "stroke_mm",
 "grip_force_peak_N",
-"closing_time_s",
 "repeatability_mm",
 "voltage_V"
 ]
@@ -2851,7 +2807,6 @@
 "stroke_mm",
 "grip_force_peak_N",
 "payload_kg",
-"closing_time_s",
 "repeatability_mm",
 "price_usd"
 ]
@@ -2865,7 +2820,6 @@
 "stroke_mm",
 "grip_force_peak_N",
 "payload_kg",
-"closing_time_s",
 "repeatability_mm",
 "price_usd"
 ]
@@ -2919,7 +2873,6 @@
 "name": "TACTILIA Hand",
 "category": "dexterous_hand",
 "missing": [
-"dof",
 "stroke_mm",
 "grip_force_N",
 "grip_force_peak_N",
@@ -3160,7 +3113,6 @@
 "missing": [
 "joints",
 "grip_force_peak_N",
-"mass_kg",
 "repeatability_mm",
 "voltage_V"
 ]
@@ -3263,7 +3215,6 @@
 "joints",
 "grip_force_peak_N",
 "payload_kg",
-"mass_kg",
 "repeatability_mm",
 "voltage_V",
 "price_usd"
@@ -3328,7 +3279,6 @@
 "category": "parallel_electric",
 "missing": [
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "payload_kg",
 "closing_time_s",
@@ -3361,7 +3311,6 @@
 "category": "parallel_electric",
 "missing": [
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "payload_kg",
 "closing_time_s",
@@ -3409,8 +3358,6 @@
 "name": "Linker Hand J42",
 "category": "other",
 "missing": [
-"dof",
-"joints",
 "stroke_mm",
 "grip_force_peak_N",
 "payload_kg",
@@ -3568,7 +3515,6 @@
 "missing": [
 "joints",
 "grip_force_peak_N",
-"payload_kg",
 "closing_time_s",
 "mass_kg",
 "repeatability_mm",
@@ -3601,7 +3547,6 @@
 "missing": [
 "joints",
 "grip_force_peak_N",
-"payload_kg",
 "closing_time_s",
 "mass_kg",
 "repeatability_mm",
@@ -3635,7 +3580,6 @@
 "missing": [
 "joints",
 "grip_force_peak_N",
-"payload_kg",
 "closing_time_s",
 "repeatability_mm",
 "price_usd"
@@ -3649,7 +3593,6 @@
 "missing": [
 "joints",
 "grip_force_peak_N",
-"payload_kg",
 "closing_time_s",
 "repeatability_mm"
 ]
@@ -3685,7 +3628,6 @@
 "name": "Dex1-1",
 "category": "parallel_electric",
 "missing": [
-"grip_force_N",
 "repeatability_mm"
 ]
 },
@@ -3926,7 +3868,6 @@
 "category": "adaptive",
 "missing": [
 "joints",
-"grip_force_N",
 "grip_force_peak_N",
 "payload_kg",
 "closing_time_s",
@@ -3959,7 +3900,6 @@
 "missing": [
 "joints",
 "grip_force_peak_N",
-"payload_kg",
 "repeatability_mm",
 "voltage_V",
 "price_usd"
@@ -3971,9 +3911,7 @@
 "name": "qb SoftClaw",
 "category": "adaptive",
 "missing": [
-"dof",
 "joints",
-"stroke_mm",
 "grip_force_peak_N",
 "repeatability_mm",
 "voltage_V",

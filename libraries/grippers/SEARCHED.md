@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-15 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+16 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -14,7 +14,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | makers-asia | searched | 1 | chatgpt | 2026-12-18 | 60 | 11 | 95 | no |
 | open-designs | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-22 | 14 | 7 | 10 | no |
 | shops | searched | 1 | chatgpt | 2026-12-18 | 8 | 7 | 4 | no |
-| hands | searched | 8 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 1717 | 65 | 265 | no |
+| hands | searched | 9 | claude-subagent (claude-opus-5-6), gemini (spare compute) | 2026-12-24 | 1922 | 66 | 266 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -122,7 +122,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 | host | why (latest) | when | drops |
 |---|---|---|---|
-| – | | | |
+| sandbox shell network proxy returns 403 | Sandbox shell network proxy returns 403 on direct HTTP/curl fetches; all research performed via web search. | 2026-12-24 | 1 |
 
 ## How far each space went
 
@@ -156,6 +156,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zzy-hands-2_20261224**: 430 pages, 18 new records, saturated no. 18 new hands and 25 filled values, 5 missing pictures; page count approximate. No iREX, Humanoids 2026 or new Shopify hand was found; most stores answered 429 or 403. Many 2026 hands appear only in press reports, so the makers' own figures still need checking. No new price, closing time or weight was found for hands on file: makers give cycles per second or finger speed, which were not converted. Hands with touch sensing only as an option were left empty.
   Queries (1): see searched
 - **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-hand-force_20261224**: 230 pages, 0 new records, saturated no. Gap filling only, page count approximate. Tesollo's hardware manuals give a force for all six of its hands; papers give a force for RUKA, LEAP, Allegro V4, InMoov and ISyHand. A finger load of 10 N for Shadow and SCHUNK SVH in the DexHand 021 paper was checked and left out: it is a load, not a force. No newton figure was found for the newer Allegro hands, LEAP v2, qb SoftHand, ORCA v2.1, Dex3-1, Dex5-S, UMI, the Stretch and Kinova Gen3 lite grippers, or the hands of Tesla, Figure, XPENG, Apptronik and Boston Dynamics. OnRobot gives only the force of the SG spindle, not of the fingers. Robotiq, ROBOTIS, Weiss, UFACTORY and Contactile give a closing speed, not a closing time; it was not converted.
+  Queries (1): see searched
+- **2026-12-24 · gemini (spare compute) · gemini_n_spare_20261224_1057**: 205 pages, 1 new records, saturated no. Gap fills and product images across 61 existing in-scope grippers/hands plus 1 new open-source hand (ETH Zurich ORCA Hand v1).
   Queries (1): see searched
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_zz-hands_20261223**: 241 pages, 56 new records, saturated no. New hands of 2025 and 2026 and published research hands. The hands of Tesla, Figure, Apptronik, XPENG and Boston Dynamics still have no published weight or force.
   Queries (1): see searched
