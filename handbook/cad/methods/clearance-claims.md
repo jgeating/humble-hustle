@@ -22,7 +22,7 @@ sources:
 ## Check it worked
 
 - The check first plants a fault for every claim, and that claim must catch it.
-- Read the "allowed to overlap" list: a wide `allow` hides clashes.
+- Read the "allowed to overlap" list: a wide `allow` hides clashes. Name the pairs narrowly; `("m_*", "*")` skipped 35 motor pairs in one trial.
 - UNKNOWN is never a pass. It means a pair could not be measured in time, or a claim matched no part.
 
 ## Known limits

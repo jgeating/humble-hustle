@@ -62,7 +62,8 @@ class _Worker:
     """Measures pairs in its own process: shapes go over as files, and a pair past the time limit is killed."""
 
     def __init__(self):
-        self.dir, self.files, self.keep, self.proc, self.limit = tempfile.TemporaryDirectory(), {}, [], None, 60.0
+        self.dir, self.files, self.keep, self.proc, self.limit = tempfile.TemporaryDirectory(), {}, {}, None, 60.0
+        self.n = 0
         atexit.register(self.stop)
 
     def stop(self):
@@ -71,19 +72,22 @@ class _Worker:
             self.proc.wait()
             self.proc = None
 
-    def forget(self):
-        for f in self.files.values():
-            Path(f).unlink(missing_ok=True)
-        self.files, self.keep = {}, []
+    def forget(self, but=()):
+        """Drop the files of parts not in `but`; a part handed back as the same object keeps its file."""
+        stay = {id(s) for s in but}
+        for k in [k for k in self.files if k not in stay]:
+            Path(self.files.pop(k)).unlink(missing_ok=True)
+            del self.keep[k]
 
     def _file(self, s):
         if id(s) not in self.files:
             from build123d import export_brep
-            f = str(Path(self.dir.name) / f"{len(self.keep)}.brep")
+            f = str(Path(self.dir.name) / f"{self.n}.brep")
+            self.n += 1
             if not export_brep(s, f):
                 raise Unmeasured("could not hand the part over")
             self.files[id(s)] = f
-            self.keep.append(s)          # keeps the id from being reused
+            self.keep[id(s)] = s         # keeps the id from being reused
         return self.files[id(s)]
 
     def ask(self, what, a, b):
@@ -119,12 +123,15 @@ def distance(a, b):
 
 
 def _serve():
+    from functools import lru_cache
+
     from build123d import import_brep
+    load = lru_cache(maxsize=64)(import_brep)      # file names are never reused
     print("ready", flush=True)
     for line in sys.stdin:
         what, a, b = json.loads(line)
         try:
-            a, b = import_brep(a), import_brep(b)
+            a, b = load(a), load(b)
             if what == "distance":
                 v = a.distance_to(b)
             else:
@@ -198,6 +205,7 @@ def check(build, poses, claims, say=print, limit=60.0):
     fails, unknown, skipped, seen = [], [], set(), [0] * len(claims)
     for pose in poses:
         ps = build(pose)
+        _W.forget(but=[*ps.values(), *(c.gauge for c in claims if hasattr(c, "gauge"))])
         for k, c in enumerate(claims):
             todo, let = _targets(c, ps)
             skipped |= set(let)
@@ -218,7 +226,7 @@ def check(build, poses, claims, say=print, limit=60.0):
                         fails.append(f"pose {pose}: {text}")
                 except Unmeasured as e:
                     unknown.append(f"pose {pose}: {' / '.join(who)} could not be measured ({e})")
-        _W.forget()
+    _W.forget()
     unknown += [f"{type(c).__name__} claim {k + 1} matched no part or pair" for k, (c, n) in enumerate(zip(claims, seen)) if not n]
     v = "FAIL" if fails else "UNKNOWN" if unknown else "PASS"
     say(f"{v}: {sum(seen)} checks at {len(poses)} poses")
