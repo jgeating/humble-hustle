@@ -122,7 +122,7 @@ export function mountApp(host, o = {}) {
     view.append(header); resHead = header;
     tree = el('div', { class: 'cv-tree', role: 'tree', 'aria-label': 'Parts' });
     search = el('input', { type: 'search', placeholder: 'Find a part', 'aria-label': 'Find a part', class: 'cv-find', hidden: true });
-    noHit = el('p', { class: 'cv-nohit', hidden: true, role: 'status' });
+    noHit = el('div', { class: 'cv-nohit', hidden: true, role: 'status' });
     B.showAll = btn('Show all', 'Show every part', { 'data-key': 'Shift+Y' }); B.expand = btn('Expand', 'Open every level of the tree (click again to close them)');
     // two ways to group the parts: by type (the file's g paths) or by kinematic body (shown only when the file has bodies)
     B.treeType = btn('Type', 'Group the parts by type: actuators, tubes, structure, fasteners', { 'aria-pressed': 'true', onclick: () => setTreeMode('type') });
@@ -267,7 +267,7 @@ export function mountApp(host, o = {}) {
     // Pose: a slider per joint (files with kinematic bodies only)
     B.pose = menu('Pose', 'joint', '', (p) => { posePop = p; }, 'cv-posepop', () => drawPose()); B.pose.hidden = true;
     B.sketch = ibtn('pen', 'Sketch over this view with a pen: lasso, sheets, kept for good with this model and version', { label: 'Sketch', 'data-key': 'Shift+S', hidden: !o.sketchpad, onclick: () => sketchMode() });
-    bar.append(B.pose, el('span', { class: 'cv-sep' }), B.measure, B.sketch, notes ? mNotes = menu('Notes', 'note', '', (p) => { p.append(noteBox = el('div', { class: 'cv-notelist' })); }, 'cv-notespop', () => { notes.menu(noteBox, closeMenus); notes.load(); }) : null, B.shot);
+    bar.append(...[B.pose, el('span', { class: 'cv-sep' }), B.measure, B.sketch, notes ? mNotes = menu('Notes', 'note', '', (p) => { p.append(noteBox = el('div', { class: 'cv-notelist' })); }, 'cv-notespop', () => { notes.menu(noteBox, closeMenus); notes.load(); }) : null, B.shot].filter(Boolean));
   } else if (ui === 'min') {
     B.fit = ibtn('fit', 'Back to the starting view', { onclick: () => { v.section(null); applyView(o.view || 'iso'); } });
     B.sec = ibtn('cut', 'Section on / off', { 'aria-pressed': 'false', onclick: () => (v.state.axis === 'off' ? (v.model?.views?.length ? v.preset(0) : v.section({ axis: 'x' })) : (v.section(null), applyView(o.view || 'iso'))) });
@@ -677,7 +677,8 @@ export function mountApp(host, o = {}) {
     it.row?.scrollIntoView({ block: 'nearest' });
   }
   const showAll = () => { v.showAll(); sync(); };
-  const allOpen = () => nodes.length > 1 && nodes.slice(1).every((n) => n.open), drawExpand = () => { B.expand.textContent = allOpen() ? 'Collapse' : 'Expand'; };
+  // the groups on screen: a search hides the ones without a match
+  const listed = () => nodes.slice(1).filter((n) => !search.value.trim() || n.match), allOpen = () => listed().length > 0 && listed().every((n) => n.open), drawExpand = () => { B.expand.textContent = allOpen() ? 'Collapse' : 'Expand'; };
   function filterTree(q) {
     // every word has to be there, in any order, in the part's name or in the groups it is listed under
     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean); q = words.join(' ');
@@ -893,7 +894,7 @@ export function mountApp(host, o = {}) {
     }, { passive: false });
     document.addEventListener('pointerdown', (e) => { if (!verFly.hidden && !verFly.contains(e.target) && !ver.contains(e.target)) toggleVersions(false); }, true);
     B.showAll.onclick = showAll;
-    B.expand.onclick = () => { const open = !allOpen(); for (const n of nodes) if (n !== rootNode) setOpen(n, open); drawExpand(); };
+    B.expand.onclick = () => { const open = !allOpen(); for (const n of listed()) setOpen(n, open); drawExpand(); };
     search.oninput = () => filterTree(search.value);
 // closed until asked for, then as this browser left it (never open by itself on a narrow page: it would cover the model)
     const drawer = (on, keep) => { side.classList.toggle('closed', !on); press(B.parts, on); B.parts.setAttribute('aria-expanded', String(on)); if (keep) try { localStorage.setItem('cadview.parts', on ? '1' : '0'); } catch (e) { /* private mode */ } };

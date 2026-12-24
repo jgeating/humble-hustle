@@ -323,6 +323,8 @@ async function layoutAndViews() {
   await page.goto(url.replace('examples/joint.cvz', 'deep.cvz')); await ready(); await page.locator('.cv-find').fill('bolt 77'); await page.waitForTimeout(200);
   const found = await page.evaluate(() => [...document.querySelectorAll('.cv-tree .nm:not(.grp)')].filter((e) => e.offsetParent).map((e) => e.textContent)); const rows = () => page.evaluate(() => [...document.querySelectorAll('.cv-tree .nm:not(.grp)')].filter((e) => e.offsetParent).map((e) => e.textContent).join()); await page.locator('.cv-find').fill('77 BOLT'); const turned = await rows(); await page.locator('.cv-find').fill('nothing like it'); const none = await page.locator('.cv-nohit').innerText();
   await page.locator('.cv-find').fill('bolt'); const word = await page.locator('.cv-sidehead button').filter({ hasText: /^(Expand|Collapse)$/ }).innerText(); check(turned === 'bolt 77' && /No part matches/.test(none) && !await page.locator('.cv-nohit').isVisible() && word === 'Collapse', `parts list: words in any order, a line when nothing matches, the button says what it does (${turned}; ${none}; ${word})`);
+  await page.locator('.cv-find').fill('bolt 77'); const b1 = page.locator('.cv-sidehead button').filter({ hasText: /^(Expand|Collapse)$/ }), w1 = await b1.innerText(); await b1.click(); const shut = await rows(); await b1.click(); check(w1 === 'Collapse' && shut === '' && await rows() === 'bolt 77', `parts list: Expand and Collapse act on what a search shows (${w1}, ${await rows()})`);
+  await page.locator('.cv-tree .row').filter({ hasText: 'bolt 77' }).last().hover(); const lap = await page.evaluate(() => { const r = [...document.querySelectorAll('.cv-tree .row')].find((x) => x.offsetParent && /bolt 77/.test(x.textContent)), a = r.querySelector('.nm').getBoundingClientRect(), o = r.querySelector('.only').getBoundingClientRect(); return o.left >= a.right - 0.5; }); check(lap, 'parts list: the only button never covers a name');
   check(found.join() === 'bolt 77', `parts list: Find shows only the match, inside closed groups (${found.slice(0, 5).join(', ')}${found.length > 5 ? '…' : ''})`);
   // another file's model of the same title has its own views; light / dark goes both ways on a dark computer
   await page.goto(url.replace('examples/joint.cvz', 'twin.cvz')); await ready(); await B('View').click();
@@ -415,6 +417,20 @@ async function notes() {
   check(!errs.length, `notes: no page errors ${errs.join('; ')}`); await ctx.close(); pad.close();
 }
 
+// no control ever shows the words null, undefined, false or NaN (append() writes them: three slips on 2026-12-23): every
+// panel and menu, open, in both modes, with and without versions, results and notes
+async function strayWords() {
+  for (const q of ['src=examples/joint.cvz&mode=public', 'src=beam.cvz&mode=public', 'src=two-versions.json&mode=public', `src=beam.cvz&sketchpad=${DEAD}`, 'src=deep.cvz&mode=public']) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(); await page.goto(`http://127.0.0.1:${PORT}/index.html?ui=full&${q}`);
+    await page.waitForFunction(() => window.cadview?.viewer?.model);
+    const scan = () => page.evaluate(() => { const w = document.createTreeWalker(document.querySelector('.cv'), NodeFilter.SHOW_TEXT), out = []; for (let n; (n = w.nextNode());) if (/(^|[^a-z])(null|undefined|false|NaN|\[object)/i.test(n.data) && !/STYLE|SCRIPT/.test(n.parentNode.tagName)) out.push(n.parentNode.className + ': ' + n.data.slice(0, 40)); return out; });
+    const bad = await scan(); await page.getByRole('button', { name: 'Parts', exact: true }).click();
+    for (const b of await page.locator('.cv-mb').all()) if (await b.isVisible()) { await b.click(); await page.waitForTimeout(80); bad.push(...await scan()); await page.keyboard.press('Escape'); }
+    await page.evaluate(() => { const V = window.cadview.viewer; V.setSelection([{ k: 0, kind: 'part' }]); }); await page.keyboard.press('Shift+/'); await page.waitForTimeout(80); bad.push(...await scan());
+    check(!bad.length, `stray words: none in ${q.split('&').join(', ')} (${[...new Set(bad)].join('; ') || 'clean'})`); await ctx.close();
+  }
+}
+
 // thin walls: a ribbed block right behind a 1 mm cover, in a model a metre across, must not show through it, near or
 // far, square on or tilted (2026-12-22: the frames behind the arms' covers did); the cover's own outline must show
 async function thinWalls() {
@@ -488,6 +504,7 @@ try {
     layoutAndViews(),
     results(),
     notes(),
+    strayWords(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);
