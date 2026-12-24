@@ -18,7 +18,7 @@ sources:
 3. **Smallest test move first**, low torque caps, low speed (for example ≤ 1 rev/s at checkout).
 4. **Two independent speed guards:** one in the drive (velocity / current limit), one in the host loop that stops on over-speed. Bench blocks creep, so watch position too.
 5. **Guardian process.** Start a double-forked guardian that, on any exit of the control script (Ctrl-C, closed tab, `kill -9`, dropped adapter), lowers the arm and powers the drives off. If the adapter drops, wait for it and alert every 30 s.
-6. **Never leave a drive holding.** Lower and power off between tests.
+6. **Never leave a drive holding.** Between tests, lower the load first, then power the drive off.
 7. **List the bench-only bypasses** (guards or limits that only make sense on blocks, like a tilt guard) in one place, and walk the list to switch them off before real use and back on for the bench.
 8. **Call the human audibly** when hands are needed, and hold motors off between steps.
 
