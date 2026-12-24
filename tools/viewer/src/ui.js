@@ -18,6 +18,7 @@ import { measure, describe } from './measure.js';
 import { openSketch } from './sketch.js';
 import { viewCube } from './viewcube.js';
 import { savedViews } from './savedviews.js';
+import { mountNotes } from './notes.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const el = (tag, attrs = {}, ...kids) => {
@@ -51,6 +52,7 @@ ICON.rule = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.8 11 11 1.8
 ICON.pen = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l.8-3.2L11 2.6l2.4 2.4-7.7 7.7zM9.5 4.1l2.4 2.4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 ICON.more = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.2" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.8" cy="8" r="1.4" fill="currentColor"/></svg>';
 ICON.list = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h2M6 3.5h8M4 8h2M8 8h6M4 12.5h2M8 12.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+ICON.note = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.4S3.2 9.9 3.2 6.3a4.8 4.8 0 0 1 9.6 0C12.8 9.9 8 14.4 8 14.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 5.3h4M6 7.4h2.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
 const ibtn = (icon, tip, extra = {}) => { const b = btn('', tip, { class: 'cv-ib', ...extra }); b.innerHTML = ICON[icon]; return b; };
 
 // Shortcuts: Onshape's where it has one (views, F, N, Z, Space), else the viewer's own. Shown by ? and the help button.
@@ -100,7 +102,7 @@ export function mountApp(host, o = {}) {
   const mpts = [], docs = new Map(), B = {};
 
   // ---- frame: header (title, models, versions), parts panel, and the view with its toolbar
-  let h1, tabs, verBox, ver, verPrev, verNext, chg, stamp, side, tree, search, resBox = null, resHead = null;
+  let h1, tabs, verBox, ver, verPrev, verNext, chg, stamp, side, tree, search, noHit, resBox = null, resHead = null;
   const bar = el('div', { class: 'cv-tools', role: 'toolbar', 'aria-label': 'View tools' });
   const corner = el('div', { class: 'cv-corner' });
   if (ui === 'full') {
@@ -120,6 +122,7 @@ export function mountApp(host, o = {}) {
     view.append(header); resHead = header;
     tree = el('div', { class: 'cv-tree', role: 'tree', 'aria-label': 'Parts' });
     search = el('input', { type: 'search', placeholder: 'Find a part', 'aria-label': 'Find a part', class: 'cv-find', hidden: true });
+    noHit = el('p', { class: 'cv-nohit', hidden: true, role: 'status' });
     B.showAll = btn('Show all', 'Show every part', { 'data-key': 'Shift+Y' }); B.expand = btn('Expand', 'Open every level of the tree (click again to close them)');
     // two ways to group the parts: by type (the file's g paths) or by kinematic body (shown only when the file has bodies)
     B.treeType = btn('Type', 'Group the parts by type: actuators, tubes, structure, fasteners', { 'aria-pressed': 'true', onclick: () => setTreeMode('type') });
@@ -128,7 +131,7 @@ export function mountApp(host, o = {}) {
     B.treeTitle = el('b', { text: 'Parts' });
     B.undoVis = ibtn('undo', 'Undo the last show, hide or see-through', { 'data-key': 'Ctrl+Z', onclick: () => undoVis(false) });
     B.redoVis = ibtn('redo', 'Redo it', { 'data-key': 'Ctrl+Y', onclick: () => undoVis(true) });
-    side = el('aside', { class: 'cv-side', 'aria-label': 'Parts' }, el('div', { class: 'cv-sidehead' }, B.treeTitle, modeBox, B.undoVis, B.redoVis, B.expand, B.showAll), search, tree);
+    side = el('aside', { class: 'cv-side', 'aria-label': 'Parts' }, el('div', { class: 'cv-sidehead' }, B.treeTitle, modeBox, B.undoVis, B.redoVis, B.expand, B.showAll), search, noHit, tree);
     B.modeBox = modeBox;
     host.append(el('main', { class: 'cv-main' }, side, view));
   } else host.append(view);
@@ -229,6 +232,12 @@ export function mountApp(host, o = {}) {
   let posePop = null, treeMode = 'type';
   let secAxis, cut, cutOut, presetsBox, explode, explodeOut, cEdges, cTan, cPhoto, cOrtho, cChg, secFace, mSec, mDisp, mView, mMore, cDark, cTips, savedBox;
   const saved = savedViews(v);
+  // notes on the model go to an agent through the sketches server: internal mode only (notes.js)
+  let mNotes = null, noteBox = null;
+  const notes = ui === 'full' && o.sketchpad ? mountNotes({ v, view, el, btn, api: o.sketchpad === true ? '' : o.sketchpad, say: (...a) => flash(...a), now: () => saved.now(), apply: (s) => { if (v.under) v.setUnder(false); saved.apply(s); sync(); drawResults(); },
+    model: () => ({ title, version: doc?.v ?? null, name: (entry?.versions || []).find((x) => x.v === doc?.v)?.name || '' }),
+    what: (x, y) => { const r = v.pickAt(x, y), e = r && v.entity(r); if (!e) return ''; return describe(e).toLowerCase() + ((e.kind === 'face' && (e.type === 'c' || e.type === 's')) || (e.kind === 'edge' && e.type === 'c') ? ` ⌀${f2(2 * e.r)}` : ''); },
+    onChange: () => { if (!mNotes) return; const b = mNotes.firstChild; let c = b.querySelector('sup'); if (!c) b.append(c = el('sup')); c.textContent = notes.count || ''; c.hidden = !notes.count; c.classList.toggle('fresh', notes.fresh); } }) : null;
   if (ui === 'full') {
     bar.append(mView = menu('View', 'cube', 'Shift+V', (p) => {
       savedBox = el('div', { class: 'cv-saved' });
@@ -258,7 +267,7 @@ export function mountApp(host, o = {}) {
     // Pose: a slider per joint (files with kinematic bodies only)
     B.pose = menu('Pose', 'joint', '', (p) => { posePop = p; }, 'cv-posepop', () => drawPose()); B.pose.hidden = true;
     B.sketch = ibtn('pen', 'Sketch over this view with a pen: lasso, sheets, kept for good with this model and version', { label: 'Sketch', 'data-key': 'Shift+S', hidden: !o.sketchpad, onclick: () => sketchMode() });
-    bar.append(B.pose, el('span', { class: 'cv-sep' }), B.measure, B.sketch, B.shot);
+    bar.append(B.pose, el('span', { class: 'cv-sep' }), B.measure, B.sketch, notes ? mNotes = menu('Notes', 'note', '', (p) => { p.append(noteBox = el('div', { class: 'cv-notelist' })); }, 'cv-notespop', () => { notes.menu(noteBox, closeMenus); notes.load(); }) : null, B.shot);
   } else if (ui === 'min') {
     B.fit = ibtn('fit', 'Back to the starting view', { onclick: () => { v.section(null); applyView(o.view || 'iso'); } });
     B.sec = ibtn('cut', 'Section on / off', { 'aria-pressed': 'false', onclick: () => (v.state.axis === 'off' ? (v.model?.views?.length ? v.preset(0) : v.section({ axis: 'x' })) : (v.section(null), applyView(o.view || 'iso'))) });
@@ -337,7 +346,7 @@ export function mountApp(host, o = {}) {
       const r = v.canvas.getBoundingClientRect();
       (c.pins || []).forEach((p, k) => { const q = pinAt(p), s = v.toScreen(q), h = v.hitAt(s[0] + r.left, s[1] + r.top); pinBox.children[k]?.classList.toggle('back', !!h && h.h.point.distanceTo(v.camera.position) < q.distanceTo(v.camera.position) - 0.03 * v.cam.R); }); }, 180);
   }
-  v.on('change', () => { placePins(); seePins(); });
+  v.on('change', () => { placePins(); seePins(); notes?.place(); });
 
   // ---- saved views (savedviews.js), at the top of the View menu: suggestions, then the ones saved in this browser
   let sugImg = new Map(), sugFor = null, sugLook = '';
@@ -499,6 +508,7 @@ export function mountApp(host, o = {}) {
   v.on('selection', () => { drawMeasure(); markTree(); reflect(); post({ event: 'selection', selection: v.selection }); });
   v.on('tap', (t) => {
     closeCtx();
+    if (notes?.arming) return notes.at(t.x, t.y);
     if (measuring) { const m = v.pointAt(t.x, t.y, t.shift); if (!m) return; if (mpts.length >= 2) mpts.length = 0; mpts.push(m); drawMeasure(); return; }
     if (ui === 'none') return;
     const ref = v.pickAt(t.x, t.y);
@@ -519,6 +529,7 @@ export function mountApp(host, o = {}) {
       list.push(item(`Isolate ${what}`, 'Shift+I', () => { closeCtx(); v.setSeeThrough(v.items.filter((x) => v.shown(x) && !parts.has(x.k)).map((x) => x.k), true); }));
       list.push(item(`Make ${what} see-through`, 'Shift+T', () => { closeCtx(); v.setSeeThrough([...parts], true); }));
       if (!v.under) list.push(item(`Show only ${what}`, '', () => { for (const x of v.items) x.on = parts.has(x.k); sync(); closeCtx(); v.fit(); }));
+      if (notes) list.push(item('Write a note here', '', () => { closeCtx(); notes.at(t.x, t.y); }));
       list.push(item('Select the whole part', '', () => { v.setSelection([{ k: it.k, kind: 'part' }]); closeCtx(); }));
       if (e && e.kind === 'face' && e.type === 'p') list.push(item('Section through this face', '', () => { closeCtx(); sectionAt(e); }));
       if (e && (e.n || e.d)) list.push(item('Look at this face', 'N', () => { closeCtx(); lookAt(e); }));
@@ -595,7 +606,7 @@ export function mountApp(host, o = {}) {
     all(rootNode);
     if (v.items.length <= 60) for (const n of nodes) n.open = true;       // small models: everything open
     tree.textContent = ''; const ul = el('ul', { role: 'group' }); tree.append(ul); drawNode(rootNode, ul);
-    search.hidden = v.items.length < 15; search.value = '';
+    search.hidden = v.items.length < 15; search.value = ''; if (noHit) noHit.hidden = true; tree.hidden = false;
     B.expand.hidden = nodes.length < 2; B.expand.textContent = nodes.slice(1).every((n) => n.open) ? 'Collapse' : 'Expand';
     markTree();
   }
@@ -666,12 +677,15 @@ export function mountApp(host, o = {}) {
     it.row?.scrollIntoView({ block: 'nearest' });
   }
   const showAll = () => { v.showAll(); sync(); };
+  const allOpen = () => nodes.length > 1 && nodes.slice(1).every((n) => n.open), drawExpand = () => { B.expand.textContent = allOpen() ? 'Collapse' : 'Expand'; };
   function filterTree(q) {
-    q = q.trim().toLowerCase();
+    // every word has to be there, in any order, in the part's name or in the groups it is listed under
+    const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean); q = words.join(' ');
     for (const n of nodes) n.match = false;
-    for (const it of v.items) { it.hit = !q || it.label.toLowerCase().includes(q) || (it.p.g || '').toLowerCase().includes(q); if (it.hit && q) { const path = []; for (let n = it.node; n; n = n.up) path.unshift(n); for (const n of path) { n.match = true; if (!n.open) setOpen(n, true); } } }      // from the top down: a group is drawn only once the one above it is open
+    for (const it of v.items) { const s = (it.label + ' ' + pathOf(it).join(' ')).toLowerCase(); it.hit = words.every((w) => s.includes(w)); if (it.hit && q) { const path = []; for (let n = it.node; n; n = n.up) path.unshift(n); for (const n of path) { n.match = true; if (!n.open) setOpen(n, true); } } }      // from the top down: a group is drawn only once the one above it is open
     for (const it of v.items) if (it.row) it.row.parentNode.hidden = !it.hit;
     for (const n of nodes) if (n.row && n !== rootNode) n.row.parentNode.hidden = !!q && !n.match;
+    const none = !!q && !v.items.some((it) => it.hit); noHit.hidden = !none; tree.hidden = none; noHit.textContent = `No part matches “${q}”`; drawExpand();
   }
 
   // ---- controls reflect the engine
@@ -740,7 +754,7 @@ export function mountApp(host, o = {}) {
     doc = m; const first = !v.model; v.load(m, { keepView });
     title = o.title || (index && entry ? entry.title : '') || m.title || title;
     if (h1) h1.textContent = title; if (ui !== 'full' && title) view.setAttribute('aria-label', title + ' (3-D view)');
-    buildTree(m); drawPresets(m); resetVis(); drawResults();
+    buildTree(m); drawPresets(m); resetVis(); drawResults(); notes?.forget();
     const look = m.results?.[0]?.look;            // results open facing where the first load case matters
     if (first) { const s = o.hash ? readHash() : null; if (s) { restoring = true; v.setState(s); restoring = false; sync(); } else if (o.view) applyView(o.view); else if (look) v.view(look); }
     const tris = m._tris || 0;
@@ -879,7 +893,7 @@ export function mountApp(host, o = {}) {
     }, { passive: false });
     document.addEventListener('pointerdown', (e) => { if (!verFly.hidden && !verFly.contains(e.target) && !ver.contains(e.target)) toggleVersions(false); }, true);
     B.showAll.onclick = showAll;
-    B.expand.onclick = () => { const open = !nodes.slice(1).every((n) => n.open); for (const n of nodes) if (n !== rootNode) setOpen(n, open); B.expand.textContent = open ? 'Collapse' : 'Expand'; };
+    B.expand.onclick = () => { const open = !allOpen(); for (const n of nodes) if (n !== rootNode) setOpen(n, open); drawExpand(); };
     search.oninput = () => filterTree(search.value);
 // closed until asked for, then as this browser left it (never open by itself on a narrow page: it would cover the model)
     const drawer = (on, keep) => { side.classList.toggle('closed', !on); press(B.parts, on); B.parts.setAttribute('aria-expanded', String(on)); if (keep) try { localStorage.setItem('cadview.parts', on ? '1' : '0'); } catch (e) { /* private mode */ } };
@@ -918,7 +932,7 @@ export function mountApp(host, o = {}) {
       y: hideSelected, s: () => shortcutMenu(), '[': () => ui === 'full' && toggleMeasure(), ' ': () => { v.clearSelection(); if (measuring) { mpts.length = 0; drawMeasure(); } },
       o: () => v.setOrtho(!v.state.ortho), e: () => v.setEdges(!v.state.edges), g: () => v.setPhoto(!v.state.photo), c: () => toggleChanges(), r: () => toggleShot(),
       Enter: () => { if (!shotPanel.hidden) sketchMode(); }, PageUp: () => stepVersion(-1), PageDown: () => stepVersion(1),
-      Escape: () => { if (!verFly.hidden) toggleVersions(false); else if (v.zoomBoxArmed) v.zoomBox(false); else if (ctx) closeCtx(); else if (openMenu) closeMenus(); else if (!keysPanel.hidden) toggleKeys(false); else if (!shotPanel.hidden) toggleShot(false); else if (measuring && mpts.length) { mpts.length = 0; drawMeasure(); } else if (measuring) toggleMeasure(false); else if (v.items.some((it) => it.see)) v.clearSeeThrough(); else v.clearSelection(); },
+      Escape: () => { if (!verFly.hidden) toggleVersions(false); else if (v.zoomBoxArmed) v.zoomBox(false); else if (ctx) closeCtx(); else if (openMenu) closeMenus(); else if (notes?.busy) notes.cancel(); else if (!keysPanel.hidden) toggleKeys(false); else if (!shotPanel.hidden) toggleShot(false); else if (measuring && mpts.length) { mpts.length = 0; drawMeasure(); } else if (measuring) toggleMeasure(false); else if (v.items.some((it) => it.see)) v.clearSeeThrough(); else v.clearSelection(); },
       ',': () => v.roll(15 * Math.PI / 180), '.': () => v.roll(-15 * Math.PI / 180), '+': () => v.zoom(0.85), '=': () => v.zoom(0.85), '-': () => v.zoom(1 / 0.85),
       '?': () => toggleKeys(),
     }[k];

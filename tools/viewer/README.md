@@ -145,7 +145,7 @@ hide, show, isolate and see-through counts, from any button, menu or key, so a p
 shows or hides a part or a whole subassembly; a half-open eye means some of it is hidden. A click on a name selects
 it (Shift-click adds), hovering lights it up in the view, **only** shows just that. Repeated names are numbered
 `<1>`, `<2>`, as in Onshape. Levels are drawn only when opened, and a search box appears on bigger assemblies, so
-thousands of parts stay quick.
+thousands of parts stay quick. The search takes words in any order, from the part's name and its groups.
 
 - Sections keep the side the normal points to and look at it from the other side, in parallel projection, with filled
   cut faces and the cut outline drawn heavier than the edges.
@@ -163,6 +163,18 @@ its limit; a card gives the verdict, what was solved and when; the scale is at t
 that matter; resting the pointer on the part gives the number there and its share of the limit. **Show the bending** draws
 the movement enlarged. **No colours** goes back to the plain parts. The load case is part of view links and saved views.
 From Python: `cadview/results.py` (`surface`, `from_vtu`, `case`), then `save(items, path, results=[...])`.
+
+### Notes on the model
+
+Internal mode only. Right-click a spot and **Write a note here**, or **Notes** (the pin on the strip) › **+ Write a note** and
+click the spot. **Send** hands it to the agent at once; **Send later** keeps it, and the menu sends several together. The agent
+gets the words, the part, the point and the way its face looks in mm, the version, and a picture with the spot ringed. Its
+answer shows on the pin (a blue dot) and in the card, where you can answer back, mark it **Done** or go to the view it was
+written in. Pins follow their part when the model is posed, pulled apart or a later version opens. The sketches server keeps
+notes for good (`cadview/notes.py`, `<root>/notes/`); when it cannot be reached they wait in the browser and go over later.
+
+Agents read and answer with `python -m cadview notes --root SKETCHES_DIR [ID] [--reply "..."] [--done] [--by NAME]`. An agent's
+entry in `agents.json` can have a `notify` command that tells it, since a mailbox alone reaches only an agent watching it.
 
 ### Kinematics, posing, the two trees
 

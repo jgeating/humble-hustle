@@ -59,3 +59,44 @@ def test_shot_sheet_history_delete(tmp_path):
     gone = shots.delete(V, 1)                        # filed away, never erased
     assert gone["deleted"] >= 4 and shots.sheets(V) == []
     assert any(f.name.endswith(f"shots_{V}_1.png") for f in (shots.sk / "deleted").iterdir())
+
+
+def test_notes(tmp_path):
+    """A note is kept with its picture, sent as mail and by the agent's own command, answered from the command line, and
+    deleting only files it. A page that lost the answer and sends again does not make a second one."""
+    import sys
+
+    from cadview.notes import main
+    from cadview.sketches import Store
+    root = tmp_path / "sketches"
+    root.mkdir()
+    told = tmp_path / "told.txt"
+    tell = [sys.executable, "-c", "import sys,pathlib; pathlib.Path('told.txt').write_text(sys.argv[1] + '|' + sys.argv[2])", "{title}", "{text}"]
+    (root / "agents.json").write_text(json.dumps({"agents": [{"id": "cad", "name": "CAD", "notify": tell}, {"id": "mute", "name": "Mute", "notify": [sys.executable, "-c", "raise SystemExit('no room')"]}]}))
+    store = Store(root)
+    jpg = base64.b64encode(b"\xff\xd8\xff" + b"0" * 50).decode()
+    r = {"model": "Arm; rm -rf", "text": " Thinner here $(x) ", "at": [1, 2.5, 3], "normal": [0, 0, 1], "part": "Cap", "group": "Covers", "version": 4, "key": "k1", "picture": jpg, "junk": 1}
+    n = store.notes.add(r)
+    assert n["id"] == "arm-rm-rf-1" and n["text"] == "Thinner here $(x)" and "junk" not in n and store.notes.picture(n).exists()
+    assert store.notes.add(r)["id"] == n["id"] and len(store.notes.of("Arm; rm -rf")) == 1
+    for bad in ({**r, "key": "k2", "text": "  "}, {**r, "key": "k3", "at": [1, "2", 3]}, {**r, "key": "k4", "picture": base64.b64encode(b"GIF89a").decode()}):
+        try:
+            store.notes.add(bad)
+            raise AssertionError("a bad note was kept")
+        except ValueError:
+            pass
+    s = store.send_notes({"ids": [n["id"]], "agent": "cad"})
+    assert s["told"] is True and "$(x)" in told.read_text() and "(1.00, 2.50, 3.00)" in (tmp_path / s["mail"]).read_text()
+    s = store.send_notes({"ids": [n["id"]], "agent": "mute"})                     # kept and mailed all the same
+    assert s["told"] is False and "no room" in s["why"] and (tmp_path / s["mail"]).exists()
+    main(root, n["id"], "Done in v5", True, "CAD")
+    got = store.notes.of("Arm; rm -rf")[0]
+    assert got["status"] == "done" and got["replies"][0]["by"] == "CAD" and got["replies"][0]["text"] == "Done in v5"
+    store.notes.change(n["id"], "delete")
+    assert store.notes.of("Arm; rm -rf") == [] and store.notes.picture(n).exists() and store.notes.get(n["id"])["deleted"]
+    for bad in ("../x-1", "arm-9", ""):
+        try:
+            store.notes.change(bad, "done")
+            raise AssertionError("changed a note that is not there")
+        except KeyError:
+            pass

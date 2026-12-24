@@ -55,6 +55,7 @@ mate connectors, sketch tools) the viewer lacks.
 | where sketches are kept: the sketches server, or this browser until it can be reached (then moved over) | `src/sketchstore.js` `pickStore`, `serverStore`, `browserStore` (`syncTo`) |
 | view cube (top right) | `src/viewcube.js` `viewCube` |
 | simulation results | file `cadview/results.py`, `src/format.js`; colours `src/viewer.js` `resMat`, `setResult`, `valueAt`; panel `src/ui.js` `drawResults`; check `results` |
+| notes on the model (internal) | `src/notes.js` `mountNotes`; kept and sent by `cadview/notes.py` through `cadview/sketches.py`; check `notes`, `tests/test_sketches.py` |
 | saved views (View menu) | `src/savedviews.js` `savedViews`; drawn by `src/ui.js` `drawSaved` |
 | upside down (the hidden parts; bottom right), ghosting (Alt + wheel) | `src/viewer.js` `shown`, `setUnder`, `ghostStep`; `src/ui.js` `turnOver`. `it.on` is the real state: to ask what is drawn use `v.shown(it)` |
 | undo / redo of show, hide and see-through | `src/ui.js` `noteVis`, `undoVis` (Ctrl+Z, Ctrl+Y, the arrows above the tree) |
@@ -91,6 +92,10 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 
 ## Traps already found
 
+- **`append()` prints `false` (2026-12-23, twice).** `box.append(cond && node)` writes the word. Use `el(...)` children, which drop
+  it, or `put` (notes.js); the checks look for the word on every new panel.
+- **A holder's `matrixWorld` is a frame late.** `apply()` sets `it.holder.matrix`; the world matrix follows at the next draw. What is
+  placed on 'change' (pins, labels) uses `it.holder.matrix`.
 - **Layout and hover menus (2026-12-23).** The owner asked for a layout as clean as Claude's 3D Builds: no header rows,
   the parts list closed until asked for, one strip of icons. A new control goes in a menu, not on the strip. Menus go
   through `menu()` (hover, pin, `placeMenu`); what hangs below the strip uses `--cv-top`. Everything in `.cv-main` floats,

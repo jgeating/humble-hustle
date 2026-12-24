@@ -321,7 +321,9 @@ async function layoutAndViews() {
   check(gone === 0 && await page.locator('.cv-sv', { hasText: 'My look' }).count() === 1, 'saved views: removed, and Undo brings it back');
   // a search opens groups inside closed groups (2026-12-23: it threw where the group above had not been drawn)
   await page.goto(url.replace('examples/joint.cvz', 'deep.cvz')); await ready(); await page.locator('.cv-find').fill('bolt 77'); await page.waitForTimeout(200);
-  const found = await page.evaluate(() => [...document.querySelectorAll('.cv-tree .nm:not(.grp)')].filter((e) => e.offsetParent).map((e) => e.textContent)); check(found.join() === 'bolt 77', `parts list: Find shows only the match, inside closed groups (${found.slice(0, 5).join(', ')}${found.length > 5 ? '…' : ''})`);
+  const found = await page.evaluate(() => [...document.querySelectorAll('.cv-tree .nm:not(.grp)')].filter((e) => e.offsetParent).map((e) => e.textContent)); const rows = () => page.evaluate(() => [...document.querySelectorAll('.cv-tree .nm:not(.grp)')].filter((e) => e.offsetParent).map((e) => e.textContent).join()); await page.locator('.cv-find').fill('77 BOLT'); const turned = await rows(); await page.locator('.cv-find').fill('nothing like it'); const none = await page.locator('.cv-nohit').innerText();
+  await page.locator('.cv-find').fill('bolt'); const word = await page.locator('.cv-sidehead button').filter({ hasText: /^(Expand|Collapse)$/ }).innerText(); check(turned === 'bolt 77' && /No part matches/.test(none) && !await page.locator('.cv-nohit').isVisible() && word === 'Collapse', `parts list: words in any order, a line when nothing matches, the button says what it does (${turned}; ${none}; ${word})`);
+  check(found.join() === 'bolt 77', `parts list: Find shows only the match, inside closed groups (${found.slice(0, 5).join(', ')}${found.length > 5 ? '…' : ''})`);
   // another file's model of the same title has its own views; light / dark goes both ways on a dark computer
   await page.goto(url.replace('examples/joint.cvz', 'twin.cvz')); await ready(); await B('View').click();
   check(await page.locator('.cv-sv', { hasText: 'My look' }).count() === 0, 'saved views: another file with the same title does not see them');
@@ -366,6 +368,51 @@ async function results() {
   await page.getByRole('button', { name: 'Parts', exact: true }).click(); await pick('Full load'); await page.waitForTimeout(200);
   const over = await page.evaluate(() => { const b = (q) => document.querySelector(q).getBoundingClientRect(); return b('.cv-side').top >= b('.cv-verdict').bottom && b('.cv-res').right <= b('.cv-tools').left; }); check(over, 'results: the parts list opens below the verdict, clear of the tools');
   check(!errs.length, `results: no page or shader errors ${errs.join('; ')}`); await ctx.close();
+}
+
+// notes on the model, with a stand-in for the sketches server that can be switched off
+async function notes() {
+  const kept = [], sent = []; let up = true, posts = 0;
+  const pad = http.createServer((req, res) => {
+    const H = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Allow-Private-Network': 'true', 'Content-Type': 'application/json' }, u = new URL(req.url, 'http://x');
+    if (!up) return req.socket.destroy(); if (req.method === 'OPTIONS') { res.writeHead(204, H); return res.end(); }
+    let b = ''; req.on('data', (c) => { b += c; }).on('end', () => {
+      const r = b ? JSON.parse(b) : {}, js = (x) => { res.writeHead(200, H); res.end(JSON.stringify(x)); };
+      if (u.pathname === '/api/agents') return js([{ id: 'cad', name: 'CAD', default: true }]);
+      if (u.pathname === '/api/notes' && req.method === 'GET') return js(kept.filter((n) => n.model === u.searchParams.get('model') && !n.deleted));
+      if (u.pathname === '/api/notes') { posts++; const n = { ...r, k: kept.length + 1, id: 'm-' + (kept.length + 1), status: 'open', sent: null, replies: [], time: '2026-12-24 10:00', picture: !!r.picture, _jpg: (r.picture || '').length }; kept.push(n); return js(n); }
+      if (u.pathname === '/api/notes/send') { sent.push(r); for (const n of kept) if (r.ids.includes(n.id)) n.sent = { to: 'CAD', time: '2026-12-24 10:01', told: true }; return js({ ok: true, to: 'CAD', told: true }); }
+      if (u.pathname === '/api/notes/change') { const n = kept.find((x) => x.id === r.id); if (r.do === 'reply') n.replies.push({ by: 'owner', time: '10:02', text: r.text }); else if (r.do === 'delete' || r.do === 'restore') n.deleted = r.do === 'delete'; else n.status = r.do === 'done' ? 'done' : 'open'; return js(n); }
+      js([]);
+    });
+  }); await new Promise((r) => pad.listen(0, '127.0.0.1', r));
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(e.message));
+  const url = `http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&sketchpad=http://127.0.0.1:${pad.address().port}`, ready = async () => { await page.waitForFunction(() => window.cadview?.viewer?.model); await page.waitForTimeout(500); };
+  await page.goto(url); await ready();
+  const spot = (dx = 0) => page.evaluate((dx) => { const V = window.cadview.viewer, r = V.canvas.getBoundingClientRect(); for (let i = 0; i < 900; i++) { const x = r.left + r.width * (0.35 + dx + 0.1 * ((i * 0.618) % 1)), y = r.top + r.height * (0.45 + 0.3 * ((i * 0.37) % 1)), h = V.hitAt(x, y); if (h && h.it.p.a >= 1) return [x, y, h.it.p.n]; } }, dx);
+  const pin = () => page.evaluate(() => { const r = document.querySelector('.cv-notepin').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }), near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const p1 = await spot(); await page.mouse.click(p1[0], p1[1], { button: 'right' }); await page.getByRole('menuitem', { name: 'Write a note here' }).click();
+  await page.keyboard.type('Thinner here, fyi'); await page.getByRole('button', { name: 'Send to CAD' }).click(); await page.waitForTimeout(500);
+  const n = kept[0]; check(kept.length === 1 && n.text === 'Thinner here, fyi' && n.part && n.at.length === 3 && n._jpg > 5000 && sent[0]?.ids[0] === 'm-1' && !JSON.stringify(n.view).includes('undefined'), `notes: written, kept with its part, spot and picture, and sent (${n?.part}, ${n?.at})`);
+  check(near(await pin(), p1) < 3, 'notes: the pin sits on the spot');
+  await page.evaluate(() => { const V = window.cadview.viewer; V.view('front'); V.setExplode(0.5); }); await page.waitForTimeout(300);
+  const want = await page.evaluate((n) => { const V = window.cadview.viewer, it = V.items.find((i) => i.label === n.part || i.p.n === n.part), q = V.toScreen(new V.THREE.Vector3(...n.at).applyMatrix4(it.holder.matrixWorld)), r = V.canvas.getBoundingClientRect(); return [q[0] + r.left, q[1] + r.top]; }, n); check(near(await pin(), want) < 3 && near(want, p1) > 5, 'notes: the pin follows its part when the view turns and the model is pulled apart');
+  await page.getByRole('button', { name: 'Notes', exact: true }).click(); await page.getByRole('button', { name: '+ Write a note' }).click(); await page.mouse.click(30, 780); await page.waitForTimeout(150);
+  await page.evaluate(() => window.cadview.viewer.setExplode(0)); await page.evaluate(() => window.cadview.viewer.view('iso')); await page.waitForTimeout(200);
+  const p2 = await spot(0.12); await page.mouse.click(p2[0], p2[1]); await page.keyboard.type('Second'); await page.getByRole('button', { name: 'Send later' }).click(); await page.waitForTimeout(400);
+  check(kept.length === 2 && sent.length === 1 && !kept[1].sent, 'notes: a click beside the model does not cancel; Send later keeps without sending');
+  n.replies.push({ by: 'CAD', time: '10:03', text: 'It is 2 mm now.' }); await page.getByRole('button', { name: 'Notes', exact: true }).click(); await page.waitForTimeout(500);
+  check(await page.locator('.cv-mb sup.fresh').count() === 1 && await page.locator('.cv-noterow.fresh').count() === 1, 'notes: an answer is marked new');
+  await page.getByRole('button', { name: 'Send 1 to CAD' }).click(); await page.waitForTimeout(400); check(sent.length === 2 && sent[1].ids.join() === 'm-2', 'notes: the menu sends the ones not sent yet');
+  if (!await page.locator('.cv-noterow').first().isVisible()) await page.getByRole('button', { name: 'Notes', exact: true }).click(); await page.locator('.cv-noterow').last().click(); await page.waitForTimeout(300);
+  check(/It is 2 mm now/.test(await page.locator('.cv-notecard').innerText()) && !/false|null|undefined/.test(await page.locator('.cv-notecard').innerText()) && await page.locator('.cv-mb sup.fresh').count() === 0 && Math.abs(await page.evaluate(() => window.cadview.viewer.state.explode)) < 1e-9, 'notes: its card shows the answer, in the view it was written in');
+  await page.locator('.cv-notecard input').fill('Good, thanks'); await page.keyboard.press('Enter'); await page.waitForTimeout(500); check(n.replies.length === 2 && sent.length === 3, 'notes: an answer back is kept and sent');
+  await page.locator('.cv-notecard').getByRole('button', { name: 'Done' }).click(); await page.waitForTimeout(400); check(n.status === 'done' && await page.locator('.cv-notepin').count() === 1, 'notes: Done takes the pin away');
+  up = false; const p3 = await spot(); await page.mouse.click(p3[0], p3[1], { button: 'right' }); await page.getByRole('menuitem', { name: 'Write a note here' }).click(); await page.keyboard.type('Server away'); await page.locator('.cv-notecard .cv-primary').click(); await page.waitForTimeout(600);
+  const held = await page.evaluate(() => JSON.parse(localStorage.getItem('cadview.notes.waiting') || '[]').length); check(held === 1 && kept.length === 2 && await page.locator('.cv-notepin').count() === 1, 'notes: with the server away the note waits in the browser, its pin shown');
+  up = true; posts = 0; await page.reload(); await ready(); check(kept.length === 3 && kept[2].text === 'Server away' && posts === 1 && await page.evaluate(() => JSON.parse(localStorage.getItem('cadview.notes.waiting')).length) === 0, 'notes: it goes over once the server is back, once');
+  await page.goto(url.replace('&sketchpad=', '&mode=public&x=')); await page.waitForFunction(() => window.cadview?.viewer?.model); check(await page.locator('.cv-notes, .cv-notecard, .cv-mb[aria-label="Notes"]').count() === 0, 'notes: none of it on public pages');
+  check(!errs.length, `notes: no page errors ${errs.join('; ')}`); await ctx.close(); pad.close();
 }
 
 // thin walls: a ribbed block right behind a 1 mm cover, in a model a metre across, must not show through it, near or
@@ -440,6 +487,7 @@ try {
     menus(),
     layoutAndViews(),
     results(),
+    notes(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);

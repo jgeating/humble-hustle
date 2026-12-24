@@ -53,7 +53,7 @@ export function savedViews(v) {
       if (key === name) return;
       try { const was = localStorage.getItem(PRE + title); if (was && key !== title && !localStorage.getItem(PRE + key)) { localStorage.setItem(PRE + key, was); localStorage.removeItem(PRE + title); } } catch (e) { /* private mode */ }      // the first day's views were kept by title
       name = key; list = read();
-    }, get list() { return list; }, suggested, picture, apply,
+    }, get list() { return list; }, suggested, picture, apply, now,
     add(n) { const x = { n, s: now(), img: shoot(), at: Date.now() }; list.push(x); if (!write()) { list.pop(); return null; } return x; },
     nextName() { let i = list.length + 1; while (list.some((x) => x.n === 'View ' + i)) i++; return 'View ' + i; },
     remove(x) { const i = list.indexOf(x); if (i < 0) return () => {}; list.splice(i, 1); write(); return () => { list.splice(i, 0, x); write(); }; },

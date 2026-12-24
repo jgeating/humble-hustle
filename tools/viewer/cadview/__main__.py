@@ -62,6 +62,8 @@ def main(argv=None):
     p.add_argument("--root", type=Path, required=True, help="the sketches folder: sets.json, agents.json, mail/, shots/")
     p.add_argument("--port", type=int, default=8779)
     p.add_argument("--allow-origin", action="append", default=[], help="a site (besides this computer) whose viewer may save sketches")
+    q = sub.add_parser("notes", help="python -m cadview notes --root SKETCHES_DIR [ID [--reply TEXT] [--done]]: read and answer the notes written on models (cadview/notes.py)")
+    q.add_argument("id", nargs="?"); q.add_argument("--root", type=Path, required=True); q.add_argument("--reply"); q.add_argument("--done", action="store_true"); q.add_argument("--by", default="agent")
     k = sub.add_parser("strokes", help="python -m cadview strokes SHEET.png: read a sheet's ink back into mm")
     k.add_argument("rest", nargs=argparse.REMAINDER)
     a = ap.parse_args(argv)
@@ -82,6 +84,9 @@ def main(argv=None):
     elif a.cmd == "pad":
         from .sketches import serve
         serve(a.root, a.port, tuple(a.allow_origin))
+    elif a.cmd == "notes":
+        from .notes import main as notes
+        notes(a.root, a.id, a.reply, a.done, a.by)
     elif a.cmd == "strokes":
         from .strokes import main as strokes
         strokes(a.rest)

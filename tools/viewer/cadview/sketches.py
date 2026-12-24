@@ -28,6 +28,7 @@ HTTP (JSON unless said):
     GET  /api/gallery[?model=]          every sheet with ink, newest first (composite picture URL)
     GET  /api/shots?model=              a model's shots and their sheets
     GET  /api/agents
+    /api/notes ...                      notes on a spot of a model (notes.py)
     GET  /u/<set>/<file>  /s/<set>/<file>   a picture / a sheet file
     POST /api/underlay                  a picture from the viewer -> {"ok", "set": "shots", "view": "<model>-v<version>-<k>"}
     POST /api/save/<set>/<view>/<n>.png|json|under[?ink=0][&edited=1]
@@ -52,6 +53,8 @@ import threading
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+from .notes import Notes
 
 PORT = 8779
 VIEWER = Path(__file__).resolve().parent.parent          # tools/viewer: index.html and dist/
@@ -309,6 +312,7 @@ class Store:
         self.reg = self.root / "sets.json"
         self.sets_: dict[str, tuple] = {}
         self.lock = threading.Lock()
+        self.notes = Notes(self.root)
 
     def entries(self) -> dict:
         d = json.loads(self.reg.read_text()) if self.reg.exists() else {}
@@ -367,9 +371,18 @@ class Store:
                         "files": [self.rel(p.dir / d["image"])] + [self.rel(p.stem(v, n).with_suffix(".png")) for n in p.sheets(v)]})
         return sorted(out, key=lambda x: x.get("taken") or "")
 
-    def agents(self) -> list[dict]:
+    def agent_list(self) -> list[dict]:
         f = self.root / "agents.json"
-        a = json.loads(f.read_text()).get("agents", []) if f.exists() else []
+        return json.loads(f.read_text()).get("agents", []) if f.exists() else []
+
+    def send_notes(self, r: dict) -> dict:
+        ag = next((a for a in self.agent_list() if a["id"] == r.get("agent")), None)
+        if ag is None:
+            raise ValueError(f"unknown agent {r.get('agent')!r}")
+        return self.notes.send([str(i) for i in r.get("ids") or []], ag, self.root, self.rel)
+
+    def agents(self) -> list[dict]:
+        a = self.agent_list()
         return [{k: x[k] for k in ("id", "name", "default") if k in x} for x in sorted(a, key=lambda x: not x.get("default"))]
 
     def send(self, r: dict) -> dict:
@@ -451,10 +464,15 @@ def make_handler(store: Store, origins: tuple[str, ...]):
                     return self.js(200, store.gallery(q.get("model", "")))
                 if path == "/api/shots":
                     return self.js(200, store.shots_of(q.get("model", "")))
+                if path == "/api/notes":
+                    return self.js(200, store.notes.of(q.get("model", "")))
                 if path == "/api/agents":
                     return self.js(200, store.agents())
             except KeyError as e:
                 return self.js(404, {"error": str(e).strip("'")})
+            m = re.match(r"^/n/([a-z0-9][a-z0-9-]*)/(\d+)\.jpg$", path)
+            if m:
+                return self.file(store.notes.dir / m.group(1) / f"{m.group(2)}.jpg")
             m = re.match(r"^/([us])/([A-Za-z0-9-]+)/([A-Za-z0-9_.-]+)$", path)
             if m:
                 try:
@@ -484,6 +502,13 @@ def make_handler(store: Store, origins: tuple[str, ...]):
                 if path == "/api/underlay":
                     res = import_shot(store.set("shots").dir, json.loads(self.body()))
                     return self.js(200, {**res, "set": "shots"})
+                if path == "/api/notes":
+                    return self.js(200, store.notes.add(json.loads(self.body())))
+                if path == "/api/notes/change":
+                    r = json.loads(self.body())
+                    return self.js(200, store.notes.change(r["id"], r["do"], str(r.get("text") or "")))
+                if path == "/api/notes/send":
+                    return self.js(200, store.send_notes(json.loads(self.body())))
                 if path == "/api/send":
                     return self.js(200, store.send(json.loads(self.body())))
                 if path == "/api/register":
