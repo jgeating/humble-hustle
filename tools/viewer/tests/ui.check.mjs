@@ -42,6 +42,10 @@ const server = http.createServer(async (req, res) => {
       <iframe allow="local-network-access; clipboard-write" src="${src}"></iframe>
       <script>document.addEventListener('DOMContentLoaded',()=>{const h=document.querySelector('header');const b=document.createElement('button');b.className='hb-reset';b.textContent='Reset view';h.append(b)})</script></body></html>`);
   }
+  if (u.pathname === '/groups.json') {                // seven groups, long names, several versions
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    return res.end(JSON.stringify({ models: ['Now', 'Round 2', 'Round 1', 'Shoulder studies', 'Dec 17 contests', 'First arms', 'Stress'].map((title, i) => ({ id: 'g' + i, title, versions: [1, 2].map((v) => ({ v, file: 'examples/joint.cvz?v=' + v, name: 'Current: new clamps, steel stop blocks' })) })) }));
+  }
   if (u.pathname === '/split.json') {                 // one design split over two entries ("of"), and another design
     res.writeHead(200, { 'Content-Type': 'application/json' }); const f = (v) => [{ v, file: 'examples/joint.cvz?v=' + v }];
     return res.end(JSON.stringify({ models: [{ id: 'arm', title: 'Now', of: 'The arm', versions: f(2) }, { id: 'old', title: 'Earlier', of: 'The arm', versions: f(1) }, { id: 'other', title: 'Other', versions: f(3) }] }));
@@ -260,6 +264,24 @@ async function widths() {
     }
     check(bad.length === 0, `widths 360 to 1280 (${q.split('=')[0]}): every button is clear of the others (covered: ${bad.join('; ') || 'none'})`); await ctx.close();
   }
+}
+
+// many groups: all their buttons stay whole and reachable, on a row of their own when they do not fit beside the
+// version, and the toolbar, the parts list and the version pictures start below them
+async function groupTabs() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 760 } }), page = await ctx.newPage(), bad = [], rows = [];
+  await page.goto(`http://127.0.0.1:${PORT}/index.html?src=groups.json&ui=full&sketchpad=${DEAD}`); await page.waitForFunction(() => window.cadview?.viewer?.model);
+  await page.getByRole('button', { name: 'Parts', exact: true }).click();
+  for (const w of [768, 1024, 1280, 1440, 1920, 2560]) {
+    await page.setViewportSize({ width: w, height: 760 }); await page.waitForTimeout(150);
+    const r = await page.evaluate(() => { const R = (s) => document.querySelector(s).getBoundingClientRect(), chip = R('.cv-chip'), out = [], t = [...document.querySelectorAll('.cv-tabs button')], hit = (a, b) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+      for (const b of [...t, document.querySelector('.cv-verbtn')]) { const q = b.getBoundingClientRect(), k = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); if (!b.contains(k) || q.left < chip.left || q.right > chip.right || q.bottom > chip.bottom || q.top < chip.top) out.push(b.textContent); }
+      if (hit(chip, R('.cv-tools'))) out.push('the toolbar meets the title'); if (hit(chip, R('.cv-side')) || hit(R('.cv-tools'), R('.cv-side'))) out.push('the parts list meets the bars'); return { out, own: document.querySelector('.cv-chip').classList.contains('cv-rows') }; });
+    bad.push(...r.out.map((x) => w + ': ' + x)); rows.push(r.own ? 1 : 0); if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT.replace('.png', `-groups-${w}.png`) });
+  }
+  await page.setViewportSize({ width: 1280, height: 760 }); await page.locator('.cv-verbtn').click(); await page.waitForTimeout(400);
+  if (await page.evaluate(() => document.querySelector('.cv-verfly').getBoundingClientRect().top < document.querySelector('.cv-chip').getBoundingClientRect().bottom)) bad.push('the version pictures cover the groups');
+  check(!bad.length && rows[2] === 1 && rows.at(-1) === 0, `groups: seven are whole and clear at 768 to 2560 px, on their own row only when needed (${rows.join('')}; ${bad.join('; ') || 'none bad'})`); await ctx.close();
 }
 
 // menus: each one, open, lies inside the view and over the view cube, nothing in it is cut off sideways, and every
@@ -555,6 +577,7 @@ try {
     results(),
     notes(),
     strayWords(),
+    groupTabs(),
     splitDesign(),
     darkLongAndCut(),
     threeDX('3dx page:', solo),

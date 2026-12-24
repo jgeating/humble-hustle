@@ -102,7 +102,7 @@ export function mountApp(host, o = {}) {
   const mpts = [], docs = new Map(), B = {};
 
   // ---- frame: header (title, models, versions), parts panel, and the view with its toolbar
-  let h1, tabs, verBox, ver, verPrev, verNext, chg, stamp, side, tree, search, noHit, resBox = null, resHead = null;
+  let h1, tabs, verBox, ver, verPrev, verNext, chg, stamp, side, tree, search, noHit, resBox = null, resHead = null, chip = null;
   const bar = el('div', { class: 'cv-tools', role: 'toolbar', 'aria-label': 'View tools' });
   const corner = el('div', { class: 'cv-corner' });
   if (ui === 'full') {
@@ -118,7 +118,7 @@ export function mountApp(host, o = {}) {
     stamp = el('div', { class: 'cv-stamp', role: 'status', hidden: true });
     resBox = el('div', { class: 'cv-res', hidden: true });         // simulation results: drawResults
     // not a <header>: pages that add their own controls to the first <header> (the lab's Reset view) leave this alone
-    const header = el('div', { class: 'cv-head', role: 'banner' }, el('div', { class: 'cv-chip' }, B.parts, h1, tabs, verBox, chg), stamp, resBox);
+    const header = el('div', { class: 'cv-head', role: 'banner' }, chip = el('div', { class: 'cv-chip' }, B.parts, h1, tabs, verBox, chg), stamp, resBox);
     view.append(header); resHead = header;
     tree = el('div', { class: 'cv-tree', role: 'tree', 'aria-label': 'Parts' });
     search = el('input', { type: 'search', placeholder: 'Find a part', 'aria-label': 'Find a part', class: 'cv-find', hidden: true });
@@ -143,12 +143,18 @@ export function mountApp(host, o = {}) {
       view.classList.toggle('cv-tight', view.clientWidth < 860); view.style.setProperty('--cv-corner', corner.offsetWidth + 'px');
       if (ui === 'full') {
         view.classList.toggle('cv-stack', view.clientWidth < bar.offsetWidth + 380);
-        view.style.setProperty('--cv-strip', bar.offsetWidth + 'px'); host.style.setProperty('--cv-top', bar.offsetTop + bar.offsetHeight + 8 + 'px');
+        view.style.setProperty('--cv-strip', bar.offsetWidth + 'px');
+        if (chip) {              // more models than fit beside the version: their buttons get a row of their own under it
+          chip.classList.remove('cv-rows'); chip.classList.add('cv-natural'); const need = chip.offsetWidth; chip.classList.remove('cv-natural');
+          chip.classList.toggle('cv-rows', !tabs.hidden && need > view.clientWidth - (view.classList.contains('cv-stack') ? 20 : bar.offsetWidth + 32));
+          host.style.setProperty('--cv-under', chip.offsetHeight + 18 + 'px');
+        }
+        host.style.setProperty('--cv-top', bar.offsetTop + bar.offsetHeight + 8 + 'px');
         if (resHead) host.style.setProperty('--cv-head', resHead.offsetTop + resHead.offsetHeight + 8 + 'px');
       }
       placeMenu();
     };
-    const barsRo = new ResizeObserver(fitBars); barsRo.observe(view); barsRo.observe(corner); barsRo.observe(bar); if (resHead) barsRo.observe(resHead);
+    const barsRo = new ResizeObserver(fitBars); barsRo.observe(view); barsRo.observe(corner); barsRo.observe(bar); if (chip) barsRo.observe(chip); if (resHead) barsRo.observe(resHead);
   }
   // the view cube (top right) and upside down (bottom right): full viewer only
   let cube = null;
