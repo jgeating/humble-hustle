@@ -47,7 +47,7 @@ a.pn-card:hover { border-color: var(--accent); text-decoration: none; }
 .pn-pin { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: #0e7c74; color: #fff; font: 700 12px/1 var(--f); cursor: pointer; padding: 0; box-shadow: 0 2px 8px rgb(0 0 0 / .35); }
 .pn-pin:hover, .pn-pin[aria-pressed=true] { background: #c2501a; }
 .pn-side { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
-.pn-side img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-bottom: 10px; }
+.pn-side img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 6px; margin-bottom: 10px; }
 .pn-side strong { display: block; font-size: 15px; }
 .pn-side p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 /* signal path */
