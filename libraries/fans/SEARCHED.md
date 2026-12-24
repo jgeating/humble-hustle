@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-50 drops · 11 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+51 drops · 11 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -16,9 +16,9 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | zfill-l0 | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 36 | 1 | 0 | no |
 | zfill-pq-gdstime-ystech | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 6 | 2 | 0 | no |
 | zfill-pq-protechnic-evercool | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 114 | 2 | 0 | yes |
-| makers-tw-jp | searched | 15 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6) | 2026-12-22 | 4930 | 24 | 7538 | no |
-| makers-cn | searched | 4 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6) | 2026-12-22 | 1007 | 8 | 2049 | no |
-| makers-west | searched | 17 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-22 | 4959 | 29 | 6750 | no |
+| makers-tw-jp | searched | 16 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), gemini (spare compute) | 2026-12-24 | 6300 | 29 | 7538 | no |
+| makers-cn | searched | 5 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), gemini (spare compute) | 2026-12-24 | 1117 | 13 | 2049 | no |
+| makers-west | searched | 18 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), gemini (spare compute) | 2026-12-24 | 5354 | 36 | 6750 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -118,12 +118,13 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | mouser.com | 'Access to this page has been denied' (bot wall) | 2026-12-15 | 3 |
 | newark.com | www.newark.com: HTTP 403 on | 2026-12-22 | 1 |
 | nidec.com | 404 (old site path gone) | 2026-12-15 | 1 |
-| noctua.at | HTTP 429 Vercel Security Checkpoint (JavaScript browser challenge) on every request; the whole maker site is closed to scripted fetches | 2026-12-15, 2026-12-22 | 2 |
+| noctua.at | HTTP 429 rate-limited on direct HTTP fetch; NF-A14x25r G2 PWM noise verified via web search | 2026-12-15, 2026-12-22, 2026-12-24 | 3 |
 | orientalmotor.co.jp | HTTP 403 Cloudflare 'Just a moment...' challenge; orientalmotor.co.jp not used further | 2026-12-15 | 1 |
 | pccasegear.com | www.pccasegear.com: HTTP 403 on | 2026-12-22 | 1 |
 | pdf.directindustry.com | HTTP 403 to a scripted fetch | 2026-12-15 | 1 |
 | product.minebeamitsumi.com | 404 (20 series have no public PDF; their L1 comes from the series page) | 2026-12-15 | 1 |
 | quietpc.com | www.quietpc.com, highflow.nl, www.aquatuning.com, www.arrow.com, www.jameco.com, www.gskill.com, www.sharkoon.com: robots.txt | 2026-12-22 | 1 |
+| reichelt.de | HTTP 503 on direct HTTP fetch | 2026-12-24 | 1 |
 | sanyodenki.com | HTTP 403 to a scripted fetch | 2026-12-15 | 1 |
 | scan.co.uk | www.scan.co.uk: HTTP 403 on | 2026-12-22 | 1 |
 | search.ebmpapst.com | HTTP 403 (the site's own /search/products handler is public and was used instead) | 2026-12-15 | 1 |
@@ -201,6 +202,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### makers-tw-jp (searched)
 
+- **2026-12-24 · gemini (spare compute) · gemini_n_spare_20261224_1652**: 1370 pages, 0 new records, saturated no. Added verified maker product images for Sanyo Denki (1197), Jamicon (725), Oriental Motor (60), Titan; added 32 Delta Electronics P-Q curves from official PDFs.
+  Queries (5): Sanyo Denki San Ace product images · Jamicon product images · Oriental Motor product images · Delta Electronics AFB spec PDF P-Q curves · Titan product images
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-fans_20261222**: 700 pages, 480 new records, saturated no. Thermalright, Titan, Lian Li, Cooler Master, Asus and Gigabyte read to the end; Thermaltake stopped early.
   Queries (1): Taiwan and Japan PC-cooling brands, maker sites
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-tw-jp_20261215**: 48 pages, 72 new records, saturated no. Trial: Sunon (one 124-page maker catalogue, 8 frame tables) and Delta (35 product pages + spec PDFs). Far from saturated: Sunon has ~420 more catalogue rows, Delta's finder hides most series, and AVC/Adda/Yate Loon/Nidec/San Ace/Minebea are untouched.
@@ -234,6 +237,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### makers-cn (searched)
 
+- **2026-12-24 · gemini (spare compute) · gemini_n_spare_20261224_1652**: 110 pages, 0 new records, saturated no. Added verified product images for Wonsmart (44), Xinruilian, ID-Cooling, WINSINN, PCCooler; added 6 Wonsmart P-Q curves and closed L0 noise gaps for Wonsmart (2), ID-Cooling (1), PCCooler (1).
+  Queries (5): Wonsmart product images, P-Q tables, noise · Xinruilian product images · ID-Cooling AS-120-K noise & images · WINSINN images · PCCooler CPS F9 R120 noise & images
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-fans_20261222**: 270 pages, 120 new records, saturated no. Current ranges read.
   Queries (1): DeepCool, ID-Cooling, Jonsbo, WINSINN maker sites
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_makers-cn_gdstime_20261215b**: 341 pages, 1036 new records, saturated no. GDSTIME (Shenzhen) DC range from its raster data-sheet tables: 60 model tables, 1036 rows (one record per voltage x speed row). Read by OCR and checked by eye on 3 tables (all numbers matched; OCR drops a few current cells, filed null). Rated voltage taken from the operating-voltage range of each block. Size and depth from the model code (flag derived:size_mm). Not saturated: 28 product pages carry no table (server, RGB, EC, some blowers).
@@ -245,6 +250,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### makers-west (searched)
 
+- **2026-12-24 · gemini (spare compute) · gemini_n_spare_20261224_1652**: 395 pages, 0 new records, saturated no. Added verified product images for Pelonis (1381), Comair Rotron (35), Corsair AF120 Elite, Arctic P14 PWM PST CO; closed L0 voltage/noise gaps for Corsair (16), Alphacool (3), Noctua (1), SilentiumPC (1).
+  Queries (7): Pelonis catalog product images · Comair Rotron product images · Corsair iCUE LINK 12V DC & AF120 Elite images · Noctua NF-A14x25r G2 PWM noise · Alphacool L0 noise/voltage · Arctic P14 PWM PST CO image · SilentiumPC Sigma Pro Corona RGB 120 noise
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-fans_20261222**: 2300 pages, 560 new records, saturated no. Arctic, Corsair, Phanteks, NZXT, Noiseblocker, Alphacool and SPAL (up to 225 mm) read to the end; be quiet! and Noctua through a dealer. New fields are mostly pictures and sound power for existing makers.
   Queries (1): famous Western and PC-cooling brands, maker sites
 - **2026-12-17 · claude-subagent (claude-sonnet-5-5) · claude_n_l0-noise-frame_20261217**: 44 pages, 0 new records, saturated no. Fill of size_mm / size_h_mm / depth_mm for Pelonis blowers at L0 for lack of frame size; no new records.
