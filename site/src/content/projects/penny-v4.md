@@ -14,7 +14,7 @@ The current Penny has no belts, pulleys or gears. Each corner has two flat, ring
 | | |
 |---|---|
 | **Size** | 625 × 625 mm (24.6 in), standing height about 177 mm (7 in) |
-| **Weight** | About 34 kg (75 lb), estimated from the CAD model. Not weighed yet. |
+| **Weight** | About 33 kg (73 lb), estimated from the CAD model. Not weighed yet. |
 | **Wheels** | Four, 156 mm (6 in) air-filled tires, 450 mm apart |
 | **Motors** | Eight CubeMars RO100, connected straight to the steering axis or wheel |
 | **Motor torque** | 4 N·m continuous, 12 N·m peak each (maker’s figures) |
@@ -39,14 +39,14 @@ Pick a view, then point at or tap a number.
 <div class="pn-box pn-wide pn-explore">
 <div class="pn-row"><button type="button" class="pn-btn" data-stage="mod" aria-pressed="true">One wheel module, cut in half</button><button type="button" class="pn-btn" data-stage="top" aria-pressed="false">Whole robot, from above</button></div>
 <div class="pn-ex"><div>
-<div class="pn-stage" data-stage="mod"><img src="/projects/img/penny-v4-module-section.jpg" alt="Cutaway of one wheel module from the CAD model">
-<button type="button" class="pn-pin" style="left:42%;top:30%" data-t="Steering motor" data-img="/projects/img/comp-ro100.jpg" data-d="A CubeMars RO100, a flat motor with a large hole through the middle. It turns the whole wheel assembly directly. The photo shows its copper windings.">1</button>
-<button type="button" class="pn-pin" style="left:53%;top:29%" data-t="Slip ring" data-img="/projects/img/comp-slipring.jpg" data-d="A rotating electrical joint. It carries battery power and data down through the steering axis, so the wheel can turn round and round without twisting a cable.">2</button>
-<button type="button" class="pn-pin" style="left:43%;top:48%" data-t="Drive motor" data-img="/projects/img/comp-ro100.jpg" data-d="A second RO100, inside the wheel. One turn of the motor is one turn of the wheel.">3</button>
-<button type="button" class="pn-pin" style="left:53%;top:17%" data-t="Steering controller" data-img="/projects/img/penny-v4-corner.jpg" data-d="An mjbots moteus n1. It runs the steering motor and reports angle, speed, torque and temperature to the control board.">4</button>
-<button type="button" class="pn-pin" style="left:40%;top:64%" data-t="Drive controller" data-img="/projects/img/penny-v4-corner.jpg" data-d="A second moteus n1. It turns with the wheel, so the heavy motor wires stay short and never cross the slip ring.">5</button>
-<button type="button" class="pn-pin" style="left:69%;top:67%" data-t="Cooling fan" data-d="Blows air over the drive motor and its housing. The version before this one melted the insulation in its wheel motors.">6</button>
-<button type="button" class="pn-pin" style="left:53%;top:88%" data-t="Air-filled tire" data-d="156 mm (6 in) across. It grips far better than the hard wheels on v3, and is the only suspension Penny has.">7</button>
+<div class="pn-stage" data-stage="mod"><img src="/projects/img/penny-v4-render-cut.jpg" alt="Cutaway of one wheel module from the CAD model">
+<button type="button" class="pn-pin" style="left:37%;top:30%" data-t="Steering motor" data-img="/projects/img/comp-ro100.jpg" data-d="A CubeMars RO100, a flat motor with a large hole through the middle. It turns the whole wheel assembly directly. The photo shows its copper windings.">1</button>
+<button type="button" class="pn-pin" style="left:48%;top:28%" data-t="Slip ring" data-img="/projects/img/comp-slipring.jpg" data-d="A rotating electrical joint. It carries battery power and data down through the steering axis, so the wheel can turn round and round without twisting a cable.">2</button>
+<button type="button" class="pn-pin" style="left:39.5%;top:50.5%" data-t="Drive motor" data-img="/projects/img/comp-ro100.jpg" data-d="A second RO100, inside the wheel. One turn of the motor is one turn of the wheel.">3</button>
+<button type="button" class="pn-pin" style="left:54.5%;top:13.5%" data-t="Steering controller" data-img="/projects/img/penny-v4-corner.jpg" data-d="An mjbots moteus n1. It runs the steering motor and reports angle, speed, torque and temperature to the control board.">4</button>
+<button type="button" class="pn-pin" style="left:29.5%;top:67.5%" data-t="Drive controller" data-img="/projects/img/penny-v4-corner.jpg" data-d="A second moteus n1. It turns with the wheel, so the heavy motor wires stay short and never cross the slip ring. The drawing shows its planned replacement and a heatsink.">5</button>
+<button type="button" class="pn-pin" style="left:76%;top:66%" data-t="Cooling fan" data-d="Pulls air in past the drive controller, through the housing and out this side. The drawing shows a quieter fan planned next. The version before this one melted the insulation in its wheel motors.">6</button>
+<button type="button" class="pn-pin" style="left:54.5%;top:90%" data-t="Air-filled tire" data-d="156 mm (6 in) across. It grips far better than the hard wheels on v3, and is the only suspension Penny has.">7</button>
 </div>
 <div class="pn-stage" data-stage="top" hidden><img src="/projects/img/penny-v4-cad-topdown.jpg" alt="The open frame from above, from the CAD model" loading="lazy">
 <button type="button" class="pn-pin" style="left:50%;top:18%" data-t="Battery" data-img="/projects/img/penny-v4-battery-open.jpg" data-d="24 lithium-ion cells, 10 Ah: 50.4 V full, 36 V empty. This end is the front.">1</button>
@@ -55,6 +55,128 @@ Pick a view, then point at or tap a number.
 <button type="button" class="pn-pin" style="left:34%;top:37%" data-t="Aluminum frame" data-img="/projects/img/penny-v4-open-spatial.jpg" data-d="625 mm (24.6 in) square. Material is cut away between the corners to save weight.">4</button>
 </div></div>
 <div class="pn-side" aria-live="polite"></div></div></div>
+
+<div class="pn-split">
+<div>
+
+## Taken apart
+
+These come from the CAD model, which is a step ahead of the robot. It shows the next motor controllers, a quieter fan and the new power board, and none of those are fitted yet. Black parts are drawn dark gray so you can see their shape.
+
+![Penny with its foot pads off, showing the open frame, the battery and one uncovered steering tower.](/projects/img/penny-v4-render-open.jpg)
+
+*Foot pads off, with the cover off one steering tower.*
+
+</div>
+<div>
+
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/img/penny-v4-apart-robot.jpg" aria-label="The whole robot comes apart: four wheel modules move out, foot pads lift off, and the battery, power board and control board come out of the frame" width="720" height="720">
+  <source src="/projects/vid/penny-v4-apart-robot.mp4" type="video/mp4" />
+</video>
+
+*Four wheel modules, two foot pads, the battery and two circuit boards, all bolted to one frame.*
+
+</div>
+</div>
+
+<div class="pn-cards pn-apart">
+<div class="pn-card">
+
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/img/penny-v4-apart-steering_tower.jpg" aria-label="The steering tower separates: cover, controller, slip ring, motor windings, aluminum housing and mounting plate" width="720" height="720">
+  <source src="/projects/vid/penny-v4-apart-steering_tower.mp4" type="video/mp4" />
+</video>
+
+**Steering tower** The top half of each corner. Its motor turns the whole wheel. The hole through the middle holds a slip ring, a joint that passes power and data while it spins, so the wheel can turn forever without twisting a cable.
+
+</div>
+<div class="pn-card">
+
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/img/penny-v4-apart-steering.jpg" aria-label="The wheel carrier separates sideways: covers, heatsink, controller, two aluminum brackets, copper windings and fan" width="720" height="720">
+  <source src="/projects/vid/penny-v4-apart-steering.mp4" type="video/mp4" />
+</video>
+
+**Wheel carrier** The part that turns. It holds the drive motor’s copper windings, its controller and heatsink on one side, and a fan on the other that pulls air through.
+
+</div>
+<div class="pn-card">
+
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/img/penny-v4-apart-wheel.jpg" aria-label="The wheel separates along its axle: ring of magnets, two hub halves, tire and bolts" width="720" height="720">
+  <source src="/projects/vid/penny-v4-apart-wheel.mp4" type="video/mp4" />
+</video>
+
+**Wheel** The motor’s magnets are fixed straight to the wheel hub, so one turn of the motor is one turn of the tire.
+
+</div>
+<div class="pn-card">
+
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/img/penny-v4-apart-foot_pad.jpg" aria-label="The foot pad separates: handle, plywood, four load cells, and the spring and bolt that hold the pad down" width="720" height="720">
+  <source src="/projects/vid/penny-v4-apart-foot_pad.mp4" type="video/mp4" />
+</video>
+
+**Foot pad** 18 mm plywood resting on four load cells. A spring in the middle holds it down against them. The bar is a handle.
+
+</div>
+<div class="pn-card">
+
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/img/penny-v4-apart-control_board.jpg" aria-label="The control board lifts out of its printed tray and lid" width="720" height="720">
+  <source src="/projects/vid/penny-v4-apart-control_board.mp4" type="video/mp4" />
+</video>
+
+**Control board** Reads the eight load cells, the radio and the motion sensor, and commands all eight motors, 500 times a second.
+
+</div>
+<div class="pn-card">
+
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/img/penny-v4-apart-battery.jpg" aria-label="The battery separates: top plate with power button, printed box, block of cells, switch and plug" width="720" height="720">
+  <source src="/projects/vid/penny-v4-apart-battery.mp4" type="video/mp4" />
+</video>
+
+**Battery** 24 lithium-ion cells in a printed box, with the switch and plugs in a slot beside them. The blue block stands in for the cells.
+
+</div>
+<div class="pn-card">
+
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/img/penny-v4-apart-chassis.jpg" aria-label="The frame separates: top plate, side walls, ribs, corner bumpers and bottom plates" width="720" height="720">
+  <source src="/projects/vid/penny-v4-apart-chassis.mp4" type="video/mp4" />
+</video>
+
+**Frame** Two thin aluminum plates with walls and ribs between them, a bumper on each corner and a thin cover underneath.
+
+</div>
+<div class="pn-card">
+
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/img/penny-v4-apart-power_board.jpg" aria-label="The power board separates: emergency stop and light ring, four-armed support, cover, circuit board and heatsink" width="720" height="720">
+  <source src="/projects/vid/penny-v4-apart-power_board.mp4" type="video/mp4" />
+</video>
+
+**Power board** Designed, not built yet. It will feed all eight motors and soak up braking energy. The red emergency stop sits just below deck level, inside a ring of lights.
+
+</div>
+</div>
+
+<div class="pn-cards pn-shots">
+<div class="pn-card">
+
+![Penny with its plywood foot pads and handles on.](/projects/img/penny-v4-render-hero.jpg)
+
+**Ready to ride** Foot pads and handles on.
+
+</div>
+<div class="pn-card">
+
+![A red emergency stop button sunk into a ring of small lights.](/projects/img/penny-v4-render-estop.jpg)
+
+**Emergency stop** The top of the new power board.
+
+</div>
+<div class="pn-card">
+
+![One wheel module on its own, standing on its tire.](/projects/img/penny-v4-render-module.jpg)
+
+**One corner** The robot has four of these.
+
+</div>
+</div>
 
 ## Turn it around in 3-D
 

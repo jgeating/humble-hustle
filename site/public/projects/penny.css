@@ -19,6 +19,10 @@ a.pn-card:hover { border-color: var(--accent); text-decoration: none; }
 .pn-card p { margin: 0; padding: 10px 12px 12px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 .pn-card p:has(img) { padding: 0; }
 .pn-card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0; }
+.pn-card video { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #eef0f2; }
+.pn-apart { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1000px) { .pn-apart { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pn-split video { max-width: 100%; max-height: 620px; width: auto; height: auto; border-radius: 8px; background: #eef0f2; }
 .pn-card strong { display: block; color: var(--ink); font-size: 14.5px; }
 .pn-box { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 14px; }
 .pn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
