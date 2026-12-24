@@ -669,7 +669,7 @@ export function mountApp(host, o = {}) {
   function filterTree(q) {
     q = q.trim().toLowerCase();
     for (const n of nodes) n.match = false;
-    for (const it of v.items) { it.hit = !q || it.label.toLowerCase().includes(q) || (it.p.g || '').toLowerCase().includes(q); if (it.hit && q) for (let n = it.node; n; n = n.up) { n.match = true; if (!n.open) setOpen(n, true); } }
+    for (const it of v.items) { it.hit = !q || it.label.toLowerCase().includes(q) || (it.p.g || '').toLowerCase().includes(q); if (it.hit && q) { const path = []; for (let n = it.node; n; n = n.up) path.unshift(n); for (const n of path) { n.match = true; if (!n.open) setOpen(n, true); } } }      // from the top down: a group is drawn only once the one above it is open
     for (const it of v.items) if (it.row) it.row.parentNode.hidden = !it.hit;
     for (const n of nodes) if (n.row && n !== rootNode) n.row.parentNode.hidden = !!q && !n.match;
   }

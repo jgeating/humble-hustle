@@ -48,6 +48,7 @@ const server = http.createServer(async (req, res) => {
   }
   if (u.pathname === '/twin.cvz') u.pathname = '/examples/joint.cvz';
   if (u.pathname === '/beam.cvz') { res.writeHead(200, { 'Content-Type': 'application/octet-stream' }); return res.end(beam()); }
+  if (u.pathname === '/deep.cvz') { res.writeHead(200, { 'Content-Type': 'application/octet-stream' }); return res.end(beam(Array.from({ length: 90 }, (_, i) => ({ n: 'bolt ' + i, m: i % 3, c: '#808080', g: `Arm ${i % 3}/Wrist/Deep ${i % 5}/Set` })))); }
   if (u.pathname === '/article.html') {                // the widget in a scrolling page: the wheel is the page's until full screen
     res.writeHead(200, { 'Content-Type': 'text/html' });
     return res.end(`<!doctype html><body style="margin:0;height:3000px"><script type="module" src="/dist/cadview.js"></script>
@@ -318,6 +319,9 @@ async function layoutAndViews() {
   const gone = await page.locator('.cv-sv', { hasText: 'My look' }).count(); await page.locator('.cv-banner button').click(); await page.waitForTimeout(100);
   if (!await open('View')) await B('View').click();
   check(gone === 0 && await page.locator('.cv-sv', { hasText: 'My look' }).count() === 1, 'saved views: removed, and Undo brings it back');
+  // a search opens groups inside closed groups (2026-12-23: it threw where the group above had not been drawn)
+  await page.goto(url.replace('examples/joint.cvz', 'deep.cvz')); await ready(); await page.locator('.cv-find').fill('bolt 77'); await page.waitForTimeout(200);
+  const found = await page.evaluate(() => [...document.querySelectorAll('.cv-tree .nm:not(.grp)')].filter((e) => e.offsetParent).map((e) => e.textContent)); check(found.join() === 'bolt 77', `parts list: Find shows only the match, inside closed groups (${found.slice(0, 5).join(', ')}${found.length > 5 ? '…' : ''})`);
   // another file's model of the same title has its own views; light / dark goes both ways on a dark computer
   await page.goto(url.replace('examples/joint.cvz', 'twin.cvz')); await ready(); await B('View').click();
   check(await page.locator('.cv-sv', { hasText: 'My look' }).count() === 0, 'saved views: another file with the same title does not see them');
@@ -329,14 +333,14 @@ async function layoutAndViews() {
 
 // simulation results: a beam 100 mm long whose stress goes 0 to 600 along x (limit 500), in two load cases, the second half
 // as high; a second part of another metal (limit 100) at 200 all over; and one without values. As results.py writes it.
-function beam() {
+function beam(parts = ['beam', 'soft', 'plain'].map((n, m) => ({ n, m, c: '#808080' }))) {
   const blob = [], put = (a) => { const b = Buffer.from(a.buffer, a.byteOffset, a.byteLength), o = blob.reduce((n, x) => n + x.length, 0); blob.push(b, Buffer.alloc((4 - b.length % 4) % 4)); return [o, b.length]; };
   const P = [], I = [], N = 20; for (let i = 0; i <= N; i++) for (const [y, z] of [[0, 0], [1, 0], [1, 1], [0, 1]]) P.push(i / N, y, z);
   for (let i = 0; i < N; i++) for (let k = 0; k < 4; k++) { const a = 4 * i + k, b = 4 * i + (k + 1) % 4; I.push(a, a + 4, b, b, a + 4, b + 4); } I.push(0, 1, 2, 0, 2, 3); const e = 4 * N; I.push(e, e + 2, e + 1, e, e + 3, e + 2);
   const u16 = (a) => Uint16Array.from(a, (x) => Math.round(x * 65535)), p = put(u16(P)), ix = put(Uint16Array.from(I)), nv = P.length / 3, x = P.filter((_, i) => i % 3 === 0);
   const val = put(u16(x)), flat = put(new Uint16Array(nv)), d = put(Int16Array.from(P, (_, i) => (i % 3 === 2 ? 32767 * P[i - 2] ** 2 : 0)));
   const mesh = (y) => ({ bb: [0, y, 0, 100, y + 10, 10], nv, nt: I.length / 3, p, i: ix, w: 2 }), c = (o) => ({ q: 'von Mises stress', u: 'MPa', lo: 0, hi: 500, limit: 500, limitName: 'yield', limits: { 1: 100 }, ...o });
-  const head = Buffer.from(JSON.stringify({ format: 'cvz', version: 1, title: 'Beam', units: 'mm', meshes: [mesh(0), mesh(30), mesh(60)], parts: ['beam', 'soft', 'plain'].map((n, m) => ({ n, m, c: '#808080' })), results: [
+  const head = Buffer.from(JSON.stringify({ format: 'cvz', version: 1, title: 'Beam', units: 'mm', meshes: [mesh(0), mesh(30), mesh(60)], parts, results: [
     c({ id: 'a', n: 'Full load', status: 'fails', verdict: 'Past yield at the tip.', amp: 10, look: [0, -1, 0.4], pins: [{ at: [100, 0, 10], t: 'tip: 600 MPa' }], reads: 'Peaks.', f: { 0: [...val, 0, 600], 1: [...flat, 200, 201] }, d: { 0: [...d, 1] } }),
     c({ id: 'b', n: 'Half load', status: 'holds', verdict: 'Holds.', f: { 0: [...val, 0, 300], 1: [...flat, 50, 51] } })] }));
   const h = Buffer.concat([head, Buffer.alloc((4 - head.length % 4) % 4, ' ')]), n = Buffer.alloc(4); n.writeUInt32LE(h.length); return Buffer.concat([Buffer.from('CVZ1'), n, h, ...blob]);
