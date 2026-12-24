@@ -21,7 +21,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   brief[You: brief] --> taste[Taste] -->|you: go| skel[Skeleton] -->|you: look in Fusion| parts[Parts]
-  parts --> rev[Review] --> fix[Fix] --> show[Show] -->|you: approve| finish[You finish any part] --> cam[CAM]
+  parts --> rev[Review] --> fix[Fix] --> show[Show] -->|you: approve| finish[You take over any part] --> cam[CAM]
 ```
 
 ## Six rules

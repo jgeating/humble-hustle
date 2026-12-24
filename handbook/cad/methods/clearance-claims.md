@@ -21,8 +21,9 @@ sources:
 
 ## Check it worked
 
-- The check first plants a clash and must catch it.
-- UNKNOWN is never a pass. It means a pair could not be measured, or a claim matched no part.
+- The check first plants a fault for every claim, and that claim must catch it.
+- Read the "allowed to overlap" list: a wide `allow` hides clashes.
+- UNKNOWN is never a pass. It means a pair could not be measured in time, or a claim matched no part.
 
 ## Known limits
 
