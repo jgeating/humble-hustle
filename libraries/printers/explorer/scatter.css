@@ -52,7 +52,7 @@ label.ck input { width:auto !important; margin:0 } label.ck span:first-of-type {
 .loading > i > i { display:block; height:100%; width:8%; background:var(--accent); border-radius:4px; transition:width .15s }
 #rail input,#rail select { width:100%; box-sizing:border-box; padding:5px; border:1px solid var(--line); border-radius:7px; background:var(--soft); color:var(--ink) }
 #rail label { display:grid; grid-template-columns:14px 1fr auto; gap:4px; align-items:center }
-button { font:inherit; color:inherit; background:var(--soft); border:1px solid var(--line); border-radius:7px; padding:3px 8px; cursor:pointer } button.on, button[aria-pressed=true] { background:var(--accent); color:#fff; border-color:var(--accent) }
+button { font:inherit; color:inherit; background:var(--soft); border:1px solid var(--line); border-radius:7px; padding:3px 8px; cursor:pointer } button.on, button[aria-pressed=true] { background:var(--accent); color:light-dark(#fff,#0f1a18); border-color:var(--accent) }
 .seg { display:flex; flex-wrap:wrap; gap:4px } .sis { display:block; margin:0 0 6px; font-size:12.5px; font-weight:600; color:var(--accent); text-decoration:none } .sis:hover { text-decoration:underline } .chips { display:flex; flex-wrap:wrap; gap:4px } .chip.off { opacity:.4 }
 .chip i,.dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:5px }
 .legend { color:var(--muted); font-size:12px } .plot { display:grid; grid-template-rows:minmax(0,1fr) auto auto; padding:10px } .plot div { min-height:0 }
@@ -110,6 +110,6 @@ button { font:inherit; color:inherit; background:var(--soft); border:1px solid v
 .zr { position:absolute; top:16px; left:74px; z-index:2; font:600 12px system-ui; padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--panel); color:var(--ink); cursor:pointer } .zr[hidden] { display:none }
 /* Picks / All: the opening view by picture (CFG.picks), same look as the actuator page's */
 .picks { position:absolute; top:10px; left:74px; display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--panel); z-index:4 }
-.picks button { border:0; border-radius:0; background:none; color:var(--muted); padding:4px 12px; font:600 12px system-ui; min-height:0; cursor:pointer } .picks button.on { background:var(--accent); color:#fff }
+.picks button { border:0; border-radius:0; background:none; color:var(--muted); padding:4px 12px; font:600 12px system-ui; min-height:0; cursor:pointer } .picks button.on { background:var(--accent); color:light-dark(#fff,#0f1a18) }
 .picks ~ .zr, .plot:has(.picks) .zr { left:190px } @media (max-width: 760px) { .plot:has(.picks) .zr { left:74px; top:46px } }
 details.co p { margin:4px 0 0; font-size:12.5px }

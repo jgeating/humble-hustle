@@ -24,7 +24,7 @@
   .m-qrow::-webkit-scrollbar { display: none; }
   .m-toggle, .m-qrow button, .m-qrow select { border: 1px solid var(--line); background: var(--soft); color: var(--ink); border-radius: 8px; } /* a page without its own button style looks the same */
   .m-qrow button { flex: none; white-space: nowrap; border-radius: 999px !important; }
-  .m-qrow button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .m-qrow button.on { background: var(--accent); color: light-dark(#fff,#0f1a18); border-color: var(--accent); }
   .m-qrow select { flex: 1; min-width: 0; }
   .m-ql { flex: none; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); width: 52px; }
   .plot { height: auto !important; min-height: 0; display: flex !important; flex-direction: column; }
