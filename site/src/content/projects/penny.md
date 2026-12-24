@@ -22,8 +22,8 @@ Penny is an electric platform you stand on and steer by shifting your weight. Al
 </div>
 </div>
 
-<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/vid/penny-v4-ride-poster.jpg" aria-label="Josh riding Penny v4 on a running track: fast passes, hard leans and a spin on the spot" width="1280" height="720">
-  <source src="/projects/vid/penny-v4-ride.mp4" type="video/mp4" />
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/vid/penny-v4-turns-poster.jpg" aria-label="Josh riding Penny v4: fast loops around a chair on a basketball court at night, quick changes of direction, and a run at the camera on a running track" width="1280" height="720">
+  <source src="/projects/vid/penny-v4-turns.mp4" type="video/mp4" />
 </video>
 
 *Josh riding the current version, v4, December 2026. No sound.*
