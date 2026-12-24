@@ -96,7 +96,7 @@ footer{color:var(--mute);font-size:14px}
   <div>
    <span class="chip">Exploration · first Fusion tests next</span>
    <h1>How we build CAD together</h1>
-   <p>Everything hangs off one skeleton: a file of sketches with no solid parts. The agent draws the skeleton and gets each part most of the way. You check it in Fusion and finish or redraw any part you like.</p>
+   <p>Everything hangs off one skeleton: a file of sketches with no solid parts. The agent draws the skeleton and makes each part. You check it in Fusion and take over any part you like.</p>
    <p class="mute">Hover a box for more. Click a step.</p>
    <div class="keys">
     <span style="--c:var(--y)">skeleton</span><span style="--c:var(--z)">agent</span><span style="--c:var(--own)">you</span><span style="--c:var(--rev)">reviewer</span><span style="--c:var(--cam)">CAM</span>
@@ -109,9 +109,9 @@ footer{color:var(--mute);font-size:14px}
      <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4fd88a"/></marker>
     </defs>
     <!-- people -->
-    <g class="node" tabindex="0" data-tip="You|Check the skeleton in Fusion and finish or redraw any part.">
+    <g class="node" tabindex="0" data-tip="You|Check the skeleton in Fusion and take over any part.">
      <rect x="40" y="18" width="150" height="46" rx="23" fill="#2a1520" stroke="#ff8fb6" stroke-width="1.5"/><text x="115" y="46" text-anchor="middle">You</text></g>
-    <g class="node" tabindex="0" data-tip="CAD agent|Draws the skeleton, keeps it tidy, builds parts to about 80 %.">
+    <g class="node" tabindex="0" data-tip="CAD agent|Draws the skeleton, keeps it tidy, makes every part unless the owner takes one over.">
      <rect x="450" y="18" width="150" height="46" rx="23" fill="#0f1f33" stroke="#5aa9ff" stroke-width="1.5"/><text x="525" y="46" text-anchor="middle">CAD agent</text></g>
     <path d="M150 66 L262 112" stroke="#ff8fb6" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
     <path d="M490 66 L378 112" stroke="#5aa9ff" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
@@ -243,11 +243,11 @@ const flows={
   ['Brief','you','o',0,'You say what to build and what can\u2019t move.',[]],
   ['Taste','agent','z','Go ahead','A first skeleton sketch to look at.',['Nothing else gets built until you say go.']],
   ['Skeleton','agent','y','Look in Fusion','The full skeleton.',['First the parts\u2019 positions, then the mounting faces and bolt patterns.']],
-  ['Parts','agent','z',0,'Each part about 80 % done.',['Real screws and real holes.']],
+  ['Parts','agent','z',0,'Every part, made by agents by default.',['Real screws and real holes.']],
   ['Review','reviewers','r',0,'Two reviewers look for clashes and things that can\u2019t be made.',[]],
   ['Fix','agent','z',0,'Fix the worst first, then check again.',[]],
   ['Show','agent','z','Approve','Screenshots, and the model saved for you to open.',[]],
-  ['Finish','you','o',0,'You finish or redraw any part.',['Your part becomes yours; the agent\u2019s old one is archived.']],
+  ['Finish','you','o',0,'You take over any part.',['Your part becomes yours; the agent\u2019s old one is archived.']],
   ['CAM','agent + you','c',0,'Toolpaths for approved parts. You run the machine.',[]]
  ],
  upd:[

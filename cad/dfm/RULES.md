@@ -28,7 +28,7 @@ A rotating tool leaves its own radius in every internal corner that runs along t
 
 | # | Rule | Ideal | Hard limit | Check in CAD |
 |---|---|---|---|---|
-| P1 | Internal corner radius along the tool axis | The standard radius in L2, or larger where the part allows, for the tool the depth calls for (T1: tool r about depth / 6) | **R ≥ r + 0.3 mm** (owner, 2026-12-23, for now), for a tool that can reach the depth at ≤ 6 D. A sharp internal corner along the tool axis can't be milled at all (blocker; EDM or broaching only) | `draw_check.py` lists sharp concave edges and radii under a given tool; or measure each concave arc in plan view |
+| P1 | Internal corner radius along the tool axis | The standard radius in L2, or larger where the part allows, for the tool the depth calls for (T1: tool r about depth / 6) | **R ≥ r + 0.3 mm** (owner, 2026-12-23, for now), for a tool that can reach the depth at ≤ 6 D. Only for corners running along the tool axis; a blend lying across it is E3. A sharp internal corner along the tool axis can't be milled at all (blocker; EDM or broaching only) | `draw_check.py` lists sharp concave edges and radii under a given tool; or measure each concave arc in plan view |
 | P2 | Floor-to-wall radius | 0 (flat end mill), or equal to a stocked bull-nose corner radius (0.5, 1.0) | Any floor radius must be ≤ the plan corner radius in P1, or the corners need 3-D ball work | Measure the concave fillet between floor and wall; compare with the plan radius |
 | P3 | Slot and pocket width | ≥ 1.25 D of the tool used, so the tool isn't full-slotting at depth | = D (full-width slot, one pass, worse finish and tolerance) | Narrowest width in plan |
 | P4 | Pocket depth against narrowest width | ≤ 3 × width | ≤ 6 × width (T3) | Section |
@@ -53,7 +53,7 @@ Every extra tool is a tool change, a holder or collet, a length offset to set, a
 |---|---|---|---|---|
 | E1 | Outside edges on faces the tool looks down on (top edges) | 45° chamfer 0.3–1.0 with a chamfer mill (2.5-D) | A round on a top edge needs a corner-rounding tool of exactly that radius (R0.5, 1, 1.5, 3: stocked sizes only) or a 3-D ball pass | Outside edges between a floor-type face and a wall |
 | E2 | Outside edges along the tool axis (vertical edges in plan) | Any radius, the bigger the better: it's just the contour | — | — |
-| E3 | Surfaces that are not floors or walls (slopes, blends, cylinders lying across the tool axis, spheres) | None, or only where they earn it (cosmetic class-A, a weight or part-count saving) | Allowed but flagged: 3-D ball or bull-nose finishing, slow, scallops | `draw_check.py` counts "3d" faces and their area |
+| E3 | Surfaces that are not floors or walls (slopes, blends, cylinders lying across the tool axis, spheres) | None, or only where they earn it (cosmetic class-A, a weight or part-count saving) | Allowed but flagged: 3-D ball or bull-nose finishing, slow, scallops. An inside blend needs R ≥ the ball's radius | `draw_check.py` counts "3d" faces and their area |
 | E4 | When ball milling is worth it | Visible cosmetic surfaces; a blend that removes a part or a setup | Cycle time ∝ area / (stepover × feed). Scallop height h = r − √(r² − (s/2)²): an Ø6 ball needs s ≈ 0.35 for h = 0.005 | Area of "3d" faces × the stepover the finish needs |
 | E5 | Edge breaks everywhere | 0.2–0.5 on every sharp edge: a drawing note, model only what matters | Edges no tool can reach (inside cross holes, under undercuts) are deburred by hand: list them | — |
 | E6 | Hidden surfaces (under covers, inside the product) | Plain 2.5-D shapes: flats, steps and plan radii instead of blends | — | Compare 3-D face area with what is visible in the finished product |
@@ -62,7 +62,7 @@ Every extra tool is a tool change, a holder or collet, a length offset to set, a
 
 | # | Rule | Ideal | Hard limit | Check in CAD |
 |---|---|---|---|---|
-| W1 | Minimum wall | ≥ 1.5 mm structural, ≥ 1.0 elsewhere | 0.8 mm, short walls only | Section slices, distance between opposite faces |
+| W1 | Minimum wall | ≥ 1.5 mm structural, ≥ 1.0 elsewhere | 0.8 mm, only as a small local thin spot (owner, 2026-12-24) | Section slices, distance between opposite faces |
 | W2 | Unsupported wall height over thickness | H / t ≤ 8 | H / t ≤ 15 with stepped finishing (finish in depth steps, leave stock on the other side until last); above 15–20 not on a light machine | Wall height and thickness in section |
 | W3 | Floors | ≥ 2 mm; span / thickness ≤ 30 | 1.0 mm over a small span; thin floors drum and lift when the last stock is removed | Floor thickness and the largest unsupported span |
 | W4 | Ribs | Thickness ≥ 2 × the finishing tool's radial step; H / t per W2; ribs meet walls with a P1 radius | — | Same as W2 |
@@ -100,7 +100,7 @@ Every extra tool is a tool change, a holder or collet, a length offset to set, a
 
 | # | Rule | Ideal | Hard limit | Check in CAD |
 |---|---|---|---|---|
-| S1 | Every feature is reached from +Z or −Z of one part orientation (two ops) | All faces classify as floor, wall or drill along one axis | Features from a third direction (side holes, side bores) need a third setup (costly) or a fixture; fourth-axis features are out | `draw_check.py`: "side" and "3d" faces |
+| S1 | Every feature is reached from +Z or −Z of one part orientation (two ops) | All faces classify as floor, wall or drill along one axis | Features from a third direction (side holes, side bores) need a third setup (costly) or a fixture; fourth-axis features are out. Two setups is the default, held lightly (owner, 2026-12-24): an exception is fine with its reason | `draw_check.py`: "side" and "3d" faces |
 | S2 | Op 1 makes what op 2 locates on | Op 1 finishes the datum face and the holes or bore op 2 locates on | — | Name the op 2 locating features on the drawing |
 | S3 | Holding op 1 | Oversize stock, 3–5 mm of grip in the jaws, part top ≥ deepest feature + 2 mm above the jaws | — | Stock size against part size |
 | S4 | Vise or fixture plate | Vise for blocks within the jaw opening; fixture plate (dowels + screws through the part's own holes) for plates, shells and repeat batches | — | Part's own holes that could hold it in op 2 |
@@ -145,7 +145,7 @@ Every extra tool is a tool change, a holder or collet, a length offset to set, a
 | # | Rule | Ideal | Hard limit | Check in CAD |
 |---|---|---|---|---|
 | X1 | Engrave, don't emboss | Recessed 0.2–0.3 with a V-engraver (60° or 90°), single-line font | Raised text means pocketing around every letter (costly) | — |
-| X2 | Text height | ≥ 3 mm with a V-engraver; ≥ 5 mm for outlined fonts with an Ø1 flat end mill | Stroke narrower than the tool can't be cut | — |
+| X2 | Text height | ≥ 3 mm with a V-engraver, single-line font (the default). Outlined font with a flat end mill of diameter D: cap height ≥ 12 D regular, ≥ 9 D bold (Arial; for another font, narrowest stroke ≥ D) | Stroke narrower than the tool can't be cut | — |
 | X3 | Where | On a floor-type face of an op that already exists | On a slope or curve it needs 3-D engraving | — |
 | X4 | Batch marking | Laser-mark after anodising when available | — | — |
 

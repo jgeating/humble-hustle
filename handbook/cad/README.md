@@ -22,6 +22,7 @@ Agentic CAD: Fusion, Onshape and FeatureScript, build123d; skeleton method, fast
 | Write script geometry (build123d) | [gotchas](gotchas.md); [`sketch-geometry`](../../skills/sketch-geometry/SKILL.md) for any 2-D outline |
 | Add a screw, insert, pin or hole | [`screw-modeling`](../../skills/screw-modeling/SKILL.md) |
 | Design a bracket, clamp or link that carries load | [`structural-brackets`](../../skills/structural-brackets/SKILL.md) |
+| Set or check clearances in an assembly, or fit a bought part | [clearance limits](methods/clearance-claims.md) |
 | Design a milled part, or call a part done | [`cad/dfm/CHECKLIST.md`](../../cad/dfm/CHECKLIST.md); a blind pass by the [DFM reviewer](../../cad/agents/cad-dfm-review.md) and the [clearance critic](../../cad/agents/cad-clearance-critic.md) |
 | Draw or check a 3D-printed part | [printing](methods/printing.md) |
 | Model from the owner's sketch or a drawing | write back what you read first ([METHOD §8](../../cad/METHOD.md#8-quality-bar-for-agent-cad)) |
@@ -35,7 +36,7 @@ What went wrong before, and what we do now: [lessons](lessons.md).
 ## Rules that always apply
 
 1. **Skeleton first, one parametric truth.** A skeleton of sketches, planes and frames only (no solids) is the shared surface; one origin per rigid assembly; one document per part in Fusion, one Part Studio per part in Onshape, each with one Derive of the skeleton (only an early concept may share); values live in sketch dimensions, not a parameter table ([`cad/METHOD.md`](../../cad/METHOD.md) §1-4).
-2. **Every part has one owner** (`agent-python`, `agent-fusion`, `human`), recorded on the part. The agent gets parts to about 80 %; the owner finishes or redraws. Nobody builds on someone else's part ([METHOD §6](../../cad/METHOD.md#6-ownership)).
+2. **Every part has one owner** (`agent-python`, `agent-fusion`, `human`), recorded on the part. Agents make every part by default, production included; the owner overrides one when they want it by hand. Nobody builds on someone else's part ([METHOD §6](../../cad/METHOD.md#6-ownership)).
 3. **Agent parts regenerate, never patch.** After a skeleton edit: fresh Derive plus the part's recipe, then each assembly re-inserted bottom up, then extents, interference and a picture. Owner parts update with Get Latest in the UI ([METHOD §5](../../cad/METHOD.md#5-update-workflow)).
 4. **Pick the build route by the trade, and spend zero API calls.** In Onshape the lead is a hybrid: native skeleton and assembly, raw parts from one pasted FeatureScript that reads the skeleton; build123d for local geometry and clearance checks ([`METHOD_TRADE.md`](../../cad/METHOD_TRADE.md), exploration). Drive Onshape through the browser; REST/MCP calls come from a small yearly pool, default zero, spend only with the owner's go and a ledger line.
 5. **Model real parts.** Bought parts from the maker's STEP or drawing, outside exact; every screw, insert and hole as made. Metric, and socket head cap screws in structural joints, unless a reason is written down ([screw-modeling](../../skills/screw-modeling/SKILL.md)).

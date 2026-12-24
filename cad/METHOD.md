@@ -15,7 +15,7 @@ Read with [`AGENT.md`](AGENT.md) (the agent's role and setup), [`FUSION_GOTCHAS.
 2. **One origin per rigid assembly.** Every custom part sits in its assembly's coordinates.
 3. **One document per part.** Each part derives what it needs from the skeleton and nothing else.
 4. **Every part has one owner.** The owner is the agent or the human, and it is recorded on the part. Nobody builds on a part they don't own.
-5. **The agent gets parts to about 80 %. The human takes them to 100 % or redraws them.** The agent proves its work with real Fusion screenshots and independent reviewers.
+5. **Agents make every part, production included, and finish it.** The human overrides a part when they want it made by hand. The agent proves its work with real screenshots and independent reviewers.
 
 ## 2. Origin and frames
 
@@ -99,7 +99,8 @@ Every part document carries an **owner attribute** on its root component (attrib
 | `agent-fusion` | Built natively in Fusion by the agent. | The agent |
 | `human` | Built or taken over by the owner. | The owner only. The agent may export it (STEP, frames, mass) but never writes to it. |
 
-- **The owner does not build on agent bodies.** If an agent part is not good enough, the owner redraws it from the skeleton. Agent bodies stay agent-owned.
+- **Agent-made is the default** (owner, 2026-12-23), for production parts too, from a script or built in the CAD program. Don't ask part by part. Each part has one home: a script or the CAD program, never both.
+- **The owner does not build on agent bodies.** If the owner wants a part by hand, they redraw it from the skeleton. Agent bodies stay agent-owned.
 - **Taking a part over is explicit.** The owner either redraws it in a new document set to `human`, or asks the agent to Derive the skeleton into an empty part for the owner to model from scratch. The old agent part moves to `archived/`.
 - **The agent works only in the folders the owner gave it.** Each Fusion entry point activates its own document, works, and then gives the owner's active document back.
 - **One editor per model.** The CAD agent is the only one that edits its models. Reviewers report and never edit.
@@ -131,6 +132,8 @@ Every part document carries an **owner attribute** on its root component (attrib
 - `cad-clearance-critic` checks interference and clearances through motion. `cad-dfm-review` checks walls, makeability, tool access and detail.
 - Each finding reports facts only: the measured value, the rule it breaks, the parts and location, a severity in the reviewer's own domain, and a confidence.
 - Each finding comes with a check that reruns after every CAD round.
+- **Outside packages** (owner, 2026-12-24): their good rules are rewritten into our pages with credit; their programs stay separate at a fixed version. No paid tools.
+- **An outside checker only measures; our limits give the verdict** (owner, 2026-12-23: our rules always override it). Its own OK never replaces ours, and "not checked" is never a pass. Log each kind of disagreement for the owner to settle.
 - **Reviewers never rank or fix.** The CAD agent triages each finding by impact (blocks the next build, blocks a later build, blocks nothing) and effort. It closes a finding only when the reviewer's rerun agrees.
 
 **CAM** ([`AGENT.md`](AGENT.md) §5)
@@ -155,3 +158,4 @@ Answered by the owner on 2026-12-15. "Approved" means the default became the rul
 | 10 | **Smaller robot-spec items:** armature (9a), flag-and-never-overwrite (11), actuator housed in its child link. | **Approved:** as built; still marked proposed in the spec. |
 | 11 | **How agent parts follow a skeleton edit.** API Get Latest does not re-solve a part's own sketches. | **Approved:** agent-owned parts and assemblies regenerate (fresh Derive plus recipe, §5); owner-owned parts update through the UI Get Latest. Tested on the demo arm 300 → 350 → 300 mm: every body landed where the edit puts it and back on the first build to 0.0 mm, with no interference. |
 | 12 | **In Onshape, may parts that mate share a Part Studio?** | **Decided** (owner, 2026-12-23): no, one Part Studio per part, for good. Sharing is fine only for early concepts. |
+| 13 | **Who makes production parts, agents or the owner?** | **Decided** (owner, 2026-12-23): agents, by default. The owner overrides a part when they want it by hand. Outside tools and scripts are allowed. |
