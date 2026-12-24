@@ -1,6 +1,6 @@
 # How we build CAD together
 
-Everything hangs off one skeleton: a file of sketches with no solid parts. The agent draws the skeleton and gets each part most of the way there. You check it in Fusion and finish or redraw any part you like.
+Everything hangs off one skeleton: a file of sketches with no solid parts. The agent draws the skeleton and makes each part. You check it in Fusion and take over any part you want to make by hand.
 
 The interactive version is [`workflows.html`](workflows.html). The full rules are in [`METHOD.md`](METHOD.md).
 
@@ -20,7 +20,7 @@ flowchart LR
 
 ```mermaid
 flowchart LR
-  brief[You: brief] --> taste[Taste] -->|you: go| skel[Skeleton] -->|you: look in Fusion| parts[Parts ~80%]
+  brief[You: brief] --> taste[Taste] -->|you: go| skel[Skeleton] -->|you: look in Fusion| parts[Parts]
   parts --> rev[Review] --> fix[Fix] --> show[Show] -->|you: approve| finish[You finish any part] --> cam[CAM]
 ```
 
