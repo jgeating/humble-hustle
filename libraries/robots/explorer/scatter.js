@@ -5,6 +5,7 @@
 // facet: {label, get} (a first-order filter shown above the rest, independent of the colour), also: [{label, get, order}] (more filters
 // under it; one that shares its label with a colorBy group is shown once, as that group, while the colour is on it), hollow(r),
 // hasPic(r) (optional: a record has a picture; else the gallery's pic(r), else r.images), tip(r), detail(r), table: [keys], maker(r) if a maker goes by more than one name, sources(meta) only to replace the shared makers table,
+// sister: {label, href} (a library that belongs with this one: a link at the top of the filter pane),
 // card(r) + noun (a scrollable strip of the filtered records, in x-axis order), family(r) (cards per family),
 // buy(r) -> {price, unit, route: card|distributor|quote|bom|forum|discontinued|none, url, note}: price and how to
 // buy, shown first on every card, hover card, detail and table row, and a "How to buy" colour} and
@@ -259,6 +260,7 @@ function rail() {
   if (CFG.buy) { const n = {}; S.rows.forEach((r) => { const k = (CFG.buy(r) || {}).route || "none"; n[k] = (n[k] || 0) + 1; });
     buy = _sec("buy", "How to buy", _pre("r", [["", "Any", S.rows.length, !S.rt], ...Object.keys(ROUTES).filter((k) => n[k]).map((k) => [k, (byBuy ? `<i class="dot" style="background:${ROUTES[k][1]}"></i>` : "") + ROUTES[k][0], n[k], S.rt === k])]), S.rt ? "1" : ""); }
   $("rail").innerHTML = `<div class="ftop"><button class="ptog" id="ftog" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane">${_ICON}</button><input id="q" type="search" placeholder="Search" aria-label="Search maker or model" value="${esc(S.q)}"></div>
+    ${CFG.sister ? `<a class="sis" href="${esc(CFG.sister.href)}" target="_top">${esc(CFG.sister.label)} ›</a>` : ""}
     ${facet}${_sec("view", "View", _pre("p", CFG.presets.map((p, i) => [i, esc(p[0]), "", i === S.p])))}
     ${_sec("axes", "Axes", `<label>Y <select id="ys">${opts(S.y)}</select><button id="lyb" class="${S.ly ? "on" : ""}" aria-pressed="${S.ly}">log</button></label>
       <label>X <select id="xs">${opts(S.x)}</select><button id="lxb" class="${S.lx ? "on" : ""}" aria-pressed="${S.lx}">log</button></label>`)}

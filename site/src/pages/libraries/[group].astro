@@ -4,7 +4,7 @@
 // library builds (libraries/common/groups.py). The sidebar's group headings link here (nav.ts GROUPS).
 import { existsSync, readFileSync } from 'node:fs';
 import Shell from '../../layouts/Page.astro';
-import { GROUPS, SECTIONS, pageUrl } from '../../nav';
+import { GROUPS, SECTIONS, pageUrl, url } from '../../nav';
 export function getStaticPaths() { return GROUPS.map((g) => ({ params: { group: g.slug }, props: { g } })); }
 const { g } = Astro.props;
 const LAB = !!process.env.HH_LAB_NAV;
@@ -17,7 +17,12 @@ const href = (l: any) => { const p = pages.find((p) => p.tabs[0]?.embed === `lib
 const n = (v: number | null | undefined) => (v == null ? '–' : Math.round(v).toLocaleString('en-US'));
 const total = libs.reduce((a, l) => a + (l.records || 0), 0), added = libs.reduce((a, l) => a + (l.added_7d || 0), 0);
 const runs = libs.reduce((a, l) => a + (l.drop_runs_7d || 0), 0);
-const mat = libs.length ? Math.round(libs.reduce((a, l) => a + (l.maturity_pct || 0), 0) / libs.length) : 0; // each library counts once
+// how many entries are far enough to use, and how many are complete (owner 2026-12-23: numbers of entries, not percentages)
+const cnt = (l: any, k: string): number | null => l.counts?.[k] ?? null;
+const FULL = libs.some((l) => cnt(l, 'full set') != null); // vendor lists have no key specs or full set: their own first facts stand in
+const main = (l: any) => cnt(l, FULL ? 'key specs' : l.id === 'shops' ? 'machine list' : 'profile') ?? 0, full = (l: any) => (FULL ? cnt(l, 'full set') ?? 0 : 0);
+const most = Math.max(1, ...libs.map((l) => l.records || 0)), w = (v: number, of: number) => `width:${Math.max(0, Math.min(100, (100 * v) / Math.max(1, of))).toFixed(2)}%`;
+const sum = (f: (l: any) => number) => libs.reduce((a, l) => a + f(l), 0);
 // every row's line covers the same 30 days, so the lines compare (a library newer than that starts part-way)
 const DAY = 86400e3, END = Date.parse(D.generated || new Date().toISOString().slice(0, 10)), START = END - 30 * DAY;
 const spark = (gr: [string, number][] = []) => {
@@ -46,9 +51,20 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   <ul class="tiles">
     <li><b>{n(total)}</b><span>records in {libs.length} {libs.length === 1 ? 'library' : 'libraries'}</span></li>
     {hasBuilt && <li><b>{added > 0 ? '+' : ''}{n(added)}</b><span>records, last 7 days</span></li>}
-    <li><b>{mat} %</b><span>complete, on average</span></li>
+    <li><b>{n(sum(main))}</b><span>{FULL ? 'with the key specs' : 'with a profile or a machine list'}</span></li>
+    {FULL && <li><b>{n(sum(full))}</b><span>with the full set of specs</span></li>}
     {hasRuns && <li><b>{n(runs)}</b><span>agent searches, last 7 days</span></li>}
   </ul>
+
+  <p class="sug"><a class="btn" href={url(`suggest/?about=${encodeURIComponent(g.title)}`)}>Something missing? Suggest it</a></p>
+
+  <h2 class="h-label">Entries in each library</h2>
+  <div class="key" aria-hidden="true">{FULL && <span><i class="k3"></i>full set</span>}<span><i class="k2"></i>{FULL ? 'key specs' : 'profile or machine list'}</span><span><i class="k1"></i>listed</span></div>
+  <ul class="ent">{sorted.map((l) => <li>
+    <span class="en">{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</span>
+    <span class="eb" role="img" aria-label={`${n(l.records)} entries, ${n(main(l))} ${FULL ? 'with the key specs' : 'with a profile or machine list'}${FULL ? `, ${n(full(l))} with the full set` : ''}`}><i class="k1" style={w(l.records, most)}></i><i class="k2" style={w(main(l), most)}></i>{FULL && <i class="k3" style={w(full(l), most)}></i>}</span>
+    <span class="ev"><b>{n(l.records)}</b>{FULL ? ` · ${n(full(l))} full` : ` · ${n(main(l))} with ${l.id === 'shops' ? 'machines' : 'a profile'}`}</span>
+  </li>)}</ul>
 
   <h2 class="h-label">{hasBuilt ? 'Size, growth and recent changes' : hasRuns ? 'Size and recent changes' : 'Size'}</h2>
   <div class="tw"><table class={`dash${[hasMakers, hasGrowth, hasBuilt, hasRuns].filter(Boolean).length < 3 ? ' narrow' : ''}`}>
@@ -68,11 +84,11 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
     hasMoved && 'Records added with no agent searches came over from another library, or from searches counted there.',
   ].filter(Boolean).join(' ')}</p>}
 
-  <h2 class="h-label">Completeness and gaps</h2>
+  <h2 class="h-label">How complete, and what is in the way</h2>
   <ul class="mats">{sorted.map((l) => <li class="mat">
-    <div class="mh"><b>{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</b><span class="pct">{n(l.maturity_pct)} %</span></div>
-    <div class="bar big" role="img" aria-label={`${l.maturity_pct} % complete`}><i style={`width:${Math.max(0, Math.min(100, l.maturity_pct || 0))}%`}></i></div>
-    <dl class="steps">{Object.entries(l.steps || {}).map(([k, v]: [string, any]) => <><dt>{k}</dt><dd><span class="bar"><i style={`width:${Math.max(0, Math.min(100, v))}%`}></i></span><span class="v">{Math.round(v)} %</span></dd></>)}</dl>
+    <div class="mh"><b>{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</b><span class="pct">{n(l.records)} <small>entries</small></span></div>
+    {l.blocker && <p class="blk"><b>Main blocker:</b> {l.blocker}</p>}
+    <dl class="steps">{Object.entries(l.counts || {}).map(([k, v]: [string, any]) => <><dt>{k}</dt><dd><span class="bar"><i style={w(v, l.records)}></i></span><span class="v">{n(v)}</span></dd></>)}</dl>
     {l.missing && l.missing.length ? <p class="gaps"><span class="mut">Missing most:</span> {l.missing.slice(0, 5).map(([f, k]: [string, number]) => <span class="chip">{f} <em>{n(k)}</em></span>)}</p> : null}
   </li>)}</ul>
 
@@ -125,12 +141,19 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   .bar { display: inline-block; position: relative; height: 6px; width: 100%; border-radius: 3px; background: var(--soft, var(--line)); overflow: hidden; vertical-align: middle; }
   .bar i { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 3px; } .bar.big { display: block; height: 9px; margin-bottom: 10px; }
   .steps { display: grid; grid-template-columns: max-content 1fr; gap: 5px 10px; margin: 0 0 8px; font-size: 13px; }
-  .steps dt { color: var(--muted); } .steps dd { margin: 0; display: flex; align-items: center; gap: 8px; } .steps .v { min-width: 40px; text-align: right; font-variant-numeric: tabular-nums; }
+  .steps dt { color: var(--muted); } .steps dd { margin: 0; display: flex; align-items: center; gap: 8px; } .steps .v { min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
+  .mh small { font-weight: 400; color: var(--muted); font-size: 12px; } .blk { margin: 0 0 10px; font-size: 13.5px; line-height: 1.45; }
+  .sug { margin: -8px 0 26px; } .btn { display: inline-block; border: 1px solid var(--accent); border-radius: 8px; padding: 6px 14px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .ent { list-style: none; padding: 0; margin: 8px 0 26px; display: grid; gap: 7px; font-size: 14px; } .ent li { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) 168px; gap: 12px; align-items: center; margin: 0; }
+  .eb { position: relative; height: 16px; } .eb i { position: absolute; inset: 0 auto 0 0; min-width: 2px; border-radius: 0 4px 4px 0; } .ev { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .ev b { color: var(--ink); }
+  .k1 { background: color-mix(in srgb, var(--accent) 24%, var(--bg)); } .k2 { background: color-mix(in srgb, var(--accent) 58%, var(--bg)); } .k3 { background: var(--accent); }
+  .key { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); margin: 6px 0 10px; } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 12px; height: 12px; border-radius: 3px; }
   .gaps { margin: 6px 0 0; font-size: 13px; line-height: 1.9; }
   .chip { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; margin: 0 4px 0 0; font-size: 12px; white-space: nowrap; } .chip em { font-style: normal; color: var(--muted); }
   .sh { display: none; }
   @media (max-width: 600px) { /* a phone: the table fits, so nothing hides off the edge */
     .tiles li:last-child:nth-child(odd) { grid-column: 1 / -1; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ent li { grid-template-columns: 96px minmax(0, 1fr) 60px; gap: 8px; font-size: 13px; } .ev { font-size: 0; } .ev b { font-size: 13px; }
     .dash .wide, .note .wide { display: none; } .dash .lg { display: none; } .dash .sh { display: inline; }
     .dash th, .dash td { padding: 7px 5px; } .dash th:last-child, .dash td:last-child { padding-right: 0; } .dash { font-size: 13px; } }
   /* the owner's extras: a red-edged panel that says so */

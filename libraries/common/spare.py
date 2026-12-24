@@ -30,7 +30,7 @@ DROP_DIR = {"arms": "arms/drops", "robots": "robots/drops", "grippers": "gripper
             "encoders": "encoders/drops", "tires": "tires/drops", "hub_motors": "hub_motors/drops", "controllers": "controllers/drops", "printers": "printers/drops", "vendors": "vendors/drops", "shops": "shops/drops"}
 GROUPS = {"vendors": ("Vendor lists", ["shops", "vendors"]),
           "products": ("Product libraries", ["robots", "arms", "grippers", "collectors", "actuators", "printers"]),
-          "components": ("Component libraries", ["motors", "hub_motors", "controllers", "encoders", "fans", "extrusions", "gearboxes", "linear_transmissions", "tires"])}
+          "components": ("Component libraries", ["motors", "hub_motors", "tires", "controllers", "encoders", "fans", "extrusions", "gearboxes", "linear_transmissions"])}
 GROUP_OF = {lib: g for g, (_, libs) in GROUPS.items() for lib in libs}
 
 
@@ -54,15 +54,19 @@ THUMBS = {"actuators": "explorer/thumbs.json", "motors": "explorer/thumbs_motors
 
 
 def pictures(lib, n):
-    """Share of records with a picture on the page (owner 2026-12-21: pictures are a key target everywhere; vendor
+    return _pct(pictured(lib, n), n) if n else 0.0
+
+
+def pictured(lib, n):
+    """How many records have a picture on the page (owner 2026-12-21: pictures are a key target everywhere; vendor
     lists count a logo). Counted from the thumbnail index each build writes."""
     f = LIBS / THUMBS.get(lib, f"{lib}/explorer/thumbs.json")
     if not n or not f.exists():
-        return 0.0
+        return 0
     d = json.loads(f.read_text())
     if isinstance(d, dict):
         d = d.get("by_id") or d.get("by_key") or d
-    return _pct(min(len(d), n), n)
+    return min(len(d), n)
 
 
 def _vendor_rows():

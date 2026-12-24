@@ -63,6 +63,7 @@ window.CFG = {
   group: { label: "Tire", order: Object.values(KIND), get: kind, colors: Object.fromEntries(Object.entries(KC).map(([k, c]) => [KIND[k], c])) },
   facet: { label: "Made for", order: Object.values(MADE), get: (r) => MADE[r.made_for] || "Other" },
   also: [GEAR],
+  sister: { label: "See the tires for these motors", href: "/libraries/tires/" },
   colorBy: [{ label: "Size", get: band }, GEAR, { label: "Axle held on", get: mnt }, { label: "Cooling", get: (r) => heat(r).length ? NICE(heat(r)[0]) : "Not stated" }, { label: "Country", get: (r) => r.country || "unknown" }],
   noun: "hub motors",
   buy: BUY,

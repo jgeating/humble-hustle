@@ -3,6 +3,9 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-23 **Overview pages count entries, not percentages** (owner, in chat): a bar per library on one scale (listed, key specs, full set), counts beside every bar, and one sentence on the main blocker of each library (`libraries/common/blockers.json`) and of each record.
+- 2026-12-23 **Hub motors and tires sit together** (owner, in chat: one library, or at least one after another): next to each other in the menu, each with a link to the other at the top of its filter pane. They keep separate charts, because a tire has no torque and a motor has no load rating to compare.
+- 2026-12-23 **Visitors can suggest things** (owner, in chat): the form at `/suggest/` emails the owner; ticking "Feed directly to an AI agent, pending approval" skips the email, and an agent asks the owner first. Nothing sent is shown on the site.
 - 2026-12-23 **The Table view keeps the filter pane** (owner, in chat): beside the table on every library that uses the shared viewer; hub motors also get a Gearing column.
 - 2026-12-23 **Hub motors filter by gearing** (owner, in chat): geared, direct drive or not stated, near the top of the filter pane.
 - 2026-12-23 **Hub motors and Motor controllers join Component libraries** (owner, in chat): hub motors with air tires up to 10 inch first, high torque and good heat paths; controllers only when marketed for or suited to robotics. Solid tires join Scooter tires, listed last.
