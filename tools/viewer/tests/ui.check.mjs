@@ -44,7 +44,7 @@ const server = http.createServer(async (req, res) => {
   }
   if (u.pathname === '/groups.json') {                // seven groups, long names, several versions
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    return res.end(JSON.stringify({ models: ['Now', 'Round 2', 'Round 1', 'Shoulder studies', 'Dec 17 contests', 'First arms', 'Stress'].map((title, i) => ({ id: 'g' + i, title, versions: [1, 2].map((v) => ({ v, file: 'examples/joint.cvz?v=' + v, name: 'Current: new clamps, steel stop blocks' })) })) }));
+    return res.end(JSON.stringify({ models: ['Now', 'Round 2', 'Round 1', 'Shoulder studies', 'Dec 17 contests', 'First arms', 'Stress'].map((title, i) => ({ id: 'g' + i, title, versions: [1, 2].map((v) => ({ v, file: 'examples/joint.cvz?v=' + v, name: i % 2 ? 'Opus' : 'Current: new clamps, steel stop blocks' })).slice(i === 6 ? 1 : 0) })) }));
   }
   if (u.pathname === '/split.json') {                 // one design split over two entries ("of"), and another design
     res.writeHead(200, { 'Content-Type': 'application/json' }); const f = (v) => [{ v, file: 'examples/joint.cvz?v=' + v }];
@@ -279,7 +279,8 @@ async function groupTabs() {
       if (hit(chip, R('.cv-tools'))) out.push('the toolbar meets the title'); if (hit(chip, R('.cv-side')) || hit(R('.cv-tools'), R('.cv-side'))) out.push('the parts list meets the bars'); return { out, own: document.querySelector('.cv-chip').classList.contains('cv-rows') }; });
     bad.push(...r.out.map((x) => w + ': ' + x)); rows.push(r.own ? 1 : 0); if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT.replace('.png', `-groups-${w}.png`) });
   }
-  await page.setViewportSize({ width: 1280, height: 760 }); await page.locator('.cv-verbtn').click(); await page.waitForTimeout(400);
+  for (const w of [1280, 1370, 1440, 1520, 1600, 1720]) { await page.setViewportSize({ width: w, height: 760 }); const seen = new Set(); for (const id of ['g0', 'g1', 'g6']) { await page.evaluate((id) => window.cadview.show(id), id); await page.waitForTimeout(120); seen.add(await page.evaluate(() => { const r = document.querySelector('.cv-tabs').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top)].join(); })); } if (seen.size > 1) bad.push(w + ': the buttons jump: ' + [...seen].join(' / ')); }
+  await page.evaluate(() => window.cadview.show('g0')); await page.setViewportSize({ width: 1280, height: 760 }); await page.waitForTimeout(150); await page.locator('.cv-verbtn').click(); await page.waitForTimeout(400);
   if (await page.evaluate(() => document.querySelector('.cv-verfly').getBoundingClientRect().top < document.querySelector('.cv-chip').getBoundingClientRect().bottom)) bad.push('the version pictures cover the groups');
   check(!bad.length && rows[2] === 1 && rows.at(-1) === 0, `groups: seven are whole and clear at 768 to 2560 px, on their own row only when needed (${rows.join('')}; ${bad.join('; ') || 'none bad'})`); await ctx.close();
 }

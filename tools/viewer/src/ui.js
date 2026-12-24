@@ -145,7 +145,9 @@ export function mountApp(host, o = {}) {
         view.classList.toggle('cv-stack', view.clientWidth < bar.offsetWidth + 380);
         view.style.setProperty('--cv-strip', bar.offsetWidth + 'px');
         if (chip) {              // more models than fit beside the version: their buttons get a row of their own under it
-          chip.classList.remove('cv-rows'); chip.classList.add('cv-natural'); const need = chip.offsetWidth; chip.classList.remove('cv-natural');
+          chip.classList.remove('cv-rows'); chip.classList.add('cv-natural'); const w = (x) => (x?.offsetWidth ? x.offsetWidth + 6 : 0);
+          // room for the longest version name, whichever model is open: the buttons must not jump as you click through them
+          const need = !index ? 0 : 6 + w(B.parts) + w(h1) + w(tabs) + (index.models.some((m) => m.versions?.length > 1) ? 370 : 0); chip.classList.remove('cv-natural');
           chip.classList.toggle('cv-rows', !tabs.hidden && need > view.clientWidth - (view.classList.contains('cv-stack') ? 20 : bar.offsetWidth + 32));
           host.style.setProperty('--cv-under', chip.offsetHeight + 18 + 'px');
         }
