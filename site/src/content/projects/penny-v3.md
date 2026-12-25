@@ -29,6 +29,14 @@ The third Penny had four wheels, a low deck, and the first pads that let you ste
 </div>
 </div>
 
+## How v3 goes together
+
+<video controls playsinline preload="none" poster="/projects/vid/penny-v3-build-poster.jpg" aria-label="Animation: one wheel module of Penny v3 is built part by part, four of them drop into the frame, the steering motors, belts, battery and controller go in, then the eight load cells and the foot pads, and the wheels are seen driving from below" width="1280" height="720">
+  <source src="/projects/vid/penny-v3-build.mp4" type="video/mp4" />
+</video>
+
+*One corner built part by part, then the whole robot, in under two minutes. Rendered from the 2021 CAD, no sound. The wiring, side foam and wheel covers on the real one are not drawn.*
+
 <div class="pn-split">
 <div>
 
