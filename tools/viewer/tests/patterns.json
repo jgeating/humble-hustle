@@ -1,0 +1,13 @@
+[
+ [["*"], "Arm/Cover", true],
+ [["Cables/*"], "Cables/Elbow/plug", true],
+ [["cables/*"], "Cables/Elbow/plug", true],
+ [["Cables"], "Cables/plug", false],
+ [["*plug"], "Cables/Elbow/plug", true],
+ [["Cables/*", "!*/plug*"], "Cables/Elbow/plug 2", false],
+ [["Cables/*", "!*/plug*"], "Cables/Elbow/wire", true],
+ [["!*/plug*", "Cables/*"], "Cables/Elbow/plug", true],
+ [["Screws/M3 (a+b) #1"], "Screws/M3 (a+b) #1", true],
+ [["Screws/M3.5"], "Screws/M3x5", false],
+ [[], "Cover", false]
+]

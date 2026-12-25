@@ -5,7 +5,7 @@
 // Every field is optional; what is left out is worked out here. A run is what a click follows from end to end.
 const icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 12.5c4 0 3.2-9 6.5-9s2.5 9 6.5 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="1.9" cy="12.5" r="1.5" fill="currentColor"/><circle cx="14.1" cy="12.5" r="1.5" fill="currentColor"/></svg>';
 const CLAMP = /\b(cable|wire|wiring|cord|harness)[ -]*(clamp|clip|grip|tie|saddle|anchor|holder|guide)s?\b|\bstrain[ -]*relief|\bgrommets?\b|\bcable glands?\b/i;
-const WIRE = /\b(cables?|cabling|wires?|wiring|harness(es)?|looms?|connectors?|leads)\b/i, PLUG = /\b(plugs?|connectors?|sockets?|headers?|receptacles?|terminals?|mate)\b/i;
+const TIE = /\b(saddles?|clips?|clamps?|ties?|grips?|anchors?)\b/i, WIRE = /\b(cables?|cabling|wires?|wiring|harness(es)?|looms?|connectors?|leads)\b/i, PLUG = /\b(plugs?|connectors?|sockets?|headers?|receptacles?|terminals?|mate)\b/i;
 const KINDS = [['wires', 'Wires', '#e98a00', '#ffab2e'], ['plugs', 'Plugs', '#c2378f', '#f07cc4'], ['clamps', 'Clamps', '#1f6fd6', '#5aa2ff']];
 const words = (s) => (s || '').replace(/_/g, ' ');
 
@@ -14,6 +14,7 @@ export function sort(v, config) {
   const c = config || {}, out = { wires: new Set(), plugs: new Set(), clamps: new Set() }, by = (re, f) => v.items.filter((it) => re.test(words(f(it)))).map((it) => it.k);
   const group = (it) => it.p.g, name = (it) => it.p.n, find = (re) => { const g = by(re, group); return g.length ? g : by(re, name); };
   out.clamps = new Set(c.clamps ? v.match(c.clamps) : find(CLAMP));
+  if (!c.clamps) for (const k of find(WIRE)) if (TIE.test(words(v.items[k].p.n))) out.clamps.add(k);       // tie-downs kept in the wiring group
   out.wires = new Set((c.wires ? v.match(c.wires) : find(WIRE)).filter((k) => !out.clamps.has(k)));
   out.plugs = new Set((c.plugs ? v.match(c.plugs) : [...out.wires].filter((k) => PLUG.test(words(v.items[k].p.n))))); for (const k of out.plugs) out.wires.delete(k);
   return out;
@@ -39,12 +40,12 @@ export default {
     const byName = new Map(); for (const k of [...sets.wires]) if (!taken.has(k)) { const n = plain(v.items[k].p.n); byName.set(n, [...(byName.get(n) || []), k]); }
     if (!config?.runs) runs.push(...[...byName].map(([n, ks]) => ({ n, ks })).sort((a, b) => b.ks.length - a.ks.length));
     const places = [...new Set(all.map((k) => placeOf(v.items[k])).filter(Boolean))], order = v.bodies.map((b) => b.n); places.sort((a, b) => order.indexOf(a) - order.indexOf(b));
-    s = { ctx, sets, all, kindOf, runs, places, on: new Set(state.show || KINDS.map((x) => x[0])), run: runs.find((r) => r.n === state.run) || null, place: places.includes(state.place) ? state.place : '', faint: state.faint ?? 0.07, halo: [], hot: null };
+    s = { ctx, sets, all, kindOf, runs, places, on: new Set(state.show || KINDS.map((x) => x[0])), run: runs.find((r) => r.n === state.run) || null, place: places.includes(state.place) ? state.place : '', faint: state.faint ?? 0.07, rim: {}, hot: null };
 
     panel.append(s.say = el('p', { class: 'cvm-say' }),
       el('div', { class: 'cvm-key', role: 'group', 'aria-label': 'Show' }, ...KINDS.filter(([k]) => sets[k].size).map(([k, n]) => btn('', `Show or hide the ${n.toLowerCase()}. Double-click: only these`, { label: n, 'data-k': k, onclick: () => { s.on.has(k) ? s.on.delete(k) : s.on.add(k); if (!s.on.size) s.on = new Set(KINDS.map((x) => x[0])); draw(); }, ondblclick: () => { s.on = new Set([k]); draw(); } }))));
-    if (runs.length) panel.append(el('h4', { text: 'Follow one' }), s.list = el('div', { class: 'cvm-list' }, ...runs.map((r) => btn(r.n, null, { onclick: () => follow(s.run === r ? null : r), onpointerenter: () => glow(r), onpointerleave: () => glow(null) }))));
     if (places.length > 1) panel.append(el('h4', { text: 'One place' }), s.where = el('div', { class: 'cvm-chips' }, ...['', ...places].map((p) => btn(p || 'All', null, { 'data-p': p, onclick: () => go(p) }))));
+    if (runs.length) panel.append(el('h4', { text: 'Follow one' }), s.list = el('div', { class: 'cvm-list' }, ...runs.slice(0, 9).map((r) => btn(r.n, null, { onclick: () => follow(s.run === r ? null : r), onpointerenter: () => glow(r), onpointerleave: () => glow(null) }))));
     panel.append(el('label', { class: 'cv-sl cvm-faint', 'data-tip': 'How much of everything else you see' }, 'The rest', el('input', { type: 'range', min: 0, max: 0.3, step: 0.01, value: s.faint, 'aria-label': 'How much of everything else you see', oninput: (e) => { s.faint = +e.target.value; draw(); } })));
     for (const b of panel.querySelectorAll('.cvm-key button')) { const [k, n] = KINDS.find((x) => x[0] === b.dataset.k); b.textContent = ''; b.append(el('i'), el('span', { text: n }), el('small', { text: sets[k].size })); }
     ctx.onTheme(() => draw()); ctx.on('hover', (ref) => { if (!ref) glow(null); else if (every.has(ref.k)) glow(runs.find((r) => r.ks.includes(ref.k)) || null); });
@@ -69,19 +70,21 @@ function draw() {
   const show = new Set(keep), hidden = s.faint <= 0, ours = new Set(s.all);
   ctx.quietly(() => {
     for (const it of v.items) { if (ours.has(it.k)) it.on = show.has(it.k); else if (hidden && !s.hid) { it.was = it.on; it.on = false; } else if (!hidden && s.hid) it.on = it.was; }
-    s.hid = hidden; v.setPartColor(col); v.ghost(['*'], s.faint || 0.01, keep);
+    s.hid = hidden; v.setPartColor(col, { bare: [...sets.wires] }); v.ghost(['*'], s.faint || 0.01, keep);
   });
-  halos(s.run); ctx.changed();
+  rims('body', [...sets.wires].filter((k) => show.has(k)), 1.4, (k) => col[k]); halos(s.run); ctx.changed();
 }
 function follow(r, k) { s.run = r; draw(); label(r ? k ?? r.ks[Math.floor(r.ks.length / 2)] : undefined, r?.n); }
 function label(k, t) { const { ctx } = s, it = k !== undefined && ctx.v.items[k]; ctx.pins(it ? [{ k, t: t || it.label || it.p.n }] : []); }
 function go(p) { s.place = p; draw(); const ks = p ? s.all.filter(inPlace) : null; s.ctx.v.fit(ks); }
 function glow(r) { if (!s || r === s.hot) return; s.hot = r; halos(r || s.run); }
-// a run stands out by a rim of a few pixels round it, whatever the zoom
-function halos(r) {
-  for (const off of s.halo.splice(0)) off(); if (!r) return; const { ctx } = s, { v } = ctx, T = v.THREE, c = ctx.theme() === 'dark' ? '#ffffff' : '#1c1300';
-  const size = { value: new T.Vector2() }, mat = new T.MeshBasicMaterial({ color: c, side: T.BackSide, clippingPlanes: [v.clip] });
-  mat.onBeforeCompile = (sh) => { sh.uniforms.size = size; sh.vertexShader = 'uniform vec2 size;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
-    { vec3 n = normalize( normalMatrix * normal ); vec2 d = ( projectionMatrix * vec4( n, 0.0 ) ).xy * size; float l = length( d ); if ( l > 1e-6 ) gl_Position.xy += d / l * 4.0 / size * gl_Position.w; }`); };
-  for (const k of r.ks) { const it = v.items[k]; if (!it.on) continue; const m = new T.Mesh(it.g.geom, mat); m.renderOrder = 0; m.onBeforeRender = (g) => g.getDrawingBufferSize(size.value); s.halo.push(ctx.addLayer(m, { on: k })); }
+// A rim of a few pixels round some parts, whatever the zoom: it keeps a thin wire readable on a whole machine (in its own
+// colour), and marks the run you follow.
+function rims(name, ks, px, colour) {
+  for (const off of s.rim[name] || []) off(); const { ctx } = s, { v } = ctx, T = v.THREE, size = { value: new T.Vector2() }, mats = new Map(), w = (px * v.renderer.getPixelRatio() * 2).toFixed(2);
+  const mat = (c) => { if (mats.has(c)) return mats.get(c); const m = new T.MeshBasicMaterial({ color: c, side: T.BackSide, clippingPlanes: [v.clip] }); mats.set(c, m); m.customProgramCacheKey = () => 'cvm-rim' + w;
+    m.onBeforeCompile = (sh) => { sh.uniforms.size = size; sh.vertexShader = 'uniform vec2 size;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+    { vec2 d = ( projectionMatrix * vec4( normalize( normalMatrix * normal ), 0.0 ) ).xy * size; float l = length( d ); if ( l > 1e-6 ) gl_Position.xy += d / l * ${w} / size * gl_Position.w; }`); }; return m; };
+  s.rim[name] = ks.filter((k) => v.items[k].on).map((k) => { const m = new T.Mesh(v.items[k].g.geom, mat(colour(k))); m.onBeforeRender = (g) => g.getDrawingBufferSize(size.value); return ctx.addLayer(m, { on: k }); });
 }
+function halos(r) { rims('run', r?.ks || [], 3, () => (s.ctx.theme() === 'dark' ? '#ffffff' : '#2a1800')); }

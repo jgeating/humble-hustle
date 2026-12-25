@@ -37,11 +37,12 @@ It stops at whichever reaches its limit first. Code: `tools/viewer/cadview/therm
 
 | | What fills up | What helps |
 |---|---|---|
-| Well above rating, minutes | the winding | less torque; a better path from winding to housing |
+| Well above rating, minutes | the winding | less torque (lighter far links first); a better path from winding to housing |
 | Near rating, an hour or for good | the housing | more air, more fins, better contact |
 
 Example, a joint at 1.5 times its rating: it makes about 125 W, the air takes about 60, the rest stays in the motor. 20 % more air added
-half a minute to eleven. Half the payload more than doubled the time.
+half a minute to eleven. Half the payload more than doubled the time, and half a kilogram off the far link added about four: when the
+arm is two thirds of its own load, its weight is the strongest lever the designer has.
 
 ## The contact-area mistake
 
@@ -61,6 +62,7 @@ By hand: extra degrees = heat through the seat × (1 / true contact − 1 / cont
 - **Winding to housing** is usually the widest, about 0.7 to 1.4 times the estimate, and makers seldom publish it.
 - **Winding limit**: often not published. Say that it is assumed.
 - **Contact**: 1,000 to 5,000 W/m²K between bolted dry aluminium faces until measured.
+- **"For good" means heat only.** Put the maker's rated torque beside it: a joint can stay cool above its rating.
 - **Other poses**: torque changes exactly, cooling is only assumed to be the same. Say so.
 - Whole minutes; past about an hour say "an hour or more": near the for-good load a tenth of a kilogram swings the time from an hour to never.
 - A joint with no worked-out load gets its assumed heat and no minutes.

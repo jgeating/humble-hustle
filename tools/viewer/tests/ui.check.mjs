@@ -47,6 +47,10 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify({ models: ['Now', 'Round 2', 'Round 1', 'Shoulder studies', 'Dec 17 contests', 'First arms', 'Stress'].map((title, i) => ({ id: 'g' + i, title, versions: [1, 2].map((v) => ({ v, file: 'examples/joint.cvz?v=' + v, name: i % 2 ? 'Opus' : 'Current: new clamps, steel stop blocks' })).slice(i === 6 ? 1 : 0) })) }));
   }
+  if (u.pathname === '/arm-versions.json' || u.pathname === '/stress-wires.json') {      // the arm with studies and without; a stress result on parts called wires
+    res.writeHead(200, { 'Content-Type': 'application/json' }); const f = 'examples/arm-demo', studies = { structures: f + '.structures.cvs', thermals: f + '.thermals.cvs' };
+    return res.end(JSON.stringify({ models: [u.pathname === '/stress-wires.json' ? { id: 's', title: 'Stress', wiring: { wires: ['*'] }, versions: [{ v: 1, file: 'beam.cvz' }] } : { id: 'arm', title: 'Arm', presets: f + '.presets.json', versions: [{ v: 1, file: f + '.cvz?v=1', studies }, { v: 2, file: f + '.cvz?v=2' }] }] }));
+  }
   if (u.pathname === '/split.json') {                 // one design split over two entries ("of"), and another design
     res.writeHead(200, { 'Content-Type': 'application/json' }); const f = (v) => [{ v, file: 'examples/joint.cvz?v=' + v }];
     return res.end(JSON.stringify({ models: [{ id: 'arm', title: 'Now', of: 'The arm', versions: f(2) }, { id: 'old', title: 'Earlier', of: 'The arm', versions: f(1) }, { id: 'other', title: 'Other', versions: f(3) }] }));
@@ -624,7 +628,7 @@ async function demo(tag, fn, { size = [1280, 800], mode = 'public', hash = '', d
   await page.goto(`http://127.0.0.1:${PORT}/${DEMO}${mode}${hash}`); await page.waitForFunction(() => window.cadview?.presets?.list.length); await page.waitForTimeout(250);
   try { await fn(page); } finally { check(!errs.length, `${tag}: no errors or warnings (${errs.join('; ') || 'none'})`); await ctx.close(); }
 }
-const explainChecks = () => [modulesOpenAndClose(), thermalsPage()];
+const explainChecks = () => [modulesOpenAndClose(), thermalsPage(), presetViews(), presetMenu(), wiringView(), explainFramed(), explainPhone(), slowStart(), leavingRestores(), darkAndCut(), wrongPattern(), otherVersion(), solvedShape(), onePanel(), looksAndFrames()];
 async function modulesOpenAndClose() {
   await demo('modules', async (page) => {
     const S = () => page.evaluate(() => JSON.stringify(window.cadview.viewer.getState())), was = await S();
@@ -652,8 +656,176 @@ async function thermalsPage() {
       const r = await page.evaluate(() => { const p = document.querySelector('.cvm-body'); return { layers: window.cadview.viewer.layers.length, over: p.scrollWidth - p.clientWidth, bad: /undefined|NaN|null/.test(p.innerText) }; });
       check(r.layers === layers && r.over <= 1 && !r.bad, `${tag} ${name} draws and fits (${JSON.stringify(r)})`);
     }
+    check(/^Calculated, not measured · from cold, straight out/.test(await page.locator('.cvt-cap').innerText()), `${tag} the view says how sure it is and in which conditions`);
     const st = await page.evaluate(async () => { const m = window.cadview.modules; await m.open('thermals', { load: 1, pose: 'bent', t: 120 }); return m.state(); }); check(st.load === 1 && st.pose === 'bent' && st.t === 120, `${tag} reopens as it was left (${JSON.stringify(st)})`);
+    await page.evaluate(() => window.cadview.modules.close()); check((await page.locator('.cvt-cap').count()) === 0, `${tag} the caption goes with the module`);
   }, { size, dark });
+}
+// presets: each shows what it says, steps like slides, has a link that opens it, and leaves the view as it was
+async function presetViews() {
+  await demo('presets', async (page) => {
+    const S = () => page.evaluate(() => JSON.stringify(window.cadview.viewer.getState())), was = await S();
+    await page.evaluate(() => window.cadview.presets.open('elbow-clamps')); await page.waitForTimeout(500);
+    const a = await page.evaluate(() => { const v = window.cadview.viewer, c = document.querySelector('.cv-cap'), of = (q) => v.match(q).map((k) => v.items[k]); return { say: c.innerText, solid: of(['Cables/*', 'Cable clamps/*']).every((i) => i.on && !i.gh), ghost: of(['Structure/*']).every((i) => i.on && i.gh > 0), off: of(['Covers/*']).every((i) => !i.on), pins: document.querySelectorAll('.cv-pin').length, hash: location.hash }; });
+    check(/2 of 4/.test(a.say) && /each side of the joint/.test(a.say) && a.solid && a.ghost && a.off && a.pins === 2, `presets: shown, see-through and hidden parts, words and labels as written (${JSON.stringify(a)})`);
+    check(a.hash.includes('preset=elbow-clamps') && !a.hash.includes('view='), 'presets: its link is in the address');
+    await page.getByRole('button', { name: 'Next view' }).click(); await page.waitForTimeout(150);
+    const b = await page.evaluate(() => ({ id: window.cadview.presets.active, q: window.cadview.viewer.joints.map((j) => j.q), gh: window.cadview.viewer.items.some((i) => i.gh) }));
+    check(b.id === 'folded' && b.q[0] === -40 && b.q[1] === 110 && !b.gh, `presets: next goes on, posed (${JSON.stringify(b)})`);
+    await page.getByRole('button', { name: 'Previous view' }).click(); await page.getByRole('button', { name: 'Previous view' }).click(); await page.waitForTimeout(300);
+    check((await page.evaluate(() => window.cadview.presets.active + window.cadview.modules.current)) === 'wireswiring', 'presets: one that names a module opens it');
+    await page.evaluate(() => window.cadview.presets.open('cut')); await page.waitForTimeout(250);
+    check(await page.evaluate(() => window.cadview.modules.current === null && window.cadview.viewer.state.axis !== 'off' && window.cadview.viewer.cutLines.visible), 'presets: the next one closes the module and cuts the model');
+    await page.keyboard.press('Escape'); await page.waitForTimeout(100); check((await S()) === was && await page.evaluate(() => document.querySelector('.cv-cap').hidden), 'presets: Esc puts everything back');
+    await page.evaluate(() => { location.hash = '#preset=folded'; }); await page.waitForTimeout(300); check(await page.evaluate(() => window.cadview.presets.active) === 'folded', 'presets: a link clicked on the page opens it');
+  }, { });
+  await demo('presets by link', async (page) => { await page.waitForTimeout(300); check(await page.evaluate(() => window.cadview.presets.active === 'elbow-clamps' && window.cadview.viewer.items.some((i) => i.gh)), 'presets: a link opens the page on it'); }, { hash: '#preset=elbow-clamps', dark: true });
+}
+// the Explain menu: modules on top, a picture per preset that shows something, the view left alone; and writing one from the view
+async function presetMenu() {
+  await demo('explain menu', async (page) => {
+    const S = () => page.evaluate(() => JSON.stringify(window.cadview.viewer.getState()) + document.querySelectorAll('.cv-sidehead button:disabled').length), was = await S();
+    await page.locator('.cv-mb[aria-label="Explain"]').click(); await page.waitForFunction(() => [...document.querySelectorAll('.cv-explain img')].length === 4 && [...document.querySelectorAll('.cv-explain img')].every((i) => i.src && i.complete));
+    const m = await page.evaluate(async () => { const spread = (i) => { const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let k = 0; k < d.length; k += 4) if (Math.abs(d[k] - d[0]) + Math.abs(d[k + 1] - d[1]) + Math.abs(d[k + 2] - d[2]) > 60) n++; return n / (d.length / 4); };
+      return { mods: document.querySelectorAll('.cv-exmod').length, groups: [...document.querySelectorAll('.cv-explain > i')].map((x) => x.textContent), ink: [...document.querySelectorAll('.cv-explain img')].map((i) => +spread(i).toFixed(3)), same: new Set([...document.querySelectorAll('.cv-explain img')].map((i) => i.src)).size }; });
+    check(m.mods === 3 && m.groups.join() === 'Wiring,Pose,Inside' && m.ink.every((x) => x > 0.02) && m.same === 4, `explain menu: three modules, presets by topic, each with its own picture (${JSON.stringify(m)})`); check((await S()) === was, 'explain menu: making the pictures leaves the view alone');
+    await page.locator('[data-preset="elbow-clamps"]').click(); await page.waitForTimeout(300); const shown = () => page.evaluate(() => { const v = window.cadview.viewer; return JSON.stringify([v.items.map((i) => +i.on), v.items.map((i) => i.gh), v.cam.q.toArray().map((x) => +x.toFixed(2)), v.cam.target.toArray().map((x) => Math.round(x)), Math.round(Math.log(v.cam.dist) * 8)]); }), a = await shown();
+    await page.locator('.cv-mb[aria-label="Explain"]').click(); await page.getByRole('button', { name: '+ Copy this view as a preset' }).click(); await page.getByLabel('Name').fill('My view'); await page.getByLabel('What to look at').fill('Look here.');
+    const j = JSON.parse(await page.locator('.cv-author textarea').inputValue()); check(j.id === 'my-view' && j.say === 'Look here.' && j.only.includes('Cables/*') && j.hide === undefined, `explain menu: a preset written from the view names groups (${JSON.stringify(j.only)})`);
+    await page.evaluate((j) => { const p = window.cadview.presets; p.close(); p.set([j, { ...j, id: 'other' }]); return p.open('my-view'); }, j); await page.waitForTimeout(200); check((await shown()) === a, 'explain menu: and opens as the same view');
+  }, { mode: 'internal' });
+  const ctx = await browser.newContext(), page = await ctx.newPage(); await page.goto(`http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&mode=public`); await page.waitForFunction(() => window.cadview?.viewer?.model); await page.waitForTimeout(300);
+  check(await page.locator('.cv-mb[aria-label="Explain"]').isHidden(), 'explain menu: not there on a model with nothing to explain'); await ctx.close();
+}
+// wiring: one coat however many parts lie behind each other, the wires at full strength through it, a click follows one
+async function wiringView() {
+  for (const dark of [false, true]) await demo(`wiring ${dark ? 'dark' : 'light'}`, async (page) => {
+    await page.evaluate(() => window.cadview.modules.open('wiring')); await page.waitForTimeout(300);
+    const r = await page.evaluate(() => {
+      const v = window.cadview.viewer, c = v.canvas, g = document.createElement('canvas'); g.width = c.width; g.height = c.height; const k = g.getContext('2d', { willReadFrequently: true });
+      const shot = () => { v.renderNow(); k.drawImage(c, 0, 0); return k.getImageData(0, 0, g.width, g.height).data; }, far = (a, b) => { let m = 0, n = 0; for (let i = 0; i < a.length; i += 4) { const d = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]), Math.abs(a[i + 2] - b[i + 2])); if (d > 2) n++; m = Math.max(m, d); } return [m, n]; };
+      // the same place through everything, and through the outermost part alone: no darker
+      const wires = v.match(['Cables/*', 'Cable clamps/*']), all = shot(); for (const i of wires) v.items[i].holder.visible = false; const glass = shot(); for (const it of v.items) it.holder.visible = false; const empty = shot(); v.refresh();
+      let strong = 0; for (let i = 0; i < all.length; i += 4) if (all[i] - all[i + 2] > 90) strong++;
+      return { glass: far(glass, empty), strong };
+    });
+    check(r.glass[0] > 12 && r.glass[0] < 110 && r.glass[1] > 5000, `wiring: the rest is faint but has a shape (at most ${r.glass[0]} of 255 off the background, over ${r.glass[1]} px)`); check(r.strong > 900, `wiring: the cable shows through at full strength (${r.strong} px)`);
+    const at = await page.evaluate(() => { const v = window.cadview.viewer, it = v.items[v.match('Cables/Forearm/*: cable')[0]], r = v.canvas.getBoundingClientRect(); for (let f = 0.2; f < 0.9; f += 0.02) { const q = v.toScreen(new v.THREE.Vector3(300 + 180 * f, 28, 134).applyMatrix4(it.holder.matrix)); if (v.hitAt(q[0] + r.left, q[1] + r.top)?.it === it) return [q[0] + r.left, q[1] + r.top]; } return null; });
+    await page.mouse.click(...at); await page.waitForTimeout(150); const f = await page.evaluate(() => ({ st: window.cadview.modules.state(), pin: document.querySelector('.cv-pin')?.textContent, sel: window.cadview.viewer.selection.length, measure: !document.querySelector('.cv-measure').hidden }));
+    check(f.st.run === 'Arm cable' && f.pin === 'Arm cable' && !f.sel && !f.measure, `wiring: a click on a wire follows it and says its name (${JSON.stringify(f)})`);
+    await page.evaluate(() => { const v = window.cadview.viewer; v.setPose({ Forearm: 60 }); v.section({ normal: [0, 1, 0], at: 0, face: false }); }); await page.waitForTimeout(150); check(await page.evaluate(() => { const v = window.cadview.viewer; return v.cutLines.visible && v.cutFaint.visible && v.items.some((i) => i.gh); }), 'wiring: works posed and cut open');
+    await page.locator('[data-k="clamps"]').dblclick(); await page.waitForTimeout(100); await page.locator('[data-p="Forearm"]').click(); const o = await page.evaluate(() => { const v = window.cadview.viewer; return { st: window.cadview.modules.state(), clamps: v.match('Cable clamps/*').every((k) => v.items[k].on), plugs: v.match('Cables/*plug*').some((k) => v.items[k].on) }; });
+    check(o.st.show.join() === 'clamps' && o.st.place === 'Forearm' && o.clamps && !o.plugs, `wiring: clamps alone, one place (${JSON.stringify(o.st)})`);
+    const hash = await page.evaluate(async () => { await new Promise((f) => setTimeout(f, 500)); return location.hash; }); await page.goto('about:blank'); await page.goto(`http://127.0.0.1:${PORT}/${DEMO}public${hash}`); await page.waitForFunction(() => window.cadview?.modules?.current); await page.waitForTimeout(200);
+    check((await page.evaluate(() => JSON.stringify(window.cadview.modules.state()))) === JSON.stringify(o.st), 'wiring: a link opens it as it was');
+  }, { dark });
+}
+// a page round the viewer opens a preset or a module by message
+async function explainFramed() {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' }), page = await ctx.newPage(); await page.goto(`http://127.0.0.1:${PORT}/index.html`);
+  const r = await page.evaluate(async (src) => { document.body.innerHTML = `<iframe src="${src}" style="width:900px;height:600px"></iframe>`; const f = document.querySelector('iframe'), said = []; window.addEventListener('message', (e) => e.data?.cadview && said.push(e.data.cadview));
+    const until = async (fn) => { for (let i = 0; i < 100; i++) { const x = said.find(fn); if (x) return x; await new Promise((r) => setTimeout(r, 50)); } return null; }, ask = (c) => { const id = Math.random(); f.contentWindow.postMessage({ cadview: { ...c, id } }, '*'); return until((x) => x.id === id); };
+    const ready = await until((x) => x.event === 'explain-ready'), a = await ask({ do: 'preset', arg: 'folded' }), b = await ask({ do: 'module', arg: 'wiring' }); return { n: ready?.presets.length, mods: ready?.modules, a: a?.result, b: b?.result, last: said.filter((x) => x.event === 'explain').pop() }; }, `/${DEMO}public`);
+  check(r.n === 4 && r.a === true && r.b === true && r.last.module === 'wiring' && r.last.preset === null, `explain by message: presets listed and opened, a module opened (${JSON.stringify(r)})`); await ctx.close();
+}
+// ---- what a module or preset may not break (the viewer's owner, 2026-12-25). Each was seen to fail with the code it guards taken out.
+const everyModule = (page) => page.evaluate(() => window.cadview.modules.available().map((m) => m.id));
+// a reader's own view (a part hidden, one see-through, posed, cut, parallel, an undo step) is there again after every module and preset
+async function leavingRestores() {
+  await demo('leaving', async (page) => {
+    await page.evaluate(() => { const v = window.cadview.viewer; v.setPose({ Forearm: 35 }); v.section({ axis: 'y', at: 3 }); v.items[2].on = false; v.refresh(); v.setSeeThrough([4], true); v.turn(0.2, 0.1); });
+    const S = () => page.evaluate(() => JSON.stringify([window.cadview.viewer.getState(), document.querySelector('.cv-sidehead .cv-ib').disabled])), was = await S(), bad = [];
+    for (const id of await everyModule(page)) { await page.evaluate((id) => window.cadview.modules.open(id), id); await page.waitForTimeout(350); if ((await S()) === was) bad.push(id + ' did nothing'); await page.evaluate(() => window.cadview.modules.close()); if ((await S()) !== was) bad.push(id); }
+    for (const id of ['elbow-clamps', 'wires', 'folded', 'cut']) { await page.evaluate((id) => window.cadview.presets.open(id), id); await page.waitForTimeout(150); await page.evaluate(() => window.cadview.presets.close()); if ((await S()) !== was) bad.push('preset ' + id); }
+    check(!bad.length, `leaving: the reader's hidden, see-through, posed and cut view is back after every module and preset (${bad.join(', ') || 'all'})`);
+    await page.evaluate(() => window.cadview.undoVis(false)); check(await page.evaluate(() => { const v = window.cadview.viewer; return !v.items[4].see && !v.items[2].on; }), 'leaving: undo goes back one step of the reader\'s own, not through what a preset hid');
+  });
+}
+// every module on a dark page with the model cut open: it draws, the cut stays, and is there afterwards
+async function darkAndCut() {
+  await demo('dark and cut', async (page) => {
+    await page.evaluate(() => window.cadview.viewer.section({ normal: [0, 1, 0], at: 0, face: false })); await page.waitForTimeout(150); const bad = [];
+    for (const id of await everyModule(page)) {
+      const r = await page.evaluate(async (id) => { const a = window.cadview, v = a.viewer; await a.modules.open(id); await new Promise((f) => setTimeout(f, 350)); const p = document.querySelector('.cvm-panel'), lum = (c) => { const [r, g, b] = c.match(/[\d.]+/g).map(Number); return (r + g + b) / 3; };
+        const o = { ok: !a.modules.failed, cut: v.state.axis !== 'off' && (v.cutLines.visible || v.cutFaint.visible), panel: lum(getComputedStyle(p).backgroundColor), ink: lum(getComputedStyle(p.querySelector('.cvm-say')).color), pale: 0 };
+        v.renderNow(); const c = document.createElement('canvas'); c.width = 200; c.height = 120; const g = c.getContext('2d'); g.drawImage(v.canvas, 0, 0, 200, 120); const d = g.getImageData(0, 0, 200, 120).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] + d[i + 1] + d[i + 2] > 660) n++; o.pale = n / 24000; a.modules.close(); o.after = v.state.axis !== 'off'; return o; }, id);
+      if (!r.ok || !r.cut || !r.after || r.panel > 60 || r.ink < 180 || r.pale > 0.05) bad.push(id + JSON.stringify(r));
+    }
+    check(!bad.length, `dark and cut: every module works there (${bad.join('; ') || 'all'})`);
+  }, { dark: true });
+}
+// a pattern that matches nothing is said on screen, and the rest of the preset still shows
+async function wrongPattern() {
+  await demo('wrong pattern', async (page) => {
+    const r = await page.evaluate(async () => { const a = window.cadview, say = console.warn; console.warn = () => {}; a.presets.set([{ id: 'x', n: 'X', say: 'Look.', only: ['Cables/*', 'Gone/*'], cam: { fit: ['Nowhere'] } }, { id: 'y', n: 'Y', say: 'Look.' }]); await a.presets.open('x'); const t = document.querySelector('.cv-cap').innerText, on = a.viewer.items.filter((i) => i.on).length; await a.presets.open('y'); console.warn = say; return { t, on, clean: document.querySelector('.cv-capskip').hidden, n: a.viewer.match('Cables/*').length }; });
+    check(/Skipped.*Gone\/\*.*Nowhere/.test(r.t) && r.on === r.n && r.clean, `wrong pattern: a skipped line on screen, gone on the next one (${JSON.stringify(r)})`);
+  });
+}
+// another version under an open module or preset: open again if it can be, else closed with the reader's view back
+async function otherVersion() {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(e.message)); await page.goto(`http://127.0.0.1:${PORT}/index.html?src=arm-versions.json&mode=public`); const ready = () => page.waitForFunction(() => window.cadview?.presets?.list.length); await ready();
+  const go = async (n) => { await page.evaluate((n) => window.cadview.show('arm', n), n); await page.waitForTimeout(500); }, now = () => page.evaluate(() => { const a = window.cadview, v = a.viewer; return { v: v.model.v, m: a.modules.current, p: a.presets.active, off: v.items.filter((i) => !i.on).map((i) => i.k).join(), gh: v.items.filter((i) => i.gh).length, vc: v.items.filter((i) => i.vc).length, panel: !document.querySelector('.cvm-panel').hidden, in: v.inset.r }; });
+  await go(1); await page.evaluate(() => { const v = window.cadview.viewer; v.items[1].on = false; v.refresh(); window.cadview.motion.start(); return window.cadview.modules.open('thermals'); }); check(!(await page.evaluate(() => window.cadview.motion.playing)), 'other version: opening a module stops a playing motion'); await go(2); const a = await now();
+  check(a.v === 2 && !a.m && !a.panel && a.off === '1' && !a.gh && !a.vc && !a.in, `other version: a module without a study there closes and leaves the reader's view (${JSON.stringify(a)})`);
+  await page.evaluate(() => window.cadview.modules.open('wiring', { run: 'Arm cable' })); await go(1); const b = await now(); check(b.v === 1 && b.m === 'wiring' && b.gh > 0 && (await page.evaluate(() => window.cadview.modules.state().run)) === 'Arm cable', `other version: one that has what it needs opens again as it was (${JSON.stringify(b)})`);
+  await page.evaluate(() => window.cadview.modules.close()); check((await now()).off === '1', 'other version: and closing it then brings the reader\'s view back');
+  await page.evaluate(() => window.cadview.presets.open('elbow-clamps')); await go(2); const c = await now(); check(c.v === 2 && c.p === 'elbow-clamps' && c.gh > 0, `other version: a preset stays (${JSON.stringify(c)})`); await page.evaluate(() => window.cadview.presets.close()); check((await now()).off === '1' && !errs.length, `other version: and closes to the reader's view (${errs.join() || 'no errors'})`); await ctx.close();
+}
+// solved on another shape: said by the parts' fingerprints, whatever the version numbers
+async function solvedShape() {
+  const cvs = (h) => { const j = Buffer.from(JSON.stringify(h)), n = Buffer.alloc(4); n.writeUInt32LE(j.length); return Buffer.concat([Buffer.from('CVS1'), n, j, Buffer.alloc((4 - j.length % 4) % 4)]); };
+  await demo('solved shape', async (page) => {
+    const parts = await page.evaluate(() => { const v = window.cadview.viewer; return Object.fromEntries(v.match('Cable clamps/*').map((k) => [(v.items[k].p.g + '/' + v.items[k].label), v.items[k].p.h])); }), keys = Object.keys(parts), foot = async (solved) => {
+      await page.evaluate(({ bytes }) => { const a = window.cadview, m = a.modules.all.find((x) => x.id === 'thermals'); a.modules.close(); m._open ||= m.open; m._state ||= m.state; m.open = (c) => { c.panel.append(c.el('p', { text: 'x' })); }; m.state = () => ({}); const s = window.__src ||= a.modules.setSource; s?.({ thermals: URL.createObjectURL(new Blob([new Uint8Array(bytes)])) }); return a.modules.open('thermals'); }, { bytes: [...cvs({ format: 'cvs', module: 'thermals', known: 'simulated', solved: { shape: 'v99', ...solved } })] });
+      return page.evaluate(() => [document.querySelector('.cvm-foot .cvm-warn')?.textContent || '', document.querySelector('.cvm-foot').textContent]); };
+    const same = await foot({ parts }), one = await foot({ parts: { ...parts, [keys[1]]: 'other' } }), none = await foot({});
+    check(keys.some((k) => /<2>$/.test(k)) && same[0] === '' && /has changed since/.test(one[0]) && none[0] === '' && /not known/.test(none[1]), `solved shape: a changed part is named by its fingerprint, an unchanged one on another version is not (${JSON.stringify([same[0], one[0], none[0]])})`);
+  });
+}
+// a model with stress results: their panel makes way for a module's and comes back
+async function onePanel() {
+  const ctx = await browser.newContext({ reducedMotion: 'reduce' }), page = await ctx.newPage(); await page.goto(`http://127.0.0.1:${PORT}/index.html?src=stress-wires.json&mode=public`); await page.waitForFunction(() => window.cadview?.modules?.available().length); await page.waitForTimeout(200);
+  const both = () => page.evaluate(() => [!document.querySelector('.cv-res').hidden, !document.querySelector('.cv-scale').hidden, !document.querySelector('.cvm-panel').hidden, window.cadview.viewer.state.result].join()), a = await both(); await page.evaluate(() => window.cadview.modules.open('wiring')); const b = await both(); await page.evaluate(() => window.cadview.modules.close()); const c = await both();
+  check(a === 'true,true,false,0' && b === 'false,false,true,-1' && c === a, `one panel: stress results and a module never show together (${[a, b, c].join(' | ')})`); await ctx.close();
+}
+// colours by value through a theme switch, photo mode and Changes; small movements in the cut and the clip planes; frames that write nothing
+async function looksAndFrames() {
+  await demo('looks', async (page) => {
+    const r = await page.evaluate(async () => {
+      const a = window.cadview, v = a.viewer, wait = (t) => new Promise((f) => setTimeout(f, t)), k = v.match('Motors/Upper arm/*')[0], it = v.items[k], red = () => { const c = it.mesh.material.color; return it.mesh.material === it.vcM && c.r > 2 * c.g; }, o = {};
+      v.setPartColor({ [k]: '#d02020' }); o.plain = red(); document.documentElement.dataset.theme = 'dark'; await wait(80); o.dark = red(); v.setPhoto(true); o.photo = red(); v.setPhoto(false); v.compare(null); o.changes = red(); v.setPartColor({ 'Cable clamps/Upper arm/*<2>': '#00f' }); o.second = v.items.filter((i) => i.vc).length; v.setPartColor(null); o.off = it.mesh.material === it.mat;
+      v.section({ normal: [0, 0, 1], at: 130, face: false }); await wait(80); const seg = () => v.cutLines.geometry.attributes.instanceStart.data.array.slice(0, 4000).join(), was = seg(), far = v.camera.far; v.setBodyNudge({ Forearm: new v.THREE.Matrix4().makeTranslation(0, 0, 9) }); await wait(80); o.cut = seg() !== was; o.far = v.camera.far > far; v.setBodyNudge(null); await wait(80); o.back = seg() === was && v.camera.far === far;
+      await wait(500); let writes = 0; const rep = history.replaceState; history.replaceState = (...x) => { writes++; return rep.apply(history, x); }; let n = 0, menus = 0; const mo = new MutationObserver((l) => { menus += l.length; }); mo.observe(document.querySelector('.cv-tools'), { subtree: true, attributes: true }); const off = v.onFrame(() => { n++; v.setPartColor({ [k]: n % 2 ? '#d02020' : '#2020d0' }); v.setBodyNudge({ Forearm: new v.THREE.Matrix4().makeTranslation(0, 0, n % 5) }); return true; });
+      await wait(900); off(); mo.disconnect(); o.frames = n > 3; o.writes = writes; o.menus = menus; history.replaceState = rep; return o; });
+    check(Object.entries(r).every(([k, x]) => (k === 'second' ? x === 1 : k === 'writes' || k === 'menus' ? x === 0 : x === true)), `looks: colours by value survive theme, photo mode and Changes; a nudge moves the cut and the clip planes; frames write no address and no menus (${JSON.stringify(r)})`);
+  });
+}
+// a model that takes a while: the page must not write its empty view into the address first and then open on that
+async function slowStart() {
+  for (const hash of ['', '#module=wiring', '#preset=folded']) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' }), page = await ctx.newPage(); await page.route('**/arm-demo.cvz', async (r) => { await new Promise((f) => setTimeout(f, 1300)); await r.continue(); });
+    await page.goto(`http://127.0.0.1:${PORT}/${DEMO}public${hash}`); await page.waitForTimeout(900); const early = await page.evaluate(() => location.hash);
+    await page.waitForFunction(() => window.cadview?.presets?.list.length); await page.waitForTimeout(500);
+    const r = await page.evaluate(() => { const v = window.cadview.viewer, d = new v.THREE.Vector3(0, 0, 1).applyQuaternion(v.cam.q); return { z: +d.z.toFixed(2), top: v.inset.t, on: window.cadview.modules.current || window.cadview.presets.active, bar: document.querySelector('.cv-tools').getBoundingClientRect().bottom }; });
+    check(early === hash && r.z < 0.9 && (!hash || (hash.endsWith(r.on) && r.top >= r.bar)), `slow start ${hash || 'plain'}: opens as asked, clear of the toolbar on a phone (address meanwhile “${early}”, ${JSON.stringify(r)})`); await ctx.close();
+  }
+}
+async function explainPhone() {
+  for (const size of [[390, 780], [1280, 700], [2560, 1300]]) await demo(`explain ${size[0]}`, async (page) => {
+    const bad = []; await page.locator('.cv-mb[aria-label="Explain"]').click(); await page.waitForTimeout(400);
+    bad.push(...await page.evaluate(() => { const p = document.querySelector('.cv-expop'), a = p.getBoundingClientRect(), q = document.querySelector('.cv-view').getBoundingClientRect(), out = []; if (a.left < q.left || a.right > q.right || a.bottom > q.bottom || p.scrollWidth > p.clientWidth + 1) out.push('menu outside');
+      for (const c of p.querySelectorAll('button')) { c.scrollIntoView({ block: 'nearest' }); const k = c.getBoundingClientRect(); if (!c.contains(document.elementFromPoint(k.left + k.width / 2, k.top + k.height / 2))) out.push('menu covered: ' + c.textContent); } return out; })); await page.keyboard.press('Escape');
+    for (const go of ["presets.open('elbow-clamps')", "presets.open('wires')", "modules.open('wiring')", "modules.open('thermals')"]) {
+      await page.evaluate((go) => { const a = window.cadview; a.presets.close(); return new Function('a', 'return a.' + go)(a); }, go); await page.waitForTimeout(250);
+      bad.push(...await page.evaluate((go) => { const out = [], q = document.querySelector('.cv-view').getBoundingClientRect(), box = (s) => { const e = document.querySelector(s); return e && !e.hidden && e.offsetParent !== null ? e.getBoundingClientRect() : null; };
+        const seen = ['.cvm-panel', '.cv-cap', '.cv-play', '.cv-tools', '.cv-flip', '.cv-cube'].map((s) => [s, box(s)]).filter((x) => x[1]);
+        for (const [s, r] of seen) if (r.left < q.left - 1 || r.right > q.right + 1 || r.top < q.top - 1 || r.bottom > q.bottom + 1) out.push(`${go}: ${s} outside`);
+        for (const [s, a] of seen) for (const [t, b] of seen) if (s < t && a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1) out.push(`${go}: ${s} on ${t}`);
+        for (const b of document.querySelectorAll('.cv-cap button, .cvm-head button')) { const r = b.getBoundingClientRect(); if (r.width && !b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))) out.push(`${go}: covered ${b.getAttribute('aria-label')}`); } return out; }, go));
+      if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT.replace('.png', `-explain-${size[0]}-${go.replace(/\W+/g, '-')}.png`) });
+    }
+    check(!bad.length, `explain ${size.join(' x ')}: panel, caption and buttons inside and clear of each other (${bad.join('; ') || 'all'})`);
+  }, { size });
 }
 
 try {
@@ -685,10 +857,10 @@ try {
     motions(),
     mirroredAndPale(),
     readyMadePage(),
-    ...explainChecks(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);
+  await Promise.all(explainChecks());           // after them: the timed ones above fail when the machine is too busy
   await versionsAndModes();
   }
 } finally { await browser.close(); server.close(); }

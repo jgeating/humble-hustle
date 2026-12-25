@@ -61,6 +61,19 @@ class Study:
         self._blob += b + b"\0" * (-len(b) % 8)
         return [off, len(b), dtype, shape, *extra]
 
+    def solved_on(self, model, patterns=("*",)) -> int:
+        """Write down which parts were solved, by the fingerprint of each one's shape, so the viewer can say when one has changed
+        since. model: the .cvz that was solved (path or bytes). Returns how many. Name only parts the numbers depend on."""
+        from .cvz import decode
+        from .presets import match, paths
+        head = decode(model if isinstance(model, bytes) else Path(model).read_bytes())["head"]
+        names, ks = paths(head), match(head, patterns)
+        parts = {names[k][1]: head["parts"][k]["h"] for k in ks if head["parts"][k].get("h")}
+        if not parts:
+            raise ValueError("no part these patterns name has a fingerprint `h`: nothing to compare later")
+        self.header["solved"]["parts"] = parts
+        return len(parts)
+
     def array(self, ref: list) -> np.ndarray:
         off, n, dtype, shape, *extra = ref
         a = np.frombuffer(bytes(self._blob[off:off + n]), "<" + dtype).reshape(shape)

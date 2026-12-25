@@ -52,6 +52,7 @@ class Joint:
     fan: str | None = None
     note: str = ""
     known: str = "simulated"
+    compare: bool = True          # False: its heat in the run was assumed, so its cooling is not set beside the others'
 
 
 def copper(kt: float, ratio: float, r_tt: float, efficiency: float = 1.0, idle: float = 0.0, alpha: float = 0.00393) -> dict:
@@ -113,7 +114,7 @@ def study(joints: list[Joint], poses: list[dict], title: str = "", say: str = ""
     s["joints"] = [{k: v for k, v in {
         "id": j.id, "n": j.n, "motor": j.motor, "rated": j.rated, "parts": j.parts, "at": j.at, "on": j.on, "heat": j.heat, "store": list(j.store),
         "limits": list(j.limits), "cases": {k: [round(c.cool, 5), round(c.r, 5)] for k, c in j.cases.items()}, "torque": {k: [round(x, 4) for x in t] for k, t in j.torque.items()},
-        "run_w": j.run_w, "breathes": j.breathes, "fan": j.fan, "note": j.note, "known": j.known}.items() if v not in (None, "", [], {})} for j in joints]
+        "run_w": j.run_w, "breathes": j.breathes, "fan": j.fan, "note": j.note, "known": j.known, "compare": None if j.compare else False}.items() if v not in (None, "", [], {})} for j in joints]
     # what this model answers at the load the page opens on: the browser's copy of it is held to these (tests/thermals.test.mjs)
     at = s["load"]["at"]
     s["check"] = [{"joint": j.id, "pose": p, "case": c, "load": at, **{k: v if v is None or isinstance(v, str) else round(v, 3) for k, v in hold(j, abs(t[0] + t[1] * at), c, room).items()}}
