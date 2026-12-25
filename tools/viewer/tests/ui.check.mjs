@@ -262,7 +262,8 @@ async function threeDX(tag, url) {
   await page.keyboard.up('Alt'); check((await S()).vg === 0, `${tag} ghosting: ends when Alt is let go`);
   await ghost2(); await page.mouse.move(P[0] + 3, P[1]); await page.waitForTimeout(80); const kept = (await S()).vg; await page.mouse.move(...X); await page.waitForTimeout(80);
   check(kept === 2 && (await S()).vg === 0, `${tag} ghosting: kept over the part, ends over empty space`);
-  await page.mouse.move(...P); for (let i = 0; i < 6; i++) await page.mouse.wheel(0, -4); await page.waitForTimeout(60);       // a Mac mouse: one notch is a burst of small events
+  await page.mouse.move(...P);       // a Mac mouse: one notch is a burst of small events. Sent from the page in one go: sent one by one, a busy computer spaces them out into two notches
+  await page.evaluate(([x, y]) => { const c = document.elementFromPoint(x, y); for (let i = 0; i < 6; i++) c.dispatchEvent(new WheelEvent('wheel', { deltaY: -4, clientX: x, clientY: y, altKey: true, bubbles: true, cancelable: true })); }, P); await page.waitForTimeout(60);
   check((await S()).vg === 1, `${tag} ghosting: a burst of small wheel events is one step`);
   await page.keyboard.up('Alt'); s = await S(); check(s.on === before.on && s.drawn === before.drawn && s.vg === 0, `${tag} ghosting: leaves no trace`);
   check(errors.length === 0, `${tag} no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);
