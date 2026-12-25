@@ -1,0 +1,48 @@
+---
+owner: structures
+status: draft
+last_reviewed: 2026-12-25
+sources:
+  - owner, 2026-12-25: report how close each bolt is to slipping and to opening, at the lowest and highest preload
+  - "NASA-STD-5020B sections 4.3, 4.4 and appendices A.2, A.10, A.11 (public)"
+  - "bolted-joint-calculator by ehcrea (MIT, v0.5, commit dddf2e1), run offline 2026-12-25"
+---
+
+# How close each bolt is to slipping and opening
+
+**Use it when:** a bolted joint carries load, in a hand calculation or an FEA.
+**Result you get:** one line per bolt: margin to opening, to slipping and to yield. Zero is exactly at the limit; below zero fails.
+
+## Steps
+
+1. **Take each bolt's own pull and shear** from the hand calculation or the FEA, at the worst load case. In an FEA with preload, take the *outside* load, not the bolt's total force.
+2. **Preload is a range, not a number.** By torque wrench it scatters ±25 % greased and ±35 % dry, plus the wrench's own tolerance, less 5 % settling. Clamped parts thinner than about 3 bolt diameters settle more: put in the embedding loss (`settling_N`).
+3. **Run** [`knowledge/structures/bolt_margins.py`](../../../knowledge/structures/bolt_margins.py): `preload_range`, then `margins`.
+
+   | Margin | Judged at | Why |
+   |---|---|---|
+   | Opening | Lowest preload | The parts part first where the clamp is weakest |
+   | Slip | Lowest preload | Same, and the pull takes clamp away from the friction |
+   | Bolt yield | Highest preload | The bolt is fullest there |
+
+4. **Friction 0.10 unless tested.** The standard allows 0.20 only for bare metal cleaned and still clean at assembly. The tool refuses more than 0.10 until you say there is a basis.
+5. **If slip is negative, friction does not carry the shear.** Dowels, a shoulder or the bolt's shank must, and the report says which.
+6. In a contact FEA of the joint, solve at both the lowest and the highest preload.
+
+## A second opinion
+
+[The free bolt calculator](https://github.com/ehcrea/bolted-joint-calculator) covers what ours does not: thread stripping, bolt fatigue, pressure under the head, inserts, uneven patterns. Use it for those, and to check a preload.
+
+- **It agrees:** M10 8.8 at friction 0.12 gives 29.6 kN, the same as our hand calculation of the German method (VDI 2230).
+- **It is more generous on slip and opening when the bolt is also pulled.** It takes only part of the pull off the clamp; the standard takes all of it. An M10 with 8 kN pull and 1 kN shear passes there by 5 % and fails by 1 % here. Use ours for those two.
+- It is new and has one author: never the only source for a joint someone's safety rests on.
+
+## Check it worked
+
+[B-007](../../../benchmarks/briefs/B-007_bolt_margins.md) has the known answer. The tests reproduce the standard's own torque example.
+
+## Known limits
+
+- One bolt, loaded straight. A flange that bends pries its bolts: add the prying force, or use contact FEA.
+- `slip_whole_joint` is only for equal bolts with the load through the middle of the pattern.
+- No fatigue, thread stripping or pressure under the head.

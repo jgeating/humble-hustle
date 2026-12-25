@@ -1,0 +1,70 @@
+"""How close each bolt is to slipping, opening and yielding, at the lowest and highest preload.
+
+Formulas: NASA-STD-5020B (public), Eqs 3-5 and 24-26 (preload), 19 (opening), 84 and 86 (slip). The whole
+pull is taken off the clamp (A.10, A.11), which is the cautious choice. Units: N, mm, N.m for torque.
+A margin of 0 is exactly at the limit with its safety factor in; below 0 fails.
+
+    p = preload_range(torque=10, nut_factor=0.18, d=5, lubricated=True)
+    margins(p, pull=3000, shear=300, mu=0.10)
+"""
+from dataclasses import dataclass
+from math import sqrt
+
+GAMMA = {True: 0.25, False: 0.35}  # preload scatter under torque control: lubricated, dry (5020B 4.3.3)
+MU_NO_TEST = 0.10                  # highest friction allowed without a test; 0.20 only on bare, cleaned, dry metal
+
+
+@dataclass(frozen=True)
+class Preload:
+    nominal: float     # one bolt
+    low: float         # one bolt, after settling and temperature
+    high: float        # one bolt
+    low_shared: float  # one bolt's share when the whole pattern resists slip together (Eq 5)
+
+
+def preload_range(torque, nut_factor, d, *, lubricated, torque_tol=0.05, scatter=None, bolts=1,
+                  settling=0.05, settling_N=0.0, thermal_loss=0.0, thermal_gain=0.0):
+    """Preload from a tightening torque. `torque` is above the running torque of any locking feature.
+
+    `scatter` replaces the default only when your own torque tests give it. `settling` is the 5 % the standard
+    assumes without test data; short clamp lengths lose more, so pass `settling_N` from the embedding estimate.
+    """
+    g = GAMMA[lubricated] if scatter is None else scatter
+    if min(torque, nut_factor, d) <= 0 or bolts < 1 or not 0 <= g < 1:
+        raise ValueError("torque, nut_factor and d must be above 0, bolts at least 1, scatter from 0 to 1")
+    nom = torque * 1000 / (nut_factor * d)
+
+    def low(spread):
+        first = (1 - torque_tol) * (1 - spread) * nom
+        return max(0.0, first - max(settling * first, settling_N) - thermal_loss)
+
+    return Preload(nom, low(g), (1 + torque_tol) * (1 + g) * nom + thermal_gain, low(g / sqrt(bolts)))
+
+
+def _ms(have, need):
+    return float("inf") if need <= 0 else have / need - 1
+
+
+def margins(p, pull, shear, mu, *, fs_open=1.0, fs_slip=1.0, fitting=1.0, mu_tested=False,
+            yield_load=None, fs_yield=1.25, bolt_share=1.0):
+    """Margins for one bolt from its own pull and shear (N), each at the preload that is worst for it.
+
+    Set the safety factors from the project; 1.0 is the bare limit. `bolt_share` is the part of the pull the
+    bolt feels on top of its preload (joint stiffness); 1.0 is the cautious end. `yield_load` = stress area x yield.
+    """
+    if pull < 0 or shear < 0 or mu <= 0:
+        raise ValueError("pull and shear are sizes (0 or more), mu is above 0")
+    if mu > MU_NO_TEST and not mu_tested:
+        raise ValueError(f"friction {mu} needs a test (or bare, cleaned, dry metal up to 0.20): pass mu_tested=True and cite it")
+    out = {"open": _ms(p.low, fitting * fs_open * pull),
+           "slip": _ms(mu * p.low, fitting * fs_slip * (shear + mu * pull))}
+    if yield_load is not None:
+        out["yield"] = yield_load / (p.high + bolt_share * fitting * fs_yield * pull) - 1
+    return out
+
+
+def slip_whole_joint(p, bolts, pull_total, shear_total, mu, *, fs_slip=1.0, mu_tested=False):
+    """Slip margin of a pattern (Eq 84). Only for equal bolts, with pull and shear through the pattern's centre."""
+    if mu > MU_NO_TEST and not mu_tested:
+        raise ValueError("friction above 0.10 needs a test")
+    return _ms(mu * bolts * p.low_shared, fs_slip * (shear_total + mu * pull_total))

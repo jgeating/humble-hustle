@@ -102,3 +102,25 @@ models:
     tier_of_validation: "closed-form operating point and fan laws; Noctua's own two-speed noise figures within 0.6 dB"
     owner_agent: claude
     added: 2026-12-16
+  - id: structures.bolt_margins
+    domain: structures
+    module: knowledge/structures/bolt_margins.py
+    summary: "Preload range from a tightening torque, then margins to opening, slip and yield per bolt, and slip of a whole pattern (NASA-STD-5020B)"
+    inputs: [torque, nut factor, diameter, lubricated or tested scatter, settling, pull and shear per bolt, friction]
+    outputs: [lowest and highest preload, margin to opening, slip, yield]
+    validity: "one bolt loaded straight; no prying, thread stripping, head pressure or fatigue; whole pull taken off the clamp; friction above 0.10 refused without a stated basis"
+    tests: knowledge/structures/tests/test_bolt_margins.py
+    tier_of_validation: "the standard's own torque example; preload against a separate open calculator (VDI 2230) and by hand"
+    owner_agent: claude
+    added: 2026-12-25
+  - id: structures.fea_checks
+    domain: structures
+    module: knowledge/structures/fea_checks.py
+    summary: "Checks on an ngsolve elastic solve before trusting a number: mass, force balance and intended load, mesh error on three meshes, hand estimate"
+    inputs: [mesh and densities, applied and reaction loads, mesh sizes and values, hand estimate]
+    outputs: [pass, fail or unknown, one sentence]
+    validity: "mm, N, MPa, t/mm3; mesh error needs three meshes at least 1.3 times apart and a number that moves one way"
+    tests: knowledge/structures/tests/test_fea_checks.py
+    tier_of_validation: "exact pressurised tube, sharp-corner growth rate, planted faults for every check"
+    owner_agent: claude
+    added: 2026-12-25
