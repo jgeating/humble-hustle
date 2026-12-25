@@ -171,7 +171,40 @@ State: `run`, `place`, `show`, `faint`.
 
 ## Structures (`structures`)
 
-Written by its author here as it is built.
+An assembly that is a chain (an arm, a leg, a crane) bending under a load, and a chart of what the movement at its end comes from.
+Files: `src/modules/structures.js` (panel), `chain.js` (the sums, no drawing), `bent.js` (the bent shape), `cadview/structures.py`
+(the writer), `examples/arm_demo.py` `demo_structures` (a small study to copy). How to solve one: `handbook/structures/methods/whole-arm-deflection.md`.
+
+**Why toggles are honest.** In a chain, statics alone gives the load at each joint, so each body is solved once by itself, held at
+the joint before it, for nine unit loads: three forces and three moments at the next joint, and its own weight along x, y, z. A
+motor's gears and bearing are one small turn between two bodies, load divided by stiffness. Any pose, load, estimate or switch is
+then a sum, worked out in the page; nothing is solved again. The writer refuses a study whose sum is more than 1 % off a solve of
+the whole assembly (`checks`).
+
+Header, beside the common fields:
+
+| Field | What |
+|---|---|
+| `bodies[]` | `n` (a body of the model), `kg`, `com`, `inertia` [xx, yy, zz, xy, xz, yz] kg mm², from the ground out |
+| `joints[]` | body *i* to *i + 1*: `o` the bearing's centre, `axes` (the third is the turning axis), `turn` (the model's joint), `k.likely / soft / stiff` (3 shifts N/mm, 2 tilts and the turn N mm/rad), `play.deg` the whole free play |
+| `bars[]` | what the chart counts: `id`, `n`, `kind`, `parts` (patterns or part numbers), `known`, `seen` (the output encoder sees it). A joint's: `joint`, `part` `gear` or `bearing`. Metal: `body`, `X` (6 × 9), `bends`, `carry` |
+| `X` | how the next joint's centre shifts and turns per unit load, from strain in this bar alone |
+| `bends[]` | the bent shape of `parts`: polynomial of degree `n` in (point − `at`) / `size`, `k` (terms × 3 × 9). It bends the page's own mesh, edges included |
+| `carry` | other bar's id → 6 × 9: how this bar moves that one, as a rigid piece about the next joint's centre |
+| `cases[]` | `n`, `say` (the sentence up to the number), `own` (the same for a pose of the reader's), `pose`, `tip` (N, N mm, room axes), `weight`, `spin` {`joint`, `torque` N mm, `kg` at the tool}, `read` `move` or `turn`, `look` |
+| `checks[]`, `mesh[]` | the sum against the whole solve; the same numbers on coarser and finer meshes |
+| `stress[]` | a bar's own strength result: `bar`, `n`, `say`, `status`, `shape`, and `file`, a `.cvz` with `results` (FORMAT.md): that stays the one stress system, opened by itself |
+| `solved.h` | geometry fingerprints (`h` in the model file) of the solved parts, by `group/name`: says whether the shape on screen is the one solved |
+
+Rules it keeps: a bar's size is its movement along the tool's total movement, so the bars add up to the sentence. Orange is a motor
+estimate, blue is solved metal; whiskers run from the stiff to the soft estimate. Free play is a range beside the chart, never a
+bar. Moving a joint by hand works out that pose. The factor is on the model.
+
+State: `case`, `est`, `off`, `play`, `bar` (a bar's or kind's id), `open`, `still`, `real`, `pose`.
+
+To grow it: a load is an entry in `cases`; a new kind of give is a bar with its own `X`; anything not linear (contact opening, large
+movement) does not fit these sums and needs its own case solved whole. Ideas asked for or likely next: measured motor stiffness in
+place of the estimates (`known: "measured"`), a second shape beside the first, vibration, more parts' stress files.
 
 ## Thermals (`thermals`)
 
