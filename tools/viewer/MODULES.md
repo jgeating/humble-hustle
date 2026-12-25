@@ -32,7 +32,8 @@ commit as the code.
   "presets": "arm.presets.json" }
 ```
 
-`presets` and `studies` may also sit in the model file's header (`presets` as a list, `studies` with file names).
+`presets` is a file, or the list itself; the file is a list or `{ "presets": [...], "wiring": {...} }`, so a module's settings can travel
+with it. `presets` and `studies` may also sit on the model above its versions, or in the model file's header.
 
 ## Preset
 
@@ -55,23 +56,94 @@ Same container as `.cvz`: `CVS1`, header length, JSON header, binary arrays addr
 Common header: `{ "format": "cvs", "module": "structures", "version": 1, "title", "say", "solved": { "shape", "date", "run" },
 "known": "simulated", "caveats": ["..."], ... }`. The rest belongs to the module and is written down in its section below.
 
+**Writing and reading one**: `cadview/cvs.py` (`Study`, `put`, `save`, `read`); in the browser `src/study.js`. References to
+arrays are `[offset, bytes, dtype, shape]`, dtype one of `f4 f8 i1 u1 i2 u2 i4 u4`; `put(a, quantize=16)` keeps decimals as
+whole numbers (half the size) and adds `[lo, hi]`; `array(ref)` gives the real values back either way. `solved.shape` starts
+with the version number the numbers were solved on (`"65"`, `"v65 clamps"`): the panel warns when it is not the one on screen.
+
+## Try it
+
+```bash
+cd tools/viewer && npm ci && npm run build            # then again after each change (npm run watch: no stamp, for quick work)
+python -m http.server 8780 -d .                       # http://127.0.0.1:8780/index.html?src=examples/arm-demo.json
+python examples/arm_demo.py                           # rewrites the example: model, presets, two tiny studies (needs build123d)
+npm run check -- --only explain                       # the module and preset checks alone, in real Chrome
+```
+
+Straight to one: `…?src=examples/arm-demo.json#module=structures`, `#preset=elbow-clamps`. A model without an index:
+`index.html?src=arm.cvz&presets=arm.presets.json&studies=structures:arm.structures.cvs,thermals:arm.thermals.cvs`.
+In the console `cadview.modules.open('structures')`, `cadview.presets.open('folded')`, `cadview.viewer` (the engine).
+
 ## What a module gets
+
+A module is a file `src/modules/<id>.js` and a line in `src/modules/index.js`. The shell (`src/modules/shell.js`) draws the
+panel's frame and title, loads the study, writes how sure the numbers are at its foot (`known`, date, run, `caveats`), and on
+closing puts back camera, section, visibility, pose, colours, movements and layers.
 
 ```js
 export default {
-  id: 'structures', name: 'Structures', icon: '...', tip: '...',
-  async open(ctx, study, state) {},   // build the panel, draw
-  close() {},                         // remove everything it added
-  state() {},                         // what a preset or link needs to reopen it as it is
+  id: 'structures', name: 'Structures', icon: '<svg …>', tip: 'one line for the menu',
+  async open(ctx, study, state) {},   // build the panel, draw. study: { header, array(ref) }; state: what state() gave, or {}
+  close() {},                         // stop what the shell cannot know about (timers, listeners outside ctx)
+  state() {},                         // small JSON: what a preset or link needs to reopen it as it is
+  // optional
+  needsStudy: false, available({ v, config }) {},      // works from the parts alone (wiring)
+  css: '…',                           // added once; start class names with cvm-<id>
+  tap(ref, event) {},                 // a click on the model (ref null: on nothing); return true to keep it from selecting
+  hint(ref) {},                       // the hover tip over a part, '' for the usual one
 };
-// ctx: { v, el, btn, panel, study(name) -> { header, array(ref) }, theme(), quietly(fn) }
-// v.addLayer(object3d) -> remove()          extra things in the scene (streamlines, arrows), hidden from snapshots' part ids
-// v.setBodyNudge({ body: matrix })          a small extra movement on top of the pose, for bending and free play
-// v.setPartColor({ partKey: css } | null)   colour by value, put back with null
-// v.ghost(patterns, opacity, except) / v.unghost()
-// v.onFrame(fn) -> remove()                 called while something moves
-// v.match(patterns) -> part numbers
 ```
+
+`ctx`:
+
+| | |
+|---|---|
+| `v`, `el(tag, attrs, ...kids)`, `btn(text, tip, attrs)` | the engine, and the page's own helpers (tips are `data-tip`, never `title`) |
+| `panel` | the panel's body, empty, scrolls by itself, 300 px wide (full width on a phone) |
+| `study(id)` | another module's study, a promise |
+| `config` | this module's settings from the index entry, the presets file or the model's header, under its id |
+| `theme()`, `onTheme(fn)` | `'light'` or `'dark'`, and when it changes |
+| `on(event, fn)` | the engine's events: `change`, `hover`, `selection`, `pose`, `frame` |
+| `addLayer`, `onFrame` | as below, removed by themselves on close |
+| `pins([{ at, k, on, t }])` | labels with a line to a point `at` (model coordinates at the file's pose), riding on part number `k` or body `on`; `k` alone: that part's middle. Replaces the last set |
+| `changed()` | call it when `state()` would answer differently, so the address follows |
+| `say(text)`, `sync()`, `quietly(fn)` | a short message; redraw the parts list after changing `it.on`; change what is shown without the undo list seeing it |
+
+`v`, for modules and presets:
+
+```js
+v.match(patterns)                     // part numbers; `group/name`, *, capitals ignored, '!pattern' takes out
+v.ghost(patterns, 0.08, except)       // faint glass, one coat however many parts; replaces the last ghosting. v.unghost()
+v.setPartColor({ 'Motors/*': '#c33', 12: '#36c' })     // by pattern or part number, replaces the last; null: their own
+v.setBodyNudge({ 'Upper arm': matrix })                // Matrix4 or 16 numbers row by row; replaces the last; null: none
+v.addLayer(object3d, { on: partNumber | 'body' })      // -> remove(), which frees it ({ keep: true }: not)
+v.onFrame((dt) => true)               // -> remove(); dt in seconds; return true to draw the view again
+v.fit(patterns)                       // the camera on some parts, in the space the panel leaves
+v.setPose({ body: degrees }), v.section({ normal, at, face: false }), v.getState(), v.setState(s)
+v.items[k] // { p: { n, g, c }, body, g: { geom }, center, holder }   v.bodies, v.joints, v.clip, v.THREE
+```
+
+- **A nudge is in model coordinates at the file's pose**, applied after the body's joint and before the bodies that hang from
+  it. So a turn about a joint's own axis is that joint's give, and everything further out swings with it, in any pose. Give each
+  body only its own movement, not the sum. Units are the model's; scale the movement yourself and write the factor on screen.
+- **Layers** `on` a body are in model coordinates at the file's pose too; `on` a part, in that part's mesh coordinates, so
+  `new THREE.Mesh(v.items[k].g.geom, material)` lies exactly on it. Give materials `clippingPlanes: [v.clip]` to be cut by sections.
+  Only what `src/three.js` exports is in the bundle: add what you need there.
+- Shared looks for panels: `cvm-say` (the one sentence), `cvm-row` (name and value), `cvm-check`, `cvm-list`, `cvm-chips`, `h4`.
+- Do not write to `it.mesh.material`, `it.on` of parts you do not own, or the DOM outside `panel`.
+
+## Wiring (`wiring`)
+
+No study. Which parts are wires, plugs and clamps comes from the names of their groups (cable, wire, wiring, harness, connector;
+cable clamp, strain relief, grommet), or is said in the index entry, the presets file or the header; every field is optional:
+
+```json
+"wiring": { "wires": ["Cables/*"], "plugs": ["Cables/*plug*"], "clamps": ["Cable clamps/*"],
+            "runs": [{ "n": "Power to the motors", "parts": ["Cables/*power*"], "say": "One pair feeds all seven motors." }] }
+```
+
+A run is what a click follows from end to end. Without `runs`, wires with the same name in different places are one run.
+State: `run`, `place`, `show`, `faint`.
 
 ## Structures (`structures`)
 

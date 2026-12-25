@@ -5,7 +5,7 @@ export {
   Group, Mesh, LineSegments, BufferGeometry, BufferAttribute, Float32BufferAttribute, EdgesGeometry, PlaneGeometry, SphereGeometry,
   MeshStandardMaterial, MeshPhysicalMaterial, MeshBasicMaterial, MeshNormalMaterial, MeshDepthMaterial, LineBasicMaterial, FloatType,
   DoubleSide, FrontSide, BackSide, PCFSoftShadowMap, AlwaysStencilFunc, NotEqualStencilFunc, IncrementWrapStencilOp, DecrementWrapStencilOp,
-  ReplaceStencilOp, LinearSRGBColorSpace, SRGBColorSpace, NoToneMapping, ACESFilmicToneMapping,
+  ReplaceStencilOp, KeepStencilOp, InstancedMesh, Points, PointsMaterial, ShaderMaterial, TubeGeometry, CatmullRomCurve3, ConeGeometry, CylinderGeometry, AdditiveBlending, NormalBlending, DataTexture, Line, LinearSRGBColorSpace, SRGBColorSpace, NoToneMapping, ACESFilmicToneMapping,
 } from 'three';
 export { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 export { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';

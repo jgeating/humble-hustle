@@ -11,6 +11,7 @@
 //   toolbar + menus ... "toolbar"      tips ................ "tips"        shortcuts ... KEYS, keysPanel
 //   measure panel ..... drawMeasure()  right-click menu .... v.on('menu')  tree ........ buildTree()
 //   snapshot panel .... shotPanel      loading, big files .. open(), gate()  keys ...... onKey()
+//   Explain menu ...... drawExplain()  (modules: modules/shell.js, presets: presets.js)
 import { createViewer, RAMP, OVER } from './viewer.js';
 import { motionBar } from './motion.js';
 import { snapshot } from './snapshot.js';
@@ -20,6 +21,9 @@ import { openSketch } from './sketch.js';
 import { viewCube } from './viewcube.js';
 import { savedViews } from './savedviews.js';
 import { mountNotes } from './notes.js';
+import { mountModules } from './modules/shell.js';
+import { mountPresets } from './presets.js';
+import { pinLayer } from './pins.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const el = (tag, attrs = {}, ...kids) => {
@@ -54,6 +58,9 @@ ICON.pen = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 13.5l.8-3.
 ICON.more = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.2" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="12.8" cy="8" r="1.4" fill="currentColor"/></svg>';
 ICON.list = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h2M6 3.5h8M4 8h2M8 8h6M4 12.5h2M8 12.5h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 ICON.note = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.4S3.2 9.9 3.2 6.3a4.8 4.8 0 0 1 9.6 0C12.8 9.9 8 14.4 8 14.4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6 5.3h4M6 7.4h2.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>';
+ICON.explain = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.6 11.2C4 10.2 3.2 8.7 3.2 6.9a4.8 4.8 0 0 1 9.6 0c0 1.8-.8 3.3-2.4 4.3v1.3H5.6z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M6.3 14.6h3.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+ICON.left = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ICON.right = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const ibtn = (icon, tip, extra = {}) => { const b = btn('', tip, { class: 'cv-ib', ...extra }); b.innerHTML = ICON[icon]; return b; };
 
 // Shortcuts: Onshape's where it has one (views, F, N, Z, Space), else the viewer's own. Shown by ? and the help button.
@@ -198,6 +205,7 @@ export function mountApp(host, o = {}) {
   });
   v.canvas.addEventListener('pointerleave', () => { if (!tipFor) hideTip(); });
   function hoverText(ref) {
+    const own = modules?.module?.hint?.(ref); if (own) return own;
     const e = v.entity(ref); if (!e) return '';
     const it = v.items[ref.k], round = (e.kind === 'face' && (e.type === 'c' || e.type === 's')) || (e.kind === 'edge' && e.type === 'c');
     const extra = round ? ` ⌀${f2(2 * e.r)}` : e.kind === 'edge' ? ` ${f2(e.length)} ${U()}` : '';
@@ -240,9 +248,9 @@ export function mountApp(host, o = {}) {
   }
   const item = (text, key, onclick, extra = {}) => el('button', { type: 'button', role: 'menuitem', class: 'cv-mi', onclick, ...extra }, el('span', { text }), key ? el('kbd', { text: key }) : null);
   const check = (text, key, onclick) => { const b = item(text, key, onclick, { role: 'menuitemcheckbox', 'aria-checked': 'false' }); b.prepend(el('i', { class: 'ck', 'aria-hidden': 'true' })); return b; };
-  let posePop = null, treeMode = 'type';
+  let exBox = null, posePop = null, treeMode = 'type';
   let secAxis, cut, cutOut, presetsBox, explode, explodeOut, cEdges, cTan, cPhoto, cOrtho, cChg, secFace, mSec, mDisp, mView, mMore, cDark, cTips, savedBox;
-  const saved = savedViews(v), applySaved = saved.apply; saved.apply = (s) => { motion?.stop(); applySaved(s); };
+  const saved = savedViews(v), applySaved = saved.apply; saved.apply = (s) => { motion?.stop(); if (presets?.active || modules?.current) { presets.close(false); modules?.close(false); } applySaved(s); };
   // notes on the model go to an agent through the sketches server: internal mode only (notes.js)
   let mNotes = null, noteBox = null;
   const notes = ui === 'full' && o.sketchpad ? mountNotes({ v, view, el, btn, api: o.sketchpad === true ? '' : o.sketchpad, say: (...a) => flash(...a), now: () => saved.now(), apply: (s) => { if (v.under) v.setUnder(false); saved.apply(s); sync(); drawResults(); },
@@ -279,7 +287,10 @@ export function mountApp(host, o = {}) {
     B.pose = menu('Pose', 'joint', '', (p) => { posePop = p; }, 'cv-posepop', () => drawPose()); B.pose.hidden = true;
     B.pose.firstChild.classList.add('cv-named'); B.pose.firstChild.append(el('span', { text: 'Pose' }));       // named: as an icon alone the owner did not find it
     B.sketch = ibtn('pen', 'Sketch over this view with a pen: lasso, sheets, kept for good with this model and version', { label: 'Sketch', 'data-key': 'Shift+S', hidden: !o.sketchpad, onclick: () => sketchMode() });
-    bar.append(...[B.pose, el('span', { class: 'cv-sep' }), B.measure, B.sketch, notes ? mNotes = menu('Notes', 'note', '', (p) => { p.append(noteBox = el('div', { class: 'cv-notelist' })); }, 'cv-notespop', () => { notes.menu(noteBox, closeMenus); notes.load(); }) : null, B.shot].filter(Boolean));
+    // Explain: what the model's author has to say about it. Modules (wiring, structures, thermals) and ready-made views
+    B.explain = menu('Explain', 'explain', '', (p) => { p.append(exBox = el('div', { class: 'cv-explain' })); }, 'cv-expop', () => drawExplain()); B.explain.hidden = true;
+    B.explain.firstChild.classList.add('cv-named'); B.explain.firstChild.append(el('span', { text: 'Explain' }));
+    bar.append(...[B.pose, B.explain, el('span', { class: 'cv-sep' }), B.measure, B.sketch, notes ? mNotes = menu('Notes', 'note', '', (p) => { p.append(noteBox = el('div', { class: 'cv-notelist' })); }, 'cv-notespop', () => { notes.menu(noteBox, closeMenus); notes.load(); }) : null, B.shot].filter(Boolean));
   } else if (ui === 'min') {
     B.fit = ibtn('fit', 'Back to the starting view', { onclick: () => { v.section(null); applyView(o.view || 'iso'); } });
     B.sec = ibtn('cut', 'Section on / off', { 'aria-pressed': 'false', onclick: () => (v.state.axis === 'off' ? (v.model?.views?.length ? v.preset(0) : v.section({ axis: 'x' })) : (v.section(null), applyView(o.view || 'iso'))) });
@@ -317,17 +328,16 @@ export function mountApp(host, o = {}) {
 
   // ---- simulation results (FORMAT.md, Results): a button per load case under the title, the verdict of whoever ran it,
   // the scale at the bottom, labelled points on the part, and the value under the pointer in the hover tip
-  const scale = el('div', { class: 'cv-scale', hidden: true }), pinBox = el('div', { class: 'cv-pins', hidden: true });
-  if (ui === 'full') view.append(scale, pinBox);
+  const scale = el('div', { class: 'cv-scale', hidden: true }), resPins = pinLayer(v, view, el);
+  if (ui === 'full') view.append(scale);
   const num = (x) => (Math.abs(x) >= 100 ? Math.round(x) : +x.toPrecision(3)).toString();
   const WORD = { holds: 'Holds', marginal: 'Marginal', fails: 'Fails', 'not judged': 'Not judged' };
   function drawResults() {
-    if (!resBox) return; const list = v.model?.results || [], i = v.state.result, c = list[i]; resBox.hidden = !list.length; scale.hidden = pinBox.hidden = !c;
+    if (!resBox) return; const list = v.model?.results || [], i = v.state.result, c = list[i]; resBox.hidden = !list.length; scale.hidden = !c; resPins.set([]);
     host.classList.toggle('cv-hasres', !!c); if (!list.length) return;
     resBox.textContent = '';
     resBox.append(el('div', { class: 'cv-cases', role: 'group', 'aria-label': 'Load case' }, ...list.map((x, k) => btn(x.n, x.load || null, { 'aria-pressed': String(k === i), 'data-s': x.status, onclick: () => pick(k) })),
       btn('No colours', 'The parts in their own colours', { 'aria-pressed': String(!c), onclick: () => pick(-1) })));
-    pinBox.textContent = '';
     if (!c) return;
     const facts = [c.tested ? 'Tested' : 'Simulated, not tested', c.shape, c.mesh, c.date].filter(Boolean).join(' · ');
     resBox.append(el('div', { class: 'cv-verdict', role: 'status' }, el('b', { class: 'cv-stat', 'data-s': c.status, text: WORD[c.status] || c.status }), el('p', { text: c.verdict }), el('small', { text: facts }),
@@ -338,29 +348,67 @@ export function mountApp(host, o = {}) {
     scale.append(...[el('b', { text: `${c.q}, ${c.u}` }), el('div', { class: 'cv-ramp' }, el('i', { style: `background: linear-gradient(90deg, ${RAMP.join(', ')})` }), past && el('i', { class: 'over', style: `background: ${OVER}` })),
       el('div', { class: 'cv-ticks' }, ...[0, 1, 2, 3, 4].map((k) => el('span', { style: `left: ${w(c.lo + k * step)}%`, text: num(c.lo + k * step) })), el('span', { style: 'left: 100%', text: num(c.hi) })),
       past && el('small', { text: `Red: past ${num(c.limit)}${c.limitName ? `, ${c.limitName}` : ''}${limits.length ? ` (other metals at their own: ${limits.map(num).join(', ')})` : ''}.${c.reads ? ' ' + c.reads : ''}` }), !past && c.reads && el('small', { text: c.reads })].filter(Boolean));
-    for (const p of c.pins || []) pinBox.append(el('div', { class: 'cv-pin' }, el('i'), el('span', { text: p.t })));
-    placePins(); seePins();
+    const on = v.items.find((x) => v.resultOn(x)); resPins.set((c.pins || []).map((p) => ({ ...p, k: on?.k })));
   }
   const pick = (k) => { v.setResult(k); drawResults(); };
-  // a label sits up and out from its point, on the side with room; it fades when the point is behind something
-  const pinAt = (p) => { const it = v.items.find((x) => v.resultOn(x)), q = new v.THREE.Vector3(...p.at); return it ? q.applyMatrix4(it.holder.matrix) : q; };
-  function placePins() {
-    const c = v.model?.results?.[v.state.result]; if (!c || pinBox.hidden) return; const W = view.clientWidth, H = view.clientHeight, used = [];
-    (c.pins || []).forEach((p, k) => {
-      const d = pinBox.children[k], s = v.toScreen(pinAt(p)); if (!d || !s) return; const [x, y] = s, out = x < 0 || y < 0 || x > W || y > H; d.hidden = out; if (out) return;
-      const t = d.lastChild, w = t.offsetWidth, h = t.offsetHeight, right = x > W / 2 ? x + 46 + w < W - 8 : x - 46 - w < 8; let ty = Math.max(8, Math.min(H - h - 8, y - 46 - h / 2));
-      while (used.some((u) => u.right === right && Math.abs(u.y - ty) < h + 6)) ty += h + 6; used.push({ right, y: ty });
-      const tx = right ? x + 46 : x - 46 - w, ex = right ? tx : tx + w, ey = ty + h / 2;
-      d.firstChild.style.cssText = `left:${x}px;top:${y}px;width:${Math.hypot(ex - x, ey - y)}px;transform:rotate(${Math.atan2(ey - y, ex - x)}rad)`; t.style.cssText = `left:${tx}px;top:${ty}px`;
-    });
+  v.on('change', () => notes?.place());
+
+  // ---- Explain (MODULES.md): modules, one at a time, each with its panel; and presets, views the author ships with the model
+  const pads = { r: 0, mod: 0, cap: 0 }, pad = (x) => { Object.assign(pads, x); const i = v.inset, b = pads.mod + pads.cap; if (i.r !== pads.r || i.b !== b) v.setInset({ r: pads.r, b }); };
+  let sidecar = null, sideFor = null, exImg = new Map(), exFor = null;        // sidecar: the presets file of the model on screen, { presets, wiring, … }
+  const verEntry = () => (index && entry ? (entry.versions || []).find((x) => x.v === doc?.v) : null);
+  // presets and studies: the version's entry in the index, else the model's, else the file's own header, else the page's options
+  function explainSource() {
+    const e = verEntry() || {}, m = (index && entry) || {}, base = index?.base || location.href, own = fileAt || (index ? resolve(e.file || m.file || '', base) : location.href), files = {}, config = {};
+    for (const [set, at] of [[doc?.studies, own], [m.studies, base], [e.studies, base], [o.studies, location.href]]) for (const [id, f] of Object.entries(set || {})) files[id] = f && resolve(f, at);
+    for (const mod of modules?.all || []) config[mod.id] = e[mod.id] ?? m[mod.id] ?? sidecar?.[mod.id] ?? doc?.[mod.id];
+    const p = e.presets ?? m.presets ?? o.presets ?? doc?.presets;
+    return { doc, files, config, version: doc?.v ?? e.v, presets: typeof p === 'string' ? resolve(p, e.presets || m.presets ? base : o.presets ? location.href : own) : p };
   }
-  let pinT = 0;
-  function seePins() {
-    clearTimeout(pinT); pinT = setTimeout(() => { const c = v.model?.results?.[v.state.result]; if (!c || pinBox.hidden) return;
-      const r = v.canvas.getBoundingClientRect();
-      (c.pins || []).forEach((p, k) => { const q = pinAt(p), s = v.toScreen(q), h = v.hitAt(s[0] + r.left, s[1] + r.top); pinBox.children[k]?.classList.toggle('back', !!h && h.h.point.distanceTo(v.camera.position) < q.distanceTo(v.camera.position) - 0.03 * v.cam.R); }); }, 180);
+  const explainChanged = () => { if (!B.explain && ui !== 'min') return; const on = modules?.current || presets?.active; B.explain?.firstChild.classList.toggle('on', !!on); saveHash(); post({ event: 'explain', module: modules?.current || null, preset: presets?.active || null }); };
+  const leave = () => { if (presets?.active) presets.close(); else modules?.close(); };
+  const modules = ui === 'full' ? mountModules({ v, view, host, el, btn, source: explainSource, sync: () => { sync(); drawResults(); }, quietly: (f) => quietly(f), say: (...a) => flash(...a), stopMotion: () => motion?.stop(), pad, leave, onChange: explainChanged }) : null;
+  const presets = interactive ? mountPresets({ v, view, host, el, btn, ibtn, modules, motion, sync: () => { sync(); drawResults(); }, say: (...a) => flash(...a), pad, onChange: explainChanged }) : null;
+  // a model is on screen: fetch its presets, then open what the link asks for
+  let asked = null;
+  async function loadExplain() {
+    if (!presets) return; const at = explainSource().presets, key = typeof at === 'string' ? at : doc; exFor = null;
+    if (key !== sideFor) { sideFor = key; let x = at || []; if (typeof at === 'string') { try { const r = await fetch(at, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${r.status} ${r.statusText}`); x = await r.json(); } catch (e) { console.warn(`cadview: presets ${at}: ${e.message}`); x = []; } if (key !== sideFor) return; } sidecar = Array.isArray(x) ? { presets: x } : x; }
+    presets.set(sidecar?.presets); modules?.reload();
+    if (B.explain) B.explain.hidden = !presets.list.length && !modules.available().length && !(o.mode === 'internal');
+    if (asked) { const a = asked; asked = null; if (a.preset) await presets.open(a.preset, { quick: true }); else if (a.module) await modules?.open(a.module, a.state); }
+    post({ event: 'explain-ready', presets: presets.list.map(({ id, n, group, say }) => ({ id, n, group, say })), modules: modules?.available().map((m) => m.id) || [] });
   }
-  v.on('change', () => { placePins(); seePins(); notes?.place(); });
+  const askedByAddress = () => { const p = new URLSearchParams(o.hash ? location.hash.slice(1) : ''), id = p.get('preset') || o.preset, m = p.get('module') || o.module; let state = null; try { state = p.get('ms') ? JSON.parse(decodeURIComponent(escape(atob(p.get('ms'))))) : null; } catch (e) { /* a cut-off link */ } return id ? { preset: id } : m ? { module: m, state } : null; };
+  asked = askedByAddress();
+  if (o.hash) window.addEventListener('hashchange', () => { const a = askedByAddress(); if (a?.preset && a.preset !== presets?.active) presets?.open(a.preset); else if (a?.module && a.module !== modules?.current) modules?.open(a.module, a.state); });
+  let exRun = 0;
+  function drawExplain() {
+    if (!exBox || !v.model) return; exBox.textContent = ''; const mods = modules.available(), run = ++exRun, look = getComputedStyle(view).backgroundColor;
+    if (exFor !== v.model.title + look) { exFor = v.model.title + look; exImg = new Map(); }
+    if (mods.length) exBox.append(el('div', { class: 'cv-exmods' }, ...mods.map((m) => { const b = btn('', m.tip, { class: 'cv-exmod', label: m.name, 'aria-pressed': String(modules.current === m.id), onclick: () => { closeMenus(); if (modules.current === m.id) return leave(); presets.close(); modules.open(m.id); } }); b.innerHTML = m.icon; b.append(el('span', { text: m.name })); return b; })));
+    const groups = new Map(); for (const p of presets.list) groups.set(p.group || 'Views', [...(groups.get(p.group || 'Views') || []), p]);
+    const todo = [];
+    for (const [g, ps] of groups) {
+      exBox.append(el('i', { text: g }), el('div', { class: 'cv-svgrid' }, ...ps.map((p) => {
+        const img = el('img', { alt: '' }), pic = exImg.get(p.id); if (pic) img.src = pic; else todo.push([p, img]);
+        return el('div', { class: 'cv-sv' }, el('button', { type: 'button', class: 'cv-svb', 'aria-label': p.n, 'aria-pressed': String(presets.active === p.id), 'data-preset': p.id, 'data-tip': p.say, onclick: () => { closeMenus(); presets.open(p.id); } }, img, el('span', { text: p.n })));
+      })));
+    }
+    if (o.mode === 'internal') exBox.append(el('div', { class: 'cv-row cv-exrow' }, btn('+ Copy this view as a preset', 'The camera, section, pose and what is shown, as text to give to an agent or paste in the model\'s presets file', { class: 'cv-svadd', onclick: () => authorPreset() })));
+    if (!mods.length && !presets.list.length) exBox.prepend(el('p', { class: 'cv-hint', text: 'This model has no ready-made views yet.' }));
+    // the pictures one a frame, so the menu opens at once
+    const one = () => { if (run !== exRun || !todo.length || exBox.parentNode.hidden) return; const [p, img] = todo.shift(); if (!v.under) quietly(() => v.plainly(() => { const i = v.inset; v.setInset(); try { const pic = saved.picture(() => presets.look(p), 132, 88, false); exImg.set(p.id, pic); img.src = pic; } finally { v.setInset(i); } })); requestAnimationFrame(one); };
+    requestAnimationFrame(one);
+  }
+  function authorPreset() {
+    closeMenus(); const t = (n, ph, max) => el('input', { type: 'text', class: 'cv-find', placeholder: ph, 'aria-label': n, maxlength: max, oninput: fill, onkeydown: (e) => e.stopPropagation() });
+    const n = t('Name', 'Name: How the wires are held', 60), g = t('Topic', 'Topic: Wiring', 30), s = t('What to look at', 'One sentence: what to look at', 160), out = el('textarea', { readonly: true, rows: 9, 'aria-label': 'The preset', spellcheck: 'false' }), base = presets.describe();
+    function fill() { out.value = JSON.stringify({ ...presets.describe({ n: n.value.trim(), group: g.value.trim(), say: s.value.trim() }), cam: base.cam }, null, 1); }
+    const box = el('div', { class: 'cv-shot cv-author', role: 'dialog', 'aria-label': 'This view as a preset' }, el('div', { class: 'cv-khead' }, el('b', { text: 'This view as a preset' }), btn('✕', 'Close', { label: 'Close', class: 'cv-x', onclick: () => box.remove() })), n, g, s, out,
+      el('div', { class: 'cv-row' }, btn('Copy', 'Copy the text', { class: 'cv-primary', onclick: () => { out.select(); navigator.clipboard?.writeText(out.value).then(() => flash('Copied: paste it to the agent, or in the presets file'), () => { document.execCommand?.('copy'); flash('Copied'); }); } })));
+    view.querySelector('.cv-author')?.remove(); view.append(box); fill(); n.focus();
+  }
 
   // ---- saved views (savedviews.js), at the top of the View menu: suggestions, then the ones saved in this browser
   let sugImg = new Map(), sugFor = null, sugLook = '';
@@ -374,12 +422,12 @@ export function mountApp(host, o = {}) {
     if (!savedBox || !v.model) return; savedBox.textContent = ''; saved.open(viewsKey(), index && entry?.of ? viewsKey().replace(/#.*$/, '#') + entry.id : title);
     const look = getComputedStyle(view).backgroundColor;          // the pictures are of this model in this light or dark
     if (sugFor !== v.model || sugLook !== look) { sugFor = v.model; sugLook = look; sugImg = new Map(); }
-    const go = (f) => () => { closeMenus(); if (v.under) v.setUnder(false); f(); sync(); };
+    const go = (f) => () => { closeMenus(); presets?.close(false); modules?.close(false); if (v.under) v.setUnder(false); f(); sync(); };
     const card = (n, img, f, onX) => el('div', { class: 'cv-sv' }, el('button', { type: 'button', class: 'cv-svb', 'aria-label': n, onclick: go(f) }, img ? el('img', { src: img, alt: '' }) : el('em', { text: '3-D' }), el('span', { text: n })),
       onX && btn('✕', 'Remove this view', { label: 'Remove ' + n, class: 'cv-svx', onclick: onX }));
     const grid = el('div', { class: 'cv-svgrid' });
     for (const s of saved.suggested()) {
-      if (!sugImg.has(s.n) && !v.under) quietly(() => sugImg.set(s.n, saved.picture(s.go)));
+      if (!sugImg.has(s.n) && !v.under) quietly(() => v.plainly(() => sugImg.set(s.n, saved.picture(s.go))));
       grid.append(card(s.n, sugImg.get(s.n), s.go));
     }
     for (const x of saved.list) grid.append(card(x.n, x.img, () => saved.apply(x.s), () => { const undo = saved.remove(x); drawSaved(); placeMenu(); flash(`Removed “${x.n}”`, ['Undo', () => { undo(); drawSaved(); placeMenu(); }]); }));
@@ -529,7 +577,7 @@ export function mountApp(host, o = {}) {
     if (notes?.arming) return notes.at(t.x, t.y);
     if (measuring) { const m = v.pointAt(t.x, t.y, t.shift); if (!m) return; if (mpts.length >= 2) mpts.length = 0; mpts.push(m); drawMeasure(); return; }
     if (ui === 'none') return;
-    const ref = v.pickAt(t.x, t.y);
+    const ref = v.pickAt(t.x, t.y); if (modules?.module?.tap?.(ref, t)) return;
     if (!ref) { v.clearSelection(); return; }                  // as in Onshape, a click on empty space clears
     v.toggle(ref); reveal(v.items[ref.k]);
   });
@@ -732,7 +780,9 @@ export function mountApp(host, o = {}) {
     if (!o.hash || restoring) return; clearTimeout(hashTimer);
     hashTimer = setTimeout(() => {
       const s = v.getState(), p = new URLSearchParams(location.hash.slice(1));
-      p.set('view', btoa(JSON.stringify(s)).replace(/=+$/, ''));
+      p.set('view', btoa(JSON.stringify(s)).replace(/=+$/, '')); for (const k of ['preset', 'module', 'ms']) p.delete(k);
+      if (presets?.active) { p.delete('view'); p.set('preset', presets.active); }          // a preset's link opens the preset, however far you have turned since
+      else if (modules?.current) { p.set('module', modules.current); const ms = modules.state(); if (Object.keys(ms).length) p.set('ms', btoa(unescape(encodeURIComponent(JSON.stringify(ms))))); }
       try { history.replaceState(history.state, '', '#' + p.toString()); } catch (e) { /* sandboxed frame */ }
     }, 400);
   }
@@ -786,7 +836,7 @@ export function mountApp(host, o = {}) {
       note.hidden = false; note.classList.remove('brief'); clearTimeout(flashT); flashT = setTimeout(() => { note.hidden = true; }, 7000);
     } else if (!note.classList.contains('brief')) note.hidden = true;
     if (changes) markChanges(); reflect(); drawMeasure(); done();
-    post({ event: 'load', title, parts: m.parts.length, src });
+    post({ event: 'load', title, parts: m.parts.length, src }); loadExplain();
     host.dispatchEvent(new CustomEvent('cadview:load', { bubbles: true, detail: { id: entry?.id || '', title, entry: index ? entry : null } }));       // a page round us can follow the model
   }
   function applyView(name) {
@@ -953,7 +1003,7 @@ export function mountApp(host, o = {}) {
       y: hideSelected, s: () => shortcutMenu(), '[': () => ui === 'full' && toggleMeasure(), ' ': () => { v.clearSelection(); if (measuring) { mpts.length = 0; drawMeasure(); } },
       o: () => v.setOrtho(!v.state.ortho), e: () => v.setEdges(!v.state.edges), g: () => v.setPhoto(!v.state.photo), c: () => toggleChanges(), r: () => toggleShot(),
       Enter: () => { if (!shotPanel.hidden) sketchMode(); }, PageUp: () => stepVersion(-1), PageDown: () => stepVersion(1),
-      Escape: () => { if (!verFly.hidden) toggleVersions(false); else if (v.zoomBoxArmed) v.zoomBox(false); else if (ctx) closeCtx(); else if (openMenu) closeMenus(); else if (notes?.busy) notes.cancel(); else if (!keysPanel.hidden) toggleKeys(false); else if (!shotPanel.hidden) toggleShot(false); else if (measuring && mpts.length) { mpts.length = 0; drawMeasure(); } else if (measuring) toggleMeasure(false); else if (v.items.some((it) => it.see)) v.clearSeeThrough(); else v.clearSelection(); },
+      Escape: () => { if (!verFly.hidden) toggleVersions(false); else if (v.zoomBoxArmed) v.zoomBox(false); else if (ctx) closeCtx(); else if (openMenu) closeMenus(); else if (notes?.busy) notes.cancel(); else if (!keysPanel.hidden) toggleKeys(false); else if (!shotPanel.hidden) toggleShot(false); else if (measuring && mpts.length) { mpts.length = 0; drawMeasure(); } else if (measuring) toggleMeasure(false); else if (v.items.some((it) => it.see)) v.clearSeeThrough(); else if (v.selection.length) v.clearSelection(); else if (presets?.active || modules?.current) leave(); },
       ',': () => v.roll(15 * Math.PI / 180), '.': () => v.roll(-15 * Math.PI / 180), '+': () => v.zoom(0.85), '=': () => v.zoom(0.85), '-': () => v.zoom(1 / 0.85),
       '?': () => toggleKeys(),
     }[k];
@@ -992,13 +1042,14 @@ export function mountApp(host, o = {}) {
     const c = e.data.cadview, reply = (r) => e.source.postMessage({ cadview: { id: c.id, result: r } }, e.origin === 'null' ? '*' : e.origin);
     const allowed = { view: (n) => applyView(n), section: (s) => v.section(s), explode: (f) => v.setExplode(f), edges: (b) => v.setEdges(b), tangent: (b) => v.setTangent(b), photo: (b) => v.setPhoto(b),
       ortho: (b) => v.setOrtho(b), only: (n) => { v.only(n); sync(); }, showAll, select: (n) => v.select(n), getState: () => v.getState(), setState: (s) => v.setState(s),
+      preset: (id) => (id ? presets.open(id) : presets.close()), presets: () => presets.list, module: (m) => (m ? modules?.open(m.id || m, m.state) : leave()), modules: () => modules?.available().map((m) => m.id) || [],
       selection: () => v.selection, measure: () => measureNow().rows,
       snapshot: async (opt) => { motion?.stop(); const s = await snapshot(v, opt || {}); return { width: s.width, height: s.height, pxPerUnit: s.pxPerUnit, png: await s.blob.arrayBuffer(), ids: s.ids && s.ids.buffer }; } };
     if (allowed[c.do]) { try { reply(await allowed[c.do](c.arg)); } catch (err) { reply({ error: err.message }); } }
   });
 
   v.theme();                           // now that the view is in the page, its colours can be read
-  const app = { viewer: v, motion, cube, undoVis, open, live, snapshot: (opt) => snapshot(v, opt), show, toggleShot, applyView, measure: measureNow, sketchMode, sketch: null };
+  const app = { viewer: v, modules, presets, motion, cube, undoVis, open, live, snapshot: (opt) => snapshot(v, opt), show, toggleShot, applyView, measure: measureNow, sketchMode, sketch: null };
   if (o.src) { open(o.src).then(() => { if (o.live) live(o.live); }); }
   else if (o.live) live(o.live);
   else if (!o.sketch) fail(ui === 'full' ? 'Drop a .cvz, .json or .stl file here, or open the page with ?src=model.cvz' : 'No model given');

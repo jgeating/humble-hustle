@@ -5,6 +5,7 @@
 //   await v.load(model);  v.view('iso');  v.section({ axis: 'x', at: 0 });  const png = await v.snapshot({ style: 'light' });
 import * as THREE from './three.js';
 import { meshProps } from './measure.js';
+import { matching } from './match.js';
 
 const V3 = THREE.Vector3, PI = Math.PI;
 const FOV = 30 * PI / 180;
@@ -234,7 +235,24 @@ export function createViewer(host, opts = {}) {
   };
   // opaque: each segment is its own quad, and half-transparent ones would darken where neighbours overlap (dotted lines)
   const edgeMat = lineMat({ transparent: false }), softMat = lineMat({ transparent: false });
-  const lineMats = [edgeMat, softMat];      // their width is in device pixels: set on resize
+  const WIDTH = new Map(), lineMats = [edgeMat, softMat];      // their width is in device pixels: set on resize
+  // Ghosts (v.ghost: presets, modules): everything round what matters as one faint sheet of glass. All ghosts first write
+  // depth only, then the nearest surface is drawn once, clearer face-on and denser where it turns away (so shapes read),
+  // then their edges, hidden lines hidden. A stencil bit lets every pixel take one coat of each, so a hundred nested parts
+  // are no darker than one, and the solid parts behind show through at full strength.
+  const once = (bit, o) => Object.assign(o, { stencilWrite: true, stencilRef: bit, stencilFuncMask: bit, stencilWriteMask: bit, stencilFunc: THREE.NotEqualStencilFunc,
+    stencilFail: THREE.KeepStencilOp, stencilZFail: THREE.KeepStencilOp, stencilZPass: THREE.ReplaceStencilOp });
+  const ghostCol = new THREE.Color('#4c5c62'), ghostMats = new Map();
+  function glass(op) {
+    const key = op.toFixed(3); let m = ghostMats.get(key); if (m) return m;
+    const make = (o) => { const g = std({ color: '#ffffff', transparent: true, ...o }), base = g.onBeforeCompile; g.customProgramCacheKey = () => 'cv-glass';
+      g.onBeforeCompile = (sh) => { base(sh); Object.assign(sh.uniforms, { gOp: { value: op }, gCol: { value: ghostCol } });
+        sh.fragmentShader = 'uniform float gOp; uniform vec3 gCol;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `{ float turn = 1.0 - abs( dot( normalize( vViewPosition ), normal ) );
+          outgoingLight = gCol; diffuseColor.a = gOp * ( 0.55 + 3.2 * turn * turn * turn ); }
+        #include <opaque_fragment>`); }; return g; };
+    m = { pre: make({ colorWrite: false, depthWrite: true }), face: once(0x40, make({ depthWrite: false })), line: once(0x80, lineMat({ color: ghostCol, opacity: Math.min(0.75, 0.06 + 3 * op) })) };
+    lineMats.push(m.line); WIDTH.set(m.line, 0.9); m.line.resolution.copy(edgeMat.resolution); m.line.linewidth = 0.9 * dpr(); ghostMats.set(key, m); return m;
+  }
   const addMat = std({ color: 0x2fb35a }), delMat = std({ color: 0xe0403a, transparent: true, opacity: 0.3, depthWrite: false });
   // Section: stencil passes mark where the cut goes through a solid, a plane fills it in the part's colour, and the
   // true outline of the cut is drawn black.
@@ -243,8 +261,8 @@ export function createViewer(host, opts = {}) {
   const stBack = stencil(THREE.BackSide, THREE.IncrementWrapStencilOp), stFront = stencil(THREE.FrontSide, THREE.DecrementWrapStencilOp);
   let capGeom = new THREE.PlaneGeometry(1, 1);
   const cutMat = lineMat({ transparent: false, depthWrite: true, clippingPlanes: [] }); lineMats.push(cutMat);
-  const cutLines = new THREE.LineSegments2(new THREE.LineSegmentsGeometry(), cutMat);
-  cutLines.renderOrder = 1e7; cutLines.frustumCulled = false; cutLines.visible = false; scene.add(cutLines);
+  const cutLines = new THREE.LineSegments2(new THREE.LineSegmentsGeometry(), cutMat), cutFaint = new THREE.LineSegments2(new THREE.LineSegmentsGeometry(), softMat);      // cutFaint: where the cut goes through ghosts
+  for (const c of [cutLines, cutFaint]) { c.renderOrder = 1e7; c.frustumCulled = false; c.visible = false; scene.add(c); }
   // what the pointer is over and what is selected, drawn over the part (Onshape's pre-highlight and selection colours)
   const markRoot = new THREE.Group(); scene.add(markRoot);
   const markMat = (c, o) => std({ color: c, emissive: c, emissiveIntensity: 0.35, transparent: true, opacity: o, depthWrite: false, polygonOffsetUnits: -4 });
@@ -269,7 +287,7 @@ export function createViewer(host, opts = {}) {
   function theme() {
     const css = getComputedStyle(host), get = (n, d) => css.getPropertyValue(n).trim() || d;
     scene.background = new THREE.Color(opts.background || get('--cv-view', '#dfe3e8'));
-    edgeMat.color.set(get('--cv-edge', '#2b3033')); softMat.color.set(get('--cv-soft-edge', '#9aa3a8')); cutMat.color.set(get('--cv-cut', '#000000')); tint();
+    edgeMat.color.set(get('--cv-edge', '#2b3033')); softMat.color.set(get('--cv-soft-edge', '#9aa3a8')); cutMat.color.set(get('--cv-cut', '#000000')); ghostCol.set(lum(scene.background) < 0.25 ? '#b4c6cc' : '#43535a'); for (const m of ghostMats.values()) m.line.color.copy(ghostCol); tint(); emit('theme');
   }
   // Near-black parts on a dark background: drawn as a mid grey of the same hue, darker parts still darker, so their
   // shape and outlines can be read. Colours from LIFT up are as in the file, and so is everything on a light background,
@@ -281,7 +299,7 @@ export function createViewer(host, opts = {}) {
   }
   function tint() {
     const dark = lum(scene.background) < 0.25;
-    for (const it of items) { it.sm.color.copy(shade(it.p.c, dark)); it.capMat.color.copy(shade(it.p.c, dark && !S.photo)).multiplyScalar(0.92); if (S.photo) it.capMat.color.convertSRGBToLinear(); }
+    for (const it of items) { it.sm.color.copy(shade(it.p.c, dark)); if (it.vc) it.vcM.color.copy(shade(it.vc, dark)); it.capMat.color.copy(shade(it.vc || it.p.c, dark && !S.photo)).multiplyScalar(0.92); if (S.photo) it.capMat.color.convertSRGBToLinear(); }
     dirty = true;
   }
 
@@ -320,6 +338,9 @@ export function createViewer(host, opts = {}) {
 
   // ---- camera: free orbit about the target as in a CAD package. Its orientation is a quaternion with no fixed up:
   // a drag turns it about the screen's own axes; a drag in the rim band (or Alt-drag) spins it about the page axis.
+  // What covers the view's edges (a module's panel, px): the model is centred and fitted in what is left.
+  const inset = { l: 0, r: 0, t: 0, b: 0 };
+  function setInset(o = {}) { Object.assign(inset, { l: 0, r: 0, t: 0, b: 0 }, o); place(); }
   function place() {
     const w = host.clientWidth || 1, h = host.clientHeight || 1, asp = w / h;
     const dir = new V3(0, 0, 1).applyQuaternion(cam.q), half = cam.dist * Math.tan(FOV / 2), R = cam.R * (1 + 1.3 * S.explode) * (posed() ? 2 : 1);     // exploded or posed parts reach further
@@ -331,6 +352,7 @@ export function createViewer(host, opts = {}) {
     const zc = D + dir.dot(new V3().subVectors(cam.target, cam.C));
     if (S.ortho) Object.assign(ocam, { left: -half * asp, right: half * asp, top: half, bottom: -half, near: Math.max(0.01, zc - 3 * R), far: zc + 4 * R });
     else Object.assign(pcam, { aspect: asp, near: zc > 3.2 * R ? zc - 3 * R : Math.max(0.05, Math.min(D, Math.max(zc, 0)) / 300), far: zc + 4 * R });
+    if (inset.r || inset.l || inset.t || inset.b) camera.setViewOffset(w, h, (inset.r - inset.l) / 2, (inset.b - inset.t) / 2, w, h); else if (camera.view) camera.clearViewOffset();
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     const px = 3 * 2 * Math.tan(FOV / 2) / h;                 // three pixels, per unit of depth
     lineBias.value = S.ortho ? px * cam.dist : 0; lineK.value = S.ortho ? 0 : px; lineHi.value = Math.min(0.004 * R, lineMax);
@@ -356,7 +378,7 @@ export function createViewer(host, opts = {}) {
       const nd = Math.min(Math.max(cam.dist * f, cam.R * 0.002), cam.R * 30), k = nd / cam.dist;
       cam.target.sub(at).multiplyScalar(k).add(at); cam.dist = nd; place(); return;
     }
-    const r = canvas.getBoundingClientRect(), cx = (px ?? r.left + r.width / 2) - r.left - r.width / 2, cy = (py ?? r.top + r.height / 2) - r.top - r.height / 2;
+    const r = canvas.getBoundingClientRect(), mx = r.left + (r.width + inset.l - inset.r) / 2, my = r.top + (r.height + inset.t - inset.b) / 2, cx = (px ?? mx) - mx, cy = (py ?? my) - my;
     const nd = Math.min(Math.max(cam.dist * f, cam.R * 0.01), cam.R * 30), k = 1 - nd / cam.dist, s = perPixel();
     cam.target.addScaledVector(col(0), cx * s * k).addScaledVector(col(1), -cy * s * k); cam.dist = nd; place();
   }
@@ -393,17 +415,19 @@ export function createViewer(host, opts = {}) {
     const [back, kb] = near(new V3().setFromMatrixColumn(m, 2), -1), [up] = near(new V3().setFromMatrixColumn(m, 1), kb);
     basis(new V3().crossVectors(up, back), up, back); place();
   }
-  function fitBox() {
-    box.makeEmpty(); for (const it of items) if (it.holder.visible) box.expandByObject(it.holder);
+  // fit everything shown, or only some parts (numbers or patterns)
+  function fitBox(only) {
+    const some = only ? new Set(match(only)) : null; root.updateMatrixWorld(true);
+    box.makeEmpty(); for (const it of items) if (it.holder.visible && (!some || some.has(it.k))) box.expandByObject(it.mesh);
     if (box.isEmpty()) box.setFromObject(root);
     if (box.isEmpty()) box.set(new V3(-50, -50, -50), new V3(50, 50, 50));
     cam.target.copy(box.getCenter(new V3()));     // cam.C and cam.R stay the whole model's: they set the clip planes
     // the box's corners as seen from this direction: fit their spread across and up the screen, with a margin
-    const asp = (host.clientWidth || 1) / (host.clientHeight || 1), m = new THREE.Matrix4().makeRotationFromQuaternion(cam.q);
+    const H = host.clientHeight || 1, fw = Math.max(80, (host.clientWidth || 1) - inset.l - inset.r), fh = Math.max(80, H - inset.t - inset.b), asp = fw / fh, m = new THREE.Matrix4().makeRotationFromQuaternion(cam.q);
     const rx = new V3().setFromMatrixColumn(m, 0), ry = new V3().setFromMatrixColumn(m, 1), rz = new V3().setFromMatrixColumn(m, 2);
     // parallel: the widest corner sets the half-height; perspective: each corner must be inside the cone from where
     // the eye is, nearer corners needing more room (|y| <= (D - z) tan(fov / 2))
-    const tan = Math.tan(FOV / 2), M = 1.08, c = new V3(); let D = 0;
+    const tan = Math.tan(FOV / 2) * fh / H, M = 1.08, c = new V3(); let D = 0;
     for (let i = 0; i < 8; i++) {
       c.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(cam.target);
       const spread = Math.max(Math.abs(c.dot(ry)), Math.abs(c.dot(rx)) / asp) * M;
@@ -411,6 +435,10 @@ export function createViewer(host, opts = {}) {
     }
     cam.dist = Math.max(D, 1e-3); place();
   }
+  // the size of the view that no panel covers, px; how much of the model fits across its shorter side, and the camera set so
+  const freeSize = () => [Math.max(80, (host.clientWidth || 1) - inset.l - inset.r), Math.max(80, (host.clientHeight || 1) - inset.t - inset.b)];
+  const spanNow = () => Math.min(...freeSize()) * perPixel();
+  function frameAt(p, span) { cam.target.set(...p); cam.dist *= span / spanNow(); place(); }
   // Look square at the cut from the side that was cut away, in parallel projection.
   let beforeCut = null, cutQ = null;       // the camera before the section, and how faceCut turned it
   function faceCut(refit = false) {
@@ -434,10 +462,11 @@ export function createViewer(host, opts = {}) {
     // kinematic bodies (FORMAT.md, Kinematics): parents before children; each turns about its joint from its pose in the file
     bodies = []; const byName = new Map();
     for (const b of m.bodies || []) {
-      const j = b.joint || null, B = { n: b.n, parent: byName.get(b.parent) || null, joint: j, q: j ? j.home ?? 0 : 0, M: new THREE.Matrix4(), kids: [] };
+      const j = b.joint || null, B = { n: b.n, N: null, parent: byName.get(b.parent) || null, joint: j, q: j ? j.home ?? 0 : 0, M: new THREE.Matrix4(), kids: [] };
       if (j) { B.o = new V3(...j.o); B.d = new V3(...j.d).normalize(); }
       bodies.push(B); byName.set(b.n, B); B.parent?.kids.push(B);
     }
+    clearModuleLook(false);
     m.parts.forEach((p, k) => {
       const key = p.c + '|' + p.a, sm = mats[key] || (mats[key] = std({ color: p.c, transparent: p.a < 1, opacity: p.a, depthWrite: p.a >= 1 }));
       const holder = new THREE.Group(), inner = new THREE.Group(), g = G[p.m];
@@ -492,10 +521,11 @@ export function createViewer(host, opts = {}) {
   function poseBodies() {
     for (const b of bodies) {
       b.M.copy(b.parent ? b.parent.M : tM.identity());
-      if (!b.joint) continue;
+      if (!b.joint) { if (b.N) b.M.multiply(b.N); continue; }
       const dq = b.q - (b.joint.home ?? 0);
       if (b.joint.type === 'slide') b.M.multiply(rM.makeTranslation(b.d.x * dq, b.d.y * dq, b.d.z * dq));
       else b.M.multiply(rM.makeTranslation(b.o.x, b.o.y, b.o.z)).multiply(tM.makeRotationAxis(b.d, dq * Math.PI / 180)).multiply(rM.makeTranslation(-b.o.x, -b.o.y, -b.o.z));
+      if (b.N) b.M.multiply(b.N);
     }
   }
   const posed = () => bodies.some((b) => b.joint && b.q !== (b.joint.home ?? 0));
@@ -515,6 +545,60 @@ export function createViewer(host, opts = {}) {
     moving = true; try { poseBodies(); apply(); if (was !== posed()) place(); } finally { moving = false; } emit('pose', null);
   }
 
+  // ---- what presets and modules use (MODULES.md): parts by pattern, ghosts, colours by value, small extra movements, layers
+  const pathOf = (it) => (it.p.g ? it.p.g + '/' : '') + it.p.n;
+  function match(pats) {
+    if (pats === undefined || pats === null) return [];
+    const list = [].concat(pats), nums = list.filter((x) => typeof x === 'number'), pat = list.filter((x) => typeof x === 'string'), hit = pat.length ? matching(pat) : null, set = new Set(nums);
+    return items.filter((it) => set.has(it.k) || (hit && hit(pathOf(it), it.label ? (it.p.g ? it.p.g + '/' : '') + it.label : ''))).map((it) => it.k);
+  }
+  // everything `pats` names goes see-through except `except`; it replaces the ghosts there were
+  function ghost(pats, op = 0.08, except) {
+    const g = new Set(match(pats)); for (const k of match(except)) g.delete(k);
+    for (const it of items) it.gh = g.has(it.k) ? Math.max(0.005, +op || 0.08) : 0; apply(); drawMarks(); return [...g];
+  }
+  function unghost() { if (items.some((it) => it.gh)) { for (const it of items) it.gh = 0; apply(); drawMarks(); } }
+  // {part number or pattern: css colour}; null puts the parts' own colours back
+  function setPartColor(map) {
+    const now = new Map(); for (const [key, c] of Object.entries(map || {})) for (const k of match(/^\d+$/.test(key) ? +key : key)) now.set(k, c);
+    for (const it of items) { it.vc = now.get(it.k) || ''; if (it.vc && !it.vcM) it.vcM = std({ color: it.vc, metalness: 0.05, roughness: 0.6 }); }
+    tint(); apply();
+  }
+  // {body name: Matrix4 or 16 numbers row by row}: moved a little more, in model coordinates at the pose of the file, after the
+  // joint and before the bodies that hang from it (they come along). Replaces what was set; null: none.
+  function setBodyNudge(map) {
+    for (const b of bodies) { const m = map?.[b.n]; b.N = m ? (m.isMatrix4 ? m.clone() : new THREE.Matrix4().set(...m)) : null; }
+    const was = moving; moving = true; try { poseBodies(); apply(); } finally { moving = was; }
+  }
+  // extra things in the scene. on: a part number or a body name it moves with (then in the part's mesh coordinates, or in
+  // model coordinates at the file's pose). remove() takes it out and frees its shapes and materials (keep: true: not).
+  const layers = new Map(), layerRoot = new THREE.Group(); scene.add(layerRoot);
+  function addLayer(o, { on, keep = false } = {}) {
+    const body = typeof on === 'string' ? bodies.find((b) => b.n === on) : null; let holder = layerRoot;
+    if (typeof on === 'string' && !body) console.warn(`cadview: addLayer: no body "${on}"`);
+    if (typeof on === 'number' && items[on]) holder = items[on].inner; else if (body) { holder = new THREE.Group(); holder.matrixAutoUpdate = false; holder.matrix.copy(body.M); layerRoot.add(holder); }
+    holder.add(o); layers.set(o, { body, holder }); dirty = true;
+    return () => { if (!layers.delete(o)) return; holder.remove(o); if (body) layerRoot.remove(holder); dirty = true;
+      if (!keep) o.traverse((x) => { if (x.geometry && !items.some((it) => it.g.geom === x.geometry)) x.geometry.dispose(); [].concat(x.material || []).forEach((m) => m.dispose()); }); };
+  }
+  function clearLayers() { for (const o of [...layers.keys()]) { const { body, holder } = layers.get(o); holder.remove(o); if (body) layerRoot.remove(holder); layers.delete(o); } dirty = true; }
+  // back to the model's own look: no colours, movements or layers of a module
+  function clearModuleLook(draw = true) { clearLayers(); if (!draw) return; for (const b of bodies) b.N = null; for (const it of items) it.vc = ''; tint(); poseBodies(); apply(); }
+  // draw something without a module's colours, movements and layers, then put them back (the pictures in menus)
+  function plainly(fn) {
+    const c = items.map((it) => it.vc), n = bodies.map((b) => b.N), vis = [...layers.keys()].map((o) => [o, o.visible]);
+    for (const it of items) it.vc = ''; for (const b of bodies) b.N = null; for (const [o] of vis) o.visible = false; tint(); poseBodies();
+    try { return fn(); } finally { items.forEach((it, i) => { it.vc = c[i]; }); bodies.forEach((b, i) => { b.N = n[i]; }); for (const [o, x] of vis) o.visible = x; tint(); poseBodies(); apply(); }
+  }
+  // fn(seconds since the last one) on every frame of the screen; the view is drawn again when it returns true
+  const ticks = new Set(); let tickAt = 0, tickRaf = 0;
+  function onFrame(fn) {
+    ticks.add(fn);
+    const go = (t) => { tickRaf = 0; if (disposed || !ticks.size) return; const dt = Math.min(0.1, Math.max(0, (t - tickAt) / 1000)); tickAt = t; for (const f of [...ticks]) if (f(dt) === true) dirty = true; tickRaf = requestAnimationFrame(go); };
+    if (!tickRaf) { tickAt = performance.now(); tickRaf = requestAnimationFrame(go); }
+    return () => ticks.delete(fn);
+  }
+
   // See-through (Onshape's Shift+T, and the parts round an isolated one): the part's own material, faint, no edges,
   // and clicks go through it to what is behind, as in Onshape.
   // Two sides of the scene, as in 3DEXPERIENCE: the shown parts, or (S.under, "upside down") the hidden ones. it.on is
@@ -524,7 +608,7 @@ export function createViewer(host, opts = {}) {
   // through, the next step the part behind it; wheel down brings the last one back. Letting go of Alt or moving onto
   // empty background ends it. It is only a look: it.vg is in no state, tree or undo list.
   let vgs = [], vgMat = new Map();
-  const solid = (it) => shown(it) && !it.see && !it.vg;
+  const solid = (it) => shown(it) && !it.see && !it.vg && !it.gh;
   function ghostMat(it) {
     let m = vgMat.get(it.mat); if (!m) { m = it.mat.clone(); Object.assign(m, { transparent: true, opacity: 0.07, depthWrite: false }); vgMat.set(it.mat, m); } return m;
   }
@@ -573,14 +657,19 @@ export function createViewer(host, opts = {}) {
     for (const it of items) {
       explodeOffset(it, S.explode, it.off); it.holder.matrix.makeTranslation(it.off.x, it.off.y, it.off.z); if (it.body) it.holder.matrix.premultiply(it.body.M);
       it.holder.matrixWorldNeedsUpdate = true; it.holder.visible = shown(it);
-      it.mesh.material = it.vg ? ghostMat(it) : it.see ? seeMat(it) : resultOn(it) ? resMat(limitOf(it)) : it.mat;
-      it.line.visible = S.edges && !S.photo && it.p.a >= 1 && !it.see && !it.vg && !(S.bend && resultOn(it)); if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent;
-      it.sb.visible = it.sf.visible = cutting; it.cap.visible = cutting && solid(it);
+      const G = it.gh && !it.vg ? glass(it.gh) : null;
+      it.mesh.material = it.vg ? ghostMat(it) : G ? G.face : it.see ? seeMat(it) : it.vc ? it.vcM : resultOn(it) ? resMat(limitOf(it)) : it.mat;
+      if (G && !it.gp) { it.gp = new THREE.Mesh(it.g.geom, G.pre); it.gp.renderOrder = 20; it.inner.add(it.gp); }
+      if (it.gp) { it.gp.visible = !!G; if (G) it.gp.material = G.pre; }
+      it.mesh.renderOrder = G ? 21 : it.p.a < 1 ? 2 : 0; it.line.material = G ? G.line : edgeMat; it.line.renderOrder = G ? 22 : 1;
+      it.line.visible = G ? !S.photo : S.edges && !S.photo && it.p.a >= 1 && !it.see && !it.vg && !(S.bend && resultOn(it)); if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent && !G;
+      it.sb.visible = it.sf.visible = cutting && solid(it); it.cap.visible = cutting && solid(it);
     }
+    for (const { body, holder } of layers.values()) if (body) { holder.matrix.copy(body.M); holder.matrixWorldNeedsUpdate = true; }
     if (sel.some((r) => !shown(items[r.k])) || (hov && !shown(items[hov.k]))) { sel = sel.filter((r) => shown(items[r.k])); if (hov && !shown(items[hov.k])) hov = null; drawMarks(); emit('selection', sel); }
     const drawn = new Map(items.map((it) => [it.p.n, shown(it)]));
     for (const g of ghostRoot.children) { g.visible = drawn.has(g.userData.n) ? drawn.get(g.userData.n) : !S.under; }
-    if (!cutting) { clip.normal.set(0, 0, -1); clip.constant = 1e9; cutLines.visible = false; }
+    if (!cutting) { clip.normal.set(0, 0, -1); clip.constant = 1e9; cutLines.visible = cutFaint.visible = false; }
     else {
       root.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(root), n = S.normal; let lo = Infinity, hi = -Infinity;
       for (let i = 0; i < 8; i++) { const q = n.x * (i & 1 ? b.max.x : b.min.x) + n.y * (i & 2 ? b.max.y : b.min.y) + n.z * (i & 4 ? b.max.z : b.min.z); lo = Math.min(lo, q); hi = Math.max(hi, q); }
@@ -598,12 +687,16 @@ export function createViewer(host, opts = {}) {
 
   // The true outline of the cut: every triangle the plane crosses gives one segment.
   function outline(v) {
-    const n = S.normal, nx = n.x, ny = n.y, nz = n.z; let out = new Float32Array(1 << 16), k = 0;
+    const put = (o, segs) => { o.geometry.dispose(); o.geometry = lines(segs.slice()); o.visible = S.axis !== 'off' && segs.length > 0; };
+    cutSegs = outlineOf(v, (it) => shown(it) && !it.gh); put(cutLines, cutSegs); put(cutFaint, items.some((it) => it.gh) ? outlineOf(v, (it) => shown(it) && it.gh) : new Float32Array(0)); dirty = true;
+  }
+  function outlineOf(v, which) {
+    const n = S.normal; let out = new Float32Array(1 << 16), k = 0;
     const put = (P, i, j, di, dj, o) => { const t = di / (di - dj);
       out[k++] = P[i] + (P[j] - P[i]) * t + o.x; out[k++] = P[i + 1] + (P[j + 1] - P[i + 1]) * t + o.y; out[k++] = P[i + 2] + (P[j + 2] - P[i + 2]) * t + o.z; };
     const Mi = new THREE.Matrix4(), nl = new V3();
     for (const it of items) {
-      if (!shown(it)) continue;
+      if (!which(it)) continue;
       // the plane in the part's own frame (pose and explode undone), the points found carried back by the same matrix
       const H = it.holder.matrix; Mi.copy(H).invert(); nl.copy(n).transformDirection(Mi);
       const nx = nl.x, ny = nl.y, nz = nl.z, t = new V3().setFromMatrixPosition(H), from = k;
@@ -617,7 +710,7 @@ export function createViewer(host, opts = {}) {
       }
       if (!H.equals(IDENT)) for (let i = from; i < k; i += 3) { q5.set(out[i], out[i + 1], out[i + 2]).applyMatrix4(H); out[i] = q5.x; out[i + 1] = q5.y; out[i + 2] = q5.z; }
     }
-    cutLines.geometry.dispose(); cutLines.geometry = lines(out.slice(0, k)); cutLines.visible = S.axis !== 'off' && k > 0; cutSegs = out.subarray(0, k); dirty = true;
+    return out.subarray(0, k);
   }
 
   // Turning a section off goes back to the camera from before it, unless you have turned the model since: then the view is yours.
@@ -738,7 +831,7 @@ export function createViewer(host, opts = {}) {
 
   // Highlights: a copy of the face's triangles or the edge's segments, drawn over the part and moving with it.
   function markOf(ref, hover) {
-    const it = items[ref.k]; if (!shown(it) || it.vg) return null;
+    const it = items[ref.k]; if (!shown(it) || it.vg || it.gh) return null;
     if (ref.kind === 'part') { const o = new THREE.Mesh(it.g.geom, hover ? hovFace : selFace); o.renderOrder = 5; return [it, o]; }
     if (ref.kind === 'face') {
       const f = facesOf(it.src).list[ref.i]; if (!f) return null;
@@ -761,7 +854,7 @@ export function createViewer(host, opts = {}) {
     // a picked face, edge or corner lights its whole part faintly, and the face itself strongly: the part is what is
     // selected, the face is what measuring uses
     const whole = new Set(sel.filter((r) => r.kind !== 'part').map((r) => r.k)); for (const r of sel) if (r.kind === 'part') whole.delete(r.k);
-    for (const k of whole) { const it = items[k]; if (shown(it) && !it.vg && !resultOn(it)) { const o = new THREE.Mesh(it.g.geom, selPart); o.renderOrder = 4; it.inner.add(o); marks.push(o); } }
+    for (const k of whole) { const it = items[k]; if (shown(it) && !it.vg && !it.gh && !resultOn(it)) { const o = new THREE.Mesh(it.g.geom, selPart); o.renderOrder = 4; it.inner.add(o); marks.push(o); } }
     // on a part coloured by a simulation nothing washes over the colours while the pointer only passes
     for (const [r, h] of [...sel.map((r) => [r, false]), ...(hov && !(hov.kind === 'face' && resultOn(items[hov.k])) && !sel.some((s) => sameRef(s, hov)) ? [[hov, true]] : [])]) {
       const m = markOf(r, h); if (m) { m[0].inner.add(m[1]); marks.push(m[1]); }
@@ -921,7 +1014,7 @@ export function createViewer(host, opts = {}) {
   }, { passive: false });
   canvas.addEventListener('dblclick', () => { if (S.axis !== 'off') { S.flip = !S.flip; apply(); faceCut(); } });
 
-  const WIDTH = new Map([[edgeMat, 1.1], [softMat, 1], [cutMat, 1.8], [selEdge, 3], [hovEdge, 2.5]]);
+  for (const [m, w] of [[edgeMat, 1.1], [softMat, 1], [cutMat, 1.8], [selEdge, 3], [hovEdge, 2.5]]) WIDTH.set(m, w);
   const resize = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false);
     const r = renderer.getDrawingBufferSize(new THREE.Vector2()); for (const m of lineMats) { m.resolution.copy(r); m.linewidth = (WIDTH.get(m) || 1) * dpr(); } place(); };
   const ro = new ResizeObserver(resize); ro.observe(host);
@@ -930,10 +1023,11 @@ export function createViewer(host, opts = {}) {
 
   // ---- view state, for links and resets
   const r4 = (x) => +x.toFixed(4);
+  const ghostState = () => { const by = new Map(); for (const it of items) if (it.gh) by.set(it.gh, [...(by.get(it.gh) || []), it.k]); return by.size ? [...by] : undefined; };      // [[opacity, [parts]]]
   function getState() {
     return { q: cam.q.toArray().map(r4), t: cam.target.toArray().map(r4), d: r4(cam.dist), o: S.ortho ? 1 : 0, e: S.edges ? 1 : 0, te: S.tangent ? 1 : 0, ph: S.photo ? 1 : 0,
       r: model?.results?.length ? S.result : undefined, x: r4(S.explode), s: S.axis === 'off' ? null : { n: S.normal.toArray().map(r4), at: r4(S.at), f: S.flip ? 1 : 0, p: S.preset },
-      hide: items.filter((it) => !it.on).map((it) => it.k), see: items.filter((it) => it.see).map((it) => it.k),
+      hide: items.filter((it) => !it.on).map((it) => it.k), see: items.filter((it) => it.see).map((it) => it.k), gh: ghostState(),
       pose: posed() ? Object.fromEntries(bodies.filter((b) => b.joint).map((b) => [b.n, r4(b.q)])) : undefined };
   }
   function setState(s) {
@@ -943,6 +1037,7 @@ export function createViewer(host, opts = {}) {
     if (s.o !== undefined) S.ortho = !!s.o; if (s.e !== undefined) S.edges = !!s.e; if (s.te !== undefined) S.tangent = !!s.te; if (s.x !== undefined) S.explode = s.x;
     if (s.hide) { const h = new Set(s.hide); for (const it of items) it.on = !h.has(it.k); }
     if (s.see) { const h = new Set(s.see); for (const it of items) it.see = h.has(it.k); }
+    for (const it of items) it.gh = 0; for (const [op, ks] of s.gh || []) for (const k of ks) if (items[k]) items[k].gh = op;
     for (const b of bodies) if (b.joint) b.q = s.pose?.[b.n] ?? b.joint.home ?? 0; poseBodies();
     if (s.r !== undefined && s.r !== S.result) setResult(s.r);
     if (s.s) { S.normal.fromArray(s.s.n); S.axis = 'n'; S.at = s.s.at; S.flip = !!s.s.f; S.preset = s.s.p ?? -1; } else if (s.s === null) S.axis = 'off';
@@ -952,7 +1047,7 @@ export function createViewer(host, opts = {}) {
 
   const api = {
     THREE, renderer, scene, canvas, host, get camera() { return camera; }, get model() { return model; }, get items() { return items; },
-    state: S, cam, clip, cutLines, get cutRange() { return cutRange; }, edgeMat,
+    state: S, cam, clip, cutLines, cutFaint, get cutRange() { return cutRange; }, edgeMat,
     load(m, o = {}) { build(m, !!o.keepView); },
     view, fit: fitBox, snap, turn, roll, pan, zoom, faceCut, section, preset, place, tint,
     get beforeCut() { return beforeCut; }, set beforeCut(b) { beforeCut = b; },
@@ -971,6 +1066,7 @@ export function createViewer(host, opts = {}) {
     get hovered() { return hov; },
     get bodies() { return bodies; },
     get joints() { return bodies.filter((b) => b.joint).map((b) => ({ n: b.joint.n || b.n, body: b.n, q: b.q, lo: b.joint.lo ?? -180, hi: b.joint.hi ?? 180, home: b.joint.home ?? 0, type: b.joint.type || 'turn' })); },
+    match, pathOf, ghost, unghost, setPartColor, setBodyNudge, addLayer, clearModuleLook, plainly, onFrame, setInset, get inset() { return { ...inset }; }, get layers() { return [...layers.keys()]; }, standard: std, lookFrom, freeSize, spanNow, frameAt,
     setPose, get moving() { return moving; },
     setJoint, resetPose() { for (const b of bodies) if (b.joint) b.q = b.joint.home ?? 0; poseBodies(); apply(); place(); emit('pose', null); },
     zoomBox(on = true) { boxArmed = !!on; host.classList.toggle('cv-boxing', boxArmed); },

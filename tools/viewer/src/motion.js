@@ -55,6 +55,6 @@ export function motionBar({ v, view, host, el, btn, ibtn, press, compact }) {
       if (list.length) { const same = list.find((x) => x.n === was); choose(same || list[0]); if (same && at !== null) { step(at); if (run) start(); } }
       draw();
     },
-    toggle, start, stop, get playing() { return playing; }, get motions() { return list; }, get at() { return u; }, seek(x) { stop(); if (cur) { step(x); draw(); } },
+    toggle, start, stop, play(m) { stop(); choose(m); start(); }, get playing() { return playing; }, get motions() { return list; }, get at() { return u; }, seek(x) { stop(); if (cur) { step(x); draw(); } },
   };
 }

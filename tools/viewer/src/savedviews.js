@@ -12,12 +12,12 @@ export function savedViews(v) {
 
   // the view on screen, parts by name
   function now() {
-    const s = v.getState(), names = (ks) => ks.map((k) => keyOf(v.items[k])); const { hide, see, ...rest } = s;
-    return { ...rest, hide: names(hide), see: names(see) };
+    const s = v.getState(), names = (ks) => ks.map((k) => keyOf(v.items[k])); const { hide, see, gh, ...rest } = s;
+    return { ...rest, hide: names(hide), see: names(see), gh: gh && gh.map(([op, ks]) => [op, names(ks)]) };
   }
   function apply(s) {
     const at = new Map(v.items.map((it) => [keyOf(it), it.k])), nums = (l) => (l || []).map((n) => at.get(n)).filter((k) => k !== undefined);
-    v.setState({ ...s, x: s.x || 0, s: s.s || null, hide: nums(s.hide), see: nums(s.see) });
+    v.setState({ ...s, x: s.x || 0, s: s.s || null, hide: nums(s.hide), see: nums(s.see), gh: (s.gh || []).map(([op, l]) => [op, nums(l)]) });
   }
   // the suggestions: functions, since they are fitted to the window they open in
   function suggested() {
@@ -29,9 +29,9 @@ export function savedViews(v) {
     return out;
   }
   // a small picture of a view that is not on screen: go there, draw, come back, all before the browser paints
-  function picture(go, w = 132, h = 88) {
+  function picture(go, w = 132, h = 88, close = true) {
     const was = v.getState(), cut = v.beforeCut;
-    try { go(); return shoot(w, h, true); } finally { v.setState(was); v.beforeCut = cut; v.renderNow(); }
+    try { go(); return shoot(w, h, close); } finally { v.setState(was); v.beforeCut = cut; v.renderNow(); }
   }
   // close: crop to what is drawn, so the model fills the picture; else the view as it is on screen, its middle
   function shoot(w = 132, h = 88, close = false) {

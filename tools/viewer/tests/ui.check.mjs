@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright-core';
 
+const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;        // one group of checks: explain
 const LIVE = process.argv.includes('--live') ? process.argv[process.argv.indexOf('--live') + 1] : null;
 function accessHeaders() {
   const kc = (a) => { try { return execFileSync('security', ['find-generic-password', '-s', 'humblehustle-lab-access', '-a', a, '-w'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
@@ -615,13 +616,36 @@ async function fullScreen() {
   await ctx.close();
 }
 
+// modules, presets and the wiring view (MODULES.md), on the made-up arm
+const DEMO = 'index.html?src=examples/arm-demo.json&mode=';
+async function demo(tag, fn, { size = [1280, 800], mode = 'public', hash = '', dark = false } = {}) {
+  const ctx = await browser.newContext({ viewport: { width: size[0], height: size[1] }, reducedMotion: 'reduce', colorScheme: dark ? 'dark' : 'light' }), page = await ctx.newPage(), errs = [];
+  page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (/^cadview|could not be opened/.test(m.text())) errs.push(m.text()); });
+  await page.goto(`http://127.0.0.1:${PORT}/${DEMO}${mode}${hash}`); await page.waitForFunction(() => window.cadview?.presets?.list.length); await page.waitForTimeout(250);
+  try { await fn(page); } finally { check(!errs.length, `${tag}: no errors or warnings (${errs.join('; ') || 'none'})`); await ctx.close(); }
+}
+const explainChecks = () => [modulesOpenAndClose()];
+async function modulesOpenAndClose() {
+  await demo('modules', async (page) => {
+    const S = () => page.evaluate(() => JSON.stringify(window.cadview.viewer.getState())), was = await S();
+    for (const id of await page.evaluate(() => window.cadview.modules.available().map((m) => m.id))) {
+      const r = await page.evaluate(async (id) => { const a = window.cadview, ok = await a.modules.open(id); await new Promise((f) => setTimeout(f, 300)); return { ok, text: document.querySelector('.cvm-panel').innerText.length, bad: /undefined|NaN|\bfalse\b/.test(document.querySelector('.cvm-panel').innerText), hash: location.hash }; }, id);
+      await page.waitForTimeout(450); check(r.ok && r.text > 20 && !r.bad, `modules: ${id} opens with a panel`); check((await page.evaluate(() => location.hash)).includes('module=' + id), `modules: ${id} is in the address`);
+      await page.keyboard.press('Escape'); await page.waitForTimeout(80);
+      const left = await page.evaluate(() => { const v = window.cadview.viewer; return { layers: v.layers.length, col: v.items.filter((i) => i.vc).length, gh: v.items.filter((i) => i.gh).length, nudge: v.bodies.filter((b) => b.N).length, panel: !document.querySelector('.cvm-panel').hidden, inset: v.inset.r }; });
+      check((await S()) === was && Object.values(left).every((x) => !x), `modules: ${id} leaves nothing behind (${JSON.stringify(left)})`);
+    }
+  });
+}
+
 try {
   if (LIVE) {
     const up = await fetch('http://127.0.0.1:8779/api/ping').then((r) => r.ok).catch(() => false);
     console.log(`live: ${LIVE}; sketches server on this computer ${up ? 'running' : 'not running'}`);
     await run('live', { width: 2560, height: 1300 }, LIVE, true, { headers: accessHeaders(), expect: up ? 'server' : 'browser' });
     await run('live', { width: 1280, height: 800 }, LIVE, true, { headers: accessHeaders(), expect: up ? 'server' : 'browser' });
-  } else {
+  } else if (ONLY === 'explain') await Promise.all(explainChecks());
+  else {
   const solo = `http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&sketchpad=${DEAD}`;
   // side by side, each in its own browser context; the timed one alone, after them
   await Promise.all([
@@ -643,6 +667,7 @@ try {
     motions(),
     mirroredAndPale(),
     readyMadePage(),
+    ...explainChecks(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);

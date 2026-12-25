@@ -5,6 +5,7 @@
   open model.cvz|.stl|.step  serve one file and reload it when it changes
   convert in.step out.cvz  a STEP or STL file as a .cvz (for the site, or to send)
   page OUT a.cvz b.cvz     a page with the whole viewer and a button per model, ready for a claude.ai artifact
+  presets m.cvz m.presets.json   check the ready-made views that go with a model
   snap model.cvz out.png   a picture without a browser window (see --help of snap)
 """
 from __future__ import annotations
@@ -62,6 +63,8 @@ def main(argv=None):
     g = sub.add_parser("page", help='python -m cadview page OUT a.cvz b.cvz --title "Two designs" --names "First,Second": a page with the whole viewer (cadview/page.py)')
     g.add_argument("out", type=Path); g.add_argument("models", type=Path, nargs="+"); g.add_argument("--title", required=True)
     g.add_argument("--names", default="", help="the models' buttons, comma-separated (default: file names)"); g.add_argument("--about", default="", help="two to four sentences for the page's search text")
+    r = sub.add_parser("presets", help="python -m cadview presets model.cvz model.presets.json: what each preset's patterns match (cadview/presets.py)")
+    r.add_argument("model", type=Path); r.add_argument("file", type=Path)
     p = sub.add_parser("pad", help="python -m cadview pad --root SKETCHES_DIR: keeps the sheets drawn in sketch mode (cadview/sketches.py)")
     p.add_argument("--root", type=Path, required=True, help="the sketches folder: sets.json, agents.json, mail/, shots/")
     p.add_argument("--port", type=int, default=8779)
@@ -91,6 +94,9 @@ def main(argv=None):
     elif a.cmd == "notes":
         from .notes import main as notes
         notes(a.root, a.id, a.reply, a.done, a.by)
+    elif a.cmd == "presets":
+        from .presets import main as presets
+        raise SystemExit(presets(a.model, a.file))
     elif a.cmd == "strokes":
         from .strokes import main as strokes
         strokes(a.rest)
