@@ -681,6 +681,9 @@ async function thermalsPage() {
     const say = () => page.evaluate(() => document.querySelector('.cvt .cvm-say').textContent), tag = `thermals ${size[0]}:`;
     await page.evaluate(() => window.cadview.modules.open('thermals')); const first = await say(); check(/sets the limit.*minutes/.test(first), `${tag} opens on what stops it (${first})`);
     check((await page.locator('.cvt-row.lead').count()) === 1, `${tag} one joint is marked as the limit`);
+    const near = await page.evaluate(() => { const v = window.cadview.viewer, ps = [...document.querySelectorAll('.cv-pin:not([hidden])')].map((d) => { const i = d.firstChild, s = d.lastChild; return { t: s.textContent, x: parseFloat(i.style.left), y: parseFloat(i.style.top), l: s.offsetLeft, u: s.offsetTop, w: s.offsetWidth, h: s.offsetHeight }; });
+      const far = (p, q) => Math.hypot(p.l + p.w / 2 - q.x, p.u + p.h / 2 - q.y); return { n: ps.length, named: ps.every((p) => /^[^:]+: /.test(p.t)), own: ps.every((p) => ps.every((q) => far(p, p) <= far(p, q) + 1)), apart: ps.every((p, i) => ps.every((q, j) => i >= j || p.l + p.w <= q.l || q.l + q.w <= p.l || p.u + p.h <= q.u || q.u + q.h <= p.u)) }; });
+    check(near.n > 0 && near.named && near.own && near.apart, `${tag} every label names its joint, sits nearest its own dot and covers no other (${JSON.stringify(near)})`);
     await page.locator('input[aria-label="Load held"]').fill('0'); check(/for good/.test(await say()), `${tag} with no load it holds for good (${await say()})`);
     await page.locator('input[aria-label="Load held"]').fill('3'); const col = () => page.evaluate(() => window.cadview.viewer.items.map((i) => i.vc || '').join()), hot = await col();
     await page.locator('input[aria-label="Time since cold"]').fill('100'); check((await col()) !== hot, `${tag} the motors change colour with time`);

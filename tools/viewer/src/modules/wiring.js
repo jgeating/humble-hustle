@@ -21,6 +21,8 @@ export function sort(v, config) {
 }
 // "Elbow: motor power 2" is the motor power wire at the elbow: the same name in another place is the same run
 const plain = (n) => { const s = words(n).replace(/^[^:]*:\s*/, '').replace(/[\s#<(]*\d+[>)]*$/, '').trim(); return s ? s[0].toUpperCase() + s.slice(1) : n; };
+// a name as a reader wants it: upper_shoulder reads Upper shoulder
+const tidy = (n) => { const s = n.replace(/_+/g, ' ').trim(); return s ? s[0].toUpperCase() + s.slice(1) : n; };
 const placeOf = (it) => (it.p.g || '').split('/').filter(Boolean).slice(1).pop() || it.listedWith?.n || '';
 
 let s = null;
@@ -44,9 +46,9 @@ export default {
 
     panel.append(s.say = el('p', { class: 'cvm-say' }),
       el('div', { class: 'cvm-key', role: 'group', 'aria-label': 'Show' }, ...KINDS.filter(([k]) => sets[k].size).map(([k, n]) => btn('', `Show or hide the ${n.toLowerCase()}. Double-click: only these`, { label: n, 'data-k': k, onclick: () => { s.on.has(k) ? s.on.delete(k) : s.on.add(k); if (!s.on.size) s.on = new Set(KINDS.map((x) => x[0])); draw(); }, ondblclick: () => { s.on = new Set([k]); draw(); } }))));
-    if (places.length > 1) panel.append(el('h4', { text: 'One place' }), s.where = el('div', { class: 'cvm-chips' }, ...['', ...places].map((p) => btn(p || 'All', null, { 'data-p': p, onclick: () => go(p) }))));
-    if (runs.length) panel.append(el('h4', { text: 'Follow one' }), s.list = el('div', { class: 'cvm-list' }, ...runs.slice(0, 9).map((r) => btn(r.n, null, { onclick: () => follow(s.run === r ? null : r), onpointerenter: () => glow(r), onpointerleave: () => glow(null) }))));
-    panel.append(el('label', { class: 'cv-sl cvm-faint', 'data-tip': 'How much of everything else you see' }, 'The rest', el('input', { type: 'range', min: 0, max: 0.3, step: 0.01, value: s.faint, 'aria-label': 'How much of everything else you see', oninput: (e) => { s.faint = +e.target.value; draw(); } })));
+    if (places.length > 1) panel.append(el('h4', { text: 'One place' }), s.where = el('div', { class: 'cvm-chips' }, ...['', ...places].map((p) => btn(p ? tidy(p) : 'All', null, { 'data-p': p, onclick: () => go(p) }))));
+    if (runs.length > 1) panel.append(el('h4', { text: 'Follow one' }), s.list = el('div', { class: 'cvm-list' }, ...runs.slice(0, 9).map((r) => btn(r.n, null, { onclick: () => follow(s.run === r ? null : r), onpointerenter: () => glow(r), onpointerleave: () => glow(null) }))));
+    panel.append(el('label', { class: 'cv-sl cvm-faint', 'data-tip': 'How much of everything else you see' }, 'Everything else', el('input', { type: 'range', min: 0, max: 0.3, step: 0.01, value: s.faint, 'aria-label': 'How much of everything else you see', oninput: (e) => { s.faint = +e.target.value; draw(); } })));
     for (const b of panel.querySelectorAll('.cvm-key button')) { const [k, n] = KINDS.find((x) => x[0] === b.dataset.k); b.textContent = ''; b.append(el('i'), el('span', { text: n }), el('small', { text: sets[k].size })); }
     ctx.onTheme(() => draw()); ctx.on('hover', (ref) => { if (!ref) glow(null); else if (every.has(ref.k)) glow(runs.find((r) => r.ks.includes(ref.k)) || null); });
     if (state.place) go(state.place); else draw();
