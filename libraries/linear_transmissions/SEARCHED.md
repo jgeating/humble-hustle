@@ -2,17 +2,17 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-14 drops · 5 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+16 drops · 5 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
 | space | status | drops | by | last | pages read | queries | new records | saturated last time |
 |---|---|---|---|---|---|---|---|---|
 | marketplaces | searched | 1 | gemini | 2026-12-17 | 3 | 3 | 0 | no |
-| roller-screw-makers | searched | 4 | claude-subagent (claude-opus-5-6), gemini, gemini (antigravity) | 2026-12-22 | 155 | 10 | 893 | no |
-| ballscrew-tw-jp | searched | 4 | claude-subagent (claude-opus-5-6), gemini, gemini (antigravity) | 2026-12-22 | 818 | 8 | 1675 | no |
-| ballscrew-eu-us | searched | 4 | claude-subagent (claude-opus-5-6), gemini, gemini (antigravity) | 2026-12-22 | 152 | 7 | 582 | no |
-| ballscrew-cn-shops | searched | 3 | claude-subagent (claude-opus-5-6), gemini | 2026-12-22 | 45 | 6 | 33 | no |
+| roller-screw-makers | searched | 6 | claude-subagent (claude-opus-5-6), gemini, gemini (antigravity) | 2026-12-25 | 169 | 17 | 893 | no |
+| ballscrew-tw-jp | searched | 6 | claude-subagent (claude-opus-5-6), gemini, gemini (antigravity) | 2026-12-25 | 882 | 15 | 1675 | no |
+| ballscrew-eu-us | searched | 6 | claude-subagent (claude-opus-5-6), gemini, gemini (antigravity) | 2026-12-25 | 182 | 15 | 582 | no |
+| ballscrew-cn-shops | searched | 4 | claude-subagent (claude-opus-5-6), gemini | 2026-12-25 | 46 | 7 | 33 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -38,6 +38,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | automationdirect.com | HTTP 410 Gone on direct category URL | 2026-12-17 | 1 |
 | cdn.globalso.com | PDF text did not come through; no nut mass or efficiency read | 2026-12-25 | 1 |
 | directindustry.com | 403 | 2026-12-22 | 1 |
+| docs.rs-online.com | docs.rs-online.com: HTTP 403 on SKF 6971 PDF | 2026-12-25 | 1 |
 | festo.com | 403 | 2026-12-22 | 1 |
 | gsa-ag.ch | timeout | 2026-12-22 | 1 |
 | haydonkerkpittman.com | 429 on robots.txt | 2026-12-22 | 1 |
@@ -50,14 +51,17 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | mcmaster.com | HTTP 200 app shell with dynamic spec/price loading and anti-scraping protection | 2026-12-17 | 1 |
 | mediahub.umbragroup.com | brochure: page asks for a form to be filled in | 2026-12-22 | 1 |
 | medias.schaeffler.us | page needs JavaScript (Ewellix catalogue moved there) | 2026-12-22 | 1 |
+| motiontech.com.au | HTTP 404 | 2026-12-25 | 1 |
 | nookindustries.com | 403 | 2026-12-22 | 1 |
 | omc-stepperonline.com | HTTP 404 on category path; actuator/screw catalog hosted elsewhere or discontinued | 2026-12-17 | 1 |
 | pbclinear.com | 429 after a few pages | 2026-12-22 | 1 |
 | schaeffler.com | 403 | 2026-12-22 | 1 |
 | shell access was denied in this run, so | shell access was denied in this run, so image URLs could not be checked and the file could not be parse-tested | 2026-12-25 | 1 |
+| steinmeyer.com | HTTP 503 | 2026-12-25 | 1 |
 | tech.thk.com | 503 | 2026-12-22 | 1 |
 | thk.com | catalogue PDFs: members-only login | 2026-12-22 | 1 |
-| thomsonlinear.com | 403 | 2026-12-22 | 1 |
+| thomsonlinear.com | thomsonlinear.com: HTTP 403 (already listed in SEARCHED.md) | 2026-12-22, 2026-12-25 | 2 |
+| tuli-shop.com | HTTP 403 | 2026-12-25 | 1 |
 | us.misumi-ec.com | Client-rendered VONA configurator; static HTTP returns React shell without spec/price table | 2026-12-17 | 1 |
 
 ## Blocked by our own network or tools (may be retried from a session with open network)
@@ -75,6 +79,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### roller-screw-makers (searched)
 
+- **2026-12-25 · gemini · gemini_o_fill_20261225_a**: 4 pages, 0 new records, saturated no. Filled speed_max_rpm for 16 Bosch Rexroth PLSA planetary roller screw records from vmax in pp. 206 & 208. Catalog p. 273 general efficiency approx. 0.8 kept in notes.
+  Queries (1): Bosch Rexroth R999001185/2026-09 PLSA ZEM-E-S / FEM-E-S tables pp. 206 & 208 vmax (m/min) -> speed_max_rpm
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 10 pages, 0 new records, saturated no. Filled 107 Rollvis speed_max_rpm (RV/RVD/RVR within 15,000 rpm limit) from main catalog p. 14; filled 30 Ewellix ISR speed_max_rpm from p. 23 and 1 Ewellix SRF 75 x 10 mass_nut_kg (20.6 kg) from p. 64. Moog, KGG, KIM, CMC catalogs do not tabulate missing speed_max_rpm or mass_nut_kg.
+  Queries (6): Moog Planetary Roller Screws catalog · Rollvis RV/RVD/RVR/RVI & main catalog · Ewellix IL-05003/1-EN catalog · KGG PRS catalog · KIM 2024 catalog · CMC r9 catalog
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-linear_transmissions_20261222**: 45 pages, 412 new records, saturated no. Rollvis, Moog, Rexroth, CMC, KGG and KIM catalogues read; Ewellix, Exlar and the Chinese humanoid suppliers still thin.
   Queries (6): 
 - **2026-12-18 · gemini · gemini_n_roller-screw-makers_20261218**: 12 pages, 14 new records, saturated no. Added Bosch Rexroth PLSA flanged (FEM-E-S) and cylindrical (ZEM-E-S) planetary roller screws (14 variants across d0=20-39 mm).
@@ -86,6 +94,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### ballscrew-tw-jp (searched)
 
+- **2026-12-25 · gemini · gemini_o_fill_20261225_a**: 52 pages, 0 new records, saturated no. Filled speed_max_rpm for 277 NSK, 47 HIWIN ground, and 15 THK (BIF/WTF) records. NSK/HIWIN/THK publish only general ballscrew efficiency ranges (e.g. 0.9-0.95), kept in notes; NSK assembly masses and HIWIN rolled/R1 without P.C.D. and THK MBF/BLR left null.
+  Queries (3): NSK E3162 catalog permissible rotational speed and d*n limits (USS, HSS, PSS, BSS, MPFD, MSFD, SFD, SFT, LSFT, RNFTL, RNFBL, RNFCL, RNCT) · HIWIN S99TE22-2009 catalog p. 37 Dm*N <= 70000 and P.C.D. tables (FSZ, RSI, DFSV) · THK product pages & JSON tables (BIF, WTF, MBF, BLR) DN value = 70000 and dp
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 12 pages, 0 new records, saturated no. Filled 3 TBI MOTION nut masses (XSUR/XCYAR/XSYR) from 2-5 Ball Screw Weight List; TBI/KSS/PMI/Kuroda catalogs do not publish per-model efficiency_pct or unambiguous nut mass for remaining targets.
+  Queries (4): TBI MOTION 26.05 catalog weight list · Kuroda AD/AH/AK/GT/NutSpecification · KSS 03/04/ISO/NSG/R-MSS catalogs · PMI MD09 catalog
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-linear_transmissions_20261222**: 689 pages, 1373 new records, saturated no. THK, NSK, HIWIN, KSS, Kuroda, PMI and TBI catalogues read; larger and double-nut sizes are parked in the held file.
   Queries (2): 
 - **2026-12-18 · gemini · gemini_n_ballscrew-tw-jp_20261218**: 28 pages, 48 new records, saturated no. Added THK MDK/BLK/MTF (22), NSK PSS/RMA (13), KSS SR miniature (4), and TBI MOTION SFU C7 rolled ballscrews (9).
@@ -97,6 +109,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### ballscrew-eu-us (searched)
 
+- **2026-12-25 · gemini · gemini_o_fill_20261225_a**: 22 pages, 0 new records, saturated no. Filled speed_max_rpm for 154 Bosch Rexroth BASA and 11 SKF SD/SH records, plus mass_nut_kg for 3 SKF SD records (and noted 2 SKF mass discrepancies vs IL-05004/2-EN p. 22). Bosch general efficiency approx. 0.9 kept in notes; thomsonlinear.com blocked (403).
+  Queries (3): Bosch Rexroth R999001185/2026-09 BASA nut tables vmax (m/min) -> speed_max_rpm · Bosch Rexroth RE 83302 FFM-E-B / FLM-E-B nut mass check (not published) · Ewellix/SKF IL-05004/2-EN SD/BD/SH miniature ball screw nut weights (p. 22) and n*d0 < 50000 speed limit (p. 14)
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 8 pages, 0 new records, saturated no. Filled 170 Eichenberger Carry speed_max_rpm from p. 14 rotational speed characteristics and exact d1; filled 40 Steinmeyer Series 8xxx/2xxx/3xxx speed_max_rpm from Rolled catalog p. 20 DN limits.
+  Queries (5): Steinmeyer Miniature/Large/Rolled catalogs · Eichenberger Main Catalogue 2018 · Rockford Metric 2023 catalog · Roton Torqspline pages · Haydon Kerk catalog
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-linear_transmissions_20261222**: 59 pages, 514 new records, saturated no. Rexroth, Steinmeyer, Eichenberger and Rockford read; Thomson, Nook, Helix and PBC Linear refuse automated reading.
 - **2026-12-18 · gemini · gemini_n_ballscrew-eu-us_20261218**: 32 pages, 41 new records, saturated no. Added SKF SD/SH miniature rolled ballscrews (11), Thomson metric rolled ballscrews (9), Bosch Rexroth FEM-E-B/S (15), and Haydon Kerk TFE >60%-efficiency leadscrews (6). Confirmed igus dryspin and PBC Linear compute efficiency via interactive lead-angle formulas rather than static per-SKU tables.
   Queries (4): SKF SD 8x2.5..16x5 & SH 6x2..12.7x12.7 miniature rolled ballscrews · Thomson KGM/KGF metric precision rolled ballscrews 12x4..32x10 · Bosch Rexroth FEM-E-B miniature (8-12 mm) & FEM-E-S standard (16-32 mm) flanged ballscrews · Haydon Kerk Pittman Kerkote TFE ZBX & BFW high-lead (>60% eff) leadscrews; igus dryspin & PBC Linear efficiency table audit
@@ -107,6 +123,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### ballscrew-cn-shops (searched)
 
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 1 pages, 0 new records, saturated no. Filled 1 DOLD Mechatronik SFU1605 nut mass (0.15 kg) from Item information on product page.
+  Queries (1): DOLD Mechatronik SFU1605 product page
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-linear_transmissions_20261222**: 20 pages, 0 new records, saturated no. Only KGG read; searches for the Chinese humanoid roller screw makers found no size tables.
   Queries (2): 
 - **2026-12-18 · gemini · gemini_n_ballscrew-cn-shops_20261218**: 10 pages, 6 new records, saturated no. Added 5 Tuli-shop card-priced TBI SFNU C7 ball nuts ($73-$141) and 1 DOLD Mechatronik low-cost SFU1605 ball nut (EUR 25).
