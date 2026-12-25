@@ -16,6 +16,7 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { chromium } from 'playwright-core';
 
 const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;        // one group of checks: explain
@@ -122,6 +123,17 @@ async function run(name, size, url, framed, live = null) {
   const f = await viewerIn(page, framed);
   await f.waitForFunction(() => window.cadview?.viewer?.model, null, { timeout: LIVE ? 90000 : 20000 });
   const tag = `${name} ${size.width}x${size.height}:`;
+  if (live) {          // a page that still serves the old bundle passes every other check; and each view of its first model must open there
+    const want = createHash('sha256').update(await readFile(join(ROOT, 'dist/cadview.js'))).digest('hex').slice(0, 10);
+    const got = await f.evaluate(() => [...document.scripts].map((s) => s.src || s.textContent).join(' ').match(/cadview\.js\?v=([0-9a-f]+)/)?.[1]);
+    check(got === want, `${tag} runs this build (${got}, here ${want})`);
+    for (const m of await f.evaluate(() => window.cadview.modules.available().map((m) => m.id))) {
+      const opened = await f.evaluate(async (m) => { await window.cadview.modules.open(m); return window.cadview.modules.current; }, m); await page.waitForTimeout(400);
+      const said = await f.evaluate(() => document.querySelector('.cvm-body')?.innerText.trim().length || 0); check(opened === m && said > 20, `${tag} the ${m} view opens`);
+      if (process.env.SHOTS) await page.screenshot({ path: join(process.env.SHOTS, `live-${size.width}-${m}.png`) });
+    }
+    await f.evaluate(() => window.cadview.modules.close()); await page.waitForTimeout(300);
+  }
 
   // the top row is not a <header> (pages add their own buttons to the first one) and there is one Reset view at most
   check(await f.evaluate(() => !document.querySelector('.cv header, header.cv-head')), `${tag} viewer top row is not a <header>`);
