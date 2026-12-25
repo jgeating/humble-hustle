@@ -58,9 +58,9 @@ let pages = await p0.$$eval('#sidebar a[href]', (as) => [...new Set(as.map((a) =
 await ctx0.close();
 pages = ['/', ...pages.filter((p) => p !== '/' && !p.endsWith('.xml'))];
 // and every 3-D tab: the sidebar links a page, not its tabs, and an empty viewer looks like a finished page to a script (2026-12-25)
-const TOOLS = [];
-{ const walk = (d, at) => { for (const e of readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) walk(join(d, e.name), `${at}${e.name}/`); else if (e.name === 'index.html' && readFileSync(join(d, e.name), 'utf8').includes('class="tool"')) TOOLS.push(at); }; walk(join(dist, 'projects'), '/projects/'); }
-pages.push(...TOOLS.filter((p) => !pages.includes(p)));
+const TOOLS = [], TABS = []; // TABS: the other tabs of a project, for the same reason
+{ const walk = (d, at) => { for (const e of readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) walk(join(d, e.name), `${at}${e.name}/`); else if (e.name === 'index.html') { const h = readFileSync(join(d, e.name), 'utf8'); if (h.includes('class="tool"')) TOOLS.push(at); else if (h.includes('id="sidebar"') && !at.endsWith('/comments/')) TABS.push(at); } /* comments talk to a live service that refuses a test copy */ }; walk(join(dist, 'projects'), '/projects/'); }
+pages.push(...[...TABS, ...TOOLS].filter((p) => !pages.includes(p)));
 if (only) pages = pages.filter((p) => p.includes(only));
 
 for (const path of pages) {

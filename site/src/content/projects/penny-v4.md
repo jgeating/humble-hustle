@@ -203,7 +203,7 @@ A ready-made e-bike pack, bought in 2026, in a 3D-printed box that bolts into th
 </div>
 <div>
 
-![The green battery pack sitting in its open black box, with its thick red and black wires and a yellow plug.](/projects/img/penny-v4-battery-open.jpg)
+<img src="/projects/img/penny-v4-battery-open.jpg" alt="The green battery pack sitting in its open black box, with its thick red and black wires and a yellow plug." width="1024" height="768" loading="lazy">
 
 *The pack in its box, lid off. December 2026.*
 
@@ -213,21 +213,21 @@ A ready-made e-bike pack, bought in 2026, in a 3D-printed box that bolts into th
 <div class="pn-cards">
 <div class="pn-card">
 
-![The battery pack out of its box on a workbench.](/projects/img/penny-v4-battery-pack.jpg)
+<img src="/projects/img/penny-v4-battery-pack.jpg" alt="The battery pack out of its box on a workbench." width="1024" height="768" loading="lazy">
 
 **The pack** Out of its box, December 2026.
 
 </div>
 <div class="pn-card">
 
-![The anti-spark switch inside the box, wrapped in black plastic, with its label showing.](/projects/img/penny-v4-battery-switch.jpg)
+<img src="/projects/img/penny-v4-battery-switch.jpg" alt="The anti-spark switch inside the box, wrapped in black plastic, with its label showing." width="1200" height="900" loading="lazy">
 
 **Anti-spark switch** Made by Flipsky and rated for 100 A continuous. It brings the power on without a spark.
 
 </div>
 <div class="pn-card">
 
-![The closed battery box with its screen on and its power button lit blue.](/projects/img/penny-v4-battery-closed.jpg)
+<img src="/projects/img/penny-v4-battery-closed.jpg" alt="The closed battery box with its screen on and its power button lit blue." width="1200" height="900" loading="lazy">
 
 **The closed box** The lid holds the power button and a small screen with voltage and charge. Photo from 2025.
 

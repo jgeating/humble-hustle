@@ -5,7 +5,7 @@ reader sees: the frame, navigation, names, colours, type and the parts pages are
 agent** (a library, PCBA or CAD session) owns what is true: the data, its sources, and which views a
 page needs. Page agents do not ship their own navigation, palette or typeface.
 
-`npm run build && npm run qa` opens every page in a real browser and checks the rules below. A release
+`npm run build && npm run qa` opens every page, and every tab of a project, in a real browser and checks the rules below. A release
 and the deploy both run it: a new violation stops them and the live site stays as it was.
 
 | Rule | What the gate checks |

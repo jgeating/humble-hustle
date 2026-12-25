@@ -1,5 +1,6 @@
 /* Penny project pages: shared pieces (tiles, cards, picture explorer, pad demo, signal path, 3-D box). */
-.prose { max-width: 1760px; }
+.prose { max-width: none; } /* text pairs, cards and boxes fill the frame every project tab has (.framed in shell.css) */
+.prose > video[width="1280"] { width: min(100%, max(1280px, 135vh)); }
 .prose > :is(p, ul, ol, h2, h3, table), .pn-split > div > :is(p, ul, ol) { max-width: var(--prose); }
 .pn-wide { margin: 20px 0; max-width: 1500px; }
 /* two halves side by side on a desktop: words beside the picture or demo they belong to */
