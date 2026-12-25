@@ -148,7 +148,7 @@ function drawChart() {
 const roomy = () => s.ctx.v.host.clientWidth >= 700;       // a phone gets one label, not seven
 const spot = (j) => { const k = s.ctx.v.match(j.parts || [])[0]; return k === undefined ? { at: j.at, on: j.on } : { k }; };      // the middle of its motor
 function pins() {
-  const { r, ctx } = s, done = s.t >= s.stop - 1; ctx.pins(r.rows.filter((x) => x.likely && (roomy() || x === r.lead)).map((row) => { const x = now(row), lead = row === r.lead; return { ...spot(row.j), t: tight(`${lead ? row.j.n + ': ' : ''}${worst(row.j, x).name} ${R(worst(row.j, x).c)} °C${lead && done ? ', has to stop' : ''}`) }; }));
+  const { r, ctx } = s, done = s.t >= s.stop - 1; ctx.pins(r.rows.filter((x) => x.likely && (roomy() || x === r.lead)).map((row) => { const x = now(row), lead = row === r.lead; return { ...spot(row.j), t: tight(`${row.j.n}: ${worst(row.j, x).name} ${R(worst(row.j, x).c)} °C${lead && done ? ', has to stop' : ''}`) }; }));
 }
 function frame(dt) {
   if (!s) return false; let draw = false;
