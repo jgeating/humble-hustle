@@ -12,7 +12,8 @@ from dataclasses import dataclass
 from math import sqrt
 
 GAMMA = {True: 0.25, False: 0.35}  # preload scatter under torque control: lubricated, dry (5020B 4.3.3)
-MU_NO_TEST = 0.10                  # highest friction allowed without a test; 0.20 only on bare, cleaned, dry metal
+MU_RELIED_ON = (0.10, 0.15)        # friction that must hold a load (owner, 2026-12-25): judge at the low end, never above
+                                   # the high end without a test. The standard itself stops at 0.10 untested.
 
 
 @dataclass(frozen=True)
@@ -55,13 +56,17 @@ def margins(p, pull, shear, mu, *, fs_open=1.0, fs_slip=1.0, fitting=1.0, mu_tes
     """
     if pull < 0 or shear < 0 or mu <= 0:
         raise ValueError("pull and shear are sizes (0 or more), mu is above 0")
-    if mu > MU_NO_TEST and not mu_tested:
-        raise ValueError(f"friction {mu} needs a test (or bare, cleaned, dry metal up to 0.20): pass mu_tested=True and cite it")
+    _check_friction(mu, mu_tested)
     out = {"open": _ms(p.low, fitting * fs_open * pull),
            "slip": _ms(mu * p.low, fitting * fs_slip * (shear + mu * pull))}
     if yield_load is not None:
         out["yield"] = _yield_margin(p.high, pull * fitting * fs_yield, yield_load, bolt_share)
     return out
+
+
+def _check_friction(mu, tested):
+    if mu > MU_RELIED_ON[1] and not tested:
+        raise ValueError(f"friction {mu} is more than we rely on without a test: pass mu_tested=True and cite it")
 
 
 def _yield_margin(high, need, yield_load, share):
@@ -76,6 +81,5 @@ def _yield_margin(high, need, yield_load, share):
 
 def slip_whole_joint(p, bolts, pull_total, shear_total, mu, *, fs_slip=1.0, mu_tested=False):
     """Slip margin of a pattern (Eq 84). Only for equal bolts, with pull and shear through the pattern's centre."""
-    if mu > MU_NO_TEST and not mu_tested:
-        raise ValueError("friction above 0.10 needs a test")
+    _check_friction(mu, mu_tested)
     return _ms(mu * bolts * p.low_shared, fs_slip * (shear_total + mu * pull_total))

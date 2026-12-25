@@ -38,7 +38,8 @@ def test_pattern_slip_reduces_to_one_bolt():
 def test_untested_friction_is_refused():
     p = preload_range(10, 0.18, 5, lubricated=True)
     with pytest.raises(ValueError):
-        margins(p, 100, 100, 0.15)
+        margins(p, 100, 100, 0.20)
+    assert margins(p, 100, 100, 0.10)["slip"] < margins(p, 100, 100, 0.15)["slip"]
 
 
 def test_more_settling_never_helps():

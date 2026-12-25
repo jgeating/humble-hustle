@@ -25,7 +25,14 @@ sources:
    | Slip | Lowest preload | Same, and the pull takes clamp away from the friction |
    | Bolt yield | Highest preload | The bolt is fullest there. The margin says how much more outside pull it takes |
 
-4. **Friction 0.10 unless tested.** The standard allows 0.20 only for bare metal cleaned and still clean at assembly. The tool refuses more than 0.10 until you say there is a basis.
+4. **Friction: assume whatever is worse for you** (owner, 2026-12-25).
+
+   | Friction is | Assume |
+   |---|---|
+   | Holding a load, must not slip | 0.10 to 0.15. Judge at 0.10; show 0.15 beside it when the two give different answers |
+   | Working against you (a sliding or turning part, usually greased) | 0.10 to 0.20 to size for; 0.05 is the hopeful case |
+
+   NASA's standard stops at 0.10 without a test (0.20 on bare metal cleaned and still clean at assembly). The tool refuses more than 0.15 for a holding joint until you say there is a test.
    Low friction and low preload are taken together, on purpose: a joint that holds with either one alone may not hold with both.
 5. **If slip is negative, friction does not carry the shear.** Dowels, a shoulder or the bolt's shank must, and the report says which.
 6. In a contact FEA of the joint, solve at both the lowest and the highest preload.
