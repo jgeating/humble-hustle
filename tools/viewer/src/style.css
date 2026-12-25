@@ -31,7 +31,7 @@
 .cv-chip { gap: 6px; max-width: 100%; box-sizing: border-box; }
 .cv-chip, .cv-full .cv-tools { height: 38px; box-sizing: border-box; }
 .cv-chip h1 { font-size: 13.5px; font-weight: 620; margin: 0 4px 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 40px; flex: 0 1 auto; }
-.cv-chip button { flex: none; } .cv-chip .cv-verbtn { flex: 0 1 auto; }
+.cv-chip button { flex: none; } .cv-chip .cv-verbtn { flex: 0 1 auto; min-width: 84px; }
 .cv-chip.cv-natural { position: absolute; width: max-content; max-width: none; } .cv-natural .cv-tabs { flex-wrap: nowrap; }
 .cv-chip.cv-rows { flex-wrap: wrap; height: auto; row-gap: 2px; } .cv-rows .cv-tabs { order: 9; flex: 1 0 100%; }
 .cv-tabs, .cv-seg { display: inline-flex; gap: 3px; flex-wrap: wrap; }
@@ -170,7 +170,7 @@
 .cv-banner { position: absolute; left: 50%; transform: translateX(-50%); bottom: 12px; z-index: 5; max-width: min(560px, calc(100% - 40px)); background: var(--cv-panel); border: 1px solid var(--cv-line);
   border-left: 3px solid var(--cv-measure); border-radius: 8px; padding: 8px 12px; font-size: 12.5px; box-shadow: 0 6px 22px rgb(0 0 0 / .14); }
 .cv-banner button { margin-left: 6px; padding: 3px 9px; }
-.cv-banner.brief { border-left-color: var(--cv-accent); bottom: auto; top: calc(var(--cv-top, 48px) + 4px); }
+.cv-banner.brief { border-left-color: var(--cv-accent); bottom: auto; top: calc(var(--cv-top, 48px) + 4px); } .cv-full .cv-banner.brief { top: calc(max(var(--cv-top, 48px), var(--cv-under, 0px)) + 4px); }
 .cv-msg { position: absolute; inset: 0; display: flex; gap: 10px; align-items: center; justify-content: center; color: var(--cv-muted); font-size: 14px; text-align: center; padding: 20px; pointer-events: none; }
 .cv-msg.cv-gate { pointer-events: auto; }
 .cv .cv-load { font-size: 14px; padding: 10px 16px; background: var(--cv-panel); }
@@ -389,3 +389,14 @@
 .cv-modsheet .cv-cube { display: none; } .cv-modsheet .cvm-panel { left: 8px; right: 8px; bottom: 8px; top: auto; width: auto; height: 40%; max-height: none; } .cv-modsheet .cvm-panel.cvm-folded { height: auto; } .cv-modsheet:not(.cv-hascap) .cv-play { bottom: calc(12px + var(--cv-modh)); } .cv-modsheet .cv-flip, .cv-modsheet .cv-measure, .cv-modsheet .cv-triad { bottom: calc(10px + var(--cv-modh)); }
 @media (max-width: 760px) { .cv-cap { max-width: calc(100% - 16px); width: calc(100% - 16px); gap: 2px; padding: 8px 4px; } .cv-capsay { font-size: 14px; } .cv-hascap .cv-flip, .cv-hascap .cv-triad { bottom: calc(14px + var(--cv-modh) + var(--cv-caph)); } .cv-pop.cv-expop { width: min(372px, calc(100vw - 16px)); } }
 .cv-author textarea { font: 11.5px/1.45 ui-monospace, Menlo, monospace; color: var(--cv-ink); background: var(--cv-bg); border: 1px solid var(--cv-line); border-radius: 7px; padding: 7px 9px; resize: vertical; } .cv-author { width: min(420px, calc(100% - 20px)); box-sizing: border-box; } .cv-author .cv-find { margin: 0; }
+
+/* modes: every domain of a model in one bar over the view */
+.cv-modes { max-width: 100%; min-width: 0; box-sizing: border-box; display: flex; gap: 2px; padding: 5px 8px; background: var(--cv-panel); border-bottom: 1px solid var(--cv-line); overflow-x: auto; flex: none; scrollbar-width: none; } .cv-modes[hidden] { display: none; } .cv-modes::-webkit-scrollbar { display: none; }
+.cv .cv-mode { display: flex; align-items: center; gap: 7px; flex: none; height: 34px; padding: 0 12px; font-size: 13.5px; font-weight: 550; color: var(--cv-muted); background: none; border-color: transparent; } .cv .cv-mode:hover { color: var(--cv-ink); background: var(--cv-soft); } .cv-mode svg { width: 17px; height: 17px; flex: none; }
+.cv .cv-mode[aria-pressed="true"] { color: var(--cv-accent-ink); background: var(--cv-accent); }
+
+/* one part of the design by itself (areas.js) */
+.cv-areas { display: inline-flex; align-items: center; gap: 2px; flex: none; } .cv-areas[hidden] { display: none; } .cv .cv-area { font: inherit; font-size: 12.5px; height: 30px; max-width: 170px; padding: 0 4px; color: var(--cv-ink); background: none; border: 1px solid transparent; border-radius: 7px; } .cv .cv-area:hover { background: var(--cv-soft); } .cv .cv-area.on { color: var(--cv-accent); background: color-mix(in srgb, var(--cv-accent) 16%, transparent); } .cv .cv-area option { color: var(--cv-ink); background: var(--cv-panel); }
+.cv-tight .cv-area { max-width: 110px; }
+@media (max-width: 1500px) { .cv .cv-mode { padding: 0 9px; gap: 5px; font-size: 13px; } }
+@media (max-width: 480px) { .cv .cv-ib.cv-defview { display: none; } }      /* it is in the View menu too */

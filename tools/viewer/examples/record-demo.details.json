@@ -1,0 +1,104 @@
+{
+ "morphology": {
+  "say": "A made-up machine.",
+  "blocks": [
+   {
+    "type": "numbers",
+    "items": [
+     {
+      "v": "3.1",
+      "u": "kg",
+      "n": "weight",
+      "known": "guess"
+     }
+    ]
+   },
+   {
+    "type": "table",
+    "title": "A table",
+    "head": [
+     "",
+     "Value"
+    ],
+    "num": [
+     1
+    ],
+    "rows": [
+     [
+      "Hull",
+      "2.0"
+     ],
+     {
+      "c": [
+       "All",
+       "3.1"
+      ],
+      "on": true
+     }
+    ]
+   },
+   {
+    "type": "bars",
+    "title": "Bars",
+    "w": "half",
+    "rows": [
+     {
+      "n": "Hull",
+      "v": 2,
+      "mark": 1.5,
+      "c": "red;background:url(/never.png)"
+     }
+    ]
+   },
+   {
+    "type": "chart",
+    "title": "A chart",
+    "w": "half",
+    "x": "s",
+    "y": "m",
+    "lines": [
+     {
+      "n": "Way",
+      "p": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        2
+       ],
+       [
+        2,
+        1
+       ]
+      ]
+     }
+    ],
+    "limit": 1.5,
+    "limitName": "limit"
+   },
+   {
+    "type": "ledger",
+    "title": "What to trust",
+    "rows": [
+     {
+      "k": "Shape",
+      "known": "guess",
+      "t": "Made up, see [the format](https://example.com/), not [this](javascript:alert(1)).",
+      "more": "<b>text is never markup</b>"
+     }
+    ]
+   }
+  ]
+ },
+ "playback": {
+  "say": "One circle.",
+  "blocks": [
+   {
+    "type": "text",
+    "text": "Nothing more."
+   }
+  ]
+ }
+}

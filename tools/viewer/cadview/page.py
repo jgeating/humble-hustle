@@ -3,7 +3,8 @@
     python -m cadview page OUT_DIR A.cvz B.cvz --title "Six designs" --names "Gemini,Opus"
 
 writes index.html, cadview.js, models.json and the models, with the presets and studies that lie beside each (A.presets.json,
-A.<module>.cvs). Every control is there (parts list, sections, show / hide,
+A.<module>.cvs). A.hub.json beside a model says its modes, areas and pages (MODULES.md, "The hub"): the fields of an index
+entry, with files named relative to it; those files are copied too. Every control is there (parts list, sections, show / hide,
 measuring, explode, motions), and a button per model. Publish the folder's files as they are; to add words about each
 model, fill `about` in models.json ([["How it works", "..."], ...]) and `intro` for the page. Do not rebuild the page on
 createViewer(): that is the engine alone, with none of the controls.
@@ -45,6 +46,30 @@ def explains(f: Path) -> list[Path]:
     return sorted(x for x in f.parent.iterdir() if x.name == f.stem + ".presets.json" or (x.suffix == ".cvs" and x.name.startswith(f.stem + ".")))
 
 
+def hub(f: Path, out: Path) -> dict:
+    """What A.hub.json says beside A.cvz, and the files it names copied next to the page: nothing outside its own folder."""
+    at = f.with_name(f.stem + ".hub.json")
+    if not at.exists():
+        return {}
+    d = json.loads(at.read_text())
+    root, named = f.parent.resolve(), [d.get("details")] + [m.get(k) for m in d.get("modes", []) if isinstance(m, dict) for k in ("file", "js", "details")]
+    for n in {x for x in named if x}:
+        src = (root / n).resolve()
+        if not src.is_relative_to(root):
+            raise SystemExit(f"cadview: {at.name} names {n}, outside its folder: a page is only made of files beside the model")
+        if not src.exists():
+            raise SystemExit(f"cadview: {at.name} names {n}, which is not there")
+        copy = [src]
+        if src.suffix == ".json":               # the pictures it shows go along
+            copy += [p for s in re.findall(r'"(?:img|src)": *"([^":]+)"', src.read_text()) if (p := (src.parent / s).resolve()).is_relative_to(root) and p.is_file()]
+        for c in copy:
+            to = out / c.relative_to(root)
+            if to.resolve() != c:
+                to.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(c, to)
+    return d
+
+
 def make(out: Path, files: list[Path], title: str, names: list[str] | None = None, about: str = "") -> Path:
     if names and len(names) != len(files):
         raise SystemExit(f"cadview: {len(files)} models but {len(names)} names")
@@ -71,6 +96,8 @@ def make(out: Path, files: list[Path], title: str, names: list[str] | None = Non
                 ver["presets"] = name_
             elif name_.endswith(".cvs"):
                 ver.setdefault("studies", {})[read(src).header["module"]] = name_
+        if f.suffix.lower() == ".cvz":
+            ver = {**hub(f, out), **ver}
         models.append({"id": mid, "title": name, "versions": [ver]})
     index = out / "models.json"
     if index.exists():                      # a rebuild keeps the words and motions written into it

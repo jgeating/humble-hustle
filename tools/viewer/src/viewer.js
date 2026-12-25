@@ -340,6 +340,8 @@ export function createViewer(host, opts = {}) {
   // a drag turns it about the screen's own axes; a drag in the rim band (or Alt-drag) spins it about the page axis.
   // What covers the view's edges (a module's panel, px): the model is centred and fitted in what is left.
   const inset = { l: 0, r: 0, t: 0, b: 0 };
+  let reach = 0;                              // how far a scene goes beyond the model (a record's ground and path), model units
+  function setReach(r = 0) { reach = Math.max(0, +r || 0); place(); }
   function setInset(o = {}) { Object.assign(inset, { l: 0, r: 0, t: 0, b: 0 }, o); place(); }
   function place() {
     const w = host.clientWidth || 1, h = host.clientHeight || 1, asp = w / h;
@@ -352,6 +354,7 @@ export function createViewer(host, opts = {}) {
     const zc = D + dir.dot(new V3().subVectors(cam.target, cam.C));
     if (S.ortho) Object.assign(ocam, { left: -half * asp, right: half * asp, top: half, bottom: -half, near: Math.max(0.01, zc - 3 * R), far: zc + 4 * R });
     else Object.assign(pcam, { aspect: asp, near: zc > 3.2 * R ? zc - 3 * R : Math.max(0.05, Math.min(D, Math.max(zc, 0)) / 300), far: zc + 4 * R });
+    if (reach) { camera.far += reach; if (S.ortho) camera.near -= reach; else camera.near = Math.min(camera.near, Math.max(0.05, 0.08 * D)); }
     if (inset.r || inset.l || inset.t || inset.b) camera.setViewOffset(w, h, (inset.r - inset.l) / 2, (inset.b - inset.t) / 2, w, h); else if (camera.view) camera.clearViewOffset();
     camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     const px = 3 * 2 * Math.tan(FOV / 2) / h;                 // three pixels, per unit of depth
@@ -375,11 +378,11 @@ export function createViewer(host, opts = {}) {
   // in Onshape: that point stays under the cursor and the camera closes on it however far it is from the target.
   function zoom(f, px, py, at) {
     if (at) {
-      const nd = Math.min(Math.max(cam.dist * f, cam.R * 0.002), cam.R * 30), k = nd / cam.dist;
+      const nd = Math.min(Math.max(cam.dist * f, cam.R * 0.002), Math.max(cam.R * 30, reach * 4)), k = nd / cam.dist;
       cam.target.sub(at).multiplyScalar(k).add(at); cam.dist = nd; place(); return;
     }
     const r = canvas.getBoundingClientRect(), mx = r.left + (r.width + inset.l - inset.r) / 2, my = r.top + (r.height + inset.t - inset.b) / 2, cx = (px ?? mx) - mx, cy = (py ?? my) - my;
-    const nd = Math.min(Math.max(cam.dist * f, cam.R * 0.01), cam.R * 30), k = 1 - nd / cam.dist, s = perPixel();
+    const nd = Math.min(Math.max(cam.dist * f, cam.R * 0.01), Math.max(cam.R * 30, reach * 4)), k = 1 - nd / cam.dist, s = perPixel();
     cam.target.addScaledVector(col(0), cx * s * k).addScaledVector(col(1), -cy * s * k); cam.dist = nd; place();
   }
   const AX = [new V3(1, 0, 0), new V3(0, 1, 0), new V3(0, 0, 1)], tq = new THREE.Quaternion();
@@ -418,7 +421,7 @@ export function createViewer(host, opts = {}) {
   // fit everything shown, or only some parts (numbers or patterns)
   function fitBox(only) {
     const some = only ? new Set(match(only)) : null; root.updateMatrixWorld(true);
-    box.makeEmpty(); for (const it of items) if (it.holder.visible && (!some || some.has(it.k))) box.expandByObject(it.mesh);
+    box.makeEmpty(); for (const it of items) if (it.holder.visible && (some ? some.has(it.k) : !it.out)) box.expandByObject(it.mesh);
     if (box.isEmpty()) box.setFromObject(root);
     if (box.isEmpty()) box.set(new V3(-50, -50, -50), new V3(50, 50, 50));
     cam.target.copy(box.getCenter(new V3()));     // cam.C and cam.R stay the whole model's: they set the clip planes
@@ -492,6 +495,8 @@ export function createViewer(host, opts = {}) {
       for (let j = 0; j < world.length; j += 3) { lo.min(new V3(world[j], world[j + 1], world[j + 2])); hi.max(new V3(world[j], world[j + 1], world[j + 2])); }
       items.push({ k, p, g, holder, inner, mesh, line, soft, sb, sf, cap, capMat, mat: use, base: use, sm, pm, world, idx: m.meshes[p.m].idx, src: m.meshes[p.m],
         center: lo.clone().add(hi).multiplyScalar(0.5), lo, hi, off: new V3(),
+        // out: outside the area looked at (focus): 1 not drawn, 2 drawn as faint glass. gh: how faint, a module's ghost first
+        out: 0, gh0: 0, get gh() { return this.gh0 || (this.out === 2 ? 0.05 : 0); }, set gh(x) { this.gh0 = x; },
         on: keepView && was.has(p.n) ? was.get(p.n) : p.o !== 0 });       // o: 0 = a part that starts hidden
     });
     for (const it of items) { it.body = byName.get(it.p.k) || null; it.holder.matrixAutoUpdate = false; }
@@ -546,6 +551,14 @@ export function createViewer(host, opts = {}) {
     moving = true; try { poseBodies(); apply(); if (was !== posed()) place(); } finally { moving = false; } emit('pose', null);
   }
 
+  // One moment of a recorded run: every joint, and where the whole machine is (extra: { body: Matrix4 }, as setBodyNudge), drawn
+  // once. Labels and notes hear of it (`change`, with `moving` set) and follow; the play bar, the address and the undo list are left alone.
+  function setMoment(set, extra) {
+    const was = posed() || nudged(), wasMoving = moving; moving = true;
+    for (const b of bodies) { if (b.joint && set[b.n] !== undefined) b.q = +set[b.n] || 0; b.N = extra?.[b.n] || null; }
+    try { poseBodies(); apply(); if (was !== (posed() || nudged())) place(); else emit('change'); } finally { moving = wasMoving; }
+  }
+
   // ---- what presets and modules use (MODULES.md): parts by pattern, ghosts, colours by value, small extra movements, layers
   function match(pats) {
     if (pats === undefined || pats === null) return [];
@@ -557,7 +570,9 @@ export function createViewer(host, opts = {}) {
     const g = new Set(match(pats)); for (const k of match(except)) g.delete(k);
     for (const it of items) it.gh = g.has(it.k) ? Math.max(0.005, +op || 0.08) : 0; apply(); drawMarks(); return [...g];
   }
-  function unghost() { if (items.some((it) => it.gh)) { for (const it of items) it.gh = 0; apply(); drawMarks(); } }
+  function unghost() { if (items.some((it) => it.gh0)) { for (const it of items) it.gh = 0; apply(); drawMarks(); } }
+  // Look at some parts by themselves; null: all of it. What is shown, hidden and ghosted inside stays as it is (areas.js).
+  function focus(ks, faint = false) { const s = ks && new Set(ks); for (const it of items) it.out = !s || s.has(it.k) ? 0 : faint ? 2 : 1; apply(); drawMarks(); }
   // What a part is drawn in, the first that applies: a ghost of the pointer (Alt + wheel), a ghost (v.ghost), see-through (the
   // reader's), a module's or preset's colour, a simulation result, the green of Changes, photo mode's material, its own.
   // tint() gives every one of them its colour for this background and mode, so a theme switch or photo mode keeps them.
@@ -589,7 +604,7 @@ export function createViewer(host, opts = {}) {
   }
   function clearLayers() { for (const o of [...layers.keys()]) { const { body, holder } = layers.get(o); holder.remove(o); if (body) layerRoot.remove(holder); layers.delete(o); } dirty = true; }
   // back to the model's own look: no colours, movements or layers of a module
-  function clearModuleLook(draw = true) { clearLayers(); if (!draw) return; for (const b of bodies) b.N = null; for (const it of items) it.vc = ''; tint(); poseBodies(); apply(); place(); }
+  function clearModuleLook(draw = true) { clearLayers(); reach = 0; if (!draw) return; for (const b of bodies) b.N = null; for (const it of items) it.vc = ''; tint(); poseBodies(); apply(); place(); }
   // draw something without a module's colours, movements and layers, then put them back (the pictures in menus)
   function plainly(fn) {
     const c = items.map((it) => it.vc), n = bodies.map((b) => b.N), vis = [...layers.keys()].map((o) => [o, o.visible]);
@@ -610,7 +625,7 @@ export function createViewer(host, opts = {}) {
   // and clicks go through it to what is behind, as in Onshape.
   // Two sides of the scene, as in 3DEXPERIENCE: the shown parts, or (S.under, "upside down") the hidden ones. it.on is
   // always the part's real state; shown(it) is whether it is drawn on the side being looked at.
-  const shown = (it) => !!it && !!it.on !== S.under;
+  const shown = (it) => !!it && it.out !== 1 && !!it.on !== S.under;
   // Volatile ghosting (3DEXPERIENCE): Alt + wheel up makes the part under the pointer a faint ghost that picking goes
   // through, the next step the part behind it; wheel down brings the last one back. Letting go of Alt or moving onto
   // empty background ends it. It is only a look: it.vg is in no state, tree or undo list.
@@ -1030,7 +1045,7 @@ export function createViewer(host, opts = {}) {
 
   // ---- view state, for links and resets
   const r4 = (x) => +x.toFixed(4);
-  const ghostState = () => { const by = new Map(); for (const it of items) if (it.gh) by.set(it.gh, [...(by.get(it.gh) || []), it.k]); return by.size ? [...by] : undefined; };      // [[opacity, [parts]]]
+  const ghostState = () => { const by = new Map(); for (const it of items) if (it.gh0) by.set(it.gh0, [...(by.get(it.gh0) || []), it.k]); return by.size ? [...by] : undefined; };      // [[opacity, [parts]]]
   function getState() {
     return { q: cam.q.toArray().map(r4), t: cam.target.toArray().map(r4), d: r4(cam.dist), o: S.ortho ? 1 : 0, e: S.edges ? 1 : 0, te: S.tangent ? 1 : 0, ph: S.photo ? 1 : 0,
       r: model?.results?.length ? S.result : undefined, x: r4(S.explode), s: S.axis === 'off' ? null : { n: S.normal.toArray().map(r4), at: r4(S.at), f: S.flip ? 1 : 0, p: S.preset },
@@ -1073,8 +1088,8 @@ export function createViewer(host, opts = {}) {
     get hovered() { return hov; },
     get bodies() { return bodies; },
     get joints() { return bodies.filter((b) => b.joint).map((b) => ({ n: b.joint.n || b.n, body: b.n, q: b.q, lo: b.joint.lo ?? -180, hi: b.joint.hi ?? 180, home: b.joint.home ?? 0, type: b.joint.type || 'turn' })); },
-    match, pathOf, ghost, unghost, setPartColor, setBodyNudge, addLayer, clearModuleLook, plainly, onFrame, setInset, get inset() { return { ...inset }; }, get layers() { return [...layers.keys()]; }, standard: std, lookFrom, freeSize, spanNow, frameAt,
-    setPose, get moving() { return moving; },
+    match, pathOf, focus, ghost, unghost, setPartColor, setBodyNudge, addLayer, clearModuleLook, plainly, onFrame, setInset, setReach, get inset() { return { ...inset }; }, get layers() { return [...layers.keys()]; }, standard: std, lookFrom, freeSize, spanNow, frameAt,
+    setPose, setMoment, get moving() { return moving; },
     setJoint, resetPose() { for (const b of bodies) if (b.joint) b.q = b.joint.home ?? 0; poseBodies(); apply(); place(); emit('pose', null); },
     zoomBox(on = true) { boxArmed = !!on; host.classList.toggle('cv-boxing', boxArmed); },
     only(names) { const set = new Set([].concat(names)); for (const it of items) it.on = set.has(it.p.n) || set.has(it.k); apply(); },

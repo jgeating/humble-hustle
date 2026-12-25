@@ -280,3 +280,101 @@ left out of the cooling comparison.
 
 **Next**: measured curves over the calculated ones; torque for joints that have none; cooling at more than one fan speed; a
 study per pose; duty cycles (work and rest) instead of one steady hold.
+
+## The hub: modes, one stage, one moment
+
+Asked for on 2026-12-25: one viewer that goes into every domain of a machine, each domain a mode, and easy to extend from project to project.
+
+- **Mode bar.** `"modes": ["morphology", "actuation", …]` in the index entry shows those modules in a bar over the view, in that order; one without a
+  study is left out. Pressing the open one closes to the plain viewer. `"start": "morphology"` opens one at once. An entry may be `{ "id": "playback", "n": "Drive test" }`, to call a mode what the project calls it. Presets stay under Explain.
+- **Between modes** the camera, record and moment stay; colours, ghosts, layers and labels go; the reader's own view comes back when the last closes.
+- **One run.** A study that shares the clock says `"of"`, the `run` of the record study. A different one gets no clock, and the panel says so.
+- **Stage** (`src/stage.js`). A module with `stage: { cam, hud }` stands on it whenever the model has a `record` study. It moves the model, moves the
+  camera, draws the grid, the path and stills, and owns the bar (play, step, speed, trim, camera, save as video). The record, moment, speed and
+  trim stay when the mode changes. The module gets `tick(t, record)` at every change, and `ctx.stage`: `clock`, `record`, `records`,
+  `setLines([{ id, n }])` (what the bar's chart shows), `onRecord(fn)`, `R` (machine to world), `W` (world to picture), `N` (machine to picture).
+- **Cameras**: `still` (the world turns round the machine), `follow`, `chase`, `ground`, `path`. The machine stays near the scene's origin and the world
+  is moved past it, so a run of hundreds of metres keeps its precision and the section, the edges and the parts list keep working.
+- **Panel pieces** (`src/modules/kit.js`): `chart(title, channels)`, `bars`, `big`, `seg`, `ramp`; `src/arrows.js`: `Arrows`, `Turn` (a torque), `heat(share)`.
+- A study may say `glass` (patterns turned to glass), `closeOn` (patterns the camera starts on) and `from` (its direction).
+
+| Mode | id | Needs | What it shows |
+|---|---|---|---|
+| Morphology | `morphology` | nothing: `kg` on the parts, and a `morphology` block in the index (say, facts, sizes, balance, beside, groups, poses) | sizes, a person beside it, what weighs what, moving it by hand |
+| Actuation | `actuation` | `.actuation.cvs`: `kinds` (peak, rated, curve [rpm, N m]), `drives` (parts, joint, channels) | each drive on its maker's chart, torque arrows at the joints, motors coloured by effort |
+| Dynamics | `dynamics` | `.record.cvs` | force arrows, weight, speed, charts of any channel group |
+| Thermals | `heat` | `.heat.cvs`: motors with `km, C1, R1, C2, R2, lim` | winding and case temperature, the run repeated until something is too hot; `air: { paths: [[[x, y, z], …], …], on, say }` draws how the air is meant to go |
+| Playback | `playback` | `.record.cvs` | the run in the world, instruments, cameras |
+| High-fidelity CFD | `cfd` | `.cfd.cvs`: `cases[].frames[]` of `skin` (pressure; `M` places it), `whirl`, `cut` (one or several), `streaks`, `rest` and `pose`, with `scales` | the solved air, moving |
+
+`structures` is for a chain under a steady load, `thermals` for motors holding a pose, `heat` for motors over a run. How parts bend along a run is the project's own: a mode of your own.
+
+### Areas: one part of the design by itself
+
+Asked for on 2026-12-25: subassemblies easy to look at, and a mode that is about a small part of the design shows only that.
+
+- `"areas": [{ "id": "wrist", "n": "Wrist", "bodies": ["Wrist"], "parts": ["Hard stops/Wrist*"], "from": [1, -1, 0.5] }]` in the index entry
+  (`bodies`: moving bodies; `parts`: patterns; either or both), `"whole"`: what all of it is called. They are a list beside the model's name.
+  Without `areas`, a model with 3 to 14 plainly named moving bodies gets one for each.
+- A mode with an area: `{ "id": "stops", "area": "stops", … }`. It opens on that part; the reader's own choice comes back when it closes.
+- **Rest** shows everything else faintly. Areas do not touch what is shown, hidden or ghosted (`it.out`, `v.focus`); links keep them (`#area=wrist`).
+- `v.fit()` fits the area. Parts outside it cannot be clicked and are not drawn, so a small area is also faster.
+
+### Brief: a team's newest result (`file`)
+
+`{ "id": "making", "n": "Making", "file": "status/shop.json", "icon": "make", "area": "stops" }`. The file is read each time the mode opens, so it is as new as
+what that team last wrote; nothing is copied into the page. Fields, all optional: `line` (the answer), `numbers` [{l, v, tip}], `open`,
+`img`, `links` [{t, href}], `sure`, `basis`, `date` or `updated`. After a week the panel says how old it is. `at`: which part of the file; `lists`:
+`[{ "n": "Decided", "from": "decisions", "most": 25 }]` in place of `open`; `root`: what `img` and `links` are relative to. Icons: `overview`, `page`, `stop`,
+`make`, `chip`, `load`, `decide`.
+
+### A mode of your own (`js`)
+
+`{ "id": "own", "n": "Its own", "js": "own.mode.js", "area": "wrist" }`: a file beside the model, `export default { open(ctx, study, state), close, state, tick, css }`, as any
+module, fetched when it is first opened and only from the page's own site. One that stands on the stage says so in the index too: `"stage": { "cam": "still" }`; without it `ctx.stage.records` is null. It gets three.js as `ctx.v.THREE`, and `ctx.kit()`,
+`ctx.Arrows`, `ctx.Turn`, `ctx.heat`, `ctx.icon`, `ctx.view` (the element over which a readout can lie), `ctx.ground({ size, cell, ink, fill })`. `key(e)`: true when it took a key,
+asked before the viewer's own; Esc always leaves. `v.setReach(r)` for a scene larger than the model; it goes back by itself.
+`examples/record-demo.own.js` is the smallest one. **Start here**: what only one project needs, or what is private, stays with the project;
+move it into `src/modules/` once a second project wants it.
+
+### Details: the page behind a mode, without the 3-D
+
+Asked for on 2026-12-25: every page can hide the 3-D and show what is not a shape. `"details": "x.details.json"` in the index entry holds
+`{ "<mode id>": { "say", "blocks": [...] } }`; or a mode's own entry names a file with just its page. The mode then has a switch, 3D or Details, that stays
+as it is from mode to mode. `{ "id": "report", "n": "Report", "page": true, "details": "report.json" }` is a mode that is only its page. A file with `chapters` [{d, title, img, cap, text}]
+is read as a story as it is. Fetched when a mode is first opened.
+Blocks: `text`, `list`, `numbers`, `table`, `bars` (with a `mark`), `chart`, `ledger`, `image`, `story` [{d, title, img, cap, text}]; `w` is `half` or `third`; `title`, `lead`,
+`note` on any. Text is text: only `[words](https://…)` and `**bold**` mean something. Numbers come from a script, never typed by hand.
+
+### A page of its own
+
+`python -m cadview page OUT rover.cvz --title "Rover"` makes the page. `rover.hub.json` beside the model holds the index entry's `modes`, `areas`, `whole`, `start`,
+`details` and the like, so a rebuild never loses them; the files it names, and the pictures those show, are copied along. All of it must lie in the
+model's folder or below. Long writing goes in a mode with `"page": true` and a details file: one mode for a report, `story` blocks for a history.
+
+### Default view
+
+One button puts back everything a reader can change (camera, section, pose, hidden parts, area) and starts the open mode afresh at the same moment; the
+message has an Undo. A new thing a reader can change belongs in `defaultView()` (ui.js) too.
+
+### Staying fast
+
+- Nothing of a mode is fetched before it is opened (checked). Studies are files of their own; keep one under about 10 MB.
+- `tests/size.test.mjs` holds the viewer under 300 kB gzipped. Over it: move something out, or raise the limit there and say why.
+- Per frame: change numbers in what exists, make nothing new. Look at the frame rate on the real model with the mode playing: 60 a second.
+- A mode leaves nothing behind when it closes: no layers, timers or listeners.
+
+### Record (`.record.cvs`)
+
+Written by `cadview/record.py`, whose docstring is the format. `channels` (name, unit, group, limit, `known`), `vectors` (on which body, or `world`), and
+`records` (time, place in metres, turn w x y z, joints in degrees, channels, vectors, phases, marks). A robot arm's move, a rover's run or a measured log is a
+record too: leave out `pos` and `quat` for a machine that stays put. **What was not worked out is left out, never written as zero.**
+`ground` in a record is the floor's height in metres; without it the floor lies under the lowest point of the run. `plumb`: true draws a line from the machine to the floor.
+A vector may also say `c`, `thick`, `front`, `scale`, `len` (model units for each unit, for a speed) and `off`; the header `cells` (the numbers
+Dynamics shows: `[[name, channel, unit]]`), `pushed` (the first words of its sentence) and `scaleBy`.
+
+### Adding a mode
+
+1. A file in `src/modules/` with `id, name, icon, tip, open, close, state`, and `tick` with `stage` if it has a time. 2. A line in `index.js`.
+3. A writer in the project (or `cadview/`) that saves `<model>.<id>.cvs`; name it under `studies`. 4. A row in the table above, and a test for its sums.
+No project, part or joint name in the module: that is what lets the next project use it.

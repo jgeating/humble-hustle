@@ -1,6 +1,6 @@
 # cadview: a light 3-D viewer for CAD work
 
-One JavaScript file (`dist/cadview.js`, 166 kB gzipped, three.js included) and a small Python package. It does three jobs:
+One JavaScript file (`dist/cadview.js`, about 285 kB gzipped, three.js included) and a small Python package. It does three jobs:
 
 | Job | How |
 |---|---|

@@ -1,0 +1,43 @@
+// Thermals along a record: each motor's winding and case, worked out here from the torque it gave (two lumps of heat), so that a
+// run can be repeated until something gets too hot. Study: motors with km, C1, R1, C2, R2, lim and their channel.
+import { HEAT, heat as ramp } from '../arrows.js';
+import { kit, icon, kitCSS } from './kit.js';
+import { fmt, LINES } from '../strip.js';
+// one step of the same sum as in the study's script: a = [winding, case] above the room, T torque, dt seconds
+export function step(m, R2, a, T, dt) { const p = (T / m.km) ** 2 * (1 + 0.0039 * a[0]), q = (a[0] - a[1]) / m.R1; return [a[0] + dt * (p - q) / m.C1, a[1] + dt * (q - a[1] / R2) / m.C2, p]; }
+export function trace(m, R2, ch, share, dt, loops, lim = 1e9) { let a = [0, 0], t = 0; const out = []; for (let l = 0; l < loops; l++) for (let i = 0; i < ch.length; i++) { if (i % 10 === 0) out.push(t, a[0], a[1]); a = step(m, R2, a, ch[i] * share, dt); t += dt; if (a[0] > lim) return { out, hot: t, end: a }; } return { out, hot: null, end: a }; }
+let S = null;
+export default {
+  id: 'heat', name: 'Thermals', tip: 'How hot each motor gets, and how long it could go on', icon: icon('<path d="M6.5 9.2V3a1.5 1.5 0 0 1 3 0v6.2a3.2 3.2 0 1 1-3 0z"/><path d="M8 6v5"/>'),
+  stage: { cam: 'still' }, css: kitCSS + '.cv .cvh-plot { position:static; width:100%; height:150px; display:block; background:var(--cv-soft); border-radius:8px; }',
+  open(ctx, study, st) {
+    const { v, el, panel, stage } = ctx, h = study.header, k = kit(ctx), M = h.motors.map((m) => ({ ...m, ks: v.match(m.parts) })); const ways = h.cooling || Object.keys(M[0].R2).map((x) => [x, x]); let fan = ways.some(([x]) => x === st.fan) ? st.fan : ways[0][0], loops = st.loops || 1; const say = el('p', { class: 'cvm-say' }), plot = el('canvas', { class: 'cvh-plot', 'aria-label': 'Winding temperature while the run repeats' }), show = el('p');
+    const run = el('input', { type: 'range', min: 0, max: 1, step: 0.002, value: st.at || 0, 'aria-label': 'After how long', oninput: () => { S.at = +run.value; stage.show(); ctx.changed(); } });
+    const calc = () => { const f = stage.record, dt = (f.t1 - f.t0) / (f.n - 1), L = Math.max(1, Math.ceil(300 / (f.t1 - f.t0))); for (const m of M) { m.has = !!f.ch[m.tq]; if (!m.has) { m.r = null; m.now = null; m.limit = null; continue; } m.r = trace(m, m.R2[fan] ?? Object.values(m.R2)[0], f.ch[m.tq], m.share, dt, L, 1.3 * (m.lim - h.room)); m.limit = null; const o = m.r.out; for (let i = 0; i < o.length; i += 3) if (o[i + 1] > m.lim - h.room) { m.limit = o[i]; break; } let p = 0; for (const x of f.ch[m.tq]) p += (x * m.share / m.km) ** 2; m.mean = p / f.n; } S.len = f.t1 - f.t0; const on = M.filter((m) => m.has); S.on = on; S.pic = null; if (!on.length) { S.first = null; say.textContent = 'This run does not say what these motors did, so there is no heat to work out.'; plot.hidden = show.hidden = true; return; } plot.hidden = show.hidden = false; const w = [...on].sort((a, b) => (a.limit ?? 1e9) - (b.limit ?? 1e9))[0]; S.first = w; S.span = w.limit ? Math.min(300, w.limit * 1.35) : 300;
+      const mm = (s) => (s < 90 ? `${Math.round(s)} seconds` : `${(s / 60).toFixed(1)} minutes`); say.textContent = w.limit ? `Repeated without a break, this heats ${on.length > 1 ? `the ${w.kind} motors` : 'the motor'} to their ${w.lim} °C cut-off in about ${mm(w.limit)}.` : 'Repeated without a break, nothing reaches its limit within five minutes.'; S.pic = null; };
+    panel.append(say, plot, el('label', { class: 'cvk-card' }, el('span', { text: 'Repeated for' }), run), show, ...(ways.length < 2 ? [] : [k.seg(ways, () => fan, (x) => { fan = x; calc(); stage.show(); ctx.changed(); }, 'Cooling')]));
+    S = { ctx, k, M, h, plot, show, at: st.at || 0, get fan() { return fan; } }; calc(); stage.onRecord(() => { calc(); });
+    // how the air is meant to go: light dashes along the study's paths. Drawn, not solved, and the panel says so
+    if (h.air?.paths?.length) {
+      const T = v.THREE, per = 14, L = h.air.paths.map((p) => new T.CatmullRomCurve3(p.map((q) => new T.Vector3(...q)), false, 'centripetal').getSpacedPoints(120)), g = new T.LineSegmentsGeometry(); g.setPositions(new Float32Array(L.length * per * 6)); const o = new T.LineSegments2(g, new T.LineMaterial({ color: '#2b7fd1', linewidth: 2.4, transparent: true, opacity: 0.85 })), buf = g.getAttribute('instanceStart').data; let u = 0; o.frustumCulled = false; o.renderOrder = 32; ctx.addLayer(o, h.air.on ? { on: h.air.on } : {});
+      const run = () => { L.forEach((pts, i) => { for (let j = 0; j < per; j++) for (const e of [0, 1]) pts[Math.min(120, Math.floor(((j / per + u) % 1 + e * 0.035) * 120))].toArray(buf.array, 6 * (i * per + j) + 3 * e); }); buf.needsUpdate = true; }; run();
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) ctx.onFrame((dt) => { if (!o.visible) return false; u = (u + dt * 0.35) % 1; run(); return true; });
+      const b = ctx.btn('Cooling air', 'Which way the air is meant to go: drawn, not solved', { 'aria-pressed': 'true', onclick: () => { o.visible = !o.visible; b.setAttribute('aria-pressed', String(o.visible)); v.redraw(); } }); panel.append(el('div', { class: 'cvm-chips' }, b), el('small', { style: 'color:var(--cv-muted)', text: `${h.air.say || ''} Drawn, not solved.`.trim() }));
+    }
+    panel.append(k.bars(M.map((m) => ({ n: m.n, get: () => (m.now === null ? [0, '–'] : [m.now / (m.lim - h.room), `${fmt(m.now + h.room, 0)} °C`, ramp(m.now / (m.lim - h.room))]) }))), k.ramp(HEAT, `${h.room} °C`, `${M[0].lim} °C, stops itself`));
+    const loss = h.chart ? Object.entries(stage.records.h.channels).filter(([, c]) => c.group === h.chart).map(([id]) => id) : []; if (loss.length) panel.append(k.chart(h.chart, loss, { d: 0 })); stage.setLines(M.filter((m) => m.kind === M[0].kind).map((m) => ({ id: m.tq, n: m.n }))); ctx.onTheme(() => { S.pic = null; });
+    // what a part feels at time s of the repeating, plus the moment of the record on screen
+  },
+  tick(t, f) {
+    const { h, k, ctx, show, on: M } = S; if (!M.length) { ctx.v.setPartColor(null); k.tick(); return; } const base = Math.floor(S.at * S.span / S.len) * S.len, s = base + (t - f.t0), col = {}; S.s = s;
+    for (const m of M) { const o = m.r.out, n = o.length / 3, dt = o[3] || 1, i = Math.min(n - 1, Math.max(0, Math.floor(s / dt))), j = Math.min(n - 1, i + 1), q = Math.min(1, s / dt - i); m.now = o[3 * i + 1] + (o[3 * j + 1] - o[3 * i + 1]) * q; m.skin = o[3 * i + 2] + (o[3 * j + 2] - o[3 * i + 2]) * q; const c = ramp(m.now / (m.lim - h.room)); for (const x of m.ks) col[x] = c; }
+    ctx.v.setPartColor(col); k.tick(); show.textContent = `${fmt(s, 1)} s from cold. Copper in the ${S.first.n.toLowerCase()} motor ${fmt(S.first.now + h.room, 0)} °C, its case ${fmt(S.first.skin + h.room, 0)} °C, making ${fmt(S.first.mean, 0)} W of heat on average.`; draw();
+  },
+  close() { S?.k.stop(); S = null; }, state() { return S ? { fan: S.fan, at: +S.at.toFixed(3) } : {}; },
+};
+function draw() {
+  const { plot: cv, on: M, h } = S, r = Math.min(3, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight; if (!W) return; const css = getComputedStyle(cv), ink = css.getPropertyValue('--cv-ink'), mut = css.getPropertyValue('--cv-muted'), lim = M[0].lim, X = (t) => 30 + t / S.span * (W - 36), Y = (c) => H - 18 - (c - h.room) / (lim * 1.12 - h.room) * (H - 26);
+  if (!S.pic || S.pic.width !== Math.round(W * r)) { const p = S.pic = document.createElement('canvas'); p.width = Math.round(W * r); p.height = Math.round(H * r); const g = p.getContext('2d'); g.scale(r, r); g.font = '11px system-ui'; g.fillStyle = mut; for (const c of [h.room, 85, lim]) { g.strokeStyle = c === lim ? '#c0392b' : css.getPropertyValue('--cv-line'); g.setLineDash(c === lim ? [4, 3] : []); g.beginPath(); g.moveTo(30, Y(c)); g.lineTo(W, Y(c)); g.stroke(); g.fillText(c, 3, Y(c) + 4); } g.setLineDash([]); g.beginPath(); g.rect(30, 0, W, H); g.save(); g.clip();
+    M.forEach((m, i) => { g.strokeStyle = LINES[i % 8]; g.lineWidth = m === S.first ? 2.4 : 1.3; g.globalAlpha = m === S.first ? 1 : 0.6; g.beginPath(); const o = m.r.out; for (let j = 0; j < o.length; j += 3) g[j ? 'lineTo' : 'moveTo'](X(o[j]), Y(o[j + 1] + h.room)); g.stroke(); }); g.restore(); g.globalAlpha = 1; g.fillStyle = mut; g.textAlign = 'right'; g.fillText(S.span > 100 ? `${(S.span / 60).toFixed(1)} min` : `${Math.round(S.span)} s`, W - 4, H - 5); g.textAlign = 'left'; g.fillText('°C, copper', 32, 10); }
+  cv.width = S.pic.width; cv.height = S.pic.height; const g = cv.getContext('2d'); g.drawImage(S.pic, 0, 0); g.scale(r, r); g.strokeStyle = ink; g.beginPath(); g.moveTo(X(S.s), 0); g.lineTo(X(S.s), H - 16); g.stroke();
+}
