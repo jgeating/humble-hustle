@@ -31,6 +31,7 @@ Stiffness and strength: FEA, mesh studies and GCI, contact, topology optimisatio
 
 - [Decide what passes before you simulate](methods/limits-before-solving.md)
 - [Assembly contact FEA, fast lane](methods/assembly-contact-fea.md)
+- [What makes the tool move: splitting a whole arm's deflection](methods/whole-arm-deflection.md)
 
 Also: [lessons](lessons.md), [gotchas](gotchas.md).
 
