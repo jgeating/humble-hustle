@@ -25,6 +25,8 @@ sources:
 3. **Is the metal there?** At each mate point, check there really is a bore, a flat or a shaft of the right size. A connector can float in air and the assembly still looks right.
 4. **Hang features on planes and axes of the skeleton, not on faces.** Faces get renumbered by the next edit.
 
+5. **Look at it, all round.** Good numbers don't excuse a bad shape (owner, 2026-12-25, about a lightened bracket: "looks really, really bad"). Stub ribs that cross or end in mid-air, knife edges, leftover slivers and steps with no purpose mean it is not done. Clean it up or go back to the plainer version, even if that costs some mass.
+
 ## Known limits
 
 - The comparison says where metal changed, not whether the change is good.
