@@ -277,6 +277,7 @@ export function mountApp(host, o = {}) {
     B.shot = ibtn('shot', 'Snapshot: a picture of this view to download or copy, light shading, inked outlines, to scale in parallel views', { label: 'Snapshot', 'data-key': 'R', 'aria-pressed': 'false', onclick: () => toggleShot() });
     // Pose: a slider per joint (files with kinematic bodies only)
     B.pose = menu('Pose', 'joint', '', (p) => { posePop = p; }, 'cv-posepop', () => drawPose()); B.pose.hidden = true;
+    B.pose.firstChild.classList.add('cv-named'); B.pose.firstChild.append(el('span', { text: 'Pose' }));       // named: as an icon alone the owner did not find it
     B.sketch = ibtn('pen', 'Sketch over this view with a pen: lasso, sheets, kept for good with this model and version', { label: 'Sketch', 'data-key': 'Shift+S', hidden: !o.sketchpad, onclick: () => sketchMode() });
     bar.append(...[B.pose, el('span', { class: 'cv-sep' }), B.measure, B.sketch, notes ? mNotes = menu('Notes', 'note', '', (p) => { p.append(noteBox = el('div', { class: 'cv-notelist' })); }, 'cv-notespop', () => { notes.menu(noteBox, closeMenus); notes.load(); }) : null, B.shot].filter(Boolean));
   } else if (ui === 'min') {

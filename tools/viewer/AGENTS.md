@@ -28,6 +28,24 @@ on `COMMON`, the dozen keys used every few minutes; keep it that short. Otherwis
 leaves free in its 3D view; never reuse an Onshape key for something else, even one whose Onshape meaning (planes,
 mate connectors, sketch tools) the viewer lacks.
 
+## What the owner has asked for
+
+Check any page that shows a viewer against this, and any change to the viewer. Everything below works in `ui="full"`;
+a page that lacks one was built wrong or its file lost data (`python -m cadview page` prints what a file lacks).
+
+- **Look:** shaded with sharp edges, tangent edges off; edges on section cuts; no see-through lines, artifacts or
+  coarse facets; light, dark; pale parts not burnt out. Needs `faces`, `edges` and `soft` in the file.
+- **Select and measure:** a click highlights the part and, a little differently, the face; area, diameter; two faces give
+  their distance, two circles the least, centre and greatest; Space deselects; Onshape's mouse and keys first.
+- **Camera:** opens showing the whole model; turns about the point under the pointer; view cube; nothing clipped.
+- **Parts:** a tree that opens by level, show / hide, undo of it, "upside down"; by type and by rigid body (one flat group
+  each); an actuator's output listed with its housing and moving with the next link.
+- **Pose:** every joint by itself (the Pose button, named), several together as a motion.
+- **Models:** a button per model; versions as small pictures; loaded in the background, view kept, cached; big ones allowed.
+- **Tidy:** few buttons, menus that fit, hover tips that switch off, a short shortcut list with the rest behind a click,
+  fills the window.
+- **Owner's own (internal mode):** sketch over the view with every pen tool, kept for good; notes on faces, sent to an agent.
+
 ## Where things are
 
 | Feature | File, function |

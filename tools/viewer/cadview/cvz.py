@@ -154,7 +154,8 @@ def encode(meshes: list[Mesh], parts: list[Part], title: str = "", units: str = 
 
 
 def decode(data: bytes) -> dict:
-    """The header and meshes back as numpy arrays (for tests and tools)."""
+    """The header and meshes back as numpy arrays (for tests and tools). To write a changed file, pass every field on:
+    Mesh(**mesh) for mesh in decode(data)["meshes"]. Leaving out `faces` costs the true shading and measuring."""
     if data[:2] == b"\x1f\x8b":
         data = gzip.decompress(data)
     assert data[:4] == b"CVZ1", "not a cvz file"
@@ -171,5 +172,6 @@ def decode(data: bytes) -> dict:
         deq = lambda r: lo + arr(r, "<u2").reshape(-1, 3) / 65535 * (hi - lo)
         out.append({"pos": deq(m["p"]), "tri": arr(m["i"], "<u2" if m["w"] == 2 else "<u4").reshape(-1, 3),
                     "edges": deq(m["e"]).reshape(-1, 2, 3) if "e" in m else None,
+                    "soft": deq(m["s"]).reshape(-1, 2, 3) if "s" in m else None,
                     "faces": m.get("f"), "edge_info": m.get("g")})
     return {"head": head, "meshes": out}

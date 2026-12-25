@@ -68,6 +68,9 @@ const server = http.createServer(async (req, res) => {
   if (u.pathname === '/twin.cvz') u.pathname = '/examples/joint.cvz';
   if (u.pathname === '/beam.cvz') { res.writeHead(200, { 'Content-Type': 'application/octet-stream' }); return res.end(beam()); }
   if (u.pathname === '/black.cvz') { res.writeHead(200, { 'Content-Type': 'application/octet-stream' }); return res.end(beam([0, 1, 2].map((m) => ({ n: 'black ' + m, m, c: '#1a1c1f' })))); }
+  if (u.pathname === '/plain-cream.cvz' || u.pathname === '/mirror-cream.cvz') {      // the same pale part, placed as it is and mirrored in x
+    const x = u.pathname.startsWith('/mirror') ? [-1, 0, 0, 100, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] : undefined;
+    res.writeHead(200, { 'Content-Type': 'application/octet-stream' }); return res.end(beam([{ n: 'cloth', m: 2, c: '#e3d3a8', x }])); }
   if (u.pathname === '/deep.cvz') { res.writeHead(200, { 'Content-Type': 'application/octet-stream' }); return res.end(beam(Array.from({ length: 90 }, (_, i) => ({ n: 'bolt ' + i, m: i % 3, c: '#808080', g: `Arm ${i % 3}/Wrist/Deep ${i % 5}/Set` })))); }
   if (u.pathname === '/article.html') {                // the widget in a scrolling page: the wheel is the page's until full screen
     res.writeHead(200, { 'Content-Type': 'text/html' });
@@ -294,6 +297,20 @@ async function groupTabs() {
   await page.evaluate(() => window.cadview.show('g0')); await page.setViewportSize({ width: 1280, height: 760 }); await page.waitForTimeout(150); await page.locator('.cv-verbtn').click(); await page.waitForTimeout(400);
   if (await page.evaluate(() => document.querySelector('.cv-verfly').getBoundingClientRect().top < document.querySelector('.cv-chip').getBoundingClientRect().bottom)) bad.push('the version pictures cover the groups');
   check(!bad.length && rows[2] === 1 && rows.at(-1) === 0, `groups: seven are whole and clear at 768 to 2560 px, on their own row only when needed (${rows.join('')}; ${bad.join('; ') || 'none bad'})`); await ctx.close();
+}
+
+// a mirrored part keeps its edges (2026-12-24: whole designs without any), and a pale flat part square to the light keeps
+// its colour instead of turning blank white
+async function mirroredAndPale() {
+  const ctx = await browser.newContext({ viewport: { width: 900, height: 600 }, colorScheme: 'light' }), page = await ctx.newPage(), out = {};
+  for (const n of ['plain', 'mirror']) {
+    await page.goto(`http://127.0.0.1:${PORT}/index.html?src=${n}-cream.cvz&ui=none&mode=public`); await page.waitForFunction(() => window.cadview?.viewer?.model);
+    out[n] = await page.evaluate(() => { const v = window.cadview.viewer, c = document.createElement('canvas'), g = c.getContext('2d'); c.width = v.canvas.width; c.height = v.canvas.height;
+      const count = (test) => { v.renderNow(); g.drawImage(v.canvas, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let k = 0; for (let i = 0; i < d.length; i += 4) if (test(d[i], d[i + 1], d[i + 2])) k++; return k; };
+      v.view('iso'); const dark = count((r, g, b) => r + g + b < 240); let white = 0; for (let i = 0; i < 49; i++) { const a = [(i % 7 - 3) / 5, -1, (Math.floor(i / 7) - 3) / 5]; v.view(a); white += count((r, g, b) => Math.min(r, g, b) > 243); } return { dark, white }; });
+  }
+  check(out.plain.dark > 200 && out.mirror.dark > 0.7 * out.plain.dark, `mirrored part: its edges are drawn (${out.mirror.dark} dark pixels, ${out.plain.dark} unmirrored)`);
+  check(out.plain.white === 0 && out.mirror.white === 0, `pale part: never burnt out to white (${out.plain.white}, ${out.mirror.white} pixels)`); await ctx.close();
 }
 
 // motions: plays, pauses and keeps the pose, carries on in step on the next model, stops when a joint is moved by hand,
@@ -624,6 +641,7 @@ try {
     splitDesign(),
     darkLongAndCut(),
     motions(),
+    mirroredAndPale(),
     readyMadePage(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),

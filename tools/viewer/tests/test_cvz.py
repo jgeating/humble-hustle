@@ -98,6 +98,18 @@ def test_motions_are_checked_and_kept():
             enc(wrong)
 
 
+def test_page_says_what_a_file_lost():
+    from cadview.page import losses
+    good = (Path(__file__).resolve().parent.parent / "examples" / "joint.cvz").read_bytes()
+    d = decode(good)
+    assert losses(good) == []
+    parts = [Part(name=p["n"], mesh=p["m"], matrix=p.get("x")) for p in d["head"]["parts"]]
+    assert losses(encode([Mesh(**m) for m in d["meshes"]], parts)) == []            # every field of decode() goes back in
+    bare = [Mesh(pos=m["pos"], tri=m["tri"]) for m in d["meshes"]]
+    flip = [Part(name=p.name, mesh=p.mesh, matrix=[-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]) for p in parts]
+    assert [w in " ".join(losses(encode(bare, flip))) for w in ("no CAD faces", "no CAD edges", "mirror image")] == [True] * 3
+
+
 def test_ready_made_page(tmp_path):
     import json
     from cadview.page import make

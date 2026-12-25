@@ -189,7 +189,12 @@ export function createViewer(host, opts = {}) {
     m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { faceK, faceC, faceHi }); sh.vertexShader = 'uniform float faceK, faceC, faceHi;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
       { vec3 nv = normalize( normalMatrix * normal ); vec4 q = mvPosition;
         q.z -= min( faceHi, ( faceC - faceK * q.z ) * length( nv.xy ) / max( abs( nv.z ), 0.02 ) );
-        q = projectionMatrix * q; gl_Position.z = q.z / q.w * gl_Position.w; }`); };
+        q = projectionMatrix * q; gl_Position.z = q.z / q.w * gl_Position.w; }`);
+      // the brightest light eases off below white and keeps its hue: a pale flat part square to the light (sailcloth, a
+      // printed cover) turned into a blank white patch
+      sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `{ float top = max( outgoingLight.r, max( outgoingLight.g, outgoingLight.b ) );
+        if ( top > 0.8 ) outgoingLight *= ( 0.8 + 0.2 * ( 1.0 - exp( ( 0.8 - top ) * 5.0 ) ) ) / top; }
+      #include <opaque_fragment>`); };
     return m;
   };
   // Simulation results (FORMAT.md): the part's colour is its value on the scale lo to hi, dark blue to orange, and red
@@ -221,7 +226,8 @@ export function createViewer(host, opts = {}) {
   let lineMax = 0.06;
   const lineBias = { value: 0 }, lineK = { value: 0 }, lineHi = { value: 0 };
   const lineMat = (o) => {
-    const m = new THREE.LineMaterial(Object.assign({ color: 0x000000, linewidth: 1, transparent: true, depthWrite: false, clippingPlanes: [clip] }, o));
+    // both sides: a mirrored part (a placement that flips handedness) turns its line quads round, and they were culled: no edges
+    const m = new THREE.LineMaterial(Object.assign({ side: THREE.DoubleSide, color: 0x000000, linewidth: 1, transparent: true, depthWrite: false, clippingPlanes: [clip] }, o));
     m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, { lineBias, lineK, lineHi }); sh.vertexShader = 'uniform float lineBias, lineK, lineHi;\n' + sh.vertexShader.replace(
       'vec4 end = modelViewMatrix * vec4( instanceEnd, 1.0 );', 'vec4 end = modelViewMatrix * vec4( instanceEnd, 1.0 ); start.z += min(lineHi, lineBias - lineK * start.z); end.z += min(lineHi, lineBias - lineK * end.z);'); };
     return m;

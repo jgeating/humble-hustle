@@ -15,7 +15,29 @@ import shutil
 from html import escape
 from pathlib import Path
 
+import numpy as np
+
+from .cvz import decode
+
 HERE = Path(__file__).resolve().parent.parent
+
+
+def losses(data: bytes) -> list[str]:
+    """What a .cvz lacks that people miss on the page: said when the page is made, not found by the reader."""
+    d = decode(data)
+    h, ms = d["head"], d["meshes"]
+    out = []
+    no_faces = sum(1 for m in ms if not m["faces"])
+    no_edges = sum(1 for m in ms if m["edges"] is None)
+    if no_faces:
+        out.append(f"{no_faces} of {len(ms)} shapes have no CAD faces: rougher shading, no diameters when measuring. Fine for a mesh; "
+                   "if the CAD had them, they were dropped on the way (pass every field of decode() on, or export again from STEP)")
+    if no_edges:
+        out.append(f"{no_edges} of {len(ms)} shapes have no CAD edges: the viewer draws creases sharper than 30 degrees instead")
+    flipped = sum(1 for p in h["parts"] if p.get("x") and np.linalg.det(np.array(p["x"], float).reshape(4, 4)[:3, :3]) < 0)
+    if flipped and flipped > 0.9 * len(h["parts"]):
+        out.append(f"{flipped} of {len(h['parts'])} parts are placed mirrored: the whole model is probably its mirror image (a turn matrix with determinant -1)")
+    return out
 
 
 def make(out: Path, files: list[Path], title: str, names: list[str] | None = None, about: str = "") -> Path:
@@ -32,6 +54,9 @@ def make(out: Path, files: list[Path], title: str, names: list[str] | None = Non
         while mid in used:
             mid, k = f"{base}-{k}", k + 1
         used.add(mid)
+        if f.suffix.lower() == ".cvz":
+            for s in losses(f.read_bytes()):
+                print(f"cadview: {name}: {s}")
         to = out / f"{mid}{f.suffix.lower()}"
         if to.resolve() != f.resolve():
             shutil.copyfile(f, to)
