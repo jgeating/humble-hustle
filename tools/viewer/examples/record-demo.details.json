@@ -92,6 +92,193 @@
    }
   ]
  },
+ "dynamics": {
+  "say": "Show it, then say it.",
+  "blocks": [
+   {
+    "type": "pic",
+    "w": "half",
+    "src": "record-demo.b.png",
+    "still": "record-demo.a.png",
+    "px": [
+     320,
+     180
+    ],
+    "alt": "Bars moving",
+    "kind": "Drawn, not real",
+    "big": {
+     "v": "3.1",
+     "u": "kg",
+     "n": "the whole rover",
+     "is": "ok"
+    },
+    "pins": [
+     {
+      "x": 30,
+      "y": 70,
+      "t": "crane"
+     }
+    ],
+    "bar": {
+     "x": 20,
+     "y": 90,
+     "w": 60,
+     "t": "0.5 m"
+    },
+    "key": {
+     "a": "cool",
+     "b": "hot",
+     "c": [
+      "#2f7fc1",
+      "#d8432f"
+     ]
+    },
+    "cap": "One idea a picture."
+   },
+   {
+    "type": "chart",
+    "title": "Torque",
+    "w": "half",
+    "x": "Time, s",
+    "y": "N\u00b7m",
+    "lines": [
+     {
+      "n": "Crane",
+      "p": [
+       [
+        0,
+        8
+       ],
+       [
+        1,
+        0
+       ],
+       [
+        2,
+        -8
+       ],
+       [
+        3,
+        0
+       ],
+       [
+        4,
+        8
+       ]
+      ],
+      "fill": "#2f7fc133"
+     }
+    ],
+    "marks": [
+     {
+      "x": 2,
+      "y": -8,
+      "t": "lowest",
+      "c": "#c0392b",
+      "ring": true
+     }
+    ],
+    "limit": 10,
+    "limitName": "limit"
+   },
+   {
+    "type": "stack",
+    "title": "Where the weight is",
+    "w": "half",
+    "parts": [
+     {
+      "n": "Body",
+      "c": "#5d7472"
+     },
+     {
+      "n": "Wheels",
+      "c": "#c98a1b"
+     }
+    ],
+    "rows": [
+     {
+      "n": "Rover",
+      "v": [
+       2.7,
+       0.4
+      ],
+      "t": "3.1 kg"
+     }
+    ]
+   },
+   {
+    "type": "dots",
+    "title": "Laps that finished",
+    "w": "half",
+    "rows": [
+     {
+      "n": "9 of 10",
+      "ok": 9,
+      "of": 10
+     }
+    ]
+   },
+   {
+    "type": "cards",
+    "title": "Ways to steer",
+    "rows": [
+     {
+      "n": "Four wheels",
+      "tag": "in use",
+      "c": "#1d8a5b",
+      "t": "Turns on the spot."
+     },
+     {
+      "n": "Two wheels",
+      "t": "Simpler."
+     }
+    ]
+   },
+   {
+    "type": "checks",
+    "title": "Before a drive",
+    "rows": [
+     {
+      "ok": true,
+      "t": "Battery full"
+     },
+     {
+      "ok": false,
+      "t": "Lights"
+     }
+    ]
+   },
+   {
+    "type": "pic",
+    "src": "https://example.com/never.png",
+    "alt": "from elsewhere"
+   },
+   {
+    "type": "fold",
+    "title": "The numbers",
+    "n": "one table",
+    "blocks": [
+     {
+      "type": "table",
+      "stack": true,
+      "head": [
+       "",
+       "kg"
+      ],
+      "num": [
+       1
+      ],
+      "rows": [
+       [
+        "Body",
+        "2.0"
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
  "playback": {
   "say": "One circle.",
   "blocks": [

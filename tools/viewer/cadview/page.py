@@ -61,7 +61,7 @@ def hub(f: Path, out: Path) -> dict:
             raise SystemExit(f"cadview: {at.name} names {n}, which is not there")
         copy = [src]
         if src.suffix == ".json":               # the pictures it shows go along
-            copy += [p for s in re.findall(r'"(?:img|src)": *"([^":]+)"', src.read_text()) if (p := (src.parent / s).resolve()).is_relative_to(root) and p.is_file()]
+            copy += [p for s in re.findall(r'"(?:img|src|still)": *"([^":]+)"', src.read_text()) if (p := (src.parent / s).resolve()).is_relative_to(root) and p.is_file()]
         for c in copy:
             to = out / c.relative_to(root)
             if to.resolve() != c:

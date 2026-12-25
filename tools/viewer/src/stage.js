@@ -42,7 +42,8 @@ export function createStage({ v, view, host, el, btn, pad, flash }) {
   function build() {
     clear(); if (!fl?.pos) return; const k = m(), t = theme(), P = fl.pos; box = new THREE.Box3(); for (let i = 0; i < fl.n; i++) box.expandByPoint(tmp.set(P[3 * i] * k, P[3 * i + 1] * k, P[3 * i + 2] * k)); const ext = box.getSize(new V3()).length();
     // the floor: where the run says (`ground`, metres), else under the lowest point it reaches
-    const foot = Math.min(...v.items.map((it) => it.lo.z)); low = Number.isFinite(fl.f.ground) ? fl.f.ground * k : box.min.z + foot; v.setReach(3 * ext + 60 * k);
+    let under = Infinity; if (!Number.isFinite(fl.f.ground)) { const all = new THREE.Box3(); for (const it of v.items) all.expandByPoint(it.lo).expandByPoint(it.hi); const M = new M4(); for (let i = 0; i < fl.n; i += Math.max(1, Math.floor(fl.n / 400))) under = Math.min(under, all.clone().applyMatrix4(placed(fl.t[i], M)).min.z); }          /* its box as it is tilted: never above its lowest point */
+    low = Number.isFinite(fl.f.ground) ? fl.f.ground * k : under; v.setReach(3 * ext + 60 * k);
     const far = 2.4 * ext + 140 * k, c = box.getCenter(new V3()), grid = ground(THREE, { size: far, cell: k, ink: t.ink, fill: t.fill });
     grid.position.set(Math.round(c.x / k / 10) * k * 10, Math.round(c.y / k / 10) * k * 10, low); grid.renderOrder = -2; add(grid, 'world');
     path(); drop = new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(6), 3)), new THREE.LineBasicMaterial({ color: t.ink, transparent: true, opacity: 0.7 })); drop.frustumCulled = false; if (!(fl.f.plumb ?? F.h.plumb)) { drop.geometry.dispose(); drop.material.dispose(); drop = null; } else add(drop, 'world');

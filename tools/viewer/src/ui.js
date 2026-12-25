@@ -145,7 +145,7 @@ export function mountApp(host, o = {}) {
     B.redoVis = ibtn('redo', 'Redo it', { 'data-key': 'Ctrl+Y', onclick: () => undoVis(true) });
     side = el('aside', { class: 'cv-side', 'aria-label': 'Parts' }, el('div', { class: 'cv-sidehead' }, B.treeTitle, modeBox, B.undoVis, B.redoVis, B.expand, B.showAll), search, noHit, tree);
     B.modeBox = modeBox;
-    host.append(modeBar = el('nav', { class: 'cv-modes', 'aria-label': 'Modes', hidden: true }), el('main', { class: 'cv-main' }, side, view));
+    host.append(modeBar = el('nav', { class: 'cv-modes', 'aria-label': 'Modes', hidden: true }, el('div', { class: 'cv-modelist' })), el('main', { class: 'cv-main' }, side, view));
   } else host.append(view);
   if (interactive) {
     view.append(bar, corner);
@@ -247,7 +247,10 @@ export function mountApp(host, o = {}) {
     const show = (pin) => { if (openMenu?.pop !== pop) { closeMenus(); hideTip(); onOpen?.(); pop.hidden = false; press(b, true); openMenu = { pop, b }; reflect(); placeMenu(); } pinned = pinned || pin; };
     b.onclick = () => { clearTimeout(t); if (openMenu?.pop === pop && pinned) closeMenus(); else show(true); };
     pop.addEventListener('pointerdown', () => { if (openMenu?.pop === pop) pinned = true; });
-    wrap.addEventListener('pointerenter', (e) => { clearTimeout(t); if (e.clientX === lastAt[0] && e.clientY === lastAt[1]) return;          /* the menu came to the pointer, not the pointer to it */ if (e.pointerType === 'mouse' && !e.buttons && !pinned) t = setTimeout(() => { if (!pinned) show(false); }, openMenu ? 60 : 140); });
+    // on hover; but a menu that comes to a resting pointer (the page just drew it there) waits for the pointer to move
+    let rests = false; const over = (e) => { clearTimeout(t); if (e.pointerType === 'mouse' && !e.buttons && !pinned) t = setTimeout(() => { if (!pinned) show(false); }, openMenu ? 60 : 140); };
+    wrap.addEventListener('pointerenter', (e) => { clearTimeout(t); rests = !lastAt.length || (e.clientX === lastAt[0] && e.clientY === lastAt[1]); if (!rests) over(e); });
+    wrap.addEventListener('pointermove', (e) => { if (rests) { rests = false; over(e); } });
     wrap.addEventListener('pointerleave', () => { clearTimeout(t); t = setTimeout(() => { if (openMenu?.pop === pop && !pinned) closeMenus(); }, 280); });
     return wrap;
   }
@@ -367,7 +370,7 @@ export function mountApp(host, o = {}) {
   function explainSource() {
     const e = verEntry() || {}, m = (index && entry) || {}, base = index?.base || location.href, own = fileAt || (index ? resolve(e.file || m.file || '', base) : location.href), files = {}, config = {};
     for (const [set, at] of [[doc?.studies, own], [m.studies, base], [e.studies, base], [o.studies, location.href]]) for (const [id, f] of Object.entries(set || {})) files[id] = f && resolve(f, at);
-    for (const mod of modules?.own || []) config[mod.id] = e[mod.id] ?? m[mod.id] ?? sidecar?.[mod.id] ?? doc?.[mod.id];
+    for (const mod of [...(modules?.own || []), ...modeList().filter((x) => x.js)]) config[mod.id] = e[mod.id] ?? m[mod.id] ?? sidecar?.[mod.id] ?? doc?.[mod.id];
     const p = e.presets ?? m.presets ?? o.presets ?? doc?.presets;
     return { doc, files, config, more: moreModes(base, files), version: doc?.v ?? e.v, name: modeName, presets: typeof p === 'string' ? resolve(p, e.presets || m.presets ? base : o.presets ? location.href : own) : p };
   }
@@ -402,7 +405,8 @@ export function mountApp(host, o = {}) {
   async function openMode(id) { const was = areas?.current; if (modules.current === id) return leave(); if (presets.active) presets.close(); await modules.open(id); if (modules.current === id && areas && areas.current !== was) areas.look(); }
   function drawModes() {
     drawDetails(); if (!modeBar || !modules) return; const has = modules.available(), list = modeList().map((x) => has.find((m) => m.id === x.id)).filter(Boolean); modeBar.hidden = !list.length; if (!list.length) return;
-    modeBar.replaceChildren(...list.map((m) => { const b = btn('', m.tip, { class: 'cv-mode', label: modeName(m), 'data-mode': m.id, 'aria-pressed': String(modules.current === m.id), onclick: () => { closeMenus(); openMode(m.id); } }); b.innerHTML = m.icon; b.append(el('span', { text: modeName(m) })); return b; }));
+    modeBar.querySelector('.cv-two')?.remove(); const row = modeBar.firstChild; row.replaceChildren(...list.map((m) => { const b = btn('', m.tip, { class: 'cv-mode', label: modeName(m), 'data-mode': m.id, 'aria-pressed': String(modules.current === m.id), onclick: () => { closeMenus(); openMode(m.id); } }); b.innerHTML = m.icon; b.append(el('span', { text: modeName(m) })); return b; }));
+    const on = row.querySelector('[aria-pressed="true"]'); if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;          // a narrow screen: the open mode is in sight
     if (!pageOnly(modules.current) && detailsOf(modules.current)) modeBar.append(el('div', { class: 'cv-two', role: 'group', 'aria-label': 'What to show' }, ...[['3D', false, 'The model'], ['Details', true, 'Numbers, reasons and sources, without the 3D']].map(([t, x, tip]) => btn(t, tip, { 'aria-pressed': String(wantDet === x), onclick: () => { wantDet = x; drawModes(); saveHash(); } }))));
   }
   const leave = () => { if (presets?.active) presets.close(); else modules?.close(); };

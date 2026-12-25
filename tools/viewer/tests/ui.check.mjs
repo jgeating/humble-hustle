@@ -937,6 +937,13 @@ async function modesAreas() {
   check(!got.includes('never.png'), 'details: a colour in the file is a colour, and fetches nothing');
   check(d1?.covers && d1.wide <= 0 && d1.links === 'https://example.com/' && d1.raw && d1.ink, `details: covers the 3-D, fits, and shows text as text (${JSON.stringify(d1)})`);
   await go('playback'); const d2 = await det(); await go('actuation'); const d3 = await det(); await go('story'); const d4 = await det(), sw = await page.locator('.cv-two').count(); await go('playback'); await page.locator('.cv-two button', { hasText: '3D' }).click(); check(d2?.say === 'One circle.' && !d3 && d4?.say === 'How it came to be.' && !d4.mark && !sw && !await det(), 'details: stay on from mode to mode where there are any, a story is only its page, and 3D brings the model back');
+  // pictures, plots and folded tables; and the switch, on a window too narrow for every mode
+  await go('dynamics'); await page.locator('.cv-two button', { hasText: 'Details' }).click(); await page.waitForTimeout(500);
+  const vis = await page.evaluate(() => { const p = document.querySelector('.cvd-page'), im = [...p.querySelectorAll('.cvd-shot img')]; return { src: im.map((i) => i.src.split('/').pop()), n: ['.cvd-pin', '.cvd-big', '.cvd-span', '.cvd-key', '.cvd-stk', '.cvd-dots i', '.cvd-cards > div', '.cvd-chk > div', '.cvd-fold'].map((q) => p.querySelectorAll(q).length).join(), shut: !p.querySelector('.cvd-fold').open, wide: p.scrollWidth - p.clientWidth }; });
+  check(vis.n === '1,1,1,1,1,10,2,2,1' && vis.shut && vis.wide <= 0 && vis.src[0] === 'record-demo.a.png' && !vis.src[1] && !got.includes('never.png'), `details: every kind of block draws, tables stay folded, a clip is still when less motion is asked for, and no picture comes from elsewhere (${JSON.stringify(vis)})`);
+  await page.locator('.cvd-shot img').first().click(); const play = await page.evaluate(() => document.querySelector('.cvd-shot img').src.split('/').pop()); const cvs = page.locator('.cvd-c canvas').first(); await cvs.scrollIntoViewIfNeeded(); const cb = await cvs.boundingBox(); await page.mouse.move(cb.x + 46 + (cb.width - 58) / 2, cb.y + cb.height / 2); const tip = await page.evaluate(() => document.querySelector('.cvd-tip:not([hidden])')?.textContent || ''); check(play === 'record-demo.b.png' && /^2 s\nCrane {2}−8$/.test(tip), `details: a click plays a clip, and a chart reads out the value under the pointer (${play}, ${JSON.stringify(tip)})`);
+  for (const [w, h] of [[1000, 700], [390, 780]]) { await page.setViewportSize({ width: w, height: h }); await go('actuation'); await go('dynamics'); const q = await page.evaluate(() => { const r = document.querySelector('.cv-two').getBoundingClientRect(), m = document.querySelector('.cv-mode[aria-pressed="true"]').getBoundingClientRect(); return [r.left, r.right, r.bottom, m.left, m.right].map(Math.round).concat(innerWidth, innerHeight); }); check(q[0] >= 0 && q[1] <= q[5] && q[2] <= q[6] && q[3] >= -1 && q[4] <= q[5] + 1, `details: the switch and the open mode are in sight at ${w} px (${q})`); }
+  await page.setViewportSize({ width: 1280, height: 720 }); await page.locator('.cv-two button', { hasText: '3D' }).click();
   await go('morphology'); await page.click('.cv-defview'); await page.waitForTimeout(400); const cam = () => page.evaluate(() => { const v = window.cadview.viewer; return { c: v.cam.q.toArray().concat(v.cam.dist), n: v.items.filter((i) => v.shown(i) && !i.see).length, cut: v.state.axis, nor: v.state.normal ? v.state.normal.toArray().map((x) => Math.round(x)).join() : '', ex: v.state.explode, q: v.joints[0].q, a: document.querySelector('.cv-area').value, m: window.cadview.modules.current }; }), c0 = await cam();
   await page.selectOption('.cv-area', 'camera'); await page.evaluate(() => { const v = window.cadview.viewer; v.turn(1, 0.4); v.zoom(0.4); v.section({ axis: 'x' }); v.items[3].on = false; v.items[0].on = false; v.setJoint('Crane', 40); v.refresh(); }); const mess = await cam(); await page.click('.cv-defview'); await page.waitForTimeout(400); const over = await page.evaluate(() => { const b = document.querySelector('.cv-banner').getBoundingClientRect(); return ['.cv-chip', '.cv-tools'].filter((s) => { const r = document.querySelector(s).getBoundingClientRect(); return b.left < r.right && r.left < b.right && b.top < r.bottom && r.top < b.bottom; }).join(); }); check(!over, `default view: its message covers no bar (${over || 'none'})`); const c1 = await cam(), like = (x, y) => x.c.every((k, i) => Math.abs(k - y.c[i]) < 1e-3) && x.n === y.n && x.cut === y.cut && x.q === y.q && x.a === y.a && x.m === y.m;
   await page.locator('.cv-banner button', { hasText: 'Undo' }).first().click(); await page.waitForTimeout(400); const c2 = await cam(); check(!like(mess, c0) && like(c1, c0), `default view: everything back as it opened, the mode still open (${JSON.stringify([c0.n, c1.n, c1.cut, c1.q, c1.a, c1.m])})`); check(c2.q === mess.q && c2.a === mess.a && c2.n === mess.n && c2.cut !== 'off' && c2.nor === mess.nor, `default view: one click takes it back (${JSON.stringify([mess.n, c2.n, c2.cut, c2.q, c2.a])})`);
@@ -944,6 +951,13 @@ async function modesAreas() {
   await page.setViewportSize({ width: 1000, height: 720 }); await page.waitForTimeout(150); await go('morphology'); const s2 = await page.evaluate(() => document.querySelector('.cv-two').getBoundingClientRect().right); check(s2 <= 1000, `modes: the 3D and Details switch stays in view at 1000 px (${s2})`); await page.setViewportSize({ width: 1280, height: 720 }); await page.waitForTimeout(150);
   await page.selectOption('.cv-area', ''); const xs = () => page.evaluate(() => [...document.querySelectorAll('.cv-chip > *')].filter((e) => e.offsetWidth).map((e) => Math.round(e.getBoundingClientRect().right)).join()), x0 = await xs(); await page.selectOption('.cv-area', 'crane'); const x1 = await xs(); check(x0 === x1, `areas: picking a part moves nothing in the title bar (${x0} | ${x1})`);
   check(!errs.length, `areas: no errors (${errs[0] || 'none'})`); await ctx.close();
+}
+
+// a page that loads the viewer by a click, with the pointer left where a menu then appears: the menu stays shut until it moves
+async function restingPointer() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }), page = await ctx.newPage(); await page.goto(`http://127.0.0.1:${PORT}/${ROVER}public`); await page.waitForFunction(() => window.cadview?.viewer?.model); const at = await page.evaluate(() => { const r = document.querySelector('.cv-menu').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, new URL(document.querySelector('script[type=module][src]').src).href]; });
+  await page.goto(`http://127.0.0.1:${PORT}/package.json`); await page.setContent(`<style>body{margin:0}</style><button style="position:fixed;inset:0;width:100%" onclick="this.remove(); const v = document.createElement('cad-view'); for (const [k, x] of [['src', '/examples/record-demo.json'], ['ui', 'full'], ['mode', 'public'], ['style', 'display:block;height:100vh']]) v.setAttribute(k, x); document.body.append(v); import('${at[2]}');">Open</button>`);
+  await page.mouse.click(at[0], at[1]); await page.waitForSelector('.cv-menu'); await page.waitForTimeout(1200); const open = () => page.evaluate(() => [...document.querySelectorAll('.cv-pop')].filter((e) => !e.hidden).length), a = await open(); await page.mouse.move(at[0] + 2, at[1] + 1); await page.waitForTimeout(400); const b = await open(); check(!a && b === 1, `menus: one that appears under a resting pointer waits for it to move (${a}, then ${b})`); await ctx.close();
 }
 
 // two bodies with no parent go along together, and a note stays on its part while it moves
@@ -965,7 +979,7 @@ try {
     await run('live', { width: 2560, height: 1300 }, LIVE, true, { headers: accessHeaders(), expect: up ? 'server' : 'browser' });
     await run('live', { width: 1280, height: 800 }, LIVE, true, { headers: accessHeaders(), expect: up ? 'server' : 'browser' });
   } else if (ONLY === 'explain') await Promise.all(explainChecks());
-  else if (ONLY === 'modes') await Promise.all([modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
+  else if (ONLY === 'modes') await Promise.all([restingPointer(), modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
   else {
   const solo = `http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&sketchpad=${DEAD}`;
   // side by side, each in its own browser context; the timed one alone, after them
@@ -991,7 +1005,7 @@ try {
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);
-  await Promise.all([modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
+  await Promise.all([restingPointer(), modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
   await Promise.all(explainChecks());           // after them: the timed ones above fail when the machine is too busy
   await versionsAndModes();
   }

@@ -3,7 +3,7 @@
 import { icon } from './kit.js';
 // a mode in the index picks one by name (`icon`)
 const ICONS = { page: '<rect x="3" y="2" width="10" height="12" rx="1.5"/><path d="M5.5 5.5h5M5.5 8h5M5.5 10.5h3"/>', overview: '<rect x="2" y="2.5" width="5" height="5" rx="1"/><rect x="9" y="2.5" width="5" height="5" rx="1"/><rect x="2" y="9" width="12" height="4.5" rx="1"/>', stop: '<path d="M5.2 2h5.6L14 5.2v5.6L10.8 14H5.2L2 10.8V5.2zM5 8h6"/>',
-  make: '<path d="M8 2v6M5.5 5.5h5L9.4 9H6.6zM2.5 13.5h11M8 9v2.5"/>', chip: '<rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6.5 1.8V4M9.5 1.8V4M6.5 12v2.2M9.5 12v2.2M1.8 6.5H4M1.8 9.5H4M12 6.5h2.2M12 9.5h2.2"/>', load: '<path d="M8 2v8M5 7l3 3 3-3M2.5 13.5h11"/>', decide: '<path d="M3 8.5 6.5 12 13 4.5"/>' };
+  make: '<path d="M8 2v6M5.5 5.5h5L9.4 9H6.6zM2.5 13.5h11M8 9v2.5"/>', chip: '<rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6.5 1.8V4M9.5 1.8V4M6.5 12v2.2M9.5 12v2.2M1.8 6.5H4M1.8 9.5H4M12 6.5h2.2M12 9.5h2.2"/>', load: '<path d="M8 2v8M5 7l3 3 3-3M2.5 13.5h11"/>', pad: '<rect x="1.5" y="4.5" width="13" height="7.5" rx="3.5"/><path d="M5 6.8v3M3.5 8.3h3M10.8 7.3h.01M12 9.3h.01"/>', decide: '<path d="M3 8.5 6.5 12 13 4.5"/>' };
 const pic = (n) => icon(ICONS[n] || ICONS.page);
 const safe = (u, base) => { try { const x = new URL(u, base); return /^https?:$/.test(x.protocol) ? x.href : null; } catch (e) { return null; } };
 const at = (o, path) => (path ? path.split('.').reduce((x, k) => x?.[k], o) : o);

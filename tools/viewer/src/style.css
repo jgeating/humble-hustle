@@ -391,7 +391,7 @@
 .cv-author textarea { font: 11.5px/1.45 ui-monospace, Menlo, monospace; color: var(--cv-ink); background: var(--cv-bg); border: 1px solid var(--cv-line); border-radius: 7px; padding: 7px 9px; resize: vertical; } .cv-author { width: min(420px, calc(100% - 20px)); box-sizing: border-box; } .cv-author .cv-find { margin: 0; }
 
 /* modes: every domain of a model in one bar over the view */
-.cv-modes { max-width: 100%; min-width: 0; box-sizing: border-box; display: flex; gap: 2px; padding: 5px 8px; background: var(--cv-panel); border-bottom: 1px solid var(--cv-line); overflow-x: auto; flex: none; scrollbar-width: none; } .cv-modes[hidden] { display: none; } .cv-modes::-webkit-scrollbar { display: none; }
+.cv-modes { max-width: 100%; min-width: 0; box-sizing: border-box; display: flex; padding: 5px 8px; background: var(--cv-panel); border-bottom: 1px solid var(--cv-line); flex: none; } .cv-modes[hidden] { display: none; } .cv-modelist { display: flex; gap: 2px; flex: 1 1 auto; min-width: 0; overflow-x: auto; scrollbar-width: none; } .cv-modelist::-webkit-scrollbar { display: none; }
 .cv .cv-mode { display: flex; align-items: center; gap: 7px; flex: none; height: 34px; padding: 0 12px; font-size: 13.5px; font-weight: 550; color: var(--cv-muted); background: none; border-color: transparent; } .cv .cv-mode:hover { color: var(--cv-ink); background: var(--cv-soft); } .cv-mode svg { width: 17px; height: 17px; flex: none; }
 .cv .cv-mode[aria-pressed="true"] { color: var(--cv-accent-ink); background: var(--cv-accent); }
 

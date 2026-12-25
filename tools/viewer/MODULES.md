@@ -334,7 +334,7 @@ what that team last wrote; nothing is copied into the page. Fields, all optional
 module, fetched when it is first opened and only from the page's own site. One that stands on the stage says so in the index too: `"stage": { "cam": "still" }`; without it `ctx.stage.records` is null. It gets three.js as `ctx.v.THREE`, and `ctx.kit()`,
 `ctx.Arrows`, `ctx.Turn`, `ctx.heat`, `ctx.icon`, `ctx.view` (the element over which a readout can lie), `ctx.ground({ size, cell, ink, fill })`. `key(e)`: true when it took a key,
 asked before the viewer's own; Esc always leaves. `v.setReach(r)` for a scene larger than the model; it goes back by itself.
-`examples/record-demo.own.js` is the smallest one. **Start here**: what only one project needs, or what is private, stays with the project;
+Its settings, under its id in the index entry, are `ctx.config`. `examples/record-demo.own.js` is the smallest one. **Start here**: what only one project needs, or what is private, stays with the project;
 move it into `src/modules/` once a second project wants it.
 
 ### Details: the page behind a mode, without the 3-D
@@ -343,8 +343,13 @@ Asked for on 2026-12-25: every page can hide the 3-D and show what is not a shap
 `{ "<mode id>": { "say", "blocks": [...] } }`; or a mode's own entry names a file with just its page. The mode then has a switch, 3D or Details, that stays
 as it is from mode to mode. `{ "id": "report", "n": "Report", "page": true, "details": "report.json" }` is a mode that is only its page. A file with `chapters` [{d, title, img, cap, text}]
 is read as a story as it is. Fetched when a mode is first opened.
-Blocks: `text`, `list`, `numbers`, `table`, `bars` (with a `mark`), `chart`, `ledger`, `image`, `story` [{d, title, img, cap, text}]; `w` is `half` or `third`; `title`, `lead`,
-`note` on any. Text is text: only `[words](https://…)` and `**bold**` mean something. Numbers come from a script, never typed by hand.
+**Show, then say.** A picture or a plot for each point, a clip where the point is a movement, one line under it, and the tables folded away. Asked for on
+2026-12-25, after a first round that was mostly text.
+Blocks: `pic` { src, still, px: [w, h], alt, pins [{x, y, t}], big {v, u, n, is: ok | warn | bad}, bar {x, y, w, t}, key {a, b, c: [colours]}, kind } (places in per cent; with `still`,
+`src` is a clip that plays only on screen, and a click holds it; words on it are dark, so shoot it on a light ground), `chart` { x, y, lines [{n, p: [[x, y]], c, fill, dots}], marks [{x, y, t, c, ring}], limit, limitName } (reads out
+under the pointer), `bars` [{n, v, t, mark, c}], `stack` { parts [{n, c}], rows [{n, v: [], t}] }, `dots` [{n, ok, of}], `cards` [{n, tag, c, t, l}], `checks` [{ok, t}], `numbers`, `table` { head, rows,
+num, stack }, `ledger`, `story` [{d, title, img, cap, text}], `image`, `text`, `list`, and `fold` { title, n, blocks }. `w` is `half` or `third`; `title`, `lead`, `cap`, `note` on any.
+Text is text: only `[words](https://…)` and `**bold**` mean something. Pictures come from the page's own site. Numbers come from a script, never typed by hand.
 
 ### A page of its own
 
