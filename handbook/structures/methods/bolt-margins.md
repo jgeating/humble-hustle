@@ -27,6 +27,7 @@ sources:
    | Slip | Lowest preload | Same, and the pull takes clamp away from the friction |
    | Bolt yield | Highest preload | The bolt is fullest there. The margin says how much more outside pull it takes |
 
+   **The parts have a limit too.** Greased threads pull harder at the same torque, so check the highest preload against the pressure under the head and the thread in the softer part, not only the bolt.
 5. **Friction: assume whatever is worse for you** (owner, 2026-12-25).
 
    | Friction is | Assume |
