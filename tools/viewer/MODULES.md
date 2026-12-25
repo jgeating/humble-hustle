@@ -357,6 +357,12 @@ Text is text: only `[words](https://…)` and `**bold**` mean something. Picture
 `details` and the like, so a rebuild never loses them; the files it names, and the pictures those show, are copied along. All of it must lie in the
 model's folder or below. Long writing goes in a mode with `"page": true` and a details file: one mode for a report, `story` blocks for a history.
 
+### Pictures and clips for a page
+
+`node scripts/clips.mjs SITE_DIR SHOTS.mjs --peek DIR` films stills and looping clips from a page's own 3-D, nothing but the model in shot, and writes where labels and
+measured lengths fall, ready for a `pic` block. `examples/record-demo.shots.mjs` is a list to copy; the format is at the top of the script. Needs `img2webp`
+(`brew install webp`) and Chrome. Look at the frames in `--peek` before showing anyone. Say on the page how much slower a clip runs and how the numbers are known.
+
 ### Default view
 
 One button puts back everything a reader can change (camera, section, pose, hidden parts, area) and starts the open mode afresh at the same moment; the

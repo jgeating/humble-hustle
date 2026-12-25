@@ -13,9 +13,10 @@
 // and nothing saved on the lab, while every check run from 127.0.0.1 passed. These are those cases.
 import http from 'node:http';
 import { readFile } from 'node:fs/promises';
+import { copyFileSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'; import { tmpdir } from 'node:os';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { chromium } from 'playwright-core';
 
@@ -953,6 +954,18 @@ async function modesAreas() {
   check(!errs.length, `areas: no errors (${errs[0] || 'none'})`); await ctx.close();
 }
 
+// the clip tool on the example: every shot comes out, the model fills a still, and labels fall inside the picture
+async function clips() {
+  try { execFileSync('which', ['img2webp']); } catch { console.log('skip clips: img2webp is not installed (brew install webp)'); return; }
+  const d = mkdtempSync(tmpdir() + '/cadview-clips-'), run = (...a) => new Promise((k) => execFile('node', ['scripts/clips.mjs', d, 'examples/record-demo.shots.mjs', ...a], { cwd: new URL('..', import.meta.url).pathname }, (e, out, err) => k({ ok: !e, out: out + err })));
+  try {
+    for (const f of readdirSync(new URL('../examples/', import.meta.url)).filter((x) => x.startsWith('record-demo.'))) copyFileSync(new URL('../examples/' + f, import.meta.url), d + '/' + f); copyFileSync(new URL('../dist/cadview.js', import.meta.url), d + '/cadview.js');
+    writeFileSync(d + '/index.html', '<!DOCTYPE html><meta charset="utf-8"><body style="margin:0"><cad-view src="record-demo.json" ui="full" mode="public" style="display:block;height:100vh"></cad-view><script type="module" src="cadview.js"></script>');
+    const r = await run(), p = r.ok ? JSON.parse(readFileSync(d + '/pics/pics.json', 'utf8')) : {}, z = (n) => { try { return statSync(d + '/pics/' + n).size; } catch { return 0; } };
+    check(r.ok && z('drive.webp') > 5 * z('drive.still.webp') && z('drive.still.webp') > 500 && z('sizes.webp') > 500 && z('crane.webp') > 500 && p.sizes.bar.w > 30 && p.sizes.pins[0].x > 50 && p.sizes.pins[0].x < 100, `clips: every shot of the example comes out, the model fills the picture (${r.ok ? JSON.stringify(p.sizes) : r.out.slice(0, 200)})`);
+  } finally { rmSync(d, { recursive: true, force: true }); }
+}
+
 // a page that loads the viewer by a click, with the pointer left where a menu then appears: the menu stays shut until it moves
 async function restingPointer() {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }), page = await ctx.newPage(); await page.goto(`http://127.0.0.1:${PORT}/${ROVER}public`); await page.waitForFunction(() => window.cadview?.viewer?.model); const at = await page.evaluate(() => { const r = document.querySelector('.cv-menu').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2, new URL(document.querySelector('script[type=module][src]').src).href]; });
@@ -979,7 +992,7 @@ try {
     await run('live', { width: 2560, height: 1300 }, LIVE, true, { headers: accessHeaders(), expect: up ? 'server' : 'browser' });
     await run('live', { width: 1280, height: 800 }, LIVE, true, { headers: accessHeaders(), expect: up ? 'server' : 'browser' });
   } else if (ONLY === 'explain') await Promise.all(explainChecks());
-  else if (ONLY === 'modes') await Promise.all([restingPointer(), modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
+  else if (ONLY === 'modes') await Promise.all([clips(), restingPointer(), modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
   else {
   const solo = `http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&sketchpad=${DEAD}`;
   // side by side, each in its own browser context; the timed one alone, after them
@@ -1005,7 +1018,7 @@ try {
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);
-  await Promise.all([restingPointer(), modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
+  await Promise.all([clips(), restingPointer(), modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
   await Promise.all(explainChecks());           // after them: the timed ones above fail when the machine is too busy
   await versionsAndModes();
   }
