@@ -167,7 +167,7 @@ def derive(r):
             r["flags"] = sorted(set(r["flags"] + ["basis_conflict: Km_out withheld until a maker sheet settles it"]))
     # Only a stated current basis gives Km (2026-12-14 review: "out_unknown_current_basis" and
     # "output_unverified" start with "out" and were silently treated as A peak).
-    if kt and R and rb in ("LL", "phase") and kb in ("out_Arms", "out_Apk"):
+    if kt and R and rb in ("LL", "phase") and kb in ("out_Arms", "out_Apk") and not merit.doubted(r):
         # Kt per A rms with R line-line in star: P = 1.5 R_LL I_rms^2 ... keep it simple and stated:
         # Km_out = Kt / sqrt(k R_LL), k = 1.5 for A_rms, 0.75 for A_pk (sinusoidal, star, R line-line).
         R_ll = R if rb == "LL" else 2 * R
@@ -289,6 +289,8 @@ def build(check=False):
             r["gear"] = "other"   # a ratio above 1:1 is geared, whatever the label says
     motors = motors_compact()
     base_fill = direct.fill_base(motors, drops)   # corrections and fills for the motor base (2026-12-24)
+    for m in motors:
+        merit.attach_motor(m)
     direct.tq_notes(motors)
     acts, d11 = direct.split(acts)  # a motor is 1:1, an actuator is > 1:1 (owner 2026-12-18)
     link_motors(acts, motors)
@@ -318,11 +320,11 @@ def build(check=False):
     motor_dims.correct(motors)
     dims, dp = motor_dims.attach(motors)   # frameless dimensions, drawings, CAD links (owner 2026-12-23)
     problems += dp
-    progress.attach("motors", moved, direct.merged_ledger(files.load("motors"), files.load("actuators")))   # after the CAD links are on
     progress.attach("motors", base)
     for m in motors:
         merit.attach_motor(m)
     motor_est = motorlib.attach_estimates(motors)
+    progress.attach("motors", moved, direct.merged_ledger(files.load("motors"), files.load("actuators")))   # after the CAD links are on
     n_thumb = direct.retag_thumbs(os.path.join(EXPLORER, "thumbs.json"),
                                   {**{r["id"]: m["id"] for r, m in zip([x for x in d11 if x["id"] not in dup], moved)}, **dict.fromkeys(dup)})
     lin = lineage.attach(acts, drops)

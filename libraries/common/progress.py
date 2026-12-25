@@ -82,7 +82,7 @@ def step_datasheet(r, ledger):
         return _step("datasheet", "Datasheet", "done", f"Datasheet found and saved {e.get('date')}.")
     if e and e["status"] != "none":   # a link that died or refuses scripts says so, before "linked"
         return _step("datasheet", "Datasheet", *_gate(e, "datasheet"))
-    linked = any((s.get("kind") or "") in DS_KINDS or re.search(r"\.pdf(\?|$)", s.get("url") or "", re.I)
+    linked = any((s.get("kind") or "") in DS_KINDS or re.search(r"\.pdf([?#]|$)", s.get("url") or "", re.I)
                  for s in r.get("sources") or [] if isinstance(s, dict))
     if linked:
         return _step("datasheet", "Datasheet", "part", "Datasheet found and linked; not saved to the archive yet.", "agent")

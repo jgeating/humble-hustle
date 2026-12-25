@@ -16,7 +16,7 @@ import re
 import estimate
 
 RPM = 60 / (2 * math.pi)
-DOUBT = re.compile(r"^(doubt|conflict)[:_ ]*(R_ohm|R_basis|Kv|Kt|Km)", re.I)
+DOUBT = re.compile(r"^(doubt|conflict):\s*(R_ohm|R_basis|Kv_rpm_per_V|Kt(_motor|_out)?(_NmA|_basis|_current_basis)?|Km)\b(?! of winding)")
 J_DOUBT = re.compile(r"^(doubt|conflict)[:_ ]*J_", re.I)
 KM_KEYS = ("motor_constant_Km", "Km_motor_constant")
 J_KEYS = ("motor_side_actuator_inertia_without_brake", "assembled_inertia_motor_side", "assembled_inertia_at_input", "inertia_at_motor")
@@ -37,7 +37,7 @@ def r_ll(r):
 
 def km_motor(r):
     """(Km at the motor, how) from published numbers with a stated basis, or (None, None)."""
-    if any(DOUBT.match(str(f)) for f in r.get("flags") or []):
+    if doubted(r):
         return None, None
     R, kt = r_ll(r), r.get("Kt_motor_NmA")
     if R:
@@ -72,6 +72,20 @@ def j_motor(r):
     if r.get("J_out_kgm2") and r.get("ratio"):
         return r["J_out_kgm2"] / r["ratio"] ** 2, "output inertia over the ratio squared"
     return None, None
+
+
+def doubted(r):
+    """Its own record doubts the resistance, a constant or their basis, so no Km is worked out from them."""
+    return any(DOUBT.match(str(f)) and not _harmless(str(f)) for f in r.get("flags") or [])
+
+
+def _harmless(f):
+    """Two sources within 15 % of each other."""
+    m = re.match(r"^conflict:\w+:([\d.eE+-]+) vs ([\d.eE+-]+)", f)
+    if m:
+        a, b = float(m[1]), float(m[2])
+        return abs(a - b) <= 0.15 * max(a, b)
+    return False
 
 
 def _sig(x, n=4):
@@ -136,9 +150,12 @@ def attach_motor(m):
             if m.get("T_rated_Nm"):
                 m["derived"]["W_at_rated"] = round((m["T_rated_Nm"] / km) ** 2, 2)
     f = {}
-    figures(f, m.get("Km"), m.get("mass_g"), m.get("OD_mm"), m.get("J_rotor_kgm2"))
+    figures(f, m.get("Km"), m.get("mass_g"), m.get("OD_mm"), j_motor(m)[0])
     for k in ("FoM1", "FoM2", "FoM3"):
-        if m.get(k) is None and f.get(k):
+        if f.get(k) and (m.get(k) is None or abs(m[k] / f[k] - 1) > 0.01):   # the base's own figure may rest on a weight corrected since
             m[k] = f[k]
     if f.get("KmJ"):
         m["derived"]["KmJ"] = f["KmJ"]
+    elif m.get("Km") and m.get("J_rotor_kgm2"):   # doubted or impossible inertia: kept in the record, off the charts
+        m["derived"]["J_bad"] = True
+        m["FoM2"] = m["FoM3"] = None

@@ -1,0 +1,3378 @@
+{
+ "drop": "claude_n_zzzz-km-open-models_20261225",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-25",
+ "searched": [
+  "Alternative metrics to select motors for quasi-direct drive actuators, T-Motor RI50 and U8 measured",
+  "Lee Fan Rouse empirical characterization exterior-rotor motor T-Motor U8",
+  "T-Motor MN4004 MN5212 U8 measured line-to-line resistance rotor inertia",
+  "TF8 actuator T-Motor U8 II motor constant rotor inertia",
+  "T-Motor Antigravity 4004 Solo quadruped rotor inertia",
+  "Dynamixel XM430 XM540 identified motor model armature resistance",
+  "Unitree GO-M8010-6 phase resistance torque constant rotor inertia measured",
+  "RoboMaster GM6020 and M3508 torque constant phase resistance rotor inertia",
+  "DDSM115 M0601C phase resistance rotor inertia measured",
+  "mj5208 rotor inertia; ODrive D6374 M8325s rotor inertia",
+  "Westwood BEAR winding resistance reflected inertia",
+  "HEBI terminal resistance torque constant phase to phase",
+  "ANYdrive motor torque constant rotor inertia identification",
+  "Universal Robots UR5e UR10e joint rotor inertia torque constant",
+  "Franka Panda and Kinova Gen3 rotor inertia torque constant",
+  "Design and Control of a Bipedal Robotic Character actuator table armature",
+  "Dynamixel MX-28 RX-28 AX-12 characterization maxon RE-max",
+  "MyActuator RMD-X8 GIM8108 GIM6010 AK70-10 measured",
+  "Dephy ActPack 4.1 rotor inertia phase resistance",
+  "Unitree winding resistance energy model A1 Go2 G1",
+  "ToddlerBot Dynamixel system identification",
+  "ENCOS DAMIAO GIM8108 HTDW reflected inertia sysid",
+  "Feetech STS3215 identified torque constant resistance",
+  "T-Motor U8 II U10 II MN5008 MN501-S rotor moment of inertia measured",
+  "Kinova Gen3 KA-75 KA-58 rotor inertia",
+  "Halodi REV01 and Westwood BEAR motor constant",
+  "GitHub, read directly: mujoco_menagerie, unitree_ros, unitree_rl_lab, Rhoban bam, robotis_mujoco_menagerie, toddlerbot, open_robot_actuator_hardware, torque_limited_simple_pendulum, moteus, go2_motor_analysis, dmBot"
+ ],
+ "blocked": [
+  "www.hebirobotics.com: robots.txt shuts out ClaudeBot, not opened (docs.hebi.us used instead)",
+  "store.tmotor.com and www.ligpower.com: HTTP 403 on robots.txt, not opened",
+  "www.preprints.org: access denied on robots.txt, not opened",
+  "www.docsdev.hebi.us (X-Series table): host no longer resolves"
+ ],
+ "leads": [
+  {
+   "name": "HEBI X5-1, X5-4, X8-3, X8-16 rotor inertia and speed constants",
+   "url": "https://docs.hebi.us/hardware.html",
+   "why_not_ingested": "the present page lists only T, R and H series; the X-Series table was on a preview host that is gone"
+  },
+  {
+   "name": "DJI M3508 and M2006 rotor inertia",
+   "url": "https://cdn-hz.robomaster.com/robomasters/public/document/",
+   "why_not_ingested": "the guides print a mechanical time constant (49 ms) and a speed/torque gradient but no inertia; the gradient does not fit the winding figures, so an inertia worked out from them would be a guess"
+  },
+  {
+   "name": "MyActuator RMD-X8 V2 9:1: measured torque constant 1.393 N·m/A against 2.09 printed",
+   "url": "https://arxiv.org/pdf/2605.24127",
+   "why_not_ingested": "it is not clear which record on file is this version"
+  },
+  {
+   "name": "DAMIAO DM-H3510",
+   "url": "https://github.com/dmBots/dmBot",
+   "why_not_ingested": "its printed speed constant allows 860 rpm at 24 V while the guide prints 1700 rpm no-load, so one of the winding figures is wrong"
+  },
+  {
+   "name": "Feetech HL-3606-C002 rotor inertia 0.371 g·cm² (1:205)",
+   "url": "https://github.com/google-deepmind/mujoco_menagerie/tree/main/tetheria_aero_hand_open",
+   "why_not_ingested": "the hand model gives the number without naming the servo or the source"
+  },
+  {
+   "name": "Unitree B1 rotor inertias (3.92e-4 and 9.19e-4 kg·m²)",
+   "url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/b1_description/xacro/const.xacro",
+   "why_not_ingested": "the description does not say which joint uses the B1-16 motor on file"
+  },
+  {
+   "name": "ZeroErr eRob80 at 1:50 and 1:100, fitted by Rhoban",
+   "url": "https://github.com/Rhoban/bam",
+   "why_not_ingested": "the files do not say which eRob80 version was tested"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "saturated": false,
+   "note": "DAMIAO's resistance basis (phase to phase, heading of the maker's guide) was checked here too and agrees with the drop claude_n_zzzz-km-act-direct_20261225, which files it. Two T-Motor records of the motor base (MN2806 EVO, MN3508) keep their doubt mark until the build lets a correction with an unchanged value clear flags on base records (direct.fill_base skips it). Third-party measurements are filed as measured_* extras and are not used for the shown motor constant or inertia. Not used because nobody says they were measured or come from the maker: MuJoCo Menagerie values for Apollo, Franka, Kinova, UR, Flexiv, Spot, Booster T1, ROBOTIS OP3 and OMY. No published figure was found for Westwood winding resistance, Halodi REV01, Kinova KA-58 and KA-75+, mj5208 and ODrive rotor inertia, or T-Motor rotor inertia apart from the U8 KV100."
+  }
+ ],
+ "fills": true,
+ "records": [
+  {
+   "id": "t_motor_antigravity_mn1005_v2_100kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN1005 V2 100KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn1005_v2_90kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN1005 V2 90KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn4004_300kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN4004 300KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn4004_400kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN4004 400KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn4006_evo_380kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN4006 EVO 380KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn5006_300kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN5006 300KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn5006_450kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN5006 450KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn5008_170kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN5008 170KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn5008_340kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN5008 340KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn5008_400kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN5008 400KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn6007_ii_160kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN6007 II 160KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn6007_ii_320kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN6007 II 320KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn7005_115kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN7005 115KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn7005_230kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN7005 230KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_antigravity_mn8012_100kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN8012 100KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_navigator_mn1325_47kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Navigator MN1325 47KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_navigator_mn1330_40kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Navigator MN1330 40KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_navigator_mn501_s_240kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Navigator MN501-S 240KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_navigator_mn501_s_300kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Navigator MN501-S 300KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ],
+   "specs_extra": [
+    {
+     "key": "measured_phase_resistance",
+     "value": 0.0615,
+     "unit": "Ω",
+     "basis": "line to line, measured by Zubax Robotics with an LCR meter (maker prints 0.063); their drive identified a flux linkage of 0.001459 Wb on the same motor",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "t_motor_navigator_mn501_s_360kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Navigator MN501-S 360KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ],
+   "specs_extra": [
+    {
+     "key": "measured_phase_resistance",
+     "value": 0.0436,
+     "unit": "Ω",
+     "basis": "line to line, measured by Zubax Robotics with an LCR meter (maker prints 0.045); their drive identified a flux linkage of 0.001159 Wb on the same motor",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "t_motor_navigator_mn805_s_120kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Navigator MN805-S 120KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_navigator_mn805_s_150kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Navigator MN805-S 150KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_navigator_mn805_s_170kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor Navigator MN805-S 170KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_p60_170kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor P60 170KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_p60_340kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor P60 340KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_p80_iii_100kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor P80 III 100KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_p80_iii_120kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor P80 III 120KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u11_ii_120kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U11 II 120KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u12_ii_120kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U12 II 120KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u12_ii_60kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U12 II 60KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u13_ii_130kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U13 II 130KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u13_ii_65kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U13 II 65KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u15_ii_100kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U15 II 100KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u15_ii_80kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U15 II 80KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u15l_pro_48kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U15L Pro 48KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u15xl_pro_46kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U15XL Pro 46KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u15xxl_pro_35kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U15XXL Pro 35KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u3_700kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U3 700KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u5_400kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U5 400KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u7_v2_280kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U7 V2 280KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u7_v2_420kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U7 V2 420KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u7_v2_490kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U7 V2 490KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u8_ii_100kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U8 II 100KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u8_ii_150kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U8 II 150KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u8_ii_190kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U8 II 190KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u8_ii_85kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U8 II 85KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u8_ii_lite_100kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U8 II Lite 100KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u8_lite_100kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U8 Lite 100KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u8_lite_190kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U8 Lite 190KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u8_lite_85kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U8 Lite 85KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u8_lite_l_110kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U8 Lite L 110KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "t_motor_u8_lite_l_95kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U8 Lite L 95KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "tmotor_mn2806_evo_kv650",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN2806 EVO KV650",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "tmotor_mn3508_kv380",
+   "vendor": "T-Motor",
+   "name": "T-Motor Navigator MN3508 KV380",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.google.com/spreadsheets/d/1Is3rCVp-Ibe1MELjCmrP3yA8ozJ6n9Sme-N9w2nRsi0",
+     "kind": "measurement",
+     "accessed": "2026-12-25",
+     "note": "Zubax Robotics motor table: the makers' printed resistance beside the resistance measured with an LCR meter"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: the maker's internal resistance is measured between two leads. An LCR meter between two leads gave 64.5 mΩ on the MN5212 KV340 (maker 69), 61.5 on the MN501-S KV300 (maker 63) and 43.6 on the MN501-S KV360 (maker 45), against about double if the maker's figure were per phase",
+    "the same table found the true speed constant 6 to 15 % below the printed one on four T-Motor models, so a motor constant worked out from the printed one is somewhat low"
+   ],
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "LL",
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "hebi_robotics_t5_1",
+   "vendor": "HEBI Robotics",
+   "name": "T5-1",
+   "gear": "other",
+   "ratio": 272.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2011.06217",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "CSIRO, Accessible Torque Bandwidth of a Series Elastic Actuator, appendix Table 2 (HEBI X5-9)"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the lower end of the 24 to 48 V supply range"
+   ],
+   "R_basis": "LL",
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 90.0,
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 1.8e-08,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_t5_4",
+   "vendor": "HEBI Robotics",
+   "name": "T5-4",
+   "gear": "other",
+   "ratio": 762.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2011.06217",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "CSIRO, Accessible Torque Bandwidth of a Series Elastic Actuator, appendix Table 2 (HEBI X5-9)"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not"
+   ],
+   "R_basis": "LL",
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 1.6e-08,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_t5_9",
+   "vendor": "HEBI Robotics",
+   "name": "T5-9",
+   "gear": "other",
+   "ratio": 1742.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2011.06217",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "CSIRO, Accessible Torque Bandwidth of a Series Elastic Actuator, appendix Table 2 (HEBI X5-9)"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not"
+   ],
+   "R_basis": "LL",
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 1.5e-08,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_robotics_r8_3",
+   "vendor": "HEBI Robotics",
+   "name": "R8-3",
+   "gear": "other",
+   "ratio": 272.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the lower end of the 24 to 48 V supply range"
+   ],
+   "Kv_rpm_per_V": 3.8,
+   "R_ohm": 5.3,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 8.5e-08,
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 84.0,
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 1.1e-08,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_robotics_r8_9",
+   "vendor": "HEBI Robotics",
+   "name": "R8-9",
+   "gear": "other",
+   "ratio": 762.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the lower end of the 24 to 48 V supply range"
+   ],
+   "Kv_rpm_per_V": 1.3,
+   "R_ohm": 5.3,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 8.5e-08,
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 30.0,
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 6e-09,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_robotics_r8_16",
+   "vendor": "HEBI Robotics",
+   "name": "R8-16",
+   "gear": "other",
+   "ratio": 1462.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the lower end of the 24 to 48 V supply range"
+   ],
+   "Kv_rpm_per_V": 0.7,
+   "R_ohm": 5.3,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 8.5e-08,
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 15.0,
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 5e-09,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_t8_3plus",
+   "vendor": "HEBI Robotics",
+   "name": "T8-3+",
+   "gear": "other",
+   "ratio": 272.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not"
+   ],
+   "R_basis": "LL",
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 1.1e-08,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_t8_9plus",
+   "vendor": "HEBI Robotics",
+   "name": "T8-9+",
+   "gear": "other",
+   "ratio": 762.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not"
+   ],
+   "R_basis": "LL",
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 6e-09,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_t8_16plus",
+   "vendor": "HEBI Robotics",
+   "name": "T8-16+",
+   "gear": "other",
+   "ratio": 1462.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not"
+   ],
+   "R_basis": "LL",
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 5e-09,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_robotics_r8_3_plus",
+   "vendor": "HEBI Robotics",
+   "name": "R8-3 Plus",
+   "gear": "other",
+   "ratio": 272.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the lower end of the 24 to 48 V supply range"
+   ],
+   "Kv_rpm_per_V": 3.8,
+   "R_ohm": 3.0,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 6e-08,
+   "voltage_V": 24.0,
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 1.1e-08,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_robotics_r8_9_plus",
+   "vendor": "HEBI Robotics",
+   "name": "R8-9 Plus",
+   "gear": "other",
+   "ratio": 762.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the lower end of the 24 to 48 V supply range"
+   ],
+   "Kv_rpm_per_V": 1.3,
+   "R_ohm": 3.0,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 6e-08,
+   "voltage_V": 24.0,
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 6e-09,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_robotics_r8_16_plus",
+   "vendor": "HEBI Robotics",
+   "name": "R8-16 Plus",
+   "gear": "other",
+   "ratio": 1462.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the lower end of the 24 to 48 V supply range"
+   ],
+   "Kv_rpm_per_V": 0.7,
+   "R_ohm": 3.0,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 6e-08,
+   "voltage_V": 24.0,
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 5e-09,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_robotics_r25_8",
+   "vendor": "HEBI Robotics",
+   "name": "R25-8",
+   "gear": "other",
+   "ratio": 253.657,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the 36 V at which the maker rates the current"
+   ],
+   "Kv_rpm_per_V": 4.2,
+   "R_ohm": 0.5,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 3.64e-07,
+   "voltage_V": 36.0
+  },
+  {
+   "id": "hebi_t25_8",
+   "vendor": "HEBI Robotics",
+   "name": "T25-8",
+   "gear": "other",
+   "ratio": 253.657,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not"
+   ],
+   "R_basis": "LL"
+  },
+  {
+   "id": "hebi_robotics_r25_20",
+   "vendor": "HEBI Robotics",
+   "name": "R25-20",
+   "gear": "other",
+   "ratio": 638.682,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the 36 V at which the maker rates the current"
+   ],
+   "Kv_rpm_per_V": 1.7,
+   "R_ohm": 0.5,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 3.64e-07,
+   "voltage_V": 36.0
+  },
+  {
+   "id": "hebi_t25_20",
+   "vendor": "HEBI Robotics",
+   "name": "T25-20",
+   "gear": "other",
+   "ratio": 638.682,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not"
+   ],
+   "R_basis": "LL"
+  },
+  {
+   "id": "hebi_robotics_r25_40",
+   "vendor": "HEBI Robotics",
+   "name": "R25-40",
+   "gear": "other",
+   "ratio": 1301.345,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the 36 V at which the maker rates the current"
+   ],
+   "Kv_rpm_per_V": 0.8,
+   "R_ohm": 0.5,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 3.64e-07,
+   "voltage_V": 36.0
+  },
+  {
+   "id": "hebi_t25_40",
+   "vendor": "HEBI Robotics",
+   "name": "T25-40",
+   "gear": "other",
+   "ratio": 1301.345,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not"
+   ],
+   "R_basis": "LL"
+  },
+  {
+   "id": "hebi_robotics_h25_45",
+   "vendor": "HEBI Robotics",
+   "name": "H25-45",
+   "gear": "strain_wave",
+   "ratio": 51.0,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the 36 V at which the maker rates the current"
+   ],
+   "R_basis": "LL",
+   "voltage_V": 36.0
+  },
+  {
+   "id": "hebi_robotics_h25_45_b",
+   "vendor": "HEBI Robotics",
+   "name": "H25-45-B",
+   "gear": "strain_wave",
+   "ratio": 51.0,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the 36 V at which the maker rates the current"
+   ],
+   "R_basis": "LL",
+   "voltage_V": 36.0,
+   "speed_noload_rpm": 100.0
+  },
+  {
+   "id": "hebi_robotics_h25_90",
+   "vendor": "HEBI Robotics",
+   "name": "H25-90",
+   "gear": "strain_wave",
+   "ratio": 101.0,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the 36 V at which the maker rates the current"
+   ],
+   "R_basis": "LL",
+   "voltage_V": 36.0
+  },
+  {
+   "id": "hebi_robotics_h25_90_b",
+   "vendor": "HEBI Robotics",
+   "name": "H25-90-B",
+   "gear": "strain_wave",
+   "ratio": 101.0,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the 36 V at which the maker rates the current"
+   ],
+   "R_ohm": 0.11,
+   "R_basis": "LL",
+   "voltage_V": 36.0,
+   "speed_noload_rpm": 50.0
+  },
+  {
+   "id": "hebi_robotics_h25_140",
+   "vendor": "HEBI Robotics",
+   "name": "H25-140",
+   "gear": "strain_wave",
+   "ratio": 161.0,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the 36 V at which the maker rates the current"
+   ],
+   "R_basis": "LL",
+   "voltage_V": 36.0,
+   "speed_noload_rpm": 30.0
+  },
+  {
+   "id": "hebi_robotics_h25_140_b",
+   "vendor": "HEBI Robotics",
+   "name": "H25-140-B",
+   "gear": "strain_wave",
+   "ratio": 161.0,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the 36 V at which the maker rates the current"
+   ],
+   "R_ohm": 0.11,
+   "R_basis": "LL",
+   "voltage_V": 36.0,
+   "speed_noload_rpm": 30.0
+  },
+  {
+   "id": "hebi_robotics_x5_9",
+   "vendor": "HEBI Robotics",
+   "name": "X5-9",
+   "gear": "other",
+   "ratio": 1742.222,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2011.06217",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "CSIRO, Accessible Torque Bandwidth of a Series Elastic Actuator, appendix Table 2 (HEBI X5-9)"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0,
+    "Kv_rpm_per_V": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the lower end of the 24 to 48 V supply range"
+   ],
+   "R_ohm": 9.99,
+   "R_basis": "LL",
+   "Kv_rpm_per_V": 0.9,
+   "voltage_V": 24.0,
+   "specs_extra": [
+    {
+     "key": "measured_rotor_inertia",
+     "value": 5.615e-08,
+     "unit": "kg·m²",
+     "basis": "at the motor, fitted by CSIRO to bench tests of an X5-9; includes the gears that turn with the motor",
+     "src": 0
+    },
+    {
+     "key": "measured_torque_constant",
+     "value": 0.005484,
+     "unit": "N·m/A",
+     "basis": "at the motor, fitted by CSIRO to bench tests; the paper lists 6.26 mN·m/A as the motor's nominal value",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_robotics_x5_4",
+   "vendor": "HEBI Robotics",
+   "name": "X5-4",
+   "gear": "other",
+   "ratio": 762.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2011.06217",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "CSIRO, Accessible Torque Bandwidth of a Series Elastic Actuator, appendix Table 2 (HEBI X5-9)"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the lower end of the 24 to 48 V supply range"
+   ],
+   "R_basis": "LL",
+   "voltage_V": 24.0
+  },
+  {
+   "id": "hebi_robotics_x8_9",
+   "vendor": "HEBI Robotics",
+   "name": "X8-9",
+   "gear": "other",
+   "ratio": 762.222,
+   "sources": [
+    {
+     "url": "https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "HEBI hardware documentation, Electrical / Motor Information"
+    }
+   ],
+   "field_src": {
+    "R_basis": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "R_basis settled: HEBI's documentation defines winding resistance as \"Terminal (line-to-line) resistance of the motor\"; CSIRO lists the X5-9 at 9.99 Ω phase to phase, HEBI prints 10.0 Ω for that frame",
+    "speed constant and torque constant are the maker's rounded values at the output; the torque constant includes gear losses, the motor constant worked out from the speed constant does not",
+    "voltage_V is the lower end of the 24 to 48 V supply range"
+   ],
+   "R_basis": "LL",
+   "voltage_V": 24.0
+  },
+  {
+   "id": "unitree_go_m8010_6",
+   "vendor": "Unitree",
+   "name": "GO-M8010-6",
+   "gear": "planetary",
+   "ratio": 6.33,
+   "sources": [
+    {
+     "url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go1_description/xacro/const.xacro",
+     "kind": "maker_model",
+     "accessed": "2026-12-25",
+     "note": "Unitree's own Go1 robot description"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2501.05204",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "Disney Research, Design and Control of a Bipedal Robotic Character, Table VI"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "J_rotor_kgm2 is the spin-axis inertia of the rotor link in the maker's Go1 robot description; the GO-M8010-6 is the Go1 joint motor. Times the ratio squared it is 0.0045 kg·m², and Disney Research measured 0.0043"
+   ],
+   "J_rotor_kgm2": 0.000111842,
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.0043,
+     "unit": "kg·m²",
+     "basis": "at the output, Disney Research, single Unitree Go1 actuator on a test bench that measures output torque",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "unitree_a1_joint_motor",
+   "vendor": "Unitree",
+   "name": "A1 joint motor",
+   "gear": "planetary",
+   "ratio": 9.1,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2501.05204",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "Disney Research, Design and Control of a Bipedal Robotic Character, Table VI"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.011,
+     "unit": "kg·m²",
+     "basis": "at the output, Disney Research, single Unitree A1 actuator on a test bench that measures output torque",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "unitree_go2hv",
+   "vendor": "Unitree",
+   "name": "Go2 HV joint motor",
+   "gear": "planetary",
+   "ratio": 6.22,
+   "sources": [
+    {
+     "url": "https://github.com/unitreerobotics/unitree_ros/blob/master/robots/go2_description/xacro/const.xacro",
+     "kind": "maker_model",
+     "accessed": "2026-12-25",
+     "note": "Unitree's own Go2 robot description"
+    },
+    {
+     "url": "https://www.simplexitypd.com/blog/unitree-go2-motor-teardown/",
+     "kind": "teardown",
+     "accessed": "2026-12-25",
+     "note": "Simplexity Product Development, Go2 motor teardown"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "J_rotor_kgm2 is the spin-axis inertia of the rotor link in the maker's Go2 robot description, which carries the same rotor numbers as the Go1 description"
+   ],
+   "J_rotor_kgm2": 0.000111842,
+   "specs_extra": [
+    {
+     "key": "measured_phase_resistance",
+     "value": 0.44,
+     "unit": "Ω",
+     "basis": "line to line, measured by Simplexity Product Development with an impedance analyser on a Go2 joint motor wound in delta (0.66 Ω per winding); their speed constant is not filed because it appears to rest on a peak-to-peak voltage",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "unitree_go_m8018_6",
+   "vendor": "Unitree",
+   "name": "GO-M8018-6",
+   "gear": "planetary",
+   "sources": [
+    {
+     "url": "https://www.simplexitypd.com/blog/unitree-go2-motor-teardown/",
+     "kind": "teardown",
+     "accessed": "2026-12-25",
+     "note": "Simplexity Product Development, Go2 motor teardown"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "measured_phase_resistance",
+     "value": 0.44,
+     "unit": "Ω",
+     "basis": "line to line, measured by Simplexity Product Development with an impedance analyser on a Go2 joint motor wound in delta (0.66 Ω per winding); their speed constant is not filed because it appears to rest on a peak-to-peak voltage",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "dji_robomaster_m3508_p19",
+   "vendor": "DJI",
+   "name": "RoboMaster M3508 P19",
+   "gear": "planetary",
+   "ratio": 19.0,
+   "sources": [
+    {
+     "url": "https://cdn-hz.robomaster.com/robomasters/public/document/RM%20M3508%E7%9B%B4%E6%B5%81%E6%97%A0%E5%88%B7%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8EV1.0%EF%BC%88%E4%B8%AD%E8%8B%B1%E6%97%A5%EF%BC%89.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "DJI M3508 user guide V1.0, Characteristic Parameters"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "Kv_rpm_per_V is at the output: 24.48 x 24 V = 588 rpm, the no-load speed the guide prints with the Z650 controller is 589 rpm",
+    "the guide's speed/torque gradient (72 rpm per N·m) is steeper than the winding figures give (24); its own rated point with the Z650, 4.6 N·m at 469 rpm, gives 26"
+   ],
+   "Kv_rpm_per_V": 24.48,
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 72,
+     "unit": "rpm/(N·m)",
+     "basis": "as published, at the output",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "dji_robomaster_gm6020",
+   "vendor": "DJI RoboMaster",
+   "name": "DJI RoboMaster GM6020 Hollow-Shaft Direct-Drive",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://zju-helloworld.github.io/Wiki/%E7%BB%84%E4%BB%B6%E8%AF%B4%E6%98%8E/%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%80%9A%E7%94%A8%E7%BB%84%E4%BB%B6/%E8%AE%BE%E5%A4%87%E5%BA%94%E7%94%A8/%E7%94%B5%E6%9C%BA%E8%AE%BE%E5%A4%87%E7%BB%84%E4%BB%B6.assets/RM%20GM6020%E7%9B%B4%E6%B5%81%E6%97%A0%E5%88%B7%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-25",
+     "note": "DJI GM6020 user guide (2018, Chinese), copy kept by a university team"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0,
+    "Kt_motor_NmA": 0,
+    "Kv_rpm_per_V": 0
+   },
+   "flags": [
+    "doubt:R_ohm the maker's own stall test (0.86 N·m for 0.90 A at 24 V, 21.6 W) needs about four times the loss that the printed resistance and constants give"
+   ],
+   "R_ohm": 1.8,
+   "supersedes": {
+    "R_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "R_basis": "phase",
+   "Kt_motor_NmA": 0.741,
+   "Kv_rpm_per_V": 13.33,
+   "specs_extra": [
+    {
+     "key": "mechanical_time_constant",
+     "value": 3,
+     "unit": "ms",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "speed_torque_gradient",
+     "value": 156,
+     "unit": "rpm/(N·m)",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "universal_robots_cb3_e_series_joint_size_3",
+   "vendor": "Universal Robots",
+   "name": "CB3 / e-Series joint, size 3",
+   "gear": "other",
+   "sources": [
+    {
+     "url": "https://air.uniud.it/retrieve/2a8573a5-4589-4c0e-92b9-14c940095023/electro-mechanical-modeling-and-identification-of-the-ur5-e-series-robot.pdf",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "Electro-mechanical modeling and identification of the UR5 e-series robot, Robotica 2024, Tables IV and VI"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "measured_rotor_inertia",
+     "value": 6.4013e-05,
+     "unit": "kg·m²",
+     "basis": "at the motor, mean of joints 1 to 3 (4.61e-5 to 7.98e-5), identified on a UR5e by the University of Udine from motion tests, with the gear's inertia taken from its catalogue and counted apart",
+     "src": 0
+    },
+    {
+     "key": "measured_torque_constant",
+     "value": 0.1061,
+     "unit": "N·m/A",
+     "basis": "at the motor, mean of joints 1 to 3, per ampere as reported by the robot controller, basis not stated; same test",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "universal_robots_cb3_e_series_joint_size_1",
+   "vendor": "Universal Robots",
+   "name": "CB3 / e-Series joint, size 1",
+   "gear": "other",
+   "sources": [
+    {
+     "url": "https://air.uniud.it/retrieve/2a8573a5-4589-4c0e-92b9-14c940095023/electro-mechanical-modeling-and-identification-of-the-ur5-e-series-robot.pdf",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "Electro-mechanical modeling and identification of the UR5 e-series robot, Robotica 2024, Tables IV and VI"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "measured_rotor_inertia",
+     "value": 1.2032e-05,
+     "unit": "kg·m²",
+     "basis": "at the motor, mean of joints 4 to 6 (1.19e-5 to 1.22e-5), identified on a UR5e by the University of Udine from motion tests, with the gear's inertia taken from its catalogue and counted apart",
+     "src": 0
+    },
+    {
+     "key": "measured_torque_constant",
+     "value": 0.0768,
+     "unit": "N·m/A",
+     "basis": "at the motor, mean of joints 4 to 6, per ampere as reported by the robot controller, basis not stated; same test",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "anybotics_anydrive_v1_canopen",
+   "vendor": "ANYbotics",
+   "name": "ANYdrive V1 CANopen",
+   "gear": "strain_wave",
+   "sources": [
+    {
+     "url": "https://yifanjiangpolyu.github.io/images/2018-01-10-MPC-SEA/report.pdf",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "ETH Zurich semester thesis 2018, Table 4.1"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "the thesis says ANYdrive without naming the version"
+   ],
+   "specs_extra": [
+    {
+     "key": "measured_rotor_inertia",
+     "value": 2.6e-05,
+     "unit": "kg·m²",
+     "basis": "at the motor and including the gearbox, ETH Zurich, chirp test with the output blocked, mean of 5 runs",
+     "src": 0
+    },
+    {
+     "key": "measured_torque_constant",
+     "value": 0.056,
+     "unit": "N·m/A",
+     "basis": "at the motor, per ampere of q-axis current, same test",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "dephy_actpack_4_1_1_1",
+   "vendor": "Dephy",
+   "name": "ActPack 4.1 1:1",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://par.nsf.gov/servlets/purl/10297861",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "Lee, Pan and Rouse, IROS 2019: T-Motor U8 KV100 and Dephy Actuator Package on a test bench"
+    },
+    {
+     "url": "https://arxiv.org/pdf/2202.12365",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "Urs, Enninful Adu, Rouse and Moore 2022: measured T-Motor RI50 against the U8"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0
+   },
+   "flags": [
+    "Kt basis: 0.14 N·m/A and 0.279 Ω both belong to one winding of a delta motor, per A peak. Proof on the T-Motor U8 KV100 inside: 100 rpm/V gives 0.0827 N·m per A peak in the lead, times √3 is 0.143; 0.186 Ω between leads times 1.5 is 0.279. Both routes give a motor constant of 0.22, the paper prints 0.23"
+   ],
+   "Kt_out_NmA": 0.14,
+   "supersedes": {
+    "Kt_basis": "reviews/20261225_km-open-models_spotcheck_flags.json"
+   },
+   "Kt_basis": "out_Apk",
+   "specs_extra": [
+    {
+     "key": "measured_rotor_inertia",
+     "value": 0.000121,
+     "unit": "kg·m²",
+     "basis": "at the motor, Lee, Pan and Rouse, two coupled motors on a dynamometer; T-Motor U8 KV100 as used in the earlier Dephy Actuator Package",
+     "src": 0
+    },
+    {
+     "key": "measured_torque_constant",
+     "value": 0.141,
+     "unit": "N·m/A",
+     "basis": "per ampere of q-axis current as the drive reports it, stall test on a torque sensor, same paper",
+     "src": 0
+    },
+    {
+     "key": "measured_motor_constant_Km",
+     "value": 0.23,
+     "unit": "N·m/√W",
+     "basis": "as stated in the same paper",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "cubemars_ri50_kv100",
+   "vendor": "CubeMars",
+   "name": "CubeMars RI50 KV100 Inrunner Kit",
+   "category": "Chinese Web-Buyable Robotics COTS",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2202.12365",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "Urs, Enninful Adu, Rouse and Moore 2022: measured T-Motor RI50 against the U8"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "the measured rotor inertia (5.4e-6 to 9.0e-6) is two to four times the value on file"
+   ],
+   "specs_extra": [
+    {
+     "key": "measured_phase_resistance",
+     "value": 0.705,
+     "unit": "Ω",
+     "basis": "per phase in star, from line-to-line readings averaged over three pairs, University of Michigan",
+     "src": 0
+    },
+    {
+     "key": "measured_torque_constant",
+     "value": 0.105,
+     "unit": "N·m/A",
+     "basis": "per ampere of q-axis current, stall test",
+     "src": 0
+    },
+    {
+     "key": "measured_motor_constant_Km",
+     "value": 0.118,
+     "unit": "N·m/√W",
+     "basis": "as stated in the paper, which leaves out the factor 1.5 for three phases if the current is a phase peak",
+     "src": 0
+    },
+    {
+     "key": "measured_rotor_inertia",
+     "value": 9.01e-06,
+     "unit": "kg·m²",
+     "basis": "at the motor, random-input test, ±1.8e-6; the same paper estimates 5.4e-6 from rotor mass and radius",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "robotis_dynamixel_rx_28",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL RX-28",
+   "gear": "spur",
+   "ratio": 193.0,
+   "sources": [
+    {
+     "url": "https://web.sim.informatik.tu-darmstadt.de/publ/da/2011_Wojtusch_DA.pdf",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "TU Darmstadt diploma thesis 2011, section 3.2.1 and Table 3.2"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor figures are maxon's for the brushed motor inside (RE-max 17, 275338, a variant of 214897), found by opening the servo at TU Darmstadt; at 18.5 V they predict 92 rpm at the output and ROBOTIS prints 85",
+    "converted_units: Kv from rad/s per V",
+    "R_basis: two brushes, so terminal resistance"
+   ],
+   "Kv_rpm_per_V": 961.6,
+   "Kt_motor_NmA": 0.0099,
+   "R_ohm": 8.3,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 8.64e-08
+  },
+  {
+   "id": "robotis_dynamixel_rx_64",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL RX-64",
+   "gear": "spur",
+   "ratio": 200.0,
+   "sources": [
+    {
+     "url": "https://web.sim.informatik.tu-darmstadt.de/publ/da/2011_Wojtusch_DA.pdf",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "TU Darmstadt diploma thesis 2011, section 3.2.1 and Table 3.2"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor figures are maxon's for the brushed motor inside (RE-max 21, 310002, a variant of 250003), found by opening the servo at TU Darmstadt; at 18.5 V they predict 66 rpm at the output and ROBOTIS prints 64",
+    "converted_units: Kv from rad/s per V",
+    "R_basis: two brushes, so terminal resistance"
+   ],
+   "Kv_rpm_per_V": 715.2,
+   "Kt_motor_NmA": 0.0134,
+   "R_ohm": 6.3,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 2.17e-07
+  },
+  {
+   "id": "robotis_dynamixel_2xl430_w250_t",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL 2XL430-W250-T",
+   "gear": "other",
+   "ratio": 257.4,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2502.00893",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "ToddlerBot paper, Tables 2 and 3 (identified Dynamixel parameters)"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.0083,
+     "unit": "kg·m²",
+     "basis": "at the output, ToddlerBot team at Stanford, fitted to motion of a single servo with a load arm",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "robotis_dynamixel_xc330_t288_t",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL XC330-T288-T",
+   "gear": "spur",
+   "ratio": 288.35,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2502.00893",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "ToddlerBot paper, Tables 2 and 3 (identified Dynamixel parameters)"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.004,
+     "unit": "kg·m²",
+     "basis": "at the output, ToddlerBot team at Stanford, fitted to motion of a single servo with a load arm",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "robotis_dynamixel_xc430_t240bb_t",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL XC430-T240BB-T",
+   "gear": "other",
+   "ratio": 245.22,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2502.00893",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "ToddlerBot paper, Tables 2 and 3 (identified Dynamixel parameters)"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.0042,
+     "unit": "kg·m²",
+     "basis": "at the output, ToddlerBot team at Stanford, fitted to motion of a single servo with a load arm",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "robotis_dynamixel_2xc430_w250_t",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL 2XC430-W250-T",
+   "gear": "other",
+   "ratio": 257.4,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2502.00893",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "ToddlerBot paper, Tables 2 and 3 (identified Dynamixel parameters)"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.0044,
+     "unit": "kg·m²",
+     "basis": "at the output, ToddlerBot team at Stanford, fitted to motion of a single servo with a load arm",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "robotis_dynamixel_xm430_w210_t",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL XM430-W210-T",
+   "gear": "spur",
+   "ratio": 212.6,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2502.00893",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "ToddlerBot paper, Tables 2 and 3 (identified Dynamixel parameters)"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.0022,
+     "unit": "kg·m²",
+     "basis": "at the output, ToddlerBot team at Stanford, fitted to motion of a single servo with a load arm",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "robotis_dynamixel_xm430_w350_t",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL XM430-W350-T",
+   "gear": "spur",
+   "ratio": 353.5,
+   "sources": [
+    {
+     "url": "https://github.com/hshi74/toddlerbot/blob/main/toddlerbot/descriptions/default.yml",
+     "kind": "repository",
+     "accessed": "2026-12-25",
+     "note": "ToddlerBot identified motor parameters"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.0025,
+     "unit": "kg·m²",
+     "basis": "at the output, ToddlerBot team at Stanford, fitted to motion of a single servo with a load arm; an identification of the CRANE-X7 arm found about 0.0048 for the RS-485 version",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "robotis_dynamixel_xm430_w350_r",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL XM430-W350-R",
+   "gear": "spur",
+   "ratio": 353.5,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2605.15949",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "Dynamic parameter identification of the CRANE-X7 arm"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.0048,
+     "unit": "kg·m²",
+     "basis": "at the output, identified on a CRANE-X7 arm, axes 5 to 7 (4.73e-3 to 4.85e-3), with a torque constant 1.3 times the catalogue's; the ToddlerBot team found 0.0025",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "robotis_dynamixel_xh540_v150_r",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL XH540-V150-R",
+   "gear": "spur",
+   "ratio": 152.3,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2501.05204",
+     "kind": "paper",
+     "accessed": "2026-12-25",
+     "note": "Disney Research, Design and Control of a Bipedal Robotic Character, Table VI"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.0058,
+     "unit": "kg·m²",
+     "basis": "at the output, Disney Research, single actuator on a test bench that measures output torque",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "robotis_dynamixel_xl_320",
+   "vendor": "ROBOTIS",
+   "name": "DYNAMIXEL XL-320",
+   "gear": "other",
+   "ratio": 238.0,
+   "sources": [
+    {
+     "url": "https://github.com/Rhoban/bam/tree/main/bam/params/xl320",
+     "kind": "repository",
+     "accessed": "2026-12-25",
+     "note": "Rhoban BAM, parameters fitted to pendulum tests"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.001087,
+     "unit": "kg·m²",
+     "basis": "at the output, gears included, Rhoban BAM, fitted to pendulum tests, friction model m6; the six friction models give 1.08e-3 to 1.78e-3",
+     "src": 0
+    },
+    {
+     "key": "measured_torque_constant",
+     "value": 0.4882,
+     "unit": "N·m/A",
+     "basis": "at the output, Rhoban BAM, fitted to pendulum tests, friction model m6; the six friction models give 0.372 to 0.488",
+     "src": 0
+    },
+    {
+     "key": "measured_phase_resistance",
+     "value": 7.178,
+     "unit": "Ω",
+     "basis": "effective resistance of the brushed-motor circuit with its driver, Rhoban BAM, fitted to pendulum tests, friction model m6; the six friction models give 4.84 to 7.18",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "feetech_sts3215_c001_7_4_v",
+   "vendor": "Feetech",
+   "name": "STS3215-C001 (7.4 V)",
+   "gear": "spur",
+   "ratio": 345.0,
+   "sources": [
+    {
+     "url": "https://github.com/Rhoban/bam/tree/main/bam/params/feetech_sts3215_7_4V",
+     "kind": "repository",
+     "accessed": "2026-12-25",
+     "note": "Rhoban BAM, parameters fitted to pendulum tests"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "the BAM files name the voltage, not the article number; the 1:345 version was assumed because the fitted torque constant fits its no-load speed"
+   ],
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.02156,
+     "unit": "kg·m²",
+     "basis": "at the output, gears included, Rhoban BAM, fitted to pendulum tests, friction model m6; the six friction models give 0.0216 to 0.0261",
+     "src": 0
+    },
+    {
+     "key": "measured_torque_constant",
+     "value": 1.2753,
+     "unit": "N·m/A",
+     "basis": "at the output, Rhoban BAM, fitted to pendulum tests, friction model m6; the six friction models give 1.17 to 1.28",
+     "src": 0
+    },
+    {
+     "key": "measured_phase_resistance",
+     "value": 2.753,
+     "unit": "Ω",
+     "basis": "effective resistance of the brushed-motor circuit with its driver, Rhoban BAM, fitted to pendulum tests, friction model m6; the six friction models give 2.45 to 2.75",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "feetech_sts3215_c018_12_v",
+   "vendor": "Feetech",
+   "name": "STS3215-C018 (12 V)",
+   "gear": "spur",
+   "ratio": 345.0,
+   "sources": [
+    {
+     "url": "https://github.com/Rhoban/bam/tree/main/bam/params/feetech_sts3215_12V",
+     "kind": "repository",
+     "accessed": "2026-12-25",
+     "note": "Rhoban BAM, parameters fitted to pendulum tests"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "the BAM files name the voltage, not the article number; the 1:345 version was assumed because the fitted torque constant fits its no-load speed"
+   ],
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.02342,
+     "unit": "kg·m²",
+     "basis": "at the output, gears included, Rhoban BAM, fitted to pendulum tests, friction model m6; the six friction models give 0.0226 to 0.0281",
+     "src": 0
+    },
+    {
+     "key": "measured_torque_constant",
+     "value": 2.2617,
+     "unit": "N·m/A",
+     "basis": "at the output, Rhoban BAM, fitted to pendulum tests, friction model m6; the six friction models give 2.22 to 2.30",
+     "src": 0
+    },
+    {
+     "key": "measured_phase_resistance",
+     "value": 4.158,
+     "unit": "Ω",
+     "basis": "effective resistance of the brushed-motor circuit with its driver, Rhoban BAM, fitted to pendulum tests, friction model m6; the six friction models give 3.45 to 4.16",
+     "src": 0
+    }
+   ]
+  }
+ ]
+}

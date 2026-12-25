@@ -143,7 +143,10 @@ def fill_base(motors, drops):
             if "R_ohm" in new and r.get("R_basis"):
                 new["R_basis"] = r["R_basis"]
             extra = r.get("specs_extra") or []
-            if not new and not extra:
+            settled = tuple(f"doubt:{k}" for k in sup)   # a review that confirms the value also ends the doubt about it (2026-12-25)
+            keep = [f for f in m["flags"] if not (settled and f.startswith(settled)) and f not in (r.get("clears") or [])]
+            cleared, m["flags"] = len(keep) < len(m["flags"]), keep
+            if not new and not extra and not cleared:
                 continue
             fs = r.get("field_src") or {}
             m["sources"] += srcs

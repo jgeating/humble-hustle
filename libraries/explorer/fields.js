@@ -62,7 +62,7 @@ const AF = {
   Km_out: F_("Output Km", "N·m/√W", (r) => withEst(r, "Km_out", r.derived.Km_out), "Km out"), W_at_rated: F_("Copper loss at rated", "W", (r) => withEst(r, "W_at_rated", r.derived.W_at_rated), "Loss"),
   Km_motor: F_("Motor Km", "N·m/√W", (r) => withEst(r, "Km_motor", r.derived.Km_motor_side), "Km motor"),
   Km_per_kg: F_("Output Km per kg", "N·m/√W/kg", der("Km_per_kg"), "Km/kg"), J_at_out: F_("Inertia at the output", "kg·m²", der("J_at_out"), "J out"), J_motor: F_("Inertia at the motor", "kg·m²", der("J_motor"), "J motor"),
-  FoM1: F_("Thermal FOM Km/(radius·√mass)", "", der("FoM1"), "Thermal"), FoM2: F_("Dynamics FOM Km/J at the output", "", der("FoM2"), "FoM2"), FoM3: F_("Combined FOM (thermal × dynamics)", "", der("FoM3"), "FoM3"),
+  FoM1: F_("Thermal FOM Km/(radius·√mass)", "", der("FoM1"), "Thermal"), FoM2: F_("Dynamics FOM Km/J at the output", "", der("FoM2"), "FoM2"), FoM3: F_("Combined FOM (thermal × dynamics)", "", (r) => r.derived.FoM1 && r.derived.FoM2 ? r.derived.FoM1 * r.derived.FoM2 : null, "FoM3"),
   KmJ: F_("Dynamics FOM Km²/J (same at any gear ratio)", "1/s", der("KmJ"), "Km²/J"),
   T_motor_side_Nm: F_("Motor-side peak torque", "N·m", der("T_motor_side_Nm"), "T ÷ N"), backlash_arcmin: F_("Backlash", "arcmin", own("backlash_arcmin")),
   speed_noload_rpm: F_("No-load speed", "rpm", own("speed_noload_rpm"), "Speed"), n_fields: F_("Numbers published", "count", der("n_fields"), "Specs"),
@@ -85,9 +85,10 @@ const MF = {
   n_fields: AF.n_fields,
 };
 extra(MF, [["bore_mm", "Bore (ID)", "mm"], ["L_stack_mm", "Stack length", "mm"], ["rotor_ID_mm", "Rotor inner diameter", "mm"], ["stator_ID_mm", "Stator inner diameter", "mm"], ["mag_gap_mm", "Rotor to stator gap", "mm"], ["Kt_motor_NmA", "Kt", "N·m/A"], ["Kt_catalog_NmA", "Kt (catalog)", "N·m/A"],
-  ["R_ohm", "Resistance (line-line)", "Ω"], ["R_phase_ohm", "Resistance (phase)", "Ω"], ["L_mH", "Inductance (line-line)", "mH"], ["J_rotor_kgm2", "Rotor inertia", "kg·m²"],
-  ["pole_pairs", "Pole pairs", ""], ["Kv_rpm_per_V", "Kv", "rpm/V"], ["Ke_Vpk_krpm", "Ke", "V pk/krpm"], ["voltage_V", "Voltage", "V"],
+  ["R_ohm", "Resistance (line-line)", "Ω"], ["R_phase_ohm", "Resistance (phase)", "Ω"], ["L_mH", "Inductance (line-line)", "mH"], ["pole_pairs", "Pole pairs", ""], ["Kv_rpm_per_V", "Kv", "rpm/V"], ["Ke_Vpk_krpm", "Ke", "V pk/krpm"], ["voltage_V", "Voltage", "V"],
   ["speed_noload_rpm", "No-load speed", "rpm"], ["pcb_layers", "PCB layers", ""], ["lead_time_wk", "Lead time", "wk"]]);
+
+MF.J_rotor_kgm2 = F_("Rotor inertia", "kg·m²", (r) => r.derived.J_bad ? null : r.J_rotor_kgm2); // a doubted inertia stays off the charts; the record's doubts say why
 
 // Axis and colour lists come in two groups (owner 2026-12-08, again 2026-12-16): Total (absolute amounts) and Specific
 // (per kg, per $, per size, figures of merit, efficiencies). No common / uncommon split; each group sorted by rows with the field.
