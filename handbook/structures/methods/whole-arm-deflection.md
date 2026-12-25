@@ -4,7 +4,7 @@ status: draft
 last_reviewed: 2026-12-25
 sources:
   - owner, 2026-12-24: an FEA view that animates load cases on the whole arm, with a chart of which structures make the tool move
-  - whole-arm stiffness studies, 2026-12-23 and 2026-12-25 (seven joints, about a metre of reach)
+  - whole-arm stiffness studies, 2026-12-23 and 2026-12-25 (seven joints, about a metre of reach; three idle tie rods found by watching the animation)
 ---
 
 # What makes the tool move: splitting a whole arm's deflection
@@ -34,6 +34,7 @@ An arm is a chain, so statics alone gives the load at every joint: no stiffness 
 - **The sum against the whole.** Solve the complete arm once on the same mesh with the joints as springs in it, two poses. The sum must agree within 1 %; done right it agrees to about 6 digits, so a miss of even 0.1 % is a mistake in axes, a sign or a load point.
 - Bars add up to the total. Reactions equal the loads, moments included.
 - **By hand:** a gear's share under an end load is force × reach² / stiffness; a tube's is the beam formula, within a few per cent.
+- **Every screw, nut and rod holds the parts it should.** List it and let the run stop if one is missing. A coarse nut that no longer touches its rod gives no error: the arm only reads a little softer. Playing the arm's own weight, large, shows a loose rod at once.
 - Three meshes. Tubes settle at once; clamps and housings are the last to.
 
 ## What to trust

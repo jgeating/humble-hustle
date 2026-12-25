@@ -47,7 +47,7 @@ export function bentModel({ v, addLayer, chain, study, sets }) {
     const mesh = new T.Mesh(geom, mat); mesh.frustumCulled = false;
     const lg = new T.LineSegmentsGeometry(); lg.setPositions(new Float32Array(er.length)); const ld = lg.getAttribute('instanceStart').data;
     const inst = (names) => { const d = new T.InstancedInterleavedBuffer(new Float32Array(er.length), 6, 1); lg.setAttribute(names + '0', new T.InterleavedBufferAttribute(d, 3, 0)); lg.setAttribute(names + '1', new T.InterleavedBufferAttribute(d, 3, 3)); return d; };
-    const lb = inst('lBend'), lp = inst('lPlay'), lm = v.edgeMat.clone(), lbase = v.edgeMat.onBeforeCompile; lm.customProgramCacheKey = () => 'cvm-bentline'; lm.linewidth = v.edgeMat.linewidth; lm.resolution = v.edgeMat.resolution;
+    const lb = inst('lBend'), lp = inst('lPlay'), lm = v.edgeMat.clone(), lbase = v.edgeMat.onBeforeCompile; lm.customProgramCacheKey = () => 'cvm-bentline'; lm.linewidth = 0.8 * v.edgeMat.linewidth; lm.resolution = v.edgeMat.resolution;
     lm.onBeforeCompile = (sh) => { lbase(sh); move(sh, 'attribute vec3 lBend0, lBend1, lPlay0, lPlay1;'); sh.vertexShader = sh.vertexShader.replace('modelViewMatrix * vec4( instanceStart, 1.0 )', 'modelViewMatrix * vec4( instanceStart + kBend * lBend0 + kPlay * lPlay0, 1.0 )').replace('modelViewMatrix * vec4( instanceEnd, 1.0 )', 'modelViewMatrix * vec4( instanceEnd + kBend * lBend1 + kPlay * lPlay1, 1.0 )'); };
     const line = new T.LineSegments2(lg, lm); line.frustumCulled = false; line.renderOrder = 1; group.add(mesh, line);
     groups.push({ bar, chunks, rest, rn, er, geom, pos, nor, bend, play, ld, lb, lp, mat, lm, mesh, line, runs });

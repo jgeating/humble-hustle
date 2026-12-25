@@ -43,7 +43,7 @@ def bend(x, u, parts, degree: int = 3) -> dict:
     lo, hi = x.min(0), x.max(0)
     at, size = (lo + hi) / 2, np.maximum((hi - lo) / 2, 1.0)
     A = terms(x, at, size, degree)
-    k = np.linalg.lstsq(A, u.reshape(len(x), -1), rcond=1e-9)[0]
+    k = np.linalg.lstsq(A, u.reshape(len(x), -1), rcond=1e-3)[0]      # points on a thin wall leave some terms undecided: those stay out, or they blow up between the points
     miss = np.abs(A @ k - u.reshape(len(x), -1)).reshape(u.shape).max((0, 1))
     return {"parts": list(parts), "at": at, "size": size, "n": degree, "k": k.reshape(-1, 3, u.shape[2]), "miss": miss}
 

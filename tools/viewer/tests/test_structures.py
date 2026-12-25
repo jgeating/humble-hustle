@@ -51,6 +51,13 @@ def test_smooth_fit_keeps_a_bent_beam():
     assert np.allclose(np.einsum("nt,tdl->ndl", terms(x, b["at"], b["size"], 3), b["k"]), u)
 
 
+def test_smooth_fit_of_a_thin_tube_stays_calm_between_its_points():
+    a = np.random.default_rng(2).uniform(0, 2 * np.pi, 900); r = np.random.default_rng(3).choice([38.0, 40.0], 900); x = np.stack([np.random.default_rng(4).uniform(0, 336, 900), r * np.cos(a), r * np.sin(a)], 1)
+    f = lambda x: np.stack([-x[:, 2] * x[:, 0] / 9e5, 0 * x[:, 0], x[:, 0]**2 / 1.8e6], 1); noise = np.random.default_rng(5).normal(0, 1e-4, (900, 3))
+    b = bend(x, np.repeat((f(x) + noise)[:, :, None], 9, 2), ["*"]); y = np.stack([np.linspace(0, 336, 50), np.full(50, 34.0), np.zeros(50)], 1)      # inside the wall, where a flat facet's middle is
+    k = b["k"].astype("f4"); assert np.abs(np.einsum("nt,tdl->ndl", terms(y, b["at"], b["size"], 3), k)[:, :, 0] - f(y)).max() < 0.05 * np.abs(f(x)).max()
+
+
 def test_the_viewer_adds_up_the_same():
     """The example study through this file's sums and through src/modules/chain.js."""
     s = read(HERE.parent / "examples/arm-demo.structures.cvs"); h = s.header; bars = [{**b, "X": s.array(b["X"])} if "X" in b else b for b in h["bars"]]

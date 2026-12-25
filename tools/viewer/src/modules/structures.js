@@ -14,7 +14,7 @@ export default {
   id: 'structures', name: 'Structures', icon, tip: 'How it bends under load, and which part is to blame',
   // the model's own stress results (FORMAT.md, Results) step aside: one answer on screen at a time
   css: `.cv-hasmod:has(.cvm-panel[data-id="structures"]:not([hidden])) :is(.cv-res, .cv-scale) { display: none !important; }
-    .cvm-say b { font-weight: 700; } .cvm-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .cv .cvm-cases button { padding: 8px 6px; font-size: 12px; font-weight: 450; white-space: normal; line-height: 1.15; }
+    [data-id="structures"] .cvm-body { grid-auto-rows: max-content; } .cvm-say b { font-weight: 700; } .cvm-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .cv .cvm-cases button { padding: 8px 6px; font-size: 12px; font-weight: 450; white-space: normal; line-height: 1.15; }
     .cv .cvm-cases button[aria-pressed="true"] { background: color-mix(in srgb, var(--cv-accent) 16%, transparent); color: var(--cv-accent); border-color: transparent; font-weight: 600; }
     .cv-modsheet .cvm-cases { display: flex; overflow-x: auto; margin: 0 -14px; padding: 0 14px 4px; } .cv.cv-modsheet .cvm-cases button { white-space: nowrap; flex: none; padding: 8px 10px; } .cv-modsheet .cvm-sure { display: none; }
     .cvm-bars { display: grid; gap: 1px; margin: 0 -6px; } .cv .cvm-bar { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; width: 100%; text-align: left; background: none; border-color: transparent; padding: 5px 6px; white-space: normal; font-weight: 450; line-height: 1.2; align-items: center; }
@@ -72,7 +72,7 @@ export default {
 const byId = (id) => (id ? s.h.bars.find((b) => b.id === id) || (s.h.kinds.some((k) => k.id === id) ? { kind: id } : null) : null);
 const counted = (b) => !s.off.has(b.part), of = (c) => (b) => (c.id ? b.id === c.id : b.kind === c.kind) && (c.id || counted(b));
 const wave = (t) => { const p = (t / 3.2) % 1; return p < 0.4 ? 0.5 - 0.5 * Math.cos(p / 0.4 * Math.PI) : p < 0.6 ? 1 : p < 0.95 ? 0.5 + 0.5 * Math.cos((p - 0.6) / 0.35 * Math.PI) : 0; };       // on, held, off, rest
-const mm = (x) => (x >= 9.95 ? x.toFixed(1) : x >= 0.0995 ? x.toFixed(2) : x >= 0.00095 ? x.toFixed(3) : '0'), num = (x) => (s.case.read === 'turn' ? `${mm(x * 180 / Math.PI)}°` : `${mm(x)} mm`);
+const mm = (x) => (x >= 9.95 ? x.toFixed(1) : x >= 0.0995 ? x.toFixed(2) : x >= 0.00095 ? x.toFixed(3) : x > 1e-9 ? 'under 0.001' : '0'), num = (x) => (s.case.read === 'turn' ? `${mm(x * 180 / Math.PI)}°` : `${mm(x)} mm`);
 const low = (n) => (/^[A-Z][a-z]/.test(n) ? n[0].toLowerCase() + n.slice(1) : n);
 
 function pose(own) { const { v } = s.ctx; s.own = false; const q = own || s.case.pose || {}, all = Object.fromEntries(v.joints.map((j) => [j.body, q[j.body] ?? j.home])); s.posing = true; v.setPose(all); s.posing = false; if (own) s.own = true; }
@@ -87,7 +87,7 @@ function again() {
   const shown = on === counted ? best : C.solve(c, { on, est: s.est }), pl = s.play && on === counted ? C.play(c, best.dir) : null; s.pl = C.play(c, best.dir);
   s.rat = (pl?.joints || []).reduce((t, j) => vec.add(t, vec.cross(j.r, vec.add(s.tip, j.o, -1))), [0, 0, 0]);
   // one factor for a load, so that switching something off is seen as less movement; a single bar gets its own
-  const full = C.solve(c, { est: s.est }), size = vec.norm(on === counted ? full.t : shown.t) + (pl ? pl.half : 0), turn = c.read === 'turn' ? vec.norm(on === counted ? full.r : shown.r) * 200 : 0, want = 0.075 * s.ctx.v.cam.R * 2 / Math.max(size, turn, 1e-6);
+  const full = C.solve(c, { est: s.est }), size = vec.norm(on === counted ? full.t : shown.t) + (pl ? pl.half : 0), turn = c.read === 'turn' ? vec.norm(on === counted ? full.r : shown.r) * 200 : 0, want = 0.1 * s.ctx.v.cam.R * 2 / Math.max(size, turn, 1e-6);
   s.big = NICE.filter((x) => x <= want).pop() || 1; s.amp = s.real ? 1 : s.big; s.res = best; s.shown = shown; const res = { ...best, t: shown.t, r: shown.r }; s.bent.set(res, on, pl); s.res = res; s.key = {};
   s.total = best.total; arrows(c); paint(); chart(); label(); s.ctx.changed();
 }
@@ -110,7 +110,7 @@ function chart() {
   const kinds = h.kinds.map((k) => { const bs = all.filter((b) => b.kind === k.id); return { ...k, bs, x: sum(res, bs), lo: sum(lo, bs), hi: sum(hi, bs), on: bs.some(counted) }; }).filter((k) => k.bs.length).sort((a, b) => b.x - a.x);
   const max = Math.max(...kinds.map((k) => Math.max(k.x, k.hi)), 1e-12), pct = (x) => `${Math.max(0, 100 * x / max)}%`;
   const row = (x, sel, name, sub) => {
-    const est = x.known !== 'simulated', a = Math.min(x.lo, x.hi), b = Math.max(x.lo, x.hi), on = s.bar && (sel.id ? s.bar.id === sel.id : !s.bar.id && s.bar.kind === sel.kind), id = sel.id || sel.kind, part = x.on ? `${Math.round(100 * x.x / total)} %` : 'left out';
+    const est = x.known !== 'simulated', a = Math.min(x.lo, x.hi), b = Math.max(x.lo, x.hi), on = s.bar && (sel.id ? s.bar.id === sel.id : !s.bar.id && s.bar.kind === sel.kind), id = sel.id || sel.kind, part = x.on ? x.x > 0 && x.x < 0.005 * total ? 'under 1 %' : `${Math.round(100 * x.x / total)} %` : 'left out';
     const d = el('button', { class: `cvm-bar${sub ? ' sub' : ''}${x.on ? '' : ' off'}`, type: 'button', 'aria-pressed': String(!!on), 'data-bar': id, 'data-tip': est && x.on ? `${num(a)} to ${num(b)} from stiff to soft motors` : '',
       onclick: () => { if (!sub) { s.open.has(id) ? s.open.delete(id) : s.open.add(id); } choose(on ? null : sel); }, onpointerenter: (e) => { if (e.pointerType === 'mouse') hot(sel); }, onpointerleave: () => hot(null) },
     el('span', { class: 'n', 'data-a': sub ? '' : s.open.has(id) ? '▾' : '▸' }, name, x.seen && eye()), el('span', { class: 'v' }, num(x.x), ' ', el('small', { text: part })), el('span', { class: 't' }, el('i', { style: `width:${pct(x.x)}` }), est && x.on && b - a > max * 0.02 && el('u', { style: `left:${pct(a)};width:calc(${pct(b)} - ${pct(a)})` })));
@@ -164,7 +164,10 @@ function arrows(c) {
   const one = (to, d, len, w) => { const a = new T.Group(), rod = new T.Mesh(new T.CylinderGeometry(w, w, len * 0.72, 12), mat), head = new T.Mesh(new T.ConeGeometry(w * 3, len * 0.28, 16), mat); rod.position.y = -len * 0.64; head.position.y = -len * 0.14; a.add(rod, head); a.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(...vec.unit(d))); to.add(a); return a; };
   const f = c.tip?.slice(0, 3) || [0, 0, 0], m = c.tip?.slice(3) || [0, 0, 0];
   if (vec.norm(f) > 0) { const d = vec.unit(f); one(tip, d, R * 0.17, R * 0.005).position.set(...d.map((x) => x * R * 0.19)); }
-  if (vec.norm(m) > 0) { const n = new T.Vector3(...vec.unit(m)), q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), n), r = R * 0.085, P = (a) => new T.Vector3(r * Math.cos(a), r * Math.sin(a), 0), pts = Array.from({ length: 24 }, (_, i) => P(i / 23 * 4.4)), tw = new T.Group(); tw.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 48, R * 0.005, 10), mat)); const end = new T.Mesh(new T.ConeGeometry(R * 0.015, R * 0.045, 16), mat); end.position.copy(P(4.55)); end.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(-Math.sin(4.5), Math.cos(4.5), 0)); tw.add(end); tw.quaternion.copy(q); tip.add(tw); }
+  const round = (to, d, r) => { const P = (a) => new T.Vector3(r * Math.cos(a), r * Math.sin(a), 0), tw = new T.Group(), end = new T.Mesh(new T.ConeGeometry(R * 0.015, R * 0.045, 16), mat); tw.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(Array.from({ length: 24 }, (_, i) => P(i / 23 * 4.4))), 48, R * 0.005, 10), mat), end);
+    end.position.copy(P(4.4 + 0.022 * R / r)); end.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(-Math.sin(4.45), Math.cos(4.45), 0)); tw.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3(...vec.unit(d))); to.add(tw); return tw; };
+  if (vec.norm(m) > 0) round(tip, m, R * 0.085);
+  if (s.res.spin) round(g, s.res.spin.ax, R * 0.16).position.set(...s.res.spin.o);
   if (c.weight) s.h.bodies.forEach((b, i) => { if (i) { const l = R * 0.09 * Math.sqrt(b.kg / Math.max(...s.h.bodies.slice(1).map((x) => x.kg))), a = one(g, [0, 0, -1], l, R * 0.0035); a.position.set(...vec.add(s.C.at(s.res.P[i], b.com), [0, 0, -R * 0.13 - l])); } });
   tip.position.set(...s.tip); s.arrow = tip; s.arrowOff = addLayer(g);
 }
