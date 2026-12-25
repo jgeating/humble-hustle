@@ -62,4 +62,4 @@ Traps and their workaround. Delete an entry once the trap is gone.
 
 **Symptom:** every solid temperature is within a few per cent and every check on the metal passes, but the airflow is nonsense.
 **Cause:** one wrong pressure or boundary setting on the air side (reported by the authors of an OpenFOAM electronics-cooling skill; not yet seen by us).
-**Workaround:** a separate heat balance on the air alone: the watts it picks up must leave through the open boundaries, averaged over the last fifth of the run. Report three verdicts, not one: it finished, it balances, it matches a known answer.
+**Workaround:** a separate heat balance on the air alone: the watts it picks up must leave through the open boundaries, averaged over the last fifth of the run. Report three verdicts, not one: it finished, it balances, it matches a known answer. A balance still misses a contact area that is twice too big ([the contact-area mistake](methods/joint-heat-to-capability.md#the-contact-area-mistake)).
