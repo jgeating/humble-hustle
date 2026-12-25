@@ -99,9 +99,16 @@ model / maker / class, how many at used prices, and "lower bound" when the list 
 `{meta, machines: [{shop_id, type, maker, model, count, axes, x_mm, y_mm, z_mm, year, price_low_usd, price_high_usd,
 price_basis, price_quality, price_why, price_rule, source_url}]}`: one row per machine line, closed and not-shop records and
 accessories left out. `type` is the machine kind; `count` null = not stated (one or more); `source_url` is the shop page
-that lists it; `price_why` names the price source and `meta.price_srcs[price_rule]` links it. `meta.types` = `[id, label,
+that lists it; `price_why` is a place in `meta.whys`, the sentence that names the price source, and `meta.price_srcs[price_rule]` links it. `meta.types` = `[id, label,
 group, rows]` in display order, `meta.makers` = `[maker, rows]`, `meta.fields`, `meta.note`. Join `shop_id` to `shops.json`
-for name, town and km. Keep it under about 1 MB raw.
+for name, town and km. A line leaves out its empty fields. Keep it under about 1 MB as sent (compressed); it is loaded only when the machine view opens.
+
+### data/shops_list.json and data/shops_detail/NNN.json (what the page loads)
+
+The page never loads `shops.json`, the whole record. It loads `shops_list.json` first: the fields the table, filters, map and
+search read, and per machine only make, model, type, count and travel. The rest of a shop (address, sources, machine prices,
+points) comes from its shard when the shop is opened; `d` on the list row says which. A field the page starts to use goes into
+`LIST` or `PANE` in `build_shops.py`. The site allows 1,500 kB sent and 8,000 kB of JSON before a page is usable.
 
 ### Prices (`prices.json`)
 

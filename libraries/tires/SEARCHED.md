@@ -2,20 +2,20 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-8 drops · 9 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+9 drops · 9 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
 | space | status | drops | by | last | pages read | queries | new records | saturated last time |
 |---|---|---|---|---|---|---|---|---|
 | marketplaces | not searched | 0 | – | – | 0 | 0 | 0 | – |
-| makers-asia | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 12 | 1 | 0 | no |
+| makers-asia | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 42 | 2 | 3 | no |
 | sizes | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 300 | 1 | 208 | no |
 | solid tires | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-23 | 45 | 2 | 15 | no |
 | tires for 5 and 6 inch board hubs | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 62 | 4 | 18 | no |
 | pictures | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 33 | 0 | 0 | no |
-| makers-west | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 105 | 3 | 42 | no |
-| shops | searched | 3 | claude-subagent (claude-opus-5-6), library@gemini (Gemini high-effort Antigravity model) | 2026-12-25 | 480 | 7 | 110 | no |
+| makers-west | searched | 3 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 200 | 4 | 55 | no |
+| shops | searched | 4 | claude-subagent (claude-opus-5-6), library@gemini (Gemini high-effort Antigravity model) | 2026-12-25 | 1100 | 8 | 172 | no |
 | small high-load air tires | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 285 | 65 | 125 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
@@ -44,7 +44,9 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 | host | why (latest) | when | drops |
 |---|---|---|---|
+| 50factory.com | robots.txt keeps automated readers out | 2026-12-25 | 1 |
 | 9012.dev.myracepass.com | bot check | 2026-12-24 | 1 |
+| 99bikes.com.au | 429 (Wanda 10x2 not compared) | 2026-12-25 | 1 |
 | acedeckboards.com | 429 | 2026-12-25 | 1 |
 | aio.lv | 403 | 2026-12-23 | 1 |
 | alienrides.com | 429 on the catalogue | 2026-12-23 | 2 |
@@ -53,6 +55,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | benbucklerboards.com.au | 429 | 2026-12-24 | 1 |
 | bigtyres.co.uk | 403 on the shop (the Duro catalogue PDF had been read before that; no Duro pictures) | 2026-12-23 | 1 |
 | bikescootergarage.com.au | 429 | 2026-12-25 | 1 |
+| biospeed.fr | 404 | 2026-12-25 | 1 |
+| bohnenkamp-prod-assets.s3.eu-central-1.amazonaws.com | 403 on robots.txt, its pictures were not used | 2026-12-25 | 1 |
 | bolzzen.com | 429 (CST C9379 10x2.7-6.5) | 2026-12-25 | 1 |
 | bunnings.com.au | 403 | 2026-12-23 | 1 |
 | cart.electricscooterparts.com | 403 | 2026-12-23 | 1 |
@@ -61,6 +65,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | cometkartsales.com | 429 (one product page was read first; stopped) | 2026-12-23 | 1 |
 | cstbiketyres.com.au | 429 (CST Australia, scooter collection) | 2026-12-23 | 1 |
 | csttires.com | robots.txt disallows Claude agents, not opened | 2026-12-23 | 2 |
+| csttires.eu | robots.txt keeps automated readers out | 2026-12-25 | 1 |
 | cyrusher.com | 429 | 2026-12-25 | 1 |
 | decathlon.ie | 403 (Hota A-1031 and A-3058) | 2026-12-23 | 1 |
 | decathlon.it | 403 | 2026-12-23 | 1 |
@@ -88,6 +93,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | kartstore.it | 403 (LeVanto KRT) | 2026-12-25 | 1 |
 | laciclomoto.it | 403 | 2026-12-25 | 1 |
 | ladehier.com | no answer | 2026-12-25 | 1 |
+| ladenxl.com | 429 | 2026-12-25 | 1 |
 | liftyelectric.com | 429 to earlier contributors, not tried again (Pirelli 10x2.5-6.5) | 2026-12-23 | 2 |
 | longboarderlabs.com | bot check | 2026-12-24 | 1 |
 | magickart.eu | magickart.eu: 403 (Dunlop kart distributor) | 2026-12-25 | 1 |
@@ -97,16 +103,19 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | mgtires.com | mgtires.com: no answer | 2026-12-25 | 2 |
 | mitas-moto.com | mitas-moto.com kart leaflet and kart page: 404 | 2026-12-23 | 1 |
 | mondokart.com | 403 | 2026-12-23 | 1 |
+| monsieurtrottinettes.be | no answer | 2026-12-25 | 1 |
 | monsterscooterparts.com | 429 | 2026-12-23 | 1 |
 | mtbiker.shop | 403 (Rubena Jumbo V20 200x50) | 2026-12-25 | 1 |
+| nhlocation.com | robots.txt keeps automated readers out | 2026-12-25 | 1 |
 | nordicx.com | 401 | 2026-12-25 | 1 |
 | onestopboardshop.com | 429 | 2026-12-24 | 1 |
 | onewheel.com | 429 | 2026-12-24 | 1 |
+| onlineshop.bohnenkamp.de | robots.txt keeps automated readers out of the data sheets; the product pages are open | 2026-12-25 | 1 |
 | onsra.eu | 429 | 2026-12-25 | 1 |
 | oro2u.com | bot check (SunF K-001) | 2026-12-25 | 1 |
 | pbtech.co.nz | 403 | 2026-12-23 | 1 |
 | pccomponentes.it | 403 | 2026-12-23 | 1 |
-| pointkarting.com | 429 on checking (price not confirmed) | 2026-12-23 | 1 |
+| pointkarting.com | 429 | 2026-12-23, 2026-12-25 | 2 |
 | powerslide.com | 429 | 2026-12-25 | 1 |
 | pu-tire.com | 403 after three pages | 2026-12-25 | 1 |
 | raderides.com | 429 | 2026-12-23 | 1 |
@@ -123,9 +132,11 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | stormrides.nz | 429 (all Shopify stores answered 429 to this address; stopped) | 2026-12-23 | 1 |
 | summitracing.com | www.summitracing.com: bot check page | 2026-12-24, 2026-12-25 | 2 |
 | tacticalsurplususa.com | 403 | 2026-12-24 | 1 |
+| thefloatlife.com | 429 | 2026-12-25 | 1 |
 | tirendo.co.uk | 403 | 2026-12-25 | 1 |
 | tires-easy.com | 429 after 15 product pages; stopped | 2026-12-25 | 1 |
 | twelveboardstore.com.au | 429 | 2026-12-24 | 1 |
+| univair.com | 404 on both Air Trac pages | 2026-12-25 | 1 |
 | upzy.com | 429 (all Shopify stores answered 429 to this address; stopped) | 2026-12-23 | 1 |
 | vegatyres.com | (Vega Mini data sheet): 403 | 2026-12-23 | 1 |
 | walmart.com | bot check | 2026-12-24 | 1 |
@@ -149,6 +160,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-deep_20261225**: 12 pages, 0 new records, saturated no. No factory data sheet for a scooter tire was found; the makers' sites are closed, refuse or list no small sizes. New tires of these makers came from shops.
   Queries (1): Deestone, Vee Rubber, CST, Kenda, Wanda, Xuancheng, YuanXing, Tuovt, Chaoyang catalogues; searches in Chinese
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzz-more_20261225b**: 30 pages, 3 new records, saturated no. CST keeps automated readers out on both of its sites. Duro does not say which small tires are tubeless.
+  Queries (1): Kenda, Duro, Innova, CST
 
 ### sizes (searched)
 
@@ -173,6 +186,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-deep_20261225**: 75 pages, 37 new records, saturated no. Homologation forms of 2020 to 2022 give full figures for kart tires. No kick scooter tire of 10 inches or less was found from Continental, Michelin, Schwalbe, Vee, Maxxis or Mitas. PMT publishes no load.
   Queries (1): Mitas, Continental, Trelleborg, Vega, LeCont, MG, Bridgestone, Pirelli, Heidenau, PMT, MBS
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzz-more_20261225b**: 95 pages, 13 new records, saturated no. All 10 inch kart forms of 2020 to 2023 are now on file or read. No list of the 2027 to 2029 approvals was found.
+  Queries (1): FIA kart forms, Vega, LeCont, Mitas, Carlisle, Mojo, Trelleborg, Continental, MBS, Evo-Spirit
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_performance_20261223**: 30 pages, 5 new records, saturated no. PMT complete.
   Queries (2): PMT · Schwalbe, Michelin, Continental, Pirelli, Goodyear, Vredestein
 
@@ -180,6 +195,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-deep_20261225**: 235 pages, 35 new records, saturated no. The German parts shop escooter.de prints weight, load, speed, rim width and pressure for most of its CST tires. Stores built on Shopify still refuse.
   Queries (1): escooter.de, scootsusa.com, dviraciudalys.lt, happytec, bmikarts.com, electricscooterparts.com, board shops, aircraft shops
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzz-more_20261225b**: 620 pages, 62 new records, saturated no. EScooterShop shows a measured photo and a sharp sidewall photo of most tires: load, pressure and pattern code can be read there. Few other European shops print any of these.
+  Queries (1): EScooterShop, Garage Trott, E-Step Roeselare, Delmenhorst, ScooterDoc, escooter.de, Bohnenkamp, Priority Tire, Aircraft Spruce
 - **2026-12-23 · claude-subagent (claude-opus-5-6) · claude_n_performance_20261223**: 130 pages, 75 new records, saturated no. Every Shopify scooter shop was rate-limited (429) and still to be read.
   Queries (1): Hungarian, Danish, Spanish, Austrian, Polish shops
 - **2026-12-23 · library@gemini (Gemini high-effort Antigravity model) · gemini_n_tubeless-fill_20261223**: 115 pages, 0 new records, saturated no. Gap-fill pass, cut off before it finished. Checked against the sources 2026-12-23: 66 fields on 34 of 64 records stand; the rest were removed (see corrections).

@@ -9,6 +9,9 @@ sources: [owner feedback 2026-11-26 to 2026-12-10]
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-25 **Doubling the machine shops took the page's first file to 14 MB, over the site's limit of 8** → the page loads a list file, and a shop's details when it is opened ([shops schema](../../libraries/shops/SCHEMA.md)); check the size of a library's list file after every big round.
+- 2026-12-25 **A round read two sites whose robots.txt asks Claude's reader to stay out, and 153 motor drives rested on them alone** → check robots.txt before the first request to a host, not after a refusal; when it happens anyway, find each number again on an allowed page and take out what can't be.
+- 2026-12-25 **A correction loaded before the file it corrects, so the old doubt came back** → a later round's file name sorts after the earlier one (`zzz-` after `zz-`), and the build log is searched for the old doubt.
 - 2026-12-25 **A bulk import of 540 older factory arms copied its public directory faithfully, and the directory itself was wrong for about one arm in twenty** → figures from a directory are published as third-party figures; for makers that fail the check, the records wait in the drop's `held_unverified` list until a maker sheet confirms them.
 - 2026-12-25 **Three review files with 1,400 confirmed products were about to be ignored, because their names did not end in `_spotcheck_flags.json`** → the brief gives the full file name; the builder reads only `reviews/*_spotcheck_flags.json`.
 - 2026-12-25 **A night's drops sorted before the older ones and took over the main link of 47 products** → every drop that touches products on file, also one with new products in it, says `"fills": true` ([common schema](../../libraries/common/SCHEMA_COMMON.md)).

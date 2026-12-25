@@ -1,6 +1,6 @@
 {
 "built": "2026-12-25",
-"n": 586,
+"n": 664,
 "note": "Already ingested. Same vendor + name merges; fill every 'missing' field the maker publishes.",
 "records": [
 {
@@ -15,8 +15,22 @@
 "tread_depth_mm",
 "speed_max_kmh",
 "pressure_max_bar",
-"hardness_shoreA",
-"mass_g"
+"hardness_shoreA"
+]
+},
+{
+"id": "aero_classic_rib_10x3_50_4_4_ply",
+"vendor": "Aero Classic",
+"name": "Rib 10x3.50-4, 4 ply",
+"category": "tubed",
+"missing": [
+"OD_mm",
+"width_mm",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"pressure_max_bar",
+"hardness_shoreA"
 ]
 },
 {
@@ -26,14 +40,27 @@
 "category": "tubed",
 "missing": [
 "nominal_in",
-"OD_mm",
 "width_mm",
 "rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
 "pressure_max_bar",
-"hardness_shoreA",
-"mass_g"
+"hardness_shoreA"
+]
+},
+{
+"id": "aero_classic_rib_2_80_2_50_4_4_ply",
+"vendor": "Aero Classic",
+"name": "Rib 2.80/2.50-4, 4 ply",
+"category": "tubed",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"hardness_shoreA"
 ]
 },
 {
@@ -217,7 +244,6 @@
 "rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
-"ply",
 "hardness_shoreA",
 "mass_g"
 ]
@@ -245,14 +271,25 @@
 "name": "A9110 80/50-6.5",
 "category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
+"speed_max_kmh",
+"hardness_shoreA"
+]
+},
+{
+"id": "aoxin_p6217_60_70_6_5",
+"vendor": "AoXin",
+"name": "P6217 60/70-6.5",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
 "speed_max_kmh",
 "ply",
-"hardness_shoreA"
+"hardness_shoreA",
+"mass_g"
 ]
 },
 {
@@ -261,8 +298,6 @@
 "name": "P6219 DynoSlick 85/65-6.5",
 "category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
@@ -398,6 +433,48 @@
 "ply",
 "hardness_shoreA",
 "price_usd"
+]
+},
+{
+"id": "azusa_sawtooth_2_80_2_50_4",
+"vendor": "Azusa",
+"name": "Sawtooth 2.80/2.50-4, 4 ply",
+"category": "tubed",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "azusa_sawtooth_4_10_3_50_4",
+"vendor": "Azusa",
+"name": "Sawtooth 4.10/3.50-4, 4 ply",
+"category": "tubed",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA"
+]
+},
+{
+"id": "azusa_ton_keep_3_40_3_00_5",
+"vendor": "Azusa",
+"name": "Ton-Keep 3.40/3.00-5, 4 ply",
+"category": "tubed",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
 ]
 },
 {
@@ -607,15 +684,47 @@
 "name": "Flat Free 9x3.50-4",
 "category": "solid",
 "missing": [
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
 "pressure_max_bar",
 "ply",
 "hardness_shoreA",
 "mass_g"
+]
+},
+{
+"id": "carlisle_flat_free_sawtooth_2_80_2_50_4",
+"vendor": "Carlisle",
+"name": "Flat Free Sawtooth 2.80/2.50-4",
+"category": "solid",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "carlisle_flat_free_sawtooth_4_10_3_50_4",
+"vendor": "Carlisle",
+"name": "Flat Free Sawtooth 4.10/3.50-4",
+"category": "solid",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g",
+"price_usd"
 ]
 },
 {
@@ -700,10 +809,24 @@
 "id": "carlisle_turf_saver_9x3_50_4",
 "vendor": "Carlisle",
 "name": "Turf Saver 9x3.50-4",
-"category": "unknown",
+"category": "tubeless",
 "missing": [
-"tread_depth_mm",
 "hardness_shoreA"
+]
+},
+{
+"id": "chaoyang_10x2_54_152",
+"vendor": "Chaoyang",
+"name": "10x2 (54-152)",
+"category": "tubed",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA",
+"mass_g"
 ]
 },
 {
@@ -762,17 +885,44 @@
 ]
 },
 {
+"id": "chaoyang_h_689_self_sealing_10x2_70_6_5",
+"vendor": "Chaoyang",
+"name": "H-689 self-sealing 10x2.70-6.5",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
 "id": "chaoyang_h_789_10x2_50_6_5",
 "vendor": "Chaoyang",
 "name": "H-789 10x2.50-6.5",
 "category": "tubeless",
 "missing": [
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
 "ply",
 "hardness_shoreA"
+]
+},
+{
+"id": "chaoyang_h_789_self_sealing_10x2_50_6_5",
+"vendor": "Chaoyang",
+"name": "H-789 self-sealing 10x2.50-6.5",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA",
+"mass_g"
 ]
 },
 {
@@ -797,7 +947,6 @@
 "name": "H-860 80/60-6",
 "category": "tubeless",
 "missing": [
-"width_mm",
 "speed_max_kmh",
 "ply",
 "hardness_shoreA"
@@ -965,11 +1114,9 @@
 "name": "10x2.25",
 "category": "tubed",
 "missing": [
-"rim_width_mm",
 "tread_depth_mm",
 "load_kg",
 "speed_max_kmh",
-"ply",
 "hardness_shoreA"
 ]
 },
@@ -1143,7 +1290,7 @@
 "id": "cst_c_6559s_city_roller_at_10x3_00_6",
 "vendor": "CST",
 "name": "C-6559S City Roller AT 10x3.00-6",
-"category": "unknown",
+"category": "tubeless",
 "missing": [
 "OD_mm",
 "width_mm",
@@ -1202,10 +1349,7 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
-"ply",
 "hardness_shoreA"
 ]
 },
@@ -1216,11 +1360,8 @@
 "category": "tubed",
 "missing": [
 "OD_mm",
-"width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"ply",
 "hardness_shoreA"
 ]
 },
@@ -1543,14 +1684,9 @@
 "name": "Navee N65i tire 80/55-7",
 "category": "tubeless",
 "missing": [
-"rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
-"ply",
-"hardness_shoreA",
-"price_usd"
+"hardness_shoreA"
 ]
 },
 {
@@ -1736,7 +1872,7 @@
 "id": "deestone_d289_sawtooth_4_10_3_50_4",
 "vendor": "Deestone",
 "name": "D289 sawtooth 4.10/3.50-4",
-"category": "unknown",
+"category": "tubed",
 "missing": [
 "nominal_in",
 "rim_width_mm",
@@ -1849,6 +1985,26 @@
 ]
 },
 {
+"id": "dunlop_dg_h_10x4_50_5",
+"vendor": "Dunlop",
+"name": "DG H 10x4.50-5",
+"category": "tubeless",
+"missing": [
+"hardness_shoreA",
+"price_usd"
+]
+},
+{
+"id": "dunlop_dg_m_10x4_50_5",
+"vendor": "Dunlop",
+"name": "DG M 10x4.50-5",
+"category": "tubeless",
+"missing": [
+"hardness_shoreA",
+"price_usd"
+]
+},
+{
 "id": "dunlop_dh_h_10x4_50_5",
 "vendor": "Dunlop",
 "name": "DH H 10x4.50-5",
@@ -1881,6 +2037,16 @@
 "ply",
 "hardness_shoreA",
 "mass_g",
+"price_usd"
+]
+},
+{
+"id": "dunlop_kt14_w14_wet_10x4_50_5",
+"vendor": "Dunlop",
+"name": "KT14 W14 wet 10x4.50-5",
+"category": "tubeless",
+"missing": [
+"hardness_shoreA",
 "price_usd"
 ]
 },
@@ -2454,10 +2620,8 @@
 "name": "250x54 gel",
 "category": "tubeless",
 "missing": [
-"rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
-"ply",
 "hardness_shoreA",
 "mass_g"
 ]
@@ -2468,10 +2632,8 @@
 "name": "250x54 tubeless street",
 "category": "tubeless",
 "missing": [
-"rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
-"ply",
 "hardness_shoreA"
 ]
 },
@@ -2481,12 +2643,9 @@
 "name": "60/65-6.9 (Segway Max G2 rear)",
 "category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
-"ply",
 "hardness_shoreA",
 "mass_g"
 ]
@@ -2500,7 +2659,6 @@
 "rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
-"ply",
 "hardness_shoreA",
 "mass_g"
 ]
@@ -2519,9 +2677,64 @@
 ]
 },
 {
+"id": "ewheel_all_season_cy_320_60_65_6_9",
+"vendor": "eWheel",
+"name": "All-season CY-320 60/65-6.9",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_all_terrain_cy_211_60_70_7",
+"vendor": "eWheel",
+"name": "All-terrain CY-211 60/70-7.0",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
 "id": "ewheel_city_10x2_125_6_1",
 "vendor": "eWheel",
 "name": "City 10x2.125-6.1",
+"category": "tubed",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA"
+]
+},
+{
+"id": "ewheel_city_cy_251_10x2_50_6_5",
+"vendor": "eWheel",
+"name": "City CY-251 10x2.50-6.5",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_city_cy_327_10x2_125_6_5",
+"vendor": "eWheel",
+"name": "City CY-327 10x2.125-6.5",
 "category": "tubed",
 "missing": [
 "rim_width_mm",
@@ -2535,9 +2748,105 @@
 ]
 },
 {
+"id": "ewheel_city_cy_344_10x2_50_6_5",
+"vendor": "eWheel",
+"name": "City CY-344 10x2.50-6.5",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_city_cy_344_self_sealing_10x2_50_6_5",
+"vendor": "eWheel",
+"name": "City CY-344 self-sealing 10x2.50-6.5",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_city_yx_p487_10x2_70_6_5",
+"vendor": "eWheel",
+"name": "City YX-P487 10x2.70-6.5",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_yx_p488_self_sealing_80_65_6",
+"vendor": "eWheel",
+"name": "City YX-P488 self-sealing 80/65-6",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_off_road_10x2",
+"vendor": "eWheel",
+"name": "Off-road 10x2",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA"
+]
+},
+{
 "id": "ewheel_off_road_10x2_5_6_5",
 "vendor": "eWheel",
 "name": "Off-road 10x2.5-6.5",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA"
+]
+},
+{
+"id": "ewheel_off_road_10x2_50_6_5_b50",
+"vendor": "eWheel",
+"name": "Off-road 10x2.50-6.5 (CMM089)",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_off_road_250x54",
+"vendor": "eWheel",
+"name": "Off-road 250x54",
 "category": "tubeless",
 "missing": [
 "rim_width_mm",
@@ -2548,6 +2857,219 @@
 "ply",
 "hardness_shoreA",
 "mass_g"
+]
+},
+{
+"id": "ewheel_off_road_cy_211_60_70_6_5",
+"vendor": "eWheel",
+"name": "Off-road CY-211 60/70-6.5",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_off_road_cy_211_8_5x2",
+"vendor": "eWheel",
+"name": "Off-road CY-211 8.5x2",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_off_road_cy_389_10x2_75_6_5",
+"vendor": "eWheel",
+"name": "Off-road CY-389 10x2.75-6.5",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA"
+]
+},
+{
+"id": "ewheel_off_road_cy_389_255x80",
+"vendor": "eWheel",
+"name": "Off-road CY-389 255x80",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_off_road_cy_389_self_sealing_10x2_50_6_5",
+"vendor": "eWheel",
+"name": "Off-road CY-389 self-sealing 10x2.50-6.5",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA"
+]
+},
+{
+"id": "ewheel_off_road_cy_389_self_sealing_255x80",
+"vendor": "eWheel",
+"name": "Off-road CY-389 self-sealing 255x80",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_off_road_jy001_9_2x2",
+"vendor": "eWheel",
+"name": "Off-road JY001 9.2x2",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_off_road_jy002_9_2x2",
+"vendor": "eWheel",
+"name": "Off-road JY002 9.2x2",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_off_road_yx_p494_10x2_75_6_5",
+"vendor": "eWheel",
+"name": "Off-road YX-P494 10x2.75-6.5",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_off_road_yx_p494_self_sealing_10x2_75_6_5",
+"vendor": "eWheel",
+"name": "Off-road YX-P494 self-sealing 10x2.75-6.5",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_pantherurban_60_70_7_mi4_pro_max",
+"vendor": "eWheel",
+"name": "PantherUrban 60/70-7.0 (Xiaomi 4 Pro Max)",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA"
+]
+},
+{
+"id": "ewheel_pantherurban_cy_348_self_sealing_60_70_6_5",
+"vendor": "eWheel",
+"name": "PantherUrban CY-348 self-sealing 60/70-6.5",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_pantherurban_cy_396_60_70_6_5",
+"vendor": "eWheel",
+"name": "PantherUrban CY-396 60/70-6.5 (Xiaomi 5)",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA"
+]
+},
+{
+"id": "ewheel_pantherurban_cy_402_70_50_6_1",
+"vendor": "eWheel",
+"name": "PantherUrban CY-402 70/50-6.1",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"OD_mm",
+"width_mm",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_pantherurban_cy_402_self_sealing_70_50_6_1",
+"vendor": "eWheel",
+"name": "PantherUrban CY-402 self-sealing 70/50-6.1",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA"
+]
+},
+{
+"id": "ewheel_pantherurban_self_sealing_60_70_7_mi4_pro_max",
+"vendor": "eWheel",
+"name": "PantherUrban self-sealing 60/70-7.0 (Xiaomi 4 Pro Max)",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA"
 ]
 },
 {
@@ -2564,6 +3086,187 @@
 "speed_max_kmh",
 "pressure_max_bar",
 "ply",
+"hardness_shoreA"
+]
+},
+{
+"id": "ewheel_rhinotrack_9x3_5_5",
+"vendor": "eWheel",
+"name": "RhinoTrack 9x3-5.5",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_rhinotrack_run_flat_80_50_6_5",
+"vendor": "eWheel",
+"name": "RhinoTrack run-flat YX-P506 80/50-6.5",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA"
+]
+},
+{
+"id": "ewheel_rhinotrack_self_sealing_8_5x3",
+"vendor": "eWheel",
+"name": "RhinoTrack self-sealing 8.5x3",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_rhinotrack_self_sealing_9x3_5_5",
+"vendor": "eWheel",
+"name": "RhinoTrack self-sealing 9x3-5.5",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_street_10x2_25_6_1",
+"vendor": "eWheel",
+"name": "Street 10x2.25-6.1",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_street_9_5x2_50_6_1",
+"vendor": "eWheel",
+"name": "Street 9.5x2.50-6.1",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA"
+]
+},
+{
+"id": "ewheel_street_cy_276_8_5x2",
+"vendor": "eWheel",
+"name": "Street CY-276 8.5x2",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA"
+]
+},
+{
+"id": "ewheel_street_cy_276_self_sealing_8_5x2",
+"vendor": "eWheel",
+"name": "Street CY-276 self-sealing 8.5x2",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_street_jy003_9_5x2",
+"vendor": "eWheel",
+"name": "Street JY003 9.5x2",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_street_jy006_9_2x2",
+"vendor": "eWheel",
+"name": "Street JY006 9.2x2",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_street_jy006_self_sealing_9_2x2",
+"vendor": "eWheel",
+"name": "Street JY006 self-sealing 9.2x2",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_street_yx_p341_250x64",
+"vendor": "eWheel",
+"name": "Street YX-P341 250x64",
+"category": "tubeless",
+"missing": [
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "ewheel_street_zt_1052_10x3",
+"vendor": "eWheel",
+"name": "Street ZT-1052 10x3.0",
+"category": "tubeless",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
 "hardness_shoreA"
 ]
 },
@@ -2931,6 +3634,20 @@
 ]
 },
 {
+"id": "heidenau_hsr_10x4_50_5",
+"vendor": "Heidenau",
+"name": "HSR 10x4.50-5",
+"category": "tubeless",
+"missing": [
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA",
+"price_usd"
+]
+},
+{
 "id": "heidenau_msc1_3_00_4",
 "vendor": "Heidenau",
 "name": "MSC1 3.00-4",
@@ -3211,15 +3928,9 @@
 "id": "hoosier_w3_rain_5_10_5_6",
 "vendor": "Hoosier",
 "name": "W3 rain 5/10.5-6",
-"category": "unknown",
+"category": "tubeless",
 "missing": [
 "nominal_in",
-"tread_depth_mm",
-"load_kg",
-"speed_max_kmh",
-"pressure_max_bar",
-"ply",
-"mass_g",
 "price_usd"
 ]
 },
@@ -3625,12 +4336,9 @@
 "missing": [
 "width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"ply",
 "hardness_shoreA",
-"mass_g",
-"price_usd"
+"mass_g"
 ]
 },
 {
@@ -3657,9 +4365,7 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"ply",
 "hardness_shoreA"
 ]
 },
@@ -3681,14 +4387,13 @@
 "id": "innova_ia_2135_8_5x2",
 "vendor": "Innova",
 "name": "IA-2135 8.5x2",
-"category": "unknown",
+"category": "tubeless",
 "missing": [
 "tread_depth_mm",
 "speed_max_kmh",
 "ply",
 "hardness_shoreA",
-"mass_g",
-"price_usd"
+"mass_g"
 ]
 },
 {
@@ -3759,16 +4464,12 @@
 "id": "innova_ia_2666_85_65_6_5",
 "vendor": "Innova",
 "name": "IA-2666 85/65-6.5",
-"category": "unknown",
+"category": "tubeless",
 "missing": [
 "width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"ply",
-"hardness_shoreA",
-"mass_g",
-"price_usd"
+"hardness_shoreA"
 ]
 },
 {
@@ -3988,6 +4689,24 @@
 ]
 },
 {
+"id": "kenda_k301_3_00_4",
+"vendor": "Kenda",
+"name": "K301 3.00-4",
+"category": "unknown",
+"missing": [
+"OD_mm",
+"width_mm",
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
+"hardness_shoreA",
+"mass_g",
+"price_usd"
+]
+},
+{
 "id": "kenda_k301_7x1_3_4",
 "vendor": "Kenda",
 "name": "K301 7x1 3/4",
@@ -4000,6 +4719,25 @@
 "tread_depth_mm",
 "load_kg",
 "speed_max_kmh",
+"hardness_shoreA",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "kenda_k301_8x1_3_4",
+"vendor": "Kenda",
+"name": "K301 8x1 3/4",
+"category": "tubed",
+"missing": [
+"OD_mm",
+"width_mm",
+"rim_in",
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"pressure_max_bar",
 "hardness_shoreA",
 "mass_g",
 "price_usd"
@@ -4023,7 +4761,7 @@
 "id": "kenda_k352_3_00_4",
 "vendor": "Kenda",
 "name": "K352 3.00-4",
-"category": "unknown",
+"category": "tubed",
 "missing": [
 "tread_depth_mm",
 "speed_max_kmh",
@@ -4148,7 +4886,7 @@
 "id": "kenda_k404lg_8x3_00_4",
 "vendor": "Kenda",
 "name": "K404LG 8x3.00-4",
-"category": "unknown",
+"category": "either",
 "missing": [
 "tread_depth_mm",
 "hardness_shoreA"
@@ -4158,7 +4896,7 @@
 "id": "kenda_k404lg_9x3_50_4",
 "vendor": "Kenda",
 "name": "K404LG 9x3.50-4",
-"category": "unknown",
+"category": "either",
 "missing": [
 "tread_depth_mm",
 "speed_max_kmh",
@@ -4225,7 +4963,7 @@
 "id": "kenda_k477_2_80_2_50_4",
 "vendor": "Kenda",
 "name": "K477 2.80/2.50-4",
-"category": "unknown",
+"category": "tubed",
 "missing": [
 "nominal_in",
 "width_mm",
@@ -4254,6 +4992,24 @@
 "id": "kenda_k671_10x2",
 "vendor": "Kenda",
 "name": "K671 10x2",
+"category": "unknown",
+"missing": [
+"OD_mm",
+"width_mm",
+"rim_in",
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "kenda_k671_6x1_1_4",
+"vendor": "Kenda",
+"name": "K671 6x1 1/4",
 "category": "unknown",
 "missing": [
 "OD_mm",
@@ -4315,6 +5071,18 @@
 "speed_max_kmh",
 "hardness_shoreA",
 "mass_g",
+"price_usd"
+]
+},
+{
+"id": "kenda_r470_road_star_150x30",
+"vendor": "Kenda",
+"name": "R470 Road Star 150x30",
+"category": "tubed",
+"missing": [
+"rim_in",
+"tread_depth_mm",
+"hardness_shoreA",
 "price_usd"
 ]
 },
@@ -4496,18 +5264,31 @@
 ]
 },
 {
+"id": "maxxis_ma_sr1_mini_10x4_00_5",
+"vendor": "Maxxis",
+"name": "MA-SR1 Mini 10x4.00-5",
+"category": "tubeless",
+"missing": [
+"hardness_shoreA",
+"price_usd"
+]
+},
+{
+"id": "maxxis_ma_sr1_option_hr_10x4_50_5",
+"vendor": "Maxxis",
+"name": "MA-SR1 Option (HR) 10x4.50-5",
+"category": "tubeless",
+"missing": [
+"hardness_shoreA",
+"price_usd"
+]
+},
+{
 "id": "maxxis_ma_sr1_prime_10x4_50_5",
 "vendor": "Maxxis",
 "name": "MA-SR1 Prime 10x4.50-5",
-"category": "unknown",
+"category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
-"rim_width_mm",
-"tread_depth_mm",
-"load_kg",
-"pressure_max_bar",
-"ply",
 "hardness_shoreA"
 ]
 },
@@ -4961,6 +5742,23 @@
 "category": "tubeless",
 "missing": [
 "hardness_shoreA",
+"price_usd"
+]
+},
+{
+"id": "mojo_d1_4_0_10_0_5",
+"vendor": "Mojo",
+"name": "D1 4.0/10.0-5",
+"category": "unknown",
+"missing": [
+"OD_mm",
+"width_mm",
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"ply",
+"hardness_shoreA",
+"mass_g",
 "price_usd"
 ]
 },
@@ -5741,6 +6539,53 @@
 ]
 },
 {
+"id": "specialty_tires_air_trac_10x3_50_4",
+"vendor": "Specialty Tires of America",
+"name": "Air Trac 10x3.50-4 tailwheel, 4 ply (AD1B2)",
+"category": "tubed",
+"missing": [
+"OD_mm",
+"width_mm",
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"hardness_shoreA"
+]
+},
+{
+"id": "specialty_tires_air_trac_2_80_2_50_4",
+"vendor": "Specialty Tires of America",
+"name": "Air Trac 2.80/2.50-4 tailwheel, 4 ply",
+"category": "tubed",
+"missing": [
+"nominal_in",
+"width_mm",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA"
+]
+},
+{
+"id": "starco_green_tyre_spence_180x80",
+"vendor": "Starco",
+"name": "Green Tyre Spence BK 180x80",
+"category": "solid",
+"missing": [
+"nominal_in",
+"OD_mm",
+"width_mm",
+"rim_in",
+"tread_depth_mm",
+"speed_max_kmh",
+"pressure_max_bar",
+"ply",
+"hardness_shoreA",
+"price_usd"
+]
+},
+{
 "id": "starco_makhna_solid_3_00_4",
 "vendor": "Starco",
 "name": "Makhna solid 3.00-4",
@@ -5938,7 +6783,7 @@
 "id": "trelleborg_t530_3_00_4",
 "vendor": "Trelleborg",
 "name": "T530 3.00-4",
-"category": "unknown",
+"category": "tubed",
 "missing": [
 "nominal_in",
 "tread_depth_mm",
@@ -5992,9 +6837,7 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
 "ply",
 "hardness_shoreA",
 "mass_g"
@@ -6051,8 +6894,6 @@
 "name": "TD-8006 10x3.0",
 "category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
@@ -6081,7 +6922,6 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
 "ply"
 ]
@@ -6193,7 +7033,6 @@
 "name": "TD-8031 9x3.0-6",
 "category": "tubeless",
 "missing": [
-"OD_mm",
 "rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
@@ -6400,11 +7239,8 @@
 "name": "HP-1003 10x2.125-6.6",
 "category": "either",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
 "ply",
 "hardness_shoreA"
@@ -6418,6 +7254,20 @@
 "missing": [
 "OD_mm",
 "width_mm",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA"
+]
+},
+{
+"id": "ulip_hp_1003_60_70_7_0",
+"vendor": "ULIP",
+"name": "HP-1003 60/70-7.0",
+"category": "tubeless",
+"missing": [
+"nominal_in",
 "rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
@@ -6455,6 +7305,19 @@
 "load_kg",
 "speed_max_kmh",
 "ply",
+"hardness_shoreA"
+]
+},
+{
+"id": "ulip_hp_1003_self_sealing_60_70_6_5",
+"vendor": "ULIP",
+"name": "HP-1003 self-sealing 60/70-6.5",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
 "hardness_shoreA"
 ]
 },
@@ -6605,15 +7468,8 @@
 "id": "vega_m1r_rok_mini_slick_10x4_00_5",
 "vendor": "Vega",
 "name": "M1R ROK mini slick 10x4.00-5",
-"category": "unknown",
+"category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
-"rim_width_mm",
-"tread_depth_mm",
-"load_kg",
-"pressure_max_bar",
-"ply",
 "hardness_shoreA",
 "price_usd"
 ]
@@ -6804,7 +7660,6 @@
 "name": "W2 rain 10x4.20-5",
 "category": "tubeless",
 "missing": [
-"rim_width_mm",
 "hardness_shoreA",
 "price_usd"
 ]
@@ -6822,15 +7677,8 @@
 "id": "vega_we_mini_rain_10x4_00_5",
 "vendor": "Vega",
 "name": "WE mini rain 10x4.00-5",
-"category": "unknown",
+"category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
-"rim_width_mm",
-"tread_depth_mm",
-"load_kg",
-"pressure_max_bar",
-"ply",
 "hardness_shoreA",
 "price_usd"
 ]
@@ -6849,16 +7697,8 @@
 "id": "vega_wm1r_rok_mini_rain_10x4_00_5",
 "vendor": "Vega",
 "name": "WM1R ROK mini rain 10x4.00-5",
-"category": "unknown",
+"category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
-"rim_width_mm",
-"tread_depth_mm",
-"load_kg",
-"pressure_max_bar",
-"ply",
-"hardness_shoreA",
 "price_usd"
 ]
 },
@@ -6866,15 +7706,17 @@
 "id": "vega_wr1_rok_rain_10x4_20_5",
 "vendor": "Vega",
 "name": "WR1 ROK rain 10x4.20-5",
-"category": "unknown",
+"category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
-"rim_width_mm",
-"tread_depth_mm",
-"load_kg",
-"pressure_max_bar",
-"ply",
+"price_usd"
+]
+},
+{
+"id": "vega_xh3_cik_option_10x4_60_5",
+"vendor": "Vega",
+"name": "XH3 CIK Option 10x4.60-5",
+"category": "tubeless",
+"missing": [
 "hardness_shoreA",
 "price_usd"
 ]
@@ -6921,16 +7763,8 @@
 "id": "vega_xr1_rok_slick_10x4_60_5",
 "vendor": "Vega",
 "name": "XR1 ROK slick 10x4.60-5",
-"category": "unknown",
+"category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
-"rim_width_mm",
-"tread_depth_mm",
-"load_kg",
-"pressure_max_bar",
-"ply",
-"hardness_shoreA",
 "price_usd"
 ]
 },
@@ -7063,14 +7897,10 @@
 "name": "P1069A 10x2",
 "category": "tubed",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_in",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
 "ply",
 "hardness_shoreA",
 "mass_g"
@@ -7082,16 +7912,42 @@
 "name": "P1237 10x2",
 "category": "unknown",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_in",
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA"
+]
+},
+{
+"id": "wanda_p1325_200x50",
+"vendor": "Wanda",
+"name": "P1325 200x50",
+"category": "tubed",
+"missing": [
 "rim_width_mm",
 "tread_depth_mm",
 "load_kg",
 "speed_max_kmh",
 "pressure_max_bar",
 "ply",
-"hardness_shoreA"
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
+"id": "wanda_p1407_10x2_50",
+"vendor": "Wanda",
+"name": "P1407 10x2.50",
+"category": "tubed",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
 ]
 },
 {
@@ -7100,13 +7956,9 @@
 "name": "P1457A-08 8.5x2",
 "category": "tubed",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
 "ply",
 "hardness_shoreA"
 ]
@@ -7318,7 +8170,6 @@
 "name": "10x2.75-6.5 off-road gel",
 "category": "tubeless",
 "missing": [
-"rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
 "ply",
@@ -7357,8 +8208,6 @@
 "name": "10x3.0-6.5 fine-block",
 "category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
@@ -7473,9 +8322,7 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
 "ply",
 "hardness_shoreA",
 "mass_g"
@@ -7498,18 +8345,30 @@
 ]
 },
 {
+"id": "xuancheng_h_417_10x2_6_1",
+"vendor": "Xuancheng",
+"name": "H-417 10x2-6.1",
+"category": "tubed",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA"
+]
+},
+{
 "id": "xuancheng_hy205_8_5x2_6_1",
 "vendor": "Xuancheng",
 "name": "HY205 8.5x2-6.1",
-"category": "unknown",
+"category": "tubeless",
 "missing": [
 "OD_mm",
 "width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
 "ply",
 "hardness_shoreA"
 ]
@@ -7642,14 +8501,27 @@
 "name": "XC-609 8.5x3.0-5.5",
 "category": "tubed",
 "missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA"
+]
+},
+{
+"id": "xuancheng_xc_9005_self_sealing_10x3_0_6_5",
+"vendor": "Xuancheng",
+"name": "XC-9005 self-sealing 10x3.0-6.5",
+"category": "tubeless",
+"missing": [
 "OD_mm",
 "width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
 "ply",
-"hardness_shoreA"
+"hardness_shoreA",
+"mass_g"
 ]
 },
 {
@@ -7723,12 +8595,9 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
 "ply",
-"hardness_shoreA",
-"price_usd"
+"hardness_shoreA"
 ]
 },
 {
@@ -7748,6 +8617,20 @@
 ]
 },
 {
+"id": "xuanyang_dm_012_8_5x3_0_5_5",
+"vendor": "Xuanyang",
+"name": "DM-012 8.5x3.0-5.5",
+"category": "unknown",
+"missing": [
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
 "id": "yida_8_5x2_street",
 "vendor": "Yida",
 "name": "8.5x2 street",
@@ -7762,6 +8645,36 @@
 "ply",
 "hardness_shoreA",
 "mass_g",
+"price_usd"
+]
+},
+{
+"id": "yokohama_advan_adw_wet_4_5x10_0_5",
+"vendor": "Yokohama",
+"name": "ADVAN ADW wet 4.5x10.0-5",
+"category": "tubeless",
+"missing": [
+"hardness_shoreA",
+"price_usd"
+]
+},
+{
+"id": "yokohama_advan_aeh_4_5x10_0_5",
+"vendor": "Yokohama",
+"name": "ADVAN AEH 4.5x10.0-5",
+"category": "tubeless",
+"missing": [
+"hardness_shoreA",
+"price_usd"
+]
+},
+{
+"id": "yokohama_advan_aem_4_5x10_0_5",
+"vendor": "Yokohama",
+"name": "ADVAN AEM 4.5x10.0-5",
+"category": "tubeless",
+"missing": [
+"hardness_shoreA",
 "price_usd"
 ]
 },
@@ -7785,11 +8698,9 @@
 "name": "10x2.5-6 street",
 "category": "tubed",
 "missing": [
-"OD_mm",
 "rim_width_mm",
 "tread_depth_mm",
 "speed_max_kmh",
-"ply",
 "hardness_shoreA",
 "mass_g"
 ]
@@ -7821,6 +8732,20 @@
 "speed_max_kmh",
 "ply",
 "hardness_shoreA"
+]
+},
+{
+"id": "yuanxing_cy_320_all_season_60_70_6_5",
+"vendor": "YuanXing",
+"name": "CY-320 All Season 60/70-6.5",
+"category": "tubeless",
+"missing": [
+"nominal_in",
+"rim_width_mm",
+"tread_depth_mm",
+"speed_max_kmh",
+"hardness_shoreA",
+"mass_g"
 ]
 },
 {
@@ -7902,13 +8827,9 @@
 "category": "tubeless",
 "missing": [
 "nominal_in",
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
 "ply",
 "hardness_shoreA"
 ]
@@ -7937,14 +8858,9 @@
 "name": "CY-389 self-sealing 10x2.75-6.5",
 "category": "tubeless",
 "missing": [
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
-"ply",
 "hardness_shoreA"
 ]
 },
@@ -7980,6 +8896,23 @@
 ]
 },
 {
+"id": "yuanxing_yx_p341_10x2_125",
+"vendor": "YuanXing",
+"name": "YX-P341 10x2.125",
+"category": "tubed",
+"missing": [
+"OD_mm",
+"width_mm",
+"rim_width_mm",
+"tread_depth_mm",
+"load_kg",
+"speed_max_kmh",
+"ply",
+"hardness_shoreA",
+"mass_g"
+]
+},
+{
 "id": "yuanxing_yx_p487_self_sealing_10x2_70_6_5",
 "vendor": "YuanXing",
 "name": "YX-P487 self-sealing 10x2.70-6.5",
@@ -8003,14 +8936,9 @@
 "category": "tubeless",
 "missing": [
 "nominal_in",
-"OD_mm",
-"width_mm",
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
-"ply",
 "hardness_shoreA"
 ]
 },
@@ -8122,12 +9050,9 @@
 "missing": [
 "rim_width_mm",
 "tread_depth_mm",
-"load_kg",
 "speed_max_kmh",
-"pressure_max_bar",
 "ply",
-"hardness_shoreA",
-"price_usd"
+"hardness_shoreA"
 ]
 },
 {

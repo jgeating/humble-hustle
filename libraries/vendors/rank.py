@@ -24,6 +24,12 @@ TIER_LABEL = {'household': 'household-name', 'well_known': 'well-known', 'known'
 TIERS = [(1_000, 'household'), (30_000, 'well_known'), (150_000, 'known'), (1_000_001, 'niche')]
 
 
+def own_domain(d):
+    """shop.acme.co.uk -> acme.co.uk, new.abb.com -> abb.com"""
+    p = d.split('.')
+    return '.'.join(p[-3:] if len(p) > 2 and len(p[-1]) == 2 and p[-2] in ('co', 'com', 'net', 'org', 'ac', 'or', 'ne') else p[-2:])
+
+
 def domain(url):
     if not url:
         return None
@@ -90,6 +96,9 @@ def apply(out, rel, verdicts):
     for r in out:      # 'DOBOT', 'Dobot' and 'dobot' are one brand, under its most-used spelling
         if r.get('brands'):
             r['brands'] = sorted({one[brand_key(b)] for b in r['brands']}, key=lambda b: (b.lower(), b))
+    site = {}      # new.abb.com and abb.com are one site: a corrected address keeps the rank
+    for k, v in ranks.items():
+        site[own_domain(k)] = min(v, site.get(own_domain(k), v))
     companies = renown.load(renown.PATH)
     for r in out:
         why = []
@@ -98,7 +107,7 @@ def apply(out, rel, verdicts):
             if n:
                 why.append([round(n), t])
         d = domain(r.get('website'))
-        tr = ranks.get(d) if d else None
+        tr = (ranks.get(d) or site.get(own_domain(d))) if d else None
         r['tranco'] = tr
         r['known'] = next((t for lim, t in TIERS if tr and tr < lim), None)
         mkt = r.get('type') == 'marketplace'

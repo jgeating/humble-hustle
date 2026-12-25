@@ -1,6 +1,6 @@
 {
 "built": "2026-12-25",
-"n": 389,
+"n": 463,
 "note": "Already ingested. Same vendor + name merges; fill every 'missing' field the maker publishes.",
 "records": [
 {
@@ -35,6 +35,27 @@
 "rate_hz",
 "latency_ms",
 "mass_kg"
+]
+},
+{
+"id": "anyverse_monoego",
+"vendor": "Anyverse Dynamics",
+"name": "MonoEgo",
+"category": "camera_rig",
+"missing": [
+"latency_ms",
+"mass_kg"
+]
+},
+{
+"id": "arducam_egosync_arm",
+"vendor": "Arducam",
+"name": "EgoSync-ARM",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"latency_ms",
+"price_usd"
 ]
 },
 {
@@ -81,6 +102,18 @@
 "category": "camera_rig",
 "missing": [
 "latency_ms",
+"price_usd"
+]
+},
+{
+"id": "dexora_egorig_stereo",
+"vendor": "Dexora Robotics",
+"name": "EgoRig Stereo",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"latency_ms",
+"mass_kg",
 "price_usd"
 ]
 },
@@ -418,6 +451,41 @@
 ]
 },
 {
+"id": "paxmir_full_rig",
+"vendor": "Paxmir",
+"name": "Full Rig",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "paxmir_stereo_cap_solo",
+"vendor": "Paxmir",
+"name": "Stereo-cap Solo",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"latency_ms"
+]
+},
+{
+"id": "pia_primus_ego",
+"vendor": "PIA Automation (Joyson)",
+"name": "Primus Ego",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"rate_hz",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
 "id": "ropedia_homie_headset_2",
 "vendor": "Ropedia",
 "name": "HOMIE Headset 2",
@@ -439,6 +507,77 @@
 ]
 },
 {
+"id": "skyworth_xr_e2",
+"vendor": "Skyworth XR",
+"name": "E2",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"rate_hz",
+"latency_ms",
+"price_usd"
+]
+},
+{
+"id": "skyworth_xr_e4",
+"vendor": "Skyworth XR",
+"name": "E4",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"rate_hz",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "skyworth_xr_e6",
+"vendor": "Skyworth XR",
+"name": "E6",
+"category": "camera_rig",
+"missing": [
+"rate_hz",
+"latency_ms",
+"price_usd"
+]
+},
+{
+"id": "skyworth_xr_e8",
+"vendor": "Skyworth XR",
+"name": "E8",
+"category": "camera_rig",
+"missing": [
+"rate_hz",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "skyworth_xr_w1",
+"vendor": "Skyworth XR",
+"name": "W1 wrist camera",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"rate_hz",
+"latency_ms",
+"price_usd"
+]
+},
+{
+"id": "skyworth_xr_w2",
+"vendor": "Skyworth XR",
+"name": "W2 wrist camera",
+"category": "camera_rig",
+"missing": [
+"rate_hz",
+"latency_ms",
+"price_usd"
+]
+},
+{
 "id": "stanford_humanplus",
 "vendor": "Stanford (HumanPlus)",
 "name": "HumanPlus Monocular RGB Shadowing Rig",
@@ -446,6 +585,31 @@
 "missing": [
 "latency_ms",
 "mass_kg"
+]
+},
+{
+"id": "tars_oracle_suite",
+"vendor": "TARS Robotics",
+"name": "Oracle Suite",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"rate_hz",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "touchscale_kit",
+"vendor": "Texas A&M University",
+"name": "TouchScale Capture Kit",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"latency_ms",
+"mass_kg",
+"price_usd"
 ]
 },
 {
@@ -500,6 +664,92 @@
 ]
 },
 {
+"id": "visionlibra_wego_p2",
+"vendor": "VisionLibra",
+"name": "Wego P2",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"latency_ms"
+]
+},
+{
+"id": "visionlibra_wego2",
+"vendor": "VisionLibra",
+"name": "Wego2",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"latency_ms"
+]
+},
+{
+"id": "visionlibra_wego4",
+"vendor": "VisionLibra",
+"name": "Wego4",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"rate_hz",
+"latency_ms",
+"mass_kg"
+]
+},
+{
+"id": "visionlibra_wego6",
+"vendor": "VisionLibra",
+"name": "Wego6",
+"category": "camera_rig",
+"missing": [
+"latency_ms"
+]
+},
+{
+"id": "visionlibra_wrist_camera",
+"vendor": "VisionLibra",
+"name": "Wrist Camera",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"latency_ms",
+"mass_kg"
+]
+},
+{
+"id": "xvisio_seerfusion_wrist_tracker",
+"vendor": "XVisio",
+"name": "SeerFusion Glove Wrist Tracker",
+"category": "camera_rig",
+"missing": [
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "xvisio_seerfusion_one",
+"vendor": "XVisio",
+"name": "SeerFusion One",
+"category": "camera_rig",
+"missing": [
+"latency_ms",
+"price_usd"
+]
+},
+{
+"id": "octosense_fisheye_headband",
+"vendor": "Zhangyu Dongli (OctoSense)",
+"name": "OctoS-Ego fisheye headband",
+"category": "camera_rig",
+"missing": [
+"dof_captured",
+"rate_hz",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
 "id": "airexo_1",
 "vendor": "AirExo Team",
 "name": "AirExo",
@@ -520,6 +770,18 @@
 "rate_hz",
 "latency_ms",
 "mass_kg"
+]
+},
+{
+"id": "aist_twins",
+"vendor": "AIST",
+"name": "TWINS Wearable Dual-Arm Device",
+"category": "exoskeleton",
+"missing": [
+"n_cameras",
+"latency_ms",
+"mass_kg",
+"price_usd"
 ]
 },
 {
@@ -683,6 +945,17 @@
 ]
 },
 {
+"id": "kist_dexfit_glove",
+"vendor": "KIST",
+"name": "DexFIT Glove",
+"category": "exoskeleton",
+"missing": [
+"n_cameras",
+"latency_ms",
+"price_usd"
+]
+},
+{
 "id": "linkerbot_linker_eg",
 "vendor": "LinkerBot",
 "name": "Linker EG",
@@ -786,6 +1059,18 @@
 ]
 },
 {
+"id": "nvidia_dex_dagger_glove",
+"vendor": "NVIDIA / UC Berkeley",
+"name": "Dex-DAgger Active Leader Glove",
+"category": "exoskeleton",
+"missing": [
+"n_cameras",
+"rate_hz",
+"latency_ms",
+"price_usd"
+]
+},
+{
 "id": "paxini_pxcap_iii",
 "vendor": "PaXini",
 "name": "PXCap III",
@@ -804,6 +1089,25 @@
 "rate_hz",
 "latency_ms",
 "mass_kg",
+"price_usd"
+]
+},
+{
+"id": "psibot_synglove_air",
+"vendor": "PsiBot",
+"name": "SynGlove Air",
+"category": "exoskeleton",
+"missing": [
+"price_usd"
+]
+},
+{
+"id": "psibot_synglove_pro",
+"vendor": "PsiBot",
+"name": "SynGlove Pro",
+"category": "exoskeleton",
+"missing": [
+"latency_ms",
 "price_usd"
 ]
 },
@@ -833,6 +1137,18 @@
 "category": "exoskeleton",
 "missing": [
 "n_cameras"
+]
+},
+{
+"id": "sjtu_exogs_exoskeleton",
+"vendor": "Shanghai Jiao Tong University",
+"name": "AirExo-3 (ExoGS)",
+"category": "exoskeleton",
+"missing": [
+"n_cameras",
+"rate_hz",
+"latency_ms",
+"mass_kg"
 ]
 },
 {
@@ -1003,6 +1319,17 @@
 ]
 },
 {
+"id": "uf_xhand_exoskeleton",
+"vendor": "University of Florida",
+"name": "DexUMI Exoskeleton for XHand (revised)",
+"category": "exoskeleton",
+"missing": [
+"rate_hz",
+"latency_ms",
+"price_usd"
+]
+},
+{
 "id": "agilink_omniglove",
 "vendor": "Agilink (AgiBot)",
 "name": "OmniGlove",
@@ -1086,6 +1413,7 @@
 "category": "glove",
 "missing": [
 "latency_ms",
+"mass_kg",
 "price_usd"
 ]
 },
@@ -1122,6 +1450,16 @@
 "n_cameras",
 "latency_ms",
 "mass_kg",
+"price_usd"
+]
+},
+{
+"id": "cyberorigin_opencyberglove",
+"vendor": "CyberOrigin",
+"name": "OpenCyberGlove",
+"category": "glove",
+"missing": [
+"latency_ms",
 "price_usd"
 ]
 },
@@ -1180,6 +1518,18 @@
 ]
 },
 {
+"id": "gift_sensing_glove",
+"vendor": "GIFT Project",
+"name": "GIFT Sensing Glove",
+"category": "glove",
+"missing": [
+"rate_hz",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
 "id": "glovity",
 "vendor": "Glovity Team",
 "name": "Glovity",
@@ -1216,9 +1566,7 @@
 "name": "DexViTac",
 "category": "glove",
 "missing": [
-"dof_captured",
 "latency_ms",
-"mass_kg",
 "price_usd"
 ]
 },
@@ -1324,6 +1672,26 @@
 ]
 },
 {
+"id": "melt_contactglove3_pro",
+"vendor": "Melt Interface Technologies (Diver-X)",
+"name": "ContactGlove3 Pro",
+"category": "glove",
+"missing": [
+"mass_kg"
+]
+},
+{
+"id": "meta_fiber_optic_glove",
+"vendor": "Meta",
+"name": "Fiber Optic Sensing Glove",
+"category": "glove",
+"missing": [
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
 "id": "meta_fair_osmo",
 "vendor": "Meta FAIR",
 "name": "OSMO",
@@ -1375,6 +1743,27 @@
 ]
 },
 {
+"id": "mit_opentouch_glove",
+"vendor": "MIT",
+"name": "OpenTouch Glove Kit",
+"category": "glove",
+"missing": [
+"dof_captured",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "opendroids_data_collection_glove_c1",
+"vendor": "OpenDroids",
+"name": "Data Collection Glove C1",
+"category": "glove",
+"missing": [
+"dof_captured"
+]
+},
+{
 "id": "paxini_pxcap_pro",
 "vendor": "PaXini",
 "name": "PXCap Pro",
@@ -1391,6 +1780,18 @@
 "category": "glove",
 "missing": [
 "n_cameras",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "proception_glove_2",
+"vendor": "Proception",
+"name": "Proception Glove 2",
+"category": "glove",
+"missing": [
+"dof_captured",
 "latency_ms",
 "mass_kg",
 "price_usd"
@@ -1468,6 +1869,15 @@
 ]
 },
 {
+"id": "sjtu_fsglove",
+"vendor": "Shanghai Jiao Tong University",
+"name": "FSGlove",
+"category": "glove",
+"missing": [
+"latency_ms"
+]
+},
+{
 "id": "stretchsense_robotics_pro_glove",
 "vendor": "StretchSense",
 "name": "Pro Glove (Robotics)",
@@ -1527,6 +1937,20 @@
 ]
 },
 {
+"id": "tacta_glove",
+"vendor": "Tacta Systems",
+"name": "Tacta Glove",
+"category": "glove",
+"missing": [
+"dof_captured",
+"n_cameras",
+"rate_hz",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
 "id": "tohoku_vihateleop",
 "vendor": "Tohoku University",
 "name": "ViHaTeleop",
@@ -1579,6 +2003,16 @@
 "latency_ms",
 "mass_kg",
 "price_usd"
+]
+},
+{
+"id": "hku_tacross_glove",
+"vendor": "University of Hong Kong / INFIFORCE",
+"name": "TACROSS Glove",
+"category": "glove",
+"missing": [
+"dof_captured",
+"latency_ms"
 ]
 },
 {
@@ -1746,6 +2180,29 @@
 ]
 },
 {
+"id": "autel_kiwi",
+"vendor": "Autel US",
+"name": "KIWI",
+"category": "handheld_gripper",
+"missing": [
+"latency_ms",
+"price_usd"
+]
+},
+{
+"id": "baai_bifrostumi",
+"vendor": "Beijing Academy of Artificial Intelligence",
+"name": "BifrostUMI",
+"category": "handheld_gripper",
+"missing": [
+"dof_captured",
+"rate_hz",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
 "id": "baai_humanoidumi",
 "vendor": "Beijing Academy of Artificial Intelligence",
 "name": "HumanoidUMI",
@@ -1768,6 +2225,28 @@
 "rate_hz",
 "latency_ms",
 "mass_kg",
+"price_usd"
+]
+},
+{
+"id": "cmu_pixel_umi",
+"vendor": "Carnegie Mellon University",
+"name": "Pixel-UMI",
+"category": "handheld_gripper",
+"missing": [
+"rate_hz",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "chingmu_optiumi",
+"vendor": "CHINGMU",
+"name": "OptiUMI",
+"category": "handheld_gripper",
+"missing": [
+"latency_ms",
 "price_usd"
 ]
 },
@@ -1898,6 +2377,29 @@
 ]
 },
 {
+"id": "kaist_haptic_gripper",
+"vendor": "KAIST",
+"name": "Direct-Drive Visuo-Tactile Gripper",
+"category": "handheld_gripper",
+"missing": [
+"rate_hz",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "kaist_gaze_umi",
+"vendor": "KAIST",
+"name": "Gaze-Tracking Handheld Gripper System",
+"category": "handheld_gripper",
+"missing": [
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
 "id": "lumos_fastumi_pro",
 "vendor": "Lumos Robotics",
 "name": "FastUMI Pro",
@@ -1906,6 +2408,28 @@
 "n_cameras",
 "latency_ms",
 "price_usd"
+]
+},
+{
+"id": "mu_robotics_handkiwi",
+"vendor": "Mu Robotics",
+"name": "HandKIWI",
+"category": "handheld_gripper",
+"missing": [
+"dof_captured",
+"rate_hz",
+"latency_ms",
+"mass_kg"
+]
+},
+{
+"id": "mu_robotics_handumi",
+"vendor": "Mu Robotics",
+"name": "HandUMI",
+"category": "handheld_gripper",
+"missing": [
+"latency_ms",
+"mass_kg"
 ]
 },
 {
@@ -1940,6 +2464,16 @@
 "latency_ms",
 "mass_kg",
 "price_usd"
+]
+},
+{
+"id": "nvidia_openjaws",
+"vendor": "NVIDIA",
+"name": "OpenJaws",
+"category": "handheld_gripper",
+"missing": [
+"rate_hz",
+"latency_ms"
 ]
 },
 {
@@ -1987,6 +2521,28 @@
 ]
 },
 {
+"id": "qyro_steerumi",
+"vendor": "QYRO / Peking University",
+"name": "SteerUMI",
+"category": "handheld_gripper",
+"missing": [
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "rai_institute_koala_gripper",
+"vendor": "RAI Institute",
+"name": "Koala Gripper Capture Device",
+"category": "handheld_gripper",
+"missing": [
+"rate_hz",
+"latency_ms",
+"mass_kg"
+]
+},
+{
 "id": "robbyant_fomi",
 "vendor": "Robbyant",
 "name": "FOMI",
@@ -2031,6 +2587,17 @@
 ]
 },
 {
+"id": "sjtu_halomi_kit",
+"vendor": "Shanghai Jiao Tong University",
+"name": "HALOMI Capture Kit",
+"category": "handheld_gripper",
+"missing": [
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
 "id": "sjtu_exumi",
 "vendor": "Shanghai Jiao Tong University",
 "name": "exUMI",
@@ -2039,6 +2606,18 @@
 "rate_hz",
 "latency_ms",
 "mass_kg"
+]
+},
+{
+"id": "siemens_rumi",
+"vendor": "Siemens / University of Technology Nuremberg",
+"name": "RUMI",
+"category": "handheld_gripper",
+"missing": [
+"rate_hz",
+"latency_ms",
+"mass_kg",
+"price_usd"
 ]
 },
 {
@@ -2096,6 +2675,28 @@
 ]
 },
 {
+"id": "stanford_pantact",
+"vendor": "Stanford University / Amazon FAR",
+"name": "PanTact",
+"category": "handheld_gripper",
+"missing": [
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "tacclaw_infinity",
+"vendor": "TacClaw-Infinity Team",
+"name": "TacClaw",
+"category": "handheld_gripper",
+"missing": [
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
 "id": "tacumi_gripper",
 "vendor": "TacUMI Team",
 "name": "TacUMI",
@@ -2132,8 +2733,7 @@
 "name": "TRumi Dual Handheld Kit (No Cameras)",
 "category": "handheld_gripper",
 "missing": [
-"latency_ms",
-"mass_kg"
+"latency_ms"
 ]
 },
 {
@@ -2165,6 +2765,28 @@
 "missing": [
 "latency_ms",
 "price_usd"
+]
+},
+{
+"id": "tsinghua_cloud_umi",
+"vendor": "Tsinghua University",
+"name": "Cloud-UMI",
+"category": "handheld_gripper",
+"missing": [
+"rate_hz",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "tsinghua_exo_umi",
+"vendor": "Tsinghua University",
+"name": "Exo-UMI",
+"category": "handheld_gripper",
+"missing": [
+"latency_ms",
+"mass_kg"
 ]
 },
 {
@@ -2222,6 +2844,16 @@
 ]
 },
 {
+"id": "hawaii_umi_glove",
+"vendor": "University of Hawaii",
+"name": "Electronics-Free UMI Glove",
+"category": "handheld_gripper",
+"missing": [
+"latency_ms",
+"mass_kg"
+]
+},
+{
 "id": "hku_umi_3d",
 "vendor": "University of Hong Kong",
 "name": "UMI-3D",
@@ -2258,7 +2890,16 @@
 "name": "XTac UMI G1",
 "category": "handheld_gripper",
 "missing": [
-"n_cameras",
+"latency_ms",
+"price_usd"
+]
+},
+{
+"id": "xvisio_seerfusion_gripper",
+"vendor": "XVisio",
+"name": "SeerFusion Gripper",
+"category": "handheld_gripper",
+"missing": [
 "latency_ms",
 "mass_kg",
 "price_usd"
@@ -2273,6 +2914,16 @@
 "latency_ms",
 "mass_kg",
 "price_usd"
+]
+},
+{
+"id": "zju_vommi",
+"vendor": "Zhejiang University / Shanghai AI Laboratory",
+"name": "VOMMI",
+"category": "handheld_gripper",
+"missing": [
+"latency_ms",
+"mass_kg"
 ]
 },
 {
@@ -2554,6 +3205,39 @@
 ]
 },
 {
+"id": "haply_inverse3",
+"vendor": "Haply Robotics",
+"name": "Inverse3",
+"category": "leader_arm",
+"missing": [
+"n_cameras",
+"rate_hz"
+]
+},
+{
+"id": "haply_inverse3x",
+"vendor": "Haply Robotics",
+"name": "Inverse3x",
+"category": "leader_arm",
+"missing": [
+"n_cameras",
+"rate_hz",
+"latency_ms",
+"price_usd"
+]
+},
+{
+"id": "haply_minverse",
+"vendor": "Haply Robotics",
+"name": "MinVerse",
+"category": "leader_arm",
+"missing": [
+"n_cameras",
+"rate_hz",
+"latency_ms"
+]
+},
+{
 "id": "haption_desktop_3d",
 "vendor": "Haption",
 "name": "Desktop 3D",
@@ -2683,7 +3367,7 @@
 },
 {
 "id": "realman_aloha_local_leader",
-"vendor": "RealMan Robotics",
+"vendor": "RealMan",
 "name": "Aloha Local Teleop Leader Kit (YDS-DAP)",
 "category": "leader_arm",
 "missing": [
@@ -2694,7 +3378,7 @@
 },
 {
 "id": "realman_gln_rx71_teleop_kit",
-"vendor": "RealMan Robotics",
+"vendor": "RealMan",
 "name": "GLN-RX71 Force-Feedback Teleop Master Arm",
 "category": "leader_arm",
 "missing": [
@@ -2705,7 +3389,7 @@
 },
 {
 "id": "realman_gln_rx75_teleop_kit",
-"vendor": "RealMan Robotics",
+"vendor": "RealMan",
 "name": "GLN-RX75 Force-Feedback Teleop Master Arm",
 "category": "leader_arm",
 "missing": [
@@ -2838,6 +3522,7 @@
 "name": "SO-ARM101 LeRobot Leader-Follower Servo Kit (SKU 114993667)",
 "category": "leader_arm",
 "missing": [
+"rate_hz",
 "latency_ms",
 "mass_kg"
 ]
@@ -2942,6 +3627,7 @@
 "name": "SO-100 Leader Arm (SO-ARM100)",
 "category": "leader_arm",
 "missing": [
+"rate_hz",
 "latency_ms",
 "mass_kg"
 ]
@@ -3009,6 +3695,7 @@
 "name": "Solo AI Single-Arm Teleop Kit",
 "category": "leader_arm",
 "missing": [
+"rate_hz",
 "latency_ms",
 "mass_kg"
 ]
@@ -3057,6 +3744,18 @@
 "rate_hz",
 "latency_ms",
 "mass_kg",
+"price_usd"
+]
+},
+{
+"id": "uiuc_trip_bag",
+"vendor": "University of Illinois",
+"name": "TRIP-Bag",
+"category": "leader_arm",
+"missing": [
+"n_cameras",
+"rate_hz",
+"latency_ms",
 "price_usd"
 ]
 },
@@ -3120,6 +3819,7 @@
 "name": "TwinArm Robotic Arm Set (Koch v1.1 Leader + Follower)",
 "category": "leader_arm",
 "missing": [
+"rate_hz",
 "latency_ms",
 "mass_kg"
 ]
@@ -3717,6 +4417,17 @@
 ]
 },
 {
+"id": "shanghai_ai_lab_egoexplorer",
+"vendor": "Shanghai AI Laboratory",
+"name": "EgoExplorer",
+"category": "mocap",
+"missing": [
+"dof_captured",
+"latency_ms",
+"mass_kg"
+]
+},
+{
 "id": "sony_mocopi_qm_ss1",
 "vendor": "Sony",
 "name": "mocopi (QM-SS1) 6-Sensor Portable Mocap",
@@ -3959,6 +4670,31 @@
 ]
 },
 {
+"id": "dalian_mi_dhmi",
+"vendor": "Dalian University of Technology",
+"name": "MI-DHMI Armband",
+"category": "other",
+"missing": [
+"dof_captured",
+"rate_hz",
+"latency_ms",
+"price_usd"
+]
+},
+{
+"id": "forceband_emg",
+"vendor": "ForceBand Team",
+"name": "ForceBand",
+"category": "other",
+"missing": [
+"dof_captured",
+"n_cameras",
+"rate_hz",
+"latency_ms",
+"mass_kg"
+]
+},
+{
 "id": "generalist_data_hands",
 "vendor": "Generalist AI",
 "name": "Wearable Data Collection Devices",
@@ -4015,6 +4751,16 @@
 ]
 },
 {
+"id": "pico_motion_tracker",
+"vendor": "PICO (ByteDance)",
+"name": "PICO Motion Tracker",
+"category": "other",
+"missing": [
+"n_cameras",
+"price_usd"
+]
+},
+{
 "id": "rokoko_coil_pro",
 "vendor": "Rokoko",
 "name": "Coil Pro",
@@ -4039,6 +4785,31 @@
 ]
 },
 {
+"id": "ttic_hapcompass",
+"vendor": "Toyota Technological Institute at Chicago",
+"name": "HapCompass",
+"category": "other",
+"missing": [
+"dof_captured",
+"n_cameras",
+"rate_hz",
+"latency_ms",
+"mass_kg"
+]
+},
+{
+"id": "ucsd_phabs",
+"vendor": "UC San Diego",
+"name": "PHABS",
+"category": "other",
+"missing": [
+"dof_captured",
+"n_cameras",
+"latency_ms",
+"price_usd"
+]
+},
+{
 "id": "ucla_teledex",
 "vendor": "UCLA",
 "name": "TeleDex",
@@ -4047,6 +4818,39 @@
 "rate_hz",
 "latency_ms",
 "mass_kg",
+"price_usd"
+]
+},
+{
+"id": "xvisio_seercontroller_6dof",
+"vendor": "XVisio",
+"name": "SeerController 6DoF",
+"category": "other",
+"missing": [
+"price_usd"
+]
+},
+{
+"id": "xvisio_seerfusion_traq",
+"vendor": "XVisio",
+"name": "SeerFusion Traq",
+"category": "other",
+"missing": [
+"n_cameras",
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "octosense_emg_armband",
+"vendor": "Zhangyu Dongli (OctoSense)",
+"name": "OctoS-EgoBio muscle-sensing armband",
+"category": "other",
+"missing": [
+"dof_captured",
+"rate_hz",
+"latency_ms",
 "price_usd"
 ]
 },
@@ -4069,6 +4873,19 @@
 "name": "Vision Pro (M5)",
 "category": "vr_kit",
 "missing": [
+"price_usd"
+]
+},
+{
+"id": "baai_dexroam_kit",
+"vendor": "Beijing Academy of Artificial Intelligence / HKUST",
+"name": "DexRoam Capture Kit",
+"category": "vr_kit",
+"missing": [
+"dof_captured",
+"rate_hz",
+"latency_ms",
+"mass_kg",
 "price_usd"
 ]
 },
@@ -4208,6 +5025,18 @@
 "name": "Unitree XR Teleoperate (avp_teleoperate)",
 "category": "vr_kit",
 "missing": [
+"latency_ms",
+"mass_kg",
+"price_usd"
+]
+},
+{
+"id": "hku_egohumanoid_kit",
+"vendor": "University of Hong Kong / OpenDriveLab",
+"name": "EgoHumanoid Capture Kit",
+"category": "vr_kit",
+"missing": [
+"dof_captured",
 "latency_ms",
 "mass_kg",
 "price_usd"

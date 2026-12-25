@@ -280,7 +280,9 @@ def main():
     for r, t in zip(out, named):
         r['fame'] = t['fame']
     privacy.check(out, 'shops')   # no email that names a person
-    json.dump({'meta': meta, 'shops': out}, open(os.path.join(HERE, 'data', 'shops.json'), 'w'), separators=(',', ':'))
+    slim = [dict(r, machines=[filled(m) for m in r['machines']]) for r in out]
+    json.dump({'meta': meta, 'shops': slim}, open(os.path.join(HERE, 'data', 'shops.json'), 'w'), separators=(',', ':'))
+    write_page(meta, slim)
     with open(os.path.join(HERE, 'data', 'shops.csv'), 'w', newline='') as f:
         w = csv.writer(f)
         w.writerow(['id', 'name', 'kind', 'city', 'region', 'km', 'website', 'processes', 'n_machines', 'n_5ax', 'makes',
@@ -351,6 +353,43 @@ MFIELDS = ['shop_id', 'type', 'maker', 'model', 'count', 'axes', 'x_mm', 'y_mm',
            'price_low_usd', 'price_high_usd', 'price_basis', 'price_quality', 'price_why', 'price_rule', 'source_url', 'model_stated', 'price_src']
 
 
+def filled(m):
+    """A machine line without its empty fields: with 20,000 lines on file they were a third of what the page downloads."""
+    return {k: v for k, v in m.items() if v is not None}
+
+
+# what the page's table, filters, map and search read; the rest of a shop comes with its shard when it is opened
+LIST = ('id', 'name', 'aka', 'kind', 'city', 'region', 'lat', 'lon', 'website', 'blurb', 'notes', 'processes', 'industries',
+        'industries_stated', 'certs', 'quoting', 'employees', 'makes', 'max_mill_mm', 'n_5ax', 'n_machines', 'machine_list_status',
+        'fit', 'value', 'fame')
+PANE = ('address', 'country', 'founded', 'network', 'tolerance_mm', 'min_order', 'lead_time', 'materials', 'machine_list_url',
+        'industries_url', 'fit_why', 'value_why', 'sources', 'flags', 'machines')
+M_LIST = ('make', 'model', 'model_stated', 'type', 'kind', 'count', 'travel_mm')
+M_PANE = M_LIST + ('maker', 'bar_mm', 'price_basis', 'price_usd_low', 'price_usd_high')
+SHARD = 60
+
+
+def write_page(meta, shops):
+    """data/shops_list.json (loaded first) and data/shops_detail/NNN.json ({id: fields}, SHARD shops each; a shop's d says which).
+    data/shops.json stays the whole record for other tools; the page does not load it."""
+    d = os.path.join(HERE, 'data', 'shops_detail')
+    os.makedirs(d, exist_ok=True)
+    pick = lambda r, keys: {k: r[k] for k in keys if r.get(k) not in (None, '', [], {})}
+    rows, n = [], 0
+    for i in range(0, len(shops), SHARD):
+        part = shops[i:i + SHARD]
+        rows += [dict(pick(r, LIST), machines=[pick(m, M_LIST) for m in r['machines']], d=n) for r in part]
+        json.dump({r['id']: dict(pick(r, PANE), machines=[pick(m, M_PANE) for m in r['machines']]) for r in part},
+                  open(os.path.join(d, f'{n:03d}.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+        n += 1
+    for f in os.listdir(d):
+        if int(f[:3]) >= n:
+            os.remove(os.path.join(d, f))
+    keep = {k: meta[k] for k in ('built', 'home', 'n', 'taxonomy', 'type_prices')}
+    json.dump({'meta': keep, 'shops': rows}, open(os.path.join(HERE, 'data', 'shops_list.json'), 'w'), separators=(',', ':'),
+              ensure_ascii=False)
+
+
 def write_machines(shops, built):
     """data/machines.json: one row per machine line (count says how many), for the machine view and search."""
     rows = []
@@ -374,7 +413,9 @@ def write_machines(shops, built):
                     'quality good / fair / rough; price_why names the source, price_rule indexes meta.price_srcs for its link. '
                     'source_url = the shop page listing the machine. Join shop_id to shops.json for name, town, km.',
             'price_srcs': [r['src'] for r in M.PRICE_TABLE], 'type_prices': M.TYPE_PRICES}
-    rec = [dict(zip(MFIELDS, x)) for x in rows]
+    whys = {w: i for i, w in enumerate(dict.fromkeys(x[MFIELDS.index('price_why')] for x in rows))}
+    meta['whys'] = list(whys)      # each reason once; a row's price_why is its place in this list
+    rec = [filled(dict(zip(MFIELDS, x), price_why=whys[x[MFIELDS.index('price_why')]])) for x in rows]
     json.dump({'meta': meta, 'machines': rec}, open(os.path.join(HERE, 'data', 'machines.json'), 'w'), separators=(',', ':'))
 
 

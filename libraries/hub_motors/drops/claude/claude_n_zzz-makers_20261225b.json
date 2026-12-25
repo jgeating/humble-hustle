@@ -1,0 +1,3403 @@
+{
+ "drop": "claude_n_zzz-makers_20261225b",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-25",
+ "fills": true,
+ "searched": [
+  "amps-tech.com: hub catalogue of January 2026, English hub catalogue 2025, sheet of the wheels with built-in drive (December 2026), manuals of the IWS wheels and the LSDB and L2DS drives (no winding data in any of them)",
+  "fullingmotor.com: three wheel-side drives and the seven hubs that carry AMPS numbers (same tables as AMPS, no resistance or inductance)",
+  "moonsindustries.com product pages, 2026 brochure and four hub drawings",
+  "nanotec.com: 16 WD42 pages, four WD42 data sheets, wheel drive catalogue, data sheets of the DFA90 and APBA60 motors",
+  "mta-innovation.com: five data sheets",
+  "ketterer.de: brochure and five pages",
+  "veichi.com: RB100 page, catalogue and manual (the manual has fields for resistance and inductance but prints no values)",
+  "3xmotion.com: nine pages and drawings",
+  "Sumitomo smartris catalogue, Nidec AGV catalogue and US pages, MinebeaMitsumi pages in English and Japanese, Mabuchi, Allient, Lin Engineering, ABM, ez-Wheel and IDEC, Heinzmann catalogue, Honpine, OZO, DFRobot, Waveshare, Damiao",
+  "made-in-china.com stores of TZBOT, Yikong, Keya, JKongMotor, Hansen, Lunyee, Lectstyle, E-Tech, Youmibots",
+  "eriksen.co.th: WP, HP and built-in encoder wheels, and five neighbouring pages",
+  "yadea.com: Elite Max and KS6 Pro",
+  "Kinco iWMC and iSMK catalogue 2025 (UK distributor): only the two sizes already on file",
+  "Bosch Rexroth ROKIT Motor page: no figures",
+  "vesc-project.com thread 3225 and the change log and source of the VESC firmware",
+  "WebSearch, 29 standard and 1 extended: Direct Drive Tech manuals, Kinco larger sizes, Delta drive wheel, ebm-papst, Schaeffler, Groschopp, Dunkermotoren, Parvalux, Leadshine, Inovance, Syntron, Buehler, Stoeber, Huebner, Kelo, Yifan, ZLTECH winding data, Heinzmann, Allient GWM 5097, 10 inch air-tire hubs with winding data"
+ ],
+ "blocked": [
+  "filecenter.deltaww.com: 502 on the 2026 drive wheel brochure, two files asked",
+  "www.moonsindustries.com/medias: robots.txt keeps automated readers out of the drawing files; the drawings read were saved in the earlier round",
+  "motioncontrolproducts.com: robots.txt keeps automated readers out of one of two catalogue copies",
+  "www.scooterworks.com: 403",
+  "shop.niu.com: 403",
+  "www.kaabo.com: 403",
+  "www.amps-tech.com: no answer on the general catalogue of 2026 (18 MB), the other files open",
+  "stxim.com: 404 on the 2024 flyer",
+  "us.framo-morat.com: 404 on the US technical documentation",
+  "moen.nidec.com: 404 on the LD AGV motor",
+  "www.ez-wheel.com and www.idec.com: no SWD 150 page with figures yet",
+  "not asked, refused before: dunkermotoren.com, electrocraft.com, maxongroup.com, directindustry.com, robotshop.com, aifitlab.com, switch-science.com, openelab.io, spintend.com, ebikes.ca, automate.org, wittenstein.de, parker.com, hansbuch.dk"
+ ],
+ "leads": [
+  {
+   "name": "Delta integrated drive wheel, 24 or 48 V",
+   "url": "https://filecenter.deltaww.com/Products/download/19/1909/Products-202603301332554414.pdf",
+   "why_not_ingested": "The file server answers 502. The search text gives up to 80 N·m before the gear, 0.2 to 8 kW, ratios 3 to 140, but no single model."
+  },
+  {
+   "name": "Kinco iWMC10415, 10420 and 10440 (145 / 300 N·m)",
+   "url": "https://motioncontrolproducts.com/media/productattach/i/w/iwmc-integrated-servo-wheel-manual-20230301.pdf",
+   "why_not_ingested": "The maker's 2025 catalogue lists only the 10409 and 10411. No table of the larger ones was found."
+  },
+  {
+   "name": "Direct Drive Tech M15 wheels: size, tire, winding",
+   "url": "https://www.switch-science.com/products/9219",
+   "why_not_ingested": "The Japanese shop that shows the size table refuses us. A search excerpt gives 187 mm across, 54.8 mm thick and 2.3 kg for the discontinued M1502A_212. No resistance or pole pairs anywhere."
+  },
+  {
+   "name": "Youmibots WP8B and LP6B wheels",
+   "url": "https://youmibots.en.made-in-china.com/product/gZuaHNdjwoYy/China-Youmibots-Wholesale-China-Torque-Constant-0-137nm-a-12-5kg-17-9kg-Weight-Xz25-Agv-Robot-Motion-Unit.html",
+   "why_not_ingested": "Probably the maker of the WP and HP wheels sold by Eriksen. The page mixes five products in one table: 22.4 N·m rated, 50 N·m peak, 16:1, 440 W, 0.137 N·m/A at the motor."
+  },
+  {
+   "name": "Bosch Rexroth ROKIT Motor (wheel drive unit DR1N)",
+   "url": "https://www.boschrexroth.com/en/au/products/product-groups/components-for-mobile-robotics/rokit-motor",
+   "why_not_ingested": "Wheel, gear, brake, motor and drive for vehicles up to a tonne, but no torque, size or weight on the page. The one-page PDF did not open."
+  },
+  {
+   "name": "ebm-papst ArgoDrive",
+   "url": "https://www.ebmpapst.com/content/dam/ebm-papst/products/driving-steering-system/ebm-papst_product-data-sheet_ArgoDrive_EN.pdf",
+   "why_not_ingested": "Drives and steers in one unit, out of scope. No plain wheel drive from ebm-papst found."
+  },
+  {
+   "name": "Danfoss eHub, 48 V",
+   "url": "https://assets.danfoss.com/documents/550867/AI542140683617en-000101.pdf",
+   "why_not_ingested": "29.5 mohm and 108 uH published, 114.5:1 gear, but a hub for large machine wheels."
+  },
+  {
+   "name": "Allient WheelMax GWM-5097",
+   "url": "https://www.alliedmotion.com/wp-content/uploads/datasheets/WheelMax_Steering_Wheel_Drive_R1.pdf",
+   "why_not_ingested": "Steered module, out of scope: 14 N·m, 152 mm wheel."
+  },
+  {
+   "name": "Yifan servo wheel motors",
+   "url": "https://www.automate.org/news/yifan-motor-at-automate-2026-chicago-new-servo-wheel-motors-for-amr-and-agv-yifan-motors",
+   "why_not_ingested": "Announced in 2026 without figures."
+  },
+  {
+   "name": "Schaeffler, Groschopp, Dunkermotoren, Parvalux wheel hubs",
+   "url": "https://www.schaeffler.com",
+   "why_not_ingested": "No hub of 10 inch or less with a data sheet found. Schaeffler shows only a car wheel drive, Dunkermotoren a hub gearbox without motor."
+  },
+  {
+   "name": "DFRobot FIT1001 direct-drive wheel",
+   "url": "https://wiki.dfrobot.com/fit1001/",
+   "why_not_ingested": "0.25 N·m rated, 216 g: too small for this library."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "makers-asia",
+   "queries": [
+    "maker tables read row by row: AMPS, Fulling, MOONS', VEICHI, 3X Motion, Honpine, TZBOT, Yikong, Nidec, Sumitomo",
+    "Direct Drive Tech, Kinco, Delta, ZLTECH: winding data",
+    "Eriksen WP and built-in encoder wheels"
+   ],
+   "pages_read": 105,
+   "new_records": 16,
+   "new_fields": 30,
+   "saturated": false,
+   "notes": "The Chinese hub makers print pole pairs and weight but no resistance or inductance; MOONS', 3X Motion and Fulling remain the only ones that do. Still open: Delta, the larger Kinco wheels, sizes of the Direct Drive Tech wheels."
+  },
+  {
+   "space": "makers-west",
+   "queries": [
+    "maker tables read: Nanotec, MTA, Ketterer, MinebeaMitsumi, Allient, Lin Engineering, ABM, ez-Wheel, Heinzmann, OZO",
+    "Schaeffler, Groschopp, ebm-papst, Dunkermotoren, Parvalux, Buehler, Stoeber, Huebner, Kelo, Bosch Rexroth"
+   ],
+   "pages_read": 60,
+   "new_records": 0,
+   "new_fields": 39,
+   "saturated": false,
+   "notes": "Nanotec publishes the winding of the motors behind its modular wheels. No further western maker of a hub this size with a data sheet turned up."
+  },
+  {
+   "space": "testers",
+   "queries": [
+    "VESC firmware versions behind the owner-measured resistances"
+   ],
+   "pages_read": 5,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "The error of one third was removed in firmware 5.03 of 16 January 2022. Every VESC reading used for a resistance on file dates from 2023 or later."
+  }
+ ],
+ "corrections": [
+  "amps_10in_30nm: peak torque 50 to 60 N·m and rated current 15 to 18.5 A, as both maker catalogues print",
+  "amps_5in_3nm: tire width 39.8 to 44.75 mm, from the maker's newest drawing",
+  "amps_8in_7nm_mecanum: rollers described as an omni wheel, the maker's own word; the name and the description on file still say Mecanum and need the same change",
+  "ozo_160mm_geared_36v: the doubt on its speed constant can go: 8.5 rpm/V at 36 V on a 155 mm tire gives 8.9 km/h, and the page prints 9 km/h, so it is the speed at the wheel",
+  "eriksen_zm2055a03_10in: 179 mm is over the rim edge, not the motor shell, so it is no longer motor_OD_mm; tire size 85/65-6.5 read from the sidewall"
+ ],
+ "records": [
+  {
+   "id": "amps_4_5in_1nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "IWS45L-1D1350B-MCAFC 4.5 inch 1.1 N·m hub with built-in drive",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 45,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "drawing"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_5_5in_2nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "IWS55L-2D2270B-MCAFC 5.5 inch 2.2 N·m hub with built-in drive",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 60,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "drawing"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_5in_3nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "IWS50L-3D5250B-MCAFC 5 inch 3.5 N·m hub with built-in drive",
+   "category": "solid",
+   "width_mm": 44.75,
+   "supersedes": {
+    "width_mm": "reviews/20261225b_hub_motors_makers_spotcheck_flags.json"
+   },
+   "flags": [
+    "from_drawing:width_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 110,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "drawing"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0
+   }
+  },
+  {
+   "id": "amps_5_5in_3nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "IWS55L-3D5250B-MAAFC 5.5 inch 3.5 N·m hub with built-in drive",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 100,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "drawing"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_7in_3nm_mecanum",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "7 inch 3.5 N·m Mecanum hub with built-in drive",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 100,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "drawing"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_7in_3nm_mecanum_48v",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "IWS70L-3D5220D-MKAFC 7 inch Mecanum hub with built-in drive",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 100,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "drawing"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_5_5in_5nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "5.5 inch 5 N·m servo hub motor",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 170,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_6_5in_5nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "6.5 inch 5 N·m servo hub motor",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 140,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_8in_5nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "8 inch 5 N·m servo hub motor",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 120,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_5_5in_7nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WS55L-07A250C-MGGA03 5.5 inch 7 N·m servo hub motor",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 220,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_6_5in_7nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WS65L-07A250C-MUCA03 6.5 inch 7 N·m servo hub motor",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 180,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_8in_7nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WS80L-07A250C-MUGA03 8 inch 7 N·m servo hub motor",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 160,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_5_5in_15nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WS55L-15A110C-MGGA05 5.5 inch 15 N·m servo hub motor",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 500,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_6_5in_15nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "6.5 inch 15 N·m servo hub motor",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 450,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_8in_15nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WS80L-15A110C-MUGA03 8 inch 15 N·m servo hub motor",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 350,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_10in_15nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WSA0L-15A110C-MFGA05 10 inch 15 N·m servo hub motor",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 250,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_8in_30nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "8 inch 30 N·m servo hub motor",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 600,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "amps_10in_30nm",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WSA0L-30A250D-MFGA05 10 inch 30 N·m servo hub motor",
+   "category": "solid",
+   "T_peak_Nm": 60,
+   "I_rated_A": 18.5,
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261225b_hub_motors_makers_spotcheck_flags.json",
+    "I_rated_A": "reviews/20261225b_hub_motors_makers_spotcheck_flags.json"
+   },
+   "clears": [
+    "doubt:I_rated_A the maker's 2026 catalogue gives 18.5 A",
+    "doubt:T_peak_Nm the maker's 2026 catalogue gives 60 N·m"
+   ],
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 400,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2025/10/28/69001be8226d0.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "I_rated_A": 0
+   }
+  },
+  {
+   "id": "amps_8in_7nm_mecanum",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "8 inch 7 N·m omni wheel servo hub",
+   "category": "solid",
+   "tire": "omni wheel: small rubber rollers set across the rim",
+   "supersedes": {
+    "tire": "reviews/20261225b_hub_motors_makers_spotcheck_flags.json"
+   },
+   "flags": [],
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "vendor": "AMPS (Shenzhen)",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "solid",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "price_route": "rfq",
+   "nominal_in": 5.5,
+   "OD_mm": 140,
+   "motor_OD_mm": 110,
+   "width_mm": 39,
+   "axle_mm": 16,
+   "V_nom": 36,
+   "I_rated_A": 7,
+   "rpm_rated": 250,
+   "T_rated_Nm": 7,
+   "T_peak_Nm": 18,
+   "mass_kg": 3.2,
+   "id": "amps_iws_5_5in_7nm",
+   "name": "IWS 5.5 inch 7 N·m hub with built-in drive",
+   "family": "IWS55L",
+   "tire": "anti-slip coating, orange",
+   "axle": "16 mm, flat to 13.4 mm, 53 mm long",
+   "mass_with_tire": true,
+   "sensor": "Built-in servo drive with 12-bit magnetic encoder (CAN or RS485)",
+   "drawings": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "drawing"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 200,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_rated_A is rms",
+    "from_drawing:axle_mm",
+    "from_drawing:width_mm",
+    "from_drawing:motor_OD_mm",
+    "rpm_rated is the published maximum speed",
+    "no picture found"
+   ],
+   "images": [],
+   "notes": "The strongest but one of the hubs this maker sells with the servo drive inside the wheel: only power and a CAN or RS485 line go in. Two of them may drive a vehicle of up to 200 kg. The bare motor of the same size, without the drive, is listed separately.",
+   "work_notes": "New in the maker's sheet of December 2026, no order code printed. The sheet gives 10 pole pairs for the whole row, while the same motor without drive has 15, so pole pairs are left empty.",
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "motor_OD_mm": 0,
+    "width_mm": 0,
+    "axle_mm": 0,
+    "V_nom": 0,
+    "I_rated_A": 0,
+    "rpm_rated": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_kg": 0,
+    "ratio": 0
+   }
+  },
+  {
+   "vendor": "AMPS (Shenzhen)",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "solid",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "price_route": "rfq",
+   "nominal_in": 5.5,
+   "OD_mm": 140,
+   "motor_OD_mm": 110,
+   "width_mm": 62,
+   "axle_mm": 16,
+   "V_nom": 36,
+   "I_rated_A": 7.4,
+   "rpm_rated": 110,
+   "T_rated_Nm": 15,
+   "T_peak_Nm": 24,
+   "mass_kg": 5.3,
+   "id": "amps_iws_5_5in_15nm",
+   "name": "IWS 5.5 inch 15 N·m hub with built-in drive",
+   "family": "IWS55L",
+   "tire": "anti-slip coating, orange",
+   "axle": "16 mm, flat to 13.4 mm, 53 mm long",
+   "mass_with_tire": true,
+   "sensor": "Built-in servo drive with 12-bit magnetic encoder (CAN or RS485)",
+   "drawings": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "drawing"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "load_two_wheels",
+     "value": 400,
+     "unit": "kg",
+     "basis": "most a vehicle driven by two of them may weigh, maker's table",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_rated_A is rms",
+    "from_drawing:OD_mm",
+    "from_drawing:axle_mm",
+    "from_drawing:width_mm",
+    "from_drawing:motor_OD_mm",
+    "rpm_rated is the published maximum speed",
+    "doubt:OD_mm the table on the same sheet says 170 mm, the drawing and the 5.5 inch in the name mean 140 mm",
+    "no picture found"
+   ],
+   "images": [],
+   "notes": "A gearless 5.5 inch wheel with 15 N·m of rated torque and the servo drive inside: only power and a CAN or RS485 line go in. It is slow, 110 rpm at most. Two of them may drive a vehicle of up to 400 kg.",
+   "work_notes": "New in the maker's sheet of December 2026, no order code printed. Pole pairs left empty: the sheet prints 10 for all, the same motor without drive has 15.",
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/12/17/6b239601e8ee2.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "motor_OD_mm": 0,
+    "width_mm": 0,
+    "axle_mm": 0,
+    "V_nom": 0,
+    "I_rated_A": 0,
+    "rpm_rated": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "mass_kg": 0,
+    "ratio": 0
+   }
+  },
+  {
+   "vendor": "AMPS (Shenzhen)",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "solid",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "price_route": "rfq",
+   "nominal_in": 5.5,
+   "V_nom": 24,
+   "rpm_rated": 150,
+   "T_rated_Nm": 15,
+   "T_peak_Nm": 19,
+   "id": "amps_ws55l_15a150b",
+   "name": "WS55L-15A150B 5.5 inch 15 N·m servo hub motor, 24 V",
+   "family": "WS55L",
+   "tire": "solid, by order code",
+   "images": [],
+   "flags": [
+    "rpm_rated is the published maximum speed",
+    "no picture found"
+   ],
+   "notes": "The 24 V winding of the 5.5 inch, 15 N·m wheel: faster than the 36 V one, 150 against 110 rpm, but with less in reserve, 19 against 24 N·m. The maker lists only torque, voltage and top speed for it.",
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2025/10/28/69001be8226d0.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "rpm_rated": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "ratio": 0
+   }
+  },
+  {
+   "id": "veichi_rb100_g2522_200k60",
+   "vendor": "VEICHI",
+   "name": "RB100-G2522-200K60 integrated servo wheel",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "doubt:T_rated_Nm the maker's web page says 26.1 N·m, its catalogue 25",
+    "half_of_pole_number:pole_pairs"
+   ],
+   "specs_extra": [
+    {
+     "key": "max_speed",
+     "value": 330,
+     "unit": "rpm",
+     "basis": "at the wheel",
+     "src": 0
+    },
+    {
+     "key": "motor_torque_rated",
+     "value": 2.9,
+     "unit": "N·m",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.veichi.com/product/rb100-integrated-servo-wheel.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "veichi_rb100_g2022_165k40",
+   "vendor": "VEICHI",
+   "name": "RB100-G2022-165K40 integrated servo wheel",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "doubt:T_rated_Nm the maker's web page says 21.6 N·m, its catalogue 20",
+    "doubt:T_peak_Nm the maker's web page says 64.8 N·m, its catalogue 60",
+    "half_of_pole_number:pole_pairs"
+   ],
+   "specs_extra": [
+    {
+     "key": "max_speed",
+     "value": 330,
+     "unit": "rpm",
+     "basis": "at the wheel",
+     "src": 0
+    },
+    {
+     "key": "motor_torque_rated",
+     "value": 2.4,
+     "unit": "N·m",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.veichi.com/product/rb100-integrated-servo-wheel.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "vendor": "VEICHI",
+   "country": "CN",
+   "seller_role": "maker",
+   "family": "RB100",
+   "category": "solid",
+   "drive": "geared",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "sensor": "17-bit absolute encoder, servo drive built in (CANopen, EtherCAT)",
+   "brake": "optional holding brake",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.veichi.com/d/file/p/de1b4555f6433375e48e9a5a3a58d2cb.jpg",
+     "page": "https://www.veichi.com/product/rb100-integrated-servo-wheel.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.veichi.com/d/file/p/2b7a6661227dc9d57f50fc0f8a14d631.jpg",
+     "page": "https://www.veichi.com/product/rb100-integrated-servo-wheel.html",
+     "kind": "product"
+    }
+   ],
+   "OD_mm": 200,
+   "width_mm": 60,
+   "V_nom": 48,
+   "P_rated_W": 1000,
+   "I_rated_A": 35,
+   "I_peak_A": 105,
+   "T_rated_Nm": 73,
+   "T_peak_Nm": 219,
+   "rpm_rated": 125,
+   "pole_pairs": 10,
+   "id": "veichi_rb100_g7313_200k60",
+   "name": "RB100-G7313-200K60 integrated servo wheel",
+   "tire": "200 x 60 mm polyurethane, Shore A 85",
+   "flags": [
+    "motor_beside_wheel",
+    "picture shows the series",
+    "ratio not published",
+    "half_of_pole_number:pole_pairs",
+    "read from the order code:OD_mm",
+    "read from the order code:width_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "max_speed",
+     "value": 188,
+     "unit": "rpm",
+     "basis": "at the wheel",
+     "src": 0
+    },
+    {
+     "key": "motor_torque_rated",
+     "value": 4.8,
+     "unit": "N·m",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "notes": "The wheel with the highest peak torque in this family: 219 N·m from a 200 mm wheel, with motor, helical gear, encoder and servo drive in one unit. The top speed is 188 rpm. It is on the maker's web page but no longer in its 2026 catalogue, which lists a faster 70 N·m wheel instead. The weight is not given.",
+   "sources": [
+    {
+     "url": "https://www.veichi.com/product/rb100-integrated-servo-wheel.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "pole_pairs": 0
+   }
+  },
+  {
+   "vendor": "VEICHI",
+   "country": "CN",
+   "seller_role": "maker",
+   "family": "RB100",
+   "category": "solid",
+   "drive": "geared",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "sensor": "17-bit absolute encoder, servo drive built in (CANopen, EtherCAT)",
+   "brake": "optional holding brake",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://www.veichi.com/d/file/p/de1b4555f6433375e48e9a5a3a58d2cb.jpg",
+     "page": "https://www.veichi.com/product/rb100-integrated-servo-wheel.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.veichi.com/d/file/p/2b7a6661227dc9d57f50fc0f8a14d631.jpg",
+     "page": "https://www.veichi.com/product/rb100-integrated-servo-wheel.html",
+     "kind": "product"
+    }
+   ],
+   "OD_mm": 175,
+   "width_mm": 60,
+   "V_nom": 48,
+   "P_rated_W": 600,
+   "I_rated_A": 20,
+   "I_peak_A": 60,
+   "T_rated_Nm": 26.1,
+   "T_peak_Nm": 70,
+   "rpm_rated": 220,
+   "pole_pairs": 10,
+   "id": "veichi_rb100_g2522_175k60",
+   "name": "RB100-G2522-175K60 integrated servo wheel",
+   "tire": "175 x 60 mm polyurethane, Shore A 85",
+   "flags": [
+    "motor_beside_wheel",
+    "picture shows the series",
+    "ratio not published",
+    "half_of_pole_number:pole_pairs",
+    "read from the order code:OD_mm",
+    "read from the order code:width_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "max_speed",
+     "value": 330,
+     "unit": "rpm",
+     "basis": "at the wheel",
+     "src": 0
+    },
+    {
+     "key": "motor_torque_rated",
+     "value": 2.9,
+     "unit": "N·m",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "notes": "The 175 mm version of the 200 mm wheel with the same motor and gear: the same torque with a little more push at the floor. Motor, helical gear, encoder and servo drive are one unit. The top speed is 330 rpm. The weight is not given.",
+   "sources": [
+    {
+     "url": "https://www.veichi.com/product/rb100-integrated-servo-wheel.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "moons_msh50",
+   "vendor": "MOONS'",
+   "name": "MSH50-N-80-300-L2-SL-N wheel hub motor",
+   "category": "solid",
+   "phase_wire_mm2": 0.82,
+   "axle": "14.9 mm, flat to 12.6 mm, 53 mm long",
+   "axle_mm": 14.9,
+   "temp_sensor": "thermistor, type not stated",
+   "flags": [
+    "converted_units:phase_wire_mm2",
+    "from_drawing:axle_mm"
+   ],
+   "sources": [
+    {
+     "url": "https://www.moonsindustries.com/medias/MSH50-N-80-300-L2-SL-N.pdf?context=bWFzdGVyfHJvb3R8MTA5Mzc1NXxhcHBsaWNhdGlvbi9wZGZ8aGY1L2gwNC84ODQ3MTIxNDE2MjIyLnBkZnw1NWI0NmMzYTg2YTJkYWQ4MTU2N2RiMzExNDUyNmNkYmFhODdmMDVhNzZiN2E5OTBiZWVhZjU4NTE2NTJkY2Q4&attachment=true",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "phase_wire_mm2": 0,
+    "axle_mm": 0
+   }
+  },
+  {
+   "id": "moons_msh55",
+   "vendor": "MOONS'",
+   "name": "MSH55-N-110-300-L2-SL-N wheel hub motor",
+   "category": "solid",
+   "phase_wire_mm2": 0.82,
+   "axle": "19.9 mm with a 9.8 mm bore, two flats 14.4 mm apart, 53.4 mm long",
+   "axle_mm": 19.9,
+   "motor_OD_mm": 116,
+   "temp_sensor": "thermistor, type not stated",
+   "flags": [
+    "converted_units:phase_wire_mm2",
+    "from_drawing:axle_mm",
+    "from_drawing:motor_OD_mm"
+   ],
+   "sources": [
+    {
+     "url": "https://www.moonsindustries.com/medias/MSH55-N-110-300-L2-SL-N.pdf?context=bWFzdGVyfHJvb3R8MTEyNDQxMnxhcHBsaWNhdGlvbi9wZGZ8aDU3L2gxYS84ODQ3MTIxNDQ4OTkwLnBkZnw2MTM2ODkwZWMzNDczZWI3MTNhMWM5ZThmOGUxNDJkMGVlMTZkOTc4NGY2MzFmNzljMDFhMzZmMjA4MmQyNzI3&attachment=true",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "phase_wire_mm2": 0,
+    "axle_mm": 0,
+    "motor_OD_mm": 0
+   }
+  },
+  {
+   "id": "moons_msh65",
+   "vendor": "MOONS'",
+   "name": "MSH65-N-125-200-L2-SL-N wheel hub motor",
+   "category": "solid",
+   "phase_wire_mm2": 0.82,
+   "axle": "19 mm, flat to 16.5 mm",
+   "axle_mm": 19,
+   "temp_sensor": "thermistor, type not stated",
+   "flags": [
+    "converted_units:phase_wire_mm2",
+    "from_drawing:axle_mm"
+   ],
+   "sources": [
+    {
+     "url": "https://www.moonsindustries.com/medias/MSH65-N-125-200-L2-SL-N.pdf?context=bWFzdGVyfHJvb3R8MTE0MjA2NnxhcHBsaWNhdGlvbi9wZGZ8aGNiL2gyZC84ODQ3MTIxNDgxNzU4LnBkZnw4ZWQxNzg5OWU2MDljYjIzZGQyMTU2MzNiNjFmMmQ1Y2FiYmQ3NjIzNTViNzE4OGE3MzJjMzkxZTI4NzNlY2U4&attachment=true",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "phase_wire_mm2": 0,
+    "axle_mm": 0
+   }
+  },
+  {
+   "id": "moons_msh80",
+   "vendor": "MOONS'",
+   "name": "MSH80-N-360-192-L5-SL-N wheel hub motor",
+   "category": "solid",
+   "phase_wire_mm2": 1.31,
+   "axle": "no axle: a 45 mm spigot with four 6.5 mm holes",
+   "flags": [
+    "converted_units:phase_wire_mm2"
+   ],
+   "sources": [
+    {
+     "url": "https://www.moonsindustries.com/medias/MSH80-N-360-192-L5-SL-N.pdf?context=bWFzdGVyfHJvb3R8MTEyNDA5OHxhcHBsaWNhdGlvbi9wZGZ8aDI2L2g3NC84ODQ3MTIxNTE0NTI2LnBkZnwyYWQ3MGEwZmE0YTIxMjAxMTNlZjE3MTg5NWJiODNjMDM4Yjk2YThlYzU0MmVlY2RiNjAzYTAxODYyN2VlZjVi&attachment=true",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "phase_wire_mm2": 0
+   }
+  },
+  {
+   "id": "mta_wdd115x_ba",
+   "vendor": "MTA",
+   "name": "WDD115x-BA gearless wheel drive",
+   "category": "solid",
+   "motor_OD_mm": 91,
+   "flags": [
+    "from_drawing:motor_OD_mm"
+   ],
+   "sources": [
+    {
+     "url": "https://www.mta-innovation.com/wp-content/uploads/2026/10/2026-10-22-mta-wheel-drives-WDD115x-BA_BB-katalogV45-EN.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "motor_OD_mm": 0
+   }
+  },
+  {
+   "id": "mta_wdd115x_bb",
+   "vendor": "MTA",
+   "name": "WDD115x-BB gearless wheel drive",
+   "category": "solid",
+   "motor_OD_mm": 91,
+   "flags": [
+    "from_drawing:motor_OD_mm"
+   ],
+   "sources": [
+    {
+     "url": "https://www.mta-innovation.com/wp-content/uploads/2026/10/2026-10-22-mta-wheel-drives-WDD115x-BA_BB-katalogV45-EN.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "motor_OD_mm": 0
+   }
+  },
+  {
+   "id": "mta_wdd140x_ba",
+   "vendor": "MTA",
+   "name": "WDD140x-BA gearless wheel drive",
+   "category": "solid",
+   "motor_OD_mm": 122,
+   "flags": [
+    "from_drawing:motor_OD_mm"
+   ],
+   "sources": [
+    {
+     "url": "https://www.mta-innovation.com/wp-content/uploads/2026/10/2026-10-22-mta-wheel-drives-WDD140x-BA_BB-katalogV45-EN.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "motor_OD_mm": 0
+   }
+  },
+  {
+   "id": "mta_wdd140x_bb",
+   "vendor": "MTA",
+   "name": "WDD140x-BB gearless wheel drive",
+   "category": "solid",
+   "motor_OD_mm": 122,
+   "flags": [
+    "from_drawing:motor_OD_mm"
+   ],
+   "sources": [
+    {
+     "url": "https://www.mta-innovation.com/wp-content/uploads/2026/10/2026-10-22-mta-wheel-drives-WDD140x-BA_BB-katalogV45-EN.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "motor_OD_mm": 0
+   }
+  },
+  {
+   "id": "fulling_fl60sv20",
+   "vendor": "Fulling Motor",
+   "name": "FL60SV20 wheel-side servo drive",
+   "category": "solid",
+   "Kt_Nm_A": 0.963,
+   "Kt_basis": "rms",
+   "flags": [
+    "kt_at_wheel_from_ratio"
+   ],
+   "work_notes": "Kt: 0.107 N·m per A rms at the motor x 9:1. Basis rms: it equals the published back-EMF in V rms per 1000 rpm times 9.55 x 1.732 / 1000. Gear loss is not taken off.",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/82_321",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "Kt_Nm_A": 0
+   }
+  },
+  {
+   "id": "fulling_fl60sv40",
+   "vendor": "Fulling Motor",
+   "name": "FL60SV40 wheel-side servo drive",
+   "category": "solid",
+   "Kt_Nm_A": 0.963,
+   "Kt_basis": "rms",
+   "flags": [
+    "kt_at_wheel_from_ratio"
+   ],
+   "work_notes": "Kt: 0.107 N·m per A rms at the motor x 9:1. Basis rms: it equals the published back-EMF in V rms per 1000 rpm times 9.55 x 1.732 / 1000. Gear loss is not taken off.",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/82_321",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "Kt_Nm_A": 0
+   }
+  },
+  {
+   "id": "fulling_fl80sv75_20",
+   "vendor": "Fulling Motor",
+   "name": "FL80SV75 20:1 wheel-side servo drive",
+   "category": "solid",
+   "Kt_Nm_A": 2.5,
+   "Kt_basis": "rms",
+   "flags": [
+    "kt_at_wheel_from_ratio"
+   ],
+   "work_notes": "Kt: 0.125 N·m per A rms at the motor x 20:1. Basis rms: it equals the published back-EMF in V rms per 1000 rpm times 9.55 x 1.732 / 1000. Gear loss is not taken off.",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/82_322",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "Kt_Nm_A": 0
+   }
+  },
+  {
+   "id": "fulling_fl80sv75_28",
+   "vendor": "Fulling Motor",
+   "name": "FL80SV75 28:1 wheel-side servo drive",
+   "category": "solid",
+   "Kt_Nm_A": 3.724,
+   "Kt_basis": "rms",
+   "flags": [
+    "kt_at_wheel_from_ratio"
+   ],
+   "work_notes": "Kt: 0.133 N·m per A rms at the motor x 28:1. Basis rms: it equals the published back-EMF in V rms per 1000 rpm times 9.55 x 1.732 / 1000. Gear loss is not taken off.",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/82_322",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "Kt_Nm_A": 0
+   }
+  },
+  {
+   "id": "fulling_isvd110rc_500",
+   "vendor": "Fulling Motor",
+   "name": "iSVD110RC-500 (FL110SV) wheel-side servo drive",
+   "category": "solid",
+   "Kt_Nm_A": 1.377,
+   "Kt_basis": "rms",
+   "flags": [
+    "kt_at_wheel_from_ratio"
+   ],
+   "work_notes": "Kt: 0.153 N·m per A rms at the motor x 9:1. Basis rms: it equals the published back-EMF in V rms per 1000 rpm times 9.55 x 1.732 / 1000. Gear loss is not taken off.",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/82_323",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "Kt_Nm_A": 0
+   }
+  },
+  {
+   "id": "fulling_isvd110rc_1000",
+   "vendor": "Fulling Motor",
+   "name": "iSVD110RC-1000 (FL110SV) wheel-side servo drive",
+   "category": "solid",
+   "flags": [
+    "doubt:T_rated_Nm 32 A through the published motor constant and the 15:1 gear would give far more than 40 N·m, so 40 is probably what the gear stands"
+   ],
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/82_323",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "nanotec_wd07530_4212_50",
+   "vendor": "Nanotec",
+   "name": "WD07530-4212-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD07530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "nanotec_wd07530_4215_50",
+   "vendor": "Nanotec",
+   "name": "WD07530-4215-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD07530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "nanotec_wd07530_4221_50",
+   "vendor": "Nanotec",
+   "name": "WD07530-4221-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD07530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "nanotec_wd07530_4226_50",
+   "vendor": "Nanotec",
+   "name": "WD07530-4226-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD07530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "nanotec_wd10030_4212_50",
+   "vendor": "Nanotec",
+   "name": "WD10030-4212-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "motor_OD_mm": 62,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor",
+    "from_drawing:motor_OD_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD10030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "motor_OD_mm": 0
+   }
+  },
+  {
+   "id": "nanotec_wd10030_4215_50",
+   "vendor": "Nanotec",
+   "name": "WD10030-4215-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "motor_OD_mm": 62,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor",
+    "from_drawing:motor_OD_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD10030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "motor_OD_mm": 0
+   }
+  },
+  {
+   "id": "nanotec_wd10030_4221_50",
+   "vendor": "Nanotec",
+   "name": "WD10030-4221-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "motor_OD_mm": 62,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor",
+    "from_drawing:motor_OD_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD10030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "motor_OD_mm": 0
+   }
+  },
+  {
+   "id": "nanotec_wd10030_4226_50",
+   "vendor": "Nanotec",
+   "name": "WD10030-4226-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "motor_OD_mm": 62,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor",
+    "from_drawing:motor_OD_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD10030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "motor_OD_mm": 0
+   }
+  },
+  {
+   "id": "nanotec_wd12530_4212_50",
+   "vendor": "Nanotec",
+   "name": "WD12530-4212-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD12530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "nanotec_wd12530_4215_50",
+   "vendor": "Nanotec",
+   "name": "WD12530-4215-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD12530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "nanotec_wd12530_4221_50",
+   "vendor": "Nanotec",
+   "name": "WD12530-4221-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD12530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "nanotec_wd12530_4226_50",
+   "vendor": "Nanotec",
+   "name": "WD12530-4226-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD12530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "nanotec_wd14030_4212_50",
+   "vendor": "Nanotec",
+   "name": "WD14030-4212-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD14030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "nanotec_wd14030_4215_50",
+   "vendor": "Nanotec",
+   "name": "WD14030-4215-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD14030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "nanotec_wd14030_4221_50",
+   "vendor": "Nanotec",
+   "name": "WD14030-4221-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD14030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "nanotec_wd14030_4226_50",
+   "vendor": "Nanotec",
+   "name": "WD14030-4226-50",
+   "category": "solid",
+   "pole_pairs": 10,
+   "flags": [
+    "efficiency_pct is the mechanical efficiency of the gear, not of the motor"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_speed_rated",
+     "value": 3500,
+     "unit": "rpm",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD14030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "nanotec_wd20050_5611_90g",
+   "vendor": "Nanotec",
+   "name": "WD20050-5611-90G with DFA90L048017-E",
+   "category": "solid",
+   "R_ll_mohm": 530,
+   "L_ll_uH": 710,
+   "pole_pairs": 11,
+   "I_rated_A": 4.3,
+   "I_peak_A": 13,
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant",
+     "value": 0.23,
+     "unit": "N·m/A",
+     "basis": "at the motor, before the gear; kind of amp not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_mass",
+     "value": 1.1,
+     "unit": "kg",
+     "basis": "motor alone, without gear and wheel",
+     "src": 0
+    },
+    {
+     "key": "motor_torque_peak",
+     "value": 3.0,
+     "unit": "N·m",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/BLDC/DFA90/DFA90L048017-E.pdf",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "winding data from the data sheet of the motor alone"
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/BLDC/DFA90/DFA90L048017-E.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   }
+  },
+  {
+   "id": "nanotec_wd20050_5616_90g",
+   "vendor": "Nanotec",
+   "name": "WD20050-5616-90G with DFA90L048017-E",
+   "category": "solid",
+   "R_ll_mohm": 530,
+   "L_ll_uH": 710,
+   "pole_pairs": 11,
+   "I_rated_A": 4.3,
+   "I_peak_A": 13,
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant",
+     "value": 0.23,
+     "unit": "N·m/A",
+     "basis": "at the motor, before the gear; kind of amp not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_mass",
+     "value": 1.1,
+     "unit": "kg",
+     "basis": "motor alone, without gear and wheel",
+     "src": 0
+    },
+    {
+     "key": "motor_torque_peak",
+     "value": 3.0,
+     "unit": "N·m",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/BLDC/DFA90/DFA90L048017-E.pdf",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "winding data from the data sheet of the motor alone"
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/BLDC/DFA90/DFA90L048017-E.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   }
+  },
+  {
+   "id": "nanotec_wd14050_5611_60c",
+   "vendor": "Nanotec",
+   "name": "WD14050-5611-60C with APBA60L048030-E",
+   "category": "solid",
+   "R_ll_mohm": 250,
+   "L_ll_uH": 550,
+   "pole_pairs": 4,
+   "I_rated_A": 12,
+   "I_peak_A": 36,
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant",
+     "value": 0.107,
+     "unit": "N·m/A",
+     "basis": "at the motor, before the gear; kind of amp not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_mass",
+     "value": 1.5,
+     "unit": "kg",
+     "basis": "motor alone, without gear and wheel",
+     "src": 0
+    },
+    {
+     "key": "motor_torque_peak",
+     "value": 3.81,
+     "unit": "N·m",
+     "basis": "at the motor, before the gear",
+     "src": 0
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/BLDC_IP/APBA60/APBA60L048030-E.pdf",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "winding data from the data sheet of the motor alone"
+   ],
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/BLDC_IP/APBA60/APBA60L048030-E.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0,
+    "pole_pairs": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   }
+  },
+  {
+   "id": "sumitomo_smartris_5087e_21",
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "smartris 5087E 21:1",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "mass_without_wheel",
+     "value": 5.6,
+     "unit": "kg",
+     "basis": "drive without the optional wheel",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/sites/default/files/2024-01/l2055e-2.0.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "sumitomo_smartris_5087e_25",
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "smartris 5087E 25:1",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "mass_without_wheel",
+     "value": 5.6,
+     "unit": "kg",
+     "basis": "drive without the optional wheel",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/sites/default/files/2024-01/l2055e-2.0.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "sumitomo_smartris_5087e_29",
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "smartris 5087E 29:1",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "mass_without_wheel",
+     "value": 5.6,
+     "unit": "kg",
+     "basis": "drive without the optional wheel",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/sites/default/files/2024-01/l2055e-2.0.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "sumitomo_smartris_5097e_21",
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "smartris 5097E 21:1",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "mass_without_wheel",
+     "value": 11.3,
+     "unit": "kg",
+     "basis": "drive without the optional wheel",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/sites/default/files/2024-01/l2055e-2.0.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "sumitomo_smartris_5097e_25",
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "smartris 5097E 25:1",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "mass_without_wheel",
+     "value": 11.3,
+     "unit": "kg",
+     "basis": "drive without the optional wheel",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/sites/default/files/2024-01/l2055e-2.0.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "sumitomo_smartris_5097e_29",
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "smartris 5097E 29:1",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "mass_without_wheel",
+     "value": 11.3,
+     "unit": "kg",
+     "basis": "drive without the optional wheel",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/sites/default/files/2024-01/l2055e-2.0.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "sumitomo_smartris_5097p_22",
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "smartris 5097P 22:1",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "mass_without_wheel",
+     "value": 14.5,
+     "unit": "kg",
+     "basis": "drive without the optional wheel",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/sites/default/files/2024-01/l2055e-2.0.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "sumitomo_smartris_5097p_26",
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "smartris 5097P 26:1",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "mass_without_wheel",
+     "value": 14.5,
+     "unit": "kg",
+     "basis": "drive without the optional wheel",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/sites/default/files/2024-01/l2055e-2.0.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "sumitomo_smartris_5107p_22",
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "smartris 5107P 22:1",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "mass_without_wheel",
+     "value": 24.5,
+     "unit": "kg",
+     "basis": "drive without the optional wheel",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/sites/default/files/2024-01/l2055e-2.0.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "sumitomo_smartris_5107p_26",
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "smartris 5107P 26:1",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "mass_without_wheel",
+     "value": 24.5,
+     "unit": "kg",
+     "basis": "drive without the optional wheel",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/sites/default/files/2024-01/l2055e-2.0.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "sumitomo_smartris_5107p_30",
+   "vendor": "Sumitomo Drive Technologies",
+   "name": "smartris 5107P 30:1",
+   "category": "solid",
+   "specs_extra": [
+    {
+     "key": "mass_without_wheel",
+     "value": 24.5,
+     "unit": "kg",
+     "basis": "drive without the optional wheel",
+     "src": 0
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://emeia.sumitomodrive.com/sites/default/files/2024-01/l2055e-2.0.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "ketterer_i_wheel_3213_1xxx",
+   "vendor": "Ketterer",
+   "name": "i-Wheel 3213.00-1XXX",
+   "category": "solid",
+   "flags": [
+    "doubt:efficiency_pct the maker's page says 88.6 %, its brochure 86 %"
+   ],
+   "sources": [
+    {
+     "url": "https://www.ketterer.de/produkte/detailansicht/bldc-radnabenmotor-i-wheel-321300-1xxx/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yadea_elite_max_x2",
+   "vendor": "Yadea",
+   "name": "Elite Max (X2) rear motor",
+   "category": "pneumatic",
+   "V_nom": 48,
+   "P_peak_W": 1000,
+   "flags": [
+    "scooter_figures_from_the_maker"
+   ],
+   "sources": [
+    {
+     "url": "https://yadea.com/electric-kick-scooter/EliteMax",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "P_peak_W": 0
+   }
+  },
+  {
+   "id": "yadea_ks6_pro",
+   "vendor": "Yadea",
+   "name": "KS6 Pro rear motor with tire",
+   "category": "pneumatic",
+   "V_nom": 36,
+   "P_peak_W": 800,
+   "flags": [
+    "scooter_figures_from_the_maker"
+   ],
+   "sources": [
+    {
+     "url": "https://yadea.com/electric-kick-scooter/Ks6Pro",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "P_peak_W": 0
+   }
+  },
+  {
+   "id": "ninebot_max_g30_gen1",
+   "vendor": "Segway-Ninebot",
+   "name": "KickScooter Max G30 motor, first generation",
+   "category": "pneumatic",
+   "flags": [
+    "doubt:vesc_reading_2020 taken with controller firmware from before January 2022, which showed two thirds of the true resistance"
+   ],
+   "sources": [
+    {
+     "url": "https://vesc-project.com/node/3225",
+     "kind": "forum",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/vedderb/bldc/master/CHANGELOG.md",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "xiaomi_m365_250w",
+   "vendor": "Xiaomi",
+   "name": "Mi Scooter M365 motor 36V 250W",
+   "category": "bare",
+   "flags": [
+    "doubt:R_ll_mohm quoted in November 2021; if it came from a VESC controller, the firmware of that time showed two thirds of the true value"
+   ],
+   "sources": [
+    {
+     "url": "https://vesc-project.com/node/3225",
+     "kind": "forum",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/vedderb/bldc/master/CHANGELOG.md",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "vendor": "Eriksen",
+   "country": "TH",
+   "seller_role": "reseller",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "nominal_in": 6,
+   "ratio": 16,
+   "OD_mm": 152,
+   "motor_OD_mm": 110,
+   "width_mm": 50,
+   "V_nom": 48,
+   "T_rated_Nm": 30,
+   "T_peak_Nm": 70,
+   "rpm_rated": 187,
+   "I_rated_A": 15,
+   "I_peak_A": 37.5,
+   "mass_kg": 8.8,
+   "id": "eriksen_wp6",
+   "name": "WP6 6 inch geared drive wheel",
+   "family": "WP",
+   "category": "solid",
+   "tire": "152 x 50 mm polyurethane, Shore A 85",
+   "drive": "geared",
+   "mass_with_tire": true,
+   "ip": "IP6X",
+   "sensor": "15-bit absolute encoder; servo drive built in (CAN)",
+   "cooling": "finned motor housing",
+   "heat_path": [
+    "finned"
+   ],
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/Gz4Q3uc7egTfISCPf4bd9573dd20a90d164f31d4e474784f.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/uU8ePtjG1oLSWH4ic2c3d04c52f3a8520d952b184df35ced.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/qsncuMZ7Hhlyg31v0d8c175a48d1e14e17afa1749b0219a1.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/dmEHW9lA0hOJLB6t4b66776621f514b4ba27b113e67063b5.jpg",
+     "kind": "drawing"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "max_speed",
+     "value": 237,
+     "unit": "rpm",
+     "basis": "at the wheel",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_rated_A is rms",
+    "motor_beside_wheel",
+    "picture shows the series",
+    "from_drawing:motor_OD_mm",
+    "nominal_from_OD"
+   ],
+   "notes": "A drive wheel for robots of 600 kg to a tonne: the 16:1 planetary gear sits in the wheel, the finned motor and its CAN drive behind it, 178 mm in all. It carries 8000 N on the wheel and reaches 1.8 m/s. The range costs 517 to 525 US dollars; the page does not say which size costs what. The seller does not name the maker.",
+   "work_notes": "Price range 517-525 USD for all six versions, so price left empty. The description on the page gives slightly different weights per size; the table is used. The same WP8B and LP6B names are used by Youmibots of Guangzhou, who may be the maker.",
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/dmEHW9lA0hOJLB6t4b66776621f514b4ba27b113e67063b5.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "motor_OD_mm": 1,
+    "width_mm": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "vendor": "Eriksen",
+   "country": "TH",
+   "seller_role": "reseller",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "nominal_in": 6,
+   "ratio": 16,
+   "OD_mm": 152,
+   "motor_OD_mm": 110,
+   "width_mm": 50,
+   "V_nom": 48,
+   "T_rated_Nm": 30,
+   "T_peak_Nm": 70,
+   "rpm_rated": 187,
+   "I_rated_A": 15,
+   "I_peak_A": 37.5,
+   "mass_kg": 9.1,
+   "id": "eriksen_wp6b",
+   "name": "WP6B 6 inch geared drive wheel with brake",
+   "family": "WP",
+   "category": "solid",
+   "tire": "152 x 50 mm polyurethane, Shore A 85",
+   "drive": "geared",
+   "mass_with_tire": true,
+   "ip": "IP6X",
+   "sensor": "15-bit absolute encoder; servo drive built in (CAN)",
+   "cooling": "finned motor housing",
+   "heat_path": [
+    "finned"
+   ],
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/Gz4Q3uc7egTfISCPf4bd9573dd20a90d164f31d4e474784f.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/uU8ePtjG1oLSWH4ic2c3d04c52f3a8520d952b184df35ced.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/qsncuMZ7Hhlyg31v0d8c175a48d1e14e17afa1749b0219a1.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/dmEHW9lA0hOJLB6t4b66776621f514b4ba27b113e67063b5.jpg",
+     "kind": "drawing"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "max_speed",
+     "value": 237,
+     "unit": "rpm",
+     "basis": "at the wheel",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_rated_A is rms",
+    "motor_beside_wheel",
+    "picture shows the series",
+    "from_drawing:motor_OD_mm",
+    "nominal_from_OD"
+   ],
+   "notes": "A drive wheel for robots of 600 kg to a tonne: the 16:1 planetary gear sits in the wheel, the finned motor and its CAN drive behind it, 178 mm in all. It carries 8000 N on the wheel and reaches 1.8 m/s. The range costs 517 to 525 US dollars; the page does not say which size costs what. The seller does not name the maker.",
+   "work_notes": "Price range 517-525 USD for all six versions, so price left empty. The description on the page gives slightly different weights per size; the table is used. The same WP8B and LP6B names are used by Youmibots of Guangzhou, who may be the maker.",
+   "brake": "electromagnetic, 3.6 N·m or more at the motor",
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/dmEHW9lA0hOJLB6t4b66776621f514b4ba27b113e67063b5.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "motor_OD_mm": 1,
+    "width_mm": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "vendor": "Eriksen",
+   "country": "TH",
+   "seller_role": "reseller",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "nominal_in": 7,
+   "ratio": 16,
+   "OD_mm": 175,
+   "motor_OD_mm": 110,
+   "width_mm": 60,
+   "V_nom": 48,
+   "T_rated_Nm": 30,
+   "T_peak_Nm": 70,
+   "rpm_rated": 187,
+   "I_rated_A": 15,
+   "I_peak_A": 37.5,
+   "mass_kg": 9.3,
+   "id": "eriksen_wp7",
+   "name": "WP7 7 inch geared drive wheel",
+   "family": "WP",
+   "category": "solid",
+   "tire": "175 x 60 mm polyurethane, Shore A 85",
+   "drive": "geared",
+   "mass_with_tire": true,
+   "ip": "IP6X",
+   "sensor": "15-bit absolute encoder; servo drive built in (CAN)",
+   "cooling": "finned motor housing",
+   "heat_path": [
+    "finned"
+   ],
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/Gz4Q3uc7egTfISCPf4bd9573dd20a90d164f31d4e474784f.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/uU8ePtjG1oLSWH4ic2c3d04c52f3a8520d952b184df35ced.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/qsncuMZ7Hhlyg31v0d8c175a48d1e14e17afa1749b0219a1.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/zaF3gUcmj2YOMHQu7c19be3dde9540928e9eee59f22855cf.jpg",
+     "kind": "drawing"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "max_speed",
+     "value": 237,
+     "unit": "rpm",
+     "basis": "at the wheel",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_rated_A is rms",
+    "motor_beside_wheel",
+    "picture shows the series",
+    "from_drawing:motor_OD_mm",
+    "nominal_from_OD"
+   ],
+   "notes": "A drive wheel for robots of 600 kg to a tonne: the 16:1 planetary gear sits in the wheel, the finned motor and its CAN drive behind it, 178 mm in all. It carries 8000 N on the wheel and reaches 2.1 m/s. The range costs 517 to 525 US dollars; the page does not say which size costs what. The seller does not name the maker.",
+   "work_notes": "Price range 517-525 USD for all six versions, so price left empty. The description on the page gives slightly different weights per size; the table is used. The same WP8B and LP6B names are used by Youmibots of Guangzhou, who may be the maker.",
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/zaF3gUcmj2YOMHQu7c19be3dde9540928e9eee59f22855cf.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "motor_OD_mm": 1,
+    "width_mm": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "vendor": "Eriksen",
+   "country": "TH",
+   "seller_role": "reseller",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "nominal_in": 7,
+   "ratio": 16,
+   "OD_mm": 175,
+   "motor_OD_mm": 110,
+   "width_mm": 60,
+   "V_nom": 48,
+   "T_rated_Nm": 30,
+   "T_peak_Nm": 70,
+   "rpm_rated": 187,
+   "I_rated_A": 15,
+   "I_peak_A": 37.5,
+   "mass_kg": 9.6,
+   "id": "eriksen_wp7b",
+   "name": "WP7B 7 inch geared drive wheel with brake",
+   "family": "WP",
+   "category": "solid",
+   "tire": "175 x 60 mm polyurethane, Shore A 85",
+   "drive": "geared",
+   "mass_with_tire": true,
+   "ip": "IP6X",
+   "sensor": "15-bit absolute encoder; servo drive built in (CAN)",
+   "cooling": "finned motor housing",
+   "heat_path": [
+    "finned"
+   ],
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/Gz4Q3uc7egTfISCPf4bd9573dd20a90d164f31d4e474784f.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/uU8ePtjG1oLSWH4ic2c3d04c52f3a8520d952b184df35ced.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/qsncuMZ7Hhlyg31v0d8c175a48d1e14e17afa1749b0219a1.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/zaF3gUcmj2YOMHQu7c19be3dde9540928e9eee59f22855cf.jpg",
+     "kind": "drawing"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "max_speed",
+     "value": 237,
+     "unit": "rpm",
+     "basis": "at the wheel",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_rated_A is rms",
+    "motor_beside_wheel",
+    "picture shows the series",
+    "from_drawing:motor_OD_mm",
+    "nominal_from_OD"
+   ],
+   "notes": "A drive wheel for robots of 600 kg to a tonne: the 16:1 planetary gear sits in the wheel, the finned motor and its CAN drive behind it, 178 mm in all. It carries 8000 N on the wheel and reaches 2.1 m/s. The range costs 517 to 525 US dollars; the page does not say which size costs what. The seller does not name the maker.",
+   "work_notes": "Price range 517-525 USD for all six versions, so price left empty. The description on the page gives slightly different weights per size; the table is used. The same WP8B and LP6B names are used by Youmibots of Guangzhou, who may be the maker.",
+   "brake": "electromagnetic, 3.6 N·m or more at the motor",
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/zaF3gUcmj2YOMHQu7c19be3dde9540928e9eee59f22855cf.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "motor_OD_mm": 1,
+    "width_mm": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "vendor": "Eriksen",
+   "country": "TH",
+   "seller_role": "reseller",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "nominal_in": 8,
+   "ratio": 16,
+   "OD_mm": 200,
+   "motor_OD_mm": 110,
+   "width_mm": 60,
+   "V_nom": 48,
+   "T_rated_Nm": 30,
+   "T_peak_Nm": 70,
+   "rpm_rated": 187,
+   "I_rated_A": 15,
+   "I_peak_A": 37.5,
+   "mass_kg": 9.9,
+   "id": "eriksen_wp8",
+   "name": "WP8 8 inch geared drive wheel",
+   "family": "WP",
+   "category": "solid",
+   "tire": "200 x 60 mm polyurethane, Shore A 85",
+   "drive": "geared",
+   "mass_with_tire": true,
+   "ip": "IP6X",
+   "sensor": "15-bit absolute encoder; servo drive built in (CAN)",
+   "cooling": "finned motor housing",
+   "heat_path": [
+    "finned"
+   ],
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/Gz4Q3uc7egTfISCPf4bd9573dd20a90d164f31d4e474784f.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/uU8ePtjG1oLSWH4ic2c3d04c52f3a8520d952b184df35ced.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/qsncuMZ7Hhlyg31v0d8c175a48d1e14e17afa1749b0219a1.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/NzfQcipCn8ajsekEd8f314fd51965ba5764fc1a462618c9a.jpg",
+     "kind": "drawing"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "max_speed",
+     "value": 237,
+     "unit": "rpm",
+     "basis": "at the wheel",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_rated_A is rms",
+    "motor_beside_wheel",
+    "picture shows the series",
+    "from_drawing:motor_OD_mm",
+    "nominal_from_OD"
+   ],
+   "notes": "A drive wheel for robots of 600 kg to a tonne: the 16:1 planetary gear sits in the wheel, the finned motor and its CAN drive behind it, 178 mm in all. It carries 8000 N on the wheel and reaches 2.4 m/s. The range costs 517 to 525 US dollars; the page does not say which size costs what. The seller does not name the maker.",
+   "work_notes": "Price range 517-525 USD for all six versions, so price left empty. The description on the page gives slightly different weights per size; the table is used. The same WP8B and LP6B names are used by Youmibots of Guangzhou, who may be the maker.",
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/NzfQcipCn8ajsekEd8f314fd51965ba5764fc1a462618c9a.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "motor_OD_mm": 1,
+    "width_mm": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "vendor": "Eriksen",
+   "country": "TH",
+   "seller_role": "reseller",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "nominal_in": 8,
+   "ratio": 16,
+   "OD_mm": 200,
+   "motor_OD_mm": 110,
+   "width_mm": 60,
+   "V_nom": 48,
+   "T_rated_Nm": 30,
+   "T_peak_Nm": 70,
+   "rpm_rated": 187,
+   "I_rated_A": 15,
+   "I_peak_A": 37.5,
+   "mass_kg": 10.2,
+   "id": "eriksen_wp8b",
+   "name": "WP8B 8 inch geared drive wheel with brake",
+   "family": "WP",
+   "category": "solid",
+   "tire": "200 x 60 mm polyurethane, Shore A 85",
+   "drive": "geared",
+   "mass_with_tire": true,
+   "ip": "IP6X",
+   "sensor": "15-bit absolute encoder; servo drive built in (CAN)",
+   "cooling": "finned motor housing",
+   "heat_path": [
+    "finned"
+   ],
+   "price_route": "card",
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/Gz4Q3uc7egTfISCPf4bd9573dd20a90d164f31d4e474784f.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/uU8ePtjG1oLSWH4ic2c3d04c52f3a8520d952b184df35ced.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/qsncuMZ7Hhlyg31v0d8c175a48d1e14e17afa1749b0219a1.png",
+     "page": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/NzfQcipCn8ajsekEd8f314fd51965ba5764fc1a462618c9a.jpg",
+     "kind": "drawing"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "max_speed",
+     "value": 237,
+     "unit": "rpm",
+     "basis": "at the wheel",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "I_rated_A is rms",
+    "motor_beside_wheel",
+    "picture shows the series",
+    "from_drawing:motor_OD_mm",
+    "nominal_from_OD"
+   ],
+   "notes": "A drive wheel for robots of 600 kg to a tonne: the 16:1 planetary gear sits in the wheel, the finned motor and its CAN drive behind it, 178 mm in all. It carries 8000 N on the wheel and reaches 2.4 m/s. The range costs 517 to 525 US dollars; the page does not say which size costs what. The seller does not name the maker.",
+   "work_notes": "Price range 517-525 USD for all six versions, so price left empty. The description on the page gives slightly different weights per size; the table is used. The same WP8B and LP6B names are used by Youmibots of Guangzhou, who may be the maker.",
+   "brake": "electromagnetic, 3.6 N·m or more at the motor",
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/product/3820.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250526/NzfQcipCn8ajsekEd8f314fd51965ba5764fc1a462618c9a.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "ratio": 0,
+    "OD_mm": 0,
+    "motor_OD_mm": 1,
+    "width_mm": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "vendor": "Eriksen",
+   "country": "TH",
+   "seller_role": "reseller",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "drive": "direct",
+   "ratio": 1,
+   "family": "Built-in encoder hub motor",
+   "price_route": "card",
+   "nominal_in": 5.5,
+   "OD_mm": 140,
+   "width_mm": 40,
+   "axle_mm": 14,
+   "V_nom": 48,
+   "P_rated_W": 230,
+   "T_peak_Nm": 10,
+   "efficiency_pct": 80,
+   "pole_pairs": 15,
+   "id": "eriksen_zm2156a01_5_5in",
+   "name": "ZM2156A01 5.5 inch hub with built-in encoder",
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/3N2mhW8kKcQ0g6s5ee333b042ce20af8df482d4b47c78b09.jpg",
+     "page": "https://eriksen.co.th/product/3852.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/tTxwqoHY36KVfBiX0e4559de998701bd1eb0bb372c5b896d.jpg",
+     "page": "https://eriksen.co.th/product/3852.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/3N2mhW8kKcQ0g6s5ee333b042ce20af8df482d4b47c78b09.jpg",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "drive read from the pole count",
+    "figures_are_minimum_or_maximum_guarantees",
+    "top_of_range:V_nom",
+    "top_of_range:P_rated_W",
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_mm"
+   ],
+   "category": "solid",
+   "tire": "5.5x2 rubber, solid according to the page",
+   "axle": "M14x1.5, 10 mm across flats, 36 mm long",
+   "ip": "IP54",
+   "sensor": "encoder, 14-bit",
+   "notes": "A gearless robot wheel held on one side, with the encoder inside. The page guarantees at least 10 N·m at most torque and 80 % efficiency, for 24 to 48 V and 100 to 230 W; it gives no rated torque or speed. The five wheels of this range cost 89 to 148 US dollars; the page does not say which costs what.",
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/product/3852.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/3N2mhW8kKcQ0g6s5ee333b042ce20af8df482d4b47c78b09.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_peak_Nm": 0,
+    "efficiency_pct": 0,
+    "pole_pairs": 0,
+    "ratio": 0
+   }
+  },
+  {
+   "vendor": "Eriksen",
+   "country": "TH",
+   "seller_role": "reseller",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "drive": "direct",
+   "ratio": 1,
+   "family": "Built-in encoder hub motor",
+   "price_route": "card",
+   "nominal_in": 6.5,
+   "OD_mm": 170,
+   "width_mm": 45,
+   "axle_mm": 14,
+   "V_nom": 48,
+   "P_rated_W": 380,
+   "T_peak_Nm": 18,
+   "efficiency_pct": 80,
+   "pole_pairs": 15,
+   "id": "eriksen_zm2055a02_6_5in",
+   "name": "ZM2055A02 6.5 inch hub with built-in encoder",
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/nJ9b20eCGjAxcVzL9a497730787e097fc3ccf1867bdfe05c.jpg",
+     "page": "https://eriksen.co.th/product/3852.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/KhaSZX2Cf6lgwkTU57600f41d3744ff98100ee0751159cd2.jpg",
+     "page": "https://eriksen.co.th/product/3852.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/nJ9b20eCGjAxcVzL9a497730787e097fc3ccf1867bdfe05c.jpg",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "drive read from the pole count",
+    "figures_are_minimum_or_maximum_guarantees",
+    "top_of_range:V_nom",
+    "top_of_range:P_rated_W",
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_mm"
+   ],
+   "category": "solid",
+   "tire": "170 x 45 mm honeycomb rubber",
+   "axle": "M14x1.5, 10 mm across flats",
+   "ip": "IP54",
+   "sensor": "encoder, 14-bit",
+   "notes": "A gearless robot wheel held on one side, with the encoder inside. The page guarantees at least 18 N·m of peak torque and 80 % efficiency, for 24 to 48 V and 200 to 380 W; it gives no rated torque or speed. The five wheels of this range cost 89 to 148 US dollars; the page does not say which costs what.",
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/product/3852.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/nJ9b20eCGjAxcVzL9a497730787e097fc3ccf1867bdfe05c.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_peak_Nm": 0,
+    "efficiency_pct": 0,
+    "pole_pairs": 0,
+    "ratio": 0
+   }
+  },
+  {
+   "vendor": "Eriksen",
+   "country": "TH",
+   "seller_role": "reseller",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "drive": "direct",
+   "ratio": 1,
+   "family": "Built-in encoder hub motor",
+   "price_route": "card",
+   "nominal_in": 6.5,
+   "OD_mm": 170,
+   "width_mm": 65.5,
+   "axle_mm": 14,
+   "V_nom": 48,
+   "P_rated_W": 380,
+   "T_peak_Nm": 18,
+   "efficiency_pct": 80,
+   "pole_pairs": 15,
+   "id": "eriksen_zm2055a03_6_5in",
+   "name": "ZM2055A03 6.5 inch wide hub with built-in encoder",
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/LVH0zPWnQ9GYhifbf4750e6754baefc3e97ed2d0c403ea0a.jpg",
+     "page": "https://eriksen.co.th/product/3852.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/LVH0zPWnQ9GYhifbf4750e6754baefc3e97ed2d0c403ea0a.jpg",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "drive read from the pole count",
+    "figures_are_minimum_or_maximum_guarantees",
+    "top_of_range:V_nom",
+    "top_of_range:P_rated_W",
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_mm"
+   ],
+   "category": "solid",
+   "tire": "170 x 65.5 mm ribbed solid tire",
+   "axle": "M14x1.5",
+   "ip": "IP54",
+   "sensor": "encoder, 14-bit",
+   "notes": "The wide-tire version of the 6.5 inch wheel, 65.5 mm across the tread, held on one side with the encoder inside. The page guarantees at least 18 N·m of peak torque and 80 % efficiency, for 24 to 48 V and 200 to 380 W. The five wheels of this range cost 89 to 148 US dollars; the page does not say which costs what.",
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/product/3852.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/LVH0zPWnQ9GYhifbf4750e6754baefc3e97ed2d0c403ea0a.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_peak_Nm": 0,
+    "efficiency_pct": 0,
+    "pole_pairs": 0,
+    "ratio": 0
+   }
+  },
+  {
+   "vendor": "Eriksen",
+   "country": "TH",
+   "seller_role": "reseller",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "drive": "direct",
+   "ratio": 1,
+   "family": "Built-in encoder hub motor",
+   "price_route": "card",
+   "nominal_in": 8,
+   "OD_mm": 210,
+   "width_mm": 80,
+   "axle_mm": 20,
+   "V_nom": 48,
+   "P_rated_W": 400,
+   "T_peak_Nm": 40,
+   "rpm_rated": 135,
+   "efficiency_pct": 80,
+   "pole_pairs": 20,
+   "id": "eriksen_zm2053a01_8in",
+   "name": "ZM2053A01 8 inch hub with built-in encoder",
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/qT3BG05oQiAWIYbdd00a45dccf8be88f772feaf5cb15b9bd.jpg",
+     "page": "https://eriksen.co.th/product/3852.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/qT3BG05oQiAWIYbdd00a45dccf8be88f772feaf5cb15b9bd.jpg",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "drive read from the pole count",
+    "figures_are_minimum_or_maximum_guarantees",
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_mm"
+   ],
+   "category": "solid",
+   "tire": "200x80, about 210 mm across",
+   "axle": "20 mm, flat to 17.5 mm",
+   "ip": "IP65",
+   "sensor": "encoder, 8192 lines",
+   "notes": "A wide, slow gearless wheel held on one side by a plain 20 mm axle: 400 W at 135 rpm and at least 40 N·m of peak torque. The encoder is inside and the cover has cast ribs. The five wheels of this range cost 89 to 148 US dollars; the page does not say which costs what.",
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/product/3852.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/qT3BG05oQiAWIYbdd00a45dccf8be88f772feaf5cb15b9bd.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "efficiency_pct": 0,
+    "pole_pairs": 0,
+    "ratio": 0
+   }
+  },
+  {
+   "vendor": "Eriksen",
+   "country": "TH",
+   "seller_role": "reseller",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "drive": "direct",
+   "ratio": 1,
+   "family": "Built-in encoder hub motor",
+   "price_route": "card",
+   "nominal_in": 10,
+   "rim_in": 6.5,
+   "axle_mm": 14,
+   "V_nom": 48,
+   "P_rated_W": 600,
+   "T_peak_Nm": 18,
+   "efficiency_pct": 80,
+   "pole_pairs": 15,
+   "id": "eriksen_zm2055a03_10in",
+   "name": "10 inch hub with built-in encoder and air tire",
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/feWTzUwlaRDcE8vm6d80a418c3a15e7e6fdf97b5b08009cb.jpg",
+     "page": "https://eriksen.co.th/product/3852.html?lang=en",
+     "kind": "product"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/FcNp14JBZQw2byIm0b9efea4c0fcc9989c745b5a2708a78d.jpg",
+     "page": "https://eriksen.co.th/product/3852.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/feWTzUwlaRDcE8vm6d80a418c3a15e7e6fdf97b5b08009cb.jpg",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "drive read from the pole count",
+    "figures_are_minimum_or_maximum_guarantees",
+    "top_of_range:V_nom",
+    "top_of_range:P_rated_W",
+    "from_drawing:axle_mm",
+    "tire_type_from_photo",
+    "doubt:T_peak_Nm the page prints the same motor code and torque as for the 6.5 inch wheel",
+    "from_drawing:rim_in",
+    "tire_size_from_photo",
+    "doubt:nominal_in the 85/65-6.5 on the tire works out larger, but tires of that size on file measure 240 to 266 mm"
+   ],
+   "category": "pneumatic",
+   "tire": "85/65-6.5 off-road, air-filled, with a valve",
+   "axle": "M14x1.5",
+   "ip": "IP54",
+   "sensor": "encoder, 14-bit",
+   "brake": "disc mount",
+   "notes": "One of the few robot hubs with a servo encoder inside, an air-filled 10 inch off-road tire and an axle on one side only. The page guarantees at least 18 N·m of peak torque for 24 to 48 V and 300 to 600 W, the same torque as the 6.5 inch wheel. A disc brake can be bolted to the hub. The five wheels of this range cost 89 to 148 US dollars; the page does not say which costs what.",
+   "work_notes": "Page prints the motor code ZM2055A03 for this and for the wide 6.5 inch wheel. Width 67 mm is over the rim flanges, not the tire. The bead seat is 164 mm across, read as a 6.5 inch rim. Air tire read from the valve in the photo; the general text of the page speaks of solid tires.",
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/product/3852.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250529/feWTzUwlaRDcE8vm6d80a418c3a15e7e6fdf97b5b08009cb.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "rim_in": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_peak_Nm": 0,
+    "efficiency_pct": 0,
+    "pole_pairs": 0,
+    "ratio": 0
+   },
+   "specs_extra": [
+    {
+     "key": "rim_width",
+     "value": 67,
+     "unit": "mm",
+     "basis": "over the rim flanges, from the drawing; the tire width is not given",
+     "src": 1
+    },
+    {
+     "key": "rim_outer_diameter",
+     "value": 179,
+     "unit": "mm",
+     "basis": "drawing, over the rim edge",
+     "src": 1
+    }
+   ]
+  }
+ ]
+}

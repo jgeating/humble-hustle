@@ -41,7 +41,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | AMO | 2026-12-22 | 0 | done | amo.at | – | claude-subagent (claude-opus-5-6) |
 | Broadcom | 2026-12-22 | 0 | done | docs.broadcom.com, broadcom.com | – | claude-subagent (claude-opus-5-6) |
 | Canon | 2026-12-22 | 0 | done | canon.jp | – | claude-subagent (claude-opus-5-6) |
-| Celera Motion (Novanta) | 2026-12-22 | 0 | done | a.storyblok.com, inelso.ru, novanta.com | – | claude-subagent (claude-opus-5-6) |
+| Celera Motion (Novanta) | 2026-12-22 | 0 | done | a.storyblok.com, inmoco.co.uk, motiontech.com.au, novanta.com | – | claude-subagent (claude-opus-5-6) |
 | Dynapar | 2026-12-22 | 0 | done | dynapar.com | – | claude-subagent (claude-opus-5-6) |
 | Encoder Products Company | 2026-12-22 | 0 | done | encoder.com | – | claude-subagent (claude-opus-5-6) |
 | HEIDENHAIN | 2026-12-22 | 0 | done | heidenhain.com, heidenhain.de, heidenhain.us | – | claude-subagent (claude-opus-5-6) |

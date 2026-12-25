@@ -1,0 +1,1784 @@
+{
+ "drop": "claude_n_zzz-air_20261225b",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-25",
+ "fills": true,
+ "searched": [
+  "WebSearch, 45 standard and 2 extended queries in English, German, French, Spanish, Italian, Polish, Russian, Korean, Japanese and Chinese: 10 inch hubs by magnet height (45, 50, 60 mm), named scooters (Dualtron, Kaabo, Nami, Teverun, VSETT, Weped, Currus, Laotie, Halo Knight, KuKirin, Navee, Segway, NIU, SmartGyro), motor makers (QS, YMMOTOR, MXUS, Bafang, Ananda, AKM, Risun, Conhis), robots and wheelbarrows with air tires, board kits, theses and owner measurements",
+  "made-in-china.com: 69 product lists (scooter hubs by size, watts, volts and tire; split rim, single shaft, wheelbarrow, robot, trolley, mobility) and the stores of Lunyee, Hongjian, Zenith Motion, Sino-Pan, Mayebikes, Twirl, Found Motor, Hansen, DUNEN, Zishuo; about 150 product pages read",
+  "jyxing.com: product pages 1 to 160",
+  "monorim.at: all three pages of motors, 49 product pages",
+  "mi.com: specification pages of ten scooters",
+  "kukirin.it.com, hubmotor.pages.dev (Nanya), bestsuppliers.com (LMING), vxb.com, scooterworks.com",
+  "GitHub: repository searches for hub motor, hoverboard motor, scooter motor and wheel motor; Openwheel, CemaniHomesteadRobot and four others",
+  "forum.esk8.news 10 inch hub mountain board thread; two vesc-project.com threads; natlandsmyr.com teardown; rage-mechanics.com motor detection guide; Nucular motor table",
+  "Politecnico di Torino scooter thesis; FME Transactions 2025 wheel hub dynamometer paper"
+ ],
+ "blocked": [
+  "ebay.de, ebay.com: the robots file forbids automated access; not read",
+  "china.org.ru: 403",
+  "flipsky.net, yumescooter.com, teewing.com, www.isinwheel.com, circooter.com, angwatt.com, ausom.com, splach.bike, solarscooters.com, apolloscooters.co: 403 on store data",
+  "maytech.cn, e-smartway.com, www.segway.com.au, www.segway.co.nz, kukirin-officiel.com, naveetech.us, ewheel.es: 429",
+  "naveetech.com product catalogue: 403",
+  "www.woolworths.com.au (Kasa T1 Pro 10 inch motor): 403",
+  "dwn.alza.cz manuals: bot check",
+  "repository.its.ac.id theses: 401",
+  "www.ee.iitm.ac.in motor characterisation file: login",
+  "023.cba.mit.edu motor test data: no answer",
+  "haloknight.com, laotiescooter.com, obarter.com: no store data",
+  "not asked, refused before: dualtron.uk, wee-bot.com, digikey.com, alibaba.com, endless-sphere.com, mdpi.com, core.ac.uk"
+ ],
+ "leads": [
+  {
+   "name": "Navee scooter motors, one listed at 30 N·m",
+   "url": "https://naveetech.com/wp-content/uploads/2024/08/Product-Catalogue-EU.pdf",
+   "why_not_ingested": "The maker's catalogue names a rear hub motor with 30 N·m, seen in a search excerpt only; the file refuses us, so the model is not known. Best open lead."
+  },
+  {
+   "name": "Kasa T1 Pro 10 inch motor, 1650 / 2000 W, 32 N·m",
+   "url": "https://www.woolworths.com.au/shop/productdetails/1115491451/10-wheel-hub-motor-1650-2000w-with-tubeless-tyre-kasa-t1pro-electric-scooter",
+   "why_not_ingested": "Search excerpt only; the shop refuses automated reading."
+  },
+  {
+   "name": "KuKirin G3 Pro 30 N·m, G2 Ultra 29 N·m, G2 Master 26 N·m",
+   "url": "https://scooterrank.com/compare/kugoo-kirin-g3-pro-vs-kukirin-g2-max",
+   "why_not_ingested": "From a comparison site that gives no source; not clear if per motor."
+  },
+  {
+   "name": "Kaabo Mantis King GT 38 N·m, Nami Klima Max 40 N·m",
+   "url": "https://freshlycharged.com/products/111/kaabo-mantis-king-gt",
+   "why_not_ingested": "A review site prints one motor torque for a scooter with two motors, without a source or basis."
+  },
+  {
+   "name": "SmartGyro 48V 500W and 800W rear motors (6.5 inch rim)",
+   "url": "https://ewheel.es/en/products/motor-48v-800w-6-5-b50-for-smartgyro-urbanglide-rear",
+   "why_not_ingested": "The shop answered 429."
+  },
+  {
+   "name": "Openwheel 10 inch hub motor on a dynamometer",
+   "url": "https://www.digikey.com/en/maker/blogs/2026/im-reviving-the-openwheel-project",
+   "why_not_ingested": "The author builds a torque stand for it; the site refuses us and excerpts give no torque and no motor name."
+  },
+  {
+   "name": "DUNEN / JYX wheels with 70 to 200 N·m, 1100 to 3500 W",
+   "url": "https://dn-elec.en.made-in-china.com/product/lzCpOhiuZRkI/China-10-Inch-Single-Side-Motor-1100-3500W-60V-IP67.html",
+   "why_not_ingested": "Rim of 253 mm for motorcycle tires, about 16 inch outside. Out of scope, although sold as 10 inch."
+  },
+  {
+   "name": "QS, YMMOTOR 227, Yuehao, LMING and Saiying 10 inch motors, 80 to 220 N·m",
+   "url": "https://wuxiyuehao.en.made-in-china.com/product/KLyrvwOCPpkc/China-QS-10-Inch-Dual-Brushless-Hub-Motor-60V-72V-2000W-150nm-High-Torque-IP66-Ie4-Waterproof-Permanent-Magnet-Motor-for-Electric-Scooter.html",
+   "why_not_ingested": "Same trap: 10 inch is the rim of a moped wheel; the outside size works out at about 16 inch."
+  },
+  {
+   "name": "JYX 9 inch treadmill motor 65 to 80 N·m, and single-arm motor 30 to 90 N·m",
+   "url": "https://www.jyxing.com/aspx/main/product_info.aspx?lan=0&id=75&pid=5",
+   "why_not_ingested": "No tire, rim or outer size on the page."
+  },
+  {
+   "name": "Mayebikes geared 350 W wheel with 10x4.00-6 tire, 4.3 kg, $71",
+   "url": "https://mayebikes.en.made-in-china.com/product/wTMRlpuYhcWq/China-10inch-Electric-Scooter-36V-48V-350W-Hub-Motor-Escooter-Brushless-Geared-Hub-Motor-Single-Shaft-Engine-with-Tubeless-Tire.html",
+   "why_not_ingested": "277 mm outside, over the limit of this list."
+  },
+  {
+   "name": "AMPS off-road wheel WAD0L-15A170D, 15 / 60 N·m, 48 V, $265",
+   "url": "https://708bd24eadb3482a.en.made-in-china.com/product/PzuYIZqOCGcL/China-AMPSTech-Rugged-Off-road-Wheel-Hub-Motor-15Nm-For-Outdoor-Agricultural-Robots.html",
+   "why_not_ingested": "Speed figures give an outside diameter of about 13 inch."
+  },
+  {
+   "name": "Lunyee LYBM-I250-01, 24 V, 60 N·m, 10 inch air tire",
+   "url": "https://lunyee.en.made-in-china.com/product/GgfpkbSDOUhz/China-24V-250W-Hub-Motor-Conversion-Kits-Split-Motor-for-Wheelchair.html",
+   "why_not_ingested": "A brushed gearmotor that a separate wheel bolts to."
+  },
+  {
+   "name": "Segway P65 / P100S (650 W, 1350 W peak) and ZT3 Pro (650 W, 1600 W peak) motors",
+   "url": "https://www.monorim.at/en/engines/957-3473-complete-motor-for-segway-p65-series-p100se-p100su-electric-scooter-maximum-power-1350w.html",
+   "why_not_ingested": "Tires of 10.5 and 11 inch."
+  },
+  {
+   "name": "Hongjian QJ25 1200 W very wide 10 inch wheel",
+   "url": "https://hjelectric.en.made-in-china.com/product/pfjRLZrUqkYx/China-10-Inch-Hub-DC-Brushless-Aluminum-Alloy-Efficiency-Electric-Scooter-Motor.html",
+   "why_not_ingested": "The table is not credible: 0.8 N·m and 80 A."
+  },
+  {
+   "name": "Unnamed 8 inch 36V 350W solid wheel measured by an owner: 3.22 kg, 22.4 rpm/V, 15 pole pairs",
+   "url": "https://forum.vesc-project.com/t/motor-values-in-vesc-tool-2019/690",
+   "why_not_ingested": "Maker unknown, solid tire."
+  },
+  {
+   "name": "Dynamometer for wheel hub motors, 36 N·m peak on a Lunyee TX48 1000 W motor",
+   "url": "https://www.mas.bg.ac.rs/_media/istrazivanje/fme/vol53/1/1_t.d._hong_et_al.pdf",
+   "why_not_ingested": "Maker's curve quoted in a paper; the wheel size of the TX48 is not given."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "marketplaces",
+   "queries": [
+    "made-in-china.com: scooter, split-rim, wheelbarrow, robot and trolley hubs",
+    "stores of ten suppliers"
+   ],
+   "pages_read": 210,
+   "new_records": 10,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Most hubs sold as 10 inch with over 60 N·m have a 10 inch moped rim and measure about 16 inch outside. No 65, 70 or 80 mm magnet motor for a 10 inch tire turned up beyond those on file."
+  },
+  {
+   "space": "makers-asia",
+   "queries": [
+    "jyxing.com pages 1 to 160",
+    "mi.com specifications"
+   ],
+   "pages_read": 170,
+   "new_records": 1,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "JYX is read whole now. One more scooter wheel of about 10 inch, 52 N·m at most."
+  },
+  {
+   "space": "shops",
+   "queries": [
+    "monorim.at motors",
+    "Shopify stores of ten scooter brands"
+   ],
+   "pages_read": 60,
+   "new_records": 9,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Most scooter brand stores refuse automated reading. Shops give watts and price, never torque or weight."
+  },
+  {
+   "space": "testers",
+   "queries": [
+    "owner measurements and teardowns",
+    "GitHub repositories",
+    "theses and papers"
+   ],
+   "pages_read": 20,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": true,
+   "notes": "No new resistance, inductance or temperature test for a named 10 inch motor with an air tire."
+  }
+ ],
+ "records": [
+  {
+   "id": "jyx_10_5_inch_detachable_motor",
+   "vendor": "JYX (Jinyuxing)",
+   "name": "10.5 inch detachable motor",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "60/55-7.5, sold as 10.5 inch",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "OD_mm": 265,
+   "width_mm": 56.3,
+   "axle_width_mm": 166.5,
+   "axle": "M12 ends, 10 mm across flats, 126.5 mm between fork faces",
+   "P_rated_W": 500,
+   "P_peak_W": 1200,
+   "T_peak_Nm": 52,
+   "rpm_rated": 800,
+   "rpm_noload": 1000,
+   "efficiency_pct": 84,
+   "sensor": "Hall",
+   "ip": "IPX6",
+   "brake": "electronic",
+   "price_route": "rfq",
+   "specs_extra": [
+    {
+     "key": "voltage_range",
+     "value": "36-82",
+     "unit": "V",
+     "basis": "maker's table, over all windings",
+     "src": 0
+    },
+    {
+     "key": "peak_torque_range",
+     "value": "30-52",
+     "unit": "N·m",
+     "basis": "maker's table, over all windings",
+     "src": 0
+    },
+    {
+     "key": "rim_width",
+     "value": 42,
+     "unit": "mm",
+     "basis": "maker's table",
+     "src": 0
+    },
+    {
+     "key": "tire_seat_diameter",
+     "value": 190,
+     "unit": "mm",
+     "basis": "maker's table",
+     "src": 0
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://www.jyxing.com/upload/202408/21/202408211639279293.png",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "category_from_photo",
+    "doubt:OD_mm the table says 265 mm, the drawing 260 mm",
+    "doubt:category the page does not say the tire holds air; the size on its sidewall is a tubeless scooter size",
+    "drive_not_stated_by_seller",
+    "from_drawing:width_mm",
+    "tire_size_from_photo",
+    "top_of_range:P_peak_W",
+    "top_of_range:P_rated_W",
+    "top_of_range:T_peak_Nm",
+    "top_of_range:rpm_noload",
+    "top_of_range:rpm_rated"
+   ],
+   "notes": "The strongest scooter wheel in this maker's list with a tire of about 10 inch: 30 to 52 N·m of peak torque, depending on the winding. The motor part comes off the rim, so the tire can be changed without opening the motor. No weight, resistance or rated torque is published.",
+   "work_notes": "Chinese title 10.5寸可拆卸电机. Also offered by DUNEN on a trade portal for $50 to $160 with a 20 piece minimum.",
+   "sources": [
+    {
+     "url": "https://www.jyxing.com/aspx/main/product_info.aspx?lan=0&id=117&pid=5",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.jyxing.com/upload/202408/21/202408211637419918.png",
+     "page": "https://www.jyxing.com/aspx/main/product_info.aspx?lan=0&id=117&pid=5",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.jyxing.com/upload/202408/21/202408211637431793.png",
+     "page": "https://www.jyxing.com/aspx/main/product_info.aspx?lan=0&id=117&pid=5",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.jyxing.com/upload/202408/21/202408211637445856.png",
+     "page": "https://www.jyxing.com/aspx/main/product_info.aspx?lan=0&id=117&pid=5",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "width_mm": 0,
+    "axle_width_mm": 0,
+    "P_rated_W": 0,
+    "P_peak_W": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "efficiency_pct": 0
+   }
+  },
+  {
+   "id": "dunen_far_eagle_h01",
+   "vendor": "DUNEN (Nanjing)",
+   "name": "Far Eagle H01 hub motor",
+   "seller_role": "reseller",
+   "category": "pneumatic",
+   "tire": "10 inch, tubeless, on a 175 mm tire seat",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "OD_mm": 253,
+   "axle_width_mm": 150,
+   "axle": "M12 ends, 10 mm across flats, 112 mm between fork faces",
+   "P_rated_W": 500,
+   "P_peak_W": 1200,
+   "T_peak_Nm": 40,
+   "rpm_rated": 800,
+   "rpm_noload": 1000,
+   "efficiency_pct": 87,
+   "sensor": "Hall",
+   "ip": "IPX6",
+   "brake": "electronic",
+   "price_route": "rfq",
+   "moq": 20,
+   "specs_extra": [
+    {
+     "key": "voltage_range",
+     "value": "36-82",
+     "unit": "V",
+     "basis": "seller's table, over all windings",
+     "src": 0
+    },
+    {
+     "key": "peak_torque_range",
+     "value": "20-40",
+     "unit": "N·m",
+     "basis": "seller's table, over all windings",
+     "src": 0
+    },
+    {
+     "key": "rim_width",
+     "value": 42,
+     "unit": "mm",
+     "basis": "seller's table",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "category_from_photo",
+    "drive_not_stated_by_seller",
+    "maker_unknown",
+    "top_of_range:P_peak_W",
+    "top_of_range:P_rated_W",
+    "top_of_range:T_peak_Nm",
+    "top_of_range:rpm_noload",
+    "top_of_range:rpm_rated"
+   ],
+   "notes": "A 10 inch scooter wheel with a valve in the side of the rim and 20 to 40 N·m of peak torque, depending on the winding. The seller says a partner factory makes it. Price $50 to $160 depending on version, from 20 pieces.",
+   "work_notes": "Valve visible in the second picture. Most of this seller's other wheels carry the exact tables of JYX (Jinyuxing), but this one is not on the JYX site.",
+   "sources": [
+    {
+     "url": "https://dn-elec.en.made-in-china.com/product/MLyUZubTZYVH/China-Far-Eagle-H01-Hub-Motor-200-500W-36V-Ipx6.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00nrtKSwMcyFqY/Far-Eagle-H01-Hub-Motor-200-500W-36V-Ipx6.jpg",
+     "page": "https://dn-elec.en.made-in-china.com/product/MLyUZubTZYVH/China-Far-Eagle-H01-Hub-Motor-200-500W-36V-Ipx6.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00wzQKZYMsLyqU/Far-Eagle-H01-Hub-Motor-200-500W-36V-Ipx6.jpg",
+     "page": "https://dn-elec.en.made-in-china.com/product/MLyUZubTZYVH/China-Far-Eagle-H01-Hub-Motor-200-500W-36V-Ipx6.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00JuTKZLvRAFkU/Far-Eagle-H01-Hub-Motor-200-500W-36V-Ipx6.jpg",
+     "page": "https://dn-elec.en.made-in-china.com/product/MLyUZubTZYVH/China-Far-Eagle-H01-Hub-Motor-200-500W-36V-Ipx6.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "axle_width_mm": 0,
+    "P_rated_W": 0,
+    "P_peak_W": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "efficiency_pct": 0
+   }
+  },
+  {
+   "id": "sinopan_10in_2kw",
+   "vendor": "Sino-Pan",
+   "name": "10 inch 2 kW hub motor with tubeless tire",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "10 inch tubeless",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "P_rated_W": 2000,
+   "T_rated_Nm": 33,
+   "rpm_rated": 1800,
+   "mass_kg": 4.5,
+   "brake": "disc mount",
+   "price_orig": 91.76,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "moq": 2,
+   "price_route": "card",
+   "price_usd": 91.76,
+   "specs_extra": [
+    {
+     "key": "voltage_range",
+     "value": "48-72",
+     "unit": "V",
+     "basis": "seller's table",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "doubt:T_rated_Nm 33 N·m at 1800 rpm would be 6.2 kW, three times the rated power, so it is more likely a peak value",
+    "doubt:rpm_rated the winding and voltage are not given",
+    "drive_not_stated_by_seller",
+    "mass_with_tire_not_stated"
+   ],
+   "notes": "A light 10 inch scooter wheel: 2000 W and 4.5 kg for $92, from two pieces. The 33 N·m is printed as rated torque but does not fit the rated power and speed, so read it as a short peak.",
+   "sources": [
+    {
+     "url": "https://sino-pan.en.made-in-china.com/product/zUhpcTRyXwkW/China-10inch-2kw-Ebike-Motor-DC-Brushless-Hub-Motor-with-Vacuum-Tire-for-Electric-Scooter.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00KtrsHbkzhqoP/10inch-2kw-Ebike-Motor-DC-Brushless-Hub-Motor-with-Vacuum-Tire-for-Electric-Scooter.jpg",
+     "page": "https://sino-pan.en.made-in-china.com/product/zUhpcTRyXwkW/China-10inch-2kw-Ebike-Motor-DC-Brushless-Hub-Motor-with-Vacuum-Tire-for-Electric-Scooter.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00jQpZIKbkAocH/10inch-2kw-Ebike-Motor-DC-Brushless-Hub-Motor-with-Vacuum-Tire-for-Electric-Scooter.jpg",
+     "page": "https://sino-pan.en.made-in-china.com/product/zUhpcTRyXwkW/China-10inch-2kw-Ebike-Motor-DC-Brushless-Hub-Motor-with-Vacuum-Tire-for-Electric-Scooter.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00jQpKPwcsLkoD/10inch-2kw-Ebike-Motor-DC-Brushless-Hub-Motor-with-Vacuum-Tire-for-Electric-Scooter.jpg",
+     "page": "https://sino-pan.en.made-in-china.com/product/zUhpcTRyXwkW/China-10inch-2kw-Ebike-Motor-DC-Brushless-Hub-Motor-with-Vacuum-Tire-for-Electric-Scooter.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "T_rated_Nm": 0,
+    "rpm_rated": 0,
+    "mass_kg": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   }
+  },
+  {
+   "id": "sinopan_10in_1200w_split_drum",
+   "vendor": "Sino-Pan",
+   "name": "10 inch 1200 W split-rim hub motor with drum brake",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10 inch scooter tire on a split rim (sold without it)",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "P_rated_W": 1200,
+   "T_rated_Nm": 25,
+   "rpm_rated": 1300,
+   "I_rated_A": 26,
+   "mass_kg": 3.5,
+   "mass_with_tire": false,
+   "brake": "drum",
+   "price_route": "rfq",
+   "moq": 2,
+   "specs_extra": [
+    {
+     "key": "voltage_range",
+     "value": "36-60",
+     "unit": "V",
+     "basis": "seller's title",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "doubt:T_rated_Nm 25 N·m at 1300 rpm would be 3.4 kW, far above the rated power, so it is more likely a peak value",
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "A 3.5 kg bare hub with a rim in two halves, so the tire goes on without tire irons, and a built-in drum brake. The 25 N·m is printed as rated torque but does not fit the rated power and speed.",
+   "work_notes": "The page asks $420 for one, four times its sister models; not filed as a price.",
+   "sources": [
+    {
+     "url": "https://sino-pan.en.made-in-china.com/product/OYDpSTQVnFhe/China-Ebike-Motor-36V-48V-60V-10-Inch-1200W-Split-Drum-Brake-Brushless-DC-Hub-Motor.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00lELKtuGyVVoa/Ebike-Motor-36V-48V-60V-10-Inch-1200W-Split-Drum-Brake-Brushless-DC-Hub-Motor.jpg",
+     "page": "https://sino-pan.en.made-in-china.com/product/OYDpSTQVnFhe/China-Ebike-Motor-36V-48V-60V-10-Inch-1200W-Split-Drum-Brake-Brushless-DC-Hub-Motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00iQHKtVUGmloa/Ebike-Motor-36V-48V-60V-10-Inch-1200W-Split-Drum-Brake-Brushless-DC-Hub-Motor.jpg",
+     "page": "https://sino-pan.en.made-in-china.com/product/OYDpSTQVnFhe/China-Ebike-Motor-36V-48V-60V-10-Inch-1200W-Split-Drum-Brake-Brushless-DC-Hub-Motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00lELKQvfJJhqT/Ebike-Motor-36V-48V-60V-10-Inch-1200W-Split-Drum-Brake-Brushless-DC-Hub-Motor.jpg",
+     "page": "https://sino-pan.en.made-in-china.com/product/OYDpSTQVnFhe/China-Ebike-Motor-36V-48V-60V-10-Inch-1200W-Split-Drum-Brake-Brushless-DC-Hub-Motor.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "T_rated_Nm": 0,
+    "rpm_rated": 0,
+    "I_rated_A": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "id": "sinopan_10in_wide_1000w",
+   "vendor": "Sino-Pan",
+   "name": "10 inch wide-tire hub motor 350-1000 W",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10 inch wide tire (sold without it)",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "P_rated_W": 1000,
+   "mass_kg": 5,
+   "load_kg": 130,
+   "brake": "disc mount",
+   "price_orig": 70,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "moq": 2,
+   "price_route": "card",
+   "price_usd": 70,
+   "specs_extra": [
+    {
+     "key": "voltage_range",
+     "value": "24-60",
+     "unit": "V",
+     "basis": "seller's table",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "doubt:P_rated_W the title stops at 600 W, the table at 1000 W",
+    "doubt:nominal_in the title says 10 inch, one line of the table 12 inch",
+    "drive_not_stated_by_seller",
+    "top_of_range:P_rated_W"
+   ],
+   "notes": "A bare 10 inch hub for a wide scooter tire, 5 kg and $70 from two pieces. No torque is published.",
+   "sources": [
+    {
+     "url": "https://sino-pan.en.made-in-china.com/product/qgsURvboLGkF/China-10inch-Ebike-Motor-350W400W500W550W600W-Wide-Tire-Hub-Motor-Permanent-Magnet-Brushless-Motor-2200-Rpm-for-Electric-Bicycle.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00kpAjGzJRCacq/10inch-Ebike-Motor-350W400W500W550W600W-Wide-Tire-Hub-Motor-Permanent-Magnet-Brushless-Motor-2200-Rpm-for-Electric-Bicycle.jpg",
+     "page": "https://sino-pan.en.made-in-china.com/product/qgsURvboLGkF/China-10inch-Ebike-Motor-350W400W500W550W600W-Wide-Tire-Hub-Motor-Permanent-Magnet-Brushless-Motor-2200-Rpm-for-Electric-Bicycle.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00kuJjfBmblacq/10inch-Ebike-Motor-350W400W500W550W600W-Wide-Tire-Hub-Motor-Permanent-Magnet-Brushless-Motor-2200-Rpm-for-Electric-Bicycle.jpg",
+     "page": "https://sino-pan.en.made-in-china.com/product/qgsURvboLGkF/China-10inch-Ebike-Motor-350W400W500W550W600W-Wide-Tire-Hub-Motor-Permanent-Magnet-Brushless-Motor-2200-Rpm-for-Electric-Bicycle.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00MgmjRtJWnEob/10inch-Ebike-Motor-350W400W500W550W600W-Wide-Tire-Hub-Motor-Permanent-Magnet-Brushless-Motor-2200-Rpm-for-Electric-Bicycle.jpg",
+     "page": "https://sino-pan.en.made-in-china.com/product/qgsURvboLGkF/China-10inch-Ebike-Motor-350W400W500W550W600W-Wide-Tire-Hub-Motor-Permanent-Magnet-Brushless-Motor-2200-Rpm-for-Electric-Bicycle.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "load_kg": 0,
+    "mass_kg": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   }
+  },
+  {
+   "id": "hongjian_kdh_m4_021",
+   "vendor": "Hongjian (Anhui)",
+   "name": "KDH-M4-021 10 inch 48V 500W hub motor",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10 inch air tire of the Kugoo M4 type (sold without it)",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "V_nom": 48,
+   "P_rated_W": 500,
+   "mass_kg": 2.95,
+   "mass_with_tire": false,
+   "axle": "180 mm \"shaft distance\" in the table",
+   "axle_width_mm": 180,
+   "brake": "disc mount",
+   "price_orig": 33.94,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "moq": 2,
+   "price_route": "card",
+   "price_usd": 33.94,
+   "specs_extra": [
+    {
+     "key": "size_with_tire",
+     "value": "263 x 73",
+     "unit": "mm",
+     "basis": "seller's table; the pictures show the motor without a tire",
+     "src": 0
+    },
+    {
+     "key": "other_versions",
+     "value": "800 and 1000",
+     "unit": "W",
+     "basis": "seller's table, same weight and size printed",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "doubt:axle_width_mm the table says shaft distance, which may mean the length of the axle or the space in the fork",
+    "doubt:brake the title says disc brake, the table electronic brake",
+    "doubt:tire the scooter model is read from the part number",
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "One of the cheapest bare 10 inch scooter hubs: $34 from two pieces, 2.95 kg, with 800 W and 1000 W versions offered. No torque is published.",
+   "sources": [
+    {
+     "url": "https://hjelectric.en.made-in-china.com/product/KAlrLeMoCVpq/China-10-Inch-48V-500W-Hub-Motor-Disc-Brake-Replacement-Electric-Scooter-Motor.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00pTAvobwtrJrc/10-Inch-48V-500W-Hub-Motor-Disc-Brake-Replacement-Electric-Scooter-Motor.jpg",
+     "page": "https://hjelectric.en.made-in-china.com/product/KAlrLeMoCVpq/China-10-Inch-48V-500W-Hub-Motor-Disc-Brake-Replacement-Electric-Scooter-Motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00ramBksdISAgq/10-Inch-48V-500W-Hub-Motor-Disc-Brake-Replacement-Electric-Scooter-Motor.jpg",
+     "page": "https://hjelectric.en.made-in-china.com/product/KAlrLeMoCVpq/China-10-Inch-48V-500W-Hub-Motor-Disc-Brake-Replacement-Electric-Scooter-Motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00pEmCowJMpArq/10-Inch-48V-500W-Hub-Motor-Disc-Brake-Replacement-Electric-Scooter-Motor.jpg",
+     "page": "https://hjelectric.en.made-in-china.com/product/KAlrLeMoCVpq/China-10-Inch-48V-500W-Hub-Motor-Disc-Brake-Replacement-Electric-Scooter-Motor.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "axle_width_mm": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "mass_kg": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   }
+  },
+  {
+   "id": "hongjian_kdh_02_090",
+   "vendor": "Hongjian (Anhui)",
+   "name": "KDH-02-090 10 inch 48V 800W hub motor with off-road tire",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "80/65-6 off-road",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "OD_mm": 263,
+   "width_mm": 73,
+   "rim_in": 6,
+   "V_nom": 48,
+   "P_rated_W": 800,
+   "mass_kg": 4.44,
+   "mass_with_tire": true,
+   "axle": "180 mm \"shaft distance\" in the table",
+   "axle_width_mm": 180,
+   "brake": "electronic",
+   "price_route": "rfq",
+   "moq": 50,
+   "flags": [
+    "doubt:P_rated_W the motor in the picture is stamped 48V 500W",
+    "doubt:axle_width_mm the table says shaft distance, which may mean the length of the axle or the space in the fork",
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "Rear wheel of a folding scooter with an 80/65-6 off-road tire: 4.44 kg complete. The page says 800 W, the motor in the picture is stamped 500 W. Sold from 50 pieces at $44 each.",
+   "sources": [
+    {
+     "url": "https://hjelectric.en.made-in-china.com/product/VtHUYEKOgcRo/China-Rear-Wheel-Hub-Motor-Foldable-E-Scooter-Spare-Part-Electric-Scooter-Motor.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00UEmvLdsIfJgz/Rear-Wheel-Hub-Motor-Foldable-E-Scooter-Spare-Part-Electric-Scooter-Motor.jpg",
+     "page": "https://hjelectric.en.made-in-china.com/product/VtHUYEKOgcRo/China-Rear-Wheel-Hub-Motor-Foldable-E-Scooter-Spare-Part-Electric-Scooter-Motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00pQJvLYKtYArg/Rear-Wheel-Hub-Motor-Foldable-E-Scooter-Spare-Part-Electric-Scooter-Motor.jpg",
+     "page": "https://hjelectric.en.made-in-china.com/product/VtHUYEKOgcRo/China-Rear-Wheel-Hub-Motor-Foldable-E-Scooter-Spare-Part-Electric-Scooter-Motor.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "width_mm": 0,
+    "rim_in": 0,
+    "axle_width_mm": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "id": "hongjian_kdh_max_046",
+   "vendor": "Hongjian (Anhui)",
+   "name": "KDH-MAX-046 350W hub motor for the Ninebot Max G30",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "10 inch tubeless",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "OD_mm": 250,
+   "width_mm": 58,
+   "V_nom": 48,
+   "P_rated_W": 350,
+   "mass_kg": 3.9,
+   "mass_with_tire": true,
+   "axle_width_mm": 165,
+   "brake": "drum",
+   "price_route": "rfq",
+   "moq": 50,
+   "flags": [
+    "category_from_photo",
+    "doubt:V_nom the scooter it fits runs at 36 V",
+    "doubt:brake the title says drum brake, the table hydraulic",
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "A copy of the rear wheel of the Ninebot Max G30, with the valve in the side cover: 3.9 kg with its tire. Sold from 50 pieces at $44 each.",
+   "sources": [
+    {
+     "url": "https://hjelectric.en.made-in-china.com/product/UGDpkIBjZWRw/China-35owbrushless-Hub-Drum-Brake-Tire-Maxg30-Compatible-Electric-Scooter-Motor.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00rTmvKodJwAzf/35owbrushless-Hub-Drum-Brake-Tire-Maxg30-Compatible-Electric-Scooter-Motor.jpg",
+     "page": "https://hjelectric.en.made-in-china.com/product/UGDpkIBjZWRw/China-35owbrushless-Hub-Drum-Brake-Tire-Maxg30-Compatible-Electric-Scooter-Motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00pQAvZSdrlmzR/35owbrushless-Hub-Drum-Brake-Tire-Maxg30-Compatible-Electric-Scooter-Motor.jpg",
+     "page": "https://hjelectric.en.made-in-china.com/product/UGDpkIBjZWRw/China-35owbrushless-Hub-Drum-Brake-Tire-Maxg30-Compatible-Electric-Scooter-Motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00HtAesGwIEJuf/35owbrushless-Hub-Drum-Brake-Tire-Maxg30-Compatible-Electric-Scooter-Motor.jpg",
+     "page": "https://hjelectric.en.made-in-china.com/product/UGDpkIBjZWRw/China-35owbrushless-Hub-Drum-Brake-Tire-Maxg30-Compatible-Electric-Scooter-Motor.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "width_mm": 0,
+    "axle_width_mm": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "id": "zenith_10blng106",
+   "vendor": "Zenith Motion Tech",
+   "name": "10BLNG106 10 inch single-sided hub motor",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "10x2.125, air-filled",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "single_sided",
+   "nominal_in": 10,
+   "P_rated_W": 350,
+   "T_peak_Nm": 35,
+   "mass_kg": 3.5,
+   "ip": "IP54",
+   "brake": "disc mount",
+   "price_orig": 70,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "moq": 2,
+   "price_route": "card",
+   "price_usd": 70,
+   "specs_extra": [
+    {
+     "key": "voltage_options",
+     "value": "24, 36 or 48",
+     "unit": "V",
+     "basis": "seller's table",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "category_from_photo",
+    "doubt:P_rated_W the title says 72 V and 2000 W, the table 250 to 350 W",
+    "drive_not_stated_by_seller",
+    "mass_with_tire_not_stated",
+    "tire_size_from_photo",
+    "top_of_range:P_rated_W",
+    "voltage_from_photo"
+   ],
+   "notes": "A light 10 inch wheel held from one side: 35 N·m at most and 3.5 kg, $70 from two pieces. The title promises 72 V and 2000 W, but the table lists 24 to 48 V and 250 to 350 W; the table is used here.",
+   "sources": [
+    {
+     "url": "https://zenith-motion-tech.en.made-in-china.com/product/cTNpfZtbgBYa/China-10-Inch-High-Torque-Wheel-Hub-Motor-72V-2000W-Brushless-DC-Motor-for-off-Road-E-Scooters.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00YrRvSOnEOUzg/10-Inch-High-Torque-Wheel-Hub-Motor-72V-2000W-Brushless-DC-Motor-for-off-Road-E-Scooters.jpg",
+     "page": "https://zenith-motion-tech.en.made-in-china.com/product/cTNpfZtbgBYa/China-10-Inch-High-Torque-Wheel-Hub-Motor-72V-2000W-Brushless-DC-Motor-for-off-Road-E-Scooters.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00zpYvKtyIVUrg/10-Inch-High-Torque-Wheel-Hub-Motor-72V-2000W-Brushless-DC-Motor-for-off-Road-E-Scooters.jpg",
+     "page": "https://zenith-motion-tech.en.made-in-china.com/product/cTNpfZtbgBYa/China-10-Inch-High-Torque-Wheel-Hub-Motor-72V-2000W-Brushless-DC-Motor-for-off-Road-E-Scooters.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00rzUvjuFCJRpg/10-Inch-High-Torque-Wheel-Hub-Motor-72V-2000W-Brushless-DC-Motor-for-off-Road-E-Scooters.jpg",
+     "page": "https://zenith-motion-tech.en.made-in-china.com/product/cTNpfZtbgBYa/China-10-Inch-High-Torque-Wheel-Hub-Motor-72V-2000W-Brushless-DC-Motor-for-off-Road-E-Scooters.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "T_peak_Nm": 0,
+    "mass_kg": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "V_nom": 0
+   },
+   "V_nom": 36
+  },
+  {
+   "id": "kxott_ksb10",
+   "vendor": "KXOTT (Ningbo Zishuo)",
+   "name": "KSB10 10 inch 48-72V hub motor",
+   "seller_role": "reseller",
+   "category": "bare",
+   "tire": "wide 10 inch tire (sold without it)",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "P_rated_W": 1500,
+   "rpm_noload": 1600,
+   "mass_kg": 4,
+   "mass_with_tire": false,
+   "brake": "disc mount",
+   "price_orig": 227,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "price_usd": 227,
+   "specs_extra": [
+    {
+     "key": "voltage_range",
+     "value": "48-72",
+     "unit": "V",
+     "basis": "seller's table",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "doubt:mass_kg another seller gives 4.5 kg for the same pictured motor",
+    "doubt:tire the page says inflate-free tire, but the pictures show a bare wide rim with a valve hole",
+    "drive_not_stated_by_seller",
+    "maker_unknown",
+    "top_of_range:rpm_noload"
+   ],
+   "notes": "A bare wide-rim 10 inch hub offered for self-balancing boards and scooters: 1500 W at 48 or 72 V and 4 kg, one piece for $227. A second seller shows the same motor as 48 V, 1200 W and 4.5 kg.",
+   "work_notes": "The page prints 125 mm as diameter with tire, which cannot be right. Second seller: JISUN, Guangzhou, $50 to $70 for one.",
+   "sources": [
+    {
+     "url": "https://zishuo-motor.en.made-in-china.com/product/VxnRkeDjhBhu/China-10-Inch-Skb10-48-72V-Smart-One-Wheels-Hovershoes-Hoverboards-Self-Balancing-Electric-Scooter-Skateboards-Motor.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00rhUoYDCjCAbP/10-Inch-Skb10-48-72V-Smart-One-Wheels-Hovershoes-Hoverboards-Self-Balancing-Electric-Scooter-Skateboards-Motor.jpg",
+     "page": "https://zishuo-motor.en.made-in-china.com/product/VxnRkeDjhBhu/China-10-Inch-Skb10-48-72V-Smart-One-Wheels-Hovershoes-Hoverboards-Self-Balancing-Electric-Scooter-Skateboards-Motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00uVfoYcvdEJkL/10-Inch-Skb10-48-72V-Smart-One-Wheels-Hovershoes-Hoverboards-Self-Balancing-Electric-Scooter-Skateboards-Motor.jpg",
+     "page": "https://zishuo-motor.en.made-in-china.com/product/VxnRkeDjhBhu/China-10-Inch-Skb10-48-72V-Smart-One-Wheels-Hovershoes-Hoverboards-Self-Balancing-Electric-Scooter-Skateboards-Motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00rWYoRSeICAcH/10-Inch-Skb10-48-72V-Smart-One-Wheels-Hovershoes-Hoverboards-Self-Balancing-Electric-Scooter-Skateboards-Motor.jpg",
+     "page": "https://zishuo-motor.en.made-in-china.com/product/VxnRkeDjhBhu/China-10-Inch-Skb10-48-72V-Smart-One-Wheels-Hovershoes-Hoverboards-Self-Balancing-Electric-Scooter-Skateboards-Motor.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "rpm_noload": 0,
+    "mass_kg": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   }
+  },
+  {
+   "id": "lunyee_ly10f_48v_500w",
+   "vendor": "Lunyee",
+   "name": "LY10F fat tire 48V 500W",
+   "family": "LY10",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "150 mm wide tubeless road tire",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "width_mm": 150,
+   "V_nom": 48,
+   "P_rated_W": 500,
+   "lamination_mm": 0.35,
+   "axle": "195 mm between fork faces",
+   "brake": "disc mount",
+   "price_orig": 120,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "price_usd": 120,
+   "specs_extra": [
+    {
+     "key": "top_speed",
+     "value": 35,
+     "unit": "km/h",
+     "basis": "maker's page",
+     "src": 0
+    },
+    {
+     "key": "magnet_grade",
+     "value": "38H",
+     "unit": "",
+     "basis": "maker's page",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "category_from_photo",
+    "doubt:nominal_in no outside diameter is given; tires this wide are often larger than 10 inch",
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "A very wide wheel sold as 10 inch, 150 mm across the tubeless tire, for small fat-tire scooters. Magnets of grade 38H and 0.35 mm steel sheets are named. Torque and outside diameter are not given; the table prints 8 kg without saying what it covers.",
+   "work_notes": "Valve visible in the pictures. Lamination from the grade name DW350.",
+   "sources": [
+    {
+     "url": "https://lunyee.en.made-in-china.com/product/UOKALmXrhFRu/China-10-Inch-Fat-Tyre-Hub-Motor-48V-500W-Electric-Hub-Motor-for-Citycoco.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00QtykAiePCMuI/10-Inch-Fat-Tyre-Hub-Motor-48V-500W-Electric-Hub-Motor-for-Citycoco.jpg",
+     "page": "https://lunyee.en.made-in-china.com/product/UOKALmXrhFRu/China-10-Inch-Fat-Tyre-Hub-Motor-48V-500W-Electric-Hub-Motor-for-Citycoco.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00QTOoweCabMzL/10-Inch-Fat-Tyre-Hub-Motor-48V-500W-Electric-Hub-Motor-for-Citycoco.jpg",
+     "page": "https://lunyee.en.made-in-china.com/product/UOKALmXrhFRu/China-10-Inch-Fat-Tyre-Hub-Motor-48V-500W-Electric-Hub-Motor-for-Citycoco.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00TQFqmNeslMpI/10-Inch-Fat-Tyre-Hub-Motor-48V-500W-Electric-Hub-Motor-for-Citycoco.jpg",
+     "page": "https://lunyee.en.made-in-china.com/product/UOKALmXrhFRu/China-10-Inch-Fat-Tyre-Hub-Motor-48V-500W-Electric-Hub-Motor-for-Citycoco.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "width_mm": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "lamination_mm": 0,
+    "price_usd": 0,
+    "price_orig": 0
+   }
+  },
+  {
+   "id": "monorim_shop_48v_1000w_10in",
+   "vendor": "Monorim shop",
+   "name": "48V 500W motor, 1000 W peak, for Max G2, G65 and G30",
+   "seller_role": "reseller",
+   "category": "pneumatic",
+   "tire": "10x2.70-6.5 tubeless",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "V_nom": 48,
+   "P_rated_W": 500,
+   "P_peak_W": 1000,
+   "brake": "disc mount",
+   "price_orig": 310,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "flags": [
+    "category_from_photo",
+    "drive_not_stated_by_seller",
+    "maker_unknown",
+    "price_includes_tax",
+    "tire_size_from_photo"
+   ],
+   "notes": "An upgrade wheel for Segway and Ninebot Max scooters that runs at 36 or 48 V. The Hall sensor wires have to be changed over. No torque or weight is published.",
+   "sources": [
+    {
+     "url": "https://www.monorim.at/en/engines/1101-3730-motor-48v-500w-to-1000w-power-for-segway-max-g2-segway-max-g65-ninebot-max-g30.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.monorim.at/7500-large_default/motor-48v-500w-to-1000w-power-for-segway-max-g2-segway-max-g65-ninebot-max-g30.jpg",
+     "page": "https://www.monorim.at/en/engines/1101-3730-motor-48v-500w-to-1000w-power-for-segway-max-g2-segway-max-g65-ninebot-max-g30.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/7501-large_default/motor-48v-500w-to-1000w-power-for-segway-max-g2-segway-max-g65-ninebot-max-g30.jpg",
+     "page": "https://www.monorim.at/en/engines/1101-3730-motor-48v-500w-to-1000w-power-for-segway-max-g2-segway-max-g65-ninebot-max-g30.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/7502-large_default/motor-48v-500w-to-1000w-power-for-segway-max-g2-segway-max-g65-ninebot-max-g30.jpg",
+     "page": "https://www.monorim.at/en/engines/1101-3730-motor-48v-500w-to-1000w-power-for-segway-max-g2-segway-max-g65-ninebot-max-g30.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "P_peak_W": 0,
+    "price_orig": 0,
+    "rim_in": 0
+   },
+   "rim_in": 6.5
+  },
+  {
+   "id": "monorim_shop_48v_1200w_offroad",
+   "vendor": "Monorim shop",
+   "name": "48V 800W motor, 1200 W peak, all-terrain tire",
+   "seller_role": "reseller",
+   "category": "pneumatic",
+   "tire": "10x2.75-6.5 all-terrain",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "V_nom": 48,
+   "P_rated_W": 800,
+   "P_peak_W": 1200,
+   "brake": "disc mount",
+   "price_orig": 360,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "flags": [
+    "category_from_photo",
+    "drive_not_stated_by_seller",
+    "maker_unknown",
+    "price_includes_tax",
+    "tire_size_from_photo"
+   ],
+   "notes": "A wheel for the two-motor SmartGyro Crossover, 800 W steady and 1200 W at most, with a split rim. The same motor is sold with a street tire for €340.",
+   "sources": [
+    {
+     "url": "https://www.monorim.at/en/engines/1103-3732-motor-48v-800w-to-1200w-power-with-all-terrain-tire-for-smartgyro-crossover-dual.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.monorim.at/7508-large_default/motor-48v-800w-to-1200w-power-with-all-terrain-tire-for-smartgyro-crossover-dual.jpg",
+     "page": "https://www.monorim.at/en/engines/1103-3732-motor-48v-800w-to-1200w-power-with-all-terrain-tire-for-smartgyro-crossover-dual.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/7510-large_default/motor-48v-800w-to-1200w-power-with-all-terrain-tire-for-smartgyro-crossover-dual.jpg",
+     "page": "https://www.monorim.at/en/engines/1103-3732-motor-48v-800w-to-1200w-power-with-all-terrain-tire-for-smartgyro-crossover-dual.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "P_peak_W": 0,
+    "price_orig": 0,
+    "rim_in": 0
+   },
+   "rim_in": 6.5
+  },
+  {
+   "id": "monorim_shop_offroad_48v_1000w",
+   "vendor": "Monorim shop",
+   "name": "Off-road motor 48V 1000W",
+   "seller_role": "reseller",
+   "category": "pneumatic",
+   "tire": "255x80 off-road",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "V_nom": 48,
+   "P_rated_W": 1000,
+   "brake": "disc mount",
+   "price_orig": 228,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "flags": [
+    "category_from_photo",
+    "drive_not_stated_by_seller",
+    "maker_unknown",
+    "price_includes_tax",
+    "tire_size_from_photo"
+   ],
+   "notes": "A scooter wheel with a knobby 255x80 tire and a disc brake flange, also sold as 1200 W. The shop gives no torque or weight.",
+   "sources": [
+    {
+     "url": "https://www.monorim.at/en/engines/2041-5081-off-road-motor-48v-1000w-1200w-compatible-disc-brake-high-quality.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.monorim.at/12725-large_default/off-road-motor-48v-1000w-1200w-compatible-disc-brake-high-quality.jpg",
+     "page": "https://www.monorim.at/en/engines/2041-5081-off-road-motor-48v-1000w-1200w-compatible-disc-brake-high-quality.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/12721-large_default/off-road-motor-48v-1000w-1200w-compatible-disc-brake-high-quality.jpg",
+     "page": "https://www.monorim.at/en/engines/2041-5081-off-road-motor-48v-1000w-1200w-compatible-disc-brake-high-quality.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/12722-large_default/off-road-motor-48v-1000w-1200w-compatible-disc-brake-high-quality.jpg",
+     "page": "https://www.monorim.at/en/engines/2041-5081-off-road-motor-48v-1000w-1200w-compatible-disc-brake-high-quality.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "price_orig": 0,
+    "nominal_in": 0
+   },
+   "nominal_in": 10
+  },
+  {
+   "id": "monorim_500w_max_g2_air",
+   "vendor": "Monorim",
+   "name": "500 W motor for Segway Max G2, air tire",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "10 inch air tire",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "P_rated_W": 500,
+   "price_orig": 268,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "flags": [
+    "doubt:nominal_in read from the scooter it fits",
+    "drive_not_stated_by_seller",
+    "price_includes_tax"
+   ],
+   "notes": "Monorim's 500 W replacement for the Segway Max G2 with an air tire. A version with a solid tire costs €220.",
+   "sources": [
+    {
+     "url": "https://www.monorim.at/en/engines/1739-monorim-500w-motor-segway-max-g2-air-tire-spare-parts-accessories.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.monorim.at/10724-large_default/monorim-500w-motor-segway-max-g2-air-tire-spare-parts-accessories.jpg",
+     "page": "https://www.monorim.at/en/engines/1739-monorim-500w-motor-segway-max-g2-air-tire-spare-parts-accessories.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/10725-large_default/monorim-500w-motor-segway-max-g2-air-tire-spare-parts-accessories.jpg",
+     "page": "https://www.monorim.at/en/engines/1739-monorim-500w-motor-segway-max-g2-air-tire-spare-parts-accessories.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "price_orig": 0
+   }
+  },
+  {
+   "id": "monorim_u5_air_2",
+   "vendor": "Monorim",
+   "name": "U5 Air 2.0 48V 500W motor, tire with tube",
+   "family": "U5",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "air tire with inner tube, size not stated",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "V_nom": 48,
+   "P_rated_W": 500,
+   "price_orig": 282.2,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "flags": [
+    "doubt:tire the size is not on the page",
+    "drive_not_stated_by_seller",
+    "price_includes_tax"
+   ],
+   "notes": "An upgrade wheel for Xiaomi and Ninebot Max scooters that also runs on their 36 V electronics. The shop says 65 km/h with a 48 V controller and battery.",
+   "sources": [
+    {
+     "url": "https://www.monorim.at/en/engines/679-1975-monorim-48v-u5-air-20-500w-motor-tire-with-inner-tube.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.monorim.at/4936-large_default/monorim-48v-u5-air-20-500w-motor-tire-with-inner-tube.jpg",
+     "page": "https://www.monorim.at/en/engines/679-1975-monorim-48v-u5-air-20-500w-motor-tire-with-inner-tube.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/9253-large_default/monorim-48v-u5-air-20-500w-motor-tire-with-inner-tube.jpg",
+     "page": "https://www.monorim.at/en/engines/679-1975-monorim-48v-u5-air-20-500w-motor-tire-with-inner-tube.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/9254-large_default/monorim-48v-u5-air-20-500w-motor-tire-with-inner-tube.jpg",
+     "page": "https://www.monorim.at/en/engines/679-1975-monorim-48v-u5-air-20-500w-motor-tire-with-inner-tube.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "price_orig": 0
+   }
+  },
+  {
+   "id": "xiaomi_4_ultra_rear",
+   "vendor": "Xiaomi",
+   "name": "Electric Scooter 4 Ultra rear motor",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "10 inch DuraGel: tubeless, air-filled, self-sealing gel layer",
+   "drive": "direct",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "P_rated_W": 500,
+   "P_peak_W": 940,
+   "price_orig": 269,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "flags": [
+    "drive_from_photo",
+    "price_includes_tax"
+   ],
+   "notes": "Rear wheel of the Xiaomi 4 Ultra, also used by the Navee S65. The tire is tubeless and holds air at about 3 bar; a gel layer inside seals small punctures. The motor is marked as direct drive. The motor alone, without a tire, costs €184.",
+   "sources": [
+    {
+     "url": "https://www.monorim.at/en/engines/1539-motor-for-xiaomi-electric-scooter-4-ultra-navee-s65-nordic-version-or-similar-rated-500w-940w-peak.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.mi.com/global/product/xiaomi-electric-scooter-4-ultra/specs/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.monorim.at/9540-large_default/motor-for-xiaomi-electric-scooter-4-ultra-navee-s65-nordic-version-or-similar-rated-500w-940w-peak.jpg",
+     "page": "https://www.monorim.at/en/engines/1539-motor-for-xiaomi-electric-scooter-4-ultra-navee-s65-nordic-version-or-similar-rated-500w-940w-peak.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "P_rated_W": 1,
+    "P_peak_W": 1,
+    "price_orig": 0
+   },
+   "ratio": 1
+  },
+  {
+   "id": "xiaomi_4_pro_2nd_gen",
+   "vendor": "Xiaomi",
+   "name": "Electric Scooter 4 Pro (2nd Gen) motor",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10 inch tubeless (sold without it)",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "P_rated_W": 400,
+   "P_peak_W": 1000,
+   "mass_with_tire": false,
+   "price_orig": 188,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "flags": [
+    "drive_not_stated_by_seller",
+    "price_includes_tax",
+    "voltage_from_photo"
+   ],
+   "notes": "Motor of the second Xiaomi 4 Pro, sold bare for a 10 inch tubeless tire: 400 W steady and 1000 W at most. With its tire it costs €280.",
+   "sources": [
+    {
+     "url": "https://www.monorim.at/en/engines/1470-motor-without-tire-for-xiaomi-scooter-4-pro-2nd-second-generation-parts-and-accessories.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.mi.com/global/xiaomi-electric-scooter-4-pro-2nd-gen/specs",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.monorim.at/8997-large_default/motor-without-tire-for-xiaomi-scooter-4-pro-2nd-second-generation-parts-and-accessories.jpg",
+     "page": "https://www.monorim.at/en/engines/1470-motor-without-tire-for-xiaomi-scooter-4-pro-2nd-second-generation-parts-and-accessories.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/8998-large_default/motor-without-tire-for-xiaomi-scooter-4-pro-2nd-second-generation-parts-and-accessories.jpg",
+     "page": "https://www.monorim.at/en/engines/1470-motor-without-tire-for-xiaomi-scooter-4-pro-2nd-second-generation-parts-and-accessories.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/8999-large_default/motor-without-tire-for-xiaomi-scooter-4-pro-2nd-second-generation-parts-and-accessories.jpg",
+     "page": "https://www.monorim.at/en/engines/1470-motor-without-tire-for-xiaomi-scooter-4-pro-2nd-second-generation-parts-and-accessories.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "P_rated_W": 1,
+    "P_peak_W": 1,
+    "price_orig": 0,
+    "V_nom": 0
+   },
+   "V_nom": 48
+  },
+  {
+   "id": "xiaomi_scooter_4",
+   "vendor": "Xiaomi",
+   "name": "Electric Scooter 4 motor",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10 inch tubeless (sold without it)",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "P_rated_W": 300,
+   "P_peak_W": 600,
+   "mass_with_tire": false,
+   "price_orig": 164,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "flags": [
+    "drive_not_stated_by_seller",
+    "price_includes_tax",
+    "voltage_from_photo"
+   ],
+   "notes": "Front motor of the Xiaomi Electric Scooter 4, sold bare for a 10 inch tubeless tire: 300 W steady and 600 W at most. With its tire it costs €220.",
+   "sources": [
+    {
+     "url": "https://www.monorim.at/en/engines/1472-motor-without-tire-for-xiaomi-scooter-4-parts-and-accessories.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.mi.com/global/product/xiaomi-electric-scooter-4/specs/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.monorim.at/en/engines/1270-front-motor-for-xiaomi-electric-scooter-4.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.monorim.at/9000-large_default/motor-without-tire-for-xiaomi-scooter-4-parts-and-accessories.jpg",
+     "page": "https://www.monorim.at/en/engines/1472-motor-without-tire-for-xiaomi-scooter-4-parts-and-accessories.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/9001-large_default/motor-without-tire-for-xiaomi-scooter-4-parts-and-accessories.jpg",
+     "page": "https://www.monorim.at/en/engines/1472-motor-without-tire-for-xiaomi-scooter-4-parts-and-accessories.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/9002-large_default/motor-without-tire-for-xiaomi-scooter-4-parts-and-accessories.jpg",
+     "page": "https://www.monorim.at/en/engines/1472-motor-without-tire-for-xiaomi-scooter-4-parts-and-accessories.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 1,
+    "P_rated_W": 2,
+    "P_peak_W": 2,
+    "price_orig": 0,
+    "V_nom": 0
+   },
+   "V_nom": 36
+  },
+  {
+   "id": "monorim_shop_48v_500w_kugoo_m4",
+   "vendor": "Monorim shop",
+   "name": "48V 500W rear motor for Kugoo M4",
+   "seller_role": "reseller",
+   "category": "bare",
+   "tire": "10 inch air tire (sold without it)",
+   "drive": "unknown",
+   "country": "CN",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "V_nom": 48,
+   "P_rated_W": 500,
+   "P_peak_W": 800,
+   "mass_with_tire": false,
+   "brake": "disc mount",
+   "price_orig": 220,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "flags": [
+    "doubt:nominal_in read from the scooter it fits",
+    "drive_not_stated_by_seller",
+    "maker_unknown",
+    "price_includes_tax"
+   ],
+   "notes": "Bare rear hub that fits the Kugoo M4 and the Ovex Z1 Plus. The shop limits it to 500 W steady and 800 W at most. No torque or weight is published.",
+   "sources": [
+    {
+     "url": "https://www.monorim.at/en/engines/780-48v-500w-rear-motor-for-kugoo-m4-ovex-z1-plus-or-other-models-adaptive-generic-engine.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.monorim.at/5684-large_default/48v-500w-rear-motor-for-kugoo-m4-ovex-z1-plus-or-other-models-adaptive-generic-engine.jpg",
+     "page": "https://www.monorim.at/en/engines/780-48v-500w-rear-motor-for-kugoo-m4-ovex-z1-plus-or-other-models-adaptive-generic-engine.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/5685-large_default/48v-500w-rear-motor-for-kugoo-m4-ovex-z1-plus-or-other-models-adaptive-generic-engine.jpg",
+     "page": "https://www.monorim.at/en/engines/780-48v-500w-rear-motor-for-kugoo-m4-ovex-z1-plus-or-other-models-adaptive-generic-engine.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/5686-large_default/48v-500w-rear-motor-for-kugoo-m4-ovex-z1-plus-or-other-models-adaptive-generic-engine.jpg",
+     "page": "https://www.monorim.at/en/engines/780-48v-500w-rear-motor-for-kugoo-m4-ovex-z1-plus-or-other-models-adaptive-generic-engine.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "P_peak_W": 0,
+    "price_orig": 0,
+    "rim_in": 0
+   },
+   "rim_in": 6,
+   "sensor": "Hall, 120 degrees"
+  },
+  {
+   "id": "lunyee_ly10_35h_1500w_disc",
+   "vendor": "Lunyee",
+   "name": "LY10 1500W 35 mm magnets, disc brake",
+   "category": "pneumatic",
+   "flags": [
+    "doubt:price_usd the page is for model LY10-J04, matched by power, torque, voltage and speed"
+   ],
+   "axle": "126 mm between fork faces",
+   "price_orig": 89,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "price_usd": 89,
+   "sources": [
+    {
+     "url": "https://lunyee.en.made-in-china.com/product/AJqpzIlEVshY/China-10-Inch-off-Road-Vacuum-Tyre-1500W-60V-Electric-Sccoter-Hub-Motor.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00nvIkQLirJTqD/10-Inch-off-Road-Vacuum-Tyre-1500W-60V-Electric-Sccoter-Hub-Motor.jpg",
+     "page": "https://lunyee.en.made-in-china.com/product/AJqpzIlEVshY/China-10-Inch-off-Road-Vacuum-Tyre-1500W-60V-Electric-Sccoter-Hub-Motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00OvHkQbVJnEcL/10-Inch-off-Road-Vacuum-Tyre-1500W-60V-Electric-Sccoter-Hub-Motor.jpg",
+     "page": "https://lunyee.en.made-in-china.com/product/AJqpzIlEVshY/China-10-Inch-off-Road-Vacuum-Tyre-1500W-60V-Electric-Sccoter-Hub-Motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00yMHqTZWGgQkI/10-Inch-off-Road-Vacuum-Tyre-1500W-60V-Electric-Sccoter-Hub-Motor.jpg",
+     "page": "https://lunyee.en.made-in-china.com/product/AJqpzIlEVshY/China-10-Inch-off-Road-Vacuum-Tyre-1500W-60V-Electric-Sccoter-Hub-Motor.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   }
+  },
+  {
+   "id": "lunyee_ly10_30h_1200w_split",
+   "vendor": "Lunyee",
+   "name": "LY10 1200W split rim 30 mm magnets",
+   "category": "pneumatic",
+   "flags": [
+    "doubt:axle the page is for model LY10-J03, matched by power, torque and split rim"
+   ],
+   "axle": "112 mm between fork faces",
+   "sources": [
+    {
+     "url": "https://lunyee.en.made-in-china.com/product/umqRdHiDfjhs/China-48V-60V-1200W-Electric-Scooter-Hub-Motor-10-Inch-45km-H-in-Wheel-Motor-for-Scooter.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00wCIqiclWfQbe/48V-60V-1200W-Electric-Scooter-Hub-Motor-10-Inch-45km-H-in-Wheel-Motor-for-Scooter.jpg",
+     "page": "https://lunyee.en.made-in-china.com/product/umqRdHiDfjhs/China-48V-60V-1200W-Electric-Scooter-Hub-Motor-10-Inch-45km-H-in-Wheel-Motor-for-Scooter.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00JCLqVZhsMQcv/48V-60V-1200W-Electric-Scooter-Hub-Motor-10-Inch-45km-H-in-Wheel-Motor-for-Scooter.jpg",
+     "page": "https://lunyee.en.made-in-china.com/product/umqRdHiDfjhs/China-48V-60V-1200W-Electric-Scooter-Hub-Motor-10-Inch-45km-H-in-Wheel-Motor-for-Scooter.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00mBLqhdloMEkC/48V-60V-1200W-Electric-Scooter-Hub-Motor-10-Inch-45km-H-in-Wheel-Motor-for-Scooter.jpg",
+     "page": "https://lunyee.en.made-in-china.com/product/umqRdHiDfjhs/China-48V-60V-1200W-Electric-Scooter-Hub-Motor-10-Inch-45km-H-in-Wheel-Motor-for-Scooter.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "lunyee_8in_200x90_48v_1000w",
+   "vendor": "Lunyee",
+   "name": "8 inch 200x90 48V 1000W",
+   "category": "unknown",
+   "flags": [
+    "doubt:T_peak_Nm the same page prints 11 N·m in one table and 15 N·m in another"
+   ],
+   "family": "LY08L",
+   "price_orig": 119,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "price_usd": 119,
+   "sources": [
+    {
+     "url": "https://lunyee.en.made-in-china.com/product/pmVYANjEJCWf/China-DC-Brushless-Electric-Scooter-Hub-Motor-48V-1000W-60km-H-Scooter-Hub-Motor.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00aMOcgnVAnEqY/DC-Brushless-Electric-Scooter-Hub-Motor-48V-1000W-60km-H-Scooter-Hub-Motor.jpg",
+     "page": "https://lunyee.en.made-in-china.com/product/pmVYANjEJCWf/China-DC-Brushless-Electric-Scooter-Hub-Motor-48V-1000W-60km-H-Scooter-Hub-Motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00GeNkgthRIEoY/DC-Brushless-Electric-Scooter-Hub-Motor-48V-1000W-60km-H-Scooter-Hub-Motor.jpg",
+     "page": "https://lunyee.en.made-in-china.com/product/pmVYANjEJCWf/China-DC-Brushless-Electric-Scooter-Hub-Motor-48V-1000W-60km-H-Scooter-Hub-Motor.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00GBNkpgVKYaqY/DC-Brushless-Electric-Scooter-Hub-Motor-48V-1000W-60km-H-Scooter-Hub-Motor.jpg",
+     "page": "https://lunyee.en.made-in-china.com/product/pmVYANjEJCWf/China-DC-Brushless-Electric-Scooter-Hub-Motor-48V-1000W-60km-H-Scooter-Hub-Motor.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   }
+  },
+  {
+   "id": "zltech_zllg10asm800_v1_0_dual",
+   "vendor": "ZLTECH",
+   "name": "ZLLG10ASM800 V1.0 (dual shaft)",
+   "category": "solid",
+   "flags": [
+    "doubt:price_usd the page covers the single and the dual shaft version"
+   ],
+   "price_orig": 235,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "price_route": "card",
+   "price_usd": 235,
+   "sources": [
+    {
+     "url": "https://zltech-hubmotor.en.made-in-china.com/product/axNRpMiUvchY/China-Zhongling-10inch-48V-300kg-Load-800W-150prm-Offroad-Tire-Brushless-DC-Wheel-Hub-Motor-with-Encoder-for-Agricultural-Robot.html",
+     "kind": "marketplace",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://image.made-in-china.com/2f0j00hidcrgwRCtoq/Zhongling-10inch-48V-300kg-Load-800W-150prm-Offroad-Tire-Brushless-DC-Wheel-Hub-Motor-with-Encoder-for-Agricultural-Robot.jpg",
+     "page": "https://zltech-hubmotor.en.made-in-china.com/product/axNRpMiUvchY/China-Zhongling-10inch-48V-300kg-Load-800W-150prm-Offroad-Tire-Brushless-DC-Wheel-Hub-Motor-with-Encoder-for-Agricultural-Robot.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00WidcghmlfEqk/Zhongling-10inch-48V-300kg-Load-800W-150prm-Offroad-Tire-Brushless-DC-Wheel-Hub-Motor-with-Encoder-for-Agricultural-Robot.jpg",
+     "page": "https://zltech-hubmotor.en.made-in-china.com/product/axNRpMiUvchY/China-Zhongling-10inch-48V-300kg-Load-800W-150prm-Offroad-Tire-Brushless-DC-Wheel-Hub-Motor-with-Encoder-for-Agricultural-Robot.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://image.made-in-china.com/2f0j00VhdkpemKMEob/Zhongling-10inch-48V-300kg-Load-800W-150prm-Offroad-Tire-Brushless-DC-Wheel-Hub-Motor-with-Encoder-for-Agricultural-Robot.jpg",
+     "page": "https://zltech-hubmotor.en.made-in-china.com/product/axNRpMiUvchY/China-Zhongling-10inch-48V-300kg-Load-800W-150prm-Offroad-Tire-Brushless-DC-Wheel-Hub-Motor-with-Encoder-for-Agricultural-Robot.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   }
+  },
+  {
+   "id": "ninebot_max_g2",
+   "vendor": "Segway-Ninebot",
+   "name": "KickScooter Max G2 motor",
+   "category": "pneumatic",
+   "OD_mm": 255,
+   "flags": [
+    "from_drawing:OD_mm"
+   ],
+   "sources": [
+    {
+     "url": "https://www.monorim.at/en/engines/1246-original-motor-for-ninebot-segway-max-g2-series-all-models-450w-nominal-power-900w-maximum.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.monorim.at/8075-large_default/original-motor-for-ninebot-segway-max-g2-series-all-models-450w-nominal-power-900w-maximum.jpg",
+     "page": "https://www.monorim.at/en/engines/1246-original-motor-for-ninebot-segway-max-g2-series-all-models-450w-nominal-power-900w-maximum.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/8076-large_default/original-motor-for-ninebot-segway-max-g2-series-all-models-450w-nominal-power-900w-maximum.jpg",
+     "page": "https://www.monorim.at/en/engines/1246-original-motor-for-ninebot-segway-max-g2-series-all-models-450w-nominal-power-900w-maximum.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.monorim.at/8077-large_default/original-motor-for-ninebot-segway-max-g2-series-all-models-450w-nominal-power-900w-maximum.jpg",
+     "page": "https://www.monorim.at/en/engines/1246-original-motor-for-ninebot-segway-max-g2-series-all-models-450w-nominal-power-900w-maximum.html",
+     "kind": "product"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0
+   },
+   "specs_extra": [
+    {
+     "key": "rim_outer_diameter",
+     "value": 190,
+     "unit": "mm",
+     "basis": "dimension on the shop's picture, over the rim edge",
+     "src": 0
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  "xiaomi_4_ultra_rear: tire solid to air-filled: Xiaomi calls the DuraGel tire tubeless and tests it at 3.0 bar, and the motor is marked 10 inch tubeless, 45 psi; drive set to direct from the same marking",
+  "zenith_10blng106: tire unknown to air-filled 10x2.125 (size, inflation line and valve in the picture); voltage 36 V from the stamp on the motor",
+  "monorim_shop_48v_1000w_10in: tire 10x2.70-6.5 tubeless and 6.5 inch rim, read from the sidewall",
+  "monorim_shop_48v_1200w_offroad: tire 10x2.75-6.5 and 6.5 inch rim, read from the sidewall",
+  "monorim_shop_offroad_48v_1000w: tire 255x80 (10 inch), read from the sidewall",
+  "xiaomi_4_pro_2nd_gen: 48 V from the stamp on the motor",
+  "xiaomi_scooter_4: 36 V from the stamp on the motor",
+  "lunyee_ly10f_48v_500w: tire marked tubeless; doubt added on the 10 inch size",
+  "kugoo_m4_48v_500w renamed monorim_shop_48v_500w_kugoo_m4: the shop calls it a generic motor, not Kukirin's own; 6 inch rim and Hall angle added",
+  "hongjian_kdh_m4_021, hongjian_kdh_02_090: doubts added on axle length and brake",
+  "lunyee_8in_200x90_48v_1000w: doubt added, 11 or 15 N·m",
+  "ninebot_max_g2: 190 mm is over the rim edge, not the motor shell; moved out of motor_OD_mm"
+ ]
+}

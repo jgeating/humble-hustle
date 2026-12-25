@@ -24,6 +24,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from urllib.parse import urljoin, urlparse
@@ -160,6 +161,16 @@ def credit(page):
     return f"{host} product page" if host else None
 
 
+def fetch(url):
+    """The file's bytes. A site that leaves a certificate out of its chain (elmomc.cn) fails in requests; curl still checks the
+    certificate, with the system's own list."""
+    try:
+        return requests.get(url, headers=UA, timeout=30).content
+    except requests.exceptions.SSLError:
+        return subprocess.run(["curl", "-sSfL", "-m", "30", "-A", UA["User-Agent"], "--proto", "=https", "--", url],
+                              capture_output=True, check=True).stdout
+
+
 def localize(lib, by_id):
     """Each record's best KEEP[lib] photos as <lib>/photos/<sha16>.webp, LONG px on the long side, webp quality Q
     (site manager, 2026-12-16: readers never fetch from maker sites). Entries get src, w, h, credit, page, orig."""
@@ -180,8 +191,7 @@ def localize(lib, by_id):
             if i:
                 time.sleep(0.5)
             try:
-                r = requests.get(phs[0]["url"], headers=UA, timeout=30)
-                im = Image.open(io.BytesIO(r.content))
+                im = Image.open(io.BytesIO(fetch(phs[0]["url"])))
                 im.load()
             except Exception:  # noqa: BLE001  a failed picture is skipped
                 continue

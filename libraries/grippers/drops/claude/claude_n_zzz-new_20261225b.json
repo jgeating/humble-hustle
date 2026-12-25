@@ -1,0 +1,3559 @@
+{
+ "drop": "claude_n_zzz-new_20261225b",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-25",
+ "fills": true,
+ "searched": [
+  "World Robot Conference 2026 exhibitor site: all 314 company pages linked from its exhibition page, their product pages and the 82 brochures behind those that mention hands or grippers (those that are pictures only were read by eye for DH-Robotics, ChangingTek, ZWHAND, Inspire, RealMan, ViHero, UniX, DexRobot, Lumos, Leju and Zhejiang Humanoid)",
+  "list of 84 hand makers of August 2026 (damodev.csdn.net), compared with the library",
+  "arXiv robotics (cs.RO) monthly title lists, January 2018 to December 2026, first 2,000 titles a month (4,000 from September 2024): titles naming a hand, gripper or finger design; about 150 papers opened",
+  "arXiv searches: tendon, linkage, geared, direct-drive, soft, hydraulic, variable-stiffness, underactuated, belt, reconfigurable, prosthetic, aerial, legged and fruit-picking hands and grippers; camera grippers for demonstrations; open two-arm robots",
+  "KIT (Karlsruhe) hands page and papers; Weiner 2022 comparison table of research prostheses",
+  "X-Limb, Hannes, OLYMPIC, SoftHand Pro, KIT and PLEXUS prosthetic hands; i-Limb, bebionic, TASKA, Vincent",
+  "hands of Kepler, Leju, Noetix, Astribot, LimX, Booster, EngineAI, NEURA, Hexagon, Mentee, Fourier GR-3 and Holiday Robotics",
+  "Rainbow Robotics RB-Y1 documentation, ToddlerBot, Berkeley Humanoid Lite, YOR, AhaRobot, MABEL",
+  "SCHUNK SIH, Japanese hands at iREX, Chinese hand news of November and December 2026",
+  "Ubiros, OpenBionics.org, Vishwa Robotics, HopeJr"
+ ],
+ "blocked": [
+  "https://pmc.ncbi.nlm.nih.gov/: robot check; the same X-Limb paper opened at journals.plos.org",
+  "https://robomechjournal.springeropen.com/ (Toyota HSR paper): 503",
+  "https://sdk.rethinkrobotics.com/ (Baxter gripper): no answer",
+  "https://www.active8robots.com/ (AR10 hand): no answer",
+  "https://www.open-bionics.com/: no answer",
+  "https://www.iit.it/ (Hannes page): 500",
+  "https://www.clearpathrobotics.com/assets/downloads/pr2/: closed to automated readers by robots.txt",
+  "https://spectrum.ieee.org/ (Valkyrie article): closed to automated readers by robots.txt",
+  "https://techxplore.com/ (Hannes article): closed to automated readers by robots.txt",
+  "https://www.industrial-production.de/ (SCHUNK SIH article): closed to automated readers by robots.txt",
+  "https://www.gotokepler.com/: empty without a browser",
+  "https://agibot.com/file/ (OmniHand manual of August 2026): 404",
+  "https://pal-robotics.com/ (Hey5 hand), https://www.shadowrobot.com/modular-grasper/, https://www.ubiros.com/gentle-pro: 404"
+ ],
+ "corrections": [
+  "MIT GET gripper, University of Tokyo hydraulic soft gripper and MCR-Bionic Hand removed here: the same products are in claude_n_zzz-verify_20261225b. The 15 N of the GET record was the limit of the ALOHA arm, not of the gripper.",
+  "Gentle Pro: a source link that leads nowhere removed.",
+  "DDHand (Direct Drive Hand): a source link that leads nowhere removed.",
+  "X-Limb: a source link that leads nowhere removed.",
+  "Qiyuan (启元): a source link that leads nowhere removed.",
+  "HCM snapping gripper: weight and load removed; they belong to the air-driven version, while 86 mm and 46 ms belong to the motor-driven one.",
+  "JSK five-finger hand: 5 driven, not 8; three of the eight motors move the wrist.",
+  "Hunan hand: 10 motors and 20 joints added (five equal fingers of 2 motors and 4 joints).",
+  "BIGAI three-finger gripper: named GelGripper as in the paper; 3 motors added.",
+  "Constant-force origami gripper and SPINE Gripper: doubt added to the force. Gentle Pro: use set to industrial.",
+  "Aalto soft hand: a picture that mostly shows test objects removed.",
+  "RY-H3: voltage added; ADH-5-6 and PGT: voltage range noted.",
+  "Weights and loads of the ZWHAND A17, B06, B20 and B21, ViHero VH-HA-18T2 and DH-Robotics UDH-3-7 and ADH-5-6 corrected on file to the makers' own 2026 figures.",
+  "Virginia Tech RISO Gripper removed: its 80 mm and 70 N are those of the Franka Hand it is mounted on, and nothing else was published.",
+  "MIT GelSight Fin Ray removed: the paper gives no figure for it."
+ ],
+ "leads": [
+  {
+   "name": "SCHUNK SIH five-finger hand",
+   "url": "https://schunk.com/",
+   "why_not_ingested": "nine drives; no weight or force found"
+  },
+  {
+   "name": "Hannes hand (IIT)",
+   "url": "https://arxiv.org/html/2510.09209",
+   "why_not_ingested": "480 g only in another paper's table; maker page did not open"
+  },
+  {
+   "name": "Direct-drive tendon hand of Zhixingjian (智行腱)",
+   "url": "https://www.worldrobotconference.com/expo/product/1312.html",
+   "why_not_ingested": "more than 15 joints; no other figure"
+  },
+  {
+   "name": "Holiday Robotics Friday hand",
+   "url": "https://chipsilicon.pages.dev/humanoid/friday-humanoid-robot",
+   "why_not_ingested": "20 degrees of freedom and 500 g, but only on a catalogue site"
+  },
+  {
+   "name": "Huilun dexterous hand (广东慧仑)",
+   "url": "https://www.worldrobotconference.com/expo/product/1331.html",
+   "why_not_ingested": "shown in 2026, no figures"
+  },
+  {
+   "name": "ZWHAND C06",
+   "url": "https://www.news.cn/tech/20260821/daf4da6b191f4dd4a46e4dfbad02c173/c.html",
+   "why_not_ingested": "named in press reports, no figures"
+  },
+  {
+   "name": "ChangingTek three-finger and five-finger hands with 7 and 12 driven joints",
+   "url": "https://news.pedaily.cn/20260821/136845.shtml",
+   "why_not_ingested": "new at the August 2026 show; model codes, weight and force not given"
+  },
+  {
+   "name": "Zhongke Huisi M1",
+   "url": "https://www.news.cn/finance/20260810/9b3599aa3e784d1cad31a1e5abc2731d/c.html",
+   "why_not_ingested": "swappable fingertips; no figures"
+  },
+  {
+   "name": "Leader Drive AIX2-M and AIX2-P grippers (绿的谐波)",
+   "url": "https://www.worldrobotconference.com/expo/product/1222.html",
+   "why_not_ingested": "90 mm travel; no force or weight"
+  },
+  {
+   "name": "ChangingTek CTAG2F90-U and XTac UMI G1, FastUMI Pro",
+   "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/23/20260723204142000610_20260723204142A164.pdf",
+   "why_not_ingested": "handheld recorders, not robot grippers; the robot side of the first is the CTAG2F90 on file"
+  },
+  {
+   "name": "Vishwa Robotics Cyberhand",
+   "url": "https://vishwarobotics.com/products-2",
+   "why_not_ingested": "maker page has no figures"
+  },
+  {
+   "name": "OpenBionics.org robot and prosthetic hands",
+   "url": "https://openbionics.org/devices/robot-hands",
+   "why_not_ingested": "open files on GitHub; no figures on the page"
+  },
+  {
+   "name": "Tendon-driven origami grippers with 29.5 to 130 N",
+   "url": "https://arxiv.org/pdf/2611.37275",
+   "why_not_ingested": "the file gave no readable text"
+  },
+  {
+   "name": "YUBI, HandUMI, PolyUMI, XRZero-G0, OmniUMI and SEED-UMI",
+   "url": "https://arxiv.org/html/2606.10244",
+   "why_not_ingested": "recording devices; the papers give no force or opening for a robot-side gripper"
+  },
+  {
+   "name": "NASA Valkyrie hand",
+   "url": "https://ntrs.nasa.gov/api/citations/20140011889/downloads/20140011889.pdf",
+   "why_not_ingested": "six driven joints, three fingers and a thumb; weight only with the forearm"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "hands",
+   "queries": [
+    "see searched"
+   ],
+   "pages_read": 900,
+   "new_records": 98,
+   "new_fields": 17,
+   "saturated": false,
+   "notes": "Page count approximate. Most new products are published research hands and grippers of 2018 to 2026; few are sold. Paper titles were screened by keyword, so designs whose title names only a method were missed. Five research prostheses rest on the comparison table of another paper and are flagged. Forces are given as each source measured them: fingertip push, whole grip or pull-out, and each is flagged when it is not a whole-hand squeeze."
+  }
+ ],
+ "records": [
+  {
+   "id": "mit_soft_rigid_hybrid_hand",
+   "vendor": "MIT",
+   "name": "Soft-Rigid Hybrid Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 5,
+   "dof": 12,
+   "mass_kg": 1.592,
+   "grip_force_N": 25.26,
+   "voltage_V": 12,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2611.32582",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2611.32582v2/figures/overview.png",
+     "page": "https://arxiv.org/html/2611.32582",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2611.32582v2/figures/hand-components.png",
+     "page": "https://arxiv.org/html/2611.32582",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Five-finger hand whose soft fingers have a stiff skeleton inside, so it grips gently but can still be controlled precisely. Twelve servos pull tendons from the palm. 1.59 kg, 25 N of grip measured, and it managed 28 of the 33 standard human grasps. A 2026 research hand, not sold."
+  },
+  {
+   "id": "epfl_create_lab_adapt_hand_2",
+   "vendor": "EPFL (CREATE Lab)",
+   "name": "ADAPT Hand 2",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CH",
+   "n_fingers": 5,
+   "dof": 13,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2410.14022",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2410.14022v2/figures/VLA_hand_fig2.png",
+     "page": "https://arxiv.org/html/2410.14022",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Five-finger research hand whose joints can be switched between springy and stiff. Built to work with large language-driven robot models, with small learned skills taking over for the finger work. A published design from Lausanne, not sold."
+  },
+  {
+   "id": "bigai_beijing_institute_for_general_artificial_intelligence_gelgripper",
+   "vendor": "BIGAI (Beijing Institute for General Artificial Intelligence)",
+   "name": "GelGripper",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 3,
+   "tactile": true,
+   "sensing": "seven camera-based touch sensors",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2408.02206",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2408.02206v1/figures/grippers.jpg",
+     "page": "https://arxiv.org/html/2408.02206",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Three-finger gripper with seven camera-based touch sensors spread over the fingers and palm instead of only the fingertips. A 2024 research build.",
+   "dof": 3
+  },
+  {
+   "id": "university_of_tokyo_jsk_lab_five_finger_hand_with_machined_springs",
+   "vendor": "University of Tokyo (JSK Lab)",
+   "name": "Five-finger hand with machined springs",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "n_fingers": 5,
+   "dof": 5,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2403.17452",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2403.17452v1/cover_image.png",
+     "page": "https://arxiv.org/html/2403.17452",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2403.17452v1/hand_overview.png",
+     "page": "https://arxiv.org/html/2403.17452",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Hand made to be as strong as a person hanging from a bar: springs cut from metal act as finger joints, and it held 400 N before a tendon knot gave way. Published in 2018 and posted in 2024. Eight motors sit in the forearm: five for the fingers and three for the wrist. A research hand."
+  },
+  {
+   "id": "hunan_university_adaptive_modular_dexterous_hand",
+   "vendor": "Hunan University",
+   "name": "Adaptive modular dexterous hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 5,
+   "grip_force_N": 10,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2511.22100",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "grip_force_N": 0,
+    "dof": 0,
+    "joints": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "derived:dof",
+    "derived:joints"
+   ],
+   "notes": "Five equal finger modules with four joints each, driven by two motors per finger. One finger pushes with up to 10 N. A 2025 research hand.",
+   "dof": 10,
+   "joints": 20
+  },
+  {
+   "id": "kit_karlsruhe_institute_of_technology_armar_7_hand",
+   "vendor": "KIT (Karlsruhe Institute of Technology)",
+   "name": "ARMAR-7 Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "DE",
+   "n_fingers": 5,
+   "dof": 4,
+   "joints": 11,
+   "mass_kg": 0.564,
+   "grip_force_N": 45.3,
+   "closing_time_s": 0.87,
+   "sensing": "camera, distance, finger position",
+   "comm": "EtherCAT",
+   "sources": [
+    {
+     "url": "https://h2t.iar.kit.edu/pdf/Starke2025b.pdf",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://h2t.iar.kit.edu/2112.php",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://h2t.iar.kit.edu/img/ARMAR-7%20Hand_rdax_1200x740p.jpg",
+     "page": "https://h2t.iar.kit.edu/2112.php",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Five-finger hand of the household robot ARMAR-7, the size of an average human hand. Four motors move eleven joints; thumb and index finger have their own motors for careful pinching. A camera and distance sensor sit in the hand with a small computer that recognises objects. 564 g, 45 N of grip, closes in 0.87 s. A research hand, not sold."
+  },
+  {
+   "id": "kit_karlsruhe_institute_of_technology_armar_de_hand",
+   "vendor": "KIT (Karlsruhe Institute of Technology)",
+   "name": "ARMAR-DE Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "DE",
+   "n_fingers": 5,
+   "dof": 4,
+   "joints": 11,
+   "mass_kg": 1.025,
+   "grip_force_N": 53.4,
+   "closing_time_s": 1.14,
+   "sensing": "camera, distance, finger position",
+   "comm": "EtherCAT",
+   "sources": [
+    {
+     "url": "https://h2t.iar.kit.edu/pdf/Starke2025b.pdf",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "The larger brother of the ARMAR-7 hand, made for a robot that clears contaminated sites and lifts big objects. Same four motors and eleven joints, about 246 mm long. 1.03 kg, 53 N of grip, closes in 1.14 s. A research hand."
+  },
+  {
+   "id": "kit_karlsruhe_institute_of_technology_kit_prosthetic_hand_male_size",
+   "vendor": "KIT (Karlsruhe Institute of Technology)",
+   "name": "KIT Prosthetic Hand, male size",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "DE",
+   "n_fingers": 5,
+   "dof": 2,
+   "joints": 10,
+   "mass_kg": 0.768,
+   "grip_force_N": 24.2,
+   "closing_time_s": 1.3,
+   "sensing": "camera, motor position",
+   "sources": [
+    {
+     "url": "https://h2t.iar.kit.edu/pdf/Weiner2018a.pdf",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://h2t.iar.kit.edu/pdf/Weiner2022.pdf",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "closing_time_s": 0,
+    "mass_kg": 1
+   },
+   "images": [
+    {
+     "url": "https://h2t.iar.kit.edu/img/KIT_prosthetic_hand.png",
+     "page": "https://h2t.iar.kit.edu/2112.php",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "3D-printed five-finger hand with two motors for ten joints: one for the thumb, one shared by the fingers through a linkage that evens out the force. A camera in the palm and a small computer help pick the grasp. A hooked grip held 120 N before a tendon tore. Published in 2018 for prosthetics research."
+  },
+  {
+   "id": "kit_karlsruhe_institute_of_technology_kit_prosthetic_hand_female_size",
+   "vendor": "KIT (Karlsruhe Institute of Technology)",
+   "name": "KIT Prosthetic Hand, female size",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "DE",
+   "n_fingers": 5,
+   "dof": 2,
+   "joints": 10,
+   "mass_kg": 0.377,
+   "grip_force_N": 40.5,
+   "closing_time_s": 0.73,
+   "sensing": "camera, distance, motion, joint position",
+   "sources": [
+    {
+     "url": "https://h2t.iar.kit.edu/pdf/Weiner2022.pdf",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://h2t.iar.kit.edu/img/KIT_prosthetic_hand.png",
+     "page": "https://h2t.iar.kit.edu/2112.php",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "image_shows_the_range"
+   ],
+   "notes": "The smaller and newer version of the KIT prosthetic hand: half the weight of the first one, with more grip. Two motors move ten joints; a camera, a distance sensor and a small computer sit in the palm. 377 g, 40.5 N, closes in 0.73 s. A 2022 research hand."
+  },
+  {
+   "id": "kit_karlsruhe_institute_of_technology_armar_6_hand",
+   "vendor": "KIT (Karlsruhe Institute of Technology)",
+   "name": "ARMAR-6 Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "DE",
+   "n_fingers": 5,
+   "dof": 2,
+   "joints": 14,
+   "sources": [
+    {
+     "url": "https://h2t.iar.kit.edu/2112.php",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0
+   },
+   "images": [
+    {
+     "url": "https://h2t.iar.kit.edu/img/Armar6_hand.png",
+     "page": "https://h2t.iar.kit.edu/2112.php",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Five-finger hand of the workshop robot ARMAR-6, 30 percent larger than an average man's hand so that stronger motors fit. One motor closes the four fingers and one the thumb; tendons share the pull over 14 joints, so the fingers wrap around whatever they meet."
+  },
+  {
+   "id": "rainbow_robotics_rb_y1_gripper",
+   "vendor": "Rainbow Robotics",
+   "name": "RB-Y1 Gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "KR",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 100,
+   "mass_kg": 0.53,
+   "comm": "Dynamixel bus",
+   "sources": [
+    {
+     "url": "https://rainbowrobotics.github.io/rby1-dev/options/gripper.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://rainbowrobotics.github.io/rby1-dev/_images/rby_gripper_info.png",
+     "page": "https://rainbowrobotics.github.io/rby1-dev/options/gripper.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "from_drawing:stroke_mm",
+    "from_drawing:mass_kg"
+   ],
+   "notes": "The two-jaw gripper sold as an option for the RB-Y1 two-arm robot, which many robot learning labs use. Opens 100 mm, weighs 530 g and moves at 40 mm per second, driven by one Dynamixel XM430 servo."
+  },
+  {
+   "id": "cyborg_robotics_cyborg_h01",
+   "vendor": "Cyborg Robotics",
+   "name": "Cyborg-H01",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 5,
+   "joints": 16,
+   "mass_kg": 0.5,
+   "grip_force_N": 40,
+   "payload_kg": 10,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/expo/product/409.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/21/20250721174858000458_20250721174858A001.png",
+     "page": "https://www.worldrobotconference.com/expo/product/409.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/21/20250721174904000759_20250721174904A002.png",
+     "page": "https://www.worldrobotconference.com/expo/product/409.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/21/20250721174922000638_20250721174922A002.png",
+     "page": "https://www.worldrobotconference.com/expo/product/409.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:n_fingers counted in the picture",
+    "doubt:joints the maker says 16 degrees of freedom without saying how many are driven"
+   ],
+   "notes": "Robot hand moved by tendons, shown at the 2025 World Robot Conference in Beijing. The maker gives 16 degrees of freedom, 500 g, 40 N of grip and a 10 kg load."
+  },
+  {
+   "id": "jianghuai_advanced_technology_center_qijiang_tactile_dexterous_hand",
+   "vendor": "Jianghuai Advanced Technology Center",
+   "name": "Qijiang tactile dexterous hand (启江灵巧触控手)",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 5,
+   "joints": 20,
+   "mass_kg": 0.85,
+   "tactile": true,
+   "sensing": "camera-based touch in the fingertips",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/expo/product/301.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/11/图片1_20250711173538A045.png",
+     "page": "https://www.worldrobotconference.com/expo/product/301.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:n_fingers counted in the picture",
+    "doubt:joints the maker says 20 degrees of freedom without saying how many are driven"
+   ],
+   "notes": "Modular hand with camera-based touch sensors in the fingertips that see details finer than 0.25 mm. 20 degrees of freedom, 215 mm long, about 850 g. Works with common teleoperation gloves and headsets. Shown at the 2025 World Robot Conference by a Chinese state-backed lab."
+  },
+  {
+   "id": "ruiyan_ry_h3",
+   "vendor": "Ruiyan",
+   "name": "RY-H3",
+   "category": "dexterous_hand",
+   "use": "hobby",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 15,
+   "mass_kg": 0.31,
+   "grip_force_N": 44,
+   "payload_kg": 1.5,
+   "closing_time_s": 1.5,
+   "repeatability_mm": 1,
+   "comm": "CAN FD, CAN, RS485; EtherCAT optional",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/18/20250718191502000132_20250718191502A080.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "doubt:voltage_V accepts 24 to 60 V"
+   ],
+   "notes": "Light, low-cost five-finger hand for classrooms, shows and companion robots. Six small motors move 15 joints; a version with two fingertip touch sensors exists. 310 g, 3 N at a stretched fingertip, 44 N for the whole grip, and a recommended load of 1.5 kg.",
+   "voltage_V": 24
+  },
+  {
+   "id": "ruiyan_three_finger_dexterous_hand",
+   "vendor": "Ruiyan",
+   "name": "Three-finger dexterous hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 3,
+   "dof": 6,
+   "joints": 9,
+   "mass_kg": 3.5,
+   "grip_force_N": 50,
+   "payload_kg": 5,
+   "closing_time_s": 0.75,
+   "repeatability_mm": 1,
+   "voltage_V": 24,
+   "tactile": true,
+   "comm": "CAN FD, CAN; EtherCAT and RS485 through a converter",
+   "sensing": "joint position, fingertip touch",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/18/20250718191502000132_20250718191502A080.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0
+   },
+   "flags": [],
+   "notes": "Strong three-finger hand with six driven and three passive joints. It holds its grip without power, and each fingertip can feel contact. 3.5 kg, 50 N of grip, a recommended load of 5 kg, closes in 0.75 s."
+  },
+  {
+   "id": "psibot_psi_synhand",
+   "vendor": "PsiBot (灵初智能)",
+   "name": "Psi-SynHand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "dof": 16,
+   "joints": 21,
+   "mass_kg": 1.1,
+   "payload_kg": 5,
+   "repeatability_mm": 0.3,
+   "voltage_V": 24,
+   "tactile": true,
+   "sensing": "three-axis force in the fingertips, palm pressure",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/23/20260723103232000707_20260723103232A271.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "joints": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0
+   },
+   "flags": [],
+   "notes": "Hand of the PsiBot robots, sold with grasping software trained for it. 16 motors move 21 joints through linkages; the fingertips feel force in three directions and the palm feels pressure. 1.1 kg, carries 5 kg while moving and 20 kg at rest. Comes with models for the common robot simulators."
+  },
+  {
+   "id": "ubiros_gentle_pro",
+   "vendor": "Ubiros",
+   "name": "Gentle Pro",
+   "category": "soft",
+   "use": "industrial",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 4,
+   "stroke_mm": 190,
+   "mass_kg": 1.3,
+   "payload_kg": 1.5,
+   "voltage_V": 24,
+   "comm": "digital inputs",
+   "sources": [
+    {
+     "url": "https://howtorobot.com/sites/default/files/2021-12/GENTLE-PRO-SPECIFICATIONS.docx_.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "doubt:voltage_V accepts 15 to 25 V"
+   ],
+   "notes": "Electric gripper with four soft silicone fingers, so it needs no compressed air. Opens to 190 mm, closes 50 mm in a tenth of a second and lifts at least 1.5 kg. Made for food and other delicate goods."
+  },
+  {
+   "id": "carnegie_mellon_university_ddhand_direct_drive_hand",
+   "vendor": "Carnegie Mellon University",
+   "name": "DDHand (Direct Drive Hand)",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 2,
+   "dof": 4,
+   "stroke_mm": 90,
+   "grip_force_N": 6,
+   "mass_kg": 0.9,
+   "voltage_V": 24,
+   "backdrivable": true,
+   "comm": "CAN",
+   "sources": [
+    {
+     "url": "https://www.roboticsproceedings.org/rss15/p53.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N"
+   ],
+   "notes": "The gripper that started the move to gearless hands. Four motors turn the two fingers directly, with no gearbox, so it feels every touch and moves fast instead of squeezing hard: 6 N at the fingertip, 90 mm of travel, 0.9 kg. Parts cost about 1,000 dollars. Published in 2019."
+  },
+  {
+   "id": "imperial_college_london_hydra_hand",
+   "vendor": "Imperial College London",
+   "name": "Hydra Hand",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "GB",
+   "n_fingers": 4,
+   "dof": 2,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2309.14266",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2309.14266v2/main.png",
+     "page": "https://arxiv.org/html/2309.14266",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Four-finger gripper that switches between a stiff, exact pinch and a soft, wrapping hold by turning its palm. One hydraulic drive closes all fingers and one motor changes the mode. A 2023 research gripper."
+  },
+  {
+   "id": "omron_sinic_x_plexus_hand",
+   "vendor": "OMRON SINIC X",
+   "name": "PLEXUS Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "n_fingers": 5,
+   "dof": 4,
+   "mass_kg": 0.311,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2510.09209",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://arxiv.org/html/2601.07559",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2601.07559v1/Fig/Teaser5.png",
+     "page": "https://arxiv.org/html/2510.09209",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Five-finger prosthetic hand that can turn an object between a pinch and a side grip using only four motors, all inside the hand. 311 g. It turned metal prisms of up to 289 g and used a screwdriver. A research hand of 2025."
+  },
+  {
+   "id": "university_of_tokyo_tri_force_hand",
+   "vendor": "University of Tokyo",
+   "name": "Tri-force hand",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "n_fingers": 3,
+   "dof": 1,
+   "mass_kg": 0.39,
+   "payload_kg": 27.5,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2503.17711",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2503.17711v1/Fig/Fig1_a.jpg",
+     "page": "https://arxiv.org/html/2503.17711",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2503.17711v1/Fig/Fig1_b.jpg",
+     "page": "https://arxiv.org/html/2503.17711",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:payload_kg weight at which it let go, not a rated load"
+   ],
+   "notes": "Three-finger claw that lets a drone hang from a branch or carry things. One servo pulls all three fingers and shares the force between them. 390 g, yet it held 27.5 kg. A 2025 research gripper."
+  },
+  {
+   "id": "tsinghua_university_hoecken_d_hand",
+   "vendor": "Tsinghua University",
+   "name": "Hoecken-D Hand",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 2,
+   "stroke_mm": 200,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2510.13553",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2510.13553v2/pic/main_pic.png",
+     "page": "https://arxiv.org/html/2510.13553",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Two-finger gripper whose tips travel in a straight line over about 200 mm, then curl around the object once they touch it. Built from 3D-printed parts, with one motor per finger. A 2025 research gripper."
+  },
+  {
+   "id": "university_of_luxembourg_trigger",
+   "vendor": "University of Luxembourg",
+   "name": "TRIGGER",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "LU",
+   "mass_kg": 0.38,
+   "grip_force_N": 15,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2208.10768",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2208.10768v3/photo/uav_with_ug.jpg",
+     "page": "https://arxiv.org/html/2208.10768",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "holding_force_not_squeeze:grip_force_N"
+   ],
+   "notes": "Grain-filled bag gripper for drones: pressed on an object and emptied of air, it stiffens around it. Works from any side and doubles as a landing pad. 380 g with its pump, holds up to 15 N after a push of only 2.5 N. A research gripper of 2022."
+  },
+  {
+   "id": "university_of_texas_at_austin_plato_hand",
+   "vendor": "University of Texas at Austin",
+   "name": "PLATO Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 3,
+   "dof": 8,
+   "sensing": "force and torque in the fingertips",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2602.05156",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2602.05156v2/figures/fig_fig1.jpg",
+     "page": "https://arxiv.org/html/2602.05156",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2602.05156v2/figures/fig_design.jpg",
+     "page": "https://arxiv.org/html/2602.05156",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Three-finger hand with real fingernails: a stiff nail behind a soft pad, which helps it pick up cards and thin edges. Eight driven joints with low gearing, so the motors can feel contact. A 2026 research hand."
+  },
+  {
+   "id": "university_of_bristol_tactile_model_o_t_mo",
+   "vendor": "University of Bristol",
+   "name": "Tactile Model O (T-MO)",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "GB",
+   "n_fingers": 3,
+   "dof": 4,
+   "tactile": true,
+   "sensing": "camera-based touch in three fingertips",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/1907.07535",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/1907.07535v2/modelo_top_3_arrows.png",
+     "page": "https://arxiv.org/html/1907.07535",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "The open Yale Model O hand with a soft, camera-based touch sensor built into each of its three fingertips. It recognised objects by touch and could tell when a grasp would fail. A 2020 research hand."
+  },
+  {
+   "id": "university_of_melbourne_x_limb",
+   "vendor": "University of Melbourne",
+   "name": "X-Limb",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "AU",
+   "n_fingers": 5,
+   "dof": 5,
+   "mass_kg": 0.253,
+   "grip_force_N": 21.5,
+   "closing_time_s": 1.3,
+   "sources": [
+    {
+     "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0232766",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "grip_force_N": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Prosthetic hand printed in one soft piece, with no separate joints to assemble. Five small motors move the fingers. 253 g, 21.5 N of grip, and it survived 45,000 grasps. A 2020 research hand."
+  },
+  {
+   "id": "zhejiang_university_active_surface_gripper_for_thin_objects",
+   "vendor": "Zhejiang University",
+   "name": "Active-surface gripper for thin objects",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 3,
+   "dof": 3,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2608.26883",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2608.26883v1/Figure/fig1.png",
+     "page": "https://arxiv.org/html/2608.26883",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2608.26883v1/Figure/fig2.png",
+     "page": "https://arxiv.org/html/2608.26883",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Three-finger gripper with a driven belt on the thumb that drags thin things into the grasp, such as a book lying flat or standing in a row. Three motors in all. A 2026 research gripper."
+  },
+  {
+   "id": "rai_institute_koala_gripper",
+   "vendor": "RAI Institute",
+   "name": "Koala Gripper",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "dof": 3,
+   "stroke_mm": 115,
+   "backdrivable": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2608.20546",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "stroke_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2608.20546v2/Figures/Hero_Shot2.png",
+     "page": "https://arxiv.org/html/2608.20546",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:stroke_mm largest round object it can wrap, not jaw travel"
+   ],
+   "notes": "Robot gripper designed together with a handheld twin that people use to record demonstrations. Two fingers work against a double thumb, so it can pinch, wrap handles and turn bolts, which two flat jaws cannot. Grips things from 7 to 115 mm across. The authors put the robot version at about 10,000 dollars to build."
+  },
+  {
+   "id": "shanghai_jiao_tong_university_tacumi_gripper",
+   "vendor": "Shanghai Jiao Tong University",
+   "name": "TacUMI gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 85,
+   "grip_force_peak_N": 40,
+   "repeatability_mm": 0.01,
+   "sensing": "gripper position, camera-based touch as an option",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2601.20239",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_peak_N": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [],
+   "notes": "Two-jaw gripper that matches a handheld recording gripper part for part, so what people demonstrate carries straight over to the robot. Opens 85 mm, up to 40 N, positions to 0.01 mm, with camera-based touch sensors from Xense as an extra. A 2026 research design."
+  },
+  {
+   "id": "scuola_superiore_sant_anna_smarthand",
+   "vendor": "Scuola Superiore Sant'Anna",
+   "name": "SmartHand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "IT",
+   "n_fingers": 5,
+   "dof": 4,
+   "joints": 16,
+   "mass_kg": 0.52,
+   "grip_force_N": 36,
+   "sources": [
+    {
+     "url": "https://h2t.iar.kit.edu/pdf/Weiner2022.pdf",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:mass_kg figures taken from the comparison table of another paper"
+   ],
+   "notes": "Five-finger research prosthesis from Pisa with four motors for 16 joints and 520 g. One of the hands most often used to compare newer ones with."
+  },
+  {
+   "id": "scuola_superiore_sant_anna_sssa_myhand",
+   "vendor": "Scuola Superiore Sant'Anna",
+   "name": "SSSA-MyHand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "IT",
+   "n_fingers": 5,
+   "dof": 3,
+   "joints": 10,
+   "mass_kg": 0.478,
+   "sources": [
+    {
+     "url": "https://h2t.iar.kit.edu/pdf/Weiner2022.pdf",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:mass_kg figures taken from the comparison table of another paper"
+   ],
+   "notes": "Research prosthesis from Pisa that gets by with three motors for ten joints, all inside the hand. 478 g, 9.4 to 14.6 N at the fingertips."
+  },
+  {
+   "id": "scuola_superiore_sant_anna_cyberhand",
+   "vendor": "Scuola Superiore Sant'Anna",
+   "name": "CyberHand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "IT",
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 16,
+   "mass_kg": 0.36,
+   "grip_force_N": 70,
+   "sources": [
+    {
+     "url": "https://h2t.iar.kit.edu/pdf/Weiner2022.pdf",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:mass_kg figures taken from the comparison table of another paper"
+   ],
+   "notes": "Early nerve-controlled research hand from Pisa: six motors, 16 joints, 360 g, 70 N of grip."
+  },
+  {
+   "id": "vanderbilt_university_scca_hand",
+   "vendor": "Vanderbilt University",
+   "name": "SCCA Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 5,
+   "dof": 5,
+   "joints": 11,
+   "mass_kg": 0.437,
+   "grip_force_N": 146,
+   "sources": [
+    {
+     "url": "https://h2t.iar.kit.edu/pdf/Weiner2022.pdf",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:mass_kg figures taken from the comparison table of another paper"
+   ],
+   "notes": "Research prosthesis with five motors for eleven joints. 437 g and a strong 146 N grip."
+  },
+  {
+   "id": "university_of_coimbra_softbionic_hand",
+   "vendor": "University of Coimbra",
+   "name": "SoftBionic Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "PT",
+   "n_fingers": 5,
+   "dof": 2,
+   "joints": 10,
+   "mass_kg": 0.285,
+   "sources": [
+    {
+     "url": "https://h2t.iar.kit.edu/pdf/Weiner2022.pdf",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:mass_kg figures taken from the comparison table of another paper"
+   ],
+   "notes": "Soft five-finger research hand driven by two motors. 285 g."
+  },
+  {
+   "id": "weilairen_xiamen_ai_qiyuan",
+   "vendor": "Weilairen (Xiamen) AI (未来人)",
+   "name": "Qiyuan (启元)",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "dof": 21,
+   "joints": 42,
+   "open_source": true,
+   "sources": [
+    {
+     "url": "https://finance.sina.cn/tech/2026-07-31/detail-iniktkax0853640.d.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "joints": 0
+   },
+   "images": [
+    {
+     "url": "https://n.sinaimg.cn/spider20260731/528/w850h478/20260731/c055-1d8a22ec7e0eac8a05b06ac5e1e358a9.png",
+     "page": "https://finance.sina.cn/tech/2026-07-31/detail-iniktkax0853640.d.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:joints more joints than motors, although the report says every joint moves on its own"
+   ],
+   "notes": "Open-source hand the size of a person's, shown in July 2026 by a nine-person team in Xiamen. 21 of its own servos drive it through tendons, linkages and gears; the maker counts 42 separate joints. The fingers are left hollow so that labs can fit their own touch sensors. Priced at just under 40,000 yuan."
+  },
+  {
+   "id": "toyota_research_institute_punyo_soft_bubble_gripper",
+   "vendor": "Toyota Research Institute",
+   "name": "Punyo Soft-Bubble Gripper",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 2,
+   "dof": 1,
+   "open_source": true,
+   "tactile": true,
+   "sensing": "depth camera behind each soft cushion",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2004.03691",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2004.03691v2/figures/teaser/teaser3.jpg",
+     "page": "https://arxiv.org/html/2004.03691",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2004.03691v2/figures/hardware/finger_dims_1.jpg",
+     "page": "https://arxiv.org/html/2004.03691",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Two air-filled latex cushions instead of hard fingers. A depth camera behind each cushion watches how it dents, so the robot feels the shape and slip of what it holds. The plans are public, so any lab can build it; the original sits on a standard Schunk WSG 50 gripper."
+  },
+  {
+   "id": "jaist_japan_advanced_institute_of_science_and_technology_rose",
+   "vendor": "JAIST (Japan Advanced Institute of Science and Technology)",
+   "name": "ROSE",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "mass_kg": 0.049,
+   "grip_force_N": 328.7,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2402.06906",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2402.06906v1/figure1_principle_of_rose.png",
+     "page": "https://arxiv.org/html/2402.06906",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "holding_force_not_squeeze:grip_force_N",
+    "doubt:mass_kg rubber part only, without a drive"
+   ],
+   "notes": "A soft rubber cup that grips by twisting: one turn wrinkles it shut around the object, like wringing a cloth. It has no motor of its own and used the turning wrist of the robot arm. The 49 g rubber skin held up to 329 N, and it lifted a peeled egg out of olive oil. A 2024 research gripper."
+  },
+  {
+   "id": "university_of_tokyo_twisting_finger_hydraulic_soft_hand",
+   "vendor": "University of Tokyo",
+   "name": "Twisting-finger hydraulic soft hand",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "n_fingers": 3,
+   "mass_kg": 2.6,
+   "payload_kg": 3,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2510.23963",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2510.23963v1/grab_3kg.png",
+     "page": "https://arxiv.org/html/2510.23963",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Three soft fingers driven by oil that twist as they bend, so they can slip into narrow gaps and wrap one cabbage out of a pile. 2.6 kg with its pump; it held 3 kg. A 2025 research hand."
+  },
+  {
+   "id": "oregon_state_university_tandem_actuated_apple_gripper",
+   "vendor": "Oregon State University",
+   "name": "Tandem-actuated apple gripper",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 3,
+   "grip_force_N": 40,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2408.06674",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "grip_force_N": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2408.06674v1/intro_abstractImage.png",
+     "page": "https://arxiv.org/html/2408.06674",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2408.06674v1/gripperDesign_render.png",
+     "page": "https://arxiv.org/html/2408.06674",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "holding_force_not_squeeze:grip_force_N"
+   ],
+   "notes": "Slim apple-picking gripper: suction cups pull the fruit in, then three fingers slide out and wrap it, all in a body narrow enough to pass between branches. Holds with up to 40 N. A 2024 research gripper."
+  },
+  {
+   "id": "bigai_and_peking_university_f_tac_hand",
+   "vendor": "BIGAI and Peking University",
+   "name": "F-TAC Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 5,
+   "joints": 15,
+   "tactile": true,
+   "sensing": "17 camera-based touch sensors",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2412.14482",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "joints": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2412.14482v3/results_overview_c.png",
+     "page": "https://arxiv.org/html/2412.14482",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Five-finger hand with camera-based touch over 70 percent of its palm side, seventeen sensors in all, seeing details of 0.1 mm. In 600 real grasps it did clearly better than the same hand without touch. Published in Nature Machine Intelligence in 2025."
+  },
+  {
+   "id": "university_of_science_and_technology_of_china_ustc_spirobs",
+   "vendor": "University of Science and Technology of China (USTC)",
+   "name": "SpiRobs",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "mass_kg": 0.0384,
+   "payload_kg": 10,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2303.09861",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:payload_kg one arm holding a hanging weight, not a rated load"
+   ],
+   "notes": "A printed spiral arm that curls around things like an octopus arm or an elephant trunk, pulled by two or three cords. One arm of 38 g held 10 kg, about 260 times its own weight. A set of six together works as a gripper. Published in 2024."
+  },
+  {
+   "id": "columbia_university_hcm_snapping_gripper",
+   "vendor": "Columbia University",
+   "name": "HCM snapping gripper",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 2,
+   "stroke_mm": 86,
+   "closing_time_s": 0.046,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2301.09688",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "closing_time_s": 0
+   },
+   "flags": [],
+   "notes": "A bent plastic strip that snaps shut like a hair clip: it opens 86 mm wide and closes in 46 thousandths of a second. The air-driven version weighs 15 g and picked up 44 g. A 2023 research gripper, mostly tried on cloth."
+  },
+  {
+   "id": "samsung_and_postech_contact_adaptive_hand",
+   "vendor": "Samsung and POSTECH",
+   "name": "Contact-adaptive hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "KR",
+   "n_fingers": 5,
+   "dof": 5,
+   "mass_kg": 0.794,
+   "grip_force_N": 12.16,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2611.28675",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2611.28675v2/Fig01.png",
+     "page": "https://arxiv.org/html/2611.28675",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N"
+   ],
+   "notes": "Five-finger hand with only one motor per finger. The finger curls on until it meets something, then bends around it, so it still picks phones off a table and plugs in cables. 794 g, 12 N measured at a fingertip. A 2026 research hand."
+  },
+  {
+   "id": "hkust_guangzhou_h_pac_hand",
+   "vendor": "HKUST (Guangzhou)",
+   "name": "H-PAC Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 15,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2608.16712",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2608.16712v1/Pictures/overview_new.png",
+     "page": "https://arxiv.org/html/2608.16712",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Modular tendon hand of human size: six motors move 15 joints. The paper shows how to correct for the stretch of the tendons so that the fingers go where they are told. A 2026 research hand."
+  },
+  {
+   "id": "waseda_university_hybrid_roller_jamming_gripper",
+   "vendor": "Waseda University",
+   "name": "Hybrid roller-jamming gripper",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "n_fingers": 2,
+   "dof": 3,
+   "grip_force_N": 27.7,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2608.20962",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "grip_force_N": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2608.20962v1/PICS/Gripper_2.jpg",
+     "page": "https://arxiv.org/html/2608.20962",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:grip_force_N highest squeeze reached just before the prototype gave way"
+   ],
+   "notes": "Two driven rollers pull an object in even when the robot misses by a little, then the grain-filled roller skins are emptied of air and stiffen around it. Three motors. It took 25.6 N to pull an object back out. A 2026 research gripper."
+  },
+  {
+   "id": "monash_university_csspd_soft_gripper",
+   "vendor": "Monash University",
+   "name": "CSSPD soft gripper",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "AU",
+   "n_fingers": 3,
+   "mass_kg": 0.66,
+   "grip_force_N": 16,
+   "grip_force_peak_N": 28,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2607.15659",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "grip_force_N": 0,
+    "grip_force_peak_N": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "holding_force_not_squeeze:grip_force_N"
+   ],
+   "notes": "Three soft fingers with a thin metal strip inside that stays bent, so the gripper keeps holding with no power at all: up to 16 N, and 28 N while driven. 660 g with one motor. A 2026 research gripper."
+  },
+  {
+   "id": "southern_university_of_science_and_technology_osor_monolithic_origami_hand",
+   "vendor": "Southern University of Science and Technology",
+   "name": "OSOR monolithic origami hand",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 5,
+   "grip_force_N": 6.3,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2607.22320",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "grip_force_N": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N"
+   ],
+   "notes": "Soft five-finger hand cast in one piece with folds in place of joints and air to move it. About the size of a man's hand, with 6 N from a finger and up to 16 N from the palm; it lifted bottles of over 1 kg. A 2026 research hand."
+  },
+  {
+   "id": "indira_gandhi_delhi_technical_university_for_women_voice_controlled_bionic_hand",
+   "vendor": "Indira Gandhi Delhi Technical University for Women",
+   "name": "Voice-controlled bionic hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "IN",
+   "n_fingers": 5,
+   "dof": 5,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2608.25222",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Low-cost printed hand that follows spoken commands: five servos pull fishing-line tendons, run by Arduino boards. A 2026 student research project."
+  },
+  {
+   "id": "uc_berkeley_dexcohand",
+   "vendor": "UC Berkeley",
+   "name": "DexCoHand",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 2,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2605.17851",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2605.17851v1/images/fig3.png",
+     "page": "https://arxiv.org/html/2605.17851",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Two-finger gripper with three liquid-driven joints per finger, made for Astrobee, the free-flying robot on the International Space Station. The soft fingers keep hold and turn an object without pushing the robot away. A 2026 research gripper."
+  },
+  {
+   "id": "university_of_siena_stir_hand",
+   "vendor": "University of Siena",
+   "name": "STIR Hand",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "IT",
+   "n_fingers": 2,
+   "dof": 2,
+   "sensing": "strain gauges in the soft joints",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2606.21245",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2606.21245v1/STIR-Hand_Design.png",
+     "page": "https://arxiv.org/html/2606.21245",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "A thumb and an index finger, nothing else: two servos, soft joints, and strain gauges inside the joints that tell how far they are bent. A light, cheap 2026 research prototype."
+  },
+  {
+   "id": "kaist_spine_gripper",
+   "vendor": "KAIST",
+   "name": "SPINE Gripper",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "KR",
+   "dof": 1,
+   "grip_force_N": 5.3,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2601.06833",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "grip_force_N": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2601.06833v1/Fig_harvesting_fruits.png",
+     "page": "https://arxiv.org/html/2601.06833",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:grip_force_N worked out from a friction test, not a rating"
+   ],
+   "notes": "Gripper with a single motor that first grasps an object and then, by itself, starts turning it: twisted links inside decide when to switch. It needs no sensors for this. Shown picking fruit by twisting it off. A 2026 research gripper."
+  },
+  {
+   "id": "nagoya_university_dressing_assistance_gripper",
+   "vendor": "Nagoya University",
+   "name": "Dressing-assistance gripper",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "dof": 2,
+   "grip_force_N": 11.8,
+   "voltage_V": 12,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2512.09462",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "grip_force_N": 0,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2512.09462v1/Fig1.png",
+     "page": "https://arxiv.org/html/2512.09462",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Gripper with two finger-like, tendon-driven jaws that can pinch trousers and hook a waistband without hurting the wearer. Two motors in one servo; pinches with 7.8 N, or 11.8 N when tendons drive both directions. A 2025 research gripper for care robots."
+  },
+  {
+   "id": "university_of_bristol_educational_softhand_a",
+   "vendor": "University of Bristol",
+   "name": "Educational SoftHand-A",
+   "category": "dexterous_hand",
+   "use": "hobby",
+   "seller_role": "maker",
+   "country": "GB",
+   "dof": 2,
+   "joints": 12,
+   "grip_force_N": 1.8,
+   "open_source": true,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2510.15638",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2510.15638v1/Slide1.JPG",
+     "page": "https://arxiv.org/html/2510.15638",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2510.15638v1/Slide2.JPG",
+     "page": "https://arxiv.org/html/2510.15638",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N"
+   ],
+   "notes": "A humanlike hand built only from Lego Mindstorms parts, so schools can copy it. Two motors pull opposing tendons and move twelve joints; the fingers wrap around objects on their own. A finger bears 5 N and closes with 1.8 N. Published in 2025.",
+   "n_fingers": 4
+  },
+  {
+   "id": "seoul_national_university_hand_with_tendon_based_feeling",
+   "vendor": "Seoul National University",
+   "name": "Hand with tendon-based feeling",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "KR",
+   "closing_time_s": 1.3,
+   "sensing": "tendon tension",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2509.12969",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2509.12969v2/Figure1.jpg",
+     "page": "https://arxiv.org/html/2509.12969",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Humanlike hand that senses its grasp only through the pull in its tendons, so the fingers need no sensors. The spring-loaded drive module weighs 37 g. Closes in 1.3 s. A 2025 research hand."
+  },
+  {
+   "id": "istituto_italiano_di_tecnologia_iit_melegros",
+   "vendor": "Istituto Italiano di Tecnologia (IIT)",
+   "name": "MELEGROS",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "IT",
+   "n_fingers": 2,
+   "mass_kg": 0.132,
+   "payload_kg": 0.264,
+   "grip_force_N": 1.25,
+   "tactile": true,
+   "sensing": "light guides in the soft body",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2509.20510",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2509.20510v1/figures/visualabstracting.png",
+     "page": "https://arxiv.org/html/2509.20510",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2509.20510v1/figures/design.png",
+     "page": "https://arxiv.org/html/2509.20510",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Gripper shaped like the tip of an elephant trunk, printed in one piece with its air chambers and light-based touch sensors inside. 132 g; it lifts twice its own weight and can pinch, scoop and reach. A 2025 research gripper."
+  },
+  {
+   "id": "university_of_notre_dame_everting_prosthetic_hand",
+   "vendor": "University of Notre Dame",
+   "name": "Everting prosthetic hand",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "mass_kg": 0.355,
+   "grip_force_N": 15.8,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2503.01585",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2503.01585v1/GlamourShot_compressed.png",
+     "page": "https://arxiv.org/html/2503.01585",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "holding_force_not_squeeze:grip_force_N"
+   ],
+   "notes": "A water-filled soft tube that swallows an object by turning itself inside out, worn as a prosthesis and pulled by the user's elbow, with no motor. It took 15.8 N to pull objects out, more than from the printed hand and the hook it was compared with. 355 g in all. A 2025 study."
+  },
+  {
+   "id": "national_university_of_singapore_constant_force_origami_gripper",
+   "vendor": "National University of Singapore",
+   "name": "Constant-force origami gripper",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "SG",
+   "grip_force_N": 20,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2503.01481",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2503.01481v1/figure/graphical_abstract_1.png",
+     "page": "https://arxiv.org/html/2503.01481",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:grip_force_N measured on one folded module pressed together, not on the whole gripper"
+   ],
+   "notes": "Folded fingers that press with the same force however far they bend, so a paper cup is not crushed. The force is set by the folding pattern, about 1 N to 20 N. A 2025 research gripper."
+  },
+  {
+   "id": "university_of_washington_hsa_gripper_with_torsion_resistant_fingers",
+   "vendor": "University of Washington",
+   "name": "HSA gripper with torsion-resistant fingers",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "mass_kg": 1.521,
+   "payload_kg": 5,
+   "grip_force_N": 5.8,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2412.07976",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2412.07976v1/media/Herofig.png",
+     "page": "https://arxiv.org/html/2412.07976",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:grip_force_N pinch; a cage grasp held more"
+   ],
+   "notes": "Electric soft gripper: the fingers are printed tubes that stretch when their motors twist them, so no air is needed. A stiff but bendable strip keeps them from being wrung, which let it lift 5 kg in a cage grasp and pinch over 1 kg. 1.52 kg with motors, 386 g without. A 2024 research gripper."
+  },
+  {
+   "id": "university_of_cambridge_self_closing_suction_gripper",
+   "vendor": "University of Cambridge",
+   "name": "Self-closing suction gripper",
+   "category": "other",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "GB",
+   "mass_kg": 0.1375,
+   "payload_kg": 3.3,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2507.01561",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Suction cup with a grain-filled rim that folds around the object and seals itself, so one gripper handles an egg and a brick. 137.5 g, lifted 3.3 kg, 24 times its own weight. A 2025 research gripper."
+  },
+  {
+   "id": "university_of_hong_kong_lasso_gripper",
+   "vendor": "University of Hong Kong",
+   "name": "Lasso Gripper",
+   "category": "other",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "HK",
+   "dof": 5,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2506.14163",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2506.14163v1/Figure11.png",
+     "page": "https://arxiv.org/html/2506.14163",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Shoots out a loop of string, throws it over the object and pulls it tight, like a cowboy with a lasso. Good for things too big or odd for jaws. Five motors. A 2025 research gripper."
+  },
+  {
+   "id": "chalmers_university_of_technology_and_lund_university_slip_aware_parallel_gripper",
+   "vendor": "Chalmers University of Technology and Lund University",
+   "name": "Slip-aware parallel gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "SE",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 78,
+   "grip_force_N": 45,
+   "mass_kg": 1.23,
+   "tactile": true,
+   "sensing": "force, torque and slip speed in both fingertips",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2410.19660",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2410.19660v2/Images/1.jpg",
+     "page": "https://arxiv.org/html/2410.19660",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Fast two-jaw gripper that feels an object starting to slip and can let it slide or turn on purpose. Force and movement sensors sit in both fingertips. Opens 78 mm, squeezes with up to about 45 N and weighs 1.23 kg. The plans were published in 2025."
+  },
+  {
+   "id": "carnegie_mellon_university_moe_soft_hand",
+   "vendor": "Carnegie Mellon University",
+   "name": "MOE soft hand",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 3,
+   "dof": 6,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2411.12734",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2411.12734v1/moe.png",
+     "page": "https://arxiv.org/html/2411.12734",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Three soft fingers, each bent in any direction by two servos and four tendons. With it a robot learned to spin a pen in the air after 130 tries per object. A research hand of 2024."
+  },
+  {
+   "id": "ucla_magpie_foot_gripper",
+   "vendor": "UCLA",
+   "name": "MAGPIE foot gripper",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 2,
+   "grip_force_N": 350,
+   "sensing": "multi-axis force, magnetic",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2410.17524",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "grip_force_N": 0
+   },
+   "flags": [],
+   "notes": "A robot foot that opens into a gripper: flat for walking, two fingers for climbing and holding. It senses force in several directions with magnets and grips with 350 N. A 2024 research design for legged robots."
+  },
+  {
+   "id": "tohoku_university_soft_spine_gripper_for_climbing_robots",
+   "vendor": "Tohoku University",
+   "name": "Soft spine gripper for climbing robots",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "mass_kg": 0.565,
+   "grip_force_N": 20,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2411.05482",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "holding_force_not_squeeze:grip_force_N"
+   ],
+   "notes": "Gripping foot for robots that climb in lunar caves: soft arms carry tiny steel hooks that catch in rough rock. 565 g; held about 20 N before it started to slip. A 2024 research gripper."
+  },
+  {
+   "id": "carnegie_mellon_university_dash_v7_dexterous_anthropomorphic_soft_hand",
+   "vendor": "Carnegie Mellon University",
+   "name": "DASH v7 (Dexterous Anthropomorphic Soft Hand)",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 4,
+   "dof": 12,
+   "joints": 16,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2403.09933",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2403.09933v2/fig1_noborder.png",
+     "page": "https://arxiv.org/html/2403.09933",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2403.09933v2/fig2_v7.png",
+     "page": "https://arxiv.org/html/2403.09933",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Soft four-finger hand printed in rubbery plastic and pulled by tendons from twelve small servos. A computer search improved the finger shapes from version to version; this is the best one. Cheap to reprint, so labs can keep changing it. A 2024 research hand."
+  },
+  {
+   "id": "zhejiang_university_multi_mode_gripper_with_human_like_fingers",
+   "vendor": "Zhejiang University",
+   "name": "Multi-mode gripper with human-like fingers",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "dof": 1,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2403.12502",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2403.12502v1/Fig1.png",
+     "page": "https://arxiv.org/html/2403.12502",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Gripper that changes finger positions and closes them with one and the same motor, through worm gears. It picks thin, long and round things in different grasps. A 2024 research gripper."
+  },
+  {
+   "id": "kanazawa_university_single_motor_multi_surface_gripper",
+   "vendor": "Kanazawa University",
+   "name": "Single-motor multi-surface gripper",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "n_fingers": 2,
+   "dof": 1,
+   "grip_force_N": 20,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2403.16320",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "grip_force_N": 0
+   },
+   "flags": [
+    "doubt:grip_force_N the force it was set to in the tests"
+   ],
+   "notes": "One motor both closes the fingers and turns them to show a different face, flat, rounded or silicone, to suit the object. Tested at 20 N. A 2024 research gripper."
+  },
+  {
+   "id": "imperial_college_london_g_o_g_gripper_on_gripper",
+   "vendor": "Imperial College London",
+   "name": "G.O.G. (Gripper-On-Gripper)",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "GB",
+   "stroke_mm": 500,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2401.10702",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2401.10702v1/Figure/Figure_overall_system.jpg",
+     "page": "https://arxiv.org/html/2401.10702",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2401.10702v1/Figure/Figure_GOG_Description.jpg",
+     "page": "https://arxiv.org/html/2401.10702",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:stroke_mm distance between the two small grippers"
+   ],
+   "notes": "Two small grippers on a wide one, so a single robot arm can hold a cloth by two corners and spread it up to 500 mm. Each small gripper also changes the friction of its fingertips. A 2024 research gripper for laundry."
+  },
+  {
+   "id": "tel_aviv_university_print_n_grip",
+   "vendor": "Tel Aviv University",
+   "name": "Print-N-Grip",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "IL",
+   "grip_force_N": 200,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2401.16463",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2401.16463v2/Figures/cover.png",
+     "page": "https://arxiv.org/html/2401.16463",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2401.16463v2/Figures/main.png",
+     "page": "https://arxiv.org/html/2401.16463",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "holding_force_not_squeeze:grip_force_N",
+    "doubt:grip_force_N largest of several sizes"
+   ],
+   "notes": "Throwaway robot hand printed in a single run, with nothing to assemble, for handling toxic or radioactive things: used once, then replaced. Comes with two, three or four fingers in several sizes; the largest held 200 N. A 2024 design."
+  },
+  {
+   "id": "imperial_college_london_tacfr_gripper",
+   "vendor": "Imperial College London",
+   "name": "TacFR-Gripper",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "GB",
+   "n_fingers": 3,
+   "dof": 3,
+   "grip_force_N": 1.8,
+   "tactile": true,
+   "sensing": "touch skin on the fingers",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2311.10611",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "grip_force_N": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2311.10611v1/overview-gripper.png",
+     "page": "https://arxiv.org/html/2311.10611",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Three flexible Fin Ray fingers with a thin touch-sensing skin; two of them turn around the palm to change the grasp and roll small things. Pushes gently, up to 1.8 N. A 2023 research gripper."
+  },
+  {
+   "id": "stanford_and_mit_tactile_reactive_roller_grasper_trrg",
+   "vendor": "Stanford and MIT",
+   "name": "Tactile-Reactive Roller Grasper (TRRG)",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 2,
+   "dof": 6,
+   "stroke_mm": 160,
+   "grip_force_N": 68.3,
+   "tactile": true,
+   "sensing": "camera-based touch inside the rollers",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2306.09946",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2306.09946v1/System_Diagram.jpg",
+     "page": "https://arxiv.org/html/2306.09946",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2306.09946v1/Hand_Design.jpg",
+     "page": "https://arxiv.org/html/2306.09946",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Two-jaw gripper whose fingertips are steerable rollers with GelSight cameras inside, so it can feel, turn and shift an object without letting go. Six motors, opens to 160 mm, pushes with up to 68 N. It can roll a cable, pick a single card from a deck and trace a cable by touch. A 2023 research gripper."
+  },
+  {
+   "id": "stanford_university_densetact_gripper",
+   "vendor": "Stanford University",
+   "name": "DenseTact gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "dof": 8,
+   "tactile": true,
+   "sensing": "camera-based touch in the fingertips",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2308.16480",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2308.16480v1/Figure/main.jpg",
+     "page": "https://arxiv.org/html/2308.16480",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Gripper with eight joints and soft, camera-based DenseTact fingertips. It rolls small things between its fingertips to separate and sort them by feel. A 2023 research gripper."
+  },
+  {
+   "id": "imperial_college_london_instagrasp",
+   "vendor": "Imperial College London",
+   "name": "InstaGrasp",
+   "category": "adaptive",
+   "use": "hobby",
+   "seller_role": "maker",
+   "country": "GB",
+   "n_fingers": 2,
+   "dof": 2,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2305.17029",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "notes": "Two-finger adaptive gripper that pushes together in under ten minutes: tendons, joints and pads are all printed, and only two servos and their screws are bought. A simpler take on the Yale T42. Published in 2023."
+  },
+  {
+   "id": "queen_mary_university_of_london_active_palm_soft_gripper",
+   "vendor": "Queen Mary University of London",
+   "name": "Active-palm soft gripper",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "GB",
+   "n_fingers": 3,
+   "payload_kg": 0.062,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2307.13657",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "payload_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2307.13657v1/figs/pictures/printedFingers.jpg",
+     "page": "https://arxiv.org/html/2307.13657",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:payload_kg heaviest object it turned in the tests"
+   ],
+   "notes": "Three air-driven soft fingers around a turning suction palm, so it can spin an object on the spot. Tested with things of up to 62 g. A 2023 research gripper."
+  },
+  {
+   "id": "kanazawa_university_high_payload_one_motor_hand",
+   "vendor": "Kanazawa University",
+   "name": "High-payload one-motor hand",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "dof": 1,
+   "mass_kg": 0.8,
+   "payload_kg": 20,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2303.04927",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Light hand that adapts to the object and still lifts a 22.5 kg dumbbell with one small motor: the drive switches by itself from fast closing to strong squeezing. 0.8 kg. A 2023 research hand."
+  },
+  {
+   "id": "nanyang_technological_university_fabric_jamming_palm_gripper",
+   "vendor": "Nanyang Technological University",
+   "name": "Fabric-jamming palm gripper",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "SG",
+   "n_fingers": 2,
+   "grip_force_N": 17,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2304.05804",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "grip_force_N": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2304.05804v1/gripperlookandState_v2_cp.png",
+     "page": "https://arxiv.org/html/2304.05804",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Two soft palms filled with printed chain-mail fabric: they fold gently around an object, then stiffen when the air is sucked out. Each palm weighs 120 g; the grip reaches 17 N. A 2023 research gripper."
+  },
+  {
+   "id": "preferred_networks_f3_hand",
+   "vendor": "Preferred Networks",
+   "name": "F3 Hand",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "n_fingers": 2,
+   "dof": 2,
+   "mass_kg": 0.28,
+   "comm": "Dynamixel bus",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2206.06556",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2206.06556v2/figures/human_F3_index_thumb_angle01B.png",
+     "page": "https://arxiv.org/html/2206.06556",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Two-finger hand copied from how a person pinches: one finger swings like an index finger while the thumb side slides straight. Two servos, 280 g. Picks up thin cards as well as bulky things. A 2022 research hand."
+  },
+  {
+   "id": "kit_karlsruhe_institute_of_technology_finger_vision_soft_hand",
+   "vendor": "KIT (Karlsruhe Institute of Technology)",
+   "name": "Finger-Vision Soft Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "DE",
+   "n_fingers": 5,
+   "mass_kg": 0.58,
+   "grip_force_N": 31.8,
+   "sensing": "camera in each fingertip",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2006.03537",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2006.03537v1/fingerdetail.png",
+     "page": "https://arxiv.org/html/2006.03537",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Soft five-finger hand with a small camera in each fingertip and a computer in the palm that makes sense of the pictures. 580 g, up to 11.6 N per finger and 31.8 N around a cylinder. A 2020 research hand."
+  },
+  {
+   "id": "sogang_university_rim_hand",
+   "vendor": "Sogang University",
+   "name": "RIM Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "KR",
+   "n_fingers": 5,
+   "joints": 15,
+   "mass_kg": 0.74,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2601.13737",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Hand with a palm that folds like ours: it copies the small bones of the palm and holds them together with springy metal wires, so it cups objects and carries twice as much as with a stiff palm. 15 joints, 0.74 kg with its motors, 0.34 kg without. A 2026 research hand."
+  },
+  {
+   "id": "exoperation_team_exoperation_hand",
+   "vendor": "EXOperation team",
+   "name": "EXOperation hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "dof": 11,
+   "mass_kg": 0.8,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2612.02910",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2612.02910v1/exoperation_setup.png",
+     "page": "https://arxiv.org/html/2612.02910",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Printed robot hand that a person can wear to teach it: the same hand records the demonstration and later does the job on the robot. Eleven joints, about 800 g, under 1,300 dollars in parts. Published in December 2026."
+  },
+  {
+   "id": "preferred_networks_crawler_finger_gripper",
+   "vendor": "Preferred Networks",
+   "name": "Crawler-finger gripper",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "n_fingers": 2,
+   "dof": 1,
+   "mass_kg": 0.75,
+   "grip_force_N": 20,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2008.05777",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2008.05777v1/hand_outlook-eps-converted-to.png",
+     "page": "https://arxiv.org/html/2008.05777",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Two-jaw gripper with one motor and a small belt at the fingertip: when the finger meets the table, the belt starts turning and scoops up a thin sheet. 750 g, over 20 N. A 2020 research gripper."
+  },
+  {
+   "id": "caltech_fractal_hand_ii",
+   "vendor": "Caltech",
+   "name": "Fractal Hand-II",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "n_fingers": 4,
+   "dof": 1,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2309.08766",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2309.08766v1/images/handonwrist.png",
+     "page": "https://arxiv.org/html/2309.08766",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Gripper after a hundred-year-old clever vise: jaws that split into smaller and smaller turning halves, so they settle around any outline. One drive moves everything. A 2023 research gripper."
+  },
+  {
+   "id": "southern_university_of_science_and_technology_optical_sensing_adaptive_gripper",
+   "vendor": "Southern University of Science and Technology",
+   "name": "Optical-sensing adaptive gripper",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 3,
+   "dof": 6,
+   "comm": "Dynamixel bus",
+   "sensing": "light guides in the fingers",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2012.03168",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2012.03168v1/Fig.1.png",
+     "page": "https://arxiv.org/html/2012.03168",
+     "kind": "product"
+    },
+    {
+     "url": "https://arxiv.org/html/2012.03168v1/Fig.2.CADModel.png",
+     "page": "https://arxiv.org/html/2012.03168",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Three soft, bendy fingers that turn to suit the object, with light guides inside that feel the bend. Six small servos. A 2020 research gripper."
+  },
+  {
+   "id": "stanford_university_and_nasa_gecko_gripper_for_astrobee",
+   "vendor": "Stanford University and NASA",
+   "name": "Gecko gripper for Astrobee",
+   "category": "other",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "US",
+   "grip_force_N": 11.2,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2009.09151",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2009.09151v1/fig/granite_table_small.jpg",
+     "page": "https://arxiv.org/html/2009.09151",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "holding_force_not_squeeze:grip_force_N"
+   ],
+   "notes": "Sticky pads that work like a gecko's foot, used by the free-flying Astrobee robot on the Space Station to hold on to walls. Taking it off needs about 10 to 11 N. Two units were sent to the station in 2019 for tests. Published in 2020."
+  },
+  {
+   "id": "aalto_university_and_harbin_engineering_university_soft_humanoid_hand_with_moving_palm",
+   "vendor": "Aalto University and Harbin Engineering University",
+   "name": "Soft humanoid hand with moving palm",
+   "category": "soft",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "FI",
+   "mass_kg": 0.3,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2009.00979",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/2009.00979v1/softHand.png",
+     "page": "https://arxiv.org/html/2009.00979",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Air-driven soft hand with a palm that also folds, a little larger than a human hand. Only 300 g. A 2020 research hand."
+  },
+  {
+   "id": "changingtek_ctdh5fs_qianji",
+   "vendor": "ChangingTek",
+   "name": "CTDH5FS (Qianji 千机)",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 5,
+   "dof": 6,
+   "joints": 15,
+   "mass_kg": 0.5,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/23/20260723204142000610_20260723204142A164.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "mass_kg": 0
+   },
+   "flags": [],
+   "notes": "Light five-finger hand from a Suzhou gripper maker: six motors, 15 joints, 500 g. Shown in the maker's 2026 catalogue."
+  },
+  {
+   "id": "changingtek_ctag1f55_fuyi",
+   "vendor": "ChangingTek",
+   "name": "CTAG1F55 (Fuyi 扶一)",
+   "category": "adaptive",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "dof": 1,
+   "stroke_mm": 55,
+   "grip_force_N": 30,
+   "mass_kg": 0.48,
+   "repeatability_mm": 0.03,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/23/20260723204142000610_20260723204142A164.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [],
+   "notes": "Mitten-shaped hand with one motor: the four fingers move as one block against the thumb. Opens 55 mm, grips with 30 N, weighs 480 g. A simple, sturdy hand for robots that only need to hold things."
+  },
+  {
+   "id": "dh_robotics_pgt",
+   "vendor": "DH-Robotics",
+   "name": "PGT",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 110,
+   "grip_force_N": 70,
+   "payload_kg": 1.5,
+   "mass_kg": 0.87,
+   "closing_time_s": 0.6,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "ip_rating": "IP40",
+   "tactile": true,
+   "comm": "Modbus RTU (RS485), EtherCAT or CAN FD",
+   "sensing": "camera-based touch in both fingers",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/24/20260724210946000107_20260724210946A358.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.worldrobotconference.com/expo/product/1292.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0
+   },
+   "images": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/27/20260727144726000857_20260727144726A595.png",
+     "page": "https://www.worldrobotconference.com/expo/product/1292.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "doubt:voltage_V 24 or 48 V"
+   ],
+   "notes": "Two-jaw gripper with camera-based touch sensors built into both fingers, over 110,000 sensing points. Opens 110 mm, 30 to 70 N, closes in 0.6 s, 870 g. Made for robot learning and careful assembly; three fingertip sizes."
+  },
+  {
+   "id": "lingyi_robot_dexterous_hand_basic_version",
+   "vendor": "Lingyi Robot (领益)",
+   "name": "Dexterous hand, basic version",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 5,
+   "dof": 7,
+   "joints": 16,
+   "mass_kg": 0.6,
+   "payload_kg": 5,
+   "grip_force_N": 10,
+   "closing_time_s": 0.5,
+   "sensing": "force, position",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/21/20260721155016000504_20260721155016A203.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "mass_is_upper_bound"
+   ],
+   "notes": "Five-finger hand from a large electronics parts maker, meant for assembly lines of phones and the like. Seven motors move 16 joints. Up to 600 g, carries 5 kg, 10 N at the thumb tip and 5 N at the other fingertips, opens or closes in half a second. Rated for 100,000 cycles."
+  },
+  {
+   "id": "lingyi_robot_dexterous_hand_pro_version",
+   "vendor": "Lingyi Robot (领益)",
+   "name": "Dexterous hand, Pro version",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 5,
+   "dof": 8,
+   "joints": 13,
+   "mass_kg": 0.6,
+   "payload_kg": 5,
+   "grip_force_N": 20,
+   "closing_time_s": 0.5,
+   "tactile": true,
+   "sensing": "force, position, touch",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/21/20260721155016000504_20260721155016A203.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "mass_is_upper_bound"
+   ],
+   "notes": "The stronger version for round-the-clock factory work: eight motors, 13 joints, touch sensing, and a rated life of a million cycles instead of 100,000. 20 N at the thumb tip, 15 N at the other fingertips, carries 5 kg, up to 600 g."
+  },
+  {
+   "id": "city_university_of_hong_kong_and_university_of_hong_kong_catch_919_hand",
+   "vendor": "City University of Hong Kong and University of Hong Kong",
+   "name": "CATCH-919 Hand",
+   "category": "dexterous_hand",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "HK",
+   "n_fingers": 5,
+   "dof": 9,
+   "joints": 19,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/1809.04290",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/1809.04290v1/figs/whole_hand.png",
+     "page": "https://arxiv.org/html/1809.04290",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Five-finger hand that gets close to human movement with nine motors for 19 joints: three for the thumb, the rest shared cleverly among the fingers through tendons. A 2018 research hand."
+  },
+  {
+   "id": "osaka_university_double_jaw_hand",
+   "vendor": "Osaka University",
+   "name": "Double jaw hand",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "JP",
+   "n_fingers": 4,
+   "stroke_mm": 150,
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/1807.11345",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0
+   },
+   "images": [
+    {
+     "url": "https://arxiv.org/html/1807.11345v1/fig/gripper.jpg",
+     "page": "https://arxiv.org/html/1807.11345",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "Two grippers in one: a small inner one (20 mm) holds a shaft while the wide outer one (150 mm) holds the ring that goes on it, so one robot arm can put parts together. A 2018 research hand."
+  },
+  {
+   "id": "realman_rmg24",
+   "vendor": "RealMan",
+   "name": "RMG24",
+   "category": "parallel_electric",
+   "use": "research",
+   "seller_role": "maker",
+   "country": "CN",
+   "n_fingers": 2,
+   "stroke_mm": 65,
+   "mass_kg": 0.674,
+   "payload_kg": 4,
+   "grip_force_N": 130,
+   "closing_time_s": 0.78,
+   "repeatability_mm": 0.05,
+   "voltage_V": 24,
+   "comm": "RS485 (Modbus RTU)",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722120043000074_20260722120043A400.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0
+   },
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "notes": "Two-jaw gripper for RealMan's light robot arms, with bendy finger pads that hug the object. Opens 65 mm, squeezes with up to 130 N, rated for 4 kg and 5 kg at most, 674 g. The maker names homes, shops, schools and collecting robot training data as its uses."
+  },
+  {
+   "id": "vihero_vh_ha_18t2",
+   "vendor": "ViHero",
+   "name": "VH-HA-18T2",
+   "category": "dexterous_hand",
+   "grip_force_N": 12,
+   "joints": 16,
+   "mass_kg": 0.76,
+   "repeatability_mm": 0.1,
+   "voltage_V": 24,
+   "comm": "CAN FD",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729145840000132_20260729145840A684.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "repeatability_mm": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "payload_is_maximum"
+   ],
+   "payload_kg": 15,
+   "supersedes": {
+    "payload_kg": "reviews/20261225b_grippers_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:joints",
+    "aggregator_source:mass_kg",
+    "aggregator_source:payload_kg",
+    "doubt:payload_kg a catalogue's strength figure, not confirmed by the maker"
+   ],
+   "work_notes": "Brochure: largest lifting load 15 kg."
+  },
+  {
+   "id": "dh_robotics_adh_5_6",
+   "vendor": "DH-Robotics",
+   "name": "ADH-5-6",
+   "category": "dexterous_hand",
+   "dof": 6,
+   "grip_force_N": 48,
+   "payload_kg": 32,
+   "closing_time_s": 0.5,
+   "voltage_V": 24,
+   "comm": "RS485, CAN FD, EtherCAT (Modbus RTU)",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/24/20260724210946000107_20260724210946A358.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "voltage_V": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "doubt:voltage_V accepts 12 to 48 V; the figures were measured at 24 V"
+   ],
+   "mass_kg": 0.56,
+   "supersedes": {
+    "mass_kg": "reviews/20261225b_grippers_verify_spotcheck_flags.json",
+    "grip_force_N": "reviews/20261225b_grippers_verify_spotcheck_flags.json",
+    "payload_kg": "reviews/20261225b_grippers_verify_spotcheck_flags.json",
+    "closing_time_s": "reviews/20261225b_grippers_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_grippers_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "mass_is_upper_bound"
+   ],
+   "work_notes": "Brochure of 2026: 560 g."
+  },
+  {
+   "id": "dh_robotics_udh_3_7",
+   "vendor": "DH-Robotics",
+   "name": "UDH-3-7",
+   "category": "dexterous_hand",
+   "voltage_V": 24,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/24/20260724210946000107_20260724210946A358.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:voltage_V accepts 24 to 72 V"
+   ],
+   "mass_kg": 0.9,
+   "supersedes": {
+    "mass_kg": "reviews/20261225b_grippers_verify_spotcheck_flags.json"
+   },
+   "clears": [],
+   "work_notes": "Brochure of 2026: 900 g."
+  },
+  {
+   "id": "changingtek_ctdh4f08d",
+   "vendor": "ChangingTek",
+   "name": "CTDH4F08D",
+   "category": "dexterous_hand",
+   "dof": 8,
+   "joints": 12,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/23/20260723204142000610_20260723204142A164.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "joints": 0
+   },
+   "flags": []
+  },
+  {
+   "id": "zwhand_a17",
+   "vendor": "ZWHAND",
+   "name": "A17",
+   "category": "dexterous_hand",
+   "grip_force_N": 12,
+   "closing_time_s": 0.45,
+   "comm": "RS485, CAN FD",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/21/20260721150511000955_20260721150511A094.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N"
+   ],
+   "mass_kg": 1.0,
+   "supersedes": {
+    "mass_kg": "reviews/20261225b_grippers_verify_spotcheck_flags.json",
+    "payload_kg": "reviews/20261225b_grippers_verify_spotcheck_flags.json"
+   },
+   "payload_kg": 3,
+   "clears": [
+    "aggregator_source:mass_kg",
+    "aggregator_source:payload_kg"
+   ],
+   "work_notes": "Brochure of 2026: 1000 g, load 3000 g."
+  },
+  {
+   "id": "zwhand_b06",
+   "vendor": "ZWHAND",
+   "name": "B06",
+   "category": "dexterous_hand",
+   "closing_time_s": 0.5,
+   "comm": "RS485, CAN FD, EtherCAT",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/21/20260721150511000955_20260721150511A094.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "payload_kg": 0
+   },
+   "flags": [],
+   "mass_kg": 0.45,
+   "supersedes": {
+    "mass_kg": "reviews/20261225b_grippers_verify_spotcheck_flags.json",
+    "payload_kg": "reviews/20261225b_grippers_verify_spotcheck_flags.json"
+   },
+   "payload_kg": 10,
+   "clears": [
+    "aggregator_source:mass_kg",
+    "aggregator_source:payload_kg"
+   ],
+   "work_notes": "Brochure of 2026: 450 g, whole-hand load 10 kg."
+  },
+  {
+   "id": "zwhand_b20",
+   "vendor": "ZWHAND",
+   "name": "B20",
+   "category": "dexterous_hand",
+   "grip_force_N": 15,
+   "comm": "RS485, CAN FD, EtherCAT",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/21/20260721150511000955_20260721150511A094.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "derived:payload_kg"
+   ],
+   "mass_kg": 0.7,
+   "supersedes": {
+    "mass_kg": "reviews/20261225b_grippers_verify_spotcheck_flags.json",
+    "payload_kg": "reviews/20261225b_grippers_verify_spotcheck_flags.json"
+   },
+   "payload_kg": 5.1,
+   "clears": [
+    "aggregator_source:payload_kg",
+    "aggregator_source:closing_time_s",
+    "doubt:closing_time_s"
+   ],
+   "work_notes": "Brochure of 2026: 700 g, load 50 N, fingers open or close in 0.7 s."
+  },
+  {
+   "id": "zwhand_b21",
+   "vendor": "ZWHAND",
+   "name": "B21",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/expo/product/718.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "mass_kg": 0.7,
+   "supersedes": {
+    "mass_kg": "reviews/20261225b_grippers_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:mass_kg"
+   ],
+   "work_notes": "Maker's entry at the World Robot Conference: 700 g, 15 N at the fingertip, 5 kg."
+  }
+ ]
+}
