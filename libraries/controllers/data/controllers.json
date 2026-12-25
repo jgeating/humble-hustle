@@ -37,7 +37,7 @@
 "nights": 1,
 "last": "2026-12-25",
 "records": 0,
-"fields": 0,
+"fields": 55,
 "status": "searched"
 },
 {
@@ -645,6 +645,27 @@
 "why_not_ingested": "maker's data sheet not found"
 }
 ]
+},
+{
+"drop": "gemini_o_fill_20261225_a",
+"path": "libraries/controllers/drops/gemini/gemini_o_fill_20261225_a.json",
+"n": 46,
+"author": "gemini",
+"date": "2026-12-25",
+"blocked": [
+"inelso.ru: skipped per brief (refuses automated readers)",
+"e-motionsupply.com: skipped per brief (refuses automated readers)",
+"maxongroup.com: already blocked (403) in SEARCHED.md",
+"elmomc.com: already blocked (403) in SEARCHED.md",
+"trampa.co.uk: already blocked (403) in SEARCHED.md",
+"solomotorcontrollers.com: already blocked (403) in SEARCHED.md",
+"roboteq.com: already blocked (403) in SEARCHED.md",
+"mouser.com: already blocked in SEARCHED.md",
+"digikey.co.uk: already blocked (403) in SEARCHED.md",
+"farnell.com: already blocked in SEARCHED.md",
+"arrow.com: already blocked in SEARCHED.md"
+],
+"leads": []
 }
 ],
 "levels": {
@@ -2619,6 +2640,12 @@
 "kind": "store",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.mabrobotics.pl/product-page/md20-motor-controller",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -2633,7 +2660,8 @@
 "I_peak_A": 0,
 "size_x_mm": 1,
 "size_y_mm": 1,
-"mass_g": 1
+"mass_g": 1,
+"price_usd": 3
 },
 "images": [
 {
@@ -2650,7 +2678,8 @@
 "drawings": [],
 "flags": [
 "doubt:I_basis",
-"doubt:n_encoders own encoder plus one on the output side"
+"doubt:n_encoders own encoder plus one on the output side",
+"price_converted_eur"
 ],
 "notes": "The small sister of the MD80 for hands, grippers and small joints. The 20 A peak lasts 2 seconds.",
 "specs_extra": [
@@ -2669,10 +2698,19 @@
 ],
 "work_notes": "Torque control rate given as execution frequency; bandwidth is adjustable from 50 Hz up to the figure filed.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
+"price_usd": 182.52,
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
+"price_date": "2026-12-25",
+"price_orig": 169.0,
+"price_currency_orig": "EUR",
 "derived": {
-"n_fields": 12
+"usd_per_A": 40.56,
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
@@ -2693,7 +2731,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -2722,7 +2760,8 @@
 ],
 "doubts": [
 "Whether current is rms or peak is doubtful.",
-"Number of encoders own encoder plus one on the output side is doubtful."
+"Number of encoders own encoder plus one on the output side is doubtful.",
+"Price converted from another currency."
 ],
 "fame": 24,
 "co": "MAB Robotics"
@@ -2786,6 +2825,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.mabrobotics.pl/product-page/md200-motor-controller",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -2800,7 +2845,8 @@
 "I_peak_A": 0,
 "P_cont_W": 0,
 "pwm_kHz": 0,
-"mass_g": 0
+"mass_g": 0,
+"price_usd": 2
 },
 "images": [
 {
@@ -2817,7 +2863,8 @@
 ],
 "flags": [
 "doubt:I_basis",
-"doubt:n_encoders own encoder plus one on the output side"
+"doubt:n_encoders own encoder plus one on the output side",
+"price_converted_eur"
 ],
 "notes": "High-current version for large joints. It holds 70 A without a heatsink on supplies up to 48 V, and 60 A at 60 V. The 200 A peak lasts about 10 seconds. It fixes to the motor on a 93 mm hole circle.",
 "specs_extra": [
@@ -2842,10 +2889,19 @@
 ],
 "work_notes": "Torque control rate given as execution frequency; bandwidth is adjustable from 50 Hz up to the figure filed.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
+"price_usd": 426.71,
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
+"price_date": "2026-12-25",
+"price_orig": 395.1,
+"price_currency_orig": "EUR",
 "derived": {
-"n_fields": 12
+"usd_per_A": 6.1,
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
@@ -2868,7 +2924,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -2897,7 +2953,8 @@
 ],
 "doubts": [
 "Whether current is rms or peak is doubtful.",
-"Number of encoders own encoder plus one on the output side is doubtful."
+"Number of encoders own encoder plus one on the output side is doubtful.",
+"Price converted from another currency."
 ],
 "fame": 28,
 "co": "MAB Robotics"
@@ -2961,6 +3018,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.mabrobotics.pl/product-page/md80-v3-0-motor-controller",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -2975,7 +3038,8 @@
 "I_peak_A": 0,
 "size_x_mm": 1,
 "size_y_mm": 1,
-"mass_g": 1
+"mass_g": 1,
+"price_usd": 2
 },
 "images": [
 {
@@ -2987,7 +3051,8 @@
 "drawings": [],
 "flags": [
 "doubt:I_basis",
-"doubt:n_encoders own encoder plus one on the output side"
+"doubt:n_encoders own encoder plus one on the output side",
+"price_converted_eur"
 ],
 "notes": "Round board that mounts on the back of the motor and reads its shaft magnet. Made for walking robots and arms. The 80 A peak lasts 2 seconds; the supply connector carries 10 A. The maker advises batteries of up to 10 cells in series.",
 "specs_extra": [
@@ -3006,10 +3071,19 @@
 ],
 "work_notes": "Torque control rate given as execution frequency; bandwidth is adjustable from 50 Hz up to the figure filed.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
+"price_usd": 237.6,
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
+"price_date": "2026-12-25",
+"price_orig": 220.0,
+"price_currency_orig": "EUR",
 "derived": {
-"n_fields": 12
+"usd_per_A": 11.88,
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
@@ -3030,7 +3104,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -3059,7 +3133,8 @@
 ],
 "doubts": [
 "Whether current is rms or peak is doubtful.",
-"Number of encoders own encoder plus one on the output side is doubtful."
+"Number of encoders own encoder plus one on the output side is doubtful.",
+"Price converted from another currency."
 ],
 "fame": 26,
 "co": "MAB Robotics"
@@ -3123,6 +3198,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.mabrobotics.pl/product-page/md80-v3-0-60vdc-canopen-motor-controller",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -3137,7 +3218,8 @@
 "I_peak_A": 0,
 "size_x_mm": 1,
 "size_y_mm": 1,
-"mass_g": 1
+"mass_g": 1,
+"price_usd": 2
 },
 "images": [
 {
@@ -3150,7 +3232,8 @@
 "flags": [
 "conflict_in_source:I_peak_A",
 "doubt:I_basis",
-"doubt:n_encoders own encoder plus one on the output side"
+"doubt:n_encoders own encoder plus one on the output side",
+"price_converted_eur"
 ],
 "notes": "The MD80 for 48 V robots and 12-cell batteries. The peak lasts 2 seconds. The maker's overview page still prints 80 A for this version; its manual says 40 A.",
 "specs_extra": [
@@ -3169,10 +3252,19 @@
 ],
 "work_notes": "Torque control rate given as execution frequency; bandwidth is adjustable from 50 Hz up to the figure filed.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
+"price_usd": 290.52,
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
+"price_date": "2026-12-25",
+"price_orig": 269.0,
+"price_currency_orig": "EUR",
 "derived": {
-"n_fields": 12
+"usd_per_A": 24.21,
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
@@ -3193,7 +3285,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -3223,7 +3315,8 @@
 "doubts": [
 "The maker's own pages disagree on peak current.",
 "Whether current is rms or peak is doubtful.",
-"Number of encoders own encoder plus one on the output side is doubtful."
+"Number of encoders own encoder plus one on the output side is doubtful.",
+"Price converted from another currency."
 ],
 "fame": 25,
 "co": "MAB Robotics"
@@ -6223,9 +6316,9 @@
 "mass_g": 50.0,
 "temp_max_C": null,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 219.0,
+"price_route": "card",
+"price_date": "2026-12-25",
 "drawings": [
 {
 "url": "https://www.servosila.com/media/cad/CAD-SC-25C-B.zip",
@@ -6259,6 +6352,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://servosila.com/en/shop/?product=brushless-motor-controller-servosila-sc-25c",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -6270,18 +6369,24 @@
 "size_x_mm": 1,
 "size_y_mm": 1,
 "size_z_mm": 1,
-"mass_g": 0
+"mass_g": 0,
+"price_usd": 3
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
 "I_cont_pk_A": 12.0,
 "I_peak_pk_A": 25.0,
 "volume_cm3": 61.5,
 "A_per_cm3": 0.195,
-"n_fields": 10
+"usd_per_A": 18.25,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -6302,7 +6407,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -6399,9 +6504,9 @@
 "mass_g": 50.0,
 "temp_max_C": null,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 199.0,
+"price_route": "card",
+"price_date": "2026-12-25",
 "drawings": [
 {
 "url": "https://www.servosila.com/media/cad/CAD-SC-25R-B.zip",
@@ -6435,6 +6540,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://servosila.com/en/shop/?product=brushless-motor-controller-servosila-sc-25r",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -6446,18 +6557,24 @@
 "size_x_mm": 0,
 "size_y_mm": 0,
 "size_z_mm": 0,
-"mass_g": 0
+"mass_g": 0,
+"price_usd": 3
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
 "I_cont_pk_A": 12.0,
 "I_peak_pk_A": 25.0,
 "volume_cm3": 43.5,
 "A_per_cm3": 0.276,
-"n_fields": 10
+"usd_per_A": 16.58,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -6478,7 +6595,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -6575,9 +6692,9 @@
 "mass_g": 50.0,
 "temp_max_C": null,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 219.0,
+"price_route": "card",
+"price_date": "2026-12-25",
 "drawings": [
 {
 "url": "https://www.servosila.com/media/cad/CAD-SC-60C.zip",
@@ -6615,6 +6732,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://servosila.com/en/shop/?product=servosila-sc-60c-brushless-brushed-motor-controller-circular-shape",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -6626,21 +6749,25 @@
 "size_z_mm": 1,
 "mass_g": 0,
 "pwm_kHz": 2,
-"current_loop_kHz": 2
+"current_loop_kHz": 2,
+"price_usd": 3
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
 "pwm_kHz": "claude_n_zz-new_20261225",
-"current_loop_kHz": "claude_n_zz-new_20261225"
+"current_loop_kHz": "claude_n_zz-new_20261225",
+"price_usd": "gemini_o_fill_20261225_a"
 },
 "derived": {
 "I_cont_pk_A": 60.0,
 "volume_cm3": 57.6,
 "A_per_cm3": 1.042,
-"n_fields": 10
+"usd_per_A": 3.65,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -6663,7 +6790,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -6762,9 +6889,9 @@
 "mass_g": 50.0,
 "temp_max_C": null,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 219.0,
+"price_route": "card",
+"price_date": "2026-12-25",
 "drawings": [
 {
 "url": "https://www.servosila.com/media/cad/CAD-SC-60R.zip",
@@ -6802,6 +6929,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://servosila.com/en/shop/?product=servosila-sc-60r-brushless-brushed-motor-controller-rectangular-shape",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -6813,21 +6946,25 @@
 "size_z_mm": 0,
 "mass_g": 0,
 "pwm_kHz": 2,
-"current_loop_kHz": 2
+"current_loop_kHz": 2,
+"price_usd": 3
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
 "pwm_kHz": "claude_n_zz-new_20261225",
-"current_loop_kHz": "claude_n_zz-new_20261225"
+"current_loop_kHz": "claude_n_zz-new_20261225",
+"price_usd": "gemini_o_fill_20261225_a"
 },
 "derived": {
 "I_cont_pk_A": 60.0,
 "volume_cm3": 43.5,
 "A_per_cm3": 1.379,
-"n_fields": 10
+"usd_per_A": 3.65,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -6850,7 +6987,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -6929,6 +7066,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.tindie.com/products/makerfabs/simplefoc-driveshield/",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -6937,7 +7080,8 @@
 "I_cont_A": 0,
 "I_peak_A": 0,
 "size_x_mm": 0,
-"size_y_mm": 0
+"size_y_mm": 0,
+"price_usd": 2
 },
 "images": [
 {
@@ -6953,10 +7097,17 @@
 ],
 "notes": "The high-current shield for Arduino-style boards. The 30 A peak was measured by the makers. It is a motor power stage only: you add your own microcontroller and sensor.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
+"price_usd": 26.8,
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
+"price_date": "2026-12-25",
 "derived": {
-"n_fields": 7
+"usd_per_A": 1.34,
+"n_fields": 8
 },
 "tier": "T5",
 "agree": [],
@@ -6981,7 +7132,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -7054,6 +7205,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.tindie.com/products/makerfabs/simplefoc-qtfoc/",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -7061,7 +7218,8 @@
 "V_max": 0,
 "I_peak_A": 0,
 "size_x_mm": 0,
-"size_y_mm": 0
+"size_y_mm": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -7077,10 +7235,16 @@
 ],
 "notes": "Carries a thumb-sized XIAO or QT Py microcontroller, which it also powers. It is a motor power stage only: you add your own microcontroller and sensor.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
+"price_usd": 7.9,
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
+"price_date": "2026-12-25",
 "derived": {
-"n_fields": 6
+"n_fields": 7
 },
 "tier": "T5",
 "agree": [],
@@ -7103,7 +7267,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -7198,11 +7362,11 @@
 "mass_g": null,
 "temp_max_C": null,
 "ip": null,
-"price_usd": null,
-"price_route": null,
+"price_usd": 26.8,
+"price_route": "distributor",
 "price_orig": null,
 "price_currency_orig": null,
-"price_date": null,
+"price_date": "2026-12-25",
 "sources": [
 {
 "url": "https://docs.simplefoc.com/boards",
@@ -7215,6 +7379,12 @@
 "kind": "product",
 "accessed": "2026-12-24",
 "drop": "claude_n_zz-pictures_20261224"
+},
+{
+"url": "https://www.tindie.com/products/makerfabs/simplefoc-microspora/",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -7223,7 +7393,8 @@
 "V_max": 0,
 "I_peak_A": 0,
 "size_x_mm": 0,
-"size_y_mm": 0
+"size_y_mm": 0,
+"price_usd": 2
 },
 "images": [
 {
@@ -7239,10 +7410,14 @@
 "notes": "A low-power board with controller, driver, encoder and CAN together, programmed with the SimpleFOC library. \"Up to 8 A\" is the driver chip's limit, not a continuous rating. No price is shown on the page.",
 "drops": [
 "claude_n_controllers-compact_20261223",
-"claude_n_zz-pictures_20261224"
+"claude_n_zz-pictures_20261224",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
-"n_fields": 6
+"n_fields": 7
 },
 "tier": "T5",
 "agree": [],
@@ -7265,7 +7440,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -7459,6 +7634,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.tindie.com/products/makerfabs/simplefocmini/",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -7466,7 +7647,8 @@
 "V_max": 0,
 "I_peak_A": 0,
 "size_x_mm": 0,
-"size_y_mm": 0
+"size_y_mm": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -7482,10 +7664,16 @@
 ],
 "notes": "Stamp-sized board for small motors, with current sensing on all three phases. It is a motor power stage only: you add your own microcontroller and sensor.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
+"price_usd": 6.9,
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
+"price_date": "2026-12-25",
 "derived": {
-"n_fields": 6
+"n_fields": 7
 },
 "tier": "T5",
 "agree": [],
@@ -7508,7 +7696,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -7579,12 +7767,19 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.tindie.com/products/smallrobots/simplefoc-nano-shield/",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
 "V_min": 0,
 "V_max": 0,
-"I_peak_A": 0
+"I_peak_A": 0,
+"price_usd": 1
 },
 "images": [],
 "drawings": [],
@@ -7594,10 +7789,16 @@
 ],
 "notes": "Shield for an Arduino Nano and small gimbal motors. It is a motor power stage only: you add your own microcontroller and sensor.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
+"price_usd": 20.0,
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
+"price_date": "2026-12-25",
 "derived": {
-"n_fields": 4
+"n_fields": 5
 },
 "tier": "T5",
 "agree": [],
@@ -7612,7 +7813,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -7685,6 +7886,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.tindie.com/products/makerfabs/simplefocshield-for-arduino/",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -7692,7 +7899,8 @@
 "I_cont_A": 0,
 "I_peak_A": 0,
 "size_x_mm": 0,
-"size_y_mm": 0
+"size_y_mm": 0,
+"price_usd": 1
 },
 "images": [
 {
@@ -7717,10 +7925,17 @@
 }
 ],
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
+"price_usd": 18.9,
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
+"price_date": "2026-12-25",
 "derived": {
-"n_fields": 6
+"usd_per_A": 3.78,
+"n_fields": 7
 },
 "tier": "T5",
 "agree": [],
@@ -7745,7 +7960,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -19114,9 +19329,9 @@
 "mass_g": 300.0,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 172.0,
+"price_route": "distributor",
+"price_date": "2026-12-25",
 "flags": [
 "converted_units",
 "doubt:mass_g"
@@ -19135,6 +19350,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_controllers-servo_20261223"
+},
+{
+"url": "https://anaheimautomation.com/knc-srv-fd124s-la-000.html",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -19144,16 +19365,22 @@
 "I_peak_A": 0,
 "I_cont_cooled_A": 0,
 "mass_g": 0,
-"temp_max_C": 0
+"temp_max_C": 0,
+"price_usd": 1
 },
 "work_notes": "The table has four weights for five models; the first is read as shared by FD114S and FD124S.",
 "drops": [
-"claude_n_controllers-servo_20261223"
+"claude_n_controllers-servo_20261223",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
 "I_cont_pk_A": 17.0,
 "I_peak_pk_A": 47.9,
-"n_fields": 8
+"usd_per_A": 14.33,
+"n_fields": 9
 },
 "tier": "T5",
 "agree": [],
@@ -19176,7 +19403,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -19274,9 +19501,9 @@
 "mass_g": 405.0,
 "temp_max_C": 40.0,
 "ip": "IP20",
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 274.0,
+"price_route": "distributor",
+"price_date": "2026-12-25",
 "flags": [
 "converted_units"
 ],
@@ -19294,6 +19521,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_controllers-servo_20261223"
+},
+{
+"url": "https://anaheimautomation.com/servo/servo-drives-controllers/Kinco%20DC%20Servo/knc-srv-fd125s/",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -19303,15 +19536,21 @@
 "I_peak_A": 0,
 "I_cont_cooled_A": 0,
 "mass_g": 0,
-"temp_max_C": 0
+"temp_max_C": 0,
+"price_usd": 1
 },
 "drops": [
-"claude_n_controllers-servo_20261223"
+"claude_n_controllers-servo_20261223",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
 "I_cont_pk_A": 17.0,
 "I_peak_pk_A": 47.9,
-"n_fields": 8
+"usd_per_A": 22.83,
+"n_fields": 9
 },
 "tier": "T5",
 "agree": [],
@@ -19334,7 +19573,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -19429,9 +19668,9 @@
 "mass_g": 600.0,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 243.0,
+"price_route": "distributor",
+"price_date": "2026-12-25",
 "flags": [
 "converted_units"
 ],
@@ -19449,6 +19688,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_controllers-servo_20261223"
+},
+{
+"url": "https://anaheimautomation.com/knc-srv-fd134s-lb-000.html",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -19458,15 +19703,21 @@
 "I_peak_A": 0,
 "I_cont_cooled_A": 0,
 "mass_g": 0,
-"temp_max_C": 0
+"temp_max_C": 0,
+"price_usd": 1
 },
 "drops": [
-"claude_n_controllers-servo_20261223"
+"claude_n_controllers-servo_20261223",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
 "I_cont_pk_A": 28.3,
 "I_peak_pk_A": 80.0,
-"n_fields": 8
+"usd_per_A": 12.15,
+"n_fields": 9
 },
 "tier": "T5",
 "agree": [],
@@ -19489,7 +19740,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -19587,9 +19838,9 @@
 "mass_g": 695.0,
 "temp_max_C": 40.0,
 "ip": "IP20",
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 280.0,
+"price_route": "distributor",
+"price_date": "2026-12-25",
 "flags": [
 "converted_units"
 ],
@@ -19607,6 +19858,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_controllers-servo_20261223"
+},
+{
+"url": "https://anaheimautomation.com/servo/servo-drives-controllers/Kinco%20DC%20Servo/knc-srv-fd135s/",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -19616,15 +19873,21 @@
 "I_peak_A": 0,
 "I_cont_cooled_A": 0,
 "mass_g": 0,
-"temp_max_C": 0
+"temp_max_C": 0,
+"price_usd": 1
 },
 "drops": [
-"claude_n_controllers-servo_20261223"
+"claude_n_controllers-servo_20261223",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
 "I_cont_pk_A": 31.1,
 "I_peak_pk_A": 100.0,
-"n_fields": 8
+"usd_per_A": 12.73,
+"n_fields": 9
 },
 "tier": "T5",
 "agree": [],
@@ -19647,7 +19910,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -19742,9 +20005,9 @@
 "mass_g": 900.0,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 382.0,
+"price_route": "distributor",
+"price_date": "2026-12-25",
 "flags": [
 "converted_units"
 ],
@@ -19762,6 +20025,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_controllers-servo_20261223"
+},
+{
+"url": "https://anaheimautomation.com/knc-srv-fd144s-lb-000.html",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -19771,15 +20040,21 @@
 "I_peak_A": 0,
 "I_cont_cooled_A": 0,
 "mass_g": 0,
-"temp_max_C": 0
+"temp_max_C": 0,
+"price_usd": 1
 },
 "drops": [
-"claude_n_controllers-servo_20261223"
+"claude_n_controllers-servo_20261223",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
 "I_cont_pk_A": 42.4,
 "I_peak_pk_A": 120.1,
-"n_fields": 8
+"usd_per_A": 12.73,
+"n_fields": 9
 },
 "tier": "T5",
 "agree": [],
@@ -19802,7 +20077,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -21138,11 +21413,13 @@
 "mass_g": null,
 "temp_max_C": null,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 409.97,
+"price_route": "distributor",
+"price_date": "2026-12-25",
 "notes": "Drives both wheels of an automated vehicle from one box; the current is per motor.",
-"flags": [],
+"flags": [
+"price_converted_eur"
+],
 "work_notes": null,
 "images": [
 {
@@ -21169,6 +21446,12 @@
 "kind": "product",
 "accessed": "2026-12-24",
 "drop": "claude_n_zz-pictures_20261224"
+},
+{
+"url": "https://www.soprolec.com/shop/variateur-brushless-dc-24-70v-20a-2-axes-2769",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -21178,16 +21461,19 @@
 "I_peak_A": 0,
 "size_x_mm": 2,
 "size_y_mm": 2,
-"size_z_mm": 2
+"size_z_mm": 2,
+"price_usd": 3
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
-"claude_n_zz-pictures_20261224"
+"claude_n_zz-pictures_20261224",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
 "size_x_mm": "claude_n_zz-pictures_20261224",
 "size_y_mm": "claude_n_zz-pictures_20261224",
-"size_z_mm": "claude_n_zz-pictures_20261224"
+"size_z_mm": "claude_n_zz-pictures_20261224",
+"price_usd": "gemini_o_fill_20261225_a"
 },
 "drawings": [
 {
@@ -21195,12 +21481,15 @@
 "kind": "dimension drawing"
 }
 ],
+"price_orig": 379.6,
+"price_currency_orig": "EUR",
 "derived": {
 "I_cont_pk_A": 28.3,
 "I_peak_pk_A": 80.6,
 "volume_cm3": 819.3,
 "A_per_cm3": 0.024,
-"n_fields": 8
+"usd_per_A": 20.5,
+"n_fields": 9
 },
 "tier": "T5",
 "agree": [],
@@ -21223,7 +21512,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -21250,7 +21539,9 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Price converted from another currency."
+],
 "fame": 32,
 "co": "Leadshine"
 },
@@ -21313,12 +21604,13 @@
 "mass_g": null,
 "temp_max_C": null,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 431.57,
+"price_route": "distributor",
+"price_date": "2026-12-25",
 "notes": "Drives both wheels of an automated vehicle from one box; the current is per motor.",
 "flags": [
-"conflict_in_source:I_peak_A"
+"conflict_in_source:I_peak_A",
+"price_converted_eur"
 ],
 "work_notes": "Product page says 90 A crest peak for the 7030B; the manual says 64 Arms.",
 "images": [
@@ -21340,6 +21632,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_controllers-servo_20261223"
+},
+{
+"url": "https://www.soprolec.com/shop/variateur-brushless-dc-24-70v-30a-2-axes-2815",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -21349,17 +21647,25 @@
 "I_peak_A": 0,
 "size_x_mm": 1,
 "size_y_mm": 1,
-"size_z_mm": 1
+"size_z_mm": 1,
+"price_usd": 2
 },
 "drops": [
-"claude_n_controllers-servo_20261223"
+"claude_n_controllers-servo_20261223",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
+"price_orig": 399.6,
+"price_currency_orig": "EUR",
 "derived": {
 "I_cont_pk_A": 42.4,
 "I_peak_pk_A": 90.5,
 "volume_cm3": 819.3,
 "A_per_cm3": 0.037,
-"n_fields": 8
+"usd_per_A": 14.39,
+"n_fields": 9
 },
 "tier": "T5",
 "agree": [],
@@ -21382,7 +21688,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -21410,7 +21716,8 @@
 }
 ],
 "doubts": [
-"The maker's own pages disagree on peak current."
+"The maker's own pages disagree on peak current.",
+"Price converted from another currency."
 ],
 "fame": 32,
 "co": "Leadshine"
@@ -21643,11 +21950,12 @@
 "mass_g": null,
 "temp_max_C": 55.0,
 "ip": "IP20",
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 193.75,
+"price_route": "distributor",
+"price_date": "2026-12-25",
 "flags": [
-"converted_units"
+"converted_units",
+"price_converted_eur"
 ],
 "notes": "Battery-powered CANopen drive for automated vehicles. The maker gives the peak as 42.5 A crest, shown here as 30.1 A rms. An RS-485 version (ELD2-RS) has the same ratings.",
 "work_notes": "The page shows $199.00 on every model from 5 to 60 A, which looks like a placeholder, so no price is filed.",
@@ -21676,6 +21984,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.soprolec.com/shop/eld2-can7010b-eld2-can7010b-brushless-dc-drive-24-70v-10a-2575",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -21687,21 +22001,27 @@
 "size_x_mm": 0,
 "size_y_mm": 0,
 "size_z_mm": 0,
-"temp_max_C": 2
+"temp_max_C": 2,
+"price_usd": 3
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
-"temp_max_C": "claude_n_zz-new_20261225"
+"temp_max_C": "claude_n_zz-new_20261225",
+"price_usd": "gemini_o_fill_20261225_a"
 },
+"price_orig": 179.4,
+"price_currency_orig": "EUR",
 "derived": {
 "I_cont_pk_A": 14.1,
 "I_peak_pk_A": 42.6,
 "volume_cm3": 283.8,
 "A_per_cm3": 0.035,
-"n_fields": 10
+"usd_per_A": 19.38,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -21724,7 +22044,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -21752,7 +22072,8 @@
 }
 ],
 "doubts": [
-"Converted from imperial units."
+"Converted from imperial units.",
+"Price converted from another currency."
 ],
 "fame": 31,
 "co": "Leadshine"
@@ -21814,12 +22135,13 @@
 "mass_g": null,
 "temp_max_C": 55.0,
 "ip": "IP20",
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 253.58,
+"price_route": "distributor",
+"price_date": "2026-12-25",
 "flags": [
 "converted_units",
-"doubt:size_z_mm"
+"doubt:size_z_mm",
+"price_converted_eur"
 ],
 "notes": "Battery-powered CANopen drive for automated vehicles. The maker gives the peak as 45 A crest, shown here as 31.8 A rms. An RS-485 version (ELD2-RS) has the same ratings.",
 "work_notes": "The page shows $199.00 on every model from 5 to 60 A, which looks like a placeholder, so no price is filed. Datasheet of 2022 gives 33 mm depth.",
@@ -21848,6 +22170,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.soprolec.com/shop/eld2-can7015b-eld2-can7015b-drive-for-brushless-dc-24-70v-15a-2727",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -21859,21 +22187,27 @@
 "size_x_mm": 0,
 "size_y_mm": 0,
 "size_z_mm": 0,
-"temp_max_C": 2
+"temp_max_C": 2,
+"price_usd": 3
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
-"temp_max_C": "claude_n_zz-new_20261225"
+"temp_max_C": "claude_n_zz-new_20261225",
+"price_usd": "gemini_o_fill_20261225_a"
 },
+"price_orig": 234.8,
+"price_currency_orig": "EUR",
 "derived": {
 "I_cont_pk_A": 21.2,
 "I_peak_pk_A": 45.0,
 "volume_cm3": 550.6,
 "A_per_cm3": 0.027,
-"n_fields": 10
+"usd_per_A": 16.91,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -21896,7 +22230,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -21925,7 +22259,8 @@
 ],
 "doubts": [
 "Converted from imperial units.",
-"Height is doubtful."
+"Height is doubtful.",
+"Price converted from another currency."
 ],
 "fame": 32,
 "co": "Leadshine"
@@ -21987,12 +22322,13 @@
 "mass_g": null,
 "temp_max_C": 55.0,
 "ip": "IP20",
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 269.14,
+"price_route": "distributor",
+"price_date": "2026-12-25",
 "flags": [
 "converted_units",
-"doubt:size_z_mm"
+"doubt:size_z_mm",
+"price_converted_eur"
 ],
 "notes": "Battery-powered CANopen drive for automated vehicles. The maker gives the peak as 80 A crest, shown here as 56.6 A rms. An RS-485 version (ELD2-RS) has the same ratings.",
 "work_notes": "The page shows $199.00 on every model from 5 to 60 A, which looks like a placeholder, so no price is filed. Datasheet of 2022 gives 33 mm depth.",
@@ -22021,6 +22357,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.soprolec.com/shop/eld2-can7020b-servo-drive-for-brushless-dc-24-70v-20a-2691",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -22032,21 +22374,27 @@
 "size_x_mm": 0,
 "size_y_mm": 0,
 "size_z_mm": 0,
-"temp_max_C": 2
+"temp_max_C": 2,
+"price_usd": 3
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
-"temp_max_C": "claude_n_zz-new_20261225"
+"temp_max_C": "claude_n_zz-new_20261225",
+"price_usd": "gemini_o_fill_20261225_a"
 },
+"price_orig": 249.2,
+"price_currency_orig": "EUR",
 "derived": {
 "I_cont_pk_A": 28.3,
 "I_peak_pk_A": 80.0,
 "volume_cm3": 550.6,
 "A_per_cm3": 0.036,
-"n_fields": 10
+"usd_per_A": 13.46,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -22069,7 +22417,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -22098,7 +22446,8 @@
 ],
 "doubts": [
 "Converted from imperial units.",
-"Height is doubtful."
+"Height is doubtful.",
+"Price converted from another currency."
 ],
 "fame": 32,
 "co": "Leadshine"
@@ -22160,12 +22509,13 @@
 "mass_g": null,
 "temp_max_C": 55.0,
 "ip": "IP20",
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 320.98,
+"price_route": "distributor",
+"price_date": "2026-12-25",
 "flags": [
 "converted_units",
-"doubt:size_z_mm"
+"doubt:size_z_mm",
+"price_converted_eur"
 ],
 "notes": "Battery-powered CANopen drive for automated vehicles. The maker gives the peak as 90 A crest, shown here as 63.6 A rms. An RS-485 version (ELD2-RS) has the same ratings.",
 "work_notes": "The page shows $199.00 on every model from 5 to 60 A, which looks like a placeholder, so no price is filed. Datasheet of 2022 gives 33 mm depth.",
@@ -22194,6 +22544,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.soprolec.com/shop/eld2-can7030b-eld2-can7030b-variateur-brushless-dc-24-70v-30a-2728",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -22205,21 +22561,27 @@
 "size_x_mm": 0,
 "size_y_mm": 0,
 "size_z_mm": 0,
-"temp_max_C": 2
+"temp_max_C": 2,
+"price_usd": 3
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
-"temp_max_C": "claude_n_zz-new_20261225"
+"temp_max_C": "claude_n_zz-new_20261225",
+"price_usd": "gemini_o_fill_20261225_a"
 },
+"price_orig": 297.2,
+"price_currency_orig": "EUR",
 "derived": {
 "I_cont_pk_A": 42.4,
 "I_peak_pk_A": 89.9,
 "volume_cm3": 550.6,
 "A_per_cm3": 0.054,
-"n_fields": 10
+"usd_per_A": 10.7,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -22242,7 +22604,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -22271,7 +22633,8 @@
 ],
 "doubts": [
 "Converted from imperial units.",
-"Height is doubtful."
+"Height is doubtful.",
+"Price converted from another currency."
 ],
 "fame": 32,
 "co": "Leadshine"
@@ -22333,11 +22696,12 @@
 "mass_g": null,
 "temp_max_C": 55.0,
 "ip": "IP20",
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 345.33,
+"price_route": "distributor",
+"price_date": "2026-12-25",
 "flags": [
-"converted_units"
+"converted_units",
+"price_converted_eur"
 ],
 "notes": "Battery-powered CANopen drive for automated vehicles. The maker gives the peak as 120 A crest, shown here as 84.9 A rms. An RS-485 version (ELD2-RS) has the same ratings.",
 "work_notes": "The page shows $199.00 on every model from 5 to 60 A, which looks like a placeholder, so no price is filed.",
@@ -22366,6 +22730,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.soprolec.com/shop/eld2-can7040b-eld2-can7040b-brushless-dc-drive-24-70v-40a-2729",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -22377,21 +22747,27 @@
 "size_x_mm": 0,
 "size_y_mm": 0,
 "size_z_mm": 0,
-"temp_max_C": 2
+"temp_max_C": 2,
+"price_usd": 3
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
-"temp_max_C": "claude_n_zz-new_20261225"
+"temp_max_C": "claude_n_zz-new_20261225",
+"price_usd": "gemini_o_fill_20261225_a"
 },
+"price_orig": 319.75,
+"price_currency_orig": "EUR",
 "derived": {
 "I_cont_pk_A": 56.6,
 "I_peak_pk_A": 120.1,
 "volume_cm3": 819.3,
 "A_per_cm3": 0.049,
-"n_fields": 10
+"usd_per_A": 8.63,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -22414,7 +22790,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -22442,7 +22818,8 @@
 }
 ],
 "doubts": [
-"Converted from imperial units."
+"Converted from imperial units.",
+"Price converted from another currency."
 ],
 "fame": 33,
 "co": "Leadshine"
@@ -22504,11 +22881,12 @@
 "mass_g": null,
 "temp_max_C": 55.0,
 "ip": "IP20",
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 398.68,
+"price_route": "distributor",
+"price_date": "2026-12-25",
 "flags": [
-"converted_units"
+"converted_units",
+"price_converted_eur"
 ],
 "notes": "Battery-powered CANopen drive for automated vehicles. The maker gives the peak as 180 A crest, shown here as 127.3 A rms. An RS-485 version (ELD2-RS) has the same ratings.",
 "work_notes": "The page shows $199.00 on every model from 5 to 60 A, which looks like a placeholder, so no price is filed.",
@@ -22537,6 +22915,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.soprolec.com/shop/eld2-can7060b-eld2-can7060b-brushless-dc-drive-24-70v-60a-2744",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -22548,21 +22932,27 @@
 "size_x_mm": 0,
 "size_y_mm": 0,
 "size_z_mm": 0,
-"temp_max_C": 2
+"temp_max_C": 2,
+"price_usd": 3
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
-"temp_max_C": "claude_n_zz-new_20261225"
+"temp_max_C": "claude_n_zz-new_20261225",
+"price_usd": "gemini_o_fill_20261225_a"
 },
+"price_orig": 369.15,
+"price_currency_orig": "EUR",
 "derived": {
 "I_cont_pk_A": 84.9,
 "I_peak_pk_A": 180.0,
 "volume_cm3": 819.3,
 "A_per_cm3": 0.073,
-"n_fields": 10
+"usd_per_A": 6.64,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -22585,7 +22975,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -22613,7 +23003,8 @@
 }
 ],
 "doubts": [
-"Converted from imperial units."
+"Converted from imperial units.",
+"Price converted from another currency."
 ],
 "fame": 33,
 "co": "Leadshine"
@@ -22969,6 +23360,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://catalog.orientalmotor.com/item/blv-series-r-type-brushless-dc-motor-speed-control-system/blvd-r-type-compact-brushless-dc-motor-driver/blvd-krd",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -22979,7 +23376,8 @@
 "size_y_mm": 0,
 "size_z_mm": 0,
 "mass_g": 0,
-"temp_max_C": 0
+"temp_max_C": 0,
+"price_usd": 2
 },
 "images": [
 {
@@ -23006,11 +23404,17 @@
 }
 ],
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
+"price_usd": 499.0,
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
+"price_date": "2026-12-25",
 "derived": {
 "volume_cm3": 141.4,
-"n_fields": 9
+"n_fields": 10
 },
 "tier": "T5",
 "agree": [],
@@ -23033,7 +23437,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -53940,9 +54344,9 @@
 "mass_g": null,
 "temp_max_C": null,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 879.1,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "Four motors on one EtherCAT board, with two encoders and a brake output for each; the current is per motor. The brochure does not say whether the current is rms or crest.",
 "flags": [],
 "images": [
@@ -53958,6 +54362,12 @@
 "kind": "catalog",
 "accessed": "2026-12-23",
 "drop": "claude_n_controllers-servo_20261223"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/10776-cm-cpb3-44-4-axis-controller",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -53965,13 +54375,19 @@
 "V_max": 0,
 "I_cont_A": 0,
 "I_peak_A": 0,
-"n_encoders": 0
+"n_encoders": 0,
+"price_usd": 1
 },
 "drops": [
-"claude_n_controllers-servo_20261223"
+"claude_n_controllers-servo_20261223",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
-"n_fields": 6
+"usd_per_A": 293.03,
+"n_fields": 7
 },
 "tier": "T5",
 "agree": [],
@@ -53995,7 +54411,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -54086,9 +54502,9 @@
 "mass_g": null,
 "temp_max_C": null,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 879.1,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "Four motors on one EtherCAT board, with two encoders and a brake output for each; the current is per motor. The brochure does not say whether the current is rms or crest.",
 "flags": [],
 "images": [
@@ -54104,6 +54520,12 @@
 "kind": "catalog",
 "accessed": "2026-12-23",
 "drop": "claude_n_controllers-servo_20261223"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/10776-cm-cpb3-44-4-axis-controller",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -54111,13 +54533,19 @@
 "V_max": 0,
 "I_cont_A": 0,
 "I_peak_A": 0,
-"n_encoders": 0
+"n_encoders": 0,
+"price_usd": 1
 },
 "drops": [
-"claude_n_controllers-servo_20261223"
+"claude_n_controllers-servo_20261223",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
-"n_fields": 6
+"usd_per_A": 293.03,
+"n_fields": 7
 },
 "tier": "T5",
 "agree": [],
@@ -54141,7 +54569,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -162829,6 +163257,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.igus.com/product/D1",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -162842,7 +163276,8 @@
 "size_z_mm": 0,
 "mass_g": 0,
 "temp_max_C": 0,
-"regen": 0
+"regen": 0,
+"price_usd": 2
 },
 "images": [
 {
@@ -162871,12 +163306,19 @@
 }
 ],
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_o_fill_20261225_a"
 ],
+"price_usd": 653.98,
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
+"price_date": "2026-12-25",
 "derived": {
 "volume_cm3": 534.3,
 "A_per_cm3": 0.013,
-"n_fields": 11
+"usd_per_A": 93.43,
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
@@ -162897,7 +163339,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -169524,9 +169966,9 @@
 "mass_g": 270.0,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 425.5,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "Boxed drive for brushless and stepper motors. The brochure does not say whether the current is rms or crest.",
 "flags": [
 "image_is_family"
@@ -169562,6 +170004,12 @@
 "kind": "product",
 "accessed": "2026-12-24",
 "drop": "claude_n_zz-pictures_20261224"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/1764-c5-e-controller-for-stepper-motors-bldc",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -169573,19 +170021,22 @@
 "size_x_mm": 3,
 "size_y_mm": 3,
 "size_z_mm": 3,
-"mass_g": 3
+"mass_g": 3,
+"price_usd": 4
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
 "claude_n_zz-new_20261225",
-"claude_n_zz-pictures_20261224"
+"claude_n_zz-pictures_20261224",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
 "temp_max_C": "claude_n_zz-new_20261225",
 "size_x_mm": "claude_n_zz-pictures_20261224",
 "size_y_mm": "claude_n_zz-pictures_20261224",
 "size_z_mm": "claude_n_zz-pictures_20261224",
-"mass_g": "claude_n_zz-pictures_20261224"
+"mass_g": "claude_n_zz-pictures_20261224",
+"price_usd": "gemini_o_fill_20261225_a"
 },
 "drawings": [
 {
@@ -169602,7 +170053,8 @@
 "I_peak_pk_A": 42.4,
 "volume_cm3": 290.1,
 "A_per_cm3": 0.034,
-"n_fields": 10
+"usd_per_A": 42.55,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -169623,7 +170075,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -169720,9 +170172,9 @@
 "mass_g": 270.0,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 405.4,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "Boxed drive for brushless and stepper motors. The brochure does not say whether the current is rms or crest.",
 "flags": [
 "image_is_family"
@@ -169758,6 +170210,12 @@
 "kind": "product",
 "accessed": "2026-12-24",
 "drop": "claude_n_zz-pictures_20261224"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/1764-c5-e-controller-for-stepper-motors-bldc",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -169769,19 +170227,22 @@
 "size_x_mm": 3,
 "size_y_mm": 3,
 "size_z_mm": 3,
-"mass_g": 3
+"mass_g": 3,
+"price_usd": 4
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
 "claude_n_zz-new_20261225",
-"claude_n_zz-pictures_20261224"
+"claude_n_zz-pictures_20261224",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
 "temp_max_C": "claude_n_zz-new_20261225",
 "size_x_mm": "claude_n_zz-pictures_20261224",
 "size_y_mm": "claude_n_zz-pictures_20261224",
 "size_z_mm": "claude_n_zz-pictures_20261224",
-"mass_g": "claude_n_zz-pictures_20261224"
+"mass_g": "claude_n_zz-pictures_20261224",
+"price_usd": "gemini_o_fill_20261225_a"
 },
 "drawings": [
 {
@@ -169798,7 +170259,8 @@
 "I_peak_pk_A": 8.5,
 "volume_cm3": 290.1,
 "A_per_cm3": 0.021,
-"n_fields": 10
+"usd_per_A": 67.57,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -169819,7 +170281,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -169913,9 +170375,9 @@
 "mass_g": 20.0,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 199.1,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "Small open board. The brochure does not say whether the current is rms or crest.",
 "flags": [
 "image_is_family"
@@ -169951,6 +170413,12 @@
 "kind": "product",
 "accessed": "2026-12-24",
 "drop": "claude_n_zz-pictures_20261224"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/1755-cl3-e-mm-controller-board-laboratory-automation",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -169961,18 +170429,21 @@
 "temp_max_C": 1,
 "size_x_mm": 3,
 "size_y_mm": 3,
-"mass_g": 3
+"mass_g": 3,
+"price_usd": 4
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
 "claude_n_zz-new_20261225",
-"claude_n_zz-pictures_20261224"
+"claude_n_zz-pictures_20261224",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
 "temp_max_C": "claude_n_zz-new_20261225",
 "size_x_mm": "claude_n_zz-pictures_20261224",
 "size_y_mm": "claude_n_zz-pictures_20261224",
-"mass_g": "claude_n_zz-pictures_20261224"
+"mass_g": "claude_n_zz-pictures_20261224",
+"price_usd": "gemini_o_fill_20261225_a"
 },
 "drawings": [
 {
@@ -169987,7 +170458,8 @@
 "derived": {
 "I_cont_pk_A": 4.2,
 "I_peak_pk_A": 8.5,
-"n_fields": 9
+"usd_per_A": 66.37,
+"n_fields": 10
 },
 "tier": "T5",
 "agree": [],
@@ -170008,7 +170480,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -170102,9 +170574,9 @@
 "mass_g": 20.0,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 199.1,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "Small open board. The brochure does not say whether the current is rms or crest.",
 "flags": [
 "image_is_family"
@@ -170140,6 +170612,12 @@
 "kind": "product",
 "accessed": "2026-12-24",
 "drop": "claude_n_zz-pictures_20261224"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/1755-cl3-e-mm-controller-board-laboratory-automation",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -170150,18 +170628,21 @@
 "temp_max_C": 1,
 "size_x_mm": 3,
 "size_y_mm": 3,
-"mass_g": 3
+"mass_g": 3,
+"price_usd": 4
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
 "claude_n_zz-new_20261225",
-"claude_n_zz-pictures_20261224"
+"claude_n_zz-pictures_20261224",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
 "temp_max_C": "claude_n_zz-new_20261225",
 "size_x_mm": "claude_n_zz-pictures_20261224",
 "size_y_mm": "claude_n_zz-pictures_20261224",
-"mass_g": "claude_n_zz-pictures_20261224"
+"mass_g": "claude_n_zz-pictures_20261224",
+"price_usd": "gemini_o_fill_20261225_a"
 },
 "drawings": [
 {
@@ -170176,7 +170657,8 @@
 "derived": {
 "I_cont_pk_A": 4.2,
 "I_peak_pk_A": 4.2,
-"n_fields": 9
+"usd_per_A": 66.37,
+"n_fields": 10
 },
 "tier": "T5",
 "agree": [],
@@ -170197,7 +170679,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -170291,9 +170773,9 @@
 "mass_g": null,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 206.8,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "Open board; the peak lasts five seconds.",
 "flags": [],
 "images": [
@@ -170315,6 +170797,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_controllers-servo_20261223"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/2693-cl4-e-controller-board-w-1kw-performance-58v-rms-a",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -170322,15 +170810,21 @@
 "V_max": 0,
 "I_cont_A": 0,
 "I_peak_A": 0,
-"temp_max_C": 1
+"temp_max_C": 1,
+"price_usd": 2
 },
 "drops": [
-"claude_n_controllers-servo_20261223"
+"claude_n_controllers-servo_20261223",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
 "I_cont_pk_A": 4.2,
 "I_peak_pk_A": 8.5,
-"n_fields": 6
+"usd_per_A": 68.93,
+"n_fields": 7
 },
 "tier": "T5",
 "agree": [],
@@ -170354,7 +170848,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -170446,9 +170940,9 @@
 "mass_g": null,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 231.8,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "Open board; the peak lasts five seconds.",
 "flags": [],
 "images": [
@@ -170470,6 +170964,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_controllers-servo_20261223"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/2693-cl4-e-controller-board-w-1kw-performance-58v-rms-a",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -170477,15 +170977,21 @@
 "V_max": 0,
 "I_cont_A": 0,
 "I_peak_A": 0,
-"temp_max_C": 1
+"temp_max_C": 1,
+"price_usd": 2
 },
 "drops": [
-"claude_n_controllers-servo_20261223"
+"claude_n_controllers-servo_20261223",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
 "I_cont_pk_A": 8.5,
 "I_peak_pk_A": 25.5,
-"n_fields": 6
+"usd_per_A": 38.63,
+"n_fields": 7
 },
 "tier": "T5",
 "agree": [],
@@ -170509,7 +171015,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -170603,9 +171109,9 @@
 "mass_g": 140.0,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 402.7,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "Controller with connectors, three encoder inputs and a brake output. The brochure does not say whether the current is rms or crest.",
 "flags": [],
 "images": [
@@ -170645,6 +171151,12 @@
 "kind": "product",
 "accessed": "2026-12-24",
 "drop": "claude_n_zz-pictures_20261224"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/13784-clc-servo-drives",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -170657,19 +171169,22 @@
 "size_x_mm": 4,
 "size_y_mm": 4,
 "size_z_mm": 4,
-"mass_g": 4
+"mass_g": 4,
+"price_usd": 5
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
 "claude_n_zz-new_20261225",
-"claude_n_zz-pictures_20261224"
+"claude_n_zz-pictures_20261224",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
 "temp_max_C": "claude_n_zz-new_20261225",
 "size_x_mm": "claude_n_zz-pictures_20261224",
 "size_y_mm": "claude_n_zz-pictures_20261224",
 "size_z_mm": "claude_n_zz-pictures_20261224",
-"mass_g": "claude_n_zz-pictures_20261224"
+"mass_g": "claude_n_zz-pictures_20261224",
+"price_usd": "gemini_o_fill_20261225_a"
 },
 "specs_extra": [
 {
@@ -170694,7 +171209,8 @@
 "I_peak_pk_A": 63.6,
 "volume_cm3": 173.2,
 "A_per_cm3": 0.087,
-"n_fields": 11
+"usd_per_A": 26.85,
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
@@ -170715,7 +171231,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 5 sources."
+"note": "Found on 6 sources."
 },
 {
 "k": "datasheet",
@@ -170809,9 +171325,9 @@
 "mass_g": 72.0,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 274.6,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "Controller with connectors, three encoder inputs and a brake output. The brochure does not say whether the current is rms or crest.",
 "flags": [],
 "images": [
@@ -170851,6 +171367,12 @@
 "kind": "product",
 "accessed": "2026-12-24",
 "drop": "claude_n_zz-pictures_20261224"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/13784-clc-servo-drives",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -170863,19 +171385,22 @@
 "size_x_mm": 4,
 "size_y_mm": 4,
 "size_z_mm": 4,
-"mass_g": 4
+"mass_g": 4,
+"price_usd": 5
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
 "claude_n_zz-new_20261225",
-"claude_n_zz-pictures_20261224"
+"claude_n_zz-pictures_20261224",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
 "temp_max_C": "claude_n_zz-new_20261225",
 "size_x_mm": "claude_n_zz-pictures_20261224",
 "size_y_mm": "claude_n_zz-pictures_20261224",
 "size_z_mm": "claude_n_zz-pictures_20261224",
-"mass_g": "claude_n_zz-pictures_20261224"
+"mass_g": "claude_n_zz-pictures_20261224",
+"price_usd": "gemini_o_fill_20261225_a"
 },
 "specs_extra": [
 {
@@ -170900,7 +171425,8 @@
 "I_peak_pk_A": 12.7,
 "volume_cm3": 95.4,
 "A_per_cm3": 0.031,
-"n_fields": 11
+"usd_per_A": 91.53,
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
@@ -170921,7 +171447,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 5 sources."
+"note": "Found on 6 sources."
 },
 {
 "k": "datasheet",
@@ -171015,9 +171541,9 @@
 "mass_g": 84.0,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 362.0,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "Controller with connectors, three encoder inputs and a brake output. The brochure does not say whether the current is rms or crest.",
 "flags": [],
 "images": [
@@ -171057,6 +171583,12 @@
 "kind": "product",
 "accessed": "2026-12-24",
 "drop": "claude_n_zz-pictures_20261224"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/13784-clc-servo-drives",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -171069,19 +171601,22 @@
 "size_x_mm": 4,
 "size_y_mm": 4,
 "size_z_mm": 4,
-"mass_g": 4
+"mass_g": 4,
+"price_usd": 5
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
 "claude_n_zz-new_20261225",
-"claude_n_zz-pictures_20261224"
+"claude_n_zz-pictures_20261224",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
 "temp_max_C": "claude_n_zz-new_20261225",
 "size_x_mm": "claude_n_zz-pictures_20261224",
 "size_y_mm": "claude_n_zz-pictures_20261224",
 "size_z_mm": "claude_n_zz-pictures_20261224",
-"mass_g": "claude_n_zz-pictures_20261224"
+"mass_g": "claude_n_zz-pictures_20261224",
+"price_usd": "gemini_o_fill_20261225_a"
 },
 "specs_extra": [
 {
@@ -171106,7 +171641,8 @@
 "I_peak_pk_A": 25.5,
 "volume_cm3": 96.9,
 "A_per_cm3": 0.062,
-"n_fields": 11
+"usd_per_A": 60.33,
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
@@ -171127,7 +171663,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 5 sources."
+"note": "Found on 6 sources."
 },
 {
 "k": "datasheet",
@@ -172094,9 +172630,9 @@
 "mass_g": 380.0,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 604.7,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "Boxed drive for brushless and stepper motors. The brochure does not say whether the current is rms or crest.",
 "flags": [
 "image_is_family"
@@ -172132,6 +172668,12 @@
 "kind": "product",
 "accessed": "2026-12-24",
 "drop": "claude_n_zz-pictures_20261224"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/1597-1597-n5-motor-controller-a-vdc",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -172143,19 +172685,22 @@
 "size_x_mm": 3,
 "size_y_mm": 3,
 "size_z_mm": 3,
-"mass_g": 3
+"mass_g": 3,
+"price_usd": 4
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
 "claude_n_zz-new_20261225",
-"claude_n_zz-pictures_20261224"
+"claude_n_zz-pictures_20261224",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
 "temp_max_C": "claude_n_zz-new_20261225",
 "size_x_mm": "claude_n_zz-pictures_20261224",
 "size_y_mm": "claude_n_zz-pictures_20261224",
 "size_z_mm": "claude_n_zz-pictures_20261224",
-"mass_g": "claude_n_zz-pictures_20261224"
+"mass_g": "claude_n_zz-pictures_20261224",
+"price_usd": "gemini_o_fill_20261225_a"
 },
 "drawings": [
 {
@@ -172172,7 +172717,8 @@
 "I_peak_pk_A": 56.6,
 "volume_cm3": 485.1,
 "A_per_cm3": 0.037,
-"n_fields": 10
+"usd_per_A": 33.59,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -172193,7 +172739,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -172289,9 +172835,9 @@
 "mass_g": 380.0,
 "temp_max_C": 40.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 558.3,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "Boxed drive for brushless and stepper motors. The brochure does not say whether the current is rms or crest.",
 "flags": [
 "image_is_family"
@@ -172327,6 +172873,12 @@
 "kind": "product",
 "accessed": "2026-12-24",
 "drop": "claude_n_zz-pictures_20261224"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/1597-1597-n5-motor-controller-a-vdc",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -172338,19 +172890,22 @@
 "size_x_mm": 3,
 "size_y_mm": 3,
 "size_z_mm": 3,
-"mass_g": 3
+"mass_g": 3,
+"price_usd": 4
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
 "claude_n_zz-new_20261225",
-"claude_n_zz-pictures_20261224"
+"claude_n_zz-pictures_20261224",
+"gemini_o_fill_20261225_a"
 ],
 "filled_by": {
 "temp_max_C": "claude_n_zz-new_20261225",
 "size_x_mm": "claude_n_zz-pictures_20261224",
 "size_y_mm": "claude_n_zz-pictures_20261224",
 "size_z_mm": "claude_n_zz-pictures_20261224",
-"mass_g": "claude_n_zz-pictures_20261224"
+"mass_g": "claude_n_zz-pictures_20261224",
+"price_usd": "gemini_o_fill_20261225_a"
 },
 "drawings": [
 {
@@ -172367,7 +172922,8 @@
 "I_peak_pk_A": 14.1,
 "volume_cm3": 485.1,
 "A_per_cm3": 0.021,
-"n_fields": 10
+"usd_per_A": 55.83,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
@@ -172388,7 +172944,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -172487,9 +173043,9 @@
 "mass_g": null,
 "temp_max_C": null,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 487.6,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "New generation boxed drive with a brake resistor output, with or without safe torque off. The brochure does not say whether the current is rms or crest.",
 "flags": [],
 "images": [
@@ -172505,6 +173061,12 @@
 "kind": "catalog",
 "accessed": "2026-12-23",
 "drop": "claude_n_controllers-servo_20261223"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/13586-motorcontroller-n6",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -172512,13 +173074,19 @@
 "V_max": 0,
 "I_cont_A": 0,
 "I_peak_A": 0,
-"n_encoders": 0
+"n_encoders": 0,
+"price_usd": 1
 },
 "drops": [
-"claude_n_controllers-servo_20261223"
+"claude_n_controllers-servo_20261223",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
-"n_fields": 6
+"usd_per_A": 81.27,
+"n_fields": 7
 },
 "tier": "T5",
 "agree": [],
@@ -172542,7 +173110,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -172639,9 +173207,9 @@
 "mass_g": null,
 "temp_max_C": null,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 470.1,
+"price_route": "card",
+"price_date": "2026-12-25",
 "notes": "New generation boxed drive with a brake resistor output, with or without safe torque off. The brochure does not say whether the current is rms or crest.",
 "flags": [],
 "images": [
@@ -172657,6 +173225,12 @@
 "kind": "catalog",
 "accessed": "2026-12-23",
 "drop": "claude_n_controllers-servo_20261223"
+},
+{
+"url": "https://www.nanotec.com/us/en/products/13586-motorcontroller-n6/",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -172664,13 +173238,19 @@
 "V_max": 0,
 "I_cont_A": 0,
 "I_peak_A": 0,
-"n_encoders": 0
+"n_encoders": 0,
+"price_usd": 1
 },
 "drops": [
-"claude_n_controllers-servo_20261223"
+"claude_n_controllers-servo_20261223",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
-"n_fields": 6
+"usd_per_A": 78.35,
+"n_fields": 7
 },
 "tier": "T5",
 "agree": [],
@@ -172694,7 +173274,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -174099,9 +174679,9 @@
 "mass_g": 23.0,
 "temp_max_C": 85.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 645.22,
+"price_route": "card",
+"price_date": "2026-12-25",
 "price_orig": null,
 "price_currency_orig": null,
 "drawings": [
@@ -174142,6 +174722,12 @@
 "kind": "product",
 "accessed": "2026-12-24",
 "drop": "claude_n_zz-pictures_20261224"
+},
+{
+"url": "https://novanta.com/robotics-automation/product/everest/",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -174158,19 +174744,25 @@
 "size_y_mm": 0,
 "size_z_mm": 0,
 "mass_g": 0,
-"temp_max_C": 0
+"temp_max_C": 0,
+"price_usd": 3
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
 "claude_n_zz-new_20261225",
-"claude_n_zz-pictures_20261224"
+"claude_n_zz-pictures_20261224",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
 "I_cont_pk_A": 45.0,
 "I_peak_pk_A": 60.0,
 "volume_cm3": 12.8,
 "A_per_cm3": 3.521,
-"n_fields": 15
+"usd_per_A": 14.34,
+"n_fields": 16
 },
 "tier": "T5",
 "agree": [],
@@ -174191,7 +174783,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -174844,9 +175436,9 @@
 "mass_g": 38.0,
 "temp_max_C": 85.0,
 "ip": null,
-"price_usd": null,
-"price_route": null,
-"price_date": null,
+"price_usd": 797.9,
+"price_route": "card",
+"price_date": "2026-12-25",
 "price_orig": null,
 "price_currency_orig": null,
 "drawings": [
@@ -174887,6 +175479,12 @@
 "kind": "product",
 "accessed": "2026-12-24",
 "drop": "claude_n_zz-pictures_20261224"
+},
+{
+"url": "https://novanta.com/robotics-automation/product/everest/",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "gemini_o_fill_20261225_a"
 }
 ],
 "field_src": {
@@ -174903,19 +175501,25 @@
 "size_y_mm": 0,
 "size_z_mm": 0,
 "mass_g": 0,
-"temp_max_C": 0
+"temp_max_C": 0,
+"price_usd": 3
 },
 "drops": [
 "claude_n_controllers-servo_20261223",
 "claude_n_zz-new_20261225",
-"claude_n_zz-pictures_20261224"
+"claude_n_zz-pictures_20261224",
+"gemini_o_fill_20261225_a"
 ],
+"filled_by": {
+"price_usd": "gemini_o_fill_20261225_a"
+},
 "derived": {
 "I_cont_pk_A": 45.0,
 "I_peak_pk_A": 60.0,
 "volume_cm3": 28.3,
 "A_per_cm3": 1.592,
-"n_fields": 15
+"usd_per_A": 17.73,
+"n_fields": 16
 },
 "tier": "T5",
 "agree": [],
@@ -174936,7 +175540,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
