@@ -24,6 +24,8 @@ sources:
 7. **Set limits in layers.** The robot slows down first, the BMS cuts well above that and with a delay, the fuse clears hard shorts.
 8. **Check drop-in against the machine, not only against the old pack.** Look for holes in the plates above it: a button moved by 6 mm would have ended up under ours.
 
+9. **Draw it the way the builder builds.** Read their product pages first. Small custom shops make a wrapped brick: staggered holders, nickel-copper tabs, fish paper, heat-shrink, leads. Hand them that brick as one part, and put sealing, mounting, wire guides and the fuse window in a printed box of your own.
+
 ## Safety
 
 - **For someone riding, a power cut is a fault, not a safe state.** Every BMS we compared opens its switches on low cell, over-current, short or hot switches. The machine must see the limit coming and slow down.
@@ -39,6 +41,11 @@ sources:
 - **Trip just above the BMS's continuous rating with a long delay.** A 170 A trip on a 125 A board leaves a range that nothing protects, because a 200 A fuse holds 270 A for minutes.
 - **Overcharge must act below the cell maker's limit** (often 4.25 V), and 45 A of braking lifts a cell by 0.11 to 0.15 V. Fade braking out before the BMS can trip.
 - **Protect the block from the box:** hard board, then heat-shrink, then foam squeezed by a third, about 3 mm on every side. Bond the cells so that vibration does not load the welds.
+
+- **A sealed box needs a way out for gas.** An IP67 breather evens out weather pressure; it cannot pass what a failing cell gives off. Design the blow-out path separately.
+- **A fuse you can reach from outside still has one live stud.** It sits before the BMS, so the off switch does not kill it. Unplug first, and use an insulated socket.
+
+- **Never clamp a high-current joint through plastic.** The lug has to seat on a metal shoulder that passes through the wall. Plastic creeps, the joint loosens and then heats. Key the stud so an outer nut cannot turn it.
 
 ## Check it worked
 

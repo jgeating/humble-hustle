@@ -2,15 +2,15 @@
  "wiring": {
   "runs": [
    {
-    "n": "Plus, cells to fuse to port",
+    "n": "Plus, block to fuse to port",
     "parts": [
-     "Wiring/Plus lead*"
+     "Wiring/Plus*"
     ]
    },
    {
-    "n": "Minus, cells to BMS to port",
+    "n": "Minus, block to BMS to port",
     "parts": [
-     "Wiring/Minus lead*"
+     "Wiring/Minus*"
     ]
    },
    {
@@ -30,15 +30,38 @@
  },
  "presets": [
   {
-   "id": "same-outside",
-   "n": "Same outside as the battery it replaces",
+   "id": "outside",
+   "n": "The outside",
    "group": "Overview",
-   "say": "Same outer size, mounting screws, lid, button, gauge and ports. Only the inside of the printed box changes.",
+   "say": "Same box size and ports as today, with a fuse window in the rear wall and two hand knobs in place of the screwdriver.",
    "cam": {
     "from": [
+     -0.75,
      1,
+     0.6
+    ]
+   }
+  },
+  {
+   "id": "two-parts",
+   "n": "What the builder makes",
+   "group": "Overview",
+   "say": "One wrapped cell block with two leads and a sense plug. Everything else is the printed box around it.",
+   "only": [
+    "Cell block/*"
+   ],
+   "ghost": [
+    "*"
+   ],
+   "ghostTo": 0.06,
+   "cam": {
+    "from": [
+     0.8,
      -1,
-     0.7
+     0.8
+    ],
+    "fit": [
+     "Cell block/*"
     ]
    }
   },
@@ -46,27 +69,74 @@
    "id": "pulled-apart",
    "n": "Pulled apart",
    "group": "Overview",
-   "say": "Copper joints on both ends of the cells, then glass-fibre sheet, then foam, then the lid and base.",
+   "say": "Printed covers, fish paper and copper sit on both ends of the cells. The rest lives in the box.",
    "explode": 1,
    "cam": {
     "from": [
+     -0.8,
      1,
-     -1.1,
      0.55
+    ]
+   }
+  },
+  {
+   "id": "cells",
+   "n": "Twelve groups of three",
+   "group": "Cell block",
+   "say": "Blue groups stand plus end up and orange groups plus end down, so the copper joints zigzag from group 1 to group 12.",
+   "only": [
+    "Cell block/Cells/*",
+    "Cell block/Holders/*base*"
+   ],
+   "ghost": [
+    "Printed parts/Box*"
+   ],
+   "hide": [
+    "Printed parts/Lid*",
+    "Printed parts/Soft*",
+    "Printed parts/Base*",
+    "Cell block/Insulation/*",
+    "Cell block/Covers/*",
+    "Cell block/Wrap/*",
+    "Cell block/Copper joints/*",
+    "Cell block/Holders/*top*",
+    "Electronics/*",
+    "Wiring/*",
+    "Switch and gauge/*",
+    "Fuse window/*"
+   ],
+   "color": {
+    "Cell block/Cells/Group 01/Cell*": "#d9722b",
+    "Cell block/Cells/Group 02/Cell*": "#3f7f95",
+    "Cell block/Cells/Group 03/Cell*": "#d9722b",
+    "Cell block/Cells/Group 04/Cell*": "#3f7f95",
+    "Cell block/Cells/Group 05/Cell*": "#d9722b",
+    "Cell block/Cells/Group 06/Cell*": "#3f7f95",
+    "Cell block/Cells/Group 07/Cell*": "#d9722b",
+    "Cell block/Cells/Group 08/Cell*": "#3f7f95",
+    "Cell block/Cells/Group 09/Cell*": "#d9722b",
+    "Cell block/Cells/Group 10/Cell*": "#3f7f95",
+    "Cell block/Cells/Group 11/Cell*": "#d9722b",
+    "Cell block/Cells/Group 12/Cell*": "#3f7f95"
+   },
+   "cam": {
+    "from": [
+     0.25,
+     -0.55,
+     1
+    ],
+    "fit": [
+     "Cell block/Cells/*"
     ]
    }
   },
   {
    "id": "sleeve",
    "n": "What protects the cells",
-   "group": "Cells",
-   "say": "A hard wrap with heat-shrink over it, then a soft foam sleeve, keeps every cell at least 2.8 mm from the box. The middle screw of this wall is gone to make the room.",
+   "group": "Cell block",
+   "say": "Holders, fish paper, heat-shrink and a soft printed liner keep every cell at least 2.8 mm from the box.",
    "hide": [
-    "Box/Lid*",
-    "Insulation/Foam, top",
-    "Insulation/Glass-fibre sheet, top",
-    "Copper joints/*",
-    "Insulation/Insulating sleeve*"
+    "Printed parts/Lid*"
    ],
    "section": {
     "normal": [
@@ -84,17 +154,17 @@
      1
     ],
     "fit": [
-     "Cells/*"
+     "Cell block/Cells/*"
     ]
    },
    "pins": [
     {
      "at": [
       95,
-      11.2,
+      11.4,
       60
      ],
-     "t": "foam"
+     "t": "soft liner"
     },
     {
      "at": [
@@ -107,45 +177,24 @@
    ]
   },
   {
-   "id": "cells",
-   "n": "Twelve groups of three",
-   "group": "Cells",
-   "say": "Blue groups stand plus end up and orange groups plus end down, so the copper joints zigzag from group 1 to group 12.",
-   "only": [
-    "Cells/*"
-   ],
-   "ghost": [
-    "Box/Box*"
-   ],
+   "id": "map",
+   "n": "The cell map is printed on the cover",
+   "group": "Cell block",
+   "say": "Each cell position shows its group number and which end faces you, so the block is hard to build wrong.",
    "hide": [
-    "Box/Lid*",
-    "Insulation/*",
-    "Electronics/*",
-    "Wiring/*",
-    "Switch and gauge/*"
+    "Printed parts/Lid*",
+    "Printed parts/Soft pad, top",
+    "Switch and gauge/*",
+    "Cell block/Wrap/*"
    ],
-   "color": {
-    "Cells/Group 01/Cell*": "#d9722b",
-    "Cells/Group 02/Cell*": "#3f7f95",
-    "Cells/Group 03/Cell*": "#d9722b",
-    "Cells/Group 04/Cell*": "#3f7f95",
-    "Cells/Group 05/Cell*": "#d9722b",
-    "Cells/Group 06/Cell*": "#3f7f95",
-    "Cells/Group 07/Cell*": "#d9722b",
-    "Cells/Group 08/Cell*": "#3f7f95",
-    "Cells/Group 09/Cell*": "#d9722b",
-    "Cells/Group 10/Cell*": "#3f7f95",
-    "Cells/Group 11/Cell*": "#d9722b",
-    "Cells/Group 12/Cell*": "#3f7f95"
-   },
    "cam": {
     "from": [
-     0.25,
-     -0.55,
+     0.05,
+     -0.35,
      1
     ],
     "fit": [
-     "Cells/*"
+     "Cell block/Covers/*"
     ]
    }
   },
@@ -153,11 +202,13 @@
    "id": "current-path",
    "n": "Where the current goes",
    "group": "Current",
-   "say": "From the copper joints through the 8 AWG leads, 200 A fuse and BMS to the discharge port. Everything else is faded.",
+   "say": "From the copper joints through the leads, 200 A fuse and BMS to the discharge port. Everything else is faded.",
    "only": [
-    "Copper joints/*",
-    "Wiring/*8 AWG",
-    "Electronics/*Fuse*",
+    "Cell block/Copper joints/*",
+    "Wiring/Plus*",
+    "Wiring/Minus*",
+    "Fuse window/Fuse*",
+    "Fuse window/Brass*",
     "Electronics/*BMS*",
     "Ports/Discharge*",
     "Ports/Port pin"
@@ -173,81 +224,85 @@
      0.8
     ],
     "fit": [
-     "Copper joints/*",
+     "Cell block/Copper joints/*",
      "Electronics/*",
      "Ports/Discharge*"
     ]
    }
   },
   {
-   "id": "bay",
-   "n": "The electronics bay",
-   "group": "Electronics",
-   "say": "The BMS stands on an aluminium plate beside the cells, with the fuse in front of it and the button and gauge above.",
+   "id": "wires",
+   "n": "Short, simple leads",
+   "group": "Current",
+   "say": "Two flat braids for plus and two wires for minus, the longest about 11 cm. The cell block and BMS slide in from above.",
    "only": [
-    "Electronics/*",
     "Wiring/*",
-    "Switch and gauge/*",
+    "Electronics/*",
+    "Fuse window/Brass*",
+    "Fuse window/Lug*",
+    "Fuse window/Locking*",
     "Ports/*"
    ],
    "ghost": [
-    "Box/*",
-    "Cells/*"
+    "Printed parts/Box*"
    ],
-   "ghostTo": 0.07,
+   "ghostTo": 0.1,
    "hide": [
-    "Insulation/*"
+    "Cell block/Cells/*",
+    "Cell block/Insulation/*",
+    "Cell block/Covers/*",
+    "Cell block/Wrap/*",
+    "Cell block/Holders/*",
+    "Printed parts/Lid*",
+    "Printed parts/Soft*",
+    "Printed parts/Base*",
+    "Switch and gauge/*",
+    "Fuse window/Clear*",
+    "Fuse window/Window*",
+    "Fuse window/Silicone*",
+    "Fuse window/Fuse*"
    ],
    "cam": {
     "from": [
      0.25,
      1,
-     0.45
+     0.7
     ],
     "fit": [
      "Electronics/*",
-     "Switch and gauge/*"
+     "Wiring/*"
+    ]
+   }
+  },
+  {
+   "id": "fuse",
+   "n": "The fuse, from outside",
+   "group": "Service",
+   "say": "See it through the window. To change it, take off six small screws and two nuts, without opening the sealed box.",
+   "cam": {
+    "from": [
+     -0.25,
+     1,
+     0.15
+    ],
+    "fit": [
+     "Fuse window/*"
     ]
    },
    "pins": [
     {
-     "on": "Electronics/BMS: Enepaq*",
-     "t": "BMS"
-    },
-    {
-     "on": "Electronics/Fuse: *",
+     "on": "Fuse window/Fuse: *",
      "t": "200 A fuse"
     },
     {
-     "on": "Switch and gauge/Charge gauge*",
-     "t": "gauge"
-    },
-    {
-     "on": "Switch and gauge/Power button base*",
-     "t": "button"
+     "at": [
+      50,
+      163,
+      22.9
+     ],
+     "t": "seal"
     }
    ]
-  },
-  {
-   "id": "cut",
-   "n": "Cut through the cells",
-   "group": "Cells",
-   "say": "Foam above and below, glass-fibre sheet, copper, then the cells: 80 mm from base plate to lid.",
-   "section": {
-    "normal": [
-     0,
-     1,
-     0
-    ],
-    "at": 60
-   },
-   "cam": {
-    "from": [
-     0,
-     -1,
-     0.12
-    ]
-   }
   }
  ]
 }
