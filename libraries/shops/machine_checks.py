@@ -138,7 +138,7 @@ def size_faults(ms):
     ser = defaultdict(dict)
     for m in ms:
         if m.get('price_usd_low') is None or m.get('price_tier') == 'kind' or not m.get('maker') \
-                or m.get('price_basis') == 'model estimate':      # the index's own figures, quoted as listed
+                or m.get('price_basis') in ('model estimate', 'used, this model'):   # quoted as listed; a used one's price follows its age
             continue
         g = SERIES.fullmatch(re.sub(r'[^A-Z0-9 -]', '', STRIP.sub('', str(m['model'])).upper().replace('/', ' ')).strip())
         if not g:

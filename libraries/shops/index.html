@@ -170,10 +170,11 @@ let mode='shops',M=null,MV=[],SI={},TN={},msel=null,msort={k:'price',d:-1};
 const PSTEP=[0,10e3,25e3,50e3,100e3,150e3,250e3,400e3,600e3,1e6,Infinity];
 const usd=v=>v>=1e6?'$'+(Math.round(v/1e5)/10).toFixed(v<1e7?1:0).replace(/\.0$/,'')+'M':v>=1000?'$'+Math.round(v/1000)+'k':'$'+Math.round(v);
 const rng=m=>m.price_low_usd==null?'':usd(m.price_low_usd)===usd(m.price_high_usd)?usd(m.price_low_usd):usd(m.price_low_usd)+'–'+usd(m.price_high_usd);
-// two kinds of price: the maker's published list price for that model, else the normal range for the machine's type
+// the maker's published list price for that model, else what dealers asked for used ones of it, else an estimate for it,
+// else the normal range for the machine's type
 let TP={}; // kind -> {low, high, state, src}: only kinds with a source, so every price on the page can be checked
-const est=(basis,kind,lo,hi)=>basis==='list price'?{lo,hi,b:'list'}:basis==='model estimate'?{lo,hi,b:'model'}:basis==='none'?null:TP[kind]?{lo:TP[kind].low,hi:TP[kind].high,b:TP[kind].state==='used'?'used':'type',src:TP[kind].src}:null;
-const BASIS={list:'From list price',model:'Estimate for this model, new',type:'Typical for its type, new',used:'Typical for its type, used'};
+const est=(basis,kind,lo,hi)=>basis==='list price'?{lo,hi,b:'list'}:basis==='model estimate'?{lo,hi,b:'model'}:basis==='used, this model'?{lo,hi,b:'mused'}:basis==='none'?null:TP[kind]?{lo:TP[kind].low,hi:TP[kind].high,b:TP[kind].state==='used'?'used':'type',src:TP[kind].src}:null;
+const BASIS={list:'From list price',model:'Estimate for this model, new',mused:'Asked for this model, used',type:'Typical for its type, new',used:'Typical for its type, used'};
 const mid=m=>((m.price_low_usd||0)+(m.price_high_usd||0))/2,mname=m=>m.model?[m.maker,m.model].filter(Boolean).join(' '):m.maker?m.maker+' '+TN[m.type].toLowerCase():TN[m.type];
 const MCOL={
  photo:['Photo',m=>TH[mkey(m)]?0:1,m=>pic(m,'mthumb',''),'ph'],
@@ -181,7 +182,7 @@ const MCOL={
  price:['Price est., each',m=>mid(m),m=>rng(m)?`<b>${esc(rng(m))}</b>`:'<span class="mute">not known</span>','pr'],
  type:['Type',m=>TN[m.type]||m.type,m=>esc(TN[m.type]||m.type),'tight'],
  shop:['Shop',m=>SI[m.shop_id].name.toLowerCase(),m=>esc(SI[m.shop_id].name),'tight'],
- km:['km',m=>kmf(SI[m.shop_id])??1e9,m=>kmf(SI[m.shop_id])??'','n'],
+ km:['km',m=>kmf(SI[m.shop_id])??1e9,m=>kmf(SI[m.shop_id])?.toLocaleString('en-US')??'','n'],
  n:['Qty',m=>-(m.count||1),m=>m.count||'1+','n'],
  axes:['Axes',m=>-(m.axes||0),m=>m.axes||'','n'],
  travel:['Travel mm',m=>-((m.x_mm||0)*(m.y_mm||1)*(m.z_mm||1)),m=>esc([m.x_mm,m.y_mm,m.z_mm].filter(x=>x!=null).map(Math.round).join('×')),'mute'],
@@ -216,23 +217,23 @@ function mtable(){
  $('#head').innerHTML=cols.map(([k,c])=>`<th data-s="${k}" draggable="true" class="${msort.k===k?'on':''}">${esc(c[0])}${msort.k===k?(msort.d>0?' ▾':' ▴'):''}</th>`).join('');
  $('#tb').innerHTML=MV.slice(0,shown).map(m=>`<tr class="row ${m===msel?'sel':''}" data-m="${m._i}">${cols.map(([,c])=>`<td class="${c[3]}">${c[2](m)}</td>`).join('')}</tr>`).join('')||'<tr><td>No machine matches.</td></tr>';
  $('#more').hidden=MV.length<=shown;const n=MV.reduce((a,m)=>a+(m.count||1),0);
- $('#count').textContent=`${n.toLocaleString('en-US')} machines, ${new Set(MV.map(m=>m.shop_id)).size} shops`;$('#vname').textContent='Machines';chip();
+ $('#count').textContent=`${n.toLocaleString('en-US')} machines, ${new Set(MV.map(m=>m.shop_id)).size.toLocaleString('en-US')} shops`;$('#vname').textContent='Machines';chip();
  fitDrop=['travel','axes','photo','n','basis','km','type','shop'];fitKeep=k=>k===msort.k||ui.mcols.some(c=>c[0]===k&&c[1]===2);fitCols()}
 function machinePane(){
  const m=msel;if(!m)return'<p class="mute">Pick a machine in the table.</p>';
- const s=SI[m.shop_id],u=m.price_basis==='list'?(M.meta.price_srcs||{})[m.price_rule]:m.psrc,others=M.machines.filter(x=>x!==m&&x.model&&x.model===m.model&&x.maker===m.maker).slice(0,12);
+ const s=SI[m.shop_id],u=m.price_basis==='list'||m.price_basis==='mused'?(M.meta.price_srcs||{})[m.price_rule]:m.psrc,others=M.machines.filter(x=>x!==m&&x.model&&x.model===m.model&&x.maker===m.maker).slice(0,12);
  const ph=pic(m,'mphoto',mname(m)),c=MOD[mkey(m)]||{},tr=[m.x_mm,m.y_mm,m.z_mm].some(x=>x!=null)?[m.x_mm,m.y_mm,m.z_mm]:c.travel_mm||[];
  return `<h2>${esc(mname(m))}</h2><p><span class="tg">${esc(TN[m.type]||m.type)}</span>${m.count>1?` <span class="mute">${m.count} of them</span>`:''}</p>
  ${ph?ph+'<p class="mute" style="font-size:12px">Photo: '+(c.photo_from==='dealer'?'a used one, from a dealer\'s listing.':c.photo_from==='index'?'this model or its series, from MachineToolIndex.':'the maker\'s own product picture of this model or its series.')+'</p>':''}
  <dl class="kv">${[['Axes',m.axes||c.axes],['Travel',tr.filter(x=>x!=null).map(Math.round).join(' × ')+(tr.some(x=>x!=null)?' mm':'')],['Spindle',[c.spindle_rpm?c.spindle_rpm.toLocaleString('en-US')+' rpm':'',c.spindle_kw?c.spindle_kw+' kW':'',c.taper||''].filter(Boolean).join(', ')],['Tools',c.tools],['Table',c.table_mm&&c.table_mm[0]?c.table_mm.filter(Boolean).map(Math.round).join(' × ')+' mm':''],['Bar',c.bar_mm?c.bar_mm+' mm':''],['Swing',c.swing_mm?c.swing_mm+' mm':''],['Turning length',c.turn_len_mm?c.turn_len_mm+' mm':''],['Laser',c.laser_kw?c.laser_kw+' kW':''],['Sheet',c.sheet_mm&&c.sheet_mm[0]?c.sheet_mm.map(Math.round).join(' × ')+' mm':''],['Force',c.tonnage_t?c.tonnage_t+' t':''],['Control',c.control],['Made',c.status==='discontinued'?'discontinued'+(c.years?', '+c.years:''):c.years||''],['Year',m.year]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
  ${safe(c.model_page)||safe(c.spec_page)?`<p>${safe(c.model_page)?`<a href="${esc(c.model_page)}" target="_blank" rel="noopener">maker's page ↗</a>`:''} ${safe(c.spec_page)&&c.spec_page!==c.model_page?`<a href="${esc(c.spec_page)}" target="_blank" rel="noopener">specs ↗</a>`:''}</p>`:''}
- <h3>Estimated price, each</h3>${rng(m)?`<p class="big">${esc(rng(m))} <span class="tg q-${m.price_basis==='list'?'good':m.price_basis==='model'?'fair':'rough'}">${esc(BASIS[m.price_basis])}</span></p><p>${m.price_basis==='list'?esc(m.price_why):m.price_basis==='model'?'MachineToolIndex, a site that lists machine tools, puts a new one in this range. An older one is worth less.':m.price_basis==='used'?(TP[m.type].note||'What used machines of this type sell for.')+' This model was not priced on its own.':(TP[m.type].n?`Half of the ${TP[m.type].n} machines of this type that MachineToolIndex puts a price on fall in this range.`:TP[m.type].note||'What a new machine of this type costs.')+' This model was not priced on its own; an older one is worth less.'}${safe(u)?` <a href="${esc(u)}" target="_blank" rel="noopener">${m.price_basis==='type'||m.price_basis==='used'?'prices this rests on':'price source'} ↗</a>`:''}</p>`:'<p class="mute">No published price found.</p>'}
- <h3>At</h3><p><button data-shop="${esc(s.id)}">${esc(s.name)}</button> <span class="mute">${esc([s.city,s.region].filter(Boolean).join(', '))}${kmf(s)!=null?` · ${kmf(s)} km`:''}</span>${safe(m.source_url)?`<br><a href="${esc(m.source_url)}" target="_blank" rel="noopener">their machine list ↗</a>`:''}</p>
+ <h3>Estimated price, each</h3>${rng(m)?`<p class="big">${esc(rng(m))} <span class="tg q-${m.price_basis==='list'?'good':m.price_basis==='model'?'fair':'rough'}">${esc(BASIS[m.price_basis])}</span></p><p>${m.price_basis==='list'?esc(m.price_why):m.price_basis==='mused'?esc((m.price_why||'').replace(/\$([\d,]+)-\$\1(?![\d,])/,'$$$1')).replace(/(\$[\d,]+)-(\$)/,'$1–$2')+(/one machine/.test(m.price_why)?' That is one listing, so take it as rough.':''):m.price_basis==='model'?'MachineToolIndex, a site that lists machine tools, puts a new one in this range. An older one is worth less.':m.price_basis==='used'?(TP[m.type].note||'What used machines of this type sell for.')+' This model was not priced on its own.':(TP[m.type].n?`Half of the ${TP[m.type].n} machines of this type that MachineToolIndex puts a price on fall in this range.`:TP[m.type].note||'What a new machine of this type costs.')+' This model was not priced on its own; an older one is worth less.'}${safe(u)?` <a href="${esc(u)}" target="_blank" rel="noopener">${m.price_basis==='type'||m.price_basis==='used'?'prices this rests on':'price source'} ↗</a>`:''}</p>`:'<p class="mute">No published price found.</p>'}
+ <h3>At</h3><p><button data-shop="${esc(s.id)}">${esc(s.name)}</button> <span class="mute">${esc([s.city,s.region].filter(Boolean).join(', '))}${kmf(s)!=null?` · ${kmf(s).toLocaleString('en-US')} km`:''}</span>${safe(m.source_url)?`<br><a href="${esc(m.source_url)}" target="_blank" rel="noopener">their machine list ↗</a>`:''}</p>
  ${others.length?`<h3>Also at</h3><p>${others.map(x=>`<button data-shop="${esc(x.shop_id)}">${esc(SI[x.shop_id].name)}</button>`).join(' ')}</p>`:''}`}
 function machineNum(){
- const t={},k={};let lo=0,hi=0;for(const m of MV){const n=m.count||1;t[m.type]=(t[m.type]||0)+n;if(m.maker)k[m.maker]=(k[m.maker]||0)+n;lo+=n*(m.price_low_usd||0);hi+=n*(m.price_high_usd||0)}
+ const t={},k={};let lo=0,hi=0,nk=0;for(const m of MV){const n=m.count||1;t[m.type]=(t[m.type]||0)+n;if(m.maker)k[m.maker]=(k[m.maker]||0)+n;else nk+=n;lo+=n*(m.price_low_usd||0);hi+=n*(m.price_high_usd||0)}
  const top=(o,f,l)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,l).map(([a,b])=>[f(a),b]);
- return `<div class="kpis"><div><b>${MV.reduce((a,m)=>a+(m.count||1),0).toLocaleString('en-US')}</b><span>machines</span></div><div><b>${V.length}</b><span>shops</span></div><div><b>${usd(lo)}–${usd(hi)}</b><span>to buy those with a price</span></div></div><h3>Machine type</h3>${bars(top(t,x=>TN[x]||x,16))}<h3>Maker</h3>${bars(top(k,x=>x,16))}`}
+ return `<div class="kpis"><div><b>${MV.reduce((a,m)=>a+(m.count||1),0).toLocaleString('en-US')}</b><span>machines</span></div><div><b>${V.length.toLocaleString('en-US')}</b><span>shops</span></div><div><b>${usd(lo)}–${usd(hi)}</b><span>to buy those with a price</span></div></div><h3>Machine type</h3>${bars(top(t,x=>TN[x]||x,16))}<h3>Maker</h3>${bars([...top(k,x=>x,16),...(nk?[['Not stated',nk]]:[])])}`}
 // once both files are here: rows of known shops only, each with one of the two kinds of price
 function priced(){M.machines=M.machines.filter(m=>SI[m.shop_id]);for(const m of M.machines){const e=est(m.price_basis,m.type,m.price_low_usd,m.price_high_usd);m.price_low_usd=e?e.lo:null;m.price_high_usd=e?e.hi:null;m.price_basis=e?e.b:null;m.psrc=e&&(e.src||m.price_src)}const k=m=>m.maker+'|'+m.model,O={};for(const m of M.machines)if(m.model_stated)(O[k(m)]=O[k(m)]||new Set()).add(m.model_stated);for(const m of M.machines)m.also=m.model&&O[k(m)]?[...O[k(m)]].join(' '):''}
 function setMode(){
@@ -248,7 +249,7 @@ const COL={
  keep:['★',s=>keep[s.id]?0:1,s=>`<button class="star" data-k="${esc(s.id)}" aria-pressed="${!!keep[s.id]}" aria-label="Keep">★</button>`,'',1],
  name:['Shop',s=>s.name.toLowerCase(),s=>`<b>${esc(s.name)}</b>`,'',1],
  town:['Town',s=>(s.city||'').toLowerCase(),s=>esc([s.city,s.region].filter(Boolean).join(', ')),'',1],
- km:['km',s=>kmf(s)??1e9,s=>kmf(s)??'','n',1],
+ km:['km',s=>kmf(s)??1e9,s=>kmf(s)?.toLocaleString('en-US')??'','n',1],
  kind:['Kind',s=>s.kind,s=>`<span class="tg k-${esc(s.kind)}">${esc(TAG[s.kind]||s.kind)}</span>`,'',1],
  mach:['Machines',s=>-(s.n_machines||0),s=>s.n_machines||(s.machine_list_status==='none_public'?'–':''),'n',1],
  ax5:['5-ax',s=>-(s.n_5ax||0),s=>s.n_5ax||'','n',1],
@@ -313,7 +314,7 @@ function table(){
  $('#head').innerHTML=cols.map(k=>`<th data-s="${k}" draggable="true" class="${sk()===k&&!byRole()?'on':''}"${TIP[k]?` title="${esc(TIP[k])}"`:''}>${esc(COL[k][0])}${sk()===k&&!byRole()?(sort.d>0?' ▾':' ▴'):''}</th>`).join('');
  $('#tb').innerHTML=V.slice(0,shown).map(s=>`<tr class="row ${s.id===sel?'sel':''}" data-id="${esc(s.id)}">${cols.map(k=>`<td class="${COL[k][3]}">${COL[k][2](s)}</td>`).join('')}</tr>`).join('');
  $('#more').hidden=V.length<=shown;
- $('#count').textContent=`${V.length} of ${NS()}${byRole()?' · '+ROLE.label.toLowerCase():''}`;chip();
+ $('#count').textContent=`${V.length.toLocaleString('en-US')} of ${NS().toLocaleString('en-US')}${byRole()?' · '+ROLE.label.toLowerCase():''}`;chip();
  $('#vname').textContent=F.kind?KN[F.kind]:'All shops';
  cmenu();
  fitDrop=['certs','inds','makes','big','town','ax5','value','fit','mach','km','kind'];fitKeep=k=>k===sk()||ui.cols.some(c=>c[0]===k&&(c[1]===2||!COL[k][4]));fitCols();
@@ -332,7 +333,7 @@ function update(keepShown){
  V.sort((a,b)=>{const p=rk(b)-rk(a);if(p)return p;const x=f(a),y=f(b);return (x<y?-1:x>y?1:0)*sort.d||b.fit-a.fit});
  if(!keepShown)shown=PAGE;filters();table();right();
 }
-function bars(rows,max,cls){max=max||Math.max(1,...rows.map(r=>r[1]));return rows.map(([l,n,attr])=>`<button class="hb" ${attr||''}><span title="${esc(l)}">${esc(l)}</span><i style="width:${(100*n/max).toFixed(1)}%"></i><span>${n}</span></button>`).join('')}
+function bars(rows,max,cls){max=max||Math.max(1,...rows.map(r=>r[1]));return rows.map(([l,n,attr])=>`<button class="hb" ${attr||''}><span title="${esc(l)}">${esc(l)}</span><i style="width:${(100*n/max).toFixed(1)}%"></i><span>${n.toLocaleString('en-US')}</span></button>`).join('')}
 // a shop's address, sources, machine prices and points come with its shard, fetched when it is first opened
 const SH={};
 function shard(s){if(SH[s.d])return;SH[s.d]=fetch(`data/shops_detail/${String(s.d).padStart(3,'0')}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(o=>{for(const id in o)if(SI[id])Object.assign(SI[id],{sources:[],flags:[],fit_why:[]},o[id],{full:1})}).catch(()=>{delete SH[s.d];const x=SI[sel];if(x&&x.d===s.d)x.bad=1}).then(()=>{const x=SI[sel];if(x&&x.d===s.d)right()})}
@@ -341,7 +342,7 @@ function shopPane(){
  if(!s.full){if(s.bad){s.bad=0;return`<h2>${esc(s.name)}</h2><p class="fl">Could not load this shop. Click it again.</p>`}shard(s);return`<h2>${esc(s.name)}</h2>${s.blurb?`<p class="blurb">${esc(s.blurb)}</p>`:''}<p class="mute">Loading…</p>`}
  const d=kmf(s),src=s.sources.filter(x=>safe(x.url));
  const ep=m=>est(m.price_basis,m.kind,m.price_usd_low,m.price_usd_high),pr=s.machines.map(m=>[ep(m),m.count||1]).filter(x=>x[0]),cap=[0,1].map(i=>pr.reduce((a,[e,n])=>a+n*(i?e.hi:e.lo),0)),trav=s.machines.some(m=>m.travel_mm||m.bar_mm),ms=s.machines.length?`<table class="mt"><thead><tr><th>Machine</th><th>Type</th><th>#</th>${trav?'<th>Travel mm</th>':''}<th>Price est.</th></tr></thead><tbody>${s.machines.map(m=>`<tr><td>${(c=>c&&safe(c.model_page)?`<a href="${esc(c.model_page)}" target="_blank" rel="noopener">${esc([m.make,m.model].filter(Boolean).join(' '))}</a>`:esc([m.make,m.model].filter(Boolean).join(' ')))(MOD[mkey(m)])}</td><td>${esc(TN[m.kind]||PN[m.type]||'')}</td><td style="white-space:nowrap">${m.count??''}</td>${trav?`<td>${esc(mm(m.travel_mm)||(m.bar_mm?'bar ⌀'+m.bar_mm:'')||'')}</td>`:''}<td>${(e=>e?esc(rng({price_low_usd:e.lo,price_high_usd:e.hi})):'')(ep(m))}</td></tr>`).join('')}</tbody></table>`:`<p class="mute">${s.machine_list_status==='none_public'?'No machine list on their site.':'Machine list not checked yet.'}</p>`;
- return `<h2>${esc(s.name)}</h2><p><span class="tg k-${esc(s.kind)}">${esc(TAG[s.kind]||s.kind)}</span>${s.network?`<span class="tg">${esc(s.network)}</span>`:''} ${d!=null?`<span class="mute">${d} km from ${esc(F.from||'Boston')}</span>`:''}</p>
+ return `<h2>${esc(s.name)}</h2><p><span class="tg k-${esc(s.kind)}">${esc(TAG[s.kind]||s.kind)}</span>${s.network?`<span class="tg">${esc(s.network)}</span>`:''} ${d!=null?`<span class="mute">${d.toLocaleString('en-US')} km from ${esc(F.from||'Boston')}</span>`:''}</p>
  ${s.blurb?`<p class="blurb">${esc(s.blurb)}</p>`:''}
  <dl class="kv">${[['Address',esc(s.address||[s.city,s.region,s.country].filter(Boolean).join(', '))],['Website',safe(s.website)?`<a href="${esc(s.website)}" target="_blank" rel="noopener">${esc(s.website)}</a>`:''],['Staff',esc(s.employees??'')],['Founded',esc(s.founded??'')],['Certs',esc((s.certs||[]).join(', '))],['Quoting',esc({instant_online:'instant, online',rfq_form:'request form',email_phone:'email or phone'}[s.quoting]||(s.quoting||'').replace(/_/g,' '))],['Tolerance',s.tolerance_mm!=null?'±'+esc(s.tolerance_mm)+' mm':''],['Min order',esc(s.min_order??'')],['Lead time',esc(s.lead_time??'')],['Materials',esc((s.materials||[]).join(', '))]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
  <h3>Machines ${s.n_machines?`(${s.n_machines})`:''} ${safe(s.machine_list_url)?`<a href="${esc(s.machine_list_url)}" target="_blank" rel="noopener" style="text-transform:none">their list ↗</a>`:''}</h3>${pr.length>2?`<p>Buying the machines with a price below would cost roughly <b>${usd(cap[0])}–${usd(cap[1])}</b>, mostly going by what their type costs new.</p>`:''}${ms}
@@ -380,14 +381,14 @@ function setVb(x,y,w){w=Math.max(4,Math.min(VB0[2]*1.2,w));const h=w*VB0[3]/VB0[
 function zoomBy(f,cx,cy){cx=cx??vb[0]+vb[2]/2;cy=cy??vb[1]+vb[3]/2;const w=vb[2]*f;setVb(cx-(cx-vb[0])*f,cy-(cy-vb[1])*f*(1),w)}
 function mapPt(e){const svg=$('#map'),r=svg.getBoundingClientRect(),s=Math.max(vb[2]/r.width,vb[3]/r.height),ox=(r.width*s-vb[2])/2,oy=(r.height*s-vb[3])/2;return[vb[0]-ox+(e.clientX-r.left)*s,vb[1]-oy+(e.clientY-r.top)*s]}
 function numPane(){
- const loc=V.filter(s=>s.kind!=='network'),ml=V.filter(s=>s.machines.length),mc={},tc={},ic={},kc={};
- for(const s of V){kc[s.kind]=(kc[s.kind]||0)+1;for(const i of s.industries)ic[i]=(ic[i]||0)+1;for(const m of s.machines){if(m.make)mc[m.make]=(mc[m.make]||0)+(m.count||1);if(m.type)tc[m.kind||m.type]=(tc[m.kind||m.type]||0)+(m.count||1)}}
+ const loc=V.filter(s=>s.kind!=='network'),ml=V.filter(s=>s.machines.length),mc={},tc={},ic={},kc={};let nm=0,nk=0; // nm: every machine listed, nk: those whose make the shop does not say
+ for(const s of V){kc[s.kind]=(kc[s.kind]||0)+1;for(const i of s.industries)ic[i]=(ic[i]||0)+1;for(const m of s.machines){if(m.kind==='accessory')continue;nm+=m.count||1;if(m.make)mc[m.make]=(mc[m.make]||0)+(m.count||1);else nk+=m.count||1;if(m.type)tc[m.kind||m.type]=(tc[m.kind||m.type]||0)+(m.count||1)}}
  const top=(o,n,lab,f)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n).map(([k,v])=>[lab?lab(k):k,v,f?f(k):'']);
- const nm=Object.values(mc).reduce((a,b)=>a+b,0),d=loc.map(dist).filter(x=>x!=null),hb=[0,0,0,0,0,0];for(const x of d)hb[Math.min(5,Math.floor(x/25))]++;const hm=Math.max(1,...hb);
- return `<div class="kpis"><div><b>${V.length}</b><span>shops in view</span></div><div><b>${ml.length}</b><span>with a machine list</span></div><div><b>${nm}</b><span>machines listed</span></div><div><b>${V.filter(s=>s.n_5ax).length}</b><span>with 5-axis</span></div></div>
+ const d=loc.map(dist).filter(x=>x!=null),hb=[0,0,0,0,0,0];for(const x of d)hb[Math.min(5,Math.floor(x/25))]++;const hm=Math.max(1,...hb);
+ return `<div class="kpis"><div><b>${V.length.toLocaleString('en-US')}</b><span>shops in view</span></div><div><b>${ml.length.toLocaleString('en-US')}</b><span>with a machine list</span></div><div><b>${nm.toLocaleString('en-US')}</b><span>machines listed</span></div><div><b>${V.filter(s=>s.n_5ax).length}</b><span>with 5-axis</span></div></div>
  <h3>Kind</h3>${bars(KINDS.filter(([k])=>kc[k]).map(([k,l])=>[l,kc[k],`data-kind="${k}"`]))}
  <h3>Industries they market to</h3>${bars(top(ic,14,k=>IN[k]||k,k=>`data-ind="${esc(k)}"`))}
- <h3>Machine makes (machines in view)</h3>${bars(top(mc,14))}
+ <h3>Machine makes (machines in view)</h3>${bars([...top(mc,14),...(nk?[['Make not stated',nk]]:[])])}
  <h3>Machine types</h3>${bars(top(tc,12,k=>TN[k]||PN[k]||k))}
  <h3>Distance from ${esc(F.from||'Boston')}</h3><div class="hist">${hb.map(n=>`<i style="height:${(100*n/hm).toFixed(0)}%" title="${n}"></i>`).join('')}</div><div class="hx"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span><span>125+ km</span></div>`;
 }
@@ -444,7 +445,7 @@ drag($('#hz1'),'wf',1);drag($('#hz2'),'wr',-1);sizes();fold(ui.noside!==false);
 fetch('data/shops_list.json').then(r=>r.json()).then(d=>{D=d;S=d.shops;
  for(const s of S)for(const k of['processes','industries','certs','makes','aka'])s[k]=s[k]||[];
  for(const[,items]of d.meta.taxonomy.processes)for(const[k,l]of items)PN[k]=l;IN=Object.fromEntries(d.meta.taxonomy.industries);for(const[,items]of d.meta.taxonomy.machine_kinds||[])for(const[k,l]of items)TN[k]=l;
- TP=d.meta.type_prices||{};for(const s of S)SI[s.id]=s;if(M)priced();$('#stamp').textContent=`${NS()} shops · built ${d.meta.built}`;setMode()}).catch(e=>{$('#pane').innerHTML='<p class="fl">Could not load data/shops_list.json.</p>'});
+ TP=d.meta.type_prices||{};for(const s of S)SI[s.id]=s;if(M)priced();$('#stamp').textContent=`${NS().toLocaleString('en-US')} shops · built ${d.meta.built}`;setMode()}).catch(e=>{$('#pane').innerHTML='<p class="fl">Could not load data/shops_list.json.</p>'});
 fetch('data/thumbs.json').then(r=>r.json()).then(d=>{TH=d.by_key||{};if(D)update(true)}).catch(()=>{});
 fetch('data/models.json').then(r=>r.json()).then(d=>{for(const m of d.models)MOD[m.key]=m;if(D)update(true)}).catch(()=>{});
 fetch('data/basemap.json').then(r=>r.json()).then(b=>{B=b;const ts=b.towns.slice().sort((a,c)=>a.n.localeCompare(c.n));

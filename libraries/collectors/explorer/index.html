@@ -46,11 +46,11 @@ window.CFG = {
              sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) },
   family: (r) => `${r.vendor} ${r.family || r.name.split(/[\s-]/)[0]}`,   // "Families" view of the card strip
   hollow: (r) => r.tier !== "T4",
-  legend: "Filled = two websites agree (T4) · hollow = one source.",
+  legend: "Filled = two websites agree · hollow = one source.",
   tip: (r) => `<b>${E(r.vendor)} ${E(r.name)}</b><br>${E(NICE(r.category))} · ${n(r.dof_captured, "DOF")} · ${n(r.rate_hz, "Hz")} · price ${n(r.price_usd, "USD")}`,
   detail: (r) => {
-    const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).map(([k, i]) => `<tr><td>${E(k)}</td><td>${n(r[k])}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
-    return `<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${E(NICE(r.category))} · ${E(r.country || "")} · tier ${E(r.tier)}</p>
+    const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${typeof r[k] === "number" ? n(r[k]) : E(String(r[k] ?? "–"))}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    return `<h2>${E(r.vendor)} ${E(r.name)}</h2><p>${E(NICE(r.category))} · ${E(r.country || "")} · ${sureText(r)}</p>
       <details open><summary>Each value and its source</summary><table>${basis}</table></details>
       ${doubtsHTML(r)}
       ${r.notes ? `<details><summary>Notes</summary><p>${E(r.notes)}</p></details>` : ""}`;

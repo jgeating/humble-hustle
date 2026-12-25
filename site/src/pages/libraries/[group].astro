@@ -144,7 +144,8 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   .steps dt { color: var(--muted); } .steps dd { margin: 0; display: flex; align-items: center; gap: 8px; } .steps .v { min-width: 46px; text-align: right; font-variant-numeric: tabular-nums; }
   .mh small { font-weight: 400; color: var(--muted); font-size: 12px; } .blk { margin: 0 0 10px; font-size: 13.5px; line-height: 1.45; }
   .sug { margin: -8px 0 26px; } .btn { display: inline-block; border: 1px solid var(--accent); border-radius: 8px; padding: 6px 14px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
-  .ent { list-style: none; padding: 0; margin: 8px 0 26px; display: grid; gap: 7px; font-size: 14px; } .ent li { display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) 212px; gap: 12px; align-items: center; margin: 0; }
+  /* one grid for all rows, so the words column is as wide as its longest line whatever the font */
+  .ent { list-style: none; padding: 0; margin: 8px 0 26px; display: grid; grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) max-content; gap: 7px 12px; font-size: 14px; } .ent li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; margin: 0; }
   .eb { position: relative; height: 16px; } .eb i { position: absolute; inset: 0 auto 0 0; min-width: 2px; border-radius: 0 4px 4px 0; } .ev { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; } .ev b { color: var(--ink); }
   .k1 { background: color-mix(in srgb, var(--accent) 24%, var(--bg)); } .k2 { background: color-mix(in srgb, var(--accent) 58%, var(--bg)); } .k3 { background: var(--accent); }
   .key { display: flex; gap: 16px; font-size: 12.5px; color: var(--muted); margin: 6px 0 10px; } .key span { display: inline-flex; align-items: center; gap: 6px; } .key i { width: 12px; height: 12px; border-radius: 3px; }
@@ -153,7 +154,7 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   .sh { display: none; }
   @media (max-width: 600px) { /* a phone: the table fits, so nothing hides off the edge */
     .tiles li:last-child:nth-child(odd) { grid-column: 1 / -1; } .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ent li { grid-template-columns: 96px minmax(0, 1fr) 60px; gap: 8px; font-size: 13px; } .ev { font-size: 0; } .ev b { font-size: 13px; }
+    .ent { grid-template-columns: 96px minmax(0, 1fr) max-content; column-gap: 8px; } .ent li { font-size: 13px; } .ev { font-size: 0; } .ev b { font-size: 13px; }
     .dash .wide, .note .wide { display: none; } .dash .lg { display: none; } .dash .sh { display: inline; }
     .dash th, .dash td { padding: 7px 5px; } .dash th:last-child, .dash td:last-child { padding-right: 0; } .dash { font-size: 13px; } }
   /* the owner's extras: a red-edged panel that says so */

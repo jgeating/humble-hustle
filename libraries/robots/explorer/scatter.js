@@ -224,6 +224,8 @@ const _UNIT = { mm: "mm", mm2: "mm²", mm4: "mm⁴", mm3: "mm³", kg: "kg", g: "
 const doubtsOf = (r) => r.doubts || (r.flags || []).filter((x) => !/^(converted_units|from_drawing|traced)/.test(x)).map((x) => { const [k, v, ...t] = String(x).split(":");
   return k === "implausible" && v ? `${fieldName(v).split(",")[0]} looks implausible.` : /conflict/.test(k) && v ? `Sources disagree on ${fieldName(v).split(",")[0].toLowerCase()}${t.length ? ` (${t.join(":").replace(/_/g, " ")})` : ""}.` : String(x).replace(/_/g, " "); });
 const doubtsHTML = (r) => { const d = doubtsOf(r); return d.length ? `<details><summary>Doubts (${d.length})</summary><ul class="doubts">${d.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""; };
+// how sure a record is, in words (tier T4: two independent websites agree)
+const sureText = (r) => r.tier === "T4" ? "two independent sources agree" : "not yet confirmed by a second source";
 const fieldName = (k) => { const own = CFG.fields[k]; if (own) return own[0] + (own[1] ? ", " + own[1] : "");
   let u = "", w = k.split("_"); if (/_kg_m$/.test(k)) { u = "kg/m"; w = w.slice(0, -2); } else if (/_usd_m$/.test(k)) { u = "USD/m"; w = w.slice(0, -2); } else if (w.length > 1 && _UNIT[w.at(-1)]) u = _UNIT[w.pop()];
   const t = w.join(" ").replace(/\bdof\b/i, "axes").replace(/\btcp\b/i, "tool").replace(/\borig\b/, "as listed"); return t[0].toUpperCase() + t.slice(1) + (u ? ", " + u : ""); };

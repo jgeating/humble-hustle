@@ -75,7 +75,7 @@ def _vendor_rows():
     f = LIBS / "vendors" / "data" / "vendors.json"
     if f.exists():
         d = json.loads(f.read_text())
-        vs, meta = d["vendors"], d.get("meta", {})
+        vs, meta = [v for v in d["vendors"] if not v.get("hidden")], d.get("meta", {})  # as the page counts them
         n = len(vs)
         out.append({"id": "vendors", "title": "Components, Systems", "page": "vendors/", "focus": False, "records": n,
                     "built": meta.get("built"), "drop_dates": _drop_dates(meta),
@@ -87,7 +87,7 @@ def _vendor_rows():
     f = LIBS / "shops" / "data" / "shops.json"
     if f.exists():
         d = json.loads(f.read_text())
-        ss, meta = d["shops"], d.get("meta", {})
+        ss, meta = [s for s in d["shops"] if s.get("kind") not in ("closed", "not_shop")], d.get("meta", {})  # as the page counts them
         n = len(ss)
         out.append({"id": "shops", "title": "Manufacturing", "page": "shops/", "focus": False, "records": n,
                     "built": meta.get("built"), "drop_dates": _drop_dates(meta),
