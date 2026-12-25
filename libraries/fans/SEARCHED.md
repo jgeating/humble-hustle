@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-51 drops · 11 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+53 drops · 11 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -16,9 +16,9 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | zfill-l0 | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 36 | 1 | 0 | no |
 | zfill-pq-gdstime-ystech | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 6 | 2 | 0 | no |
 | zfill-pq-protechnic-evercool | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 114 | 2 | 0 | yes |
-| makers-tw-jp | searched | 16 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), gemini (spare compute) | 2026-12-24 | 6300 | 29 | 7538 | no |
-| makers-cn | searched | 5 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), gemini (spare compute) | 2026-12-24 | 1117 | 13 | 2049 | no |
-| makers-west | searched | 18 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), gemini (spare compute) | 2026-12-24 | 5354 | 36 | 6750 | no |
+| makers-tw-jp | searched | 23 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), gemini, gemini (spare compute) | 2026-12-25 | 7880 | 36 | 7538 | no |
+| makers-cn | searched | 8 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), gemini, gemini (spare compute) | 2026-12-25 | 1190 | 16 | 2049 | no |
+| makers-west | searched | 33 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), gemini, gemini (spare compute) | 2026-12-25 | 6600 | 52 | 6750 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -106,6 +106,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | endorfy.com | endorfy.com: HTTP 429 on | 2026-12-22 | 1 |
 | fractal-design.com | www.fractal-design.com: robots.txt | 2026-12-22 | 1 |
 | geizhals.eu | HTTP 403 | 2026-12-15 | 1 |
+| gigabyte.com | HTTP 403 Forbidden on direct fetch | 2026-12-25 | 1 |
+| hwcooling.net | HTTP 466 | 2026-12-25 | 1 |
 | img.ebmpapst.com | HTTP 404 (listed in the product search, file missing) | 2026-12-15 | 1 |
 | in-win.com | www.in-win.com: HTTP 403 on | 2026-12-22 | 1 |
 | jamicon.com.tw | connection timeout from our network (DNS resolves; no TCP answer on 80/443) - network, not a refusal; maker site not read | 2026-12-15 | 1 |
@@ -113,23 +115,24 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | kaimei.com.tw | connection timeout from our network | 2026-12-15 | 1 |
 | koffler.com | 404 (gone) | 2026-12-15 | 1 |
 | mechatronics.com | Cloudflare 'Sorry, you have been blocked' (403) to a scripted fetch; product pages and /pdf/ datasheets on the same host not used. Unblock:  | 2026-12-15, 2026-12-22 | 2 |
-| micronel.com | spec sheets, operating manuals and CAD: 'These documents require a registered account' (login wall; not attempted) | 2026-12-15 | 1 |
+| micronel.com | spec sheets behind registered-account login wall (not attempted) | 2026-12-15, 2026-12-25 | 2 |
 | montechpc.com | www.montechpc.com: HTTP 403 on | 2026-12-22 | 1 |
 | mouser.com | 'Access to this page has been denied' (bot wall) | 2026-12-15 | 3 |
 | newark.com | www.newark.com: HTTP 403 on | 2026-12-22 | 1 |
 | nidec.com | 404 (old site path gone) | 2026-12-15 | 1 |
-| noctua.at | HTTP 429 rate-limited on direct HTTP fetch; NF-A14x25r G2 PWM noise verified via web search | 2026-12-15, 2026-12-22, 2026-12-24 | 3 |
+| noctua.at | HTTP 429 Too Many Requests | 2026-12-15, 2026-12-22, 2026-12-24, 2026-12-25 | 4 |
 | orientalmotor.co.jp | HTTP 403 Cloudflare 'Just a moment...' challenge; orientalmotor.co.jp not used further | 2026-12-15 | 1 |
 | pccasegear.com | www.pccasegear.com: HTTP 403 on | 2026-12-22 | 1 |
 | pdf.directindustry.com | HTTP 403 to a scripted fetch | 2026-12-15 | 1 |
 | product.minebeamitsumi.com | 404 (20 series have no public PDF; their L1 comes from the series page) | 2026-12-15 | 1 |
 | quietpc.com | www.quietpc.com, highflow.nl, www.aquatuning.com, www.arrow.com, www.jameco.com, www.gskill.com, www.sharkoon.com: robots.txt | 2026-12-22 | 1 |
 | reichelt.de | HTTP 503 on direct HTTP fetch | 2026-12-24 | 1 |
-| sanyodenki.com | HTTP 403 to a scripted fetch | 2026-12-15 | 1 |
+| sanyodenki.com | HTTP 403 Forbidden | 2026-12-15, 2026-12-25 | 2 |
 | scan.co.uk | www.scan.co.uk: HTTP 403 on | 2026-12-22 | 1 |
 | search.ebmpapst.com | HTTP 403 (the site's own /search/products handler is public and was used instead) | 2026-12-15 | 1 |
 | silverstonetek.com | www.silverstonetek.com: HTTP 403 on | 2026-12-22 | 1 |
 | static6.arrow.com | HTTP/2 stream error then timeout (our tools or the host) | 2026-12-15 | 1 |
+| titan-cd.com | connection/fetch failures across 82 product pages | 2026-12-25 | 1 |
 | tme.eu | www.tme.eu: HTTP 403 on | 2026-12-22 | 1 |
 | us.media.yidingyi.com.cn | (Wonsmart drawing images and datasheets): 403 to scripts in round 1; not retried | 2026-12-15 | 2 |
 | wakefieldthermal.com | and  HTTP 418 to a scripted fetch (bot filter); its datasheets (content/data_sheets/*.pdf) on the same host not tried | 2026-12-15 | 1 |
@@ -202,6 +205,20 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### makers-tw-jp (searched)
 
+- **2026-12-25 · gemini · gemini_o_fill_20261225_a**: 42 pages, 0 new records, saturated no. Filled 22 Delta Electronics records from official spec PDFs; remaining 20 PDFs are raster scans or omit L10 life.
+  Queries (1): Delta Electronics spec PDFs (life_h, mass_kg)
+- **2026-12-25 · gemini · gemini_o_fill_20261225_a**: 17 pages, 0 new records, saturated no. Filled life_h for Nidec G76B-B-AZ (3,000 H circulation test); Nidec Precision PDFs omit life expectancy.
+  Queries (1): Nidec Precision series PDFs + Nidec DC product pages (life_h, noise_dBA, bearing, mass_kg)
+- **2026-12-25 · gemini · gemini_o_fill_20261225_a**: 25 pages, 0 new records, saturated no. Filled 68/68 NMB (MinebeaMitsumi) records from official series pages (42/42 bearing, 68/68 life_h).
+  Queries (1): MinebeaMitsumi series pages (bearing, life_h)
+- **2026-12-25 · gemini · gemini_o_fill_20261225_a**: 1197 pages, 0 new records, saturated no. Filled mass_kg for all 1,197/1,197 Sanyo Denki San Ace records (1,191 from official product pages, 6 from San Ace General Catalog PDF); neither publishes bearing type per series.
+  Queries (1): Sanyo Denki San Ace product pages (mass_kg)
+- **2026-12-25 · gemini · gemini_o_fill_20261225_a**: 10 pages, 0 new records, saturated no. Filled life_h (MTTF) for 14 Cooler Master records from official product pages.
+  Queries (1): Cooler Master product pages (life_h MTTF)
+- **2026-12-25 · gemini · gemini_o_fill_20261225_a**: 129 pages, 0 new records, saturated no. Sunon catalog 255-E (124 pp.) and Mighty Mini product pages omit L10 life expectancy.
+  Queries (1): Sunon DC catalog 255-E and Mighty Mini pages (life_h, bearing, mass_kg)
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 160 pages, 0 new records, saturated no. Checked Jamicon (1-page catalogue PDFs omit life_h; placeholder - models have order-option bearings), Evercool (65 pages; series pages use X bearing placeholder and omit life_h), DeepCool (28 pages; no life_h published), Thermalright (62 pages; no life_h or missing weights published).
+  Queries (1): Jamicon PDFs/pages, Evercool 65 pages, Protechnic, DeepCool 28 pages, Thermalright 62 pages: checked for missing bearing, life_h, mass_kg
 - **2026-12-24 · gemini (spare compute) · gemini_n_spare_20261224_1652**: 1370 pages, 0 new records, saturated no. Added verified maker product images for Sanyo Denki (1197), Jamicon (725), Oriental Motor (60), Titan; added 32 Delta Electronics P-Q curves from official PDFs.
   Queries (5): Sanyo Denki San Ace product images · Jamicon product images · Oriental Motor product images · Delta Electronics AFB spec PDF P-Q curves · Titan product images
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-fans_20261222**: 700 pages, 480 new records, saturated no. Thermalright, Titan, Lian Li, Cooler Master, Asus and Gigabyte read to the end; Thermaltake stopped early.
@@ -237,6 +254,12 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### makers-cn (searched)
 
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 60 pages, 0 new records, saturated no. OCR-read all 60 GDSTIME spec table images: filled bearing for 275 records across 19 single-bearing series (39 multi-option Sleeve/Ball or Hydraulic/Ball series left null).
+  Queries (1): GDSTIME 60 spec table images (gdstime.com/static/upload/image/*.jpg): Bearing column
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 9 pages, 0 new records, saturated no. Filled bearing and life_h for 19 WINSINN records whose size/type has a single bearing option on the maker page.
+  Queries (1): WINSINN 9 product pages (winsinn.com): Model & Bearing dropdown and life_h
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 4 pages, 0 new records, saturated no. Checked Xinruilian (X-Fan) series PDFs and HTML product pages: life_h is not published.
+  Queries (1): Xinruilian (X-Fan) PDFs/HTML: checked for life_h
 - **2026-12-24 · gemini (spare compute) · gemini_n_spare_20261224_1652**: 110 pages, 0 new records, saturated no. Added verified product images for Wonsmart (44), Xinruilian, ID-Cooling, WINSINN, PCCooler; added 6 Wonsmart P-Q curves and closed L0 noise gaps for Wonsmart (2), ID-Cooling (1), PCCooler (1).
   Queries (5): Wonsmart product images, P-Q tables, noise · Xinruilian product images · ID-Cooling AS-120-K noise & images · WINSINN images · PCCooler CPS F9 R120 noise & images
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-fans_20261222**: 270 pages, 120 new records, saturated no. Current ranges read.
@@ -250,6 +273,36 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### makers-west (searched)
 
+- **2026-12-25 · gemini · gemini_o_fill_20261225_a**: 204 pages, 0 new records, saturated no. Filled 114 ebm-papst records from official datasheet PDFs ({'noise_dBA': 0, 'bearing': 103, 'life_h': 6, 'mass_kg': 5}).
+  Queries (1): ebm-papst Solr DC index + individual product datasheet PDFs (bearing, life_h, mass_kg, noise_dBA)
+- **2026-12-25 · gemini · gemini_o_fill_20261225_a**: 46 pages, 0 new records, saturated no. Filled life_h (MTTF > 150,000 h) for 18 Noctua records from Overclockers UK product pages; noctua.at rate-limited (HTTP 429).
+  Queries (1): Overclockers UK Noctua product pages (life_h MTTF)
+- **2026-12-25 · gemini · gemini_o_fill_20261225_a**: 9 pages, 0 new records, saturated no. Filled 7 be quiet! records from Overclockers UK product pages.
+  Queries (1): Overclockers UK be quiet! product pages (life_h, mass_kg)
+- **2026-12-25 · gemini · gemini_o_fill_20261225_a**: 37 pages, 0 new records, saturated no. Corsair pages print placeholder 0kg and omit life_h; Arctic spec sheets publish Sone only and omit life_h.
+  Queries (2): Corsair product pages (mass_kg, life_h) · Arctic product pages and spec sheet PDFs (noise_dBA, life_h)
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 85 pages, 0 new records, saturated no. Read all 85 Same Sky series datasheet PDFs: filled life_h for 2051 records and mass_kg for 1106 records (models with min-max weight ranges left null).
+  Queries (1): Same Sky (formerly CUI Devices) 85 series datasheet PDFs: life expectancy and weight
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 40 pages, 0 new records, saturated no. Read 40 Orion Fans datasheet PDFs across 11 series: filled bearing, life_h and mass_kg for 45 records.
+  Queries (1): Orion Fans series datasheet PDFs (orionfans.com/productFiles/datasheet/*.pdf): bearing, life_h, weight
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 140 pages, 0 new records, saturated no. Filled bearing and L10 life_h for 219 Comair Rotron records from official 2027 catalog PDF.
+  Queries (1): Comair Rotron 2027 catalog PDF (catalog_2027.pdf): bearing and rated L10 life per series
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 62 pages, 0 new records, saturated no. Filled bearing, life_h and mass_kg for 60 additional Comair Rotron records from individual product pages.
+  Queries (1): Comair Rotron individual product pages (product_details.html): bearing, life_h, weight
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 81 pages, 0 new records, saturated no. Read Pelonis IM-Series DC axial fan catalog (76 pages) and 5 PTA mini blower datasheets: filled bearing (1026) and life_h (897) for 1026 records.
+  Queries (1): Pelonis Technologies IM-Series catalog PDF & PTA mini blower datasheets: bearing and operating life
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 46 pages, 0 new records, saturated no. Filled Alphacool (15), Jonsbo (13), Wonsmart (0), Thermaltake (0).
+  Queries (1): Alphacool, Jonsbo, Wonsmart, Thermaltake product pages: bearing, life_h, mass_kg, noise_dBA
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 17 pages, 0 new records, saturated no. Read 17 Noiseblocker datasheet PDFs: filled bearing, MTBF life_h and mass_kg for 39 records.
+  Queries (1): Noiseblocker (blacknoise.com) 17 official datasheet PDFs: bearing, MTBF life_h, weight
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 169 pages, 0 new records, saturated no. Filled mass_kg for 55 SPAL Automotive axial fan records from official 2026 catalog PDF.
+  Queries (1): SPAL Automotive 2026 Axial Fans catalog PDF: weight per model
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 200 pages, 0 new records, saturated no. Filled mass_kg for 54 additional SPAL centrifugal blower and brushless axial fan records from official 2026 catalogs.
+  Queries (1): SPAL Automotive 2026 Centrifugal Blowers & Brushless Axial catalogs: weight per model
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 109 pages, 0 new records, saturated no. Filled mass_kg, noise_dBA and life_h for 9 SPAL Brushless records from official 2026 Brushless catalog.
+  Queries (1): SPAL Automotive 2026 Brushless Axial catalog PDF: weight, noise_dBA, lifetime hours
+- **2026-12-25 · gemini · gemini_o_fill_20261225_b**: 1 pages, 0 new records, saturated no. Filled life_h for Phanteks M25 G2-140 D-RGB (40,000 h MTBF). Micronel spec sheets remain behind login wall (per SEARCHED.md).
+  Queries (1): Phanteks M25 G2-140 D-RGB product page: MTBF life_h
 - **2026-12-24 · gemini (spare compute) · gemini_n_spare_20261224_1652**: 395 pages, 0 new records, saturated no. Added verified product images for Pelonis (1381), Comair Rotron (35), Corsair AF120 Elite, Arctic P14 PWM PST CO; closed L0 voltage/noise gaps for Corsair (16), Alphacool (3), Noctua (1), SilentiumPC (1).
   Queries (7): Pelonis catalog product images · Comair Rotron product images · Corsair iCUE LINK 12V DC & AF120 Elite images · Noctua NF-A14x25r G2 PWM noise · Alphacool L0 noise/voltage · Arctic P14 PWM PST CO image · SilentiumPC Sigma Pro Corona RGB 120 noise
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-fans_20261222**: 2300 pages, 560 new records, saturated no. Arctic, Corsair, Phanteks, NZXT, Noiseblocker, Alphacool and SPAL (up to 225 mm) read to the end; be quiet! and Noctua through a dealer. New fields are mostly pictures and sound power for existing makers.
