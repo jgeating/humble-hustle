@@ -5,6 +5,19 @@
 const SPOTS = [[1, 46, 46], [1, 46, 84], [0, 46, 46], [1, 46, -46], [0, 46, 84], [1, 90, 46], [0, 90, 46], [0, 46, -46], [1, 46, -84], [1, 46, 122], [0, 46, 122], [0, 46, -84], [1, 90, -46], [0, 90, -46]];
 const side = (ax, ay, bx, by, x, y) => Math.sign((bx - ax) * (y - ay) - (by - ay) * (x - ax));
 export const crosses = (a, b) => side(...a, b[0], b[1]) !== side(...a, b[2], b[3]) && side(...b, a[0], a[1]) !== side(...b, a[2], a[3]);
+// Which side a label leans to: away from the middle of the view, and once chosen it stays until its dot is well past the middle.
+// Without that a dot near the middle flips its label at every small turn.
+export const leans = (was, x, lo, hi) => { const f = (x - lo) / (hi - lo); return was === undefined ? f > 0.5 : was ? f > 0.4 : f > 0.6; };
+// The point of part k nearest the middle of its box: a dot for a bent cable, whose middle is in the air beside it.
+export function onPart(v, k) {
+  const it = v.items[k]; if (!it) return null; if (it.dot) return it.dot;
+  const { Triangle, Vector3 } = v.THREE, P = it.world, I = it.idx, tri = new Triangle(), c = new Vector3(); let best = Infinity;
+  for (let j = 0; j < I.length; j += 3) {
+    tri.a.fromArray(P, I[j] * 3); tri.b.fromArray(P, I[j + 1] * 3); tri.c.fromArray(P, I[j + 2] * 3); tri.closestPointToPoint(it.center, c);
+    const d = c.distanceToSquared(it.center); if (d < best) { best = d; it.dot = c.toArray(); }
+  }
+  return it.dot;
+}
 export function pinLayer(v, view, el) {
   const box = el('div', { class: 'cv-pins', hidden: true });         // in the page only while it has labels
   let list = [], timer = 0;
@@ -19,12 +32,12 @@ export function pinLayer(v, view, el) {
     list.forEach((p, i) => {
       const d = box.children[i], q = point(p); if (!d) return; if (!q) { d.hidden = true; return; }
       const [x, y] = v.toScreen(q), out = x < l || y < t || x > W || y > H; d.hidden = out; if (out) return;
-      const s = d.lastChild; on.push({ d, s, x, y, w: s.offsetWidth, h: s.offsetHeight, want: x > (W + l) / 2, up: p.down ? 1 : -1, was: p.spot, p });
+      const s = d.lastChild; on.push({ d, s, x, y, w: s.offsetWidth, h: s.offsetHeight, want: p.lean = leans(p.lean, x, l, W), up: p.down ? 1 : -1, was: p.spot, p });
     });
-    const spots = (o) => SPOTS.map(([same, far, dy], n) => {
+    const spots = (o) => SPOTS.map(([same, far, dy], n) => { const id = `${same ? o.want : !o.want} ${far} ${dy}`;
       const right = same ? o.want : !o.want, x = right ? o.x + far : o.x - far - o.w, y = o.y + o.up * dy - o.h / 2;
       const tx = Math.max(l + 6, Math.min(x, W - o.w - 6)), ty = Math.max(t + 8, Math.min(y, H - o.h - 8));
-      return { n, x: tx, y: ty, ex: right ? tx : tx + o.w, ey: ty + o.h / 2, cost: n + 0.6 * (Math.abs(tx - x) + Math.abs(ty - y)) - (o.was === n ? 2.5 : 0) };
+      return { id, x: tx, y: ty, ex: right ? tx : tx + o.w, ey: ty + o.h / 2, cost: n + 0.6 * (Math.abs(tx - x) + Math.abs(ty - y)) - (o.was === id ? 6 : 0) };
     });
     const clash = (o, c) => on.reduce((sum, u) => {
       if (u === o) return sum; const k = u.at, mx = c.x + o.w / 2, my = c.y + o.h / 2; if (Math.hypot(mx - u.x, my - u.y) < Math.hypot(mx - o.x, my - o.y)) sum += 15; if (c.x - 5 < u.x && u.x < c.x + o.w + 5 && c.y - 5 < u.y && u.y < c.y + o.h + 5) sum += 25; if (!k) return sum;
@@ -39,7 +52,7 @@ export function pinLayer(v, view, el) {
     }
     on.forEach((o, i) => { o.at = best.at[i]; });
     for (const { d, s, x, y, at, p } of on) {
-      p.spot = at.n; d.firstChild.style.cssText = `left:${x}px;top:${y}px;width:${Math.hypot(at.ex - x, at.ey - y)}px;transform:rotate(${Math.atan2(at.ey - y, at.ex - x)}rad)`; s.style.cssText = `left:${at.x}px;top:${at.y}px`;
+      p.spot = at.id; d.firstChild.style.cssText = `left:${x}px;top:${y}px;width:${Math.hypot(at.ex - x, at.ey - y)}px;transform:rotate(${Math.atan2(at.ey - y, at.ex - x)}rad)`; s.style.cssText = `left:${at.x}px;top:${at.y}px`;
     }
   }
   function see() {
@@ -49,7 +62,7 @@ export function pinLayer(v, view, el) {
   }
   const off = v.on('change', () => { place(); see(); });
   return {
-    set(pins) { const old = list; list = (pins || []).map((p, i) => ({ ...p, spot: old[i]?.k === p.k ? old[i]?.spot : undefined })); box.textContent = ''; for (const p of list) box.append(el('div', { class: 'cv-pin' + (p.c ? ' ' + p.c : '') }, el('i'), el('span', { text: p.t }))); box.hidden = !list.length; if (list.length) view.append(box); else box.remove(); place(); see(); },
+    set(pins) { const old = list; list = (pins || []).map((p, i) => ({ ...p, ...(old[i]?.k === p.k ? { spot: old[i]?.spot, lean: old[i]?.lean } : {}) })); box.textContent = ''; for (const p of list) box.append(el('div', { class: 'cv-pin' + (p.c ? ' ' + p.c : '') }, el('i'), el('span', { text: p.t }))); box.hidden = !list.length; if (list.length) view.append(box); else box.remove(); place(); see(); },
     get list() { return list; }, place, box, remove() { off(); clearTimeout(timer); box.remove(); },
   };
 }

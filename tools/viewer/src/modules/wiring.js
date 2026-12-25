@@ -3,6 +3,7 @@
 //   "wiring": { "wires": ["Cables/*"], "plugs": ["Cables/*plug*"], "clamps": ["Cable clamps/*"],
 //               "runs": [{ "n": "Power to the motors", "parts": ["Cables/*power*"] }] }
 // Every field is optional; what is left out is worked out here. A run is what a click follows from end to end.
+import { onPart } from '../pins.js';
 const icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 12.5c4 0 3.2-9 6.5-9s2.5 9 6.5 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="1.9" cy="12.5" r="1.5" fill="currentColor"/><circle cx="14.1" cy="12.5" r="1.5" fill="currentColor"/></svg>';
 const CLAMP = /\b(cable|wire|wiring|cord|harness)[ -]*(clamp|clip|grip|tie|saddle|anchor|holder|guide)s?\b|\bstrain[ -]*relief|\bgrommets?\b|\bcable glands?\b/i;
 const TIE = /\b(saddles?|clips?|clamps?|ties?|grips?|anchors?)\b/i, WIRE = /\b(cables?|cabling|wires?|wiring|harness(es)?|looms?|connectors?|leads)\b/i, PLUG = /\b(plugs?|connectors?|sockets?|headers?|receptacles?|terminals?|mate)\b/i;
@@ -68,7 +69,7 @@ function draw() {
     for (const p of sets[k]) { if (!s.on.has(k) && !s.run?.ks.includes(p)) continue; keep.push(p); const back = (s.run && !s.run.ks.includes(p)) || !inPlace(p); col[p] = back ? '#' + new T.Color(c).lerp(bg, k === 'clamps' && s.run && inPlace(p) ? 0.55 : 0.78).getHexString() : c; }
   }
   for (const b of s.list?.children || []) b.setAttribute('aria-pressed', String(b.textContent === s.run?.n)); for (const b of s.where?.children || []) b.setAttribute('aria-pressed', String(b.dataset.p === s.place));
-  s.say.textContent = s.run ? s.run.say || `${s.run.n}: ${s.run.ks.length} ${s.run.ks.length === 1 ? 'piece' : 'pieces'}${s.places.length > 1 ? `, ${new Set(s.run.ks.map((k) => placeOf(v.items[k]))).size} places` : ''}.` : 'Click a wire to follow it through the whole model.';
+  s.say.textContent = s.run ? s.run.say || (s.runs.length < 2 ? '' : `${s.run.n}: ${s.run.ks.length} ${s.run.ks.length === 1 ? 'piece' : 'pieces'}${s.places.length > 1 ? `, ${new Set(s.run.ks.map((k) => placeOf(v.items[k]))).size} places` : ''}.`) : s.runs.length < 2 ? '' : 'Click a wire to follow it through the whole model.'; s.say.hidden = !s.say.textContent;
   const show = new Set(keep), hidden = s.faint <= 0, ours = new Set(s.all);
   ctx.quietly(() => {
     for (const it of v.items) { if (ours.has(it.k)) it.on = show.has(it.k); else if (hidden && !s.hid) { it.was = it.on; it.on = false; } else if (!hidden && s.hid) it.on = it.was; }
@@ -77,7 +78,7 @@ function draw() {
   rims('body', [...sets.wires].filter((k) => show.has(k)), 1.4, (k) => col[k]); halos(s.run); ctx.changed();
 }
 function follow(r, k) { s.run = r; draw(); label(r ? k ?? r.ks[Math.floor(r.ks.length / 2)] : undefined, r?.n); }
-function label(k, t) { const { ctx } = s, it = k !== undefined && ctx.v.items[k]; ctx.pins(it ? [{ k, t: t || it.label || it.p.n }] : []); }
+function label(k, t) { const { ctx } = s, it = k !== undefined && ctx.v.items[k]; ctx.pins(it ? [{ k, at: onPart(ctx.v, k), t: t || it.label || it.p.n }] : []); }
 function go(p) { s.place = p; draw(); const ks = p ? s.all.filter(inPlace) : null; s.ctx.v.fit(ks); }
 function glow(r) { if (!s || r === s.hot) return; s.hot = r; halos(r || s.run); }
 // A rim of a few pixels round some parts, whatever the zoom: it keeps a thin wire readable on a whole machine (in its own
