@@ -26,6 +26,7 @@ sources:
    | Bolt yield | Highest preload | The bolt is fullest there. The margin says how much more outside pull it takes |
 
 4. **Friction 0.10 unless tested.** The standard allows 0.20 only for bare metal cleaned and still clean at assembly. The tool refuses more than 0.10 until you say there is a basis.
+   Low friction and low preload are taken together, on purpose: a joint that holds with either one alone may not hold with both.
 5. **If slip is negative, friction does not carry the shear.** Dowels, a shoulder or the bolt's shank must, and the report says which.
 6. In a contact FEA of the joint, solve at both the lowest and the highest preload.
 
@@ -45,4 +46,5 @@ sources:
 
 - One bolt, loaded straight. A flange that bends pries its bolts: add the prying force, or use contact FEA.
 - `slip_whole_joint` is only for equal bolts with the load through the middle of the pattern.
-- No fatigue, thread stripping or pressure under the head.
+- The yield margin leaves out the twist left in the bolt from tightening, so it reads a little high.
+- No thread stripping or pressure under the head. Fatigue has [its own page](fatigue-first-check.md): always check bolts for it.

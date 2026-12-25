@@ -22,16 +22,19 @@ sources:
 | 1 | **Units and mass** (`weight`) | The model weighs what the CAD says, within 1 % | Wrong density units, a body the mesher dropped |
 | 2 | **Forces balance** (`balance`) | The load that arrived is the load you meant, direction included, and the reactions cancel it within 1 %. Moments too | A load on a face name that does not exist, a sign, a lost contact |
 | 3 | **One fixed spot** | The number is read at the same place, the same way, on every mesh. The place was chosen before solving | "The maximum" wandering to another corner |
-| 4 | **Mesh error** (`settles`) | Three meshes close in, and the error left is smaller than the gap to the limit | A peak at a sharp corner, which climbs for ever |
-| 5 | **By hand** (`near_estimate`) | Within about 1.3 times a beam, plate or joint formula written before the solve | Everything the other four miss |
+| 4 | **Mesh error** (`settles`) | Three meshes close in, and the error left is smaller than the gap to the limit (pass `limit=`) | A peak at a sharp corner, which climbs for ever |
+| 5 | **By hand** (`near_estimate`) | Within about 1.3 times a beam, plate or joint formula written before the solve. For deflection and section averages, not for a peak | Everything the other four miss |
 
 ## Steps
 
 1. Write the hand estimate and the reading spot into `limits.md`, before solving.
 2. Pass `intended=` to `balance`. Reactions always cancel whatever load was applied, so a load that is backwards or ten times too big still balances.
 3. If check 4 fails, there is no peak stress to report. Model the real fillet, or read the stress a stated distance from the corner. Deflection from the same run can still be good.
-4. If check 5 fails, find out which of the two is wrong before touching either.
-5. A shape from topology optimisation is a concept: rebuild it as clean CAD, mesh it again, and run all five on that.
+4. **For a peak** at a fillet or contact edge, compare the section's average stress by hand, or multiply it by a published notch factor first.
+5. If check 5 fails, find out which of the two is wrong before touching either.
+6. A shape from topology optimisation is a concept: rebuild it as clean CAD, mesh it again, and run all five on that.
+
+**Contact runs, two more:** the number you read moves under 1 % over the last passes, and every screw shows its set preload before the outside load goes on.
 
 **When supports or heat are in doubt,** two more, each one extra solve: with no supports a solid has six motions at zero frequency (more means a loose body); a one-material part held at three points and warmed evenly shows no stress (any stress means it is held too much).
 

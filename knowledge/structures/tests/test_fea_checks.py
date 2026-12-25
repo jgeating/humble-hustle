@@ -62,3 +62,10 @@ def test_tube_matches_the_exact_answer():
     got, exact = fea_tube(1.25), b005()
     for k in exact:
         assert got[k] == pytest.approx(exact[k], rel=0.01), k
+
+
+def test_error_must_not_reach_the_limit():
+    # the CAD architect's case: 1.8 % error left, limit 1.5 % away
+    assert settles((4, 2, 1), (300, 330, 340))[0] == "pass"
+    assert settles((4, 2, 1), (300, 330, 340), limit=345)[0] == "unknown"
+    assert settles((4, 2, 1), (300, 330, 340), limit=400)[0] == "pass"

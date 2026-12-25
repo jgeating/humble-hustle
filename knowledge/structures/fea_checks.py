@@ -35,10 +35,11 @@ def balance(applied, reaction, tol=0.01, intended=None):
     return ("pass" if off <= tol else "fail"), f"applied plus reaction leaves {off:.2%} of the load"
 
 
-def settles(sizes, values, tol=0.05):
+def settles(sizes, values, tol=0.05, limit=None):
     """Mesh error of one number, read at the same spot on three or more meshes, coarse to fine.
 
-    Pass: it closes in, and the estimated error left (GCI, factor 1.25) is within tol.
+    Pass: it closes in, the estimated error left (GCI, factor 1.25) is within tol, and that error cannot carry the
+    number across `limit` (give it whenever the number is judged against one).
     Fail: every step is as big as the one before or bigger, so there is no answer to find (a sharp corner).
     """
     h, f = np.asarray(sizes, float), np.asarray(values, float)
@@ -61,7 +62,10 @@ def settles(sizes, values, tol=0.05):
         lo, hi = (mid, hi) if ratio(mid) < R else (lo, mid)
     p = min(lo, 4.0)
     gci = 1.25 * abs((f2 - f1) / f1) / (r21**p - 1)
-    return ("pass" if gci <= tol else "unknown"), f"error left about {gci:.1%} (order {p:.1f})"
+    text = f"error left about {gci:.1%} (order {p:.1f})"
+    if limit is not None and abs(f1 - limit) <= gci * abs(f1):
+        return "unknown", f"{text}: enough to carry {f1:.4g} across the limit {limit:.4g}"
+    return ("pass" if gci <= tol else "unknown"), text
 
 
 def near_estimate(value, estimate, factor=1.3):
