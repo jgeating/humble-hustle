@@ -1,0 +1,2404 @@
+{
+ "drop": "claude_n_zz-price_20261225",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-25",
+ "searched": [
+  "shophebi.com (maker store, whole catalogue)",
+  "pronet-connected.com cobots",
+  "mybotshop.de (site map; Realman, WidowX, ViperX, HEBI, Unitree, Kinova, YARO, UR pages)",
+  "shop.wiredworkers.io (site map; Techman, UR, Franka pages)",
+  "top3dshop.com robot categories",
+  "roboticscenter.ai (site map; 75 arm pages: most now say Request a Quote)",
+  "unchainedrobotics.de (164 arm pages read again: no price missing from the library)",
+  "vention.com parts (60 pages)",
+  "klefinghaus.de",
+  "machinetoolproducts.com",
+  "generationrobots.com arm categories",
+  "niryo.com",
+  "igus.eu",
+  "waveshare.com",
+  "robozaps.com and grabarobot.com price guides (ranges only, not used)",
+  "web searches (about 65): prices of Trossen, JAKA, Techman, Realman, Kinova, KUKA iiwa, HEBI, Barrett, Sawyer, Flexiv, Neuromeka, Franka, Quanser, Elite, Han's, AUBO, Hitbot, Brooks, igus, Niryo, Yahboom, ROBOTIS, Arctos, PAROL6, Moveo, Panthera, AIRBOT, Unitree, Neura, Omron, Epson, FANUC, Comau, Yaskawa, Doosan, Kassow, Hanwha, Rainbow, Rokae, Denso, Nachi, Kawasaki, Lebai, FAIRINO; public contracts in the UK, India and Poland; US state contract price lists"
+ ],
+ "blocked": [
+  "https://store.trossenrobotics.com: 403 on the first page; one more request to the host was already queued and went out",
+  "https://www.contractsfinder.service.gov.uk: 403",
+  "https://www.find-tender.service.gov.uk: 403",
+  "https://uk.rs-online.com: 503",
+  "https://aifitlab.com: 403",
+  "https://category.yahboom.net: 403",
+  "https://funduinoshop.com: 403",
+  "https://store.clearpathrobotics.com: 403",
+  "https://robostore.com: 403",
+  "https://kamami.pl: 403",
+  "https://sonnyrobotics.com: 404 on the product feed, then 403 on the collection page",
+  "https://www.inrobots.shop: 429",
+  "https://shop.nexos.works: no connection",
+  "https://storage.mtender.gov.md: no connection",
+  "https://shophebi.com: 429 on a second page of the product feed (the first page had everything used)",
+  "robotshop.com, openelab.io, hiwonder.com, wlkata.com, source-robotics.com, rbtx.com, m.indiamart.com, knoxlabs.com, industrialautomationco.com: known refusals, not fetched; some prices taken from search results and marked"
+ ],
+ "leads": [
+  {
+   "name": "FAIRINO FR5: the price on file ($1,574.29, a marketplace listing) looks wrong",
+   "url": "https://top3dshop.com/product/fairino-fr5-robotic-arm",
+   "why_not_ingested": "one shop lists $6,999 and a German one EUR 4,900 to 5,799; needs a review entry before the live value can be replaced"
+  },
+  {
+   "name": "Unitree Z1 Pro: the price on file (GBP 3,923.99) looks like an accessory",
+   "url": "https://top3dshop.com/product/unitree-robotics-z1-pro",
+   "why_not_ingested": "one shop lists $10,599, a French one EUR 10,500 with gripper; needs a review entry"
+  },
+  {
+   "name": "HEBI A-2764-07 R25/R8 7-DoF arm, $38,740, replaces A-2303-01",
+   "url": "https://shophebi.com/products/a-2764-07-r25-r8-7-dof-arm",
+   "why_not_ingested": "no data sheet of its own: the store links the one of the older arm"
+  },
+  {
+   "name": "HEBI A-2590-01 T-Series 4-DoF SCARA arm, $14,500",
+   "url": "https://shophebi.com/products/a-2590-01-t-series-4-dof-scara-arm-kit",
+   "why_not_ingested": "no data sheet found; reach and payload not published on the page"
+  },
+  {
+   "name": "HEBI X-Series arms",
+   "url": "https://www.mybotshop.de/HEBI-Robotics-Arm-Kits_1",
+   "why_not_ingested": "one starting price, EUR 16,659.95 with VAT, for all ten R- and X-Series versions"
+  },
+  {
+   "name": "Waveshare RoArm-M2-Pro and RoArm-M3-Pro",
+   "url": "https://www.waveshare.com/roarm-m3.htm",
+   "why_not_ingested": "only a price range over several versions and plugs: $179.99 to 299.99 and $239.99 to 339.99"
+  },
+  {
+   "name": "Neura LARA 8 and MAiRA M and L",
+   "url": "https://unchainedrobotics.de/en/products/robot/cobot/neura-robotics-lara-8",
+   "why_not_ingested": "withdrawn listing; search results disagree (LARA 8 16,500 or 21,900; MAiRA M 39,500, L 41,500 EUR)"
+  },
+  {
+   "name": "Rokae SR4C, ER3 Pro, XB4, XB7, XB7XL, NB12-16/0.95",
+   "url": "https://unchainedrobotics.de/en/products/robot/cobot/rokae-er3-pro",
+   "why_not_ingested": "withdrawn listings (14,490; 19,990; about 13,990; 15,990; 20,813; 19,990 EUR); models do not match one on file for certain"
+  },
+  {
+   "name": "Realman GEN62",
+   "url": "https://openelab.io/products/realman-gen62-6-axis-desktop-robotic-arm",
+   "why_not_ingested": "regular price EUR 2,938.95 and sale price 755 to 786 cannot both be the whole arm"
+  },
+  {
+   "name": "KUKA LBR iiwa 7 R800",
+   "url": "https://robozaps.com/products/kuka-iiwa-14",
+   "why_not_ingested": "only estimates without a source ($55,000 to 80,000)"
+  },
+  {
+   "name": "Yahboom, Hiwonder, WLKATA, Hitbot, Rokae and Neura prices marked as read from search results",
+   "url": "https://aifitlab.com/collections/hitbot-robotic-arm",
+   "why_not_ingested": "ingested with a doubt; read the shop pages to clear it"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "cobots-asia",
+   "queries": [
+    "JAKA, Realman, Hitbot, Rokae, Elephant, Elite prices"
+   ],
+   "pages_read": 130,
+   "new_records": 0,
+   "new_fields": 49,
+   "saturated": false,
+   "notes": "Prices only. Han's, DUCO, Siasun, AUBO heavy models, Hanwha, Rainbow, Agilebot, Turin: no price found."
+  },
+  {
+   "space": "cobots-west",
+   "queries": [
+    "Techman, Universal Robots, Neura, igus, Agile Robots, KUKA iiwa prices"
+   ],
+   "pages_read": 250,
+   "new_records": 0,
+   "new_fields": 13,
+   "saturated": false,
+   "notes": "Prices only. No price found for KUKA iiwa 7, FANUC CR series, Comau, Brooks, Productive Robotics, Kassow KR1240 and KR1824."
+  },
+  {
+   "space": "research",
+   "queries": [
+    "HEBI, Trossen, Unitree, Franka, Kinova, Barrett prices"
+   ],
+   "pages_read": 60,
+   "new_records": 0,
+   "new_fields": 18,
+   "saturated": false,
+   "notes": "Prices only. Barrett WAM, Quanser QArm, Flexiv Rizon and Kinova Gen2: no price found."
+  },
+  {
+   "space": "open-hobby",
+   "queries": [
+    "Hiwonder, Yahboom, Waveshare, PAROL6, Arctos prices"
+   ],
+   "pages_read": 15,
+   "new_records": 0,
+   "new_fields": 11,
+   "saturated": false,
+   "notes": "Prices only."
+  }
+ ],
+ "records": [
+  {
+   "id": "hebi_a_2753_07",
+   "name": "A-2753-07 T25-T8 7-DoF Arm",
+   "vendor": "HEBI Robotics",
+   "category": "research",
+   "price_orig": 31740,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://shophebi.com/products/a-2753-07-t25-t8-7-dof-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "Maker store price for the arm without gripper, as the store lists it; the arm needs no control box.",
+   "buy": "cc_direct",
+   "price_usd": 31740
+  },
+  {
+   "id": "hebi_a_2580_06",
+   "name": "A-2580-06 T-Series 6-DoF Arm",
+   "vendor": "HEBI Robotics",
+   "category": "research",
+   "price_orig": 22500,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://shophebi.com/products/a-2580-06-6-dof-t-series-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "Maker store price for the arm without gripper, as the store lists it; the arm needs no control box.",
+   "buy": "cc_direct",
+   "price_usd": 22500
+  },
+  {
+   "id": "hebi_a_2580_05",
+   "name": "A-2580-05 T-Series 5-DoF Arm",
+   "vendor": "HEBI Robotics",
+   "category": "research",
+   "price_orig": 19070,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://shophebi.com/products/copy-of-a-2085-05-5-dof-x-series-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "Maker store price for the arm without gripper, as the store lists it; the arm needs no control box.",
+   "buy": "cc_direct",
+   "price_usd": 19070
+  },
+  {
+   "id": "hebi_a_2580_04",
+   "name": "A-2580-04 T-Series 4-DoF Arm",
+   "vendor": "HEBI Robotics",
+   "category": "research",
+   "price_orig": 14000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://shophebi.com/products/a-2580-04-4-dof-t-series-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "Maker store price for the arm without gripper, as the store lists it; the arm needs no control box.",
+   "buy": "cc_direct",
+   "price_usd": 14000
+  },
+  {
+   "id": "hebi_a_2240_06",
+   "name": "A-2240-06 R-Series 6-DoF Arm",
+   "vendor": "HEBI Robotics",
+   "category": "research",
+   "price_orig": 30340,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://shophebi.com/products/a-2240-06-6-dof-r-series-arm-kit",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "Maker store price for the arm without gripper, as the store lists it; the arm needs no control box.",
+   "buy": "cc_direct",
+   "price_usd": 30340
+  },
+  {
+   "id": "hebi_a_2240_05",
+   "name": "A-2240-05 R-Series 5-DoF Arm",
+   "vendor": "HEBI Robotics",
+   "category": "research",
+   "price_orig": 25375,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://shophebi.com/products/a-2240-05-5-dof-r-series-arm-kit",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "Maker store price for the arm without gripper, as the store lists it; the arm needs no control box.",
+   "buy": "cc_direct",
+   "price_usd": 25375
+  },
+  {
+   "id": "hebi_a_2240_04",
+   "name": "A-2240-04 R-Series 4-DoF Arm",
+   "vendor": "HEBI Robotics",
+   "category": "research",
+   "price_orig": 20105,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://shophebi.com/products/a-224-01-4-dof-r-series-arm-kit",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "Maker store price for the arm without gripper, as the store lists it; the arm needs no control box.",
+   "buy": "cc_direct",
+   "price_usd": 20105
+  },
+  {
+   "id": "hebi_a_2302_01",
+   "name": "A-2302-01 R-Series 4-DoF SCARA Arm",
+   "vendor": "HEBI Robotics",
+   "category": "research",
+   "price_orig": 20605,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://shophebi.com/products/a-2032-01-4-dof-r-series-scara-arm-kit",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "Maker store price for the arm without gripper, as the store lists it; the arm needs no control box.",
+   "buy": "cc_direct",
+   "price_usd": 20605
+  },
+  {
+   "id": "jaka_minicobo",
+   "name": "MiniCobo",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 6500,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://pronet-connected.com/en/changing-automation/cobots/jaka-robotics/3994/jaka-minicobo",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "German reseller, excluding VAT and shipping. What ships with the arm was read only on the Zu 7 and Pro 12 pages (cabinet and software).",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "jaka_zu_3",
+   "name": "Zu 3",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 16500,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://pronet-connected.com/en/changing-automation/cobots/jaka-robotics/4007/to-3-6-axis-cobot-payload-3-kg-working-radius-626-mm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "German reseller, excluding VAT and shipping. What ships with the arm was read only on the Zu 7 and Pro 12 pages (cabinet and software).",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "jaka_zu_5",
+   "name": "Zu 5",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 19000,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://pronet-connected.com/en/changing-automation/cobots/jaka-robotics/3995/jaka-zu-5-cobot",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "German reseller, excluding VAT and shipping. What ships with the arm was read only on the Zu 7 and Pro 12 pages (cabinet and software).",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "jaka_zu_7",
+   "name": "Zu 7",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 19000,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://pronet-connected.com/en/changing-automation/cobots/jaka-robotics/3996/jaka-zu-7-cobot",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "German reseller, excluding VAT and shipping. Zu 7 and Pro 12 pages state that cabinet and software are included.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "jaka_zu_12",
+   "name": "Zu 12",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 23500,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://pronet-connected.com/en/changing-automation/cobots/jaka-robotics/4002/to-12-6-axis-cobot-payload-12-kg-working-radius-1327-mm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "German reseller, excluding VAT and shipping. What ships with the arm was read only on the Zu 7 and Pro 12 pages (cabinet and software).",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "jaka_zu_18",
+   "name": "Zu 18",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 24500,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://pronet-connected.com/en/changing-automation/cobots/jaka-robotics/4004/to-18-6-axis-cobot-payload-18-kg-working-radius-1073-mm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "German reseller, excluding VAT and shipping. What ships with the arm was read only on the Zu 7 and Pro 12 pages (cabinet and software).",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "jaka_pro_5",
+   "name": "Pro 5",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 20450,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://pronet-connected.com/en/changing-automation/cobots/jaka-robotics/4001/pro-5/ip68-6-axis-cobot-payload-5-kg-working-radius-954-mm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "German reseller, excluding VAT and shipping. What ships with the arm was read only on the Zu 7 and Pro 12 pages (cabinet and software).",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "jaka_pro_12",
+   "name": "Pro 12",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 23560,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://pronet-connected.com/en/changing-automation/cobots/jaka-robotics/3999/jaka-pro-12/ip68-6-axis-cobot-incl.-controller-and-software",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "German reseller, excluding VAT and shipping. Zu 7 and Pro 12 pages state that cabinet and software are included.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "jaka_pro_16",
+   "name": "Pro 16",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 26710,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://pronet-connected.com/en/changing-automation/cobots/jaka-robotics/4000/pro-16/ip68-6-axis-cobot-payload-16-kg-working-radius-1713-mm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "German reseller, excluding VAT and shipping. What ships with the arm was read only on the Zu 7 and Pro 12 pages (cabinet and software).",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "jaka_zu_20",
+   "name": "Zu 20",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 27600,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://shop.nexos.works/Marketplace/Robots/Cobots:::1_2_3.html?language=en&show=list",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "German marketplace, excluding 19 % VAT. Contents not read.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "jaka_zu_30",
+   "name": "Zu 30",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 32600,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://shop.nexos.works/Marketplace/Robots/Cobots:::1_2_3.html?language=en&show=list",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "German marketplace, excluding 19 % VAT. Contents not read.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "jaka_s5",
+   "name": "S5",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 22760,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://shop.nexos.works/JAKA-Robotics-Germany-GmbH:.:4.html?language=en&show=list",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself; sellers differ widely"
+   ],
+   "work_notes": "German marketplace, excluding 19 % VAT. A US shop shows $7,701 and $10,570 for the same model.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "jaka_a12",
+   "name": "A12",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 11287,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://sonnyrobotics.com/collections/arms",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself; far below European sellers"
+   ],
+   "work_notes": "US web shop. Its JAKA prices are about half those of German sellers; contents not read.",
+   "buy": "cc_direct",
+   "price_usd": 11287
+  },
+  {
+   "id": "jaka_a20",
+   "name": "A20",
+   "vendor": "JAKA",
+   "category": "cobot",
+   "price_orig": 14299,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://sonnyrobotics.com/collections/arms",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself; far below European sellers"
+   ],
+   "work_notes": "US web shop. Its JAKA prices are about half those of German sellers; contents not read.",
+   "buy": "cc_direct",
+   "price_usd": 14299
+  },
+  {
+   "id": "techman_robot_tm5_900",
+   "name": "TM5-900",
+   "vendor": "Techman Robot",
+   "category": "cobot",
+   "price_orig": 25900,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://shop.wiredworkers.io/shop/techman-robot-tm5-900-91",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "Dutch reseller, excluding VAT. The page does not say whether the control box and pendant are included.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "techman_robot_tm14",
+   "name": "TM14",
+   "vendor": "Techman Robot",
+   "category": "cobot",
+   "price_orig": 33800,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://shop.wiredworkers.io/shop/techman-robot-tm14-89",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "Dutch reseller, excluding VAT. The page does not say whether the control box and pendant are included.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "universal_robots_ur3",
+   "name": "UR3",
+   "vendor": "Universal Robots",
+   "category": "cobot",
+   "price_orig": 22202.5,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://shop.wiredworkers.io/shop/universal-robots-ur3-82",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "Dutch reseller, excluding VAT. The page does not say whether the control box and pendant are included.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "universal_robots_ur5",
+   "name": "UR5",
+   "vendor": "Universal Robots",
+   "category": "cobot",
+   "price_orig": 26696.5,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://shop.wiredworkers.io/shop/universal-robots-ur5-83",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "Dutch reseller, excluding VAT. The page does not say whether the control box and pendant are included.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "universal_robots_ur10",
+   "name": "UR10",
+   "vendor": "Universal Robots",
+   "category": "cobot",
+   "price_orig": 33116.5,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://shop.wiredworkers.io/shop/universal-robots-ur10-84",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "Dutch reseller, excluding VAT. The page does not say whether the control box and pendant are included.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "franka_robotics_production_3",
+   "name": "Franka Production 3",
+   "vendor": "Franka Robotics",
+   "category": "cobot",
+   "price_orig": 25000,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://shop.wiredworkers.io/shop/franka-emika-franka-production-3-40",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "Dutch reseller, excluding VAT. The page does not say whether the control box and pendant are included.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "realman_rm65_b",
+   "name": "RM65-B",
+   "vendor": "Realman",
+   "category": "mobile_manip",
+   "price_orig": 16099.95,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.mybotshop.de/Realman-robotic-arm-RM65",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd includes 19 % German VAT"
+   ],
+   "work_notes": "German shop, price includes 19 % VAT. Standard version. RobotShop showed $17,670 with US tariffs.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "realman_rm65_6f",
+   "name": "RM65-6F",
+   "vendor": "Realman",
+   "category": "mobile_manip",
+   "price_orig": 19649.95,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.mybotshop.de/Realman-robotic-arm-RM65",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd includes 19 % German VAT; base price plus listed surcharge"
+   ],
+   "work_notes": "German shop, price includes 19 % VAT: the standard arm (16,099.95) plus the shop's surcharge for the six-axis force sensor (3,550.00), added up here.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "realman_rml63_b",
+   "name": "RML63-B",
+   "vendor": "Realman",
+   "category": "mobile_manip",
+   "price_orig": 16099.95,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.mybotshop.de/Realman-Robotic-Arm-RML63",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd includes 19 % German VAT"
+   ],
+   "work_notes": "German shop, price includes 19 % VAT. Standard version. RobotShop showed $19,590 with US tariffs.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "realman_rml63_6f",
+   "name": "RML63-6F",
+   "vendor": "Realman",
+   "category": "mobile_manip",
+   "price_orig": 19629.95,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.mybotshop.de/Realman-Robotic-Arm-RML63",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd includes 19 % German VAT; base price plus listed surcharge"
+   ],
+   "work_notes": "German shop, price includes 19 % VAT: the standard arm (16,099.95) plus the shop's surcharge for the six-axis force sensor (3,530.00), added up here.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "realman_rm75_6f",
+   "name": "RM75-6F",
+   "vendor": "Realman",
+   "category": "mobile_manip",
+   "price_orig": 24999.95,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.mybotshop.de/Realman-Robotic-Arm-RM75_2",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd includes 19 % German VAT; base price plus listed surcharge"
+   ],
+   "work_notes": "German shop, price includes 19 % VAT: the standard arm (20,819.95) plus the shop's surcharge for the six-axis force sensor (4,180.00), added up here.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "realman_eco65_6f",
+   "name": "ECO65-6F",
+   "vendor": "Realman",
+   "category": "mobile_manip",
+   "price_orig": 13699.95,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.mybotshop.de/Realman-Economic-Robotic-Arm-ECO65",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd includes 19 % German VAT; base price plus listed surcharge"
+   ],
+   "work_notes": "German shop, price includes 19 % VAT: the standard arm (9,599.95) plus the shop's surcharge for the six-axis force sensor (4,100.00), added up here.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "realman_eco63_b",
+   "name": "ECO63-B",
+   "vendor": "Realman",
+   "category": "mobile_manip",
+   "price_orig": 9400,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/realman-eco63-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read. Standard version.",
+   "buy": "cc_direct",
+   "price_usd": 9400
+  },
+  {
+   "id": "realman_eco63_6f",
+   "name": "ECO63-6F",
+   "vendor": "Realman",
+   "category": "mobile_manip",
+   "price_orig": 13800,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/realman-eco63-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read. Six-axis force version.",
+   "buy": "cc_direct",
+   "price_usd": 13800
+  },
+  {
+   "id": "realman_rx75",
+   "name": "RX75",
+   "vendor": "Realman",
+   "category": "mobile_manip",
+   "price_orig": 20500,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/realman-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself; shown as a starting price"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read. Shown as \"from\".",
+   "buy": "cc_direct",
+   "price_usd": 20500
+  },
+  {
+   "id": "hitbot_z_arm_2442",
+   "name": "Z-Arm 2442",
+   "vendor": "Hitbot",
+   "category": "cobot",
+   "price_orig": 5700,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/hitbot-z-arm-2442",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "US reseller; a second US shop lists the same price.",
+   "buy": "cc_direct",
+   "price_usd": 5700
+  },
+  {
+   "id": "hitbot_z_arm_1832",
+   "name": "Z-Arm 1832",
+   "vendor": "Hitbot",
+   "category": "cobot",
+   "price_orig": 4000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/hitbot-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read.",
+   "buy": "cc_direct",
+   "price_usd": 4000
+  },
+  {
+   "id": "hitbot_z_arm_2442b",
+   "name": "Z-Arm 2442B",
+   "vendor": "Hitbot",
+   "category": "cobot",
+   "price_orig": 6800,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/hitbot-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read.",
+   "buy": "cc_direct",
+   "price_usd": 6800
+  },
+  {
+   "id": "hitbot_z_arm_4150",
+   "name": "Z-Arm 4150",
+   "vendor": "Hitbot",
+   "category": "cobot",
+   "price_orig": 8700,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/hitbot-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read.",
+   "buy": "cc_direct",
+   "price_usd": 8700
+  },
+  {
+   "id": "hitbot_z_arm_4160",
+   "name": "Z-Arm 4160",
+   "vendor": "Hitbot",
+   "category": "cobot",
+   "price_orig": 8700,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/hitbot-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read.",
+   "buy": "cc_direct",
+   "price_usd": 8700
+  },
+  {
+   "id": "hitbot_z_arm_4160b",
+   "name": "Z-Arm 4160B",
+   "vendor": "Hitbot",
+   "category": "cobot",
+   "price_orig": 9800,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/hitbot-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read.",
+   "buy": "cc_direct",
+   "price_usd": 9800
+  },
+  {
+   "id": "hitbot_z_arm_s622",
+   "name": "Z-Arm S622",
+   "vendor": "Hitbot",
+   "category": "cobot",
+   "price_orig": 6800,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/hitbot-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read.",
+   "buy": "cc_direct",
+   "price_usd": 6800
+  },
+  {
+   "id": "hitbot_z_arm_s922",
+   "name": "Z-Arm S922",
+   "vendor": "Hitbot",
+   "category": "cobot",
+   "price_orig": 9000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/hitbot-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read.",
+   "buy": "cc_direct",
+   "price_usd": 9000
+  },
+  {
+   "id": "hitbot_z_arm_s1400",
+   "name": "Z-Arm S1400",
+   "vendor": "Hitbot",
+   "category": "cobot",
+   "price_orig": 13500,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/hitbot-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read.",
+   "buy": "cc_direct",
+   "price_usd": 13500
+  },
+  {
+   "id": "hitbot_z_arm_s1034",
+   "name": "Z-Arm S1034",
+   "vendor": "Hitbot",
+   "category": "cobot",
+   "price_orig": 18000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/hitbot-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read.",
+   "buy": "cc_direct",
+   "price_usd": 18000
+  },
+  {
+   "id": "hitbot_z_arm_s1854",
+   "name": "Z-Arm S1854",
+   "vendor": "Hitbot",
+   "category": "cobot",
+   "price_orig": 19500,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/hitbot-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read.",
+   "buy": "cc_direct",
+   "price_usd": 19500
+  },
+  {
+   "id": "trossen_robotics_widowx_200",
+   "name": "WidowX 200",
+   "vendor": "Trossen Robotics",
+   "category": "research",
+   "price_orig": 4234.95,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.mybotshop.de/MYBOTSHOP-Interbotix-WidowX",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd includes 19 % German VAT; base price plus listed surcharge"
+   ],
+   "work_notes": "German shop, includes 19 % VAT: base 3,996.95 plus 238.00 for this version, added up here. With controller board, U2D2 adapter and 12 V supply.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "trossen_robotics_widowx_250",
+   "name": "WidowX 250",
+   "vendor": "Trossen Robotics",
+   "category": "research",
+   "price_orig": 4710.95,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.mybotshop.de/MYBOTSHOP-Interbotix-WidowX",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd includes 19 % German VAT; base price plus listed surcharge"
+   ],
+   "work_notes": "German shop, includes 19 % VAT: base 3,996.95 plus 714.00 for this version, added up here. With controller board, U2D2 adapter and 12 V supply.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "trossen_widowx_250_6dof",
+   "name": "WidowX 250 6DOF",
+   "vendor": "Trossen Robotics",
+   "category": "research",
+   "price_orig": 5067.95,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.mybotshop.de/MYBOTSHOP-Interbotix-WidowX",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd includes 19 % German VAT; base price plus listed surcharge"
+   ],
+   "work_notes": "German shop, includes 19 % VAT: base 3,996.95 plus 1,071.00 for this version, added up here. With controller board, U2D2 adapter and 12 V supply. The maker's own store showed $3,499.95 and $3,904.95 in search results.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "trossen_robotics_viperx_250",
+   "name": "ViperX 250",
+   "vendor": "Trossen Robotics",
+   "category": "research",
+   "price_orig": 5524.95,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.mybotshop.de/MYBOTSHOP-Interbotix-ViperX",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd includes 19 % German VAT; unclear whether a 1,115 surcharge is already in it"
+   ],
+   "work_notes": "German shop, includes 19 % VAT. The only version offered is the ViperX 250, marked +1,115.00; taken as already in the price shown. With controller board, U2D2 adapter and 12 V supply.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "trossen_robotics_viperx_300_6dof",
+   "name": "ViperX 300 6DOF",
+   "vendor": "Trossen Robotics",
+   "category": "research",
+   "price_orig": 6129.95,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://store.trossenrobotics.com/products/viperx300s",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself; a second listing shows $6,742.95"
+   ],
+   "work_notes": "Maker store, sold as ViperX 300 S; the arm is discontinued. Another listing of it showed $6,742.95.",
+   "buy": "discontinued",
+   "price_usd": 6129.95
+  },
+  {
+   "id": "unitree_z1_air",
+   "name": "Z1 Air",
+   "vendor": "Unitree",
+   "category": "research",
+   "price_orig": 8990,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://top3dshop.com/product/unitree-robotics-z1-air",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "Web shop, on backorder. Includes arm, power supply and cables.",
+   "buy": "cc_direct",
+   "price_usd": 8990
+  },
+  {
+   "id": "elephant_robotics_c3",
+   "name": "C3",
+   "vendor": "Elephant Robotics",
+   "category": "cobot",
+   "price_orig": 18999,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://top3dshop.com/product/elephant-robotics-c3",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "Web shop, on backorder. Includes arm, power box and emergency stop.",
+   "buy": "cc_direct",
+   "price_usd": 18999
+  },
+  {
+   "id": "elephant_robotics_p3",
+   "name": "P3",
+   "vendor": "Elephant Robotics",
+   "category": "cobot",
+   "price_orig": 18999,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://top3dshop.com/product/elephant-robotics-p3",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "Web shop, on backorder. Includes arm, power box, tablet pendant and emergency stop.",
+   "buy": "cc_direct",
+   "price_usd": 18999
+  },
+  {
+   "id": "elephant_robotics_p5",
+   "name": "P5",
+   "vendor": "Elephant Robotics",
+   "category": "cobot",
+   "price_orig": 19999,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://top3dshop.com/product/elephant-robotics-p5",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "Web shop, on backorder. Includes arm, power box, tablet pendant and emergency stop.",
+   "buy": "cc_direct",
+   "price_usd": 19999
+  },
+  {
+   "id": "elite_robots_cs625",
+   "name": "CS625",
+   "vendor": "Elite Robots",
+   "category": "cobot",
+   "price_orig": 34400,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.klefinghaus.de/cs-series-021901-en.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "German distributor, \"from\" price excluding tax and shipping; contents not stated. The IP68 version is 37,840.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "epson_t3_401s",
+   "name": "T3-401S",
+   "vendor": "Epson",
+   "category": "industrial",
+   "price_orig": 8685,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://vention.com/parts/epson-t3-401s-1989",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "US platform price; this SCARA has its controller built in.",
+   "buy": "cc_direct",
+   "price_usd": 8685
+  },
+  {
+   "id": "niryo_ned3_pro",
+   "name": "Ned3 Pro",
+   "vendor": "Niryo",
+   "category": "cobot",
+   "price_orig": 6900,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://niryo.com/product/ned3-pro-professional-collaborative-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "Maker store price, taken from the page data; two resellers show the same figure before tax.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "igus_rebel_5dof",
+   "name": "ReBeL 5DOF",
+   "vendor": "igus",
+   "category": "cobot",
+   "price_orig": 4650,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://www.igus.eu/product/22534",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "work_notes": "Maker shop, with control built into the base. A US reseller lists $6,099.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "igus_rebel_kid",
+   "name": "ReBeL KID",
+   "vendor": "igus",
+   "category": "cobot",
+   "price_orig": 5549,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://rbtx.com/en-US/partners/igus",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself; the maker shows two prices"
+   ],
+   "work_notes": "igus's own marketplace; igus.eu showed 5,999 USD.",
+   "buy": "cc_direct",
+   "price_usd": 5549
+  },
+  {
+   "id": "waveshare_roarm_m2_ga",
+   "name": "RoArm-M2-GA",
+   "vendor": "Waveshare",
+   "category": "open_hobby",
+   "price_orig": 194.99,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/roarm-m2-ga.htm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [],
+   "work_notes": "Maker store.",
+   "buy": "cc_direct",
+   "price_usd": 194.99
+  },
+  {
+   "id": "agile_diana_7",
+   "name": "Diana 7",
+   "vendor": "Agile Robots",
+   "category": "cobot",
+   "price_orig": 61900,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/agile-robots-diana7-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read.",
+   "buy": "cc_direct",
+   "price_usd": 61900
+  },
+  {
+   "id": "galaxea_a1x",
+   "name": "A1X (R1 Lite arm)",
+   "vendor": "Galaxea",
+   "category": "mobile_manip",
+   "price_orig": 3999,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/galaxea-a1x-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read. Arm alone; with gripper or wrist camera 4,499.",
+   "buy": "cc_direct",
+   "price_usd": 3999
+  },
+  {
+   "id": "hightorque_panthera_ht",
+   "name": "Panthera-HT",
+   "vendor": "HighTorque Robotics",
+   "category": "open_hobby",
+   "price_orig": 2099,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/high-torque-panthera-ht-6-axis-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read. On backorder.",
+   "buy": "cc_direct",
+   "price_usd": 2099
+  },
+  {
+   "id": "discover_robotics_airbot_play",
+   "name": "AIRBOT Play",
+   "vendor": "Discover Robotics",
+   "category": "research",
+   "price_orig": 9000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://aifitlab.com/collections/robotic-arm/products/discover-robotics-airbot-play-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Web shop, listed price in USD; contents not read. On backorder.",
+   "buy": "cc_direct",
+   "price_usd": 9000
+  },
+  {
+   "id": "hiwonder_maxarm",
+   "name": "MaxArm",
+   "vendor": "Hiwonder",
+   "category": "open_hobby",
+   "price_orig": 199.99,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/products/maxarm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Maker store. Starter kit; other kits 249.99 to 879.99.",
+   "buy": "cc_direct",
+   "price_usd": 199.99
+  },
+  {
+   "id": "hiwonder_armpi_mini",
+   "name": "ArmPi mini",
+   "vendor": "Hiwonder",
+   "category": "open_hobby",
+   "price_orig": 129.99,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/products/armpi-mini",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Maker store. Without the Raspberry Pi.",
+   "buy": "cc_direct",
+   "price_usd": 129.99
+  },
+  {
+   "id": "hiwonder_learm_ai",
+   "name": "LeArm AI",
+   "vendor": "Hiwonder",
+   "category": "open_hobby",
+   "price_orig": 199.99,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/products/learm-ai",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Maker store. Basic kit.",
+   "buy": "cc_direct",
+   "price_usd": 199.99
+  },
+  {
+   "id": "hiwonder_miniarm",
+   "name": "miniArm",
+   "vendor": "Hiwonder",
+   "category": "open_hobby",
+   "price_orig": 89.99,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/collections/robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Maker store. Listed on the arm overview page.",
+   "buy": "cc_direct",
+   "price_usd": 89.99
+  },
+  {
+   "id": "hiwonder_xarm_ai",
+   "name": "xArm AI",
+   "vendor": "Hiwonder",
+   "category": "open_hobby",
+   "price_orig": 269.99,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://www.hiwonder.com/collections/robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Maker store. Listed on the arm overview page.",
+   "buy": "cc_direct",
+   "price_usd": 269.99
+  },
+  {
+   "id": "yahboom_dofbot_ultra",
+   "name": "DOFBOT Ultra",
+   "vendor": "Yahboom",
+   "category": "open_hobby",
+   "price_orig": 349,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://category.yahboom.net/products/dofbot-ultra",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Maker store, basic kit; the Raspberry Pi 5 is sold separately.",
+   "buy": "cc_direct",
+   "price_usd": 349
+  },
+  {
+   "id": "yahboom_dofbot_pro",
+   "name": "DOFBOT Pro",
+   "vendor": "Yahboom",
+   "category": "open_hobby",
+   "price_orig": 499,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://category.yahboom.net/products/dofbot-pro",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Maker store, version for the Jetson Nano 4GB; the main board is sold separately.",
+   "buy": "cc_direct",
+   "price_usd": 499
+  },
+  {
+   "id": "wlkata_haro380",
+   "name": "Haro380",
+   "vendor": "WLKATA",
+   "category": "open_hobby",
+   "price_orig": 4890,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://www.wlkata.com/en-ca/products/wlkata-haro380-core-kit",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Maker store, Core Kit; the Advanced Kit is 5,690.",
+   "buy": "cc_direct",
+   "price_usd": 4890
+  },
+  {
+   "id": "source_robotics_parol6",
+   "name": "PAROL6",
+   "vendor": "Source Robotics",
+   "category": "open_hobby",
+   "price_orig": 3570,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "official_store",
+   "sources": [
+    {
+     "url": "https://source-robotics.com/products/parol6-robotic-arm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Maker store, fully assembled arm; the kit without printed parts and power supply is 1,999.",
+   "buy": "cc_direct"
+  },
+  {
+   "id": "arctos_robotics_arctos",
+   "name": "Arctos",
+   "vendor": "Arctos Robotics",
+   "category": "open_hobby",
+   "price_orig": 559,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://www.robotshop.com/products/arctos-robotics-arctos-6-dof-diy-robotic-arm-kit-self-assembly-600mm-reach-2kg-payload-arduino-esp32-ros-compatible",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd read from a search engine's copy of the shop page, not from the page itself"
+   ],
+   "work_notes": "Reseller, kit for self-assembly, US tariffs included.",
+   "buy": "cc_direct",
+   "price_usd": 559
+  },
+  {
+   "id": "neura_robotics_lara_3",
+   "name": "LARA 3",
+   "vendor": "Neura Robotics",
+   "category": "cobot",
+   "price_orig": 16500,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://unchainedrobotics.de/en/products/robot/cobot/neura-robotics-lara-15",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd from a listing the shop has since taken down, read in a search engine's copy"
+   ],
+   "work_notes": "German reseller, excluding VAT. Price of the LARA 3 as listed beside other LARA arms.",
+   "buy": "rfq"
+  },
+  {
+   "id": "neura_robotics_lara_5",
+   "name": "LARA 5",
+   "vendor": "Neura Robotics",
+   "category": "cobot",
+   "price_orig": 18900,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://unchainedrobotics.de/en/products/robot/cobot/35018",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd from a listing the shop has since taken down, read in a search engine's copy"
+   ],
+   "work_notes": "German reseller, excluding VAT. ",
+   "buy": "rfq"
+  },
+  {
+   "id": "neura_robotics_lara_10",
+   "name": "LARA 10",
+   "vendor": "Neura Robotics",
+   "category": "cobot",
+   "price_orig": 22500,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://unchainedrobotics.de/en/products/robot/cobot/neura-robotics-lara-10",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd from a listing the shop has since taken down, read in a search engine's copy"
+   ],
+   "work_notes": "German reseller, excluding VAT. ",
+   "buy": "rfq"
+  },
+  {
+   "id": "neura_robotics_lara_15",
+   "name": "LARA 15",
+   "vendor": "Neura Robotics",
+   "category": "cobot",
+   "price_orig": 24900,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://unchainedrobotics.de/en/products/robot/cobot/neura-robotics-lara-15",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd from a listing the shop has since taken down, read in a search engine's copy"
+   ],
+   "work_notes": "German reseller, excluding VAT. Another copy shows 26,900.",
+   "buy": "rfq"
+  },
+  {
+   "id": "rokae_xmate_cr7_7_0_98c",
+   "name": "xMate CR7-7/0.98C",
+   "vendor": "Rokae",
+   "category": "cobot",
+   "price_orig": 17990,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://unchainedrobotics.de/en/products/robot/cobot/rokae-cr7",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd from a listing the shop has since taken down, read in a search engine's copy"
+   ],
+   "work_notes": "German reseller, excluding VAT. Sold there under the short name CR7; payload and reach match.",
+   "buy": "rfq"
+  },
+  {
+   "id": "rokae_xmate_cr12_12_1_4c",
+   "name": "xMate CR12-12/1.4C",
+   "vendor": "Rokae",
+   "category": "cobot",
+   "price_orig": 21990,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://unchainedrobotics.de/en/products/robot/cobot/rokae-cr12",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd from a listing the shop has since taken down, read in a search engine's copy"
+   ],
+   "work_notes": "German reseller, excluding VAT. Sold there under the short name CR12; payload and reach match.",
+   "buy": "rfq"
+  },
+  {
+   "id": "rokae_xmate_cr18_18_1_0c",
+   "name": "xMate CR18-18/1.0C",
+   "vendor": "Rokae",
+   "category": "cobot",
+   "price_orig": 23990,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://unchainedrobotics.de/en/products/robot/cobot/rokae-cr18-2",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd from a listing the shop has since taken down, read in a search engine's copy"
+   ],
+   "work_notes": "German reseller, excluding VAT. Sold there under the short name CR18; payload and reach match.",
+   "buy": "rfq"
+  },
+  {
+   "id": "rokae_xmate_cr20_20_1_8c",
+   "name": "xMate CR20-20/1.8C",
+   "vendor": "Rokae",
+   "category": "cobot",
+   "price_orig": 27990,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://unchainedrobotics.de/en/products/robot/cobot/rokae-cr20",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd from a listing the shop has since taken down, read in a search engine's copy"
+   ],
+   "work_notes": "German reseller, excluding VAT. Sold there under the short name CR20; payload and reach match.",
+   "buy": "rfq"
+  },
+  {
+   "id": "rokae_xmate_sr3_3_0_7c",
+   "name": "xMate SR3-3/0.7C",
+   "vendor": "Rokae",
+   "category": "cobot",
+   "price_orig": 13490,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "distributor",
+   "sources": [
+    {
+     "url": "https://unchainedrobotics.de/en/products/robot/cobot/rokae-sr3c",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd from a listing the shop has since taken down, read in a search engine's copy"
+   ],
+   "work_notes": "German reseller, excluding VAT. Sold there under the short name SR3C; payload and reach match.",
+   "buy": "rfq"
+  },
+  {
+   "id": "rethink_sawyer",
+   "name": "Sawyer",
+   "vendor": "Rethink Robotics",
+   "category": "research",
+   "price_orig": 29000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://spectrum.ieee.org/sawyer-rethink-robotics-new-robot",
+     "kind": "news",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd launch price from 2015"
+   ],
+   "work_notes": "Launch price reported in 2015; the robot is no longer made.",
+   "buy": "discontinued",
+   "price_usd": 29000
+  },
+  {
+   "id": "franka_robotics_panda",
+   "name": "Panda (Franka Emika Robot)",
+   "vendor": "Franka Robotics",
+   "category": "research",
+   "price_orig": 16400,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://digitaltrends.com/cool-tech/franka-emika-industrial-robot",
+     "kind": "news",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [
+    "doubt:price_usd launch-period press figure"
+   ],
+   "work_notes": "Research version with low-level control access, press figure from the launch period. The maker's 2019 conference offer was EUR 15,500 for arm, hand and controller without tax.",
+   "buy": "discontinued"
+  },
+  {
+   "id": "kinova_jaco",
+   "name": "Jaco",
+   "vendor": "Kinova",
+   "category": "research",
+   "price_orig": 35000,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "rfq",
+   "sources": [
+    {
+     "url": "https://futurism.com/robot-arm-wheelchair",
+     "kind": "news",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "price_usd": 0
+   },
+   "flags": [
+    "doubt:price_usd press figure from 2019"
+   ],
+   "work_notes": "Press figure from 2019 for the assistive arm.",
+   "price_usd": 35000
+  }
+ ],
+ "corrections": [
+  "kuka_lbr_iiwa_14_r820: record removed, the contract sum includes installation, so it is not the price of one arm",
+  "techman_robot_tm16: record removed, the page sells the Omron TM16, which is on file under its own id with a price",
+  "igus_rebel_5dof: doubt removed, the maker shop page itself shows 4,650 EUR"
+ ],
+ "fills": true
+}

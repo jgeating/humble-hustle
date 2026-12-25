@@ -2,18 +2,19 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-11 drops · 6 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+14 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
 | space | status | drops | by | last | pages read | queries | new records | saturated last time |
 |---|---|---|---|---|---|---|---|---|
 | shops | searched | 2 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-22 | 50 | 6 | 0 | no |
-| legged-arms | searched | 2 | claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-23 | 22 | 5 | 4 | no |
-| open-designs | searched | 3 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-23 | 26 | 9 | 0 | no |
-| humanoids-west | searched | 7 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-24 | 245 | 33 | 70 | no |
-| humanoids-asia | searched | 7 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-24 | 401 | 31 | 132 | no |
-| wheeled-arms | searched | 5 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-24 | 171 | 13 | 56 | no |
+| pictures | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 9 | 0 | 0 | no |
+| legged-arms | searched | 3 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-25 | 34 | 6 | 9 | no |
+| open-designs | searched | 5 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-25 | 56 | 11 | 7 | no |
+| humanoids-west | searched | 9 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-25 | 490 | 36 | 129 | no |
+| humanoids-asia | searched | 9 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-25 | 841 | 34 | 305 | no |
+| wheeled-arms | searched | 7 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-25 | 296 | 17 | 99 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -39,13 +40,24 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | aibusiness.com | 403, not retried | 2026-12-24 | 1 |
 | aifitlab.com | rate limited (429) after seven product pages; stopped | 2026-12-22 | 2 |
 | aiwiki.ai | refused (429); not retried | 2026-12-22 | 2 |
+| akinrobotics.com | refused (403); not retried | 2026-12-25 | 1 |
 | anybotics.com | page returns no content to a plain fetch | 2026-12-22 | 1 |
 | apps.digitimes.com | access denied page, not retried | 2026-12-24 | 1 |
 | automate.org | refused (403); not retried | 2026-12-22 | 1 |
 | automation.omron.com | empty answer (202) | 2026-12-22 | 1 |
+| autonews.gasgoo.com | refused (403); not retried | 2026-12-25 | 1 |
+| avl-motion.com | no answer, not a refusal | 2026-12-25 | 1 |
+| basenor.com | www.basenor.com: 403 | 2026-12-25 | 1 |
+| bluewormrobotics.com | no answer, not a refusal | 2026-12-25 | 1 |
 | bostondynamics.com | HTTP 403, stopped | 2026-12-23 | 1 |
+| burro.ai | refused (403); not retried | 2026-12-25 | 1 |
 | caliber.az | refused (403); not retried | 2026-12-22 | 1 |
+| canvas.build | no answer, not a refusal | 2026-12-25 | 1 |
+| category.yahboom.net | refused (429); not retried | 2026-12-25 | 2 |
+| cmrobot.com | no answer, not a refusal | 2026-12-25 | 1 |
 | community.robotshop.com | refused (403); not retried | 2026-12-22 | 1 |
+| control.com | 403, not retried | 2026-12-25 | 1 |
+| cyb-org.cn | no answer, not a refusal | 2026-12-25 | 1 |
 | datasheets.globalspec.com | refused (403); not retried | 2026-12-22 | 1 |
 | deeprobotics.cn | HTTP 520 | 2026-12-23 | 1 |
 | defense.flir.com | data sheets: behind a request form, not submitted | 2026-12-22 | 1 |
@@ -56,15 +68,23 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | docs.hello-robot.com | HTTP 403, stopped | 2026-12-23 | 1 |
 | docs.kscale.dev | host is gone | 2026-12-22 | 1 |
 | docs.neobotix.de | secure connection failed | 2026-12-22 | 1 |
+| docs.pndbotics.com | no answer, not a refusal | 2026-12-25 | 1 |
+| eir.com.cn | no answer, not a refusal | 2026-12-25 | 1 |
 | electronics360.globalspec.com | 403, not retried | 2026-12-24 | 1 |
 | elektor.com | refused (429); not retried | 2026-12-22 | 1 |
+| elibot.com | no answer, not a refusal | 2026-12-25 | 1 |
 | en-engineai-sv-1304599088.cos.na-siliconvalley.myqcloud.com | AccessDenied (referer rule) on EngineAI pictures; not worked around | 2026-12-22 | 1 |
+| en.boshi.cn | no answer, not a refusal | 2026-12-25 | 1 |
+| en.noetixrobotics.com | no answer, not a refusal | 2026-12-25 | 1 |
+| enova-robotics.com | no answer, not a refusal | 2026-12-25 | 1 |
+| ergocub.eu | refused (503); not retried | 2026-12-25 | 1 |
 | eu.robotshop.com | refused (403); not retried | 2026-12-22 | 1 |
 | eweek.com | www.eweek.com: refused (403); not retried | 2026-12-22 | 1 |
 | fftai.com | and  data sheet PDFs: answer with a page shell instead of the file | 2026-12-24 | 1 |
 | flir.com | HTTP 403, stopped | 2026-12-23 | 1 |
 | fortune.com | fortune.com: refused (403); not retried | 2026-12-22 | 1 |
 | fourierintelligence.com | HTTP 403, stopped | 2026-12-23 | 1 |
+| funduinoshop.com | 403, not retried | 2026-12-25 | 1 |
 | galaxea-dynamics.com | product pages: 429 local_rate_limited; host not used further | 2026-12-22 | 2 |
 | gbionics.ai | gbionics.ai: refused (403); not retried | 2026-12-22 | 1 |
 | gcn.com | 444, not retried | 2026-12-22 | 1 |
@@ -73,48 +93,76 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | global.agilex.ai | rate limited (local_rate_limited); stopped using that endpoint | 2026-12-22 | 1 |
 | global.honda | and  listed as refusing before; one page of each was asked by mistake (Honda answered without figures, Kawasaki 404), nothing filed from the | 2026-12-22, 2026-12-24 | 2 |
 | globaldronehq.com | refused (429); not retried | 2026-12-22 | 1 |
+| glroad.com | no answer, not a refusal | 2026-12-25 | 1 |
+| hecbot.cn | no answer, not a refusal | 2026-12-25 | 1 |
 | hexagon.com | 403 (listed as refusing before; asked once by mistake) | 2026-12-22, 2026-12-24 | 3 |
 | hiwonder.com | rate limited (local_rate_limited); stopped using that endpoint, later fetched single products slowly | 2026-12-22 | 1 |
+| hyphen-robotics.com | no answer, not a refusal | 2026-12-25 | 1 |
 | ieferia.interempresas.net | KUKA LBR iisy data sheet: now asks for a contact form, not submitted | 2026-12-22 | 1 |
 | inddist.com | refused (403); not retried | 2026-12-22 | 1 |
+| jingchurobot.cn | no answer, not a refusal | 2026-12-25 | 1 |
 | kawasakirobotics.com | 405 | 2026-12-22 | 1 |
+| keybotic.com | no answer, not a refusal | 2026-12-25 | 1 |
+| kinetixai.tech | no answer, not a refusal | 2026-12-25 | 1 |
 | knoxlabs.com | refused (429); not retried | 2026-12-22 | 1 |
 | kscale.dev | no answer | 2026-12-22 | 1 |
 | kuka-robotics.com | HTTP 403, stopped | 2026-12-23 | 1 |
 | kuka.com | page returns no readable product content to a plain fetch | 2026-12-22 | 1 |
+| locusrobotics.com | refused (403); not retried | 2026-12-25 | 1 |
+| manuals.plus | 403, not retried | 2026-12-25 | 1 |
 | marketing.unitree.com | refused (403); not retried | 2026-12-22 | 1 |
 | maverickdrone.com | rate limited (429) after five product pages; stopped | 2026-12-22 | 1 |
 | maxongroup.com | 403, not retried | 2026-12-24 | 1 |
 | mb.com.ph | mb.com.ph: refused (403); not retried | 2026-12-22 | 1 |
+| moondynamics.ai | no answer, not a refusal | 2026-12-25 | 1 |
+| nalerobotics.com | no answer, not a refusal | 2026-12-25 | 1 |
 | neura-robotics.com | HTTP 403, stopped | 2026-12-23 | 1 |
 | newsfilecorp.com | empty answer (202) | 2026-12-22 | 1 |
 | notateslaapp.com | Optimus picture refused (403) | 2026-12-22 | 1 |
 | notebookcheck.net | refused (403); not retried | 2026-12-22 | 1 |
 | omron.com | refused (403); not retried | 2026-12-22 | 1 |
 | op.europa.eu | refused (403); not retried | 2026-12-22 | 1 |
+| openelab.io | 403, not retried | 2026-12-25 | 1 |
+| openloong.net | no answer, not a refusal | 2026-12-25 | 1 |
 | pal-robotics.com | HTTP 403, stopped | 2026-12-23 | 1 |
+| phybot.tech | no answer, not a refusal | 2026-12-25 | 1 |
 | physicalintelligence.company | www.physicalintelligence.company: refused (429); not retried | 2026-12-22 | 1 |
+| piap.pl | no answer, not a refusal | 2026-12-25 | 1 |
 | pndbotics.com | pages need scripts, not rendered | 2026-12-24 | 1 |
 | pollen-robotics.com | Reachy 2 PDF data sheets: 404 | 2026-12-22 | 1 |
+| poppy-project.org | no answer, not a refusal | 2026-12-25 | 1 |
 | rbtx.com | rbtx.com: refused (403); not retried | 2026-12-22 | 1 |
+| rbtx.de | answered ten pages, then a challenge (202); stopped | 2026-12-25 | 1 |
+| rbwatcher.com | no answer, not a refusal | 2026-12-25 | 1 |
 | robostore.com | refused (429); not retried | 2026-12-22 | 1 |
 | robotemi.com | HTTP 403, stopped | 2026-12-23 | 1 |
 | robotics247.com | timed out | 2026-12-22 | 1 |
 | robotis.us | refused (429); not retried | 2026-12-22 | 1 |
+| robots.iit.it | no answer, not a refusal | 2026-12-25 | 1 |
 | robotshop.com | refused; not retried | 2026-12-22 | 1 |
+| s-robots.com | no answer, not a refusal | 2026-12-25 | 1 |
+| saga-robotics.com | no answer, not a refusal | 2026-12-25 | 1 |
+| scan.co.uk | 403, not retried | 2026-12-25 | 1 |
 | scmp.com | refused (403); not retried | 2026-12-22 | 1 |
 | shiftdelete.net | 403, not retried | 2026-12-24 | 1 |
 | shop.unitree.com | refused (429); not retried | 2026-12-22 | 1 |
+| siasun.com | no answer, not a refusal | 2026-12-25 | 1 |
+| staubli.com | refused (403); not retried | 2026-12-25 | 1 |
 | stemfinity.com | refused (429); not retried | 2026-12-22 | 1 |
 | storage.keenon.cn | KEENON product pictures refused (403) | 2026-12-22 | 1 |
 | store.agibot.com | refused (429); not retried | 2026-12-22 | 1 |
 | store.clearpathrobotics.com | no machine-readable product list | 2026-12-22 | 1 |
 | store.trossenrobotics.com | refused (429); not retried | 2026-12-22 | 1 |
+| superdroidrobots.com | refused (403); not retried | 2026-12-25 | 1 |
 | support.unitree.com | 567, not retried | 2026-12-22 | 1 |
+| techcrunch.com | refused (403); not retried | 2026-12-25 | 1 |
 | technode.global | refused (403); not retried | 2026-12-22 | 2 |
 | techrepublic.com | refused (403); not retried | 2026-12-22 | 1 |
+| tekntrash.com | no answer, not a refusal | 2026-12-25 | 1 |
 | tesla.com | refused; not retried | 2026-12-22 | 2 |
 | therobotreport.com | refused (403); not retried | 2026-12-22 | 2 |
+| tlibot.com | no answer, not a refusal | 2026-12-25 | 1 |
+| tm-robot.com | no answer, not a refusal | 2026-12-25 | 1 |
 | tweaktown.com | 403, not retried | 2026-12-24 | 1 |
 | us.roborock.com | 429, not retried | 2026-12-24 | 1 |
 | vinmotion.net | vinmotion.net: refused (403); not retried | 2026-12-22 | 1 |
@@ -123,6 +171,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | wiki.ros.org | bot check page, not passed | 2026-12-22 | 1 |
 | willowgarage.com | TLS certificate verification failed | 2026-12-23 | 1 |
 | world.honda.com | certificate problem, not opened | 2026-12-22 | 1 |
+| ymbot.com | no answer, not a refusal | 2026-12-25 | 1 |
+| zeroth0.com | refused (429); not retried | 2026-12-25 | 1 |
 
 ## Blocked by our own network or tools (may be retried from a session with open network)
 
@@ -139,8 +189,14 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_round3-robots-a_20261222**: 30 pages, 0 new records, saturated no. Robotics Center (roboticscenter.ai) shows live US prices for most Unitree and Noetix robots.
   Queries (1): Robotics Center, Knoxlabs, Generation Robots
 
+### pictures (searched)
+
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-pictures_20261225**: 9 pages, 0 new records, saturated no. Pictures for records that had none, and more views for well known ones.
+
 ### legged-arms (searched)
 
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 12 pages, 5 new records, saturated no. 
+  Queries (1): legged robots with an arm
 - **2026-12-23 · library@chatgpt (GPT-6) · chatgpt_n_robots-fill_20261223**: 2 pages, 0 new records, saturated no. Integrator gives 3.7 m/s rated and 5 m/s lab for the base. Neither is confirmed with the arm installed. Page counts cover direct specification checks only.
   Queries (1): MYBOTSHOP Go2 arm option and ROBOTIS OpenMANIPULATOR-X hardware specification
 - **2026-12-22 · claude-subagent (claude-sonnet-5-5) · claude_n_mobile-manipulators_20261222**: 20 pages, 4 new records, saturated no. Few sold packages; most combinations are integrator or research builds
@@ -148,6 +204,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### open-designs (searched)
 
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-known_20261225**: 10 pages, 1 new records, saturated no. 
+  Queries (1): Roboto Origin, ToddlerBot, Berkeley Humanoid Lite, K-Bot, X1
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 20 pages, 6 new records, saturated no. 
+  Queries (1): open humanoids and two-armed mobile robots of 2025 and 2026
 - **2026-12-23 · library@chatgpt (GPT-6) · chatgpt_n_robots-fill_20261223**: 1 pages, 0 new records, saturated no.  Page counts cover direct specification checks only.
   Queries (2): YOR installed PiPER working radius in AgileX user manual · SO-101 published arm reach for LeKiwi and XLeRobot
 - **2026-12-22 · claude-subagent (claude-sonnet-5-5) · claude_n_mobile-manipulators_20261222**: 10 pages, 0 new records, saturated no. Records for these are counted under wheeled-arms
@@ -157,6 +217,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### humanoids-west (searched)
 
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-known_20261225**: 75 pages, 2 new records, saturated no. Tesla, Apptronik, NEURA and Boston Dynamics still publish no arm reach or battery size.
+  Queries (1): battery, reach, runtime of western humanoids and research robots; fact sheets, papers, robot models
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 170 pages, 57 new records, saturated no. 
+  Queries (2): humanoid.guide list, maker sites of the USA, Canada and Europe · robotsguide.com research humanoids
 - **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-payload_20261224**: 35 pages, 1 new records, saturated no. The famous western makers still publish no per-arm payload or reach.
   Queries (1): payload, reach and battery of Tesla, Figure, Apptronik, Boston Dynamics, NEURA, PAL, Sanctuary, SoftBank
 - **2026-12-23 · library@chatgpt (GPT-6) · chatgpt_n_robots-fill_20261223**: 14 pages, 0 new records, saturated no. A 2022 chapter mentions 11 kg at long range. Check for a hardware revision before changing the original rating. ARMAR-7 unconfirmed. Check whether the wrist and hand further limit net load. TORO has no clear per-arm figure. Futurist Ultra at 69 kg is a separate machine. Check 1 cm base model height discrepancy. Master Classic maximum 3 kg is not explicitly per arm. WAM payload depends on the configuration. No match for the high-payload option. Page counts cover direct specification checks only.No per-arm rating verified for the full-size Agile ONE or either HMND 01. 
@@ -174,6 +238,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### humanoids-asia (searched)
 
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-known_20261225**: 140 pages, 11 new records, saturated no. Makers' GitHub repositories were the best source: robot models for reach, and full manuals for Leju and X-Humanoid. Robotics Center has 1999 product pages; only the robots were read.
+  Queries (1): battery, reach, price, size of Chinese, Korean and Japanese humanoids; makers' robot models and manuals on GitHub; RBTX and Robotics Center dealer lists
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 300 pages, 162 new records, saturated no. Every robot page of the largest public directory was read. Where the maker prints nothing, size and weight come from that directory and are flagged.
+  Queries (2): humanoid.guide list, maker sites of China, Japan, Korea, India, Vietnam, Taiwan, Singapore · WRC and WAIC 2026, iREX 2025
 - **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-payload_20261224**: 95 pages, 13 new records, saturated no. Data sheets of the RBTX shop and the makers' developer manuals were the best new source.
   Queries (1): per-arm payload, reach, speed and battery of the Asian makers, and new robots of 2026
 - **2026-12-23 · library@chatgpt (GPT-6) · chatgpt_n_robots-fill_20261223**: 8 pages, 1 new records, saturated no. HRP-2 figure applies to the revised version only. Q5 span does not establish reach. Verify the S1 combined load discrepancy before release. ET1 figures unavailable. Original Walker is a separate model. Walker S1 arm rating not established. Page counts cover direct specification checks only.
@@ -191,6 +259,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### wheeled-arms (searched)
 
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-known_20261225**: 35 pages, 4 new records, saturated no. 
+  Queries (1): AgileX, Trossen, Clearpath, Neobotix, RealMan, Galaxea R1 Lite, Hello Robot
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 90 pages, 39 new records, saturated no. Bomb-disposal and plant inspection robots were new ground and still have makers to read.
+  Queries (3): bomb-disposal robots · factory mobile manipulators · clean-room, laboratory, truck-unloading and building-site robots
 - **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-payload_20261224**: 8 pages, 0 new records, saturated no. Gap filling only.
   Queries (1): Fetch, LoCoBot, TurtleBot3, TidyBot++, LeKiwi, ALOHA
 - **2026-12-23 · library@chatgpt (GPT-6) · chatgpt_n_robots-fill_20261223**: 3 pages, 0 new records, saturated no.  Page counts cover direct specification checks only.

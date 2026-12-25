@@ -9,6 +9,9 @@ sources: [owner feedback 2026-11-26 to 2026-12-10]
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-25 **A bulk import of 540 older factory arms copied its public directory faithfully, and the directory itself was wrong for about one arm in twenty** → figures from a directory are published as third-party figures; for makers that fail the check, the records wait in the drop's `held_unverified` list until a maker sheet confirms them.
+- 2026-12-25 **Three review files with 1,400 confirmed products were about to be ignored, because their names did not end in `_spotcheck_flags.json`** → the brief gives the full file name; the builder reads only `reviews/*_spotcheck_flags.json`.
+- 2026-12-25 **A night's drops sorted before the older ones and took over the main link of 47 products** → every drop that touches products on file, also one with new products in it, says `"fills": true` ([common schema](../../libraries/common/SCHEMA_COMMON.md)).
 - 2026-12-24 **Corrections to the 472 oldest motors were thrown away by the build, and 31 motors marked checked were wrong** → `actuators/direct.py` `fill_base` applies later drops to the motor base by id; "checked" means every number on the record was compared with the maker, not only the new ones.
 - 2026-12-24 **444 Harmonic Drive entries named an unrelated company, because makers were matched on six letters** → a maker match needs the whole name; look at the maker of the best-known brands after any lineage change.
 - 2026-12-24 **A maker's printed motor constant ran 22 % above the one its own speed constant gives** → a printed Km fills a blank with a flag; it never replaces one worked out on a stated current basis.

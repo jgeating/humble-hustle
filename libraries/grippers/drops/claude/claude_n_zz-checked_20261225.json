@@ -1,0 +1,4367 @@
+{
+ "drop": "claude_n_zz-checked_20261225",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-25",
+ "searched": [
+  "schunk.com: the product page of each of the 107 grippers on file, plus product numbers 1491548-1491594 and 1491757-1491790 (EGU 60, 70, 80 and EGK 40, 50)",
+  "intelligentactuator.com: gripper summary chart, ELECYLINDER gripper catalogue, RCP2 catalogue and series pages",
+  "zvstechniek.nl: Zimmer GEP2000 and GEP5000 sheets",
+  "weiss-robotics.com: servo-electric series pages, RPG and ZPG manuals",
+  "onrobot.com data sheets",
+  "robotiq.com vacuum grippers",
+  "schmalz.com ECBPMi robot sets (20 pages)",
+  "piab.com piCOBOT",
+  "Festo DHPS and SMC MHZ2 catalogues",
+  "gimatic.com MPLM, MPXM, MPPM, MPTM, MPLF, MPCF, MPBM",
+  "Gimatic MPLM1630 MPLF1630 MPXM2516 MPTM1606 gripping force",
+  "Gimatic MPLM MPXM datasheet jaw closing time",
+  "Gimatic MPCF3270 force and weight",
+  "Gimatic MPBM1640 MPBM2540 closing time and torque",
+  "AIDIN-Hand specifications",
+  "DH-Robotics ADH-5-6 (Chinese and English)",
+  "Prensilia Mia hand weight and grip force; Mk2 user manual",
+  "Wanna Robotics Eco12 (theo-hand.com)",
+  "seedrobotics.com product pages",
+  "ILDA hand paper",
+  "ORCA hand paper",
+  "DH-Robotics PGEA, PGIA, PGHL specifications (four searches, one of them extended)",
+  "dh-robotics.eu: all 40 product pages",
+  "Elephant Robotics myGripper F100 and H100, and the whole gripper section of docs.elephantrobotics.com",
+  "Dobot Magician E6 and MG400 servo grippers",
+  "Seeed reBot B601-RS gripper",
+  "Galbot G1 gripper maker and force",
+  "SCHUNK EGK 40, 50 and EGU 60, 70, 80"
+ ],
+ "blocked": [
+  "https://www.difesa.it/ (Mia Hand brochure): no answer",
+  "https://weiss-robotics.com/en/servo-electric/sterigrip-series/files/: 403 for one product picture, not asked again",
+  "https://www.aibangbots.com/a/11624: no answer",
+  "https://pmc.ncbi.nlm.nih.gov/: robot check; the same paper was read through the open Europe PMC service",
+  "https://www.nature.com/articles/s41467-021-27261-0: 503",
+  "https://pdf.directindustry.com/: 403",
+  "https://www.dobot-robots.com/ecosystem/accessories/: no answer",
+  "https://www.manualslib.com/manual/4358849/: 403 (short manual of the PGEA series)"
+ ],
+ "leads": [
+  {
+   "name": "Gimatic MPCF3270 and MPCF2550",
+   "url": "https://gimatic.com/products/grippers/parallel-electric-grippers/mpcf",
+   "why_not_ingested": "A search extract of the maker sheet reads 160 N (470 N peak), 0.31 s and 840 g for the 3270. The sheet is on a host that refuses, so the figures were not copied."
+  },
+  {
+   "name": "Gimatic MPLF closing times",
+   "url": "https://gimatic.com/products/grippers/parallel-electric-grippers/mplf",
+   "why_not_ingested": "A search extract gives 0.15 s and 100 N peak for the MPLF1630; the sheet was not opened."
+  },
+  {
+   "name": "SCHUNK EGU sealed versions (SD), sizes 60 to 80",
+   "url": "https://schunk.com/us/en/gripping-systems/parallel-gripper/egu/c/PGR_6556",
+   "why_not_ingested": "Product numbers around 1504586 to 1504605; same drive with a sealed guide. Not read."
+  },
+  {
+   "name": "DH-Robotics PGEA-2-10",
+   "url": "https://dh-robotics.eu/product/dh-robotics-pgea-2-10-o-electric-parallel-gripper/",
+   "why_not_ingested": "The page carries the table of another gripper (20 to 60 N, 0.7 kg), so nothing could be compared."
+  },
+  {
+   "name": "IAI RCP6-GRST long-stroke grippers",
+   "url": "https://www.intelligentactuator.com/pdf/GRIPPER_ROTARY_Product-chart.pdf",
+   "why_not_ingested": "180 to 260 mm stroke, 110 to 880 N, 3.2 to 6.4 kg. Factory grippers, outside the focus of the library."
+  }
+ ],
+ "corrections_wanted": [
+  {
+   "id": "dh_robotics_adh_5_6",
+   "field": "images",
+   "why": "the picture dh-5-6s.png shows the DH-5-6, not the ADH-5-6"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "makers-industrial",
+   "queries": [
+    "see searched"
+   ],
+   "pages_read": 330,
+   "new_records": 48,
+   "new_fields": 83,
+   "saturated": false,
+   "notes": "A check of the products on file against makers' pages: 313 of 320 confirmed, 7 left open. Page count approximate."
+  },
+  {
+   "space": "hands",
+   "queries": [
+    "see searched"
+   ],
+   "pages_read": 25,
+   "new_records": 2,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Checks of eleven hands. The figures on file for the ADH-5-6 belonged to the DH-5-6 and are withdrawn."
+  }
+ ],
+ "records": [
+  {
+   "id": "iai_rcp2_grhm",
+   "vendor": "IAI",
+   "name": "RCP2-GRHM",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://www.intelligentactuator.com/rcp2-grhm-grhb-high-force-gripper/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "mass_kg": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   },
+   "mass_kg": 1.14,
+   "work_notes": "IAI's product page and its RCP2 catalogue both give 1.14 kg; the summary chart prints 1.4 kg, a slip."
+  },
+  {
+   "id": "dh_robotics_adh_5_6",
+   "vendor": "DH-Robotics",
+   "name": "ADH-5-6",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://dh-robotics.eu/product/dh-robotics-dh-5-6-dexterous-hand/",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "supersedes": {
+    "grip_force_N": "reviews/20261225_grippers_checked_spotcheck_flags.json",
+    "payload_kg": "reviews/20261225_grippers_checked_spotcheck_flags.json",
+    "closing_time_s": "reviews/20261225_grippers_checked_spotcheck_flags.json",
+    "dof": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   },
+   "grip_force_N": null,
+   "payload_kg": null,
+   "closing_time_s": null,
+   "dof": null,
+   "work_notes": "80 N, 10 kg, 0.8 s and 6 motors are the published figures of the older DH-5-6 (790 g), a different hand. No figures for the ADH-5-6 beyond the press report were found, so they are withdrawn. The picture dh-5-6s.png on file also shows the DH-5-6."
+  },
+  {
+   "id": "the_pneumatic_store_mppm1606",
+   "vendor": "The Pneumatic Store",
+   "name": "MPPM1606",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://www.elmark.com.pl/uploaded/karty_produktow/ur/Gimatic/MPPM.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [],
+   "closing_time_s": 0.08,
+   "repeatability_mm": 0.02
+  },
+  {
+   "id": "the_pneumatic_store_mppm2508",
+   "vendor": "The Pneumatic Store",
+   "name": "MPPM2508",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://www.elmark.com.pl/uploaded/karty_produktow/ur/Gimatic/MPPM.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [],
+   "closing_time_s": 0.121,
+   "repeatability_mm": 0.02
+  },
+  {
+   "id": "the_pneumatic_store_mppm3210",
+   "vendor": "The Pneumatic Store",
+   "name": "MPPM3210",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://www.elmark.com.pl/uploaded/karty_produktow/ur/Gimatic/MPPM.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [],
+   "closing_time_s": 0.15,
+   "repeatability_mm": 0.02
+  },
+  {
+   "id": "gimatic_mptm1606",
+   "vendor": "Gimatic",
+   "name": "MPTM1606",
+   "category": "other",
+   "sources": [
+    {
+     "url": "https://www.elmark.com.pl/uploaded/karty_produktow/ur/Gimatic/MPTM.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "grip_force_N": 0
+   },
+   "flags": [],
+   "closing_time_s": 0.08,
+   "repeatability_mm": 0.02,
+   "supersedes": {
+    "grip_force_N": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   },
+   "grip_force_N": 57
+  },
+  {
+   "id": "gimatic_mptm2508",
+   "vendor": "Gimatic",
+   "name": "MPTM2508",
+   "category": "other",
+   "sources": [
+    {
+     "url": "https://www.elmark.com.pl/uploaded/karty_produktow/ur/Gimatic/MPTM.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "grip_force_N": 0
+   },
+   "flags": [],
+   "closing_time_s": 0.12,
+   "repeatability_mm": 0.02,
+   "supersedes": {
+    "grip_force_N": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   },
+   "grip_force_N": 124
+  },
+  {
+   "id": "gimatic_mptm3210",
+   "vendor": "Gimatic",
+   "name": "MPTM3210",
+   "category": "other",
+   "sources": [
+    {
+     "url": "https://www.elmark.com.pl/uploaded/karty_produktow/ur/Gimatic/MPTM.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "grip_force_N": 0
+   },
+   "flags": [],
+   "closing_time_s": 0.16,
+   "repeatability_mm": 0.02,
+   "supersedes": {
+    "grip_force_N": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   },
+   "grip_force_N": 220
+  },
+  {
+   "id": "gimatic_mplm1630",
+   "vendor": "Gimatic",
+   "name": "MPLM1630",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://s3.ap-northeast-1.amazonaws.com/wraptas-prod/linkagejapan/a3482dec-f21a-4687-b04b-03a19f12ded9/a66a3325edbd4f8a947ee381fd2f2158.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "grip_force_N": 0
+   },
+   "flags": [],
+   "closing_time_s": 0.37,
+   "repeatability_mm": 0.02,
+   "supersedes": {
+    "grip_force_N": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   },
+   "grip_force_N": 63
+  },
+  {
+   "id": "the_pneumatic_store_mplm2535",
+   "vendor": "The Pneumatic Store",
+   "name": "MPLM2535",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://s3.ap-northeast-1.amazonaws.com/wraptas-prod/linkagejapan/a3482dec-f21a-4687-b04b-03a19f12ded9/a66a3325edbd4f8a947ee381fd2f2158.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [],
+   "closing_time_s": 0.42,
+   "repeatability_mm": 0.02
+  },
+  {
+   "id": "the_pneumatic_store_mplm3240",
+   "vendor": "The Pneumatic Store",
+   "name": "MPLM3240",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://s3.ap-northeast-1.amazonaws.com/wraptas-prod/linkagejapan/a3482dec-f21a-4687-b04b-03a19f12ded9/a66a3325edbd4f8a947ee381fd2f2158.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [],
+   "closing_time_s": 0.5,
+   "repeatability_mm": 0.02
+  },
+  {
+   "id": "the_pneumatic_store_mpxm1612",
+   "vendor": "The Pneumatic Store",
+   "name": "MPXM1612",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://s3.ap-northeast-1.amazonaws.com/wraptas-prod/linkagejapan/a8879a1c-9c49-4b3a-a0b0-f440cc9c2287/0ddcafeacc3e7c1c6f8253343efbb232.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [],
+   "closing_time_s": 0.21,
+   "repeatability_mm": 0.02
+  },
+  {
+   "id": "gimatic_mpxm2516",
+   "vendor": "Gimatic",
+   "name": "MPXM2516",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://s3.ap-northeast-1.amazonaws.com/wraptas-prod/linkagejapan/a8879a1c-9c49-4b3a-a0b0-f440cc9c2287/0ddcafeacc3e7c1c6f8253343efbb232.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "grip_force_N": 0
+   },
+   "flags": [],
+   "closing_time_s": 0.19,
+   "repeatability_mm": 0.02,
+   "supersedes": {
+    "grip_force_N": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   },
+   "grip_force_N": 95
+  },
+  {
+   "id": "the_pneumatic_store_mpxm3220",
+   "vendor": "The Pneumatic Store",
+   "name": "MPXM3220",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://s3.ap-northeast-1.amazonaws.com/wraptas-prod/linkagejapan/a8879a1c-9c49-4b3a-a0b0-f440cc9c2287/0ddcafeacc3e7c1c6f8253343efbb232.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [],
+   "closing_time_s": 0.23,
+   "repeatability_mm": 0.02
+  },
+  {
+   "id": "gimatic_mplm1630iol",
+   "vendor": "Gimatic",
+   "name": "MPLM1630IOL",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://gimatic.com/products/grippers/parallel-electric-grippers/mplm",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "grip_force_N": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   },
+   "grip_force_N": 63,
+   "work_notes": "The table gives no unit; the same column holds the newton figures of the other MPLM sizes in the maker sheet."
+  },
+  {
+   "id": "gimatic_mplf1630",
+   "vendor": "Gimatic",
+   "name": "MPLF1630",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://gimatic.com/products/grippers/parallel-electric-grippers/mplf",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "grip_force_N": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   },
+   "grip_force_N": 45,
+   "work_notes": "The table gives no unit; the same column on the MPLM, MPXM and MPPM pages equals the newton figures of the maker sheets."
+  },
+  {
+   "id": "gimatic_mplf2550",
+   "vendor": "Gimatic",
+   "name": "MPLF2550",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://gimatic.com/products/grippers/parallel-electric-grippers/mplf",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "grip_force_N": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   },
+   "grip_force_N": 100,
+   "work_notes": "The table gives no unit; the same column on the MPLM, MPXM and MPPM pages equals the newton figures of the maker sheets."
+  },
+  {
+   "id": "gimatic_mplf3270",
+   "vendor": "Gimatic",
+   "name": "MPLF3270",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://gimatic.com/products/grippers/parallel-electric-grippers/mplf",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [],
+   "supersedes": {
+    "grip_force_N": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   },
+   "grip_force_N": 160,
+   "work_notes": "The table gives no unit; the same column on the MPLM, MPXM and MPPM pages equals the newton figures of the maker sheets."
+  },
+  {
+   "id": "gimatic_mpcf3270",
+   "vendor": "Gimatic",
+   "name": "MPCF3270",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://gimatic.com/products/grippers/parallel-electric-grippers/mpcf",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0
+   },
+   "flags": [
+    "derived:stroke_mm"
+   ],
+   "stroke_mm": 70,
+   "work_notes": "35 mm per jaw, two jaws. A search extract of the maker sheet reads 160 N (470 N peak), 0.31 s, 840 g; the sheet itself sits on a host that refuses, so force and weight stay open."
+  },
+  {
+   "id": "smc_mhz2_10c",
+   "vendor": "SMC",
+   "name": "MHZ2-10C",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 13,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; internal grip, the only one rated for the spring-closed type."
+  },
+  {
+   "id": "smc_mhz2_10d",
+   "vendor": "SMC",
+   "name": "MHZ2-10D",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 11,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; external grip."
+  },
+  {
+   "id": "smc_mhz2_10s",
+   "vendor": "SMC",
+   "name": "MHZ2-10S",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 7.1,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; external grip."
+  },
+  {
+   "id": "smc_mhz2_16c",
+   "vendor": "SMC",
+   "name": "MHZ2-16C",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 38,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; internal grip, the only one rated for the spring-closed type."
+  },
+  {
+   "id": "smc_mhz2_16d",
+   "vendor": "SMC",
+   "name": "MHZ2-16D",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 34,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; external grip."
+  },
+  {
+   "id": "smc_mhz2_16s",
+   "vendor": "SMC",
+   "name": "MHZ2-16S",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 27,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; external grip."
+  },
+  {
+   "id": "smc_mhz2_20c",
+   "vendor": "SMC",
+   "name": "MHZ2-20C",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 57,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; internal grip, the only one rated for the spring-closed type."
+  },
+  {
+   "id": "smc_mhz2_20d",
+   "vendor": "SMC",
+   "name": "MHZ2-20D",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 42,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; external grip."
+  },
+  {
+   "id": "smc_mhz2_20s",
+   "vendor": "SMC",
+   "name": "MHZ2-20S",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 33,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; external grip."
+  },
+  {
+   "id": "smc_mhz2_25c",
+   "vendor": "SMC",
+   "name": "MHZ2-25C",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 83,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; internal grip, the only one rated for the spring-closed type."
+  },
+  {
+   "id": "smc_mhz2_25d",
+   "vendor": "SMC",
+   "name": "MHZ2-25D",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 65,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; external grip."
+  },
+  {
+   "id": "smc_mhz2_32c",
+   "vendor": "SMC",
+   "name": "MHZ2-32C",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 161,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; internal grip, the only one rated for the spring-closed type."
+  },
+  {
+   "id": "smc_mhz2_32d",
+   "vendor": "SMC",
+   "name": "MHZ2-32D",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 158,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; external grip."
+  },
+  {
+   "id": "smc_mhz2_32s",
+   "vendor": "SMC",
+   "name": "MHZ2-32S",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 131,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; external grip."
+  },
+  {
+   "id": "smc_mhz2_40c",
+   "vendor": "SMC",
+   "name": "MHZ2-40C",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 267,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; internal grip, the only one rated for the spring-closed type."
+  },
+  {
+   "id": "smc_mhz2_40d",
+   "vendor": "SMC",
+   "name": "MHZ2-40D",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 254,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; external grip."
+  },
+  {
+   "id": "smc_mhz2_40s",
+   "vendor": "SMC",
+   "name": "MHZ2-40S",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 217,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; external grip."
+  },
+  {
+   "id": "smc_mhz2_6c",
+   "vendor": "SMC",
+   "name": "MHZ2-6C",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 3.7,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; internal grip, the only one rated for the spring-closed type."
+  },
+  {
+   "id": "smc_mhz2_6d",
+   "vendor": "SMC",
+   "name": "MHZ2-6D",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 3.3,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; external grip."
+  },
+  {
+   "id": "smc_mhz2_6s",
+   "vendor": "SMC",
+   "name": "MHZ2-6S",
+   "category": "parallel_pneumatic",
+   "sources": [
+    {
+     "url": "https://media.distrelec.com/Web/Downloads/_t/ds/MHZ2-16D_eng_tds.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "grip_force_N": 0
+   },
+   "flags": [
+    "grip_force_is_per_finger"
+   ],
+   "grip_force_N": 1.9,
+   "work_notes": "Per finger at 0.5 MPa, 20 mm gripping point; external grip."
+  },
+  {
+   "id": "aidin_robotics_aidin_hand",
+   "vendor": "AIDIN Robotics",
+   "name": "AIDIN-Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://emanual.oopy.io/26f15ac4-2025-80c8-a7a1-cd5e293ad9af",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "comm": 0
+   },
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N"
+   ],
+   "joints": 20,
+   "comm": "TCP/IP"
+  },
+  {
+   "id": "ajou_university_ilda_hand",
+   "vendor": "Ajou University",
+   "name": "ILDA Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8671524/fullTextXML",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N"
+   ]
+  },
+  {
+   "id": "eth_zurich_orca_hand_v1",
+   "vendor": "ETH Zurich",
+   "name": "ORCA Hand (v1)",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2504.04259v2",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "fingertip_force_not_whole_hand_grip:grip_force_N",
+    "measured_by_authors:grip_force_N"
+   ]
+  },
+  {
+   "id": "wanna_robotics_eco12",
+   "vendor": "Wanna Robotics (万拿)",
+   "name": "Eco12",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.theo-hand.com/hand/details/Eco12",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0
+   },
+   "flags": [],
+   "voltage_V": 24,
+   "work_notes": "Works from 24 to 48 V; the lower end is filed. Touch sensing only on the touch version.",
+   "images": [
+    {
+     "url": "https://www.theo-hand.com/assets/views/Eco12/param-l.png",
+     "page": "https://www.theo-hand.com/hand/details/Eco12",
+     "kind": "product"
+    }
+   ]
+  },
+  {
+   "id": "seed_robotics_rh8d_adult_dexterous_hand_with_fingertip_force_sensors",
+   "vendor": "Seed Robotics",
+   "name": "RH8D Adult Dexterous Hand with Fingertip Force Sensors",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.seedrobotics.com/rh8d-adult-robot-hand",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "comm": 0
+   },
+   "flags": [],
+   "comm": "RS-485 UART, TTL, USB"
+  },
+  {
+   "id": "prensilia_mia_hand_industrial_mk2",
+   "vendor": "Prensilia",
+   "name": "Mia Hand Industrial Mk2",
+   "category": "adaptive",
+   "sources": [
+    {
+     "url": "https://www.prensilia.com/wp-content/uploads/2026/05/260324_SERIAL_UserManual_MK2_v1-0.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "grip_force_peak_N": 0,
+    "interface": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "supersedes": {
+    "mass_kg": "reviews/20261225_grippers_checked_spotcheck_flags.json",
+    "grip_force_peak_N": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   },
+   "mass_kg": 0.545,
+   "payload_kg": 2,
+   "grip_force_peak_N": 140,
+   "interface": "ISO 9409-1-50-4-M6",
+   "work_notes": "Mk2 user manual: grasp force 44 to 140 N; 2 kg is the cylindrical grasp, 12 kg hanging."
+  },
+  {
+   "id": "prensilia_mia_hand_r_d_mk2",
+   "vendor": "Prensilia",
+   "name": "Mia Hand R&D Mk2",
+   "category": "adaptive",
+   "sources": [
+    {
+     "url": "https://www.prensilia.com/wp-content/uploads/2026/05/260324_SERIAL_UserManual_MK2_v1-0.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "grip_force_peak_N": 0,
+    "interface": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "supersedes": {
+    "mass_kg": "reviews/20261225_grippers_checked_spotcheck_flags.json",
+    "grip_force_peak_N": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   },
+   "mass_kg": 0.545,
+   "payload_kg": 2,
+   "grip_force_peak_N": 140,
+   "interface": "ISO 9409-1-50-4-M6",
+   "work_notes": "Mk2 user manual: grasp force 44 to 140 N; 2 kg is the cylindrical grasp, 12 kg hanging."
+  },
+  {
+   "id": "dobot_mini_servo_gripper_for_magician_e6",
+   "vendor": "Dobot",
+   "name": "Mini Servo Gripper for Magician E6",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://static.rapidonline.com/pdf/01-4965_v1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "comm": 0,
+    "ip_rating": 0
+   },
+   "flags": [],
+   "voltage_V": 24,
+   "comm": "Digital I/O",
+   "ip_rating": "IP40"
+  },
+  {
+   "id": "dobot_mini_electric_servo_gripper",
+   "vendor": "Dobot",
+   "name": "Mini Electric Servo Gripper",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://static.rapidonline.com/pdf/70-0497m_v1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "comm": 0,
+    "ip_rating": 0
+   },
+   "flags": [],
+   "stroke_mm": 12,
+   "closing_time_s": 0.2,
+   "mass_kg": 0.3,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "comm": "Modbus RTU (RS485), digital I/O",
+   "ip_rating": "IP40",
+   "work_notes": "Dobot's own manual of the gripper (PGE-2). A shop lists 400 g with the mounting plate."
+  },
+  {
+   "id": "dh_robotics_pgea_100_40",
+   "vendor": "DH-Robotics",
+   "name": "PGEA-100-40",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://dh-robotics.eu/product/dh-robotics-pgea-100-40-o-electric-parallel-gripper/",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "closing_time_s": 0
+   },
+   "flags": [
+    "doubt:closing_time_s the same 0.5 s stands on every page of the series, and other sellers give 0.3 to 0.4 s"
+   ],
+   "mass_kg": 0.6,
+   "closing_time_s": 0.5
+  },
+  {
+   "id": "dh_robotics_pgea_15_26",
+   "vendor": "DH-Robotics",
+   "name": "PGEA-15-26",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://dh-robotics.eu/product/dh-robotics-pgea-15-26-o-electric-parallel-gripper/",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0
+   },
+   "flags": [
+    "doubt:closing_time_s the same 0.5 s stands on every page of the series, and other sellers give 0.3 to 0.4 s"
+   ],
+   "closing_time_s": 0.5
+  },
+  {
+   "id": "dh_robotics_pgea_50_26",
+   "vendor": "DH-Robotics",
+   "name": "PGEA-50-26",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://dh-robotics.eu/product/dh-robotics-pgea-50-26-w-electric-parallel-gripper/",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0
+   },
+   "flags": [
+    "doubt:closing_time_s the same 0.5 s stands on every page of the series, and other sellers give 0.3 to 0.4 s"
+   ],
+   "closing_time_s": 0.5
+  },
+  {
+   "id": "dh_robotics_pgea_50_40",
+   "vendor": "DH-Robotics",
+   "name": "PGEA-50-40",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://dh-robotics.eu/product/dh-robotics-pgea-50-40-o-electric-parallel-gripper/",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "closing_time_s": 0
+   },
+   "flags": [
+    "doubt:closing_time_s the same 0.5 s stands on every page of the series, and other sellers give 0.3 to 0.4 s"
+   ],
+   "closing_time_s": 0.5
+  },
+  {
+   "id": "piab_picobot_l",
+   "vendor": "Piab",
+   "name": "piCOBOT L",
+   "category": "vacuum",
+   "sources": [
+    {
+     "url": "https://www.piab.com/en-us/robot-and-cobot-gripping-solutions/cobots-and-robot-grippers/picobot-l-vacuum-gripper-unit/picobot-l",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "ip_rating": 0
+   },
+   "flags": [],
+   "ip_rating": "IP65"
+  },
+  {
+   "id": "schunk_egu_60_il_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 60-IL-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 120.0,
+   "grip_force_N": 1300.0,
+   "mass_kg": 2.9,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "IO-Link",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491550",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_hrdospkdpp5517po5jjjv32a48/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491550",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 60 mm and the two press with 325 to 1300 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_60_il_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 60-IL-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 120.0,
+   "grip_force_N": 650.0,
+   "mass_kg": 2.77,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "IO-Link",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491551",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_hrdospkdpp5517po5jjjv32a48/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491551",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 60 mm and the two press with 325 to 650 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_60_mb_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 60-MB-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 120.0,
+   "grip_force_N": 1300.0,
+   "mass_kg": 2.9,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "Modbus RTU",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491555",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_hrdospkdpp5517po5jjjv32a48/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491555",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 60 mm and the two press with 325 to 1300 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_60_mb_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 60-MB-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 120.0,
+   "grip_force_N": 650.0,
+   "mass_kg": 2.77,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "Modbus RTU",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491556",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_hrdospkdpp5517po5jjjv32a48/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491556",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 60 mm and the two press with 325 to 650 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_60_pn_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 60-PN-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 120.0,
+   "grip_force_N": 1300.0,
+   "mass_kg": 2.9,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "PROFINET",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491558",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_hrdospkdpp5517po5jjjv32a48/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491558",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 60 mm and the two press with 325 to 1300 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_60_pn_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 60-PN-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 120.0,
+   "grip_force_N": 650.0,
+   "mass_kg": 2.77,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "PROFINET",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491559",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_hrdospkdpp5517po5jjjv32a48/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491559",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 60 mm and the two press with 325 to 650 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_60_ei_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 60-EI-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 120.0,
+   "grip_force_N": 1300.0,
+   "mass_kg": 2.9,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "EtherNet/IP",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491560",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_hrdospkdpp5517po5jjjv32a48/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491560",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 60 mm and the two press with 325 to 1300 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_60_ei_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 60-EI-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 120.0,
+   "grip_force_N": 650.0,
+   "mass_kg": 2.77,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "EtherNet/IP",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491561",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_hrdospkdpp5517po5jjjv32a48/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491561",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 60 mm and the two press with 325 to 650 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_60_ec_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 60-EC-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 120.0,
+   "grip_force_N": 1300.0,
+   "mass_kg": 2.9,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "EtherCAT",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491564",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_hrdospkdpp5517po5jjjv32a48/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491564",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 60 mm and the two press with 325 to 1300 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_60_ec_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 60-EC-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 120.0,
+   "grip_force_N": 650.0,
+   "mass_kg": 2.77,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "EtherCAT",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491565",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_hrdospkdpp5517po5jjjv32a48/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491565",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 60 mm and the two press with 325 to 650 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_70_il_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 70-IL-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 140.0,
+   "grip_force_N": 1950.0,
+   "mass_kg": 4.52,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "IO-Link",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491567",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_qrs67s55391orev1fk4bnk2p3v/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491567",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 70 mm and the two press with 650 to 1950 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_70_il_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 70-IL-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 140.0,
+   "grip_force_N": 1300.0,
+   "mass_kg": 4.4,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "IO-Link",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491568",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_qrs67s55391orev1fk4bnk2p3v/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491568",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 70 mm and the two press with 650 to 1300 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_70_pn_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 70-PN-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 140.0,
+   "grip_force_N": 1950.0,
+   "mass_kg": 4.52,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "PROFINET",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491571",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_qrs67s55391orev1fk4bnk2p3v/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491571",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 70 mm and the two press with 650 to 1950 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_70_pn_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 70-PN-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 140.0,
+   "grip_force_N": 1300.0,
+   "mass_kg": 4.4,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "PROFINET",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491572",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_qrs67s55391orev1fk4bnk2p3v/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491572",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 70 mm and the two press with 650 to 1300 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_70_ei_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 70-EI-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 140.0,
+   "grip_force_N": 1950.0,
+   "mass_kg": 4.52,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "EtherNet/IP",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491575",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_qrs67s55391orev1fk4bnk2p3v/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491575",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 70 mm and the two press with 650 to 1950 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_70_ei_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 70-EI-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 140.0,
+   "grip_force_N": 1300.0,
+   "mass_kg": 4.4,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "EtherNet/IP",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491576",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_qrs67s55391orev1fk4bnk2p3v/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491576",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 70 mm and the two press with 650 to 1300 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_70_ec_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 70-EC-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 140.0,
+   "grip_force_N": 1950.0,
+   "mass_kg": 4.52,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "EtherCAT",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491577",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_qrs67s55391orev1fk4bnk2p3v/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491577",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 70 mm and the two press with 650 to 1950 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_70_ec_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 70-EC-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 140.0,
+   "grip_force_N": 1300.0,
+   "mass_kg": 4.4,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "EtherCAT",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491578",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_qrs67s55391orev1fk4bnk2p3v/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491578",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 70 mm and the two press with 650 to 1300 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_80_il_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 80-IL-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 160.0,
+   "grip_force_N": 4000.0,
+   "mass_kg": 7.72,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "IO-Link",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491583",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_s9ipic02q10jn9cklh50d1p27i/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491583",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 80 mm and the two press with 1000 to 4000 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_80_il_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 80-IL-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 160.0,
+   "grip_force_N": 2000.0,
+   "mass_kg": 7.58,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "IO-Link",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491584",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_s9ipic02q10jn9cklh50d1p27i/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491584",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 80 mm and the two press with 1000 to 2000 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_80_pn_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 80-PN-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 160.0,
+   "grip_force_N": 4000.0,
+   "mass_kg": 7.72,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "PROFINET",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491586",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_s9ipic02q10jn9cklh50d1p27i/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491586",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 80 mm and the two press with 1000 to 4000 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_80_pn_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 80-PN-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 160.0,
+   "grip_force_N": 2000.0,
+   "mass_kg": 7.58,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "PROFINET",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491587",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_s9ipic02q10jn9cklh50d1p27i/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491587",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 80 mm and the two press with 1000 to 2000 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_80_ei_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 80-EI-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 160.0,
+   "grip_force_N": 4000.0,
+   "mass_kg": 7.72,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "EtherNet/IP",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491588",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_s9ipic02q10jn9cklh50d1p27i/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491588",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 80 mm and the two press with 1000 to 4000 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_80_ei_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 80-EI-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 160.0,
+   "grip_force_N": 2000.0,
+   "mass_kg": 7.58,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "EtherNet/IP",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491589",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_s9ipic02q10jn9cklh50d1p27i/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491589",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 80 mm and the two press with 1000 to 2000 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_80_ec_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 80-EC-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 160.0,
+   "grip_force_N": 4000.0,
+   "mass_kg": 7.72,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "EtherCAT",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491590",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_s9ipic02q10jn9cklh50d1p27i/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491590",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 80 mm and the two press with 1000 to 4000 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egu_80_ec_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGU 80-EC-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGU",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 160.0,
+   "grip_force_N": 2000.0,
+   "mass_kg": 7.58,
+   "closing_time_s": 1.0,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP40 guide/jaws",
+   "comm": "EtherCAT",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491591",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_s9ipic02q10jn9cklh50d1p27i/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491591",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "A strong electric gripper with a long stroke. Each jaw moves 80 mm and the two press with 1000 to 2000 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_40_il_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 40-IL-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 83.0,
+   "grip_force_N": 150.0,
+   "mass_kg": 1.02,
+   "closing_time_s": 0.49,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "IO-Link",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491759",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_mjkal6msb53bbfc0b0fgt1b431/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491759",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 41.5 mm and the two press with 55 to 150 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_40_il_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 40-IL-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 83.0,
+   "grip_force_N": 150.0,
+   "mass_kg": 0.97,
+   "closing_time_s": 0.49,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "IO-Link",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491760",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_mjkal6msb53bbfc0b0fgt1b431/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491760",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 41.5 mm and the two press with 55 to 150 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_40_mb_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 40-MB-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 83.0,
+   "grip_force_N": 150.0,
+   "mass_kg": 1.02,
+   "closing_time_s": 0.49,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "Modbus RTU",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491762",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_mjkal6msb53bbfc0b0fgt1b431/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491762",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 41.5 mm and the two press with 55 to 150 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_40_mb_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 40-MB-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 83.0,
+   "grip_force_N": 150.0,
+   "mass_kg": 0.97,
+   "closing_time_s": 0.49,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "Modbus RTU",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491763",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_mjkal6msb53bbfc0b0fgt1b431/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491763",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 41.5 mm and the two press with 55 to 150 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_40_pn_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 40-PN-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 83.0,
+   "grip_force_N": 150.0,
+   "mass_kg": 1.02,
+   "closing_time_s": 0.49,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "PROFINET",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491765",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_mjkal6msb53bbfc0b0fgt1b431/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491765",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 41.5 mm and the two press with 55 to 150 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_40_pn_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 40-PN-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 83.0,
+   "grip_force_N": 150.0,
+   "mass_kg": 0.97,
+   "closing_time_s": 0.49,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "PROFINET",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491766",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_mjkal6msb53bbfc0b0fgt1b431/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491766",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 41.5 mm and the two press with 55 to 150 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_40_ei_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 40-EI-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 83.0,
+   "grip_force_N": 150.0,
+   "mass_kg": 1.02,
+   "closing_time_s": 0.49,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "EtherNet/IP",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491767",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_mjkal6msb53bbfc0b0fgt1b431/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491767",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 41.5 mm and the two press with 55 to 150 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_40_ei_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 40-EI-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 83.0,
+   "grip_force_N": 150.0,
+   "mass_kg": 0.97,
+   "closing_time_s": 0.49,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "EtherNet/IP",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491768",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_mjkal6msb53bbfc0b0fgt1b431/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491768",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 41.5 mm and the two press with 55 to 150 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_40_ec_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 40-EC-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 83.0,
+   "grip_force_N": 150.0,
+   "mass_kg": 1.02,
+   "closing_time_s": 0.49,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "EtherCAT",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491769",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_mjkal6msb53bbfc0b0fgt1b431/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491769",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 41.5 mm and the two press with 55 to 150 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_40_ec_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 40-EC-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 83.0,
+   "grip_force_N": 150.0,
+   "mass_kg": 0.97,
+   "closing_time_s": 0.49,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "EtherCAT",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491770",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_mjkal6msb53bbfc0b0fgt1b431/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491770",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 41.5 mm and the two press with 55 to 150 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_50_il_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 50-IL-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 103.0,
+   "grip_force_N": 300.0,
+   "mass_kg": 1.63,
+   "closing_time_s": 0.54,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "IO-Link",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491771",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_68nqb6u0ml6pvc244qbb10fb4r/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491771",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 51.5 mm and the two press with 150 to 300 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_50_il_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 50-IL-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 103.0,
+   "grip_force_N": 300.0,
+   "mass_kg": 1.59,
+   "closing_time_s": 0.54,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "IO-Link",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491772",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_68nqb6u0ml6pvc244qbb10fb4r/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491772",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 51.5 mm and the two press with 150 to 300 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_50_mb_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 50-MB-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 103.0,
+   "grip_force_N": 300.0,
+   "mass_kg": 1.63,
+   "closing_time_s": 0.54,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "Modbus RTU",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491774",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_68nqb6u0ml6pvc244qbb10fb4r/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491774",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 51.5 mm and the two press with 150 to 300 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_50_mb_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 50-MB-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 103.0,
+   "grip_force_N": 300.0,
+   "mass_kg": 1.59,
+   "closing_time_s": 0.54,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "Modbus RTU",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491775",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_68nqb6u0ml6pvc244qbb10fb4r/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491775",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 51.5 mm and the two press with 150 to 300 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_50_pn_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 50-PN-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 103.0,
+   "grip_force_N": 300.0,
+   "mass_kg": 1.63,
+   "closing_time_s": 0.54,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "PROFINET",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491776",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_68nqb6u0ml6pvc244qbb10fb4r/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491776",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 51.5 mm and the two press with 150 to 300 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_50_pn_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 50-PN-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 103.0,
+   "grip_force_N": 300.0,
+   "mass_kg": 1.59,
+   "closing_time_s": 0.54,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "PROFINET",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491777",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_68nqb6u0ml6pvc244qbb10fb4r/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491777",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 51.5 mm and the two press with 150 to 300 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_50_ei_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 50-EI-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 103.0,
+   "grip_force_N": 300.0,
+   "mass_kg": 1.63,
+   "closing_time_s": 0.54,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "EtherNet/IP",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491780",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_68nqb6u0ml6pvc244qbb10fb4r/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491780",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 51.5 mm and the two press with 150 to 300 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_50_ei_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 50-EI-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 103.0,
+   "grip_force_N": 300.0,
+   "mass_kg": 1.59,
+   "closing_time_s": 0.54,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "EtherNet/IP",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491781",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_68nqb6u0ml6pvc244qbb10fb4r/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491781",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 51.5 mm and the two press with 150 to 300 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_50_ec_m_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 50-EC-M-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 103.0,
+   "grip_force_N": 300.0,
+   "mass_kg": 1.63,
+   "closing_time_s": 0.54,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "EtherCAT",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491784",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_68nqb6u0ml6pvc244qbb10fb4r/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491784",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 51.5 mm and the two press with 150 to 300 N in total. A magnetic brake keeps most of the grip when the power fails. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "schunk_egk_50_ec_n_b",
+   "vendor": "SCHUNK",
+   "name": "EGK 50-EC-N-B",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "EGK",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 103.0,
+   "grip_force_N": 300.0,
+   "mass_kg": 1.59,
+   "closing_time_s": 0.54,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP67 electronics, IP20 guide/jaws",
+   "comm": "EtherCAT",
+   "n_fingers": 2,
+   "sources": [
+    {
+     "url": "https://schunk.com/us/en/p/000000000001491785",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "n_fingers": 0
+   },
+   "images": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/image/076200133045-Prod/image_68nqb6u0ml6pvc244qbb10fb4r/-FJPG-B1200",
+     "page": "https://schunk.com/us/en/p/000000000001491785",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:n_fingers",
+    "derived:stroke_mm",
+    "grip_force_is_maximum",
+    "closing_time_covers_half_stroke"
+   ],
+   "notes": "An electric gripper for small parts, with a gentle grip. Each jaw moves 51.5 mm and the two press with 150 to 300 N in total. This version has no magnetic brake. The maker shows one picture for all versions of this size. The closing time covers half of the stroke."
+  },
+  {
+   "id": "weiss_robotics_stg_200_085",
+   "vendor": "Weiss Robotics",
+   "name": "STG 200-085",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "family": "STG",
+   "country": "DE",
+   "price_route": "rfq",
+   "use": "industrial",
+   "stroke_mm": 85,
+   "grip_force_N": 200,
+   "payload_kg": 1.0,
+   "mass_kg": 2.6,
+   "repeatability_mm": 0.03,
+   "voltage_V": 24,
+   "ip_rating": "IP65",
+   "comm": "IO-Link V1.1 COM2",
+   "sensing": "Absolute position",
+   "sources": [
+    {
+     "url": "https://weiss-robotics.com/en/servo-electric/sterigrip-series/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "sensing": 0
+   },
+   "images": [
+    {
+     "url": "https://weiss-robotics.com/assets/images/t/STERIGRIP_200_085_tray_fingers-qfg2sabt1ag8hed.jpg",
+     "page": "https://weiss-robotics.com/en/servo-electric/sterigrip-series/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "notes": "A sealed electric gripper for sterile pharmacy work, the long-stroke one of three. Opens to 85 mm and grips with up to 200 N. It carries 1 kg by friction, or 4 kg when the fingers fit the part. It keeps holding if the power fails."
+  },
+  {
+   "id": "robotiq_powerpick_multi",
+   "vendor": "Robotiq",
+   "name": "PowerPick Multi",
+   "category": "vacuum",
+   "seller_role": "maker",
+   "family": "PowerPick",
+   "country": "CA",
+   "price_route": "rfq",
+   "use": "industrial",
+   "payload_kg": 30,
+   "mass_kg": 4.2,
+   "closing_time_s": 0.14,
+   "sources": [
+    {
+     "url": "https://robotiq.com/products/vacuum-grippers",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "closing_time_s": 0
+   },
+   "images": [
+    {
+     "url": "https://robotiq.com/hs-fs/hubfs/250219_Validation_03_Powerpick_Multi_4k_SansOmbre.png?width=3000&height=1688&name=250219_Validation_03_Powerpick_Multi_4k_SansOmbre.png",
+     "page": "https://robotiq.com/products/vacuum-grippers",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": "A vacuum gripper with rows of suction cups in two separate zones, made for stacking boxes on pallets. It lifts up to 30 kg and runs on compressed air."
+  },
+  {
+   "id": "seed_robotics_rh4d_manipulator",
+   "vendor": "Seed Robotics",
+   "name": "RH4D Manipulator",
+   "category": "dexterous_hand",
+   "seller_role": "maker",
+   "family": "RH4D",
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "rfq",
+   "use": "research",
+   "n_fingers": 3,
+   "dof": 4,
+   "joints": 11,
+   "payload_kg": 0.5,
+   "mass_kg": 0.25,
+   "voltage_V": 24,
+   "comm": "RS-485 UART, TTL, USB",
+   "interface": "ISO 9409-1-50 (adapter)",
+   "sensing": "position, speed, current, palm distance",
+   "price_orig": 1199,
+   "sources": [
+    {
+     "url": "https://www.seedrobotics.com/rh4d-advanced-manipulator",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.seedrobotics.com/ordering",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "voltage_V": 0,
+    "comm": 0,
+    "interface": 0,
+    "sensing": 0,
+    "price_orig": 1
+   },
+   "images": [
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/5db846da1bb60d0407fed0ac/1572452261767-49FR202U3ZINRA6ZT0ZH/Slice-RH4D-1.png",
+     "page": "https://www.seedrobotics.com/rh4d-advanced-manipulator",
+     "kind": "product"
+    },
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/5db846da1bb60d0407fed0ac/1572363914613-5UYIJB8S37QS5HG7FXYB/rh4d_rh2d.png",
+     "page": "https://www.seedrobotics.com/robot-hands-manipulators-introduction",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "read_from_image:n_fingers",
+    "price_is_starting_price"
+   ],
+   "notes": "A small three-finger hand with four motors, two of them in the wrist. The two long fingers share a tendon and settle around the shape of the object. It holds 0.5 kg in any direction and 2.5 kg hanging straight down. All motors sit inside the 250 g body.",
+   "work_notes": "9 to 24 V, upper end filed as for the other Seed hands. Price from EUR 1199 plus tax."
+  },
+  {
+   "id": "seed_robotics_rh2d_manipulator",
+   "vendor": "Seed Robotics",
+   "name": "RH2D Manipulator",
+   "category": "adaptive",
+   "seller_role": "maker",
+   "family": "RH2D",
+   "price_route": "rfq",
+   "use": "research",
+   "n_fingers": 3,
+   "dof": 2,
+   "joints": 10,
+   "payload_kg": 0.425,
+   "mass_kg": 0.175,
+   "sources": [
+    {
+     "url": "https://www.seedrobotics.com/robot-hands-manipulators-introduction",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "joints": 0,
+    "payload_kg": 0,
+    "mass_kg": 0
+   },
+   "images": [
+    {
+     "url": "https://images.squarespace-cdn.com/content/v1/5db846da1bb60d0407fed0ac/1572363914613-5UYIJB8S37QS5HG7FXYB/rh4d_rh2d.png",
+     "page": "https://www.seedrobotics.com/robot-hands-manipulators-introduction",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "read_from_image:n_fingers"
+   ],
+   "notes": "Seed Robotics' lightest gripper: three jointed fingers and only two motors in 175 g, for small robots. It can lift about two and a half times its own weight. The picture shows it on the right, holding a red ball."
+  },
+  {
+   "id": "elephant_robotics_mycobot_adaptive_gripper_280_series",
+   "vendor": "Elephant Robotics",
+   "name": "myCobot Adaptive Gripper (280 series)",
+   "category": "adaptive",
+   "seller_role": "maker",
+   "country": "CN",
+   "use": "research",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 25,
+   "payload_kg": 0.15,
+   "mass_kg": 0.1,
+   "repeatability_mm": 1,
+   "grip_force_N": 1.47,
+   "comm": "serial",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.1-ag.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 1,
+    "dof": 1,
+    "stroke_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "grip_force_N": 1,
+    "comm": 1
+   },
+   "images": [
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/resourse/2-serialproduct/%E8%87%AA%E9%80%82%E5%BA%94%E5%A4%B9%E7%88%AA.png",
+     "page": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.1-ag.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2022/11/%E8%87%AA%E9%80%82%E5%BA%94%E5%A4%B9%E7%88%AA1.png",
+     "page": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2022/10/%E8%87%AA%E9%80%82%E5%BA%94%E5%A4%B9%E7%88%AA2.png",
+     "page": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:stroke_mm",
+    "force_from_kilograms"
+   ],
+   "notes": "The small plastic gripper of Elephant Robotics' myCobot 280 desk arm, common in classrooms. It holds things 20 to 45 mm wide and up to 150 g. It weighs 100 g and clips on with Lego pins."
+  },
+  {
+   "id": "elephant_robotics_mycobot_parallel_gripper_280_series",
+   "vendor": "Elephant Robotics",
+   "name": "myCobot Parallel Gripper (280 series)",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "country": "CN",
+   "use": "research",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 20,
+   "mass_kg": 0.09,
+   "repeatability_mm": 1,
+   "grip_force_N": 0.78,
+   "comm": "serial",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "grip_force_N": 0,
+    "comm": 0
+   },
+   "images": [
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2023/03/mycobot280%E5%B9%B3%E8%A1%8C%E5%A4%B9%E7%88%AA_3-1.png",
+     "page": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2023/03/mycobot280%E5%B9%B3%E8%A1%8C%E5%A4%B9%E7%88%AA_1-1.png",
+     "page": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "upper_bound:stroke_mm",
+    "force_from_kilograms",
+    "doubt:grip_force_N the maker's older manual gives 150 g"
+   ],
+   "notes": "A light two-jaw gripper for the myCobot 280 and its sister desk arms. The jaws stay parallel and open to a little under 20 mm. It squeezes with the force of about 80 g and weighs 90 g."
+  },
+  {
+   "id": "elephant_robotics_mycobot_flexible_gripper_280_series",
+   "vendor": "Elephant Robotics",
+   "name": "myCobot Flexible Gripper (280 series)",
+   "category": "soft",
+   "seller_role": "maker",
+   "country": "CN",
+   "use": "research",
+   "n_fingers": 2,
+   "dof": 1,
+   "mass_kg": 0.1,
+   "repeatability_mm": 1,
+   "grip_force_N": 0.98,
+   "comm": "serial",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "grip_force_N": 0,
+    "comm": 0
+   },
+   "images": [
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2024/01/2.-myArmFlexible-Gripper_1.png",
+     "page": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2024/01/2.-myPalletizerFlexible-Gripper_1.png",
+     "page": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "force_from_kilograms"
+   ],
+   "notes": "A gripper with two soft, ribbed fingers that bend around odd shapes, for the myCobot 280 and its sister desk arms. One motor closes it with the force of about 100 g. It weighs 100 g."
+  },
+  {
+   "id": "elephant_robotics_mycobot_dexterous_hand_280_series",
+   "vendor": "Elephant Robotics",
+   "name": "myCobot Dexterous Hand (280 series)",
+   "category": "dexterous_hand",
+   "seller_role": "maker",
+   "country": "CN",
+   "use": "research",
+   "n_fingers": 5,
+   "joints": 14,
+   "grip_force_N": 0.98,
+   "comm": "serial",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "joints": 0,
+    "grip_force_N": 0,
+    "comm": 0
+   },
+   "images": [
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2023/03/mycobot-%E5%BC%A0%E8%A7%92%E5%BC%8F%E5%A4%B9%E7%88%AA_-2.png",
+     "page": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "force_from_kilograms",
+    "read_from_image:n_fingers"
+   ],
+   "notes": "A 3D-printed five-finger hand for the myCobot 280 desk arm. Its 14 joints open and close together to copy a simple human grasp, so it is a teaching aid more than a tool. It holds things 20 to 45 mm wide."
+  },
+  {
+   "id": "elephant_robotics_mygripper_f100s",
+   "vendor": "Elephant Robotics",
+   "name": "myGripper F100S",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "country": "CN",
+   "use": "research",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 100,
+   "payload_kg": 1.0,
+   "mass_kg": 0.34,
+   "repeatability_mm": 0.5,
+   "voltage_V": 24,
+   "comm": "Modbus RTU (RS485), digital I/O",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "comm": 0
+   },
+   "images": [
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2024/12/myCobot-Pro-%E5%8A%9B%E6%8E%A7%E5%A4%B9%E7%88%AA.png",
+     "page": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product"
+    },
+    {
+     "url": "https://static.elephantrobotics.com/wp-content/uploads/2024/12/myCobot-Pro-%E5%8A%9B%E6%8E%A7%E5%A4%B9%E7%88%AA3-1.png",
+     "page": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product"
+    }
+   ],
+   "flags": [],
+   "notes": "The stronger version of the F100 gripper for the myCobot 320, Pro 630 and Mercury arms. It carries 1 kg, twice as much, with the same 100 mm opening and 340 g weight. The squeeze can be set in steps; no force in newtons is given.",
+   "work_notes": "The maker lists F100 and F100S in one table and shows one set of pictures for both."
+  },
+  {
+   "id": "elephant_robotics_mycobot_pro_adaptive_gripper",
+   "vendor": "Elephant Robotics",
+   "name": "myCobot Pro Adaptive Gripper",
+   "category": "adaptive",
+   "seller_role": "maker",
+   "country": "CN",
+   "use": "research",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 90,
+   "payload_kg": 1.0,
+   "mass_kg": 0.35,
+   "repeatability_mm": 0.5,
+   "grip_force_N": 9.8,
+   "comm": "serial, digital I/O",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.4-ag.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 1,
+    "dof": 1,
+    "stroke_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "grip_force_N": 1,
+    "comm": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/resourse/2-serialproduct/2.7.10.4.png",
+     "page": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.4-ag.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/resourse/2-serialproduct/2.7.10.1.jpg",
+     "page": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.4-ag.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/resourse/2-serialproduct/2.7.10.2.jpg",
+     "page": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.4-ag.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "force_from_kilograms",
+    "discontinued_by_maker_site"
+   ],
+   "notes": "A two-finger gripper for the myCobot 320 and Pro 600 arms, opening to 90 mm and carrying 1 kg. The maker no longer sells it; the myGripper F100 took its place."
+  },
+  {
+   "id": "elephant_robotics_mycobot_pro_electric_parallel_gripper",
+   "vendor": "Elephant Robotics",
+   "name": "myCobot Pro Electric Parallel Gripper",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "maker": "DH-Robotics",
+   "country": "CN",
+   "use": "research",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 14,
+   "payload_kg": 0.1,
+   "mass_kg": 0.45,
+   "repeatability_mm": 0.02,
+   "grip_force_N": 5,
+   "voltage_V": 24,
+   "ip_rating": "IP40",
+   "comm": "RS485, digital I/O",
+   "sources": [
+    {
+     "url": "https://www.elephantrobotics.com/en/mycobot-accessories-grippers-en/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.2-GE.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 1,
+    "dof": 1,
+    "stroke_mm": 0,
+    "payload_kg": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "grip_force_N": 1,
+    "voltage_V": 1,
+    "ip_rating": 1,
+    "comm": 1
+   },
+   "images": [
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/resourse/2-serialproduct/gripper_pge_50.png",
+     "page": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.2-GE.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum"
+   ],
+   "notes": "A precise electric gripper for small parts, sold for the myCobot 320 and Pro 600 arms. Opens to 14 mm, pushes with 2 to 5 N and carries 0.1 kg. The manual shows it is the PGE-8-14 made by DH-Robotics."
+  },
+  {
+   "id": "elephant_robotics_mycobot_pro_flexible_electric_gripper",
+   "vendor": "Elephant Robotics",
+   "name": "myCobot Pro Flexible Electric Gripper",
+   "category": "soft",
+   "seller_role": "maker",
+   "country": "CN",
+   "use": "research",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 160,
+   "mass_kg": 0.3,
+   "repeatability_mm": 0.5,
+   "grip_force_N": 9.8,
+   "comm": "serial, digital I/O",
+   "sources": [
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.8-flexible_electric_gripper.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "grip_force_N": 0,
+    "comm": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/resourse/2-serialproduct/FlexibleElectricGripper/%E4%BA%A7%E5%93%81%E5%B1%95%E7%A4%BA1.jpg",
+     "page": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.8-flexible_electric_gripper.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/resourse/2-serialproduct/FlexibleElectricGripper/%E4%BA%A7%E5%93%81%E5%B1%95%E7%A4%BA2.jpg",
+     "page": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.8-flexible_electric_gripper.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "force_from_kilograms"
+   ],
+   "notes": "A two-finger gripper with soft, ribbed fingertips that wrap around the object, for the myCobot 320 arm. Opens to 160 mm and squeezes with the force of about 1 kg. It weighs 300 g."
+  },
+  {
+   "id": "elephant_robotics_mycobot_pro_flexible_gripper_pneumatic",
+   "vendor": "Elephant Robotics",
+   "name": "myCobot Pro Flexible Gripper (pneumatic)",
+   "category": "soft",
+   "seller_role": "maker",
+   "country": "CN",
+   "use": "research",
+   "stroke_mm": 100,
+   "mass_kg": 0.365,
+   "repeatability_mm": 0.5,
+   "grip_force_N": 5.9,
+   "comm": "digital I/O",
+   "sources": [
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.5-flexible_gripper.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stroke_mm": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "grip_force_N": 0,
+    "comm": 0
+   },
+   "images": [
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/resourse/2-serialproduct/2.7/2.7.3/IMG_0055.JPG",
+     "page": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.5-flexible_gripper.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://docs.elephantrobotics.com/docs/acc-en/resourse/2-serialproduct/2.7/2.7.3/IMG_0120.JPG",
+     "page": "https://docs.elephantrobotics.com/docs/acc-en/2-serialproduct/2.7-accessories/2.7.3%20grip/2.7.3.5-flexible_gripper.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "derived:stroke_mm",
+    "force_from_kilograms"
+   ],
+   "notes": "Soft air-driven fingers on a metal frame, for the myCobot 320 and Pro 600 arms. They hold things 36 to 136 mm wide: about 600 g when pinched and 1080 g when wrapped. It needs an air compressor."
+  },
+  {
+   "id": "dh_robotics_pgea_15_40",
+   "vendor": "DH-Robotics",
+   "name": "PGEA-15-40",
+   "category": "parallel_electric",
+   "seller_role": "maker",
+   "country": "CN",
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "price_route": "card",
+   "n_fingers": 2,
+   "dof": 1,
+   "stroke_mm": 40,
+   "grip_force_N": 15,
+   "payload_kg": 0.25,
+   "closing_time_s": 0.5,
+   "mass_kg": 0.6,
+   "repeatability_mm": 0.02,
+   "voltage_V": 24,
+   "ip_rating": "IP40",
+   "comm": "Modbus RTU (RS485), digital I/O",
+   "price_orig": 650,
+   "sources": [
+    {
+     "url": "https://dh-robotics.eu/product/dh-robotics-pgea-15-40-o-electric-parallel-gripper/",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_fingers": 0,
+    "dof": 0,
+    "stroke_mm": 0,
+    "grip_force_N": 0,
+    "payload_kg": 0,
+    "closing_time_s": 0,
+    "mass_kg": 0,
+    "repeatability_mm": 0,
+    "voltage_V": 0,
+    "ip_rating": 0,
+    "comm": 0,
+    "price_orig": 0
+   },
+   "images": [
+    {
+     "url": "https://dh-robotics.eu/wp-content/uploads/2026/05/DH-Robotics-PGEA-%E3%80%9015-26-W-O%E3%80%91%E3%80%9050-26-W-O%E3%80%91%E3%80%90100-26-O%E3%80%91-01-2.jpg",
+     "page": "https://dh-robotics.eu/product/dh-robotics-pgea-15-40-o-electric-parallel-gripper/",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "grip_force_is_maximum",
+    "doubt:closing_time_s the same 0.5 s stands on every page of the series, and other sellers give 0.3 to 0.4 s"
+   ],
+   "notes": "A slim electric two-jaw gripper from DH-Robotics. Opens to 40 mm, pushes with 6 to 15 N per jaw and carries 0.25 kg. It weighs 0.6 kg. Also sold with a brake that holds the jaws when the power is off."
+  }
+ ],
+ "corrections": [
+  "seed_robotics_rh6d_child_size_dexterous_hand: removed, the record carried no value",
+  "elephant_robotics_mygripper_h100: removed, the record carried no value",
+  "elephant_robotics_mygripper_f100: removed, the record carried no value",
+  "seeed_studio_rebot_arm_b601_rs_gripper_kit: removed, the record carried no value",
+  "dh_robotics_pgea_100_26: removed, the record carried no value",
+  "dh_robotics_pgea_15_10: removed, the record carried no value",
+  "dh_robotics_pghl_400_80: removed, the record carried no value",
+  "dh_robotics_pgia_140_80: removed, the record carried no value",
+  "Mia Hand (both): cut-off work notes completed",
+  "SCHUNK EGU and EGK (46 records): note and flag added, the maker measures closing time over half the stroke"
+ ],
+ "fills": true
+}

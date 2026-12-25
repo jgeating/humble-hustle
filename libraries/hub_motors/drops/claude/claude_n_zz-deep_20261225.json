@@ -1,0 +1,3815 @@
+{
+ "author": "claude-subagent (claude-opus-5-6)",
+ "drop": "claude_n_zz-deep_20261225",
+ "date": "2026-12-25",
+ "searched": [
+  "public scooter controller group archive (GitHub, firebl0od/Scooter_Knowledge): all 348,986 messages rebuilt and searched for resistance, inductance, flux, KV, stator width, winding, weight, torque and temperature",
+  "WebSearch, 46 standard and 3 extended queries: VESC and ODrive detection results of scooter and hoverboard hubs; theses and papers with winding data; Russian, French, German, Polish, Korean and Chinese owner forums; ferrofluid tests; makers of servo hub motors with published resistance",
+  "discourse.odriverobotics.com, community.simplefoc.com, pev.dev and forum.esk8.news: their own search, 18 queries, 21 threads read",
+  "vesc-project.com: 14 more threads",
+  "GitHub code search for motor configuration files; Openwheel, OneWheeledSkateboard, MESC and hoverboard firmware wiki",
+  "Aalborg University thesis, MPEI scooter motor paper, Polish Academy hub motor paper",
+  "3xmotion.com: 9 servo hub pages, 14 drawings, site map",
+  "amps-tech.com: hub catalogue of January 2026 and 11 product pages",
+  "roboticscenter.ai: Direct Drive Tech and Damiao",
+  "Damiao 2025 catalogue",
+  "eriksen.co.th 3438 and 3133",
+  "kroxne.com, escooterclinic.co.uk (Monorim), vxb.com, retail.uumotor.com HM motor",
+  "dewesoft.com: two bench tests of a scooter motor",
+  "Nucular motor table (publish.obsidian.md)"
+ ],
+ "blocked": [
+  "https://endless-sphere.com: bot check on every page",
+  "https://www.digikey.com/en/maker (Openwheel article): 403",
+  "https://www.mikrocontroller.net: 403",
+  "https://cenex.co.uk: 403",
+  "https://datasheets.globalspec.com: 403",
+  "https://goldenmotor.bike: 429",
+  "https://monorim.store: 429",
+  "https://shop.electrocraft.com: 429",
+  "https://www.switch-science.com: 429",
+  "https://rcdrone.top: 429",
+  "https://www.elektroda.pl: no answer",
+  "https://www.amps-tech.com pictures: 403 (pages and the catalogue open, some pages time out)",
+  "https://hansbuch.dk Fulling hub servo PDF: 404",
+  "https://mro.massey.ac.nz: no answer (skateboard hub thesis)"
+ ],
+ "leads": [
+  {
+   "name": "VESC firmware resistance readings may be a third too low",
+   "url": "https://vesc-project.com/node/3225",
+   "why_not_ingested": "Method, not a product: an owner measured 0.27 ohm per phase on a hoverboard motor with a power supply, while the controller of that time read 0.174 ohm, and traced it to a factor of 2/3 in the 2021 firmware. Older owner readings on file may need a second look."
+  },
+  {
+   "name": "Openwheel 10 inch hub motor",
+   "url": "https://github.com/bytesizedengineering/Openwheel",
+   "why_not_ingested": "Configuration file gives 72 mohm, 96.5 uH, 20.85 mWb per phase, 46 poles, 254 mm wheel, but the motor is not named; the article that may name it refuses us."
+  },
+  {
+   "name": "OneWheeledSkateboard hub motor",
+   "url": "https://github.com/Lauszus/OneWheeledSkateboard",
+   "why_not_ingested": "155.8 mohm, 450 uH, 33.8 mWb per phase in a configuration file; motor not named."
+  },
+  {
+   "name": "Hoverboard motor, 141 mohm, 299 uH, 19 mWb",
+   "url": "https://vesc-project.com/node/3250",
+   "why_not_ingested": "Per phase, about 20 rpm/V; make not named."
+  },
+  {
+   "name": "UU Motor HM 4000 to 8000 W, 60 mm magnets",
+   "url": "https://retail.uumotor.com/product/4000w-5000w-8000w-hm-tubeless-detached-rim-scooter-motor/",
+   "why_not_ingested": "11 inch, out of scope. A parts seller measured over 70 mohm between two phases."
+  },
+  {
+   "name": "Segway GT2 motor",
+   "url": "https://github.com/firebl0od/Scooter_Knowledge",
+   "why_not_ingested": "11 inch. An owner reads 21 to 22 mohm per phase and 24 rpm/V."
+  },
+  {
+   "name": "Blade 10 motor (Teverun / Blade)",
+   "url": "https://github.com/firebl0od/Scooter_Knowledge",
+   "why_not_ingested": "Owners give 85 mohm per phase, 35 mm stator on the 800 W and 50 mm on the 1200 W version, about 30 N·m rated; no product page found."
+  },
+  {
+   "name": "HM 1600 W and Rion motors",
+   "url": "https://github.com/firebl0od/Scooter_Knowledge",
+   "why_not_ingested": "132 and 50 mohm in one message, basis not stated, no product page."
+  },
+  {
+   "name": "1 kW 48 V scooter motor on a Dewesoft test bench",
+   "url": "https://dewesoft.com/blog/bldc-motor-stall-torque-testing",
+   "why_not_ingested": "Torque against speed measured from 50 to 600 rpm at Tallinn University of Technology, but the motor is not named."
+  },
+  {
+   "name": "Parallax 6.5 inch hub motor with encoder (27860)",
+   "url": "https://www.parallax.com/?p=16596",
+   "why_not_ingested": "Discontinued; the page now shows no data to us. A search excerpt gives 12 to 36 V, 8 lb and 240 lb load, no torque."
+  },
+  {
+   "name": "Damiao DM-H3510",
+   "url": "https://www.roboticscenter.ai/store/product/damiao-dm-h3510-hub-motor",
+   "why_not_ingested": "42 mm across, too small for this library: 0.18 N·m, 2.08 ohm and 1.1 mH between phases."
+  },
+  {
+   "name": "Mounting and size of the Direct Drive Tech M15 wheels",
+   "url": "https://www.roboticscenter.ai/store/product/direct-drive-tech-m1502d133-directdrive-motor",
+   "why_not_ingested": "Outer size, tire type, resistance and pole pairs are missing; the maker's manual was not found."
+  },
+  {
+   "name": "AMPS English hub catalogue 2025 and product drawings",
+   "url": "https://www.amps-tech.com/page-2961.html",
+   "why_not_ingested": "17 MB file not opened; may hold sizes and weights of the geared wheels."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "testers",
+   "queries": [
+    "VESC, ODrive and SimpleFOC forums",
+    "GitHub configuration files",
+    "scooter controller group archive, full text"
+   ],
+   "pages_read": 60,
+   "new_records": 3,
+   "new_fields": 17,
+   "saturated": false,
+   "notes": "Measured windings found for the Segway Zing E12, a Denver hoverboard and a 4 inch PEI hub. Still nothing for Dualtron, Nami, Kaabo or VSETT 10 inch motors beyond what is on file: owners post them as pictures."
+  },
+  {
+   "space": "measured scooter hubs",
+   "queries": [
+    "owner figures in seven languages",
+    "theses and papers"
+   ],
+   "pages_read": 25,
+   "new_records": 0,
+   "new_fields": 9,
+   "saturated": false,
+   "notes": "Stator widths of five scooter motors come from owners' words, not from a caliper reading. Forums in German, French, Russian, Polish, Korean and Chinese gave no winding figure for a named 10 inch motor."
+  },
+  {
+   "space": "makers-asia",
+   "queries": [
+    "servo hub motors with published resistance",
+    "3X Motion",
+    "AMPS",
+    "Direct Drive Tech",
+    "Damiao",
+    "Eriksen"
+   ],
+   "pages_read": 45,
+   "new_records": 35,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "3X Motion publishes resistance, inductance and torque per amp for 8 of its 9 robot wheels. None has an air tire."
+  },
+  {
+   "space": "makers-west",
+   "queries": [
+    "ElectroCraft MPW140H"
+   ],
+   "pages_read": 0,
+   "new_records": 2,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Search excerpts only; the site refuses us."
+  },
+  {
+   "space": "shops",
+   "queries": [
+    "Monorim",
+    "Teverun Fighter",
+    "VXB"
+   ],
+   "pages_read": 12,
+   "new_records": 6,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": ""
+  }
+ ],
+ "records": [
+  {
+   "id": "ninebot_zing_e12",
+   "vendor": "Segway-Ninebot",
+   "name": "eKickScooter Zing E12 rear motor",
+   "category": "unknown",
+   "family": "Zing",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "tire": "8 inch tubeless tire (the maker does not say if it holds air)",
+   "Kt_basis": "peak",
+   "sensor": "none: the motor has no Hall sensors",
+   "temp_sensor": null,
+   "specs_extra": [
+    {
+     "key": "phase_resistance_measured",
+     "value": 136.3,
+     "unit": "mohm",
+     "basis": "per phase, read by the owner's motor controller",
+     "src": 0
+    },
+    {
+     "key": "phase_inductance_measured",
+     "value": "352-365",
+     "unit": "uH",
+     "basis": "per phase, read by the owner's motor controller",
+     "src": 0
+    },
+    {
+     "key": "flux_linkage_measured",
+     "value": "12.34-12.47",
+     "unit": "mWb",
+     "basis": "owner's motor controller",
+     "src": 0
+    },
+    {
+     "key": "unloaded_speed",
+     "value": 9391,
+     "unit": "electrical rpm",
+     "basis": "24.3 V battery, wheel off the ground: 626 rpm at the wheel, 24 km/h",
+     "src": 0
+    },
+    {
+     "key": "stall_heat",
+     "value": 184,
+     "unit": "W",
+     "basis": "worked out by the owner at 30 A motor current and 8.3 N·m",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [
+    "measured_by_owner",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "midpoint_of_range:L_ll_uH",
+    "drive_not_stated_by_seller",
+    "derived:Kt_Nm_A"
+   ],
+   "notes": "The rear wheel motor of a Segway scooter for children, measured by an owner who fitted his own motor controller. He read 0.136 ohm per phase, so 0.273 ohm between two wires, and confirmed the 30 poles from the wheel speed. It has no Hall sensors, so the rider has to push off first.",
+   "work_notes": "R 0.1363 x 2, L middle of 352 to 365 uH x 2. Basis per phase: the owner's heat formula is 1.5 I2 R. Flux 12.4 mWb would give 29.6 rpm/V, the unloaded run 25.8 rpm/V at battery voltage; KV left empty for that reason.",
+   "nominal_in": 8,
+   "P_rated_W": 150,
+   "V_nom": 21.6,
+   "R_ll_mohm": 272.6,
+   "L_ll_uH": 717,
+   "pole_pairs": 15,
+   "Kt_Nm_A": 0.278,
+   "sources": [
+    {
+     "url": "https://github.com/MAVProxyUser/SegwayNinebotE12ScooterRevival",
+     "kind": "review",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0,
+    "pole_pairs": 0,
+    "Kt_Nm_A": 0
+   }
+  },
+  {
+   "id": "denver_hbo_6620",
+   "vendor": "Denver",
+   "name": "HBO-6620 hoverboard wheel motor",
+   "category": "solid",
+   "country": "DK",
+   "seller_role": "reseller",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "unknown",
+   "tire": "solid 6.5 inch tire",
+   "sensor": "Hall, 90 counts per turn",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_motor_0",
+     "value": 246,
+     "unit": "mohm",
+     "basis": "per phase, ODrive calibration",
+     "src": 0
+    },
+    {
+     "key": "phase_resistance_motor_1",
+     "value": 244,
+     "unit": "mohm",
+     "basis": "per phase, ODrive calibration",
+     "src": 0
+    },
+    {
+     "key": "phase_inductance_motor_0",
+     "value": 408,
+     "unit": "uH",
+     "basis": "per phase, ODrive calibration",
+     "src": 0
+    },
+    {
+     "key": "phase_inductance_motor_1",
+     "value": 401,
+     "unit": "uH",
+     "basis": "per phase, ODrive calibration",
+     "src": 0
+    },
+    {
+     "key": "back_emf_test",
+     "value": "6.96 V at 23.92 Hz",
+     "unit": "",
+     "basis": "spun with a drill, called peak to peak in the text and amplitude in the table",
+     "src": 0
+    },
+    {
+     "key": "torque_constant_calculated",
+     "value": "0.303 and 0.305",
+     "unit": "N·m/A",
+     "basis": "per peak phase amp, worked out in the thesis from the drill test",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [
+    "measured_by_university",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "mean_of_two_motors",
+    "maker_unknown",
+    "measured_value_not_filed:KV"
+   ],
+   "notes": "The two wheels of a hoverboard sold by Denver, measured for a master's thesis at Aalborg University: 0.245 ohm per phase, so 0.49 ohm between two wires, 27 slots and 30 magnets. The two motors differ by about one percent. The thesis also gives a torque constant, but its voltage reading may be off by a factor of two, so it is left out here.",
+   "work_notes": "R mean 0.245 x 2, L mean 0.4045 x 2. If the 6.96 V is the amplitude, KV is 13.7 rpm/V; if peak to peak, 27.5 rpm/V. 13.7 fits other hoverboard wheels better at this resistance. Diameter from the 0.0825 m wheel radius (the text elsewhere says 168 cm, a slip).",
+   "nominal_in": 6.5,
+   "OD_mm": 165,
+   "R_ll_mohm": 490,
+   "L_ll_uH": 809,
+   "pole_pairs": 15,
+   "slots": 27,
+   "sources": [
+    {
+     "url": "https://projekter.aau.dk/projekter/files/719341651/EMSD4_Masters_Thesis.pdf",
+     "kind": "review",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 0,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0,
+    "pole_pairs": 0,
+    "slots": 0
+   }
+  },
+  {
+   "id": "pei_phub_29a",
+   "vendor": "PEI Scooter",
+   "name": "phub-29a 4 inch",
+   "category": "unknown",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "unknown",
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "sensor": "Hall",
+   "specs_extra": [
+    {
+     "key": "phase_resistance_measured",
+     "value": "204.3 and 208.3",
+     "unit": "mohm",
+     "basis": "per phase, ODrive calibration, two owners in one thread",
+     "src": 0
+    },
+    {
+     "key": "phase_inductance_measured",
+     "value": "217.3 and 217.8",
+     "unit": "uH",
+     "basis": "per phase, ODrive calibration, two owners",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [
+    "measured_by_owner",
+    "from_phase_value:R_ll_mohm",
+    "from_phase_value:L_ll_uH",
+    "mean_of_two_motors",
+    "doubt:pole_pairs the owner who set it says he is not sure",
+    "drive_not_stated_by_seller"
+   ],
+   "notes": "A small 4 inch scooter wheel motor with an axle on both sides. Two owners ran the same calibration on it and got nearly the same winding: about 0.41 ohm between two wires. Owners warn that many look-alikes with other windings are sold.",
+   "work_notes": "R mean 206.3 x 2, L mean 217.5 x 2. The seller's own listing was not opened.",
+   "nominal_in": 4,
+   "R_ll_mohm": 412.6,
+   "L_ll_uH": 435,
+   "pole_pairs": 20,
+   "sources": [
+    {
+     "url": "https://discourse.odriverobotics.com/t/odrive-scooter-hub-motor-tuning/1012",
+     "kind": "forum",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0,
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "monorim_500w_xiaomi",
+   "vendor": "Monorim",
+   "name": "500 W 48 V motor for Xiaomi scooters",
+   "category": "solid",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "ip": "IP67",
+   "price_route": "card",
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "tire": "solid 9.8 inch tire on its own rim",
+   "specs_extra": [
+    {
+     "key": "listed_shop_weight",
+     "value": 4.8,
+     "unit": "kg",
+     "basis": "weight field of the shop, probably with packing",
+     "src": 0
+    },
+    {
+     "key": "voltage_range",
+     "value": "36-72",
+     "unit": "V",
+     "basis": "second shop",
+     "src": 2
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.kroxne.com/9388-large_default/48v-500w-ip67-high-torque-motor-for-xiaomi-m365-1s-pro2-and-m365-pro.jpg",
+     "page": "https://www.kroxne.com/en/53-48v-500w-ip67-high-torque-motor-for-xiaomi-m365-1s-pro2-and-m365-pro.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "KV_from_owners_list",
+    "drive_not_stated_by_seller",
+    "price_includes_vat"
+   ],
+   "notes": "A widely sold upgrade motor for Xiaomi scooters. It also runs on the original 36 V battery. Owners give 17.3 rpm per volt, lower than the 18.6 and 21.7 of the Xiaomi motors it replaces, so it pulls harder per amp and spins slower on the same battery.",
+   "work_notes": "KV is from a list posted by a member of a scooter controller group; how it was measured is not said.",
+   "P_rated_W": 500,
+   "V_nom": 48,
+   "KV": 17.34,
+   "price_orig": 138.0,
+   "sources": [
+    {
+     "url": "https://www.kroxne.com/en/53-48v-500w-ip67-high-torque-motor-for-xiaomi-m365-1s-pro2-and-m365-pro.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://escooterclinic.co.uk/en/products/upgraded-48v-500w-motor-for-xiaomi-m365-pro-3898",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "KV": 1,
+    "price_orig": 0
+   }
+  },
+  {
+   "id": "monorim_500w_ninebot_max",
+   "vendor": "Monorim",
+   "name": "500 W 48 V motor for Ninebot Max",
+   "category": "solid",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "ip": "IP67",
+   "price_route": "card",
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "tire": "solid 10 inch tire on its own rim",
+   "specs_extra": [
+    {
+     "key": "listed_shop_weight",
+     "value": 4.8,
+     "unit": "kg",
+     "basis": "weight field of the shop, probably with packing",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.kroxne.com/2883-large_default/48v-500w-ip67-high-torque-motor-for-ninebot-max-series-electric-scooters.jpg",
+     "page": "https://www.kroxne.com/en/183-48v-500w-ip67-high-torque-motor-for-ninebot-max-series-electric-scooters.html",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "drive_not_stated_by_seller",
+    "price_includes_vat"
+   ],
+   "notes": "A stronger replacement for the Ninebot Max G30 motor, on a solid 10 inch tire. The shop says it runs on the original battery and electronics. No torque, speed or winding data is published.",
+   "nominal_in": 10,
+   "P_rated_W": 500,
+   "V_nom": 48,
+   "price_orig": 158.0,
+   "sources": [
+    {
+     "url": "https://www.kroxne.com/en/183-48v-500w-ip67-high-torque-motor-for-ninebot-max-series-electric-scooters.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "price_orig": 0
+   }
+  },
+  {
+   "id": "teverun_fighter_10",
+   "vendor": "Teverun",
+   "name": "Fighter 10 / 10+ motor 60V 3000W",
+   "category": "unknown",
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "specs_extra": [
+    {
+     "key": "listed_power",
+     "value": 3000,
+     "unit": "W",
+     "basis": "shop title, not said whether rated or peak",
+     "src": 0
+    }
+   ],
+   "images": [],
+   "flags": [
+    "from_search_excerpt",
+    "drive_not_stated_by_seller",
+    "doubt:mass_kg not said whether with tire"
+   ],
+   "notes": "The 60 V wheel motor of the two-motor Teverun Fighter 10 and 10+. The shop lists 3000 W and 5.5 kg. No torque or winding data is given.",
+   "nominal_in": 10,
+   "V_nom": 60,
+   "mass_kg": 5.5,
+   "price_orig": 299.9,
+   "sources": [
+    {
+     "url": "https://www.wee-bot.com/en/products/moteur-60v-pour-trottinette-electrique-teverun-fighter-10-et-10",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "mass_kg": 0,
+    "price_orig": 0
+   }
+  },
+  {
+   "id": "3x_motion_4_7in_3nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 4.7 inch 3 N·m",
+   "category": "solid",
+   "family": "Servo Hub Motor",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "tire": "rubber (40 mm wide) or polyurethane (37 mm wide)",
+   "axle": "20 mm, two flats 14.4 mm apart, 40 mm long",
+   "Kt_basis": null,
+   "sensor": "magnetic encoder, 1024 or 4096 lines, or 14-bit absolute (MT6816)",
+   "temp_sensor": "NTC 10k, B 3435 (MF52D 103F3435)",
+   "cooling": "closed, cools itself",
+   "ip": "IP54",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 31,
+     "unit": "V per 1000 rpm",
+     "basis": "plus or minus 10 percent; not said whether peak or rms",
+     "src": 0
+    },
+    {
+     "key": "body_width",
+     "value": 60,
+     "unit": "mm",
+     "basis": "motor body over the covers",
+     "src": 1
+    },
+    {
+     "key": "noise",
+     "value": 55,
+     "unit": "dB",
+     "basis": "at most, at 30 cm",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733884003.jpg",
+     "page": "https://3xmotion.com/product/showproduct.php?lang=en&id=898",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733885903626256.png",
+     "kind": "drawing"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733886065302119.png",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_mm",
+    "basis_not_stated:Kt_Nm_A",
+    "mass_is_a_maximum",
+    "picture_is_of_the_series",
+    "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
+    "basis_not_stated:R_ll_mohm",
+    "tolerance_7_percent:R_ll_mohm",
+    "doubt:nominal_in sold as 4.7 inch, but the drawing shows 138 mm, the same as the 5.5 inch wheel"
+   ],
+   "notes": "A 24 V robot wheel on a one-sided axle, with its encoder and a temperature sensor inside. The maker publishes winding resistance, inductance and torque per amp, which is rare for a hub motor.",
+   "price_route": "rfq",
+   "work_notes": "Direct drive read from the pole count and the page offering a gearbox only as an option. Torque per amp equals rated torque over rated current.",
+   "nominal_in": 4.7,
+   "OD_mm": 138,
+   "width_mm": 40,
+   "axle_mm": 20,
+   "V_nom": 24,
+   "P_rated_W": 110,
+   "T_rated_Nm": 3,
+   "T_peak_Nm": 7.4,
+   "rpm_rated": 350,
+   "rpm_noload": 600,
+   "I_rated_A": 8,
+   "I_peak_A": 22,
+   "Kt_Nm_A": 0.375,
+   "pole_pairs": 10,
+   "load_kg": 100,
+   "mass_kg": 2,
+   "R_ll_mohm": 422,
+   "L_ll_uH": 1564,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=898",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733885903626256.png",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_Nm_A": 0,
+    "pole_pairs": 0,
+    "load_kg": 0,
+    "mass_kg": 0,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0
+   }
+  },
+  {
+   "id": "3x_motion_5_5in_3nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 5.5 inch 3 N·m",
+   "category": "solid",
+   "family": "Servo Hub Motor",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "tire": "rubber (40 mm wide) or polyurethane (37 mm wide)",
+   "axle": "20 mm, two flats 14.4 mm apart, 40 mm long",
+   "Kt_basis": null,
+   "sensor": "magnetic encoder, 1024 or 4096 lines, or 14-bit absolute (MT6816)",
+   "temp_sensor": "NTC 10k, B 3435 (MF52D 103F3435)",
+   "cooling": "closed, cools itself",
+   "ip": "IP54",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 31,
+     "unit": "V per 1000 rpm",
+     "basis": "plus or minus 10 percent; not said whether peak or rms",
+     "src": 0
+    },
+    {
+     "key": "body_width",
+     "value": 60,
+     "unit": "mm",
+     "basis": "motor body over the covers",
+     "src": 1
+    },
+    {
+     "key": "noise",
+     "value": 55,
+     "unit": "dB",
+     "basis": "at most, at 30 cm",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733884003.jpg",
+     "page": "https://3xmotion.com/product/showproduct.php?lang=en&id=899",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733886337177409.png",
+     "kind": "drawing"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733886370784191.png",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_mm",
+    "basis_not_stated:Kt_Nm_A",
+    "mass_is_a_maximum",
+    "picture_is_of_the_series",
+    "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
+    "basis_not_stated:R_ll_mohm",
+    "tolerance_7_percent:R_ll_mohm"
+   ],
+   "notes": "A 24 V robot wheel on a one-sided axle, with its encoder and a temperature sensor inside. The maker publishes winding resistance, inductance and torque per amp, which is rare for a hub motor.",
+   "price_route": "rfq",
+   "work_notes": "Direct drive read from the pole count and the page offering a gearbox only as an option. Torque per amp equals rated torque over rated current.",
+   "nominal_in": 5.5,
+   "OD_mm": 138,
+   "width_mm": 40,
+   "axle_mm": 20,
+   "V_nom": 24,
+   "P_rated_W": 110,
+   "T_rated_Nm": 3,
+   "T_peak_Nm": 7.4,
+   "rpm_rated": 350,
+   "rpm_noload": 600,
+   "I_rated_A": 8,
+   "I_peak_A": 22,
+   "Kt_Nm_A": 0.375,
+   "pole_pairs": 10,
+   "load_kg": 100,
+   "mass_kg": 2,
+   "R_ll_mohm": 422,
+   "L_ll_uH": 1564,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=899",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733886337177409.png",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_Nm_A": 0,
+    "pole_pairs": 0,
+    "load_kg": 0,
+    "mass_kg": 0,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0
+   }
+  },
+  {
+   "id": "3x_motion_5_5in_4_5nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 5.5 inch 4.5 N·m",
+   "category": "solid",
+   "family": "Servo Hub Motor",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "tire": "rubber",
+   "axle": "20 mm, two flats 14.4 mm apart, 40 mm long",
+   "Kt_basis": null,
+   "sensor": "magnetic encoder, 1024 or 4096 lines, or 14-bit absolute (MT6816)",
+   "temp_sensor": "NTC 10k, B 3435 (MF52D 103F3435)",
+   "cooling": "closed, cools itself",
+   "ip": "IP54",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 34.5,
+     "unit": "V per 1000 rpm",
+     "basis": "plus or minus 10 percent; not said whether peak or rms",
+     "src": 0
+    },
+    {
+     "key": "body_width",
+     "value": 72,
+     "unit": "mm",
+     "basis": "motor body over the covers",
+     "src": 1
+    },
+    {
+     "key": "noise",
+     "value": 55,
+     "unit": "dB",
+     "basis": "at most, at 30 cm",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733884003.jpg",
+     "page": "https://3xmotion.com/product/showproduct.php?lang=en&id=900",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733886617549329.png",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_mm",
+    "basis_not_stated:Kt_Nm_A",
+    "mass_is_a_maximum",
+    "picture_is_of_the_series",
+    "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs"
+   ],
+   "notes": "A low-speed 24 V robot wheel on a one-sided axle. The maker has not published its winding resistance yet.",
+   "price_route": "rfq",
+   "work_notes": "Direct drive read from the pole count and the page offering a gearbox only as an option. Torque per amp equals rated torque over rated current.",
+   "nominal_in": 5.5,
+   "OD_mm": 138,
+   "width_mm": 52,
+   "axle_mm": 20,
+   "V_nom": 24,
+   "P_rated_W": 94,
+   "T_rated_Nm": 4.5,
+   "T_peak_Nm": 9,
+   "rpm_rated": 200,
+   "rpm_noload": 300,
+   "I_rated_A": 9.3,
+   "I_peak_A": 19.5,
+   "Kt_Nm_A": 0.484,
+   "pole_pairs": 10,
+   "load_kg": 100,
+   "mass_kg": 2.7,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=900",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733886617549329.png",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_Nm_A": 0,
+    "pole_pairs": 0,
+    "load_kg": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "id": "3x_motion_5_5in_8nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 5.5 inch 8 N·m",
+   "category": "solid",
+   "family": "Servo Hub Motor",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "tire": "polyurethane, hardness 75A",
+   "axle": "20 mm, two flats 14.4 mm apart, 40 mm long",
+   "Kt_basis": null,
+   "sensor": "magnetic encoder, 1024 or 4096 lines, or 14-bit absolute (MT6816)",
+   "temp_sensor": "NTC 10k, B 3435 (MF52D 103F3435)",
+   "cooling": "closed, cools itself",
+   "ip": "IP54",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 48.5,
+     "unit": "V per 1000 rpm",
+     "basis": "plus or minus 10 percent; not said whether peak or rms",
+     "src": 0
+    },
+    {
+     "key": "body_width",
+     "value": 90,
+     "unit": "mm",
+     "basis": "motor body over the covers",
+     "src": 1
+    },
+    {
+     "key": "noise",
+     "value": 55,
+     "unit": "dB",
+     "basis": "at most, at 30 cm",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733884003.jpg",
+     "page": "https://3xmotion.com/product/showproduct.php?lang=en&id=901",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733887977539268.png",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_mm",
+    "basis_not_stated:Kt_Nm_A",
+    "mass_is_a_maximum",
+    "picture_is_of_the_series",
+    "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
+    "basis_not_stated:R_ll_mohm",
+    "tolerance_7_percent:R_ll_mohm"
+   ],
+   "notes": "A 24 V robot wheel on a one-sided axle, with its encoder and a temperature sensor inside. The maker publishes winding resistance, inductance and torque per amp, which is rare for a hub motor.",
+   "price_route": "rfq",
+   "work_notes": "Direct drive read from the pole count and the page offering a gearbox only as an option. Torque per amp equals rated torque over rated current.",
+   "nominal_in": 5.5,
+   "OD_mm": 140,
+   "width_mm": 60,
+   "axle_mm": 20,
+   "V_nom": 24,
+   "P_rated_W": 168,
+   "T_rated_Nm": 8,
+   "T_peak_Nm": 23,
+   "rpm_rated": 200,
+   "rpm_noload": 300,
+   "I_rated_A": 11.6,
+   "I_peak_A": 33.5,
+   "Kt_Nm_A": 0.69,
+   "pole_pairs": 15,
+   "load_kg": 100,
+   "mass_kg": 4.1,
+   "R_ll_mohm": 109,
+   "L_ll_uH": 358,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=901",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733887977539268.png",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_Nm_A": 0,
+    "pole_pairs": 0,
+    "load_kg": 0,
+    "mass_kg": 0,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0
+   }
+  },
+  {
+   "id": "3x_motion_5in_6nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 5 inch 6 N·m",
+   "category": "solid",
+   "family": "Servo Hub Motor",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "tire": "polyurethane, hardness 75A",
+   "axle": "20 mm, two flats 14.4 mm apart, 40 mm long",
+   "Kt_basis": null,
+   "sensor": "magnetic encoder, 1024 or 4096 lines, or 14-bit absolute (MT6816)",
+   "temp_sensor": "NTC 10k, B 3435 (MF52D 103F3435)",
+   "cooling": "closed, cools itself",
+   "ip": "IP54",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 34.5,
+     "unit": "V per 1000 rpm",
+     "basis": "plus or minus 10 percent; not said whether peak or rms",
+     "src": 0
+    },
+    {
+     "key": "body_width",
+     "value": 72,
+     "unit": "mm",
+     "basis": "motor body over the covers",
+     "src": 1
+    },
+    {
+     "key": "noise",
+     "value": 55,
+     "unit": "dB",
+     "basis": "at most, at 30 cm",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733884003.jpg",
+     "page": "https://3xmotion.com/product/showproduct.php?lang=en&id=902",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733888886264815.png",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_mm",
+    "basis_not_stated:Kt_Nm_A",
+    "mass_is_a_maximum",
+    "picture_is_of_the_series",
+    "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
+    "basis_not_stated:R_ll_mohm",
+    "tolerance_7_percent:R_ll_mohm"
+   ],
+   "notes": "A 24 V robot wheel on a one-sided axle, with its encoder and a temperature sensor inside. The maker publishes winding resistance, inductance and torque per amp, which is rare for a hub motor.",
+   "price_route": "rfq",
+   "work_notes": "Direct drive read from the pole count and the page offering a gearbox only as an option. Torque per amp equals rated torque over rated current.",
+   "nominal_in": 5,
+   "OD_mm": 130,
+   "width_mm": 49,
+   "axle_mm": 20,
+   "V_nom": 24,
+   "P_rated_W": 126,
+   "T_rated_Nm": 6,
+   "T_peak_Nm": 9,
+   "rpm_rated": 200,
+   "rpm_noload": 300,
+   "I_rated_A": 12.4,
+   "I_peak_A": 19.5,
+   "Kt_Nm_A": 0.484,
+   "pole_pairs": 10,
+   "load_kg": 100,
+   "mass_kg": 2.7,
+   "R_ll_mohm": 507,
+   "L_ll_uH": 1721,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=902",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733888886264815.png",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_Nm_A": 0,
+    "pole_pairs": 0,
+    "load_kg": 0,
+    "mass_kg": 0,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0
+   }
+  },
+  {
+   "id": "3x_motion_6_5in_5nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 6.5 inch 5 N·m",
+   "category": "solid",
+   "family": "Servo Hub Motor",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "tire": "rubber (44 mm wide) or polyurethane (35 mm wide)",
+   "axle": "16 mm, one flat to 13.2 mm, 50 mm long",
+   "Kt_basis": null,
+   "sensor": "magnetic encoder, 1024 or 4096 lines, or 14-bit absolute (MT6816)",
+   "temp_sensor": "NTC 10k, B 3435 (MF52D 103F3435)",
+   "cooling": "closed, cools itself",
+   "ip": "IP54",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 57,
+     "unit": "V per 1000 rpm",
+     "basis": "plus or minus 10 percent; not said whether peak or rms",
+     "src": 0
+    },
+    {
+     "key": "body_width",
+     "value": 58,
+     "unit": "mm",
+     "basis": "motor body over the covers",
+     "src": 1
+    },
+    {
+     "key": "noise",
+     "value": 55,
+     "unit": "dB",
+     "basis": "at most, at 30 cm",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733884003.jpg",
+     "page": "https://3xmotion.com/product/showproduct.php?lang=en&id=903",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733889093488475.png",
+     "kind": "drawing"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733889126316503.png",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_mm",
+    "basis_not_stated:Kt_Nm_A",
+    "mass_is_a_maximum",
+    "picture_is_of_the_series",
+    "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
+    "basis_not_stated:R_ll_mohm",
+    "tolerance_7_percent:R_ll_mohm"
+   ],
+   "notes": "A 24 V robot wheel on a one-sided axle, with its encoder and a temperature sensor inside. The maker publishes winding resistance, inductance and torque per amp, which is rare for a hub motor.",
+   "price_route": "rfq",
+   "work_notes": "Direct drive read from the pole count and the page offering a gearbox only as an option. Torque per amp equals rated torque over rated current.",
+   "nominal_in": 6.5,
+   "OD_mm": 170,
+   "width_mm": 44,
+   "axle_mm": 16,
+   "V_nom": 24,
+   "P_rated_W": 105,
+   "T_rated_Nm": 5,
+   "T_peak_Nm": 10,
+   "rpm_rated": 200,
+   "rpm_noload": 250,
+   "I_rated_A": 7.4,
+   "I_peak_A": 15.5,
+   "Kt_Nm_A": 0.676,
+   "pole_pairs": 15,
+   "load_kg": 80,
+   "mass_kg": 2.8,
+   "R_ll_mohm": 238,
+   "L_ll_uH": 1588,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=903",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733889093488475.png",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_Nm_A": 0,
+    "pole_pairs": 0,
+    "load_kg": 0,
+    "mass_kg": 0,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0
+   }
+  },
+  {
+   "id": "3x_motion_6_5in_8nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 6.5 inch 8 N·m",
+   "category": "solid",
+   "family": "Servo Hub Motor",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "tire": "rubber (47 mm wide) or polyurethane (42 mm wide)",
+   "axle": "16 mm, one flat to 13.2 mm, 50 mm long",
+   "Kt_basis": null,
+   "sensor": "magnetic encoder, 1024 or 4096 lines, or 14-bit absolute (MT6816)",
+   "temp_sensor": "NTC 10k, B 3435 (MF52D 103F3435)",
+   "cooling": "closed, cools itself",
+   "ip": "IP54",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 57,
+     "unit": "V per 1000 rpm",
+     "basis": "plus or minus 10 percent; not said whether peak or rms",
+     "src": 0
+    },
+    {
+     "key": "body_width",
+     "value": 65,
+     "unit": "mm",
+     "basis": "motor body over the covers",
+     "src": 1
+    },
+    {
+     "key": "noise",
+     "value": 55,
+     "unit": "dB",
+     "basis": "at most, at 30 cm",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733884003.jpg",
+     "page": "https://3xmotion.com/product/showproduct.php?lang=en&id=904",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733889305807796.png",
+     "kind": "drawing"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733889321325189.png",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_mm",
+    "basis_not_stated:Kt_Nm_A",
+    "mass_is_a_maximum",
+    "picture_is_of_the_series",
+    "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
+    "basis_not_stated:R_ll_mohm",
+    "tolerance_7_percent:R_ll_mohm"
+   ],
+   "notes": "A 24 V robot wheel on a one-sided axle, with its encoder and a temperature sensor inside. The maker publishes winding resistance, inductance and torque per amp, which is rare for a hub motor.",
+   "price_route": "rfq",
+   "work_notes": "Direct drive read from the pole count and the page offering a gearbox only as an option. Torque per amp equals rated torque over rated current.",
+   "nominal_in": 6.5,
+   "OD_mm": 170,
+   "width_mm": 47,
+   "axle_mm": 16,
+   "V_nom": 24,
+   "P_rated_W": 184,
+   "T_rated_Nm": 8,
+   "T_peak_Nm": 20,
+   "rpm_rated": 220,
+   "rpm_noload": 280,
+   "I_rated_A": 10,
+   "I_peak_A": 26,
+   "Kt_Nm_A": 0.8,
+   "pole_pairs": 15,
+   "load_kg": 100,
+   "mass_kg": 3.2,
+   "R_ll_mohm": 230,
+   "L_ll_uH": 1442,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=904",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733889305807796.png",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_Nm_A": 0,
+    "pole_pairs": 0,
+    "load_kg": 0,
+    "mass_kg": 0,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0
+   }
+  },
+  {
+   "id": "3x_motion_6_5in_11nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 6.5 inch 11 N·m",
+   "category": "solid",
+   "family": "Servo Hub Motor",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "tire": "rubber (56 mm wide) or polyurethane (47 mm wide)",
+   "axle": "16 mm, one flat to 13.2 mm, 50 mm long",
+   "Kt_basis": null,
+   "sensor": "magnetic encoder, 1024 or 4096 lines, or 14-bit absolute (MT6816)",
+   "temp_sensor": "NTC 10k, B 3435 (MF52D 103F3435)",
+   "cooling": "closed, cools itself",
+   "ip": "IP54",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 66,
+     "unit": "V per 1000 rpm",
+     "basis": "plus or minus 10 percent; not said whether peak or rms",
+     "src": 0
+    },
+    {
+     "key": "body_width",
+     "value": 70,
+     "unit": "mm",
+     "basis": "motor body over the covers",
+     "src": 1
+    },
+    {
+     "key": "noise",
+     "value": 55,
+     "unit": "dB",
+     "basis": "at most, at 30 cm",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733884003.jpg",
+     "page": "https://3xmotion.com/product/showproduct.php?lang=en&id=905",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733889459342748.png",
+     "kind": "drawing"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733889475643429.png",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_mm",
+    "basis_not_stated:Kt_Nm_A",
+    "mass_is_a_maximum",
+    "picture_is_of_the_series",
+    "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
+    "basis_not_stated:R_ll_mohm",
+    "tolerance_7_percent:R_ll_mohm"
+   ],
+   "notes": "A 24 V robot wheel on a one-sided axle, with its encoder and a temperature sensor inside. The maker publishes winding resistance, inductance and torque per amp, which is rare for a hub motor.",
+   "price_route": "rfq",
+   "work_notes": "Direct drive read from the pole count and the page offering a gearbox only as an option. Torque per amp equals rated torque over rated current.",
+   "nominal_in": 6.5,
+   "OD_mm": 170,
+   "width_mm": 56,
+   "axle_mm": 16,
+   "V_nom": 24,
+   "P_rated_W": 173,
+   "T_rated_Nm": 11,
+   "T_peak_Nm": 21,
+   "rpm_rated": 150,
+   "rpm_noload": 180,
+   "I_rated_A": 12,
+   "I_peak_A": 24,
+   "Kt_Nm_A": 0.917,
+   "pole_pairs": 15,
+   "load_kg": 100,
+   "mass_kg": 3.8,
+   "R_ll_mohm": 467,
+   "L_ll_uH": 1370,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=905",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733889459342748.png",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_Nm_A": 0,
+    "pole_pairs": 0,
+    "load_kg": 0,
+    "mass_kg": 0,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0
+   }
+  },
+  {
+   "id": "3x_motion_8in_25nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 8 inch 25 N·m",
+   "category": "solid",
+   "family": "Servo Hub Motor",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "tire": "polyurethane, hardness 75A",
+   "axle": "25 mm at the wheel, M22 thread with 16 mm flat, 52 mm long",
+   "Kt_basis": null,
+   "sensor": "magnetic encoder, 1024 or 4096 lines, or 14-bit absolute (MT6816)",
+   "temp_sensor": "NTC 10k, B 3435 (MF52D 103F3435)",
+   "cooling": "closed, cools itself",
+   "ip": "IP54",
+   "specs_extra": [
+    {
+     "key": "back_emf",
+     "value": 82,
+     "unit": "V per 1000 rpm",
+     "basis": "plus or minus 10 percent; not said whether peak or rms",
+     "src": 0
+    },
+    {
+     "key": "body_width",
+     "value": 96,
+     "unit": "mm",
+     "basis": "motor body over the covers",
+     "src": 1
+    },
+    {
+     "key": "noise",
+     "value": 55,
+     "unit": "dB",
+     "basis": "at most, at 30 cm",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733884003.jpg",
+     "page": "https://3xmotion.com/product/showproduct.php?lang=en&id=906",
+     "kind": "product"
+    }
+   ],
+   "drawings": [
+    {
+     "url": "https://3xmotion.com/upload/202412/1733889599510483.png",
+     "kind": "drawing"
+    }
+   ],
+   "flags": [
+    "from_drawing:OD_mm",
+    "from_drawing:width_mm",
+    "from_drawing:axle_mm",
+    "basis_not_stated:Kt_Nm_A",
+    "mass_is_a_maximum",
+    "picture_is_of_the_series",
+    "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
+    "basis_not_stated:R_ll_mohm",
+    "tolerance_7_percent:R_ll_mohm",
+    "doubt:axle small print in the drawing"
+   ],
+   "notes": "The strongest wheel of the range: 25 N·m all day and 50 N·m at most from a 24 V winding, with a load of up to 350 kg. The maker publishes the full winding data, which is rare for a hub motor.",
+   "price_route": "rfq",
+   "work_notes": "Direct drive read from the pole count and the page offering a gearbox only as an option. Torque per amp equals rated torque over rated current.",
+   "nominal_in": 8,
+   "OD_mm": 200,
+   "width_mm": 55,
+   "axle_mm": 25,
+   "V_nom": 24,
+   "P_rated_W": 314,
+   "T_rated_Nm": 25,
+   "T_peak_Nm": 50,
+   "rpm_rated": 120,
+   "rpm_noload": 160,
+   "I_rated_A": 21,
+   "I_peak_A": 42,
+   "Kt_Nm_A": 1.202,
+   "pole_pairs": 22,
+   "load_kg": 350,
+   "mass_kg": 8,
+   "R_ll_mohm": 242,
+   "L_ll_uH": 801,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=906",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://3xmotion.com/upload/202412/1733889599510483.png",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "OD_mm": 1,
+    "width_mm": 1,
+    "axle_mm": 1,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_Nm_A": 0,
+    "pole_pairs": 0,
+    "load_kg": 0,
+    "mass_kg": 0,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0
+   }
+  },
+  {
+   "id": "ddt_m1502d_133",
+   "vendor": "Direct Drive Tech",
+   "name": "M1502D_133",
+   "category": "bare",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/54db5f7958dc5e1508145888/w-640.webp",
+     "page": "https://www.roboticscenter.ai/store/product/direct-drive-tech-m1502d133-directdrive-motor",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "peak_is_locked_rotor",
+    "stall_torque_as_peak",
+    "figures_are_minimum_or_maximum_guarantees",
+    "basis_not_stated:Kt_Nm_A",
+    "tire_type_from_photo"
+   ],
+   "notes": "A flat robot wheel motor with the drive built in, sold here without a tire. Unusual torque for its weight: 9.6 N·m rated from 2.3 kg.",
+   "ip": "IP55",
+   "sensor": "encoder, 16384 counts",
+   "tire": "none on this version",
+   "mass_with_tire": false,
+   "price_route": "rfq",
+   "V_nom": 24,
+   "T_rated_Nm": 9.6,
+   "T_peak_Nm": 17,
+   "rpm_rated": 115,
+   "rpm_noload": 200,
+   "I_rated_A": 11.5,
+   "I_peak_A": 21,
+   "KV": 8.3,
+   "Kt_Nm_A": 0.88,
+   "efficiency_pct": 72,
+   "mass_kg": 2.3,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/direct-drive-tech-m1502d133-directdrive-motor",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "KV": 0,
+    "Kt_Nm_A": 0,
+    "efficiency_pct": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "id": "ddt_m1502d_233",
+   "vendor": "Direct Drive Tech",
+   "name": "M1502D_233 with tire",
+   "category": "solid",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/dccb04b0eeb93bb28db042c0/w-640.webp",
+     "page": "https://www.roboticscenter.ai/store/product/direct-drive-tech-m1502d233-directdrive-motor",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "peak_is_locked_rotor",
+    "stall_torque_as_peak",
+    "figures_are_minimum_or_maximum_guarantees",
+    "basis_not_stated:Kt_Nm_A",
+    "tire_type_from_photo",
+    "doubt:mass_kg same figure as the version without a tire"
+   ],
+   "notes": "The same motor as the M1502D_133 with an airless tire fitted. The seller gives one weight, 2.3 kg, for both.",
+   "ip": "IP55",
+   "sensor": "encoder, 16384 counts",
+   "tire": "airless rubber with holes",
+   "price_route": "rfq",
+   "V_nom": 24,
+   "T_rated_Nm": 9.6,
+   "T_peak_Nm": 17,
+   "rpm_rated": 115,
+   "rpm_noload": 200,
+   "I_rated_A": 11.5,
+   "I_peak_A": 21,
+   "KV": 8.3,
+   "Kt_Nm_A": 0.88,
+   "efficiency_pct": 72,
+   "mass_kg": 2.3,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/direct-drive-tech-m1502d233-directdrive-motor",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "KV": 0,
+    "Kt_Nm_A": 0,
+    "efficiency_pct": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "id": "ddt_m1502e_111",
+   "vendor": "Direct Drive Tech",
+   "name": "M1502E_111",
+   "category": "bare",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/e4d52157e943556e179caceb/w-960.webp",
+     "page": "https://www.roboticscenter.ai/store/product/direct-drive-tech-m1502e111-directdrive-motor",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "peak_is_locked_rotor",
+    "stall_torque_as_peak",
+    "figures_are_minimum_or_maximum_guarantees",
+    "basis_not_stated:Kt_Nm_A",
+    "tire_type_from_photo",
+    "doubt:Kt_Nm_A higher than the speed constant of 10 rpm/V allows"
+   ],
+   "notes": "The light-duty version of the M1502 wheel motor: only 1.5 A for its rated 2 N·m, sealed to IP65. On back order when read.",
+   "ip": "IP65",
+   "sensor": "encoder, 16384 counts",
+   "tire": "none in the picture",
+   "price_route": "card",
+   "price_orig": 359,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "V_nom": 24,
+   "T_rated_Nm": 2,
+   "T_peak_Nm": 10,
+   "rpm_rated": 95,
+   "rpm_noload": 210,
+   "I_rated_A": 1.5,
+   "I_peak_A": 17,
+   "KV": 10,
+   "Kt_Nm_A": 1.3,
+   "efficiency_pct": 58,
+   "mass_kg": 1.86,
+   "price_usd": 359,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/direct-drive-tech-m1502e111-directdrive-motor",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "KV": 0,
+    "Kt_Nm_A": 0,
+    "efficiency_pct": 0,
+    "mass_kg": 0,
+    "price_usd": 0
+   }
+  },
+  {
+   "id": "ddt_m1505a_222",
+   "vendor": "Direct Drive Tech",
+   "name": "M1505A_222",
+   "category": "unknown",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/8758b88ab473db041c2c126b/w-640.webp",
+     "page": "https://www.roboticscenter.ai/store/product/direct-drive-tech-m1505a222-directdrive-motor",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "peak_is_locked_rotor",
+    "stall_torque_as_peak",
+    "figures_are_minimum_or_maximum_guarantees",
+    "basis_not_stated:Kt_Nm_A"
+   ],
+   "notes": "A thin robot wheel with tire, motor and drive in one, 1.54 kg. It runs on 18 to 36 V.",
+   "ip": "IP65",
+   "sensor": "encoder, 15 bit",
+   "tire": "fitted; type not stated",
+   "price_route": "rfq",
+   "specs_extra": [
+    {
+     "key": "rolling_speed_at_rated",
+     "value": 1.65,
+     "unit": "m/s",
+     "basis": "at 175 rpm, so a wheel of about 180 mm",
+     "src": 0
+    },
+    {
+     "key": "noise",
+     "value": 65,
+     "unit": "dB",
+     "basis": "at most",
+     "src": 0
+    }
+   ],
+   "work_notes": "1.65 m/s at 175 rpm and 2.4 m/s at 250 rpm both give about 180 mm; not filed as a size because it is worked out.",
+   "V_nom": 24,
+   "T_rated_Nm": 3,
+   "T_peak_Nm": 7.5,
+   "rpm_rated": 175,
+   "rpm_noload": 250,
+   "I_rated_A": 4,
+   "I_peak_A": 12,
+   "Kt_Nm_A": 0.83,
+   "efficiency_pct": 55,
+   "mass_kg": 1.54,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/direct-drive-tech-m1505a222-directdrive-motor",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_Nm_A": 0,
+    "efficiency_pct": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "id": "ddt_m1505b_111",
+   "vendor": "Direct Drive Tech",
+   "name": "M1505B_111",
+   "category": "unknown",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/66b9be2e735179a0160d8d21/w-640.webp",
+     "page": "https://www.roboticscenter.ai/store/product/direct-drive-tech-m1505b111-directdrive-motor",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "peak_is_locked_rotor",
+    "stall_torque_as_peak",
+    "figures_are_minimum_or_maximum_guarantees",
+    "basis_not_stated:Kt_Nm_A",
+    "doubt:Kt_Nm_A almost the same as the version at half the speed, which cannot both be right"
+   ],
+   "notes": "The fast version of the M1505 wheel: twice the speed of the M1505A at the same 3 N·m rating.",
+   "ip": "IP65",
+   "sensor": "encoder, 15 bit",
+   "tire": "fitted; type not stated",
+   "price_route": "rfq",
+   "specs_extra": [
+    {
+     "key": "rolling_speed_at_rated",
+     "value": 3.4,
+     "unit": "m/s",
+     "basis": "at 360 rpm, so a wheel of about 180 mm",
+     "src": 0
+    },
+    {
+     "key": "noise",
+     "value": 65,
+     "unit": "dB",
+     "basis": "at most",
+     "src": 0
+    }
+   ],
+   "V_nom": 24,
+   "T_rated_Nm": 3,
+   "T_peak_Nm": 9.5,
+   "rpm_rated": 360,
+   "rpm_noload": 510,
+   "I_rated_A": 7,
+   "I_peak_A": 30,
+   "Kt_Nm_A": 0.8,
+   "efficiency_pct": 60,
+   "mass_kg": 1.54,
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/direct-drive-tech-m1505b111-directdrive-motor",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_Nm_A": 0,
+    "efficiency_pct": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "id": "damiao_dm_h6215",
+   "vendor": "Damiao",
+   "name": "DM-H6215",
+   "category": "unknown",
+   "country": "CN",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "single_sided",
+   "sensor": "Hall encoder",
+   "mass_with_tire": false,
+   "tire": "none: the wheel or tire is the buyer's",
+   "price_route": "card",
+   "price_orig": 120,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/5e634071136e96aa191c1d7b/w-320.webp",
+     "page": "https://www.roboticscenter.ai/store/product/damiao-dm-h6215-hub-motor",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "I_rated_A is phase current",
+    "doubt:width_mm 42.5 mm in the maker's catalogue, 44.5 mm at the shop"
+   ],
+   "notes": "A small hub motor for balancing robots with the drive built in and CAN control. The maker states its resistance and inductance between two phases, so there is no guessing about the convention. It comes without a wheel or tire.",
+   "motor_OD_mm": 68,
+   "width_mm": 42.5,
+   "V_nom": 24,
+   "P_rated_W": 12,
+   "T_rated_Nm": 1,
+   "T_peak_Nm": 2,
+   "rpm_rated": 120,
+   "rpm_noload": 320,
+   "I_rated_A": 2.5,
+   "I_peak_A": 4.3,
+   "R_ll_mohm": 2500,
+   "L_ll_uH": 2000,
+   "pole_pairs": 14,
+   "mass_kg": 0.36,
+   "price_usd": 120,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.roboticscenter.ai/store/product/damiao-dm-h6215-hub-motor",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "motor_OD_mm": 0,
+    "width_mm": 0,
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "rpm_noload": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "R_ll_mohm": 0,
+    "L_ll_uH": 0,
+    "pole_pairs": 0,
+    "mass_kg": 0,
+    "price_usd": 1
+   }
+  },
+  {
+   "id": "eriksen_robot_hub_4in",
+   "vendor": "Eriksen",
+   "name": "Robot hub motor 4 inch with built-in driver",
+   "category": "unknown",
+   "family": "Robot hub motor",
+   "country": "CN",
+   "seller_role": "reseller",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "unknown",
+   "sensor": "encoder, SPI or 1024-line AB",
+   "specs_extra": [
+    {
+     "key": "test_best_efficiency",
+     "value": 81.94,
+     "unit": "%",
+     "basis": "test sheet: 0.5 N·m, 448.2 rpm, 1.077 A",
+     "src": 0
+    },
+    {
+     "key": "test_most_output",
+     "value": 52.06,
+     "unit": "% efficiency",
+     "basis": "test sheet: 2 N·m, 251.4 rpm, 4.288 A",
+     "src": 0
+    },
+    {
+     "key": "voltage_range",
+     "value": "24-48",
+     "unit": "V",
+     "basis": "maker's table",
+     "src": 0
+    },
+    {
+     "key": "speed_range",
+     "value": "300-600",
+     "unit": "rpm",
+     "basis": "maker's table",
+     "src": 0
+    },
+    {
+     "key": "load_two_wheels",
+     "value": 50,
+     "unit": "kg",
+     "basis": "recommended for a vehicle with two of them",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250227/802aff9cae27627cd632dc01f00e515c.jpg",
+     "page": "https://eriksen.co.th/index/product/detail/id/3438.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "picture_is_of_the_series",
+    "peak_is_at_least",
+    "mass_is_approximate",
+    "P_rated_W is the published output limit",
+    "drive_not_stated_by_seller",
+    "price_only_as_range_for_all_sizes",
+    "doubt:efficiency_pct the test sheet shows a higher best value"
+   ],
+   "notes": "A robot wheel with the motor drive and encoder inside. The seller shows two points of a test sheet, at best efficiency and at most output, which few sellers do. At the most output the motor turns about half of the electricity into heat.",
+   "work_notes": "The page prices the whole range at 160 to 235 USD without saying which size costs what. Direct drive read from the flat external-rotor description.",
+   "nominal_in": 4,
+   "T_rated_Nm": 1.5,
+   "T_peak_Nm": 3.5,
+   "I_peak_A": 4.5,
+   "P_rated_W": 50,
+   "efficiency_pct": 78,
+   "mass_kg": 1.0,
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/index/product/detail/id/3438.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "P_rated_W": 0,
+    "efficiency_pct": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "id": "eriksen_robot_hub_5in",
+   "vendor": "Eriksen",
+   "name": "Robot hub motor 5 inch with built-in driver",
+   "category": "unknown",
+   "family": "Robot hub motor",
+   "country": "CN",
+   "seller_role": "reseller",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "unknown",
+   "sensor": "encoder, SPI or 1024-line AB",
+   "specs_extra": [
+    {
+     "key": "test_best_efficiency",
+     "value": 77.84,
+     "unit": "%",
+     "basis": "test sheet: 1.5 N·m, 314.9 rpm, 1.834 A",
+     "src": 0
+    },
+    {
+     "key": "test_most_output",
+     "value": 49.72,
+     "unit": "% efficiency",
+     "basis": "test sheet: 6 N·m, 175.1 rpm, 8.493 A",
+     "src": 0
+    },
+    {
+     "key": "voltage_range",
+     "value": "24-48",
+     "unit": "V",
+     "basis": "maker's table",
+     "src": 0
+    },
+    {
+     "key": "speed_range",
+     "value": "270-550",
+     "unit": "rpm",
+     "basis": "maker's table",
+     "src": 0
+    },
+    {
+     "key": "load_two_wheels",
+     "value": 80,
+     "unit": "kg",
+     "basis": "recommended for a vehicle with two of them",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250227/802aff9cae27627cd632dc01f00e515c.jpg",
+     "page": "https://eriksen.co.th/index/product/detail/id/3438.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "picture_is_of_the_series",
+    "peak_is_at_least",
+    "mass_is_approximate",
+    "P_rated_W is the published output limit",
+    "drive_not_stated_by_seller",
+    "price_only_as_range_for_all_sizes"
+   ],
+   "notes": "A robot wheel with the motor drive and encoder inside. The seller shows two points of a test sheet, at best efficiency and at most output, which few sellers do. At the most output the motor turns about half of the electricity into heat.",
+   "work_notes": "The page prices the whole range at 160 to 235 USD without saying which size costs what. Direct drive read from the flat external-rotor description.",
+   "nominal_in": 5,
+   "T_rated_Nm": 2.5,
+   "T_peak_Nm": 6,
+   "I_peak_A": 8,
+   "P_rated_W": 100,
+   "efficiency_pct": 80,
+   "mass_kg": 1.5,
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/index/product/detail/id/3438.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "P_rated_W": 0,
+    "efficiency_pct": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "id": "eriksen_robot_hub_5_5in",
+   "vendor": "Eriksen",
+   "name": "Robot hub motor 5.5 inch with built-in driver",
+   "category": "unknown",
+   "family": "Robot hub motor",
+   "country": "CN",
+   "seller_role": "reseller",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "unknown",
+   "sensor": "encoder, SPI or 1024-line AB",
+   "specs_extra": [
+    {
+     "key": "test_best_efficiency",
+     "value": 77.84,
+     "unit": "%",
+     "basis": "test sheet: 1.5 N·m, 314.9 rpm, 1.834 A",
+     "src": 0
+    },
+    {
+     "key": "test_most_output",
+     "value": 49.72,
+     "unit": "% efficiency",
+     "basis": "test sheet: 6 N·m, 175.1 rpm, 8.493 A",
+     "src": 0
+    },
+    {
+     "key": "voltage_range",
+     "value": "24-48",
+     "unit": "V",
+     "basis": "maker's table",
+     "src": 0
+    },
+    {
+     "key": "speed_range",
+     "value": "270-550",
+     "unit": "rpm",
+     "basis": "maker's table",
+     "src": 0
+    },
+    {
+     "key": "load_two_wheels",
+     "value": 80,
+     "unit": "kg",
+     "basis": "recommended for a vehicle with two of them",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250227/802aff9cae27627cd632dc01f00e515c.jpg",
+     "page": "https://eriksen.co.th/index/product/detail/id/3438.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "picture_is_of_the_series",
+    "peak_is_at_least",
+    "mass_is_approximate",
+    "P_rated_W is the published output limit",
+    "drive_not_stated_by_seller",
+    "price_only_as_range_for_all_sizes",
+    "same_figures_as_the_5_inch_wheel"
+   ],
+   "notes": "A robot wheel with the motor drive and encoder inside. The seller shows two points of a test sheet, at best efficiency and at most output, which few sellers do. At the most output the motor turns about half of the electricity into heat.",
+   "work_notes": "The page prices the whole range at 160 to 235 USD without saying which size costs what. Direct drive read from the flat external-rotor description.",
+   "nominal_in": 5.5,
+   "T_rated_Nm": 2.5,
+   "T_peak_Nm": 6,
+   "I_peak_A": 8,
+   "P_rated_W": 100,
+   "efficiency_pct": 80,
+   "mass_kg": 1.5,
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/index/product/detail/id/3438.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "P_rated_W": 0,
+    "efficiency_pct": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "id": "eriksen_robot_hub_6_5in",
+   "vendor": "Eriksen",
+   "name": "Robot hub motor 6.5 inch with built-in driver",
+   "category": "unknown",
+   "family": "Robot hub motor",
+   "country": "CN",
+   "seller_role": "reseller",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "unknown",
+   "sensor": "encoder, SPI or 1024-line AB",
+   "specs_extra": [
+    {
+     "key": "test_best_efficiency",
+     "value": 86.5,
+     "unit": "%",
+     "basis": "test sheet: 4 N·m, 254.1 rpm, 4.2 A",
+     "src": 0
+    },
+    {
+     "key": "test_most_output",
+     "value": 53.79,
+     "unit": "% efficiency",
+     "basis": "test sheet: 17.5 N·m, 140.7 rpm, 18 A",
+     "src": 0
+    },
+    {
+     "key": "voltage_range",
+     "value": "24-48",
+     "unit": "V",
+     "basis": "maker's table",
+     "src": 0
+    },
+    {
+     "key": "speed_range",
+     "value": "270-480",
+     "unit": "rpm",
+     "basis": "maker's table",
+     "src": 0
+    },
+    {
+     "key": "load_two_wheels",
+     "value": 100,
+     "unit": "kg",
+     "basis": "recommended for a vehicle with two of them",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250227/802aff9cae27627cd632dc01f00e515c.jpg",
+     "page": "https://eriksen.co.th/index/product/detail/id/3438.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "picture_is_of_the_series",
+    "peak_is_at_least",
+    "mass_is_approximate",
+    "P_rated_W is the published output limit",
+    "drive_not_stated_by_seller",
+    "price_only_as_range_for_all_sizes",
+    "doubt:efficiency_pct the test sheet shows a higher best value"
+   ],
+   "notes": "A robot wheel with the motor drive and encoder inside. The seller shows two points of a test sheet, at best efficiency and at most output, which few sellers do. At the most output the motor turns about half of the electricity into heat.",
+   "work_notes": "The page prices the whole range at 160 to 235 USD without saying which size costs what. Direct drive read from the flat external-rotor description.",
+   "nominal_in": 6.5,
+   "T_rated_Nm": 8,
+   "T_peak_Nm": 25,
+   "I_peak_A": 20,
+   "P_rated_W": 300,
+   "efficiency_pct": 83,
+   "mass_kg": 2.2,
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/index/product/detail/id/3438.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "P_rated_W": 0,
+    "efficiency_pct": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "id": "eriksen_robot_hub_8in",
+   "vendor": "Eriksen",
+   "name": "Robot hub motor 8 inch with built-in driver",
+   "category": "unknown",
+   "family": "Robot hub motor",
+   "country": "CN",
+   "seller_role": "reseller",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "unknown",
+   "sensor": "encoder, SPI or 1024-line AB",
+   "specs_extra": [
+    {
+     "key": "test_best_efficiency",
+     "value": 86.77,
+     "unit": "%",
+     "basis": "test sheet: 10 N·m, 200 rpm, 4.233 A",
+     "src": 0
+    },
+    {
+     "key": "test_most_output",
+     "value": 59.04,
+     "unit": "% efficiency",
+     "basis": "test sheet: 40 N·m, 133.3 rpm, 20 A",
+     "src": 0
+    },
+    {
+     "key": "voltage_range",
+     "value": "36-48",
+     "unit": "V",
+     "basis": "maker's table",
+     "src": 0
+    },
+    {
+     "key": "speed_range",
+     "value": "200-400",
+     "unit": "rpm",
+     "basis": "maker's table",
+     "src": 0
+    },
+    {
+     "key": "load_two_wheels",
+     "value": 300,
+     "unit": "kg",
+     "basis": "recommended for a vehicle with two of them",
+     "src": 0
+    }
+   ],
+   "images": [
+    {
+     "url": "https://img.eriksen.co.th/uploads/20250227/802aff9cae27627cd632dc01f00e515c.jpg",
+     "page": "https://eriksen.co.th/index/product/detail/id/3438.html?lang=en",
+     "kind": "product"
+    }
+   ],
+   "flags": [
+    "picture_is_of_the_series",
+    "peak_is_at_least",
+    "mass_is_approximate",
+    "P_rated_W is the published output limit",
+    "drive_not_stated_by_seller",
+    "price_only_as_range_for_all_sizes"
+   ],
+   "notes": "A robot wheel with the motor drive and encoder inside. The seller shows two points of a test sheet, at best efficiency and at most output, which few sellers do. At the most output the motor turns about half of the electricity into heat.",
+   "work_notes": "The page prices the whole range at 160 to 235 USD without saying which size costs what. Direct drive read from the flat external-rotor description.",
+   "nominal_in": 8,
+   "T_rated_Nm": 20,
+   "T_peak_Nm": 60,
+   "I_peak_A": 25,
+   "P_rated_W": 800,
+   "efficiency_pct": 87,
+   "mass_kg": 8.0,
+   "sources": [
+    {
+     "url": "https://eriksen.co.th/index/product/detail/id/3438.html?lang=en",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "P_rated_W": 0,
+    "efficiency_pct": 0,
+    "mass_kg": 0
+   }
+  },
+  {
+   "id": "electrocraft_mpw140h_24v",
+   "vendor": "ElectroCraft",
+   "name": "MPW140H-900V24 hub motor",
+   "category": "solid",
+   "family": "MPW-H",
+   "country": "US",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "unknown",
+   "tire": "solid; the data table says non-marking rubber, the overview page says polyurethane",
+   "images": [],
+   "flags": [
+    "from_search_excerpt",
+    "rated_is_continuous_stall",
+    "basis_not_stated:Kt_Nm_A",
+    "basis_not_stated:R_ll_mohm",
+    "efficiency_pct is the published peak"
+   ],
+   "price_route": "rfq",
+   "notes": "A gearless robot wheel of 140 mm with a solid tire, from an American motor maker. It holds 9 N·m at standstill and 24 N·m at most.",
+   "work_notes": "The maker's site refuses automated reading. Every figure is from the text a search engine shows for the maker's own page, seen in two or more searches; a person should open the page and confirm. An overview page of the maker gives 112.3 N·m peak for the 140 mm size, which belongs to another product.",
+   "OD_mm": 140,
+   "V_nom": 24,
+   "T_rated_Nm": 9,
+   "T_peak_Nm": 24,
+   "I_rated_A": 8.84,
+   "I_peak_A": 23.56,
+   "R_ll_mohm": 650,
+   "Kt_Nm_A": 1.02,
+   "rpm_rated": 150,
+   "load_kg": 102,
+   "L_ll_uH": 1770,
+   "sources": [
+    {
+     "url": "https://electrocraft.com/products/wheel-drives/mpw140-h/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "R_ll_mohm": 0,
+    "Kt_Nm_A": 0,
+    "rpm_rated": 0,
+    "load_kg": 0,
+    "L_ll_uH": 0,
+    "efficiency_pct": 0
+   },
+   "efficiency_pct": 80
+  },
+  {
+   "id": "electrocraft_mpw140h_48v",
+   "vendor": "ElectroCraft",
+   "name": "MPW140H-900V48 hub motor",
+   "category": "solid",
+   "family": "MPW-H",
+   "country": "US",
+   "seller_role": "maker",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "robot",
+   "mount": "unknown",
+   "tire": "solid; the data table says non-marking rubber, the overview page says polyurethane",
+   "images": [],
+   "flags": [
+    "from_search_excerpt",
+    "rated_is_continuous_stall",
+    "basis_not_stated:Kt_Nm_A",
+    "basis_not_stated:R_ll_mohm",
+    "doubt:T_rated_Nm published for the 24 V version",
+    "efficiency_pct is the published peak"
+   ],
+   "price_route": "rfq",
+   "notes": "A gearless robot wheel of 140 mm with a solid tire, from an American motor maker. It holds 9 N·m at standstill and 24 N·m at most.",
+   "work_notes": "The maker's site refuses automated reading. Every figure is from the text a search engine shows for the maker's own page, seen in two or more searches; a person should open the page and confirm. An overview page of the maker gives 112.3 N·m peak for the 140 mm size, which belongs to another product.",
+   "OD_mm": 140,
+   "V_nom": 48,
+   "T_rated_Nm": 9,
+   "T_peak_Nm": 24,
+   "I_rated_A": 4.42,
+   "I_peak_A": 11.78,
+   "R_ll_mohm": 2470,
+   "Kt_Nm_A": 2.04,
+   "rpm_rated": 150,
+   "load_kg": 102,
+   "sources": [
+    {
+     "url": "https://electrocraft.com/products/wheel-drives/mpw140-h/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "R_ll_mohm": 0,
+    "Kt_Nm_A": 0,
+    "rpm_rated": 0,
+    "load_kg": 0,
+    "L_ll_uH": 0,
+    "efficiency_pct": 0
+   },
+   "L_ll_uH": 6860,
+   "efficiency_pct": 80
+  },
+  {
+   "id": "amps_wa60l_15a170d",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WA60L-15A170D 6 inch 15 N·m geared servo hub motor",
+   "category": "solid",
+   "family": "WA",
+   "drive": "geared",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "tire": "solid: airless rubber, rubber-coated or polyurethane, by order code",
+   "sensor": "encoder for the maker's wheel driver",
+   "brake": "holding brake with hand release on some order codes",
+   "flags": [
+    "rpm_rated is the published maximum speed",
+    "ratio_not_published",
+    "I_rated_A is rms"
+   ],
+   "notes": "The 6 inch size of the maker's geared range: 60 N·m at most from 48 V, at up to 170 rpm. The gearbox ratio and the weight are not published. The maker offers a holding brake that can be released by hand.",
+   "nominal_in": 6,
+   "V_nom": 48,
+   "T_rated_Nm": 15,
+   "T_peak_Nm": 60,
+   "rpm_rated": 170,
+   "OD_mm": 159,
+   "I_rated_A": 7.5,
+   "pole_pairs": 10,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "OD_mm": 0,
+    "I_rated_A": 0,
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "amps_wa65l_15a170d",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WA65L-15A170D 6.5 inch 15 N·m geared servo hub motor",
+   "category": "solid",
+   "family": "WA",
+   "drive": "geared",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "tire": "solid: airless rubber, rubber-coated or polyurethane, by order code",
+   "sensor": "encoder for the maker's wheel driver",
+   "brake": "holding brake with hand release on some order codes",
+   "flags": [
+    "rpm_rated is the published maximum speed",
+    "ratio_not_published",
+    "size_not_in_the_tables"
+   ],
+   "notes": "The 6.5 inch size of the maker's geared range: 60 N·m at most from 48 V, at up to 170 rpm. The gearbox ratio and the weight are not published. The maker offers a holding brake that can be released by hand.",
+   "nominal_in": 6.5,
+   "V_nom": 48,
+   "T_rated_Nm": 15,
+   "T_peak_Nm": 60,
+   "rpm_rated": 170,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0
+   }
+  },
+  {
+   "id": "amps_wa80l_15a170d",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WA80L-15A170D 8 inch 15 N·m geared servo hub motor",
+   "category": "solid",
+   "family": "WA",
+   "drive": "geared",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "tire": "solid: airless rubber, rubber-coated or polyurethane, by order code",
+   "sensor": "encoder for the maker's wheel driver",
+   "brake": "holding brake with hand release on some order codes",
+   "flags": [
+    "rpm_rated is the published maximum speed",
+    "ratio_not_published",
+    "I_rated_A is rms"
+   ],
+   "notes": "The 8 inch size of the maker's geared range: 60 N·m at most from 48 V, at up to 170 rpm. The gearbox ratio and the weight are not published. The maker offers a holding brake that can be released by hand.",
+   "nominal_in": 8,
+   "V_nom": 48,
+   "T_rated_Nm": 15,
+   "T_peak_Nm": 60,
+   "rpm_rated": 170,
+   "OD_mm": 198,
+   "I_rated_A": 7.5,
+   "pole_pairs": 10,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "OD_mm": 0,
+    "I_rated_A": 0,
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "amps_wa95l_15a170d",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WA95L-15A170D 10 inch 15 N·m geared servo hub motor",
+   "category": "solid",
+   "family": "WA",
+   "drive": "geared",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "tire": "solid: airless rubber, rubber-coated or polyurethane, by order code",
+   "sensor": "encoder for the maker's wheel driver",
+   "brake": "holding brake with hand release on some order codes",
+   "flags": [
+    "rpm_rated is the published maximum speed",
+    "ratio_not_published",
+    "I_rated_A is rms"
+   ],
+   "notes": "The 10 inch size of the maker's geared range: 60 N·m at most from 48 V, at up to 170 rpm. The gearbox ratio and the weight are not published. The maker offers a holding brake that can be released by hand.",
+   "nominal_in": 10,
+   "V_nom": 48,
+   "T_rated_Nm": 15,
+   "T_peak_Nm": 60,
+   "rpm_rated": 170,
+   "OD_mm": 238,
+   "I_rated_A": 7.5,
+   "pole_pairs": 10,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "OD_mm": 0,
+    "I_rated_A": 0,
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "amps_wa60l_13a280d",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WA60L-13A280D 6 inch 13 N·m geared servo hub motor",
+   "category": "solid",
+   "family": "WA",
+   "drive": "geared",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "tire": "solid: airless rubber, rubber-coated or polyurethane, by order code",
+   "sensor": "encoder for the maker's wheel driver",
+   "brake": "holding brake with hand release on some order codes",
+   "flags": [
+    "rpm_rated is the published maximum speed",
+    "ratio_not_published",
+    "I_rated_A is rms"
+   ],
+   "notes": "The 6 inch size of the maker's geared range: 60 N·m at most from 48 V, at up to 280 rpm. The gearbox ratio and the weight are not published. The maker offers a holding brake that can be released by hand.",
+   "nominal_in": 6,
+   "V_nom": 48,
+   "T_rated_Nm": 13,
+   "T_peak_Nm": 60,
+   "rpm_rated": 280,
+   "OD_mm": 158,
+   "I_rated_A": 10.2,
+   "pole_pairs": 10,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "OD_mm": 0,
+    "I_rated_A": 0,
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "amps_wa65l_13a280d",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WA65L-13A280D 6.5 inch 13 N·m geared servo hub motor",
+   "category": "solid",
+   "family": "WA",
+   "drive": "geared",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "tire": "solid: airless rubber, rubber-coated or polyurethane, by order code",
+   "sensor": "encoder for the maker's wheel driver",
+   "brake": "holding brake with hand release on some order codes",
+   "flags": [
+    "rpm_rated is the published maximum speed",
+    "ratio_not_published",
+    "size_not_in_the_tables"
+   ],
+   "notes": "The 6.5 inch size of the maker's geared range: 60 N·m at most from 48 V, at up to 280 rpm. The gearbox ratio and the weight are not published. The maker offers a holding brake that can be released by hand.",
+   "nominal_in": 6.5,
+   "V_nom": 48,
+   "T_rated_Nm": 13,
+   "T_peak_Nm": 60,
+   "rpm_rated": 280,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0
+   }
+  },
+  {
+   "id": "amps_wa80l_13a280d",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WA80L-13A280D 8 inch 13 N·m geared servo hub motor",
+   "category": "solid",
+   "family": "WA",
+   "drive": "geared",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "tire": "solid: airless rubber, rubber-coated or polyurethane, by order code",
+   "sensor": "encoder for the maker's wheel driver",
+   "brake": "holding brake with hand release on some order codes",
+   "flags": [
+    "rpm_rated is the published maximum speed",
+    "ratio_not_published",
+    "I_rated_A is rms"
+   ],
+   "notes": "The 8 inch size of the maker's geared range: 60 N·m at most from 48 V, at up to 280 rpm. The gearbox ratio and the weight are not published. The maker offers a holding brake that can be released by hand.",
+   "nominal_in": 8,
+   "V_nom": 48,
+   "T_rated_Nm": 13,
+   "T_peak_Nm": 60,
+   "rpm_rated": 280,
+   "OD_mm": 203,
+   "I_rated_A": 10.2,
+   "pole_pairs": 10,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "OD_mm": 0,
+    "I_rated_A": 0,
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "amps_wa95l_13a280d",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WA95L-13A280D 10 inch 13 N·m geared servo hub motor",
+   "category": "solid",
+   "family": "WA",
+   "drive": "geared",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "tire": "solid: airless rubber, rubber-coated or polyurethane, by order code",
+   "sensor": "encoder for the maker's wheel driver",
+   "brake": "holding brake with hand release on some order codes",
+   "flags": [
+    "rpm_rated is the published maximum speed",
+    "ratio_not_published",
+    "I_rated_A is rms"
+   ],
+   "notes": "The 10 inch size of the maker's geared range: 60 N·m at most from 48 V, at up to 280 rpm. The gearbox ratio and the weight are not published. The maker offers a holding brake that can be released by hand.",
+   "nominal_in": 10,
+   "V_nom": 48,
+   "T_rated_Nm": 13,
+   "T_peak_Nm": 60,
+   "rpm_rated": 280,
+   "OD_mm": 238,
+   "I_rated_A": 10.2,
+   "pole_pairs": 10,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0,
+    "OD_mm": 0,
+    "I_rated_A": 0,
+    "pole_pairs": 0
+   }
+  },
+  {
+   "id": "amps_ws55l_06a200b",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WS55L-06A200B 5.5 inch 6 N·m 24 V servo hub motor",
+   "category": "solid",
+   "family": "WS55L",
+   "drive": "direct",
+   "ratio": 1,
+   "tire": "airless rubber",
+   "sensor": "encoder for the maker's wheel driver, or 1024-line AB",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "flags": [
+    "rpm_rated is the published maximum speed"
+   ],
+   "notes": "A gearless robot wheel for 24 V from the maker's order table: 6 N·m rated, 14 N·m at most, up to 200 rpm. The table gives no weight or current for this winding.",
+   "nominal_in": 5.5,
+   "V_nom": 24,
+   "T_rated_Nm": 6,
+   "T_peak_Nm": 14,
+   "rpm_rated": 200,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0
+   }
+  },
+  {
+   "id": "amps_ws65l_06a200b",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WS65L-06A200B 6.5 inch 6 N·m 24 V servo hub motor",
+   "category": "solid",
+   "family": "WS65L",
+   "drive": "direct",
+   "ratio": 1,
+   "tire": "airless rubber",
+   "sensor": "encoder for the maker's wheel driver, or 1024-line AB",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "flags": [
+    "rpm_rated is the published maximum speed"
+   ],
+   "notes": "A gearless robot wheel for 24 V from the maker's order table: 6 N·m rated, 14 N·m at most, up to 200 rpm. The table gives no weight or current for this winding.",
+   "nominal_in": 6.5,
+   "V_nom": 24,
+   "T_rated_Nm": 6,
+   "T_peak_Nm": 14,
+   "rpm_rated": 200,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0
+   }
+  },
+  {
+   "id": "amps_ws80l_06a200b",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WS80L-06A200B 8 inch 6 N·m 24 V servo hub motor",
+   "category": "solid",
+   "family": "WS80L",
+   "drive": "direct",
+   "ratio": 1,
+   "tire": "airless rubber",
+   "sensor": "encoder for the maker's wheel driver, or 1024-line AB",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "flags": [
+    "rpm_rated is the published maximum speed"
+   ],
+   "notes": "A gearless robot wheel for 24 V from the maker's order table: 6 N·m rated, 14 N·m at most, up to 200 rpm. The table gives no weight or current for this winding.",
+   "nominal_in": 8,
+   "V_nom": 24,
+   "T_rated_Nm": 6,
+   "T_peak_Nm": 14,
+   "rpm_rated": 200,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0
+   }
+  },
+  {
+   "id": "amps_ws65l_07a200b",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WS65L-07A200B 6.5 inch 7 N·m 24 V servo hub motor",
+   "category": "solid",
+   "family": "WS65L",
+   "drive": "direct",
+   "ratio": 1,
+   "tire": "soft yellow rubber with a slanted tread",
+   "sensor": "encoder for the maker's wheel driver, or 1024-line AB",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "flags": [
+    "rpm_rated is the published maximum speed"
+   ],
+   "notes": "A gearless robot wheel for 24 V from the maker's order table: 7 N·m rated, 16 N·m at most, up to 200 rpm. The table gives no weight or current for this winding.",
+   "nominal_in": 6.5,
+   "V_nom": 24,
+   "T_rated_Nm": 7,
+   "T_peak_Nm": 16,
+   "rpm_rated": 200,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0
+   }
+  },
+  {
+   "id": "amps_ws80l_15a150b",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WS80L-15A150B 8 inch 15 N·m 24 V servo hub motor",
+   "category": "solid",
+   "family": "WS80L",
+   "drive": "direct",
+   "ratio": 1,
+   "tire": "airless rubber",
+   "sensor": "encoder for the maker's wheel driver, or 1024-line AB",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "flags": [
+    "rpm_rated is the published maximum speed"
+   ],
+   "notes": "A gearless robot wheel for 24 V from the maker's order table: 15 N·m rated, 19 N·m at most, up to 150 rpm. The table gives no weight or current for this winding.",
+   "nominal_in": 8,
+   "V_nom": 24,
+   "T_rated_Nm": 15,
+   "T_peak_Nm": 19,
+   "rpm_rated": 150,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0
+   }
+  },
+  {
+   "id": "amps_wsa0l_15a150b",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WSA0L-15A150B 10 inch 15 N·m 24 V servo hub motor",
+   "category": "solid",
+   "family": "WSA0L",
+   "drive": "direct",
+   "ratio": 1,
+   "tire": "airless rubber",
+   "sensor": "encoder for the maker's wheel driver, or 1024-line AB",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "flags": [
+    "rpm_rated is the published maximum speed"
+   ],
+   "notes": "A gearless robot wheel for 24 V from the maker's order table: 15 N·m rated, 19 N·m at most, up to 150 rpm. The table gives no weight or current for this winding.",
+   "nominal_in": 10,
+   "V_nom": 24,
+   "T_rated_Nm": 15,
+   "T_peak_Nm": 19,
+   "rpm_rated": 150,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0
+   }
+  },
+  {
+   "id": "amps_ws80l_10a150c",
+   "vendor": "AMPS (Shenzhen)",
+   "name": "WS80L-10A150C 8 inch 10 N·m 36 V servo hub motor",
+   "category": "solid",
+   "family": "WS80L",
+   "drive": "direct",
+   "ratio": 1,
+   "tire": "airless rubber",
+   "sensor": "encoder for the maker's wheel driver, or 1024-line AB",
+   "country": "CN",
+   "seller_role": "maker",
+   "made_for": "robot",
+   "mount": "single_sided",
+   "ip": "IP67 except the shaft end",
+   "images": [],
+   "price_route": "rfq",
+   "flags": [
+    "rpm_rated is the published maximum speed"
+   ],
+   "notes": "A gearless robot wheel for 36 V from the maker's order table: 10 N·m rated, 24 N·m at most, up to 150 rpm. The table gives no weight or current for this winding.",
+   "nominal_in": 8,
+   "V_nom": 36,
+   "T_rated_Nm": 10,
+   "T_peak_Nm": 24,
+   "rpm_rated": 150,
+   "sources": [
+    {
+     "url": "https://www.amps-tech.com/home/2/5/abvb5y/resource/2026/01/14/6967314d3171c.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "V_nom": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "rpm_rated": 0
+   }
+  },
+  {
+   "id": "vxb_10in_800w_80_65_6",
+   "vendor": "VXB",
+   "name": "10 inch 48 V 800 W hub motor with 80/65-6 tire",
+   "category": "pneumatic",
+   "country": "US",
+   "seller_role": "reseller",
+   "made_for": "scooter",
+   "mount": "unknown",
+   "price_route": "card",
+   "price_currency_orig": "USD",
+   "price_orig": 319.95,
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0662/3268/0683/files/71_g49roFxL.jpg",
+     "page": "https://vxb.com/products/10-inch-hub-motor-for-electric-scooters-with-48v-8",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0662/3268/0683/files/71h4mBlS31L.jpg",
+     "page": "https://vxb.com/products/10-inch-hub-motor-for-electric-scooters-with-48v-8",
+     "kind": "product"
+    }
+   ],
+   "notes": "A 10 inch scooter wheel motor with an air-filled off-road tire, sold ready to bolt in. It takes a hydraulic disc brake. No torque or winding data.",
+   "drive": "unknown",
+   "tire": "80/65-6, air-filled",
+   "brake": "disc mount",
+   "specs_extra": [
+    {
+     "key": "shop_shipping_weight",
+     "value": 4.4,
+     "unit": "kg",
+     "basis": "weight field of the shop",
+     "src": 0
+    },
+    {
+     "key": "speed_range",
+     "value": "250-1000",
+     "unit": "rpm",
+     "basis": "shop's text",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "drive_not_stated_by_seller",
+    "maker_unknown"
+   ],
+   "nominal_in": 10,
+   "rim_in": 6,
+   "P_rated_W": 800,
+   "V_nom": 48,
+   "load_kg": 85,
+   "price_usd": 319.95,
+   "sources": [
+    {
+     "url": "https://vxb.com/products/10-inch-hub-motor-for-electric-scooters-with-48v-8",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "rim_in": 0,
+    "P_rated_W": 0,
+    "V_nom": 0,
+    "load_kg": 0,
+    "price_usd": 0
+   }
+  },
+  {
+   "id": "vxb_10in_1200w_1250rpm",
+   "vendor": "VXB",
+   "name": "10 inch 36-60 V 1200 W hub motor",
+   "category": "unknown",
+   "country": "US",
+   "seller_role": "reseller",
+   "made_for": "scooter",
+   "mount": "unknown",
+   "price_route": "card",
+   "price_currency_orig": "USD",
+   "price_orig": 282.95,
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0662/3268/0683/files/61eXN7WBVjL.jpg",
+     "page": "https://vxb.com/products/10-inch-brushless-disc-brake-wheel-hub-motor-1200w",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0662/3268/0683/files/61CaraHlA4L.jpg",
+     "page": "https://vxb.com/products/10-inch-brushless-disc-brake-wheel-hub-motor-1200w",
+     "kind": "product"
+    }
+   ],
+   "notes": "A plain 10 inch scooter wheel motor for 36 to 60 V. It is one of the few sold in a shop with a torque figure: 25 N·m at most.",
+   "drive": "unknown",
+   "sensor": "Hall",
+   "ip": "IP54",
+   "brake": "disc mount",
+   "specs_extra": [
+    {
+     "key": "shop_shipping_weight",
+     "value": 3.3,
+     "unit": "kg",
+     "basis": "weight field of the shop",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "drive_not_stated_by_seller",
+    "maker_unknown",
+    "doubt:rpm_noload the voltage is not given",
+    "doubt:T_peak_Nm the shop writes max torsion 25 N"
+   ],
+   "nominal_in": 10,
+   "P_peak_W": 1200,
+   "T_peak_Nm": 25,
+   "rpm_noload": 1250,
+   "price_usd": 282.95,
+   "sources": [
+    {
+     "url": "https://vxb.com/products/10-inch-brushless-disc-brake-wheel-hub-motor-1200w",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "P_peak_W": 0,
+    "T_peak_Nm": 0,
+    "rpm_noload": 0,
+    "price_usd": 0
+   }
+  },
+  {
+   "id": "vxb_10in_1500w_kit",
+   "vendor": "VXB",
+   "name": "10 inch 36-60 V 350-1500 W hub motor",
+   "category": "unknown",
+   "country": "US",
+   "seller_role": "reseller",
+   "made_for": "scooter",
+   "mount": "unknown",
+   "price_route": "card",
+   "price_currency_orig": "USD",
+   "price_orig": 328.95,
+   "price_date": "2026-12-25",
+   "moq": 1,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0662/3268/0683/files/61wfuNTsLcL.jpg",
+     "page": "https://vxb.com/products/10-inch-wheel-hub-motor-assembly-delivering-badass",
+     "kind": "product"
+    },
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0662/3268/0683/files/61pzX8DG_aL.jpg",
+     "page": "https://vxb.com/products/10-inch-wheel-hub-motor-assembly-delivering-badass",
+     "kind": "product"
+    }
+   ],
+   "notes": "A 10 inch wheel motor offered for anything from 350 to 1500 W, depending on the controller. The shop calls it direct drive.",
+   "drive": "direct",
+   "ratio": 1,
+   "sensor": "Hall",
+   "ip": "IP54",
+   "specs_extra": [
+    {
+     "key": "shop_shipping_weight",
+     "value": 4.5,
+     "unit": "kg",
+     "basis": "weight field of the shop",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "maker_unknown",
+    "doubt:rpm_noload the voltage is not given"
+   ],
+   "nominal_in": 10,
+   "rpm_noload": 1250,
+   "efficiency_pct": 84,
+   "price_usd": 328.95,
+   "sources": [
+    {
+     "url": "https://vxb.com/products/10-inch-wheel-hub-motor-assembly-delivering-badass",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "nominal_in": 0,
+    "rpm_noload": 0,
+    "efficiency_pct": 0,
+    "price_usd": 0
+   }
+  },
+  {
+   "id": "dualtron_victor",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Victor motor",
+   "category": "bare",
+   "flags": [
+    "owners_statement_not_measured"
+   ],
+   "specs_extra": [
+    {
+     "key": "winding",
+     "value": "16 strands x 4 turns",
+     "unit": "",
+     "basis": "owner's description",
+     "src": 0
+    },
+    {
+     "key": "stator_width_owners_say",
+     "value": "45 or 50",
+     "unit": "mm",
+     "basis": "two owners disagree; the one who has the scooter says 50 mm",
+     "src": 0
+    }
+   ],
+   "work_notes": "Group messages of 2025-06-19 and 2025-06-20.",
+   "stator_width_mm": null,
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "dualtron_3",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron 3 motor",
+   "category": "bare",
+   "flags": [
+    "doubt:stator_width_mm one owner's word",
+    "owners_statement_not_measured"
+   ],
+   "specs_extra": [
+    {
+     "key": "winding",
+     "value": "12 strands x 5 turns",
+     "unit": "",
+     "basis": "owner's description; one more turn than the Victor, so slower and stronger per amp",
+     "src": 0
+    }
+   ],
+   "work_notes": "Group message of 2025-06-19.",
+   "stator_width_mm": 45,
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stator_width_mm": 0
+   }
+  },
+  {
+   "id": "dualtron_eagle",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Eagle motor",
+   "category": "bare",
+   "flags": [
+    "doubt:stator_width_mm one owner's word",
+    "owners_statement_not_measured"
+   ],
+   "specs_extra": [
+    {
+     "key": "winding",
+     "value": "12 strands x 5 turns",
+     "unit": "",
+     "basis": "owner's description",
+     "src": 0
+    }
+   ],
+   "work_notes": "Group message of 2025-06-19.",
+   "stator_width_mm": 45,
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stator_width_mm": 0
+   }
+  },
+  {
+   "id": "dualtron_spider_2",
+   "vendor": "Dualtron (Minimotors)",
+   "name": "Dualtron Spider 2 motor",
+   "category": "bare",
+   "flags": [
+    "doubt:stator_width_mm the same owner earlier guessed 40 or 45 mm",
+    "owners_statement_not_measured"
+   ],
+   "work_notes": "Group messages of 2025-06-22 and 2025-08-21.",
+   "stator_width_mm": 50,
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stator_width_mm": 0
+   }
+  },
+  {
+   "id": "nami_klima_motor",
+   "vendor": "Nami",
+   "name": "Klima motor (front or rear)",
+   "category": "bare",
+   "flags": [
+    "doubt:stator_width_mm one owner's word",
+    "owners_statement_not_measured"
+   ],
+   "work_notes": "Group message of 2025-02-01: 45H stock motors.",
+   "stator_width_mm": 45,
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stator_width_mm": 0
+   }
+  },
+  {
+   "id": "ninebot_f40",
+   "vendor": "Segway-Ninebot",
+   "name": "KickScooter F40 motor",
+   "category": "pneumatic",
+   "flags": [
+    "KV_from_owners_list",
+    "doubt:KV given for the F40D, the German version"
+   ],
+   "work_notes": "Group message of 2024-08-17; how it was measured is not said.",
+   "KV": 19.38,
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   }
+  },
+  {
+   "id": "ninebot_max_g30_gen1",
+   "vendor": "Segway-Ninebot",
+   "name": "KickScooter Max G30 motor, first generation",
+   "category": "pneumatic",
+   "flags": [
+    "measured_by_owner",
+    "from_phase_value:L_ll_uH",
+    "doubt:L_ll_uH another owner's controller read 480 uH per phase on a rental-scooter version"
+   ],
+   "specs_extra": [
+    {
+     "key": "phase_inductance_measured",
+     "value": 270,
+     "unit": "uH",
+     "basis": "per phase, owner's motor controller, rental-scooter version of the same motor",
+     "src": 0
+    }
+   ],
+   "work_notes": "270 x 2. Group messages of 2023-10-30.",
+   "L_ll_uH": 540,
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "L_ll_uH": 0
+   }
+  },
+  {
+   "id": "zero_10x_52v",
+   "vendor": "Zero",
+   "name": "Zero 10X motor 52V",
+   "category": "bare",
+   "flags": [
+    "doubt:stator_width_mm from owners' talk, several agree",
+    "owners_statement_not_measured"
+   ],
+   "work_notes": "Group messages of 2024-09-28 (50h 52v), 2024-10-07 and 2024-11-03.",
+   "stator_width_mm": 50,
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "stator_width_mm": 0
+   }
+  },
+  {
+   "id": "hoverboard_6_5in_odrive_test",
+   "vendor": "Generic hoverboard",
+   "name": "6.5 inch wheel motor (ODrive teardown)",
+   "category": "solid",
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "mass_two_other_samples",
+     "value": "2.97 and 3.01",
+     "unit": "kg",
+     "basis": "weighed in parts, Yuanxing and Risingsun tires",
+     "src": 0
+    },
+    {
+     "key": "lever_test_other_sample",
+     "value": 3.05,
+     "unit": "N·m",
+     "basis": "at 6 A, 18.5 cm lever on a kitchen scale, simulator builder",
+     "src": 1
+    }
+   ],
+   "sources": [
+    {
+     "url": "http://blog.kyleb.me/2018/01/hoverboard-motor-teardown.html",
+     "kind": "review",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://xsimulator.net/community/goto/post?id=172706",
+     "kind": "forum",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {}
+  }
+ ],
+ "corrections": [
+  "dualtron_victor: stator width 45 mm taken out, two owners disagree (45 and 50 mm); both kept as an extra figure",
+  "dualtron_3: flag 'measured by owner' replaced: the messages state the width, nobody measured it",
+  "dualtron_eagle: flag 'measured by owner' replaced: the messages state the width, nobody measured it",
+  "dualtron_spider_2: flag 'measured by owner' replaced: the messages state the width, nobody measured it",
+  "nami_klima_motor: flag 'measured by owner' replaced: the messages state the width, nobody measured it",
+  "zero_10x_52v: flag 'measured by owner' replaced: the messages state the width, nobody measured it",
+  "lonnyo_ly_sh10_60h: record removed: both resistance figures belong to other LonnYo motors or to a motor whose size is not named",
+  "3x_motion_5_5in_8nm: tire diameter 145 to 140 mm, the drawing enlarged reads 140 plus or minus 2",
+  "amps_ws65l_15a150b: record removed: same motor as amps_6_5in_15nm_24v in the other hub motor file, which now carries this name",
+  "electrocraft_mpw140h_24v: peak efficiency 80 % added; tire corrected, the maker gives two materials (search excerpts of the maker page)",
+  "electrocraft_mpw140h_48v: peak efficiency 80 % added, inductance 6.86 mH added; tire corrected, the maker gives two materials (search excerpts of the maker page)"
+ ],
+ "fills": true
+}

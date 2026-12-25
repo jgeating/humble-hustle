@@ -1,0 +1,2233 @@
+{
+ "drop": "claude_n_zz-pictures_20261225",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-25",
+ "searched": [
+  "maker sites: smc.eu (MHZ2), iai-automation.com (whole IAI gripper page), robotiq.com, zimmer-group.com, weiss-robotics.com, onrobot.com, basic product pages of makers already on file",
+  "sellers: idec-fs.com (Robotiq PowerPick), proax.ca and zvstechniek.nl (Zimmer), ztec.dk (DH-Robotics), dobot-robots.com accessory page",
+  "web search: SMC MHZ2, Festo DHPS (three queries), Zimmer GEP2000 and GEP5000, IAI RCP2 / RCP4, Robotiq PowerPick, DH-Robotics PGS-5-5 and RGD-5-30"
+ ],
+ "blocked": [
+  "www.motion.com: 403",
+  "www.zoro.com: 403",
+  "www.smcpneumatics.com: 403",
+  "ip.festo-didactic.com: 403 on the component folder",
+  "www.zimmer-group.com: browser check (202) on picture files, pages open",
+  "onrobot.com: 403 on picture files, after a request with a shortened address of ours; pages open",
+  "scic-robot.com: no answer"
+ ],
+ "leads": [
+  {
+   "name": "Festo DHPS (16 records)",
+   "url": "https://ftp.festo.com/Public/PNEUMATIC/SOFTWARE_SERVICE/Documentation/2024/DE/DHPS_DE.PDF",
+   "why_not_ingested": "the only pictures found sit inside PDFs or on RS pages, which refuse; festo.com refused earlier"
+  },
+  {
+   "name": "Zimmer GEP2016 (3 records)",
+   "url": "https://proax.ca/en/product/2406767/zimgep2016io45b",
+   "why_not_ingested": "the shop shows a GEP2010 picture for it"
+  },
+  {
+   "name": "OnRobot RG2-FT and soft gripper views",
+   "url": "https://onrobot.com/en/products/rg2-ft-finger-gripper",
+   "why_not_ingested": "front, back and bottom views are on the page, the picture files refused"
+  },
+  {
+   "name": "Weiss RPG 75-012",
+   "url": "https://weiss-robotics.com/en/smart-pneumatics/rpg-series/",
+   "why_not_ingested": "the page shows only the RPG 120"
+  },
+  {
+   "name": "DH-Robotics PGS-5-5, RGD-5-30-W",
+   "url": "https://scic-robot.com/dh-robotics-servo-electric-gripper-pgs-series-miniature-electro-magnetic-gripper-product",
+   "why_not_ingested": "seller did not answer"
+  },
+  {
+   "name": "DexHand V1.0",
+   "url": "https://github.com/TheRobotStudio/V1.0-Dexhand",
+   "why_not_ingested": "the repository holds drawings and PDFs, no photograph"
+  },
+  {
+   "name": "Krysalis Hand, CYJ Hand-0",
+   "url": "https://arxiv.org/pdf/2504.12967",
+   "why_not_ingested": "pictures only inside the papers"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "pictures",
+   "queries": [],
+   "pages_read": 10,
+   "new_records": 0,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "Pictures for records that had none, and more views for well known ones."
+  }
+ ],
+ "records": [
+  {
+   "id": "iai_rcp4_grsml",
+   "vendor": "IAI",
+   "name": "RCP4-GRSML",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/7/RCP4-GRSML-h1mvdnr7gmktz20.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp4_grsll",
+   "vendor": "IAI",
+   "name": "RCP4-GRSLL",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/r/RCP4-GRSLL-sjr2t9fekq97jfk.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp4_grswl",
+   "vendor": "IAI",
+   "name": "RCP4-GRSWL",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/c/RCP4-GRSWL-msmpg3sh36bf2n4.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2_grhm",
+   "vendor": "IAI",
+   "name": "RCP2-GRHM",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/3/RCP2-GRHM-cq3z7pgxsa14364.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2_grhb",
+   "vendor": "IAI",
+   "name": "RCP2-GRHB",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/z/RCP2-GRHB-kqvztteyfa0zzgr.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcd_grsna",
+   "vendor": "IAI",
+   "name": "RCD-GRSNA",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/b/RCD-GRSN-01-pzw6kd1bw38k95h.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2_grls",
+   "vendor": "IAI",
+   "name": "RCP2-GRLS",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/f/RCP2-GRLS-xcvt2bxkw8aejjb.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp4_grlm",
+   "vendor": "IAI",
+   "name": "RCP4-GRLM",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/t/RCP4-GRLM-550fv7fg2bxjpad.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp4_grll",
+   "vendor": "IAI",
+   "name": "RCP4-GRLL",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/z/RCP4-GRLL-vp77x481wrgjb1c.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp4_grlw",
+   "vendor": "IAI",
+   "name": "RCP4-GRLW",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/9/RCP4-GRLW-7rbjp89pgxj7txd.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp6_rtckspe_with_brake",
+   "vendor": "IAI",
+   "name": "RCP6-RTCKSPE with brake",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/e/RCP6-RTCKSP_4_3000px-y39hyedh2afmm2x.png",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture for this body, the same for all motor and brake versions."
+  },
+  {
+   "id": "iai_rcp6_rtckspe_without_brake",
+   "vendor": "IAI",
+   "name": "RCP6-RTCKSPE without brake",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/e/RCP6-RTCKSP_4_3000px-y39hyedh2afmm2x.png",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture for this body, the same for all motor and brake versions."
+  },
+  {
+   "id": "iai_rcp6_rtckspi_with_brake",
+   "vendor": "IAI",
+   "name": "RCP6-RTCKSPI with brake",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/e/RCP6-RTCKSP_4_3000px-y39hyedh2afmm2x.png",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture for this body, the same for all motor and brake versions."
+  },
+  {
+   "id": "iai_rcp6_rtckspi_without_brake",
+   "vendor": "IAI",
+   "name": "RCP6-RTCKSPI without brake",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/e/RCP6-RTCKSP_4_3000px-y39hyedh2afmm2x.png",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture for this body, the same for all motor and brake versions."
+  },
+  {
+   "id": "iai_rcp6_rtcksri_with_brake",
+   "vendor": "IAI",
+   "name": "RCP6-RTCKSRI with brake",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/3/RCP6-RTCKSR_4_3000px-c9h7wn6txt6akex.png",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture for this body, the same for all motor and brake versions."
+  },
+  {
+   "id": "iai_rcp6_rtcksri_without_brake",
+   "vendor": "IAI",
+   "name": "RCP6-RTCKSRI without brake",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/3/RCP6-RTCKSR_4_3000px-c9h7wn6txt6akex.png",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture for this body, the same for all motor and brake versions."
+  },
+  {
+   "id": "iai_rcp6_rtckmpe_with_brake",
+   "vendor": "IAI",
+   "name": "RCP6-RTCKMPE with brake",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/y/RCP6-RTCKMP_4_3000px-9mmhw4e4yz4114w.png",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture for this body, the same for all motor and brake versions."
+  },
+  {
+   "id": "iai_rcp6_rtckmpe_without_brake",
+   "vendor": "IAI",
+   "name": "RCP6-RTCKMPE without brake",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/y/RCP6-RTCKMP_4_3000px-9mmhw4e4yz4114w.png",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture for this body, the same for all motor and brake versions."
+  },
+  {
+   "id": "iai_rcp6_rtckmpi_with_brake",
+   "vendor": "IAI",
+   "name": "RCP6-RTCKMPI with brake",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/y/RCP6-RTCKMP_4_3000px-9mmhw4e4yz4114w.png",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture for this body, the same for all motor and brake versions."
+  },
+  {
+   "id": "iai_rcp6_rtckmpi_without_brake",
+   "vendor": "IAI",
+   "name": "RCP6-RTCKMPI without brake",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/y/RCP6-RTCKMP_4_3000px-9mmhw4e4yz4114w.png",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture for this body, the same for all motor and brake versions."
+  },
+  {
+   "id": "iai_rcp6_rtckmri_with_brake",
+   "vendor": "IAI",
+   "name": "RCP6-RTCKMRI with brake",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/j/RCP6-RTCKMR_4_3000px-7szkwkc4md7s5rw.png",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture for this body, the same for all motor and brake versions."
+  },
+  {
+   "id": "iai_rcp6_rtckmri_without_brake",
+   "vendor": "IAI",
+   "name": "RCP6-RTCKMRI without brake",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/j/RCP6-RTCKMR_4_3000px-7szkwkc4md7s5rw.png",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture for this body, the same for all motor and brake versions."
+  },
+  {
+   "id": "iai_rcp2cr_grss",
+   "vendor": "IAI",
+   "name": "RCP2CR-GRSS",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/f/RCP2CR-GRSS-01-p1crqfm8scqwc9n.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2cr_grls",
+   "vendor": "IAI",
+   "name": "RCP2CR-GRLS",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/g/RCP2CR-GRLS-01-me4tba9tmwpqts7.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2cr_grs",
+   "vendor": "IAI",
+   "name": "RCP2CR-GRS",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/9/RCP2CR-GRS-01-570vn7y97123g4k.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2cr_grm",
+   "vendor": "IAI",
+   "name": "RCP2CR-GRM",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/8/RCP2CR-GRM-01-2hpahaactmtgyjk.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2cr_gr3ss",
+   "vendor": "IAI",
+   "name": "RCP2CR-GR3SS",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/1/RCP2CR-GR3SS-01-srxher698d4jchm.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2cr_gr3sm",
+   "vendor": "IAI",
+   "name": "RCP2CR-GR3SM",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/1/RCP2CR-GR3SM-01-f7mx3px51rdvb1s.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2w_grss",
+   "vendor": "IAI",
+   "name": "RCP2W-GRSS",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/1/RCP2W-GRSS-01-exwwax4mbk4pfm6.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2w_grls",
+   "vendor": "IAI",
+   "name": "RCP2W-GRLS",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/c/RCP2W-GRLS-01-q0w7rcbc0v71nt1.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2w_grs",
+   "vendor": "IAI",
+   "name": "RCP2W-GRS",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/r/RCP2W-GRS-01-ks9xa63x9c2p412.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2w_grm",
+   "vendor": "IAI",
+   "name": "RCP2W-GRM",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/e/RCP2W-GRM-01-tvkmnyabs18caga.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2w_gr3ss",
+   "vendor": "IAI",
+   "name": "RCP2W-GR3SS",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/5/RCP2W-GR3SS-01-01jmdwahjweq4fy.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2w_gr3sm",
+   "vendor": "IAI",
+   "name": "RCP2W-GR3SM",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/e/RCP2W-GR3SM-01-449ncybpqwwz7b4.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "robotiq_powerpick_10",
+   "vendor": "Robotiq",
+   "name": "PowerPick 10",
+   "category": "vacuum",
+   "images": [
+    {
+     "url": "https://idec-fs.com/robotiq/image/products/pic_power-1.png",
+     "page": "https://en.idec-fs.com/robotiq/Products/powerpick.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://idec-fs.com/robotiq/image/products/slide_power-1.jpg",
+     "page": "https://en.idec-fs.com/robotiq/Products/powerpick.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://idec-fs.com/robotiq/image/products/slide_power-2.jpg",
+     "page": "https://en.idec-fs.com/robotiq/Products/powerpick.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://en.idec-fs.com/robotiq/Products/powerpick.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "robotiq_powerpick_30",
+   "vendor": "Robotiq",
+   "name": "PowerPick 30",
+   "category": "vacuum",
+   "images": [
+    {
+     "url": "https://idec-fs.com/robotiq/image/products/pic_power-3.png",
+     "page": "https://en.idec-fs.com/robotiq/Products/powerpick.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://en.idec-fs.com/robotiq/Products/powerpick.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "zimmer_group_gep5010il_00_a",
+   "vendor": "Zimmer Group",
+   "name": "GEP5010IL-00-A",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_BAU_GEP5010_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/product/2406772/zimgep5010il00a",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/product/2406772/zimgep5010il00a",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: one housing for the IO-Link and the digital version."
+  },
+  {
+   "id": "zimmer_group_gep5010io_00_a",
+   "vendor": "Zimmer Group",
+   "name": "GEP5010IO-00-A",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_BAU_GEP5010_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/product/2406772/zimgep5010il00a",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/product/2406772/zimgep5010il00a",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: one housing for the IO-Link and the digital version."
+  },
+  {
+   "id": "zimmer_group_gep2006il_00_b",
+   "vendor": "Zimmer Group",
+   "name": "GEP2006IL-00-B",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_BAU_GEP2006IL-00-B_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "zimmer_group_gep2006il_03_b",
+   "vendor": "Zimmer Group",
+   "name": "GEP2006IL-03-B",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_BAU_GEP2006IL-00-B_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ]
+  },
+  {
+   "id": "zimmer_group_gep2013il_00_a",
+   "vendor": "Zimmer Group",
+   "name": "GEP2013IL-00-A",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_BAU_GEP2013IL-00-B_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/category/5230/2-jaw-parallel-grippers/zimmer-group",
+     "kind": "product"
+    },
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_ART_GEP2013IO-12-A-01_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/category/5230/2-jaw-parallel-grippers/zimmer-group",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/category/5230/2-jaw-parallel-grippers/zimmer-group",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: other versions of the same GEP2013 housing (B version with IO-Link, A version with switch)."
+  },
+  {
+   "id": "zimmer_group_gep2013io_00_a",
+   "vendor": "Zimmer Group",
+   "name": "GEP2013IO-00-A",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_ART_GEP2013IO-12-A-01_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/category/5230/2-jaw-parallel-grippers/zimmer-group",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/category/5230/2-jaw-parallel-grippers/zimmer-group",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the GEP2013IO-12-A-01, same housing."
+  },
+  {
+   "id": "zimmer_group_gep2013io_05_a",
+   "vendor": "Zimmer Group",
+   "name": "GEP2013IO-05-A",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_ART_GEP2013IO-12-A-01_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/category/5230/2-jaw-parallel-grippers/zimmer-group",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/category/5230/2-jaw-parallel-grippers/zimmer-group",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the GEP2013IO-12-A-01, same housing."
+  },
+  {
+   "id": "zimmer_group_gep2006il_00_a",
+   "vendor": "Zimmer Group",
+   "name": "GEP2006IL-00-A",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_BAU_GEP2006IL-00-B_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the GEP2006IL-00-B, same housing with another label."
+  },
+  {
+   "id": "zimmer_group_gep2006io_00_a",
+   "vendor": "Zimmer Group",
+   "name": "GEP2006IO-00-A",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_BAU_GEP2006IL-00-B_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the GEP2006IL-00-B, same housing with another label."
+  },
+  {
+   "id": "zimmer_group_gep2006io_00_b",
+   "vendor": "Zimmer Group",
+   "name": "GEP2006IO-00-B",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_BAU_GEP2006IL-00-B_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the GEP2006IL-00-B, same housing with another label."
+  },
+  {
+   "id": "zimmer_group_gep2006io_05_a",
+   "vendor": "Zimmer Group",
+   "name": "GEP2006IO-05-A",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_BAU_GEP2006IL-00-B_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the GEP2006IL-00-B, same housing with another label."
+  },
+  {
+   "id": "zimmer_group_gep2006io_05_b",
+   "vendor": "Zimmer Group",
+   "name": "GEP2006IO-05-B",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_BAU_GEP2006IL-00-B_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the GEP2006IL-00-B, same housing with another label."
+  },
+  {
+   "id": "smc_mhz2_10c",
+   "vendor": "SMC",
+   "name": "MHZ2-10C",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_10d",
+   "vendor": "SMC",
+   "name": "MHZ2-10D",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_10s",
+   "vendor": "SMC",
+   "name": "MHZ2-10S",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_16c",
+   "vendor": "SMC",
+   "name": "MHZ2-16C",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_16d",
+   "vendor": "SMC",
+   "name": "MHZ2-16D",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_16s",
+   "vendor": "SMC",
+   "name": "MHZ2-16S",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_20c",
+   "vendor": "SMC",
+   "name": "MHZ2-20C",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_20d",
+   "vendor": "SMC",
+   "name": "MHZ2-20D",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_20s",
+   "vendor": "SMC",
+   "name": "MHZ2-20S",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_25c",
+   "vendor": "SMC",
+   "name": "MHZ2-25C",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_25d",
+   "vendor": "SMC",
+   "name": "MHZ2-25D",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_32c",
+   "vendor": "SMC",
+   "name": "MHZ2-32C",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_32d",
+   "vendor": "SMC",
+   "name": "MHZ2-32D",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_32s",
+   "vendor": "SMC",
+   "name": "MHZ2-32S",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_40c",
+   "vendor": "SMC",
+   "name": "MHZ2-40C",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_40d",
+   "vendor": "SMC",
+   "name": "MHZ2-40D",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_40s",
+   "vendor": "SMC",
+   "name": "MHZ2-40S",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_6c",
+   "vendor": "SMC",
+   "name": "MHZ2-6C",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_6d",
+   "vendor": "SMC",
+   "name": "MHZ2-6D",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "smc_mhz2_6s",
+   "vendor": "SMC",
+   "name": "MHZ2-6S",
+   "category": "parallel_pneumatic",
+   "images": [
+    {
+     "url": "https://static.smc.eu/image/large/MHZ-002-L.jpg",
+     "page": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.smc.eu/en-eu/products/standard-mhz2~17465~cfg",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: the maker shows one picture (an MHZ2-25D) for every bore and action of this series."
+  },
+  {
+   "id": "iai_rcp2_grss",
+   "vendor": "IAI",
+   "name": "RCP2-GRSS",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/8/RCP2-GRSS-2grnrn4xxy0vh0z.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2_grs",
+   "vendor": "IAI",
+   "name": "RCP2-GRS",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/a/RCP2-GRS-sfyxxj5652dnzwa.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2_grm",
+   "vendor": "IAI",
+   "name": "RCP2-GRM",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/m/RCP2-GRM-31z3tqezfefesjf.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2_gr3ls",
+   "vendor": "IAI",
+   "name": "RCP2-GR3LS",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/v/RCP2-GR3LS-7h8xffzczdbbqq0.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2_gr3lm",
+   "vendor": "IAI",
+   "name": "RCP2-GR3LM",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/x/RCP2-GR3LM-qchdn3jzc689ptc.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2_gr3ss",
+   "vendor": "IAI",
+   "name": "RCP2-GR3SS",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/2/RCP2-GR3SS-k8k16ha89y8me97.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2_gr3sm",
+   "vendor": "IAI",
+   "name": "RCP2-GR3SM",
+   "category": "other",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/9/RCP2-GR3SM-101evv93hvr6b15.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "iai_rcp2_grst_40_mm_1_1",
+   "vendor": "IAI",
+   "name": "RCP2-GRST 40 mm 1:1",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/b/RCP2-GRST-xqxnheh7nr149by.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: one picture for all strokes of this gripper."
+  },
+  {
+   "id": "iai_rcp2_grst_40_mm_1_2",
+   "vendor": "IAI",
+   "name": "RCP2-GRST 40 mm 1:2",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/b/RCP2-GRST-xqxnheh7nr149by.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: one picture for all strokes of this gripper."
+  },
+  {
+   "id": "iai_rcp2_grst_60_mm_1_1",
+   "vendor": "IAI",
+   "name": "RCP2-GRST 60 mm 1:1",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/b/RCP2-GRST-xqxnheh7nr149by.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: one picture for all strokes of this gripper."
+  },
+  {
+   "id": "iai_rcp2_grst_60_mm_1_2",
+   "vendor": "IAI",
+   "name": "RCP2-GRST 60 mm 1:2",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/b/RCP2-GRST-xqxnheh7nr149by.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: one picture for all strokes of this gripper."
+  },
+  {
+   "id": "iai_rcp2_grst_80_mm_1_1",
+   "vendor": "IAI",
+   "name": "RCP2-GRST 80 mm 1:1",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/b/RCP2-GRST-xqxnheh7nr149by.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: one picture for all strokes of this gripper."
+  },
+  {
+   "id": "iai_rcp2_grst_80_mm_1_2",
+   "vendor": "IAI",
+   "name": "RCP2-GRST 80 mm 1:2",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/b/RCP2-GRST-xqxnheh7nr149by.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: one picture for all strokes of this gripper."
+  },
+  {
+   "id": "iai_rcp2_grst_100_mm_1_1",
+   "vendor": "IAI",
+   "name": "RCP2-GRST 100 mm 1:1",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/b/RCP2-GRST-xqxnheh7nr149by.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: one picture for all strokes of this gripper."
+  },
+  {
+   "id": "iai_rcp2_grst_100_mm_1_2",
+   "vendor": "IAI",
+   "name": "RCP2-GRST 100 mm 1:2",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://www.iai-automation.com/assets/images/b/RCP2-GRST-xqxnheh7nr149by.jpg",
+     "page": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.iai-automation.com/en/grippers.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: one picture for all strokes of this gripper."
+  },
+  {
+   "id": "zimmer_group_gep2010il_00_b",
+   "vendor": "Zimmer Group",
+   "name": "GEP2010IL-00-B",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_BAU_GEP2010IL-00-B_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/category/5230/2-jaw-parallel-grippers/zimmer-group",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/category/5230/2-jaw-parallel-grippers/zimmer-group",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "zimmer_group_gep2010io_05_b",
+   "vendor": "Zimmer Group",
+   "name": "GEP2010IO-05-B",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_ART_GEP2010IO-05-B_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/product/2406749/zimgep2010io05b",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/product/2406749/zimgep2010io05b",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "zimmer_group_gep5008il_00_a",
+   "vendor": "Zimmer Group",
+   "name": "GEP5008IL-00-A",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_BAU_GEP5008_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/manufacturers/zimmer-group/gep5000/2892",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/manufacturers/zimmer-group/gep5000/2892",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: one housing for the IO-Link and the digital version. The shop file is named for the GEP5008 and was opened directly; the page given shows the GEP5010 beside it in the series."
+  },
+  {
+   "id": "zimmer_group_gep5008io_00_a",
+   "vendor": "Zimmer Group",
+   "name": "GEP5008IO-00-A",
+   "category": "parallel_electric",
+   "images": [
+    {
+     "url": "https://proax.ca/images/products/zimmer/ZIM-SOM_BIL_BAU_GEP5008_SALL_AIN_V1.jpg",
+     "page": "https://proax.ca/en/manufacturers/zimmer-group/gep5000/2892",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://proax.ca/en/manufacturers/zimmer-group/gep5000/2892",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "image_is_family"
+   ],
+   "work_notes": "Family picture: one housing for the IO-Link and the digital version. The shop file is named for the GEP5008 and was opened directly; the page given shows the GEP5010 beside it in the series."
+  },
+  {
+   "id": "agibot_agilink_omnihand_3",
+   "vendor": "AgiBot (AGILINK)",
+   "name": "OmniHand 3",
+   "category": "dexterous_hand",
+   "images": [
+    {
+     "url": "https://www.agilink-ai.com/uploads/upload/images/20260722/53b4f4431a98cbfc9270eb1df976a682.png",
+     "page": "https://www.agilink-ai.com/omni-hand3.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.agilink-ai.com/uploads/upload/images/20260722/954fc815daf083bbb2b165b0a9abc23e.png",
+     "page": "https://www.agilink-ai.com/omni-hand3.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agilink-ai.com/omni-hand3.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "agibot_agilink_omnihand_3_lite",
+   "vendor": "AgiBot (AGILINK)",
+   "name": "OmniHand 3 Lite",
+   "category": "dexterous_hand",
+   "images": [
+    {
+     "url": "https://www.agilink-ai.com/uploads/upload/images/20260722/dd0a34b87f81f7a4e18747ac24ef7cf4.png",
+     "page": "https://www.agilink-ai.com/omni-hand3-lite.html",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.agilink-ai.com/uploads/upload/images/20260722/32c1757e360950a214034e92e34591b3.png",
+     "page": "https://www.agilink-ai.com/omni-hand3-lite.html",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.agilink-ai.com/omni-hand3-lite.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": []
+  }
+ ],
+ "corrections": [
+  {
+   "vendor": "Zimmer Group",
+   "field": "flags",
+   "id": "zimmer_group_gep2006il_00_b",
+   "was": "not marked",
+   "now": "image_is_family",
+   "why": "the same picture is used for a sister model",
+   "source": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891"
+  },
+  {
+   "vendor": "Zimmer Group",
+   "field": "flags",
+   "id": "zimmer_group_gep2006il_03_b",
+   "was": "not marked",
+   "now": "image_is_family",
+   "why": "the same picture is used for a sister model",
+   "source": "https://proax.ca/en/manufacturers/zimmer-group/gep2000/2891"
+  }
+ ],
+ "fills": true
+}

@@ -11,6 +11,7 @@ heat come first. Priority: 1. air-filled tires, 2. hub motors sold bare that tak
 Direct drive and geared hubs are both in: `drive` says which, `ratio` gives the reduction. The page filters on `drive` (the Gearing filter), so set it on every record; `unknown` only when no source says.
 Out: 11 inch and larger wheels, bicycle hubs for spokes, skateboard hubs under 80 mm, frameless kits (`../motors/`),
 ordinary motors that a wheel bolts to (`../actuators/`), whole drive modules with steering.
+Wheel drives with the gears inside the wheel and the motor beside it are in, flagged `motor_beside_wheel` (2026-12-25).
 
 One record per winding or variant that changes a number (48 V and 60 V windings, single and dual shaft, tubeless and solid
 tire when weight or size differs). Colours are not records.

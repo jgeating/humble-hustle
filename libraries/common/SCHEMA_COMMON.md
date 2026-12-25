@@ -37,7 +37,7 @@ Corrections (2026-12-15): a value is never edited, but a later drop can correct 
 correcting record names the record's `id`, gives the right value with its source, and adds
 `"supersedes": {"<field>": "reviews/<file>"}` naming the review that found the error. The builder replaces the value,
 
-**Fill drops.** A drop that only adds fields to products already on file carries `"fills": true` at its top level. It then loads last, so the full record keeps its own first source (the link beside the price), kind, status and description.
+**Fill drops.** A drop that adds fields to products already on file (new products may sit beside them) carries `"fills": true` at its top level. It then loads last, so the full record keeps its own first source (the link beside the price), kind, status and description.
 keeps the old one in `superseded`, and closes that field's `conflict:`, `spotcheck:` and `doubt:` flags (and
 `payload_is_maximum` for `payload_kg`); the correcting record files its own doubts. A null value withdraws the field.
 Other flags the correction settles are named in `"clears": ["<flag>"]`. Corrections must load after the drop they correct

@@ -1,0 +1,2881 @@
+{
+ "drop": "claude_n_zz-known_20261225",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-25",
+ "searched": [
+  "Unitree G1 and R1 battery, G1-D and G1 Plus speed, reach and prices",
+  "Figure 03, Tesla Optimus Gen 3, Atlas, Digit, Apollo: battery, reach, speed",
+  "UBTECH Walker S2, C1, S3, Cruzr S2 dimensions, battery, prices (English and Chinese)",
+  "AgiBot A2 battery and working radius; AgiBot developer manuals",
+  "Booster T1, K1, T2 dimensions, battery, payload; RoboCup team specification sheets",
+  "Pepper, NAO6, PR2, ASIMO, Valkyrie, Atlas 2013 specifications",
+  "PAL Robotics prices; Fourier GR-2, GR-3, N1 prices and size",
+  "Chinese press on humanoid prices (Galaxea, AgiBot, Galbot, X-Humanoid)",
+  "Rainbow RB-Y1, KUKA KMR, Clearpath Ridgeback, Neobotix batteries",
+  "XPeng IRON battery and payload",
+  "Kuavo 4 Pro, Kuavo 5, Roban 2 manuals",
+  "EngineAI T800, SE01, PM01; LimX Oli, Luna, TRON 2; MagicLab Z1, X1",
+  "Robotera L7, Q5; Astribot S1; NEURA 4NE1 Mini, MiPA; X Square; UniX AI",
+  "Reachy 2, Franka Mobile FR3 Duo, Moxi, Toyota HSR and T-HR3, Boston Dynamics Stretch and Handle",
+  "ARMAR-6 and 7, Momaro, Surena 4, LOLA, TORO, Justin, iCub, HRP-5P, HRP-4, DRC-Hubo, Care-O-bot 4",
+  "Zerith H1, Lumos LUS 2, Faraday Future, KEENON XMAN, Pudu D7 and FlashBot Arm",
+  "PaXini TORA, Estun Codroid, DexForce W1, Galaxea R1 Lite, igus Iggy Rob, RealMan RealBOT",
+  "Hiwonder, Yahboom, Waveshare, Elephant kits",
+  "makers' public GitHub repositories for robot models (about 60 URDF files read)",
+  "robotsguide.com pages of 45 famous robots, for missing sizes and power"
+ ],
+ "blocked": [
+  "https://manuals.plus/unitree-robotics/g1-humanoid-robot-manual-2.pdf: 403, not retried",
+  "https://openelab.io/products/unitree-go1-humanoid-robot-battery-9000mah: 403, not retried",
+  "https://funduinoshop.com/en/robotics/booster-robotics/t1-humanoid-robot/booster-robotics-t1-ersatzakku-10-5-ah: 403, not retried",
+  "https://rbtx.de: answered ten pages, then a challenge (202); stopped",
+  "https://control.com/news/meet-iggy-rob-igus-low-cost-humanoid-robot-with-a-lust-for-life/: 403, not retried",
+  "https://category.yahboom.net/products/rosmaster-x3-plus: 403, not retried",
+  "https://www.scan.co.uk/products/unitree-r1-6000-mah-robot-battery-load-detection-short-circuit-protection-auto-safety-regulation-331: 403, not retried"
+ ],
+ "leads": [
+  {
+   "name": "Unitree G1 battery",
+   "url": "https://manuals.plus/unitree-robotics/g1-humanoid-robot-manual-2.pdf",
+   "why_not_ingested": "a copy of Unitree's battery manual is indexed as 46.8 V, 9000 mAh, 421.2 Wh, but the page refused (403), so the figure was not read at the source. It would fill G1, G1 EDU, G1 Plus and G1 Plus EDU"
+  },
+  {
+   "name": "PaXini TORA ONE and TORA DOUBLE ONE",
+   "url": "https://aifitlab.com/products/paxini-tech-tora-double-one-robot",
+   "why_not_ingested": "wheeled humanoids not on file; the shop with the full table refused before and dealers disagree on weight and joints; the maker's site was not found"
+  },
+  {
+   "name": "Zerith Z1",
+   "url": "https://rbtx.de/en-GB/components/humanoid/zerith-z1-humanoid-robot-21-dof",
+   "why_not_ingested": "21-joint robot in the RBTX list; its page was not opened because the shop began to challenge automatic visits"
+  },
+  {
+   "name": "AgiBot A2-W, Dobot Atom Trainer, Booster T2 Pro",
+   "url": "https://rbtx.de/en-GB/components/humanoid",
+   "why_not_ingested": "listed with prices by RBTX, product pages not opened for the same reason"
+  },
+  {
+   "name": "PNDbotics Adam Lite, Adam SP, Adam U; Galaxea R1 Lite 2025; ergoCub; BXI Elf2; WALK-MAN; ROBOTIS THORMANG3 and OP3",
+   "url": "https://github.com/pndbotics/pnd_models",
+   "why_not_ingested": "not on file; public robot models exist, size and price pages still to be read"
+  },
+  {
+   "name": "AgileX COBOT S and COBOT KIT PRO, i2RT YAM Mobile Station",
+   "url": "https://www.roboticscenter.ai/store/product/agilex-mobile-manipulator-cobot-s",
+   "why_not_ingested": "mobile arms with a US price, not on file; the dealer pages give few numbers"
+  },
+  {
+   "name": "Kuavo 4.1",
+   "url": "https://github.com/LejuRobotics/kuavo-ros-opensource",
+   "why_not_ingested": "older Leju humanoid: 1550 mm, 50 kg, 60 V 8 Ah, 28 joints; superseded by the 4 Pro on file"
+  },
+  {
+   "name": "Batteries given only in Ah",
+   "url": "https://www.limxdynamics.com/en/oli/spec",
+   "why_not_ingested": "the makers print no voltage: LimX Oli 9500 mAh, EngineAI PM01 10000 mAh, MagicBot Z1 10000 mAh, MagicBot X1 18 Ah, Booster T1 10.5 Ah, Dobot Atom-W 45 Ah, Unitree G1-D 9 + 30 Ah, Tiangong 3.0 15 + 3 Ah"
+  },
+  {
+   "name": "AgiBot X2 battery and speed",
+   "url": "https://x2-aimdk.agibot.com/en/latest/about_agibot_X2/robot_specifications.html",
+   "why_not_ingested": "the maker's developer manual says about 421 Wh and 1.8 m/s for the X2 Ultra and EDU; 500 Wh and 2.0 m/s are on file: a reviewer should decide"
+  },
+  {
+   "name": "Booster T2 speed",
+   "url": "https://www.generationrobots.com/en/404468-booster-t2-humanoid-robot.html",
+   "why_not_ingested": "the dealer says up to 2 m/s, 3 m/s is on file"
+  },
+  {
+   "name": "Kuavo 5 and Kuavo 5-W weight and joints",
+   "url": "https://beta.www.lejurobot.com/docs/kuavo-5/product-manual/",
+   "why_not_ingested": "filed here from the maker's product manuals (68.5 kg and 29 joints without hands; 245 kg); other pages of the maker give other figures, a reviewer should settle it"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "humanoids-asia",
+   "queries": [
+    "battery, reach, price, size of Chinese, Korean and Japanese humanoids; makers' robot models and manuals on GitHub; RBTX and Robotics Center dealer lists"
+   ],
+   "pages_read": 140,
+   "new_records": 11,
+   "new_fields": 51,
+   "saturated": false,
+   "notes": "Makers' GitHub repositories were the best source: robot models for reach, and full manuals for Leju and X-Humanoid. Robotics Center has 1999 product pages; only the robots were read."
+  },
+  {
+   "space": "humanoids-west",
+   "queries": [
+    "battery, reach, runtime of western humanoids and research robots; fact sheets, papers, robot models"
+   ],
+   "pages_read": 75,
+   "new_records": 2,
+   "new_fields": 19,
+   "saturated": false,
+   "notes": "Tesla, Apptronik, NEURA and Boston Dynamics still publish no arm reach or battery size."
+  },
+  {
+   "space": "wheeled-arms",
+   "queries": [
+    "AgileX, Trossen, Clearpath, Neobotix, RealMan, Galaxea R1 Lite, Hello Robot"
+   ],
+   "pages_read": 35,
+   "new_records": 4,
+   "new_fields": 10,
+   "saturated": false,
+   "notes": ""
+  },
+  {
+   "space": "open-designs",
+   "queries": [
+    "Roboto Origin, ToddlerBot, Berkeley Humanoid Lite, K-Bot, X1"
+   ],
+   "pages_read": 10,
+   "new_records": 1,
+   "new_fields": 9,
+   "saturated": false,
+   "notes": ""
+  }
+ ],
+ "records": [
+  {
+   "id": "agibot_a3",
+   "vendor": "AgiBot",
+   "name": "A3",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/AgibotTech/A3-A3U-robot-model/blob/HEAD/a3_t3d0/urdf/model.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 516
+  },
+  {
+   "id": "agibot_a3_ultra",
+   "vendor": "AgiBot",
+   "name": "A3 Ultra",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/AgibotTech/A3-A3U-robot-model/blob/HEAD/a3_ultra_t3d0/urdf/model.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 516
+  },
+  {
+   "id": "booster_robotics_t2",
+   "vendor": "Booster Robotics",
+   "name": "T2",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included. Dealer: 'Maximum dual-arm payload up to 10 kg depending on arm posture'. The same page says up to 2 m/s where 3 m/s is on file.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/BoosterRobotics/booster_assets/blob/HEAD/robots/T2/T2_31dof/T2_31dof.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.generationrobots.com/en/404468-booster-t2-humanoid-robot.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm",
+    "doubt:payload_total_kg a maximum that depends on arm posture"
+   ],
+   "reach_mm": 430
+  },
+  {
+   "id": "fourier_gr_1",
+   "vendor": "Fourier",
+   "name": "GR-1",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/FFTAI/Wiki-GRx-Models/blob/HEAD/GRX/GR1/gr1t2/basic_urdf/gr1t2.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 503
+  },
+  {
+   "id": "fourier_gr_2",
+   "vendor": "Fourier",
+   "name": "GR-2",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included. Price from the RBTX robot shop of igus, before VAT and shipping.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/FFTAI/Wiki-GRx-Models/blob/HEAD/GRX/GR2/gr2v3_8_7/basic_urdf/gr2v3_8_7.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "price_orig": 1
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 475,
+   "price_orig": 170235.69,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25"
+  },
+  {
+   "id": "fourier_gr_3",
+   "vendor": "Fourier",
+   "name": "GR-3",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included. Price from the RBTX robot shop of igus, before VAT and shipping.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/FFTAI/Wiki-GRx-Models/blob/HEAD/GRX/GR3/gr3v2_1_1/basic_urdf/gr3v2_1_1.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "price_orig": 1
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 476,
+   "price_orig": 163419.46,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25"
+  },
+  {
+   "id": "fourier_n1",
+   "vendor": "Fourier",
+   "name": "N1",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the maker's end-effector point at the end of the forearm, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/FFTAI/Wiki-GRx-Models/blob/HEAD/N1/urdf/N1_raw.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 415
+  },
+  {
+   "id": "noetix_n2",
+   "vendor": "Noetix",
+   "name": "N2",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the fixed hand at the end of the forearm, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/Noetix-Robotics/noetix_n2_gym/blob/HEAD/resources/robots/N2/urdf/N2.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 356
+  },
+  {
+   "id": "pal_robotics_talos",
+   "vendor": "PAL Robotics",
+   "name": "TALOS",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint (the first arm joint is a collar joint, left out), arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/stack-of-tasks/talos-data/blob/HEAD/urdf/talos_full_v2.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 539
+  },
+  {
+   "id": "nasa_robonaut_2",
+   "vendor": "NASA",
+   "name": "Robonaut 2",
+   "category": "other",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/gkjohnson/nasa-urdf-robots/blob/HEAD/r2_description/robots/r2c6.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 734
+  },
+  {
+   "id": "nasa_valkyrie",
+   "vendor": "NASA",
+   "name": "Valkyrie (R5)",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included. NASA fact sheet: the battery runs the robot 'for about an hour'.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/gkjohnson/nasa-urdf-robots/blob/HEAD/val_description/model/robots/valkyrie_sim.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.nasa.gov/wp-content/uploads/2023/06/r5-fact-sheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "runtime_h": 1
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 619,
+   "runtime_h": 1
+  },
+  {
+   "id": "willow_garage_pr2",
+   "vendor": "Willow Garage",
+   "name": "PR2",
+   "category": "humanoid_wheels",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the shoulder pan axis to the wrist roll joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/ankurhanda/robot-assets/blob/HEAD/urdfs/robots/pr2/pr2.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 821
+  },
+  {
+   "id": "1x_eve",
+   "vendor": "1X",
+   "name": "EVE",
+   "category": "humanoid_wheels",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/robot-descriptions/halodi-robot-models/blob/HEAD/eve_r3_description/urdf/eve_r3.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 607
+  },
+  {
+   "id": "dexmate_vega_1_pro",
+   "vendor": "Dexmate",
+   "name": "Vega 1 Pro",
+   "category": "humanoid_wheels",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/dexmate-ai/dexmate-urdf/blob/HEAD/robots/humanoid/vega_1p/vega_1p.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 641
+  },
+  {
+   "id": "ubtech_walker_tienkung",
+   "vendor": "UBTECH",
+   "name": "Walker Tienkung",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/UBTECH-Robot/Walker_TienKung_URDF/blob/HEAD/urdf/tiangong2.0_pro_urdf.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 565
+  },
+  {
+   "id": "ubtech_walker_s2",
+   "vendor": "UBTECH",
+   "name": "Walker S2",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/UBTECH-Robot/WalkerS2-Model/blob/HEAD/walker_s2_v1_world_description/urdf/s2_v1_world/s2_v1_world.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "arm_dof": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 594,
+   "arm_dof": 7
+  },
+  {
+   "id": "iit_icub",
+   "vendor": "IIT",
+   "name": "iCub",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included. Maker's specification of 2019: battery 36 V, 9 Ah, marked 'not available yet', so not filed; body 36.5 cm wide.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/robotology/icub-models/blob/HEAD/iCub/robots/iCubGazeboV2_7/model.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.iit.it/documents/175012/528824/Technical-specs_iCub_robot_Rev_2.3_05082019+%282%29.pdf/56ccea3f-af0d-8ecf-f1f5-a387d2223a45",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "width_mm": 1
+   },
+   "flags": [
+    "derived:reach_mm",
+    "doubt:reach_mm read from the model of iCub version 2.7"
+   ],
+   "reach_mm": 322,
+   "width_mm": 365
+  },
+  {
+   "id": "stanford_toddlerbot",
+   "vendor": "Stanford",
+   "name": "ToddlerBot",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included. Project page: walks at up to 0.25 m/s. Project page: walks at up to 0.25 m/s.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/hshi74/toddlerbot/blob/HEAD/toddlerbot/descriptions/toddlerbot_2xm/toddlerbot_2xm.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://toddlerbot.github.io/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "speed_mps": 1
+   },
+   "flags": [
+    "derived:reach_mm",
+    "doubt:reach_mm read from the 2XM version"
+   ],
+   "reach_mm": 193,
+   "speed_mps": 0.25,
+   "compute": "Jetson Orin NX 16 GB",
+   "sensors": "2 fisheye cameras, 2 microphones, IMU"
+  },
+  {
+   "id": "softbank_robotics_pepper",
+   "vendor": "SoftBank Robotics",
+   "name": "Pepper",
+   "category": "humanoid_wheels",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the shoulder to the wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/jrl-umi3218/pepper_description/blob/HEAD/urdf/pepper.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm",
+    "doubt:reach_mm the model file is kept by a research lab, not by the maker"
+   ],
+   "reach_mm": 332
+  },
+  {
+   "id": "softbank_robotics_nao6",
+   "vendor": "SoftBank Robotics",
+   "name": "NAO6",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the shoulder to the wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/ros-naoqi/nao_robot/blob/HEAD/nao_description/urdf/naoV50_generated_urdf/nao.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm",
+    "doubt:reach_mm read from the model of the previous version, NAO V5"
+   ],
+   "reach_mm": 162
+  },
+  {
+   "id": "boston_dynamics_atlas_2013",
+   "vendor": "Boston Dynamics",
+   "name": "Atlas DRC (2013)",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/RobotLocomotion/models/blob/HEAD/atlas/atlas_convex_hull.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm",
+    "doubt:reach_mm the model file is kept by a research lab, not by the maker"
+   ],
+   "reach_mm": 607
+  },
+  {
+   "id": "leju_robotics_kuavo_4pro",
+   "vendor": "Leju Robotics",
+   "name": "Kuavo 4Pro",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included. Maker's manual: 60 V, 6 Ah, so 360 Wh; 1 hour walking. It gives an arm length of 790 mm with the hand (626 mm on the short-arm version).",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/LejuRobotics/kuavo-ros-opensource/HEAD/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/images/kuavo_4pro.png",
+     "page": "https://github.com/LejuRobotics/kuavo-ros-opensource/blob/HEAD/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D.md",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/LejuRobotics/kuavo-ros-opensource/blob/HEAD/src/kuavo_assets/models/biped_s100045/urdf/biped_s100045.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://github.com/LejuRobotics/kuavo-ros-opensource/blob/HEAD/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/KUAVO_4PRO%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D.md",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "battery_Wh": 1,
+    "runtime_h": 1
+   },
+   "flags": [
+    "derived:reach_mm",
+    "derived:battery_Wh"
+   ],
+   "reach_mm": 540,
+   "battery_Wh": 360,
+   "runtime_h": 1,
+   "compute": "Intel i9-13900 for motion; Intel NUC12 or NVIDIA AGX Orin for perception"
+  },
+  {
+   "id": "k_scale_labs_k_bot",
+   "vendor": "K-Scale Labs",
+   "name": "K-Bot",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/kscalelabs/kscale-assets/blob/HEAD/kbot-v2/robot.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0,
+    "arm_dof": 0,
+    "dof": 0
+   },
+   "flags": [
+    "derived:reach_mm",
+    "doubt:reach_mm read from version 2 of the K-Bot model without hands"
+   ],
+   "reach_mm": 386,
+   "arm_dof": 5,
+   "dof": 20
+  },
+  {
+   "id": "agibot_x1",
+   "vendor": "AgiBot",
+   "name": "X1",
+   "category": "humanoid_legs",
+   "work_notes": "Arm joints counted in the maker's own robot model. Price of a built robot at a US dealer; the design itself is open.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/AgibotTech/agibot_x1_train/blob/main/resources/robots/x1/mjcf/robot/xyber_x1/xyber_x1_serial.xml",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.roboticscenter.ai/store/product/agibot-x1",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "arm_dof": 0,
+    "price_usd": 1,
+    "price_orig": 1
+   },
+   "flags": [],
+   "arm_dof": 7,
+   "price_usd": 19499,
+   "price_orig": 19499,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25"
+  },
+  {
+   "id": "unitree_r1",
+   "vendor": "Unitree",
+   "name": "R1",
+   "category": "humanoid_legs",
+   "work_notes": "Unitree's battery page: 6000 mAh, 199 Wh. The dealer's data sheet: 'up to 2.5 m/s or 9 km/h'. Unitree prints no speed.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/mobile/R1/battery",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://a.storyblok.com/f/298593/x/344bce2eee/rbtx_unitree_robotics_unitree_r1_base_technical_datasheet_en-1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0,
+    "speed_mps": 1
+   },
+   "flags": [],
+   "battery_Wh": 199,
+   "speed_mps": 2.5
+  },
+  {
+   "id": "unitree_r1_air",
+   "vendor": "Unitree",
+   "name": "R1 AIR",
+   "category": "humanoid_legs",
+   "work_notes": "Unitree's R1 battery page: 6000 mAh, 199 Wh.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/mobile/R1/battery",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0
+   },
+   "flags": [
+    "doubt:battery_Wh Unitree lists one battery for the R1 family without naming the AIR"
+   ],
+   "battery_Wh": 199
+  },
+  {
+   "id": "unitree_r1_edu",
+   "vendor": "Unitree",
+   "name": "R1 EDU",
+   "category": "humanoid_legs",
+   "work_notes": "Unitree's R1 battery page: 6000 mAh, 199 Wh.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/mobile/R1/battery",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0
+   },
+   "flags": [],
+   "battery_Wh": 199
+  },
+  {
+   "id": "unitree_go2_d1",
+   "vendor": "Unitree",
+   "name": "Go2 with D1 arm",
+   "category": "legged_arm",
+   "work_notes": "Unitree's Go2 battery page: 29.6 V, 8000 mAh, 236.8 Wh, the standard battery.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.unitree.com/mobile/go2/battery",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0
+   },
+   "flags": [
+    "doubt:battery_Wh the standard battery; the EDU version of the base has a larger 15000 mAh one"
+   ],
+   "battery_Wh": 236.8
+  },
+  {
+   "id": "booster_robotics_t1",
+   "vendor": "Booster Robotics",
+   "name": "T1",
+   "category": "humanoid_legs",
+   "work_notes": "A print of Booster's own specification page, sent in by a RoboCup team: 118 x 47 x 23 cm, 'arm length 45 cm'. Battery 10.5 Ah, no voltage given, so no energy filed.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://hsl.robocup.org/wp-content/uploads/2026/03/large_Tech_United-specs-697dddb13c298.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "length_mm": 0,
+    "reach_mm": 0
+   },
+   "flags": [],
+   "width_mm": 470,
+   "length_mm": 230,
+   "reach_mm": 450
+  },
+  {
+   "id": "booster_robotics_k1_education",
+   "vendor": "Booster Robotics",
+   "name": "K1 Education",
+   "category": "humanoid_legs",
+   "work_notes": "Dealer page for all three versions: 95 x 40 x 18 cm. It also prints 'arm span 39 cm', which cannot be a span and was not filed. Price from the RBTX robot shop of igus, before VAT and shipping.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.generationrobots.com/en/404324-booster-k1-humanoid-robot-2030.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "length_mm": 0,
+    "price_orig": 1
+   },
+   "flags": [],
+   "width_mm": 400,
+   "length_mm": 180,
+   "price_orig": 12599,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25"
+  },
+  {
+   "id": "booster_robotics_k1_geek",
+   "vendor": "Booster Robotics",
+   "name": "K1 Geek",
+   "category": "humanoid_legs",
+   "work_notes": "Dealer page for all three versions: 95 x 40 x 18 cm. It also prints 'arm span 39 cm', which cannot be a span and was not filed.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.generationrobots.com/en/404324-booster-k1-humanoid-robot-2030.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "length_mm": 0
+   },
+   "flags": [],
+   "width_mm": 400,
+   "length_mm": 180
+  },
+  {
+   "id": "booster_robotics_k1_professional",
+   "vendor": "Booster Robotics",
+   "name": "K1 Professional",
+   "category": "humanoid_legs",
+   "work_notes": "Dealer page for all three versions: 95 x 40 x 18 cm. It also prints 'arm span 39 cm', which cannot be a span and was not filed. Price from the RBTX robot shop of igus, before VAT and shipping.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.generationrobots.com/en/404324-booster-k1-humanoid-robot-2030.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "length_mm": 0,
+    "price_orig": 1
+   },
+   "flags": [],
+   "width_mm": 400,
+   "length_mm": 180,
+   "price_orig": 14999,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25"
+  },
+  {
+   "id": "figure_figure_03",
+   "vendor": "Figure",
+   "name": "Figure 03",
+   "category": "humanoid_legs",
+   "work_notes": "Figure: '2.3 kWh enables 5 hours of run time at peak performance'.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.figure.ai/news/f-03-battery-development",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0
+   },
+   "flags": [],
+   "battery_Wh": 2300
+  },
+  {
+   "id": "agibot_x2_edu",
+   "vendor": "AgiBot",
+   "name": "X2 EDU",
+   "category": "humanoid_legs",
+   "work_notes": "Same table: battery about 421 Wh, where 500 Wh is on file from the brochure.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://x2-aimdk.agibot.com/en/latest/about_agibot_X2/robot_specifications.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "length_mm": 0
+   },
+   "flags": [],
+   "width_mm": 460,
+   "length_mm": 210
+  },
+  {
+   "id": "leju_robotics_roban_2",
+   "vendor": "Leju Robotics",
+   "name": "Roban 2",
+   "category": "humanoid_legs",
+   "work_notes": "Same size and weight for all four versions; arm span 1160 mm. The B version counts 5 joints per arm with its gripper.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://beta.www.lejurobot.com/docs/roban/product-manual/roban2/",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "arm_dof": 0
+   },
+   "flags": [],
+   "height_mm": 1240,
+   "width_mm": 430,
+   "length_mm": 160,
+   "mass_kg": 41,
+   "arm_dof": 4
+  },
+  {
+   "id": "kepler_forerunner_k2",
+   "vendor": "Kepler",
+   "name": "Forerunner K2",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/gotokepler/kepler_k2_description/blob/HEAD/K2URDF_V20B.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 578
+  },
+  {
+   "id": "wirobotics_allex_02",
+   "vendor": "WIRobotics",
+   "name": "ALLEX-02",
+   "category": "humanoid_wheels",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/wirobotics-rih/allex_model/blob/HEAD/urdf/ALLEX.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm",
+    "doubt:reach_mm read from the model of the earlier ALLEX without wheels"
+   ],
+   "reach_mm": 684
+  },
+  {
+   "id": "aist_hrp_4c",
+   "vendor": "AIST",
+   "name": "HRP-4C",
+   "category": "humanoid_legs",
+   "work_notes": "Reach computed from the joint positions in the robot model (URDF): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/isri-aist/hrp4c_description/blob/HEAD/urdf/HRP4Cmain.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 504
+  },
+  {
+   "id": "dlr_rollin_justin",
+   "vendor": "DLR",
+   "name": "Rollin' Justin",
+   "category": "humanoid_wheels",
+   "work_notes": "DLR handout for the wheeled base: lithium polymer, 48 V, 40 Ah.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.hizook.com/justin-humanoid-robot-becomes-mobile-grows-variable-footprint-4-wheeled-base/Justin_Humanoid_Mobile_Base_DLR_Handout.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh"
+   ],
+   "battery_Wh": 1920
+  },
+  {
+   "id": "leju_robotics_kuavo_5",
+   "vendor": "Leju Robotics",
+   "name": "Kuavo 5",
+   "family": "Kuavo",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1730,
+   "width_mm": 607,
+   "length_mm": 270,
+   "mass_kg": 68.5,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 29,
+   "hand_dof": 6,
+   "reach_mm": 540,
+   "payload_kg": 5,
+   "battery_Wh": 520.96,
+   "runtime_h": 2,
+   "speed_mps": 1.39,
+   "hand": "two-finger gripper or 6-joint five-finger hand",
+   "compute": "16-core CPU and NVIDIA AGX Orin, 275 TOPS (100 TOPS on the basic version)",
+   "sensors": "head depth camera, 3D lidar, waist camera, IMU; wrist cameras on some versions",
+   "interfaces": "ROS 1 SDK",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/LejuRobotics/kuavo-ros-opensource/HEAD/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E4%BA%94%E4%BB%A3%E4%BA%A7%E5%93%81/images/%E4%BA%94%E4%BB%A3_%E7%81%B5%E5%B7%A7%E6%89%8B%E6%9C%BA%E5%99%A8%E4%BA%BA_%E6%B8%B2%E6%9F%93%E5%9B%BE.jpg",
+     "page": "https://github.com/LejuRobotics/kuavo-ros-opensource/blob/HEAD/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E4%BA%94%E4%BB%A3%E4%BA%A7%E5%93%81/KUAVO_5%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D.md",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://beta.www.lejurobot.com/docs/kuavo-5/product-manual/",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://github.com/LejuRobotics/kuavo-ros-opensource/blob/HEAD/src/kuavo_assets/models/biped_s53/urdf/biped_s53.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://github.com/LejuRobotics/kuavo-ros-opensource/blob/HEAD/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E4%BA%94%E4%BB%A3%E4%BA%A7%E5%93%81/KUAVO_5%20MaxA%E7%89%88%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D.md",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 1,
+    "payload_kg": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0,
+    "speed_mps": 2
+   },
+   "flags": [
+    "derived:reach_mm",
+    "payload_is_maximum",
+    "doubt:battery_Wh the manual does not say whether the figure is for one or both packs"
+   ],
+   "notes": "Full-size Chinese humanoid with 7-joint arms, a turning waist and two batteries that can be swapped one at a time. It comes with two-finger grippers or five-finger hands. Leju publishes its robot model and control software.",
+   "work_notes": "Reach computed from the maker's robot model: second shoulder joint to last wrist joint; the older manual gives 790 mm with the hand. Speed is the running speed (5 km/h) in the older manual, which gives 0.4 m/s walking, 63.5 kg and 1 hour from a 360 Wh pack; the newer manual's figures are filed."
+  },
+  {
+   "id": "leju_robotics_kuavo_5_w",
+   "vendor": "Leju Robotics",
+   "name": "Kuavo 5-W",
+   "family": "Kuavo",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "four omnidirectional wheels with a folding lift",
+   "height_mm": 2200,
+   "width_mm": 710,
+   "length_mm": 710,
+   "mass_kg": 245,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 20,
+   "hand_dof": 6,
+   "reach_mm": 540,
+   "payload_kg": 3,
+   "payload_total_kg": 5,
+   "battery_Wh": 3600,
+   "runtime_h": 6,
+   "speed_mps": 1,
+   "hand": "clamp, suction cup, two-finger gripper or 6-joint five-finger hand",
+   "compute": "NVIDIA AGX Orin, 275 TOPS, and an industrial PC",
+   "sensors": "head stereo depth camera, base lidar, IMU; wrist depth cameras optional",
+   "interfaces": "ROS 2 SDK",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://raw.githubusercontent.com/LejuRobotics/kuavo-ros-opensource/HEAD/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E8%BD%AE%E8%87%82%E4%BA%A7%E5%93%81/images/%E8%BD%AE%E8%87%82%E6%9C%BA%E5%99%A8%E4%BA%BA.jpg",
+     "page": "https://github.com/LejuRobotics/kuavo-ros-opensource/blob/HEAD/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E8%BD%AE%E8%87%82%E4%BA%A7%E5%93%81/Kuavo%205-W%20%E8%BD%AE%E8%87%82%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D.md",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://beta.www.lejurobot.com/docs/kuavo-5w/models/max-a/",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://github.com/LejuRobotics/kuavo-ros-opensource/blob/HEAD/docs/1%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D/%E8%BD%AE%E8%87%82%E4%BA%A7%E5%93%81/Kuavo%205-W%20%E8%BD%AE%E8%87%82%E4%BA%A7%E5%93%81%E4%BB%8B%E7%BB%8D.md",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://github.com/LejuRobotics/kuavo-ros-opensource/blob/HEAD/src/kuavo_assets/models/biped_s62/urdf/biped_s62.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 1,
+    "length_mm": 1,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 2,
+    "payload_kg": 0,
+    "payload_total_kg": 0,
+    "battery_Wh": 0,
+    "runtime_h": 1,
+    "speed_mps": 0
+   },
+   "flags": [
+    "derived:dof",
+    "derived:battery_Wh",
+    "derived:reach_mm"
+   ],
+   "notes": "The upper body of the Kuavo humanoid on a driving base, with a folding lift that raises it by 1.1 m. It is sold with a workpiece clamp, a suction cup, a gripper or five-finger hands, and recharges itself.",
+   "work_notes": "The manual counts 24 joints with a passive clamp, 4 of them in the base, so 20. 48 V x (60 + 15) Ah = 3600 Wh. 2200 mm is the height with the lift up. An older page gives 1.5 m/s. Reach computed from the maker's robot model: second shoulder joint to last wrist joint; the manual gives 790 mm with the hand."
+  },
+  {
+   "id": "hello_robot_stretch_3",
+   "vendor": "Hello Robot",
+   "name": "Stretch 3",
+   "category": "wheeled_arm",
+   "work_notes": "Maker's guide: two 12 V lead-acid batteries, 18 Ah together.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://docs-arch.hello-robot.com/0.3/hardware/battery_maintenance_guide_se3/",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh"
+   ],
+   "battery_Wh": 216
+  },
+  {
+   "id": "astribot_s1",
+   "vendor": "Astribot",
+   "name": "S1",
+   "category": "humanoid_wheels",
+   "work_notes": "Price from the RBTX robot shop of igus, before VAT and shipping. Maker's data sheet: 1.67 m/s for the base, 'unlockable to higher velocity'.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://a.storyblok.com/f/298593/x/d5cf3ddd99/astribot-s1_eng.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0,
+    "battery_Wh": 1,
+    "speed_mps": 1
+   },
+   "flags": [],
+   "price_orig": 89175,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "battery_Wh": 1000,
+   "speed_mps": 1.67,
+   "sensors": "head depth and stereo cameras, 2 gripper depth cameras, chest depth camera, 2 lidars on the base"
+  },
+  {
+   "id": "galaxea_r1_pro",
+   "vendor": "Galaxea",
+   "name": "R1 Pro",
+   "category": "humanoid_wheels",
+   "work_notes": "Price from the RBTX robot shop of igus, before VAT and shipping.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.roboticscenter.ai/store/product/galaxea-r1-pro",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "price_orig": 72109,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "sensors": "2 head cameras, 360-degree lidar, IMUs; wrist cameras optional"
+  },
+  {
+   "id": "robotera_l7",
+   "vendor": "Robotera",
+   "name": "L7",
+   "category": "humanoid_legs",
+   "work_notes": "Price from the RBTX robot shop of igus, before VAT and shipping.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "price_orig": 134783.08,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25"
+  },
+  {
+   "id": "robotera_q5",
+   "vendor": "Robotera",
+   "name": "Q5",
+   "category": "humanoid_wheels",
+   "work_notes": "Price from the RBTX robot shop of igus, before VAT and shipping. Maker's brochure: base 582 x 519 mm, 10 kg with both arms, works from 0 to 2 m. Its 'arm span' of 1380 mm is across both arms and was not filed as reach.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://a.storyblok.com/f/298593/x/5695abe67b/q5-brochure-en-robotera.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "price_orig": 68644.64,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25"
+  },
+  {
+   "id": "unix_ai_wanda_2",
+   "vendor": "UniX AI",
+   "name": "Wanda 2.0",
+   "category": "humanoid_wheels",
+   "work_notes": "Price from the RBTX robot shop of igus, before VAT and shipping.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "price_orig": 68644.64,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25"
+  },
+  {
+   "id": "magiclab_magicbot_gen1",
+   "vendor": "MagicLab",
+   "name": "MagicBot Gen1",
+   "category": "humanoid_legs",
+   "work_notes": "Price from the RBTX robot shop of igus, before VAT and shipping. Listed there as 'Magiclab G1, 42 DOF'.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "flags": [],
+   "price_orig": 105132.93,
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25"
+  },
+  {
+   "id": "trossen_aloha_mobile_kit",
+   "vendor": "Trossen Robotics",
+   "name": "ALOHA Mobile kit",
+   "category": "wheeled_arm",
+   "work_notes": "Dealer price for a product the maker no longer lists.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/trossen-robotics-trossen-robotics-aloha-mobile",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0
+   },
+   "flags": [],
+   "price_usd": 36999,
+   "price_orig": 36999,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "price_route": "distributor"
+  },
+  {
+   "id": "unitree_g1_d_flagship",
+   "vendor": "Unitree",
+   "name": "G1-D Flagship",
+   "category": "humanoid_wheels",
+   "work_notes": "RobotLAB's list price for the 'Ultimate A' version: driven base and two-finger grippers. Versions with other hands cost up to $66,300. Dealer table: 'Arm reach (excluding end effector) approx. 0.45 m'. Batteries are 9 Ah (body) and 30 Ah (base); no voltage given, so no energy filed.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.robotlab.com/store/unitree-g1-d",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0,
+    "reach_mm": 0
+   },
+   "flags": [],
+   "price_usd": 51900,
+   "price_orig": 51900,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "reach_mm": 450
+  },
+  {
+   "id": "zerith_h1",
+   "vendor": "Zerith",
+   "name": "H1",
+   "category": "humanoid_wheels",
+   "work_notes": "Press: around RMB 99,000, about $13,600. The dealer gives a 797.6 mm arm length, 1800 mm height, 55 kg and works from the floor to 220 cm.",
+   "images": [
+    {
+     "url": "https://images.cdn.europe-west1.gcp.commercetools.com/e6e8fb78-82fb-4fc9-8ac7-7ac06b850514/H1_Bild%2002-Sa90I-y-.png",
+     "page": "https://rbtx.de/en-GB/components/humanoid/zerith-h1-humanoid-robot-23-dof",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.digit.in/features/general/zenith-h1-robot-is-already-working-in-hotels-specs-features-price-revealed.html/amp/",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://rbtx.de/en-GB/components/humanoid/zerith-h1-humanoid-robot-23-dof",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0,
+    "price_orig": 0,
+    "height_mm": 1,
+    "mass_kg": 1,
+    "reach_mm": 1
+   },
+   "flags": [
+    "doubt:mass_kg light for a wheeled robot with two arms; the maker prints no weight"
+   ],
+   "price_usd": 13600,
+   "price_orig": 13600,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-25",
+   "height_mm": 1800,
+   "mass_kg": 55,
+   "reach_mm": 798,
+   "sensors": "3D lidar, depth cameras"
+  },
+  {
+   "id": "agibot_a2_ultra",
+   "vendor": "AgiBot",
+   "name": "A2 Ultra",
+   "category": "humanoid_legs",
+   "work_notes": "A US dealer gives 700 Wh for the A2; the maker prints 14.4 Ah without a voltage.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/agibot-a2",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0
+   },
+   "flags": [
+    "doubt:battery_Wh dealer figure; the maker gives only 14.4 Ah"
+   ],
+   "battery_Wh": 700
+  },
+  {
+   "id": "agibot_a2_lite",
+   "vendor": "AgiBot",
+   "name": "A2 Lite",
+   "category": "humanoid_legs",
+   "work_notes": "A US dealer gives 700 Wh for the A2; the maker prints 14.4 Ah without a voltage.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/agibot-a2",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0
+   },
+   "flags": [
+    "doubt:battery_Wh dealer figure; the maker gives only 14.4 Ah"
+   ],
+   "battery_Wh": 700
+  },
+  {
+   "id": "university_of_bonn_momaro",
+   "vendor": "University of Bonn",
+   "name": "Momaro",
+   "category": "legged_arm",
+   "work_notes": "Paper: six-cell lithium polymer battery, 16 Ah at 22.2 V, 1.5 to 2 hours.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/1810.01345v1.pdf",
+     "kind": "paper",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh"
+   ],
+   "battery_Wh": 355.2
+  },
+  {
+   "id": "kit_armar_6",
+   "vendor": "KIT",
+   "name": "ARMAR-6",
+   "category": "humanoid_wheels",
+   "work_notes": "European robot database, filled in by KIT: arm range 130 cm, 10 kg at long range. KIT's own paper says 'over 1 m'.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.bioroboticsinstitute.it/vecchi/Terrinet/www.terrinet.eu/robotic_database_show_platform/index681a.html?id=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [],
+   "reach_mm": 1300
+  },
+  {
+   "id": "engineai_t800",
+   "vendor": "EngineAI",
+   "name": "T800",
+   "category": "humanoid_legs",
+   "work_notes": "Optional three-finger hands with 7 joints each; the standard robot has boxing fists.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://en.engineai.com.cn/product-t800.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "hand_dof": 0
+   },
+   "flags": [
+    "doubt:hand_dof only with the optional hands"
+   ],
+   "hand_dof": 7
+  },
+  {
+   "id": "clearpath_ridgeback_dual_ur5e",
+   "vendor": "Clearpath Robotics",
+   "name": "Ridgeback with two UR5e arms",
+   "category": "wheeled_arm",
+   "work_notes": "Manual of the Ridgeback base: 24 V, 100 Ah, 15 hours with its largest load.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://docs.clearpathrobotics.com/docs_robots/indoor_robots/ridgeback/user_manual_ridgeback",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "doubt:runtime_h stated for the base; two powered arms will shorten it"
+   ],
+   "battery_Wh": 2400,
+   "runtime_h": 15
+  },
+  {
+   "id": "limx_dynamics_tron_2_mobile_manipulation",
+   "vendor": "LimX Dynamics",
+   "name": "TRON 2 Mobile Manipulation",
+   "category": "humanoid_legs",
+   "work_notes": "Dealer's net weight for the standard TRON 2.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/limx-tron2-biped-robot",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:mass_kg dealer figure for the standard version, not named for this one"
+   ],
+   "mass_kg": 40
+  },
+  {
+   "id": "pollen_robotics_reachy_2",
+   "vendor": "Pollen Robotics",
+   "name": "Reachy 2",
+   "category": "humanoid_wheels",
+   "work_notes": "Round base, 50 cm across.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/mobile-base/",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/general/",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "length_mm": 0
+   },
+   "flags": [],
+   "width_mm": 500,
+   "length_mm": 500,
+   "compute": "SolidRun Bedrock V3000 industrial PC, no GPU"
+  },
+  {
+   "id": "waveshare_ugv_rover_m2",
+   "vendor": "Waveshare",
+   "name": "UGV Rover M2",
+   "category": "wheeled_arm",
+   "work_notes": "Maker prints 230.42 x 252.40 x 521.72 mm without naming the sides.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://docs.waveshare.com/UGV-Rover-M2",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "length_mm": 0
+   },
+   "flags": [
+    "doubt:width_mm the page does not say which side is the width"
+   ],
+   "width_mm": 252.4,
+   "length_mm": 230.4,
+   "sensors": "wide-angle 5-megapixel camera on the gripper"
+  },
+  {
+   "id": "dobot_atom_w",
+   "vendor": "Dobot",
+   "name": "Atom-W",
+   "category": "humanoid_wheels",
+   "work_notes": "Dealer's net weight.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/dobot-atom-w",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:mass_kg dealer figure; the maker prints no weight"
+   ],
+   "mass_kg": 60
+  },
+  {
+   "id": "i2rt_linearbot",
+   "vendor": "i2RT Robotics",
+   "name": "LinearBot",
+   "category": "wheeled_arm",
+   "work_notes": "Dealer's net weight.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/i2rt-linearbot",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:mass_kg dealer figure; the maker prints no weight"
+   ],
+   "mass_kg": 95
+  },
+  {
+   "id": "realman_realbot_01",
+   "vendor": "RealMan",
+   "name": "RealBOT-01",
+   "family": "RealBOT",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "wheeled base that turns on the spot",
+   "height_mm": 1680,
+   "width_mm": 465,
+   "length_mm": 570,
+   "mass_kg": 125,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 21,
+   "payload_kg": 5,
+   "reach_height_mm": 2100,
+   "speed_mps": 1.5,
+   "hand": "gripper or dexterous hand",
+   "sensors": "5 depth cameras, 3 fisheye cameras, lidar, 2 IMUs, microphone array",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/realman/products/realman-realbot-01/realman-realbot-01-1.jpg",
+     "page": "https://www.roboticscenter.ai/store/product/realman-realbot-01",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://develop.realman-robotics.com/en/wheelRobot/RealBot01/",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "doubt:dof the maker says 21 full-body active joints without saying whether the wheels count"
+   ],
+   "notes": "Slim wheeled humanoid with two 7-joint RealMan arms, narrow enough for ordinary doors. It recharges in about 2 hours.",
+   "work_notes": "Battery is 40 Ah with no voltage given, so no energy filed. The 1818 mm 'horizontal reach' is across both arms, not one arm."
+  },
+  {
+   "id": "realman_realbot_l2",
+   "vendor": "RealMan",
+   "name": "RealBOT-L2",
+   "family": "RealBOT",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "two-wheel differential drive with a lift",
+   "height_mm": 1700,
+   "width_mm": 512,
+   "length_mm": 650,
+   "mass_kg": 120,
+   "n_arms": 2,
+   "dof": 17,
+   "payload_kg": 5,
+   "reach_height_mm": 2100,
+   "speed_mps": 1.0,
+   "battery_Wh": 960,
+   "runtime_h": 6,
+   "compute": "Jetson AGX Orin 64 GB or D-Robotics S100",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/realman/products/realman-realbot-l2/realman-realbot-l2-1.jpg",
+     "page": "https://www.roboticscenter.ai/store/product/realman-realbot-l2",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/realman/products/realman-realbot-l2/realman-realbot-l2-2.jpg",
+     "page": "https://www.roboticscenter.ai/store/product/realman-realbot-l2",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/realman-realbot-l2",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "doubt:dof the dealer lists 17 active joints without saying whether the wheels count"
+   ],
+   "notes": "Wheeled humanoid with two arms on a lift that travels 0.3 m. It works from the floor to 2.1 m.",
+   "work_notes": "Dealer's data: 48 V, 20 Ah = 960 Wh."
+  },
+  {
+   "id": "realman_realbot_s2",
+   "vendor": "RealMan",
+   "name": "RealBOT-S2",
+   "family": "RealBOT",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "four driven and steered wheels",
+   "height_mm": 1700,
+   "width_mm": 552,
+   "length_mm": 614,
+   "mass_kg": 125,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 20,
+   "reach_mm": 690,
+   "payload_kg": 5,
+   "reach_height_mm": 2100,
+   "speed_mps": 1.5,
+   "battery_Wh": 960,
+   "runtime_h": 6,
+   "hand": "dexterous hand or gripper",
+   "compute": "Jetson AGX Orin 64 GB",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/realman/products/realman-realbot-s2/realman-realbot-s2-1.jpg",
+     "page": "https://www.roboticscenter.ai/store/product/realman-realbot-s2",
+     "kind": "product"
+    },
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/realman/products/realman-realbot-s2/realman-realbot-s2-2.jpg",
+     "page": "https://www.roboticscenter.ai/store/product/realman-realbot-s2",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/realman-realbot-s2",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "doubt:dof the dealer lists 20 active joints without saying whether the wheels count"
+   ],
+   "notes": "Wheeled humanoid with two 7-joint arms and a folding body that works from the floor to 2.1 m. Its four steered wheels let it move in any direction.",
+   "work_notes": "Dealer's data: 48 V, 20 Ah = 960 Wh; reach is without the end effector."
+  },
+  {
+   "id": "realman_dual_arm_lift",
+   "vendor": "RealMan",
+   "name": "Dual-Arm Lift",
+   "family": "RealBOT",
+   "country": "CN",
+   "category": "wheeled_arm",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "two-wheel differential drive with a lifting column",
+   "height_mm": 1780,
+   "width_mm": 450,
+   "length_mm": 640,
+   "mass_kg": 157,
+   "n_arms": 2,
+   "arm_dof": 6,
+   "dof": 15,
+   "hand_dof": 1,
+   "reach_mm": 610,
+   "payload_kg": 5,
+   "reach_height_mm": 2400,
+   "speed_mps": 1.5,
+   "runtime_h": 3,
+   "hand": "two-finger gripper",
+   "compute": "Jetson AGX Orin 64 GB",
+   "sensors": "3 depth cameras, 2 RGB cameras, lidar, ultrasonic sensors, IMU",
+   "interfaces": "HTTP API",
+   "price_route": "rfq",
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "RealMan",
+     "name": "RM65-B-V",
+     "kind": "includes",
+     "note": "Two RM65-B-V arms.",
+     "source": "https://a.storyblok.com/f/298593/x/2ce97f42e1/v1-1.pdf"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://www.mybotshop.de/media/image/product/7910/lg/realman-embodied-dual-arm-lifting-platform.jpg",
+     "page": "https://www.mybotshop.de/Realman-Embodied-Dual-arm-Lifting-Platform_1",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://a.storyblok.com/f/298593/x/2ce97f42e1/v1-1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof"
+   ],
+   "notes": "Two 6-joint RM65 arms on a column that lifts them 900 mm, over a self-driving base with lidar. Sold for collecting training data and research.",
+   "work_notes": "Manual: 3 to 4 working hours, the lower figure is filed. 2 arms x 6 + lift 1 + head 2 = 15. The manual calls it the Embodied Dual-Arm Lifting Platform."
+  },
+  {
+   "id": "galaxea_r1_lite",
+   "vendor": "Galaxea",
+   "name": "R1 Lite",
+   "family": "R1",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "three driven and steered wheels",
+   "height_mm": 1560,
+   "width_mm": 601,
+   "length_mm": 600,
+   "mass_kg": 96,
+   "n_arms": 2,
+   "arm_dof": 6,
+   "dof": 15,
+   "hand_dof": 1,
+   "reach_mm": 600,
+   "payload_kg": 3,
+   "battery_Wh": 720,
+   "hand": "two-finger gripper, 0 to 100 mm",
+   "compute": "NVIDIA Jetson AGX Orin 32 GB, 200 TOPS",
+   "sensors": "stereo camera and 2 wrist depth cameras, optional",
+   "price_route": "rfq",
+   "related": [
+    {
+     "lib": "arms",
+     "vendor": "Galaxea",
+     "name": "A1X",
+     "kind": "includes",
+     "note": "Two A1X arms.",
+     "source": "https://www.roboticscenter.ai/store/product/galaxea-r1-lite"
+    }
+   ],
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/vendors/galaxea-robotics/products/galaxea-r1-lite/galaxea-r1-lite-1.jpg",
+     "page": "https://www.roboticscenter.ai/store/product/galaxea-r1-lite",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/galaxea-r1-lite",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://github.com/userguide-galaxea/URDF/blob/HEAD/r1lite_description/urdf_r1lite_2026/urdf_r1lite_2026_a1x.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:dof",
+    "doubt:mass_kg the dealer says 96 kg with battery, the maker's robot model adds up to 56 kg without it"
+   ],
+   "notes": "Lighter relative of the Galaxea R1: two 6-joint A1X arms on a folding 3-joint column over a base that drives in any direction. The joints have no brakes, so the arms must be supported before it is switched off.",
+   "work_notes": "23 joints less 2 grippers and 6 in the base = 15. Height is the maximum. The arm model computes to about the same reach."
+  },
+  {
+   "id": "dexforce_w1_pro",
+   "vendor": "DexForce",
+   "name": "W1 Pro",
+   "family": "W1",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "wheeled base, omnidirectional or two driven wheels",
+   "height_mm": 1636,
+   "width_mm": 550,
+   "length_mm": 682,
+   "mass_kg": 110,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "payload_kg": 10,
+   "speed_mps": 1.5,
+   "hand": "optional five-finger hands",
+   "sensors": "stereo head camera, wrist cameras, lidar",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://images.cdn.europe-west1.gcp.commercetools.com/e6e8fb78-82fb-4fc9-8ac7-7ac06b850514/W1%20Pro%2001-MtYx5wUL.png",
+     "page": "https://rbtx.de/en-GB/components/humanoid/dexforce-w1-pro-humanoid-robot-34-dof",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://rbtx.de/en-GB/components/humanoid/dexforce-w1-pro-humanoid-robot-34-dof",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.americansatellite.us/Dexforce-W1pro-W1-Pro-General-Purpose-Embodied-Intelligence-Wheeled-Humanoid-Robot.htm",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 1,
+    "length_mm": 1,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": "Chinese wheeled humanoid with a folding body, 7-joint arms rated at 10 kg each and optional five-finger hands. A version without the base is sold for benches.",
+   "work_notes": "The makers of the listings give 34 or 40 joints with hands, so no joint count without hands is filed."
+  },
+  {
+   "id": "estun_codroid_02",
+   "vendor": "Estun Codroid",
+   "name": "Codroid 02",
+   "family": "Codroid",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1700,
+   "mass_kg": 70,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 31,
+   "hand_dof": 6,
+   "reach_mm": 602,
+   "payload_kg": 5,
+   "hand": "6-joint five-finger hand",
+   "sensors": "head, chest and abdomen cameras",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://images.cdn.europe-west1.gcp.commercetools.com/e6e8fb78-82fb-4fc9-8ac7-7ac06b850514/2026-01-21%2013_13_54-GAOTuOMa.png",
+     "page": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://a.storyblok.com/f/298593/x/1c75154559/2025-10-embodied-ai-robot.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://humanoid.press/database/humanoid-press-database-codroid-02/",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 1,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "read_from_image:reach_mm",
+    "doubt:mass_kg a press database says 70 kg without the battery; a dealer's title says 80 kg"
+   ],
+   "notes": "Full-size humanoid from the Chinese industrial robot maker Estun, with 7-joint arms and a one-joint or three-joint waist. All its joint motors are Estun's own.",
+   "work_notes": "Read from the maker's brochure page. 29 or 31 joints depending on the waist. 602 mm is the arm length without the hand. Battery 15 Ah, no voltage given."
+  },
+  {
+   "id": "estun_codroid_c05_l",
+   "vendor": "Estun Codroid",
+   "name": "Panshi C05-L",
+   "family": "Codroid",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "wheeled base with laser navigation",
+   "height_mm": 1680,
+   "width_mm": 545,
+   "length_mm": 810,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "payload_kg": 5,
+   "speed_mps": 1.5,
+   "runtime_h": 6,
+   "hand": "optional five-finger hand",
+   "sensors": "2 lidars; head depth camera optional",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://images.cdn.europe-west1.gcp.commercetools.com/e6e8fb78-82fb-4fc9-8ac7-7ac06b850514/WecomSave_88c200f36d-W8-V1zhX.png",
+     "page": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://a.storyblok.com/f/298593/x/1c75154559/2025-10-embodied-ai-robot.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "notes": "Humanoid upper body with two 7-joint arms on a column over a self-driving base. The height of the head adjusts from 138 to 168 cm.",
+   "work_notes": "Upper body weighs 32 kg without the base. Battery 65 Ah, no voltage given."
+  },
+  {
+   "id": "igus_iggy_rob",
+   "vendor": "igus",
+   "name": "Iggy Rob",
+   "family": "Iggy Rob",
+   "country": "DE",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "three-point wheeled base (ReBeL Move)",
+   "height_mm": 1700,
+   "n_arms": 2,
+   "runtime_h": 8,
+   "price_orig": 51691.37,
+   "hand": "four-finger hand",
+   "sensors": "lidar, 3D cameras",
+   "price_route": "card",
+   "price_currency_orig": "EUR",
+   "price_date": "2026-12-25",
+   "images": [
+    {
+     "url": "https://images.cdn.europe-west1.gcp.commercetools.com/e6e8fb78-82fb-4fc9-8ac7-7ac06b850514/LCA_PROD_iggyRob_1-Qdfvt2ap.png",
+     "page": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://press.igus.com/?p=2484",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://rbtx.de/en-GB/components/humanoid",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "n_arms": 0,
+    "runtime_h": 0,
+    "price_orig": 1
+   },
+   "flags": [],
+   "notes": "German service robot built from low-cost plastic parts: two ReBeL arms with four-finger hands on a self-driving base. Buyers can try it on site before paying.",
+   "work_notes": "Launch price was 47,999 euros. Price is before VAT and shipping. The 50 kg and 100 kg in the press are loads of the base, not of the arms."
+  },
+  {
+   "id": "roboparty_roboto_origin",
+   "vendor": "RoboParty",
+   "name": "Roboto Origin",
+   "family": "Roboto",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "open_design",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1250,
+   "mass_kg": 34,
+   "n_arms": 2,
+   "arm_dof": 5,
+   "speed_mps": 3,
+   "battery_Wh": 720,
+   "compute": "RDK X5",
+   "sensors": "depth camera and lidar, both optional",
+   "interfaces": "ROS 2",
+   "open_source": true,
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/d5a9e75642b986fb897ae1ff/w-960.webp",
+     "page": "https://www.roboticscenter.ai/store/product/roboparty-roboto-origin",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/roboparty-roboto-origin",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://github.com/Roboparty/roboto_origin",
+     "kind": "repo",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh"
+   ],
+   "notes": "Open-source humanoid from China that people can build at home; the drawings, electronics and control software are all published.",
+   "work_notes": "Dealer's data: 48 V, 15 Ah = 720 Wh. 3 m/s as listed."
+  },
+  {
+   "id": "mindsync_lsrobot_001",
+   "vendor": "MindSync Tech",
+   "name": "LSRobot-001",
+   "family": "LSRobot",
+   "country": "CN",
+   "category": "humanoid_wheels",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "four driven and steered wheels",
+   "height_mm": 1750,
+   "width_mm": 700,
+   "length_mm": 800,
+   "mass_kg": 150,
+   "n_arms": 2,
+   "arm_dof": 6,
+   "dof": 15,
+   "payload_kg": 10,
+   "speed_mps": 1.5,
+   "battery_Wh": 1497.6,
+   "runtime_h": 6,
+   "hand": "dexterous hand",
+   "sensors": "cameras, touch sensors",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://hynhxfggrgpuxdvtnvch.supabase.co/storage/v1/object/public/product_media/derived/3c3ee4eb5dd963af213bcb87/w-640.webp",
+     "page": "https://www.roboticscenter.ai/store/product/mindsync-tech-lsrobot-001-robot",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/mindsync-tech-lsrobot-001-robot",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:battery_Wh"
+   ],
+   "notes": "Wheeled humanoid with two 6-joint arms and a body that rises to 1.75 m. A stronger arm that carries 15 kg is an option.",
+   "work_notes": "48 V x 31.2 Ah. Height with the body raised. 10 kg is for the six-module arm."
+  },
+  {
+   "id": "iit_r1",
+   "vendor": "IIT",
+   "name": "R1",
+   "family": "R1",
+   "country": "IT",
+   "category": "humanoid_wheels",
+   "availability": "pilot",
+   "seller_role": "maker",
+   "base_type": "two driven wheels and three castors",
+   "height_mm": 1350,
+   "width_mm": 400,
+   "length_mm": 350,
+   "mass_kg": 51,
+   "n_arms": 2,
+   "arm_dof": 8,
+   "hand_dof": 2,
+   "reach_mm": 600,
+   "payload_kg": 1,
+   "speed_mps": 0.6,
+   "runtime_h": 3,
+   "hand": "four-joint hand driven by two motors",
+   "sensors": "stereo camera, lidar, force sensors in both arms",
+   "price_route": "rfq",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.iit.it/documents/175012/528824/Technical_Specification_R1_20200531.pdf/89e31921-f77f-96ea-b196-d89b35aba5b8",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:reach_mm the document gives it as the distance at which the arm carries 1 kg"
+   ],
+   "notes": "Italian home and service robot from the makers of iCub, with arms and a body that both change length. It stands 1.15 to 1.35 m tall.",
+   "work_notes": "Speed is limited in software. 1 kg is with the arm stretched out, 0.6 m from the body; that distance is filed as reach."
+  },
+  {
+   "id": "x_humanoid_tiangong_lite",
+   "vendor": "X-Humanoid",
+   "name": "Tiangong Lite",
+   "family": "Tiangong",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1630,
+   "mass_kg": 43,
+   "n_arms": 2,
+   "arm_dof": 4,
+   "dof": 20,
+   "battery_Wh": 720,
+   "runtime_h": 2,
+   "speed_mps": 1.67,
+   "hand": "none; 6-joint hand as an option",
+   "compute": "Intel 10-core processor; 2 Jetson AGX Orin optional",
+   "sensors": "2 depth cameras, IMU",
+   "interfaces": "ROS 1",
+   "price_route": "rfq",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/Open-X-Humanoid/TienKung_Docs/tree/main/lite",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "derived:battery_Wh"
+   ],
+   "notes": "First running version of the Beijing humanoid Tiangong, with simple 4-joint arms and no hands. Better arms, hands and a moving head were sold as options.",
+   "work_notes": "Maker's manual: 48 V, 15 Ah; runs at 6 km/h; 2 h walking, 4 h standing."
+  },
+  {
+   "id": "x_humanoid_tiangong_pro",
+   "vendor": "X-Humanoid",
+   "name": "Tiangong Pro",
+   "family": "Tiangong",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "biped",
+   "height_mm": 1630,
+   "mass_kg": 56,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 30,
+   "hand_dof": 6,
+   "reach_mm": 600,
+   "payload_kg": 4,
+   "payload_total_kg": 8,
+   "battery_Wh": 720,
+   "hand": "6-joint five-finger hand with force sensor",
+   "compute": "Intel 10-core processor and 2 Jetson AGX Orin, 550 TOPS",
+   "sensors": "4 depth cameras, IMU, 6-axis wrist force sensors",
+   "interfaces": "ROS 1",
+   "price_route": "rfq",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/Open-X-Humanoid/TienKung_Docs/tree/main/pro",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "hand_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_total_kg": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "derived:dof"
+   ],
+   "notes": "Tiangong with 7-joint arms, five-finger hands and two AI computers, for research into walking and handling together.",
+   "work_notes": "Maker's manual: up to 42 joints with two 6-joint hands, so 30. 600 mm is the largest working radius of the arm; the same page gives an arm length of 580 mm. 48 V, 15 Ah."
+  },
+  {
+   "id": "uc_berkeley_berkeley_humanoid_lite",
+   "vendor": "UC Berkeley",
+   "name": "Berkeley Humanoid Lite",
+   "category": "humanoid_legs",
+   "work_notes": "Paper: six-cell 4000 mAh lithium polymer battery; six cells at 3.7 V are 22.2 V, so 88.8 Wh. Paper: six-cell 4000 mAh lithium polymer battery; six cells at 3.7 V are 22.2 V, so 88.8 Wh.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2504.17249",
+     "kind": "paper",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh"
+   ],
+   "battery_Wh": 88.8,
+   "compute": "mini PC with Intel N95",
+   "sensors": "IMU (BNO085), joint encoders"
+  },
+  {
+   "id": "robotis_ai_worker_ffw_sg2",
+   "vendor": "ROBOTIS",
+   "name": "AI Worker FFW-SG2",
+   "category": "humanoid_wheels",
+   "work_notes": "",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://ai.robotis.com/ai_worker/hardware_ai_worker",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "compute": "NVIDIA Jetson AGX Orin 32 GB"
+  },
+  {
+   "id": "agibot_x2_ultra",
+   "vendor": "AgiBot",
+   "name": "X2 Ultra",
+   "category": "humanoid_legs",
+   "work_notes": "The maker's developer manual gives about 421 Wh for the battery and 1.8 m/s; 500 Wh and 2.0 m/s are on file from the brochure. The maker's developer manual gives about 421 Wh for the battery and 1.8 m/s; 500 Wh and 2.0 m/s are on file from the brochure.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://x2-aimdk.agibot.com/en/latest/about_agibot_X2/robot_specifications.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "compute": "RK3588s and RK3588, Jetson Orin NX 16 GB (157 TOPS)"
+  },
+  {
+   "id": "agilex_cobot_magic",
+   "vendor": "AgileX Robotics",
+   "name": "COBOT MAGIC",
+   "category": "wheeled_arm",
+   "work_notes": "Footprint of the TRACER 2.0 base the robot stands on, 702 x 610 mm; the frame above it was not measured. Footprint of the TRACER 2.0 base the robot stands on, 702 x 610 mm; the frame above it was not measured.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.roboticscenter.ai/store/product/agilex-tracer2",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.roboticscenter.ai/store/product/agilex-agilex-cobot-magic",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "length_mm": 0
+   },
+   "flags": [
+    "doubt:width_mm the base only; earlier units used the first TRACER, 660 x 516 mm"
+   ],
+   "width_mm": 610,
+   "length_mm": 702
+  },
+  {
+   "id": "magiclab_magicbot_x1",
+   "vendor": "MagicLab",
+   "name": "MagicBot X1",
+   "category": "humanoid_legs",
+   "work_notes": "",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.magiclab.top/en/x1",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "sensors": "stereo camera, head and waist depth cameras, optional lidar"
+  },
+  {
+   "id": "neura_robotics_mipa",
+   "vendor": "NEURA Robotics",
+   "name": "MiPA",
+   "category": "humanoid_wheels",
+   "work_notes": "Reach computed from the joint positions in the maker's robot model (URDF, version 3.8): from the second shoulder joint to the last wrist joint, arm straight within its joint limits. The hand is not included.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/neura-robotics/Neura_MiPA_description/blob/HEAD/robots/mipa-3_8_left_arm/mipa_3_8_left_arm.urdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [
+    "derived:reach_mm"
+   ],
+   "reach_mm": 808
+  },
+  {
+   "id": "robotnik_rb_kairos_plus",
+   "vendor": "Robotnik",
+   "name": "RB-KAIROS+",
+   "category": "wheeled_arm",
+   "work_notes": "Data sheet of the version with a UR5e arm: platform 115 kg and arm 25 kg.",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://robotnik.eu/wp-content/uploads/2024/10/Robotnik_Datasheet_RB-KAIROS-5e_2024_EN.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "derived:mass_kg",
+    "doubt:mass_kg for the 2024 version with a UR5e arm"
+   ],
+   "mass_kg": 140
+  },
+  {
+   "id": "robotnik_rb_vogui_plus",
+   "vendor": "Robotnik",
+   "name": "RB-VOGUI+",
+   "family": "RB-VOGUI",
+   "country": "ES",
+   "category": "wheeled_arm",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "four driven and steered wheels, for outdoors",
+   "height_mm": 742,
+   "width_mm": 776,
+   "length_mm": 1044,
+   "n_arms": 1,
+   "arm_dof": 6,
+   "dof": 6,
+   "reach_mm": 850,
+   "payload_kg": 7.5,
+   "speed_mps": 2.5,
+   "battery_Wh": 2160,
+   "runtime_h": 8,
+   "hand": "chosen by the buyer",
+   "interfaces": "ROS 2",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://robotnik.eu/wp-content/uploads/2024/07/Robotnik-RB-VOGUI5.png",
+     "page": "https://robotnik.eu/products/mobile-robots/rb-vogui/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://robotnik.eu/products/mobile-robots/rb-vogui/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://robotnik.eu/wp-content/uploads/2026/02/RB-VOGUI-7e-Datasheet-01.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 1,
+    "width_mm": 1,
+    "length_mm": 1,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "from_drawing:height_mm",
+    "from_drawing:width_mm",
+    "from_drawing:length_mm"
+   ],
+   "notes": "Outdoor robot with large steered wheels and a Universal Robots arm on top. Longer arms with up to 1750 mm reach or 12.5 kg payload are options.",
+   "work_notes": "Numbers are for the version with the UR7e arm, folded. 48 V x 45 Ah = 2160 Wh. Size from the maker's drawing, laser scanners included."
+  },
+  {
+   "id": "robotnik_rb_robout_plus",
+   "vendor": "Robotnik",
+   "name": "RB-ROBOUT+",
+   "family": "RB-ROBOUT",
+   "country": "ES",
+   "category": "wheeled_arm",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "base_type": "omnidirectional (mecanum) wheels",
+   "height_mm": 1237,
+   "width_mm": 891,
+   "length_mm": 1758,
+   "mass_kg": 650,
+   "n_arms": 1,
+   "arm_dof": 6,
+   "dof": 6,
+   "reach_mm": 1750,
+   "payload_kg": 20,
+   "speed_mps": 1.1,
+   "battery_Wh": 4800,
+   "runtime_h": 10,
+   "hand": "chosen by the buyer",
+   "interfaces": "ROS",
+   "sensors": "2 safety lidars",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://robotnik.eu/wp-content/uploads/2025/01/Robotnik-RB-ROBOUT-carrusel3-2.jpg",
+     "page": "https://robotnik.eu/products/mobile-manipulators/rb-robout/",
+     "kind": "product"
+    },
+    {
+     "url": "https://robotnik.eu/wp-content/uploads/2025/01/Robotnik_RB-ROBOUT_Tecnalia-10.webp",
+     "page": "https://robotnik.eu/products/mobile-manipulators/rb-robout/",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://robotnik.eu/wp-content/uploads/2023/11/RB-ROBOUT_Datasheet-EN-231002.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://robotnik.eu/products/mobile-manipulators/rb-robout/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:battery_Wh"
+   ],
+   "notes": "Heavy indoor base that drives sideways and carries a large Universal Robots arm, for polishing and handling big parts. The arm can stand on a column that rises from 500 to 1400 mm.",
+   "work_notes": "Data sheet of 2023: 48 V x 100 Ah = 4800 Wh. The page of today offers arms from 10 to 35 kg and says up to 8 hours."
+  }
+ ],
+ "corrections": [
+  "iit_icub battery_Wh 324 -> null: the maker marks this battery as not available yet",
+  "galaxea_r1_lite category wheeled_arm -> humanoid_wheels, as for the R1 and in the other drop",
+  "dexforce_w1_pro: 10 kg per arm is printed as the maximum; flag payload_is_maximum added"
+ ],
+ "fills": true
+}

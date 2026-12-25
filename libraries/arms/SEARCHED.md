@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-37 drops · 19 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+41 drops · 20 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -17,16 +17,17 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | zfill-images | searched | 1 | claude-subagent (claude-opus-5-5) | 2026-12-15 | 62 | 1 | 0 | no |
 | zfill-l0c | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 60 | 1 | 0 | no |
 | zfill-mass-repeat | searched | 1 | claude-subagent (claude-sonnet-5-5) | 2026-12-16 | 30 | 5 | 0 | no |
-| industrial-cn | searched | 8 | claude (claude-opus-5-5), arms collector coordinator, claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 718 | 32 | 567 | no |
-| cobots-asia | searched | 7 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 373 | 37 | 253 | no |
-| open-hobby | searched | 5 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 212 | 30 | 66 | no |
-| humanoid-mobile | searched | 2 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 18 | 14 | 34 | no |
+| pictures | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 51 | 0 | 0 | no |
 | marketplaces | searched | 3 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 44 | 5 | 4 | no |
 | region-eu-small | searched | 3 | claude-subagent (claude-opus-5-5), claude-subagent (claude-sonnet-5-5) | 2026-12-15 | 30 | 19 | 46 | no |
-| industrial-west | searched | 8 | claude (claude-opus-5-5), arms collector coordinator, claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-22 | 561 | 28 | 319 | no |
-| industrial-jp-kr-tw | searched | 9 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-22 | 1442 | 41 | 711 | no |
-| cobots-west | searched | 8 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-22 | 532 | 39 | 117 | no |
-| research | searched | 7 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-22 | 302 | 30 | 88 | no |
+| industrial-cn | searched | 9 | claude (claude-opus-5-5), arms collector coordinator, claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-25 | 997 | 33 | 590 | no |
+| cobots-asia | searched | 10 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-25 | 658 | 43 | 303 | no |
+| open-hobby | searched | 7 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-25 | 302 | 34 | 104 | no |
+| humanoid-mobile | searched | 3 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-25 | 58 | 16 | 46 | no |
+| industrial-west | searched | 10 | claude (claude-opus-5-5), arms collector coordinator, claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-25 | 1314 | 30 | 866 | no |
+| industrial-jp-kr-tw | searched | 10 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-25 | 1882 | 42 | 719 | no |
+| cobots-west | searched | 9 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-25 | 782 | 40 | 117 | no |
+| research | searched | 10 | claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-25 | 551 | 37 | 132 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 | cn-1688 | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
@@ -69,23 +70,33 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 | host | why (latest) | when | drops |
 |---|---|---|---|
+| a.storyblok.com | a.storyblok.com: 403 on robots.txt | 2026-12-25 | 1 |
 | active-robots.com | Cloudflare 530 origin DNS error (site down); active-robots.com no response | 2026-12-15 | 1 |
 | addverb.com | 403 to the first request this run (plain request); stopped, Addverb Syncro left without a picture | 2026-12-15 | 1 |
 | agilebot.com.cn | no connection | 2026-12-15 | 1 |
+| aifitlab.com | 403 | 2026-12-25 | 3 |
+| aiwiki.ai | aiwiki.ai: 429 | 2026-12-25 | 1 |
 | alibaba.com | www.alibaba.com product-detail: captcha/punish page | 2026-12-15 | 1 |
 | aliexpress-only records (unbranded abxy | AliExpress-only records (unbranded ABXY clamp kit, SCARA UNO kit, AR3 6-axis, 6DOF 20/25KG servo arm, AR4-style 2KG, eBay ARM-21N2): login w | 2026-12-15 | 1 |
 | aliexpress.us | aliexpress.us/.com: login-walled (recorded 2026-12-13, not retried); unbranded AliExpress records not filled | 2026-12-13, 2026-12-15 | 2 |
+| all3dp.com | all3dp.com: 403 | 2026-12-25 | 1 |
 | anninrobotics.com | not fetched per brief (Vercel bot wall); AR4 MK5 picture. Unblock: workstation browser | 2026-12-15, 2026-12-17, 2026-12-22 | 6 |
 | antratek.com | 403 | 2026-12-22 | 1 |
+| api.github.com | api.github.com: 403 after a run of repository searches; stopped, project pages read instead | 2026-12-25 | 1 |
 | arx-x.com | JS single-page app with no specs (store arx-global.us not tried) | 2026-12-15 | 1 |
+| aubo-robotics.cn | aubo-robotics.cn: the spec tables load from /sysaspx/, which robots.txt disallows | 2026-12-25 | 1 |
 | aubo-robotics.com | and  TLS certificate expired / host name mismatch (curl error 60); AUBO global English site unreadable | 2026-12-15 | 1 |
 | automate.org | 403 Cloudflare challenge | 2026-12-15 | 1 |
 | blog.univ-angers.fr | connection reset | 2026-12-22 | 1 |
 | blueskyrobotics.com | parked domain; blueskyrobotics.ai is an unrelated hospital-vision company; no site found for the UFACTORY reseller | 2026-12-15 | 1 |
 | borunte.com | the product page loads its data (and picture) by a POST to this endpoint; not queried this run (the page itself shows nothing without it), B | 2026-12-15 | 1 |
 | borunte.net | 403 on first request; host stopped | 2026-12-17 | 1 |
+| category.yahboom.net | 403 | 2026-12-25 | 2 |
 | cdn.kyklo.co | (image CDN of shop1.us.mitsubishielectric.com): Cloudflare 403 "Attention Required" on direct image fetch; store pictures unusable | 2026-12-15 | 1 |
+| cdn.robodk.com | cdn.robodk.com: 403 on a file name we tried that does not exist; ten named pictures opened before it | 2026-12-25 | 1 |
 | chaifuglobal.com | SF ARC welding series has no per-model spec block on the page (table not parsed) | 2026-12-15 | 1 |
+| codroid.com | codroid.com: no such host | 2026-12-25 | 1 |
+| contractsfinder.service.gov.uk | 403 | 2026-12-25 | 1 |
 | control.com | 403 | 2026-12-22 | 1 |
 | daihen-robot.com | standard specification sheets and CAD need a login; public catalogue shares used | 2026-12-15 | 1 |
 | daihen-usa.com | robots.txt disallows ClaudeBot and anthropic-ai; not fetched | 2026-12-15 | 1 |
@@ -96,43 +107,55 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | docs.airbots.online | redirects to docs.discover-robotics.com which serves 404 for the old paths | 2026-12-15 | 1 |
 | docs.poppy-project.org | domain lapsed (redirects to a domain-sale page) | 2026-12-15 | 2 |
 | doosanrobotics.com | doosanrobotics.com (403; not needed, Doosan already corrected in claude_n_review-conflicts_20261215c) | 2026-12-15 | 2 |
-| dorna.ai | 200 but Next.js client-side render, no specs in HTML (tried once; unblock: workstation browser) | 2026-12-15 | 1 |
+| dorna.ai | dorna.ai mirror: certificate does not match, not opened | 2026-12-15, 2026-12-25 | 2 |
 | ducorobots.cn | (robots) and ducorobots.com (Cloudflare): known; Siasun GCR20-1100 (a DUCO arm) left without a picture | 2026-12-15 | 2 |
 | ducorobots.com | HTTP 403 on first request; host stopped | 2026-12-15, 2026-12-16 | 3 |
 | e-mechatronics.com | (directory URL): 403 Apache 'Forbidden' (no index page; the sitemap-listed spec.html pages answer 200 and were used) | 2026-12-15 | 1 |
 | ebay.co.uk | www.ebay.co.uk/itm/175239920656: 403 | 2026-12-15 | 1 |
-| efort-overseas.com | TCP connection refused on the first request (tried once, as briefed); stopped | 2026-12-15 | 2 |
+| efort-overseas.com | efort-overseas.com, efort.com.cn, kawasakirobotics.com, rokae.com, staubli.com, ducorobots.com, my.kuka.com: refused earlier, not asked agai | 2026-12-15, 2026-12-25 | 3 |
 | efort.com | www.efort.com and www.annin.io: DNS did not resolve | 2026-12-17 | 1 |
 | efort.com.cn | (robots.txt and /en/ product pages): 403 "Sorry, you have been blocked - Denied by http_ratelimit" (Alibaba ESA WAF) on the first request of | 2026-12-15 | 2 |
 | elektor.com | 429 | 2026-12-15 | 2 |
 | en.borunte.com | TLS handshake failure;  expired certificate (Chinese www.borunte.com used instead) | 2026-12-15 | 1 |
-| en.estun.com | product detail pages and  images: 502 Bad Gateway throughout the session (WTS gateway); www.estun.com redirect loop. Estun records carry lis | 2026-12-15, 2026-12-17 | 2 |
+| en.estun.com | en.estun.com: 502 Bad Gateway on the first page | 2026-12-15, 2026-12-17, 2026-12-25 | 3 |
 | engineering.com | 403 | 2026-12-22 | 1 |
 | estun.com | redirect loop (302 to itself) on robots.txt; en.estun.com not tried (brief: other hosts only) | 2026-12-15 | 1 |
+| evsint.com | evsint.com, qjar.eu: QJAR resellers only; no maker page for QJAR found | 2026-12-25 | 1 |
 | fanuc.eu | old datasheet links: 410 gone | 2026-12-13, 2026-12-22 | 2 |
 | fanucamerica.com | HTTP 429 when fetched 6 in parallel; re-fetched sequentially at 5 s spacing with the same tool, all 153 pages then returned 200 | 2026-12-15, 2026-12-22 | 2 |
+| files.seeedstudio.com | files.seeedstudio.com: 403 on robots.txt | 2026-12-25 | 1 |
+| find-tender.service.gov.uk | 403 | 2026-12-25 | 1 |
+| funduinoshop.com | 403 | 2026-12-25 | 1 |
 | galaxea-dynamics.com | 429 (Shopify rate limit) | 2026-12-15 | 1 |
 | global.agilex.ai | 429 on | 2026-12-13, 2026-12-15 | 4 |
+| hanwharobotics.com | hanwharobotics.com, jaka.com, aubo-robotics.com, neuromeka.com: pages built by script, nothing readable | 2026-12-25 | 1 |
+| hd-hyundairobotics.com | hd-hyundairobotics.com picture store: 403 | 2026-12-25 | 1 |
 | heavth.en.alibaba.com | Alibaba bot wall; used heavth.com instead | 2026-12-15 | 1 |
+| hexfellow.com | hexfellow.com: 403 on robots.txt | 2026-12-25 | 1 |
 | hiwin.com | and HIWIN-Product-Directory-2023W.pdf: 404 (removed) | 2026-12-15, 2026-12-17 | 2 |
 | hiwin.tw | hiwin.tw (robots), kawasakirobotics.com (403), efort.com.cn / efort-overseas.com (403), daihen-usa.com (robots): known refusals, skipped wit | 2026-12-15 | 2 |
 | hiwonder.com | (Shopify): not fetched per brief (429 local_rate_limited from this address on 2026-12-15); the Hiwonder, Yahboom SE/Pro/Ultra and WLKATA Mir | 2026-12-15 | 4 |
 | hiwonder.com.cn | redirects to www.hiwonder.com (Shopify, 429 local_rate_limited) | 2026-12-15 | 1 |
 | hiwonder.hk | www.hiwonder.hk: robots.txt request answered 301 (to the blocked hiwonder.com family); not followed | 2026-12-16 | 1 |
 | i2rt.com | Cloudflare 403 'Verifying your connection' (unblock: workstation browser) | 2026-12-15, 2026-12-17 | 2 |
+| industrial-production.de | www.industrial-production.de: 403 | 2026-12-25 | 1 |
 | industrialautomationco.com | 403 | 2026-12-22 | 1 |
+| inrobots.shop | 429 | 2026-12-25 | 1 |
 | janomeie.com | empty reply / HTTP2 stream error to a browser user agent (Janome desktop and SCARA robots); not retried with another client | 2026-12-15 | 1 |
+| kamami.pl | 403 | 2026-12-25 | 1 |
 | kassowrobots.com | per-model 'Product specifications' behind a contact form (not submitted) | 2026-12-15 | 1 |
+| kawasakirobot.ru | kawasakirobot.ru: 500 on a listing page after ten good pages; stopped | 2026-12-25 | 1 |
 | kawasakirobotics.cn | not tried (same-maker mirror of a blocking host; left alone) | 2026-12-15 | 1 |
 | kawasakirobotics.com | kawasakirobotics.com, my.kuka.com, efort hosts, kinovarobotics.com, rokae.com: known refusals from 2026-12-15, not fetched | 2026-12-15, 2026-12-16, 2026-12-22 | 5 |
 | kinovarobotics.com | robots.txt disallows ClaudeBot (Disallow: /); not fetched | 2026-12-15, 2026-12-22 | 2 |
 | knoxlabs.com | 429 (brands taken from search index instead) | 2026-12-15 | 2 |
 | kuka.com | returns results only with a terms= parameter, which robots.txt disallows (Disallow: /*?*terms=*); without it totalResults=0. Old /-/media/ku | 2026-12-15 | 2 |
 | kukaroboticsuk.madeinthemidlands.com | 403; host stopped | 2026-12-17 | 1 |
-| library.e.abb.com | 403 on the old unsigned link; current datasheets reached through one.robotics.abb.com 'Datasheet' links (search.abb.com redirect with a sign | 2026-12-13, 2026-12-15 | 2 |
+| library.e.abb.com | library.e.abb.com: 403 on the second document | 2026-12-13, 2026-12-15, 2026-12-25 | 3 |
 | m.indiamart.com | 429 (IndiaMART) | 2026-12-15 | 1 |
 | makerfabs.com | and wiki.makerfabs.com: robots.txt disallows ClaudeBot / anthropic-ai / Claude-Web, so not read (unblock: owner decision or a human read) | 2026-12-15 | 1 |
 | mecademic.com | 403 Cloudflare bot wall | 2026-12-15, 2026-12-22 | 2 |
+| mip-robotics.com | mip-robotics.com: 403 on robots.txt | 2026-12-25 | 1 |
 | mitsubishielectric.com | (RH-FRH SCARA and RV-2FR formNm): returns "We apologize for the inconvenience. Please wait a while and try again" (likely wrong formNm for t | 2026-12-15 | 1 |
 | mitsubishifa.co.th | HTTP 403 | 2026-12-13 | 1 |
 | motioncontrolsystems.hiwin.com | motioncontrolsystems.hiwin.com: DNS did not resolve | 2026-12-15, 2026-12-16 | 2 |
@@ -140,42 +163,58 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | my.kuka.com | Downloads tab (data sheets, specification PDFs): every file has data-show-login=true (needs a my.KUKA login); robots.txt also disallows /*ta | 2026-12-15 | 2 |
 | new.abb.com | HTTP/2 INTERNAL_ERROR (no response), checked once | 2026-12-13, 2026-12-15 | 2 |
 | omo-oss-file110.thefastfile.com | (STEP Electric datasheet PDFs, e.g. sa12-2000h焊接机器人单页.pdf): 403 'Forbidden Access' without Referer; not retried. These one-page PDFs likely  | 2026-12-15 | 1 |
-| omo-oss-image.thefastimg.com | (STEP/HSR page images incl. spec pictures): HTTP 567 body 'http 403.' without Referer; not retried | 2026-12-15 | 1 |
-| openelab.com | 429 (Shopify rate limit; openelab.io .json also 429) | 2026-12-15 | 1 |
+| omo-oss-image.thefastimg.com | omo-oss-image.thefastimg.com and tlibot.com picture folder: 403 on pictures | 2026-12-15, 2026-12-25 | 2 |
+| one.robotics.abb.com | one.robotics.abb.com picture files: 403 | 2026-12-25 | 1 |
+| openelab.com | openelab.com, hn.svelte.dev, wiki.opensourceecology.org, cloudspress.com: robots.txt disallows | 2026-12-15, 2026-12-25 | 2 |
 | openelab.io | openelab.io: robots.txt disallows ClaudeBot; first page request returned 429; host stopped | 2026-12-16, 2026-12-22 | 2 |
 | panasonic.com | Akamai 'Access Denied' (403) on robots.txt; Panasonic Connect (connect.panasonic.com) used instead | 2026-12-15 | 1 |
 | peitian.com | connection timed out | 2026-12-15 | 1 |
 | plateforme.icube.unistra.fr | 403 | 2026-12-22 | 1 |
 | pollen-robotics.com | 404 (removed); the docs hardware guide was used instead | 2026-12-15 | 2 |
 | poppy-project.org | poppy-project.org: domain lapsed (DropCatch sale page) | 2026-12-15 | 1 |
+| qviro.com | qviro.com: 404 to a plain request | 2026-12-25 | 1 |
 | rbtx.com | bot check (HTTP 202 empty page) after the first two product pages; the fetch loop did not stop on 202 and sent 66 more requests before it en | 2026-12-22 | 1 |
+| rcdrone.top | rcdrone.top: 403 on robots.txt | 2026-12-25 | 1 |
 | realman-robotics.com | robots.txt disallows /prop/, where every RM75 / GEN72 picture sits; not fetched | 2026-12-15, 2026-12-17 | 3 |
 | resources.mecademic.com | resources.mecademic.com, docs.niryo.com, www.igus.eu, robodk.com, robots.ros.org: WebFetch DNS failure (host outside session network allowli | 2026-12-13 | 2 |
 | rethinkrobotics.com | DNS does not resolve (site gone) | 2026-12-15 | 1 |
 | robodk.com | 404 | 2026-12-15 | 1 |
+| robostore.com | 403 | 2026-12-25 | 1 |
 | robotanno.en.alibaba.com | Alibaba bot wall (empty JS page); used maker site robotanno.com instead | 2026-12-15 | 1 |
 | robotics.kawasaki.com | connection timeout | 2026-12-13, 2026-12-15, 2026-12-17 | 5 |
 | robotis.us | Shopify store, skipped per brief (its robots.txt also carries agent-directed shopping instructions, ignored) | 2026-12-15, 2026-12-22 | 3 |
 | robots.com | 403 Cloudflare (robots.com also lists KUKA KR 3 R540) | 2026-12-15 | 1 |
 | robotsbritain.co.uk | www.robotsbritain.co.uk: Cloudflare 403 on the second request (page tool); host stopped | 2026-12-16 | 1 |
-| robotshop.com | AliExpress item pages, eBay: not fetched per brief (Cloudflare 403 / login wall); the 4 unbranded kits (ABXY clamp kit, SCARA UNO/Zero kit,  | 2026-12-15 | 3 |
+| robotshop.com | robotshop.com, openelab.io, hiwonder.com, wlkata.com, source-robotics.com, rbtx.com, m.indiamart.com, knoxlabs.com, industrialautomationco.c | 2026-12-15, 2026-12-25 | 4 |
 | rokae.com | LOGIN: MyROKAE (xMate ER7 Pro downloads; known); also robots.txt Crawl-delay 300 and specs by JavaScript; not fetched | 2026-12-15 | 3 |
 | rotrics.com | www.rotrics.com/products/dexarm: HTTP 429 (Shopify) | 2026-12-15 | 1 |
+| s3.ap-northeast-2.amazonaws.com | s3.ap-northeast-2.amazonaws.com (Neuromeka catalogue): 403 on robots.txt | 2026-12-25 | 1 |
+| scan.co.uk | scan.co.uk: 403 on robots.txt | 2026-12-25 | 1 |
 | search.abb.com | 404 (IRB 1200 product specification link on the product page) | 2026-12-15 | 1 |
 | seeedstudio.com | www.seeedstudio.com, dobot-robots.com, www.dobot-robots.com, cdn.shopify.com, www.robotlab.com, robodk.com, robotis.us, evelta.com, qviro.co | 2026-12-13 | 1 |
 | shop.elephantrobotics.com | 'local_rate_limited' (Shopify rate limit for this IP) | 2026-12-15 | 1 |
+| shop.nexos.works | no connection | 2026-12-25 | 1 |
 | shop.pandaily.com | non-JSON (bot page) | 2026-12-15 | 1 |
+| shophebi.com | 429 on a second page of the product feed (the first page had everything used) | 2026-12-25 | 1 |
+| sonnyrobotics.com | 404 on the product feed, then 403 on the collection page | 2026-12-25 | 1 |
 | source-robotics.com | source-robotics.com/products/parol6-robotic-arm: HTTP 429 (Shopify) | 2026-12-15 | 1 |
 | standardbots.com | product pages: script-only, no specifications in the HTML | 2026-12-22 | 1 |
-| staubli.com | Cloudflare (known); 10 Staubli records skipped without fetching: workstation browser | 2026-12-15, 2026-12-22 | 5 |
+| staubli.com | www.staubli.com: 403 | 2026-12-15, 2026-12-22, 2026-12-25 | 6 |
+| storage.mtender.gov.md | no connection | 2026-12-25 | 1 |
 | store.arduino.cc | store.arduino.cc/products/arduino-braccio-plus-plus: HTTP 429 (Shopify) | 2026-12-15 | 2 |
+| store.clearpathrobotics.com | 403 | 2026-12-25 | 1 |
+| store.trossenrobotics.com | 403 on the first page; one more request to the host was already queued and went out | 2026-12-25 | 1 |
+| strobotics.com | strobotics.com: connection error | 2026-12-25 | 1 |
 | support.barrett.com | joint-range wiki page: 404 (page moved or closed) | 2026-12-22 | 1 |
+| techfinder.stanford.edu | techfinder.stanford.edu: 403 on robots.txt | 2026-12-25 | 1 |
 | therobotreport.com | 403 | 2026-12-22 | 1 |
 | thinkrobotics.com | 429 | 2026-12-15 | 1 |
 | uk.robotshop.com | uk.robotshop.com: 403 Cloudflare 'Just a moment' | 2026-12-15 | 1 |
+| uk.rs-online.com | 503 | 2026-12-25 | 2 |
 | unchainedrobotics.de | 404 | 2026-12-15 | 1 |
 | universal-robots.com | www.universal-robots.com, www.ufactory.cc, www.robotshop.com, robodk.com, www.fanucamerica.com: WebFetch failed with getaddrinfo ENOTFOUND ( | 2026-12-13 | 1 |
 | webfetch | WebFetch: every host failed DNS (www/docs/store.trossenrobotics.com, global.agilex.ai, robots.ros.org, en.wikipedia.org: getaddrinfo ENOTFOU | 2026-12-13 | 1 |
+| wiki.lynxmotion.com | wiki.lynxmotion.com: 403 on robots.txt | 2026-12-25 | 1 |
 | wlkata.com | 429 on | 2026-12-15, 2026-12-17 | 3 |
 | xpert.kuka.com | robots.txt Disallow: / (not fetched beyond robots.txt and the landing redirect) | 2026-12-15 | 1 |
 | yahboom.store | 429 on | 2026-12-15 | 2 |
@@ -235,60 +274,9 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-16 · claude-subagent (claude-sonnet-5-5) · claude_n_zfill-mass-repeat_20261216**: 30 pages, 0 new records, saturated no. Fill pass only. Mass for 49 KUKA, 9 STEP, 2 Efort, 4 Kawasaki CL, RS013N, 1 Trossen; repeatability/axes for 10 Kawasaki and 2 Efort.
   Queries (5): KUKA catalogue table · Kawasaki CL/R/lineup · ENCY STEP/EFORT · Trossen · i2RT, Kinova, Unitree, Galaxea, JAKA, DUCO, Comau
 
-### industrial-cn (searched)
+### pictures (searched)
 
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep-cnind_20261215**: 430 pages, 390 new records, saturated no. Whole current lineups read for Inovance, Borunte, Efort, Siasun, HSR, Peitian, STEP (STEP-brand only), Chaifu (no pictures: hotlink 403), Estun (list cards only: detail pages and images 502). Not done: ADTECH SCARA range under STEP, Chaifu ARC, Estun repeatability/mass, Inovance China-only models (JS list).
-  Queries (2): sitemaps + product indexes: inovance.com/global (+2026 selection guide PDF), borunte.com, efort-overseas.com, efort.com.cn/en, en.estun.com lists, en.siasun.com, en.hsrobotics.cn, peitianrobot.com(.cn), stepelectric.com, chaifuglobal.com · AUBO/Siasun/Inovance model searches
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep2-cnind-a_20261215b**: 95 pages, 0 new records, saturated no. Estun en detail pages answered 200 this run; specs are only in spec-sheet pictures, typed by eye and flagged read_from_image. Efort blocked.
-  Queries (4): en.estun.com list + detail pages · www.estun.com CN spec tables · peitianrobot.com list pages · efort hosts (blocked)
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep2-cnind-b_20261215b**: 52 pages, 6 new records, saturated no. Chaifu fully filled (mass, dof, images). Siasun mass filled for 38/39 from maker PDFs. STEP mass blocked by the PDF CDN. New: 3 Chaifu, 3 Siasun catalogue models.
-  Queries (4): chaifuglobal series pages · siasun catalogue PDFs · stepelectric product pages · borunte ProductDetails
-- **2026-12-15 · claude (claude-opus-5-5), arms collector coordinator · claude_n_upkeep2-spotfix_20261215b**: 0 pages, 0 new records, saturated no. supersedes re-files for 3 spot-check reach corrections filed without supersedes
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_vendors-new-makers_20261215**: 30 pages, 33 new records, saturated no. QJAR 22 via reseller table; RobotAnno 10; Topstar specs not public; Heavth/EVST are resellers
-  Queries (4): robotanno.com Q/SJ · evsint.com QJAR table · heavth.com BR (Borunte relabels) · topstarmachine.com
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_vendors2-new-industrial_20261215b**: 110 pages, 84 new records, saturated no. Agilebot 15, Turin 25, Topstar (SCARA + six-axis). GSK image-only specs left as lead; CODROID overlaps Estun ids (lead).
-  Queries (6): sh-agilebot.com product pages · turinrobot.com product categories · topstarltd.com SCARA + six-axis · gsk.com.cn robots · codroid.ai · evsint.com
-- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_industrial-datasheets_20261213**: 1 pages, 6 new records, saturated no. Borunte, Efort, Estun, Siasun not fetched this pass
-  Queries (1): Inovance robot selection brochure 2026
-- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_regional_20261213**: 0 pages, 48 new records, saturated no. Page fetch was blocked network-wide; all numbers are from web-search result summaries (flag snippet_only). Turin, Ti5, Topstar, Szgh, Systemantics: nothing found.
-  Queries (11): ESTUN ER series specs · Efort ER specs · Siasun SR/GCR specs · Inovance IR-R · Borunte BRTIRUS (EN+CN) · STEP SR/SA · HSR JR · Peitian · Chaifu/Turin (CN) · Lebai LM3 · Ti5/Topstar/Szgh/Addverb/Systemantics
-
-### cobots-asia (searched)
-
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep-asia_20261215**: 40 pages, 33 new records, saturated no. Techman TM AI Cobot + S series complete; Neuromeka current US lineup + catalogue; cobot lines of the industrial makers above.
-  Queries (7): tm-robot.com + TM spec catalogue · us.neuromeka.com · Kawasaki CL · Yaskawa HC · Hyundai HDC · Denso COBOTTA · Nachi CMZ
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep-cncobot_20261215**: 95 pages, 76 new records, saturated no. 35 fill records for existing arms (re-read specs and/or pictures; new_fields counts re-read numbers + pictures on those). Not saturated: Elephant consumer line, Rokae ER, ARX lineup and Shopify-hosted stores (AgileX, Galaxea, Elephant shop, openelab) were rate-limited or JS-only.
-  Queries (8): jaka.com sitemap · dobot-robots.com/products · rokae.com en products · lebai.ltd · frcobot.com FR series · flexiv.com/product/rizon · ufactory.cc · elephantrobotics.com/en/specifications/
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep-cnind_20261215**: 90 pages, 43 new records, saturated no. AUBO, Elite and Han's (Huayan) current lineups added; variant lines (Pro/SE/Ex, F/Ex/ES, Elfin-Pro/Ex) noted on the base record, not split. Only these three makers were in this group's brief.
-  Queries (4): aubo-robotics.cn product JSON (iS, G, E series) · eliterobots.com + elibot.com (CS, CSA, CSF, CSH, ES, LS) · huayan-robotics.net (Han's Robot: Elfin, S, Echo/HY) · aubo.co.th, grema3d.com, mechatronicsbh.com, machinetoolproducts.com for discontinued AUBO i / Elite EC
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep2-cobots-asia_20261215b**: 57 pages, 0 new records, saturated no. Fill pass only, no new records. DUCO masses from the online hardware manual; AUBO i7/i12 from the HQ i-series brochure; RobotAnno from spec images on maker pages. Realman and DUCO images blocked by robots.txt; Rokae by a 300 s crawl delay.
-  Queries (1): maker product pages and manuals for the round-2 cobots-asia worklist (42 records) and 12 spot-check fixes
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_vendors-new-makers_20261215**: 75 pages, 40 new records, saturated no. DUCO (16 new + 2 fills into Siasun ids), Hitbot 11, Hanwha 7, RobotAnno EA 3; DUCO BR arms lack pictures (Cloudflare on images)
-  Queries (4): ducorobots.com/.cn product pages · hitbot.cc lineup · hanwharobotics.com cobot lineup · robotanno.com EA cobots
-- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_cobots-datasheets_20261213**: 16 pages, 0 new records, saturated no. Dobot CR3/5/10/16, JAKA Zu 3/5/7/12/18, Elite EC66, UFactory xArm5/6/7/Lite6/850, TM5-900 conflicting; AUBO, Flexiv, Rokae, Han's, Nova not read.
-  Queries (5): Dobot CR pages · JAKA Zu pages · Elite EC66 datasheet · UFactory pages · Techman TM5-900
-- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_cobots_20261213**: 0 pages, 61 new records, saturated no. Same limitation. Han's, Agile Robots, Neura, Dobot CR20 missing or thin.
-  Queries (8): 
-
-### open-hobby (searched)
-
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep-hobby_20261215**: 70 pages, 20 new records, saturated no. Shopify stores (Hiwonder, Yahboom, WLKATA, Rotrics, Arduino, Source Robotics) rate-limited product pages all session; re-run from a workstation browser to fill Hiwonder/Yahboom specs.
-  Queries (3): Waveshare/Hiwonder/Yahboom/WLKATA/Adeept/DFRobot/Seeed lineups via sitemaps · SO-101/Koch/PAROL6/Thor/OpenArm/Poppy READMEs · Arctos, Star Arm 102, reBot B601
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep2-shopify_20261215b**: 88 pages, 0 new records, saturated no. Gap fill + spot-check fixes only. Every Shopify store hit 429 (local_rate_limited) on its first product request: the IP-wide limit from round 1 had not cleared.
-  Queries (1): maker docs/wikis first (Elephant gitbook, Hiwonder wiki, Yahboom study, Trossen docs, Galaxea guide), then one pass per Shopify store
-- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_industrial-datasheets_20261213**: 4 pages, 0 new records, saturated no. Niryo docs and Dobot pages are JS-only shells; myCobot pages not read
-  Queries (3): Waveshare RoArm pages · Elephant mechArm datasheet · SO-ARM100 GitHub
-- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_open-hobby_20261213**: 50 pages, 42 new records, saturated no. Most data from search summaries (maker sites not resolvable); price quality medium; many payload/reach unpublished.
-  Queries (19): SO-101/SO-100 kits · Koch v1.1 · Elephant myCobot/mechArm/myPalletizer/myArm · uArm · Waveshare RoArm · Dobot · AR4 · Moveo · Thor · PAROL6 · OpenArm · OpenMANIPULATOR-X · Hiwonder · Yahboom · Rotrics · Braccio · WLKATA · Poppy Ergo Jr · Niryo
-- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_research_20261213**: 0 pages, 4 new records, saturated no. partial; Koch, Moveo, Thor, uArm etc. not searched
-  Queries (4): OpenArm · AR4 · SO-101 · OpenManipulator-X
-
-### humanoid-mobile (searched)
-
-- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep-cncobot_20261215**: 18 pages, 17 new records, saturated no. 9 fill records for existing arms (re-read specs and/or pictures; new_fields counts re-read numbers + pictures on those). Not saturated: Elephant consumer line, Rokae ER, ARX lineup and Shopify-hosted stores (AgileX, Galaxea, Elephant shop, openelab) were rate-limited or JS-only.
-  Queries (4): realman-robotics.com en products · unitree.com D1-T, D2, g1, G1-D, h1 · rokae AR arms · jaka K1
-- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_humanoid-mobile_20261213**: 0 pages, 17 new records, saturated no. WebFetch failed on every host (DNS blocked), so every value comes from WebSearch result summaries only, flagged search_snippet_only; no joint tables, no actuator links made. Re-run with fetch access.
-  Queries (10): 
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-pictures_20261225**: 51 pages, 0 new records, saturated no. Pictures for records that had none, and more views for well known ones.
 
 ### marketplaces (searched)
 
@@ -308,8 +296,81 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_regional_20261213**: 0 pages, 26 new records, saturated no. Wandelbots (software only), Schunk, Robotnik, Haddington Dexter, Enabled Robotics: no usable specs. Korea/Taiwan/India/JP lines (Hiwin, Rainbow, Neuromeka, Hyundai, Kawasaki, Doosan, Addverb) added under this drop for lack of a better space.
   Queries (10): igus ReBeL · Niryo Ned2 · Mecademic Meca500 · Kassow KR · fruitcore HORST · Productive Robotics OB7 · Neura LARA · Staubli TX2 · Comau e.DO · Schunk/Haddington/Robotnik/Wandelbots
 
+### industrial-cn (searched)
+
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-checked_20261225**: 279 pages, 23 new records, saturated no. Efort: 83 arms still without an open maker page.
+  Queries (1): Topstar, Siasun, HSR, Peitian, Chaifu, Turin, Inovance, Estun, Efort, ROKAE, STEP, Agilebot, RobotAnno tables and catalogues
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep-cnind_20261215**: 430 pages, 390 new records, saturated no. Whole current lineups read for Inovance, Borunte, Efort, Siasun, HSR, Peitian, STEP (STEP-brand only), Chaifu (no pictures: hotlink 403), Estun (list cards only: detail pages and images 502). Not done: ADTECH SCARA range under STEP, Chaifu ARC, Estun repeatability/mass, Inovance China-only models (JS list).
+  Queries (2): sitemaps + product indexes: inovance.com/global (+2026 selection guide PDF), borunte.com, efort-overseas.com, efort.com.cn/en, en.estun.com lists, en.siasun.com, en.hsrobotics.cn, peitianrobot.com(.cn), stepelectric.com, chaifuglobal.com · AUBO/Siasun/Inovance model searches
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep2-cnind-a_20261215b**: 95 pages, 0 new records, saturated no. Estun en detail pages answered 200 this run; specs are only in spec-sheet pictures, typed by eye and flagged read_from_image. Efort blocked.
+  Queries (4): en.estun.com list + detail pages · www.estun.com CN spec tables · peitianrobot.com list pages · efort hosts (blocked)
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep2-cnind-b_20261215b**: 52 pages, 6 new records, saturated no. Chaifu fully filled (mass, dof, images). Siasun mass filled for 38/39 from maker PDFs. STEP mass blocked by the PDF CDN. New: 3 Chaifu, 3 Siasun catalogue models.
+  Queries (4): chaifuglobal series pages · siasun catalogue PDFs · stepelectric product pages · borunte ProductDetails
+- **2026-12-15 · claude (claude-opus-5-5), arms collector coordinator · claude_n_upkeep2-spotfix_20261215b**: 0 pages, 0 new records, saturated no. supersedes re-files for 3 spot-check reach corrections filed without supersedes
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_vendors-new-makers_20261215**: 30 pages, 33 new records, saturated no. QJAR 22 via reseller table; RobotAnno 10; Topstar specs not public; Heavth/EVST are resellers
+  Queries (4): robotanno.com Q/SJ · evsint.com QJAR table · heavth.com BR (Borunte relabels) · topstarmachine.com
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_vendors2-new-industrial_20261215b**: 110 pages, 84 new records, saturated no. Agilebot 15, Turin 25, Topstar (SCARA + six-axis). GSK image-only specs left as lead; CODROID overlaps Estun ids (lead).
+  Queries (6): sh-agilebot.com product pages · turinrobot.com product categories · topstarltd.com SCARA + six-axis · gsk.com.cn robots · codroid.ai · evsint.com
+- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_industrial-datasheets_20261213**: 1 pages, 6 new records, saturated no. Borunte, Efort, Estun, Siasun not fetched this pass
+  Queries (1): Inovance robot selection brochure 2026
+- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_regional_20261213**: 0 pages, 48 new records, saturated no. Page fetch was blocked network-wide; all numbers are from web-search result summaries (flag snippet_only). Turin, Ti5, Topstar, Szgh, Systemantics: nothing found.
+  Queries (11): ESTUN ER series specs · Efort ER specs · Siasun SR/GCR specs · Inovance IR-R · Borunte BRTIRUS (EN+CN) · STEP SR/SA · HSR JR · Peitian · Chaifu/Turin (CN) · Lebai LM3 · Ti5/Topstar/Szgh/Addverb/Systemantics
+
+### cobots-asia (searched)
+
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-checked_20261225**: 95 pages, 0 new records, saturated no. AUBO spec data is closed to automated reads.
+  Queries (1): Techman, Elite, DUCO, Han's, Rainbow, Hanwha, Hitbot, Realman, JAKA, Elephant
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 60 pages, 50 new records, saturated no. Tlibot is a new maker with 24 light models; no pictures, its picture host refuses.
+  Queries (4): Huayan Elfin-Pro and Elfin-Ex · Tlibot TCB · Dobot CRS, CRAF, IP68 · FAIRINO humanoid arm
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-price_20261225**: 130 pages, 0 new records, saturated no. Prices only. Han's, DUCO, Siasun, AUBO heavy models, Hanwha, Rainbow, Agilebot, Turin: no price found.
+  Queries (1): JAKA, Realman, Hitbot, Rokae, Elephant, Elite prices
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep-asia_20261215**: 40 pages, 33 new records, saturated no. Techman TM AI Cobot + S series complete; Neuromeka current US lineup + catalogue; cobot lines of the industrial makers above.
+  Queries (7): tm-robot.com + TM spec catalogue · us.neuromeka.com · Kawasaki CL · Yaskawa HC · Hyundai HDC · Denso COBOTTA · Nachi CMZ
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep-cncobot_20261215**: 95 pages, 76 new records, saturated no. 35 fill records for existing arms (re-read specs and/or pictures; new_fields counts re-read numbers + pictures on those). Not saturated: Elephant consumer line, Rokae ER, ARX lineup and Shopify-hosted stores (AgileX, Galaxea, Elephant shop, openelab) were rate-limited or JS-only.
+  Queries (8): jaka.com sitemap · dobot-robots.com/products · rokae.com en products · lebai.ltd · frcobot.com FR series · flexiv.com/product/rizon · ufactory.cc · elephantrobotics.com/en/specifications/
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep-cnind_20261215**: 90 pages, 43 new records, saturated no. AUBO, Elite and Han's (Huayan) current lineups added; variant lines (Pro/SE/Ex, F/Ex/ES, Elfin-Pro/Ex) noted on the base record, not split. Only these three makers were in this group's brief.
+  Queries (4): aubo-robotics.cn product JSON (iS, G, E series) · eliterobots.com + elibot.com (CS, CSA, CSF, CSH, ES, LS) · huayan-robotics.net (Han's Robot: Elfin, S, Echo/HY) · aubo.co.th, grema3d.com, mechatronicsbh.com, machinetoolproducts.com for discontinued AUBO i / Elite EC
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep2-cobots-asia_20261215b**: 57 pages, 0 new records, saturated no. Fill pass only, no new records. DUCO masses from the online hardware manual; AUBO i7/i12 from the HQ i-series brochure; RobotAnno from spec images on maker pages. Realman and DUCO images blocked by robots.txt; Rokae by a 300 s crawl delay.
+  Queries (1): maker product pages and manuals for the round-2 cobots-asia worklist (42 records) and 12 spot-check fixes
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_vendors-new-makers_20261215**: 75 pages, 40 new records, saturated no. DUCO (16 new + 2 fills into Siasun ids), Hitbot 11, Hanwha 7, RobotAnno EA 3; DUCO BR arms lack pictures (Cloudflare on images)
+  Queries (4): ducorobots.com/.cn product pages · hitbot.cc lineup · hanwharobotics.com cobot lineup · robotanno.com EA cobots
+- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_cobots-datasheets_20261213**: 16 pages, 0 new records, saturated no. Dobot CR3/5/10/16, JAKA Zu 3/5/7/12/18, Elite EC66, UFactory xArm5/6/7/Lite6/850, TM5-900 conflicting; AUBO, Flexiv, Rokae, Han's, Nova not read.
+  Queries (5): Dobot CR pages · JAKA Zu pages · Elite EC66 datasheet · UFactory pages · Techman TM5-900
+- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_cobots_20261213**: 0 pages, 61 new records, saturated no. Same limitation. Han's, Agile Robots, Neura, Dobot CR20 missing or thin.
+  Queries (8): 
+
+### open-hobby (searched)
+
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 75 pages, 38 new records, saturated no. Robonine SO-ARM102, ElRobot, AIRA, Forte, TinyARM-7, EverydayVLA, Faze4, Dummy and others. Lynxmotion and Dorna still open.
+  Queries (3): LeRobot third-party robots · GitHub robot arm projects · arXiv low-cost arms
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-price_20261225**: 15 pages, 0 new records, saturated no. Prices only.
+  Queries (1): Hiwonder, Yahboom, Waveshare, PAROL6, Arctos prices
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep-hobby_20261215**: 70 pages, 20 new records, saturated no. Shopify stores (Hiwonder, Yahboom, WLKATA, Rotrics, Arduino, Source Robotics) rate-limited product pages all session; re-run from a workstation browser to fill Hiwonder/Yahboom specs.
+  Queries (3): Waveshare/Hiwonder/Yahboom/WLKATA/Adeept/DFRobot/Seeed lineups via sitemaps · SO-101/Koch/PAROL6/Thor/OpenArm/Poppy READMEs · Arctos, Star Arm 102, reBot B601
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep2-shopify_20261215b**: 88 pages, 0 new records, saturated no. Gap fill + spot-check fixes only. Every Shopify store hit 429 (local_rate_limited) on its first product request: the IP-wide limit from round 1 had not cleared.
+  Queries (1): maker docs/wikis first (Elephant gitbook, Hiwonder wiki, Yahboom study, Trossen docs, Galaxea guide), then one pass per Shopify store
+- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_industrial-datasheets_20261213**: 4 pages, 0 new records, saturated no. Niryo docs and Dobot pages are JS-only shells; myCobot pages not read
+  Queries (3): Waveshare RoArm pages · Elephant mechArm datasheet · SO-ARM100 GitHub
+- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_open-hobby_20261213**: 50 pages, 42 new records, saturated no. Most data from search summaries (maker sites not resolvable); price quality medium; many payload/reach unpublished.
+  Queries (19): SO-101/SO-100 kits · Koch v1.1 · Elephant myCobot/mechArm/myPalletizer/myArm · uArm · Waveshare RoArm · Dobot · AR4 · Moveo · Thor · PAROL6 · OpenArm · OpenMANIPULATOR-X · Hiwonder · Yahboom · Rotrics · Braccio · WLKATA · Poppy Ergo Jr · Niryo
+- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_research_20261213**: 0 pages, 4 new records, saturated no. partial; Koch, Moveo, Thor, uArm etc. not searched
+  Queries (4): OpenArm · AR4 · SO-101 · OpenManipulator-X
+
+### humanoid-mobile (searched)
+
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 40 pages, 12 new records, saturated no. Fixed upper bodies only; anything on wheels is left to the robots library.
+  Queries (2): fixed two-arm robots · humanoid arms sold alone
+- **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_upkeep-cncobot_20261215**: 18 pages, 17 new records, saturated no. 9 fill records for existing arms (re-read specs and/or pictures; new_fields counts re-read numbers + pictures on those). Not saturated: Elephant consumer line, Rokae ER, ARX lineup and Shopify-hosted stores (AgileX, Galaxea, Elephant shop, openelab) were rate-limited or JS-only.
+  Queries (4): realman-robotics.com en products · unitree.com D1-T, D2, g1, G1-D, h1 · rokae AR arms · jaka K1
+- **2026-12-13 · claude-subagent (claude-sonnet-5-5) · claude_n_humanoid-mobile_20261213**: 0 pages, 17 new records, saturated no. WebFetch failed on every host (DNS blocked), so every value comes from WebSearch result summaries only, flagged search_snippet_only; no joint tables, no actuator links made. Re-run with fetch access.
+  Queries (10): 
+
 ### industrial-west (searched)
 
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-checked_20261225**: 65 pages, 0 new records, saturated no. KUKA -C and MT variants and the LBR iico are not in the brochure.
+  Queries (1): KUKA range brochure 03/2026, Comau pages, ABB data sheets, fruitcore
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 688 pages, 547 new records, saturated no. Mostly older and discontinued factory arms, with payload, reach, repeatability, weight and a picture from RoboDK. Names that looked like a renamed product on file were left out.
+  Queries (1): RoboDK robot library, whole list
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-arms_20261222**: 110 pages, 7 new records, saturated no. ABB joint ranges and speeds filled; 60-odd KUKA models still without joint data.
   Queries (1): ABB datasheets, KUKA ROS files
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-arms_20261222**: 25 pages, 32 new records, saturated no. KUKA joint data filled for 40 arms; the ceiling (C) versions and SCARA Z450 arms remain.
@@ -329,6 +390,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### industrial-jp-kr-tw (searched)
 
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-checked_20261225**: 440 pages, 8 new records, saturated no. Every record with a readable maker source compared number by number.
+  Queries (1): maker pages and catalogues of FANUC, Yaskawa, Epson, Nachi, Kawasaki, Hyundai, Mitsubishi, Daihen, IAI, Yamaha, Panasonic, Shibaura, Hiwin, Delta
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-arms_20261222**: 150 pages, 33 new records, saturated no. FANUC Europe range complete against the sitemap.
   Queries (1): fanuc.eu sitemap, denso-wave, khi_robot
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-arms_20261222**: 9 pages, 5 new records, saturated no. 
@@ -350,6 +413,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### cobots-west (searched)
 
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-price_20261225**: 250 pages, 0 new records, saturated no. Prices only. No price found for KUKA iiwa 7, FANUC CR series, Comau, Brooks, Productive Robotics, Kassow KR1240 and KR1824.
+  Queries (1): Techman, Universal Robots, Neura, igus, Agile Robots, KUKA iiwa prices
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-arms_20261222**: 330 pages, 24 new records, saturated no. Prices and joint tables filled for most famous cobots. Kinova Gen2/Jaco joint data and Standard Bots joint data still missing.
   Queries (1): unchainedrobotics, vention, GitHub, maker datasheets
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-arms_20261222**: 30 pages, 0 new records, saturated no. Makers that sell by quotation still have no public price.
@@ -369,6 +434,12 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### research (searched)
 
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-checked_20261225**: 19 pages, 0 new records, saturated no. 
+  Queries (1): HEBI, Discover Robotics, ROBOTIS, Quanser, Agile Robots, Brooks
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 170 pages, 44 new records, saturated no. New makers include Duatic, RT Corporation, LinkerBot, Foxtech, Box2AI, Synria, Almond, Ti5, Vstone, DLR, Proception.
+  Queries (5): leader and follower arms · backdrivable and quasi-direct-drive arms · two-arm sets · seven-joint arms · DLR and KUKA light arms
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-price_20261225**: 60 pages, 0 new records, saturated no. Prices only. Barrett WAM, Quanser QArm, Flexiv Rizon and Kinova Gen2: no price found.
+  Queries (1): HEBI, Trossen, Unitree, Franka, Kinova, Barrett prices
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-arms_20261222**: 200 pages, 12 new records, saturated no. 
   Queries (1): maker stores, docs, GitHub
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-arms_20261222**: 14 pages, 0 new records, saturated no. 

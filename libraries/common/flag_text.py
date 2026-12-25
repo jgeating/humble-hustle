@@ -121,6 +121,7 @@ RULES = [  # (pattern on the whole flag, sentence maker from the match)
     (r"^measured_by_authors:(.+)$", lambda m: f"{_f(m[1])} was measured by the authors of the paper"),
     (r"^third_party_test:(.+)$", lambda m: f"{_f(m[1])} comes from someone else's test, not the maker"),
     (r"^image_is_dual_set$", lambda m: "The picture shows a set of two"),
+    (r"^motor_beside_wheel", lambda m: "The gears sit inside the wheel, but the motor sticks out beside it"),
     (r"^image_is_family$", lambda m: "The picture is shared by the whole series, so this version may look a little different"),
     (r"^price_tax_basis_unclear$", lambda m: "The shop doesn't say whether the price includes tax"),
     (r"^price_is_preorder$", lambda m: "The price is for a pre-order"),

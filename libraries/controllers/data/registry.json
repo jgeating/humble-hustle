@@ -1,6 +1,6 @@
 {
-"built": "2026-12-23",
-"n": 484,
+"built": "2026-12-25",
+"n": 726,
 "note": "Already ingested. Same vendor + name merges; fill every 'missing' field the maker publishes.",
 "records": [
 {
@@ -17,6 +17,57 @@
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "barrett_p4_16",
+"vendor": "Barrett Technology",
+"name": "Puck P4-16",
+"category": "compact_foc",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "barrett_p4_37",
+"vendor": "Barrett Technology",
+"name": "Puck P4-37",
+"category": "compact_foc",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "dagor_brushless_controller",
+"vendor": "byDagor",
+"name": "Dagor Brushless Controller",
+"category": "compact_foc",
+"missing": [
+"V_min",
+"I_cont_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
 "size_z_mm",
 "mass_g",
 "temp_max_C",
@@ -83,6 +134,83 @@
 "size_z_mm",
 "mass_g",
 "temp_max_C"
+]
+},
+{
+"id": "mab_md20_v1",
+"vendor": "MAB Robotics",
+"name": "MD20 v1.0",
+"category": "compact_foc",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "mab_md200",
+"vendor": "MAB Robotics",
+"name": "MD200",
+"category": "compact_foc",
+"missing": [
+"I_cont_cooled_A",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "mab_md80_v3",
+"vendor": "MAB Robotics",
+"name": "MD80 v3.0",
+"category": "compact_foc",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "mab_md80_v3_60v",
+"vendor": "MAB Robotics",
+"name": "MD80 v3.0 60V",
+"category": "compact_foc",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "makerbase_xdrive_mini",
+"vendor": "Makerbase",
+"name": "MKS XDrive Mini",
+"category": "compact_foc",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
 ]
 },
 {
@@ -357,8 +485,6 @@
 "I_peak_A",
 "I_cont_cooled_A",
 "P_cont_W",
-"pwm_kHz",
-"current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
@@ -375,11 +501,48 @@
 "I_peak_A",
 "I_cont_cooled_A",
 "P_cont_W",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "simplefoc_driveshield_v1_8",
+"vendor": "SimpleFOC",
+"name": "SimpleFOC DriveShield v1.8",
+"category": "compact_foc",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
 "pwm_kHz",
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "simplefoc_qtfoc_v1_6",
+"vendor": "SimpleFOC",
+"name": "SimpleFOC QtFOC v1.6",
+"category": "compact_foc",
+"missing": [
+"I_cont_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_z_mm",
+"mass_g",
 "temp_max_C",
 "price_usd"
 ]
@@ -391,6 +554,88 @@
 "category": "compact_foc",
 "missing": [
 "I_cont_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "simplefoc_mini_v1_1",
+"vendor": "SimpleFOC",
+"name": "SimpleFOCMini v1.1",
+"category": "compact_foc",
+"missing": [
+"I_cont_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "simplefoc_mini_v2_3",
+"vendor": "SimpleFOC",
+"name": "SimpleFOCMini v2.3",
+"category": "compact_foc",
+"missing": [
+"I_cont_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "simplefoc_nano",
+"vendor": "SimpleFOC",
+"name": "SimpleFOCNano",
+"category": "compact_foc",
+"missing": [
+"I_cont_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "simplefoc_shield_v4_1",
+"vendor": "SimpleFOC",
+"name": "SimpleFOCShield v4.1",
+"category": "compact_foc",
+"missing": [
+"V_min",
 "I_cont_cooled_A",
 "P_cont_W",
 "pwm_kHz",
@@ -518,6 +763,72 @@
 "n_encoders",
 "size_z_mm",
 "temp_max_C"
+]
+},
+{
+"id": "st_b_g431b_esc1",
+"vendor": "STMicroelectronics",
+"name": "B-G431B-ESC1",
+"category": "compact_foc",
+"missing": [
+"V_min",
+"V_max",
+"I_cont_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "st_evspin32g4",
+"vendor": "STMicroelectronics",
+"name": "EVSPIN32G4",
+"category": "compact_foc",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "st_evspin32g4nh",
+"vendor": "STMicroelectronics",
+"name": "EVSPIN32G4NH",
+"category": "compact_foc",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
 ]
 },
 {
@@ -1241,6 +1552,24 @@
 ]
 },
 {
+"id": "keya_kydbl4850_2e",
+"vendor": "KEYA",
+"name": "KYDBL4850-2E",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
 "id": "kinco_fd114s",
 "vendor": "Kinco",
 "name": "FD114S",
@@ -1567,7 +1896,6 @@
 "position_loop_kHz",
 "n_encoders",
 "mass_g",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -1584,7 +1912,6 @@
 "position_loop_kHz",
 "n_encoders",
 "mass_g",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -1601,7 +1928,6 @@
 "position_loop_kHz",
 "n_encoders",
 "mass_g",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -1618,7 +1944,6 @@
 "position_loop_kHz",
 "n_encoders",
 "mass_g",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -1635,7 +1960,6 @@
 "position_loop_kHz",
 "n_encoders",
 "mass_g",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -1652,7 +1976,6 @@
 "position_loop_kHz",
 "n_encoders",
 "mass_g",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -1669,7 +1992,58 @@
 "position_loop_kHz",
 "n_encoders",
 "mass_g",
-"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "moons_mbdv_2x_520ac",
+"vendor": "Moons'",
+"name": "MBDV-2X-520AC",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "moons_mbdv_520ac",
+"vendor": "Moons'",
+"name": "MBDV-520AC",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
+"id": "oriental_motor_blvd_krd",
+"vendor": "Oriental Motor",
+"name": "BLVD-KRD",
+"category": "mobile_base",
+"missing": [
+"I_cont_A",
+"I_peak_A",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
 "price_usd"
 ]
 },
@@ -1770,6 +2144,38 @@
 ]
 },
 {
+"id": "roboteq_fbl2360",
+"vendor": "Roboteq",
+"name": "FBL2360",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "roboteq_fbl2360s",
+"vendor": "Roboteq",
+"name": "FBL2360S",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
 "id": "roboteq_fblg2360t",
 "vendor": "Roboteq",
 "name": "FBLG2360T",
@@ -1780,8 +2186,7 @@
 "pwm_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
-"n_encoders",
-"temp_max_C"
+"n_encoders"
 ]
 },
 {
@@ -1795,8 +2200,7 @@
 "pwm_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
-"n_encoders",
-"temp_max_C"
+"n_encoders"
 ]
 },
 {
@@ -1810,8 +2214,7 @@
 "pwm_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
-"n_encoders",
-"temp_max_C"
+"n_encoders"
 ]
 },
 {
@@ -1825,8 +2228,7 @@
 "pwm_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
-"n_encoders",
-"temp_max_C"
+"n_encoders"
 ]
 },
 {
@@ -1840,8 +2242,7 @@
 "pwm_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
-"n_encoders",
-"temp_max_C"
+"n_encoders"
 ]
 },
 {
@@ -1855,8 +2256,23 @@
 "pwm_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
+"n_encoders"
+]
+},
+{
+"id": "roboteq_fdc3260",
+"vendor": "Roboteq",
+"name": "FDC3260",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
 "n_encoders",
-"temp_max_C"
+"temp_max_C",
+"price_usd"
 ]
 },
 {
@@ -1891,6 +2307,22 @@
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C"
+]
+},
+{
+"id": "roboteq_gbl1960",
+"vendor": "Roboteq",
+"name": "GBL1960",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
 ]
 },
 {
@@ -1994,6 +2426,72 @@
 ]
 },
 {
+"id": "roboteq_hbl1660",
+"vendor": "Roboteq",
+"name": "HBL1660",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "roboteq_hbl2360",
+"vendor": "Roboteq",
+"name": "HBL2360",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "roboteq_hblg2360",
+"vendor": "Roboteq",
+"name": "HBLG2360",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "roboteq_hblg2360s",
+"vendor": "Roboteq",
+"name": "HBLG2360S",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
 "id": "roboteq_hdc2460",
 "vendor": "Roboteq",
 "name": "HDC2460",
@@ -2002,7 +2500,6 @@
 "V_min",
 "I_cont_cooled_A",
 "P_cont_W",
-"pwm_kHz",
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
@@ -2019,7 +2516,6 @@
 "V_min",
 "I_cont_cooled_A",
 "P_cont_W",
-"pwm_kHz",
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
@@ -2033,10 +2529,8 @@
 "name": "KBL1660",
 "category": "mobile_base",
 "missing": [
-"V_min",
 "I_cont_cooled_A",
 "P_cont_W",
-"pwm_kHz",
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
@@ -2045,15 +2539,29 @@
 ]
 },
 {
+"id": "roboteq_mbl1330a",
+"vendor": "Roboteq",
+"name": "MBL1330A",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
 "id": "roboteq_mbl1660a",
 "vendor": "Roboteq",
 "name": "MBL1660A",
 "category": "mobile_base",
 "missing": [
-"V_min",
 "I_cont_cooled_A",
 "P_cont_W",
-"pwm_kHz",
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
@@ -2070,7 +2578,6 @@
 "V_min",
 "I_cont_cooled_A",
 "P_cont_W",
-"pwm_kHz",
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
@@ -2084,15 +2591,81 @@
 "name": "MDC2460",
 "category": "mobile_base",
 "missing": [
-"V_min",
 "I_cont_cooled_A",
 "P_cont_W",
-"pwm_kHz",
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C"
+]
+},
+{
+"id": "roboteq_rgbl1860",
+"vendor": "Roboteq",
+"name": "RGBL1860",
+"category": "mobile_base",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "roboteq_sbl1360",
+"vendor": "Roboteq",
+"name": "SBL1360",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "roboteq_sbl2360",
+"vendor": "Roboteq",
+"name": "SBL2360",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "roboteq_sbl2360s",
+"vendor": "Roboteq",
+"name": "SBL2360S",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
 ]
 },
 {
@@ -2123,6 +2696,38 @@
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C"
+]
+},
+{
+"id": "roboteq_sblm2360t",
+"vendor": "Roboteq",
+"name": "SBLM2360T",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "roboteq_sblm2360ts",
+"vendor": "Roboteq",
+"name": "SBLM2360TS",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
 ]
 },
 {
@@ -2179,7 +2784,6 @@
 "V_min",
 "I_cont_cooled_A",
 "P_cont_W",
-"pwm_kHz",
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
@@ -2196,7 +2800,6 @@
 "V_min",
 "I_cont_cooled_A",
 "P_cont_W",
-"pwm_kHz",
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
@@ -2236,6 +2839,38 @@
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C"
+]
+},
+{
+"id": "siemens_simatic_micro_drive_pdc100",
+"vendor": "Siemens",
+"name": "SIMATIC MICRO-DRIVE PDC100",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "siemens_simatic_micro_drive_pdc600",
+"vendor": "Siemens",
+"name": "SIMATIC MICRO-DRIVE PDC600",
+"category": "mobile_base",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
 ]
 },
 {
@@ -2300,7 +2935,6 @@
 "position_loop_kHz",
 "n_encoders",
 "mass_g",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -2317,6 +2951,28 @@
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "trinamic_tmcm_2611_agv",
+"vendor": "Trinamic (Analog Devices)",
+"name": "TMCM-2611-AGV",
+"category": "mobile_base",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"mass_g",
 "temp_max_C",
 "price_usd"
 ]
@@ -2342,6 +2998,102 @@
 ]
 },
 {
+"id": "acs_udmsd_1p25a",
+"vendor": "ACS Motion Control",
+"name": "UDMsd 1.25/2.5 A",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "acs_udmsd_2p5a",
+"vendor": "ACS Motion Control",
+"name": "UDMsd 2.5/5 A",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_elm7212_0010",
+"vendor": "Beckhoff",
+"name": "ELM7212-0010",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_elm7222_0010",
+"vendor": "Beckhoff",
+"name": "ELM7222-0010",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_ep7412_9071",
+"vendor": "Beckhoff",
+"name": "EP7412-9071",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_ep7414_9071",
+"vendor": "Beckhoff",
+"name": "EP7414-9071",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
 "id": "copley_ae2_090_06",
 "vendor": "Copley Controls",
 "name": "AE2-090-06 / AP2-090-06",
@@ -2349,7 +3101,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "n_encoders",
 "price_usd"
 ]
@@ -2362,7 +3113,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "n_encoders",
 "price_usd"
 ]
@@ -2375,7 +3125,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "n_encoders",
 "price_usd"
 ]
@@ -2430,7 +3179,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "n_encoders",
 "price_usd"
 ]
@@ -2443,8 +3191,487 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_duo_1_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Duo 1/100",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_duo_10_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Duo 10/100",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_duo_15_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Duo 15/100",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_duo_2p5_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Duo 2.5/100",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_duo_20_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Duo 20/100",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_duo_3_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Duo 3/200",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_duo_5_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Duo 5/100",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_duo_6_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Duo 6/200",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_duo_9_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Duo 9/200",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_quartet_1_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee Quartet 1/100",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_quartet_10_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee Quartet 10/100",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_quartet_10_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee Quartet 10/200",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_quartet_15_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee Quartet 15/100",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_quartet_25_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee Quartet 25/100",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_quartet_3_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee Quartet 3/100",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_quartet_3_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee Quartet 3/200",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_quartet_6_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee Quartet 6/100",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_quartet_6_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee Quartet 6/200",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_quartet_r15_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee Quartet R15/200",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_quartet_r35_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee Quartet R35/200",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_quad_1_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Quad 1/100",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_quad_10_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Quad 10/100",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_quad_10_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Quad 10/200",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_quad_25_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Quad 25/100",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_quad_6_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Quad 6/100",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "jat_ecomodul_2_axis",
+"vendor": "JAT Jenaer Antriebstechnik",
+"name": "ECOMODUL 2-axis",
+"category": "multi_axis",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
 "price_usd"
 ]
 },
@@ -2533,6 +3760,160 @@
 "position_loop_kHz",
 "n_encoders",
 "size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "servotecnica_svte_4ax",
+"vendor": "Servotecnica",
+"name": "SVTE-4AX",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "st_steval_duosrv1cb",
+"vendor": "STMicroelectronics",
+"name": "STEVAL-DUOSRV1CB",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "technosoft_ipos360x_sy6",
+"vendor": "Technosoft",
+"name": "iPOS360x SY 6 axes",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "technosoft_ipos4803_sy4",
+"vendor": "Technosoft",
+"name": "iPOS4803 SY4",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "triamec_tsd130_10",
+"vendor": "Triamec Motion",
+"name": "TSD130-10",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_bandwidth_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "triamec_tsd80_06",
+"vendor": "Triamec Motion",
+"name": "TSD80-06",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_bandwidth_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "triamec_tsd80_10",
+"vendor": "Triamec Motion",
+"name": "TSD80-10",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_bandwidth_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "triamec_tsd80_15",
+"vendor": "Triamec Motion",
+"name": "TSD80-15",
+"category": "multi_axis",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_bandwidth_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "zub_macs4_dc6",
+"vendor": "zub machine control",
+"name": "MACS4-DC6",
+"category": "multi_axis",
+"missing": [
+"V_min",
+"I_cont_A",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"mass_g",
 "temp_max_C",
 "price_usd"
 ]
@@ -2759,7 +4140,6 @@
 "I_cont_cooled_A",
 "current_bandwidth_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -2772,7 +4152,6 @@
 "I_cont_cooled_A",
 "current_bandwidth_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -2785,7 +4164,6 @@
 "I_cont_cooled_A",
 "current_bandwidth_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -3198,9 +4576,62 @@
 ]
 },
 {
-"id": "beckhoff_el7211",
+"id": "agito_agd101_ec_2d05",
+"vendor": "Agito Akribis Systems",
+"name": "AGD101-EC-2D05",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "agito_agd101_ec_2d10",
+"vendor": "Agito Akribis Systems",
+"name": "AGD101-EC-2D10",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "allient_sxd",
+"vendor": "Allient (Allied Motion)",
+"name": "SXD",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"current_bandwidth_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_ej7211_9414",
 "vendor": "Beckhoff",
-"name": "EL7211",
+"name": "EJ7211-9414",
 "category": "servo_drive",
 "missing": [
 "I_cont_cooled_A",
@@ -3211,6 +4642,138 @@
 "size_x_mm",
 "size_y_mm",
 "size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_ej7411",
+"vendor": "Beckhoff",
+"name": "EJ7411",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_el7201_9014",
+"vendor": "Beckhoff",
+"name": "EL7201-9014",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_el7211",
+"vendor": "Beckhoff",
+"name": "EL7211",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_el7221_9014",
+"vendor": "Beckhoff",
+"name": "EL7221-9014",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_el7411",
+"vendor": "Beckhoff",
+"name": "EL7411",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_elm7211_0010",
+"vendor": "Beckhoff",
+"name": "ELM7211-0010",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_elm7221_0010",
+"vendor": "Beckhoff",
+"name": "ELM7221-0010",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_elm7231_0010",
+"vendor": "Beckhoff",
+"name": "ELM7231-0010",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "beckhoff_ep7211_0034",
+"vendor": "Beckhoff",
+"name": "EP7211-0034",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
 "price_usd"
 ]
 },
@@ -3222,7 +4785,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3234,7 +4796,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3246,7 +4807,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3258,7 +4818,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3270,7 +4829,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3415,7 +4973,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3427,7 +4984,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3439,7 +4995,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3451,7 +5006,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3463,7 +5017,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3475,7 +5028,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3487,7 +5039,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3499,7 +5050,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3511,7 +5061,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3523,7 +5072,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3535,7 +5083,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3547,7 +5094,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"current_bandwidth_kHz",
 "price_usd"
 ]
 },
@@ -3777,6 +5323,538 @@
 ]
 },
 {
+"id": "electrocraft_cpp_a06v48",
+"vendor": "ElectroCraft",
+"name": "CompletePower Plus CPP-A06V48",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "electrocraft_cpp_a12v80",
+"vendor": "ElectroCraft",
+"name": "CompletePower Plus CPP-A12V80",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "electrocraft_cpp_a24v80",
+"vendor": "ElectroCraft",
+"name": "CompletePower Plus CPP-A24V80",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "electrocraft_cpp_a40v24",
+"vendor": "ElectroCraft",
+"name": "CompletePower Plus CPP-A40V24",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "electrocraft_cpp_b06v48",
+"vendor": "ElectroCraft",
+"name": "CompletePower Plus CPP-B06V48",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "electrocraft_pro_a04v36_board",
+"vendor": "ElectroCraft",
+"name": "PRO-A04V36 board",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "electrocraft_pro_a04v36_cased",
+"vendor": "ElectroCraft",
+"name": "PRO-A04V36 cased",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "electrocraft_pro_a08v48_board",
+"vendor": "ElectroCraft",
+"name": "PRO-A08V48 board",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "electrocraft_pro_a08v48_cased",
+"vendor": "ElectroCraft",
+"name": "PRO-A08V48 cased",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "electrocraft_pro_a20v80",
+"vendor": "ElectroCraft",
+"name": "PRO-A20V80",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "electrocraft_pro_a50v48",
+"vendor": "ElectroCraft",
+"name": "PRO-A50V48",
+"category": "servo_drive",
+"missing": [
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bee_10_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bee 10/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bee_10_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bee 10/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bee_15_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bee 15/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bee_25_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bee 25/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bee_3_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bee 3/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bee_3_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bee 3/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bee_6_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bee 6/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bee_6_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bee 6/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bee_r140_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bee R140/100",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bee_r15_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bee R15/200",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bee_r160_80",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bee R160/80",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bee_r50_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bee R50/100",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bee_r80_80",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bee R80/80",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bell_1_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bell 1/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bell_10_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bell 10/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bell_15_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bell 15/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bell_2p5_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bell 2.5/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bell_20_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bell 20/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bell_3_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bell 3/200",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bell_5_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bell 5/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bell_6_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bell 6/200",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_bell_9_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Bell 9/200",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"temp_max_C",
+"price_usd"
+]
+},
+{
 "id": "elmo_gold_dc_whistle_1_100",
 "vendor": "Elmo Motion Control",
 "name": "Gold DC Whistle 1/100",
@@ -3969,6 +6047,252 @@
 ]
 },
 {
+"id": "elmo_gold_guitar_10_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Guitar 10/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_guitar_17_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Guitar 17/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_guitar_20_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Guitar 20/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_guitar_20_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Guitar 20/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_guitar_35_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Guitar 35/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_guitar_50_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Guitar 50/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_hornet_1_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Hornet 1/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_hornet_10_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Hornet 10/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_hornet_15_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Hornet 15/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_hornet_2p5_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Hornet 2.5/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_hornet_20_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Hornet 20/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_hornet_3_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Hornet 3/200",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_hornet_5_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Hornet 5/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_hornet_6_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Hornet 6/200",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_hornet_9_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Hornet 9/200",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"price_usd"
+]
+},
+{
 "id": "elmo_gold_solo_double_twitter_d140_100",
 "vendor": "Elmo Motion Control",
 "name": "Gold Solo Double Twitter D140/100",
@@ -4012,6 +6336,102 @@
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_solo_guitar_10_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Solo Guitar 10/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_solo_guitar_17_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Solo Guitar 17/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_solo_guitar_20_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Solo Guitar 20/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_solo_guitar_20_200",
+"vendor": "Elmo Motion Control",
+"name": "Gold Solo Guitar 20/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_solo_guitar_35_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Solo Guitar 35/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_gold_solo_guitar_50_100",
+"vendor": "Elmo Motion Control",
+"name": "Gold Solo Guitar 50/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
 "price_usd"
 ]
 },
@@ -4332,12 +6752,7 @@
 "category": "servo_drive",
 "missing": [
 "I_cont_cooled_A",
-"pwm_kHz",
-"current_loop_kHz",
-"current_bandwidth_kHz",
-"position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -4348,12 +6763,7 @@
 "category": "servo_drive",
 "missing": [
 "I_cont_cooled_A",
-"pwm_kHz",
-"current_loop_kHz",
-"current_bandwidth_kHz",
-"position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -4364,12 +6774,7 @@
 "category": "servo_drive",
 "missing": [
 "I_cont_cooled_A",
-"pwm_kHz",
-"current_loop_kHz",
-"current_bandwidth_kHz",
-"position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -4380,12 +6785,7 @@
 "category": "servo_drive",
 "missing": [
 "I_cont_cooled_A",
-"pwm_kHz",
-"current_loop_kHz",
-"current_bandwidth_kHz",
-"position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -4396,12 +6796,7 @@
 "category": "servo_drive",
 "missing": [
 "I_cont_cooled_A",
-"pwm_kHz",
-"current_loop_kHz",
-"current_bandwidth_kHz",
-"position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -4412,12 +6807,7 @@
 "category": "servo_drive",
 "missing": [
 "I_cont_cooled_A",
-"pwm_kHz",
-"current_loop_kHz",
-"current_bandwidth_kHz",
-"position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -4428,12 +6818,7 @@
 "category": "servo_drive",
 "missing": [
 "I_cont_cooled_A",
-"pwm_kHz",
-"current_loop_kHz",
-"current_bandwidth_kHz",
-"position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -4444,12 +6829,7 @@
 "category": "servo_drive",
 "missing": [
 "I_cont_cooled_A",
-"pwm_kHz",
-"current_loop_kHz",
-"current_bandwidth_kHz",
-"position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -4462,7 +6842,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4477,7 +6856,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4492,7 +6870,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4507,7 +6884,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4522,7 +6898,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4537,7 +6912,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4552,7 +6926,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4567,7 +6940,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4582,7 +6954,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4597,7 +6968,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4613,7 +6983,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4629,7 +6998,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4645,7 +7013,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4661,7 +7028,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4677,7 +7043,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4693,7 +7058,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4709,7 +7073,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "price_usd"
@@ -4724,7 +7087,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C",
@@ -4740,7 +7102,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C",
@@ -4756,7 +7117,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C",
@@ -4772,7 +7132,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C",
@@ -4788,7 +7147,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C",
@@ -4804,7 +7162,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C",
@@ -4820,7 +7177,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C",
@@ -4836,7 +7192,6 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C",
@@ -4852,10 +7207,537 @@
 "I_cont_cooled_A",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_10_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee 10/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_10_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee 10/200",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_15_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee 15/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_25_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee 25/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_3_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee 3/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_3_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee 3/200",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_6_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee 6/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_6_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee 6/200",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_r15_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee R15/200",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_r50_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee R50/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_r70_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee R70/100",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bee_r80_80",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bee R80/80",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bell_1_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bell 1/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bell_10_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bell 10/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bell_15_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bell 15/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bell_2p5_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bell 2.5 A/100 V",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bell_20_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bell 20/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bell_25_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bell 25/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bell_3_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bell 3/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bell_5_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bell 5/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bell_6_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bell 6/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_bell_9_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Bell 9/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_bell_1_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Bell 1/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_bell_10_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Bell 10/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_bell_15_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Bell 15/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_bell_2p5_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Bell 2.5 A/100 V",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_bell_20_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Bell 20/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_bell_25_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Bell 25/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_bell_3_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Bell 3/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_bell_5_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Bell 5/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_bell_6_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Bell 6/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_bell_9_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Bell 9/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
 "price_usd"
 ]
 },
@@ -4872,7 +7754,6 @@
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -4889,7 +7770,6 @@
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -4906,7 +7786,6 @@
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -4923,7 +7802,6 @@
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -4962,6 +7840,497 @@
 "position_loop_kHz",
 "mass_g",
 "temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_whistle_1_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Whistle 1/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_whistle_10_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Whistle 10/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_whistle_15_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Whistle 15/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_whistle_2p5_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Whistle 2.5 A/100 V",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_whistle_20_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Whistle 20/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_whistle_25_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Whistle 25/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_whistle_3_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Whistle 3/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_whistle_5_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Whistle 5/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_whistle_6_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Whistle 6/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_solo_whistle_9_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Solo Whistle 9/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_1_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter 1/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_10_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter 10/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_10_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter 10/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_15_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter 15/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_25_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter 25/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_3_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter 3/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_3_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter 3/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_6_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter 6/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_6_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter 6/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_r15_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter R15/200",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_r45_150",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter R45/150",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_r50_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter R50/100",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_r70_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter R70/100",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_twitter_r80_80",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Twitter R80/80",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_whistle_1_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Whistle 1/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_whistle_10_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Whistle 10/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_whistle_15_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Whistle 15/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_whistle_2p5_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Whistle 2.5 A/100 V",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_whistle_20_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Whistle 20/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_whistle_25_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Whistle 25/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_whistle_3_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Whistle 3/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_whistle_5_100",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Whistle 5/100",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_whistle_6_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Whistle 6/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"price_usd"
+]
+},
+{
+"id": "elmo_platinum_whistle_9_200",
+"vendor": "Elmo Motion Control",
+"name": "Platinum Whistle 9/200",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
 "price_usd"
 ]
 },
@@ -5083,6 +8452,22 @@
 ]
 },
 {
+"id": "galil_edd_37012",
+"vendor": "Galil Motion Control",
+"name": "EDD-37012",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"price_usd"
+]
+},
+{
 "id": "granite_atomi",
 "vendor": "Granite Devices",
 "name": "ATOMI",
@@ -5132,6 +8517,125 @@
 "I_cont_cooled_A",
 "P_cont_W",
 "n_encoders",
+"price_usd"
+]
+},
+{
+"id": "igus_dryve_d1",
+"vendor": "igus",
+"name": "dryve D1",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "infranor_ird_eb_48_24",
+"vendor": "Infranor",
+"name": "IRD-eb-48/24",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"price_usd"
+]
+},
+{
+"id": "infranor_ird_eb_48_60",
+"vendor": "Infranor",
+"name": "IRD-eb-48/60",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"price_usd"
+]
+},
+{
+"id": "infranor_xtrapulseasy_60_10",
+"vendor": "Infranor",
+"name": "XtrapulsEasy-ak-60/10",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "infranor_xtrapulseasy_60_120",
+"vendor": "Infranor",
+"name": "XtrapulsEasy-ak-60/120",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "infranor_xtrapulseasy_60_20",
+"vendor": "Infranor",
+"name": "XtrapulsEasy-ak-60/20",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "infranor_xtrapulseasy_60_60",
+"vendor": "Infranor",
+"name": "XtrapulsEasy-ak-60/60",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"n_encoders",
+"price_usd"
+]
+},
+{
+"id": "ksj_kyrosz_2a",
+"vendor": "KSJ",
+"name": "KyrosZ 2 A",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "ksj_kyrosz_6a",
+"vendor": "KSJ",
+"name": "KyrosZ 6 A",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"current_bandwidth_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
 "price_usd"
 ]
 },
@@ -5531,7 +9035,6 @@
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -5548,7 +9051,6 @@
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -5566,7 +9068,6 @@
 "position_loop_kHz",
 "n_encoders",
 "size_z_mm",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -5584,7 +9085,6 @@
 "position_loop_kHz",
 "n_encoders",
 "size_z_mm",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -5640,7 +9140,6 @@
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -5656,7 +9155,6 @@
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -5672,7 +9170,6 @@
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -5809,7 +9306,6 @@
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -5826,7 +9322,6 @@
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -6089,6 +9584,221 @@
 ]
 },
 {
+"id": "novanta_triton_core_1a",
+"vendor": "Novanta",
+"name": "Triton Core 1 A",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "novanta_triton_core_4a",
+"vendor": "Novanta",
+"name": "Triton Core 4 A",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "novanta_triton_core_7a",
+"vendor": "Novanta",
+"name": "Triton Core 7 A",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "robomc_msd",
+"vendor": "Robot Motion Control",
+"name": "MSD",
+"category": "servo_drive",
+"missing": [
+"V_min",
+"I_cont_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "servotecnica_svte_a_e25",
+"vendor": "Servotecnica",
+"name": "SVTE-A-E25",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "servotecnica_svte_a_e40",
+"vendor": "Servotecnica",
+"name": "SVTE-A-E40",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "servotecnica_svte_a_e45",
+"vendor": "Servotecnica",
+"name": "SVTE-A-E45",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "servotecnica_svte_a_e50",
+"vendor": "Servotecnica",
+"name": "SVTE-A-E50",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "servotecnica_svte_a_e50_hc",
+"vendor": "Servotecnica",
+"name": "SVTE-A-E50-HC",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "servotecnica_svte_a_e55",
+"vendor": "Servotecnica",
+"name": "SVTE-A-E55",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "servotecnica_svte_a_e55_hc",
+"vendor": "Servotecnica",
+"name": "SVTE-A-E55-HC",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "servotecnica_svte_a_e60",
+"vendor": "Servotecnica",
+"name": "SVTE-A-E60",
+"category": "servo_drive",
+"missing": [
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
 "id": "solo_pro_60_160",
 "vendor": "SOLO Motor Controllers",
 "name": "SOLO PRO 60-160",
@@ -6136,6 +9846,23 @@
 ]
 },
 {
+"id": "st_evlservo1",
+"vendor": "STMicroelectronics",
+"name": "EVLSERVO1",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
 "id": "stxi_cdhd2_lv_003",
 "vendor": "STXI Motion",
 "name": "CDHD2 LV 003",
@@ -6145,7 +9872,6 @@
 "P_cont_W",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "mass_g",
 "temp_max_C",
@@ -6162,7 +9888,6 @@
 "P_cont_W",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "mass_g",
 "temp_max_C",
@@ -6179,7 +9904,6 @@
 "P_cont_W",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "mass_g",
 "temp_max_C",
@@ -6196,7 +9920,6 @@
 "P_cont_W",
 "pwm_kHz",
 "current_loop_kHz",
-"current_bandwidth_kHz",
 "position_loop_kHz",
 "mass_g",
 "temp_max_C",
@@ -6397,7 +10120,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"pwm_kHz",
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
@@ -6450,7 +10172,6 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"pwm_kHz",
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
@@ -6484,12 +10205,10 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"pwm_kHz",
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
-"temp_max_C",
 "price_usd"
 ]
 },
@@ -6519,11 +10238,29 @@
 "missing": [
 "I_cont_cooled_A",
 "P_cont_W",
-"pwm_kHz",
 "current_loop_kHz",
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
+"mass_g",
+"price_usd"
+]
+},
+{
+"id": "tq_sdb_40_100",
+"vendor": "TQ-RoboDrive",
+"name": "SDB-40-100",
+"category": "servo_drive",
+"missing": [
+"I_peak_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_bandwidth_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
 "mass_g",
 "temp_max_C",
 "price_usd"
@@ -6554,6 +10291,106 @@
 "current_bandwidth_kHz",
 "position_loop_kHz",
 "n_encoders",
+"price_usd"
+]
+},
+{
+"id": "wittenstein_simco_drive",
+"vendor": "WITTENSTEIN",
+"name": "simco drive",
+"category": "servo_drive",
+"missing": [
+"I_cont_A",
+"I_peak_A",
+"I_cont_cooled_A",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"size_x_mm",
+"size_y_mm",
+"size_z_mm",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "ennoid_mk8",
+"vendor": "ENNOID",
+"name": "ENNOID MK8",
+"category": "vesc",
+"missing": [
+"V_min",
+"I_cont_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "ennoid_mk9",
+"vendor": "ENNOID",
+"name": "ENNOID MK9",
+"category": "vesc",
+"missing": [
+"V_min",
+"I_cont_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "ennoid_mk9_pro",
+"vendor": "ENNOID",
+"name": "ENNOID MK9-PRO",
+"category": "vesc",
+"missing": [
+"V_min",
+"I_cont_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"temp_max_C",
+"price_usd"
+]
+},
+{
+"id": "ennoid_mk6_100v",
+"vendor": "ENNOID",
+"name": "ENNOID-ESC-MK6-100V",
+"category": "vesc",
+"missing": [
+"V_min",
+"I_cont_A",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
 "price_usd"
 ]
 },
@@ -6926,6 +10763,25 @@
 "position_loop_kHz",
 "n_encoders",
 "temp_max_C"
+]
+},
+{
+"id": "shaman_cheap_focer_2",
+"vendor": "Shaman Systems",
+"name": "Cheap FOCer 2",
+"category": "vesc",
+"missing": [
+"V_min",
+"I_cont_cooled_A",
+"P_cont_W",
+"pwm_kHz",
+"current_loop_kHz",
+"current_bandwidth_kHz",
+"position_loop_kHz",
+"n_encoders",
+"mass_g",
+"temp_max_C",
+"price_usd"
 ]
 },
 {
