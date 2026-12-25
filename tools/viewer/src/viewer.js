@@ -250,7 +250,7 @@ export function createViewer(host, opts = {}) {
         sh.fragmentShader = 'uniform float gOp; uniform vec3 gCol;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', `{ float turn = 1.0 - abs( dot( normalize( vViewPosition ), normal ) );
           outgoingLight = gCol; diffuseColor.a = gOp * ( 0.55 + 3.2 * turn * turn * turn ); }
         #include <opaque_fragment>`); }; return g; };
-    m = { pre: make({ colorWrite: false, depthWrite: true }), face: once(0x40, make({ depthWrite: false })), line: once(0x80, lineMat({ color: ghostCol, opacity: Math.min(0.75, 0.06 + 3 * op) })) };
+    m = { pre: make({ colorWrite: false, depthWrite: true }), face: once(0x40, make({ depthWrite: false })), line: once(0x80, lineMat({ color: ghostCol, opacity: Math.min(0.75, 0.1 + 3.6 * op) })) };
     lineMats.push(m.line); WIDTH.set(m.line, 0.9); m.line.resolution.copy(edgeMat.resolution); m.line.linewidth = 0.9 * dpr(); ghostMats.set(key, m); return m;
   }
   const addMat = std({ color: 0x2fb35a }), delMat = std({ color: 0xe0403a, transparent: true, opacity: 0.3, depthWrite: false });
@@ -558,10 +558,12 @@ export function createViewer(host, opts = {}) {
     for (const it of items) it.gh = g.has(it.k) ? Math.max(0.005, +op || 0.08) : 0; apply(); drawMarks(); return [...g];
   }
   function unghost() { if (items.some((it) => it.gh)) { for (const it of items) it.gh = 0; apply(); drawMarks(); } }
-  // {part number or pattern: css colour}; null puts the parts' own colours back
-  function setPartColor(map) {
+  // {part number or pattern: css colour}; null puts the parts' own colours back. bare: parts (numbers, patterns) drawn without
+  // their dark edges, which on a thin wire are most of what you see
+  function setPartColor(map, { bare: plain = [] } = {}) {
+    const bare = new Set(match(plain));
     const now = new Map(); for (const [key, c] of Object.entries(map || {})) for (const k of match(/^\d+$/.test(key) ? +key : key)) now.set(k, c);
-    for (const it of items) { it.vc = now.get(it.k) || ''; if (it.vc && !it.vcM) it.vcM = std({ color: it.vc, metalness: 0.05, roughness: 0.6 }); }
+    for (const it of items) { it.vc = now.get(it.k) || ''; it.noLine = !!(it.vc && bare.has(it.k)); if (it.vc && !it.vcM) it.vcM = std({ color: it.vc, metalness: 0.05, roughness: 0.6 }); }
     tint(); apply();
   }
   // {body name: Matrix4 or 16 numbers row by row}: moved a little more, in model coordinates at the pose of the file, after the
@@ -662,7 +664,7 @@ export function createViewer(host, opts = {}) {
       if (G && !it.gp) { it.gp = new THREE.Mesh(it.g.geom, G.pre); it.gp.renderOrder = 20; it.inner.add(it.gp); }
       if (it.gp) { it.gp.visible = !!G; if (G) it.gp.material = G.pre; }
       it.mesh.renderOrder = G ? 21 : it.p.a < 1 ? 2 : 0; it.line.material = G ? G.line : edgeMat; it.line.renderOrder = G ? 22 : 1;
-      it.line.visible = G ? !S.photo : S.edges && !S.photo && it.p.a >= 1 && !it.see && !it.vg && !(S.bend && resultOn(it)); if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent && !G;
+      it.line.visible = G ? !S.photo : S.edges && !S.photo && it.p.a >= 1 && !it.see && !it.vg && !(it.vc && it.noLine) && !(S.bend && resultOn(it)); if (it.line.visible && it.line.geometry === EMPTY) it.line.geometry = it.g.edgesOf(); if (it.soft) it.soft.visible = it.line.visible && S.tangent && !G;
       it.sb.visible = it.sf.visible = cutting && solid(it); it.cap.visible = cutting && solid(it);
     }
     for (const { body, holder } of layers.values()) if (body) { holder.matrix.copy(body.M); holder.matrixWorldNeedsUpdate = true; }

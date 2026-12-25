@@ -69,12 +69,12 @@ export async function snapshot(v, o = {}) {
 
   const tm = {}, t0 = performance.now(); let tl = t0; const lap = (k) => { const t = performance.now(); tm[k] = Math.round(t - tl); tl = t; };
   // 1. which part is under each pixel (opaque parts only; ghosts are drawn but not inked)
-  const ids = read((it, k) => (it.p.a < 1 || it.gh ? null : keep(new THREE.MeshBasicMaterial({ color: k + 1, toneMapped: false, ...clipOpts }))),
+  const ids = read((it, k) => (it.p.a < 1 || it.gh || it.noLine ? null : keep(new THREE.MeshBasicMaterial({ color: k + 1, toneMapped: false, ...clipOpts }))),
     (it, k) => keep(capLike(it, ID_FLAG_CAP | (k + 1))), 0x000000);
   // 2. which way each pixel faces, in view space
   const capN = v.clip.normal.clone().transformDirection(cam.matrixWorldInverse);
   const capNc = new THREE.Color(capN.x * 0.5 + 0.5, capN.y * 0.5 + 0.5, capN.z * 0.5 + 0.5);
-  const nor = read((it) => (it.p.a < 1 || it.gh ? null : keep(new THREE.MeshNormalMaterial(clipOpts))), (it) => keep(capLike(it, capNc)), 0x000000);
+  const nor = read((it) => (it.p.a < 1 || it.gh || it.noLine ? null : keep(new THREE.MeshNormalMaterial(clipOpts))), (it) => keep(capLike(it, capNc)), 0x000000);
   rt.dispose();
   // 3. how far away each pixel is (a float target holds 1 - depth exactly): steps inside one part, such as a wall
   // standing on a flange seen square on, change neither the part nor the facing, only the depth
@@ -85,7 +85,7 @@ export async function snapshot(v, o = {}) {
       for (const k of ['stencilWrite', 'stencilRef', 'stencilFunc', 'stencilFail', 'stencilZFail', 'stencilZPass', 'polygonOffset', 'polygonOffsetFactor', 'polygonOffsetUnits']) m[k] = c[k];
       return keep(m); };
     const mw = items.map((it) => it.mesh.material), cw2 = items.map((it) => it.cap.material), vis = items.map((it) => it.mesh.visible);
-    items.forEach((it) => { if (it.p.a < 1 || it.see || it.gh) it.mesh.visible = false; else it.mesh.material = keep(new THREE.MeshDepthMaterial(clipOpts)); it.cap.material = capDepth(it); });
+    items.forEach((it) => { if (it.p.a < 1 || it.see || it.gh || it.noLine) it.mesh.visible = false; else it.mesh.material = keep(new THREE.MeshDepthMaterial(clipOpts)); it.cap.material = capDepth(it); });
     scene.background = new THREE.Color(0x000000);
     renderer.setRenderTarget(rtf); renderer.clear(); renderer.render(scene, cam);
     const f = new Float32Array(W * H * 4); renderer.readRenderTargetPixels(rtf, 0, 0, W, H, f); renderer.setRenderTarget(null);
@@ -104,7 +104,7 @@ export async function snapshot(v, o = {}) {
     const mw = items.map((it) => it.mesh.material), cw2 = items.map((it) => it.cap.material);
     if (style === 'light') items.forEach((it) => {
       if (it.gh) return;
-      const c = new THREE.Color(it.vc || it.p.c).lerp(new THREE.Color(1, 1, 1), 0.72);
+      const c = new THREE.Color(it.vc || it.p.c).lerp(new THREE.Color(1, 1, 1), it.vc ? 0.15 : 0.72)      /* a colour given by a module says something */;
       it.mesh.material = keep(new THREE.MeshStandardMaterial({ color: c, roughness: 0.9, metalness: 0, transparent: it.p.a < 1 || !!it.see, opacity: it.see ? 0.15 : it.p.a, depthWrite: it.p.a >= 1 && !it.see, ...clipOpts,
         polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
       it.cap.material = keep(capLike(it, '#ffffff'));

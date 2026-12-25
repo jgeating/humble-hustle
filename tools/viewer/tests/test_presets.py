@@ -1,0 +1,57 @@
+import json
+import sys
+import warnings
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from cadview import cvs, presets  # noqa: E402
+
+DEMO = HERE.parent / "examples" / "arm-demo.cvz"
+OK = {"id": "a", "n": "A", "say": "Look.", "only": ["Cables/*"]}
+
+
+def test_patterns_as_in_the_viewer():
+    for pats, name, yes in json.loads((HERE / "patterns.json").read_text()):
+        assert presets.matching(pats)(name) is yes, (pats, name)
+
+
+def test_the_example_is_clean():
+    j = json.loads((HERE.parent / "examples" / "arm-demo.presets.json").read_text())
+    assert presets.check(j["presets"], DEMO) == []
+    assert presets.main(DEMO, HERE.parent / "examples" / "arm-demo.presets.json") == 0
+
+
+def test_names_the_model_lacks_are_warnings(tmp_path):
+    p = {**OK, "ghost": ["Gone/*"], "pose": {"Nobody": 3}, "pins": [{"on": "Gone/x", "t": "here"}], "color": {"Gone/*": "#fff"}}
+    with warnings.catch_warnings(record=True) as w:
+        warnings.simplefilter("always")
+        out = presets.write(tmp_path / "p.json", [p], DEMO, wiring={"runs": []})
+    assert len(out) == len(w) == 4
+    assert json.loads((tmp_path / "p.json").read_text())["wiring"] == {"runs": []}
+
+
+@pytest.mark.parametrize("bad", [{"id": "A B"}, {"n": ""}, {"onyl": []}, {"only": "Cables/*"}, {"only": ["Gone/*"]}, {"pose": {"Forearm": 900}},
+                                 {"section": {"normal": [0, 0, 0]}}, {"cam": {"form": [1, 0, 0]}}, {"pins": [{"t": "x"}]}, {"arrows": [{"path": [[0, 0, 0]]}]}, {"ghostTo": 3}])
+def test_mistakes_are_errors(bad):
+    with pytest.raises(ValueError):
+        presets.check([{**OK, **bad}], DEMO)
+
+
+def test_two_of_one_id():
+    with pytest.raises(ValueError):
+        presets.check([OK, OK])
+
+
+def test_study_round_trip(tmp_path):
+    s = cvs.Study("x", title="T", known="estimated")
+    a, i = np.linspace(-1, 3, 12).reshape(4, 3), np.array([1, 70000])
+    s["a"], s["q"], s["i"] = s.put(a), s.put(a, quantize=16), s.put(i)
+    t = cvs.read(s.save(tmp_path / "s.cvs"))
+    assert np.allclose(t.array(t["a"]), a) and np.abs(t.array(t["q"]) - a).max() < 1e-4 and (t.array(t["i"]) == i).all() and t["known"] == "estimated"
+    for wrong in (lambda: cvs.Study("x", known="sure"), lambda: s.put(i, "u2"), lambda: s.put([np.nan]), lambda: cvs.read(b"nope")):
+        with pytest.raises(ValueError):
+            wrong()
