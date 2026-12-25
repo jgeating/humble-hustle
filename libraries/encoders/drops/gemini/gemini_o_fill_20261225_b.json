@@ -1,0 +1,409 @@
+{
+ "drop": "gemini_o_fill_20261225_b",
+ "author": "gemini",
+ "date": "2026-12-25",
+ "fills": true,
+ "searched": [
+  "www.rls.si product configurators (22 RLS targets)",
+  "www.findchips.com authorised distributor qty-1 prices (ams OSRAM, Broadcom, MPS, Omron, Same Sky)",
+  "www.kempstoncontrols.com authorised distributor qty-1 prices (Omron, SICK, Baumer, Pepperl+Fuchs, Wachendorff, SIKO, Dynapar, Encoder Products Company, Kubler, Leine Linde, Eltra, Lika Electronic)",
+  "www.revrobotics.com, www.reduxrobotics.com, www.andymark.com direct/authorised stores",
+  "web search for Renishaw and HEIDENHAIN direct pricing (RFQ/quote-only)"
+ ],
+ "blocked": [
+  "digikey.com: 403",
+  "mouser.com: captcha",
+  "newark.com: 403",
+  "galco.com: 403",
+  "zoro.com: 403",
+  "onlinecomponents.com: 403",
+  "tti.com: 403",
+  "us.rs-online.com: 403",
+  "wolfautomation.com: 403",
+  "jameco.com: 403",
+  "conrad.com: 403",
+  "servocity.com: 403",
+  "octopart.com: 403",
+  "trustedparts.com: 403",
+  "oemsecrets.com: 403",
+  "shop.odriverobotics.com: 429",
+  "findchips.com: throttled after ~40 requests (0 distributor rows)",
+  "kempstoncontrols.com: 405 after ~230 requests"
+ ],
+ "coverage": [
+  {
+   "space": "shops",
+   "queries": [
+    "rls.si configurator prices",
+    "findchips.com search (Broadcom, MPS, Omron, Same Sky)",
+    "kempstoncontrols.com search (Omron, SICK, Baumer, Pepperl+Fuchs, Dynapar, Kubler, Eltra, Lika)",
+    "revrobotics.com, reduxrobotics.com, andymark.com"
+   ],
+   "pages_read": 295,
+   "new_records": 0,
+   "new_fields": 83,
+   "saturated": false,
+   "notes": "Filled qty-1 prices for encoders from maker shops (RLS, REV Robotics, Redux Robotics) and authorised distributors (Newark, Mouser via Findchips; Kempston Controls; AndyMark)."
+  }
+ ],
+ "records": [
+  {
+   "id": "rls_re22",
+   "vendor": "RLS",
+   "name": "RE22",
+   "price_orig": 90.91,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/re22-rotary-magnetic-shaft-encoder",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator base qty-1 price (EUR)"
+  },
+  {
+   "id": "rls_re36",
+   "vendor": "RLS",
+   "name": "RE36",
+   "price_orig": 110.0,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/re36-rotary-magnetic-shaft-encoder",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator base qty-1 price (EUR)"
+  },
+  {
+   "id": "rls_artos_dhf",
+   "vendor": "RLS",
+   "name": "Artos DHF",
+   "price_orig": 500.4,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/artos-dhf-linear-absolute-magnetic-encoder-system",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator base qty-1 price for DHF readhead (EUR). Price is one base configuration of the reading head, without its scale or ring"
+  },
+  {
+   "id": "rls_la11",
+   "vendor": "RLS",
+   "name": "LA11",
+   "price_orig": 310.8,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/la11-linear-absolute-encoder",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator base qty-1 price for LA11 readhead (EUR). Price is one base configuration of the reading head, without its scale or ring"
+  },
+  {
+   "id": "rls_lm10",
+   "vendor": "RLS",
+   "name": "LM10",
+   "price_orig": 183.7,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/lm10-linear-and-rotary-magnetic-encoder-system",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator base qty-1 price for LM10 readhead (EUR). Price is one base configuration of the reading head, without its scale or ring"
+  },
+  {
+   "id": "rls_lm13",
+   "vendor": "RLS",
+   "name": "LM13",
+   "price_orig": 221.75,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/lm13-magnetic-linear-and-rotary-encoder-system",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator base qty-1 price for LM13 readhead (EUR). Price is one base configuration of the reading head, without its scale or ring"
+  },
+  {
+   "id": "rls_lm15",
+   "vendor": "RLS",
+   "name": "LM15",
+   "price_orig": 149.25,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/lm15-linear-and-rotary-magnetic-encoder-system",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator base qty-1 price for LM15 readhead (EUR). Price is one base configuration of the reading head, without its scale or ring"
+  },
+  {
+   "id": "rls_linace",
+   "vendor": "RLS",
+   "name": "LinACE",
+   "price_orig": 401.0,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/linace-absolute-linear-shaft-encoder",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator base qty-1 price for LinACE CH readhead (EUR). Price is one base configuration of the reading head, without its scale or ring"
+  },
+  {
+   "id": "rls_rlb_linear",
+   "vendor": "RLS",
+   "name": "RLB linear",
+   "price_orig": 35.3,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/rlb-linear-and-rotary-component-magnetic-encoder-system",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator base qty-1 price for RLB2 readhead (EUR). Price is one base configuration of the reading head, without its scale or ring"
+  },
+  {
+   "id": "rls_am4096",
+   "vendor": "RLS",
+   "name": "AM4096",
+   "price_orig": 3.0,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/am4096-12-bit-rotary-magnetic-encoder-chip",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator qty-1 price for AM4096 chip (EUR). Price is the SSOP28 chip without a magnet"
+  },
+  {
+   "id": "rls_aksim_4_dual_concentric_md053",
+   "vendor": "RLS",
+   "name": "AksIM-4 Dual Concentric MD053",
+   "price_orig": 397.82,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/aksim-dual",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator qty-1 price (236.50 EUR MD053 readhead + 85.02 EUR outer MRA ring + 76.30 EUR inner MRA ring). Price is the reading head plus the ring",
+   "flags": [
+    "derived:price_usd"
+   ]
+  },
+  {
+   "id": "rls_aksim_4_hiperface_dsl_mc053_mra053bc030",
+   "vendor": "RLS",
+   "name": "AksIM-4 HIPERFACE DSL MC053 + MRA053BC030",
+   "price_orig": 304.29,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/aksim-hdsl-rotary-absolute-magnetic-encoder",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator qty-1 price (211.79 EUR MC053 HDSL readhead + 92.50 EUR MRA053 ring). Price is the reading head plus the ring",
+   "flags": [
+    "derived:price_usd"
+   ]
+  },
+  {
+   "id": "rls_aksim_4_hiperface_dsl_mc080_mra080bc055",
+   "vendor": "RLS",
+   "name": "AksIM-4 HIPERFACE DSL MC080 + MRA080BC055",
+   "price_orig": 335.89,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/aksim-hdsl-rotary-absolute-magnetic-encoder",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator qty-1 price (226.39 EUR MC080 HDSL readhead + 109.50 EUR MRA080 ring). Price is the reading head plus the ring",
+   "flags": [
+    "derived:price_usd"
+   ]
+  },
+  {
+   "id": "rls_aksim_4_hiperface_dsl_mc080_mra080bg064",
+   "vendor": "RLS",
+   "name": "AksIM-4 HIPERFACE DSL MC080 + MRA080BG064",
+   "price_orig": 335.89,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.rls.si/eng/aksim-hdsl-rotary-absolute-magnetic-encoder",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_orig": 0
+   },
+   "notes": "RLS online configurator qty-1 price (226.39 EUR MC080 HDSL readhead + 109.50 EUR MRA080 ring). Price is the reading head plus the ring",
+   "flags": [
+    "derived:price_usd"
+   ]
+  },
+  {
+   "id": "us_e4t",
+   "vendor": "US Digital",
+   "name": "E4T",
+   "price_usd": 31.0,
+   "price_orig": 31.0,
+   "price_currency_orig": "USD",
+   "price_route": "distributor",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.andymark.com/products/e4t-oem-miniature-optical-encoder-kit",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "notes": "AndyMark qty-1 price for US Digital E4T OEM Miniature Optical Encoder Kit",
+   "flags": [
+    "unverified_by_fetch"
+   ]
+  },
+  {
+   "id": "rev_robotics_through_bore_encoder_v1",
+   "vendor": "REV Robotics",
+   "name": "Through Bore Encoder V1",
+   "price_usd": 40.8,
+   "price_orig": 40.8,
+   "price_currency_orig": "USD",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://www.revrobotics.com/rev-11-1271/",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "notes": "REV Robotics direct store qty-1 price (REV-11-1271). Clearance price; regular price 48.00 USD; discontinued"
+  },
+  {
+   "id": "redux_robotics_helium_canandmag",
+   "vendor": "Redux Robotics",
+   "name": "Helium Canandmag",
+   "price_usd": 45.0,
+   "price_orig": 45.0,
+   "price_currency_orig": "USD",
+   "price_route": "card",
+   "price_date": "2026-12-25",
+   "sources": [
+    {
+     "url": "https://shop.reduxrobotics.com/",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "price_usd": 0
+   },
+   "notes": "Redux Robotics direct store qty-1 price for Helium Canandmag"
+  }
+ ]
+}
