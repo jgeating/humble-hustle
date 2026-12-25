@@ -624,7 +624,7 @@ async function demo(tag, fn, { size = [1280, 800], mode = 'public', hash = '', d
   await page.goto(`http://127.0.0.1:${PORT}/${DEMO}${mode}${hash}`); await page.waitForFunction(() => window.cadview?.presets?.list.length); await page.waitForTimeout(250);
   try { await fn(page); } finally { check(!errs.length, `${tag}: no errors or warnings (${errs.join('; ') || 'none'})`); await ctx.close(); }
 }
-const explainChecks = () => [modulesOpenAndClose(), thermalsPage(), presetViews(), presetMenu(), wiringView(), explainFramed(), explainPhone()];
+const explainChecks = () => [modulesOpenAndClose(), thermalsPage(), presetViews(), presetMenu(), wiringView(), explainFramed(), explainPhone(), slowStart()];
 async function modulesOpenAndClose() {
   await demo('modules', async (page) => {
     const S = () => page.evaluate(() => JSON.stringify(window.cadview.viewer.getState())), was = await S();
@@ -723,6 +723,16 @@ async function explainFramed() {
     const until = async (fn) => { for (let i = 0; i < 100; i++) { const x = said.find(fn); if (x) return x; await new Promise((r) => setTimeout(r, 50)); } return null; }, ask = (c) => { const id = Math.random(); f.contentWindow.postMessage({ cadview: { ...c, id } }, '*'); return until((x) => x.id === id); };
     const ready = await until((x) => x.event === 'explain-ready'), a = await ask({ do: 'preset', arg: 'folded' }), b = await ask({ do: 'module', arg: 'wiring' }); return { n: ready?.presets.length, mods: ready?.modules, a: a?.result, b: b?.result, last: said.filter((x) => x.event === 'explain').pop() }; }, `/${DEMO}public`);
   check(r.n === 4 && r.a === true && r.b === true && r.last.module === 'wiring' && r.last.preset === null, `explain by message: presets listed and opened, a module opened (${JSON.stringify(r)})`); await ctx.close();
+}
+// a model that takes a while: the page must not write its empty view into the address first and then open on that
+async function slowStart() {
+  for (const hash of ['', '#module=wiring', '#preset=folded']) {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 780 }, reducedMotion: 'reduce' }), page = await ctx.newPage(); await page.route('**/arm-demo.cvz', async (r) => { await new Promise((f) => setTimeout(f, 1300)); await r.continue(); });
+    await page.goto(`http://127.0.0.1:${PORT}/${DEMO}public${hash}`); await page.waitForTimeout(900); const early = await page.evaluate(() => location.hash);
+    await page.waitForFunction(() => window.cadview?.presets?.list.length); await page.waitForTimeout(500);
+    const r = await page.evaluate(() => { const v = window.cadview.viewer, d = new v.THREE.Vector3(0, 0, 1).applyQuaternion(v.cam.q); return { z: +d.z.toFixed(2), top: v.inset.t, on: window.cadview.modules.current || window.cadview.presets.active, bar: document.querySelector('.cv-tools').getBoundingClientRect().bottom }; });
+    check(early === hash && r.z < 0.9 && (!hash || (hash.endsWith(r.on) && r.top >= r.bar)), `slow start ${hash || 'plain'}: opens as asked, clear of the toolbar on a phone (address meanwhile “${early}”, ${JSON.stringify(r)})`); await ctx.close();
+  }
 }
 async function explainPhone() {
   for (const size of [[390, 780], [1280, 700], [2560, 1300]]) await demo(`explain ${size[0]}`, async (page) => {
