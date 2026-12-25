@@ -93,8 +93,24 @@ def attach_actuator(r, d):
                 d["W_at_rated"] = round((r["T_rated_Nm"] / (km * n)) ** 2, 1)
     j, jhow = j_motor(r)
     if j:
-        d["J_motor"], d["J_at_out"], d["J_how"] = _sig(j), _sig(r.get("J_out_kgm2") or j * n * n), jhow
+        out, seen = r.get("J_out_kgm2"), j * n * n
+        if out and out < 0.05 * seen:   # the printed output inertia leaves out the rotor seen through the gear (35 joints, 2026-12-25)
+            out = seen + out
+        elif out and out < 0.5 * seen:  # the maker's two inertias contradict each other: neither is used
+            return figures(d, d.get("Km_out"), r.get("mass_g"), r.get("OD_mm"), None)
+        d["J_motor"], d["J_at_out"], d["J_how"] = _sig(j), _sig(out or seen), jhow
     figures(d, d.get("Km_out"), r.get("mass_g"), r.get("OD_mm"), d.get("J_at_out"))
+
+
+def plausible(km, j):
+    return KMJ_MIN <= km * km / j <= KMJ_MAX
+
+
+def drop_bad_estimates(r):
+    """An estimated Km that cannot belong to the published inertia is not shown."""
+    e, j = r["est"].get("Km_motor"), (r.get("derived") or {}).get("J_motor")
+    if e and j and not plausible(e["v"], j):
+        r["est"] = {}
 
 
 def figures(d, km, mass_g, od, j):
@@ -102,7 +118,7 @@ def figures(d, km, mass_g, od, j):
         d["Km_per_kg"] = _sig(km / (mass_g / 1000))
         if od:
             d["FoM1"] = _sig(km / (od / 2000 * math.sqrt(mass_g / 1000)))
-    if km and j and KMJ_MIN <= km * km / j <= KMJ_MAX:
+    if km and j and plausible(km, j):
         d["FoM2"], d["KmJ"] = _sig(km / j), _sig(km * km / j)
         if d.get("FoM1"):
             d["FoM3"] = _sig(d["FoM1"] * d["FoM2"])

@@ -51,7 +51,7 @@ function tqHTML(r) { // owner rule: every motor next to the nearest TQ ILM
   const q = r.tq_ref || {}; if (!q.name || /TQ/.test(r.vendor)) return "";
   const o = S.M.find((m) => m.name === q.name);
   return `<details open><summary>Next to TQ <span class="pill ${q.beats ? "good" : ""}">${q.beats ? "beats best" : "nearest OD"}</span></summary><div>
-    <div class="rel tq" data-mid="${o ? esc(o.id) : ""}">${o ? thumb(o) : ""}<div>${esc(q.name)}<br><span class="muted">${esc(q.note || "")}</span></div></div></div></details>`;
+    <div class="rel tq" data-mid="${o ? esc(o.id) : ""}">${o ? thumb(o) : ""}<div>${esc(q.name)}<br><span class="muted">${esc((q.note || "").replace(/FoM1/g, "thermal FOM"))}</span></div></div></div></details>`;
 }
 function textSpecs(r) { // non-plotted facts: bases, comms, IP, extra numbers, price breaks
   const bd = r.backdrivable == null ? null : (r.backdrivable ? "yes" : "no") + (r.backdrivable_cond ? ` (maker: “${r.backdrivable_cond}”)` : "");

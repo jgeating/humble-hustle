@@ -301,6 +301,8 @@ def build(check=False):
     acts.sort(key=lambda r: (r["vendor"].lower(), r.get("T_peak_Nm") or 0))
     links.attach(acts)  # product page, maker shop vs distributors, driver flag
     est = estimate.attach(acts)  # estimated Km etc., kept apart in r['est']
+    for r in acts:
+        merit.drop_bad_estimates(r)
     json.dump([{"id": r["id"], "images": r["images"]} for r in d11 if r.get("images")],   # photos.py: 1:1 records leave actuators.json
               open(os.path.join(OUT, "motor_images.json"), "w"), ensure_ascii=False, indent=0)
     pl.attach_photos(HERE, acts + d11)  # larger and more product photos (owner 2026-12-16; common/tools/photos.py)
