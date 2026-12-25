@@ -31,18 +31,19 @@ BIG_TRIANGLES, BIG_BYTES = 1_500_000, 15 * 1024 * 1024        # past these, the 
 def to_cvz(items, title: str = "", note: str = "", units: str = "mm", views: list | None = None, tol: float | None = None,
            ang: float | None = None, edges: bool = True, meta: dict | None = None, level: int = 1, detail: str = "normal",
            faces: bool = True, quiet: bool = False, bodies: list | None = None,
-           results: list | None = None) -> bytes:
+           results: list | None = None, motions: list | None = None) -> bytes:
     """The model as .cvz bytes. views: section presets, e.g. [{"n": "Mid", "normal": [1, 0, 0], "at": 0}].
     detail: "coarse", "normal" or "fine" (tol and ang, when given, win). faces=False leaves out the face and edge data
     that picking and measuring use (a little smaller). Big models are fine; a note says how to make them lighter.
     bodies: kinematic bodies and joints (FORMAT.md, Kinematics); a part rides on the body named by its item's "body"
     (or a shape's own .body attribute).
+    motions: joints that move together through a repeating cycle, with a play button (FORMAT.md, Motions).
     results: simulation load cases, for items with "values" (cadview/results.py)."""
     from .tess import collect
     t0, a0 = DETAIL[detail]
     meshes, parts = collect(items, tol=t0 if tol is None else tol, ang=a0 if ang is None else ang, edges=edges, faces=faces)
     data = encode(meshes, parts, title=title, units=units, views=views, note=note, meta=meta, time=time.strftime("%Y-%m-%d %H:%M"), level=level,
-                  bodies=bodies, results=results)
+                  bodies=bodies, results=results, motions=motions)
     if not quiet:
         nudge(meshes, parts, len(data), detail)
     return data

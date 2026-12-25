@@ -70,6 +70,24 @@ There a part is listed with its body's parent when its `g` group also has a part
 output moves with the next link but is shown and hidden with its housing, so showing one link alone never shows
 an actuator cut open. Give an actuator's two halves the same `g` and nothing else needs marking.
 
+**Motions** (optional): joints that move together through one repeating cycle, such as wings beating. A model that has
+one gets a play bar (play / pause, where in the cycle, speed, back to rest).
+
+```json
+"motions": [{ "n": "Beat the wings", "hz": 0.56, "note": "Drawn, not simulated",
+              "joints": { "Right wing arm":  { "c": 0, "a": 70 },
+                          "Right wing sail": { "c": 0, "a": 60, "ph": 90, "k": 2 } } }]
+```
+
+`joints` is keyed by the body's name `n`. A joint is a wave, `c + a · sin(2π · x · t + ph)`: `c` its middle (default the
+joint's `home`), `a` how far to each side, `ph` its phase in degrees (90 is a quarter cycle ahead), `x` how many times it
+goes round per cycle (whole, default 1), `k` squares the wave off (2 is a wing that holds its angle and flips; none is a
+sine). Opposite sides move opposite ways with `a` negative. For any other shape give `q`, evenly spaced values over the
+cycle, joined by straight lines and closed on the first. `hz` is cycles per second as drawn (default 0.5), `note` shows
+as the play button's tip: say there whether the motion is drawn or simulated. Units are the joint's, degrees or model
+units. In an index the same list may sit on an entry (`"motions"` beside `"versions"`) or on the index itself, and then
+replaces the file's. Models whose motions share a name carry on in step when you switch between them.
+
 **Results** (optional): simulation load cases, one number per point. `results` is a list of cases; `cadview/results.py`
 writes them from a solver's nodes and tetrahedra, or from a `.vtu`:
 

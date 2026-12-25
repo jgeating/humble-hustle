@@ -48,9 +48,28 @@ def _quant(a: np.ndarray, lo: np.ndarray, ext: np.ndarray) -> np.ndarray:
     return np.clip(np.rint((a.reshape(-1, 3) - lo) / ext * 65535), 0, 65535).astype("<u2")
 
 
+def check_motions(motions: list, bodies: list | None) -> list:
+    """Motions (FORMAT.md) that name real joints and stay inside their limits; else ValueError. The viewer stops a joint
+    at its limit, which would show a motion the mechanism does not make."""
+    joints = {b["n"]: b["joint"] for b in bodies or [] if b.get("joint")}
+    for m in motions:
+        if not m.get("n") or not m.get("joints"):
+            raise ValueError("a motion needs a name `n` and `joints`")
+        for name, j in m["joints"].items():
+            if name not in joints:
+                raise ValueError(f"motion {m['n']!r}: no jointed body {name!r}; there are {', '.join(joints) or 'none'}")
+            if j.get("x", 1) != int(j.get("x", 1)):
+                raise ValueError(f"motion {m['n']!r}, {name!r}: x must be a whole number, or the cycle jumps where it repeats")
+            c, a = j.get("c", joints[name].get("home", 0)), abs(j.get("a", 0))
+            lo, hi = (min(j["q"]), max(j["q"])) if j.get("q") else (c - a, c + a)
+            if lo < joints[name].get("lo", -180) - 1e-6 or hi > joints[name].get("hi", 180) + 1e-6:
+                raise ValueError(f"motion {m['n']!r}: {name!r} goes {lo:g} to {hi:g}, past its limits {joints[name].get('lo', -180):g} to {joints[name].get('hi', 180):g}")
+    return motions
+
+
 def encode(meshes: list[Mesh], parts: list[Part], title: str = "", units: str = "mm", views: list | None = None,
            meta: dict | None = None, note: str = "", time: str = "", version: int | None = None, level: int = 1,
-           bodies: list | None = None, results: list | None = None) -> bytes:
+           bodies: list | None = None, results: list | None = None, motions: list | None = None) -> bytes:
     """level: gzip level. 1 (default) is within about 1 % of 9 in size on meshes and several times faster;
     0 writes the file uncompressed (the viewer reads both), for local renders where size does not matter."""
     blob, hm = bytearray(), []
@@ -119,6 +138,7 @@ def encode(meshes: list[Mesh], parts: list[Part], title: str = "", units: str = 
     head = {"format": "cvz", "version": 1, "title": title, "units": units, "meshes": hm, "parts": hp}
     if views: head["views"] = views
     if bodies: head["bodies"] = bodies
+    if motions: head["motions"] = check_motions(motions, bodies)
     if res:
         empty = [k for k, c in res.items() if not c["f"]]
         if empty:

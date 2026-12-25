@@ -86,3 +86,29 @@ def test_results():
             continue
         raise AssertionError("a mistake was accepted")
 
+
+
+def test_motions_are_checked_and_kept():
+    mesh = Mesh(pos=[[0, 0, 0], [1, 0, 0], [0, 1, 0]], tri=[[0, 1, 2]])
+    bodies = [{"n": "Base"}, {"n": "Wing", "parent": "Base", "joint": {"o": [0, 0, 0], "d": [0, 0, 1], "lo": -80, "hi": 80}}]
+    enc = lambda j: encode([mesh], [Part(name="p", mesh=0)], bodies=bodies, motions=[{"n": "Beat", "joints": j}])
+    assert decode(enc({"Wing": {"a": 70}}))["head"]["motions"][0]["joints"]["Wing"]["a"] == 70
+    for wrong in ({"Wnig": {"a": 1}}, {"Wing": {"a": 90}}, {"Wing": {"q": [0, 100]}}, {"Wing": {"a": 1, "x": 1.5}}, {"Base": {"a": 1}}):
+        with pytest.raises(ValueError):
+            enc(wrong)
+
+
+def test_ready_made_page(tmp_path):
+    import json
+    from cadview.page import make
+    f = Path(__file__).resolve().parent.parent / "examples" / "joint.cvz"
+    out = make(tmp_path / "p", [f, f], "A & B", ["One", "One"])
+    idx = json.loads((out / "models.json").read_text())
+    assert [m["id"] for m in idx["models"]] == ["one", "one-2"]
+    page = (out / "index.html").read_text()
+    assert "A &amp; B" in page and "{{" not in page and 'ui="full"' in page and (out / "cadview.js").exists()
+    idx["intro"], idx["models"][0]["about"] = "Hello", [["Best", "light"]]
+    (out / "models.json").write_text(json.dumps(idx))
+    make(out, [f, f], "A & B", ["One", "One"])
+    again = json.loads((out / "models.json").read_text())
+    assert again["intro"] == "Hello" and again["models"][0]["about"] == [["Best", "light"]]

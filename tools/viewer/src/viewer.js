@@ -500,6 +500,15 @@ export function createViewer(host, opts = {}) {
     poseBodies(); apply(); place(); emit('pose', b); return true;
   }
 
+  // Several joints at once, {body: value}: one redraw. `moving` is set during it, so the page skips what only a
+  // settled view needs (the address, the undo list) on every frame of a motion.
+  let moving = false;
+  function setPose(set) {
+    const was = posed();
+    for (const b of bodies) if (b.joint && set[b.n] !== undefined) b.q = Math.min(b.joint.hi ?? Infinity, Math.max(b.joint.lo ?? -Infinity, +set[b.n] || 0));
+    moving = true; try { poseBodies(); apply(); if (was !== posed()) place(); } finally { moving = false; } emit('pose', null);
+  }
+
   // See-through (Onshape's Shift+T, and the parts round an isolated one): the part's own material, faint, no edges,
   // and clicks go through it to what is behind, as in Onshape.
   // Two sides of the scene, as in 3DEXPERIENCE: the shown parts, or (S.under, "upside down") the hidden ones. it.on is
@@ -956,6 +965,7 @@ export function createViewer(host, opts = {}) {
     get hovered() { return hov; },
     get bodies() { return bodies; },
     get joints() { return bodies.filter((b) => b.joint).map((b) => ({ n: b.joint.n || b.n, body: b.n, q: b.q, lo: b.joint.lo ?? -180, hi: b.joint.hi ?? 180, home: b.joint.home ?? 0, type: b.joint.type || 'turn' })); },
+    setPose, get moving() { return moving; },
     setJoint, resetPose() { for (const b of bodies) if (b.joint) b.q = b.joint.home ?? 0; poseBodies(); apply(); place(); emit('pose', null); },
     zoomBox(on = true) { boxArmed = !!on; host.classList.toggle('cv-boxing', boxArmed); },
     only(names) { const set = new Set([].concat(names)); for (const it of items) it.on = set.has(it.p.n) || set.has(it.k); apply(); },

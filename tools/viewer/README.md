@@ -189,6 +189,12 @@ shows an actuator's insides; the two halves only need the same `g`. Sections, me
 keeps it. From build123d: `cadview.save(items, path, bodies=[...])`, with `"body"` on an item (or `.body` on a shape).
 `examples/joint.py` has a base and a turning output.
 
+A file (or index) with `motions` (FORMAT.md, Motions) gets a play bar at the bottom: several joints moving together, such
+as wings beating. Play or pause (Shift+Space), drag through the cycle, click the speed, go back to rest. Everything else
+works meanwhile, sections included. Pausing keeps the pose; moving a joint in **Pose** stops the motion; and it carries
+on in step when you switch to a model whose motion has the same name, to compare designs. From Python:
+`save(items, path, bodies=bodies, motions=[...])`, which refuses a motion that passes a joint's limits.
+
 ### Sketch mode
 
 **Sketch** (Shift+S, as in Onshape) turns the view into a picture kept with the model and version and opens sketch
@@ -310,8 +316,21 @@ Framed, the parent page can drive it with `postMessage({cadview: {id, do, arg}})
 `edges`, `tangent`, `photo`, `ortho`, `only`, `showAll`, `select`, `getState`, `setState`, `selection`, `measure` (the rows the
 panel shows), `snapshot` (answers with the PNG). The frame posts `{cadview: {event: 'load' | 'select' | 'selection', ...}}` back.
 
-From code: `import { mountApp, createViewer, snapshot, parse } from './dist/cadview.js'`. `createViewer(element)` is
-the bare engine (no controls) with the API listed at the end of `src/viewer.js`.
+**A page to send someone (a claude.ai artifact, a bake-off, a static host): do not write one, make it:**
+
+```bash
+python -m cadview page OUT_DIR A.cvz B.cvz --title "Two designs" --names "First,Second"
+```
+
+It has the whole viewer (parts list, sections, show / hide, measuring, explode, motions) and a button per model. Publish
+the folder's files as they are. Words go in its `models.json`: `intro` for the page, `about` (`[["How it works", "…"], …]`)
+per model, shown under the viewer for the model on screen; a rebuild keeps them. In an artifact, Snapshot's Copy works
+but Download may not (claude.ai blocks downloads that a page starts).
+
+From code: `import { mountApp, createViewer, snapshot, parse } from './dist/cadview.js'`. `mountApp(element, {src, ui: 'full'})`
+is the whole viewer. `createViewer(element, {bare: true})` is the engine alone, with **no** parts list, sections, show /
+hide or measuring, and the API listed at the end of `src/viewer.js`: a building block, never a page for people. The host
+element gets a `cadview:load` event (`detail`: `id`, `title`, `entry`) each time a model opens.
 
 Several versions of several models: give `src` an index file,
 `{"models": [{"id", "title", "versions": [{"v", "file", "name", "note", "time", "thumb"}]}]}`; an entry's optional

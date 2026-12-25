@@ -27,6 +27,7 @@ Agentic CAD: Fusion, Onshape and FeatureScript, build123d; skeleton method, fast
 | Draw or check a 3D-printed part | [printing](methods/printing.md) |
 | Model from the owner's sketch or a drawing | write back what you read first ([METHOD §8](../../cad/METHOD.md#8-quality-bar-for-agent-cad)) |
 | Change geometry another stream owns | [interface change](methods/interface-change.md) |
+| Put several designs on one page (artifact, bake-off) | `python -m cadview page` ([cadview README](../../tools/viewer/README.md)): the whole viewer with a button per model. Never a hand-made toolbar on `createViewer()`: that drops the parts list, show / hide and sections (owner, 2026-12-24) |
 | Show a model to the owner or hand it over | [handover hygiene](methods/handover-hygiene.md); [cadview](../../tools/viewer/README.md) for script-built geometry |
 | Use the Onshape API or FeatureScript MCP | [`tools/cad/README.md`](../../tools/cad/README.md) first: nothing runs without spend approval |
 | Anything else (robot-scale Fusion skeletons, release scorecards, Onshape guides and settings) | [what each CAD document holds](reference.md) |

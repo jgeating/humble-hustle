@@ -9,11 +9,19 @@
 //                <cad-view src="model.cvz" ui="min" view="iso" max-mb="15" style="height: 420px"></cad-view>
 // From code:     import { mountApp, createViewer, snapshot, parse } from './cadview.js';
 import css from './style.css';
-import { mountApp } from './ui.js';
-import { createViewer } from './viewer.js';
+import { mountApp as mount } from './ui.js';
+import { createViewer as engine } from './viewer.js';
 import { snapshot } from './snapshot.js';
 import { parse, bytesOf } from './format.js';
 
+// mountApp(host, options): the whole viewer. createViewer(host, { bare: true }): the engine alone, a picture you can turn
+// with NO parts list, sections, show / hide, measuring or toolbar. A page that wants a viewer wants mountApp or
+// <cad-view ui="full">: the owner has twice been sent a page built on the bare engine, with everything he uses gone.
+const mountApp = (host, o) => { addStyle(); return mount(host, o); };
+function createViewer(host, o = {}) {
+  if (!o.bare) console.warn('cadview: createViewer() is the engine alone: no parts list, sections, show/hide or measuring. For a page people use: <cad-view ui="full">, mountApp(), or `python -m cadview page`. Pass { bare: true } if the engine alone is what you want.');
+  return engine(host, o);
+}
 export { mountApp, createViewer, snapshot, parse, bytesOf };
 
 function addStyle() {

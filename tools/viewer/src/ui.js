@@ -12,6 +12,7 @@
 //   measure panel ..... drawMeasure()  right-click menu .... v.on('menu')  tree ........ buildTree()
 //   snapshot panel .... shotPanel      loading, big files .. open(), gate()  keys ...... onKey()
 import { createViewer, RAMP, OVER } from './viewer.js';
+import { motionBar } from './motion.js';
 import { snapshot } from './snapshot.js';
 import { bytesOf, parse } from './format.js';
 import { measure, describe } from './measure.js';
@@ -70,7 +71,7 @@ export const KEYS = [
   ['Parts', [['Y', 'hide the selected parts; upside down, show them again', 1], ['⇅ (bottom right)', 'upside down: see the hidden parts instead'], ['Alt + wheel up', 'ghost the part under the pointer, then the one behind it; wheel down brings them back; let go of Alt or point at empty space to end'], ['Alt+G', 'one ghosting step'], ['Shift+Y', 'show hidden parts', 1], ['Ctrl+Z / Ctrl+Y', 'undo / redo showing, hiding and see-through', 1], ['Shift+I', 'isolate: the rest goes see-through; again or Esc to leave', 1],
     ['Shift+T', 'see-through on / off for the selected parts', 1]]],
   ['Section', [['Shift+X', 'section menu', 1], ['Alt+X Y Z', 'section across X, Y or Z; again flips it'], ['Alt+0', 'no section'], ['1 … 9', 'the file\'s section presets']]],
-  ['Display', [['E', 'edges'], ['G', 'photo rendering'], ['C', 'colour what changed since the version before'], ['PageUp / PageDown', 'older / newer version']]],
+  ['Display', [['E', 'edges'], ['G', 'photo rendering'], ['C', 'colour what changed since the version before'], ['PageUp / PageDown', 'older / newer version'], ['Shift+Space', 'play or pause the motion (models that have one)']]],
   ['Other', [['Shift+S', 'sketch over this view (the sketchpad, kept with the model)', 1], ['R', 'snapshot to download or copy'], ['Enter', 'sketch on the snapshot (Onshape: commit)', 1], ['?', 'this list', 1]]],
 ];
 // The short list the ? panel opens on: the keys used every few minutes. "All keys" shows KEYS.
@@ -241,7 +242,7 @@ export function mountApp(host, o = {}) {
   const check = (text, key, onclick) => { const b = item(text, key, onclick, { role: 'menuitemcheckbox', 'aria-checked': 'false' }); b.prepend(el('i', { class: 'ck', 'aria-hidden': 'true' })); return b; };
   let posePop = null, treeMode = 'type';
   let secAxis, cut, cutOut, presetsBox, explode, explodeOut, cEdges, cTan, cPhoto, cOrtho, cChg, secFace, mSec, mDisp, mView, mMore, cDark, cTips, savedBox;
-  const saved = savedViews(v);
+  const saved = savedViews(v), applySaved = saved.apply; saved.apply = (s) => { motion?.stop(); applySaved(s); };
   // notes on the model go to an agent through the sketches server: internal mode only (notes.js)
   let mNotes = null, noteBox = null;
   const notes = ui === 'full' && o.sketchpad ? mountNotes({ v, view, el, btn, api: o.sketchpad === true ? '' : o.sketchpad, say: (...a) => flash(...a), now: () => saved.now(), apply: (s) => { if (v.under) v.setUnder(false); saved.apply(s); sync(); drawResults(); },
@@ -284,6 +285,8 @@ export function mountApp(host, o = {}) {
     B.shot = ibtn('shot', 'Snapshot to download', { 'aria-pressed': 'false', onclick: () => toggleShot() });
     bar.append(B.fit, B.sec, B.shot);
   }
+  // Motions (FORMAT.md): a play bar, on models that have one
+  const motion = interactive ? motionBar({ v, view, host, el, btn, ibtn, press, compact: ui === 'min' }) : null;
   const darkNow = () => getComputedStyle(host).colorScheme === 'dark';
   if (interactive) {
     const setTips = () => { tipsOn = !tipsOn; press(B.tips, tipsOn); reflect(); try { localStorage.setItem('cadview.tips', tipsOn ? '1' : '0'); } catch (e) { /* private mode */ } hideTip(); };
@@ -417,7 +420,7 @@ export function mountApp(host, o = {}) {
   view.append(shotPanel);
   const val = (g) => [...g.children].find((b) => b.getAttribute('aria-pressed') === 'true')?.dataset.v;
   async function takeShot() {
-    const was = v.state.ortho; if (sOrtho.checked && !was) v.setOrtho(true);
+    motion?.stop(); const was = v.state.ortho; if (sOrtho.checked && !was) v.setOrtho(true);
     sNote.textContent = 'Rendering…';
     try {
       const s = await snapshot(v, { style: val(sStyle), scale: +val(sScale), background: val(sBg) });
@@ -447,6 +450,7 @@ export function mountApp(host, o = {}) {
   // sketchMode(set, view) opens a picture already kept instead (?sketch=SET/VIEW).
   let sketch = null;
   async function sketchMode(set, view) {
+    motion?.stop();
     if (sketch || !o.sketchpad) return;
     let shot = null;
     if (!set) {
@@ -460,7 +464,7 @@ export function mountApp(host, o = {}) {
       onClose: () => { sketch = null; app.sketch = null; host.classList.remove('cv-sketching'); } });
     app.sketch = sketch;
   }
-  function toggleShot(on = shotPanel.hidden) { shotPanel.hidden = !on; press(B.shot, on); sNote.textContent = ''; }
+  function toggleShot(on = shotPanel.hidden) { if (on) motion?.stop(); shotPanel.hidden = !on; press(B.shot, on); sNote.textContent = ''; }
 
   // ---- triad
   const TRI = [['X', '#e5484d'], ['Y', '#30a46c'], ['Z', '#3e63dd']];
@@ -516,7 +520,7 @@ export function mountApp(host, o = {}) {
     for (const p of dots) { const [x, y] = v.toScreen(p); s += `<circle cx="${x}" cy="${y}" r="4.5"/>`; }
     overlay.setAttribute('viewBox', `0 0 ${W || 1} ${H || 1}`); overlay.innerHTML = s;
   }
-  function toggleMeasure(on = !measuring) { measuring = on; press(B.measure, measuring); view.classList.toggle('cv-measuring', measuring); mpts.length = 0; if (measuring) v.clearSelection(); drawMeasure(); }
+  function toggleMeasure(on = !measuring) { if (on) motion?.stop(); measuring = on; press(B.measure, measuring); view.classList.toggle('cv-measuring', measuring); mpts.length = 0; if (measuring) v.clearSelection(); drawMeasure(); }
   v.on('frame', () => { drawTriad(); if (line || mpts.length || v.selection.some((r) => r.kind === 'point')) drawOverlay(); });
   v.on('selection', () => { drawMeasure(); markTree(); reflect(); post({ event: 'selection', selection: v.selection }); });
   v.on('tap', (t) => {
@@ -719,7 +723,7 @@ export function mountApp(host, o = {}) {
     mSec?.firstChild.classList.toggle('on', S.axis !== 'off');
     mDisp?.firstChild.classList.toggle('on', S.photo || S.explode > 0 || changes || !S.edges);
   }
-  v.on('change', () => { reflect(); saveHash(); noteVis(); drawUnder(); });
+  v.on('change', () => { if (v.moving) return; reflect(); saveHash(); noteVis(); drawUnder(); });       // while a motion plays: once, when it stops
 
   // ---- view links: the view goes in the address bar (#view=...), so a link opens the same view
   let hashTimer = 0, restoring = false;
@@ -769,6 +773,7 @@ export function mountApp(host, o = {}) {
     title = o.title || (index && entry ? entry.title : '') || m.title || title;
     if (h1) h1.textContent = title; if (ui !== 'full' && title) view.setAttribute('aria-label', title + ' (3-D view)');
     buildTree(m); drawPresets(m); resetVis(); drawResults(); notes?.forget();
+    motion?.load(m, index && entry ? entry.motions || index.motions : null);
     const look = m.results?.[0]?.look;            // results open facing where the first load case matters
     if (first) { const s = o.hash ? readHash() : null; if (s) { restoring = true; v.setState(s); restoring = false; sync(); } else if (o.view) applyView(o.view); else if (look) v.view(look); }
     const tris = m._tris || 0;
@@ -781,6 +786,7 @@ export function mountApp(host, o = {}) {
     } else if (!note.classList.contains('brief')) note.hidden = true;
     if (changes) markChanges(); reflect(); drawMeasure(); done();
     post({ event: 'load', title, parts: m.parts.length, src });
+    host.dispatchEvent(new CustomEvent('cadview:load', { bubbles: true, detail: { id: entry?.id || '', title, entry: index ? entry : null } }));       // a page round us can follow the model
   }
   function applyView(name) {
     if (/^section-?[xyz]$/.test(name)) v.section({ axis: name.slice(-1) });
@@ -936,7 +942,7 @@ export function mountApp(host, o = {}) {
     else if (sh && SHIFT_VIEW[c]) act = () => { v.section(null); v.view(SHIFT_VIEW[c]); };
     else if (ARROW) { const q = (sh ? 90 : 15) * Math.PI / 180; act = () => v.turn(ARROW[0] * q, ARROW[1] * q); }
     else if (sh) act = {
-      z: () => v.zoom(0.8), n: () => v.snap(), y: showAll, t: seeThrough, i: isolate, s: () => sketchMode(),
+      ' ': () => motion?.toggle(), z: () => v.zoom(0.8), n: () => v.snap(), y: showAll, t: seeThrough, i: isolate, s: () => sketchMode(),
       x: () => openMenuNamed(mSec), v: () => openMenuNamed(mView),
       '?': () => toggleKeys(), '{': () => stepVersion(-1), '}': () => stepVersion(1),
     }[k];
@@ -986,12 +992,12 @@ export function mountApp(host, o = {}) {
     const allowed = { view: (n) => applyView(n), section: (s) => v.section(s), explode: (f) => v.setExplode(f), edges: (b) => v.setEdges(b), tangent: (b) => v.setTangent(b), photo: (b) => v.setPhoto(b),
       ortho: (b) => v.setOrtho(b), only: (n) => { v.only(n); sync(); }, showAll, select: (n) => v.select(n), getState: () => v.getState(), setState: (s) => v.setState(s),
       selection: () => v.selection, measure: () => measureNow().rows,
-      snapshot: async (opt) => { const s = await snapshot(v, opt || {}); return { width: s.width, height: s.height, pxPerUnit: s.pxPerUnit, png: await s.blob.arrayBuffer(), ids: s.ids && s.ids.buffer }; } };
+      snapshot: async (opt) => { motion?.stop(); const s = await snapshot(v, opt || {}); return { width: s.width, height: s.height, pxPerUnit: s.pxPerUnit, png: await s.blob.arrayBuffer(), ids: s.ids && s.ids.buffer }; } };
     if (allowed[c.do]) { try { reply(await allowed[c.do](c.arg)); } catch (err) { reply({ error: err.message }); } }
   });
 
   v.theme();                           // now that the view is in the page, its colours can be read
-  const app = { viewer: v, cube, undoVis, open, live, snapshot: (opt) => snapshot(v, opt), show, toggleShot, applyView, measure: measureNow, sketchMode, sketch: null };
+  const app = { viewer: v, motion, cube, undoVis, open, live, snapshot: (opt) => snapshot(v, opt), show, toggleShot, applyView, measure: measureNow, sketchMode, sketch: null };
   if (o.src) { open(o.src).then(() => { if (o.live) live(o.live); }); }
   else if (o.live) live(o.live);
   else if (!o.sketch) fail(ui === 'full' ? 'Drop a .cvz, .json or .stl file here, or open the page with ?src=model.cvz' : 'No model given');

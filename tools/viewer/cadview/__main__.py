@@ -4,6 +4,7 @@
   watch model.py           serve, run the script now and each time a .py next to it changes
   open model.cvz|.stl|.step  serve one file and reload it when it changes
   convert in.step out.cvz  a STEP or STL file as a .cvz (for the site, or to send)
+  page OUT a.cvz b.cvz     a page with the whole viewer and a button per model, ready for a claude.ai artifact
   snap model.cvz out.png   a picture without a browser window (see --help of snap)
 """
 from __future__ import annotations
@@ -58,6 +59,9 @@ def main(argv=None):
     n.add_argument("--background", default="#ffffff"); n.add_argument("--explode", type=float, default=0)
     t = sub.add_parser("thumbs", help="python -m cadview thumbs VERSIONS_DIR|models.json [--force]: small isometric pictures for the Versions flyout")
     t.add_argument("index", type=Path); t.add_argument("--force", action="store_true")
+    g = sub.add_parser("page", help='python -m cadview page OUT a.cvz b.cvz --title "Two designs" --names "First,Second": a page with the whole viewer (cadview/page.py)')
+    g.add_argument("out", type=Path); g.add_argument("models", type=Path, nargs="+"); g.add_argument("--title", required=True)
+    g.add_argument("--names", default="", help="the models' buttons, comma-separated (default: file names)"); g.add_argument("--about", default="", help="two to four sentences for the page's search text")
     p = sub.add_parser("pad", help="python -m cadview pad --root SKETCHES_DIR: keeps the sheets drawn in sketch mode (cadview/sketches.py)")
     p.add_argument("--root", type=Path, required=True, help="the sketches folder: sets.json, agents.json, mail/, shots/")
     p.add_argument("--port", type=int, default=8779)
@@ -90,6 +94,10 @@ def main(argv=None):
     elif a.cmd == "strokes":
         from .strokes import main as strokes
         strokes(a.rest)
+    elif a.cmd == "page":
+        from .page import make
+        out = make(a.out, a.models, a.title, a.names.split(",") if a.names else None, a.about)
+        print(f"cadview: {out}: " + ", ".join(sorted(f.name for f in out.iterdir() if f.is_file())))
     elif a.cmd == "thumbs":
         from .thumbs import for_index
         print(f"cadview: {for_index(a.index, force=a.force)} index entries got a thumbnail")

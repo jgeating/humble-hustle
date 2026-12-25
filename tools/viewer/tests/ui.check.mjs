@@ -50,6 +50,17 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' }); const f = (v) => [{ v, file: 'examples/joint.cvz?v=' + v }];
     return res.end(JSON.stringify({ models: [{ id: 'arm', title: 'Now', of: 'The arm', versions: f(2) }, { id: 'old', title: 'Earlier', of: 'The arm', versions: f(1) }, { id: 'other', title: 'Other', versions: f(3) }] }));
   }
+  if (u.pathname === '/moving.json') {                // two models with the same motion, and one without any joints
+    res.writeHead(200, { 'Content-Type': 'application/json' }); const f = (n) => [{ v: 1, file: 'examples/joint.cvz?m=' + n }];
+    return res.end(JSON.stringify({ models: [{ id: 'a', title: 'First', versions: f(1) }, { id: 'b', title: 'Second', versions: f(2) }, { id: 'c', title: 'Still', versions: [{ v: 1, file: 'black.cvz' }] }] }));
+  }
+  if (u.pathname === '/made/' || u.pathname.startsWith('/made/')) {          // the ready-made page, as `python -m cadview page` writes it
+    const f = u.pathname.slice(6) || 'index.html', body = f === 'index.html' ? (await readFile(join(ROOT, 'examples/artifact.html'), 'utf8')).replaceAll('{{title}}', 'Two').replaceAll('{{about}}', 'x')
+      : f === 'cadview.js' ? await readFile(join(ROOT, 'dist/cadview.js')) : f === 'models.json' ? JSON.stringify({ intro: 'Two joints.', models: [1, 2].map((i) => ({ id: 'm' + i, title: 'Model ' + i, about: [['Best', 'words ' + i]], versions: [{ v: 1, file: 'joint.cvz?m=' + i }] })) })
+      : f === 'joint.cvz' ? await readFile(join(ROOT, 'examples/joint.cvz')) : null;
+    if (body === null) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'Content-Type': TYPES[extname(f)] || 'application/octet-stream' }); return res.end(body);
+  }
   if (u.pathname === '/two-versions.json') {          // an index with two versions (the same file under two addresses)
     res.writeHead(200, { 'Content-Type': 'application/json' });
     return res.end(JSON.stringify({ models: [{ id: 'joint', title: 'Joint', versions: [{ v: 1, file: 'examples/joint.cvz?v=1' }, { v: 2, file: 'examples/joint.cvz?v=2' }] }] }));
@@ -283,6 +294,37 @@ async function groupTabs() {
   await page.evaluate(() => window.cadview.show('g0')); await page.setViewportSize({ width: 1280, height: 760 }); await page.waitForTimeout(150); await page.locator('.cv-verbtn').click(); await page.waitForTimeout(400);
   if (await page.evaluate(() => document.querySelector('.cv-verfly').getBoundingClientRect().top < document.querySelector('.cv-chip').getBoundingClientRect().bottom)) bad.push('the version pictures cover the groups');
   check(!bad.length && rows[2] === 1 && rows.at(-1) === 0, `groups: seven are whole and clear at 768 to 2560 px, on their own row only when needed (${rows.join('')}; ${bad.join('; ') || 'none bad'})`); await ctx.close();
+}
+
+// motions: plays, pauses and keeps the pose, carries on in step on the next model, stops when a joint is moved by hand,
+// works with a section on, leaves the undo list and the address alone, and is absent on a model without one
+async function motions() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 760 } }), page = await ctx.newPage(), bad = [];
+  await page.goto(`http://127.0.0.1:${PORT}/index.html?src=moving.json&ui=full&mode=public`); await page.waitForFunction(() => window.cadview?.viewer?.model);
+  const q = () => page.evaluate(() => window.cadview.viewer.joints[0]?.q), on = () => page.evaluate(() => window.cadview.motion.playing), bar = () => page.locator('.cv-play').isVisible();
+  if (!(await bar())) bad.push('no play bar'); if (await on()) bad.push('plays by itself');
+  await page.locator('.cv-playbtn').click(); await page.waitForTimeout(400); const a = await q(); await page.waitForTimeout(200); const b = await q();
+  if (a === b || !b) bad.push('the joint does not move'); await page.waitForTimeout(500);
+  const at = () => page.evaluate(() => location.hash), h1 = await at(); await page.waitForTimeout(900); if (h1 !== await at()) bad.push('the address follows the motion');
+  await page.evaluate(() => window.cadview.show('b')); await page.waitForFunction(() => document.querySelector('.cv-tabs [data-id="b"]').getAttribute('aria-pressed') === 'true'); if (!(await on())) bad.push('stopped on the next model');
+  await page.keyboard.press('Alt+KeyX'); await page.waitForTimeout(200); const c = await q(); await page.waitForTimeout(200); if (c === await q()) bad.push('stands still with a section on');
+  await page.mouse.click(640, 600); await page.keyboard.press('Shift+Space'); const d = await q(); await page.waitForTimeout(200); if (await on() || d !== await q()) bad.push('Shift+Space does not pause it in place');
+  await page.keyboard.press('Shift+Space'); await page.evaluate(() => window.cadview.viewer.setJoint(0, 10)); if (await on() || await q() !== 10) bad.push('a joint moved by hand does not stop it');
+  await page.locator('.cv-playbtn').click(); await page.waitForTimeout(200); await page.getByRole('button', { name: 'Back to rest' }).click(); if (await on() || await q() !== 0) bad.push('does not go back to rest');
+  for (const w of [390, 768, 1280]) { await page.setViewportSize({ width: w, height: 760 }); await page.waitForTimeout(100); const r = await page.evaluate(() => { const v = document.querySelector('.cv-view').getBoundingClientRect(), p = document.querySelector('.cv-play'), k = p.getBoundingClientRect(); return p.scrollWidth <= p.clientWidth + 1 && k.left >= v.left && k.right <= document.querySelector('.cv-flip').getBoundingClientRect().left; }); if (!r) bad.push('the bar is cut off or covered at ' + w); }
+  await page.evaluate(() => window.cadview.show('c')); await page.waitForTimeout(500); if (await bar()) bad.push('a play bar on a model with no joints');
+  check(!bad.length, `motions: play, pause, in step across models, with a section, by hand, back to rest (${bad.join('; ') || 'none bad'})`); await ctx.close();
+}
+
+// the ready-made page (python -m cadview page): every control, filling the window, the words of the model on screen
+async function readyMadePage() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 760 } }), page = await ctx.newPage(), bad = [];
+  await page.goto(`http://127.0.0.1:${PORT}/made/`); await page.waitForFunction(() => document.querySelector('cad-view')?.app?.viewer?.model); await page.waitForTimeout(300);
+  for (const n of ['Parts', 'Section', 'Display', 'Pose', 'Measure', 'View']) if (!(await page.locator(`.cv-chip button:visible, .cv-tools button:visible`).evaluateAll((l, n) => l.some((b) => (b.getAttribute('aria-label') || b.textContent).startsWith(n)), n))) bad.push('no ' + n);
+  if (!(await page.locator('.cv-playbtn').isVisible())) bad.push('no play button'); if (await page.locator('.cv-tabs button:visible').count() !== 2) bad.push('no model buttons');
+  const h = await page.evaluate(() => document.querySelector('cad-view').getBoundingClientRect().height); if (h < 650) bad.push(`only ${h} px tall`);
+  await page.locator('.cv-tabs button').nth(1).click(); await page.waitForTimeout(500); const w = await page.locator('#words').textContent(); if (!/Two joints/.test(w) || !/words 2/.test(w)) bad.push('the words do not follow the model');
+  check(!bad.length, `ready-made page: the whole interface and the words (${bad.join('; ') || 'none bad'})`); await ctx.close();
 }
 
 // menus: each one, open, lies inside the view and over the view cube, nothing in it is cut off sideways, and every
@@ -581,6 +623,8 @@ try {
     groupTabs(),
     splitDesign(),
     darkLongAndCut(),
+    motions(),
+    readyMadePage(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);
