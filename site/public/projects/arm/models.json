@@ -1,0 +1,143 @@
+{
+ "models": [
+  {
+   "id": "arm",
+   "title": "Robot arm",
+   "versions": [
+    {
+     "v": 1,
+     "file": "arm.cvz",
+     "presets": "arm.presets.json",
+     "studies": {
+      "structures": "arm.structures.cvs",
+      "thermals": "arm.thermals.cvs"
+     },
+     "whole": "Whole arm",
+     "start": "overview",
+     "note": "The current design, December 2026. Nothing is built or measured yet.",
+     "areas": [
+      {
+       "id": "base",
+       "n": "Base",
+       "bodies": [
+        "Base"
+       ]
+      },
+      {
+       "id": "shoulder",
+       "n": "Shoulder",
+       "bodies": [
+        "Upper shoulder",
+        "Lower shoulder"
+       ]
+      },
+      {
+       "id": "upper-arm",
+       "n": "Upper arm",
+       "bodies": [
+        "Upper arm"
+       ]
+      },
+      {
+       "id": "elbow",
+       "n": "Elbow",
+       "bodies": [
+        "Lower elbow"
+       ],
+       "parts": [
+        "Motors/Upper arm*",
+        "Structure/Upper arm: cap",
+        "Structure/Upper arm: cradle",
+        "Structure/Upper arm: rotor",
+        "Hard stops/Upper arm*",
+        "Cooling/Upper arm*"
+       ]
+      },
+      {
+       "id": "forearm",
+       "n": "Forearm",
+       "bodies": [
+        "Forearm"
+       ]
+      },
+      {
+       "id": "wrist",
+       "n": "Wrist",
+       "bodies": [
+        "Wrist",
+        "Tool mount"
+       ]
+      },
+      {
+       "id": "motors",
+       "n": "All motors",
+       "parts": [
+        "Motors/*"
+       ]
+      },
+      {
+       "id": "stops",
+       "n": "Hard stops and clamps",
+       "parts": [
+        "Hard stops/*",
+        "Structure/*: cap",
+        "Structure/*: cradle",
+        "Structure/*: strap*"
+       ]
+      }
+     ],
+     "modes": [
+      {
+       "id": "overview",
+       "n": "Overview",
+       "icon": "overview",
+       "file": "overview.json",
+       "tip": "The design in a few numbers"
+      },
+      {
+       "id": "morphology",
+       "n": "Shape"
+      },
+      "structures",
+      {
+       "id": "stops",
+       "n": "Hard stops",
+       "icon": "stop",
+       "file": "stops.json",
+       "area": "stops",
+       "tip": "What happens when a joint hits its end"
+      },
+      "thermals",
+      "wiring"
+     ],
+     "morphology": {
+      "say": "Seven motors, two 450 mm links, and a cable through the middle of every joint.",
+      "facts": [
+       [
+        "Weight",
+        "13.7",
+        "kg"
+       ],
+       [
+        "Shoulder to wrist",
+        "900",
+        "mm"
+       ],
+       [
+        "Joints",
+        "7",
+        ""
+       ],
+       [
+        "Meant to carry",
+        "2",
+        "kg"
+       ]
+      ]
+     },
+     "notice": "Work in progress. Don’t make parts from this design: the motor caps are too weak."
+    }
+   ]
+  }
+ ]
+}

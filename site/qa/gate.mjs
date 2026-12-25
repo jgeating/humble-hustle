@@ -7,10 +7,10 @@
 // shrink: fix one, delete its line. A violation not in the baseline fails the gate.
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
-import { readFileSync, existsSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, dirname, join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const dist = resolve(here, '../dist');
@@ -57,6 +57,10 @@ await p0.goto(origin + '/');
 let pages = await p0.$$eval('#sidebar a[href]', (as) => [...new Set(as.map((a) => new URL(a.href)).filter((u) => u.origin === location.origin).map((u) => u.pathname))]);
 await ctx0.close();
 pages = ['/', ...pages.filter((p) => p !== '/' && !p.endsWith('.xml'))];
+// and every 3-D tab: the sidebar links a page, not its tabs, and an empty viewer looks like a finished page to a script (2026-12-25)
+const TOOLS = [];
+{ const walk = (d, at) => { for (const e of readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) walk(join(d, e.name), `${at}${e.name}/`); else if (e.name === 'index.html' && readFileSync(join(d, e.name), 'utf8').includes('class="tool"')) TOOLS.push(at); }; walk(join(dist, 'projects'), '/projects/'); }
+pages.push(...TOOLS.filter((p) => !pages.includes(p)));
 if (only) pages = pages.filter((p) => p.includes(only));
 
 for (const path of pages) {
@@ -64,13 +68,13 @@ for (const path of pages) {
     const ctx = await browser.newContext({ viewport: { width: view.width, height: view.height }, colorScheme: 'dark' });
     const pg = await ctx.newPage();
     const reqs = [], errors = [];
-    let usableAt = null;
+    let usableAt = null, loaded = false; pg.once('load', () => { loaded = true; }); // a 3-D tab is up at its load event; its model comes after, behind its own bar
     pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     pg.on('pageerror', (e) => errors.push(e.message));
     pg.on('response', (r) => {
       const u = new URL(r.url());
       if (u.protocol === 'data:' || u.protocol === 'blob:') return;
-      reqs.push({ url: r.url(), host: u.host, status: r.status(), ...(u.origin === origin ? sizeOf(r.url()) : { raw: 0, kb: 0 }), late: usableAt !== null });
+      reqs.push({ url: r.url(), host: u.host, status: r.status(), ...(u.origin === origin ? sizeOf(r.url()) : { raw: 0, kb: 0 }), late: usableAt !== null || (loaded && TOOLS.includes(path)) });
     });
     await pg.goto(origin + path, { waitUntil: 'load' });
     const frameEl = await pg.$('iframe.embed');
@@ -96,6 +100,20 @@ for (const path of pages) {
     const data = reqs.filter((r) => !r.late && /\.json(\?|$)/.test(r.url)).reduce((n, r) => n + r.raw, 0);
     if (data > BUDGET_KB.parse) flag(path, view.name, 'budget', `${Math.round(data)} kB of JSON to parse before the page is usable (limit ${BUDGET_KB.parse})`);
     if (first > BUDGET_KB.first) flag(path, view.name, 'budget', `${Math.round(first)} kB before the page is usable (limit ${BUDGET_KB.first}); biggest ${big.url.replace(origin, '')} ${Math.round(big.kb)} kB`);
+
+    // R-tool: a 3-D tab shows its model, opens each of its modes, and its data names nothing private
+    if (TOOLS.includes(path)) {
+      const up = await pg.waitForFunction(() => document.querySelector('.tool cad-view')?.app?.viewer?.model && document.querySelector('.cv-mode'), null, { timeout: 30000 }).then(() => true, () => false);
+      if (!up) flag(path, view.name, 'tool', 'the 3-D model did not appear within 30 s');
+      else {
+        const bad = await pg.evaluate(async () => { const m = document.querySelector('.tool cad-view').app.modules, out = []; for (const b of [...document.querySelectorAll('.cv-mode')].map((x) => x.dataset.mode)) { await m.open(b); await new Promise((r) => setTimeout(r, 250)); if (m.failed || m.current !== b || /could not be/.test(document.querySelector('.cvm-body').innerText)) out.push(b); } return out; });
+        if (bad.length) flag(path, view.name, 'tool', `modes that did not open: ${bad.join(', ')}`);
+        for (const e of [...new Set(errors)].slice(0, 3)) flag(path, view.name, 'errors', e);
+        for (const r of reqs) if (r.status >= 400) flag(path, view.name, 'requests', `${r.status} ${r.url.replace(origin, '')}`); else if (r.host !== new URL(origin).host && !ALLOWED_HOSTS.includes(r.host)) flag(path, view.name, 'outside', `loads from ${r.host}`);
+        const dir = join(dist, dirname(await pg.$eval('.tool', (b) => b.dataset.src)));
+        for (const f of readdirSync(dir)) { const b = readFileSync(join(dir, f)), t = (b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b).toString('latin1'); if (PRIVATE_LINK.test(t)) flag(path, view.name, 'private', `${f} names a private address`); }
+      }
+    }
 
     // R-shell: one sidebar; the site adds no tabs around a framed page
     const shell = await pg.evaluate(() => ({

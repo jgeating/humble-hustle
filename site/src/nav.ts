@@ -5,6 +5,7 @@
 //   doc:   a Markdown file of this repository, path from the repo root (rendered in the site)
 //   embed: a finished page copied into the site (a library explorer, the PCBA site), shown full-height
 //   md:    a Markdown file in site/src/content/projects/
+//   tool:  the 3-D viewer with an index of models (an address under site/public), full height under the page's own tabs (owner, 2026-12-25)
 //
 // RULE (owner, 2026-12-15): an embedded page IS the page. It has its own header and navigation, so the
 // site adds nothing around it: no title, no tab bar, no Comments tab. A page with an embed has exactly
@@ -13,7 +14,7 @@
 // of several Markdown docs, and only when the owner asks for them.
 import { existsSync, readdirSync } from 'node:fs';
 
-export type Tab = { slug: string; title: string; doc?: string; embed?: string; from?: string; md?: string; soon?: boolean; under?: string; note?: string; menuGroup?: string }; // from: repo file an embed is copied from; soon: placeholder
+export type Tab = { slug: string; title: string; doc?: string; embed?: string; tool?: string; from?: string; md?: string; soon?: boolean; under?: string; note?: string; menuGroup?: string }; // from: repo file an embed is copied from; soon: placeholder
 // under: slug of the tab whose dropdown this page sits in (it gets no tab of its own); note: small text beside it there, menuGroup: a heading in the dropdown.
 export type Page = { slug: string; title: string; blurb: string; tabs: Tab[]; group?: string; bare?: boolean; heading?: string };
 // heading: the name an embedded page shows in its own bar (default: title). The gate checks the page says exactly this.
@@ -58,6 +59,7 @@ const ALL: Section[] = [
     pages: [
       { slug: 'penny', title: 'Penny', blurb: 'An electric platform you stand on and steer by shifting your weight.', tabs: [
         { slug: '', title: 'Overview', md: 'penny' },
+        { slug: '3d', title: '3D', tool: '/projects/penny3d/models.json' },
         { slug: 'hardware', title: 'Hardware', md: 'penny-v4' },
         { slug: 'controls', title: 'Controls', md: 'penny-controls' },
         { slug: 'pcbas', title: 'Electronics', md: 'penny-pcbas' },
@@ -71,6 +73,7 @@ const ALL: Section[] = [
         { slug: '', title: 'Overview', md: 'knob' } ] },
       { slug: 'robot-arm', title: 'Robot arm', blurb: 'A seven-joint arm, designed by Josh with a team of AI agents: the story so far.', tabs: [
         { slug: '', title: 'Story', doc: 'projects/robot-arm/STORY.md' },
+        { slug: '3d', title: '3D', tool: '/projects/arm/models.json' },
         { slug: 'bake-off', title: 'Bake-offs', doc: 'projects/robot-arm/bakeoffs/index.md' },
         // each bake-off is its own page, and so is each round of one (owner, 2026-12-22); newest first
         { slug: 'bake-off/whole-arm-round-2', title: 'Round 2', under: 'bake-off', menuGroup: 'The whole arm', note: 'Dec 22', doc: 'projects/robot-arm/bakeoffs/whole-arm-round-2.md' },
@@ -97,6 +100,7 @@ const SOON: Tab[] = [{ slug: '', title: 'Overview', soon: true }];
 // A tab is listed only if its source file is in this checkout (builds run from site/); a page with
 // none left shows the 'Coming soon' placeholder, so work not yet pushed never shows up as an empty page.
 const present = (t: Tab) =>
+  t.tool ? existsSync(`public${t.tool}`) :
   t.doc ? existsSync(`../${t.doc}`) : t.from ? existsSync(`../${t.from}`)
   : t.embed?.startsWith('libraries/') ? existsSync(`../${t.embed}index.html`) : true;
 export const SECTIONS: Section[] = ALL.map((s) => ({

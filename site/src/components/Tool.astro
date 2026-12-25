@@ -1,0 +1,27 @@
+---
+// A 3-D tab: the whole viewer, filling the page under its title and tabs. For readers it is the viewer alone; in the lab's build it
+// also has the owner's sketching and notes. The model starts loading once the page is up, so the page itself stays light.
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { url } from '../nav';
+import { LAB, TOOLS } from '../lib/lab';
+const { src, title } = Astro.props;
+const v = createHash('sha256').update(readFileSync('public/cadview/cadview.js')).digest('hex').slice(0, 10);
+const js = url('cadview/cadview.js') + '?v=' + v, from = TOOLS[src] ?? url(src);
+---
+<div class="tool" data-src={from} data-js={js} data-title={title} data-mode={LAB ? 'internal' : 'public'}><p class="tool-wait">Loading the 3-D model…</p><noscript>The 3-D model needs JavaScript.</noscript></div>
+<script is:inline>
+  (() => {
+    const box = document.querySelector('.tool'), d = box.dataset;
+    const go = () => import(d.js).then(() => {
+      const t = document.createElement('cad-view'); for (const [k, x] of Object.entries({ src: d.src, ui: 'full', wheel: 'zoom', hash: '1', 'max-mb': '40', mode: d.mode, ...(d.mode === 'internal' ? { sketchpad: '1' } : {}) })) t.setAttribute(k, x);
+      box.replaceChildren(t);
+    }, () => { box.firstElementChild.textContent = 'The 3-D viewer could not be loaded. Reload the page to try again.'; });
+    if (document.readyState === 'complete') setTimeout(go); else addEventListener('load', () => setTimeout(go));
+  })();
+</script>
+<style is:global>
+  .main:has(.tool) { height: 100dvh; } .main:has(.tool) .content { padding: 0; flex: 1; min-height: 0; display: flex; }
+  .tool { flex: 1; min-width: 0; display: flex; } .tool cad-view { flex: 1; min-width: 0; height: 100% !important; min-height: 420px; }
+  .tool-wait { margin: auto; color: var(--muted); }
+</style>

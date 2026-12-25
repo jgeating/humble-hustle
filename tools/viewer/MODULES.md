@@ -309,6 +309,8 @@ Asked for on 2026-12-25: one viewer that goes into every domain of a machine, ea
 
 `structures` is for a chain under a steady load, `thermals` for motors holding a pose, `heat` for motors over a run. How parts bend along a run is the project's own: a mode of your own.
 
+`"notice": "Work in progress. Don't make parts from this."` in the index entry stays in sight beside the modes, whatever is open.
+
 ### Areas: one part of the design by itself
 
 Asked for on 2026-12-25: subassemblies easy to look at, and a mode that is about a small part of the design shows only that.

@@ -9,8 +9,8 @@ const safe = (u, base) => { try { const x = new URL(u, base); return /^https?:$/
 const at = (o, path) => (path ? path.split('.').reduce((x, k) => x?.[k], o) : o);
 // how old a date is, in words, once it is worth saying
 export function age(d, now = Date.now()) { const t = Date.parse(d); if (!Number.isFinite(t)) return ''; const n = Math.floor((now - t) / 864e5); return n < 7 ? '' : n < 14 ? 'a week old' : n < 60 ? `${Math.floor(n / 7)} weeks old` : `${Math.floor(n / 30)} months old`; }
-// one line of a list, however that team writes it: a sentence, [head, words], { head, result } or { d: a date, t }: [head, words]
-const item = (x) => (typeof x === 'string' ? ['', x] : Array.isArray(x) ? [x[0], x[1] || ''] : [x?.head || x?.d || x?.n || '', x?.result || x?.t || x?.line || '']);
+// one line of a list, however that team writes it: a sentence, [head, words], { head, result } { d: a date, t } or { t: a time, msg }: [head, words]
+const item = (x) => (typeof x === 'string' ? ['', x] : Array.isArray(x) ? [x[0], x[1] || ''] : [x?.head || x?.d || x?.n || (x?.msg ? String(x.t || '').slice(0, 10) : ''), x?.result || x?.msg || x?.t || x?.line || '']);
 // e: the mode's entry in the index { id, n, file, at, lists, root, icon, tip }; base: what its file name is relative to
 export function brief(e, base) {
   const url = e.file ? safe(e.file, base) : null; let run = 0;
@@ -24,7 +24,7 @@ export function brief(e, base) {
       if (h.numbers?.length) box.append(el('dl', { class: 'cvm-brief-n' }, ...h.numbers.flatMap((n) => [el('dt', { text: n.l, 'data-tip': n.tip || null }), el('dd', { text: n.v, 'data-tip': n.tip || null })])));
       if (img) box.append(el('img', { class: 'cvm-brief-img', src: img, alt: h.alt || '', loading: 'lazy' }));
       for (const l of lists) { const x = (at(all, l.from) ?? h[l.from] ?? []).map(item).filter(([a, b]) => a || b).slice(0, l.most || 40); if (x.length) box.append(el('h4', { text: l.n }), el('ul', {}, ...x.map(([a, b]) => el('li', {}, a ? el('b', { text: b ? a + ': ' : a }) : null, b)))); }
-      const links = (h.links || []).map((l) => [l.t, safe(l.href, root)]).filter(([, u]) => u); if (links.length) box.append(el('p', {}, ...links.flatMap(([t, u], i) => [i ? ' · ' : '', el('a', { href: u, target: '_blank', rel: 'noopener', text: t })])));
+      const links = (h.links || []).map((l) => [l.t, safe(l.href, root)?.replace(location.origin + '/', '/')]).filter(([, u]) => u); if (links.length) box.append(el('p', {}, ...links.flatMap(([t, u], i) => [i ? ' · ' : '', el('a', { href: u, target: '_blank', rel: 'noopener', text: t })])));
       box.append(el('small', { class: old ? 'cvm-warn' : '', style: old ? '' : 'color:var(--cv-muted)', text: [h.sure, h.basis && `done on ${h.basis}`, h.date || all.date || String(all.updated || '').slice(0, 10), old].filter(Boolean).join(' · ') })); wait.replaceWith(box);
     },
     close() { run++; }, state() { return {}; },
