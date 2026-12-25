@@ -107,6 +107,8 @@ def test_page_says_what_a_file_lost():
     assert losses(encode([Mesh(**m) for m in d["meshes"]], parts)) == []            # every field of decode() goes back in
     bare = [Mesh(pos=m["pos"], tri=m["tri"]) for m in d["meshes"]]
     flip = [Part(name=p.name, mesh=p.mesh, matrix=[-1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]) for p in parts]
+    with pytest.warns(UserWarning, match="mirror image"):
+        encode(bare, flip)
     assert [w in " ".join(losses(encode(bare, flip))) for w in ("no CAD faces", "no CAD edges", "mirror image")] == [True] * 3
 
 

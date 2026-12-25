@@ -15,9 +15,7 @@ import shutil
 from html import escape
 from pathlib import Path
 
-import numpy as np
-
-from .cvz import decode
+from .cvz import decode, mirrored
 
 HERE = Path(__file__).resolve().parent.parent
 
@@ -34,7 +32,7 @@ def losses(data: bytes) -> list[str]:
                    "if the CAD had them, they were dropped on the way (pass every field of decode() on, or export again from STEP)")
     if no_edges:
         out.append(f"{no_edges} of {len(ms)} shapes have no CAD edges: the viewer draws creases sharper than 30 degrees instead")
-    flipped = sum(1 for p in h["parts"] if p.get("x") and np.linalg.det(np.array(p["x"], float).reshape(4, 4)[:3, :3]) < 0)
+    flipped = sum(mirrored(p.get("x")) for p in h["parts"])
     if flipped and flipped > 0.9 * len(h["parts"]):
         out.append(f"{flipped} of {len(h['parts'])} parts are placed mirrored: the whole model is probably its mirror image (a turn matrix with determinant -1)")
     return out

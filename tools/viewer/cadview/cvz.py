@@ -10,6 +10,7 @@ from __future__ import annotations
 import gzip
 import json
 import struct
+import warnings
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -46,6 +47,11 @@ class Part:
 
 def _quant(a: np.ndarray, lo: np.ndarray, ext: np.ndarray) -> np.ndarray:
     return np.clip(np.rint((a.reshape(-1, 3) - lo) / ext * 65535), 0, 65535).astype("<u2")
+
+
+def mirrored(matrix) -> bool:
+    """A placement that flips handedness. Right for one half of a mirrored pair, wrong for a whole model."""
+    return matrix is not None and np.linalg.det(np.asarray(matrix, float).reshape(4, 4)[:3, :3]) < 0
 
 
 def check_motions(motions: list, bodies: list | None) -> list:
@@ -135,6 +141,9 @@ def encode(meshes: list[Mesh], parts: list[Part], title: str = "", units: str = 
         r.update(p.extra)
         hp.append(r)
 
+    if len(parts) > 1 and sum(mirrored(p.matrix) for p in parts) > 0.9 * len(parts):
+        warnings.warn(f"cadview: {title or 'model'}: nearly every part is placed mirrored, so this is probably the mirror image of the design "
+                      "(a turn or axis-change matrix with determinant -1)", stacklevel=2)
     head = {"format": "cvz", "version": 1, "title": title, "units": units, "meshes": hm, "parts": hp}
     if views: head["views"] = views
     if bodies: head["bodies"] = bodies
