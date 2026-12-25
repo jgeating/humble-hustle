@@ -483,7 +483,7 @@ export function mountApp(host, o = {}) {
     const look = getComputedStyle(view).backgroundColor;          // the pictures are of this model in this light or dark
     if (sugFor !== v.model || sugLook !== look) { sugFor = v.model; sugLook = look; sugImg = new Map(); }
     const go = (f) => () => { closeMenus(); presets?.close(false); modules?.close(false); if (v.under) v.setUnder(false); f(); sync(); };
-    const card = (n, img, f, onX) => el('div', { class: 'cv-sv' }, el('button', { type: 'button', class: 'cv-svb', 'aria-label': n, onclick: go(f) }, img ? el('img', { src: img, alt: '' }) : el('em', { text: '3-D' }), el('span', { text: n })),
+    const card = (n, img, f, onX) => el('div', { class: 'cv-sv' }, el('button', { type: 'button', class: 'cv-svb', 'aria-label': n, onclick: go(f) }, img ? el('img', { src: img, alt: '' }) : el('em', { text: '3D' }), el('span', { text: n })),
       onX && btn('✕', 'Remove this view', { label: 'Remove ' + n, class: 'cv-svx', onclick: onX }));
     const grid = el('div', { class: 'cv-svgrid' });
     for (const s of saved.suggested()) {
@@ -880,7 +880,7 @@ export function mountApp(host, o = {}) {
   function setModel(m, keepView, src) {
     presets?.hold(); modules?.hold(); doc = m; const first = !v.model; v.load(m, { keepView });
     title = o.title || (index && entry ? entry.title : '') || m.title || title;
-    if (h1) h1.textContent = title; if (ui !== 'full' && title) view.setAttribute('aria-label', title + ' (3-D view)');
+    if (h1) h1.textContent = title; if (ui !== 'full' && title) view.setAttribute('aria-label', title + ' (3D view)');
     buildTree(m); drawPresets(m); resetVis(); drawResults(); notes?.forget();
     motion?.load(m, index && entry ? entry.motions || index.motions : null);
     const look = m.results?.[0]?.look;            // results open facing where the first load case matters
@@ -915,7 +915,7 @@ export function mountApp(host, o = {}) {
     try { const r = await fetch(src, { method: 'HEAD' }); size = +r.headers.get('content-length') || 0; } catch (e) { return; }
     if (!size || size <= o.maxMB * 1048576) return;
     msg.classList.remove('hb-loading'); msg.hidden = false; msg.firstChild.hidden = true; msg.lastChild.textContent = ''; msg.classList.add('cv-gate');
-    await new Promise((ok) => msg.lastChild.append(btn(`Load the 3-D model (${MB(size)})`, 'A large model: it may take a while on a slow connection', { class: 'cv-load', onclick: ok })));
+    await new Promise((ok) => msg.lastChild.append(btn(`Load the 3D model (${MB(size)})`, 'A large model: it may take a while on a slow connection', { class: 'cv-load', onclick: ok })));
     msg.classList.remove('cv-gate');
   }
   async function open(src, keepView = false) {

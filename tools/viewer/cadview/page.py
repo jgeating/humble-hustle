@@ -110,6 +110,6 @@ def make(out: Path, files: list[Path], title: str, names: list[str] | None = Non
     shutil.copyfile(HERE / "dist" / "cadview.js", out / "cadview.js")
     page = (HERE / "examples" / "artifact.html").read_text()
     names_ = ", ".join(m["title"] for m in models)
-    page = page.replace("{{title}}", escape(title)).replace("{{about}}", escape(about or f"Interactive 3-D viewer: {names_}. Turn it, cut it open, show and hide parts, measure, play its motion.", quote=True))
+    page = page.replace("{{title}}", escape(title)).replace("{{about}}", escape(about or f"Interactive 3D viewer: {names_}. Turn it, cut it open, show and hide parts, measure, play its motion.", quote=True))
     (out / "index.html").write_text(page)
     return out
