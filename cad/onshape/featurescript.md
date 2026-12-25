@@ -46,3 +46,14 @@
 - **`reportFeatureInfo` with the volume makes each dialog edit self-checking:** type the value, press Tab, and the banner above the dialog shows the new volume before you accept. The banner covers the dialog's green check; close the banner (its ×) first, then click the check.
 - **When the connection drops, the page keeps showing the model but saves and dialogs stop.** Signs: "Poor connection" at the bottom left, the rail's Create version icon does nothing, the Versions panel spins, "Document tabs failed to load. Error code -1". Wait until the network is back, then reload; features accepted before the drop were kept.
 - **The Versions and history panel has its own Create version icon** (first icon in the panel header). With the panel open the dialog layout is fixed (name box, Create button), so a version can be made in one batch of clicks.
+
+## Surfacing an imported part through the browser (2026-12-25, one bracket)
+
+- **Mix pasted features and ordinary ones.** Two short pasted features (exact shapes; trim and fill) with an ordinary Boolean and Fillet between them kept the look editable by hand: double-click the fillet, change its width, everything follows.
+- **Custom features sit in the toolbar's last menu** (a new icon left of Search tools once the document has one). Typing in Search tools before it opens starts other tools by their shortcut letters.
+- **`BOOLEAN_NON_MANIFOLD_RESULT`** means pieces touch along a line or at a point. Make them overlap.
+- **`reportFeatureInfo` with the volume trimmed and filled** tells at once whether an edit did what you meant.
+- **Fillet keeps a radius per setting:** switching Control to Curvature or Measurement to Width brings back that setting's own old value. Set the number last.
+- **Picking an edge inside a preview:** hide the other part with the eye in the parts list; the dialog stays open.
+- **Before and after from one camera:** right-click the import, Roll to here, take the picture, then right-click the last feature, Roll to end.
+- **Zebra stripes, curvature and draft** are under the analysis icon at the bottom right of the view.

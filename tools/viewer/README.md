@@ -109,6 +109,12 @@ presets), **Display** (edges, photo rendering, changes, explode), **Pose** (file
 close when it leaves; a click, or using the menu, keeps one open. Tips explain each button and, when the pointer rests on
 the model, say what is under it.
 
+**Explain** (the light bulb, on models whose author shipped something to explain). At the top the modules: **Wiring** makes
+everything but the cables, plugs and clamps faint, and a click on a wire follows it through the whole machine; **Structures** and
+**Thermals** appear when the model comes with a study. Below them ready-made views, by topic, each making one point with one line
+saying what to look at; step through them with ‹ ›. Closing (✕ or Esc) puts everything back. A link opens one: `#preset=<id>`,
+`#module=wiring`. How to write them, and how to add a module: [MODULES.md](MODULES.md); try `index.html?src=examples/arm-demo.json`.
+
 **Saved views** (top of the View menu). Pictures to click: suggestions worked out from the parts (Covers off, when parts
 or groups are named cover, shell, textile and the like; Cut in half; Pulled apart), then your own. **Save this view**
 keeps the camera, section, explode, hidden and see-through parts and pose under a name, in this browser, per model (its file, or its entry in

@@ -2,7 +2,8 @@
 
     python -m cadview page OUT_DIR A.cvz B.cvz --title "Six designs" --names "Gemini,Opus"
 
-writes index.html, cadview.js, models.json and the models. Every control is there (parts list, sections, show / hide,
+writes index.html, cadview.js, models.json and the models, with the presets and studies that lie beside each (A.presets.json,
+A.<module>.cvs). Every control is there (parts list, sections, show / hide,
 measuring, explode, motions), and a button per model. Publish the folder's files as they are; to add words about each
 model, fill `about` in models.json ([["How it works", "..."], ...]) and `intro` for the page. Do not rebuild the page on
 createViewer(): that is the engine alone, with none of the controls.
@@ -15,6 +16,7 @@ import shutil
 from html import escape
 from pathlib import Path
 
+from .cvs import read
 from .cvz import decode, mirrored
 
 HERE = Path(__file__).resolve().parent.parent
@@ -38,6 +40,11 @@ def losses(data: bytes) -> list[str]:
     return out
 
 
+def explains(f: Path) -> list[Path]:
+    """What lies beside a model to explain it (MODULES.md): arm.presets.json and arm.<module>.cvs for arm.cvz."""
+    return sorted(x for x in f.parent.iterdir() if x.name == f.stem + ".presets.json" or (x.suffix == ".cvs" and x.name.startswith(f.stem + ".")))
+
+
 def make(out: Path, files: list[Path], title: str, names: list[str] | None = None, about: str = "") -> Path:
     if names and len(names) != len(files):
         raise SystemExit(f"cadview: {len(files)} models but {len(names)} names")
@@ -56,9 +63,15 @@ def make(out: Path, files: list[Path], title: str, names: list[str] | None = Non
             for s in losses(f.read_bytes()):
                 print(f"cadview: {name}: {s}")
         to = out / f"{mid}{f.suffix.lower()}"
-        if to.resolve() != f.resolve():
-            shutil.copyfile(f, to)
-        models.append({"id": mid, "title": name, "versions": [{"v": 1, "file": to.name}]})
+        ver = {"v": 1, "file": to.name}
+        for src, name_ in [(f, to.name)] + [(x, mid + x.name[len(f.stem):]) for x in explains(f)]:
+            if (out / name_).resolve() != src.resolve():
+                shutil.copyfile(src, out / name_)
+            if name_.endswith(".presets.json"):
+                ver["presets"] = name_
+            elif name_.endswith(".cvs"):
+                ver.setdefault("studies", {})[read(src).header["module"]] = name_
+        models.append({"id": mid, "title": name, "versions": [ver]})
     index = out / "models.json"
     if index.exists():                      # a rebuild keeps the words and motions written into it
         old = {m["id"]: m for m in json.loads(index.read_text()).get("models", [])}

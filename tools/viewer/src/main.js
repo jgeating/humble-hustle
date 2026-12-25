@@ -1,6 +1,6 @@
 // cadview: one file (dist/cadview.js) that is the whole viewer.
 //
-// As a page:     index.html?src=model.cvz[&ui=min|none][&view=iso|front|top|right|section-x|preset-1][&title=...][&max-mb=15][&mode=internal|public][&sketchpad=URL][&sketch=SET/VIEW]
+// As a page:     index.html?src=model.cvz[&ui=min|none][&view=iso|front|top|right|section-x|preset-1][&title=...][&max-mb=15][&mode=internal|public][&sketchpad=URL][&sketch=SET/VIEW][&preset=ID][&module=ID][&presets=URL][&studies=MODULE:URL,…]
 // Two modes (owner, 2026-12-19). internal: the owner's own tools on top of the viewer, sketch mode and sending a
 // sketch to an agent; the default on this computer's pages and on pages that ask (mode=internal, or sketchpad=1 as
 // the owner-only hub always has). public: the viewer alone, for the site's readers; always for <cad-view> widgets
@@ -39,6 +39,8 @@ function options(get) {
     mode: get('mode') || undefined,
     // 1 or on: the sketches server at its usual address (and internal mode), for a page not on this computer (the hub)
     sketchpad: /^(1|on|true)$/.test(get('sketchpad') || '') ? PAD : get('sketchpad') || undefined,
+    preset: get('preset') || undefined, module: get('module') || undefined, presets: get('presets') || undefined,          // MODULES.md: open on a preset or a module; a presets file for a model without an index
+    studies: get('studies') ? Object.fromEntries(get('studies').split(',').map((x) => x.split(':', 1).concat(x.slice(x.indexOf(':') + 1)))) : undefined,      // structures:a.cvs,thermals:b.cvs
     sketch: get('sketch') || undefined,              // SET/VIEW: open that kept picture to draw on
   };
 }

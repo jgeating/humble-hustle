@@ -1,0 +1,125 @@
+{
+ "wiring": {
+  "runs": [
+   {
+    "n": "Arm cable",
+    "parts": [
+     "Cables/*: cable"
+    ]
+   },
+   {
+    "n": "Power to the motors",
+    "parts": [
+     "Cables/*power*"
+    ]
+   }
+  ]
+ },
+ "presets": [
+  {
+   "id": "wires",
+   "n": "The whole cable",
+   "group": "Wiring",
+   "say": "One cable runs from the foot to the tool plate, through the middle of both motors.",
+   "only": [
+    "Cables/*",
+    "Cable clamps/*"
+   ],
+   "ghost": [
+    "*"
+   ],
+   "cam": {
+    "from": [
+     0.5,
+     -1,
+     0.45
+    ],
+    "fit": [
+     "Cables/*"
+    ]
+   },
+   "module": "wiring"
+  },
+  {
+   "id": "elbow-clamps",
+   "n": "Held on both sides of the elbow",
+   "group": "Wiring",
+   "say": "A clamp grips the cable on each side of the joint, so only the free length between them twists.",
+   "only": [
+    "Cables/*",
+    "Cable clamps/*",
+    "Motors/Upper arm/*"
+   ],
+   "hide": [
+    "Covers/*"
+   ],
+   "ghost": [
+    "Structure/*",
+    "Motors/*"
+   ],
+   "cam": {
+    "from": [
+     0.6,
+     1,
+     0.5
+    ],
+    "fit": [
+     "Cable clamps/Forearm/*",
+     "Motors/Upper arm/*"
+    ]
+   },
+   "pins": [
+    {
+     "on": "Cable clamps/Upper arm/*<2>",
+     "t": "gripped here"
+    },
+    {
+     "on": "Cable clamps/Forearm/*<1>",
+     "t": "and here"
+    }
+   ]
+  },
+  {
+   "id": "folded",
+   "n": "Folded",
+   "group": "Pose",
+   "say": "The forearm folds down to 110 degrees with the cable inside the joint.",
+   "pose": {
+    "Forearm": 110,
+    "Upper arm": -40
+   },
+   "cam": {
+    "from": [
+     0.4,
+     -1,
+     0.35
+    ]
+   }
+  },
+  {
+   "id": "cut",
+   "n": "Through the shoulder motor",
+   "group": "Inside",
+   "say": "The cable goes up the middle of the motor and never rubs on what turns.",
+   "section": {
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "at": 0
+   },
+   "cam": {
+    "from": [
+     0.15,
+     -1,
+     0.2
+    ],
+    "fit": [
+     "*/Base/*",
+     "Structure/Upper arm/*hub"
+    ]
+   }
+  }
+ ]
+}
