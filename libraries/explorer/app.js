@@ -243,8 +243,8 @@ function draw() {
   ticks(x0, x1, lx).forEach((t) => { const X = sx(t), lab = fmt(t), ok = X - last > lab.length * 6.5 + 8 && X + lab.length * 3.3 < L + pw + 14; if (ok) last = X; g += `<line class="grid" x1="${X}" x2="${X}" y1="${Tp}" y2="${Tp + ph}"/>${ok ? `<text x="${X}" y="${Tp + ph + 15}" text-anchor="middle">${lab}</text>` : ""}`; });
   last = 1e9;
   ticks(y0, y1, ly).forEach((t) => { const Y = sy(t), ok = last - Y > 14; if (ok) last = Y; g += `<line class="grid" x1="${L}" x2="${L + pw}" y1="${Y}" y2="${Y}"/>${ok ? `<text x="${L - 7}" y="${Y + 3.5}" text-anchor="end">${fmt(t)}</text>` : ""}`; });
-  g += `<text class="axl" x="${L + pw / 2}" y="${Tp + ph + 32}" text-anchor="middle">${F[xk][0]} · ${F[xk][1]}</text>`;
-  g += `<text class="axl" transform="translate(12 ${Tp + ph / 2}) rotate(-90)" text-anchor="middle">${F[yk][0]} · ${F[yk][1]}</text>`;
+  g += `<text class="axl" x="${L + pw / 2}" y="${Tp + ph + 32}" text-anchor="middle">${F[xk][0]}${F[xk][1] ? " · " + F[xk][1] : ""}</text>`;
+  g += `<text class="axl" transform="translate(12 ${Tp + ph / 2}) rotate(-90)" text-anchor="middle">${F[yk][0]}${F[yk][1] ? " · " + F[yk][1] : ""}</text>`;
   pts.forEach((p, i) => {
     const X = sx(p.x), Y = sy(p.y), sel = S.sel && p.r.id === S.sel.id;
     if (pk) { const im = imgOf(p.r), w = pickR(W), z = w * 0.77, mk = esc(shortName(p.r.vendor));
@@ -346,7 +346,7 @@ function table(rs) {
   fitTable(tb, pane, { drop: TDROP.map((k) => cols.indexOf(k)).filter((i) => i >= 0), keep: (i) => S.sort && S.sort[0] === cols[i] });
 }
 // least useful first when the pane is too narrow for all of them
-const TDROP = ["n_fields", "made", "hol", "enc", "drv", "FoM1", "usd_per_Nm", "Km_per_kg", "Tpk_per_kg", "L_mm", "T_rated_Nm", "src", "Km_out", "OD_mm", "ratio", "type", "T_peak_Nm", "Km", "img", "mass_g"];
+const TDROP = ["n_fields", "made", "hol", "enc", "drv", "KmJ", "FoM1", "usd_per_Nm", "Km_per_kg", "Tpk_per_kg", "L_mm", "T_rated_Nm", "src", "Km_out", "OD_mm", "ratio", "type", "T_peak_Nm", "Km", "img", "mass_g"];
 const rowsHTML = (a, b) => S.tbl.data.slice(a, b).map((r) => `<tr data-id="${esc(r.id)}"${S.sel && S.sel.id === r.id ? ' class="sel"' : ""}>${S.tbl.cols.map((k) => cellHTML(r, k)).join("")}</tr>`).join("");
 function moreRows() { // append the next chunk while the last rendered row is within a screen of the bottom
   const pane = $("tablepane"), t = S.tbl; if (!t || !pane) return;

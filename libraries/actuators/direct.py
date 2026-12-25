@@ -31,7 +31,7 @@ DRIVER_TXT = {True: "with driver", False: "no driver", None: "driver not stated"
 
 def is_direct(r):
     n = r.get("ratio")
-    return r.get("gear") == "direct" or (n is not None and n <= ONE)
+    return n <= ONE if n is not None else r.get("gear") == "direct"   # the ratio decides; the label only when no ratio is known
 
 
 def split(acts):
@@ -60,7 +60,7 @@ def _km(r):
     d = r.get("derived") or {}
     if any(DOUBTED.match(f) for f in r.get("flags") or []):   # a Km resting on a resistance or torque constant its own record doubts
         return next((e["value"] for e in r.get("specs_extra") or [] if e.get("key") == "motor_constant_Km" and "√W" in str(e.get("unit"))), None)   # the maker's own Km
-    return d.get("Km_out") or d.get("Km_motor_side")
+    return d.get("Km_out") or d.get("Km_motor_side") or r.get("Km")   # last, the Km the maker prints
 
 
 def as_motor(r):

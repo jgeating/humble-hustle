@@ -124,7 +124,7 @@ def _rfq(r):
 
 def deep_motor(r):
     if r.get("Km"):
-        return _step("deep", "Km", "done", "Km worked out from the published figures.")
+        return _step("deep", "Km", "done", f"Km from the {how}." if (how := (r.get("derived") or {}).get("Km_how")) else "Km worked out from the published figures.")
     kt = r.get("Kt_motor_NmA") or r.get("Kt_catalog_NmA") or r.get("Kv_rpm_per_V")
     R = r.get("R_ohm") or r.get("R_phase_ohm")
     est = (r.get("est") or {}).get("Km")
@@ -144,7 +144,7 @@ def deep_motor(r):
 def deep_actuator(r):
     d = r.get("derived") or {}
     if d.get("Km_out"):
-        return _step("deep", "Km", "done", "Km worked out from the maker's torque constant and resistance.")
+        return _step("deep", "Km", "done", f"Km from the {d.get('Km_how') or 'torque constant and resistance'}.")
     fl = r.get("flags") or []
     kt, R = r.get("Kt_out_NmA"), r.get("R_ohm")
     est = (r.get("est") or {}).get("Km")

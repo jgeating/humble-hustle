@@ -22,6 +22,7 @@ from common.countries import codes  # noqa: E402
 import lineage  # noqa: E402
 import links  # noqa: E402
 import estimate  # noqa: E402
+import merit  # noqa: E402  (Km, inertia, figures of merit, owner 2026-12-25)
 import coverage  # noqa: E402
 import motors as motorlib  # noqa: E402
 import explorer_data  # noqa: E402
@@ -96,13 +97,14 @@ def clean(rec_in, drop):
     if not r.get("name") or not r.get("vendor"):
         return None, ["missing name or vendor"]
     r["id"] = slug(r.get("id") or f"{r['vendor']}_{r['name']}")
+    stated = bool(r.get("gear"))
     g = (r.get("gear") or "other").lower().replace("-", "_").replace(" ", "_")
     g = {"harmonic": "strain_wave", "strainwave": "strain_wave", "qdd": "planetary",
          "direct_drive": "direct", "dd": "direct"}.get(g, g)
     if g not in GEARS:
         probs.append(f"gear '{g}' -> other")
         g = "other"
-    r["gear"] = g
+    r["gear"] = g if stated else None   # a drop that only fills other fields says nothing about the gear (2026-12-25)
     if r.get("price_usd") is None and num(r.get("price_orig")) and (r.get("price_currency_orig") or "").upper() in ("CNY", "RMB"):
         r["price_usd"] = round(num(r["price_orig"]) / CNY_PER_USD, 2)
         r.setdefault("flags", []).append("price_converted_cny")
@@ -176,6 +178,8 @@ def derive(r):
             d["Km_motor_side"] = round(km / n, 4)
         if tr:
             d["W_at_rated"] = round((tr / km) ** 2, 1)
+    if n and n > 1:
+        merit.attach_actuator(r, d)   # Km, inertia at the output, figures of merit (2026-12-25)
     d["n_fields"] = sum(r.get(f) is not None for f in NUM_FIELDS) + len(r.get("specs_extra") or [])
     d["sourceability"] = sourceability(r)
     gear_class.attach(r, d)  # planetary 1 / 2+ stage, strain-wave, ... (owner 2026-12-16)
@@ -186,6 +190,8 @@ def derive(r):
 
 def merge(base, new):
     """Fold a duplicate record into base (common/records.merge); Kt and R bases conflict when both stated."""
+    if base.get("gear") in (None, "other") and new.get("gear") not in (None, "other") and "gear" not in (base.get("supersedes") or {}):
+        base["gear"] = new["gear"]   # "other" says nothing, so a named gear wins whichever drop came first
     rec.merge(base, new, NUM_FIELDS, TEXT_FIELDS, COMMERCIAL, AGREE, basis_fields=("Kt_basis", "R_basis"))
 
 
@@ -277,6 +283,10 @@ def build(check=False):
             merge(by_id[keep], by_id[dbl])
             by_id[dbl]["id"] = None
     acts = [r for r in acts if r["id"] and r["id"] not in same["not_an_actuator"]]
+    for r in acts:
+        r["gear"] = r.get("gear") or "other"
+        if r["gear"] == "direct" and not direct.is_direct(r):
+            r["gear"] = "other"   # a ratio above 1:1 is geared, whatever the label says
     motors = motors_compact()
     base_fill = direct.fill_base(motors, drops)   # corrections and fills for the motor base (2026-12-24)
     direct.tq_notes(motors)
@@ -308,6 +318,8 @@ def build(check=False):
     problems += dp
     progress.attach("motors", moved, direct.merged_ledger(files.load("motors"), files.load("actuators")))   # after the CAD links are on
     progress.attach("motors", base)
+    for m in motors:
+        merit.attach_motor(m)
     motor_est = motorlib.attach_estimates(motors)
     n_thumb = direct.retag_thumbs(os.path.join(EXPLORER, "thumbs.json"),
                                   {**{r["id"]: m["id"] for r, m in zip([x for x in d11 if x["id"] not in dup], moved)}, **dict.fromkeys(dup)})

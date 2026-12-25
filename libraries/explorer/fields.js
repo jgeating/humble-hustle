@@ -61,6 +61,9 @@ const AF = {
   Tpk_per_kg: F_("Torque density", "N·m/kg", der("Tpk_per_kg"), "Density"), ratio: F_("Gear ratio", ":1", own("ratio"), "Ratio"),
   Km_out: F_("Output Km", "N·m/√W", (r) => withEst(r, "Km_out", r.derived.Km_out), "Km out"), W_at_rated: F_("Copper loss at rated", "W", (r) => withEst(r, "W_at_rated", r.derived.W_at_rated), "Loss"),
   Km_motor: F_("Motor Km", "N·m/√W", (r) => withEst(r, "Km_motor", r.derived.Km_motor_side), "Km motor"),
+  Km_per_kg: F_("Output Km per kg", "N·m/√W/kg", der("Km_per_kg"), "Km/kg"), J_at_out: F_("Inertia at the output", "kg·m²", der("J_at_out"), "J out"), J_motor: F_("Inertia at the motor", "kg·m²", der("J_motor"), "J motor"),
+  FoM1: F_("Thermal FOM Km/(radius·√mass)", "", der("FoM1"), "Thermal"), FoM2: F_("Dynamics FOM Km/J at the output", "", der("FoM2"), "FoM2"), FoM3: F_("Combined FOM (thermal × dynamics)", "", der("FoM3"), "FoM3"),
+  KmJ: F_("Dynamics FOM Km²/J (same at any gear ratio)", "1/s", der("KmJ"), "Km²/J"),
   T_motor_side_Nm: F_("Motor-side peak torque", "N·m", der("T_motor_side_Nm"), "T ÷ N"), backlash_arcmin: F_("Backlash", "arcmin", own("backlash_arcmin")),
   speed_noload_rpm: F_("No-load speed", "rpm", own("speed_noload_rpm"), "Speed"), n_fields: F_("Numbers published", "count", der("n_fields"), "Specs"),
 };
@@ -77,7 +80,8 @@ const MF = {
   Km: F_("Km", "N·m/√W", (r) => withEst(r, "Km", r.Km)), Km_per_kg: F_("Km per kg", "N·m/√W/kg", der("Km_per_kg"), "Km/kg"),
   T_peak_Nm: AF.T_peak_Nm, T_rated_Nm: AF.T_rated_Nm, mass_g: AF.mass_g, OD_mm: AF.OD_mm, L_mm: AF.L_mm, price_usd: AF.price_usd,
   usd_per_Nm: AF.usd_per_Nm, Tpk_per_kg: AF.Tpk_per_kg, W_at_rated: F_("Copper loss at rated", "W", (r) => withEst(r, "W_at_rated", r.derived.W_at_rated), "Loss"),
-  FoM1: F_("FoM1 Km/(R_out·√m)", "", own("FoM1"), "FoM1"), FoM2: F_("FoM2 Km/J", "", own("FoM2"), "FoM2"), FoM3: F_("FoM3 FoM1·FoM2", "", own("FoM3"), "FoM3"),
+  FoM1: F_("Thermal FOM Km/(radius·√mass)", "", own("FoM1"), "Thermal"), FoM2: F_("Dynamics FOM Km/J", "", own("FoM2"), "FoM2"), FoM3: F_("Combined FOM (thermal × dynamics)", "", own("FoM3"), "FoM3"),
+  KmJ: AF.KmJ,
   n_fields: AF.n_fields,
 };
 extra(MF, [["bore_mm", "Bore (ID)", "mm"], ["L_stack_mm", "Stack length", "mm"], ["rotor_ID_mm", "Rotor inner diameter", "mm"], ["stator_ID_mm", "Stator inner diameter", "mm"], ["mag_gap_mm", "Rotor to stator gap", "mm"], ["Kt_motor_NmA", "Kt", "N·m/A"], ["Kt_catalog_NmA", "Kt (catalog)", "N·m/A"],
@@ -87,7 +91,7 @@ extra(MF, [["bore_mm", "Bore (ID)", "mm"], ["L_stack_mm", "Stack length", "mm"],
 
 // Axis and colour lists come in two groups (owner 2026-12-08, again 2026-12-16): Total (absolute amounts) and Specific
 // (per kg, per $, per size, figures of merit, efficiencies). No common / uncommon split; each group sorted by rows with the field.
-const SPECIFIC = new Set(["usd_per_Nm", "Tpk_per_kg", "Km_per_kg", "FoM1", "FoM2", "FoM3", "Nm_per_usd", "kg_per_usd", "W_per_usd", "efficiency_pct"]);
+const SPECIFIC = new Set(["usd_per_Nm", "Tpk_per_kg", "Km_per_kg", "FoM1", "FoM2", "FoM3", "KmJ", "Nm_per_usd", "kg_per_usd", "W_per_usd", "efficiency_pct"]);
 
 // ---------- per-tab config ----------
 const TQ_COL = (r) => /TQ/.test(r.vendor) ? ["TQ ILM", cssv("--bad")] : ["Other", cssv("--c-qdd")];
@@ -95,28 +99,28 @@ const TAB = {
   actuators: {
     F: AF, data: () => S.A, kmKey: "Km_out", noun: "actuators",
     type: { label: "Gear", key: (r) => r.derived.class, col: (k) => CLASS_COL[k] || "--none", txt: (k) => CLASS_TXT[k] || k, all: Object.keys(CLASS_COL) },
-    presets: [["Torque · mass", "mass_g", "T_peak_Nm", 1, 1], ["Cost · density", "Tpk_per_kg", "usd_per_Nm", 1, 1], ["Torque · size", "OD_mm", "T_peak_Nm", 0, 1], ["Km · mass", "mass_g", "Km_out", 1, 1], ["Price · torque", "T_peak_Nm", "price_usd", 1, 1]],
+    presets: [["Torque · mass", "mass_g", "T_peak_Nm", 1, 1], ["Cost · density", "Tpk_per_kg", "usd_per_Nm", 1, 1], ["Torque · size", "OD_mm", "T_peak_Nm", 0, 1], ["Km · mass", "mass_g", "Km_out", 1, 1], ["Dynamics · thermal FOM", "FoM1", "KmJ", 1, 1], ["Km · inertia", "J_at_out", "Km_out", 1, 1], ["Price · torque", "T_peak_Nm", "price_usd", 1, 1]],
     cats: [["type", "Gear type"], ["src", "How to buy"], ["drv", "Motor driver"], ["hol", "Hollow bore"], ["enc", "Second encoder"], ["tier", "Evidence"], ["country", "Brand country"], ["made", "Made in"], ["clone", "Clone group"]],
     evidence: (r) => r.tier === "T4" ? ["Two sources agree", "--good"] : ["Single source", "--warn"],
     clone: (r) => r.lineage_group ? [groupName(r.lineage_group), "g:" + r.lineage_group] : null,
-    cols: ["img", "name", "type", "ratio", "OD_mm", "mass_g", "T_peak_Nm", "Tpk_per_kg", "price_usd", "usd_per_Nm", "Km_out", "src", "drv", "hol", "enc", "n_fields", "made"],
-    tiles: [["T_peak_Nm", 1], ["price_usd", 1], ["mass_g"], ["OD_mm"], ["Tpk_per_kg"], ["usd_per_Nm"], ["Km_motor"], ["Km_out"], ["W_at_rated"]],
+    cols: ["img", "name", "type", "ratio", "OD_mm", "mass_g", "T_peak_Nm", "Tpk_per_kg", "price_usd", "usd_per_Nm", "Km_out", "FoM1", "KmJ", "src", "drv", "hol", "enc", "n_fields", "made"],
+    tiles: [["T_peak_Nm", 1], ["price_usd", 1], ["mass_g"], ["OD_mm"], ["Tpk_per_kg"], ["usd_per_Nm"], ["Km_motor"], ["Km_out"], ["W_at_rated"], ["FoM1"], ["KmJ"]],
     size: "Ø40–130, 1–200 N·m only", hint: "hides anything wider, narrower, stronger or weaker",
   },
   motors: {
     F: MF, data: () => S.M, kmKey: "Km", noun: "motors",
     type: { label: "Topology", key: (r) => r.derived.class, col: (k) => TOPO_COL[k] || "--none", txt: (k) => TOPO_TXT[k] || k, all: Object.keys(TOPO_COL) },
-    presets: [["Km · mass", "mass_g", "Km", 1, 1], ["Torque · size", "OD_mm", "T_peak_Nm", 0, 1], ["Km · price", "price_usd", "Km", 1, 1], ["Torque · mass", "mass_g", "T_peak_Nm", 1, 1], ["FoM1 · size", "OD_mm", "FoM1", 0, 1]],
+    presets: [["Km · mass", "mass_g", "Km", 1, 1], ["Torque · size", "OD_mm", "T_peak_Nm", 0, 1], ["Km · price", "price_usd", "Km", 1, 1], ["Torque · mass", "mass_g", "T_peak_Nm", 1, 1], ["Thermal FOM · size", "OD_mm", "FoM1", 0, 1], ["Dynamics · thermal FOM", "FoM1", "KmJ", 1, 1], ["Km · inertia", "J_rotor_kgm2", "Km", 1, 1]],
     cats: [["tq", "TQ vs rest"], ["type", "Topology"], ["src", "How to buy"], ["drv", "Motor driver"], ["hol", "Hollow bore"], ["tier", "Km check"], ["country", "Brand country"], ["made", "Made in"], ["clone", "Category"]],
     evidence: (r) => { const k = r.km_check || {}; return [k.status ? k.status.replace(/_/g, " ") : "not checked", k.cls ? "--" + k.cls : "--none"]; },
     clone: (r) => r.category ? [r.category.replace(/ \(.*\)$/, ""), "c:" + r.category] : null,
-    cols: ["img", "name", "type", "OD_mm", "L_mm", "mass_g", "Km", "Km_per_kg", "T_rated_Nm", "T_peak_Nm", "FoM1", "price_usd", "usd_per_Nm", "src", "hol", "n_fields", "made"],
-    tiles: [["Km", 1], ["T_peak_Nm", 1], ["price_usd"], ["mass_g"], ["OD_mm"], ["L_mm"], ["Km_per_kg"], ["Tpk_per_kg"], ["usd_per_Nm"], ["W_at_rated"], ["FoM1"], ["T_rated_Nm"]],
+    cols: ["img", "name", "type", "OD_mm", "L_mm", "mass_g", "Km", "Km_per_kg", "T_rated_Nm", "T_peak_Nm", "FoM1", "KmJ", "price_usd", "usd_per_Nm", "src", "hol", "n_fields", "made"],
+    tiles: [["Km", 1], ["T_peak_Nm", 1], ["price_usd"], ["mass_g"], ["OD_mm"], ["L_mm"], ["Km_per_kg"], ["Tpk_per_kg"], ["usd_per_Nm"], ["W_at_rated"], ["FoM1"], ["KmJ"], ["T_rated_Nm"]],
     size: "Ø40–130 only", hint: "hides anything wider or narrower",
   },
 };
 const COL_LABEL = { ratio: "N", OD_mm: "Ø mm", L_mm: "L mm", mass_g: "g", T_peak_Nm: "Peak N·m", T_rated_Nm: "Rated N·m", Tpk_per_kg: "N·m/kg", price_usd: "USD",
-  usd_per_Nm: "$/N·m", Km_out: "Km out", Km: "Km", Km_per_kg: "Km/kg", FoM1: "FoM1", n_fields: "Specs", src: "Buy", drv: "Driver", hol: "Bore", enc: "2nd enc", made: "Made in", name: "Model" };
+  usd_per_Nm: "$/N·m", Km_out: "Km out", Km: "Km", Km_per_kg: "Km/kg", FoM1: "Thermal", KmJ: "Km²/J", n_fields: "Specs", src: "Buy", drv: "Driver", hol: "Bore", enc: "2nd enc", made: "Made in", name: "Model" };
 // lookups by id / group, built once after load (were a scan of every row per call: O(n²) when colouring by clone group)
 const GN = new Map();
 const groupName = (g) => { if (!GN.size) S.A.forEach((x) => x.lineage_group && (GN.get(x.lineage_group) || GN.set(x.lineage_group, new Set()).get(x.lineage_group)).add(x.vendor));

@@ -9,6 +9,8 @@ sources: [owner feedback 2026-11-26 to 2026-12-10]
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-25 **Figures of merit showed for 298 motors although 1,040 had both the motor constant and the inertia, and hundreds more had a speed constant or back-EMF nobody used** → `actuators/merit.py` turns every published number with a stated basis into Km, inertia and the figures of merit; look through what is on file, extra specs too, before sending anyone to search ([manual hunt](methods/manual-hunt.md)).
+- 2026-12-25 **A drop that only added pictures reset the gear type of 249 joints to "other", and the same slip had hidden 700 more since earlier rounds** → a drop that does not name the gear says nothing about it, and a named gear beats "other"; the ratio, not the label, decides motor or actuator.
 - 2026-12-25 **Doubling the machine shops took the page's first file to 14 MB, over the site's limit of 8** → the page loads a list file, and a shop's details when it is opened ([shops schema](../../libraries/shops/SCHEMA.md)); check the size of a library's list file after every big round.
 - 2026-12-25 **A round read two sites whose robots.txt asks Claude's reader to stay out, and 153 motor drives rested on them alone** → check robots.txt before the first request to a host, not after a refusal; when it happens anyway, find each number again on an allowed page and take out what can't be.
 - 2026-12-25 **A correction loaded before the file it corrects, so the old doubt came back** → a later round's file name sorts after the earlier one (`zzz-` after `zz-`), and the build log is searched for the old doubt.

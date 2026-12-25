@@ -28,3 +28,14 @@ Km (from published Kt and R) and inertia now plot for the family; the spot-check
 ## Known limits
 
 - One worked example took two searches for a 78-page manual; others are behind logins: those go to the login queue for the owner.
+
+## What makes a motor constant count
+
+`libraries/actuators/merit.py` is the one place Km, inertia and the figures of merit are worked out, and says how for each record. It needs one of:
+
+- torque constant with its current stated (A rms or A peak) and resistance with its basis (phase to phase, or per phase);
+- line-to-line back-EMF in V rms per krpm and that resistance;
+- speed constant and that resistance; on a geared joint also voltage and no-load speed, which prove the side it was measured on;
+- the Km the maker prints.
+
+One statement of basis in a manual often unlocks a whole family, so look for that before single values. Check with the maker's own numbers: torque constant times speed constant over 9.549 is 1.00 per A peak or DC and 1.22 per A rms. Km²/J is the same on both sides of an ideal gear; outside about 30 to 4,000 per second one of the two is on another shaft or in another unit.
