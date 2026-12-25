@@ -1,0 +1,27 @@
+{
+ "models": [
+  {
+   "id": "pack",
+   "title": "Penny battery, 12S3P",
+   "versions": [
+    {
+     "v": 1,
+     "file": "pack.cvz",
+     "presets": "pack.presets.json",
+     "modes": [
+      {
+       "id": "packheat",
+       "n": "Heat",
+       "js": "heat.mode.js",
+       "icon": "load",
+       "tip": "How hot it gets at any current, for any time"
+      }
+     ],
+     "studies": {
+      "packheat": "pack.heat.cvs"
+     }
+    }
+   ]
+  }
+ ]
+}

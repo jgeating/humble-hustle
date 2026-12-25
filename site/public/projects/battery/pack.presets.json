@@ -99,7 +99,10 @@
     "Cell block/Covers/*",
     "Cell block/Wrap/*",
     "Cell block/Copper joints/*",
+    "Cell block/Sense wires/*",
     "Cell block/Holders/*top*",
+    "Fasteners/Lid*",
+    "Seals/*",
     "Electronics/*",
     "Wiring/*",
     "Switch and gauge/*",
@@ -136,7 +139,8 @@
    "group": "Cell block",
    "say": "Holders, fish paper, heat-shrink and a soft printed liner keep every cell at least 2.8 mm from the box.",
    "hide": [
-    "Printed parts/Lid*"
+    "Printed parts/Lid*",
+    "Fasteners/Lid*"
    ],
    "section": {
     "normal": [
@@ -183,6 +187,7 @@
    "say": "Each cell position shows its group number and which end faces you, so the block is hard to build wrong.",
    "hide": [
     "Printed parts/Lid*",
+    "Fasteners/Lid*",
     "Printed parts/Soft pad, top",
     "Switch and gauge/*",
     "Cell block/Wrap/*"
@@ -195,6 +200,40 @@
     ],
     "fit": [
      "Cell block/Covers/*"
+    ]
+   }
+  },
+  {
+   "id": "sense",
+   "n": "Sense wires and copper joints",
+   "group": "Cell block",
+   "say": "Thirteen thin wires, one from each step of the series string, run in a channel under the cover to one plug.",
+   "only": [
+    "Cell block/Sense wires/*",
+    "Cell block/Copper joints/*"
+   ],
+   "ghost": [
+    "Cell block/Cells/*",
+    "Printed parts/Box*"
+   ],
+   "ghostTo": 0.08,
+   "hide": [
+    "Printed parts/Lid*",
+    "Printed parts/Soft*",
+    "Fasteners/*",
+    "Cell block/Covers/*",
+    "Cell block/Insulation/*",
+    "Cell block/Wrap/*",
+    "Switch and gauge/*"
+   ],
+   "cam": {
+    "from": [
+     0.2,
+     -0.5,
+     1
+    ],
+    "fit": [
+     "Cell block/Copper joints/*"
     ]
    }
   },
@@ -234,12 +273,13 @@
    "id": "wires",
    "n": "Short, simple leads",
    "group": "Current",
-   "say": "Two flat braids for plus and two wires for minus, the longest about 11 cm. The cell block and BMS slide in from above.",
+   "say": "Two flat braids for plus and two wires for minus, the longest about 9 cm. The cell block and BMS slide in from above.",
    "only": [
     "Wiring/*",
     "Electronics/*",
     "Fuse window/Brass*",
-    "Fuse window/Lug*",
+    "Fuse window/Pressed*",
+    "Fuse window/Charge lug*",
     "Fuse window/Locking*",
     "Ports/*"
    ],
@@ -253,6 +293,10 @@
     "Cell block/Covers/*",
     "Cell block/Wrap/*",
     "Cell block/Holders/*",
+    "Cell block/Copper joints/*",
+    "Cell block/Sense wires/*",
+    "Fasteners/*",
+    "Seals/*",
     "Printed parts/Lid*",
     "Printed parts/Soft*",
     "Printed parts/Base*",
