@@ -22,7 +22,7 @@ DETAIL = LATE + ("specs_extra", "sources", "lineage", "links", "maker", "flags",
           "class_basis", "efficiency_cond", "T_backdrive_cond", "backdrivable_cond", "progress", "photos")
 UNUSED = ("field_src", "filled_by", "drops", "agree", "images", "price_date", "price_alt", "work_notes", "vendor_id",
           "seller_role", "temp_ambient_min_C", "image_kind", "image_local", "from_actuators", "superseded")  # the viewer never reads these; in data/ only
-UNUSED_DERIVED = ("Trated_per_kg",)
+UNUSED_DERIVED = ("Trated_per_kg", "J_how", "Km_how")   # how Km was worked out is told in the progress chain
 # motors (owner 2026-12-18 via the site master): the motor page fetches meta.json + motors.json first and these
 # detail shards when a record opens, so it no longer parses the actuator file up front
 MOTOR_DETAIL = LATE + ("sources", "links", "maker", "flags", "notes", "specs_extra", "progress", "photos", "tq_ref", "class_basis",
@@ -53,7 +53,7 @@ def write(explorer, meta, acts):
     for p in meta.get("clone_candidates") or []:
         for k in (p.get("a"), p.get("b")):
             twins.setdefault(k, []).append(p)
-    slim = [{k: ({dk: dv for dk, dv in v.items() if dk not in UNUSED_DERIVED} if k == "derived" else v)
+    slim = [{k: ({dk: dv for dk, dv in v.items() if dk not in UNUSED_DERIVED and dv is not None} if k == "derived" else v)
              for k, v in r.items() if k not in DETAIL and k not in UNUSED} for r in acts]
     m = {k: v for k, v in meta.items() if k not in META_LAZY}
     m["detail"] = {"dir": "actuators_detail", "shard": SHARD, "n": (len(acts) + SHARD - 1) // SHARD}
