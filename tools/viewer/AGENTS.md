@@ -76,6 +76,13 @@ a page that lacks one was built wrong or its file lost data (`python -m cadview 
 | view cube (top right) | `src/viewcube.js` `viewCube` |
 | simulation results | file `cadview/results.py`, `src/format.js`; colours `src/viewer.js` `resMat`, `setResult`, `valueAt`; panel `src/ui.js` `drawResults`; check `results` |
 | notes on the model (internal) | `src/notes.js` `mountNotes`; kept and sent by `cadview/notes.py` through `cadview/sketches.py`; check `notes`, `tests/test_sketches.py` |
+| Explain menu, which presets and studies a model has, the space panels leave | `src/ui.js` `explainSource`, `loadExplain`, `drawExplain`, `pad` |
+| modules: opening, closing, panel, `ctx` | `src/modules/shell.js`; one file each beside it, listed in `src/modules/index.js`; the agreement is `MODULES.md` |
+| the wiring view | `src/modules/wiring.js` `sort` (what is a wire, plug, clamp), `draw`, `rims` |
+| presets: what one shows, stepping, arrows, a preset from the view | `src/presets.js` `stateOf`, `look`, `describe`; written and checked by `cadview/presets.py`; patterns `src/match.js` |
+| study files | `cadview/cvs.py`, `src/study.js` |
+| ghosts (faint glass), colours by value, nudges, layers, frames | `src/viewer.js` `glass`, `ghost`, `setPartColor`, `setBodyNudge`, `addLayer`, `onFrame`, `plainly` (pictures without a module's look) |
+| labels on the model (results, presets, modules) | `src/pins.js` `pinLayer` |
 | saved views (View menu) | `src/savedviews.js` `savedViews`; drawn by `src/ui.js` `drawSaved` |
 | upside down (the hidden parts; bottom right), ghosting (Alt + wheel) | `src/viewer.js` `shown`, `setUnder`, `ghostStep`; `src/ui.js` `turnOver`. `it.on` is the real state: to ask what is drawn use `v.shown(it)` |
 | undo / redo of show, hide and see-through | `src/ui.js` `noteVis`, `undoVis` (Ctrl+Z, Ctrl+Y, the arrows above the tree) |
@@ -112,6 +119,15 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 
 ## Traps already found
 
+- **See-through on a whole machine (2026-12-25).** Hundreds of nested parts at 15 % each add up to mud. `glass()` draws all ghosts as
+  one coat: depth first (`it.gp`), then the nearest surface, then edges, each pixel once by a stencil bit (0x40 faces, 0x80 edges;
+  the section caps use the low bits and clear them before). The depth pass and the face pass must be the same shader, or their
+  depths differ and the coat breaks up. Solid parts are drawn before all of it, so a new see-through material needs `renderOrder` above 22.
+- **Stencil marks from a part without a cap** filled the next part's cut. `it.sb`, `it.sf` and `it.cap` are shown together or not at all.
+- **Panels move the middle of the view.** `v.setInset` (through `pad` in ui.js) shifts the camera's projection, so the middle of
+  the canvas is not the middle of what you see: fit and zoom use `freeSize()` and `inset`, never `clientWidth / 2`.
+- **A thin wire is mostly outline.** At a metre across, dark edges turn a 5 mm cable brown: `setPartColor(..., { bare })` and a rim
+  in its own colour (`rims`) keep it a line of colour.
 - **`append()` prints `false` (2026-12-23, twice).** `box.append(cond && node)` writes the word. Use `el(...)` children, which drop
   it, or `put` (notes.js); the checks look for the word on every new panel.
 - **A holder's `matrixWorld` is a frame late.** `apply()` sets `it.holder.matrix`; the world matrix follows at the next draw. What is
@@ -194,6 +210,7 @@ the site goes through the site manager and the owner's release (`../../AGENTS.md
 
 ```bash
 cd tools/viewer && npm run build && npm test
+npm run check -- --only explain  # modules, presets, wiring alone, about 10 s
 npm run check                     # the UI in real Chrome: framed, big screen, sketch with no server (needs Google Chrome)
 python -m pytest tests            # or any Python with build123d
 ```

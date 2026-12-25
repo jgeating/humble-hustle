@@ -12,7 +12,9 @@ let s = null;
 
 export default {
   id: 'structures', name: 'Structures', icon, tip: 'How it bends under load, and which part is to blame',
-  css: `.cvm-say b { font-weight: 700; } .cvm-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .cv .cvm-cases button { padding: 8px 6px; font-size: 12px; font-weight: 450; white-space: normal; line-height: 1.15; }
+  // the model's own stress results (FORMAT.md, Results) step aside: one answer on screen at a time
+  css: `.cv-hasmod:has(.cvm-panel[data-id="structures"]:not([hidden])) :is(.cv-res, .cv-scale) { display: none !important; }
+    .cvm-say b { font-weight: 700; } .cvm-cases { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; } .cv .cvm-cases button { padding: 8px 6px; font-size: 12px; font-weight: 450; white-space: normal; line-height: 1.15; }
     .cv .cvm-cases button[aria-pressed="true"] { background: color-mix(in srgb, var(--cv-accent) 16%, transparent); color: var(--cv-accent); border-color: transparent; font-weight: 600; }
     .cv-modsheet .cvm-cases { display: flex; overflow-x: auto; margin: 0 -14px; padding: 0 14px 4px; } .cv.cv-modsheet .cvm-cases button { white-space: nowrap; flex: none; padding: 8px 10px; } .cv-modsheet .cvm-sure { display: none; }
     .cvm-bars { display: grid; gap: 1px; margin: 0 -6px; } .cv .cvm-bar { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; width: 100%; text-align: left; background: none; border-color: transparent; padding: 5px 6px; white-space: normal; font-weight: 450; line-height: 1.2; align-items: center; }
@@ -32,7 +34,7 @@ export default {
     for (const bar of h.bars) if (bar.bends?.length) sets.set(bar.id, { bar, chunks: bar.bends.map((bend) => ({ bend, parts: v.match(bend.parts).filter((k) => !used.has(k) && used.add(k)) })) });
     for (const b of h.bars) for (const k of v.match(b.parts)) (partBar.get(k) || partBar.set(k, []).get(k)).push(b);
     s = { ctx, h, C, sets, partBar, used, case: h.cases.find((c) => c.id === state.case) || h.cases[0], est: state.est || 'likely', off: new Set(state.off || []), play: !!state.play, bar: null, hot: null, open: new Set(state.open || []), run: state.still ? false : !matchMedia('(prefers-reduced-motion: reduce)').matches, real: !!state.real, t: 0, own: false, arrow: null, weigh: [] };
-    s.bar = byId(state.bar);
+    s.bar = byId(state.bar); s.result = v.state.result; if (s.result >= 0) { v.setResult(-1); ctx.sync(); }
     ctx.quietly(() => { for (const it of v.items) it.on = used.has(it.k); v.ghost(['*'], 0.05); });
     s.bent = bentModel({ v, addLayer: ctx.addLayer, chain: C, study, sets });
 
@@ -56,7 +58,7 @@ export default {
       s.bent.scale(k * s.amp, p * s.amp); const m = vec.add(vec.add(s.tip, s.res.t, k * s.amp), s.rat, p * s.amp); s.arrow?.position.set(...m); return true;
     });
   },
-  close() { s = null; },
+  close() { if (s?.result >= 0) s.ctx.v.setResult(s.result); s = null; },
   state() {
     if (!s) return {}; const o = { case: s.case.id }; if (s.est !== 'likely') o.est = s.est; if (s.off.size) o.off = [...s.off]; if (s.play) o.play = 1; if (s.bar) o.bar = s.bar.id || s.bar.kind; if (s.open.size) o.open = [...s.open]; if (!s.run) o.still = 1; if (s.real) o.real = 1; if (s.own) o.pose = Object.fromEntries(s.ctx.v.joints.map((j) => [j.body, j.q])); return o;
   },

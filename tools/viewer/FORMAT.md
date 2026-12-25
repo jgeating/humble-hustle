@@ -106,6 +106,12 @@ writes them from a solver's nodes and tetrahedra, or from a `.vtu`:
   measured on a real part, else the viewer says "Simulated, not tested".
 - Only the skin is kept, so a section shows the shape inside, not the stress inside.
 
+**Explaining** (optional, [MODULES.md](MODULES.md)): `presets`, a list of ready-made views (or the name of a file that holds it);
+`studies`, `{ module: file }`, what a module draws; `wiring`, which parts are wires, plugs and clamps. In an index they sit on the
+version, or on the model above its versions, and win over the file's. A study is a file of its own, `.cvs`: gzip of `CVS1`, header
+length, JSON header, zero bytes to a multiple of 4, binary block; arrays are `[offset, bytes, dtype, shape]`, little-endian,
+offsets on multiples of 8 (`cadview/cvs.py`, `src/study.js`).
+
 Views are section presets. `normal` and `at` place the plane; the part on the side the normal points to stays and
 is seen from the other side; `flip` keeps the other side.
 
