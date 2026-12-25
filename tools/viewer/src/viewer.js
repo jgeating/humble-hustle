@@ -5,7 +5,7 @@
 //   await v.load(model);  v.view('iso');  v.section({ axis: 'x', at: 0 });  const png = await v.snapshot({ style: 'light' });
 import * as THREE from './three.js';
 import { meshProps } from './measure.js';
-import { matching } from './match.js';
+import { matching, namesOf, pathOf, label } from './match.js';
 
 const V3 = THREE.Vector3, PI = Math.PI;
 const FOV = 30 * PI / 180;
@@ -299,7 +299,7 @@ export function createViewer(host, opts = {}) {
   }
   function tint() {
     const dark = lum(scene.background) < 0.25;
-    for (const it of items) { it.sm.color.copy(shade(it.p.c, dark)); if (it.vc) it.vcM.color.copy(shade(it.vc, dark)); it.capMat.color.copy(shade(it.vc || it.p.c, dark && !S.photo)).multiplyScalar(0.92); if (S.photo) it.capMat.color.convertSRGBToLinear(); }
+    for (const it of items) { it.sm.color.copy(shade(it.p.c, dark)); if (it.vc) { it.vcM.color.copy(shade(it.vc, dark && !S.photo)); if (S.photo) it.vcM.color.convertSRGBToLinear(); } it.capMat.color.copy(shade(it.vc || it.p.c, dark && !S.photo)).multiplyScalar(0.92); if (S.photo) it.capMat.color.convertSRGBToLinear(); }
     dirty = true;
   }
 
@@ -343,7 +343,7 @@ export function createViewer(host, opts = {}) {
   function setInset(o = {}) { Object.assign(inset, { l: 0, r: 0, t: 0, b: 0 }, o); place(); }
   function place() {
     const w = host.clientWidth || 1, h = host.clientHeight || 1, asp = w / h;
-    const dir = new V3(0, 0, 1).applyQuaternion(cam.q), half = cam.dist * Math.tan(FOV / 2), R = cam.R * (1 + 1.3 * S.explode) * (posed() ? 2 : 1);     // exploded or posed parts reach further
+    const dir = new V3(0, 0, 1).applyQuaternion(cam.q), half = cam.dist * Math.tan(FOV / 2), R = cam.R * (1 + 1.3 * S.explode) * (posed() || nudged() ? 2 : 1);     // exploded, posed or nudged parts reach further
     camera = S.ortho ? ocam : pcam;
     // The target need not be the model's middle (turning and zooming about a point move it), so the clip planes are
     // set from the model's middle and radius at its own depth: zc.
@@ -500,7 +500,7 @@ export function createViewer(host, opts = {}) {
     // when its g group also has a part on that parent (FORMAT.md, Kinematics).
     const onBody = new Set(items.map((it) => it.p.g + '\n' + (it.body?.n ?? '')));
     for (const it of items) { const up = it.body?.parent; it.listedWith = up && it.p.g && onBody.has(it.p.g + '\n' + up.n) ? up : it.body; }
-    tint(); poseBodies();
+    label(items); tint(); poseBodies();
     root.updateMatrixWorld(true);
     const all = new THREE.Box3(); for (const it of items) { all.expandByPoint(it.lo); all.expandByPoint(it.hi); }
     if (all.isEmpty()) all.set(new V3(-1, -1, -1), new V3(1, 1, 1));
@@ -529,6 +529,7 @@ export function createViewer(host, opts = {}) {
     }
   }
   const posed = () => bodies.some((b) => b.joint && b.q !== (b.joint.home ?? 0));
+  const nudged = () => bodies.some((b) => b.N);
   function setJoint(name, q) {
     const b = typeof name === 'number' ? bodies.filter((x) => x.joint)[name] : bodies.find((x) => x.n === name || x.joint?.n === name);
     if (!b?.joint) return false;
@@ -546,11 +547,10 @@ export function createViewer(host, opts = {}) {
   }
 
   // ---- what presets and modules use (MODULES.md): parts by pattern, ghosts, colours by value, small extra movements, layers
-  const pathOf = (it) => (it.p.g ? it.p.g + '/' : '') + it.p.n;
   function match(pats) {
     if (pats === undefined || pats === null) return [];
     const list = [].concat(pats), nums = list.filter((x) => typeof x === 'number'), pat = list.filter((x) => typeof x === 'string'), hit = pat.length ? matching(pat) : null, set = new Set(nums);
-    return items.filter((it) => set.has(it.k) || (hit && hit(pathOf(it), it.label ? (it.p.g ? it.p.g + '/' : '') + it.label : ''))).map((it) => it.k);
+    return items.filter((it) => set.has(it.k) || (hit && hit(...namesOf(it)))).map((it) => it.k);
   }
   // everything `pats` names goes see-through except `except`; it replaces the ghosts there were
   function ghost(pats, op = 0.08, except) {
@@ -558,6 +558,9 @@ export function createViewer(host, opts = {}) {
     for (const it of items) it.gh = g.has(it.k) ? Math.max(0.005, +op || 0.08) : 0; apply(); drawMarks(); return [...g];
   }
   function unghost() { if (items.some((it) => it.gh)) { for (const it of items) it.gh = 0; apply(); drawMarks(); } }
+  // What a part is drawn in, the first that applies: a ghost of the pointer (Alt + wheel), a ghost (v.ghost), see-through (the
+  // reader's), a module's or preset's colour, a simulation result, the green of Changes, photo mode's material, its own.
+  // tint() gives every one of them its colour for this background and mode, so a theme switch or photo mode keeps them.
   // {part number or pattern: css colour}; null puts the parts' own colours back. bare: parts (numbers, patterns) drawn without
   // their dark edges, which on a thin wire are most of what you see
   function setPartColor(map, { bare: plain = [] } = {}) {
@@ -569,8 +572,9 @@ export function createViewer(host, opts = {}) {
   // {body name: Matrix4 or 16 numbers row by row}: moved a little more, in model coordinates at the pose of the file, after the
   // joint and before the bodies that hang from it (they come along). Replaces what was set; null: none.
   function setBodyNudge(map) {
+    const far = nudged();
     for (const b of bodies) { const m = map?.[b.n]; b.N = m ? (m.isMatrix4 ? m.clone() : new THREE.Matrix4().set(...m)) : null; }
-    const was = moving; moving = true; try { poseBodies(); apply(); } finally { moving = was; }
+    const was = moving; moving = true; try { poseBodies(); apply(); if (far !== nudged()) place(); } finally { moving = was; }
   }
   // extra things in the scene. on: a part number or a body name it moves with (then in the part's mesh coordinates, or in
   // model coordinates at the file's pose). remove() takes it out and frees its shapes and materials (keep: true: not).
@@ -585,7 +589,7 @@ export function createViewer(host, opts = {}) {
   }
   function clearLayers() { for (const o of [...layers.keys()]) { const { body, holder } = layers.get(o); holder.remove(o); if (body) layerRoot.remove(holder); layers.delete(o); } dirty = true; }
   // back to the model's own look: no colours, movements or layers of a module
-  function clearModuleLook(draw = true) { clearLayers(); if (!draw) return; for (const b of bodies) b.N = null; for (const it of items) it.vc = ''; tint(); poseBodies(); apply(); }
+  function clearModuleLook(draw = true) { clearLayers(); if (!draw) return; for (const b of bodies) b.N = null; for (const it of items) it.vc = ''; tint(); poseBodies(); apply(); place(); }
   // draw something without a module's colours, movements and layers, then put them back (the pictures in menus)
   function plainly(fn) {
     const c = items.map((it) => it.vc), n = bodies.map((b) => b.N), vis = [...layers.keys()].map((o) => [o, o.visible]);
@@ -596,7 +600,8 @@ export function createViewer(host, opts = {}) {
   const ticks = new Set(); let tickAt = 0, tickRaf = 0;
   function onFrame(fn) {
     ticks.add(fn);
-    const go = (t) => { tickRaf = 0; if (disposed || !ticks.size) return; const dt = Math.min(0.1, Math.max(0, (t - tickAt) / 1000)); tickAt = t; for (const f of [...ticks]) if (f(dt) === true) dirty = true; tickRaf = requestAnimationFrame(go); };
+    const go = (t) => { tickRaf = 0; if (disposed || !ticks.size) return; const dt = Math.min(0.1, Math.max(0, (t - tickAt) / 1000)), was = moving; tickAt = t; moving = true;      // as in setPose: the page leaves out what only a settled view needs
+      try { for (const f of [...ticks]) if (f(dt) === true) dirty = true; } finally { moving = was; } tickRaf = requestAnimationFrame(go); };
     if (!tickRaf) { tickAt = performance.now(); tickRaf = requestAnimationFrame(go); }
     return () => ticks.delete(fn);
   }
@@ -904,7 +909,7 @@ export function createViewer(host, opts = {}) {
   function compare(prev) {
     while (ghostRoot.children.length) ghostRoot.remove(ghostRoot.children[0]);
     for (const it of items) { it.mat = it.base; it.mesh.material = it.base; }
-    if (!prev) { dirty = true; return null; }
+    if (!prev) { apply(); return null; }
     const sig = (p) => p.h || JSON.stringify([p.m, p.x, p.c]);
     // parts are matched by their path in the tree; repeats of one path by their order
     const keyed = (parts) => { const seen = {}; return parts.map((p) => { const b = p.g + '/' + p.n; seen[b] = (seen[b] || 0) + 1; return [b + '#' + seen[b], p]; }); };

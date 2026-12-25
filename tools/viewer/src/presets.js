@@ -3,12 +3,12 @@
 // The reader's own views are savedviews.js.
 import { pinLayer } from './pins.js';
 
-export function mountPresets({ v, view, host, el, btn, ibtn, modules, motion, sync, say, pad, onChange }) {
+export function mountPresets({ v, view, host, el, btn, ibtn, modules, motion, views, quietly, sync, say, pad, onChange }) {
   let list = [], cur = null, home = null, glide = null;
   const pins = pinLayer(v, view, el);
-  const count = el('small'), name = el('b'), line = el('span', { class: 'cv-capsay' });
+  const count = el('small'), name = el('b'), line = el('span', { class: 'cv-capsay' }), skip = el('small', { class: 'cv-capskip', hidden: true });
   const back = ibtn('left', 'The one before', { label: 'Previous view', onclick: () => step(-1) }), next = ibtn('right', 'The next one', { label: 'Next view', onclick: () => step(1) });
-  const bar = el('div', { class: 'cv-cap', role: 'group', 'aria-label': 'Preset view', hidden: true }, back, el('div', { class: 'cv-captext', 'aria-live': 'polite' }, el('p', {}, name, count), line), next,
+  const bar = el('div', { class: 'cv-cap', role: 'group', 'aria-label': 'Preset view', hidden: true }, back, el('div', { class: 'cv-captext', 'aria-live': 'polite' }, el('p', {}, name, count), line, skip), next,
     btn('✕', 'Close: back to how it was', { label: 'Close the preset view', class: 'cv-x', 'data-key': 'Esc', onclick: () => close() }));
   view.append(bar);
   const tall = new ResizeObserver(() => { host.style.setProperty('--cv-caph', bar.hidden ? '0px' : bar.offsetHeight + 8 + 'px'); if (cur) room(); }); tall.observe(bar);
@@ -54,15 +54,16 @@ export function mountPresets({ v, view, host, el, btn, ibtn, modules, motion, sy
   async function open(id, { quick = false } = {}) {
     const p = list.find((x) => x.id === id); if (!p) { say(`This model has no preset view “${id}”`); return false; }
     motion?.stop(); if (v.under) v.setUnder(false); v.clearSelection();
-    if (!cur) home = modules?.before || v.getState();
+    if (!cur) home = modules?.before || views.now();
     const from = { q: v.cam.q.clone(), t: v.cam.target.clone(), d: v.cam.dist };
     if (modules?.current && modules.current !== p.module) modules.close(false);
     cur = p; bar.hidden = false; host.classList.add('cv-hascap');
     name.textContent = p.n; line.textContent = p.say || ''; count.textContent = `${list.indexOf(p) + 1} of ${list.length}`; back.hidden = next.hidden = count.hidden = list.length < 2;
     host.style.setProperty('--cv-caph', bar.offsetHeight + 8 + 'px'); room();
-    let warn = look(p);
-    if (p.module) { await modules.open(p.module, p.moduleState); if (cur !== p) return false; if (host.classList.contains('cv-modsheet')) modules.fold(true); warn = look(p); modules.before = home; }
+    let warn = quietly(() => look(p));
+    if (p.module) { await modules.open(p.module, p.moduleState); if (cur !== p) return false; if (host.classList.contains('cv-modsheet')) modules.fold(true); warn = quietly(() => look(p)); modules.before = home; }
     pins.set((p.pins || []).map((x) => { const k = x.on ? v.match(x.on)[0] : undefined; if (x.on && k === undefined) warn.push(`pins: “${x.on}”`); return { at: x.at, k, t: x.t, down: x.down }; }).filter((x) => x.at || x.k !== undefined));
+    const miss = [...new Set(warn)]; skip.textContent = miss.length ? `Skipped, not in this model: ${miss.slice(0, 3).join(', ')}${miss.length > 3 ? ` and ${miss.length - 3} more` : ''}` : ''; skip.hidden = !miss.length;
     arrows(p.arrows); if (warn.length) console.warn(`cadview: preset "${p.id}" names what this model does not have: ${[...new Set(warn)].join(', ')}`);
     if (!quick) travel(from); if (p.motion && motion) { const m = motion.motions.find((x) => x.n === p.motion); if (m) motion.play(m); }
     sync(); onChange(); return true;
@@ -71,7 +72,7 @@ export function mountPresets({ v, view, host, el, btn, ibtn, modules, motion, sy
   const room = () => pad({ cap: bar.hidden ? 0 : bar.offsetHeight + 14 });          // the caption covers the foot of the view: the model is centred above it
   function close(restore = true) {
     if (!cur) return; glide?.(); motion?.stop(); cur = null; bar.hidden = true; host.classList.remove('cv-hascap'); host.style.setProperty('--cv-caph', '0px'); pins.set([]); arrows([]); modules?.close(false); v.setPartColor(null); room();
-    if (restore && home) { v.setState(home); } home = null; sync(); onChange();
+    if (restore && home) quietly(() => views.put(home)); home = null; sync(); onChange();
   }
 
   // ---- the author's side: the view on screen as a preset, parts by pattern (whole groups as `group/*`)
@@ -96,5 +97,7 @@ export function mountPresets({ v, view, host, el, btn, ibtn, modules, motion, sy
     if (modules?.current) { p.module = modules.current; const st = modules.state(); if (Object.keys(st).length) p.moduleState = st; }
     return p;
   }
-  return { set(l) { list = (l || []).filter((p) => p && p.id && p.n); if (cur && !list.includes(cur)) { const same = list.find((p) => p.id === cur.id); if (same) { cur = null; open(same.id, { quick: true }); } else close(false); } }, get list() { return list; }, get active() { return cur?.id || null; }, get module() { return cur?.module || null; }, open, close, step, look, describe, patternsOf, pins };
+  // another version is loading: put the old one back, and open the same preset on the new one if it has it
+  let held = null; const hold = () => { if (cur) { held = cur.id; close(); } };
+  return { set(l) { list = (l || []).filter((p) => p && p.id && p.n); const id = held; held = null; if (id && list.some((p) => p.id === id)) open(id, { quick: true }); }, hold, get list() { return list; }, get active() { return cur?.id || null; }, get module() { return cur?.module || null; }, open, close, step, look, describe, patternsOf, pins };
 }

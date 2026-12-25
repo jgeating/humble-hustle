@@ -125,6 +125,9 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
   depths differ and the coat breaks up. Solid parts are drawn before all of it, so a new see-through material needs `renderOrder` above 22.
 - **A slow model opened in the top view (2026-12-25).** The empty viewer's camera went into the address after 0.4 s, and a model that
   took longer then opened on it. `saveHash` waits for a model and for the link's preset or module; check `slowStart`.
+- **What presets and modules hide got into the undo list, and part numbers changed under them (2026-12-25).** They show and hide through
+  `settled` (ui.js), and keep the reader's view by part name (`saved.now`), since another version numbers its parts differently.
+  `setModel` calls `hold` on both before the parts are replaced and `resume` after. Checks: `leavingRestores`, `otherVersion`.
 - **Stencil marks from a part without a cap** filled the next part's cut. `it.sb`, `it.sf` and `it.cap` are shown together or not at all.
 - **Panels move the middle of the view.** `v.setInset` (through `pad` in ui.js) shifts the camera's projection, so the middle of
   the canvas is not the middle of what you see: fit and zoom use `freeSize()` and `inset`, never `clientWidth / 2`.

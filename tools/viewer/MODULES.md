@@ -47,7 +47,7 @@ with it. `presets` and `studies` may also sit on the model above its versions, o
 ```
 
 Parts are named by pattern, `group/name` with `*`, so a preset survives a new version. A pattern that matches nothing is a
-warning when the file is written and a skipped line on screen, never a silent wrong view. `ghost` parts are see-through
+warning when the file is written and a line under the caption ("Skipped, not in this model: …"), never a silent wrong view. `ghost` parts are see-through
 except those `only` names. `module` opens that module with the preset, `moduleState` passes it its settings.
 
 | Field | Means |
@@ -81,8 +81,12 @@ Common header: `{ "format": "cvs", "module": "structures", "version": 1, "title"
 
 **Writing and reading one**: `cadview/cvs.py` (`Study`, `put`, `save`, `read`); in the browser `src/study.js`. References to
 arrays are `[offset, bytes, dtype, shape]`, dtype one of `f4 f8 i1 u1 i2 u2 i4 u4`; `put(a, quantize=16)` keeps decimals as
-whole numbers (half the size) and adds `[lo, hi]`; `array(ref)` gives the real values back either way. `solved.shape` starts
-with the version number the numbers were solved on (`"65"`, `"v65 clamps"`): the panel warns when it is not the one on screen.
+whole numbers (half the size) and adds `[lo, hi]`; `array(ref)` gives the real values back either way.
+
+**Which shape was solved.** `s.solved_on("arm.cvz", ["Motors/*", "Structure/*"])` writes the fingerprint (`h`) of each part the
+numbers depend on into `solved.parts`. The shell compares them with the model on screen and says which have changed since, for
+every module (`ctx.changedParts(study)` for your own use). Version numbers are not compared: a new version may leave a part as it
+was. Without `solved.parts` the panel's foot says it cannot tell. `solved.shape` is only words for the reader.
 
 ## Try it
 
@@ -90,8 +94,10 @@ with the version number the numbers were solved on (`"65"`, `"v65 clamps"`): the
 cd tools/viewer && npm ci && npm run build            # then again after each change (npm run watch: no stamp, for quick work)
 python -m http.server 8780 -d .                       # http://127.0.0.1:8780/index.html?src=examples/arm-demo.json
 python examples/arm_demo.py                           # rewrites the example: model, presets, two tiny studies (needs build123d)
-npm run check -- --only explain                       # the module and preset checks alone, in real Chrome
+npm run check -- --only explain                       # the module and preset checks alone, in real Chrome; a new module adds its own
 ```
+
+`python -m cadview page OUT arm.cvz` takes `arm.presets.json` and `arm.<module>.cvs` along when they lie beside the model.
 
 Straight to one: `…?src=examples/arm-demo.json#module=structures`, `#preset=elbow-clamps`. A model without an index:
 `index.html?src=arm.cvz&presets=arm.presets.json&studies=structures:arm.structures.cvs,thermals:arm.thermals.cvs`.
@@ -154,6 +160,20 @@ v.items[k] // { p: { n, g, c }, body, g: { geom }, center, holder }   v.bodies, 
   `new THREE.Mesh(v.items[k].g.geom, material)` lies exactly on it. Give materials `clippingPlanes: [v.clip]` to be cut by sections.
   Only what `src/three.js` exports is in the bundle: add what you need there.
 - Shared looks for panels: `cvm-say` (the one sentence), `cvm-row` (name and value), `cvm-check`, `cvm-list`, `cvm-chips`, `h4`.
+- **Part names.** `group/name` is not unique. A pattern without a number means every part of that name; `Screws/M3 <2>` is the
+  second, as the parts list numbers them. One function decides, `namesOf` in `src/match.js` (saved views use the same `keyOf`).
+- **What a part is drawn in**, the first that applies: the pointer's ghost (Alt + wheel), `v.ghost`, the reader's see-through, your
+  colour, a stress result, the green of Changes, photo mode, its own. A theme switch and photo mode keep your colours.
+- **Per frame:** do it inside `ctx.onFrame`. Changes made there count as moving, as `setPose` does, so the address, undo list and
+  menus are left alone. On clicks and sliders use `quietly` for what you show and hide.
+- **`ghost` is not the reader's see-through** (`it.see`): it is kept apart (`it.gh`). It is part of links and saved views, not of undo.
+- **Stress results** stay the ones in the model file (`results`, FORMAT.md): read `v.model.results`, show one with `v.setResult(i)`.
+  Their own panel hides while a module is open, and none is shown until you set one.
+- **Opening** stops a playing motion. **Another version** under an open module: it opens again with its `state()` if that version has
+  the study, else it closes and the reader's view comes back. `close()` is called in between: hold no part numbers across it.
+- **Room on screen:** top left the parts, bottom middle the play bar, results scale and a preset's caption, bottom right measuring
+  and upside down. The panel has the right column (the foot on a phone) and moves the rest aside. One button, Explain, for all.
+- **Public widgets** (`ui="min"`) have no modules and no Explain menu; `preset="<id>"` on the tag shows one preset with its caption.
 - Do not write to `it.mesh.material`, `it.on` of parts you do not own, or the DOM outside `panel`.
 
 ## Wiring (`wiring`)
