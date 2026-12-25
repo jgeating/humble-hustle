@@ -777,7 +777,7 @@ export function mountApp(host, o = {}) {
   // ---- view links: the view goes in the address bar (#view=...), so a link opens the same view
   let hashTimer = 0, restoring = false;
   function saveHash() {
-    if (!o.hash || restoring) return; clearTimeout(hashTimer);
+    if (!o.hash || restoring || !v.model || asked) return; clearTimeout(hashTimer);        // no model yet, or a link not opened yet: nothing of the reader's to keep
     hashTimer = setTimeout(() => {
       const s = v.getState(), p = new URLSearchParams(location.hash.slice(1));
       p.set('view', btoa(JSON.stringify(s)).replace(/=+$/, '')); for (const k of ['preset', 'module', 'ms']) p.delete(k);
