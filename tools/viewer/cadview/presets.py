@@ -20,7 +20,7 @@ from pathlib import Path
 from .cvz import decode
 
 FIELDS = {"id", "n", "group", "say", "only", "hide", "ghost", "ghostTo", "cam", "section", "pose", "explode", "motion", "pins",
-          "module", "moduleState", "ortho", "result"}
+          "module", "moduleState", "ortho", "result", "color", "arrows"}
 CAM = {"from", "up", "fit", "zoom", "shift", "at", "span"}
 
 
@@ -100,6 +100,7 @@ def check(presets: list, model=None) -> list[str]:
             continue
         for k, v in lists.items():
             out += [f"{who}: {k}: {x!r} matches nothing" for x in v if not match(head, x.removeprefix("!"))]
+        out += [f"{who}: color: {x!r} matches nothing" for x in p.get("color") or {} if not match(head, x)]
         joints = {}
         for b in head.get("bodies") or []:
             if b.get("joint"):
@@ -110,6 +111,13 @@ def check(presets: list, model=None) -> list[str]:
                 out.append(f"{who}: pose: no joint {n!r}")
             elif not joints[n].get("lo", -180) <= q <= joints[n].get("hi", 180):
                 raise ValueError(f"{who}: pose: {n!r} at {q:g} is past its limits, {joints[n].get('lo', -180):g} to {joints[n].get('hi', 180):g}")
+        for a in p.get("arrows") or []:
+            if len(a.get("path") or []) < 2:
+                raise ValueError(f"{who}: an arrow needs a `path` of two points or more")
+            for q in a["path"]:
+                _vec(q, f"{who}: arrow path")
+            if a.get("on") and a["on"] not in [b["n"] for b in head.get("bodies") or []]:
+                out.append(f"{who}: arrow on {a['on']!r}: no such body")
         if p.get("motion") and p["motion"] not in [m["n"] for m in head.get("motions") or []]:
             out.append(f"{who}: no motion {p['motion']!r} in the file")
         for x in p.get("pins") or []:

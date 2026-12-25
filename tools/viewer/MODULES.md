@@ -50,6 +50,29 @@ Parts are named by pattern, `group/name` with `*`, so a preset survives a new ve
 warning when the file is written and a skipped line on screen, never a silent wrong view. `ghost` parts are see-through
 except those `only` names. `module` opens that module with the preset, `moduleState` passes it its settings.
 
+| Field | Means |
+|---|---|
+| `only` | the solid parts; without `ghost`, everything else is hidden |
+| `ghost`, `ghostTo` | see-through, and how strongly (0.05 to 0.15 reads well) |
+| `hide` | hidden, whatever the others say |
+| `cam` | `from` a direction, with `fit` (patterns), `zoom` (above 1: closer), `shift` ([right, up] in parts of the view); or `at` a point with `span`, how much of the model shows across the shorter side |
+| `color` | `{ pattern: css }`, when two parts of one colour have to be told apart |
+| `arrows` | `[{ "path": [[x, y, z], ...], "on": "body", "c": css, "r": radius }]`: air, a load, a movement |
+| `pins` | words with a line to a point `at`, or to the middle of the part `on` names |
+| `pose`, `motion`, `explode`, `section`, `ortho` | as in the viewer; `motion` starts it by name |
+
+**Writing one.** In internal mode: set the view up by hand, Explain, "+ Copy this view as a preset", fill in the words, paste the
+text in the presets file. From a script: `cadview/presets.py` `write()`. Check either with `python -m cadview presets arm.cvz
+arm.presets.json`. Then **look at each one**: the point has to be clear with the caption covered. What worked on a real arm:
+
+- One point each. If the caption needs "and", make two.
+- Wires, seals and anything inside a joint: a `section` through the axis, seen square on, beats any see-through angle.
+- Contact (a stop, a clamp): pose the joint at the contact, `color` the two sides, fit on them, ghost the rest at 0.1.
+- A whole route (wires, air): everything ghosted at 0.07 and the camera a little above.
+- Two or three `pins`, a word or two each, only on what the sentence names.
+- Link to one: `#preset=<id>` (or `?preset=<id>`, also as `preset="…"` on `<cad-view>`); from a page round a frame, the message
+  `{ cadview: { do: 'preset', arg: '<id>' } }`, `do: 'module'` likewise; the viewer answers with `explain-ready` and `explain` events.
+
 ## Study file (.cvs)
 
 Same container as `.cvz`: `CVS1`, header length, JSON header, binary arrays addressed `[offset, bytes, dtype, shape]`.
@@ -115,6 +138,7 @@ export default {
 v.match(patterns)                     // part numbers; `group/name`, *, capitals ignored, '!pattern' takes out
 v.ghost(patterns, 0.08, except)       // faint glass, one coat however many parts; replaces the last ghosting. v.unghost()
 v.setPartColor({ 'Motors/*': '#c33', 12: '#36c' })     // by pattern or part number, replaces the last; null: their own
+                                      // a second argument { bare: patterns }: those without dark edges (thin wires)
 v.setBodyNudge({ 'Upper arm': matrix })                // Matrix4 or 16 numbers row by row; replaces the last; null: none
 v.addLayer(object3d, { on: partNumber | 'body' })      // -> remove(), which frees it ({ keep: true }: not)
 v.onFrame((dt) => true)               // -> remove(); dt in seconds; return true to draw the view again
@@ -135,7 +159,7 @@ v.items[k] // { p: { n, g, c }, body, g: { geom }, center, holder }   v.bodies, 
 ## Wiring (`wiring`)
 
 No study. Which parts are wires, plugs and clamps comes from the names of their groups (cable, wire, wiring, harness, connector;
-cable clamp, strain relief, grommet), or is said in the index entry, the presets file or the header; every field is optional:
+cable clamp, strain relief, grommet; saddles and ties inside a wiring group count as clamps), or is said in the index entry, the presets file or the header; every field is optional:
 
 ```json
 "wiring": { "wires": ["Cables/*"], "plugs": ["Cables/*plug*"], "clamps": ["Cable clamps/*"],
@@ -175,12 +199,18 @@ s.save("arm.thermals.cvs")
 ```
 
 `examples/arm_demo.py` `thermal_example` is the smallest working one. Header fields: `joints`, `poses`, `load`, `room`, `air`
-(streams quantised, one time, temperature and speed per point), `skin`, `cut`, `help` (one change at a time: `rows` of `n`,
-`min`, `kind` `change` or `unknown`, `how`), `model` and `shape_note` (one line each: how it was worked out, what shape), `check`.
+(streams quantised, one time, temperature and speed per point; `notes`, `about` for the caption, `warmest` fan), `skin`, `cut` (with
+`labels`), `help` (one change at a time: `rows` of `n`, `min`, `lo`, `hi`, `kind` `change`, `ask` or `unknown`, `how`), `numbers`
+(`updated`, `shape`), `after`, `model` and `shape_note` (one line each), `check`. A joint with `compare: false` had its heat assumed and is
+left out of the cooling comparison. `solved.parts` names the solved shape by its parts' fingerprints, `{"group/name": h}` (a repeated
+name gets `<2>`, `<3>`): the page counts how many parts on screen are unchanged since.
 
 **What keeps it honest**
 
-- Every joint carries best, likely and worst; the writer refuses a study without them. A joint whose load nobody worked out
+- The view itself carries a caption, "Calculated, not measured" and the conditions, so a screenshot cannot lose it.
+- Colour is the share of a limit used, (T − room) / (limit − room), the worse of copper and housing, and the row names which.
+- "For good" is heat only: the torque stands beside it with its share of the maker's rating.
+- Every joint carries best, likely and worst; the writer refuses a study without them. Minutes never stand without their range. A joint whose load nobody worked out
   has `heat: {"fixed": W}` and a note, shows "load not worked out", and never sets the limit. One with no data is hatched.
 - `check` holds the Python answers; `tests/thermals.test.mjs` holds the browser to them, and to made = to the air + stored.
 - The air is drawn only in the pose it was solved in: leaving the first page puts the model back in it. Other poses
@@ -189,6 +219,8 @@ s.save("arm.thermals.cvs")
 
 **Learned while building it**
 
+- A run's heat is an input, not a finding: check it against the load. One joint was given three times what it makes, and looked hot.
+- When a pose changes, leave the base's own parts out of the load: 0.8 kg wrongly raised with the arm cost ten minutes of a worst case.
 - The level cut explains more than the streams: neighbours' warm exhaust reaching the next fan is plain in it at once.
 - Streams: keep only points a straight line cannot replace (0.5 mm or 0.4 °C). 520 streams fit in about 0.2 MB.
 - Bright dashes run at the solved speed on the graphics card, one number changes per frame. Do not move points in JavaScript.

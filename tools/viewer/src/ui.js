@@ -354,7 +354,7 @@ export function mountApp(host, o = {}) {
   v.on('change', () => notes?.place());
 
   // ---- Explain (MODULES.md): modules, one at a time, each with its panel; and presets, views the author ships with the model
-  const pads = { r: 0, mod: 0, cap: 0 }, pad = (x) => { Object.assign(pads, x); const i = v.inset, b = pads.mod + pads.cap; if (i.r !== pads.r || i.b !== b) v.setInset({ r: pads.r, b }); };
+  const pads = { r: 0, mod: 0, cap: 0 }, pad = (x) => { Object.assign(pads, x); const i = v.inset, b = pads.mod + pads.cap, t = pads.r || b ? bar.offsetTop + bar.offsetHeight + 4 : 0; if (i.r !== pads.r || i.b !== b || i.t !== t) v.setInset({ r: pads.r, b, t }); };
   let sidecar = null, sideFor = null, exImg = new Map(), exFor = null;        // sidecar: the presets file of the model on screen, { presets, wiring, … }
   const verEntry = () => (index && entry ? (entry.versions || []).find((x) => x.v === doc?.v) : null);
   // presets and studies: the version's entry in the index, else the model's, else the file's own header, else the page's options
@@ -367,7 +367,7 @@ export function mountApp(host, o = {}) {
   }
   const explainChanged = () => { if (!B.explain && ui !== 'min') return; const on = modules?.current || presets?.active; B.explain?.firstChild.classList.toggle('on', !!on); saveHash(); post({ event: 'explain', module: modules?.current || null, preset: presets?.active || null }); };
   const leave = () => { if (presets?.active) presets.close(); else modules?.close(); };
-  const modules = ui === 'full' ? mountModules({ v, view, host, el, btn, source: explainSource, sync: () => { sync(); drawResults(); }, quietly: (f) => quietly(f), say: (...a) => flash(...a), stopMotion: () => motion?.stop(), pad, leave, onChange: explainChanged }) : null;
+  const modules = ui === 'full' ? mountModules({ v, view, host, el, btn, source: explainSource, sync: () => { sync(); drawResults(); }, quietly: (f) => quietly(f), say: (...a) => flash(...a), stopMotion: () => motion?.stop(), pad, leave, makeRoom: (id) => { if (presets.active && presets.module !== id) presets.close(); }, onChange: explainChanged }) : null;
   const presets = interactive ? mountPresets({ v, view, host, el, btn, ibtn, modules, motion, sync: () => { sync(); drawResults(); }, say: (...a) => flash(...a), pad, onChange: explainChanged }) : null;
   // a model is on screen: fetch its presets, then open what the link asks for
   let asked = null;

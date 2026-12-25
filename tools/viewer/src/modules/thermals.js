@@ -1,7 +1,7 @@
 // Thermals (MODULES.md): what stops the machine from holding more, or for longer. Three pages: what stops it (every joint
 // against its limit, at any load, pose and moment), the air, and the cooling. The model is thermalmodel.js, what is drawn
 // in the scene thermalair.js; every name and number comes from the study (cadview/thermals.py writes it).
-import { all, at, near, mins, forGood } from './thermalmodel.js';
+import { all, at, near, mins, forGood, torqueOf } from './thermalmodel.js';
 import { streams, slice, skin, fly, ramp, css, gradient } from './thermalair.js';
 
 const icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 9.4V3.2a1.8 1.8 0 0 1 3.6 0v6.2a3.2 3.2 0 1 1-3.6 0z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="12" r="1.5" fill="currentColor"/><path d="M8 6v5" stroke="currentColor" stroke-width="1.4"/></svg>';
@@ -15,11 +15,12 @@ export default {
   css: `.cvm-panel[data-id="thermals"] { width: 384px; } .cv-modsheet .cvm-panel[data-id="thermals"] { width: auto; max-height: 52%; }
   .cvt-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 2px; padding: 2px; border-radius: 9px; background: var(--cv-soft); } .cv .cvt-seg button { background: none; border-color: transparent; padding: 7px 4px; }
   .cv .cvt-seg button[aria-pressed="true"] { background: var(--cv-panel); color: var(--cv-ink); border-color: var(--cv-line); font-weight: 650; }
+  .cvt-cap { position: absolute; left: 86px; right: calc(64px + var(--cv-modw)); bottom: calc(14px + var(--cv-modh) + var(--cv-caph)); z-index: 2; text-align: center; pointer-events: none; font-size: 12.5px; line-height: 1.35; color: var(--cv-muted); } .cvt-cap b { color: var(--cv-ink); font-weight: 650; }
   .cvt { display: grid; gap: 10px; } .cvt .cvm-say { font-size: 16px; line-height: 1.35; font-weight: 560; min-height: 0; } .cvt small, .cvt-dim { color: var(--cv-muted); font-size: 11.5px; }
   .cvt-head, .cvt-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } .cvt-head { color: var(--cv-muted); font-size: 11.5px; padding: 0 8px; margin-bottom: -6px; }
   .cvt-rows { display: grid; gap: 1px; } .cv .cvt-row { display: grid; gap: 4px; width: 100%; text-align: left; white-space: normal; background: none; border: 1.5px solid transparent; border-radius: 9px; padding: 5px 7px 6px; font-weight: 400; line-height: 1.25; }
   .cv .cvt-row:hover { background: var(--cv-soft); } .cv .cvt-row.lead { border-color: var(--hot); background: color-mix(in srgb, var(--hot) 8%, transparent); }
-  .cvt-row .top { display: flex; align-items: baseline; gap: 7px; } .cvt-row .top b { font-size: 13px; font-weight: 620; } .cvt-row .top small { flex: 1; } .cvt-row .top span { font-weight: 620; } .cvt-row .top span.dim { font-weight: 400; color: var(--cv-muted); font-size: 12px; }
+  .cvt-row .top { display: flex; align-items: baseline; gap: 7px; } .cvt-row .top b { font-size: 13px; font-weight: 620; } .cvt-row .top small { flex: 1; white-space: nowrap; } .cvt-row .top span { font-weight: 620; } .cvt-row .top span.dim { font-weight: 400; color: var(--cv-muted); font-size: 12px; }
   .cvt-bar { position: relative; height: 9px; border-radius: 3px; background: color-mix(in srgb, var(--cv-muted) 18%, transparent); overflow: visible; } .cvt-bar i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 3px; } .cvt-bar u { position: absolute; top: 3.5px; height: 2px; background: var(--cv-ink); opacity: .75; }
   .cvt-bar i + i { border-radius: 0 3px 3px 0; } .cvt-bar.none { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--cv-muted) 30%, transparent) 0 3px, transparent 3px 7px); } .cvt-bars small { display: block; margin-top: 2px; }
   .cvt-key { display: flex; gap: 12px; flex-wrap: wrap; color: var(--cv-muted); font-size: 11.5px; } .cvt-key i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
@@ -27,7 +28,7 @@ export default {
   .cvt-chart { display: block; width: 100%; touch-action: none; cursor: ew-resize; } .cvt-chart text { font: 11px var(--cv-f); fill: var(--cv-muted); } .cvt-chart .strong { fill: var(--cv-ink); font-weight: 620; }
   .cvt-scale { display: grid; gap: 3px; } .cvt-scale i { height: 8px; border-radius: 3px; } .cvt-scale div { display: flex; justify-content: space-between; font-size: 11.5px; color: var(--cv-muted); }
   .cv .cvt-line { display: grid; grid-template-columns: 116px 1fr; gap: 3px 10px; align-items: center; width: 100%; text-align: left; white-space: normal; font-weight: 400; background: none; border-color: transparent; padding: 5px 7px; line-height: 1.25; } .cv button.cvt-line:hover { background: var(--cv-soft); } .cv .cvt-line[aria-pressed="true"] { background: var(--cv-soft); border-color: var(--cv-muted); color: var(--cv-ink); }
-  .cvt-line b { font-weight: 600; font-size: 12.5px; } .cvt-line svg { width: 100%; display: block; overflow: visible; } .cvt-line svg text { font: 600 11.5px var(--cv-f); fill: var(--cv-ink); } .cvt-line svg text.dim { font-weight: 400; fill: var(--cv-muted); }`,
+  .cvt-line b { font-weight: 600; font-size: 12.5px; } .cvt-line svg { width: 100%; display: block; overflow: visible; } .cvt-line svg text { font: 600 11.5px var(--cv-f); fill: var(--cv-ink); } .cvt-line svg .dim { font-weight: 400; fill: var(--cv-muted); }`,
 
   open(ctx, study, state) {
     const { el, btn, panel, v } = ctx, H = study.header, load = H.load;
@@ -37,21 +38,23 @@ export default {
     if (s.pages.some(([k]) => k === state.page)) s.page = state.page;
     s.motors = [...new Set(H.joints.flatMap((j) => v.match(j.parts || [])))];
     if (s.pages.length > 1) panel.append(s.nav = el('div', { class: 'cvt-seg', role: 'group', 'aria-label': 'Page' }, ...s.pages.map(([k, n]) => btn(n, null, { 'data-k': k, onclick: () => { s.page = k; page(); } }))));
-    panel.append(s.box = el('div', { class: 'cvt' })); if (s.still) s.run = false;
+    panel.append(s.box = el('div', { class: 'cvt' })); (v.canvas.parentNode || v.host).append(s.cap = el('div', { class: 'cvt-cap' }));      // on the view itself, so a screenshot carries it if (s.still) s.run = false;
     ctx.onTheme(() => { if (s) page(true); }); ctx.onFrame(frame); s.dark = () => ctx.theme() === 'dark'; solve(); page('open');
   },
-  close() { s = null; },
+  close() { s?.cap.remove(); s = null; },
   state() { if (!s) return {}; const o = { page: s.page, load: s.load, pose: s.pose }; if (s.page === 'limit' && s.t !== null) o.t = R(s.t); if (s.page === 'air') Object.assign(o, { colour: s.colour, back: s.back, cut: s.cut }, s.fan !== null ? { fan: s.fan } : {}); if (s.page === 'cool') o.by = s.by; return o; },
   tap(ref) { if (!s || !ref) return false; const j = s.H.joints.find((x) => s.ctx.v.match(x.parts || []).includes(ref.k)); if (j) go(j); return !!j; },
   hint(ref) { const j = s && s.H.joints.find((x) => s.ctx.v.match(x.parts || []).includes(ref.k)); return j ? `${j.n} motor · click to look closer` : ''; },
 };
 
 // ---- shared
-const heat = (f) => css(ramp('heat', s.dark(), f)), airC = (t) => css(ramp('temp', s.dark(), t)), num = (x, d = 0) => (+x.toFixed(d)).toString(), tight = (t) => t.replace(/(\d) (°C|W|m³\/h|min|%)/g, '$1\u00a0$2'), poseOf = () => s.H.poses.find((p) => p.id === s.pose);
+const heat = (f) => css(ramp('heat', s.dark(), f)), airC = (t) => css(ramp('temp', s.dark(), t)), num = (x, d = 0) => (+x.toFixed(d)).toString(), nm = (x) => num(x, x < 20 ? 1 : 0), tight = (t) => t.replace(/(\d) (°C|W|m³\/h|min|%)/g, '$1\u00a0$2'), poseOf = () => s.H.poses.find((p) => p.id === s.pose);
 // which of winding and housing is nearer to its own limit, and how warm it is
-const worst = (j, x) => { const w = (x.winding - s.H.room) / (j.limits[0] - s.H.room) >= (x.housing - s.H.room) / (j.limits[1] - s.H.room); return { wind: w, name: w ? 'winding' : 'housing', c: w ? x.winding : x.housing, lim: j.limits[w ? 0 : 1] }; };
+const worst = (j, x) => { const w = (x.winding - s.H.room) / (j.limits[0] - s.H.room) >= (x.housing - s.H.room) / (j.limits[1] - s.H.room); return { wind: w, name: w ? 'copper' : 'housing', c: w ? x.winding : x.housing, lim: j.limits[w ? 0 : 1] }; };
 // what the machine holds for ever in this pose: every joint with a known load must hold it. [worst, likely, best]
 function good() { return (s.goods ||= {})[s.pose] ||= ['worst', 'likely', 'best'].map((kase) => Math.min(...s.H.joints.filter((j) => j.torque?.[s.pose]).map((j) => forGood(j, { pose: s.pose, kase, room: s.H.room })))); }
+// heat is not the only limit: the torque the maker rates the motor for, beside what it could hold on heat
+function rating(load) { const t = s.H.joints.filter((j) => j.torque?.[s.pose] && j.rated).map((j) => ({ j, q: torqueOf(j, s.pose, load) })).sort((a, b) => b.q / b.j.rated - a.q / a.j.rated)[0]; return t ? ` That is ${nm(t.q)} N·m at the ${t.j.n.toLowerCase()}; the maker rates it for ${t.j.rated} N·m.` : ''; }
 const span = (a, b) => (a === null && b === null ? '' : a !== null && b !== null ? (mins(a) === mins(b) ? '' : `${mins(a)} to ${mins(b)}`) : `at least ${mins(a ?? b)}`);
 function solve() {
   const first = all(s.H, s.pose, s.load, 600), m = first.lead?.likely.min ?? null; s.end = clamp(m === null ? 60 : Math.ceil(m * 1.6 / 10) * 10, 20, 240) * 60;
@@ -76,11 +79,16 @@ function go(j) {
   const { v } = s.ctx, back = s.joint === j.id; s.joint = back ? null : j.id; const ks = v.match(j.parts || []); s.off?.();
   const near = back ? null : v.items.filter((it) => ks.some((k) => v.items[k].p.g.split('/').pop() === it.p.g.split('/').pop())).map((it) => it.k).filter((k) => ks.includes(k)); s.off = fly(v, () => { v.fit(near); if (near) { v.cam.dist *= 2.1; v.place(); } }, s.still); paint();
 }
+// what every picture from this module must say about itself
+function caption() {
+  const { H } = s, { el } = s.ctx, w = s.page === 'limit' ? `from cold, ${poseOf().say || poseOf().n.toLowerCase()}, ${s.load ? `${num(s.load, 1)} ${H.load.unit}${H.load.with ? ` ${H.load.with}` : ''}` : 'no load'}, room ${H.room} °C${poseOf().solved === false ? '; cooling solved straight out only' : ''}` : s.page === 'air' ? H.air.about : H.skin?.about; s.cap.textContent = '';
+  s.cap.append(el('b', { text: H.known === 'measured' ? 'Measured' : 'Calculated, not measured' }), w ? ` · ${w}` : '');
+}
 function paint() {
   const { ctx, H, r } = s, { v } = ctx, col = {}, keep = [];
   for (const row of r.rows) for (const p of row.j.parts || []) { const n = row.likely ? near(row.j, now(row), H.room) : null; col[p] = n === null || s.page === 'air' ? (s.dark() ? '#59625f' : '#b9c0be') : heat(n); keep.push(p); }
   const skinOn = s.page === 'cool' && H.skin; ctx.quietly(() => { v.setPartColor(skinOn ? null : col); v.ghost(['*'], s.page === 'air' ? 0.05 : 0.07, skinOn ? [] : keep); });
-  if (s.page === 'limit') pins();
+  if (s.page === 'limit') pins(); caption();
 }
 
 // ---- page 1: what stops it
@@ -88,14 +96,14 @@ function limitPage() {
   const { el, btn } = s.ctx, { H } = s, L = H.load; s.rows = new Map();
   const range = el('input', { type: 'range', min: 0, max: L.max, step: L.step || 0.1, value: s.load, 'aria-label': 'Load held', oninput: (e) => { s.load = +e.target.value; s.follow = true; s.playing = false; solve(); update(); } });
   s.box.append(s.say = el('p', { class: 'cvm-say', 'aria-live': 'polite' }),
-    el('div', { class: 'cvt-set' }, el('span', { text: 'Load' }), range, s.loadOut = el('output')), s.goodOut = el('small', { style: 'margin-top:-6px' }),
+    el('div', { class: 'cvt-set' }, el('span', { text: 'Load', 'data-tip': L.with ? `${L.with[0].toUpperCase()}${L.with.slice(1)}` : null }), range, s.loadOut = el('output')), s.goodOut = el('small', { style: 'margin-top:-6px' }),
     H.poses.length > 1 ? s.poses = el('div', { class: 'cvt-seg', role: 'group', 'aria-label': 'Pose' }, ...H.poses.map((p) => btn(p.n, p.solved ? 'The airflow was solved in this pose' : 'Same cooling assumed; only the load on the joints changes', { 'data-k': p.id, onclick: () => { s.pose = p.id; s.follow = true; s.playing = false; solve(); setPose(); update(); s.off?.(); s.off = fly(s.ctx.v, () => s.ctx.v.fit(), s.still); } }))) : '',
-    el('div', { class: 'cvt-head' }, el('span', { text: 'How close to its limit' }), el('span', { class: 'cvt-key', style: 'gap:9px' }, el('span', {}, el('i', { style: `background:${blue()}` }), 'heat to the air'), el('span', {}, el('i', { style: `background:${heat(0.62)}` }), 'stays in'))),
+    el('div', { class: 'cvt-head' }, el('span', { text: 'How much of its limit is used' }), el('span', { class: 'cvt-key', style: 'gap:9px' }, el('span', {}, el('i', { style: `background:${blue()}` }), 'heat to the air'), el('span', {}, el('i', { style: `background:${heat(0.62)}` }), 'stays in'))),
     el('div', { class: 'cvt-rows' }, ...H.joints.map((j) => { const d = el('button', { type: 'button', class: 'cvt-row', 'data-tip': j.note || 'Click to look closer; again to go back', onclick: () => go(j) }); s.rows.set(j.id, d); return d; })),
     s.chart = svg('svg', { class: 'cvt-chart', viewBox: '0 0 352 128', role: 'img' }),
     el('div', { class: 'cvt-set' }, s.play = btn('', 'Watch it warm up from cold', { label: 'Play from cold', onclick: () => { if (s.playing) s.playing = false; else { s.playing = true; if (s.t >= Math.min(s.stop, s.end) - 1) s.t = 0; } tick(); } }),
       s.scrub = el('input', { type: 'range', min: 0, max: 1000, 'aria-label': 'Time since cold', oninput: (e) => seek(e.target.value / 1000 * s.end) }), s.clock = el('output')),
-    H.model ? el('small', { text: H.model }) : '');
+    ...[H.after, H.model].filter(Boolean).map((t) => el('small', { text: t })), about());
   const drag = (e) => { const b = s.chart.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 352; seek((x - 30) / 314 * s.end); };
   s.chart.onpointerdown = (e) => { s.chart.setPointerCapture(e.pointerId); drag(e); }; s.chart.onpointermove = (e) => { if (e.buttons) drag(e); }; update();
 }
@@ -103,25 +111,25 @@ function seek(t) { s.t = clamp(t, 0, Math.min(s.stop, s.end)); s.follow = s.t >=
 function sentence() {
   const { H, r } = s, L = r.lead, load = s.load ? `${num(s.load, 1)} ${H.load.unit}` : 'its own weight', where = poseOf().say || poseOf().n.toLowerCase(); if (!L) return H.say;
   const [a, b] = [L.worst.min, L.best.min], n = L.j.n.toLowerCase(), about = span(a, b);
-  if (L.likely.min === null) { return `It holds ${load} ${where} for good${a !== null ? `, though in the worst case only ${mins(a)} minutes` : ''}. The ${n} motor comes nearest its limit.`; }
+  if (L.likely.min === null) { return `It holds ${load} ${where} for good on heat alone${a !== null ? `, though in the worst case only ${mins(a)} minutes` : ''}. The ${n} motor comes nearest its limit.`; }
   return `The ${n} motor sets the limit: ${load} ${where} for ${L.likely.min >= 50 ? `about an hour or more${a !== null && a < 50 ? `, or ${mins(a)} minutes at worst` : ''}` : `about ${mins(L.likely.min)} minutes${about ? ` (${about})` : ''}`}.`;
 }
 function update() {
-  const { H } = s; s.say.textContent = sentence(); s.loadOut.textContent = `${num(s.load, 1)} ${H.load.unit}`; const g = good(); s.goodOut.textContent = Number.isFinite(g[1]) ? `For good in this pose: about ${num(g[1], 1)} ${H.load.unit} (${num(g[0], 1)} to ${num(g[2], 1)}).` : ''; for (const b of s.poses?.children || []) b.setAttribute('aria-pressed', String(b.dataset.k === s.pose)); drawChart(); tick(); s.ctx.changed();
+  const { H } = s; s.say.textContent = sentence(); s.loadOut.textContent = `${num(s.load, 1)} ${H.load.unit}`; const g = good(); s.goodOut.textContent = Number.isFinite(g[1]) ? `For good, on heat alone: about ${num(g[1], 1)} ${H.load.unit} (${num(g[0], 1)} to ${num(g[2], 1)}).${rating(g[1])}` : ''; for (const b of s.poses?.children || []) b.setAttribute('aria-pressed', String(b.dataset.k === s.pose)); drawChart(); tick(); s.ctx.changed();
 }
-function verdict(row) { const r = row.likely; if (!r) return ['not simulated', 1]; if (r.torque === null) return ['load not worked out', 1]; if (r.min === null) return [row.worst.min === null ? 'for good' : `for good; worst case ${mins(row.worst.min)} min`, 0]; return [r.min >= 50 ? 'an hour or more' : `${mins(r.min)} min (${span(row.worst.min, row.best.min) || mins(r.min)})`, 0]; }
+function verdict(row) { const r = row.likely; if (!r) return ['not simulated', 1]; if (r.torque === null) return ['load not worked out', 1]; if (r.min === null) return [row.worst.min === null ? 'for good (heat)' : `${mins(row.worst.min)} min or more`, 0]; return [r.min >= 50 ? 'an hour or more' : `${mins(r.min)} min (${span(row.worst.min, row.best.min) || mins(r.min)})`, 0]; }
 function tick() {
   const { H, r } = s, { el } = s.ctx, top = Math.max(60, ...r.rows.filter((x) => x.likely).map((x) => x.likely.end.made + 5)), dark = s.dark();
   for (const row of r.rows) {
     const j = row.j, d = s.rows.get(j.id), [say, dim] = verdict(row), lead = row === r.lead; d.classList.toggle('lead', lead); d.style.setProperty('--hot', heat(1)); d.textContent = '';
-    d.append(el('div', { class: 'top' }, el('b', { text: j.n }), el('small', { text: row.likely && row.likely.torque !== null ? `${R(row.likely.torque / j.rated * 100)} % of rated` : '' }), el('span', { class: dim ? 'dim' : '', text: say })));
+    d.append(el('div', { class: 'top' }, el('b', { text: j.n }), el('small', { text: row.likely && row.likely.torque !== null ? `${nm(row.likely.torque)} N·m, ${R(row.likely.torque / j.rated * 100)} % of rated` : '' }), el('span', { class: dim ? 'dim' : '', text: say })));
     if (!row.likely) { d.append(el('div', { class: 'cvt-bars' }, el('div', { class: 'cvt-bar none' }), el('div', { class: 'cvt-bar none' }))); continue; }
     const x = now(row), n = near(j, x, H.room), lo = near(j, now(row, 'best'), H.room), hi = near(j, now(row, 'worst'), H.room), hot = worst(j, x), out = Math.min(x.out, x.made), pct = (f) => clamp(f * 100, 0, 100).toFixed(1) + '%';
     d.append(el('div', { class: 'cvt-bars' },
-      el('div', {}, el('div', { class: 'cvt-bar' }, el('i', { style: `width:${pct(n)};background:${heat(n)}` }), el('u', { style: `left:${pct(Math.min(lo, hi))};width:${pct(Math.abs(hi - lo))}` })), el('small', { text: `${hot.name} ${R(hot.c)} of ${hot.lim} °C` })),
+      el('div', {}, el('div', { class: 'cvt-bar' }, el('i', { style: `width:${pct(n)};background:${heat(n)}` }), el('u', { style: `left:${pct(Math.min(lo, hi))};width:${pct(Math.abs(hi - lo))}` })), el('small', { text: `${R(n * 100)} %: ${hot.name} ${R(hot.c)} of ${hot.lim} °C` })),
       el('div', {}, el('div', { class: 'cvt-bar' }, el('i', { style: `width:${pct(out / top)};background:${blue()}` }), el('i', { style: `left:calc(${pct(out / top)} + 1.5px);width:${pct(Math.max(0, x.made - out) / top)};background:${heat(0.62)}` })), el('small', { text: `makes ${R(x.made)} W, air takes ${R(out)}` }))));
   }
-  const t = Math.min(s.t, s.stop), x = 30 + t / s.end * 314; s.cursor?.setAttribute('transform', `translate(${x.toFixed(1)} 0)`); s.scrub.value = t / s.end * 1000; s.clock.textContent = t >= s.stop - 1 ? `${mins(s.stop / 60)} min, stop` : `${R(t / 60)} min`; s.play.innerHTML = s.playing ? PAUSE : PLAY; s.play.setAttribute('aria-label', s.playing ? 'Pause' : 'Play from cold');
+  const t = Math.min(s.t, s.stop), x = 30 + t / s.end * 314; s.cursor?.setAttribute('transform', `translate(${x.toFixed(1)} 0)`); s.scrub.value = t / s.end * 1000; s.clock.textContent = t >= s.stop - 1 ? `${mins(s.stop / 60)} min${span(r.lead.worst.min, r.lead.best.min) ? ` (${span(r.lead.worst.min, r.lead.best.min)})` : ''}` : `${R(t / 60)} min`; s.play.innerHTML = s.playing ? PAUSE : PLAY; s.play.setAttribute('aria-label', s.playing ? 'Pause' : 'Play from cold');
   paint();
 }
 function drawChart() {
@@ -129,18 +137,18 @@ function drawChart() {
   const wind = L.likely.by ? L.likely.by !== 'housing' : worst(L.j, L.likely.end).wind, lim = L.j.limits[wind ? 0 : 1], top = lim * 1.12, Y = (c) => 108 - (c - H.room) / (top - H.room) * 98, key = wind ? 'w' : 'h';
   const pts = (run, k) => { const o = []; run.curve[k].forEach((c, i) => { const t = i * run.every; if (run.min === null || t <= run.min * 60) o.push([X(t), Y(c)]); }); if (run.min !== null) o.push([X(run.min * 60), Y(lim)]); return o.filter((p) => p[0] <= X(s.end) + 0.1); };
   const path = (p) => 'M' + p.map((q) => q.map((z) => z.toFixed(1)).join()).join('L');
-  C.setAttribute('aria-label', `${L.j.n} ${wind ? 'winding' : 'housing'} temperature from cold`);
+  C.setAttribute('aria-label', `${L.j.n} ${wind ? 'copper' : 'housing'} temperature from cold`);
   for (const c of [H.room, Math.round((H.room + lim) / 2 / 10) * 10]) C.append(svg('line', { x1: 30, x2: 344, y1: Y(c), y2: Y(c), stroke: 'var(--cv-line)' }), svg('text', { x: 25, y: Y(c) + 4, 'text-anchor': 'end' }, `${c}°`));
   const step = [5, 10, 15, 30, 60].find((m) => s.end / 60 / m <= 6.5) || 60; for (let m = 0; m <= s.end / 60; m += step) C.append(svg('text', { x: X(m * 60), y: 123, 'text-anchor': !m ? 'start' : X(m * 60) > 325 ? 'end' : 'middle' }, !m ? 'cold' : m + step > s.end / 60 ? `${m} min` : `${m}`));
   const hi = pts(L.worst, key), lo = pts(L.best, key); C.append(svg('path', { d: path([...hi, ...(L.worst.min !== null && L.best.min === null ? [[X(s.end), Y(lim)]] : []), ...lo.slice().reverse()]) + 'Z', fill: hot, opacity: 0.16 }));
   for (const row of r.rows) if (row !== L && row.likely) C.append(svg('path', { d: path(pts({ ...row.likely, min: s.stop < Infinity ? s.stop / 60 : null, curve: row.likely.curve }, 'w').slice(0, s.stop < Infinity ? -1 : undefined)), fill: 'none', stroke: 'var(--cv-muted)', 'stroke-width': 1, opacity: 0.5 }));
-  C.append(svg('line', { x1: 30, x2: 344, y1: Y(lim), y2: Y(lim), stroke: 'var(--cv-ink)', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }), svg('text', { x: 344, y: Y(lim) - 4, 'text-anchor': 'end', class: 'strong' }, `${wind ? 'winding' : 'housing'} limit ${lim} °C`), svg('path', { d: path(pts(L.likely, key)), fill: 'none', stroke: hot, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
+  C.append(svg('line', { x1: 30, x2: 344, y1: Y(lim), y2: Y(lim), stroke: 'var(--cv-ink)', 'stroke-width': 1.2, 'stroke-dasharray': '4 3' }), svg('text', { x: 344, y: Y(lim) - 4, 'text-anchor': 'end', class: 'strong' }, `${wind ? 'copper' : 'housing'} limit ${lim} °C`), svg('path', { d: path(pts(L.likely, key)), fill: 'none', stroke: hot, 'stroke-width': 2.4, 'stroke-linejoin': 'round' }));
   C.append(s.cursor = svg('g', {}, svg('line', { y1: Y(top), y2: 108, stroke: 'var(--cv-ink)', 'stroke-width': 1.2 }), svg('circle', { cy: 108, r: 4.5, fill: 'var(--cv-ink)' })));
 }
 const roomy = () => s.ctx.v.host.clientWidth >= 700;       // a phone gets one label, not seven
 const spot = (j) => { const k = s.ctx.v.match(j.parts || [])[0]; return k === undefined ? { at: j.at, on: j.on } : { k }; };      // the middle of its motor
 function pins() {
-  const { r, ctx } = s, done = s.t >= s.stop - 1; ctx.pins(r.rows.filter((x) => x.likely && (roomy() || x === r.lead)).map((row) => { const x = now(row), lead = row === r.lead; return { ...spot(row.j), t: tight(lead ? `${row.j.n}: ${R(worst(row.j, x).c)} °C${done ? ', has to stop' : ''}` : `${R(worst(row.j, x).c)} °C`) }; }));
+  const { r, ctx } = s, done = s.t >= s.stop - 1; ctx.pins(r.rows.filter((x) => x.likely && (roomy() || x === r.lead)).map((row) => { const x = now(row), lead = row === r.lead; return { ...spot(row.j), t: tight(`${lead ? row.j.n + ': ' : ''}${worst(row.j, x).name} ${R(worst(row.j, x).c)} °C${lead && done ? ', has to stop' : ''}`) }; }));
 }
 function frame(dt) {
   if (!s) return false; let draw = false;
@@ -148,8 +156,17 @@ function frame(dt) {
   if (s.air && s.run && s.page === 'air' && !s.cut) { s.air.tick(dt); draw = true; } return draw;
 }
 
+const day = (t) => `${+t.slice(8, 10)}\u00a0${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[t.slice(5, 7) - 1]}\u00a0${t.slice(0, 4)}`;
+// which numbers these are, and how much of what is on screen is what was solved
+function about() {
+  const { H } = s, { el, v } = s.ctx, n = H.numbers, out = [];
+  if (n) out.push(`Joint numbers: ${n.shape}, updated ${day(n.updated)}, ${n.updated.slice(11, 16)}.`);
+  const old = H.solved?.parts && new Set(Object.values(H.solved.parts)); if (old) { const k = v.items.filter((it) => old.has(it.p.h)).length; if (k < v.items.length) out.push(`Air solved on an earlier shape: ${k} of the ${v.items.length} parts here are unchanged since.`); }
+  return el('small', { text: out.join(' ') });
+}
+
 // ---- page 2: the air
-const scale = (name, [a, b], unit) => { const { el } = s.ctx; return el('div', { class: 'cvt-scale' }, el('i', { style: `background:${gradient(name, s.dark())}` }), el('div', {}, el('span', { text: `${a} ${unit}` }), el('span', { text: `${b} ${unit} and more` }))); };
+const scale = (name, [a, b], unit, tip) => { const { el } = s.ctx; return el('div', { class: 'cvt-scale', 'data-tip': tip }, el('i', { style: `background:${gradient(name, s.dark())}` }), el('div', {}, el('span', { text: `${a} ${unit}` }), el('span', { text: `${b} ${unit} and more` }))); };
 const seg = (label, list, get, set) => { const { el, btn } = s.ctx; const d = el('div', { class: 'cvt-seg', role: 'group', 'aria-label': label }, ...list.map(([k, n, tip]) => btn(n, tip, { 'aria-pressed': String(get() === k), onclick: () => { set(k); page(true); } }))); return d; };
 function airPage() {
   const { el, btn, v, addLayer } = s.ctx, { H, study } = s, A = H.air, dark = s.dark(), at0 = (c) => 6 + (c - H.room) / 27 * 176;
@@ -161,26 +178,26 @@ function airPage() {
     seg('Colour', [['temp', 'Temperature'], ['speed', 'Speed']], () => s.colour, (k) => { s.colour = k; }), s.colour === 'temp' ? scale('temp', A.scale, '°C') : scale('speed', A.speeds, 'm/s'),
     el('h4', { text: 'Air into each fan, and out again' }),
     el('div', {}, ...A.fans.map((f, i) => { const x = at0(f.c), y = at0(f.out); return btn('', `Show only this fan's air`, { class: 'cvt-line', label: f.n, 'aria-pressed': String(s.fan === i), onclick: () => { s.fan = s.fan === i ? null : i; s.cut = s.back = false; page(true); } }); })),
-    el('small', { text: `Room ${H.room} °C. In: simulated, with its swing. Out: by hand, from the heat it picks up.` }));
+    ...(A.notes || []).map((t) => el('small', { text: t })), el('small', { text: `Room ${H.room} °C. In: simulated, averaged. Out: by hand, from the heat it picks up.` }));
   s.box.querySelectorAll('.cvt-line').forEach((b, i) => { const f = A.fans[i], x = at0(f.c), y = at0(f.out), tone = (c) => airC((c - A.scale[0]) / (A.scale[1] - A.scale[0]));
-    b.append(el('span', {}, el('b', { text: f.n }), el('br'), el('small', { text: `${num(f.m3h, 1)} m³/h, ${num(f.speed, 1)} m/s`, 'data-tip': f.note })), svg('svg', { viewBox: '0 0 206 34' }, svg('line', { x1: at0(H.room), x2: at0(H.room), y1: 12, y2: 32, stroke: 'var(--cv-muted)', 'stroke-dasharray': '2 2' }), svg('line', { x1: x, x2: y, y1: 24, y2: 24, stroke: tone((f.c + f.out) / 2), 'stroke-width': 3, opacity: 0.55 }), svg('line', { x1: at0(f.lo), x2: at0(f.hi), y1: 31, y2: 31, stroke: 'var(--cv-ink)', 'stroke-width': 1.5, opacity: 0.6 }), svg('circle', { cx: x, cy: 24, r: 5, fill: tone(f.c) }), svg('circle', { cx: y, cy: 24, r: 5, fill: tone(f.out) }), svg('text', { x, y: 13, 'text-anchor': 'middle' }, `${num(f.c)}°`), svg('text', { x: y, y: 13, 'text-anchor': 'middle' }, `${f.out}°`))); });
-  if (A.split) { const tot = A.split.rows.reduce((q, x) => q + x[1], 0); s.box.append(el('h4', { text: A.split.say.split(',')[0] }), el('div', { class: 'cvt-bar', style: 'height:14px' }, ...A.split.rows.map(([, x], i) => el('i', { style: `left:${i ? `calc(${A.split.rows[0][1] / tot * 100}% + 2px)` : 0};width:${x / tot * 100}%;background:${heat(i ? 0.62 : 0.36)}` }))), el('div', { class: 'cvt-key' }, ...A.split.rows.map(([n, x], i) => el('span', {}, el('i', { style: `background:${heat(i ? 0.62 : 0.36)}` }), `${n} +${num(x)} °C`))), el('small', { text: `One moment of an earlier shape, so read it as ${A.split.say.split('as ')[1] || 'rough'}.` })); }
+    b.append(el('span', {}, el('b', { text: f.n }), el('br'), el('small', { text: `${num(f.m3h, 1)} m³/h, ${num(f.speed, 1)} m/s`, 'data-tip': f.note })), svg('svg', { viewBox: '0 0 206 34' }, svg('line', { x1: at0(H.room), x2: at0(H.room), y1: 12, y2: 32, stroke: 'var(--cv-muted)', 'stroke-dasharray': '2 2' }), svg('line', { x1: x, x2: y, y1: 24, y2: 24, stroke: tone((f.c + f.out) / 2), 'stroke-width': 3, opacity: 0.55 }), svg('circle', { cx: x, cy: 24, r: 5, fill: tone(f.c) }), svg('circle', { cx: y, cy: 24, r: 5, fill: tone(f.out) }), svg('text', { x, y: 13, 'text-anchor': 'middle' }, `${num(f.c)}°`), svg('text', { x: y, y: 13, 'text-anchor': 'middle' }, `${f.out}°`))); });
   if (!s.cut) s.box.append(el('div', { class: 'cvt-set' }, btn('', 'Stop or start the air', { label: s.run ? 'Pause the air' : 'Move the air', onclick: (e) => { s.run = !s.run; e.currentTarget.innerHTML = s.run ? PAUSE : PLAY; } }), el('small', { text: `The dashes move with the solved air, slowed ${A.slow} times.` }))), s.box.lastChild.firstChild.innerHTML = s.run ? PAUSE : PLAY;
-  if (H.shape_note) s.box.append(el('small', { text: H.shape_note }));
-  s.ctx.pins(A.fans.filter((f, i) => (s.back ? f.id === A.split?.fan : s.fan === null || s.fan === i)).map((f) => ({ at: f.at, on: f.on, t: tight(!roomy() ? `${num(f.m3h)} m³/h` : `${f.n} fan: ${num(f.m3h)} m³/h, breathes ${num(f.c)} °C`) })));
+  s.box.append(...[H.shape_note].filter(Boolean).map((t) => el('small', { text: t })), about());
+  s.ctx.pins([...(s.cut ? H.cut.labels || [] : []), ...A.fans.filter((f, i) => (s.back ? f.id === A.warmest : s.fan === null || s.fan === i)).map((f) => ({ at: f.at, on: f.on, down: f.down, t: tight(!roomy() ? `${num(f.m3h)} m³/h` : `${f.n}: ${num(f.m3h)} m³/h, ${num(f.c)} °C in`) }))]);
 }
 
 // ---- page 3: the cooling
 function coolPage() {
   const { el, v, addLayer } = s.ctx, { H, study } = s, K = H.skin, js = H.joints.filter((j) => j.heat && j.cases), dark = s.dark();
-  if (K) { s.layer.push(addLayer(skin(v, study, { by: s.by, dark }))); s.box.append(el('p', { class: 'cvm-say', text: K.say }), seg('Colour', [['flux', 'Heat into the air'], ['temp', 'Surface temperature']], () => s.by, (k) => { s.by = k; }), s.by === 'flux' ? scale('heat', K.fluxes, 'W/m²') : scale('heat', K.temps, '°C')); if (K.note) s.box.append(el('small', { text: K.note })); }
-  // steady, at the heat of the airflow run: how far above the room, how much of it is the warm air it breathes
-  const rows = js.map((j) => { const [cool] = j.cases.likely, q = 'fixed' in j.heat ? j.heat.fixed : j.run_w, rise = q / cool; return { j, q, rise, warm: Math.min(rise, Math.max(0, (j.breathes || H.room) - H.room)), per: 1 / cool }; }).filter((x) => x.q), top = Math.max(...rows.map((x) => x.rise));
-  s.box.append(el('h4', { text: 'Degrees above the room, and why' }), el('div', { class: 'cvt-key' }, el('span', {}, el('i', { style: `background:${blue()}` }), 'the air it breathes is warm'), el('span', {}, el('i', { style: `background:${heat(0.62)}` }), 'its own heat')),
-    el('div', {}, ...rows.map((x) => { const w = 106 / top; return el('div', { class: 'cvt-line' }, el('span', {}, el('b', { text: x.j.n }), el('br'), el('small', { text: `${num(x.per, x.per < 3 ? 1 : 0)} °C per watt` })), svg('svg', { viewBox: '0 0 206 20' }, svg('rect', { x: 0, y: 5, width: x.warm * w, height: 10, fill: blue() }), svg('rect', { x: x.warm * w + 1.5, y: 5, width: Math.max(1, (x.rise - x.warm) * w), height: 10, rx: 2, fill: heat(0.62) }), svg('text', { x: x.rise * w + 7, y: 14 }, `+${R(x.rise)} °C`, svg('tspan', { class: 'dim', 'font-weight': 400 }, ` at ${R(x.q)} W`)))); })));
-  if (H.help) { const h = H.help, j = H.joints.find((x) => x.id === h.joint), hi = Math.max(...h.rows.flatMap((x) => x.min)), X = (m) => 2 + m / hi * 136;
-    const draw = (kind) => h.rows.filter((x) => x.kind === kind).map((x) => { const many = Array.isArray(x.min), a = many ? x.min[0] : Math.min(h.base, x.min), b = many ? x.min[1] : Math.max(h.base, x.min), flat = b - a < 1; return el('div', { class: 'cvt-line', 'data-tip': x.how }, el('span', { text: x.n }), svg('svg', { viewBox: '0 0 206 22' }, svg('line', { x1: X(h.base), x2: X(h.base), y1: 0, y2: 22, stroke: 'var(--cv-muted)', 'stroke-dasharray': '2 2' }), svg('rect', { x: X(a), y: 6, width: Math.max(3, X(b) - X(a)), height: 10, rx: 2, fill: kind === 'change' ? 'var(--cv-accent)' : 'var(--cv-muted)' }), svg('text', { x: X(b) + 6, y: 15 }, many ? `${R(a)} to ${R(b)} min` : flat ? `${R(x.min)} min, hardly changes` : `${R(x.min)} min`))); });
-    s.box.append(el('h4', { text: `What would help the ${j.n.toLowerCase()} hold ${h.load} ${H.load.unit} longer than ${R(h.base)} minutes` }), el('div', {}, ...draw('change')), el('h4', { text: 'What we don\'t know yet' }), el('div', {}, ...draw('unknown')), el('small', { text: 'Estimated by hand, one change at a time. Hover a line for how.' })); }
-  if (H.shape_note) s.box.append(el('small', { text: H.shape_note }));
-  s.ctx.pins(K ? js.map((j) => { const p = K.pieces.filter((x) => x.joint === j.id), m = p.find((x) => x.kind === 'clamp'), sum = p.reduce((q, x) => q + x.w, 0); return m && sum >= 10 && (roomy() || j.id === H.help?.joint) ? { ...spot(j), t: tight(`${j.n}: clamp ${R(m.w)} of ${R(sum)} W`) } : null; }).filter(Boolean) : []);
+  if (K) { s.layer.push(addLayer(skin(v, study, { by: s.by, dark }))); s.box.append(el('p', { class: 'cvm-say', text: K.say }), seg('Colour', [['flux', 'Heat into the air'], ['temp', 'Surface temperature']], () => s.by, (k) => { s.by = k; }), s.by === 'flux' ? scale('heat', K.fluxes, 'W/m²', K.tip) : scale('heat', K.temps, '°C')); if (K.note) s.box.append(el('small', { text: K.note })); }
+  // watts taken away per degree above the room, at the heat of the airflow run. Where that heat was only assumed there is nothing to compare.
+  const known = js.filter((j) => j.run_w && j.compare !== false && !('fixed' in j.heat)), rest = js.filter((j) => !known.includes(j)), top = Math.max(...known.map((j) => j.cases.best[0]));
+  if (known.length) s.box.append(el('h4', { text: 'Watts the air takes per degree above the room' }), el('div', {}, ...known.map((j) => { const [lo, c, hi] = ['worst', 'likely', 'best'].map((k) => j.cases[k][0]), w = 84 / top;
+    return el('div', { class: 'cvt-line' }, el('span', {}, el('b', { text: j.n }), el('br'), el('small', { text: `${R(j.run_w)} W warms it ${R(j.run_w / c)} °C` })), svg('svg', { viewBox: '0 0 206 20' }, svg('rect', { x: 0, y: 5, width: c * w, height: 10, rx: 2, fill: blue() }), svg('line', { x1: lo * w, x2: hi * w, y1: 10, y2: 10, stroke: 'var(--cv-ink)', 'stroke-width': 1.5 }), svg('text', { x: hi * w + 7, y: 14 }, `${num(c, 1)} W/°C`, svg('tspan', { class: 'dim' }, num(lo, 1) === num(hi, 1) ? '' : ` ${num(lo, 1)} to ${num(hi, 1)}`)))); })),
+    rest.length ? el('small', { text: `Not compared: ${rest.map((j) => j.n.toLowerCase()).join('; ')}. Their heat in the run was assumed.` }) : '');
+  if (H.help) { const h = H.help, j = H.joints.find((x) => x.id === h.joint), hi = Math.max(...h.rows.flatMap((x) => [x.min, x.hi || 0]).flat()), X = (m) => 2 + m / hi * 92;
+    const draw = (kind) => h.rows.filter((x) => x.kind === kind).map((x) => { const many = Array.isArray(x.min), a = many ? x.min[0] : Math.min(h.base, x.min), b = many ? x.min[1] : Math.max(h.base, x.min); return el('div', { class: 'cvt-line', 'data-tip': x.how }, el('span', { text: x.n }), svg('svg', { viewBox: '0 0 206 22' }, svg('line', { x1: X(h.base), x2: X(h.base), y1: 0, y2: 22, stroke: 'var(--cv-muted)', 'stroke-dasharray': '2 2' }), svg('rect', { x: X(a), y: 6, width: Math.max(3, X(b) - X(a)), height: 10, rx: 2, fill: kind !== 'unknown' ? 'var(--cv-accent)' : 'var(--cv-muted)' }), x.lo ? svg('line', { x1: X(x.lo), x2: X(x.hi || hi), y1: 11, y2: 11, stroke: 'var(--cv-ink)', 'stroke-width': 1.5, opacity: 0.7 }) : null, svg('text', { x: Math.max(X(b), x.lo ? X(x.hi || hi) : 0) + 6, y: 15 }, many ? `${R(a)} to ${R(b)} min` : `${x.t || R(x.min)} min`, many ? null : svg('tspan', { class: 'dim' }, ` (${span(x.lo, x.hi ?? null)})`)))); });
+    s.box.append(el('h4', { text: `What would help the ${j.n.toLowerCase()} hold ${h.load} ${H.load.unit} longer than ${R(h.base)} minutes (${span(h.lo, h.hi)})` }), el('div', {}, ...draw('change')), ...(h.rows.some((x) => x.kind === 'ask') ? [el('h4', { text: 'Or ask less of it' }), el('div', {}, ...draw('ask'))] : []), el('h4', { text: 'What we don\'t know yet' }), el('div', {}, ...draw('unknown')), el('small', { text: 'Estimated by hand, one change at a time. Hover a line for how.' })); }
+  if (H.shape_note) s.box.append(el('small', { text: H.shape_note })); s.box.append(about());
+  s.ctx.pins(K ? js.map((j) => { const p = K.pieces.filter((x) => x.joint === j.id), m = p.find((x) => x.kind === 'clamp'), sum = p.reduce((q, x) => q + x.w, 0); return m && sum >= 10 && (roomy() || j.id === H.help?.joint) ? { ...spot(j), t: tight(`${j.n}: about ${R(m.w / sum * 10) * 10} % through the clamp`) } : null; }).filter(Boolean) : []);
 }
