@@ -36,6 +36,8 @@ sources:
 
 **Contact runs, two more:** the number you read moves under 1 % over the last passes, and every screw shows its set preload before the outside load goes on.
 
+**When you don't know how stiff the mounting is,** solve it stiff, likely and soft, and show all three. In one published bracket the stiff version alone halved the peak stress.
+
 **When supports or heat are in doubt,** two more, each one extra solve: with no supports a solid has six motions at zero frequency (more means a loose body); a one-material part held at three points and warmed evenly shows no stress (any stress means it is held too much).
 
 ## Check it worked

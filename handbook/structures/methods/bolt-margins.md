@@ -5,6 +5,7 @@ last_reviewed: 2026-12-25
 sources:
   - owner, 2026-12-25: report how close each bolt is to slipping and to opening, at the lowest and highest preload
   - "NASA-STD-5020B sections 4.3, 4.4 and appendices A.2, A.10, A.11 (public)"
+  - "NASA Goddard small-screw torque tests, ntrs.nasa.gov 20150004064; Siemens bolt modelling comparison, NAFEMS 2020"
   - "bolted-joint-calculator by ehcrea (MIT, v0.5, commit dddf2e1), run offline 2026-12-25"
 ---
 
@@ -16,8 +17,9 @@ sources:
 ## Steps
 
 1. **Take each bolt's own pull and shear** from the hand calculation or the FEA, at the worst load case. In an FEA with preload, take the *outside* load, not the bolt's total force.
-2. **Preload is a range, not a number.** By torque wrench it scatters ±25 % greased and ±35 % dry, plus the wrench's own tolerance, less 5 % settling. Clamped parts thinner than about 3 bolt diameters settle more: put in the embedding loss (`settling_N`).
-3. **Run** [`knowledge/structures/bolt_margins.py`](../../../knowledge/structures/bolt_margins.py): `preload_range`, then `margins`.
+2. **Nut factor: 0.18 greased, 0.37 dry and clean** for small screws in thread inserts (NASA Goddard, hundreds of greased tests, 2.8 to 6.3 mm screws). The usual 0.20 for dry screws gives you about half the clamp you think. Grease them.
+3. **Preload is a range, not a number.** By torque wrench it scatters ±25 % greased and ±35 % dry, plus the wrench's own tolerance, less 5 % settling. Clamped parts thinner than about 3 bolt diameters settle more: put in the embedding loss (`settling_N`).
+4. **Run** [`knowledge/structures/bolt_margins.py`](../../../knowledge/structures/bolt_margins.py): `preload_range`, then `margins`.
 
    | Margin | Judged at | Why |
    |---|---|---|
@@ -25,7 +27,7 @@ sources:
    | Slip | Lowest preload | Same, and the pull takes clamp away from the friction |
    | Bolt yield | Highest preload | The bolt is fullest there. The margin says how much more outside pull it takes |
 
-4. **Friction: assume whatever is worse for you** (owner, 2026-12-25).
+5. **Friction: assume whatever is worse for you** (owner, 2026-12-25).
 
    | Friction is | Assume |
    |---|---|
@@ -34,8 +36,9 @@ sources:
 
    NASA's standard stops at 0.10 without a test (0.20 on bare metal cleaned and still clean at assembly). The tool refuses more than 0.15 for a holding joint until you say there is a test.
    Low friction and low preload are taken together, on purpose: a joint that holds with either one alone may not hold with both.
-5. **If slip is negative, friction does not carry the shear.** Dowels, a shoulder or the bolt's shank must, and the report says which.
-6. In a contact FEA of the joint, solve at both the lowest and the highest preload.
+6. **If slip is negative, friction does not carry the shear.** Dowels, a shoulder or the bolt's shank must, and the report says which.
+7. In a contact FEA of the joint, solve at both the lowest and the highest preload.
+8. **A good deflection says nothing about bolt force.** Swapping one simple bolt model for another moves the deflection by under 8 % and the bolt force about tenfold. Quote bolt loads only from solid, preloaded bolts with faces that can open.
 
 ## A second opinion
 
