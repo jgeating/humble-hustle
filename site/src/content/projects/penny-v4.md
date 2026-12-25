@@ -49,7 +49,7 @@ Pick a view, then point at or tap a number.
 <button type="button" class="pn-pin" style="left:54.5%;top:90%" data-t="Air-filled tire" data-img="/projects/img/part-tire.jpg" data-d="156 mm (6 in) across. It grips far better than the hard wheels on v3, and is the only suspension Penny has. Photo: MBoards.">7</button>
 </div>
 <div class="pn-stage" data-stage="top" hidden><img src="/projects/img/penny-v4-render-top.webp" alt="Penny from above with its foot pads and tower covers off, rendered from the CAD model" loading="lazy">
-<button type="button" class="pn-pin" style="left:50%;top:17%" data-t="Battery" data-img="/projects/img/part-battery.jpg" data-d="24 lithium-ion cells, 10 Ah: 50.4 V full, 36 V empty. It sits in a printed box under this plate, at the front. Photo: Bicycle Motor Works.">1</button>
+<button type="button" class="pn-pin" style="left:50%;top:17%" data-t="Battery" data-img="/projects/img/part-battery.jpg" data-d="24 lithium-ion cells, 10 Ah: 50.4 V full, 36 V empty. It sits in a printed box under this plate, at the front. Penny’s own pack is wrapped in green and shown further down. Photo: Bicycle Motor Works.">1</button>
 <button type="button" class="pn-pin" style="left:50%;top:84%" data-t="Control board" data-img="/projects/img/part-control-board.jpg" data-d="Reads your feet, the radio and the motion sensor, and commands all eight motors. The Electronics tab takes it apart.">2</button>
 <button type="button" class="pn-pin" style="left:17.5%;top:17.5%" data-t="Wheel module" data-img="/projects/img/part-wheel-module.jpg" data-d="One of four, 450 mm apart. All four are the same design.">3</button>
 <button type="button" class="pn-pin" style="left:18%;top:41.5%" data-t="Aluminum frame" data-img="/projects/img/part-frame.jpg" data-d="625 mm (24.6 in) square. Material is cut away between the corners to save weight.">4</button>
@@ -179,11 +179,11 @@ These come from the CAD model, which is a step ahead of the robot. It shows the 
 </div>
 </div>
 
-## Turn it around in 3-D
+## Turn it around in 3D
 
 Open the parts list to hide pieces, or slice through the model.
 
-<div class="pn-box pn-3d pn-wide" data-src="/projects/cad/penny-v4.cvz"><div class="pn-row"><p>The full CAD model, a 5.7 MB download.</p><button type="button" class="pn-btn">Load the 3-D model</button></div></div>
+<div class="pn-box pn-3d pn-wide" data-src="/projects/cad/penny-v4.cvz"><div class="pn-row"><p>The full CAD model, a 5.7 MB download.</p><button type="button" class="pn-btn">Load the 3D model</button></div></div>
 
 <div class="pn-split">
 <div>
