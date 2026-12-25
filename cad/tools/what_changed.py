@@ -3,7 +3,7 @@
     python cad/tools/what_changed.py before.step after.step [--expect X0,Y0,Z0,X1,Y1,Z1]
 
 Lists every separate lump of metal added or removed: its volume and where it is (mm). With --expect (repeatable), any
-lump that reaches outside the boxes you meant to change is a FAIL (exit 1). UNKNOWN (exit 3) when the two volumes don't
+lump that reaches outside the boxes you meant to change is a FAIL (exit 1), and so is no change at all. UNKNOWN (exit 3) when the two volumes don't
 add up, so the comparison itself can't be trusted. Both files must share one origin.
 """
 import argparse
@@ -34,6 +34,8 @@ def compare(before, after, expect=()):
     real = after.volume - before.volume
     if abs(net - real) > max(0.05, 1e-5 * before.volume):
         return "UNKNOWN", rows, f"lumps add up to {net:+.2f} mm3 but the part changed by {real:+.2f} mm3"
+    if expect and not rows:
+        return "FAIL", rows, "nothing changed, but you expected a change"
     if expect and not all(r[3] for r in rows):
         return "FAIL", rows, "metal changed outside the area you meant to change"
     return ("PASS" if expect else "LISTED"), rows, f"net {real:+.2f} mm3" if rows else "no change"

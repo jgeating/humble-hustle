@@ -30,11 +30,11 @@ Letting a solver decide where the metal goes. **The result is a concept.** It is
 | Rule | What happened without it |
 |---|---|
 | Sweep the poses (2) | A printed arm designed for loads in one plane: three of five links dropped below a safety factor of 1 once all poses were swept. The loads were only about 1.35 times bigger; their direction was new |
-| Real joints (4) | Ours: a bracket optimised on rigid grips made the real stack 13 % softer. Optimised on elastic neighbours, the same mass made it 14 % stiffer than that. Elsewhere, a motor bracket read 3.5 glued and 0.98 bolted |
+| Real joints (4) | Ours, on the optimiser's blocks, never redrawn: a bracket optimised on rigid grips was 42 g lighter than the plain one, and the real stack moved 13 % more. Optimised on elastic neighbours at the same mass, it moved 14 % less than that. Elsewhere, a motor bracket read 3.5 glued and 0.98 bolted |
 | Owner checks the picture (5) | Set-up checks caught 145 of 148 faults they were written for, but only 21 of 226 that changed what the engineer meant |
 | The box rival (6) | A 140 mm printed link: free-form 54 g, tuned box with one rib 42 g, same deflection limit |
 | Second mesh (8) | One hook met its stress limit inside the optimiser and read about 2.5 times over it on another mesh |
-| Compare after redrawing (9) | Ours: a link that promised 2.5 times the stiffness delivered 1.28 |
+| Compare after redrawing (9) | Ours: a link that promised 2.5 times the stiffness delivered 1.28. Part was the optimiser's coarse blocks; part was that the redrawn CAD closed less of the section |
 
 ## Traps
 

@@ -15,7 +15,7 @@ sources:
 ## After an edit
 
 1. Keep the STEP from before. Export the new one from the same origin.
-2. Run [`cad/tools/what_changed.py`](../../../cad/tools/what_changed.py) `before.step after.step --expect x0,y0,z0,x1,y1,z1`, with a box round what you meant to change. It lists every lump of metal added or removed and fails if one lies outside.
+2. Run [`cad/tools/what_changed.py`](../../../cad/tools/what_changed.py) `before.step after.step --expect x0,y0,z0,x1,y1,z1`, with a box round what you meant to change. It lists every lump of metal added or removed and fails if one lies outside, or if nothing changed at all.
 3. Re-run the assembly's [clearance limits](clearance-claims.md).
 
 ## Before you say done
