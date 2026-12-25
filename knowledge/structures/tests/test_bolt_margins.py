@@ -45,3 +45,15 @@ def test_more_settling_never_helps():
     a = preload_range(10, 0.18, 5, lubricated=True)
     b = preload_range(10, 0.18, 5, lubricated=True, settling_N=2000)
     assert b.low < a.low and margins(b, 500, 100, 0.1)["slip"] < margins(a, 500, 100, 0.1)["slip"]
+
+
+def test_yield_margin_is_on_the_outside_pull():
+    p = preload_range(9, 0.18, 5, lubricated=True)      # highest 13,125 N
+    allow = 14.18 * 1080
+    room = allow - p.high
+    assert margins(p, room / 1.25, 0, 0.1, yield_load=allow)["yield"] == pytest.approx(0)
+    # half the pull reaches the bolt: twice the outside pull before yield (it yields before the joint opens)
+    assert margins(p, 2 * room / 1.25, 0, 0.1, yield_load=allow, bolt_share=0.5)["yield"] == pytest.approx(0)
+    # a stiff joint opens first: then the bolt sees the whole pull (Eq 15)
+    assert margins(p, allow / 1.25, 0, 0.1, yield_load=allow, bolt_share=0.05)["yield"] == pytest.approx(0)
+    assert margins(p, 100, 0, 0.1, yield_load=p.high)["yield"] == -1

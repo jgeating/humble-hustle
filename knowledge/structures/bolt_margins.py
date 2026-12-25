@@ -1,6 +1,7 @@
 """How close each bolt is to slipping, opening and yielding, at the lowest and highest preload.
 
-Formulas: NASA-STD-5020B (public), Eqs 3-5 and 24-26 (preload), 19 (opening), 84 and 86 (slip). The whole
+Formulas: NASA-STD-5020B (public), Eqs 3-5 and 24-26 (preload), 15-17 (yield),
+19 (opening), 84 and 86 (slip). The whole
 pull is taken off the clamp (A.10, A.11), which is the cautious choice. Units: N, mm, N.m for torque.
 A margin of 0 is exactly at the limit with its safety factor in; below 0 fails.
 
@@ -59,8 +60,18 @@ def margins(p, pull, shear, mu, *, fs_open=1.0, fs_slip=1.0, fitting=1.0, mu_tes
     out = {"open": _ms(p.low, fitting * fs_open * pull),
            "slip": _ms(mu * p.low, fitting * fs_slip * (shear + mu * pull))}
     if yield_load is not None:
-        out["yield"] = yield_load / (p.high + bolt_share * fitting * fs_yield * pull) - 1
+        out["yield"] = _yield_margin(p.high, pull * fitting * fs_yield, yield_load, bolt_share)
     return out
+
+
+def _yield_margin(high, need, yield_load, share):
+    """How much more *outside* pull the tightest bolt takes before yield (Eqs 15 to 17), not bolt load over yield."""
+    if high >= yield_load:
+        return -1.0                                          # yields from tightening alone
+    to_yield = (yield_load - high) / share if share > 0 else float("inf")
+    if share < 1 and high / (1 - share) < to_yield:          # the joint opens first: the bolt then takes the whole pull
+        to_yield = yield_load
+    return _ms(to_yield, need)
 
 
 def slip_whole_joint(p, bolts, pull_total, shear_total, mu, *, fs_slip=1.0, mu_tested=False):

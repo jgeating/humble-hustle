@@ -23,7 +23,7 @@ sources:
    |---|---|---|
    | Opening | Lowest preload | The parts part first where the clamp is weakest |
    | Slip | Lowest preload | Same, and the pull takes clamp away from the friction |
-   | Bolt yield | Highest preload | The bolt is fullest there |
+   | Bolt yield | Highest preload | The bolt is fullest there. The margin says how much more outside pull it takes |
 
 4. **Friction 0.10 unless tested.** The standard allows 0.20 only for bare metal cleaned and still clean at assembly. The tool refuses more than 0.10 until you say there is a basis.
 5. **If slip is negative, friction does not carry the shear.** Dowels, a shoulder or the bolt's shank must, and the report says which.
