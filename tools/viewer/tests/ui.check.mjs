@@ -624,7 +624,7 @@ async function demo(tag, fn, { size = [1280, 800], mode = 'public', hash = '', d
   await page.goto(`http://127.0.0.1:${PORT}/${DEMO}${mode}${hash}`); await page.waitForFunction(() => window.cadview?.presets?.list.length); await page.waitForTimeout(250);
   try { await fn(page); } finally { check(!errs.length, `${tag}: no errors or warnings (${errs.join('; ') || 'none'})`); await ctx.close(); }
 }
-const explainChecks = () => [modulesOpenAndClose()];
+const explainChecks = () => [modulesOpenAndClose(), thermalsPage()];
 async function modulesOpenAndClose() {
   await demo('modules', async (page) => {
     const S = () => page.evaluate(() => JSON.stringify(window.cadview.viewer.getState())), was = await S();
@@ -636,6 +636,24 @@ async function modulesOpenAndClose() {
       check((await S()) === was && Object.values(left).every((x) => !x), `modules: ${id} leaves nothing behind (${JSON.stringify(left)})`);
     }
   });
+}
+
+// Thermals: the load changes the sentence, time warms the motors, every page draws, fits its panel and leaves nothing
+async function thermalsPage() {
+  for (const [size, dark] of [[[2560, 1300], false], [[390, 844], true]]) await demo(`thermals ${size[0]}`, async (page) => {
+    const say = () => page.evaluate(() => document.querySelector('.cvt .cvm-say').textContent), tag = `thermals ${size[0]}:`;
+    await page.evaluate(() => window.cadview.modules.open('thermals')); const first = await say(); check(/sets the limit.*minutes/.test(first), `${tag} opens on what stops it (${first})`);
+    check((await page.locator('.cvt-row.lead').count()) === 1, `${tag} one joint is marked as the limit`);
+    await page.locator('input[aria-label="Load held"]').fill('0'); check(/for good/.test(await say()), `${tag} with no load it holds for good (${await say()})`);
+    await page.locator('input[aria-label="Load held"]').fill('3'); const col = () => page.evaluate(() => window.cadview.viewer.items.map((i) => i.vc || '').join()), hot = await col();
+    await page.locator('input[aria-label="Time since cold"]').fill('100'); check((await col()) !== hot, `${tag} the motors change colour with time`);
+    for (const [name, layers] of [['Airflow', 1], ['What stops it', 0]]) {
+      await page.locator('.cvt-seg button', { hasText: name }).first().click(); await page.waitForTimeout(200);
+      const r = await page.evaluate(() => { const p = document.querySelector('.cvm-body'); return { layers: window.cadview.viewer.layers.length, over: p.scrollWidth - p.clientWidth, bad: /undefined|NaN|null/.test(p.innerText) }; });
+      check(r.layers === layers && r.over <= 1 && !r.bad, `${tag} ${name} draws and fits (${JSON.stringify(r)})`);
+    }
+    const st = await page.evaluate(async () => { const m = window.cadview.modules; await m.open('thermals', { load: 1, pose: 'bent', t: 120 }); return m.state(); }); check(st.load === 1 && st.pose === 'bent' && st.t === 120, `${tag} reopens as it was left (${JSON.stringify(st)})`);
+  }, { size, dark });
 }
 
 try {

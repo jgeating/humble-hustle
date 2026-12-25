@@ -11,6 +11,9 @@ sources:
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-24 **A heat run counted twice the real contact between clamp and motor**: the mesher joined every face closer than about 0.4 mm, and a relieved waist stood 0.3 mm off. The motor read 3 to 6 °C too cool in every run → compare the contact area in the solver with the area that touches in CAD before reading a temperature. ([method](methods/joint-heat-to-capability.md#the-contact-area-mistake))
+- 2026-12-24 **More air barely moved a hold time** (12 instead of 10 m³/h: about half a minute on 11) → above rated torque the winding fills with heat faster than it can leave; the load and the path inside the motor decide. Run the two-lump model before asking for a bigger fan.
+- 2026-12-24 **Frozen moments of a swirling flow looked like a design improvement** → compare averages over the last few hundred steps, and give the swing.
 - 2026-12-22 **A turbulent mesh study only halved its error per doubling, with either omega wall setting** → one looped column of cells showed it is k-omega SST's 1/y² omega at the wall, not the setup: Spalart-Allmaras on the same cells settled by 60 cells. Extrapolate SST with order 1, and run a second model, whose 8 % spread outweighs the 1 % mesh error. ([method](methods/cfd-openfoam-ladder.md#mesh-studies-with-k-omega-sst-converge-slowly-and-that-is-the-model))
 - 2026-12-22 **Copying 200 MB solver logs back stalled the compute link for half an hour** → bring back a short summary; the full log stays on the machine that ran it.
 

@@ -16,6 +16,7 @@ from build123d import Align, Axis, Box, Cylinder, Plane, Pos, Rot, Spline, Circl
 import cadview
 from cadview.cvs import Study
 from cadview.presets import write
+from cadview import thermals as th
 
 MIN = (Align.CENTER, Align.CENTER, Align.MIN)
 items = []
@@ -81,6 +82,25 @@ presets = [
      "section": {"normal": [0, 1, 0], "at": 0}, "cam": {"from": [0.15, -1, 0.2], "fit": ["*/Base/*", "Structure/Upper arm/*hub"]}},
 ]
 
+def thermal_example():
+    """The least a thermals study needs, plus a little air: two motors, two poses, invented numbers."""
+    case = lambda cool, r: {"best": th.Case(cool * 1.1, r * .7), "likely": th.Case(cool, r), "worst": th.Case(cool * .85, r * 1.4)}
+    motor = lambda i, n, part, at, on, tq: th.Joint(i, n, motor="example", rated=20, parts=[part], at=at, on=on, heat=th.copper(.16, 20, .3, .9, 1), store=(100, 600), limits=(130, 85),
+                                                    cases=case(1.0, .5), torque=tq, run_w=30, breathes=27)
+    t = th.study([motor("shoulder", "Shoulder", "Motors/Base/*", [0, 0, 80], "Base", {"out": (14, 6), "bent": (8, 3)}), motor("elbow", "Elbow", "Motors/Upper arm/*", [300, 0, 130], "Upper arm", {"out": (5, 3), "bent": (5, 3)})],
+                 poses=[{"id": "out", "n": "Straight out", "say": "straight out", "pose": {}, "solved": True}, {"id": "bent", "n": "Elbow bent", "say": "with the elbow bent", "pose": {"Forearm": -70}}],
+                 title="Example arm", known="guess", say="The shoulder motor sets the limit.", load={"unit": "kg", "max": 4, "at": 3, "step": .1},
+                 solved={"shape": "example", "date": "2026-01-01", "run": "invented numbers"}, caveats=["Made up, to show how the module reads its study"])
+    rows, off = [], [0]
+    for k in range(12):
+        u = np.linspace(0, 1, 60)
+        rows.append(np.stack([60 + 230 * u, (k - 6) * 3 - 24 * np.sin(6 * u + k / 2), 130 + 24 * np.cos(6 * u + k / 2), .5 * u, 25 + 18 * u, 1.2 - .7 * u], 1))
+        off.append(off[-1] + 60)
+    th.add_air(t, np.vstack(rows), off, [0] * 12, [0] * 12, [{"id": "a", "n": "Shoulder", "at": [40, 0, 130], "on": "Upper arm", "m3h": 8, "speed": 1.2, "c": 27, "lo": 26, "hi": 28, "out": 40}],
+               {"scale": [25, 45], "speeds": [0, 1.5], "slow": 8, "pose": "out", "say": "The air warms as it runs along the arm."})
+    return t
+
+
 if __name__ == "__main__":
     cadview.save(items, HERE / "arm-demo.cvz", title="Example arm", detail="coarse", bodies=bodies, motions=motions, faces=True)
     write(HERE / "arm-demo.presets.json", presets, HERE / "arm-demo.cvz", wiring={"runs": [{"n": "Arm cable", "parts": ["Cables/*: cable"]}, {"n": "Power to the motors", "parts": ["Cables/*power*"]}]})
@@ -89,13 +109,7 @@ if __name__ == "__main__":
     s["amp"], s["bodies"] = 60, ["Upper arm", "Forearm"]
     s["turn"] = s.put(np.array([[0, 1, 0, 0, 0, 80, 0.05], [0, 1, 0, 300, 0, 130, 0.15]], "f4"))       # axis, a point on it, degrees at full load
     s.save(HERE / "arm-demo.structures.cvs")
-    t = Study("thermals", title="Example arm, holding 1 kg", say="The elbow motor runs hottest, so it decides how long the arm can hold.", known="guess",
-              solved={"shape": "example", "date": "2026-01-01", "run": "invented numbers"}, caveats=["Made up, to show how a module reads its study"])
-    t["parts"] = [{"n": "Shoulder motor", "part": "Motors/Base/*"}, {"n": "Elbow motor", "part": "Motors/Upper arm/*"}]
-    t["temp"] = t.put(np.array([41.0, 63.0]))
-    u = np.linspace(0, 1, 60)
-    t["air"] = t.put(np.stack([60 + 230 * u, -24 * np.sin(6 * u), 130 + 24 * np.cos(6 * u)], 1), quantize=16)
-    t.save(HERE / "arm-demo.thermals.cvs")
+    thermal_example().save(HERE / "arm-demo.thermals.cvs")
     (HERE / "arm-demo.json").write_text(json.dumps({"models": [{"id": "arm", "title": "Example arm", "versions": [
         {"v": 1, "file": "arm-demo.cvz", "name": "Example", "presets": "arm-demo.presets.json",
          "studies": {"structures": "arm-demo.structures.cvs", "thermals": "arm-demo.thermals.cvs"}}]}]}, indent=1) + "\n")

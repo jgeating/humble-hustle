@@ -82,6 +82,7 @@ a page that lacks one was built wrong or its file lost data (`python -m cadview 
 | the UI check (real Chrome, framed, big screen, server out of reach) | `tests/ui.check.mjs`, `npm run check` |
 | the sketches server: sets, sheets, history, read-back, mail | `cadview/sketches.py` (`Store`, `SheetSet`, `import_shot`), `cadview/strokes.py`; tests `tests/test_sketches.py` |
 | colours, layout | `src/style.css` (the site's palette; `--cv-*` variables) |
+| Thermals module | `src/modules/thermals.js` (panel), `thermalmodel.js` (hold times), `thermalair.js` (streams, slice, metal); writer `cadview/thermals.py`; [MODULES.md](MODULES.md#thermals-thermals); checks `thermalsPage`, `tests/thermals.test.mjs`, `tests/test_thermals.py` |
 
 New measurements go in `measure.js` with a test. New shortcuts go in `KEYS` (the shortcuts panel is built from it)
 and in `onKey`. New buttons get a `data-tip` (and `data-key` if there is a key), never a `title`: the tips switch

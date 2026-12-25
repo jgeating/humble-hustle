@@ -26,6 +26,7 @@ The full step-by-step is the [`quiet-cooling` skill](../../skills/quiet-cooling/
 
 ## Methods
 
+- [From joint heat to capability](methods/joint-heat-to-capability.md) (how much, how long, and how sure)
 - [CFD: first case from a textbook duct](methods/cfd-first-case.md) (ngsolve, one laminar passage)
 - [CFD: the OpenFOAM practice ladder](methods/cfd-openfoam-ladder.md) (turbulence, jets, housings)
 

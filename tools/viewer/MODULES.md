@@ -151,4 +151,49 @@ Written by its author here as it is built.
 
 ## Thermals (`thermals`)
 
-Written by its author here as it is built.
+One question leads: **what stops this machine from holding more, or for longer?** Three pages: *What stops it* (every joint
+against its limit at any load, pose and moment from cold), *Airflow* (the solved air moving, what each fan breathes, a flat
+slice) and *Cooling* (heat leaving the metal, degrees per watt, what would help). A study without air or metal has no such page.
+
+| File | What |
+|---|---|
+| `src/modules/thermals.js` | the panel, labels, state: `page` (`limit`, `air`, `cool`), `load`, `pose`, `t` seconds; `colour`, `fan`, `back`, `cut`; `by` |
+| `src/modules/thermalmodel.js` | the heat model and nothing else: winding, housing, air; first to its limit stops the machine |
+| `src/modules/thermalair.js` | what is drawn: streams, slice, metal, colour ramps, the camera's flight |
+| `cadview/thermals.py` | writes the study, refuses what would mislead, holds the same model |
+
+```python
+from cadview import thermals as th
+s = th.study([th.Joint("elbow", "Elbow", rated=17, parts=["Motors/Upper arm*"], at=[450, 95, 220], on="Upper arm",
+                       heat=th.copper(kt=.17, ratio=20, r_tt=.41, efficiency=.9, idle=1.5), store=(107, 600), limits=(130, 85),
+                       cases={"best": th.Case(.81, .27), "likely": th.Case(.78, .41), "worst": th.Case(.70, .58)},    # W/K to the air, K/W inside
+                       torque={"out": (9.3, 4.4)}, run_w=26, breathes=28.4)],                                         # N·m empty, N·m per kg
+             poses=[{"id": "out", "n": "Straight out", "say": "straight out", "pose": {}, "solved": True}], solved={...}, caveats=[...])
+th.add_air(s, points, offsets, fan, back, fans, {"scale": [25, 45], "speeds": [0, 2.5], "slow": 8, "pose": "out", "say": "..."})
+th.add_skin(s, pieces, say="...", temps=[25, 75], fluxes=[0, 1500]);  th.add_cut(s, temp, speed, {"z": 219.5, "x0": -180, "y0": -200, "step": 2})
+s.save("arm.thermals.cvs")
+```
+
+`examples/arm_demo.py` `thermal_example` is the smallest working one. Header fields: `joints`, `poses`, `load`, `room`, `air`
+(streams quantised, one time, temperature and speed per point), `skin`, `cut`, `help` (one change at a time: `rows` of `n`,
+`min`, `kind` `change` or `unknown`, `how`), `model` and `shape_note` (one line each: how it was worked out, what shape), `check`.
+
+**What keeps it honest**
+
+- Every joint carries best, likely and worst; the writer refuses a study without them. A joint whose load nobody worked out
+  has `heat: {"fixed": W}` and a note, shows "load not worked out", and never sets the limit. One with no data is hatched.
+- `check` holds the Python answers; `tests/thermals.test.mjs` holds the browser to them, and to made = to the air + stored.
+- The air is drawn only in the pose it was solved in: leaving the first page puts the model back in it. Other poses
+  change the torque and keep the cooling, and say so.
+- Air (blue to red, or one blue for speed) and metal (one warm hue) have separate ramps, so warm air is never read as hot metal.
+
+**Learned while building it**
+
+- The level cut explains more than the streams: neighbours' warm exhaust reaching the next fan is plain in it at once.
+- Streams: keep only points a straight line cannot replace (0.5 mm or 0.4 °C). 520 streams fit in about 0.2 MB.
+- Bright dashes run at the solved speed on the graphics card, one number changes per frame. Do not move points in JavaScript.
+- Layers must draw before the ghosts (`renderOrder` under 20): ghosts write depth and would hide them.
+- On opening, set the camera at once and animate only clicks, or the animation fights a preset's camera.
+
+**Next**: measured curves over the calculated ones; torque for joints that have none; cooling at more than one fan speed; a
+study per pose; duty cycles (work and rest) instead of one steady hold.
