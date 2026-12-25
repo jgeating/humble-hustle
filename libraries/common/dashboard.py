@@ -178,6 +178,9 @@ def library(cfg: dict) -> dict:
                "records": s.get("records", 0)} for s in meta.get("coverage", {}).get("spaces", [])]
     searchable = [s for s in spaces if s["status"] != "unsearchable"]
     missing = collections.Counter(m for r, l in zip(rows, lv) if l < 2 for m in levels.missing(lib, r, th))
+    pictured = sum(r.get("id") in th for r in rows)  # the index can hold other ids (motors, merged records)
+    if "image" in missing:  # say the same as the pictured count: every record the page shows without a picture
+        missing["image"] = n - pictured
 
     return {
         "id": lib, "title": cfg["title"], "what": cfg["what"], "page": cfg["page"], "focus": cfg["focus"],
@@ -187,7 +190,7 @@ def library(cfg: dict) -> dict:
         "l1_fields": fill(L["L1"]), "l2_fields": fill(L["L2"]),
         "priced": sum(bool(levels.has_price(lib, r)) for r in rows),
         "price_pct": pct(sum(levels.has_price(lib, r) for r in rows)),
-        "missing": missing.most_common(6),
+        "missing": missing.most_common(6), "pictured": pictured,
         "flagged": flagged, "flags": dict(flags),
         "drops": len(meta.get("drops", [])), "by_agent": dict(by_agent), "open_leads": open_leads,
         "timeline": {k: dict(v) for k, v in sorted(timeline.items())},

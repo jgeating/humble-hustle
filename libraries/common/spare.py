@@ -106,7 +106,7 @@ def maturity(L):
         return round((0.3 * a + 0.2 * b + 0.2 * c + 0.3 * pic) / 100, 3)
     n = L["records"] or 1
     l1, l2 = (L["levels"][1] + L["levels"][2]) / n, L["levels"][2] / n
-    return round(0.3 * l1 + 0.2 * l2 + 0.2 * L["checked_pct"] / 100 + 0.3 * pictures(L["id"], L["records"]) / 100, 3)
+    return round(0.3 * l1 + 0.2 * l2 + 0.2 * L["checked_pct"] / 100 + 0.3 * _pct(L["pictured"], L["records"]) / 100, 3)
 
 
 def ledger(days=WINDOW_DAYS):
