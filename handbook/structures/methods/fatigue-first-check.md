@@ -33,5 +33,5 @@ sources:
 
 ## Known limits
 
-- Not for welds, printed parts across their layers, threads, or anywhere the metal yields each cycle.
+- Not for welds, printed parts across their layers, threads (beyond the bolt limit in step 6), or anywhere the metal yields each cycle.
 - None of our parts has been fatigue tested. Compare designs with it; don't promise a life.
