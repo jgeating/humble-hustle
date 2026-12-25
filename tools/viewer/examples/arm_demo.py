@@ -81,14 +81,56 @@ presets = [
      "section": {"normal": [0, 1, 0], "at": 0}, "cam": {"from": [0.15, -1, 0.2], "fit": ["*/Base/*", "Structure/Upper arm/*hub"]}},
 ]
 
+
+
+def beam(path, ei, kg, n=80):
+    """A body as a bent rod along `path`, held at its start: how its end, and any point near it, moves per unit load at the end
+    (3 forces, 3 moments) and per g of its own weight along x, y, z. Good enough for an example; a real study solves the part."""
+    P = np.concatenate([np.linspace(a, b, n, endpoint=False) for a, b in zip(path, path[1:])] + [np.array(path[-1:], float)]); d = np.diff(P, axis=0); l = np.linalg.norm(d, axis=1)
+    U, W = np.zeros((len(P), 3, 9)), np.zeros((len(P), 3, 9)); w = kg * 9.80665 * l / l.sum(); mid = (P[1:] + P[:-1]) / 2
+    for c in range(9):
+        e = np.eye(3)[c % 3]
+        if c < 3: M = np.cross(P[-1] - mid, e)
+        elif c < 6: M = np.tile(e, (len(l), 1))
+        else: M = np.array([np.cross(mid[i:] - mid[i], e[None] * w[i:, None]).sum(0) for i in range(len(l))])
+        W[1:, :, c] = np.cumsum(M / ei * l[:, None], 0); U[1:, :, c] = np.cumsum(np.cross((W[1:, :, c] + W[:-1, :, c]) / 2, d), 0)
+
+    def move(x):
+        i = np.argmin(((x[:, None] - P[None]) ** 2).sum(2), 1); return U[i] + np.stack([np.cross(W[i][:, :, c], x - P[i]) for c in range(9)], 2)
+    return np.concatenate([U[-1], W[-1]]), move
+
+
+def demo_structures():
+    """The example arm's structures study: rods for the metal, invented motors."""
+    from cadview.structures import bend, structures
+    spans = [([(0, 0, 0), (0, 0, 80)], 2e10, 1.6, "Foot", "brackets", ["Structure/Base/*", "Motors/Base/*"], (-40, 40, -40, 40, 0, 80)),
+             ([(0, 0, 80), (0, 0, 130), (300, 0, 130)], 1.6e9, 1.4, "Upper arm", "tubes", ["Structure/Upper arm/*", "Motors/Upper arm/*"], (-40, 330, -60, 30, 80, 160)),
+             ([(300, 0, 130), (300, 16, 130), (492, 16, 130)], 7e8, 0.6, "Forearm", "tubes", ["Structure/Forearm/*"], (270, 500, 0, 40, 100, 160))]
+    bars, bodies = [], []
+    for i, (path, ei, kg, n, kind, parts, (x0, x1, y0, y1, z0, z1)) in enumerate(spans):
+        X, move = beam(path, ei, kg); g = np.stack(np.meshgrid(np.linspace(x0, x1, 12), np.linspace(y0, y1, 5), np.linspace(z0, z1, 5)), -1).reshape(-1, 3)
+        b = ["Base", "Upper arm", "Forearm"][i]; bars.append({"id": b.lower().replace(" ", "-"), "n": n, "kind": kind, "body": i, "parts": parts, "known": "simulated", "seen": False, "X": X, "bends": [bend(g, move(g), parts)]})
+        bodies.append({"n": b, "kg": kg, "com": [[0, 0, 40], [170, 0, 125], [400, 16, 130]][i], "inertia": [kg * 900, kg * [900, 9000, 3600][i], kg * [900, 9000, 3600][i], 0, 0, 0]})
+    joints = []
+    for i, (n, o, d, k) in enumerate([("Shoulder", [0, 0, 80], [0, 0, 1], 3e7), ("Elbow", [300, 0, 130], [0, 1, 0], 1.2e7)]):
+        ax = [[1, 0, 0], [0, 1, 0], [0, 0, 1]] if i == 0 else [[0, 0, 1], [1, 0, 0], [0, 1, 0]]; est = lambda f: [2e5, 2e5, 4e5, 5 * k * f, 5 * k * f, k * f]
+        joints.append({"id": n.lower(), "n": n, "o": o, "axes": ax, "turn": {"o": o, "d": d, "home": 0}, "k": {"likely": est(1), "soft": est(0.6), "stiff": est(1.6)}, "play": {"deg": 0.15, "known": "guess"}})
+        at = ["Motors/Base/*", "Motors/Upper arm/*"][i]
+        bars += [{"id": f"{n.lower()}-gear", "n": f"{n} motor's gears", "kind": "gears", "joint": i, "part": "gear", "parts": [at], "known": "guess", "seen": True},
+                 {"id": f"{n.lower()}-bearing", "n": f"{n} motor's bearing", "kind": "bearings", "joint": i, "part": "bearing", "parts": [at], "known": "guess", "seen": False}]
+    cases = [{"id": "down", "n": "1 kg down", "say": "1 kg at the tool sinks it", "tip": [0, 0, -9.81, 0, 0, 0], "read": "move", "look": [0.5, -1, 0.35]},
+             {"id": "side", "n": "1 kg sideways", "say": "1 kg pulling sideways moves the tool", "tip": [0, 9.81, 0, 0, 0, 0], "read": "move", "look": [0.5, -0.6, 1]},
+             {"id": "bent", "n": "1 kg, elbow bent", "say": "With the elbow bent, 1 kg sinks the tool", "tip": [0, 0, -9.81, 0, 0, 0], "pose": {"Forearm": 60}, "read": "move", "look": [0.5, -1, 0.35]},
+             {"id": "weight", "n": "Its own weight", "say": "The arm's own weight sinks the tool", "weight": True, "read": "move", "look": [0.5, -1, 0.35]},
+             {"id": "twist", "n": "Twist", "say": "A 5 N·m twist at the tool turns it", "tip": [0, 0, 0, 5000, 0, 0], "read": "turn", "look": [0.8, -1, 0.35]}]
+    return structures(bodies, joints, bars, [492, 16, 130], cases, title="Example arm", say="How the example arm bends under 1 kg.", solved={"shape": "example", "date": "2026-01-01", "run": "invented numbers"},
+                      kinds=[{"id": "gears", "n": "Motor gears"}, {"id": "bearings", "n": "Motor bearings"}, {"id": "tubes", "n": "Arms"}, {"id": "brackets", "n": "Foot"}], caveats=["Made up, to show how the module reads its study: rods for the metal, invented motors"])
+
+
 if __name__ == "__main__":
     cadview.save(items, HERE / "arm-demo.cvz", title="Example arm", detail="coarse", bodies=bodies, motions=motions, faces=True)
     write(HERE / "arm-demo.presets.json", presets, HERE / "arm-demo.cvz", wiring={"runs": [{"n": "Arm cable", "parts": ["Cables/*: cable"]}, {"n": "Power to the motors", "parts": ["Cables/*power*"]}]})
-    s = Study("structures", title="Example arm, 1 kg at the tool", say="Two thirds of the droop at the tool comes from the elbow.", known="guess",
-              solved={"shape": "example", "date": "2026-01-01", "run": "invented numbers"}, caveats=["Made up, to show how a module reads its study"])
-    s["amp"], s["bodies"] = 60, ["Upper arm", "Forearm"]
-    s["turn"] = s.put(np.array([[0, 1, 0, 0, 0, 80, 0.05], [0, 1, 0, 300, 0, 130, 0.15]], "f4"))       # axis, a point on it, degrees at full load
-    s.save(HERE / "arm-demo.structures.cvs")
+    demo_structures().save(HERE / "arm-demo.structures.cvs")
     t = Study("thermals", title="Example arm, holding 1 kg", say="The elbow motor runs hottest, so it decides how long the arm can hold.", known="guess",
               solved={"shape": "example", "date": "2026-01-01", "run": "invented numbers"}, caveats=["Made up, to show how a module reads its study"])
     t["parts"] = [{"n": "Shoulder motor", "part": "Motors/Base/*"}, {"n": "Elbow motor", "part": "Motors/Upper arm/*"}]

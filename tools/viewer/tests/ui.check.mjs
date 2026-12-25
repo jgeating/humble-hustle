@@ -624,7 +624,23 @@ async function demo(tag, fn, { size = [1280, 800], mode = 'public', hash = '', d
   await page.goto(`http://127.0.0.1:${PORT}/${DEMO}${mode}${hash}`); await page.waitForFunction(() => window.cadview?.presets?.list.length); await page.waitForTimeout(250);
   try { await fn(page); } finally { check(!errs.length, `${tag}: no errors or warnings (${errs.join('; ') || 'none'})`); await ctx.close(); }
 }
-const explainChecks = () => [modulesOpenAndClose()];
+// Structures: the sentence, the bars and the drawing say the same thing, whatever is switched on
+async function structuresAddsUp() {
+  await demo('structures', async (page) => {
+    await page.evaluate(() => window.cadview.modules.open('structures')); await page.waitForTimeout(300);
+    const read = () => page.evaluate(() => { const q = (s) => [...document.querySelectorAll(s)], n = (t) => parseFloat(t); return { total: n(document.querySelector('.cvm-say b').textContent), bars: q('.cvm-bar:not(.sub):not(.off) .v').map((b) => n(b.textContent)), off: q('.cvm-bar.off').length, pin: document.querySelector('.cv-pin')?.innerText || '', text: document.querySelector('.cvm-panel').innerText }; });
+    const sum = (r) => r.bars.reduce((a, b) => a + b, 0), press = (s) => page.evaluate((s) => document.querySelector(s).click(), s);
+    const a = await read(); check(Math.abs(sum(a) - a.total) < 0.02 * a.total + 0.01, `structures: the bars add up to the sentence (${sum(a).toFixed(3)} and ${a.total})`); check(/drawn \d+ × larger/.test(a.pin), `structures: the factor is on the model (${a.pin})`);
+    await press('.cvm-check input'); const b = await read(); check(b.total < a.total && b.off === 1 && Math.abs(sum(b) - b.total) < 0.02 * b.total + 0.01, `structures: without the motors' gears it moves less (${b.total})`); await press('.cvm-check input');
+    const play = await page.evaluate(() => { [...document.querySelectorAll('.cvm-check input')].at(-1).click(); return document.querySelector('.cvm-play').innerText; }), c = await read(); check(c.total === a.total && /±/.test(play), 'structures: free play is a range of its own and changes no bar'); await page.evaluate(() => [...document.querySelectorAll('.cvm-check input')].at(-1).click());
+    await press('.cvm-bar'); await press('.cvm-bar.sub'); const d = await read(); check(/ alone: /.test(d.pin) && d.total === a.total, `structures: one part alone (${d.pin})`); await press('.cvm-bar.sub');
+    const [x, y] = await page.evaluate(() => { const v = window.cadview.viewer, r = v.canvas.getBoundingClientRect(), it = v.items.find((i) => i.p.n === 'Upper arm: tube'), s = v.toScreen(it.center); return [s[0] + r.left, s[1] + r.top + 6]; });
+    await page.mouse.click(x, y); await page.waitForTimeout(150); const f = await read(); check(/alone/.test(f.pin) && /No stress result/.test(f.text), 'structures: a click on a part gives its share and says there is no stress result');
+    await page.evaluate(() => { document.querySelector('[data-c="bent"]').click(); }); await page.waitForTimeout(100); check(await page.evaluate(() => Math.round(window.cadview.viewer.joints.find((j) => j.body === 'Forearm').q)) === 60, 'structures: a case brings its own pose');
+    await page.evaluate(() => window.cadview.viewer.setJoint('Forearm', 30)); await page.waitForTimeout(100); check(/In this pose/.test((await read()).text), 'structures: any other pose is worked out too');
+  });
+}
+const explainChecks = () => [modulesOpenAndClose(), structuresAddsUp()];
 async function modulesOpenAndClose() {
   await demo('modules', async (page) => {
     const S = () => page.evaluate(() => JSON.stringify(window.cadview.viewer.getState())), was = await S();
