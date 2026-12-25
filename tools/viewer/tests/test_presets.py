@@ -46,6 +46,22 @@ def test_two_of_one_id():
         presets.check([OK, OK])
 
 
+def test_solved_on_names_parts_by_fingerprint():
+    s = cvs.Study("x")
+    n = s.solved_on(DEMO, ["Cable clamps/*"])
+    assert n == 6 and "Cable clamps/Upper arm/Upper arm: grip <2>" in s["solved"]["parts"] and all(s["solved"]["parts"].values())
+    with pytest.raises(ValueError):
+        s.solved_on(DEMO, ["Gone/*"])
+
+
+def test_a_page_carries_what_explains_the_model(tmp_path):
+    from cadview.page import make
+    make(tmp_path / "out", [DEMO], "Arm", ["The arm"])
+    v = json.loads((tmp_path / "out" / "models.json").read_text())["models"][0]["versions"][0]
+    assert v["presets"] == "the-arm.presets.json" and set(v["studies"]) == {"structures", "thermals"}
+    assert all((tmp_path / "out" / f).exists() for f in [v["presets"], *v["studies"].values()])
+
+
 def test_study_round_trip(tmp_path):
     s = cvs.Study("x", title="T", known="estimated")
     a, i = np.linspace(-1, 3, 12).reshape(4, 3), np.array([1, 70000])

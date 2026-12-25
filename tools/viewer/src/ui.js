@@ -333,8 +333,8 @@ export function mountApp(host, o = {}) {
   const num = (x) => (Math.abs(x) >= 100 ? Math.round(x) : +x.toPrecision(3)).toString();
   const WORD = { holds: 'Holds', marginal: 'Marginal', fails: 'Fails', 'not judged': 'Not judged' };
   function drawResults() {
-    if (!resBox) return; const list = v.model?.results || [], i = v.state.result, c = list[i]; resBox.hidden = !list.length; scale.hidden = !c; resPins.set([]);
-    host.classList.toggle('cv-hasres', !!c); if (!list.length) return;
+    if (!resBox) return; const list = v.model?.results || [], i = v.state.result, c = list[i]; const own = !!modules?.current; resBox.hidden = !list.length || own; scale.hidden = !c || own; resPins.set([]);          // a module's panel or this one, never both
+    host.classList.toggle('cv-hasres', !!c && !own); if (!list.length || own) return;
     resBox.textContent = '';
     resBox.append(el('div', { class: 'cv-cases', role: 'group', 'aria-label': 'Load case' }, ...list.map((x, k) => btn(x.n, x.load || null, { 'aria-pressed': String(k === i), 'data-s': x.status, onclick: () => pick(k) })),
       btn('No colours', 'The parts in their own colours', { 'aria-pressed': String(!c), onclick: () => pick(-1) })));
@@ -365,16 +365,19 @@ export function mountApp(host, o = {}) {
     const p = e.presets ?? m.presets ?? o.presets ?? doc?.presets;
     return { doc, files, config, version: doc?.v ?? e.v, presets: typeof p === 'string' ? resolve(p, e.presets || m.presets ? base : o.presets ? location.href : own) : p };
   }
+  // what presets and modules show and hide is theirs, not a step to undo; and the reader's own view, parts by name, so it can
+  // be put back on another version too
+  const settled = (f) => { const x = quietly(f); visHist.last = visNow(); return x; }, saved0 = { now: () => saved.now(), put: (s) => saved.put(s) };
   const explainChanged = () => { if (!B.explain && ui !== 'min') return; const on = modules?.current || presets?.active; B.explain?.firstChild.classList.toggle('on', !!on); saveHash(); post({ event: 'explain', module: modules?.current || null, preset: presets?.active || null }); };
   const leave = () => { if (presets?.active) presets.close(); else modules?.close(); };
-  const modules = ui === 'full' ? mountModules({ v, view, host, el, btn, source: explainSource, sync: () => { sync(); drawResults(); }, quietly: (f) => quietly(f), say: (...a) => flash(...a), stopMotion: () => motion?.stop(), pad, leave, makeRoom: (id) => { if (presets.active && presets.module !== id) presets.close(); }, onChange: explainChanged }) : null;
-  const presets = interactive ? mountPresets({ v, view, host, el, btn, ibtn, modules, motion, sync: () => { sync(); drawResults(); }, say: (...a) => flash(...a), pad, onChange: explainChanged }) : null;
+  const modules = ui === 'full' ? mountModules({ v, view, host, el, btn, source: explainSource, sync: () => { sync(); drawResults(); }, quietly: settled, views: saved0, say: (...a) => flash(...a), stopMotion: () => motion?.stop(), pad, leave, makeRoom: (id) => { if (presets.active && presets.module !== id) presets.close(); }, onChange: explainChanged }) : null;
+  const presets = interactive ? mountPresets({ v, view, host, el, btn, ibtn, modules, motion, views: saved0, quietly: settled, sync: () => { sync(); drawResults(); }, say: (...a) => flash(...a), pad, onChange: explainChanged }) : null;
   // a model is on screen: fetch its presets, then open what the link asks for
   let asked = null;
   async function loadExplain() {
     if (!presets) return; const at = explainSource().presets, key = typeof at === 'string' ? at : doc; exFor = null;
     if (key !== sideFor) { sideFor = key; let x = at || []; if (typeof at === 'string') { try { const r = await fetch(at, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${r.status} ${r.statusText}`); x = await r.json(); } catch (e) { console.warn(`cadview: presets ${at}: ${e.message}`); x = []; } if (key !== sideFor) return; } sidecar = Array.isArray(x) ? { presets: x } : x; }
-    presets.set(sidecar?.presets); modules?.reload();
+    presets.set(sidecar?.presets); modules?.resume();
     if (B.explain) B.explain.hidden = !presets.list.length && !modules.available().length && !(o.mode === 'internal');
     if (asked) { const a = asked; asked = null; if (a.preset) await presets.open(a.preset, { quick: true }); else if (a.module) await modules?.open(a.module, a.state); }
     post({ event: 'explain-ready', presets: presets.list.map(({ id, n, group, say }) => ({ id, n, group, say })), modules: modules?.available().map((m) => m.id) || [] });
@@ -438,7 +441,7 @@ export function mountApp(host, o = {}) {
     savedBox.append(grid, el('div', { class: 'cv-row cv-svrow' }, name, add));
   }
   // change the view and put it back without the address, the undo list or the tree noticing
-  function quietly(f) { const b = visHist.busy, r = restoring; visHist.busy = restoring = true; try { f(); } finally { visHist.busy = b; restoring = r; } }
+  function quietly(f) { const b = visHist.busy, r = restoring; visHist.busy = restoring = true; try { return f(); } finally { visHist.busy = b; restoring = r; } }
 
   // ---- shortcuts panel
   const keysPanel = el('div', { class: 'cv-keys', hidden: true, role: 'dialog', 'aria-label': 'Shortcuts' },
@@ -654,9 +657,6 @@ export function mountApp(host, o = {}) {
     if (B.modeBox) { const kin = !!v.bodies.length; B.modeBox.hidden = !kin; B.treeTitle.hidden = kin; if (!kin && treeMode === 'kin') { treeMode = 'type'; press(B.treeType, true); press(B.treeKin, false); } }
     if (B.pose) B.pose.hidden = !v.joints.length;
     for (const it of v.items) { it.row = null; it.visBtn = null; }
-    const count = {}, seen = {};
-    for (const it of v.items) count[it.p.g + '/' + it.p.n] = (count[it.p.g + '/' + it.p.n] || 0) + 1;
-    for (const it of v.items) { const key = it.p.g + '/' + it.p.n; seen[key] = (seen[key] || 0) + 1; it.label = count[key] > 1 ? `${it.p.n} <${seen[key]}>` : it.p.n; }
     if (!tree) return;
     rootNode = { name: m.title || 'Model', kids: new Map(), leaves: [], open: true, depth: 0 }; nodes = [rootNode];
     if (treeMode === 'kin') for (const b of v.bodies) {             // body groups in the file's order (base first), empty ones left out
@@ -820,7 +820,7 @@ export function mountApp(host, o = {}) {
   }
 
   function setModel(m, keepView, src) {
-    doc = m; const first = !v.model; v.load(m, { keepView });
+    presets?.hold(); modules?.hold(); doc = m; const first = !v.model; v.load(m, { keepView });
     title = o.title || (index && entry ? entry.title : '') || m.title || title;
     if (h1) h1.textContent = title; if (ui !== 'full' && title) view.setAttribute('aria-label', title + ' (3-D view)');
     buildTree(m); drawPresets(m); resetVis(); drawResults(); notes?.forget();

@@ -81,7 +81,7 @@ function go(j) {
 }
 // what every picture from this module must say about itself
 function caption() {
-  const { H } = s, { el } = s.ctx, w = s.page === 'limit' ? `from cold, ${poseOf().say || poseOf().n.toLowerCase()}, ${s.load ? `${num(s.load, 1)} ${H.load.unit}${H.load.with ? ` ${H.load.with}` : ''}` : 'no load'}, room ${H.room} °C${poseOf().solved === false ? '; cooling solved straight out only' : ''}` : s.page === 'air' ? H.air.about : H.skin?.about; s.cap.textContent = '';
+  const { H } = s, { el } = s.ctx, w = s.page === 'limit' ? `from cold, ${poseOf().cap || poseOf().say || poseOf().n.toLowerCase()}, ${s.load ? `${num(s.load, 1)} ${H.load.unit}${H.load.with ? ` ${H.load.with}` : ''}` : 'no load'}, room ${H.room} °C${poseOf().solved === false ? '; cooling solved straight out only' : ''}` : s.page === 'air' ? H.air.about : H.skin?.about; s.cap.textContent = '';
   s.cap.append(el('b', { text: H.known === 'measured' ? 'Measured' : 'Calculated, not measured' }), w ? ` · ${w}` : '');
 }
 function paint() {
@@ -157,11 +157,10 @@ function frame(dt) {
 }
 
 const day = (t) => `${+t.slice(8, 10)}\u00a0${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[t.slice(5, 7) - 1]}\u00a0${t.slice(0, 4)}`;
-// which numbers these are, and how much of what is on screen is what was solved
+// which numbers these are; the shell says which parts have changed since the solve
 function about() {
-  const { H } = s, { el, v } = s.ctx, n = H.numbers, out = [];
+  const { H } = s, { el } = s.ctx, n = H.numbers, out = [];
   if (n) out.push(`Joint numbers: ${n.shape}, updated ${day(n.updated)}, ${n.updated.slice(11, 16)}.`);
-  const old = H.solved?.parts && new Set(Object.values(H.solved.parts)); if (old) { const k = v.items.filter((it) => old.has(it.p.h)).length; if (k < v.items.length) out.push(`Air solved on an earlier shape: ${k} of the ${v.items.length} parts here are unchanged since.`); }
   return el('small', { text: out.join(' ') });
 }
 
