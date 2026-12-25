@@ -1,0 +1,196 @@
+---
+// Unlisted: the proposed Penny battery, to send to a battery builder (owner, 2026-12-25). Design tab.
+// Numbers come from src/data/penny-battery.json, written by the design scripts; nothing here is measured on a built pack.
+import Shell from '../../layouts/Page.astro';
+import { url } from '../../nav';
+import d from '../../data/penny-battery.json';
+const tabs = [{ href: url('penny-battery/'), title: '3D', on: false }, { href: url('penny-battery/design/'), title: 'Design', on: true }];
+const M = 1.72, X = (x) => 6 + (x - 12.6) * M, Y = (y) => 6 + (112.2 - y) * M;              // cell map, seen from above
+const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < d.pitch * 1.05;
+const links = (a, b) => a.flatMap((p) => b.filter((q) => near(p, q)).map((q) => [p, q]));
+const bars = [
+  ['Battery fitted now: shut off', 41, 'now', 'Estimated from motor data, ±15 %'],
+  ['Highest peak in ride logs', d.ride_peak, 'use', 'A few hundredths of a second. Estimated, ±15 %'],
+  ['Simulated hard lean', 87, 'use', 'Simulation, no current limit'],
+  ['Target for 5 seconds', 120, 'use', 'The request in the first email'],
+  ['Cells, continuous', 120, 'can', '3 × 40 A, Tenpower datasheet. Heat sets how long: see below'],
+  ['BMS, continuous', 125, 'can', 'Enepaq datasheet, TinyBMS v2.2 High Power. Not yet shown inside this plastic box'],
+  ['BMS, peak', 200, 'can', 'Enepaq datasheet; it gives no duration'],
+  ['XT90 port, one minute', 90, 'weak', 'Rated 45 A continuous by its maker; the one-minute figure is from Holybro'],
+];
+const TX = (t) => 46 + t / 1300 * 520, TY = (c) => 250 - (c - 20) / 80 * 226;
+const curve = (I) => d.curves[I].new.map((c, i) => `${i ? 'L' : 'M'}${TX(d.curves[I].t[i]).toFixed(1)},${TY(c).toFixed(1)}`).join('');
+const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
+---
+<Shell title="Design · Penny battery, 12S3P" section="projects" heading="Penny battery, 12S3P" description="Proposed design of a high-current battery for Penny." robots="noindex, nofollow" tabs={tabs}>
+<article class="pb">
+  <p class="lead">A swap-in battery for <a href="/projects/penny/">Penny</a>, a robot you stand on. Same outside, half again the energy, and cells and BMS rated for about three times the current at which the present battery shuts off. <b>This is a proposal for the builder to change. Nothing has been built, and the calculated numbers are not measured.</b></p>
+
+  <div class="top">
+    <a href={url('penny-battery/')}><img src="/projects/battery/exploded.webp" alt="The battery pulled apart: lid, foam, insulation, copper joints, 36 cells, printed box, electronics and base" width="1170" height="1500" /></a>
+    <div>
+      <div class="tiles">
+        <div><b>12S3P</b><span>36 Tenpower 50XG cells</span></div>
+        <div><b>43.2 V, 15 Ah</b><span>648 Wh. 50.4 V full, never higher</span></div>
+        <div><b>120 A bursts</b><span>125 A continuous and 200 A peak through the BMS</span></div>
+        <div><b>225 × 165 × 88 mm</b><span>same as now, with mounting ears and button</span></div>
+        <div><b>About 3.7 kg</b><span>estimate; the cells are at most 2.7 kg</span></div>
+        <div><b>{d.pack_mohm[0]} to {d.pack_mohm[1]} mΩ</b><span>calculated, new to aged or cold</span></div>
+      </div>
+      <h2>What stays and what changes</h2>
+      <table>
+        <tr><th>Unchanged</th><td>Outside size, mounting screws, button, gauge, XT90 discharge port, Weipu SP13 charge port</td></tr>
+        <tr><th>Changed</th><td>The inside of the printed box, and everything in it. The middle screw of the right-hand wall is gone from the box, lid and base, to give the cells room</td></tr>
+        <tr><th>Removed</th><td>Separate anti-spark switch, once a soft start is agreed. The BMS does the switching, and the button only signals it</td></tr>
+        <tr><th>Cell block</th><td>{d.checks[0]} × {d.checks[1]} × {d.checks[2]} mm with wrap and foam</td></tr>
+        <tr><th>Who makes what</th><td>Builder: cells, joints, insulation, BMS, fuse, leads. Josh: the printed box, to fit the builder’s final block</td></tr>
+      </table>
+      <p><a class="btn" href={url('penny-battery/')}>Open in 3D</a> <a class="btn" href="/projects/battery/Penny_12S3P_battery_STEP.zip" download>Download STEP (2.6 MB zip)</a></p>
+    </div>
+  </div>
+
+  <div class="two">
+    <section>
+      <h2>Current: the plug is now the weak point</h2>
+      <svg viewBox="0 0 640 292" role="img" aria-label="Current needed by Penny and current each part can carry, in amps">
+        {[0, 50, 100, 150, 200].map((a) => <><line x1={216 + a * 1.9} x2={216 + a * 1.9} y1="4" y2="268" class="grid" /><text x={216 + a * 1.9} y="286" class="ax mid">{a} A</text></>)}
+        {bars.map(([n, a, k, t], i) => <g class="hov" data-tip={`${n}: ${Math.round(a)} A. ${t}.`}><rect x="0" y={4 + i * 33} width="640" height="32" fill="transparent" /><text x="208" y={25 + i * 33} class="lab end">{n}</text><rect x="216" y={11 + i * 33} width={a * 1.9} height="18" rx="3" class={`b ${k}`} /><text x={222 + a * 1.9} y={25 + i * 33} class="val">{Math.round(a)}</text></g>)}
+      </svg>
+      <p class="key"><i class="now"></i>today <i class="use"></i>what Penny asks for <i class="can"></i>what the new parts can give <i class="weak"></i>limited by the old plug</p>
+      <p>The XT90 stays so the battery swaps straight in. It limits Penny to 45 A continuous and 90 A for a minute. 120 A bursts are outside its published rating, so they need a bigger plug on both sides, such as a QS8-S.</p>
+    </section>
+    <section>
+      <h2>Heat: short pulls are easy, long ones are not</h2>
+      <svg viewBox="0 0 640 292" id="heat" role="img" aria-label="Calculated temperature of the hottest cell over a full discharge at 40 to 120 amps">
+        {[20, 40, 60, 80, 100].map((c) => <><line x1="46" x2="566" y1={TY(c)} y2={TY(c)} class="grid" /><text x="40" y={TY(c) + 4} class="ax end">{c} °C</text></>)}
+        {[0, 5, 10, 15, 20].map((m) => <text x={TX(m * 60)} y="270" class="ax mid">{m} min</text>)}
+        <line x1="46" x2="566" y1={TY(70)} y2={TY(70)} class="lim" /><text x="560" y={TY(70) - 6} class="ax end">BMS cuts at 70 °C</text>
+        {Object.keys(d.curves).map((I) => { const k = d.curves[I], n = k.t.length - 1; return <g class="hov" data-tip={`${I} A until empty (${Math.round(k.t[n] / 60)} min): ${Math.round(k.new[n])} °C with new cells, ${Math.round(k.worst[n])} °C with aged or cold ones.`}><path d={curve(I)} class="hit" /><path d={curve(I)} class="ln" style={`opacity:${shades[I]}`} /><circle cx={TX(k.t[n])} cy={TY(k.new[n])} r="4" class="dot" style={`opacity:${shades[I]}`} /><text x={TX(k.t[n]) + 8} y={TY(k.new[n]) + 4} class="val">{I} A</text></g>; })}
+      </svg>
+      <p class="key">Hottest cell, full to empty, from 25 °C. Calculated for new cells; point at a line for aged ones.</p>
+      <p>120 A for 5 seconds warms the cells by about 1 °C, and 80 A for 30 seconds by 2 to 3 °C. Penny’s hardest logged minute averages {Math.round(d.ride_hot)} A (rms). From full to empty without passing 60 °C, the steady limit is about {d.limit60.worst} to {d.limit60.new} A.</p>
+    </section>
+  </div>
+
+  <div class="two">
+    <section>
+      <h2>Cell layout and copper joints</h2>
+      <svg viewBox="0 0 320 182" role="img" aria-label="36 cells from above, numbered by series group, with the copper joints between groups">
+        {d.groups.map((g, i) => g.map((c) => <circle cx={X(c[0])} cy={Y(c[1])} r={d.d / 2 * M} class={i % 2 ? 'cell even' : 'cell odd'} />))}
+        {d.groups.slice(0, 11).map((g, i) => links(g, d.groups[i + 1]).map(([p, q]) => <line x1={X(p[0])} y1={Y(p[1])} x2={X(q[0])} y2={Y(q[1])} class={i % 2 ? 'jt' : 'jt base'} />))}
+        {d.groups.map((g, i) => g.map((c) => <><circle cx={X(c[0])} cy={Y(c[1])} r="8.5" class={i % 2 ? 'cell even' : 'cell odd'} /><text x={X(c[0])} y={Y(c[1]) + 4} class="cn">{i + 1}</text></>))}
+      </svg>
+      <p class="key"><i class="even"></i>plus end up <i class="odd"></i>plus end down. Numbers are the series order. Brown lines are the copper joints between groups: solid on top, dashed underneath. Seen from above. <a href={url('penny-battery/') + '#preset=cells'}>See it in 3D</a></p>
+      <table>
+        <tr><th>Spacing</th><td>{d.pitch} mm between centres, 0.75 mm between cells at their largest size</td></tr>
+        <tr><th>Joints</th><td>0.3 mm copper with 0.15 mm nickel on top, doubled at the two terminal tabs. At least three cell-to-cell paths cross every series joint</td></tr>
+        <tr><th>Between cells</th><td>0.3 mm fire-resistant sleeve on each cell. It has not been shown to stop one failing cell from igniting the next</td></tr>
+        <tr><th>Around the block</th><td>0.5 mm glass-fibre or fish-paper board under heat-shrink, against rubbing. Then 3 mm silicone foam squeezed to 2 mm, against vibration. Every cell stays at least 2.8 mm from the box. <a href={url('penny-battery/') + '#preset=sleeve'}>See it in 3D</a></td></tr>
+        <tr><th>Above and below</th><td>0.8 mm glass-fibre sheet and 3.5 mm foam, clamped by the lid and base</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>Wiring</h2>
+      <svg viewBox="0 0 640 230" role="img" aria-label="Wiring diagram: cells to fuse to discharge port on the plus side, cells to BMS to discharge port on the minus side">
+        <g class="bx"><rect x="10" y="50" width="130" height="130" rx="8" /><rect x="235" y="30" width="110" height="46" rx="8" /><rect x="235" y="128" width="150" height="80" rx="8" /><rect x="510" y="60" width="120" height="100" rx="8" /></g>
+        <path d="M140 66 H190 V53 H235 M345 53 H470 V84 H510" class="w plus" /><path d="M140 164 H235 M385 164 H470 V136 H510" class="w minus" /><path d="M140 145 H235" class="w thin" /><path d="M310 128 V104 H420" class="w thin" />
+        <text x="75" y="110" class="lab mid">36 cells</text><text x="75" y="128" class="ax mid">12S3P</text><text x="290" y="51" class="lab mid">Fuse</text><text x="290" y="67" class="ax mid">200 A, 70 V</text>
+        <text x="310" y="164" class="lab mid">BMS</text><text x="310" y="182" class="ax mid">TinyBMS v2.2 HP</text><text x="570" y="106" class="lab mid">XT90 port</text><text x="570" y="124" class="ax mid">8 AWG leads</text>
+        <text x="187" y="138" class="ax mid">13 sense wires</text><text x="426" y="100" class="ax">button, gauge,</text><text x="426" y="115" class="ax">CAN to robot</text>
+        <text x="150" y="46" class="ax">+</text><text x="150" y="182" class="ax">−</text>
+      </svg>
+      <p class="key">Drawn with the BMS in the minus lead. Follow Enepaq’s manual for the real terminals. Charging current also passes the BMS. <a href={url('penny-battery/') + '#preset=current-path'}>See the current path in 3D</a></p>
+      <table>
+        <tr><th>Discharge and braking</th><td>Same path through the BMS: ±125 A continuous, ±200 A peak. Logged braking has pushed about {Math.round(-d.regen)} A back into the battery for a moment</td></tr>
+        <tr><th>Charger</th><td>50.4 V, 7.5 A for a standard charge</td></tr>
+        <tr><th>Charge level</th><td>BMS estimate over CAN or Bluetooth. The lid gauge gives a quick reading at rest</td></tr>
+        <tr><th>Fuse</th><td>For hard faults only. A dead short settles near 1,600 A by calculation, but could start at 2,500 to 2,900 A. The fuse breaks 2,500 A, so the builder must confirm the margin or choose a stronger one</td></tr>
+      </table>
+    </section>
+  </div>
+
+  <h2>Protection: warn first, cut last</h2>
+  <p>Someone is standing on Penny, so a sudden cut can throw them. The robot reads the battery, slows down early, and stays inside every limit here. The BMS is the last resort. These are starting values: Enepaq’s datasheet does not give its setting ranges, so they need confirming.</p>
+  <div class="scroll"><table class="full">
+    <thead><tr><th>Limit</th><th>Robot slows down</th><th>BMS cuts</th><th>Why</th></tr></thead>
+    <tr><th>Discharge current</th><td>120 A bursts. While the XT90 stays: 45 A continuous, 90 A for up to a minute</td><td>140 A for 10 s, and 180 A for 1 s if it has a second level</td><td>The BMS is rated 125 A continuous and 200 A peak. The fuse does not act in this range</td></tr>
+    <tr><th>Short circuit</th><td>–</td><td>BMS default, then the 200 A fuse</td><td>Enepaq does not publish its trip point</td></tr>
+    <tr><th>Low cell</th><td>3.0 V under load</td><td>2.5 V for 3 s</td><td>Datasheet floor is 2.5 V. A 120 A burst sags each cell by about 0.3 to 0.4 V</td></tr>
+    <tr><th>High cell</th><td>Braking current fades from 4.10 V to nothing at 4.18 V</td><td>4.22 V</td><td>The cell maker wants protection to act below 4.25 V</td></tr>
+    <tr><th>Braking current</th><td>45 A. A brake resistor in the robot takes the rest, and all of it when the battery is full</td><td>70 A for 3 s, as a backstop</td><td>Cells are rated to charge at 15 A each. If the BMS refuses braking current with no resistor, the robot’s voltage spikes</td></tr>
+    <tr><th>Cell heat, riding</th><td>Slows from 60 °C. No braking into the battery above 60 °C or below 0 °C</td><td>70 °C</td><td>The cell’s surface limit is 80 °C, but printed plastic such as PETG softens from about 70 °C</td></tr>
+    <tr><th>Cell heat, on the charger</th><td>–</td><td>Below 0 °C or above 45 °C, charge port only</td><td>The BMS must not apply this limit to braking</td></tr>
+  </table></div>
+
+  <h2>What the build must include</h2>
+  <div class="scroll"><table class="full">
+    <tr><th>Plus-end rings</th><td>An insulating ring on all 36 plus ends, under the copper. The rim around each plus end is the cell’s minus</td></tr>
+    <tr><th>Cells held firmly</th><td>Cells bonded to each other’s sleeves and to the end sheets, so vibration never loads the welds</td></tr>
+    <tr><th>Covered copper</th><td>Both terminal tabs sleeved, and an insulating cap on the edge of the aluminium plate. The lead from the cells to the fuse has nothing protecting it, so keep it short, double-sleeved and tied down</td></tr>
+    <tr><th>Soft start</th><td>A precharge circuit in the battery or the robot. Without one, switching on into empty motor controllers can trip or damage the BMS</td></tr>
+    <tr><th>Small fuses</th><td>One at each of the 13 sense taps, and 15 A in the charge lead</td></tr>
+    <tr><th>Power button</th><td>Hold to switch off, and ignored while the robot is being ridden</td></tr>
+    <tr><th>Gas path</th><td>A way out for cell gas at both ends, and a pressure vent in the box. The builder proposes it</td></tr>
+    <tr><th>Temperature sensors</th><td>The BMS takes two: one on an inner cell, one beside the plus terminal</td></tr>
+    <tr><th>Charge port label</th><td>“50.4 V only”. A 54.6 V charger from a 13S battery would overcharge these cells</td></tr>
+  </table></div>
+
+  <div class="two">
+    <section>
+      <h2>Parts</h2>
+      <table>
+        <tr><th>Cell</th><td><a href="https://www.nkon.nl/en/tenpower-inr21700-50xg-5000mah-40a.html">Tenpower INR21700-50XG</a>. 5 Ah, 40 A continuous, 140 A for 3 s, 21.5 × 70.5 mm at most. The Molicel P50B is also a 21700 cell and could replace it</td></tr>
+        <tr><th>BMS</th><td><a href="https://enepaq.com/product/tinybms-s516/">Enepaq TinyBMS v2.2 High Power</a>, 113 × 65 × 13.8 mm. Not v2.1, which is rated 50 A continuous</td></tr>
+        <tr><th>Fuse</th><td><a href="https://www.digikey.com/en/products/detail/littelfuse-inc/0998200-UX-2M8/15297288">Littelfuse MEGA 70 V, 200 A</a>, 0998200.UX-2M8</td></tr>
+        <tr><th>Heat spreader</th><td>2 mm aluminium plate behind the BMS. Enepaq asks for a cool metal surface, so check its temperature at 120 A</td></tr>
+        <tr><th>Button and gauge</th><td>The ones fitted now. Confirm that the button suits the BMS’s on/off input</td></tr>
+      </table>
+    </section>
+    <section>
+      <h2>Tests before anyone rides on it</h2>
+      <ol>
+        <li>Capacity and resistance of every group, and every weld checked.</li>
+        <li>80 A for 30 seconds and 120 A for 5 seconds, repeated from full and from 20 %, with cell, BMS and plug temperatures logged.</li>
+        <li>80 A until the first limit, to find the real heat curve.</li>
+        <li>45 A of charge current through the discharge port, to stand in for braking.</li>
+        <li>Each protection limit tripped once on the bench, with the time it took.</li>
+        <li>Vibration, then resistance measured again.</li>
+      </ol>
+    </section>
+  </div>
+
+  <h2>Questions for the builder</h2>
+  <ol class="q">
+    <li>Can you get genuine 50XG cells from one lot, or would you rather use the P50B?</li>
+    <li>Would you use this BMS, or do you know a better one that carries 120 A and braking current in 125 × 80 × 20 mm?</li>
+    <li>Can you weld copper this thick to these cells? If not, what do you use at 120 A?</li>
+    <li>What would you put between cells 0.75 mm apart, and what evidence do you have that it stops fire from spreading?</li>
+    <li>Which soft start would you use with this BMS, and how does it treat braking current when a limit is reached?</li>
+    <li>Does a 648 Wh battery built this way need its own UN 38.3 shipping test?</li>
+    <li>How would you test 120 A bursts, which are above a 100 A tester?</li>
+  </ol>
+  <p class="key">Design of 25 December 2026. Cell resistance: 7 mΩ, from a published test of two early samples; 10 mΩ assumed for aged or cold cells. Heat model: one temperature per cell, with assumed cooling through the foam and printed walls. Heat from the BMS, fuse and plug is left out.</p>
+</article>
+<div id="pbtip" role="status" hidden></div>
+</Shell>
+<script is:inline>
+  (() => { const t = document.getElementById('pbtip'); if (!t) return;
+    const show = (g, x, y) => { t.textContent = g.dataset.tip; t.hidden = false; t.style.left = Math.min(x + 14, innerWidth - t.offsetWidth - 10) + 'px'; t.style.top = y + 16 + 'px'; };
+    document.querySelectorAll('.pb .hov').forEach((g) => { g.addEventListener('pointermove', (e) => show(g, e.clientX, e.clientY)); g.addEventListener('pointerleave', () => { t.hidden = true; }); }); })();
+</script>
+<style is:global>
+  .pb { max-width: 1480px; font-size: 15px; line-height: 1.5; } .pb h2 { font-size: 18px; margin: 30px 0 10px; } .pb p { max-width: 78ch; margin: 10px 0; } .pb .lead { font-size: 17px; max-width: 95ch; margin-top: 0; }
+  .pb .top { display: grid; gap: 28px; } .pb .top img { width: 100%; height: auto; max-height: 640px; object-fit: contain; background: #fff; border: 1px solid var(--line); border-radius: 12px; display: block; }
+  .pb .two { display: grid; gap: 8px 40px; } .pb section, .pb .top > * { min-width: 0; }
+  @media (min-width: 1000px) { .pb .top { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } .pb .two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pb .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; } .pb .tiles div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px; } .pb .tiles b { display: block; font-size: 19px; } .pb .tiles span { color: var(--muted); font-size: 13px; }
+  .pb table { border-collapse: collapse; width: 100%; margin: 10px 0; display: table; } .pb th, .pb td { text-align: left; vertical-align: top; padding: 7px 14px 7px 0; border: 0; border-bottom: 1px solid var(--line); background: none; font-size: 14px; } .pb th { font-weight: 600; min-width: 118px; } .pb thead th { color: var(--muted); } .pb .scroll { overflow-x: auto; } .pb .full { min-width: 640px; }
+  .pb svg { display: block; width: 100%; height: auto; } .pb svg text { fill: var(--ink); font-size: 13px; } .pb svg .ax { fill: var(--muted); font-size: 12px; } .pb .end { text-anchor: end; } .pb .mid { text-anchor: middle; } .pb .val { font-weight: 600; }
+  .pb .grid { stroke: var(--line); } .pb .lim { stroke: #d0453a; stroke-width: 1.5; stroke-dasharray: 5 4; } .pb .ln { fill: none; stroke: var(--accent); stroke-width: 2.5; } .pb .hit { fill: none; stroke: transparent; stroke-width: 16; } .pb .dot { fill: var(--accent); } .pb .hov:hover .ln { stroke-width: 4; }
+  .pb rect.now { fill: #d0453a; } .pb rect.use { fill: #a9b4b0; } .pb rect.can { fill: var(--accent); } .pb rect.weak { fill: #e0962b; } .pb .hov:hover rect.b { opacity: .8; }
+  .pb .key { color: var(--muted); font-size: 13px; } .pb .key i { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin: 0 5px 0 12px; } .pb .key i:first-child { margin-left: 0; } .pb i.now { background: #d0453a; } .pb i.use { background: #a9b4b0; } .pb i.can { background: var(--accent); } .pb i.weak { background: #e0962b; } .pb i.odd { background: #e59a5f; } .pb i.even { background: #7fb3c4; }
+  .pb .cell { stroke: var(--panel); stroke-width: 1; } .pb .cell.odd { fill: #e59a5f; } .pb .cell.even { fill: #7fb3c4; } .pb svg .cn { fill: #121816; font-size: 11px; font-weight: 600; text-anchor: middle; } .pb .jt { stroke: #8a4117; stroke-width: 3.5; } .pb .jt.base { stroke-dasharray: 3.5 2.5; }
+  .pb .bx rect { fill: var(--panel); stroke: var(--line); stroke-width: 1.5; } .pb .w { fill: none; stroke-width: 5; } .pb .plus { stroke: #d0453a; } .pb .minus { stroke: var(--ink); } .pb .thin { stroke: var(--muted); stroke-width: 1.5; }
+  .pb .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; margin: 4px 8px 4px 0; } .pb .q li, .pb ol li { margin: 5px 0; max-width: 90ch; }
+  #pbtip { position: fixed; z-index: 50; max-width: 320px; padding: 8px 11px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 13px; pointer-events: none; }
+</style>

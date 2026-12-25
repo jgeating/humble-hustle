@@ -28,6 +28,7 @@ Drives, firmware, sensors, harness and safety circuits. Board design (KiCad, DRC
 - [moteus notes](methods/moteus-notes.md): filter, latency and fault facts from the public firmware.
 - [Bench motion safety](methods/bench-motion-safety.md): first motion after assembly or a code change.
 - [Safety circuits](methods/safety-circuits.md): kill paths, e-stops, receiver failsafe, review loop.
+- [High-power battery packs](methods/high-power-battery-packs.md): cells, layout, heat, BMS limits and what cuts a rider's power.
 
 Also: [lessons](lessons.md), [gotchas](gotchas.md).
 

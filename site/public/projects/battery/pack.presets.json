@@ -1,0 +1,253 @@
+{
+ "wiring": {
+  "runs": [
+   {
+    "n": "Plus, cells to fuse to port",
+    "parts": [
+     "Wiring/Plus lead*"
+    ]
+   },
+   {
+    "n": "Minus, cells to BMS to port",
+    "parts": [
+     "Wiring/Minus lead*"
+    ]
+   },
+   {
+    "n": "Charging",
+    "parts": [
+     "Wiring/Charge*"
+    ]
+   },
+   {
+    "n": "Sense and switch wires",
+    "parts": [
+     "Wiring/Sense*",
+     "Wiring/Switch*"
+    ]
+   }
+  ]
+ },
+ "presets": [
+  {
+   "id": "same-outside",
+   "n": "Same outside as the battery it replaces",
+   "group": "Overview",
+   "say": "Same outer size, mounting screws, lid, button, gauge and ports. Only the inside of the printed box changes.",
+   "cam": {
+    "from": [
+     1,
+     -1,
+     0.7
+    ]
+   }
+  },
+  {
+   "id": "pulled-apart",
+   "n": "Pulled apart",
+   "group": "Overview",
+   "say": "Copper joints on both ends of the cells, then glass-fibre sheet, then foam, then the lid and base.",
+   "explode": 1,
+   "cam": {
+    "from": [
+     1,
+     -1.1,
+     0.55
+    ]
+   }
+  },
+  {
+   "id": "sleeve",
+   "n": "What protects the cells",
+   "group": "Cells",
+   "say": "A hard wrap with heat-shrink over it, then a soft foam sleeve, keeps every cell at least 2.8 mm from the box. The middle screw of this wall is gone to make the room.",
+   "hide": [
+    "Box/Lid*",
+    "Insulation/Foam, top",
+    "Insulation/Glass-fibre sheet, top",
+    "Copper joints/*",
+    "Insulation/Insulating sleeve*"
+   ],
+   "section": {
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "at": 60,
+    "flip": true
+   },
+   "cam": {
+    "from": [
+     0.25,
+     -0.3,
+     1
+    ],
+    "fit": [
+     "Cells/*"
+    ]
+   },
+   "pins": [
+    {
+     "at": [
+      95,
+      11.2,
+      60
+     ],
+     "t": "foam"
+    },
+    {
+     "at": [
+      193,
+      63.7,
+      60
+     ],
+     "t": "screw removed here"
+    }
+   ]
+  },
+  {
+   "id": "cells",
+   "n": "Twelve groups of three",
+   "group": "Cells",
+   "say": "Blue groups stand plus end up and orange groups plus end down, so the copper joints zigzag from group 1 to group 12.",
+   "only": [
+    "Cells/*"
+   ],
+   "ghost": [
+    "Box/Box*"
+   ],
+   "hide": [
+    "Box/Lid*",
+    "Insulation/*",
+    "Electronics/*",
+    "Wiring/*",
+    "Switch and gauge/*"
+   ],
+   "color": {
+    "Cells/Group 01/Cell*": "#d9722b",
+    "Cells/Group 02/Cell*": "#3f7f95",
+    "Cells/Group 03/Cell*": "#d9722b",
+    "Cells/Group 04/Cell*": "#3f7f95",
+    "Cells/Group 05/Cell*": "#d9722b",
+    "Cells/Group 06/Cell*": "#3f7f95",
+    "Cells/Group 07/Cell*": "#d9722b",
+    "Cells/Group 08/Cell*": "#3f7f95",
+    "Cells/Group 09/Cell*": "#d9722b",
+    "Cells/Group 10/Cell*": "#3f7f95",
+    "Cells/Group 11/Cell*": "#d9722b",
+    "Cells/Group 12/Cell*": "#3f7f95"
+   },
+   "cam": {
+    "from": [
+     0.25,
+     -0.55,
+     1
+    ],
+    "fit": [
+     "Cells/*"
+    ]
+   }
+  },
+  {
+   "id": "current-path",
+   "n": "Where the current goes",
+   "group": "Current",
+   "say": "From the copper joints through the 8 AWG leads, 200 A fuse and BMS to the discharge port. Everything else is faded.",
+   "only": [
+    "Copper joints/*",
+    "Wiring/*8 AWG",
+    "Electronics/*Fuse*",
+    "Electronics/*BMS*",
+    "Ports/Discharge*",
+    "Ports/Port pin"
+   ],
+   "ghost": [
+    "*"
+   ],
+   "ghostTo": 0.07,
+   "cam": {
+    "from": [
+     0.7,
+     1,
+     0.8
+    ],
+    "fit": [
+     "Copper joints/*",
+     "Electronics/*",
+     "Ports/Discharge*"
+    ]
+   }
+  },
+  {
+   "id": "bay",
+   "n": "The electronics bay",
+   "group": "Electronics",
+   "say": "The BMS stands on an aluminium plate beside the cells, with the fuse in front of it and the button and gauge above.",
+   "only": [
+    "Electronics/*",
+    "Wiring/*",
+    "Switch and gauge/*",
+    "Ports/*"
+   ],
+   "ghost": [
+    "Box/*",
+    "Cells/*"
+   ],
+   "ghostTo": 0.07,
+   "hide": [
+    "Insulation/*"
+   ],
+   "cam": {
+    "from": [
+     0.25,
+     1,
+     0.45
+    ],
+    "fit": [
+     "Electronics/*",
+     "Switch and gauge/*"
+    ]
+   },
+   "pins": [
+    {
+     "on": "Electronics/BMS: Enepaq*",
+     "t": "BMS"
+    },
+    {
+     "on": "Electronics/Fuse: *",
+     "t": "200 A fuse"
+    },
+    {
+     "on": "Switch and gauge/Charge gauge*",
+     "t": "gauge"
+    },
+    {
+     "on": "Switch and gauge/Power button base*",
+     "t": "button"
+    }
+   ]
+  },
+  {
+   "id": "cut",
+   "n": "Cut through the cells",
+   "group": "Cells",
+   "say": "Foam above and below, glass-fibre sheet, copper, then the cells: 80 mm from base plate to lid.",
+   "section": {
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "at": 60
+   },
+   "cam": {
+    "from": [
+     0,
+     -1,
+     0.12
+    ]
+   }
+  }
+ ]
+}

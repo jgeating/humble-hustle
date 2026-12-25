@@ -1,0 +1,19 @@
+---
+// Unlisted: the proposed Penny battery, to send to a battery builder (owner, 2026-12-25). In no menu, search engine or sitemap. 3D tab.
+import Shell from '../../layouts/Page.astro';
+import { url } from '../../nav';
+const tabs = [{ href: url('penny-battery/'), title: '3D', on: true }, { href: url('penny-battery/design/'), title: 'Design', on: false }];
+---
+<Shell title="Penny battery, 12S3P" section="projects" heading="Penny battery, 12S3P" description="3D model of a proposed high-current battery for Penny." robots="noindex, nofollow" tabs={tabs}>
+  <cad-view class="pb3" src="/projects/battery/pack.cvz" presets="/projects/battery/pack.presets.json" ui="full" wheel="zoom" title="Penny battery, 12S3P"></cad-view>
+  <script is:inline>
+    // /penny-battery/#preset=bay opens on that view; the widget itself reads only its tag
+    (() => { const p = location.hash.match(/preset=([\w-]+)/); if (p) document.querySelector('.pb3').setAttribute('preset', p[1]); })();
+  </script>
+</Shell>
+<script is:inline type="module" src="/cadview/cadview.js"></script>
+<style is:global>
+  .main:has(.pb3) .content { padding: 0; flex: 1; min-height: 0; display: flex; }
+  .main:has(.pb3) { height: 100dvh; }
+  .pb3 { flex: 1; min-width: 0; height: 100% !important; min-height: 420px; }
+</style>

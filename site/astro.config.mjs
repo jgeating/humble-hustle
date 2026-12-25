@@ -60,7 +60,7 @@ export default defineConfig({
     '/libraries/components/schema': at('/libraries/components/'),
     '/libraries/components/comments': at('/libraries/components/'),
   },
-  integrations: [mdx(), sitemap({ filter: (page) => !/\/p620\/?$/.test(page) /* unlisted (owner, 2026-12-23) */ })],
+  integrations: [mdx(), sitemap({ filter: (page) => !/\/(p620|penny-battery(\/design)?)\/?$/.test(page) /* unlisted (owner, 2026-12-23 and 2026-12-25) */ })],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath],

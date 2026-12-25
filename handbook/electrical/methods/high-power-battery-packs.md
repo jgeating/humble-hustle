@@ -1,0 +1,50 @@
+---
+owner: electrical
+status: working
+last_reviewed: 2026-12-25
+sources:
+  - first 12S3P 21700 pack design and its independent review, 2026-12-25 (calculated, nothing built or measured)
+  - Tenpower INR21700-50XG datasheet V0.1, 2025-05-07
+  - Enepaq TinyBMS datasheet revision D, 2025-07-04
+---
+
+# High-power battery packs
+
+**Use it when:** you design a lithium-ion pack for a robot that draws hard bursts, brakes back into the pack, or carries a person.
+**Result you get:** a pack that a builder can quote, with its real weak link named.
+
+## Steps
+
+1. **Log the load first.** Peak, the hottest minute as RMS, and braking current. On our first case the hottest logged minute was 19 A rms under a 59 A peak, so heat and peak current were separate problems.
+2. **Read the cell maker's datasheet, not shop titles.** Shops sell one cell as "40 A" and "90 A". The datasheet says 40 A without a temperature cut-off, 90 A only with a cut at 75 °C, and 140 A for 3 s. Design to the first number.
+3. **Rank every part in the current path:** cells, joints, fuse, BMS switches, leads, plug. The lowest is the pack's rating. After a cell upgrade it is usually the plug: an XT90 is rated 45 A continuous.
+4. **Size heat for a full discharge.** Over minutes a pack stores almost all its heat: `ΔT ≈ (I/p)² · R_dc · t / (m · cp)` per cell. Use DC resistance (7 to 10 mΩ), not the 1 kHz figure on the datasheet (4 mΩ or less).
+5. **Lay cells out by search, not by hand.** Hex-pack at the datasheet's largest diameter plus a gap, drop sites that miss the walls, then search for a series order in which every joint has as many cell-to-cell paths as there are cells in parallel.
+6. **Choose the BMS by braking current and trip delay, not only by discharge.** Many boards have a lower charge rating than discharge rating, and braking uses it.
+7. **Set limits in layers.** The robot slows down first, the BMS cuts well above that and with a delay, the fuse clears hard shorts.
+8. **Check drop-in against the machine, not only against the old pack.** Look for holes in the plates above it: a button moved by 6 mm would have ended up under ours.
+
+## Safety
+
+- **For someone riding, a power cut is a fault, not a safe state.** Every BMS we compared opens its switches on low cell, over-current, short or hot switches. The machine must see the limit coming and slow down.
+- **A low cell under load is the likely surprise trip.** A 40 A per-cell burst sags a cell by 0.3 to 0.4 V.
+- **Braking into a full or cold pack:** the BMS refuses the current and the bus voltage spikes. Leave room at the top (about 4.1 V per cell) and reduce braking there.
+- **A fuse needs a DC voltage rating above full charge, and a breaking current above the pack's dead short** (full voltage over pack resistance).
+- **Do not claim that fire cannot spread between cells without a test.** One published 21700 study recommends at least 2 mm between cells. Closer packs depend on the barrier, and the builder has to show evidence.
+- **Match charger to series count.** A 13S charger gives 54.6 V, which overcharges a 12S pack to 4.55 V per cell.
+
+- **Ring every plus end.** The rim around the plus end is the cell's minus, so copper across it is one nick away from a short with no fuse in the path.
+- **Everything before the main fuse is unprotected.** Sleeve the terminal tabs, keep that lead short, and keep bare copper away from a metal BMS plate.
+- **Compare a fuse's breaking current with the first instant of a short** (1 kHz resistance), not only the settled value (DC resistance). The first can be almost twice the second.
+- **Trip just above the BMS's continuous rating with a long delay.** A 170 A trip on a 125 A board leaves a range that nothing protects, because a 200 A fuse holds 270 A for minutes.
+- **Overcharge must act below the cell maker's limit** (often 4.25 V), and 45 A of braking lifts a cell by 0.11 to 0.15 V. Fade braking out before the BMS can trip.
+- **Protect the block from the box:** hard board, then heat-shrink, then foam squeezed by a third, about 3 mm on every side. Bond the cells so that vibration does not load the welds.
+
+## Check it worked
+
+An energy balance by hand for one pulse agrees with the heat model; the CAD overlap check lists only joints that are meant to touch; every rating on the drawing names its source.
+
+## Known limits
+
+- The heat model uses assumed cooling and an assumed heat capacity. It needs one logged discharge to trust it.
+- BMS makers often leave out peak duration, trip ranges and switch resistance. Ask before ordering.
