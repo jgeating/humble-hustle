@@ -25,7 +25,7 @@ The current Penny has no belts, pulleys or gears. Each corner has two flat, ring
 </div>
 <div>
 
-![Penny v4 with its covers and foot pads off, on a workbench.](/projects/img/penny-v4-open-spatial.jpg)
+![Penny v4 with its covers and foot pads off, on a workbench.](/projects/img/penny-v4-open-spatial.webp)
 
 *Penny v4 with its covers and foot pads off.*
 
@@ -48,7 +48,7 @@ Pick a view, then point at or tap a number.
 <button type="button" class="pn-pin" style="left:76%;top:66%" data-t="Cooling fan" data-img="/projects/img/part-fan.jpg" data-d="Pulls air in past the drive controller, through the housing and out this side. The drawing shows a quieter one planned next. Photo: Delta, the 40 mm fan fitted now.">6</button>
 <button type="button" class="pn-pin" style="left:54.5%;top:90%" data-t="Air-filled tire" data-img="/projects/img/part-tire.jpg" data-d="156 mm (6 in) across. It grips far better than the hard wheels on v3, and is the only suspension Penny has. Photo: MBoards.">7</button>
 </div>
-<div class="pn-stage" data-stage="top" hidden><img src="/projects/img/penny-v4-render-top.jpg" alt="Penny from above with its foot pads and tower covers off, rendered from the CAD model" loading="lazy">
+<div class="pn-stage" data-stage="top" hidden><img src="/projects/img/penny-v4-render-top.webp" alt="Penny from above with its foot pads and tower covers off, rendered from the CAD model" loading="lazy">
 <button type="button" class="pn-pin" style="left:50%;top:17%" data-t="Battery" data-img="/projects/img/part-battery.jpg" data-d="24 lithium-ion cells, 10 Ah: 50.4 V full, 36 V empty. It sits in a printed box under this plate, at the front. Photo: Bicycle Motor Works.">1</button>
 <button type="button" class="pn-pin" style="left:50%;top:84%" data-t="Control board" data-img="/projects/img/part-control-board.jpg" data-d="Reads your feet, the radio and the motion sensor, and commands all eight motors. The Electronics tab takes it apart.">2</button>
 <button type="button" class="pn-pin" style="left:17.5%;top:17.5%" data-t="Wheel module" data-img="/projects/img/part-wheel-module.jpg" data-d="One of four, 450 mm apart. All four are the same design.">3</button>
@@ -203,7 +203,7 @@ A ready-made e-bike pack, bought in 2026, in a 3D-printed box that bolts into th
 </div>
 <div>
 
-<img src="/projects/img/penny-v4-battery-open.jpg" alt="The green battery pack sitting in its open black box, with its thick red and black wires and a yellow plug." width="1024" height="768" loading="lazy">
+<img src="/projects/img/penny-v4-battery-open.webp" alt="The green battery pack sitting in its open black box, with its thick red and black wires and a yellow plug." width="1024" height="768" loading="lazy">
 
 *The pack in its box, lid off. December 2026.*
 
@@ -213,21 +213,21 @@ A ready-made e-bike pack, bought in 2026, in a 3D-printed box that bolts into th
 <div class="pn-cards">
 <div class="pn-card">
 
-<img src="/projects/img/penny-v4-battery-pack.jpg" alt="The battery pack out of its box on a workbench." width="1024" height="768" loading="lazy">
+<img src="/projects/img/penny-v4-battery-pack.webp" alt="The battery pack out of its box on a workbench." width="1024" height="768" loading="lazy">
 
 **The pack** Out of its box, December 2026.
 
 </div>
 <div class="pn-card">
 
-<img src="/projects/img/penny-v4-battery-switch.jpg" alt="The anti-spark switch inside the box, wrapped in black plastic, with its label showing." width="1200" height="900" loading="lazy">
+<img src="/projects/img/penny-v4-battery-switch.webp" alt="The anti-spark switch inside the box, wrapped in black plastic, with its label showing." width="1200" height="900" loading="lazy">
 
 **Anti-spark switch** Made by Flipsky and rated for 100 A continuous. It brings the power on without a spark.
 
 </div>
 <div class="pn-card">
 
-<img src="/projects/img/penny-v4-battery-closed.jpg" alt="The closed battery box with its screen on and its power button lit blue." width="1200" height="900" loading="lazy">
+<img src="/projects/img/penny-v4-battery-closed.webp" alt="The closed battery box with its screen on and its power button lit blue." width="1200" height="900" loading="lazy">
 
 **The closed box** The lid holds the power button and a small screen with voltage and charge. Photo from 2025.
 
