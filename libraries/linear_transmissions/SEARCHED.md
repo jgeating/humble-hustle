@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-13 drops · 5 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+14 drops · 5 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -36,6 +36,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | aliexpress.com | Dynamic client-side marketplace pricing + inconsistent C7 SFU vendor datasheets | 2026-12-17 | 1 |
 | automate.org | 403 | 2026-12-22 | 1 |
 | automationdirect.com | HTTP 410 Gone on direct category URL | 2026-12-17 | 1 |
+| cdn.globalso.com | PDF text did not come through; no nut mass or efficiency read | 2026-12-25 | 1 |
 | directindustry.com | 403 | 2026-12-22 | 1 |
 | festo.com | 403 | 2026-12-22 | 1 |
 | gsa-ag.ch | timeout | 2026-12-22 | 1 |
@@ -44,6 +45,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | hepcomotion.com | robots.txt disallows this crawler | 2026-12-22 | 1 |
 | hiwin.tw | robots.txt disallows this crawler | 2026-12-22 | 1 |
 | igus.eu | Client-rendered SPA configurator without static catalog efficiency/load table in HTML | 2026-12-17 | 1 |
+| kggfa.com | table has no nut mass, efficiency or labelled nut length column | 2026-12-25 | 1 |
 | maxongroup.com | 403 | 2026-12-22 | 1 |
 | mcmaster.com | HTTP 200 app shell with dynamic spec/price loading and anti-scraping protection | 2026-12-17 | 1 |
 | mediahub.umbragroup.com | brochure: page asks for a form to be filled in | 2026-12-22 | 1 |
@@ -52,6 +54,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | omc-stepperonline.com | HTTP 404 on category path; actuator/screw catalog hosted elsewhere or discontinued | 2026-12-17 | 1 |
 | pbclinear.com | 429 after a few pages | 2026-12-22 | 1 |
 | schaeffler.com | 403 | 2026-12-22 | 1 |
+| shell access was denied in this run, so | shell access was denied in this run, so image URLs could not be checked and the file could not be parse-tested | 2026-12-25 | 1 |
 | tech.thk.com | 503 | 2026-12-22 | 1 |
 | thk.com | catalogue PDFs: members-only login | 2026-12-22 | 1 |
 | thomsonlinear.com | 403 | 2026-12-22 | 1 |

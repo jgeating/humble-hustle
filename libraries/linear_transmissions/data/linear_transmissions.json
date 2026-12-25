@@ -1,6 +1,6 @@
 {
 "meta": {
-"built": "2026-12-23",
+"built": "2026-12-25",
 "n": 3183,
 "n_vendors": 23,
 "by_category": {
@@ -314,6 +314,25 @@
 "date": "2026-12-17",
 "blocked": [],
 "leads": []
+},
+{
+"drop": "claude_n_spare_20261225_0026",
+"path": "libraries/linear_transmissions/drops/claude/claude_n_spare_20261225_0026.json",
+"n": 0,
+"author": "claude (spare compute)",
+"date": "2026-12-25",
+"blocked": [
+"https://cdn.globalso.com/kggfa/GT0401.pdf: PDF text did not come through; no nut mass or efficiency read",
+"https://www.kggfa.com/gt/: table has no nut mass, efficiency or labelled nut length column",
+"shell access was denied in this run, so image URLs could not be checked and the file could not be parse-tested"
+],
+"leads": [
+{
+"name": "KGG GT per-model PDFs (GT0601, GT0801, GT1002)",
+"url": "https://cdn.globalso.com/kggfa/GT0601.pdf",
+"why_not_ingested": "not read; might hold nut mass"
+}
+]
 }
 ],
 "levels": {
