@@ -160,7 +160,7 @@ function label() {
 
 // the load, as an arrow at the tool (a bent one for a twist); the arm's own weight as small ones at each body
 function arrows(c) {
-  const { v, addLayer } = s.ctx, T = v.THREE, R = v.cam.R; s.arrowOff?.(); s.arrow = null; const g = new T.Group(), tip = new T.Group(); g.add(tip); const mat = new T.MeshBasicMaterial({ color: s.ctx.theme() === 'dark' ? '#ffffff' : '#111827' });
+  const { v, addLayer } = s.ctx, T = v.THREE, R = v.cam.R; s.arrowOff?.(); s.arrow = null; const g = new T.Group(), tip = new T.Group(); g.add(tip); const mat = new T.MeshBasicMaterial({ color: s.ctx.theme() === 'dark' ? '#ffffff' : '#111827', depthTest: false, transparent: true });          // never hidden inside the part it pulls on
   const one = (to, d, len, w) => { const a = new T.Group(), rod = new T.Mesh(new T.CylinderGeometry(w, w, len * 0.72, 12), mat), head = new T.Mesh(new T.ConeGeometry(w * 3, len * 0.28, 16), mat); rod.position.y = -len * 0.64; head.position.y = -len * 0.14; a.add(rod, head); a.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(...vec.unit(d))); to.add(a); return a; };
   const f = c.tip?.slice(0, 3) || [0, 0, 0], m = c.tip?.slice(3) || [0, 0, 0];
   if (vec.norm(f) > 0) { const d = vec.unit(f); one(tip, d, R * 0.17, R * 0.005).position.set(...d.map((x) => x * R * 0.19)); }
@@ -169,5 +169,5 @@ function arrows(c) {
   if (vec.norm(m) > 0) round(tip, m, R * 0.085);
   if (s.res.spin) round(g, s.res.spin.ax, R * 0.16).position.set(...s.res.spin.o);
   if (c.weight) s.h.bodies.forEach((b, i) => { if (i) { const l = R * 0.09 * Math.sqrt(b.kg / Math.max(...s.h.bodies.slice(1).map((x) => x.kg))), a = one(g, [0, 0, -1], l, R * 0.0035); a.position.set(...vec.add(s.C.at(s.res.P[i], b.com), [0, 0, -R * 0.13 - l])); } });
-  tip.position.set(...s.tip); s.arrow = tip; s.arrowOff = addLayer(g);
+  g.traverse((x) => { x.renderOrder = 50; }); tip.position.set(...s.tip); s.arrow = tip; s.arrowOff = addLayer(g);
 }
