@@ -9,6 +9,7 @@ sources: [owner feedback 2026-11-27 to 2026-12-16, project decisions 2026-11-29 
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-25 **Outside made by cutting a block with four profiles kept its creases through several rounds of fillets** → rebuild the outside from two pure shapes and one wide blend, then fit it to the part ([surfacing](methods/surfacing-a-machined-part.md)).
 - 2026-12-18 **Five bracket candidates were all rejected: each was cut along the bore, not the bolt direction** → fix the tool directions before drawing any candidate; 2-op along the bolt axis is the default.
 - 2026-12-18 **A clash-clean part had 20 DFM findings** (0.02 mm walls round a clamp bolt, a key slot 48 mm below the face, sharp corners 54 mm down a pocket) → a blind DFM pass on every new part; a slot deep in a bore becomes a window from the outside.
 - 2026-12-18 **Wall floors, not wishes, set the outside diameter**: 1.5 mm round an M5 counterbore and thread grew the round by 7 mm → size the clamp bolt and its walls before promising an envelope.
