@@ -1,12 +1,12 @@
-"""Torque-speed curves (owner, 2026-12-26): r["ts_curve"] = [{"V", "kind": peak | continuous | measured | calculated, "read": vector | traced | table |
+"""Torque-speed curves (owner, 2026-12-26): r["ts_curve"] = [{"V", "kind": peak | continuous | measured | calculated | published, "read": vector | traced | table |
 equation, "points": [[rpm, N·m], ...], "eff": [[rpm, N·m, %], ...], "cond", "src"}], at the output of a joint, at the shaft of a motor.
-"calculated" is a line the maker simulated or drew straight from no load to stall: published, but nobody measured it.
+"calculated" is a line the maker simulated or drew straight from no load to stall: published, but nobody measured it. "published" is the maker's chart with no word on whether it was tested or worked out.
 
 settle(drops)  run once after the drops are loaded: each curve carries its own page ("url") instead of an index that moves when records
                merge, points are sorted, and a curve that cannot be drawn stops the build.
 count(r)       how many curves a record has, for the charts and filters.
 """
-KINDS = ("peak", "continuous", "measured", "calculated")
+KINDS = ("peak", "continuous", "measured", "calculated", "published")
 
 
 def settle(drops):

@@ -37,7 +37,7 @@ const UNITS = { mohm: "mΩ", ohm: "Ω", uH: "µH", C: "°C", K: "°C", degC: "°
 const EXTRA = (r) => (r.specs_extra || []).map((e) => [NICE(e.key).replace(/\bvesc\b/gi, "VESC").replace(/\b(kv|rms|dc|bemf)\b/gi, (m) => m.toUpperCase()), `${typeof e.value === "number" ? n(e.value) : e.value} ${UNITS[e.unit] || e.unit || ""}${e.basis ? " (" + e.basis + ")" : ""}`]);
 const FILES = (r) => (r.drawings || []).map((d) => `<a href="${E(d.url)}" target="_blank">${/step|stp|cad/i.test((d.kind || "") + d.url) ? "CAD model" : "Drawing"}</a>`).join(" · ");
 const PANE = (r, sub, rows) => { const t = rows.concat(EXTRA(r)).filter(([, v]) => v).map(([k, v]) => `<tr><td>${E(k)}</td><td>${v.html || E(v)}</td></tr>`).join("");
-  return `<h2>${E(who(r))}</h2><p>${E(j(sub))}</p>${tsCurveHTML(r, "wheel")}${t ? `<table>${t}</table>` : ""}${FILES(r) ? `<p>${FILES(r)}</p>` : ""}${r.notes ? `<p>${E(r.notes)}</p>` : ""}
+  return `<h2>${E(who(r))}</h2><p>${E(j(sub))}</p>${(r.ts_curve || []).length ? `<h3>Torque against speed</h3>${tsCurveHTML(r, "wheel")}` : ""}${t ? `<table>${t}</table>` : ""}${FILES(r) ? `<p>${FILES(r)}</p>` : ""}${r.notes ? `<p>${E(r.notes)}</p>` : ""}
       <details><summary>Each value and its source</summary><table>${BASIS_TABLE(r)}</table></details>
       ${doubtsHTML(r)}`; };
 const BUY = (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",

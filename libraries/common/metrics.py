@@ -12,9 +12,8 @@ LIBS = {"motors": lambda r: r.get("Km"), "actuators": lambda r: (r.get("derived"
 
 
 def curve(r):
-    """A maker's or tester's torque-speed curve is on file: ts_curve (SCHEMA.md), or an older drop's extra spec."""
-    return any(len(c.get("points") or []) >= 3 for c in r.get("ts_curve") or []) or any(
-        str(e.get("key")).startswith(("tn_curve", "torque_speed_curve")) for e in r.get("specs_extra") or [])
+    """A published torque-speed curve is on file and drawn (ts_curve, SCHEMA.md)."""
+    return bool(r.get("ts_curve"))
 
 
 def metrics(lib, rows, thumbs=()):

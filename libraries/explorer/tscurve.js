@@ -4,14 +4,14 @@
 "use strict";
 (() => {
   const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const NAME = { peak: "Peak limit", continuous: "Continuous limit", measured: "Measured", calculated: "Calculated by the maker" }, DASH = ["", "6 3", "2 3", "9 3 2 3"];
+  const NAME = { peak: "Peak limit", continuous: "Continuous limit", measured: "Measured", calculated: "Calculated by the maker", published: "Maker's chart, basis not stated" }, DASH = ["", "6 3", "2 3", "9 3 2 3"];
   const W = 280, H = 170, X0 = 34, X1 = 272, Y0 = 138, Y1 = 8, f = (v) => +(+v).toPrecision(3);
   const nice = (m) => { const p = 10 ** Math.floor(Math.log10(m || 1)), k = m / p; return (k <= 1 ? 1 : k <= 2 ? 2 : k <= 2.5 ? 2.5 : k <= 4 ? 4 : k <= 5 ? 5 : k <= 8 ? 8 : 10) * p; };
   const at = (p, x) => { if (x < p[0][0] || x > p[p.length - 1][0]) return null;
     for (let i = 1; i < p.length; i++) if (x <= p[i][0]) { const [a, b] = p[i - 1], [c, d] = p[i]; return c === a ? d : b + (d - b) * (x - a) / (c - a); } return p[p.length - 1][1]; };
   const css = document.createElement("style");
   css.textContent = `.tsc { margin:8px 0 } .tsc svg { width:100%; height:auto; display:block; touch-action:pan-y } .tsc text { fill:var(--muted); font-size:9.5px } .tsc .g { stroke:var(--line) } .tsc .c { fill:none; stroke-width:2; stroke-linejoin:round; stroke-linecap:round }
-    .tsc .peak { stroke:light-dark(#c2570c,#d9742a) } .tsc .continuous { stroke:light-dark(#1d6fd1,#4a90e2) } .tsc .measured { stroke:light-dark(#b0307a,#d05a9c) } .tsc .calculated { stroke:var(--muted) } .tsc .x[hidden] { display:none } .tsc .x { stroke:var(--muted); stroke-dasharray:2 2 }
+    .tsc .peak { stroke:light-dark(#c2570c,#d9742a) } .tsc .continuous { stroke:light-dark(#1d6fd1,#4a90e2) } .tsc .measured { stroke:light-dark(#b0307a,#d05a9c) } .tsc .calculated { stroke:var(--muted) } .tsc .published { stroke:var(--ink) } .tsc a { color:var(--accent) } .tsc .x[hidden] { display:none } .tsc .x { stroke:var(--muted); stroke-dasharray:2 2 }
     .tsc ul { list-style:none; margin:4px 0 0; padding:0; font-size:12px } .tsc li { display:flex; gap:7px; align-items:center; padding:1px 0 } .tsc li svg { flex:none; width:22px; height:6px } .tsc li span { flex:1; min-width:0; overflow-wrap:anywhere } .tsc li small { display:block; color:var(--muted) } .tsc li b { flex:none; font-weight:500; font-variant-numeric:tabular-nums } .tsc p { margin:2px 0; font-size:11.5px; color:var(--muted); min-height:16px }`;
   document.head.append(css);
   const LIVE = new Map(); let id = 0;
