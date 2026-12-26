@@ -395,6 +395,33 @@ export function createViewer(host, opts = {}) {
     if (pivot) cam.target.sub(pivot).applyQuaternion(tq0.premultiply(cam.q)).add(pivot);
     place();
   }
+  // Turning about a point moves the target, and after a few turns it can lie far in front of the model or behind it.
+  // So it is never itself the pivot: with nothing under the pointer (and for the cube and the arrow keys) a turn is
+  // about the middle of what is shown; zoomed in on a part of it, about what is in the middle of the view.
+  let rest = null;
+  function restPivot() {
+    if (rest && performance.now() - rest.t < 400) { rest.t = performance.now(); return rest.p; }       // one point for one gesture
+    root.updateMatrixWorld(true); const b = new THREE.Box3(), one = new THREE.Box3(), c = new V3(), near = new V3(), dir = new V3(0, 0, 1).applyQuaternion(cam.q);
+    const r = canvas.getBoundingClientRect(), [w, h] = freeSize(), mx = r.left + inset.l + w / 2, my = r.top + inset.t + h / 2, depth = (p) => tq3.subVectors(camera.position, p).dot(dir);
+    const off = (p) => { if (depth(p) <= 0) return Infinity; tq3.copy(p).project(camera); return Math.max(Math.abs(r.left + (tq3.x + 1) / 2 * r.width - mx) / (w / 2), Math.abs(r.top + (1 - tq3.y) / 2 * r.height - my) / (h / 2)); };      // 0 in the middle, 1 at the edge
+    let best = 1; for (const it of items) if (solid(it)) { one.setFromObject(it.mesh); if (one.isEmpty()) continue; b.union(one); one.getCenter(c); const o = off(c); if (o < best) { best = o; near.copy(c); } }
+    let p = null;
+    if (!b.isEmpty()) {
+      b.getCenter(c); const half = (S.ortho ? cam.dist : depth(c)) * Math.tan(FOV / 2) * h / (host.clientHeight || 1);
+      if (off(c) < 1 && half > 0.35 * b.getSize(tq3).length() / 2) p = c.clone();                       // most of it is in view
+      else p = pointOn(mx, my) || (best < 1 ? near.clone() : cam.target.clone().addScaledVector(dir, depth(cam.target) - Math.max(depth(c), 0.02 * cam.R)));
+    }
+    rest = { p: p || cam.target.clone(), t: performance.now() }; anchor(rest.p); return rest.p;
+  }
+  // Slide the target along the line of sight to the depth of p. The picture stays the same; panning, zooming off the
+  // model and the switch to parallel then go by the distance to what is looked at.
+  function anchor(p) {
+    const dir = new V3(0, 0, 1).applyQuaternion(cam.q);
+    if (S.ortho) { cam.target.addScaledVector(dir, tq3.subVectors(p, cam.target).dot(dir)); return; }
+    const z = tq3.subVectors(camera.position, p).dot(dir); if (!(z > cam.R * 0.002)) return;
+    cam.target.copy(camera.position).addScaledVector(dir, -z); cam.dist = z;
+  }
+  const tq3 = new V3();
   function roll(a) { cam.q.multiply(tq.setFromAxisAngle(AX[2], a)).normalize(); place(); }
   function basis(right, up, back) { cam.q.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, up, back)); }
   // Named views, z up. Front looks along +y (from -y), as in most CAD packages.
@@ -762,11 +789,11 @@ export function createViewer(host, opts = {}) {
 
   // ---- picking and measuring
   const ray = new THREE.Raycaster();
-  function hitAt(x, y, ghosts = false) {        // ghosts: also the parts Alt + wheel made faint
+  function hitAt(x, y, ghosts = false, clear = 1) {        // ghosts: also the parts Alt + wheel made faint; clear: the least opacity that counts as in front
     const r = canvas.getBoundingClientRect();
     ray.setFromCamera({ x: (x - r.left) / r.width * 2 - 1, y: -(y - r.top) / r.height * 2 + 1 }, camera);
     const vis = items.filter((it) => solid(it) || (ghosts && it.vg)), hits = ray.intersectObjects(vis.map((it) => it.mesh), false).filter((h) => clip.distanceToPoint(h.point) >= -1e-6);
-    const of = (h) => vis.find((it) => it.mesh === h.object), h = hits.find((q) => of(q).p.a >= 1) || hits[0];
+    const of = (h) => vis.find((it) => it.mesh === h.object), h = hits.find((q) => of(q).p.a >= clear) || hits[0];
     return h ? { h, it: of(h) } : null;
   }
   // A whole part, as the parts tree selects it. The same as selecting {kind: 'part'}.
@@ -945,8 +972,10 @@ export function createViewer(host, opts = {}) {
     return x - r.left < b || r.right - x < b || y - r.top < b || r.bottom - y < b; };
   const angAt = (x, y) => { const r = canvas.getBoundingClientRect(); return Math.atan2(y - r.top - r.height / 2, x - r.left - r.width / 2); };
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
-  // The pivot: the model point under the cursor, if any. Off the model, the target (the screen centre) as before.
+  // The model point under the cursor, if any.
   const pointOn = (x, y) => { const h = big() ? null : hitAt(x, y); return h ? h.h.point.clone() : null; };
+  // The point a drag turns about: the surface under the cursor, a clear one too (a sail, not the frame behind it).
+  const turnPoint = (x, y) => { const h = big() ? null : hitAt(x, y, false, 0.2); if (!h) return restPivot(); const p = h.h.point.clone(); anchor(p); return p; };
   let pivot = null, wheelAt = null;
   // Zoom box (Onshape's W): the next left-drag draws a box, and the view zooms so the box fills it.
   let boxArmed = false, box0 = null, boxEl = null;
@@ -973,7 +1002,7 @@ export function createViewer(host, opts = {}) {
     button = e.button;
     if (ptrs.size === 1 && boxArmed && e.button === 0) { mode = 'box'; box0 = { x: e.clientX, y: e.clientY }; boxEl = Object.assign(document.createElement('div'), { className: 'cv-zbox' }); host.append(boxEl); return; }
     if (ptrs.size === 1) mode = (e.button === 1 || e.shiftKey || (e.button === 2 && (e.ctrlKey || e.metaKey))) ? 'pan' : (e.altKey || (rimOK && rimAt(e.clientX, e.clientY))) ? 'roll' : 'orbit';
-    if (ptrs.size === 1) { if (mode !== 'roll') pivot = pointOn(e.clientX, e.clientY); }
+    if (ptrs.size === 1) { if (mode === 'orbit') { rest = null; pivot = turnPoint(e.clientX, e.clientY); } else if (mode === 'pan') pivot = pointOn(e.clientX, e.clientY); }
     else { mode = 'pinch'; const p = [...ptrs.values()]; pinch = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y); twist = Math.atan2(p[1].y - p[0].y, p[1].x - p[0].x); }
     host.classList.toggle('cv-rolling', mode === 'roll');
   });
@@ -1009,7 +1038,7 @@ export function createViewer(host, opts = {}) {
     }
     const tap = ptrs.size === 1 && moved < 6 && e.type === 'pointerup';
     ptrs.delete(e.pointerId); try { canvas.releasePointerCapture(e.pointerId); } catch (x) { /* already released */ }
-    mode = ptrs.size === 1 ? 'orbit' : null; pivot = null; host.classList.remove('cv-rolling');
+    mode = ptrs.size === 1 ? 'orbit' : null; pivot = mode ? restPivot() : null; host.classList.remove('cv-rolling');
     if (tap && button === 1) {                   // two quick middle clicks: zoom to fit
       if (midAt && e.timeStamp - midAt.t < 450 && Math.hypot(e.clientX - midAt.x, e.clientY - midAt.y) < 8) { midAt = null; fitBox(); }
       else midAt = { x: e.clientX, y: e.clientY, t: e.timeStamp };
@@ -1071,7 +1100,7 @@ export function createViewer(host, opts = {}) {
     THREE, renderer, scene, canvas, host, get camera() { return camera; }, get model() { return model; }, get items() { return items; },
     state: S, cam, clip, cutLines, cutFaint, get cutRange() { return cutRange; }, edgeMat,
     load(m, o = {}) { build(m, !!o.keepView); },
-    view, fit: fitBox, snap, turn, roll, pan, zoom, faceCut, section, preset, place, tint,
+    view, fit: fitBox, snap, turn, restPivot, roll, pan, zoom, faceCut, section, preset, place, tint,
     get beforeCut() { return beforeCut; }, set beforeCut(b) { beforeCut = b; },
     setExplode(f) { S.explode = +f || 0; apply(); place(); },
     setEdges(on) { S.edges = !!on; apply(); },

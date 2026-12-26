@@ -1047,11 +1047,11 @@ export function mountApp(host, o = {}) {
       if (k === 'z' || k === 'y') { e.preventDefault(); return undoVis(k === 'y' || sh); }
       if (!ARROW) return;
       if (sh) { const h = view.clientHeight * 0.1; act = () => v.pan(-ARROW[0] * h, -ARROW[1] * h); }
-      else { const q = 5 * Math.PI / 180; act = () => v.turn(ARROW[0] * q, ARROW[1] * q); }
+      else { const q = 5 * Math.PI / 180; act = () => v.turn(ARROW[0] * q, ARROW[1] * q, v.restPivot()); }
     }
     else if (e.altKey) act = { KeyX: () => setAxis('x'), KeyY: () => setAxis('y'), KeyZ: () => setAxis('z'), KeyG: () => v.ghostStep(), Digit0: () => setAxis('off') }[c];
     else if (sh && SHIFT_VIEW[c]) act = () => { v.section(null); v.view(SHIFT_VIEW[c]); };
-    else if (ARROW) { const q = (sh ? 90 : 15) * Math.PI / 180; act = () => v.turn(ARROW[0] * q, ARROW[1] * q); }
+    else if (ARROW) { const q = (sh ? 90 : 15) * Math.PI / 180; act = () => v.turn(ARROW[0] * q, ARROW[1] * q, v.restPivot()); }
     else if (sh) act = {
       ' ': () => (modules?.stage.on ? modules.stage.clock.toggle() : motion?.toggle()), z: () => v.zoom(0.8), n: () => v.snap(), y: showAll, t: seeThrough, i: isolate, s: () => sketchMode(),
       x: () => openMenuNamed(mSec), v: () => openMenuNamed(mView),

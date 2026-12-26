@@ -47,6 +47,7 @@ export function viewCube(v, view, { onHome } = {}) {
   // a smooth turn to a direction, ending fitted, as the cube does in Fusion and Onshape
   let anim = 0;
   function go(dir, done) {
+    v.restPivot();                                     // the target back to the model's depth, so the way there is straight
     const q0 = v.cam.q.clone(), t0 = v.cam.target.clone(), d0 = v.cam.dist;
     v.view(dir);                                       // where it ends: that direction, everything in view
     const q1 = v.cam.q.clone(), t1 = v.cam.target.clone(), d1 = v.cam.dist, s = performance.now(), my = ++anim;
@@ -69,7 +70,7 @@ export function viewCube(v, view, { onHome } = {}) {
   box.addEventListener('pointermove', (e) => {
     if (!drag) return;
     const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy);
-    if (drag.moved > 3) { anim++; v.turn(-dx * 0.012, -dy * 0.012); }
+    if (drag.moved > 3) { anim++; v.turn(-dx * 0.012, -dy * 0.012, v.restPivot()); }
   });
   const up = () => { if (drag && drag.moved <= 3 && drag.cell) go(drag.cell.dataset.dir.split(',').map(Number)); drag = null; };
   box.addEventListener('pointerup', up); box.addEventListener('pointercancel', () => { drag = null; });

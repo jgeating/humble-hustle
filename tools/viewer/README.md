@@ -72,8 +72,8 @@ C changes, R snapshot, PageUp / PageDown versions, `,` `.` spin, Alt+X/Y/Z secti
 
 **Mouse.** As in Onshape: right-drag turns, middle-drag or Ctrl + right-drag pans. Left-drag turns too (trackpads,
 touch, most web viewers) and Shift-drag pans. As in Onshape, 3DEXPERIENCE and Fusion, a turn pivots on the model point under
-the pointer where the drag began, and the wheel zooms toward the point under the pointer; off the model, both use the
-screen centre. No fixed up, as in CAD packages: drag in the
+the pointer where the drag began, and the wheel zooms toward the point under the pointer; off the model, a
+turn is about the middle of what is shown (zoomed in, about what is in the middle of the view). No fixed up, as in CAD packages: drag in the
 band at the edge of the view, or Alt-drag, to spin about the page axis. Two fingers pinch, pan and twist.
 
 **Selecting and measuring.** The face, edge or corner under the pointer lights up; a click adds it to the selection,

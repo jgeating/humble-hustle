@@ -182,7 +182,9 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 - **Widget sizing.** `<cad-view>` is `display: block`; its view is absolutely positioned to fill it. Sized by flow,
   the canvas and the view fed each other's height and the widget grew.
 - **Camera.** Turning, zooming and panning act about the model point under the pointer (Onshape's way), so
-  `cam.target` is often far from the model's middle. The clip planes come from `cam.C`/`cam.R`, the whole model's
+  `cam.target` is often far from the model's middle, so it is never a pivot: off the model, and for the view cube and
+  the arrow keys, a turn is about `restPivot()`. (Until 2026-12-26 it was: after a few turns about a far tip, a drag
+  beside the model swung it out of view.) The clip planes come from `cam.C`/`cam.R`, the whole model's
   middle and radius set once in `build()`; never from the target or from the last fit. Sizing them from the last fit
   (one part isolated, then all shown) once cut through an actuator's rear cover and showed its insides as stray edges.
 - **Cached bundles.** A refreshed page with a cached old `cadview.js` behind it misbehaves in odd ways (an old bundle

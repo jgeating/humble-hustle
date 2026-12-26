@@ -20,7 +20,7 @@ import { execFile, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { chromium } from 'playwright-core';
 
-const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;        // one group of checks: explain, modes
+const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;        // one group of checks: explain, modes, turn
 const LIVE = process.argv.includes('--live') ? process.argv[process.argv.indexOf('--live') + 1] : null;
 function accessHeaders() {
   const kc = (a) => { try { return execFileSync('security', ['find-generic-password', '-s', 'humblehustle-lab-access', '-a', a, '-w'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
@@ -1009,6 +1009,28 @@ async function modesMoving() {
   check(b.same && b.turned && b.back, `modes: two root bodies move as one and come back (${JSON.stringify(b)})`); check(!errs.length, `modes moving: no errors (${errs[0] || 'none'})`); await ctx.close();
 }
 
+// A turn is about the point under the pointer; off the model, with the cube and with the arrows, about the middle of
+// what is shown, however often the model was turned about a far tip before (2026-12-26: it swung out of view).
+async function turnsAboutModel() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(e.message));
+  await page.goto(`http://127.0.0.1:${PORT}/index.html?src=examples/arm-demo.cvz&ui=full&sketchpad=${DEAD}`); await page.waitForFunction(() => window.cadview?.viewer?.items?.length); await page.waitForTimeout(300);
+  const look = () => page.evaluate(() => { const v = window.cadview.viewer, T = v.THREE, b = new T.Box3(), r = v.canvas.getBoundingClientRect(), px = (p) => { const q = p.clone().project(v.camera); return [r.left + (q.x + 1) / 2 * r.width, r.top + (1 - q.y) / 2 * r.height]; };
+    let tip = null, far = 0; for (const it of v.items) b.expandByObject(it.mesh); const c = b.getCenter(new T.Vector3());
+    for (let y = r.top + 60; y < r.bottom - 60; y += 12) for (let x = r.left + 60; x < r.right - 60; x += 12) { if (document.elementFromPoint(x, y) !== v.canvas) continue; const h = v.pointAt?.(x, y); if (h?.p) { const d = h.p.distanceTo(c); if (d > far) { far = d; tip = [x, y]; } } }
+    let free = null; for (let y = r.top + 90; y < r.bottom - 90 && !free; y += 20) for (let x = r.right - 200; x > r.left + 200; x -= 20) if (document.elementFromPoint(x, y) === v.canvas && !v.pointAt?.(x, y)?.p) { free = [x, y]; break; }
+    const k = document.querySelector('.cv-cube').getBoundingClientRect(); return { mid: px(c), tip, free, off: v.cam.target.distanceTo(c), cube: [k.left + k.width / 2, k.top + k.height / 2] }; });
+  const drag = async ([x, y], dx, dy) => { await page.mouse.move(x, y); await page.mouse.down({ button: 'right' }); for (let i = 1; i <= 6; i++) await page.mouse.move(x + dx * i / 6, y + dy * i / 6); await page.mouse.up({ button: 'right' }); await page.waitForTimeout(450); };
+  for (const ortho of [false, true]) {
+    await page.evaluate((o) => { const v = window.cadview.viewer; v.setOrtho(o); v.view('iso'); }, ortho); for (let i = 0; i < 3; i++) { const a = await look(); await drag(a.tip, 90, 25); }
+    const L = `turning${ortho ? ', parallel' : ''}`, d = (p, q) => Math.hypot(p.mid[0] - q.mid[0], p.mid[1] - q.mid[1]); let a = await look(); check(a.tip && a.free, `${L}: a far tip and a free spot found`); await drag(a.free, -240, 50); let b = await look(); check(d(a, b) < 3, `${L}: a drag beside the model turns it about its middle (from ${a.mid.map(Math.round)}, moved ${d(a, b).toFixed(1)} px)`);
+    a = b; await page.mouse.move(...a.cube); await page.mouse.down(); await page.mouse.move(a.cube[0] + 40, a.cube[1] + 10, { steps: 5 }); await page.mouse.up(); await page.waitForTimeout(450); b = await look(); check(d(a, b) < 3, `${L}: so does the view cube (${d(a, b).toFixed(1)} px)`);
+    a = b; await page.mouse.move(...a.free); await page.keyboard.press('ArrowLeft'); await page.waitForTimeout(450); b = await look(); check(d(a, b) < 3, `${L}: and the arrow keys (${d(a, b).toFixed(1)} px)`);
+  }
+  // close in on the far tip, the middle out of view: a turn from a free spot keeps what is in the middle of the view there
+  const z = await page.evaluate(async () => { const v = window.cadview.viewer, T = v.THREE; v.setOrtho(false); v.view('iso'); const it = v.items.reduce((a, b) => (b.center.distanceTo(v.cam.C) > a.center.distanceTo(v.cam.C) ? b : a)); v.fit([it.k]); v.cam.target.addScaledVector(new T.Vector3(0, 0, 1).applyQuaternion(v.cam.q), -0.8 * v.cam.R); v.cam.dist += 0.8 * v.cam.R; v.place(); const m = new T.Box3().setFromObject(it.mesh).getCenter(new T.Vector3()), px = () => { const q = m.clone().project(v.camera); return [(q.x + 1) / 2 * innerWidth, (1 - q.y) / 2 * innerHeight]; }, a = px(); await new Promise((r) => setTimeout(r, 450)); for (let i = 0; i < 6; i++) v.turn(0.1, 0.03, v.restPivot?.()); const b = px(); return Math.hypot(a[0] - b[0], a[1] - b[1]); });
+  check(z < 150, `turning: zoomed in on a far part, it stays in the view (${z.toFixed(0)} px)`); check(!errs.length, `turning: no errors (${errs[0] || 'none'})`); await ctx.close();
+}
+
 try {
   if (LIVE) {
     const up = await fetch('http://127.0.0.1:8779/api/ping').then((r) => r.ok).catch(() => false);
@@ -1017,6 +1039,7 @@ try {
     await run('live', { width: 1280, height: 800 }, LIVE, true, { headers: accessHeaders(), expect: up ? 'server' : 'browser' });
   } else if (ONLY === 'explain') await Promise.all(explainChecks());
   else if (ONLY === 'modes') await Promise.all([clips(), backLeaves(), reloadInMode(), restingPointer(), modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
+  else if (ONLY === 'turn') await turnsAboutModel();
   else {
   const solo = `http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&sketchpad=${DEAD}`;
   // side by side, each in its own browser context; the timed one alone, after them
@@ -1039,6 +1062,7 @@ try {
     motions(),
     mirroredAndPale(),
     readyMadePage(),
+    turnsAboutModel(),
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);
