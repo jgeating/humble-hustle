@@ -2,7 +2,7 @@
  "wiring": {
   "runs": [
    {
-    "n": "Plus, block to fuse to port",
+    "n": "Plus, block to port",
     "parts": [
      "Wiring/Plus*"
     ]
@@ -23,7 +23,8 @@
     "n": "Sense and switch wires",
     "parts": [
      "Wiring/Sense*",
-     "Wiring/Switch*"
+     "Wiring/Switch*",
+     "Wiring/Gauge*"
     ]
    }
   ]
@@ -33,7 +34,7 @@
    "id": "outside",
    "n": "The outside",
    "group": "Overview",
-   "say": "Same box size and ports as today, with a fuse window in the rear wall and two hand knobs in place of the screwdriver.",
+   "say": "The power button and charge gauge now face the open side of the robot. Same box size and ports as today, with two hand knobs in place of the screwdriver.",
    "cam": {
     "from": [
      -0.75,
@@ -105,8 +106,7 @@
     "Seals/*",
     "Electronics/*",
     "Wiring/*",
-    "Switch and gauge/*",
-    "Fuse window/*"
+    "Switch and gauge/*"
    ],
    "color": {
     "Cell block/Cells/Group 01/Cell*": "#d9722b",
@@ -238,16 +238,59 @@
    }
   },
   {
+   "id": "tabs",
+   "n": "Four joint shapes, one terminal plate",
+   "group": "Cell block",
+   "say": "Eleven joints use only four cut shapes, each turned or flipped to fit. Both end plates are the same part.",
+   "only": [
+    "Cell block/Copper joints/*"
+   ],
+   "ghost": [
+    "Cell block/Cells/*"
+   ],
+   "ghostTo": 0.07,
+   "hide": [
+    "Printed parts/*",
+    "Fasteners/*",
+    "Seals/*",
+    "Ports/*",
+    "Electronics/*",
+    "Wiring/*",
+    "Insulation/*",
+    "Cell block/Covers/*",
+    "Cell block/Insulation/*",
+    "Cell block/Wrap/*",
+    "Cell block/Holders/*",
+    "Cell block/Sense wires/*",
+    "Switch and gauge/*"
+   ],
+   "color": {
+    "Cell block/Copper joints/Joint*shape A*": "#d9722b",
+    "Cell block/Copper joints/Joint*shape B*": "#3f7f95",
+    "Cell block/Copper joints/Joint*shape C*": "#7a5ea8",
+    "Cell block/Copper joints/Joint*shape D*": "#5b8f3a",
+    "Cell block/Copper joints/*terminal plate*": "#c9a227"
+   },
+   "cam": {
+    "from": [
+     0.15,
+     -0.75,
+     1
+    ],
+    "fit": [
+     "Cell block/Copper joints/*"
+    ]
+   }
+  },
+  {
    "id": "current-path",
    "n": "Where the current goes",
    "group": "Current",
-   "say": "From the copper joints through the leads, 200 A fuse and BMS to the discharge port. Everything else is faded.",
+   "say": "Plus runs straight from the cells to the discharge port. Minus passes through the BMS on the way. Everything else is faded.",
    "only": [
     "Cell block/Copper joints/*",
     "Wiring/Plus*",
     "Wiring/Minus*",
-    "Fuse window/Fuse*",
-    "Fuse window/Brass*",
     "Electronics/*BMS*",
     "Ports/Discharge*",
     "Ports/Port pin"
@@ -271,16 +314,12 @@
   },
   {
    "id": "wires",
-   "n": "Short, simple leads",
+   "n": "Three power leads",
    "group": "Current",
-   "say": "Two flat braids for plus and two wires for minus, the longest about 9 cm. The cell block and BMS slide in from above.",
+   "say": "All three are the same 6 AWG wire: one for plus, 14 cm, and two short ones for minus. The cell block and BMS slide in from above.",
    "only": [
     "Wiring/*",
     "Electronics/*",
-    "Fuse window/Brass*",
-    "Fuse window/Pressed*",
-    "Fuse window/Charge lug*",
-    "Fuse window/Locking*",
     "Ports/*"
    ],
    "ghost": [
@@ -288,23 +327,13 @@
    ],
    "ghostTo": 0.1,
    "hide": [
-    "Cell block/Cells/*",
-    "Cell block/Insulation/*",
-    "Cell block/Covers/*",
-    "Cell block/Wrap/*",
-    "Cell block/Holders/*",
-    "Cell block/Copper joints/*",
-    "Cell block/Sense wires/*",
+    "Cell block/*",
     "Fasteners/*",
     "Seals/*",
     "Printed parts/Lid*",
     "Printed parts/Soft*",
     "Printed parts/Base*",
-    "Switch and gauge/*",
-    "Fuse window/Clear*",
-    "Fuse window/Window*",
-    "Fuse window/Silicone*",
-    "Fuse window/Fuse*"
+    "Switch and gauge/*"
    ],
    "cam": {
     "from": [
@@ -319,32 +348,33 @@
    }
   },
   {
-   "id": "fuse",
-   "n": "The fuse, from outside",
+   "id": "front",
+   "n": "Button and gauge on the front",
    "group": "Service",
-   "say": "See it through the window. To change it, take off six small screws and two nuts, without opening the sealed box.",
+   "say": "Both sit in the wall that faces the open side of the robot, so the frame no longer covers them. The lid has no holes.",
    "cam": {
     "from": [
-     -0.25,
+     -0.2,
      1,
-     0.15
-    ],
-    "fit": [
-     "Fuse window/*"
+     0.12
     ]
    },
    "pins": [
     {
-     "on": "Fuse window/Fuse: *",
-     "t": "200 A fuse"
+     "at": [
+      29,
+      170,
+      40
+     ],
+     "t": "sleep button"
     },
     {
      "at": [
-      50,
-      163,
-      22.9
+      80,
+      167,
+      40
      ],
-     "t": "seal"
+     "t": "charge gauge"
     }
    ]
   }

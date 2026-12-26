@@ -7,7 +7,7 @@ const tabs = [{ href: url('penny-battery/'), title: '3D', on: true }, { href: ur
 <Shell title="Penny battery, 12S3P" section="projects" heading="Penny battery, 12S3P" description="3D model of a proposed high-current battery for Penny." robots="noindex, nofollow" tabs={tabs}>
   <cad-view class="pb3" src="/projects/battery/pack.json" ui="full" wheel="zoom" title="Penny battery, 12S3P"></cad-view>
   <script is:inline>
-    // /penny-battery/#preset=fuse and #module=packheat open on that view; the widget itself reads only its tag
+    // /penny-battery/#preset=front and #module=packheat open on that view; the widget itself reads only its tag
     (() => { for (const k of ['preset', 'module']) { const p = location.hash.match(new RegExp(k + '=([\\w-]+)')); if (p) document.querySelector('.pb3').setAttribute(k, p[1]); } })();
   </script>
 </Shell>

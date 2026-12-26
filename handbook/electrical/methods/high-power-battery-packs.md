@@ -28,7 +28,7 @@ sources:
 7. **Set limits in layers.** The robot slows down first, the BMS cuts well above that and with a delay, the fuse clears hard shorts.
 8. **Check drop-in against the machine, not only against the old pack.** Look for holes in the plates above it: a button moved by 6 mm would have ended up under ours.
 
-9. **Draw it the way the builder builds.** Read their product pages first. Small custom shops make a wrapped brick: staggered holders, nickel-copper tabs, fish paper, heat-shrink, leads. Hand them that brick as one part, and put sealing, mounting, wire guides and the fuse window in a printed box of your own.
+9. **Draw it the way the builder builds.** Read their product pages first. Small custom shops make a wrapped brick: staggered holders, nickel-copper tabs, fish paper, heat-shrink, leads. Hand them that brick as one part, and put sealing, mounting and wire guides in a printed box of your own.
 
 ## Safety
 
@@ -48,6 +48,9 @@ sources:
 - **Protect the block from the box:** hard board, then heat-shrink, then foam squeezed by a third, about 3 mm on every side. Bond the cells so that vibration does not load the welds.
 
 - **A sealed box needs a way out for gas.** An IP67 breather evens out weather pressure; it cannot pass what a failing cell gives off. Design the blow-out path separately.
+- **Search the cell order for few tab shapes.** A first layout of 36 staggered cells needed 8 joint shapes for 11 joints; an exhaustive search over the same sites found one that needs 4, with one terminal plate for both ends. Limit the voltage between touching cells in the same search: the 3-shape answer put cells 43 V apart side by side.
+- **Cell holders:** molded ones are flame-retardant PC/ABS (UL94 V-0). The printable match is flame-retardant polycarbonate, which holds to about 108 °C under load. Avoid PLA; plain PETG softens near the BMS's 70 °C cut.
+- **No main fuse means the BMS transistors are the only short protection,** and transistors often fail stuck on.
 - **A fuse you can reach from outside still has one live stud.** It sits before the BMS, so the off switch does not kill it. Unplug first, and use an insulated socket.
 
 - **Never clamp a high-current joint through plastic.** The lug has to seat on a metal shoulder that passes through the wall. Plastic creeps, the joint loosens and then heats. Key the stud so an outer nut cannot turn it.
