@@ -43,7 +43,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
         <tr><th>A. Whole battery</th><td>The builder makes everything and tests it as one unit. Josh sends the printed parts, or the files to print them</td></tr>
         <tr><th>B. Insides only</th><td>The builder delivers the wrapped cell block and the wired BMS on its plate, tested. Josh assembles and seals the box</td></tr>
         <tr><th>The cell block</th><td>36 cells in staggered holders, nickel-copper joints, fish paper, heat-shrink, two power leads and one sense plug. {d.checks[0]} × {d.checks[1]} × {d.checks[2]} mm. The same in A and B</td></tr>
-        <tr><th>Printed parts</th><td>Box, lid, base, cell holders, block covers with the cell map, soft liner and pads, hand knobs, port backing ring</td></tr>
+        <tr><th>Printed parts</th><td>Box, lid, base, cell holders, block covers with the cell map, soft liner and pads, hand knobs, port backing ring. The box is one 2.4 mm wall with a web behind each screw; lid and base are ribbed inside. <a href={url('penny-battery/') + '#preset=box'}>See the box</a></td></tr>
         <tr><th>Kept from today</th><td>Button and charge gauge (moved from the lid to the front wall), XT90 discharge port, Weipu SP13 charge port, mounting threads in the robot</td></tr>
       </table>
       <p><a class="btn" href={url('penny-battery/')}>Open in 3D</a> <a class="btn" href={url('penny-battery/') + '#module=packheat'}>See the heat in 3D</a> <a class="btn" href="/projects/battery/Penny_12S3P_battery_STEP.zip" download>Download STEP ({stepMB} MB zip)</a></p>
@@ -68,11 +68,11 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
         {Object.keys(d.curves).map((I) => { const k = d.curves[I], n = k.t.length - 1; return <g class="hov" data-tip={`${I} A until empty (${Math.round(k.t[n] / 60)} min): ${Math.round(k.new[n])} °C with new cells, ${Math.round(k.worst[n])} °C with aged or cold ones.`}><path d={curve(I)} class="hit" /><path d={curve(I)} class="ln" style={`opacity:${shades[I]}`} /><circle cx={TX(k.t[n])} cy={TY(k.new[n])} r="4" class="dot" style={`opacity:${shades[I]}`} /><text x={TX(k.t[n]) + 8} y={TY(k.new[n]) + 4} class="val">{I} A</text></g>; })}
       </svg>
       <p class="key">Hottest cell, full to empty, from 25 °C. 3D simulation with new cells, not measured; point at a line for aged ones.</p>
-      <p><b>Bursts are easy.</b> 120 A for 5 seconds warms the cells by about {d.heat.bursts[0].cell} °C, and 80 A for 30 seconds by about {d.heat.bursts[1].cell} °C. <b>Long hard pulls are not.</b> At 80 A the cells reach 60 °C after {Math.round(d.heat.rows[2].to60 / 60)} minutes, and about {d.heat.limit.new} A is the most they can give from full to empty without passing it ({d.heat.limit.aged} A when aged). <a href={url('penny-battery/') + '#module=packheat'}>Try any current in 3D</a></p>
+      <p><b>Bursts are easy.</b> 120 A for 5 seconds warms the cells by about {d.heat.bursts[0].cell} °C, and 80 A for 30 seconds by about {d.heat.bursts[1].cell} °C. <b>Long hard pulls are not.</b> At 80 A the cells reach 60 °C after {Math.round(d.heat.rows[2].to60 / 60)} minutes, and about {d.heat.limit.new} A is the most they can give from full to empty without passing it ({d.heat.limit.aged} A when aged). The leads and the port reach their limit sooner, so in a long pull above about {d.heat.steady} A the BMS cuts before the cells get there. <a href={url('penny-battery/') + '#module=packheat'}>Try any current in 3D</a></p>
       <table class="heat"><thead><tr><th>Held to empty</th><th>Time</th><th>Hottest cell</th><th>Discharge port</th><th>BMS cuts</th></tr></thead>
         {d.heat.rows.map((r) => <tr><th>{r.I} A</th><td>{Math.round(r.min)} min</td><td>{r.hot} °C</td><td>{r.port} °C</td><td>{r.cut ? `after ${(r.cut.s / 60).toFixed(1)} min, at the ${r.cut.by}` : 'never'}</td></tr>)}
       </table>
-      <p class="key">The table is for new cells held to empty; the BMS would cut first where the last column says so. <b>In long pulls above about 80 A the discharge port passes 70 °C before new cells do</b>, so one of the two temperature sensors sits there. The times use the hottest point of the port; a real sensor reads a little later. The box wall beside it stays up to 12 °C cooler. Aged cells get hot sooner: at 80 A they trip the cut after about 8 minutes, before the port does. From about 100 A the port is still first. On a 35 °C day, add about 10 °C to everything. The box holds heat in: after a {d.heat.cool.I} A discharge the cells need about {d.heat.cool.to45} minutes to cool below 45 °C, the limit for charging, and {Math.round(d.heat.cool.to35 / 60)} hours to get below 35 °C.</p>
+      <p class="key">The table is for new cells held to empty; the BMS would cut first where the last column says so. <b>In long pulls the 10 AWG leads and the port warm much faster than the cells.</b> Up to about {d.heat.steady} A they stay under 70 °C from full to empty; above that the BMS cuts, so one of the two temperature sensors sits at the port. The times use the hottest point of the port; a real sensor reads a little later. On a 35 °C day, add about 10 °C to everything. The box holds heat in: after a {d.heat.cool.I} A discharge the cells need about {d.heat.cool.to45} minutes to cool below 45 °C, the limit for charging, and {Math.round(d.heat.cool.to35 / 60)} hours to get below 35 °C.</p>
     </section>
   </div>
 
@@ -120,11 +120,11 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
       <h2>Sealed box, aimed at IP67</h2>
       <table>
         <tr><th>Lid and base</th><td>No openings in either. RTV silicone on an unbroken printed face around the screws, so the box is meant to stay shut. The screws go into brass inserts in blind holes, so they never open a path inside</td></tr>
-        <tr><th>Discharge port</th><td>Its flange sits against the inside of the wall, as on today’s battery, with RTV between the two and under the heads of its two screws. It needs a cap when unplugged</td></tr>
+        <tr><th>Discharge port</th><td>An inside-mount XT90: the flange sits behind the wall and the nose comes through, as on today’s battery. RTV goes between flange and wall and under the heads of its two screws. No maker’s drawing was found, so its nose and screw spacing are scaled from a photo and need checking against the real part. It needs a cap when unplugged</td></tr>
         <tr><th>Charge port and button</th><td>Their own seals, with RTV under the flange. The button’s O-ring sits in a groove in the front wall. Cap the charge port when unplugged</td></tr>
         <tr><th>Gauge</th><td>RTV around the edge and a clear film over the face</td></tr>
         <tr><th>Vent</th><td>M12 breather vent, sunk into the side wall. It lets pressure even out. A larger blow-out path for a failing cell is still to be designed</td></tr>
-        <tr><th>Printed walls</th><td>Thin prints can weep. At least four perimeters, plus a coat of epoxy inside</td></tr>
+        <tr><th>Printed walls</th><td>Thin prints can weep. The box is one even 2.4 mm wall, six lines wide with a 0.4 mm nozzle. Print it solid and coat the inside with epoxy</td></tr>
         <tr><th>Proof</th><td>Not IP67 until tested: print, seal, then 30 minutes under 1 m of water with a dummy block before any cells go in</td></tr>
       </table>
     </section>
@@ -134,7 +134,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
         <tr><th>Mounting</th><td>Two hand knobs, bonded with epoxy onto the captive M5 screws. They use the same threads in the robot, so old and new batteries both fit. A hex key still reaches through the knob</td></tr>
         <tr><th>Button and gauge</th><td>On the front wall, which faces the open side of the robot. On today’s lid the frame half covers them. <a href={url('penny-battery/') + '#preset=front'}>See it in 3D</a></td></tr>
         <tr><th>Charge port</th><td>Turned so its key faces the open side of the robot, with a raised dot on the box to aim at</td></tr>
-        <tr><th>Leads</th><td>Three, all 6 AWG: plus from the cells to the port ({d.wires['Plus: block to port, 6 AWG'].mm} mm), and minus from the cells to the BMS ({d.wires['Minus 1: block to BMS, 6 AWG'].mm} mm) and from the BMS to the port ({d.wires['Minus 2: BMS to port, 6 AWG'].mm} mm), measured in the model. Every lug gets a heat-shrink boot. Two saddles in the box hold the plus lead. <a href={url('penny-battery/') + '#preset=wires'}>See the wires</a></td></tr>
+        <tr><th>Leads</th><td>Three, all 10 AWG: plus from the cells to the port ({d.wires['Plus: block to port, 10 AWG'].mm} mm), and minus from the cells to the BMS ({d.wires['Minus 1: block to BMS, 10 AWG'].mm} mm) and from the BMS to the port ({d.wires['Minus 2: BMS to port, 10 AWG'].mm} mm), measured in the model. Every lug gets a heat-shrink boot. Two brackets in the box hold the plus lead. <a href={url('penny-battery/') + '#preset=wires'}>See the wires</a></td></tr>
         <tr><th>Assembly</th><td>Solder and join every power lead on the bench, with the printed backing ring already on the discharge port. Lower the cell block, BMS and port into the box as one piece. Slide the port about 13 mm to the wall and fit its two M3 screws from outside; they go into brass inserts in the ring. The charge port, button and gauge fit from outside, so their wires need small plugs, joined before the lid closes (not drawn yet). Then close the lid; its posts hold the BMS down. <a href={url('penny-battery/') + '#preset=port'}>See it in 3D</a></td></tr>
       </table>
     </section>
@@ -157,12 +157,12 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
   <div class="scroll"><table class="full">
     <tr><th>Plus-end rings</th><td>An insulating ring on all 36 plus ends, under the copper. The rim around each plus end is the cell’s minus</td></tr>
     <tr><th>Cells held firmly</th><td>Cells bonded into the holders, so vibration never loads the welds</td></tr>
-    <tr><th>Covered copper</th><td>Both terminal tabs sleeved, an insulating cap on the edge of the aluminium plate, and heat-shrink over every joint. With no main fuse nothing protects the plus lead, so it must be sleeved, held in its saddles, and kept off every edge</td></tr>
+    <tr><th>Covered copper</th><td>Both terminal tabs sleeved, an insulating cap on the edge of the aluminium plate, and heat-shrink over every joint. With no main fuse nothing protects the plus lead, so it must be sleeved, held in its brackets, and kept off every edge</td></tr>
     <tr><th>Soft start</th><td>In the robot. Its new power board, designed but not built yet, charges the motor controllers slowly before it switches on. Until then the robot’s hand-operated precharge box does the same. With either one, the battery needs no soft start and no high-current switch. Never plug it straight into the motor controllers</td></tr>
     <tr><th>Small fuses</th><td>One at each of the 13 sense taps, and 15 A in the charge lead. Not drawn yet</td></tr>
     <tr><th>Power button</th><td>Only puts the BMS to sleep for storage and shipping. It must not cut power while the robot draws current</td></tr>
     <tr><th>Gas path</th><td>Openings through the fish paper and copper at both ends of the block, and a blow-out path from the sealed box. The breather vent alone is too small for this</td></tr>
-    <tr><th>Temperature sensors</th><td>The BMS takes two: one on an inner cell, one at the back of the discharge port, which is the first plastic to get hot in a long pull. Print that corner and the port’s backing ring in a plastic that holds up above 90 °C, or the whole box. The ring touches the port, so expect it to get nearly as hot</td></tr>
+    <tr><th>Temperature sensors</th><td>The BMS takes two: one on an inner cell, one at the back of the discharge port, which is the first plastic to get hot in a long pull. Print the box and the port’s backing ring in flame-retardant polycarbonate, not PETG. The ring touches the port, so expect it to get nearly as hot</td></tr>
     <tr><th>Charge port label</th><td>“50.4 V only”. A 54.6 V charger from a 13S battery would overcharge these cells</td></tr>
   </table></div>
 
@@ -204,7 +204,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
     <li>Does a 648 Wh battery built this way need its own UN 38.3 shipping test?</li>
     <li>How would you test 120 A bursts, which are above a 100 A tester?</li>
   </ol>
-  <p class="key">Design of 25 December 2026. Cell resistance: 7 mΩ, from a published test of two early samples; 10 mΩ assumed for aged or cold cells. Heat model: 3D, 1.5 mm grid, still 25 °C air around the box, with heat from cells, copper, leads, BMS and port. Assumed because no maker gives them: 1 mΩ in the BMS and 0.5 mΩ in the port.</p>
+  <p class="key">Design of 26 December 2026. Cell resistance: 7 mΩ, from a published test of two early samples; 10 mΩ assumed for aged or cold cells. Heat model: 3D, 1.5 mm grid, still 25 °C air around the box, with heat from cells, copper, leads, BMS and port. Assumed because no maker gives them: 1 mΩ in the BMS and 0.5 mΩ in the port.</p>
 </article>
 <div id="pbtip" role="status" hidden></div>
 </Shell>

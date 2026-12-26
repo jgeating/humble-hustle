@@ -67,6 +67,40 @@
    }
   },
   {
+   "id": "box",
+   "n": "The printed box",
+   "group": "Overview",
+   "say": "One even wall. A web behind every screw also holds the cell block, and a flat land at the top and bottom takes the sealant.",
+   "only": [
+    "Printed parts/Box*"
+   ],
+   "hide": [
+    "Cell block/*",
+    "Fasteners/*",
+    "Seals/*",
+    "Ports/*",
+    "Electronics/*",
+    "Wiring/*",
+    "Insulation/*",
+    "Switch and gauge/*",
+    "Printed parts/Lid*",
+    "Printed parts/Base*",
+    "Printed parts/Soft*",
+    "Printed parts/Hand*",
+    "Printed parts/M5*"
+   ],
+   "cam": {
+    "from": [
+     0.35,
+     -0.55,
+     0.85
+    ],
+    "fit": [
+     "Printed parts/Box*"
+    ]
+   }
+  },
+  {
    "id": "pulled-apart",
    "n": "Pulled apart",
    "group": "Overview",
@@ -137,7 +171,7 @@
    "id": "sleeve",
    "n": "What protects the cells",
    "group": "Cell block",
-   "say": "Holders, fish paper, heat-shrink and a soft printed liner keep every cell at least 2.8 mm from the box.",
+   "say": "Holders, fish paper, heat-shrink and a soft printed liner wrap the block. Thin webs in the box wall hold it in place.",
    "hide": [
     "Printed parts/Lid*",
     "Fasteners/Lid*"
@@ -172,11 +206,11 @@
     },
     {
      "at": [
-      193,
-      63.7,
+      100,
+      6,
       60
      ],
-     "t": "screw removed here"
+     "t": "web behind a screw"
     }
    ]
   },
@@ -316,7 +350,7 @@
    "id": "wires",
    "n": "Three power leads",
    "group": "Current",
-   "say": "All three are the same 6 AWG wire: one for plus, 14 cm, and two short ones for minus. The cell block, BMS and port go in from above.",
+   "say": "All three are 10 AWG: one for plus, 15 cm, and two short ones for minus. The cell block, BMS and port go in from above.",
    "only": [
     "Wiring/*",
     "Electronics/*",
@@ -351,7 +385,7 @@
    "id": "port",
    "n": "The discharge port goes in from inside",
    "group": "Service",
-   "say": "Solder on the bench, lower the cell block, BMS and port in as one piece, then fit two screws from outside.",
+   "say": "The flange sits behind the wall and the nose comes through it. Solder on the bench, lower everything in as one piece, then fit two screws from outside.",
    "only": [
     "Ports/*",
     "Wiring/*",
