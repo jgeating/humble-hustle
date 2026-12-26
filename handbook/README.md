@@ -18,7 +18,8 @@ Everything we've learned about building robot hardware with AI agents, written s
 
 | Folder | Covers |
 |---|---|
-| [`structures/`](structures/) | FEA, mesh studies and GCI, contact, bolts, fatigue, topology optimisation |
+| [`structures/`](structures/) | FEA, mesh studies and GCI, contact, bolts, fatigue |
+| [`topopt/`](topopt/) | Topology optimisation: loads, set-up, the box rival, redrawing |
 | [`electrical/`](electrical/) | Drives, firmware, sensors and encoders, harness, safety circuits, bench safety |
 | [`thermal/`](thermal/) | Heat and airflow: lumped models, quiet cooling, fans, ducts, CFD |
 | [`em/`](em/) | Magnetic FEA, motors, PCB stators |

@@ -10,7 +10,7 @@ sources:
 
 # Structural analysis
 
-Stiffness and strength: FEA, mesh studies and GCI, contact, bolts, fatigue, topology optimisation.
+Stiffness and strength: FEA, mesh studies and GCI, contact, bolts, fatigue. Topology optimisation has [its own page](../topopt/README.md).
 
 ## Best current method
 
@@ -25,7 +25,7 @@ Stiffness and strength: FEA, mesh studies and GCI, contact, bolts, fatigue, topo
 9. **Mesh refinement study on every FEA, fast lane included** (owner, 2026-12-20: "The FEA meshes look garbage, with huge high aspect ratio triangles"). At least three levels (ratio ≥ 1.3), the quantity of interest at each, % change or GCI, and an element-quality line (max aspect ratio, min scaled Jacobian). Refine locally at fillets, bolt seats and contact; no large stretched elements in any picture shown. GCI before any number is claimed at T3 or better; the fast-lane number stays labelled coarse until then ([`TIERS.md`](../../protocol/TIERS.md)). Peak stress is a headline quantity: blind replication by another agent before a decision rests on it.
 10. **Persist every solved field** (VTU + `MANIFEST.json` with SHA-256 of params and code, solver versions, residuals). Render static slice PNGs headless; an independent critic looks at the pictures, not only the tables.
 11. **Report findings to CAD as facts + severity + confidence**, not as redesigns.
-12. **A report for every FEA or top-opt a decision rests on** (owner, 2026-12-20): inputs (geometry version and SHA, material, constraints and loads with a picture), the mesh study (table and mesh picture), the table of limits with a verdict on each line, outputs (stress, deflection, pictures, animation where it helps), conclusions and limits. Top-opt adds volume fraction, filter radius, convergence history and a resolution study.
+12. **A report for every FEA or top-opt a decision rests on** (owner, 2026-12-20): inputs (geometry version and SHA, material, constraints and loads with a picture), the mesh study (table and mesh picture), the table of limits with a verdict on each line, outputs (stress, deflection, pictures, animation where it helps), conclusions and limits. Top-opt adds volume fraction, filter radius, convergence history and a resolution study ([order of work](../topopt/README.md)).
 
 ## Methods
 
