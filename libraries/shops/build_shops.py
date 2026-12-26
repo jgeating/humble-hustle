@@ -409,7 +409,7 @@ def write_machines(shops, built):
             'makers': [[k, n] for k, n in Counter(x[2] for x in rows if x[2]).most_common()],
             'note': 'type = machine kind (taxonomy machine_kinds). count null = not stated (one or more). Prices are USD '
                     'estimates per machine, never quotes: basis list price / dealer / used market / published estimate / class estimate / '
-                    'model estimate (price_src links it) / used, this model (dealers asked this for used ones of this model) / none (show no price), '
+                    'model estimate (price_src links it) / used, this model (dealers asked this for used ones of this model) / new, this model (a dealer asks this for a new one) / none (show no price), '
                     'quality good / fair / rough; price_why names the source, price_rule indexes meta.price_srcs for its link. '
                     'source_url = the shop page listing the machine. Join shop_id to shops.json for name, town, km.',
             'price_srcs': [r['src'] for r in M.PRICE_TABLE], 'type_prices': M.TYPE_PRICES}

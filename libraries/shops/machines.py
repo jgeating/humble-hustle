@@ -376,9 +376,12 @@ NO_TYPE_PRICE = re.compile(r'bridge|gantry|^(SF|VB)\d', re.I)
 # 2004."); a rule that covers a family of models does not count
 OWN_USED = re.compile(r'^Used [^:;]+: (a dealer|dealers) asked \$[\d,]+(-\$[\d,]+)? for (one machine|\d+ machines)')
 
+# the same for a dealer's price for a new one ("New Miller Dynasty 400: $13,615 at store.cyberweld.com.")
+OWN_NEW = re.compile(r'^New [^:;]+: (\$[\d,]+ at |a dealer asked \$)')
+
 
 def set_price(m, k):
-    """The price the page shows: a list price, else what dealers asked for used ones of this very model, else the index's
+    """The price the page shows: a list price, else what dealers asked for this very model, used or new, else the index's
     estimate for this very model, else the type's range
     (basis 'none': no price at all, not even the type's). The other rules' prices stay in the data."""
     _rule_price(m, k)
@@ -386,6 +389,9 @@ def set_price(m, k):
         return m
     if m['price_basis'] == 'used market' and m['price_tier'] == 'model' and OWN_USED.match(m['price_why'] or ''):
         m.update(price_basis='used, this model')
+        return m
+    if m['price_basis'] == 'dealer' and m['price_tier'] == 'model' and OWN_NEW.match(m['price_why'] or '') and ' / ' not in str(m['model']):   # not for a line that lists several machines
+        m.update(price_basis='new, this model')
         return m
     x = MODEL_PRICES.get((m['maker'], m.get('model')))
     if x and x['low']:
