@@ -55,7 +55,10 @@ def main():
     if os.path.exists(rf):   # a picture refused by eye leaves the cards too (2026-12-25)
         bad = {x.strip() for x in open(rf, encoding="utf-8") if x.strip() and not x.startswith("#")}
         gone = {k for k, u in (t.get("src") or {}).items() if u in bad}
-        t["by_id"] = {i: k for i, k in t["by_id"].items() if k not in gone}
+        src = t.get("src") or {}
+        t["by_id"] = {i: k for i, k in t["by_id"].items() if k not in gone and f"{i} {src.get(k)}" not in bad}
+        left = set(t["by_id"].values())      # a picture no card uses any more goes too
+        gone |= {k for k in src if k not in left and any(b.endswith(" " + src[k]) for b in bad)}
         for k in gone:
             (t.get("img") or {}).pop(k, None)
             t["src"].pop(k, None)

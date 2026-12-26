@@ -1,0 +1,5195 @@
+{
+ "drop": "claude_n_zzzzzz-ts-damiao_20261226",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-26",
+ "fills": true,
+ "searched": 50,
+ "blocked": [],
+ "leads": [
+  "DAMIAO: no torque-speed curve for DM-J4310-2EC V1.1 (24 and 48 V), DM-J10010-2EC, DM-J10010L-2EC, DM-J4340(P)-2EC 48 V, DM-J8006 and DM-J8009 at 48 V: the maker only plots efficiency at one set speed (repositories DM-J10010-2EC, DM-J10010L-2EC, DM-J4340-2EC, DM-J8006-2EC, DM-J8009-2EC, test-data). These hold readable efficiency against torque.",
+  "DAMIAO: harmonic joints DM-JH11, JH14, JH17, JH20 and the hub motor DM-H3510 have no curve in the repositories, manuals or the 2026 selection manual.",
+  "DAMIAO: DM-G6220 48 V version (2.84 ohm, 2376 uH, another winding, not on file) has a 48 V torque-speed plot: 2026 selection manual page 41.",
+  "DAMIAO: DM-J6248P-2EC has only a 30 rpm set-speed plot at 48 V; nothing separate for DM-J6248-2EC. The DM-2325 row is not named in any chart, though its table matches DM-S2325-1EC.",
+  "DAMIAO: the plots stop well below rated peak torque, and no peak or continuous limit line is published for any model.",
+  "DAMIAO heat tests, temperature against time (repositories, test-data): DM-J10010-2EC levels off near 96 C at 30 N.m, 100 rpm over 14400 s (rated 40 N.m); DM-J10422P-2EC reaches 104 C in 270 s at its rated 100 N.m, 100 rpm; DM-J4310P and DM-J4310 V1.2 reach 99 C in about 310 s at 3.5 N.m, 120 rpm and level off at 99 C at 3.2 N.m; DM-H65 reaches 100 C in about 2700 s at 6 N.m, 120 rpm; DM-D5730 levels off near 119 C at 0.65 N.m, 1100 rpm; DM-S2325-1EC 93 C steady at 1.35 N.m, 380 rpm for 7 h; DM-S3519-1EC 90 C steady at 3.5 N.m, 397 rpm after 1 h.",
+  "DAMIAO mounting patterns: every DM-* repository has drawings/2d with a dated 2D PDF giving bolt circles, thread and pin sizes for both faces, for example DM-J10422P-2EC, DM-J8520P-2EC, DM-JH14, DM-JH17, DM-JH20, DM-J6248P-2EC.",
+  "DAMIAO resistance disagreements: DM-J8009-2EC user manual 0.09 ohm and 61 uH against 0.145 ohm and 80 uH in the selection manual; DM-J6006-2EC 0.33 against 0.435; DM-G6220 3.5 against 3.0; DM-H3510 manual 2.25 against 2.76 on file; DM-J4310-2EC V1.1 0.65 in the user manual against 0.85 phase to phase in the 2026 product selection manual. The manuals say phase resistance, at 25 C for many models; the selection manual says phase to phase.",
+  "DAMIAO current basis: no document read states whether rated and peak phase current are peak or rms; the DM-J10422P-2EC manual only calls the drive current base a peak value (register IBase, page 23).",
+  "damiao_dm_h6215: removed here by the check, the same maker plot (24 V, 120 rpm) is already in the servos-hubs file; its 2026 copy is on page 43 of the 2026 product selection manual"
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "new_records": 0,
+   "new_fields": 121,
+   "saturated": false
+  }
+ ],
+ "records": [
+  {
+   "id": "damiao_j10422p_2ec",
+   "vendor": "DAMIAO",
+   "name": "DM-J10422P-2EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J10422P-2EC/blob/master/test-data/performance-curves/%E6%89%AD%E7%9F%A9%E6%95%88%E7%8E%87.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot, torque sweep at 48 V"
+    },
+    {
+     "url": "https://github.com/dmBots/DM-J10422P-2EC/blob/master/test-data/maximum-overload-duration/60rpm.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maximum overload duration at 48 V, 60 rpm, printed labels; what ends the run is not stated"
+    },
+    {
+     "url": "https://github.com/dmBots/DM-J10422P-2EC/blob/master/test-data/maximum-overload-duration/80rpm.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maximum overload duration at 48 V, 80 rpm, printed labels; what ends the run is not stated"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 48,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       94.36,
+       207.0
+      ],
+      [
+       97.47,
+       187.0
+      ],
+      [
+       100.5,
+       167.0
+      ],
+      [
+       104.1,
+       146.0
+      ],
+      [
+       106.3,
+       126.0
+      ],
+      [
+       109.1,
+       106.0
+      ],
+      [
+       111.6,
+       85.4
+      ],
+      [
+       114.2,
+       65.0
+      ],
+      [
+       116.5,
+       44.7
+      ],
+      [
+       118.6,
+       24.3
+      ],
+      [
+       121.1,
+       4.0
+      ]
+     ],
+     "eff": [
+      [
+       94.36,
+       207.0,
+       67.2
+      ],
+      [
+       97.47,
+       187.0,
+       69.6
+      ],
+      [
+       100.5,
+       167.0,
+       71.4
+      ],
+      [
+       104.1,
+       146.0,
+       72.9
+      ],
+      [
+       106.3,
+       126.0,
+       73.5
+      ],
+      [
+       109.1,
+       106.0,
+       73.5
+      ],
+      [
+       111.6,
+       85.4,
+       72.4
+      ],
+      [
+       114.2,
+       65.0,
+       69.8
+      ],
+      [
+       116.5,
+       44.7,
+       64.5
+      ],
+      [
+       118.6,
+       24.3,
+       52.4
+      ],
+      [
+       121.1,
+       4.0,
+       15.9
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; stops at 207 N.m, about half the rated peak",
+     "src": 0
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "overload_time_80Nm_60rpm",
+     "value": 900,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_85Nm_60rpm",
+     "value": 825,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_90Nm_60rpm",
+     "value": 720,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_95Nm_60rpm",
+     "value": 630,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_100Nm_60rpm",
+     "value": 555,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_105Nm_60rpm",
+     "value": 495,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_110Nm_60rpm",
+     "value": 435,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_115Nm_60rpm",
+     "value": 390,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_120Nm_60rpm",
+     "value": 345,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_125Nm_60rpm",
+     "value": 305,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_130Nm_60rpm",
+     "value": 275,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_135Nm_60rpm",
+     "value": 245,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_140Nm_60rpm",
+     "value": 220,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_145Nm_60rpm",
+     "value": 200,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_150Nm_60rpm",
+     "value": 180,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_155Nm_60rpm",
+     "value": 165,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_160Nm_60rpm",
+     "value": 150,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_165Nm_60rpm",
+     "value": 135,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_170Nm_60rpm",
+     "value": 120,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_175Nm_60rpm",
+     "value": 110,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_180Nm_60rpm",
+     "value": 100,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_185Nm_60rpm",
+     "value": 95,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_190Nm_60rpm",
+     "value": 85,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_195Nm_60rpm",
+     "value": 80,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_200Nm_60rpm",
+     "value": 75,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 1
+    },
+    {
+     "key": "overload_time_80Nm_80rpm",
+     "value": 705,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_85Nm_80rpm",
+     "value": 615,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_90Nm_80rpm",
+     "value": 545,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_95Nm_80rpm",
+     "value": 490,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_100Nm_80rpm",
+     "value": 440,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_105Nm_80rpm",
+     "value": 400,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_110Nm_80rpm",
+     "value": 355,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_115Nm_80rpm",
+     "value": 320,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_120Nm_80rpm",
+     "value": 290,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_125Nm_80rpm",
+     "value": 260,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_130Nm_80rpm",
+     "value": 235,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_135Nm_80rpm",
+     "value": 215,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_140Nm_80rpm",
+     "value": 195,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_145Nm_80rpm",
+     "value": 175,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_150Nm_80rpm",
+     "value": 160,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_155Nm_80rpm",
+     "value": 145,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_160Nm_80rpm",
+     "value": 130,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_165Nm_80rpm",
+     "value": 120,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_170Nm_80rpm",
+     "value": 110,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_175Nm_80rpm",
+     "value": 100,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_180Nm_80rpm",
+     "value": 95,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_185Nm_80rpm",
+     "value": 85,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_190Nm_80rpm",
+     "value": 80,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_195Nm_80rpm",
+     "value": 70,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    },
+    {
+     "key": "overload_time_200Nm_80rpm",
+     "value": 65,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 2
+    }
+   ]
+  },
+  {
+   "id": "damiao_dm_h65_1ec",
+   "vendor": "DAMIAO",
+   "name": "DM-H65-1EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/H65-1EC/blob/master/test-data/performance-curves/24V%E4%B8%8B%E6%89%AD%E7%9F%A9%E6%95%88%E7%8E%87.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot, torque sweep at 24 V"
+    },
+    {
+     "url": "https://github.com/dmBots/H65-1EC/blob/master/test-data/performance-curves/36V%E4%B8%8B%E6%89%AD%E7%9F%A9%E6%95%88%E7%8E%87.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot, torque sweep at 36 V"
+    },
+    {
+     "url": "https://github.com/dmBots/H65-1EC/blob/master/test-data/performance-curves/48V%E4%B8%8B%E6%89%AD%E7%9F%A9%E6%95%88%E7%8E%87.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot, torque sweep at 48 V"
+    },
+    {
+     "url": "https://github.com/dmBots/H65-1EC/blob/master/test-data/maximum-overload-curves/24v.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maximum overload curve at 24 V, 120 rpm (plot title DM6501), printed labels; what ends the run is not stated; the 24 V and 36 V plots print identical times"
+    },
+    {
+     "url": "https://github.com/dmBots/H65-1EC/blob/master/test-data/maximum-overload-curves/36v.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maximum overload curve at 36 V, 120 rpm (plot title DM6501), printed labels; what ends the run is not stated; the 24 V and 36 V plots print identical times"
+    },
+    {
+     "url": "https://github.com/dmBots/H65-1EC/blob/master/test-data/maximum-overload-curves/48v.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maximum overload curve at 48 V, 120 rpm (plot title DM6501), printed labels; what ends the run is not stated"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       36.36,
+       17.6
+      ],
+      [
+       50.81,
+       16.7
+      ],
+      [
+       83.12,
+       15.1
+      ],
+      [
+       120.6,
+       12.6
+      ],
+      [
+       151.0,
+       10.2
+      ],
+      [
+       178.8,
+       7.7
+      ],
+      [
+       205.1,
+       5.23
+      ],
+      [
+       230.6,
+       2.77
+      ],
+      [
+       257.7,
+       0.3
+      ]
+     ],
+     "eff": [
+      [
+       36.36,
+       17.6,
+       13.0
+      ],
+      [
+       50.81,
+       16.7,
+       18.6
+      ],
+      [
+       83.12,
+       15.1,
+       29.6
+      ],
+      [
+       120.6,
+       12.6,
+       43.1
+      ],
+      [
+       151.0,
+       10.2,
+       53.9
+      ],
+      [
+       178.8,
+       7.7,
+       62.9
+      ],
+      [
+       205.1,
+       5.23,
+       69.5
+      ],
+      [
+       230.6,
+       2.77,
+       71.2
+      ],
+      [
+       257.7,
+       0.3,
+       28.2
+      ]
+     ],
+     "cond": "measured at the wheel",
+     "src": 0
+    },
+    {
+     "V": 36,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       73.8,
+       21.1
+      ],
+      [
+       127.2,
+       19.5
+      ],
+      [
+       178.4,
+       17.1
+      ],
+      [
+       213.1,
+       15.1
+      ],
+      [
+       241.7,
+       13.0
+      ],
+      [
+       267.3,
+       11.0
+      ],
+      [
+       291.4,
+       8.99
+      ],
+      [
+       314.5,
+       6.97
+      ],
+      [
+       336.2,
+       4.95
+      ],
+      [
+       357.1,
+       2.92
+      ],
+      [
+       378.8,
+       0.9
+      ]
+     ],
+     "eff": [
+      [
+       73.8,
+       21.1,
+       17.5
+      ],
+      [
+       127.2,
+       19.5,
+       30.2
+      ],
+      [
+       178.4,
+       17.1,
+       42.7
+      ],
+      [
+       213.1,
+       15.1,
+       51.8
+      ],
+      [
+       241.7,
+       13.0,
+       59.1
+      ],
+      [
+       267.3,
+       11.0,
+       64.7
+      ],
+      [
+       291.4,
+       8.99,
+       69.9
+      ],
+      [
+       314.5,
+       6.97,
+       73.7
+      ],
+      [
+       336.2,
+       4.95,
+       76.1
+      ],
+      [
+       357.1,
+       2.92,
+       74.9
+      ],
+      [
+       378.8,
+       0.9,
+       56.1
+      ]
+     ],
+     "cond": "measured at the wheel",
+     "src": 1
+    },
+    {
+     "V": 48,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       250.5,
+       18.4
+      ],
+      [
+       289.1,
+       16.6
+      ],
+      [
+       321.6,
+       14.8
+      ],
+      [
+       347.8,
+       12.9
+      ],
+      [
+       377.7,
+       11.1
+      ],
+      [
+       403.2,
+       9.31
+      ],
+      [
+       427.4,
+       7.48
+      ],
+      [
+       450.5,
+       5.66
+      ],
+      [
+       473.2,
+       3.84
+      ],
+      [
+       494.3,
+       2.02
+      ],
+      [
+       519.4,
+       0.2
+      ]
+     ],
+     "eff": [
+      [
+       250.5,
+       18.4,
+       44.4
+      ],
+      [
+       289.1,
+       16.6,
+       52.0
+      ],
+      [
+       321.6,
+       14.8,
+       58.1
+      ],
+      [
+       347.8,
+       12.9,
+       63.5
+      ],
+      [
+       377.7,
+       11.1,
+       67.6
+      ],
+      [
+       403.2,
+       9.31,
+       70.9
+      ],
+      [
+       427.4,
+       7.48,
+       73.1
+      ],
+      [
+       450.5,
+       5.66,
+       74.0
+      ],
+      [
+       473.2,
+       3.84,
+       72.2
+      ],
+      [
+       494.3,
+       2.02,
+       63.1
+      ],
+      [
+       519.4,
+       0.2,
+       8.57
+      ]
+     ],
+     "cond": "measured at the wheel; twice the voltage, so about twice the 24 V no-load speed on file",
+     "src": 2
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "overload_time_6Nm_120rpm_24V",
+     "value": 2905,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 3
+    },
+    {
+     "key": "overload_time_7Nm_120rpm_24V",
+     "value": 1137,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 3
+    },
+    {
+     "key": "overload_time_8Nm_120rpm_24V",
+     "value": 684,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 3
+    },
+    {
+     "key": "overload_time_9Nm_120rpm_24V",
+     "value": 463,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 3
+    },
+    {
+     "key": "overload_time_10Nm_120rpm_24V",
+     "value": 334,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 3
+    },
+    {
+     "key": "overload_time_11Nm_120rpm_24V",
+     "value": 252,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 3
+    },
+    {
+     "key": "overload_time_12Nm_120rpm_24V",
+     "value": 195,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 3
+    },
+    {
+     "key": "overload_time_13Nm_120rpm_24V",
+     "value": 154,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 3
+    },
+    {
+     "key": "overload_time_14Nm_120rpm_24V",
+     "value": 124,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 3
+    },
+    {
+     "key": "overload_time_15Nm_120rpm_24V",
+     "value": 102,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 3
+    },
+    {
+     "key": "overload_time_16Nm_120rpm_24V",
+     "value": 85,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 3
+    },
+    {
+     "key": "overload_time_6Nm_120rpm_36V",
+     "value": 2905,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 4
+    },
+    {
+     "key": "overload_time_7Nm_120rpm_36V",
+     "value": 1137,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 4
+    },
+    {
+     "key": "overload_time_8Nm_120rpm_36V",
+     "value": 684,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 4
+    },
+    {
+     "key": "overload_time_9Nm_120rpm_36V",
+     "value": 463,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 4
+    },
+    {
+     "key": "overload_time_10Nm_120rpm_36V",
+     "value": 334,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 4
+    },
+    {
+     "key": "overload_time_11Nm_120rpm_36V",
+     "value": 252,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 4
+    },
+    {
+     "key": "overload_time_12Nm_120rpm_36V",
+     "value": 195,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 4
+    },
+    {
+     "key": "overload_time_13Nm_120rpm_36V",
+     "value": 154,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 4
+    },
+    {
+     "key": "overload_time_14Nm_120rpm_36V",
+     "value": 124,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 4
+    },
+    {
+     "key": "overload_time_15Nm_120rpm_36V",
+     "value": 102,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 4
+    },
+    {
+     "key": "overload_time_16Nm_120rpm_36V",
+     "value": 85,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 4
+    },
+    {
+     "key": "overload_time_6Nm_120rpm_48V",
+     "value": 2955,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 5
+    },
+    {
+     "key": "overload_time_7Nm_120rpm_48V",
+     "value": 1132,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 5
+    },
+    {
+     "key": "overload_time_8Nm_120rpm_48V",
+     "value": 676,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 5
+    },
+    {
+     "key": "overload_time_9Nm_120rpm_48V",
+     "value": 456,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 5
+    },
+    {
+     "key": "overload_time_10Nm_120rpm_48V",
+     "value": 329,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 5
+    },
+    {
+     "key": "overload_time_11Nm_120rpm_48V",
+     "value": 247,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 5
+    },
+    {
+     "key": "overload_time_12Nm_120rpm_48V",
+     "value": 192,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 5
+    },
+    {
+     "key": "overload_time_13Nm_120rpm_48V",
+     "value": 153,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 5
+    },
+    {
+     "key": "overload_time_14Nm_120rpm_48V",
+     "value": 123,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 5
+    },
+    {
+     "key": "overload_time_15Nm_120rpm_48V",
+     "value": 101,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 5
+    },
+    {
+     "key": "overload_time_16Nm_120rpm_48V",
+     "value": 84,
+     "unit": "s",
+     "basis": "maker test plot",
+     "src": 5
+    }
+   ],
+   "gear": "direct"
+  },
+  {
+   "id": "damiao_j4310p_2ec",
+   "vendor": "DAMIAO",
+   "name": "DM-J4310P-2EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J4310P-2EC/blob/master/test-data/performance-curves/%E6%89%AD%E7%9F%A9%E6%95%88%E7%8E%87.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot, torque sweep at 24 V"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       135.6,
+       4.9
+      ],
+      [
+       146.8,
+       4.44
+      ],
+      [
+       157.6,
+       3.97
+      ],
+      [
+       167.4,
+       3.51
+      ],
+      [
+       175.6,
+       3.04
+      ],
+      [
+       183.4,
+       2.58
+      ],
+      [
+       191.5,
+       2.11
+      ],
+      [
+       198.3,
+       1.65
+      ],
+      [
+       205.8,
+       1.18
+      ],
+      [
+       212.4,
+       0.715
+      ],
+      [
+       219.1,
+       0.25
+      ]
+     ],
+     "eff": [
+      [
+       135.6,
+       4.9,
+       50.7
+      ],
+      [
+       146.8,
+       4.44,
+       55.0
+      ],
+      [
+       157.6,
+       3.97,
+       58.5
+      ],
+      [
+       167.4,
+       3.51,
+       61.3
+      ],
+      [
+       175.6,
+       3.04,
+       63.4
+      ],
+      [
+       183.4,
+       2.58,
+       64.8
+      ],
+      [
+       191.5,
+       2.11,
+       65.2
+      ],
+      [
+       198.3,
+       1.65,
+       64.1
+      ],
+      [
+       205.8,
+       1.18,
+       61.1
+      ],
+      [
+       212.4,
+       0.715,
+       53.1
+      ],
+      [
+       219.1,
+       0.25,
+       33.3
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; the maker files the same plot for the 4310 revision 1.2; stops at 4.9 N.m, under half the rated peak",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_dm_j4310_2ec_v1_2",
+   "vendor": "DAMIAO",
+   "name": "DM-J4310-2EC revision 1.2",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J4310-2EC/blob/master/test-data/performance-curves/V1.2/%E6%89%AD%E7%9F%A9%E6%95%88%E7%8E%87.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot, torque sweep at 24 V"
+    },
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=14",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "2026 product selection manual, performance curve of the 48 V version"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       135.6,
+       4.9
+      ],
+      [
+       146.8,
+       4.44
+      ],
+      [
+       157.6,
+       3.97
+      ],
+      [
+       167.4,
+       3.51
+      ],
+      [
+       175.6,
+       3.04
+      ],
+      [
+       183.4,
+       2.58
+      ],
+      [
+       191.5,
+       2.11
+      ],
+      [
+       198.3,
+       1.65
+      ],
+      [
+       205.8,
+       1.18
+      ],
+      [
+       212.4,
+       0.715
+      ],
+      [
+       219.1,
+       0.25
+      ]
+     ],
+     "eff": [
+      [
+       135.6,
+       4.9,
+       50.7
+      ],
+      [
+       146.8,
+       4.44,
+       55.0
+      ],
+      [
+       157.6,
+       3.97,
+       58.5
+      ],
+      [
+       167.4,
+       3.51,
+       61.3
+      ],
+      [
+       175.6,
+       3.04,
+       63.4
+      ],
+      [
+       183.4,
+       2.58,
+       64.8
+      ],
+      [
+       191.5,
+       2.11,
+       65.2
+      ],
+      [
+       198.3,
+       1.65,
+       64.1
+      ],
+      [
+       205.8,
+       1.18,
+       61.1
+      ],
+      [
+       212.4,
+       0.715,
+       53.1
+      ],
+      [
+       219.1,
+       0.25,
+       33.3
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; the maker files the same plot for the 4310P; stops at 4.9 N.m, under half the rated peak",
+     "src": 0
+    },
+    {
+     "V": 48,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       267.6,
+       8.0
+      ],
+      [
+       289.3,
+       7.3
+      ],
+      [
+       308.7,
+       6.59
+      ],
+      [
+       325.4,
+       5.89
+      ],
+      [
+       341.6,
+       5.18
+      ],
+      [
+       356.8,
+       4.48
+      ],
+      [
+       371.1,
+       3.77
+      ],
+      [
+       384.3,
+       3.07
+      ],
+      [
+       396.6,
+       2.36
+      ],
+      [
+       407.6,
+       1.66
+      ],
+      [
+       416.4,
+       0.95
+      ]
+     ],
+     "eff": [
+      [
+       267.6,
+       8.0,
+       63.2
+      ],
+      [
+       289.3,
+       7.3,
+       65.4
+      ],
+      [
+       308.7,
+       6.59,
+       66.6
+      ],
+      [
+       325.4,
+       5.89,
+       66.7
+      ],
+      [
+       341.6,
+       5.18,
+       65.8
+      ],
+      [
+       356.8,
+       4.48,
+       64.2
+      ],
+      [
+       371.1,
+       3.77,
+       62.2
+      ],
+      [
+       384.3,
+       3.07,
+       60.4
+      ],
+      [
+       396.6,
+       2.36,
+       58.8
+      ],
+      [
+       407.6,
+       1.66,
+       57.7
+      ],
+      [
+       416.4,
+       0.95,
+       54.3
+      ]
+     ],
+     "cond": "48 V version of the same motor (same resistance and inductance in the maker table), measured at the output; stops at 8 N.m, below the rated peak of 12.5 N.m; twice the voltage, so about twice the 24 V no-load speed on file",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "damiao_dm_j4310p_2ec_48_v",
+   "vendor": "DAMIAO",
+   "name": "DM-J4310P-2EC 48 V",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=16",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "2026 product selection manual, performance curve at 48 V"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 48,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       388.4,
+       5.0
+      ],
+      [
+       401.8,
+       4.52
+      ],
+      [
+       414.1,
+       4.04
+      ],
+      [
+       421.7,
+       3.55
+      ],
+      [
+       430.6,
+       3.07
+      ],
+      [
+       435.7,
+       2.59
+      ],
+      [
+       441.8,
+       2.11
+      ],
+      [
+       444.7,
+       1.63
+      ],
+      [
+       448.3,
+       1.14
+      ],
+      [
+       451.2,
+       0.662
+      ],
+      [
+       453.2,
+       0.18
+      ]
+     ],
+     "eff": [
+      [
+       388.4,
+       5.0,
+       66.3
+      ],
+      [
+       401.8,
+       4.52,
+       68.0
+      ],
+      [
+       414.1,
+       4.04,
+       69.0
+      ],
+      [
+       421.7,
+       3.55,
+       69.6
+      ],
+      [
+       430.6,
+       3.07,
+       69.6
+      ],
+      [
+       435.7,
+       2.59,
+       69.1
+      ],
+      [
+       441.8,
+       2.11,
+       67.7
+      ],
+      [
+       444.7,
+       1.63,
+       64.6
+      ],
+      [
+       448.3,
+       1.14,
+       58.1
+      ],
+      [
+       451.2,
+       0.662,
+       41.0
+      ],
+      [
+       453.2,
+       0.18,
+       17.6
+      ]
+     ],
+     "cond": "measured at the output; stops at 5 N.m, under half the rated peak",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_j4310m_2ec",
+   "vendor": "DAMIAO",
+   "name": "DM-J4310M-2EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J4310M-2EC/blob/main/manual/DM-J4310M-2EC%20%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6V1.1%202026-10-21.pdf#page=8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "performance curve in the user manual"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       150.7,
+       7.94
+      ],
+      [
+       162.4,
+       7.19
+      ],
+      [
+       173.0,
+       6.43
+      ],
+      [
+       182.4,
+       5.68
+      ],
+      [
+       191.2,
+       4.93
+      ],
+      [
+       198.5,
+       4.17
+      ],
+      [
+       206.6,
+       3.42
+      ],
+      [
+       213.7,
+       2.66
+      ],
+      [
+       220.4,
+       1.91
+      ],
+      [
+       226.6,
+       1.15
+      ],
+      [
+       232.2,
+       0.4
+      ]
+     ],
+     "eff": [
+      [
+       150.7,
+       7.94,
+       60.8
+      ],
+      [
+       162.4,
+       7.19,
+       64.7
+      ],
+      [
+       173.0,
+       6.43,
+       67.6
+      ],
+      [
+       182.4,
+       5.68,
+       70.0
+      ],
+      [
+       191.2,
+       4.93,
+       71.5
+      ],
+      [
+       198.5,
+       4.17,
+       72.2
+      ],
+      [
+       206.6,
+       3.42,
+       71.8
+      ],
+      [
+       213.7,
+       2.66,
+       68.1
+      ],
+      [
+       220.4,
+       1.91,
+       58.8
+      ],
+      [
+       226.6,
+       1.15,
+       47.7
+      ],
+      [
+       232.2,
+       0.4,
+       37.7
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; stops at 7.9 N.m, under half the rated peak",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_j3507_2ec",
+   "vendor": "DAMIAO",
+   "name": "DM-J3507-2EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J3507-2EC/blob/master/manual/DM-J3507-2EC%20%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA%20%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6V1.2%202026-11-26.pdf#page=5",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "performance curve of the 24 V motor in the user manual"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       276.2,
+       1.8
+      ],
+      [
+       300.9,
+       1.63
+      ],
+      [
+       322.2,
+       1.46
+      ],
+      [
+       341.9,
+       1.29
+      ],
+      [
+       360.0,
+       1.13
+      ],
+      [
+       376.6,
+       0.959
+      ],
+      [
+       392.3,
+       0.791
+      ],
+      [
+       407.5,
+       0.623
+      ],
+      [
+       422.8,
+       0.456
+      ],
+      [
+       437.3,
+       0.288
+      ],
+      [
+       449.1,
+       0.12
+      ]
+     ],
+     "eff": [
+      [
+       276.2,
+       1.8,
+       47.3
+      ],
+      [
+       300.9,
+       1.63,
+       50.6
+      ],
+      [
+       322.2,
+       1.46,
+       53.2
+      ],
+      [
+       341.9,
+       1.29,
+       55.2
+      ],
+      [
+       360.0,
+       1.13,
+       55.9
+      ],
+      [
+       376.6,
+       0.959,
+       56.0
+      ],
+      [
+       392.3,
+       0.791,
+       54.8
+      ],
+      [
+       407.5,
+       0.623,
+       51.6
+      ],
+      [
+       422.8,
+       0.456,
+       43.2
+      ],
+      [
+       437.3,
+       0.288,
+       34.1
+      ],
+      [
+       449.1,
+       0.12,
+       22.4
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; stops at 1.8 N.m, below the rated peak of 3 N.m",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_dm_j3507_2ec_48_v",
+   "vendor": "DAMIAO",
+   "name": "DM-J3507-2EC 48 V",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J3507-2EC/blob/master/manual/DM-J3507-2EC%20%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA%20%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6V1.2%202026-11-26.pdf#page=5",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "performance curve of the 48 V motor in the user manual"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 48,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       753.9,
+       1.6
+      ],
+      [
+       772.9,
+       1.46
+      ],
+      [
+       790.2,
+       1.31
+      ],
+      [
+       808.0,
+       1.17
+      ],
+      [
+       824.5,
+       1.03
+      ],
+      [
+       843.4,
+       0.889
+      ],
+      [
+       857.8,
+       0.747
+      ],
+      [
+       870.7,
+       0.605
+      ],
+      [
+       885.2,
+       0.464
+      ],
+      [
+       897.7,
+       0.322
+      ],
+      [
+       907.8,
+       0.18
+      ]
+     ],
+     "eff": [
+      [
+       753.9,
+       1.6,
+       61.3
+      ],
+      [
+       772.9,
+       1.46,
+       61.4
+      ],
+      [
+       790.2,
+       1.31,
+       60.8
+      ],
+      [
+       808.0,
+       1.17,
+       60.4
+      ],
+      [
+       824.5,
+       1.03,
+       59.7
+      ],
+      [
+       843.4,
+       0.889,
+       59.3
+      ],
+      [
+       857.8,
+       0.747,
+       55.9
+      ],
+      [
+       870.7,
+       0.605,
+       50.9
+      ],
+      [
+       885.2,
+       0.464,
+       42.8
+      ],
+      [
+       897.7,
+       0.322,
+       34.7
+      ],
+      [
+       907.8,
+       0.18,
+       25.6
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; stops at 1.6 N.m, about half the rated peak",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_dm_s2325_1ec",
+   "vendor": "DAMIAO",
+   "name": "DM-S2325-1EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-S2325-1EC/blob/master/test-data/%E6%95%88%E7%8E%87%E6%9B%B2%E7%BA%BF.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot, torque sweep at 24 V"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       434.1,
+       3.31
+      ],
+      [
+       453.7,
+       2.99
+      ],
+      [
+       469.7,
+       2.68
+      ],
+      [
+       483.1,
+       2.36
+      ],
+      [
+       494.4,
+       2.04
+      ],
+      [
+       504.5,
+       1.73
+      ],
+      [
+       513.2,
+       1.41
+      ],
+      [
+       521.3,
+       1.1
+      ],
+      [
+       529.0,
+       0.781
+      ],
+      [
+       536.2,
+       0.466
+      ],
+      [
+       544.1,
+       0.15
+      ]
+     ],
+     "eff": [
+      [
+       434.1,
+       3.31,
+       60.2
+      ],
+      [
+       453.7,
+       2.99,
+       62.4
+      ],
+      [
+       469.7,
+       2.68,
+       64.0
+      ],
+      [
+       483.1,
+       2.36,
+       65.0
+      ],
+      [
+       494.4,
+       2.04,
+       65.3
+      ],
+      [
+       504.5,
+       1.73,
+       64.9
+      ],
+      [
+       513.2,
+       1.41,
+       63.0
+      ],
+      [
+       521.3,
+       1.1,
+       58.7
+      ],
+      [
+       529.0,
+       0.781,
+       49.5
+      ],
+      [
+       536.2,
+       0.466,
+       31.2
+      ],
+      [
+       544.1,
+       0.15,
+       13.5
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; stops at 3.3 N.m, below the rated peak of 5 N.m",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_dm_s3519_1ec",
+   "vendor": "DAMIAO",
+   "name": "DM-S3519-1EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-S3519-1EC/blob/master/manual/DM-S3519-1EC%E5%87%8F%E9%80%9F%E7%94%B5%E6%9C%BA%EF%BC%88%E5%90%ABDM3520-1EC%E9%A9%B1%E5%8A%A8%E5%99%A8%EF%BC%89%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E%E4%B9%A6V1.1.pdf#page=20",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "characteristic curve in the user manual"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       354.3,
+       5.84
+      ],
+      [
+       372.0,
+       5.05
+      ],
+      [
+       380.5,
+       4.6
+      ],
+      [
+       390.3,
+       4.0
+      ],
+      [
+       395.3,
+       3.65
+      ],
+      [
+       395.3,
+       0.27
+      ]
+     ],
+     "eff": [
+      [
+       354.3,
+       5.84,
+       63.0
+      ],
+      [
+       372.0,
+       5.05,
+       66.4
+      ],
+      [
+       380.5,
+       4.6,
+       68.0
+      ],
+      [
+       390.3,
+       4.0,
+       69.2
+      ],
+      [
+       395.0,
+       3.6,
+       69.7
+      ],
+      [
+       395.2,
+       2.66,
+       69.8
+      ],
+      [
+       395.3,
+       1.86,
+       68.6
+      ],
+      [
+       395.2,
+       1.07,
+       62.5
+      ],
+      [
+       393.9,
+       0.27,
+       37.0
+      ]
+     ],
+     "cond": "speed set to 395 rpm, so the flat part is the setting, not the limit; the limit is the falling part; measured at the output, ambient 25 C",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_j6216p_2ec",
+   "vendor": "DAMIAO",
+   "name": "DM-J6216P-2EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J6216P-2EC/blob/master/test-data/DM-J6216P-2EC%20Performance%20Curve%2024V.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot, torque sweep at 24 V"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       44.69,
+       20.5
+      ],
+      [
+       65.8,
+       19.0
+      ],
+      [
+       84.64,
+       16.5
+      ],
+      [
+       97.04,
+       14.5
+      ],
+      [
+       107.9,
+       12.5
+      ],
+      [
+       118.1,
+       10.4
+      ],
+      [
+       127.4,
+       8.44
+      ],
+      [
+       136.4,
+       6.43
+      ],
+      [
+       144.5,
+       4.42
+      ],
+      [
+       152.1,
+       2.41
+      ],
+      [
+       158.5,
+       0.4
+      ]
+     ],
+     "eff": [
+      [
+       44.69,
+       20.5,
+       43.4
+      ],
+      [
+       65.8,
+       19.0,
+       49.6
+      ],
+      [
+       84.64,
+       16.5,
+       56.6
+      ],
+      [
+       97.04,
+       14.5,
+       60.0
+      ],
+      [
+       107.9,
+       12.5,
+       60.9
+      ],
+      [
+       118.1,
+       10.4,
+       59.3
+      ],
+      [
+       127.4,
+       8.44,
+       54.6
+      ],
+      [
+       136.4,
+       6.43,
+       46.4
+      ],
+      [
+       144.5,
+       4.42,
+       36.4
+      ],
+      [
+       152.1,
+       2.41,
+       26.1
+      ],
+      [
+       158.5,
+       0.4,
+       13.7
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; the plot starts at 159 rpm, below the 260 rpm no-load speed in the maker table; stops at 20.5 N.m, under half the rated peak",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_j6216l_2ec",
+   "vendor": "DAMIAO",
+   "name": "DM-J6216L-2EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J6216L-2EC/blob/master/manual/DM-J6216L-2EC%20Gear%20Motor%20User%20Manual%20V1.0%202026-09-02.pdf#page=8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "performance curve titled dm6216 at 24 V in the user manual of this model"
+    },
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=35",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "2026 product selection manual, performance curve at 48 V"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       44.69,
+       20.5
+      ],
+      [
+       65.8,
+       19.0
+      ],
+      [
+       84.64,
+       16.5
+      ],
+      [
+       97.04,
+       14.5
+      ],
+      [
+       107.9,
+       12.5
+      ],
+      [
+       118.1,
+       10.4
+      ],
+      [
+       127.4,
+       8.44
+      ],
+      [
+       136.4,
+       6.43
+      ],
+      [
+       144.5,
+       4.42
+      ],
+      [
+       152.1,
+       2.41
+      ],
+      [
+       158.5,
+       0.4
+      ]
+     ],
+     "eff": [
+      [
+       44.69,
+       20.5,
+       43.4
+      ],
+      [
+       65.8,
+       19.0,
+       49.6
+      ],
+      [
+       84.64,
+       16.5,
+       56.6
+      ],
+      [
+       97.04,
+       14.5,
+       60.0
+      ],
+      [
+       107.9,
+       12.5,
+       60.9
+      ],
+      [
+       118.1,
+       10.4,
+       59.3
+      ],
+      [
+       127.4,
+       8.44,
+       54.6
+      ],
+      [
+       136.4,
+       6.43,
+       46.4
+      ],
+      [
+       144.5,
+       4.42,
+       36.4
+      ],
+      [
+       152.1,
+       2.41,
+       26.1
+      ],
+      [
+       158.5,
+       0.4,
+       13.7
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; the maker prints the same plot for the 6216P; starts at 159 rpm, below the 260 rpm no-load speed in the maker table; stops at 20.5 N.m, under half the rated peak",
+     "src": 0
+    },
+    {
+     "V": 48,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       220.1,
+       25.5
+      ],
+      [
+       235.9,
+       23.1
+      ],
+      [
+       249.5,
+       20.7
+      ],
+      [
+       262.2,
+       18.3
+      ],
+      [
+       274.1,
+       16.0
+      ],
+      [
+       284.4,
+       13.6
+      ],
+      [
+       292.6,
+       11.2
+      ],
+      [
+       299.2,
+       8.83
+      ],
+      [
+       304.4,
+       6.46
+      ],
+      [
+       307.5,
+       4.08
+      ],
+      [
+       308.3,
+       1.7
+      ]
+     ],
+     "eff": [
+      [
+       220.1,
+       25.5,
+       69.9
+      ],
+      [
+       235.9,
+       23.1,
+       73.1
+      ],
+      [
+       249.5,
+       20.7,
+       75.3
+      ],
+      [
+       262.2,
+       18.3,
+       76.7
+      ],
+      [
+       274.1,
+       16.0,
+       77.1
+      ],
+      [
+       284.4,
+       13.6,
+       76.2
+      ],
+      [
+       292.6,
+       11.2,
+       73.7
+      ],
+      [
+       299.2,
+       8.83,
+       69.2
+      ],
+      [
+       304.4,
+       6.46,
+       63.2
+      ],
+      [
+       307.5,
+       4.08,
+       55.9
+      ],
+      [
+       308.3,
+       1.7,
+       39.3
+      ]
+     ],
+     "cond": "measured at the output; stops at 25.5 N.m, below the rated peak of 45 N.m",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "damiao_dm_j4340_2ec_v1_1",
+   "vendor": "DAMIAO",
+   "name": "DM-J4340-2EC revision 1.1",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J4340-2EC/blob/master/test-data/performance-curves/V1.1/%E6%89%AD%E7%9F%A9%E6%95%88%E7%8E%87.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot, torque sweep at 24 V"
+    },
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=20",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "2026 product selection manual, performance curve of the 48 V version"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       35.53,
+       18.2
+      ],
+      [
+       38.47,
+       16.5
+      ],
+      [
+       41.27,
+       14.8
+      ],
+      [
+       43.68,
+       13.1
+      ],
+      [
+       45.86,
+       11.4
+      ],
+      [
+       48.1,
+       9.66
+      ],
+      [
+       49.8,
+       7.95
+      ],
+      [
+       51.44,
+       6.23
+      ],
+      [
+       53.24,
+       4.52
+      ],
+      [
+       54.63,
+       2.81
+      ],
+      [
+       56.3,
+       1.1
+      ]
+     ],
+     "eff": [
+      [
+       35.53,
+       18.2,
+       50.7
+      ],
+      [
+       38.47,
+       16.5,
+       54.7
+      ],
+      [
+       41.27,
+       14.8,
+       58.4
+      ],
+      [
+       43.68,
+       13.1,
+       61.3
+      ],
+      [
+       45.86,
+       11.4,
+       63.6
+      ],
+      [
+       48.1,
+       9.66,
+       65.3
+      ],
+      [
+       49.8,
+       7.95,
+       65.7
+      ],
+      [
+       51.44,
+       6.23,
+       64.5
+      ],
+      [
+       53.24,
+       4.52,
+       62.2
+      ],
+      [
+       54.63,
+       2.81,
+       56.0
+      ],
+      [
+       56.3,
+       1.1,
+       38.1
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; the maker files the same plot for the 4340P revision 1.1; stops at 18 N.m, under half the rated peak",
+     "src": 0
+    },
+    {
+     "V": 48,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       81.64,
+       20.5
+      ],
+      [
+       85.42,
+       18.5
+      ],
+      [
+       89.54,
+       16.5
+      ],
+      [
+       92.0,
+       14.5
+      ],
+      [
+       94.93,
+       12.5
+      ],
+      [
+       97.16,
+       10.5
+      ],
+      [
+       99.27,
+       8.51
+      ],
+      [
+       102.3,
+       6.51
+      ],
+      [
+       105.0,
+       4.51
+      ],
+      [
+       106.9,
+       2.5
+      ],
+      [
+       109.6,
+       0.5
+      ]
+     ],
+     "eff": [
+      [
+       81.64,
+       20.5,
+       66.1
+      ],
+      [
+       85.42,
+       18.5,
+       67.7
+      ],
+      [
+       89.54,
+       16.5,
+       68.5
+      ],
+      [
+       92.0,
+       14.5,
+       68.2
+      ],
+      [
+       94.93,
+       12.5,
+       66.6
+      ],
+      [
+       97.16,
+       10.5,
+       63.5
+      ],
+      [
+       99.27,
+       8.51,
+       57.7
+      ],
+      [
+       102.3,
+       6.51,
+       47.7
+      ],
+      [
+       105.0,
+       4.51,
+       32.2
+      ],
+      [
+       106.9,
+       2.5,
+       17.3
+      ],
+      [
+       109.6,
+       0.5,
+       4.89
+      ]
+     ],
+     "cond": "48 V version of the same motor (same resistance and inductance in the maker table), measured at the output; stops at 20.5 N.m, about half the rated peak; twice the voltage, so about twice the 24 V no-load speed on file",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "damiao_dm_j4340p_2ec_v1_1",
+   "vendor": "DAMIAO",
+   "name": "DM-J4340P-2EC revision 1.1",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J4340P-2EC/blob/master/test-data/efficiency-curves/V1.1/V1.1/%E6%89%AD%E7%9F%A9%E6%95%88%E7%8E%87.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot, torque sweep at 24 V"
+    },
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=24",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "2026 product selection manual, performance curve of the 48 V version"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       35.53,
+       18.2
+      ],
+      [
+       38.47,
+       16.5
+      ],
+      [
+       41.27,
+       14.8
+      ],
+      [
+       43.68,
+       13.1
+      ],
+      [
+       45.86,
+       11.4
+      ],
+      [
+       48.1,
+       9.66
+      ],
+      [
+       49.8,
+       7.95
+      ],
+      [
+       51.44,
+       6.23
+      ],
+      [
+       53.24,
+       4.52
+      ],
+      [
+       54.63,
+       2.81
+      ],
+      [
+       56.3,
+       1.1
+      ]
+     ],
+     "eff": [
+      [
+       35.53,
+       18.2,
+       50.7
+      ],
+      [
+       38.47,
+       16.5,
+       54.7
+      ],
+      [
+       41.27,
+       14.8,
+       58.4
+      ],
+      [
+       43.68,
+       13.1,
+       61.3
+      ],
+      [
+       45.86,
+       11.4,
+       63.6
+      ],
+      [
+       48.1,
+       9.66,
+       65.3
+      ],
+      [
+       49.8,
+       7.95,
+       65.7
+      ],
+      [
+       51.44,
+       6.23,
+       64.5
+      ],
+      [
+       53.24,
+       4.52,
+       62.2
+      ],
+      [
+       54.63,
+       2.81,
+       56.0
+      ],
+      [
+       56.3,
+       1.1,
+       38.1
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; the maker files the same plot for the 4340 revision 1.1; stops at 18 N.m, under half the rated peak",
+     "src": 0
+    },
+    {
+     "V": 48,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       83.4,
+       19.6
+      ],
+      [
+       87.18,
+       17.7
+      ],
+      [
+       90.53,
+       15.8
+      ],
+      [
+       93.2,
+       13.9
+      ],
+      [
+       96.09,
+       12.0
+      ],
+      [
+       98.76,
+       10.1
+      ],
+      [
+       101.0,
+       8.2
+      ],
+      [
+       103.2,
+       6.3
+      ],
+      [
+       105.5,
+       4.4
+      ],
+      [
+       107.1,
+       2.5
+      ],
+      [
+       109.4,
+       0.6
+      ]
+     ],
+     "eff": [
+      [
+       83.4,
+       19.6,
+       66.8
+      ],
+      [
+       87.18,
+       17.7,
+       68.4
+      ],
+      [
+       90.53,
+       15.8,
+       69.4
+      ],
+      [
+       93.2,
+       13.9,
+       69.7
+      ],
+      [
+       96.09,
+       12.0,
+       68.6
+      ],
+      [
+       98.76,
+       10.1,
+       65.2
+      ],
+      [
+       101.0,
+       8.2,
+       59.0
+      ],
+      [
+       103.2,
+       6.3,
+       48.7
+      ],
+      [
+       105.5,
+       4.4,
+       34.1
+      ],
+      [
+       107.1,
+       2.5,
+       19.8
+      ],
+      [
+       109.4,
+       0.6,
+       7.75
+      ]
+     ],
+     "cond": "48 V version of the same motor (same resistance and inductance in the maker table), measured at the output; stops at 19.6 N.m, about half the rated peak; twice the voltage, so about twice the 24 V no-load speed on file",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "damiao_j4340_2ec",
+   "vendor": "DAMIAO",
+   "name": "DM-J4340-2EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J4340-2EC/blob/master/test-data/performance-curves/V1.0/24V%2036RPM%204340%E7%94%B5%E6%9C%BA%E6%80%A7%E8%83%BD%E6%9B%B2%E7%BA%BF%E5%9B%BE.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot at 24 V, 36 rpm"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       27.52,
+       18.0
+      ],
+      [
+       30.26,
+       17.0
+      ],
+      [
+       32.59,
+       16.0
+      ],
+      [
+       34.72,
+       15.0
+      ],
+      [
+       35.9,
+       14.0
+      ],
+      [
+       35.9,
+       0.4
+      ]
+     ],
+     "eff": [
+      [
+       27.52,
+       18.0,
+       41.7
+      ],
+      [
+       30.26,
+       17.0,
+       46.7
+      ],
+      [
+       32.59,
+       16.0,
+       50.3
+      ],
+      [
+       34.72,
+       15.0,
+       53.7
+      ],
+      [
+       35.81,
+       14.0,
+       56.0
+      ],
+      [
+       36.11,
+       13.0,
+       57.6
+      ],
+      [
+       35.72,
+       10.5,
+       60.9
+      ],
+      [
+       36.01,
+       7.96,
+       63.5
+      ],
+      [
+       35.88,
+       5.44,
+       63.9
+      ],
+      [
+       36.01,
+       2.92,
+       59.0
+      ],
+      [
+       35.88,
+       0.4,
+       19.0
+      ]
+     ],
+     "cond": "speed set to 36 rpm, so the flat part is the setting, not the limit; the limit is the falling part; measured at the output, ambient 25 C",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_j4340p_2ec",
+   "vendor": "DAMIAO",
+   "name": "DM-J4340P-2EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J4340P-2EC/blob/master/test-data/efficiency-curves/V1.0/24V%2036RPM%204340%E7%94%B5%E6%9C%BA%E6%80%A7%E8%83%BD%E6%9B%B2%E7%BA%BF%E5%9B%BE.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot at 24 V, 36 rpm"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       27.52,
+       18.0
+      ],
+      [
+       30.26,
+       17.0
+      ],
+      [
+       32.59,
+       16.0
+      ],
+      [
+       34.72,
+       15.0
+      ],
+      [
+       35.9,
+       14.0
+      ],
+      [
+       35.9,
+       0.4
+      ]
+     ],
+     "eff": [
+      [
+       27.52,
+       18.0,
+       41.7
+      ],
+      [
+       30.26,
+       17.0,
+       46.7
+      ],
+      [
+       32.59,
+       16.0,
+       50.3
+      ],
+      [
+       34.72,
+       15.0,
+       53.7
+      ],
+      [
+       35.81,
+       14.0,
+       56.0
+      ],
+      [
+       36.11,
+       13.0,
+       57.6
+      ],
+      [
+       35.72,
+       10.5,
+       60.9
+      ],
+      [
+       36.01,
+       7.96,
+       63.5
+      ],
+      [
+       35.88,
+       5.44,
+       63.9
+      ],
+      [
+       36.01,
+       2.92,
+       59.0
+      ],
+      [
+       35.88,
+       0.4,
+       19.0
+      ]
+     ],
+     "cond": "speed set to 36 rpm, so the flat part is the setting, not the limit; the limit is the falling part; measured at the output, ambient 25 C; the maker files the same plot for the 4340",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_j6006_2ec",
+   "vendor": "DAMIAO",
+   "name": "DM-J6006-2EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J6006-2EC/blob/master/test-data/performance-curves/24V%20150RPM%206006%E7%94%B5%E6%9C%BA%E6%80%A7%E8%83%BD%E6%9B%B2%E7%BA%BF%E5%9B%BE.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot at 24 V, 150 rpm"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       118.8,
+       7.47
+      ],
+      [
+       144.3,
+       7.0
+      ],
+      [
+       150.0,
+       6.5
+      ],
+      [
+       150.0,
+       0.3
+      ]
+     ],
+     "eff": [
+      [
+       118.8,
+       7.47,
+       42.0
+      ],
+      [
+       144.3,
+       7.0,
+       49.4
+      ],
+      [
+       150.4,
+       6.5,
+       54.5
+      ],
+      [
+       149.7,
+       5.42,
+       60.3
+      ],
+      [
+       150.0,
+       4.4,
+       64.8
+      ],
+      [
+       150.0,
+       3.37,
+       68.7
+      ],
+      [
+       150.2,
+       2.35,
+       71.4
+      ],
+      [
+       150.1,
+       1.32,
+       70.6
+      ],
+      [
+       149.8,
+       0.3,
+       45.6
+      ]
+     ],
+     "cond": "speed set to 150 rpm, so the flat part is the setting, not the limit; the limit is the falling part; measured at the output",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_j8006_2ec_v11",
+   "vendor": "DAMIAO",
+   "name": "DM-J8006-2EC V1.1",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=27",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "2026 product selection manual, revision 1.1 page, plot at 24 V, 120 rpm; read from the larger copy in the DM-J8006-2EC repository"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       72.89,
+       13.0
+      ],
+      [
+       88.79,
+       12.0
+      ],
+      [
+       100.6,
+       11.0
+      ],
+      [
+       111.7,
+       10.0
+      ],
+      [
+       119.5,
+       9.0
+      ],
+      [
+       119.5,
+       0.35
+      ]
+     ],
+     "eff": [
+      [
+       72.89,
+       13.0,
+       33.3
+      ],
+      [
+       88.79,
+       12.0,
+       41.0
+      ],
+      [
+       100.6,
+       11.0,
+       47.1
+      ],
+      [
+       111.7,
+       10.0,
+       52.6
+      ],
+      [
+       118.6,
+       9.0,
+       57.0
+      ],
+      [
+       119.5,
+       7.6,
+       61.3
+      ],
+      [
+       120.2,
+       5.79,
+       65.9
+      ],
+      [
+       119.3,
+       3.97,
+       69.3
+      ],
+      [
+       120.0,
+       2.16,
+       68.2
+      ],
+      [
+       119.5,
+       0.35,
+       30.3
+      ]
+     ],
+     "cond": "speed set to 120 rpm, so the flat part is the setting, not the limit; the limit is the falling part; measured at the output",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_j6248p_2ec",
+   "vendor": "DAMIAO",
+   "name": "DM-J6248P-2EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J6248P-2EC/blob/master/manual/DM-J6248P-2EC%20Gear%20Motor%20User%20Manual%20%20V1.4%20%202026-11-18%20.pdf#page=9",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "torque-speed curve in the user manual"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       39.82,
+       62.0
+      ],
+      [
+       42.37,
+       56.0
+      ],
+      [
+       44.84,
+       50.0
+      ],
+      [
+       46.58,
+       44.0
+      ],
+      [
+       48.17,
+       38.0
+      ],
+      [
+       50.05,
+       32.0
+      ],
+      [
+       51.83,
+       26.0
+      ],
+      [
+       53.04,
+       20.0
+      ],
+      [
+       54.46,
+       14.0
+      ],
+      [
+       55.81,
+       8.0
+      ],
+      [
+       56.81,
+       2.0
+      ]
+     ],
+     "eff": [
+      [
+       39.82,
+       62.0,
+       59.4
+      ],
+      [
+       42.37,
+       56.0,
+       63.4
+      ],
+      [
+       44.84,
+       50.0,
+       66.8
+      ],
+      [
+       46.58,
+       44.0,
+       69.4
+      ],
+      [
+       48.17,
+       38.0,
+       71.4
+      ],
+      [
+       50.05,
+       32.0,
+       73.0
+      ],
+      [
+       51.83,
+       26.0,
+       74.0
+      ],
+      [
+       53.04,
+       20.0,
+       73.6
+      ],
+      [
+       54.46,
+       14.0,
+       70.8
+      ],
+      [
+       55.81,
+       8.0,
+       64.2
+      ],
+      [
+       56.81,
+       2.0,
+       32.9
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; stops at 62 N.m, below the rated peak of 97 N.m",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_j8009_2ec",
+   "vendor": "DAMIAO",
+   "name": "DM-J8009-2EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J8009-2EC/blob/master/manual/DM-J8009-2EC%20Gear%20Motor%20User%20Manual%20V1.1%284%29.pdf#page=8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "torque-speed curve in the user manual"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       124.4,
+       28.4
+      ],
+      [
+       130.9,
+       25.6
+      ],
+      [
+       137.3,
+       22.8
+      ],
+      [
+       143.1,
+       20.0
+      ],
+      [
+       148.7,
+       17.2
+      ],
+      [
+       153.5,
+       14.3
+      ],
+      [
+       158.7,
+       11.5
+      ],
+      [
+       163.0,
+       8.71
+      ],
+      [
+       167.6,
+       5.89
+      ],
+      [
+       171.7,
+       3.07
+      ],
+      [
+       176.5,
+       0.25
+      ]
+     ],
+     "eff": [
+      [
+       124.4,
+       28.4,
+       61.8
+      ],
+      [
+       130.9,
+       25.6,
+       65.4
+      ],
+      [
+       137.3,
+       22.8,
+       68.5
+      ],
+      [
+       143.1,
+       20.0,
+       71.0
+      ],
+      [
+       148.7,
+       17.2,
+       73.0
+      ],
+      [
+       153.5,
+       14.3,
+       74.3
+      ],
+      [
+       158.7,
+       11.5,
+       75.1
+      ],
+      [
+       163.0,
+       8.71,
+       74.8
+      ],
+      [
+       167.6,
+       5.89,
+       72.0
+      ],
+      [
+       171.7,
+       3.07,
+       62.8
+      ],
+      [
+       176.5,
+       0.25,
+       13.5
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; the maker prints the same data for the 8009P; stops at 28 N.m, below the rated peak of 40 N.m",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_j8009p_2ec",
+   "vendor": "DAMIAO",
+   "name": "DM-J8009P-2EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J8009P-2EC/blob/master/manual/DM-J8009P-2EC%20Gear%20Motor%20User%20Manual%20V1.3%202026-09-10.pdf#page=9",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "torque-speed curve in the user manual"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       124.4,
+       28.4
+      ],
+      [
+       130.9,
+       25.6
+      ],
+      [
+       137.3,
+       22.8
+      ],
+      [
+       143.1,
+       20.0
+      ],
+      [
+       148.7,
+       17.2
+      ],
+      [
+       153.5,
+       14.3
+      ],
+      [
+       158.7,
+       11.5
+      ],
+      [
+       163.0,
+       8.71
+      ],
+      [
+       167.6,
+       5.89
+      ],
+      [
+       171.7,
+       3.07
+      ],
+      [
+       176.5,
+       0.25
+      ]
+     ],
+     "eff": [
+      [
+       124.4,
+       28.4,
+       61.8
+      ],
+      [
+       130.9,
+       25.6,
+       65.4
+      ],
+      [
+       137.3,
+       22.8,
+       68.5
+      ],
+      [
+       143.1,
+       20.0,
+       71.0
+      ],
+      [
+       148.7,
+       17.2,
+       73.0
+      ],
+      [
+       153.5,
+       14.3,
+       74.3
+      ],
+      [
+       158.7,
+       11.5,
+       75.1
+      ],
+      [
+       163.0,
+       8.71,
+       74.8
+      ],
+      [
+       167.6,
+       5.89,
+       72.0
+      ],
+      [
+       171.7,
+       3.07,
+       62.8
+      ],
+      [
+       176.5,
+       0.25,
+       13.5
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; the maker prints the same data for the 8009; stops at 28 N.m, below the rated peak of 40 N.m",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_dm_j8009p_2ec_v1_1",
+   "vendor": "DAMIAO",
+   "name": "DM-J8009P-2EC revision 1.1",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-J8009P-2EC/blob/master/manual/DM-J8009P-2EC%20V1.1%20Gear%20Motor%20User%20Manual%20V1.0%202026-09-10.pdf#page=9",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "torque-speed curve in the user manual"
+    },
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80-%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C-2026-10-28.pdf#page=30",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "2026 product selection manual (Chinese), right-hand performance curve, 48 V"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       120.9,
+       30.6
+      ],
+      [
+       128.0,
+       27.7
+      ],
+      [
+       134.2,
+       24.8
+      ],
+      [
+       139.7,
+       21.9
+      ],
+      [
+       145.1,
+       19.0
+      ],
+      [
+       150.5,
+       16.1
+      ],
+      [
+       155.3,
+       13.2
+      ],
+      [
+       159.5,
+       10.3
+      ],
+      [
+       164.2,
+       7.39
+      ],
+      [
+       168.6,
+       4.5
+      ],
+      [
+       173.4,
+       1.6
+      ]
+     ],
+     "eff": [
+      [
+       120.9,
+       30.6,
+       69.8
+      ],
+      [
+       128.0,
+       27.7,
+       73.1
+      ],
+      [
+       134.2,
+       24.8,
+       75.8
+      ],
+      [
+       139.7,
+       21.9,
+       77.8
+      ],
+      [
+       145.1,
+       19.0,
+       79.3
+      ],
+      [
+       150.5,
+       16.1,
+       79.8
+      ],
+      [
+       155.3,
+       13.2,
+       79.0
+      ],
+      [
+       159.5,
+       10.3,
+       75.9
+      ],
+      [
+       164.2,
+       7.39,
+       70.0
+      ],
+      [
+       168.6,
+       4.5,
+       60.6
+      ],
+      [
+       173.4,
+       1.6,
+       43.6
+      ]
+     ],
+     "cond": "measured at the output, ambient 25 C; stops at 30.6 N.m, below the rated peak of 40 N.m",
+     "src": 0
+    },
+    {
+     "V": 48,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       284.2,
+       30.6
+      ],
+      [
+       292.1,
+       27.7
+      ],
+      [
+       298.9,
+       24.9
+      ],
+      [
+       305.5,
+       22.0
+      ],
+      [
+       311.6,
+       19.1
+      ],
+      [
+       317.1,
+       16.3
+      ],
+      [
+       324.1,
+       13.4
+      ],
+      [
+       329.6,
+       10.6
+      ],
+      [
+       335.0,
+       7.71
+      ],
+      [
+       340.4,
+       4.86
+      ],
+      [
+       344.1,
+       2.0
+      ]
+     ],
+     "eff": [
+      [
+       284.2,
+       30.6,
+       79.5
+      ],
+      [
+       292.1,
+       27.7,
+       81.0
+      ],
+      [
+       298.9,
+       24.9,
+       82.1
+      ],
+      [
+       305.5,
+       22.0,
+       82.7
+      ],
+      [
+       311.6,
+       19.1,
+       82.8
+      ],
+      [
+       317.1,
+       16.3,
+       82.0
+      ],
+      [
+       324.1,
+       13.4,
+       80.1
+      ],
+      [
+       329.6,
+       10.6,
+       76.1
+      ],
+      [
+       335.0,
+       7.71,
+       70.1
+      ],
+      [
+       340.4,
+       4.86,
+       61.3
+      ],
+      [
+       344.1,
+       2.0,
+       47.6
+      ]
+     ],
+     "cond": "measured at the output; stops at 30.6 N.m, below the rated peak of 40 N.m; 48 V read from the chart own voltage line; twice the voltage, so about twice the 24 V no-load speed on file",
+     "src": 1
+    }
+   ]
+  },
+  {
+   "id": "damiao_j8520p_2ec",
+   "vendor": "DAMIAO",
+   "name": "DM-J8520P-2EC (hollow)",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=34",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "2026 product selection manual, performance curve at 48 V"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 48,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       105.2,
+       63.1
+      ],
+      [
+       107.8,
+       56.9
+      ],
+      [
+       110.1,
+       50.7
+      ],
+      [
+       112.3,
+       44.6
+      ],
+      [
+       114.6,
+       38.4
+      ],
+      [
+       116.8,
+       32.3
+      ],
+      [
+       119.1,
+       26.1
+      ],
+      [
+       121.5,
+       20.0
+      ],
+      [
+       123.7,
+       13.8
+      ],
+      [
+       126.4,
+       7.66
+      ],
+      [
+       128.6,
+       1.5
+      ]
+     ],
+     "eff": [
+      [
+       105.2,
+       63.1,
+       78.9
+      ],
+      [
+       107.8,
+       56.9,
+       78.6
+      ],
+      [
+       110.1,
+       50.7,
+       77.7
+      ],
+      [
+       112.3,
+       44.6,
+       75.9
+      ],
+      [
+       114.6,
+       38.4,
+       73.0
+      ],
+      [
+       116.8,
+       32.3,
+       68.2
+      ],
+      [
+       119.1,
+       26.1,
+       61.5
+      ],
+      [
+       121.5,
+       20.0,
+       52.4
+      ],
+      [
+       123.7,
+       13.8,
+       41.5
+      ],
+      [
+       126.4,
+       7.66,
+       29.4
+      ],
+      [
+       128.6,
+       1.5,
+       11.8
+      ]
+     ],
+     "cond": "measured at the output; stops at 63 N.m, about a third of the rated peak",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "damiao_dm_d5730_1ec",
+   "vendor": "DAMIAO",
+   "name": "DM-D5730-1EC",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-D5730-1EC/blob/master/test-data/%E6%89%AD%E7%9F%A9%E6%95%88%E7%8E%87.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot, torque sweep at 24 V"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       496.9,
+       1.8
+      ],
+      [
+       613.4,
+       1.68
+      ],
+      [
+       711.9,
+       1.56
+      ],
+      [
+       798.7,
+       1.43
+      ],
+      [
+       876.6,
+       1.31
+      ],
+      [
+       945.9,
+       1.19
+      ],
+      [
+       1012.0,
+       1.07
+      ],
+      [
+       1074.0,
+       0.949
+      ],
+      [
+       1133.0,
+       0.828
+      ],
+      [
+       1189.0,
+       0.706
+      ],
+      [
+       1247.0,
+       0.585
+      ]
+     ],
+     "eff": [
+      [
+       496.9,
+       1.8,
+       29.8
+      ],
+      [
+       613.4,
+       1.68,
+       36.8
+      ],
+      [
+       711.9,
+       1.56,
+       42.9
+      ],
+      [
+       798.7,
+       1.43,
+       48.3
+      ],
+      [
+       876.6,
+       1.31,
+       53.1
+      ],
+      [
+       945.9,
+       1.19,
+       57.3
+      ],
+      [
+       1012.0,
+       1.07,
+       61.2
+      ],
+      [
+       1074.0,
+       0.949,
+       64.5
+      ],
+      [
+       1133.0,
+       0.828,
+       67.5
+      ],
+      [
+       1189.0,
+       0.706,
+       70.0
+      ],
+      [
+       1247.0,
+       0.585,
+       71.9
+      ]
+     ],
+     "cond": "measured at the shaft; starts at 0.58 N.m",
+     "src": 0
+    }
+   ],
+   "gear": "direct"
+  },
+  {
+   "id": "damiao_dm_d5730_1ee",
+   "vendor": "DAMIAO",
+   "name": "DM-D5730-1EE",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-D5730-1EE/blob/master/test-data/%E6%89%AD%E7%9F%A9%E6%95%88%E7%8E%87.png",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker test plot, torque sweep at 24 V"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       496.9,
+       1.8
+      ],
+      [
+       613.4,
+       1.68
+      ],
+      [
+       711.9,
+       1.56
+      ],
+      [
+       798.7,
+       1.43
+      ],
+      [
+       876.6,
+       1.31
+      ],
+      [
+       945.9,
+       1.19
+      ],
+      [
+       1012.0,
+       1.07
+      ],
+      [
+       1074.0,
+       0.949
+      ],
+      [
+       1133.0,
+       0.828
+      ],
+      [
+       1189.0,
+       0.706
+      ],
+      [
+       1247.0,
+       0.585
+      ]
+     ],
+     "eff": [
+      [
+       496.9,
+       1.8,
+       29.8
+      ],
+      [
+       613.4,
+       1.68,
+       36.8
+      ],
+      [
+       711.9,
+       1.56,
+       42.9
+      ],
+      [
+       798.7,
+       1.43,
+       48.3
+      ],
+      [
+       876.6,
+       1.31,
+       53.1
+      ],
+      [
+       945.9,
+       1.19,
+       57.3
+      ],
+      [
+       1012.0,
+       1.07,
+       61.2
+      ],
+      [
+       1074.0,
+       0.949,
+       64.5
+      ],
+      [
+       1133.0,
+       0.828,
+       67.5
+      ],
+      [
+       1189.0,
+       0.706,
+       70.0
+      ],
+      [
+       1247.0,
+       0.585,
+       71.9
+      ]
+     ],
+     "cond": "measured at the shaft; the maker files the same plot for the 1EC; starts at 0.58 N.m",
+     "src": 0
+    }
+   ],
+   "gear": "direct"
+  },
+  {
+   "id": "damiao_dm_g8518",
+   "vendor": "DAMIAO",
+   "name": "DM-G8518",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/DM-G8518/blob/master/manual/DM-G8518%20Hollow%20Shaft%20Gimbal%20Motor%20User%20Manual%20V1.1%202026-08-28.pdf#page=8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "performance curve in the user manual"
+    },
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=42",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "2026 product selection manual, right-hand performance curve, 48 V"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       812.5,
+       4.39
+      ],
+      [
+       863.6,
+       3.97
+      ],
+      [
+       912.2,
+       3.54
+      ],
+      [
+       957.6,
+       3.11
+      ],
+      [
+       1001.0,
+       2.68
+      ],
+      [
+       1044.0,
+       2.26
+      ],
+      [
+       1085.0,
+       1.83
+      ],
+      [
+       1127.0,
+       1.4
+      ],
+      [
+       1168.0,
+       0.975
+      ],
+      [
+       1211.0,
+       0.547
+      ],
+      [
+       1253.0,
+       0.12
+      ]
+     ],
+     "eff": [
+      [
+       812.5,
+       4.39,
+       67.0
+      ],
+      [
+       863.6,
+       3.97,
+       70.8
+      ],
+      [
+       912.2,
+       3.54,
+       74.3
+      ],
+      [
+       957.6,
+       3.11,
+       77.3
+      ],
+      [
+       1001.0,
+       2.68,
+       79.7
+      ],
+      [
+       1044.0,
+       2.26,
+       81.4
+      ],
+      [
+       1085.0,
+       1.83,
+       82.0
+      ],
+      [
+       1127.0,
+       1.4,
+       80.2
+      ],
+      [
+       1168.0,
+       0.975,
+       71.4
+      ],
+      [
+       1211.0,
+       0.547,
+       50.8
+      ],
+      [
+       1253.0,
+       0.12,
+       34.6
+      ]
+     ],
+     "cond": "measured at the shaft, ambient 25 C; stops at 4.4 N.m, half the rated peak",
+     "src": 0
+    },
+    {
+     "V": 48,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       1902.0,
+       4.39
+      ],
+      [
+       1970.0,
+       3.97
+      ],
+      [
+       2033.0,
+       3.54
+      ],
+      [
+       2094.0,
+       3.11
+      ],
+      [
+       2150.0,
+       2.68
+      ],
+      [
+       2208.0,
+       2.26
+      ],
+      [
+       2264.0,
+       1.83
+      ],
+      [
+       2322.0,
+       1.4
+      ],
+      [
+       2378.0,
+       0.975
+      ],
+      [
+       2433.0,
+       0.547
+      ],
+      [
+       2491.0,
+       0.12
+      ]
+     ],
+     "eff": [
+      [
+       1902.0,
+       4.39,
+       75.6
+      ],
+      [
+       1970.0,
+       3.97,
+       78.6
+      ],
+      [
+       2033.0,
+       3.54,
+       80.7
+      ],
+      [
+       2094.0,
+       3.11,
+       82.2
+      ],
+      [
+       2150.0,
+       2.68,
+       83.1
+      ],
+      [
+       2208.0,
+       2.26,
+       83.6
+      ],
+      [
+       2264.0,
+       1.83,
+       83.1
+      ],
+      [
+       2322.0,
+       1.4,
+       81.5
+      ],
+      [
+       2378.0,
+       0.975,
+       77.2
+      ],
+      [
+       2433.0,
+       0.547,
+       66.1
+      ],
+      [
+       2491.0,
+       0.12,
+       27.1
+      ]
+     ],
+     "cond": "measured at the shaft; stops at 4.4 N.m, half the rated peak; twice the voltage, so about twice the 24 V no-load speed on file",
+     "src": 1
+    }
+   ],
+   "gear": "direct"
+  },
+  {
+   "id": "damiao_dm_g6220",
+   "vendor": "DAMIAO",
+   "name": "DM-G6220",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=40",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "2026 product selection manual, plot at 24 V, 110 rpm"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       49.06,
+       1.99
+      ],
+      [
+       73.97,
+       1.8
+      ],
+      [
+       84.57,
+       1.7
+      ],
+      [
+       92.18,
+       1.6
+      ],
+      [
+       100.5,
+       1.4
+      ],
+      [
+       109.7,
+       1.2
+      ],
+      [
+       109.7,
+       0.1
+      ]
+     ],
+     "eff": [
+      [
+       49.06,
+       1.99,
+       20.7
+      ],
+      [
+       73.97,
+       1.8,
+       27.7
+      ],
+      [
+       84.57,
+       1.7,
+       30.5
+      ],
+      [
+       92.18,
+       1.6,
+       32.6
+      ],
+      [
+       100.5,
+       1.4,
+       37.2
+      ],
+      [
+       108.8,
+       1.2,
+       42.1
+      ],
+      [
+       110.3,
+       0.91,
+       48.4
+      ],
+      [
+       109.8,
+       0.64,
+       52.2
+      ],
+      [
+       109.8,
+       0.37,
+       46.5
+      ],
+      [
+       109.7,
+       0.1,
+       13.8
+      ]
+     ],
+     "cond": "speed set to 110 rpm, so the flat part is the setting, not the limit; the limit is the falling part; measured at the shaft",
+     "src": 0
+    }
+   ],
+   "gear": "direct"
+  },
+  {
+   "id": "damiao_dm_h55",
+   "vendor": "DAMIAO",
+   "name": "DM-H55",
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=48",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "2026 product selection manual, plot at 24 V"
+    },
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=48",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "2026 product selection manual, plot at 36 V"
+    },
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=48",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "2026 product selection manual, plot at 48 V"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "ts_curve": [
+    {
+     "V": 24,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       272.8,
+       7.99
+      ],
+      [
+       316.7,
+       7.21
+      ],
+      [
+       355.0,
+       6.43
+      ],
+      [
+       388.4,
+       5.65
+      ],
+      [
+       418.7,
+       4.87
+      ],
+      [
+       447.4,
+       4.09
+      ],
+      [
+       474.3,
+       3.31
+      ],
+      [
+       500.0,
+       2.54
+      ],
+      [
+       525.4,
+       1.76
+      ],
+      [
+       549.4,
+       0.979
+      ],
+      [
+       574.0,
+       0.2
+      ]
+     ],
+     "eff": [
+      [
+       272.8,
+       7.99,
+       40.5
+      ],
+      [
+       316.7,
+       7.21,
+       47.6
+      ],
+      [
+       355.0,
+       6.43,
+       53.7
+      ],
+      [
+       388.4,
+       5.65,
+       58.7
+      ],
+      [
+       418.7,
+       4.87,
+       62.9
+      ],
+      [
+       447.4,
+       4.09,
+       66.3
+      ],
+      [
+       474.3,
+       3.31,
+       68.8
+      ],
+      [
+       500.0,
+       2.54,
+       69.9
+      ],
+      [
+       525.4,
+       1.76,
+       68.6
+      ],
+      [
+       549.4,
+       0.979,
+       58.7
+      ],
+      [
+       574.0,
+       0.2,
+       24.3
+      ]
+     ],
+     "cond": "measured at the wheel",
+     "src": 0
+    },
+    {
+     "V": 36,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       580.2,
+       7.24
+      ],
+      [
+       617.5,
+       6.54
+      ],
+      [
+       651.5,
+       5.84
+      ],
+      [
+       682.5,
+       5.14
+      ],
+      [
+       712.8,
+       4.44
+      ],
+      [
+       741.0,
+       3.75
+      ],
+      [
+       768.4,
+       3.05
+      ],
+      [
+       795.1,
+       2.35
+      ],
+      [
+       819.2,
+       1.65
+      ],
+      [
+       844.4,
+       0.949
+      ],
+      [
+       870.1,
+       0.25
+      ]
+     ],
+     "eff": [
+      [
+       580.2,
+       7.24,
+       59.4
+      ],
+      [
+       617.5,
+       6.54,
+       63.4
+      ],
+      [
+       651.5,
+       5.84,
+       66.8
+      ],
+      [
+       682.5,
+       5.14,
+       69.6
+      ],
+      [
+       712.8,
+       4.44,
+       71.8
+      ],
+      [
+       741.0,
+       3.75,
+       73.6
+      ],
+      [
+       768.4,
+       3.05,
+       74.5
+      ],
+      [
+       795.1,
+       2.35,
+       74.0
+      ],
+      [
+       819.2,
+       1.65,
+       71.1
+      ],
+      [
+       844.4,
+       0.949,
+       59.8
+      ],
+      [
+       870.1,
+       0.25,
+       32.5
+      ]
+     ],
+     "cond": "measured at the wheel",
+     "src": 1
+    },
+    {
+     "V": 48,
+     "kind": "measured",
+     "read": "traced",
+     "points": [
+      [
+       793.4,
+       8.49
+      ],
+      [
+       845.8,
+       7.67
+      ],
+      [
+       889.5,
+       6.86
+      ],
+      [
+       929.4,
+       6.05
+      ],
+      [
+       967.7,
+       5.23
+      ],
+      [
+       1004.0,
+       4.42
+      ],
+      [
+       1036.0,
+       3.6
+      ],
+      [
+       1067.0,
+       2.79
+      ],
+      [
+       1097.0,
+       1.98
+      ],
+      [
+       1126.0,
+       1.16
+      ],
+      [
+       1155.0,
+       0.35
+      ]
+     ],
+     "eff": [
+      [
+       793.4,
+       8.49,
+       62.3
+      ],
+      [
+       845.8,
+       7.67,
+       66.8
+      ],
+      [
+       889.5,
+       6.86,
+       70.4
+      ],
+      [
+       929.4,
+       6.05,
+       73.2
+      ],
+      [
+       967.7,
+       5.23,
+       75.6
+      ],
+      [
+       1004.0,
+       4.42,
+       77.2
+      ],
+      [
+       1036.0,
+       3.6,
+       78.0
+      ],
+      [
+       1067.0,
+       2.79,
+       77.7
+      ],
+      [
+       1097.0,
+       1.98,
+       75.4
+      ],
+      [
+       1126.0,
+       1.16,
+       66.7
+      ],
+      [
+       1155.0,
+       0.35,
+       41.1
+      ]
+     ],
+     "cond": "measured at the wheel",
+     "src": 2
+    }
+   ],
+   "gear": "direct"
+  }
+ ]
+}

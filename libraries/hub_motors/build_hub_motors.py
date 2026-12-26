@@ -14,7 +14,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
-from common import records as rec, coverage as cov, pipeline as pl, searchlog  # noqa: E402
+from common import curves, records as rec, coverage as cov, pipeline as pl, searchlog  # noqa: E402
 sys.path.append(os.path.join(os.path.dirname(HERE), "actuators"))
 import km_methods  # noqa: E402  (how many ways lead to Km, one count for every motor library)
 
@@ -112,11 +112,14 @@ def derive(r):
     if r.get("T_peak_Nm") and dia:
         d["push_N"] = round(r["T_peak_Nm"] / (dia / 2000))
     d["n_fields"] = sum(r.get(f) is not None for f in NUM_FIELDS)
+    if curves.count(r):
+        d["n_curves"] = curves.count(r)
     return d
 
 
 def build(check=False):
     drops = rec.load_drops(DROP_GLOBS, REPO)
+    curves.settle(drops)
     rows, problems = pl.ingest(drops, clean, dup_key, merge_dup)
     pl.unique_ids(rows)
     problems += pl.spotcheck(rows, os.path.join(HERE, "reviews"))

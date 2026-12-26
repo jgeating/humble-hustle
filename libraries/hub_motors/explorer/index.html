@@ -37,7 +37,7 @@ const UNITS = { mohm: "mΩ", ohm: "Ω", uH: "µH", C: "°C", K: "°C", degC: "°
 const EXTRA = (r) => (r.specs_extra || []).map((e) => [NICE(e.key).replace(/\bvesc\b/gi, "VESC").replace(/\b(kv|rms|dc|bemf)\b/gi, (m) => m.toUpperCase()), `${typeof e.value === "number" ? n(e.value) : e.value} ${UNITS[e.unit] || e.unit || ""}${e.basis ? " (" + e.basis + ")" : ""}`]);
 const FILES = (r) => (r.drawings || []).map((d) => `<a href="${E(d.url)}" target="_blank">${/step|stp|cad/i.test((d.kind || "") + d.url) ? "CAD model" : "Drawing"}</a>`).join(" · ");
 const PANE = (r, sub, rows) => { const t = rows.concat(EXTRA(r)).filter(([, v]) => v).map(([k, v]) => `<tr><td>${E(k)}</td><td>${v.html || E(v)}</td></tr>`).join("");
-  return `<h2>${E(who(r))}</h2><p>${E(j(sub))}</p>${t ? `<table>${t}</table>` : ""}${FILES(r) ? `<p>${FILES(r)}</p>` : ""}${r.notes ? `<p>${E(r.notes)}</p>` : ""}
+  return `<h2>${E(who(r))}</h2><p>${E(j(sub))}</p>${tsCurveHTML(r, "wheel")}${t ? `<table>${t}</table>` : ""}${FILES(r) ? `<p>${FILES(r)}</p>` : ""}${r.notes ? `<p>${E(r.notes)}</p>` : ""}
       <details><summary>Each value and its source</summary><table>${BASIS_TABLE(r)}</table></details>
       ${doubtsHTML(r)}`; };
 const BUY = (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
@@ -52,7 +52,7 @@ window.CFG = {
   data: "hub_motors.json", rows: "hub_motors",
   stamp: (m) => `${m.n.toLocaleString("en-US")} hub motors · ${m.n_vendors} makers · built ${m.built}`,
   fields: { T_peak_Nm: ["Peak torque", "N·m", (r) => r.T_peak_Nm], T_rated_Nm: ["Continuous torque", "N·m", (r) => r.T_rated_Nm], mass_kg: ["Weight", "kg", (r) => r.mass_kg], Km: ["Motor constant at the wheel", "N·m/√W", D("Km")], heat_10Nm_W: ["Heat to hold 10 N·m", "W", D("heat_10Nm_W")],
-            Km_per_kg: ["Motor constant per kg", "N·m/√W/kg", D("Km_per_kg")], km_agree: ["Ways to Km that agree", "", D("km_agree")], km_off: ["Ways to Km that disagree", "", D("km_off")], Nm_per_kg: ["Peak torque per kg", "N·m/kg", D("Nm_per_kg")], push_N: ["Peak push at the ground", "N", D("push_N")], price_usd: ["Price", "USD", (r) => r.price_usd],
+            Km_per_kg: ["Motor constant per kg", "N·m/√W/kg", D("Km_per_kg")], n_curves: ["Torque-speed curves on file", "", D("n_curves")], km_agree: ["Ways to Km that agree", "", D("km_agree")], km_off: ["Ways to Km that disagree", "", D("km_off")], Nm_per_kg: ["Peak torque per kg", "N·m/kg", D("Nm_per_kg")], push_N: ["Peak push at the ground", "N", D("push_N")], price_usd: ["Price", "USD", (r) => r.price_usd],
             OD_mm: ["Tire diameter", "mm", (r) => r.OD_mm], nominal_in: ["Size as sold", "in", (r) => r.nominal_in], motor_OD_mm: ["Motor diameter", "mm", (r) => r.motor_OD_mm], width_mm: ["Width", "mm", (r) => r.width_mm], stator_width_mm: ["Magnet length", "mm", (r) => r.stator_width_mm], stator_OD_mm: ["Stator diameter", "mm", (r) => r.stator_OD_mm],
             P_rated_W: ["Rated power", "W", (r) => r.P_rated_W], P_peak_W: ["Peak power", "W", (r) => r.P_peak_W], V_nom: ["Voltage", "V", (r) => r.V_nom], rpm_rated: ["Rated speed", "rpm", (r) => r.rpm_rated], rpm_noload: ["No-load speed", "rpm", (r) => r.rpm_noload], I_rated_A: ["Rated current", "A", (r) => r.I_rated_A], I_peak_A: ["Peak current", "A", (r) => r.I_peak_A],
             KV: ["KV", "rpm/V", (r) => r.KV], Kt_Nm_A: ["Torque constant", "N·m/A", (r) => r.Kt_Nm_A], R_ll_mohm: ["Resistance, phase to phase", "mΩ", (r) => r.R_ll_mohm], L_ll_uH: ["Inductance, phase to phase", "µH", (r) => r.L_ll_uH], pole_pairs: ["Pole pairs", "", (r) => r.pole_pairs], ratio: ["Gear ratio", ":1", (r) => r.ratio],
@@ -94,6 +94,7 @@ window.CFG = {
 <script src="role.js"></script>
 <script src="limits.js"></script>
 <script src="kmways.js"></script>
+<script src="tscurve.js"></script>
 <script src="scatter.js"></script>
 <script src="gallery.js"></script>
 <script src="mobile.js"></script>

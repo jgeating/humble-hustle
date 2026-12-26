@@ -16,7 +16,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # libraries/, for common/
-from common import records as rec, searchlog, progress, privacy, files, renown, pipeline as pl  # noqa: E402  (shared with the arms library)
+from common import curves, records as rec, searchlog, progress, privacy, files, renown, pipeline as pl  # noqa: E402  (shared with the arms library)
 from common.records import slug, num  # noqa: E402,F401
 from common.countries import codes  # noqa: E402
 import lineage  # noqa: E402
@@ -185,6 +185,7 @@ def derive(r):
     elif not n:
         merit.at_unknown_ratio(r, d)
     d["n_fields"] = sum(r.get(f) is not None for f in NUM_FIELDS) + len(r.get("specs_extra") or [])
+    d["n_curves"] = curves.count(r) or None
     d["sourceability"] = sourceability(r)
     gear_class.attach(r, d)  # planetary 1 / 2+ stage, strain-wave, ... (owner 2026-12-16)
     od = r.get("OD_mm")  # unknown OD (box-shaped servos, missing drawings) does not exclude a row
@@ -256,6 +257,7 @@ def write_registry(acts):
 
 def build(check=False):
     drops = load_drops()
+    curves.settle(drops)   # torque-speed curves carry their own page (owner 2026-12-26)
     acts, problems, by_key = [], [], {}
     for d in drops:
         if "error" in d:

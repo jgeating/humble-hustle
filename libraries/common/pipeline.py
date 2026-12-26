@@ -216,11 +216,16 @@ def attach_photos(lib_dir, *row_lists):
     print(f"photos: {len(fs)} files, {mb:.0f} MB across the libraries (budget {PHOTO_MB} MB)")
     assert mb <= PHOTO_MB, "photos over the site budget: keep fewer per record (common/tools/photos.py KEEP)"
     p = os.path.join(lib_dir, "data", "photos.json")
+    nf = os.path.join(lib_dir, "photo_notes.json")   # {"<record id> <file>": "the model printed on it"}: a sibling's picture says so
+    notes = json.load(open(nf, encoding="utf-8")) if os.path.exists(nf) else {}
     by = json.load(open(p, encoding="utf-8"))["by_id"] if os.path.exists(p) else {}
     for rs in row_lists:
         for r in rs or []:
             if by.get(r.get("id")):   # the maker's own URL stays in data/photos.json ("orig")
                 r["photos"] = [{k: v for k, v in ph.items() if k in ("src", "w", "h", "credit", "page")} for ph in by[r["id"]] if ph.get("src")]
+                for ph in r["photos"]:
+                    if (m := notes.get(f"{r['id']} {os.path.basename(ph['src'])}")):
+                        ph["credit"] = f"Shows the {m}, a sibling · {ph.get('credit') or ''}".rstrip(" ·")
 
 
 def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None, detail=None):

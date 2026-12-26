@@ -220,7 +220,8 @@ def localize(lib, by_id):
 
 
 def rejects(lib):
-    """Image URLs checked by eye and rejected (site banners, logos): <lib>/image_rejects.txt, one per line."""
+    """Image URLs checked by eye and rejected (site banners, logos): <lib>/image_rejects.txt, one per line.
+    "<record id> <url>" refuses it for that record only (a seller's picture of another model)."""
     f = os.path.join(LIBS, lib, "image_rejects.txt")
     return {l.strip() for l in open(f, encoding="utf-8") if l.strip() and not l.startswith("#")} if os.path.exists(f) else set()
 
@@ -229,7 +230,7 @@ def purge(by_id, rej):
     """Drop rejected photos already saved; a record left with none loses its entry. Returns how many went."""
     n = 0
     for rid in list(by_id):
-        keep = [p for p in by_id[rid] if (p.get("orig") or p.get("url")) not in rej]
+        keep = [p for p in by_id[rid] if not {u := p.get("orig") or p.get("url"), f"{rid} {u}"} & rej]
         n += len(by_id[rid]) - len(keep)
         if keep:
             by_id[rid] = keep
@@ -259,7 +260,7 @@ def main():
     if a.from_images:  # the sweeps already read the maker's product image off its page (grippers, collectors)
         for r in rows:
             ims = [i for i in r.get("images") or [] if isinstance(i, dict) and i.get("url", "").startswith("http")
-                   and i["url"] not in rej]
+                   and not {i["url"], f"{r['id']} {i['url']}"} & rej]
             if r["id"] not in old and ims:
                 old[r["id"]] = [{"url": i["url"], "page": i.get("page"), "w": None, "h": None, "via": 0} for i in ims[:MAX_N]]
         a.localize = True

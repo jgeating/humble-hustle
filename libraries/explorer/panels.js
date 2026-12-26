@@ -26,7 +26,7 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
   if (part) loadDetail(r).then(() => S.sel === r && TAB[S.tab] && detail(r)).catch(() => { const n = $("dLoad"); if (n) n.textContent = "details failed to load"; });
   const t = TAB[tabOf(r)], F = t.F, d = r.derived, flags = r.flags || [], ty = t.type.key(r), L = r.links || {};
   const rel = (r.lineage || []).filter((l) => l.confidence !== "ruled_out"), [evl, evc] = t.evidence(r);
-  const all = Object.entries(F).filter(([k]) => k !== "n_fields" && k !== "km_agree" && k !== "km_off").map(([k, f]) => [f[0], f[2](r), f[1], isEst(r, k) ? r.est[k] : null]).filter((x) => x[1] != null)
+  const all = Object.entries(F).filter(([k]) => k !== "n_fields" && k !== "km_agree" && k !== "km_off" && k !== "n_curves").map(([k, f]) => [f[0], f[2](r), f[1], isEst(r, k) ? r.est[k] : null]).filter((x) => x[1] != null)
     .map(([l, v, u, e]) => `<dt>${l}</dt><dd${e ? ` class="est" title="estimated ±${e.err_pct}%: ${esc(e.how)}"` : ""}>${e ? "≈ " : ""}${fmt(v, 4)} ${u}</dd>`).join("");
   el.innerHTML = `${detailBar(r)}${(window.photosHTML && photosHTML(r, "../actuators/")) || `<div class="hero">${imgOf(r) ? `<img src="${imgOf(r)}" alt="">` : `<div class="none">no picture</div>`}</div>`}
    <div><h2>${esc(r.name)}</h2><div class="sub">${esc(r.vendor)}${r.vendor_local ? " · " + esc(r.vendor_local) : ""}${r.made_in ? " · made in " + esc(madeKey(r)) : r.country ? " · " + esc(r.country) : ""}</div></div>
@@ -38,7 +38,7 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
      ${rel.length ? `<span class="pill" title="clone / white-label / shared parts">${rel.length} related</span>` : ""}</div>
    <div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>
    ${part ? `<p class="hint" id="dLoad">Loading links, sources and specs…</p>` : ""}${goBtn(L.product, PK[L.product_kind] || "Product page")}
-   ${isMotor(r) ? dimsHTML(r) : ""}${buyHTML(r)}${window.linkedHTML ? linkedHTML(r.id) : ""}${window.progressHTML ? progressHTML(r) : ""}${coHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
+   ${curveHTML(r)}${isMotor(r) ? dimsHTML(r) : ""}${buyHTML(r)}${window.linkedHTML ? linkedHTML(r.id) : ""}${window.progressHTML ? progressHTML(r) : ""}${coHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
    <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${fwRow(r)}${kmRow(r)}${textSpecs(r)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>
    ${flags.length ? `<details><summary>Doubts <span class="pill ${flags.some((f) => /conflict|mismatch/.test(f)) ? "bad" : "warn"}">${flags.length}</span></summary><div class="pills">${flags.map((f) => `<span class="pill ${/conflict|mismatch/.test(f) ? "bad" : "warn"}">${esc(flagText(f, F))}</span>`).join("")}</div></details>` : ""}
    <details><summary>Datasheets and sources <span class="muted">${srcList(r).length}</span></summary><div>${srcList(r).map((s) => `<div class="shop">${link(s.url, s.title || s.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}<span class="muted">${esc(s.kind || "")}</span></div>`).join("")}</div></details>
@@ -53,6 +53,7 @@ function tqHTML(r) { // owner rule: every motor next to the nearest TQ ILM
   return `<details open><summary>Next to TQ <span class="pill ${q.beats ? "good" : ""}">${q.beats ? "beats best" : "nearest OD"}</span></summary><div>
     <div class="rel tq" data-mid="${o ? esc(o.id) : ""}">${o ? thumb(o) : ""}<div>${esc(q.name)}<br><span class="muted">${esc((q.note || "").replace(/FoM1/g, "thermal FOM"))}</span></div></div></div></details>`;
 }
+const curveHTML = (r) => ((r.ts_curve || []).length && window.tsCurveHTML ? `<details open><summary>Torque against speed</summary><div>${tsCurveHTML(r, isMotor(r) ? "shaft" : "output")}</div></details>` : "");
 const kmRow = (r) => (r.km_ways && window.kmWaysHead ? `<dt>Ways to Km</dt><dd>${kmWaysHead(r.km_ways)}</dd><dd style="grid-column:1/-1">${kmWaysList(r.km_ways)}</dd>` : "");
 const fwRow = (r) => { const d = r.derived; if (!isAct(r) || !d.driver) return ""; const w = r.fw; // the answer, the reason and where it stands
   return `<dt>Field weakening</dt><dd>${d.fw == null ? "not stated" : d.fw ? "yes" : "no"}${w ? `<br><small class="muted">${esc(w.note)}</small> ${link(w.url, "Source ↗")}` : ""}</dd>`; };

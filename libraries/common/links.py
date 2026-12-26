@@ -55,7 +55,8 @@ def attach_links(r, official, vendor_key="vendor", price_key="price_usd"):
     if product is None and maker_buy:
         product, pkind = maker_buy[0]["url"], "maker"
     if product is None:  # fall back: the maker's own document, then a distributor listing
-        own_doc = next((d["url"] for d in docs if is_official(vendor, d["host"], official)), None)
+        chart = {(c.get("url") or "") for c in r.get("ts_curve") or []}   # a page read for its chart alone does not outrank a shop's product page
+        own_doc = next((d["url"] for d in docs if is_official(vendor, d["host"], official) and not (dist and d["url"] in chart)), None)
         if own_doc:
             product, pkind = own_doc, "maker_doc"
         elif dist:

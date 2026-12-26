@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-26 **Torque-speed curves in the opened product** (owner, in chat): peak limit, continuous limit and measured lines on one chart, read out under the pointer, each with the page it was read from. Published curves only.
 - 2026-12-26 **A resistance with no stated basis is read as line to line** (owner, through another chat): that is the custom in robot motors and joints. The page says when it is assumed. A maker that says one phase is taken at its word.
 - 2026-12-26 **Every motor constant says how many ways lead to it** (owner, through another chat): how many agree within 10 % and which do not, in an open record and as a number to filter or plot by.
 - 2026-12-26 **Seven things measure the motor libraries, in this order** (owner, through another chat): basic specs, picture, Km, Km with inertia, price and where to buy, torque-speed curve, datasheet and the rest. The overview pages show them for motors, actuators and hub motors.

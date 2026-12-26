@@ -14,5 +14,5 @@
   window.kmWaysList = (w) => { if (w.why) return `<span class="kmw">${E(w.why)}</span>`;
     const a = w.agree || [], o = w.off || [], p = w.open || [], f = (v) => +(+v).toPrecision(3);
     const line = (k, v, t) => `<span><i>${WAY[k] || E(k)}${t ? ` (${t})` : ""}</i><b>${f(v)}</b></span>`;
-    return `<span class="kmw">${Object.keys(w.v).map((k) => line(k, w.v[k], a.length && o.includes(k) ? "off" : !p.includes(k) || k === "listed" ? "" : k === "maker" ? "as Kt/√R" : "if not limited")).join("")}${Object.keys(w.load || {}).map((k) => line(k, w.load[k], (w.load_high || []).includes(k) ? "under load, too high" : "under load")).join("")}</span>`; };
+    return `<span class="kmw">${Object.keys(w.v).map((k) => line(k, w.v[k], a.length && o.includes(k) ? "off" : !p.includes(k) || k === "listed" ? "" : k === "maker" ? "as Kt/√R" : "reads high if the drive limits speed")).join("")}${Object.keys(w.load || {}).map((k) => line(k, w.load[k], (w.load_high || []).includes(k) ? "under load, too high" : "under load")).join("")}</span>`; };
 })();

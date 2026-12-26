@@ -80,8 +80,10 @@ a basis is nearly always line to line. A drop still files only what the sheet sa
 sets `R_basis` to `LL` with `R_basis_how` `assumed`, and the page says so. A sheet that says one phase stays `phase`. Two sources that
 state different bases still withhold Km. The ampere behind a torque constant is not covered by this rule: unstated stays unused.
 
-**Torque-speed curve:** `ts_curve`: `[{"V": 48, "kind": "peak|continuous|measured", "points": [[rpm, N·m], ...], "src": 0}]`, at the
-output for a joint, read off the maker's or a tester's chart.
+**Torque-speed curve:** `ts_curve`: `[{"V": 48, "kind": "peak|continuous|measured|calculated", "read": "vector|traced|table|equation",
+"points": [[rpm, N·m], ...], "eff": [[rpm, N·m, %], ...], "cond": "winding 100 °C", "src": 0}]`, at the output for a joint, at the shaft
+for a motor. Only published curves, never one worked out from Kt and R; `calculated` is a line the maker itself simulated or drew straight from no load to stall; a traced one is redrawn over the original before it is filed
+([`common/curves.py`](../common/curves.py)).
 
 Anything else with a number (thermal resistance, time constants, holding torque, repeatability…)
 goes in `specs_extra`: `[{"key": "thermal_resistance", "value": 1.2, "unit": "K/W", "basis": "...", "src": 0}]`.

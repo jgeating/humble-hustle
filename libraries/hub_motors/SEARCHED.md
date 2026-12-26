@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-15 drops · 8 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+16 drops · 9 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -10,6 +10,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 |---|---|---|---|---|---|---|---|---|
 | marketplaces | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 400 | 4 | 49 | no |
 | pictures | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 4 | 0 | 0 | no |
+| completeness | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
 | testers | searched | 4 | claude-subagent (claude-opus-5-6), gemini (spare compute) | 2026-12-25 | 91 | 9 | 3 | no |
 | self-balancing board and wheel hubs | searched | 4 | claude-subagent (claude-opus-5-6), gemini (spare compute) | 2026-12-24 | 77 | 10 | 18 | no |
 | measured scooter hubs | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 120 | 3 | 12 | no |
@@ -56,6 +57,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | digitec.ch | 403 | 2026-12-23 | 1 |
 | directindustry.com | 403 (Ketterer, Honpine, Amer, Jiecang) | 2026-12-23 | 1 |
 | divapps.parker.com | divapps.parker.com: 403 (servo wheel catalogue) | 2026-12-23 | 1 |
+| docs.odriverobotics.com | docs.odriverobotics.com older versions: robots.txt | 2026-12-26 | 1 |
 | dualtron-shop.com | 403 | 2026-12-24 | 1 |
 | dualtron.uk | dualtron.uk: 403 on the product list | 2026-12-23 | 2 |
 | dunkermotoren.com | www.dunkermotoren.com: 403 | 2026-12-25 | 1 |
@@ -71,6 +73,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | en.developmentscout.com | no answer | 2026-12-23 | 1 |
 | endless-sphere.com | bot check on every page | 2026-12-25 | 1 |
 | ez-wheel.com | www.ez-wheel.com and www.idec.com: no SWD 150 page with figures yet | 2026-12-25 | 1 |
+| feetechrc.com | www.feetechrc.com: about 80 seconds a file, then stalled; 26 of 161 data sheets read | 2026-12-26 | 1 |
 | filecenter.deltaww.com | filecenter.deltaww.com: 502 on the 2026 drive wheel brochure, two files asked | 2026-12-25 | 2 |
 | flipsky.net | flipsky.net, yumescooter.com, teewing.com, www.isinwheel.com, circooter.com, angwatt.com, ausom.com, splach.bike, solarscooters.com, apollos | 2026-12-25 | 1 |
 | floatwheel.com | floatwheel.com: no answer | 2026-12-23, 2026-12-25 | 2 |
@@ -104,7 +107,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | moen.nidec.com | moen.nidec.com: 404 on the LD AGV motor | 2026-12-25 | 1 |
 | monorim.store | 429 | 2026-12-25 | 1 |
 | monsterscooterparts.com | 429 on the hub motor collection (one product page read before) | 2026-12-23 | 1 |
-| moonsindustries.com | www.moonsindustries.com/medias: robots.txt keeps automated readers out of the drawing files; the drawings read were saved in the earlier rou | 2026-12-25 | 1 |
+| moonsindustries.com | www.moonsindustries.com: robots.txt keeps the PDF data sheets closed | 2026-12-25, 2026-12-26 | 2 |
 | motioncontrolproducts.com | motioncontrolproducts.com: robots.txt keeps automated readers out of one of two catalogue copies | 2026-12-25 | 2 |
 | mro.massey.ac.nz | no answer (skateboard hub thesis) | 2026-12-25 | 1 |
 | mwmotors.cz | 404 on the in-wheel motor test PDF | 2026-12-23 | 1 |
@@ -133,6 +136,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | shop.apolloscooters.co | shop.apolloscooters.co: no answer | 2026-12-23 | 1 |
 | shop.electrocraft.com | 429 | 2026-12-25 | 1 |
 | shop.niu.com | shop.niu.com: 403 | 2026-12-25 | 1 |
+| shop.odriverobotics.com | shop.odriverobotics.com, onewheel.com, fungineers.us, thefloatlife.com, lunyeemobility.com, minimotorsusa.com, peipeiscooter.com, shophebi.c | 2026-12-26 | 1 |
 | smartwheel.ca | 403 | 2026-12-23 | 1 |
 | smc-motor.com | www.smc-motor.com: no answer or no valid certificate | 2026-12-25 | 1 |
 | spintend.com | 429 | 2026-12-23 | 1 |
@@ -159,6 +163,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | wittenstein.de | www.wittenstein.de: 403 | 2026-12-25 | 1 |
 | woolworths.com.au | www.woolworths.com.au (Kasa T1 Pro 10 inch motor): 403 | 2026-12-25 | 1 |
 | wxjhmotor.com | 403 on the product page | 2026-12-23 | 1 |
+| zlingkj.com | www.zlingkj.com: security certificate expired, not opened | 2026-12-26 | 1 |
 
 ## Blocked by our own network or tools (may be retried from a session with open network)
 
@@ -178,6 +183,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 ### pictures (searched)
 
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-pictures_20261225**: 4 pages, 0 new records, saturated no. Pictures for records that had none, and more views for well known ones.
+
+### completeness (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzz-ts-servos-hubs_20261226**: 0 pages, 0 new records, saturated no. 
 
 ### testers (searched)
 
