@@ -9,6 +9,7 @@ All values are on the page's side. A way is worked out only when the sheet state
     flux     1.5 x pole pairs x flux linkage, per A peak
     kv       speed constant                             emf      line-to-line back-EMF constant
     kt       torque constant, current basis stated      noload   no-load speed at the rated voltage, when no Kv is printed
+    slope    speed/torque gradient                      tau      rotor inertia over the mechanical time constant
     maker    the maker's own Km                              listed   the Km shown, when none of the others gives it (never counted)
 Agree = within 10 % of each other: the largest such group wins, on a tie the one holding the Km shown. {"why": ...} = nothing on file to work it out from.
 A maker's Km that is its torque constant over the root of the resistance is under another definition: also "open".
@@ -45,6 +46,10 @@ def ways(r):
         own = [math.sqrt(e["value"]) for e in merit._extra(r, "motor_constant_squared") if e["value"] > 0]
     if own:
         v["maker"] = own[0]
+    if merit.km_gradient(r):
+        v["slope"] = merit.km_gradient(r)
+    if merit.km_tau(r):
+        v["tau"] = merit.km_tau(r)
     if not R:
         return v, load
     root = math.sqrt(R)

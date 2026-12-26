@@ -116,7 +116,26 @@ def km_motor(r):
     for e in _extra(r, *KM_KEYS):
         if "W" in str(e.get("unit")):
             return e["value"], "maker's own figure"
+    if km_gradient(r):
+        return km_gradient(r), "speed/torque gradient"
+    if km_tau(r):
+        return km_tau(r), "rotor inertia and mechanical time constant"
     return None, None
+
+
+def km_gradient(r):
+    """Km^2 = torque over speed lost to it: the printed speed/torque gradient of the motor."""
+    g = [e["value"] for e in _extra(r, "speed_torque_gradient") if re.match(r"rpm ?/ ?\(?mN", str(e.get("unit"))) and e["value"] > 0]
+    return math.sqrt(1e-3 * RPM / g[0]) if g else None
+
+
+def km_tau(r):
+    """Km^2 = J / tau, tau the printed mechanical time constant. Harmonic Drive's give the known Km within 2 % at the median (39 joints);
+    CubeMars' scatter from 0.6 to 1.9 times it (21 joints), so theirs are not used (2026-12-26)."""
+    if str(r.get("vendor")).startswith(("CubeMars", "DJI")):
+        return None
+    t = [e["value"] for e in _extra(r, "mechanical_time_constant") if e.get("unit") == "ms" and e["value"] > 0]
+    return math.sqrt(r["J_rotor_kgm2"] / (t[0] / 1000)) if t and r.get("J_rotor_kgm2") and not any(J_DOUBT.match(str(f)) for f in r.get("flags") or []) else None
 
 
 def j_motor(r):

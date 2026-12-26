@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from common import curves, records as rec, coverage as cov, pipeline as pl, searchlog  # noqa: E402
 sys.path.append(os.path.join(os.path.dirname(HERE), "actuators"))
+import test_km  # noqa: E402  (Km of the whole wheel from the maker's efficiency test)
 import km_methods  # noqa: E402  (how many ways lead to Km, one count for every motor library)
 
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> repository root
@@ -106,6 +107,14 @@ def derive(r):
         d.update(Km=round(km, 3), Km_from=how, heat_10Nm_W=round((10 / km) ** 2, 1))
         if r.get("mass_kg"):
             d["Km_per_kg"] = round(km / r["mass_kg"], 3)
+    t = test_km.test_km(r)
+    if t:   # all losses in it: kept beside Km, never as Km
+        d["Km_test"], d["Km_test_how"] = round(t[0], 3), t[1]
+    j = [e["value"] for e in r.get("specs_extra") or [] if e.get("key") == "rotor_inertia" and e.get("unit") == "kg·m²" and isinstance(e.get("value"), (int, float))]
+    if j:
+        d["J"] = j[0]
+        if km and 5 <= km * km / j[0] <= 5000:
+            d["KmJ"] = float(f"{km * km / j[0]:.4g}")
     if r.get("T_peak_Nm") and r.get("mass_kg"):
         d["Nm_per_kg"] = round(r["T_peak_Nm"] / r["mass_kg"], 2)
     dia = r.get("OD_mm") or (r.get("nominal_in") or 0) * 25.4

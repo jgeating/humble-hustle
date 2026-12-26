@@ -3,7 +3,7 @@
 //   w = r.km_ways: {v: {way: Km}, agree, off, open, ind, load, load_high} or {why}
 "use strict";
 (() => {
-  const WAY = { flux: "flux linkage", kv: "speed constant", emf: "back-EMF", kt: "torque constant", noload: "no-load speed", maker: "maker's own Km", listed: "torque constant, A rms assumed", peak: "peak torque", rated: "rated torque" };
+  const WAY = { flux: "flux linkage", kv: "speed constant", emf: "back-EMF", kt: "torque constant", noload: "no-load speed", slope: "speed/torque gradient", tau: "inertia and time constant", maker: "maker's own Km", listed: "torque constant, A rms assumed", peak: "peak torque", rated: "rated torque" };
   const E = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const css = document.createElement("style");
   css.textContent = `.kmw { display:block; text-align:left; padding-left:12px; font-size:12px; color:var(--muted); font-weight:400 } .kmw span { display:flex; gap:8px; padding:1px 0 } .kmw i { flex:1; font-style:normal; min-width:0 } .kmw b { flex:none; font-weight:500; color:var(--ink); font-variant-numeric:tabular-nums }`;
