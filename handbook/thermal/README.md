@@ -1,7 +1,7 @@
 ---
 owner: thermals
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-25
 sources:
   - owner feedback 2026-11-30 and 2026-12-16
   - quiet-cooling skill, first CFD case and OpenFOAM ladder, 2026-12-16
@@ -26,6 +26,7 @@ The full step-by-step is the [`quiet-cooling` skill](../../skills/quiet-cooling/
 
 ## Methods
 
+- [Heat numbers to carry as a range](methods/heat-numbers.md) (joints, touch, a fan near a wall)
 - [From joint heat to capability](methods/joint-heat-to-capability.md) (how much, how long, and how sure)
 - [CFD: first case from a textbook duct](methods/cfd-first-case.md) (ngsolve, one laminar passage)
 - [CFD: the OpenFOAM practice ladder](methods/cfd-openfoam-ladder.md) (turbulence, jets, housings)

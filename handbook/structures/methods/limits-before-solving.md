@@ -1,7 +1,7 @@
 ---
 owner: structures
 status: draft
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-25
 sources:
   - owner, 2026-12-23: add the rule "decide what passes before you simulate"
   - Claude's 3D Builds guides (Anthropic, read 2026-12-22), which set the pass marks before solving and never count "unknown" as a pass; reworded here
@@ -25,6 +25,7 @@ sources:
    (Example values. Use your project's own.)
 
    Say how the number is read: where, how far from a contact edge, peak or averaged over what length. Stress at a contact edge may never settle; choose the averaged reading before solving.
+   **Trace each load the same way:** where it came from (a motion run, a motor's rating, a hand case), the arithmetic, and which face it lands on. List the loads you left out.
 2. **Say where each limit comes from:** a project requirement, a standard, a maker's figure, or your own assumption. An assumption is fine on a first run, as long as it is called one.
 3. **Submit.** Keep `limits.md` inside the folder you submit, not beside it. `sim submit` copies that folder into the run, so the run itself shows that the limits came first.
 4. **After solving,** fill in the last two columns. Use one word for each verdict:
