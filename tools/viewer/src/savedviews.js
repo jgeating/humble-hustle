@@ -16,10 +16,12 @@ export function savedViews(v) {
     const s = v.getState(), names = (ks) => ks.map((k) => keyOf(v.items[k])); const { hide, see, gh, ...rest } = s;
     return { ...rest, hide: names(hide), see: names(see), gh: gh && gh.map(([op, ks]) => [op, names(ks)]) };
   }
-  function apply(s) {
+  // a view with its parts by name, as numbers of the model on screen
+  function numbered(s) {
     const at = new Map(v.items.map((it) => [keyOf(it), it.k])), nums = (l) => (l || []).map((n) => at.get(n)).filter((k) => k !== undefined);
-    v.setState({ ...s, x: s.x || 0, s: s.s || null, hide: nums(s.hide), see: nums(s.see), gh: (s.gh || []).map(([op, l]) => [op, nums(l)]) });
+    return { ...s, x: s.x || 0, s: s.s || null, hide: nums(s.hide), see: nums(s.see), gh: (s.gh || []).map(([op, l]) => [op, nums(l)]) };
   }
+  const apply = (s) => v.setState(numbered(s));
   // the suggestions: functions, since they are fitted to the window they open in
   function suggested() {
     const out = [], covers = v.items.filter((it) => COVER.test((it.p.g || '').replace(/[_/]/g, ' ') + ' ' + it.p.n.replace(/_/g, ' '))), base = { x: 0, s: null, see: [], hide: [], pose: v.getState().pose };
@@ -54,7 +56,7 @@ export function savedViews(v) {
       if (key === name) return;
       try { const was = localStorage.getItem(PRE + title); if (was && key !== title && !localStorage.getItem(PRE + key)) { localStorage.setItem(PRE + key, was); localStorage.removeItem(PRE + title); } } catch (e) { /* private mode */ }      // the first day's views were kept by title
       name = key; list = read();
-    }, get list() { return list; }, suggested, picture, apply, now, put: apply,
+    }, get list() { return list; }, suggested, picture, apply, numbered, now, put: apply,
     add(n) { const x = { n, s: now(), img: shoot(), at: Date.now() }; list.push(x); if (!write()) { list.pop(); return null; } return x; },
     nextName() { let i = list.length + 1; while (list.some((x) => x.n === 'View ' + i)) i++; return 'View ' + i; },
     remove(x) { const i = list.indexOf(x); if (i < 0) return () => {}; list.splice(i, 1); write(); return () => { list.splice(i, 0, x); write(); }; },

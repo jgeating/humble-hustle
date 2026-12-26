@@ -31,7 +31,7 @@ DRIVER_TXT = {True: "with driver", False: "no driver", None: "driver not stated"
 
 def is_direct(r):
     n = r.get("ratio")
-    return r.get("gear") == "direct" or (n is not None and n <= ONE)
+    return n <= ONE if n is not None else r.get("gear") == "direct"   # the ratio decides; the label only when no ratio is known
 
 
 def split(acts):
@@ -60,7 +60,7 @@ def _km(r):
     d = r.get("derived") or {}
     if any(DOUBTED.match(f) for f in r.get("flags") or []):   # a Km resting on a resistance or torque constant its own record doubts
         return next((e["value"] for e in r.get("specs_extra") or [] if e.get("key") == "motor_constant_Km" and "√W" in str(e.get("unit"))), None)   # the maker's own Km
-    return d.get("Km_out") or d.get("Km_motor_side")
+    return d.get("Km_out") or d.get("Km_motor_side") or r.get("Km")   # last, the Km the maker prints
 
 
 def as_motor(r):
@@ -142,8 +142,12 @@ def fill_base(motors, drops):
                     new[k], filled = v, filled + 1
             if "R_ohm" in new and r.get("R_basis"):
                 new["R_basis"] = r["R_basis"]
+                m.pop("R_basis_how", None)
             extra = r.get("specs_extra") or []
-            if not new and not extra:
+            settled = tuple(f"doubt:{k}" for k in sup)   # a review that confirms the value also ends the doubt about it (2026-12-25)
+            keep = [f for f in m["flags"] if not (settled and f.startswith(settled)) and f not in (r.get("clears") or [])]
+            cleared, m["flags"] = len(keep) < len(m["flags"]), keep
+            if not new and not extra and not cleared:
                 continue
             fs = r.get("field_src") or {}
             m["sources"] += srcs

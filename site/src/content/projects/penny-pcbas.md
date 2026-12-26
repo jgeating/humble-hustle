@@ -75,7 +75,7 @@ Point at or tap a highlighted block to see what it does.
 .hh-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
 .hh-inter { max-width: 1500px; }
 @media (min-width: 1100px) { .hh-inter { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 18px; } .hh-board-stage { grid-row: 1 / 3; } .hh-readout { margin-top: 0; min-height: 150px; } .hh-pills { align-content: start; } }
-.hh-grid-2 { max-width: 1300px; }
+.hh-grid-2 { max-width: 1500px; }
 </style>
 
 <script>

@@ -96,11 +96,12 @@ export function mountModules({ v, view, host, el, btn, source, sync, quietly, sa
       if (look?.closeOn && !state?.stage && !keep && (!stood || still)) { if (look.from) v.lookFrom(look.from); v.fit(look.closeOn); near = eye(); } else if (still && !state?.stage && !keep) v.fit();
       if (stage.on) { if (m.tick) stage.onTime((t, f) => m.tick(t, f)); if (state?.stage) stage.restore(state.stage); stage.show(); }
     } catch (e) { if (my !== seq) return false; console.error(e); failed = e.message; body.textContent = ''; body.append(el('p', { class: 'cvm-warn', text: `${m.name} could not be opened: ${e.message}` })); }
+    const a = v.getState(), b = views.numbered(before); mine = ['hide', 'see', 'gh', 'pose', 's', 'x'].filter((k) => JSON.stringify(a[k] || null) !== JSON.stringify(b[k] || null) && !(Array.isArray(b[k]) && !b[k].length && !a[k]));          // what this mode changed about the look: its own, not the reader's
     quietly(sync); onChange(); return !failed;
   }
   // Loading another version: the open module lets go of the old parts and puts them back (the camera stays, as it does between
   // versions); afterwards it opens again as it was if this model has it, else everything from before it comes back.
-  let held = null, opened = null, near = null; const eye = () => [...v.cam.q.toArray(), ...v.cam.target.toArray(), v.cam.dist];
+  let held = null, opened = null, near = null, mine = []; const eye = () => [...v.cam.q.toArray(), ...v.cam.target.toArray(), v.cam.dist];
   function hold() { if (!cur) return; held = { id: cur.id, name: cur.name, st: stateNow() }; seq++; shut(true, false); body.textContent = ''; body.append(el('p', { class: 'cvm-wait', text: 'Loading…' })); }
   // end the module that is open. restore: the parts, camera, section and pose as before it
   function shut(restore, camera = true) {
@@ -111,10 +112,10 @@ export function mountModules({ v, view, host, el, btn, source, sync, quietly, sa
   function close(restore = true) { seq++; held = null; if (!cur) return; shut(restore); before = null; panel.hidden = true; inset(); onChange(); }
   function resume() {
     if (!held) return; const h = held; held = null; if (available().some((m) => m.id === h.id)) return open(h.id, h.st, true);
-    say(`${h.name}: this version has no study for it`); if (before) quietly(() => views.put(before)); before = null; panel.hidden = true; sync(); inset(); onChange();
+    if (available().length) say(`${h.name}: this version has no study for it`);          /* another model, with no modes at all, needs no explaining */ if (before) quietly(() => views.put(before)); before = null; panel.hidden = true; sync(); inset(); onChange();
   }
   const stateNow = () => { try { return { ...(cur?.state?.() || {}), ...(stage.on ? { stage: stage.state() } : {}) }; } catch (e) { return {}; } };
 
   return { available, open, close, setSource(files) { extra = files; }, hold, resume, fold: folded, panel, get current() { return cur?.id || null; }, get module() { return cur; }, stage, get failed() { return failed; }, state: stateNow,
-    get before() { return before; }, set before(s) { before = s; }, get all() { return all(); }, own: MODULES };
+    get mine() { return mine; }, get before() { return before; }, set before(s) { before = s; }, get all() { return all(); }, own: MODULES };
 }

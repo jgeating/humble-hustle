@@ -88,7 +88,7 @@ const short = (d?: string) => (d ? d.slice(5) : '–'); // 2026-12-18 -> 12-18 o
   <ul class="mats">{sorted.map((l) => <li class="mat">
     <div class="mh"><b>{href(l) ? <a href={href(l)}>{l.title}</a> : l.title}</b><span class="pct">{n(l.records)} <small>entries</small></span></div>
     {l.blocker && <p class="blk"><b>Main blocker:</b> {l.blocker}</p>}
-    <dl class="steps">{Object.entries(l.counts || {}).map(([k, v]: [string, any]) => <><dt>{k}</dt><dd><span class="bar"><i style={w(v, l.records)}></i></span><span class="v">{n(v)}</span></dd></>)}</dl>
+    <dl class="steps">{(l.metrics || Object.entries(l.counts || {})).map(([k, v]: [string, any]) => <><dt>{k}</dt><dd><span class="bar"><i style={w(v, l.records)}></i></span><span class="v">{n(v)}</span></dd></>)}</dl>
     {l.missing && l.missing.length ? <p class="gaps"><span class="mut">Missing most:</span> {l.missing.slice(0, 5).map(([f, k]: [string, number]) => <span class="chip">{f} <em>{n(k)}</em></span>)}</p> : null}
   </li>)}</ul>
 

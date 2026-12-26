@@ -1,0 +1,298 @@
+{
+ "note": "Corrections found while filling motor constants, 2026-12-25. LKMTECH: the printed speed constant is rated speed over voltage. MyActuator: \"phase resistance\" in the English catalogue is line resistance in the maker's Chinese sheets and FLO manual; the L-4005 and L-4010 no-load speeds belong to 12 V. DAMIAO: resistance is interphase in the maker's 2026 manual. Where a filed value is confirmed although it is listed (R_ohm and R_basis of DM-G6220, R_ohm of RMD-H-70, inertia of RMD-H-50, 70 and 90), the entry is there to settle a conflict on file.",
+ "flags": {
+  "myactuator_l_4010": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_rmd_l_4010": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_rmd_l_4010_100_c": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_rmd_l_4010_100_r": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_rmd_l_4005_100_r": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_rmd_l_4005_100_c": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_mt_l_40_1_24": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_l_7015": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_h_50_15_100_c": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "myactuator_rmd_h_70_15_200_c": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "myactuator_rmd_h_90_15_400_c": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "myactuator_rmd_h_40_15_50_c": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_h_60_15_200_c": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_h_80_10_200_c": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_h_95_23_600_c": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_flo_50_15": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_flo_50_15_100": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_flo_70_15": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_flo_70_15_200": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_flo_70_15_200_e": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_flo_90_15_400": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_flo_90_15_400_e": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_38_08": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_38_12": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_50_08_180": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_50_08_180_e": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_50_15_200": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_50_15_200_e": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_70_10_250": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_70_10_250_e": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_70_16": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_70_16_360_e": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_85_13_500": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_85_13_500_e": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_85_23_750": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_fl_85_23_750_e": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mf12025": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf4005_25t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf4005_40t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf4010_27t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf4015_20t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf5005_35t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf5010_10t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf5010_35t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf5015_35t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf6010": [
+   "spotcheck:differs:Kt_motor_NmA",
+   "spotcheck:differs:Kt_out_NmA",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf6010_25t": [
+   "spotcheck:differs:Kt_motor_NmA",
+   "spotcheck:differs:Kt_out_NmA",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf6015_15t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf6015_25t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf7010": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf7010_23t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf7015": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf7015_10t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf7015_45t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf7025": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf7025_10t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf7025_45t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf9010": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf9010_17t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf9015": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf9015_16t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf9025": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mf9025_16t": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms12025": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms3008": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms3506": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms4005": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms4010": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms4015": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms5005": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms5010": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms7010": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms7015": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms7025": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms9010": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms9015": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms9025": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms3008_revision_3": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_ms3506_revision_3": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_ms4005_revision_3": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms4015_revision_3": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms5005_revision_3": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_ms5010_revision_3": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms5015_revision_3": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_ms7025_revision_3": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_ms9025_revision_3": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mhf5005_v3": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "lkmtech_mhf5015_v3": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "damiao_dm_g6220": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_dm_d5730_1ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_dd7010_servo": [
+   "spotcheck:differs:R_basis"
+  ]
+ },
+ "checked": []
+}

@@ -12,7 +12,7 @@ Before today’s v4 there was another one. It kept both motors bolted to the fra
 | | |
 |---|---|
 | **Designed** | November 2023 to August 2024 |
-| **How far it got** | A 3-D printed wheel module, tested on the bench. Printed parts for the whole robot were laid out in August 2024. |
+| **How far it got** | A 3D printed wheel module, tested on the bench. Printed parts for the whole robot were laid out in August 2024. |
 | **Motors** | Two per wheel, both fixed to the frame |
 | **Wheel** | 5 in (127 mm), air-filled |
 | **Slip rings** | None needed: no wires turn with the wheel |
@@ -58,7 +58,7 @@ A wheel that steers all the way around makes it hard to get power to it. [v2](/p
 
 ![The closed module on the bench.](./img/penny-v4-tb-module.jpg)
 
-**Assembled** One finished corner, 3-D printed.
+**Assembled** One finished corner, 3D printed.
 
 </div>
 <div class="pn-card">
@@ -70,9 +70,9 @@ A wheel that steers all the way around makes it hard to get power to it. [v2](/p
 </div>
 </div>
 
-## Turn it around in 3-D
+## Turn it around in 3D
 
-<div class="pn-box pn-3d pn-wide" data-src="/projects/cad/penny-v4-twisted-belt.cvz"><div class="pn-row"><p>The housing of one wheel module, a 0.6 MB download. The belts aren’t in this model.</p><button type="button" class="pn-btn">Load the 3-D model</button></div></div>
+<div class="pn-box pn-3d pn-wide" data-src="/projects/cad/penny-v4-twisted-belt.cvz"><div class="pn-row"><p>The housing of one wheel module, a 0.6 MB download. The belts aren’t in this model.</p><button type="button" class="pn-btn">Load the 3D model</button></div></div>
 
 <div class="pn-split">
 <div>

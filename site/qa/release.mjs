@@ -176,10 +176,14 @@ for (const [t, n] of [[cand, 'after'], [before, 'before']]) if (existsSync(join(
 const pic = (n, f) => { try { return createHash('sha1').update(readFileSync(join(dir, n, f))).digest('hex'); } catch { return ''; } };
 const name = (p) => p.replace(/\W+/g, '_');
 const frameOf = (p) => { const m = readFileSync(join(distA, p, 'index.html'), 'utf8').match(/<iframe[^>]*\bsrc="([^"]+)"/); return m && decodeURIComponent(new URL(m[1], 'http://x' + p).pathname).replace(/[^/]*$/, '').slice(1); };
-const seen = changed.filter((f) => !f.endsWith('.md')); // each file belongs to the page whose address or frame it sits in; the rest is shared by all pages
+// a page that only points at a new name of the shared styles has not changed itself: its picture decides
+const bare = (d, f) => { try { return readFileSync(join(d, f), 'utf8').replace(/\/_astro\/[^"' )]+/g, '').replace(/(\.(?:js|css))\?[^"' )]+/g, '$1'); } catch { return null; } };
+const seen = changed.filter((f) => !f.endsWith('.md') && !(f.endsWith('index.html') && bare(distA, f) === bare(distB, f))); // each file belongs to the page whose address or frame it sits in; the rest is shared by all pages
 const owners = (f) => [...pA].filter((p) => f === p.slice(1) + 'index.html' || (p.split('/').length > 3 && f.startsWith(p.slice(1))) /* its own folder, e.g. libraries/fans/data/ */ || (frameOf(p) && f.startsWith(frameOf(p))));
-const shared = seen.filter((f) => !owners(f).length), differs = (p) => ['desktop', 'wide', 'light'].some((v) => pic('after', `${name(p)}_${v}.png`) !== pic('before', `${name(p)}_${v}.png`));
-const pages = [...new Set([...seen.flatMap(owners), ...(shared.length ? [...pA].filter(differs) : [])])].sort();
+// a shared file that a few pages name belongs to those pages; one that nearly all load is judged by whose picture changed
+const naming = new Map(), users = (f) => { if (!naming.has(f)) { const u = [...pA].filter((p) => readFileSync(join(distA, p, 'index.html'), 'utf8').includes('/' + f)); naming.set(f, u.length <= 15 ? u : []); } return naming.get(f); };
+const renamed = changed.some((f) => f.endsWith('index.html') && !seen.includes(f)), unowned = seen.filter((f) => !owners(f).length), shared = unowned.filter((f) => !users(f).length), differs = (p) => ['desktop', 'wide', 'light'].some((v) => pic('after', `${name(p)}_${v}.png`) !== pic('before', `${name(p)}_${v}.png`));
+const pages = [...new Set([...seen.flatMap(owners), ...unowned.flatMap(users), ...(shared.length || renamed ? [...pA].filter(differs) : [])])].sort();
 const shots = readdirSync(join(dir, 'after')).filter((f) => pages.some((p) => ['desktop', 'wide', 'light'].some((v) => f === `${name(p)}_${v}.png`)) && pic('after', f) !== pic('before', f)).sort();
 move(distA, join(dir, 'site'));
 writeFileSync(join(dir, 'changes.diff'), run('git', ['diff', '--stat', '--patch', live, sha, '--', 'site', 'libraries', 'pcba', 'cad', ':!*.json', ':!site/qa', ':!*.py'], { cwd: cand }).slice(0, 400000));
@@ -200,7 +204,7 @@ You are the reader, not the author. Judge only what is on the page; do not ask t
 ${ownerNeeds.length ? `**Needs the owner's own words:** ${ownerNeeds.join('; ')}\n` : ''}
 1. Read \`DECISIONS.md\` (what the owner settled) and \`RULES.md\` in this folder.
 2. Look at the pictures in \`after/\` against \`before/\` (desktop, wide = 2560 px, light). These changed: ${shots.join(', ') || 'none'}.
-3. Open the built pages if you have a browser (\`python3 -m http.server 4390 -d site\` from this folder, then stop it) and use what changed: tabs, filters, a record. Otherwise read \`changes.diff\`.
+3. Open the built pages if you have a browser (\`python3 -u -m http.server 0 -d site\` from this folder prints a free port; stop it afterwards) and use what changed: tabs, filters, a record. Otherwise read \`changes.diff\`.
 4. Answer each question for what this release changes or adds, and for anything it breaks. One "no" is a FIX.
    A fault that is the same in \`before/\` does not hold the release: list it under "Already live".
    - Is every bar, tab, heading and label needed? Would a reader miss it if it were deleted?
@@ -213,7 +217,10 @@ ${ownerNeeds.length ? `**Needs the owner's own words:** ${ownerNeeds.join('; ')}
    - Does it keep every line of DECISIONS.md?
 5. Write \`${join(dir, 'VERDICT.md')}\`. First word **PASS** or **FIX**. Then one line per page: what you saw. For FIX: what is wrong and what it should be. Then "Already live": faults that were there before, worst first, for the site manager. Change nothing else and do not publish.
 `);
-for (const old of readdirSync(releases).map((d) => join(releases, d)).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs).slice(4)) rmSync(old, { recursive: true, force: true });
+// keep the newest four, and any younger than a day that still waits for its review or for publishing
+const waiting = (d) => { try { const st = JSON.parse(readFileSync(join(d, 'state.json'), 'utf8')), v = join(d, 'VERDICT.md');
+  return Date.now() - statSync(join(d, 'state.json')).mtimeMs < 864e5 && !ok('merge-base', '--is-ancestor', st.sha, live) && (!existsSync(v) || /^[\s*_#`]*PASS\b/.test(readFileSync(v, 'utf8').trim())); } catch { return false; } };
+for (const old of readdirSync(releases).map((d) => join(releases, d)).sort((a, b) => statSync(b).mtimeMs - statSync(a).mtimeMs).slice(4)) if (!waiting(old)) rmSync(old, { recursive: true, force: true });
 console.log(`
 Readers will see a change on: ${pages.join(', ') || 'shared files'}
 Not live yet. Two steps, no one to wait for:

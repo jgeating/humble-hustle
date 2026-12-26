@@ -1,0 +1,792 @@
+{
+ "wiring": {
+  "wires": [
+   "Cables and wiring/*"
+  ],
+  "plugs": [
+   "Cables and wiring/*: plug *",
+   "Cables and wiring/*: mate *"
+  ],
+  "clamps": [
+   "Cable clamps/*",
+   "Cables and wiring/*: saddle *"
+  ],
+  "runs": [
+   {
+    "n": "Main cable",
+    "parts": [
+     "Cables and wiring/*: cable",
+     "Cables and wiring/*: cable up"
+    ],
+    "say": "The main cable runs from the foot to the tool, through the middle of every motor."
+   },
+   {
+    "n": "Power to the motors",
+    "parts": [
+     "Cables and wiring/*: motor power",
+     "Cables and wiring/*: bundle to power",
+     "Cables and wiring/*: plug power",
+     "Cables and wiring/*: power"
+    ],
+    "say": "Each motor's power leads leave the main cable beside its own joint."
+   },
+   {
+    "n": "Data to the motors",
+    "parts": [
+     "Cables and wiring/*: motor can",
+     "Cables and wiring/*: bundle to can",
+     "Cables and wiring/*: plug can"
+    ],
+    "say": "Two thin data wires go to every motor."
+   },
+   {
+    "n": "Fuse",
+    "parts": [
+     "Cables and wiring/*fuse*",
+     "Cables and wiring/*junction*"
+    ],
+    "say": "The fuse for everything past the shoulder sits in the lower shoulder."
+   },
+   {
+    "n": "Fans",
+    "parts": [
+     "Cables and wiring/*converter*",
+     "Cables and wiring/*: plug board"
+    ],
+    "say": "A small converter at each fan makes its supply from the arm's power."
+   },
+   {
+    "n": "Tool",
+    "parts": [
+     "Cables and wiring/*: tool *",
+     "Cables and wiring/*: mate *"
+    ],
+    "say": "Power and data end in two plugs inside the tool flange."
+   }
+  ]
+ },
+ "presets": [
+  {
+   "id": "wiring",
+   "n": "All the wiring",
+   "group": "Wiring",
+   "module": "wiring",
+   "say": "One cable runs inside the arm from the foot to the tool, and each motor and fan taps it beside its own joint.",
+   "only": [
+    "Cables and wiring/*",
+    "Cable clamps/*"
+   ],
+   "ghost": [
+    "*"
+   ],
+   "ghostTo": 0.07,
+   "cam": {
+    "from": [
+     0.35,
+     -1,
+     0.75
+    ],
+    "fit": [
+     "Cables and wiring/*"
+    ],
+    "zoom": 1.0
+   }
+  },
+  {
+   "id": "bend-joint-wires",
+   "n": "Through a bending joint",
+   "group": "Wiring",
+   "say": "The cable goes through the middle of the shoulder motor and is gripped on both sides, so the 57 mm between the grips takes the twist.",
+   "only": [
+    "Cables and wiring/Upper shoulder/*: cable",
+    "Cables and wiring/Lower shoulder/*: cable*",
+    "Cable clamps/Upper shoulder/*",
+    "Cable clamps/Lower shoulder/*",
+    "Motors/Upper shoulder/*"
+   ],
+   "ghost": [
+    "Structure/Upper shoulder/*",
+    "Structure/Lower shoulder/*"
+   ],
+   "section": {
+    "normal": [
+     1,
+     0,
+     0
+    ],
+    "at": 0,
+    "flip": true
+   },
+   "cam": {
+    "from": [
+     1,
+     -0.12,
+     0.1
+    ],
+    "fit": [
+     "Motors/Upper shoulder/*",
+     "Cable clamps/Upper shoulder/*",
+     "Cable clamps/Lower shoulder/*bend*"
+    ],
+    "zoom": 1.1
+   },
+   "pins": [
+    {
+     "on": "Cable clamps/Upper shoulder/*: soft",
+     "t": "gripped here"
+    },
+    {
+     "on": "Cable clamps/Lower shoulder/*: lowsoft",
+     "t": "and here"
+    }
+   ]
+  },
+  {
+   "id": "twist-joint-wires",
+   "n": "Through a twisting joint",
+   "group": "Wiring",
+   "say": "Where the arm twists, the second grip sits well down the tube, so the cable has 160 mm to twist in.",
+   "only": [
+    "Cables and wiring/Lower shoulder/*: cable*",
+    "Cables and wiring/Upper arm/*: cable",
+    "Cable clamps/Lower shoulder/*",
+    "Cable clamps/Upper arm/*",
+    "Motors/Lower shoulder/*"
+   ],
+   "hide": [
+    "Cable clamps/Lower shoulder/*bend*"
+   ],
+   "ghost": [
+    "Structure/Lower shoulder/*",
+    "Structure/Upper arm/*"
+   ],
+   "section": {
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "at": 113.9
+   },
+   "cam": {
+    "from": [
+     0.02,
+     -1,
+     0.16
+    ],
+    "fit": [
+     "Motors/Lower shoulder/*",
+     "Cable clamps/Lower shoulder/*tongue",
+     "Cable clamps/Upper arm/*: grip*"
+    ],
+    "zoom": 0.95
+   },
+   "pins": [
+    {
+     "on": "Cable clamps/Lower shoulder/*: soft",
+     "t": "gripped here"
+    },
+    {
+     "on": "Cable clamps/Upper arm/*: soft*",
+     "at": [
+      155,
+      113.9,
+      219.5
+     ],
+     "t": "and here"
+    }
+   ]
+  },
+  {
+   "id": "grip",
+   "n": "One grip, cut open",
+   "group": "Wiring",
+   "say": "A soft rubber plug wraps the cable where it leaves the motor, so no hard edge bears on it.",
+   "only": [
+    "Cables and wiring/Lower shoulder/*: cable up",
+    "Cable clamps/Lower shoulder/*: soft",
+    "Cable clamps/Lower shoulder/*: fork",
+    "Cable clamps/Lower shoulder/*: wire*",
+    "Cable clamps/Lower shoulder/*: tongue",
+    "Motors/Lower shoulder/*"
+   ],
+   "color": {
+    "Cable clamps/Lower shoulder/*: soft": "#23a39a"
+   },
+   "section": {
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "at": 219.5,
+    "flip": true
+   },
+   "cam": {
+    "from": [
+     -0.2,
+     -0.3,
+     1
+    ],
+    "up": [
+     0,
+     1,
+     0
+    ],
+    "at": [
+     -12,
+     104,
+     219.5
+    ],
+    "span": 70
+   },
+   "pins": [
+    {
+     "on": "Cable clamps/Lower shoulder/*: soft",
+     "t": "rubber plug"
+    },
+    {
+     "on": "Cable clamps/Lower shoulder/*: tongue",
+     "at": [
+      -20,
+      82,
+      219.5
+     ],
+     "t": "holder"
+    }
+   ]
+  },
+  {
+   "id": "shoulder-stop",
+   "n": "Hard stop at the shoulder",
+   "group": "Hard stops",
+   "say": "At the end of the bend, the lug on the turning side lands on a steel block set in the motor's clamp.",
+   "only": [
+    "Hard stops/Upper shoulder/*: block*",
+    "Hard stops/Lower shoulder/*: stop",
+    "Structure/Upper shoulder/*: cradle"
+   ],
+   "ghost": [
+    "Structure/Upper shoulder/*",
+    "Motors/Upper shoulder/*"
+   ],
+   "ghostTo": 0.1,
+   "color": {
+    "Hard stops/Upper shoulder/*: block*": "#d8452e",
+    "Hard stops/Lower shoulder/*: stop": "#e0a030"
+   },
+   "pose": {
+    "Lower shoulder": 190
+   },
+   "cam": {
+    "from": [
+     0.75,
+     1,
+     0.55
+    ],
+    "fit": [
+     "Hard stops/Upper shoulder/*: block*",
+     "Hard stops/Lower shoulder/*: stop"
+    ],
+    "zoom": 1.0
+   },
+   "pins": [
+    {
+     "on": "Hard stops/Upper shoulder/*: block b",
+     "t": "steel block"
+    },
+    {
+     "on": "Hard stops/Lower shoulder/*: stop",
+     "at": [
+      50,
+      43,
+      220
+     ],
+     "t": "lug"
+    }
+   ]
+  },
+  {
+   "id": "base-stop",
+   "n": "Hard stop at the base",
+   "group": "Hard stops",
+   "say": "The lug on the turning side runs into a steel ring, which twelve pins hold to the riser.",
+   "only": [
+    "Hard stops/Base/*",
+    "Hard stops/Upper shoulder/*: stop"
+   ],
+   "ghost": [
+    "Structure/Base/*",
+    "Motors/Base/*"
+   ],
+   "ghostTo": 0.12,
+   "color": {
+    "Hard stops/Base/*collar": "#8fa3b0",
+    "Hard stops/Base/*pins*": "#d8452e",
+    "Hard stops/Upper shoulder/*: stop": "#e0a030"
+   },
+   "pose": {
+    "Upper shoulder": 100
+   },
+   "cam": {
+    "from": [
+     -0.95,
+     0.8,
+     0.8
+    ],
+    "at": [
+     -6,
+     22,
+     124
+    ],
+    "span": 118
+   },
+   "pins": [
+    {
+     "on": "Hard stops/Upper shoulder/*: stop",
+     "at": [
+      48,
+      0,
+      148
+     ],
+     "t": "lug"
+    },
+    {
+     "on": "Hard stops/Base/*collar",
+     "at": [
+      -40,
+      -38,
+      120
+     ],
+     "t": "steel ring"
+    }
+   ]
+  },
+  {
+   "id": "fans",
+   "n": "Fans and the way the air goes",
+   "group": "Cooling",
+   "say": "Four fans pull air in through the cloth end caps and push it along the motors; the last one also sends it down the forearm to the wrist.",
+   "only": [
+    "Cooling/*fan",
+    "!Cooling/*board*",
+    "Cooling/*finring",
+    "Motors/*"
+   ],
+   "ghost": [
+    "*"
+   ],
+   "ghostTo": 0.07,
+   "color": {
+    "Cooling/*: fan": "#23a39a"
+   },
+   "cam": {
+    "from": [
+     -0.35,
+     -1,
+     1.05
+    ],
+    "fit": [
+     "*"
+    ],
+    "zoom": 1.05
+   },
+   "arrows": [
+    {
+     "path": [
+      [
+       0,
+       -170,
+       219.5
+      ],
+      [
+       0,
+       -125.0,
+       219.5
+      ],
+      [
+       0,
+       -80,
+       219.5
+      ]
+     ],
+     "on": "Upper shoulder",
+     "c": "#1f6fd6",
+     "r": 4
+    },
+    {
+     "path": [
+      [
+       35.4,
+       -28,
+       254.9
+      ],
+      [
+       35.4,
+       30,
+       254.9
+      ],
+      [
+       45.3,
+       46,
+       264.8
+      ],
+      [
+       60.8,
+       50,
+       280.3
+      ]
+     ],
+     "on": "Upper shoulder",
+     "c": "#e0702e",
+     "r": 3
+    },
+    {
+     "path": [
+      [
+       -35.4,
+       -28,
+       184.1
+      ],
+      [
+       -35.4,
+       30,
+       184.1
+      ],
+      [
+       -45.3,
+       46,
+       174.2
+      ],
+      [
+       -60.8,
+       50,
+       158.7
+      ]
+     ],
+     "on": "Upper shoulder",
+     "c": "#e0702e",
+     "r": 3
+    },
+    {
+     "path": [
+      [
+       -160,
+       113.9,
+       219.5
+      ],
+      [
+       -115.0,
+       113.9,
+       219.5
+      ],
+      [
+       -70,
+       113.9,
+       219.5
+      ]
+     ],
+     "on": "Lower shoulder",
+     "c": "#1f6fd6",
+     "r": 4
+    },
+    {
+     "path": [
+      [
+       -18,
+       149.3,
+       254.9
+      ],
+      [
+       30,
+       149.3,
+       254.9
+      ],
+      [
+       46,
+       159.2,
+       264.8
+      ],
+      [
+       50,
+       174.7,
+       280.3
+      ]
+     ],
+     "on": "Lower shoulder",
+     "c": "#e0702e",
+     "r": 3
+    },
+    {
+     "path": [
+      [
+       -18,
+       78.5,
+       184.1
+      ],
+      [
+       30,
+       78.5,
+       184.1
+      ],
+      [
+       46,
+       68.6,
+       174.2
+      ],
+      [
+       50,
+       53.1,
+       158.7
+      ]
+     ],
+     "on": "Lower shoulder",
+     "c": "#e0702e",
+     "r": 3
+    },
+    {
+     "path": [
+      [
+       450,
+       270,
+       219.5
+      ],
+      [
+       450,
+       225.0,
+       219.5
+      ],
+      [
+       450,
+       180,
+       219.5
+      ]
+     ],
+     "on": "Upper arm",
+     "c": "#1f6fd6",
+     "r": 4
+    },
+    {
+     "path": [
+      [
+       482.5,
+       128,
+       252.0
+      ],
+      [
+       482.5,
+       76,
+       252.0
+      ],
+      [
+       492.4,
+       60,
+       261.9
+      ],
+      [
+       508.0,
+       56,
+       277.5
+      ]
+     ],
+     "on": "Upper arm",
+     "c": "#e0702e",
+     "r": 3
+    },
+    {
+     "path": [
+      [
+       417.5,
+       128,
+       187.0
+      ],
+      [
+       417.5,
+       76,
+       187.0
+      ],
+      [
+       407.6,
+       60,
+       177.1
+      ],
+      [
+       392.0,
+       56,
+       161.5
+      ]
+     ],
+     "on": "Upper arm",
+     "c": "#e0702e",
+     "r": 3
+    },
+    {
+     "path": [
+      [
+       290,
+       -13.8,
+       219.5
+      ],
+      [
+       330,
+       -13.8,
+       219.5
+      ],
+      [
+       368,
+       -13.8,
+       219.5
+      ]
+     ],
+     "on": "Lower elbow",
+     "c": "#1f6fd6",
+     "r": 4
+    },
+    {
+     "path": [
+      [
+       500,
+       -13.8,
+       238
+      ],
+      [
+       640,
+       -13.8,
+       238
+      ],
+      [
+       760,
+       -13.8,
+       238
+      ],
+      [
+       845,
+       -13.8,
+       238
+      ]
+     ],
+     "on": "Forearm",
+     "c": "#e0702e",
+     "r": 3
+    },
+    {
+     "path": [
+      [
+       900,
+       -112,
+       262
+      ],
+      [
+       900,
+       -112,
+       285
+      ],
+      [
+       900,
+       -112,
+       320
+      ]
+     ],
+     "on": "Wrist",
+     "c": "#e0702e",
+     "r": 3
+    }
+   ],
+   "pins": [
+    {
+     "on": "Covers/Upper shoulder/*cloth",
+     "t": "air in"
+    }
+   ]
+  },
+  {
+   "id": "motor-clamp",
+   "n": "How a clamp holds a motor",
+   "group": "Structure",
+   "say": "The motor lies in a cradle; a cap goes over it and two screws on each side pull the two together.",
+   "only": [
+    "Structure/Upper shoulder/*: cradle",
+    "Structure/Upper shoulder/*: cap",
+    "Structure/Upper shoulder/*: ring",
+    "Motors/Upper shoulder/*",
+    "Screws and hardware/Upper shoulder/*: clamp*",
+    "Screws and hardware/Upper shoulder/*: strap*"
+   ],
+   "color": {
+    "Structure/Upper shoulder/*: cap": "#5b9bd8",
+    "Screws and hardware/Upper shoulder/*: clamp*": "#e0702e",
+    "Screws and hardware/Upper shoulder/*: strap*": "#e8c04a"
+   },
+   "cam": {
+    "from": [
+     1,
+     0.45,
+     0.55
+    ],
+    "fit": [
+     "Structure/Upper shoulder/*: cradle",
+     "Structure/Upper shoulder/*: cap"
+    ]
+   },
+   "pins": [
+    {
+     "on": "Structure/Upper shoulder/*: cap",
+     "at": [
+      10,
+      30,
+      268
+     ],
+     "t": "cap"
+    },
+    {
+     "on": "Structure/Upper shoulder/*: cradle",
+     "at": [
+      30,
+      38,
+      172
+     ],
+     "t": "cradle",
+     "down": true
+    },
+    {
+     "on": "Screws and hardware/Upper shoulder/*: clamp b 1",
+     "t": "screws"
+    }
+   ]
+  },
+  {
+   "id": "covers-off",
+   "n": "Covers off",
+   "group": "Structure",
+   "say": "Under the covers: seven motors, six metal clamps and two tubes.",
+   "hide": [
+    "Covers/*"
+   ],
+   "cam": {
+    "from": [
+     0.5,
+     -1,
+     0.7
+    ]
+   }
+  },
+  {
+   "id": "folded",
+   "n": "Folded",
+   "group": "Pose",
+   "say": "With the elbow closed, the forearm lies beside the upper arm.",
+   "pose": {
+    "Lower shoulder": 80,
+    "Upper arm": -95,
+    "Lower elbow": 170
+   },
+   "cam": {
+    "from": [
+     0.7,
+     -1,
+     0.45
+    ]
+   }
+  }
+ ]
+}

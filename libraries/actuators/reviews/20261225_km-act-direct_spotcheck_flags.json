@@ -1,0 +1,537 @@
+{
+ "note": "Bases of resistance and torque constant, and some inertias and speeds, checked on 2026-12-25 against the makers' own sheets and by arithmetic on them. Every field listed is settled or corrected in the drop claude_n_zzzz-km-act-direct_20261225.json; where the number itself stays the same, the entry clears a conflict between two sources.",
+ "flags": {
+  "cubemars_ak40_10_v3_0_kv170": [
+   "spotcheck:differs:R_basis"
+  ],
+  "cubemars_ake40_6_kv90": [
+   "spotcheck:differs:R_basis"
+  ],
+  "cubemars_ak45_10_kv75": [
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "cubemars_ak45_10_v3_0_kv75": [
+   "spotcheck:differs:R_basis"
+  ],
+  "cubemars_ake50_8_kv110": [
+   "spotcheck:differs:R_basis"
+  ],
+  "cubemars_ake60_8_kv80": [
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "cubemars_ak45_36_v3_0_kv80": [
+   "spotcheck:differs:R_basis"
+  ],
+  "cubemars_ak45_36_kv80": [
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "cubemars_ak70_9_v3_0_kv60": [
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "cubemars_ake80_8_kv30": [
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "damiao_j3507_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_j4310_2ec_v11": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_dm_jh11_51_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_dm_s3519_1ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_j6006_2ec": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_j4310m_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_j8006_2ec_v11": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_dm_jh17_51_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_j4340p_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_dm_j4340p_2ec_48_v": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_j6216l_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_j6216p_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_jh20_51_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_j6248p_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_dm_j6248_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_jh20_101_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_j10010l_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_j10010_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_j8520p_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_dm_d5730_1ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_dm_g6220": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_x2_p28_7": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_rmd_x2_p28_7_c": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_x6_p8_8_c": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_rmd_x4_p12_10_e": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_rmd_x4_p12_5_10": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_mt_xv4_55_13_24": [
+   "spotcheck:differs:Kt_out_NmA"
+  ],
+  "myactuator_cem_15": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_mt_cem_53_30_48": [
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "myactuator_eps_hm_50_05_80_c": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rh_11_80_c_n_d": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_cem_25": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_mt_cem_82_30_48": [
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "myactuator_rh_14_100_e_n_d": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_rh_14_100_e_b_d": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_mt_rh_80_100_48": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_rmd_x4_p36_36_e_l": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_x8_p9_32_r": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_rmd_x8_p9_32_c": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_mt_xv4_69_9_24": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_x4_p36_36_e": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_rmd_x4_p36_36_c": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_x4_p36_36": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_eps_hm_60_15_100_c": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_cem_45": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_mt_cem_87_30_48": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "myactuator_rmd_x8_p9_50_c": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_x8_p9_50_r": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rh_17_100_e_b_d": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_rh_17_100_e_n_d": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_mt_rh_90_100_48": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_rmd_x6_p20_60": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_rmd_x6_p20_60_c": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_x6_p20_60_e": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_rh_17_lite_100_c_n_d": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_mt_rh_85_100_24": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_rh_20_100_e_b_d": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_rh_20_100_e_n_d": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_mt_rh_97_100_48": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_rmd_x8_p20_120": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_rmd_x8_p20_120_c": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_x8_p20_150_e_03": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_x8_p20_120_e": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_rh_25_100_e_b_d": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_rh_25_100_e_n_d": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_mt_rh_105_100_48": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_rmd_x10_p20_200_e": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rh_32_100_e_b_d": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_rh_32_100_e_n_d": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_mt_rh_125_100_48": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_rmd_x12_p20_320": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_x12_p20_320_e": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_rmd_x15_p20_450": [
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_x15_p20_450_e": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_basis"
+  ],
+  "myactuator_eps_hm_60_100_e_n_d": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_eps_hm_70_100_e_n_d": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_rmd_l_4005_100_r": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_rmd_l_4005_100_c": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_mt_l_40_1_24": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_rmd_l_4010": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_l_4010": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_rmd_l_4010_100_c": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_rmd_l_4010_100_r": [
+   "spotcheck:differs:voltage_V"
+  ],
+  "myactuator_l_7015": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg4005e_i10_v3": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg4010e_i10_v3": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg4010e_i10b": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg4010e_i36_v3": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg4010e_i36b": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg5010e_i10_v3": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg5010e_i36_v3": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg6012e_i8_v2": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg6012_i36_v3": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kt_out_NmA"
+  ],
+  "lkmtech_mg6012_i36_v3_24_v": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg6012_i36_v3_48_v": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg6012e_i8b": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg8008e_i9_v3": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg8010_i36v2": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg8015e_i9_v3": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg8016e_i6_v2": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg8016e_i6b": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg8016e_i24b": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg10015e_i10_v2": [
+   "spotcheck:differs:R_basis"
+  ],
+  "lkmtech_mg10015e_i36_v3": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_gim4315_8_24_v_gdz468": [
+   "spotcheck:differs:R_basis",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "steadywin_gim8115_9_24_v_sdc103": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_gim8115_9_24_v_sdc303": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_gim8115_9_48_v_sdc103": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_gim8115_9_48_v_sdc303": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_gim4305_10_gds34_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_gim6010_8_gds68_24_v_dual_encoder": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_wgg6010_8": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_gim8108_8_24_v_gdz468": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "steadywin_wgg7010_8": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_wgg6010_9_25": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_gim8108_8_gds68_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_wgg8108_8": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_gim8108_9_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_wgg6013_9": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_wgg6015_8": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_wgg7015_8": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_wgg6013_9_v1_0": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_gim4310_40_gdz4_40_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_wgg7210_12_5": [
+   "spotcheck:differs:R_basis"
+  ],
+  "steadywin_gim8115_36_48_v_gdz810": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:Kv_rpm_per_V",
+   "spotcheck:differs:Kt_out_NmA"
+  ],
+  "haitai_ht3510_j64_2e_can_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "haitai_ht8108_j48_2e_can_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "haitai_ht6010_j48_2e_without_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "haitai_ht3510_j8_2e_can_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "haitai_ht6010_j36_2e_can_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "haitai_ht4310_j36_can_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "haitai_ht6010_j8_2e": [
+   "spotcheck:differs:R_basis"
+  ],
+  "haitai_ht6010_j6": [
+   "spotcheck:differs:R_basis"
+  ],
+  "haitai_ht8108_j8_2e": [
+   "spotcheck:differs:R_basis"
+  ],
+  "haitai_ht_n3_mit_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "haitai_ht_n3_without_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "motorevo_pa72_10_36": [
+   "spotcheck:differs:Kv_rpm_per_V",
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:Kt_out_NmA"
+  ],
+  "motorevo_pa100_20_10": [
+   "spotcheck:differs:Kv_rpm_per_V",
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:Kt_out_NmA"
+  ],
+  "zbdynamix_zpa60_13_36_d": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "zbdynamix_zpa43_15_36_d_co": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "zbdynamix_zpa60_10_39_d": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "zbdynamix_zpa72_10_36_d": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "zbdynamix_zpa76_15_25_d": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "zbdynamix_zpa81_12_18_d": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "zbdynamix_zpa100_20_10_d": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "zbdynamix_zpa100_20_18_d": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "zbdynamix_zpa105_27_18_d": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "mab_robotics_ak80_9_cubemars_with_md80": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "zbdynamix_zpa43_10_40_d_co": [
+   "spotcheck:differs:Kt_basis"
+  ]
+ },
+ "checked": []
+}

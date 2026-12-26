@@ -925,6 +925,8 @@ async function modesAreas() {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' }), page = await ctx.newPage(), errs = [], got = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('request', (r) => got.push(r.url().split('/').pop()));
   await page.goto(`http://127.0.0.1:${PORT}/${ROVER}public`); await page.waitForFunction(() => window.cadview?.modules?.current === 'morphology');
   const seen = () => page.evaluate(() => { const v = window.cadview.viewer; return v.items.filter((it) => v.shown(it) && !it.gh).map((it) => it.p.g).join(); }), go = async (id) => { await page.locator(`.cv-mode[data-mode="${id}"]`).click(); await page.waitForFunction((x) => window.cadview.modules.current === x && !document.querySelector('.cvm-wait'), id); await page.waitForTimeout(80); };
+  check(await page.evaluate(async () => { const s = () => { const n = document.querySelector('.cv-notice'), r = n?.getBoundingClientRect(); return !!r && r.width > 60 && r.right <= innerWidth && document.querySelectorAll('.cv-notice').length === 1 && n.scrollWidth <= n.clientWidth + 1; }, a = s(); await window.cadview.modules.open('dynamics'); const b = s(); await window.cadview.modules.open('morphology'); return a && b; }), 'modes: a warning about the model stays in sight');
+  { const w = []; for (const px of [1280, 1180, 1100]) { await page.setViewportSize({ width: px, height: 720 }); await page.waitForTimeout(120); w.push(await page.evaluate(() => { document.querySelector('.cv-notice').textContent = 'A long warning about this model that would take a good part of the bar if it were let to'; const l = document.querySelector('.cv-modelist'), n = document.querySelector('.cv-notice'); return l.scrollWidth - l.clientWidth <= 0 || n.offsetWidth <= 152; })); } await page.setViewportSize({ width: 1280, height: 720 }); check(w.every(Boolean), `modes: a long warning gives way before the modes do (${w})`); }
   const all = await seen(); check(!got.includes('record-demo.own.js') && !got.includes('record-demo.brief.json') && !got.includes('record-demo.cfd.cvs'), 'areas: nothing of a mode is fetched before it is opened');
   await go('team'); const t = await page.evaluate(() => ({ t: document.querySelector('.cvm-body').innerText, a: document.querySelectorAll('.cvm-body a').length, s: document.querySelector('.cv-area').value }));
   check(await seen() === 'Crane,Crane' && t.s === 'crane' && /made up/.test(t.t) && /Camera: not looked at/.test(t.t) && /old/.test(t.t) && !t.a, `areas: a mode shows its own part of the design, what its team wrote and how old that is, and no unsafe link (${await seen()})`);
@@ -941,7 +943,7 @@ async function modesAreas() {
   // pictures, plots and folded tables; and the switch, on a window too narrow for every mode
   await go('dynamics'); await page.locator('.cv-two button', { hasText: 'Details' }).click(); await page.waitForTimeout(500);
   const vis = await page.evaluate(() => { const p = document.querySelector('.cvd-page'), im = [...p.querySelectorAll('.cvd-shot img')]; return { src: im.map((i) => i.src.split('/').pop()), n: ['.cvd-pin', '.cvd-big', '.cvd-span', '.cvd-key', '.cvd-stk', '.cvd-dots i', '.cvd-cards > div', '.cvd-chk > div', '.cvd-fold'].map((q) => p.querySelectorAll(q).length).join(), shut: !p.querySelector('.cvd-fold').open, wide: p.scrollWidth - p.clientWidth }; });
-  check(vis.n === '1,1,1,1,1,10,2,2,1' && vis.shut && vis.wide <= 0 && vis.src[0] === 'record-demo.a.png' && !vis.src[1] && !got.includes('never.png'), `details: every kind of block draws, tables stay folded, a clip is still when less motion is asked for, and no picture comes from elsewhere (${JSON.stringify(vis)})`);
+  check(vis.n === '1,1,1,1,1,10,2,2,1' && vis.shut && vis.wide <= 0 && vis.src[0] === 'record-demo.a.png' && vis.src.length === 1 && !got.includes('never.png'), `details: every kind of block draws, tables stay folded, a clip is still when less motion is asked for, and no picture comes from elsewhere (${JSON.stringify(vis)})`);
   await page.locator('.cvd-shot img').first().click(); const play = await page.evaluate(() => document.querySelector('.cvd-shot img').src.split('/').pop()); const cvs = page.locator('.cvd-c canvas').first(); await cvs.scrollIntoViewIfNeeded(); const cb = await cvs.boundingBox(); await page.mouse.move(cb.x + 46 + (cb.width - 58) / 2, cb.y + cb.height / 2); const tip = await page.evaluate(() => document.querySelector('.cvd-tip:not([hidden])')?.textContent || ''); check(play === 'record-demo.b.png' && /^2 s\nCrane {2}−8$/.test(tip), `details: a click plays a clip, and a chart reads out the value under the pointer (${play}, ${JSON.stringify(tip)})`);
   for (const [w, h] of [[1000, 700], [390, 780]]) { await page.setViewportSize({ width: w, height: h }); await go('actuation'); await go('dynamics'); const q = await page.evaluate(() => { const r = document.querySelector('.cv-two').getBoundingClientRect(), m = document.querySelector('.cv-mode[aria-pressed="true"]').getBoundingClientRect(); return [r.left, r.right, r.bottom, m.left, m.right].map(Math.round).concat(innerWidth, innerHeight); }); check(q[0] >= 0 && q[1] <= q[5] && q[2] <= q[6] && q[3] >= -1 && q[4] <= q[5] + 1, `details: the switch and the open mode are in sight at ${w} px (${q})`); }
   await page.setViewportSize({ width: 1280, height: 720 }); await page.locator('.cv-two button', { hasText: '3D' }).click();
@@ -964,6 +966,28 @@ async function clips() {
     const r = await run(), p = r.ok ? JSON.parse(readFileSync(d + '/pics/pics.json', 'utf8')) : {}, z = (n) => { try { return statSync(d + '/pics/' + n).size; } catch { return 0; } };
     check(r.ok && z('drive.webp') > 5 * z('drive.still.webp') && z('drive.still.webp') > 500 && z('sizes.webp') > 500 && z('crane.webp') > 500 && p.sizes.bar.w > 30 && p.sizes.pins[0].x > 50 && p.sizes.pins[0].x < 100, `clips: every shot of the example comes out, the model fills the picture (${r.ok ? JSON.stringify(p.sizes) : r.out.slice(0, 200)})`);
   } finally { rmSync(d, { recursive: true, force: true }); }
+}
+
+// a reload with a mode open comes back to it, and what the mode hid or faded does not become the reader's own view
+async function reloadInMode() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 }, reducedMotion: 'reduce' }), page = await ctx.newPage(), out = [];
+  for (const id of ['structures', 'thermals', 'wiring']) {
+    await page.goto(`http://127.0.0.1:${PORT}/package.json`); await page.goto(`http://127.0.0.1:${PORT}/${DEMO}public`); await page.waitForFunction(() => window.cadview?.modules?.available().length); await page.waitForTimeout(300);
+    const look = () => page.evaluate(() => { const v = window.cadview.viewer; return [v.items.filter((i) => v.shown(i)).length, v.items.filter((i) => i.gh || i.see).length, v.state.axis].join(); }), was = await look(); await page.evaluate((x) => window.cadview.modules.open(x), id); await page.waitForTimeout(900);
+    await page.reload(); await page.waitForFunction((x) => window.cadview?.modules?.current === x && !document.querySelector('.cvm-wait'), id); await page.waitForTimeout(500); await page.evaluate(() => window.cadview.modules.close()); await page.waitForTimeout(200); const now = await look(); out.push([id, was, now, was === now]);
+  }
+  await page.goto(`http://127.0.0.1:${PORT}/package.json`); await page.goto(`http://127.0.0.1:${PORT}/${ROVER}public`); await page.waitForFunction(() => window.cadview?.modules?.current === 'morphology'); await page.waitForTimeout(300); await page.evaluate(() => { const v = window.cadview.viewer; v.items[0].on = false; v.refresh(); v.section({ axis: 'x' }); }); await page.waitForTimeout(700); await page.reload(); await page.waitForFunction(() => window.cadview?.modules?.current === 'morphology'); await page.waitForTimeout(500);
+  const kept = await page.evaluate(() => { const v = window.cadview.viewer; return !v.items[0].on && v.state.axis !== 'off'; }); check(kept, 'address: what you hid and cut yourself in a mode is still so after a reload');
+  const cam = []; for (const id of ['morphology', 'dynamics', 'playback', 'team']) { await page.evaluate(async (x) => { const A = window.cadview, v = A.viewer; await A.modules.open(x); A.modules.stage.clock?.pause(); v.turn(0.5, 0.2); v.zoom(0.8); }, id); await page.waitForTimeout(700); const at = () => page.evaluate(() => { const c = window.cadview.viewer.cam; return [...c.q.toArray(), ...c.target.toArray(), c.dist]; }), x = await at(); await page.reload(); await page.waitForFunction((k) => window.cadview?.modules?.current === k && !document.querySelector('.cvm-wait'), id); await page.waitForTimeout(500); const y = await at(); cam.push([id, x.every((k, i) => Math.abs(k - y[i]) < 1e-2 * (1 + Math.abs(k)))]); }
+  check(cam.every((x) => x[1]), `address: a reload keeps the camera in every mode (${cam.map((x) => x.join(' ')).join(', ')})`);
+  check(out.every((x) => x[3]), `address: a reload in a mode, then closing it, shows the model as before (${out.map((x) => `${x[0]} ${x[1]} ${x[2]}`).join('; ')})`); await ctx.close();
+}
+
+// the browser's Back leaves the page, also after looking at another model; a link to a model opens it
+async function backLeaves() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }), page = await ctx.newPage(), url = `http://127.0.0.1:${PORT}/${ROVER}public`; await page.goto(`http://127.0.0.1:${PORT}/package.json`); await page.goto(url); await page.waitForFunction(() => window.cadview?.modules?.current); await page.waitForTimeout(600);
+  await page.locator('.cv-tabs button', { hasText: 'Two bodies' }).click(); await page.waitForFunction(() => window.cadview.viewer.model.title === 'Two bodies'); await page.waitForTimeout(600); const link = page.url(); await page.goBack(); const left = page.url().endsWith('package.json');
+  await page.goto(link); await page.waitForFunction(() => window.cadview?.viewer?.model); await page.waitForTimeout(400); const t = await page.evaluate(() => window.cadview.viewer.model.title); check(left && t === 'Two bodies', `address: Back leaves the page after another model, and the link opens that model (${left}, ${t})`); await ctx.close();
 }
 
 // a page that loads the viewer by a click, with the pointer left where a menu then appears: the menu stays shut until it moves
@@ -992,7 +1016,7 @@ try {
     await run('live', { width: 2560, height: 1300 }, LIVE, true, { headers: accessHeaders(), expect: up ? 'server' : 'browser' });
     await run('live', { width: 1280, height: 800 }, LIVE, true, { headers: accessHeaders(), expect: up ? 'server' : 'browser' });
   } else if (ONLY === 'explain') await Promise.all(explainChecks());
-  else if (ONLY === 'modes') await Promise.all([clips(), restingPointer(), modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
+  else if (ONLY === 'modes') await Promise.all([clips(), backLeaves(), reloadInMode(), restingPointer(), modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
   else {
   const solo = `http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&sketchpad=${DEAD}`;
   // side by side, each in its own browser context; the timed one alone, after them
@@ -1018,7 +1042,7 @@ try {
     threeDX('3dx page:', solo),
     threeDX('3dx article:', `http://127.0.0.1:${PORT}/article.html`),
   ]);
-  await Promise.all([clips(), restingPointer(), modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
+  await Promise.all([clips(), backLeaves(), reloadInMode(), restingPointer(), modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
   await Promise.all(explainChecks());           // after them: the timed ones above fail when the machine is too busy
   await versionsAndModes();
   }

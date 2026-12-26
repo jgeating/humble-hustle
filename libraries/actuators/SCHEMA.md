@@ -66,6 +66,7 @@ All are optional numbers (null when unpublished); units are in the name; copy th
 | Bearing loads | `load_axial_N`, `load_radial_N`, `load_moment_Nm` |
 | Electrical | `voltage_V` (nominal), `voltage_min_V`, `voltage_max_V`, `I_rated_A`, `I_peak_A`, `I_basis` (rms/peak/dc), `Kt_out_NmA`, `Kt_motor_NmA`, `Kv_rpm_per_V`, `R_ohm`, `L_mH`, `pole_pairs`, `power_rated_W`, `power_peak_W` |
 | Feedback, control | `encoder_motor_bits`, `encoder_out_bits`, `control_rate_kHz`, `comm` (text: CAN, CAN-FD, EtherCAT, RS485…), `brake` (bool) |
+| Built-in driver: field weakening | not a drop field: `field_weakening.json` holds one sourced rule per maker or family, `field_weakening.py` applies it to joints with a built-in driver as `derived.fw` |
 | Environment | `temp_max_C` (winding or case limit), `temp_ambient_max_C`, `ip_rating` (text), `noise_dB` |
 | Commercial | `price_usd`, `price_breaks` ([{"qty", "usd"}]), `moq`, `lead_time_wk`, `warranty_months` |
 
@@ -73,6 +74,14 @@ All are optional numbers (null when unpublished); units are in the name; copy th
 start-stop (repeated, 启停) peak in `T_peak_Nm` and the one-off instantaneous or momentary maximum (瞬时最大) in
 `T_max_Nm`. When the maker prints a single peak without saying which, it goes in `T_peak_Nm` with flag
 `peak_basis_unknown`. A row flagged `T_peak_is_instant...` is kept but left out of peak rankings until fixed.
+
+**Resistance: line to line unless the maker says otherwise (owner 2026-12-26).** In robot motors and joints a resistance printed without
+a basis is nearly always line to line. A drop still files only what the sheet says (`R_basis` `unknown` or missing); the builder then
+sets `R_basis` to `LL` with `R_basis_how` `assumed`, and the page says so. A sheet that says one phase stays `phase`. Two sources that
+state different bases still withhold Km. The ampere behind a torque constant is not covered by this rule: unstated stays unused.
+
+**Torque-speed curve:** `ts_curve`: `[{"V": 48, "kind": "peak|continuous|measured", "points": [[rpm, N·m], ...], "src": 0}]`, at the
+output for a joint, read off the maker's or a tester's chart.
 
 Anything else with a number (thermal resistance, time constants, holding torque, repeatability…)
 goes in `specs_extra`: `[{"key": "thermal_resistance", "value": 1.2, "unit": "K/W", "basis": "...", "src": 0}]`.
@@ -90,7 +99,8 @@ distributor · 1 = RFQ / quote only · 0 = discontinued or no buying route found
 |---|---|---|
 | Peak torque density | T_peak / m [N·m/kg] | the headline actuator number |
 | Cost per peak N·m | price / T_peak [$/N·m] | the owner's cost lens |
-| Output Km | Kt_out / √R (only when both bases are stated) | heat per torque at the output |
+| Output Km | Kt_out / √R (only when the ampere is stated), else speed constant, back-EMF or flux linkage with R (`merit.py`) | heat per torque at the output |
+| `km_ways`, `km_agree`, `km_off` | every separate way to Km the sheet allows, how many agree within 10 % and how many do not (`km_methods.py`) | can the number be trusted |
 | Watts at rated torque | (T_rated / Km_out)² | owner rule: every operating point shows dissipation |
 | Motor-side peak torque | T_peak / ratio | the link below |
 

@@ -12,7 +12,7 @@ from .records import host
 SHOP_HINT = re.compile(r"taobao|tmall|1688|jd\.com|aliexpress|amazon|ebay|shop|store|mall|digikey|mouser|robotshop|"
                        r"seeedstudio|aifitlab|rcdrone|roboticscenter|openelab|ozrobotics|4gltemall|jlcfa|torquemicro|"
                        r"yun88|ichome|rbtx|hooos", re.I)
-DOC = re.compile(r"\.(pdf|xlsx?|zip|step|stp)(\?|$)", re.I)
+DOC = re.compile(r"\.(pdf|xlsx?|zip|step|stp)([?#]|$)", re.I)
 STOP = {"robotics", "robot", "motor", "motors", "technology", "tech", "group", "drive", "shenzhen", "co", "ltd", "inc", "gmbh"}
 
 

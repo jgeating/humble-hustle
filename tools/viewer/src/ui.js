@@ -118,7 +118,7 @@ export function mountApp(host, o = {}) {
   const bar = el('div', { class: 'cv-tools', role: 'toolbar', 'aria-label': 'View tools' });
   const corner = el('div', { class: 'cv-corner' });
   if (ui === 'full') {
-    h1 = el('h1', { text: title || ' ' });
+    h1 = el(host.localName === 'cad-view' ? 'h2' : 'h1', { text: title || ' ' });          // inside a page, the page has the first heading
     tabs = el('div', { class: 'cv-tabs', role: 'group', 'aria-label': 'Model', hidden: true });
     // Versions: a small button; it slides out a strip of thumbnails (small pictures, no models loaded until one is picked)
     ver = btn('v1 ▾', 'Versions: pick one to load it; the view, the section and the hidden parts stay', { class: 'cv-verbtn', 'data-key': 'PageUp / PageDown', 'aria-expanded': 'false', onclick: () => toggleVersions() });
@@ -376,7 +376,7 @@ export function mountApp(host, o = {}) {
   }
   // what presets and modules show and hide is theirs, not a step to undo; and the reader's own view, parts by name, so it can
   // be put back on another version too
-  const settled = (f) => { const x = quietly(f); visHist.last = visNow(); return x; }, saved0 = { now: () => saved.now(), put: (s) => saved.put(s) };
+  const settled = (f) => { const x = quietly(f); visHist.last = visNow(); return x; }, saved0 = { now: () => saved.now(), put: (s) => saved.put(s), numbered: (s) => saved.numbered(s) };
   const explainChanged = () => { areas?.mode(modules?.current || null); if (!B.explain && ui !== 'min') return; const on = modules?.current || presets?.active; B.explain?.firstChild.classList.toggle('on', !!on); drawModes(); saveHash(); post({ event: 'explain', module: modules?.current || null, preset: presets?.active || null }); };
   // Modes: an index entry that lists `modes` shows those modules, in that order, in a bar over the view. A listed one without a study is left out.
   // The one that is open, pressed again, closes to the plain viewer.
@@ -391,7 +391,8 @@ export function mountApp(host, o = {}) {
   // fetched when a mode is first opened: all modes in one ({ id: page }), or a mode's own (`details` in its entry).
   let wantDet = false, details = null, shownDet = null, detBase = ''; const detFiles = new Map();
   function detailsOf(id) {
-    const own = modeList().find((x) => x.id === id)?.details, f = own || verEntry()?.details || entry?.details; if (!id || !f) return null; const u = resolve(f, index?.base);
+    const own = modeList().find((x) => x.id === id)?.details, f = own || verEntry()?.details || entry?.details; if (!id || !f) return null; const u = resolve(f, index?.base); if (new URL(u).origin !== location.origin) return null;          // a page of words and pictures comes from this site only
+   
     if (!detFiles.has(u)) { detFiles.set(u, null); fetch(u, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(`${r.status} ${r.statusText}`); return r.json(); }).then((d) => { detFiles.set(u, asPage(d)); drawModes(); }, (e) => console.warn(`cadview: details ${u}: ${e.message}`)); }
     const d = detFiles.get(u), page = own ? d : d?.[id]; return page ? { page, u } : null;
   }
@@ -404,9 +405,10 @@ export function mountApp(host, o = {}) {
   if (areas) h1.after(areas.box);
   async function openMode(id) { const was = areas?.current; if (modules.current === id) return leave(); if (presets.active) presets.close(); await modules.open(id); if (modules.current === id && areas && areas.current !== was) areas.look(); }
   function drawModes() {
-    drawDetails(); if (!modeBar || !modules) return; const has = modules.available(), list = modeList().map((x) => has.find((m) => m.id === x.id)).filter(Boolean); modeBar.hidden = !list.length; if (!list.length) return;
+    drawDetails(); if (!modeBar || !modules) return; modeBar.querySelector('.cv-notice')?.remove(); const has = modules.available(), list = modeList().map((x) => has.find((m) => m.id === x.id)).filter(Boolean); modeBar.hidden = !list.length; if (!list.length) return;
     modeBar.querySelector('.cv-two')?.remove(); const row = modeBar.firstChild; row.replaceChildren(...list.map((m) => { const b = btn('', m.tip, { class: 'cv-mode', label: modeName(m), 'data-mode': m.id, 'aria-pressed': String(modules.current === m.id), onclick: () => { closeMenus(); openMode(m.id); } }); b.innerHTML = m.icon; b.append(el('span', { text: modeName(m) })); return b; }));
     const on = row.querySelector('[aria-pressed="true"]'); if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;          // a narrow screen: the open mode is in sight
+    const say = verEntry()?.notice || entry?.notice; if (say) modeBar.append(el('span', { class: 'cv-notice', role: 'note', tabindex: '0', text: say, 'data-tip': say }));
     if (!pageOnly(modules.current) && detailsOf(modules.current)) modeBar.append(el('div', { class: 'cv-two', role: 'group', 'aria-label': 'What to show' }, ...[['3D', false, 'The model'], ['Details', true, 'Numbers, reasons and sources, without the 3D']].map(([t, x, tip]) => btn(t, tip, { 'aria-pressed': String(wantDet === x), onclick: () => { wantDet = x; drawModes(); saveHash(); } }))));
   }
   const leave = () => { if (presets?.active) presets.close(); else modules?.close(); };
@@ -422,18 +424,20 @@ export function mountApp(host, o = {}) {
     if (B.explain) B.explain.hidden = !presets.list.length && !modules.available().length && !(o.mode === 'internal');
     drawModes();
     if (areaAsked !== undefined && !asked?.module) { areas?.restore(areaAsked); areaAsked = undefined; }
-    if (asked) { const a = asked; asked = null; if (a.preset) await presets.open(a.preset, { quick: true }); else if (a.module) { await modules?.open(a.module, a.state); if (areaAsked !== undefined) { areas?.restore(areaAsked); areaAsked = undefined; } } }
+    if (asked) { const a = asked; asked = null; if (a.preset) await presets.open(a.preset, { quick: true }); else if (a.module) { const seen = o.hash ? readHash() : null; await modules?.open(a.module, a.state);
+        // a reload or a copied link: seen from where the camera was, also in a mode that sets its own on opening (not one that follows a run by itself)
+        if (seen?.q && modules?.current === a.module && !['ground', 'path', 'chase'].includes(a.state?.stage?.c)) { const { q, t, d, o: par } = seen; quietly(() => v.setState({ ...v.getState(), q, t, d, o: par })); } if (areaAsked !== undefined) { areas?.restore(areaAsked); areaAsked = undefined; } } }
     else if (modeBar && !modeBar.hidden && !modules.current && !presets.active && (verEntry()?.start || entry?.start)) await modules.open(verEntry()?.start || entry.start);
     post({ event: 'explain-ready', presets: presets.list.map(({ id, n, group, say }) => ({ id, n, group, say })), modules: modules?.available().map((m) => m.id) || [] });
   }
   const askedByAddress = () => { const p = new URLSearchParams(o.hash ? location.hash.slice(1) : ''), id = p.get('preset') || o.preset, m = p.get('module') || o.module; let state = null; try { state = p.get('ms') ? JSON.parse(decodeURIComponent(escape(atob(p.get('ms'))))) : null; } catch (e) { /* a cut-off link */ } return id ? { preset: id } : m ? { module: m, state } : null; };
   asked = askedByAddress();
-  if (o.hash) window.addEventListener('hashchange', () => { const a = askedByAddress(); if (a?.preset && a.preset !== presets?.active) presets?.open(a.preset); else if (a?.module && a.module !== modules?.current) modules?.open(a.module, a.state); });
+  if (o.hash) window.addEventListener('hashchange', () => { const w = index && hashModel(); if (w && entry && w !== entry.id && index.models.some((x) => x.id === w)) { show(w); return; } const a = askedByAddress(); if (a?.preset && a.preset !== presets?.active) presets?.open(a.preset); else if (a?.module && a.module !== modules?.current) modules?.open(a.module, a.state); });
   let exRun = 0;
   function drawExplain() {
-    if (!exBox || !v.model) return; exBox.textContent = ''; const mods = modules.available(), run = ++exRun, look = getComputedStyle(view).backgroundColor;
+    if (!exBox || !v.model) return; exBox.textContent = ''; const own = modeList().map((x) => x.id), mods = modules.available().filter((m) => !own.length || own.includes(m.id)), run = ++exRun, look = getComputedStyle(view).backgroundColor;
     if (exFor !== v.model.title + look) { exFor = v.model.title + look; exImg = new Map(); }
-    if (mods.length) exBox.append(el('div', { class: 'cv-exmods' }, ...mods.map((m) => { const b = btn('', m.tip, { class: 'cv-exmod', label: m.name, 'aria-pressed': String(modules.current === m.id), onclick: () => { closeMenus(); if (modules.current === m.id) return leave(); presets.close(); modules.open(m.id); } }); b.innerHTML = m.icon; b.append(el('span', { text: m.name })); return b; })));
+    if (mods.length) exBox.append(el('div', { class: 'cv-exmods' }, ...mods.map((m) => { const b = btn('', m.tip, { class: 'cv-exmod', label: modeName(m), 'aria-pressed': String(modules.current === m.id), onclick: () => { closeMenus(); if (modules.current === m.id) return leave(); presets.close(); modules.open(m.id); } }); b.innerHTML = m.icon; b.append(el('span', { text: modeName(m) })); return b; })));
     const groups = new Map(); for (const p of presets.list) groups.set(p.group || 'Views', [...(groups.get(p.group || 'Views') || []), p]);
     const todo = [];
     for (const [g, ps] of groups) {
@@ -832,7 +836,8 @@ export function mountApp(host, o = {}) {
   function saveHash() {
     if (!o.hash || restoring || !v.model || asked) return; clearTimeout(hashTimer);        // no model yet, or a link not opened yet: nothing of the reader's to keep
     hashTimer = setTimeout(() => {
-      const s = v.getState(), p = new URLSearchParams(location.hash.slice(1));
+      // what an open mode hid, ghosted, cut or posed is the mode's, not the reader's: the link keeps the reader's own
+      let s = v.getState(); if (modules?.current && modules.before) { const b = saved.numbered(modules.before); s = { ...s }; for (const k of modules.mine) s[k] = b[k]; } const p = new URLSearchParams(location.hash.slice(1));
       p.set('view', btoa(JSON.stringify(s)).replace(/=+$/, '')); for (const k of ['preset', 'module', 'ms', 'area', 'details']) p.delete(k); if (areas?.current) p.set('area', areas.state());
       if (presets?.active) { p.delete('view'); p.set('preset', presets.active); }          // a preset's link opens the preset, however far you have turned since
       else if (modules?.current) { p.set('module', modules.current); const ms = modules.state(); if (Object.keys(ms).length) p.set('ms', btoa(unescape(encodeURIComponent(JSON.stringify(ms))))); if (wantDet && shownDet) p.set('details', '1'); }
@@ -943,7 +948,7 @@ export function mountApp(host, o = {}) {
       if (ver) drawVersions(vs, e.v);
       if (tabs) for (const b of tabs.children) press(b, b.dataset.id === m.id);
       if (tabs && h1) { h1.hidden = !tabs.hidden && title === (m.title || m.id); for (const b of tabs.children) b.dataset.tip = b.dataset.id === m.id ? h1.dataset.tip : 'Open ' + b.textContent; }          // the pressed tab already says it
-      if (o.hash && index.models.length > 1 && hashModel() !== m.id) { const p = new URLSearchParams(location.hash.slice(1)); p.set('m', m.id); for (const k of ['view', 'module', 'ms', 'preset']) p.delete(k);      /* the old model's: what is open carries itself over */ location.hash = p.toString(); }
+      if (o.hash && index.models.length > 1 && hashModel() !== m.id) { const p = new URLSearchParams(location.hash.slice(1)); p.set('m', m.id); for (const k of ['view', 'module', 'ms', 'preset']) p.delete(k);      /* the old model's: what is open carries itself over */ try { history.replaceState(history.state, '', '#' + p.toString()); } catch (e) { /* sandboxed frame */ }          /* in place: Back leaves the page, it does not walk through the models */ }
     } catch (x) { if (seq === loadSeq) failed('This model could not be loaded: ' + x.message); }
   }
   function drawVersions(vs, cur) {

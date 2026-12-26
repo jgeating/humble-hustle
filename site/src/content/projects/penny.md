@@ -122,7 +122,7 @@ Between v3 and v4 there was also a [twisted-belt design](/projects/penny/v4-twis
 
 ## Go deeper
 
-- **[Hardware](/projects/penny/hardware/):** the frame, a cutaway of one wheel module, and the full 3-D model to turn around.
+- **[Hardware](/projects/penny/hardware/):** the frame, a cutaway of one wheel module, and the full 3D model to turn around.
 - **[Controls](/projects/penny/controls/):** how a lean becomes motion, what makes it stop, and the live dashboard.
 - **[Electronics](/projects/penny/pcbas/):** the circuit boards, part by part.
 - **Earlier versions:** [v1](/projects/penny/v1/), [v2](/projects/penny/v2/), [v3](/projects/penny/v3/) and the [twisted belt](/projects/penny/v4-twisted-belt/), with what broke and what came next.

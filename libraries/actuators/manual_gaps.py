@@ -4,7 +4,7 @@ Reads data/actuators.json (the built catalog) and writes reviews/manual_gaps.md.
 Per (vendor, series) family it counts rows that:
   km      have a computed Km_out already
   kt_r    have Kt and R but no Km, and why: the Kt current basis (A rms / A peak) is unstated,
-          the basis is stated only as prose the builder does not parse, the R basis is unstated,
+          the basis is stated only as prose the builder does not parse,
           or Kt is motor-side only
   no_kt   lack a torque constant entirely
   no_J    lack any inertia (J_rotor_kgm2, J_out_kgm2, or an inertia specs_extra key)
@@ -43,8 +43,6 @@ def kt_reason(r):
     if kb and kb not in PARSED_KT and kb not in ("motor", "unknown", "out_unknown_current_basis") and (
             PROSE_RMS.search(kb) or PROSE_PEAK.search(kb)):
         return "basis in prose, not normalized"
-    if rb not in ("LL", "phase"):
-        return "R basis unstated"
     if not r.get("Kt_out_NmA"):
         return "Kt motor-side, A rms or A peak unstated"
     return "Kt current basis unstated"

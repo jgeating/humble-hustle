@@ -64,7 +64,7 @@ if (typeof customElements !== 'undefined' && !customElements.get('cad-view')) {
       const o = options((k) => this.getAttribute(k));
       if (o.src) o.src = new URL(o.src, document.baseURI).href;
       // in an article the wheel scrolls (Ctrl or pinch zooms), and a model over 15 MB waits for a click before it downloads
-      this.app = mountApp(this, { ...modeOf(o, false), ui: o.ui || 'min', wheel: o.wheel || 'ctrl', maxMB: o.maxMB ?? 15 });
+      this.app = mountApp(this, { ...modeOf(o, false), hash: flag(this.getAttribute('hash')), ui: o.ui || 'min', wheel: o.wheel || 'ctrl', maxMB: o.maxMB ?? 15 });
     }
   });
 }

@@ -24,6 +24,14 @@ Set up 2026-12-15 by the owner: "a library management agent where we can central
 | Arms | reach, payload, image | grab everything; repeatability, mass, axes |
 | Actuators (later) | mass, torque, ratio | diameter, rated and peak torque, image |
 
+**Motors, actuators and hub motors: the seven that count, in this order (owner, 2026-12-26).** 1 basic specs, 2 picture, 3 Km, 4 Km and
+inertia, 5 price and where to buy, 6 torque-speed curve, 7 datasheet and anything else. Counted in [`common/metrics.py`](common/metrics.py),
+shown on the dashboard and the overview pages; pick research from the top of the list.
+
+**Km (owner, 2026-12-26).** A resistance with no stated basis is line to line; the page marks it as assumed ([`actuators/SCHEMA.md`](actuators/SCHEMA.md)).
+Every Km carries how many separate ways lead to it and how many of them agree ([`actuators/km_methods.py`](actuators/km_methods.py)); the totals
+are `km_methods` in `dashboard/data.json`. Report both after a round, and look first at products whose ways disagree.
+
 - **Price is its own category everywhere** and never blocks other work.
 - **Plots show everything.** Unchecked points are ringed red, never hidden. Checked = a second website agrees (T4), a reviewer listed it in a spot-check file's `checked` list, or the section's own kg/m check passed; and no open conflict, implausible or check flag.
 - Definitions live in one place: [`common/levels.py`](common/levels.py). The explorers and the dashboard both read them.

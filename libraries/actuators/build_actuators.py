@@ -22,6 +22,8 @@ from common.countries import codes  # noqa: E402
 import lineage  # noqa: E402
 import links  # noqa: E402
 import estimate  # noqa: E402
+import merit  # noqa: E402  (Km, inertia, figures of merit, owner 2026-12-25)
+import km_methods  # noqa: E402  (how many ways lead to Km, owner 2026-12-26)
 import coverage  # noqa: E402
 import motors as motorlib  # noqa: E402
 import explorer_data  # noqa: E402
@@ -29,6 +31,7 @@ import gear_class  # noqa: E402
 import direct  # noqa: E402  (1:1 -> motors, owner 2026-12-18)
 import motor_dims  # noqa: E402  (frameless dimensions, drawings, CAD)
 import drive_meta  # noqa: E402
+import field_weakening  # noqa: E402  (can the built-in driver do it, owner 2026-12-25)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> repository root
@@ -53,7 +56,7 @@ NUM_FIELDS = ["ratio", "voltage_V", "voltage_min_V", "voltage_max_V", "OD_mm", "
               "I_rated_A", "I_peak_A", "Kt_out_NmA", "Kt_motor_NmA", "Kv_rpm_per_V", "R_ohm", "L_mH", "pole_pairs",
               "power_rated_W", "power_peak_W", "encoder_motor_bits", "encoder_out_bits", "control_rate_kHz",
               "temp_max_C", "temp_ambient_max_C", "noise_dB", "price_usd", "moq", "lead_time_wk", "warranty_months"]
-TEXT_FIELDS = ["integration", "I_basis", "comm", "ip_rating", "brake", "hollow", "Kt_basis", "R_basis", "vendor_local", "country",
+TEXT_FIELDS = ["integration", "ts_curve", "I_basis", "comm", "ip_rating", "brake", "hollow", "Kt_basis", "R_basis", "vendor_local", "country",
                "price_route", "price_date", "price_orig", "price_currency_orig", "buy", "qty", "notes"]
 # plausible ranges: a value outside is flagged "implausible:<field>" for review, never changed (unit slips)
 PLAUSIBLE = {"R_ohm": (0.005, 60), "L_mH": (0.001, 100), "Kv_rpm_per_V": (0.05, 2000), "J_out_kgm2": (1e-7, 5),
@@ -96,13 +99,14 @@ def clean(rec_in, drop):
     if not r.get("name") or not r.get("vendor"):
         return None, ["missing name or vendor"]
     r["id"] = slug(r.get("id") or f"{r['vendor']}_{r['name']}")
+    stated = bool(r.get("gear"))
     g = (r.get("gear") or "other").lower().replace("-", "_").replace(" ", "_")
     g = {"harmonic": "strain_wave", "strainwave": "strain_wave", "qdd": "planetary",
          "direct_drive": "direct", "dd": "direct"}.get(g, g)
     if g not in GEARS:
         probs.append(f"gear '{g}' -> other")
         g = "other"
-    r["gear"] = g
+    r["gear"] = g if stated else None   # a drop that only fills other fields says nothing about the gear (2026-12-25)
     if r.get("price_usd") is None and num(r.get("price_orig")) and (r.get("price_currency_orig") or "").upper() in ("CNY", "RMB"):
         r["price_usd"] = round(num(r["price_orig"]) / CNY_PER_USD, 2)
         r.setdefault("flags", []).append("price_converted_cny")
@@ -165,7 +169,7 @@ def derive(r):
             r["flags"] = sorted(set(r["flags"] + ["basis_conflict: Km_out withheld until a maker sheet settles it"]))
     # Only a stated current basis gives Km (2026-12-14 review: "out_unknown_current_basis" and
     # "output_unverified" start with "out" and were silently treated as A peak).
-    if kt and R and rb in ("LL", "phase") and kb in ("out_Arms", "out_Apk"):
+    if kt and R and rb in ("LL", "phase") and kb in ("out_Arms", "out_Apk") and not merit.doubted(r):
         # Kt per A rms with R line-line in star: P = 1.5 R_LL I_rms^2 ... keep it simple and stated:
         # Km_out = Kt / sqrt(k R_LL), k = 1.5 for A_rms, 0.75 for A_pk (sinusoidal, star, R line-line).
         R_ll = R if rb == "LL" else 2 * R
@@ -176,6 +180,10 @@ def derive(r):
             d["Km_motor_side"] = round(km / n, 4)
         if tr:
             d["W_at_rated"] = round((tr / km) ** 2, 1)
+    if n and n > 1:
+        merit.attach_actuator(r, d)   # Km, inertia at the output, figures of merit (2026-12-25)
+    elif not n:
+        merit.at_unknown_ratio(r, d)
     d["n_fields"] = sum(r.get(f) is not None for f in NUM_FIELDS) + len(r.get("specs_extra") or [])
     d["sourceability"] = sourceability(r)
     gear_class.attach(r, d)  # planetary 1 / 2+ stage, strain-wave, ... (owner 2026-12-16)
@@ -186,6 +194,8 @@ def derive(r):
 
 def merge(base, new):
     """Fold a duplicate record into base (common/records.merge); Kt and R bases conflict when both stated."""
+    if base.get("gear") in (None, "other") and new.get("gear") not in (None, "other") and "gear" not in (base.get("supersedes") or {}):
+        base["gear"] = new["gear"]   # "other" says nothing, so a named gear wins whichever drop came first
     rec.merge(base, new, NUM_FIELDS, TEXT_FIELDS, COMMERCIAL, AGREE, basis_fields=("Kt_basis", "R_basis"))
 
 
@@ -277,8 +287,16 @@ def build(check=False):
             merge(by_id[keep], by_id[dbl])
             by_id[dbl]["id"] = None
     acts = [r for r in acts if r["id"] and r["id"] not in same["not_an_actuator"]]
+    for r in acts:
+        r["gear"] = r.get("gear") or "other"
+        if r["gear"] == "direct" and not direct.is_direct(r):
+            r["gear"] = "other"   # a ratio above 1:1 is geared, whatever the label says
     motors = motors_compact()
+    for r in acts + motors:
+        merit.default_basis(r)   # an unstated resistance is line to line (owner 2026-12-26)
     base_fill = direct.fill_base(motors, drops)   # corrections and fills for the motor base (2026-12-24)
+    for m in motors:
+        merit.attach_motor(m)
     direct.tq_notes(motors)
     acts, d11 = direct.split(acts)  # a motor is 1:1, an actuator is > 1:1 (owner 2026-12-18)
     link_motors(acts, motors)
@@ -290,7 +308,12 @@ def build(check=False):
         r["agree"] = sorted(r.get("agree", []))
     acts.sort(key=lambda r: (r["vendor"].lower(), r.get("T_peak_Nm") or 0))
     links.attach(acts)  # product page, maker shop vs distributors, driver flag
+    field_weakening.attach(acts)  # can the built-in driver do it (owner 2026-12-25)
+    for r in acts:
+        km_methods.attach(r, r["derived"].get("Km_out"))   # how many ways to Km, and do they agree (owner 2026-12-26)
     est = estimate.attach(acts)  # estimated Km etc., kept apart in r['est']
+    for r in acts:
+        merit.drop_bad_estimates(r)
     json.dump([{"id": r["id"], "images": r["images"]} for r in d11 if r.get("images")],   # photos.py: 1:1 records leave actuators.json
               open(os.path.join(OUT, "motor_images.json"), "w"), ensure_ascii=False, indent=0)
     pl.attach_photos(HERE, acts + d11)  # larger and more product photos (owner 2026-12-16; common/tools/photos.py)
@@ -306,9 +329,16 @@ def build(check=False):
     motor_dims.correct(motors)
     dims, dp = motor_dims.attach(motors)   # frameless dimensions, drawings, CAD links (owner 2026-12-23)
     problems += dp
-    progress.attach("motors", moved, direct.merged_ledger(files.load("motors"), files.load("actuators")))   # after the CAD links are on
     progress.attach("motors", base)
+    for m in motors:
+        merit.attach_motor(m)
+    for m in motors:
+        if km_methods.settle(m):
+            merit.attach_motor(m)
+        km_methods.attach(m, m.get("Km"))
+        km_methods.check_mark(m)
     motor_est = motorlib.attach_estimates(motors)
+    progress.attach("motors", moved, direct.merged_ledger(files.load("motors"), files.load("actuators")))   # after the CAD links are on
     n_thumb = direct.retag_thumbs(os.path.join(EXPLORER, "thumbs.json"),
                                   {**{r["id"]: m["id"] for r, m in zip([x for x in d11 if x["id"] not in dup], moved)}, **dict.fromkeys(dup)})
     lin = lineage.attach(acts, drops)
@@ -325,7 +355,8 @@ def build(check=False):
             "n_vendors": len({r["vendor"] for r in acts}), "n_motors": len(motors),
             "split": {"rule": "motor = gear ratio 1:1; actuator = gear ratio > 1 (owner 2026-12-18)", "moved_to_motors": len(moved),
                       "already_in_motor_base": dup, "thumbs_moved": n_thumb},
-            "lineage": lin, "clone_candidates": cands, "estimates": est, "motor_estimates": motor_est, "motor_dims": dims, "coverage": coverage.summarize(drops),
+            "lineage": lin, "clone_candidates": cands, "estimates": est, "motor_estimates": motor_est, "motor_dims": dims,
+            "km_methods": km_methods.summary(acts, lambda r: r["derived"].get("Km_out")), "km_methods_motors": km_methods.summary(motors, lambda m: m.get("Km")), "coverage": coverage.summarize(drops),
             "drops": [{"drop": d.get("drop"), "kind": d.get("kind", "records"), "path": d["path"],
                        "n": len(d.get("records", [])) or len(d.get("links", [])) + len(d.get("vendors", [])),
                        "author": d.get("author"), "date": d.get("date"),

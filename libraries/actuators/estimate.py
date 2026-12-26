@@ -74,8 +74,9 @@ def km_route_k(r):
     R_ll = 2 * R if rb == "phase" else R
     km = 60 / (2 * math.pi * kv) / math.sqrt(R_ll)
     # validated 2026-11-26 against CubeMars' own Km (26 rows): median ratio 1.00, range 0.42-1.05
-    err = 25 if rb in ("LL", "phase") else 35  # unknown R basis: LL assumed, phase would be 29 % lower
-    how = f"from Kv {kv:.4g} rpm/V and R {R:.4g} Ω ({'line-line' if rb == 'LL' else 'phase ×2' if rb == 'phase' else 'basis unstated, taken as line-line'}); {kvnote}; Km = 9.55 / (Kv √R_LL)"
+    said = r.get("R_basis_how") != "assumed"
+    err = 25 if said else 35  # unknown R basis: LL assumed, phase would be 29 % lower
+    how = f"from Kv {kv:.4g} rpm/V and R {R:.4g} Ω ({'phase ×2' if rb == 'phase' else 'line-line' if said else 'basis unstated, taken as line-line'}); {kvnote}; Km = 9.55 / (Kv √R_LL)"
     return km, how, err
 
 

@@ -24,7 +24,7 @@ import sys
 from . import records as rec, levels, flag_text, progress, privacy, renown
 
 COMMON = os.path.dirname(os.path.abspath(__file__))
-VIEWER = ("scatter.js", "scatter.css", "gallery.js", "gallery.css", "mobile.css", "mobile.js", "role.js")  # copied beside every library page; common/explorer/ is the truth
+VIEWER = ("scatter.js", "scatter.css", "gallery.js", "gallery.css", "mobile.css", "mobile.js", "role.js", "limits.js")  # copied beside every library page; common/explorer/ is the truth
 
 
 def clean_base(raw, drop, num_fields, required, id_parts, fx=None, price=None):

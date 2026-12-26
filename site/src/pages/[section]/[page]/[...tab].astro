@@ -4,6 +4,7 @@ import { getEntry, render } from 'astro:content';
 import Shell from '../../../layouts/Page.astro';
 import { SECTIONS, REPO, url, pageUrl } from '../../../nav';
 import Comments from '../../../../shell/Comments.astro';
+import Tool from '../../../components/Tool.astro';
 import { COMMENTS, withComments } from '../../../comments';
 
 export function getStaticPaths() {
@@ -20,7 +21,8 @@ const Content = entry ? (await render(entry)).Content : null;
 ---
 <Shell title={`${t.slug ? name + ' · ' : ''}${p.title}`} description={p.blurb} section={s.slug} page={p.slug}
   pageName={p.heading ?? p.title} heading={p.bare ? undefined : p.title} crumb={[{ href: url(s.slug + '/'), title: s.title }]} tabs={p.bare ? [] : tabs} embed={t.embed ? url(t.embed) : undefined}>
-  {t.comments ? <Comments endpoint={COMMENTS.endpoint} sitekey={COMMENTS.sitekey} page={pageUrl(s.slug, p.slug).replace(/^.*?(\/[^/]+\/[^/]+\/)$/, '$1')} />
+  {s.slug === 'projects' && !t.tool && <i class="framed" hidden></i>}
+  {t.tool ? <Tool src={t.tool} title={p.title} /> : t.comments ? <Comments endpoint={COMMENTS.endpoint} sitekey={COMMENTS.sitekey} page={pageUrl(s.slug, p.slug).replace(/^.*?(\/[^/]+\/[^/]+\/)$/, '$1')} />
   : t.soon ? <p class="placeholder">Coming soon.</p> : <>
   {t.md && entry?.data.status && <p class="placeholder">{entry.data.status}</p>}
   {Content ? <article class="prose">{t.under && <h2 class="page-name">{name}</h2>}<Content /></article> : <p class="muted">This page has no content yet.</p>}</>}

@@ -30,7 +30,7 @@
 .cv-chip, .cv-full .cv-tools { display: flex; align-items: center; gap: 2px; padding: 3px; background: var(--cv-panel); border: 1px solid var(--cv-line); border-radius: 10px; box-shadow: 0 2px 10px rgb(0 0 0 / .1); pointer-events: auto; }
 .cv-chip { gap: 6px; max-width: 100%; box-sizing: border-box; }
 .cv-chip, .cv-full .cv-tools { height: 38px; box-sizing: border-box; }
-.cv-chip h1 { font-size: 13.5px; font-weight: 620; margin: 0 4px 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 40px; flex: 0 1 auto; }
+.cv-chip :is(h1, h2) { font-size: 13.5px; font-weight: 620; margin: 0 4px 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 40px; flex: 0 1 auto; }
 .cv-chip button { flex: none; } .cv-chip .cv-verbtn { flex: 0 1 auto; min-width: 84px; }
 .cv-chip.cv-natural { position: absolute; width: max-content; max-width: none; } .cv-natural .cv-tabs { flex-wrap: nowrap; }
 .cv-chip.cv-rows { flex-wrap: wrap; height: auto; row-gap: 2px; } .cv-rows .cv-tabs { order: 9; flex: 1 0 100%; }
@@ -400,3 +400,7 @@
 .cv-tight .cv-area { max-width: 110px; }
 @media (max-width: 1500px) { .cv .cv-mode { padding: 0 9px; gap: 5px; font-size: 13px; } }
 @media (max-width: 480px) { .cv .cv-ib.cv-defview { display: none; } }      /* it is in the View menu too */
+
+/* a warning about the whole model, in sight in every mode (index entry `notice`) */
+.cv-notice { box-sizing: border-box; flex: 0 100000 auto; min-width: 150px; align-self: center; margin: 0 6px 0 12px; padding: 4px 10px; border-radius: 7px; font-size: 12.5px; line-height: 1.25; font-weight: 560; color: var(--cv-warn); background: color-mix(in srgb, var(--cv-warn) 13%, transparent); }
+@media (max-width: 760px) { .cv-modes:has(.cv-notice) { flex-wrap: wrap; } .cv-modes:has(.cv-notice) .cv-modelist { flex: 1 1 100%; } .cv-notice { flex: 1 1 100%; margin: 5px 0 0; } }

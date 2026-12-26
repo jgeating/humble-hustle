@@ -1,0 +1,38 @@
+{
+ "overview": {
+  "line": "An electric platform you stand on and steer by shifting your weight. All four wheels steer and drive, so it goes any way without turning first.",
+  "numbers": [
+   { "l": "Size", "v": "625 × 625 mm" },
+   { "l": "Standing height", "v": "about 177 mm" },
+   { "l": "Weight", "v": "about 33 kg", "tip": "Estimated from the CAD model. Not weighed yet." },
+   { "l": "Motors", "v": "8, no gears or belts" },
+   { "l": "Fastest ride so far", "v": "6.7 m/s", "tip": "15 mph, from wheel speed" }
+  ],
+  "open": ["Experimental: it can throw its rider. Not a product, a kit or a safe design to copy.", "The power board is designed but not built; the model shows it already.", "On long, hard rides the motor controllers get hot and hold back power.", "On its two livelier settings, rider and board can rock together."],
+  "sure": "Riding since December 18; sizes from the CAD model", "date": "2026-12-22",
+  "links": [{ "t": "The full story", "href": "/projects/penny/" }, { "t": "Hardware", "href": "/projects/penny/hardware/" }]
+ },
+ "corner": {
+  "line": "Two flat, ring-shaped motors and no gears: the upper one turns the whole wheel to steer it, the other sits inside the wheel and drives it.",
+  "numbers": [
+   { "l": "Motor torque, each", "v": "4 N·m, 12 at peak", "tip": "The maker's figures" },
+   { "l": "Tire", "v": "156 mm, air-filled" },
+   { "l": "Steering", "v": "turns without limit", "tip": "A slip ring carries power and data through the steering axis, so no cable twists" }
+  ],
+  "open": ["The model shows the next motor controller and a quieter fan. Neither is fitted yet."],
+  "sure": "From the CAD model", "date": "2026-12-22", "links": [{ "t": "Taken apart, piece by piece", "href": "/projects/penny/hardware/" }]
+ },
+ "power": {
+  "line": "A 24-cell battery at one side and the control board at the other. The board reads your feet 500 times a second and commands all eight motors.",
+  "numbers": [{ "l": "Battery", "v": "24 cells, 10 Ah" }, { "l": "Voltage", "v": "36 to 50.4 V" }, { "l": "Load cells under your feet", "v": "8" }],
+  "sure": "Control board running the robot", "date": "2026-12-22", "open": ["A new power board will feed the motors and soak up braking energy. It is designed, not built."],
+  "links": [{ "t": "The electronics", "href": "/projects/penny/pcbas/" }]
+ },
+ "shape": {
+  "say": "Low enough to step onto, and as wide as it is long.",
+  "facts": [["Size", "625", "mm square"], ["Deck", "177", "mm high"], ["Weight", "33", "kg, estimated"], ["Wheels", "4", ""]],
+  "sizes": [{ "a": [-312, -350, 0], "b": [312, -350, 0], "t": "625 mm" }, { "a": [360, -225, 0], "b": [360, 225, 0], "t": "450 mm between wheels" }],
+  "beside": [{ "n": "Person, 1.75 m", "kind": "person", "height": 1750, "at": [-150, 750, 0], "top": 1800 }],
+  "look": [0.8, -1.2, 0.6]
+ }
+}
