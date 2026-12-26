@@ -1,0 +1,78 @@
+---
+owner: firmware
+status: draft
+last_reviewed: 2026-12-22
+sources:
+  - control-board firmware log on a ride-on robot, 2026-12-09 to 2026-12-22
+  - ST community thread "STM32G474RB - can't debug program over 64 kB" and RM0440, read 2026-12-22 (not yet seen on our own hardware)
+---
+
+# Firmware: gotchas
+
+Traps and their workaround. Delete an entry once the trap is gone.
+
+## Default serial buffers are smaller than a packet
+
+**Symptom:** a serial link between two boards passes nothing, or only short messages; no error anywhere.
+**Cause:** the core's default buffers were 40 bytes out and 64 in, smaller than one packet, and the non-blocking send drops what does not fit.
+**Workaround:** set each buffer above the largest packet and check it at start-up.
+
+## A USB "connected?" check sleeps 10 ms
+
+**Symptom:** the loop period grows by 10 ms whenever a line that only asks whether USB serial is open runs.
+**Cause:** on the STM32 Arduino core that test waits 10 ms each call.
+**Workaround:** keep it out of the loop; time any library call before it goes in.
+
+## A full JSON buffer loses every field
+
+**Symptom:** a status message arrives as `null`, not shortened.
+**Cause:** the JSON library ran out of room and wrote nothing at all.
+**Workaround:** size the buffer for the whole packet with margin, and report its fill level.
+
+## The Wi-Fi library splits large UDP payloads
+
+**Symptom:** the host can parse none of the telemetry packets.
+**Cause:** the ESP32 UDP class cuts a payload over 1460 bytes into two packets.
+**Workaround:** send on a plain socket, or keep each datagram under 1460 bytes.
+
+## Unsigned time subtraction underflows
+
+**Symptom:** a "time since" test fails in bursts; only some passes of a loop are logged.
+**Cause:** one stamp was 1 ms ahead of the other, so the unsigned difference wrapped to a huge number.
+**Workaround:** use a signed difference, or make sure the later stamp really is later.
+
+## A release action behind a short-circuit never runs
+
+**Symptom:** a hold that should clear stays set.
+**Cause:** the releasing call was the right-hand side of `a || release()`, and `a` was true.
+**Workaround:** call actions as their own statements; keep `||` and `&&` for tests with no side effects.
+
+## A compile-time stamp goes stale
+
+**Symptom:** after a flash, the firmware still reports the old build time.
+**Cause:** the stamp is the compile time of one file, and that file was not rebuilt.
+**Workaround:** report the image hash and the git commit instead.
+
+## A GUI loader waits for a click
+
+**Symptom:** an unattended flash never finishes.
+**Cause:** the graphical loader waits for a person.
+**Workaround:** use the command-line loader.
+
+## Two installs of the build tool
+
+**Symptom:** the build hangs.
+**Cause:** two copies of the build tool (for example two PlatformIO cores) on one machine; each reinstalls the other's tools.
+**Workaround:** use one, and call it by its full path.
+
+## Serial port picked by first match
+
+**Symptom:** a script talks to the wrong device.
+**Cause:** it took the first serial port it found.
+**Workaround:** pick the port by its USB vendor and product ID.
+
+## STM32G4 dual-bank flash has a hole in the middle
+
+**Symptom:** on an STM32G474 or G473 with less than the largest flash, a program over half the flash builds, then will not load or debug.
+**Cause:** as delivered the flash is in dual-bank mode, and bank 2 starts at 0x08040000 whatever the flash size. On a 128 kB part bank 1 ends at 0x0800FFFF, so a program linked as one block runs into the gap.
+**Workaround:** clear the DBANK option bit for one bank, or give the linker a region per bank. Not yet seen on our own hardware: from ST's reply in [its community thread](https://community.st.com/t5/stm32cubeide-for-visual-studio/stm32g474rb-can-t-debug-program-over-64-kb/td-p/857653) and the dual-bank memory map in RM0440.

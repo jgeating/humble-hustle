@@ -11,17 +11,6 @@ sources:
 
 Traps and their workaround. Delete an entry once the trap is gone.
 
-## Wireless flash bricks the MCU
-
-**Symptom:** a firmware update over a Wi-Fi bridge stalls; the MCU no longer boots.
-**Cause:** the bridge erased flash first and has no control of BOOT0 / NRST, so a stalled transfer cannot be retried from the bootloader.
-**Workaround:** flash over USB DFU: `dfu-util -a 0 -s 0x08000000:leave -D firmware.bin` (alt 0 is internal flash; never alt 1). Recovery: hold BOOT, tap RESET, release BOOT, then DFU. Ask for a USB cable rather than fall back to wireless.
-
-## Cheap SWD probes
-
-**Symptom:** a clone ST-Link never connects.
-**Workaround:** USB DFU for flashing; put a STDC14 header on the board so a genuine probe plugs straight in.
-
 ## moteus fault 41 on a cogging change
 
 **Symptom:** the drive faults with code 41 when the cogging-compensation scale is raised.
