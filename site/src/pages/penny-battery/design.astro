@@ -28,7 +28,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
   <p class="lead">A swap-in battery for <a href="/projects/penny/">Penny</a>, a robot you stand on. The builder makes one wrapped cell block with leads, the way custom “naked” packs are normally built. A 3D-printed box does the rest: sealing, button, charge gauge, wire guides and mounting. <b>This is a proposal for the builder to change. Nothing has been built, and the calculated numbers are not measured.</b></p>
 
   <div class="top">
-    <a href={url('penny-battery/')}><img src="/projects/battery/exploded.webp" alt="The battery pulled apart, seen from the rear: lid, printed covers, cells, box, electronics, button, charge gauge and hand knobs" width="1365" height="1623" /></a>
+    <a href={url('penny-battery/')}><img src="/projects/battery/exploded.webp" alt="The battery pulled apart, seen from the front: lid, printed covers, cells, box, electronics, button, charge gauge and hand knobs" width="1365" height="1623" /></a>
     <div>
       <div class="tiles">
         <div><b>12S3P</b><span>36 Tenpower 50XG cells</span></div>
@@ -109,8 +109,8 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
       <table>
         <tr><th>Discharge and braking</th><td>Same path through the BMS: ±125 A continuous, ±200 A peak. Logged braking has pushed about {Math.round(-d.regen)} A back into the battery for a moment</td></tr>
         <tr><th>Charger</th><td>50.4 V, 7.5 A for a standard charge</td></tr>
-        <tr><th>Charge level</th><td>BMS estimate over CAN or Bluetooth. The lid gauge gives a quick reading at rest</td></tr>
-        <tr><th>Main fuse</th><td>None in this version. The first draft had a 200 A fuse; it was taken out to simplify the build. That leaves the BMS as the only thing that stops a short, and a dead short is about 1,600 A by calculation. <b>What do you normally do, and would you put one back?</b></td></tr>
+        <tr><th>Charge level</th><td>BMS estimate over CAN or Bluetooth. The front gauge gives a quick reading at rest</td></tr>
+        <tr><th>Main fuse</th><td>None in this version. The first draft had a 200 A fuse; it was taken out to simplify the build. That leaves only the BMS to stop a short outside the battery, and its transistors can fail stuck on. It sits in the minus lead, so nothing stops a short inside, from the plus lead to the cells. A dead short is about 1,600 A by calculation. <b>What do you normally do, and would you put one back?</b></td></tr>
       </table>
     </section>
   </div>
