@@ -20,7 +20,7 @@
 const C = (k) => (r) => r.calc && r.calc[k];
 const AL = { "6061": "#3b7be0", "6063": "#14a596", "6061/6063 (either)": "#8b5cf6", other: "#ea7f1c", "not stated": "#9aa4a0" };
 const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
+const n = (v, u = "") => v == null ? "–" : (Math.abs(v) >= 1000 ? Math.round(v) : +(+v).toPrecision(3)).toLocaleString("en-US", { maximumFractionDigits: 12 }) + (u ? " " + u : "");
 let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
 const KIND = { section_drawing: "supplier's section drawing", section_photo: "supplier's photo of the section", product: "supplier's photo" };
 const ph = (r) => { const h = TH && TH.by_id[r.id]; return h ? { src: TH.img[h], label: (KIND[(TH.kind || {})[h]] || KIND.product) + ", not to scale" } : null; };
@@ -82,6 +82,7 @@ window.CFG = {
 </script>
 <script src="linked.js"></script>
 <script src="role.js"></script>
+<script src="limits.js"></script>
 <script src="scatter.js"></script>
 <script src="gallery.js"></script>
 <script src="mobile.js"></script>

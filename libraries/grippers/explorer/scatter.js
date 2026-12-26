@@ -15,7 +15,7 @@
 "use strict";
 // a cached older page may not load role.js yet: fall back to the best known first
 window.ROLE = window.ROLE || { now: "explore", label: "Best known first", what: "best known", score: (r) => r.fame || 0, order: (a, b) => (b.fame || 0) - (a.fame || 0), mix: (rows, then = () => 0) => rows.slice().sort((a, b) => (b.fame || 0) - (a.fame || 0) || then(a, b)) };
-const S = { rows: [], meta: {}, p: 0, x: null, y: null, lx: false, ly: false, off: null, q: "", sel: null, hov: null, pts: [], td: null, touch: false, g: 0, rt: null, fam: null, sm: "each", strow: [], stsel: null, ck: "", stn: 120, st0: 0, foff: new Set(), aoff: (window.CFG && CFG.also || []).map(() => new Set()) };
+const S = { rows: [], meta: {}, p: 0, x: null, y: null, lx: false, ly: false, off: null, q: "", sel: null, hov: null, pts: [], td: null, touch: false, g: 0, rt: null, fam: null, sm: "each", strow: [], stsel: null, ck: "", stn: 120, st0: 0, foff: new Set(), lim: [], aoff: (window.CFG && CFG.also || []).map(() => new Set()) };
 const PAL = ["#3b7be0", "#14a596", "#8b5cf6", "#ea7f1c", "#db3f86", "#c08a0c", "#5b8a3c", "#d0453a", "#2aa3c9"];
 const ROUTES = { card: ["Card checkout", "#23955a"], distributor: ["Distributor", "#3b7be0"], quote: ["Quote only", "#c08a0c"],
   bom: ["DIY parts list", "#8b5cf6"], forum: ["Forum price", "#6b7672"], discontinued: ["Discontinued", "#d0453a"], none: ["No route found", "#9aa4a0"] };
@@ -49,7 +49,8 @@ function coHTML(r) { const c = CO(r); if (!c) return ""; const f = coFacts(c);
 // A few dozen records shown by their picture, best known makers first, one per maker before a second, none overlapping. "All",
 // a search or any filter shows every record as a point; zooming in makes room for more pictures.
 const PICKS = 36, NUDGE = 9, _IM = new Map();
-const filtered = () => { const o = OFF0(); return !!(S.q || S.cat.size !== o.size || [...S.cat].some((g) => !o.has(g)) || (S.g !== 0 && S.off.size) || S.foff.size || S.aoff.some((s) => s.size) || S.rt || S.ck || S.fam); };
+const LIM = window.LIMITS || null; // the "Add filter" rows (limits.js); a cached older page may not load it yet
+const filtered = () => { const o = OFF0(); return !!(S.q || S.cat.size !== o.size || [...S.cat].some((g) => !o.has(g)) || (S.g !== 0 && S.off.size) || S.foff.size || S.aoff.some((s) => s.size) || S.rt || S.ck || S.fam || (LIM && LIM.on(S.lim))); };
 const thumbOf = (r) => (typeof TH !== "undefined" && TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] || null : null); // TH: the page's thumbs.json
 const picking = () => !!CFG.picks && !S.all && !filtered() && S.rows.some(thumbOf);
 const pickR = (W) => (W < 480 ? 18 : W < 760 ? 22 : 26);
@@ -226,7 +227,9 @@ const doubtsOf = (r) => r.doubts || (r.flags || []).filter((x) => !/^(converted_
 const doubtsHTML = (r) => { const d = doubtsOf(r); return d.length ? `<details><summary>Doubts (${d.length})</summary><ul class="doubts">${d.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></details>` : ""; };
 // how sure a record is, in words (tier T4: two independent websites agree)
 const sureText = (r) => r.tier === "T4" ? "two independent sources agree" : "not yet confirmed by a second source";
-const fieldName = (k) => { const own = CFG.fields[k]; if (own) return own[0] + (own[1] ? ", " + own[1] : "");
+const _NAMES = { J_in_kgm2: "Input inertia, kg·m²", J_out_kgm2: "Output inertia, kg·m²", J_rotor_kgm2: "Rotor inertia, kg·m²", speed_in_rated_rpm: "Rated input speed, rpm", speed_in_max_rpm: "Max input speed, rpm", speed_out_max_rpm: "Max output speed, rpm",
+  life_h: "Service life, h", load_moment_Nm: "Moment load, N·m", temp_min_C: "Lowest temperature, °C", temp_max_C: "Highest temperature, °C", T_max_Nm: "Momentary max torque, N·m", ip_rating: "IP rating" }; // codes whose words alone would not read well
+const fieldName = (k) => { const own = CFG.fields[k]; if (own) return own[0] + (own[1] ? ", " + own[1] : ""); if (_NAMES[k]) return _NAMES[k];
   let u = "", w = k.split("_"); if (/_kg_m$/.test(k)) { u = "kg/m"; w = w.slice(0, -2); } else if (/_usd_m$/.test(k)) { u = "USD/m"; w = w.slice(0, -2); } else if (w.length > 1 && _UNIT[w.at(-1)]) u = _UNIT[w.pop()];
   const t = w.join(" ").replace(/\bdof\b/i, "axes").replace(/\btcp\b/i, "tool").replace(/\borig\b/, "as listed"); return t[0].toUpperCase() + t.slice(1) + (u ? ", " + u : ""); };
 function setPreset(i) { const p = CFG.presets[i]; S.p = i; [, S.x, S.y, S.lx, S.ly] = p; }
@@ -239,14 +242,14 @@ function route() {
 }
 function visible() {
   const q = S.q.toLowerCase();
-  return S.rows.filter((r) => !S.off.has(gv(r)) && (S.g === 0 || !S.cat.has(String(CFG.group.get(r) ?? "unknown"))) && (!CFG.facet || !S.foff.has(String(CFG.facet.get(r) ?? "unknown"))) && S.aoff.every((s, i) => !s.size || !s.has(String(CFG.also[i].get(r) ?? "unknown"))) && (!S.rt || (CFG.buy(r) || {}).route === S.rt) && (!S.fam || CFG.family(r) === S.fam) && (!S.ck || (S.ck === "no") === (r.checked === false)) && (!q || `${r.vendor || r.supplier} ${r.name} ${r.part_number || ""}`.toLowerCase().includes(q)));
+  return S.rows.filter((r) => !S.off.has(gv(r)) && (S.g === 0 || !S.cat.has(String(CFG.group.get(r) ?? "unknown"))) && (!CFG.facet || !S.foff.has(String(CFG.facet.get(r) ?? "unknown"))) && S.aoff.every((s, i) => !s.size || !s.has(String(CFG.also[i].get(r) ?? "unknown"))) && (!S.rt || (CFG.buy(r) || {}).route === S.rt) && (!S.fam || CFG.family(r) === S.fam) && (!S.ck || (S.ck === "no") === (r.checked === false)) && (!LIM || LIM.pass(S.lim, r, val)) && (!q || `${r.vendor || r.supplier} ${r.name} ${r.part_number || ""}`.toLowerCase().includes(q)));
 }
 const _OPEN = _UI.open || (_UI.open = { facet: 1, view: 1, buy: 1, group: 1 });
 const _bar = (w) => `<div class="sbbar"><span class="muted"></span><button type="button" class="tg" data-all="${w}">Show all</button><button type="button" class="tg" data-all="${w}" data-none="1">Hide all</button></div>`; // every checkbox group: all on, or all off, in one click
 const _sec = (k, title, body, badge = "") => `<details data-k="${k}"${_OPEN[k] ? " open" : ""}><summary>${esc(title)}${badge ? ` <em>${badge}</em>` : ""}</summary>${body}</details>`;
 const _n = (v) => (typeof v === "number" ? v.toLocaleString("en-US") : v ?? "");
 const _pre = (attr, items) => `<div class="pre">${items.map(([v, label, n, on]) => `<button data-${attr}="${esc(v)}" class="${on ? "on" : ""}" aria-pressed="${!!on}"><span>${label}</span><span>${_n(n)}</span></button>`).join("")}</div>`;
-(CFG.also || []).forEach((f, i) => (_OPEN["also" + i] ??= 1));
+(CFG.also || []).forEach((f, i) => (_OPEN["also" + i] ??= 1)); _OPEN.lim ??= 1;
 const _fset = (w) => (w === "f" ? S.foff : S.aoff[+w.slice(1)]);
 function rail() {
   const opts = (sel) => Object.entries(CFG.fields).map(([k, f]) => `<option value="${k}"${k === sel ? " selected" : ""}>${esc(f[0])}${f[1] ? " [" + esc(f[1]) + "]" : ""} (${S.cnt[k]})</option>`).join("");
@@ -257,7 +260,8 @@ function rail() {
     return _sec(key, f.label, `${_bar(w)}<div class="cks">${fk.map((g) => `<label class="ck"><input type="checkbox" data-f="${esc(g)}" data-w="${w}"${off.has(g) ? "" : " checked"}><span>${esc(g)}</span><span>${_n(fc[g])}</span></label>`).join("")}</div>`, off.size ? `${fk.length - off.size} of ${fk.length}` : ""); };
   const facet = (CFG.facet ? ticks1(CFG.facet, "facet", "f", S.foff) : "") + (CFG.also || []).map((f, i) => (f.label === G().label ? "" : ticks1(f, "also" + i, "a" + i, S.aoff[i]))).join("");
   const nNo = S.rows.filter((r) => r.checked === false).length, nYes = S.rows.filter((r) => r.checked === true).length;
-  const off0 = OFF0(), active = !!(S.q || S.cat.size !== off0.size || [...S.cat].some((g) => !off0.has(g)) || (S.g !== 0 && S.off.size) || S.foff.size || S.aoff.some((s) => s.size) || S.rt || S.ck || S.fam);
+  const off0 = OFF0(), active = !!(S.q || S.cat.size !== off0.size || [...S.cat].some((g) => !off0.has(g)) || (S.g !== 0 && S.off.size) || S.foff.size || S.aoff.some((s) => s.size) || S.rt || S.ck || S.fam || S.lim.length);
+  const lo = { opts: opts(null), name: (k) => F(k)[0], unit: (k) => F(k)[1], missing: (k) => S.rows.length - S.cnt[k] }; // "Add filter" (limits.js)
   let buy = ""; const byBuy = G() === BUYG; // coloured by it, this one list carries the colours: its choice outlives the colour
   if (CFG.buy) { const n = {}; S.rows.forEach((r) => { const k = (CFG.buy(r) || {}).route || "none"; n[k] = (n[k] || 0) + 1; });
     buy = _sec("buy", "How to buy", _pre("r", [["", "Any", S.rows.length, !S.rt], ...Object.keys(ROUTES).filter((k) => n[k]).map((k) => [k, (byBuy ? `<i class="dot" style="background:${ROUTES[k][1]}"></i>` : "") + ROUTES[k][0], n[k], S.rt === k])]), S.rt ? "1" : ""); }
@@ -266,6 +270,7 @@ function rail() {
     ${facet}${_sec("view", "View", _pre("p", CFG.presets.map((p, i) => [i, esc(p[0]), "", i === S.p])))}
     ${_sec("axes", "Axes", `<label>Y <select id="ys">${opts(S.y)}</select><button id="lyb" class="${S.ly ? "on" : ""}" aria-pressed="${S.ly}">log</button></label>
       <label>X <select id="xs">${opts(S.x)}</select><button id="lxb" class="${S.lx ? "on" : ""}" aria-pressed="${S.lx}">log</button></label>`)}
+    ${LIM ? _sec("lim", "Filters", LIM.html(S.lim, lo), LIM.on(S.lim) || " ") : ""}
     ${buy}
     ${GS().length > 1 ? _sec("colour", "Colour by", `<div class="seg">${GS().map((g, i) => `<button data-c="${i}" class="${i === S.g ? "on" : ""}" aria-pressed="${i === S.g}">${esc(g.label)}</button>`).join("")}</div>`) : ""}
     ${byBuy ? "" : _sec("group", G().label, `${_bar("g")}<div class="cks">${groups.map((g) => `<label class="ck"><input type="checkbox" data-g="${esc(g)}"${S.off.has(g) ? "" : " checked"}><span><i class="dot" style="background:${col(g)}"></i>${esc(g)}</span><span>${_n(cnt[g])}</span></label>`).join("")}</div>`, S.off.size ? `${groups.length - S.off.size} of ${groups.length}` : "")}
@@ -276,6 +281,7 @@ function rail() {
   const kl = R.querySelector("[data-key]"); if (kl) kl.onclick = (e) => { e.stopPropagation(); const b = document.querySelector(".keyb"); b && b.click(); };
   R.querySelectorAll("details").forEach((d) => (d.ontoggle = () => { _OPEN[d.dataset.k] = d.open ? 1 : 0; _saveUI(); }));
   $("q").oninput = (e) => { S.q = e.target.value; draw(); };
+  LIM && LIM.bind(R, S.lim, { ...lo, redo, live: () => { const e = R.querySelector('[data-k="lim"] summary em'); if (e) e.textContent = LIM.on(S.lim) || ""; draw(); } });
   $("ys").onchange = (e) => { S.y = e.target.value; draw(); }; $("xs").onchange = (e) => { S.x = e.target.value; draw(); };
   $("lyb").onclick = () => { S.ly = !S.ly; redo(); }; $("lxb").onclick = () => { S.lx = !S.lx; redo(); };
   R.querySelectorAll("[data-p]").forEach((b) => (b.onclick = () => { setPreset(+b.dataset.p); redo(); }));
@@ -286,7 +292,7 @@ function rail() {
   R.querySelectorAll("[data-all]").forEach((b) => (b.onclick = () => { const w = b.dataset.all, f = w !== "g", set = f ? _fset(w) : S.off, all = [...R.querySelectorAll(f ? `[data-f][data-w="${w}"]` : "[data-g]")].map((x) => x.dataset[f ? "f" : "g"]); all.forEach((g) => (b.dataset.none ? set.add(g) : set.delete(g))); redo(); }));
   R.querySelectorAll("[data-g]").forEach((b) => (b.onchange = () => { const g = b.dataset.g; b.checked ? S.off.delete(g) : S.off.add(g); redo(); }));
   R.querySelectorAll("[data-f]").forEach((b) => (b.onchange = () => { const g = b.dataset.f, set = _fset(b.dataset.w); b.checked ? set.delete(g) : set.add(g); redo(); }));
-  $("reset") && ($("reset").onclick = () => { S.zoom = null; S.q = ""; S.cat = OFF0(); S.off = _offFor(); S.foff.clear(); S.aoff.forEach((s) => s.clear()); S.rt = null; S.ck = ""; S.fam = null; redo(); });
+  $("reset") && ($("reset").onclick = () => { S.zoom = null; S.q = ""; S.cat = OFF0(); S.off = _offFor(); S.foff.clear(); S.aoff.forEach((s) => s.clear()); S.rt = null; S.ck = ""; S.fam = null; S.lim = []; redo(); });
 }
 const axn = (k) => { const t = F(k)[0].split(",")[0]; return /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t; }; // a field name inside a sentence
 function scale(vals, log, a, b) {
@@ -395,7 +401,7 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
   S.strow = fams ? [...by.values()] : rs; const old = el.querySelector(".sl"), keep = old ? old.scrollLeft : 0;
   const at = S.strow.indexOf(S.sel); if (S.st0 >= S.strow.length) S.st0 = 0; // only a window of cards is built: the picked one and its neighbours, never thousands
   if (at >= 0 && S.sel !== S.stsel && (at < S.st0 || at >= S.st0 + S.stn)) { S.st0 = Math.max(0, at - 40); S.stn = 120; }
-  el.innerHTML = `<div class="sh"><b>${fams ? _n(by.size) + (by.size === 1 ? " family" : " families") : _n(rs.length) + " " + esc(rs.length === 1 ? (CFG.noun || "records").replace(/s$/, "") : CFG.noun || "records")}${S.rt ? " · " + ROUTES[S.rt][0].toLowerCase() : ""}</b>${CFG.family ? `<span class="seg"><button data-sm="each" class="${S.sm === "each" || S.fam ? "on" : ""}">Each</button><button data-sm="fam" class="${fams ? "on" : ""}">Families</button></span>` : ""}
+  el.innerHTML = `<div class="sh"><b>${fams ? _n(by.size) + (by.size === 1 ? " family" : " families") : _n(rs.length) + " " + esc(rs.length === 1 ? (CFG.noun || "records").replace(/(x)es$|s$/, "$1") : CFG.noun || "records")}${S.rt ? " · " + ROUTES[S.rt][0].toLowerCase() : ""}</b>${CFG.family ? `<span class="seg"><button data-sm="each" class="${S.sm === "each" || S.fam ? "on" : ""}">Each</button><button data-sm="fam" class="${fams ? "on" : ""}">Families</button></span>` : ""}
     ${S.fam ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}${known ? `<span class="seg" title="Order of the cards"><button data-sx="" class="${kn ? "on" : ""}">${ROLE.label}</button><button data-sx="1" class="${kn ? "" : "on"}">By ${esc(F(S.x)[0].toLowerCase())}</button></span>` : `<span title="in order of ${esc(F(S.x)[0])}">by ${esc(F(S.x)[0])}<i class="sw"> · swipe</i></span>`}</div>
     <div class="sl">${S.strow.slice(S.st0, S.st0 + S.stn).map((x, j, _, i = S.st0 + j) => fams ? `<button class="sc" data-k="${i}" data-r="${x[0]._i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
       : `<button class="sc${x === S.sel ? " on" : ""}${x.checked === false ? " unck" : ""}" data-k="${i}" data-r="${x._i}">${CFG.card(x)}${buyHTML(x)}${window.linkedTip ? linkedTip(x.id) : ""}${x.checked === false ? `<span class="ckl"><i></i>Not checked yet</span>` : ""}</button>`).join("")}</div>`;

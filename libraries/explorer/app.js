@@ -104,6 +104,7 @@ function route() {
   S.sel = null; S.sort = null; render();
 }
 
+const LIM = window.LIMITS || null; // the "Add filter" rows (limits.js); a cached older page may not load it yet
 const inRange = (v, r) => !r || ((r[0] == null || (v != null && v >= r[0])) && (r[1] == null || (v != null && v <= r[1])));
 function axes() {
   const v = V[S.tab], P = T().presets[Math.max(v.p, 0)];
@@ -118,7 +119,7 @@ const TRI = { yes: true, no: false, unk: null };
 const ROWS = new Map();
 function rows(skip) {
   const v = V[S.tab], { xk, yk } = axes(), h = HIDE[S.tab];
-  const key = [S.tab, skip, v.q, [...v.types].join("|"), v.minSrc, v.focus, v.hasKm, v.drv, v.hol, v.enc, v.cad, S.useEst, xk, yk, JSON.stringify(v.rng),
+  const key = [S.tab, skip, v.q, [...v.types].join("|"), v.minSrc, v.focus, v.hasKm, v.drv, v.fw, v.hol, v.enc, v.cad, S.useEst, xk, yk, JSON.stringify(v.rng), JSON.stringify(v.lim),
     Object.entries(h).map(([k, s]) => k + ":" + [...s].join("|")).join("/"), T().data().length].join("¦");
   let out = ROWS.get(key);
   if (!out) { if (ROWS.size > 40) ROWS.clear(); ROWS.set(key, (out = rowsNow(skip))); }
@@ -128,10 +129,10 @@ function rowsNow(skip) {
   const v = V[S.tab], t = T(), F = t.F, q = v.q.trim().toLowerCase(), { xk, yk } = axes();
   const ranged = (r) => [xk, yk].every((k) => !v.rng[k] || inRange(F[k][2](r), v.rng[k]));
   return t.data().filter((r) => { const d = r.derived, ty = t.type.key(r);
-    return !hiddenOut(r, skip) && ranged(r) && (!q || `${r.vendor} ${r.name} ${r.vendor_local || ""} ${r.series || ""}`.toLowerCase().includes(q))
+    return !hiddenOut(r, skip) && ranged(r) && (!LIM || LIM.pass(v.lim, r, (o, k) => F[k][2](o))) && (!q || `${r.vendor} ${r.name} ${r.vendor_local || ""} ${r.series || ""}`.toLowerCase().includes(q))
       && (v.types.has(ty) || !t.type.all.includes(ty)) && d.sourceability >= v.minSrc && (!v.focus || d.in_focus)
       && (!v.hasKm || F[t.kmKey][2](r) != null)
-      && (v.drv === "any" || TRI[v.drv] === (d.driver ?? null)) && (v.hol === "any" || TRI[v.hol] === (d.hollow ?? null)) && (v.cad === "any" || (v.cad === "file" ? d.cad === "open" || d.cad === "ask" : v.cad === "some" ? !!d.cad : d.cad === v.cad))
+      && (v.drv === "any" || TRI[v.drv] === (d.driver ?? null)) && (v.fw === "any" || !isAct(r) || (v.fw === "unk" ? d.driver === true && d.fw == null : TRI[v.fw] === (d.fw ?? null))) && (v.hol === "any" || TRI[v.hol] === (d.hollow ?? null)) && (v.cad === "any" || (v.cad === "file" ? d.cad === "open" || d.cad === "ask" : v.cad === "some" ? !!d.cad : d.cad === v.cad))
       && (!isAct(r) || v.enc === "any" || TRI[v.enc] === (d.enc2 ?? null)); });
 }
 
@@ -146,6 +147,7 @@ function catOf(r) { // [legend label, colour], same categories on both tabs wher
   if (c === "hol") { const x = HOL[String(d.hollow ?? null)]; return [x[0], cssv(x[1] ? "--" + x[1] : "--none")]; }
   if (c === "enc") { const x = encOf(r); return [x[0], cssv(x[1] ? "--" + x[1] : "--none")]; }
   if (c === "drv") { const x = drvOf(r); return [x[0], cssv(x[1] ? "--" + x[1] : "--none")]; }
+  if (c === "fw") { const x = fwOf(r); return [x[0], cssv(x[1] ? "--" + x[1] : d.driver ? "--none" : "--line")]; }
   if (c === "tier") { const [l, col] = t.evidence(r); return [l, cssv(col)]; }
   if (c === "made") return r.made_in ? [madeKey(r), pal("m:" + madeKey(r))] : ["Unknown", cssv("--none")];
   if (c === "clone") { const g = t.clone(r); return g ? [g[0], pal(g[1])] : [S.tab === "motors" ? "?" : "No known twin", cssv("--line")]; }
@@ -305,7 +307,7 @@ function applyThr() { // dim points failing the colour-bar threshold; returns ho
 // ---------- table (columns per tab in TAB.cols; one renderer) ----------
 const SPECIAL = {
   name: (r) => r.vendor + " " + r.name, type: (r) => T().type.key(r), src: (r) => r.derived.sourceability, made: (r) => (r.made_in ? madeKey(r) : null),
-  drv: (r) => (r.derived.driver == null ? 0.5 : +r.derived.driver), enc: (r) => (r.derived.enc2 == null ? 0.5 : +r.derived.enc2), hol: (r) => (r.derived.hollow ? r.derived.bore_any_mm || 1 : r.derived.hollow === false ? 0 : -1),
+  drv: (r) => (r.derived.driver == null ? 0.5 : +r.derived.driver), enc: (r) => (r.derived.enc2 == null ? 0.5 : +r.derived.enc2), fw: (r) => (r.derived.fw == null ? (r.derived.driver ? 0.5 : -1) : +r.derived.fw), hol: (r) => (r.derived.hollow ? r.derived.bore_any_mm || 1 : r.derived.hollow === false ? 0 : -1),
 };
 const colVal = (r, k) => (SPECIAL[k] ? SPECIAL[k](r) : FT()[k] ? FT()[k][2](r) : r[k]);
 const isNumCol = (k) => !!FT()[k];
@@ -317,6 +319,7 @@ function cellHTML(r, k) {
   if (k === "hol") { const x = holOf(r); return `<td title="${x[2]}"><span class="pill ${x[1]}">${r.derived.hollow ? (r.derived.bore_any_mm ? "Ø" + fmt(r.derived.bore_any_mm) : "✓") : r.derived.hollow === false ? "—" : "?"}</span></td>`; }
   if (k === "enc") { const x = encOf(r); return `<td title="${x[2]}"><span class="pill ${x[1]}">${r.derived.enc2 ? "✓" : r.derived.enc2 === false ? "—" : "?"}</span></td>`; }
   if (k === "drv") { const x = drvOf(r); return `<td title="${x[2]}"><span class="pill ${x[1]}">${x[0] === "Driver" ? "✓" : x[0] === "No driver" ? "—" : "?"}</span></td>`; }
+  if (k === "fw") { const x = fwOf(r); return `<td title="${esc(x[2])}">${r.derived.driver ? `<span class="pill ${x[1]}">${r.derived.fw ? "✓" : r.derived.fw === false ? "—" : "?"}</span>` : ""}</td>`; }
   if (k === "src") { const s = r.derived.sourceability; return `<td title="${BUY_TIP[s]}"><span class="pill ${BUY_CLS[s]}">${BUY[s]}</span></td>`; }
   const v = colVal(r, k);
   if (isNumCol(k)) { const e = isEst(r, k); return `<td class="n${e ? " est" : ""}"${e ? ` title="${esc(r.est[k].how)}"` : ""}>${v == null ? "—" : (e ? "≈" : "") + fmt(v)}</td>`; }

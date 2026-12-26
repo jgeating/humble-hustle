@@ -3,6 +3,8 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-25 **Any number of filters on any number** (owner, in chat): "Add filter" in the filter pane of every parts library with a chart limits any published number (at most, at least, between), whether or not the chart plots it. A record that doesn't state the number is hidden, and the filter says how many that is. Chart, gallery and table all follow it.
+- 2026-12-25 **Actuators say whether the built-in driver can do field weakening** (owner, in chat): yes, no or not stated, each answer with its source, as a filter, a colour and a table column.
 - 2026-12-25 **A 3D tab on Robot arm and on Penny** (owner, in chat): the 3-D viewer with all its modes is a tab of its own beside the story and the other pages, full height under the page's tabs. For the arm it replaces the owner's private hub page: one page, and signed in he also has sketching, notes and every version there. The public one shows the current design only. A new kind of tab, `tool` in nav.ts; the gate opens every one and each of its modes.
 - 2026-12-23 **/p620/ is public but unlisted** (owner, in chat: "a public but not listed site on the humble hustle domain"): set-up page for friends he invites to his workstation. No menu entry, search engine or sitemap, and nothing secret on it.
 - 2026-12-24 **The supplier list shows company logos** (owner, 2026-12-21: pictures everywhere, logos for vendors): each company's own icon, best known first; no logo shows its initial.

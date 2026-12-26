@@ -30,6 +30,7 @@ import gear_class  # noqa: E402
 import direct  # noqa: E402  (1:1 -> motors, owner 2026-12-18)
 import motor_dims  # noqa: E402  (frameless dimensions, drawings, CAD)
 import drive_meta  # noqa: E402
+import field_weakening  # noqa: E402  (can the built-in driver do it, owner 2026-12-25)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> repository root
@@ -302,6 +303,7 @@ def build(check=False):
         r["agree"] = sorted(r.get("agree", []))
     acts.sort(key=lambda r: (r["vendor"].lower(), r.get("T_peak_Nm") or 0))
     links.attach(acts)  # product page, maker shop vs distributors, driver flag
+    field_weakening.attach(acts)  # can the built-in driver do it (owner 2026-12-25)
     est = estimate.attach(acts)  # estimated Km etc., kept apart in r['est']
     for r in acts:
         merit.drop_bad_estimates(r)

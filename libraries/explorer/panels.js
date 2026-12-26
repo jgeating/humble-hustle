@@ -32,14 +32,14 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
    <div><h2>${esc(r.name)}</h2><div class="sub">${esc(r.vendor)}${r.vendor_local ? " · " + esc(r.vendor_local) : ""}${r.made_in ? " · made in " + esc(madeKey(r)) : r.country ? " · " + esc(r.country) : ""}</div></div>
    <div class="pills"><span class="pill"${r.class_basis ? ` title="${esc(r.class_basis)}"` : ""}><span class="dot" style="background:var(${t.type.col(ty)})"></span>${esc(t.type.txt(ty))}${r.ratio ? " " + fmt(r.ratio) + ":1" : ""}</span>
      <span class="pill ${BUY_CLS[d.sourceability]}" title="${BUY_TIP[d.sourceability]}">${BUY[d.sourceability]}</span>
-     <span class="pill ${drvOf(r)[1]}" title="${drvOf(r)[2]}">${drvOf(r)[0]}</span><span class="pill ${holOf(r)[1]}" title="${holOf(r)[2]}">${holOf(r)[0]}</span>${isAct(r) ? `<span class="pill ${encOf(r)[1]}" title="${encOf(r)[2]}">${encOf(r)[0]}</span>` : ""}
+     <span class="pill ${drvOf(r)[1]}" title="${drvOf(r)[2]}">${drvOf(r)[0]}</span>${isAct(r) && d.driver ? `<span class="pill ${fwOf(r)[1]}" title="${esc((r.fw && r.fw.note) || fwOf(r)[2])}">${fwOf(r)[0]}</span>` : ""}<span class="pill ${holOf(r)[1]}" title="${holOf(r)[2]}">${holOf(r)[0]}</span>${isAct(r) ? `<span class="pill ${encOf(r)[1]}" title="${encOf(r)[2]}">${encOf(r)[0]}</span>` : ""}
      <span class="pill ${r.tier === "T4" ? "good" : "warn"}" title="${r.tier === "T4" ? "Two independent sources agree on its main numbers" : "Its numbers have not been matched against a second, independent source"}">${r.tier === "T4" ? "Two sources agree" : "Single source"}</span>
      ${isMotor(r) ? `<span class="pill ${evc.slice(2)}" title="${esc((r.km_check || {}).badge || "")}">Km ${esc(evl)}</span>` : ""}
      ${rel.length ? `<span class="pill" title="clone / white-label / shared parts">${rel.length} related</span>` : ""}</div>
    <div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>
    ${part ? `<p class="hint" id="dLoad">Loading links, sources and specs…</p>` : ""}${goBtn(L.product, PK[L.product_kind] || "Product page")}
    ${isMotor(r) ? dimsHTML(r) : ""}${buyHTML(r)}${window.linkedHTML ? linkedHTML(r.id) : ""}${window.progressHTML ? progressHTML(r) : ""}${coHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
-   <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${textSpecs(r)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>
+   <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${fwRow(r)}${textSpecs(r)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>
    ${flags.length ? `<details><summary>Doubts <span class="pill ${flags.some((f) => /conflict|mismatch/.test(f)) ? "bad" : "warn"}">${flags.length}</span></summary><div class="pills">${flags.map((f) => `<span class="pill ${/conflict|mismatch/.test(f) ? "bad" : "warn"}">${esc(flagText(f, F))}</span>`).join("")}</div></details>` : ""}
    <details><summary>Datasheets and sources <span class="muted">${srcList(r).length}</span></summary><div>${srcList(r).map((s) => `<div class="shop">${link(s.url, s.title || s.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}<span class="muted">${esc(s.kind || "")}</span></div>`).join("")}</div></details>
    ${isMotor(r) ? `<button class="go" id="dBuild" title="motor + gearbox → predicted actuator">Build an actuator with this motor</button>` : ""}`;
@@ -53,6 +53,8 @@ function tqHTML(r) { // owner rule: every motor next to the nearest TQ ILM
   return `<details open><summary>Next to TQ <span class="pill ${q.beats ? "good" : ""}">${q.beats ? "beats best" : "nearest OD"}</span></summary><div>
     <div class="rel tq" data-mid="${o ? esc(o.id) : ""}">${o ? thumb(o) : ""}<div>${esc(q.name)}<br><span class="muted">${esc((q.note || "").replace(/FoM1/g, "thermal FOM"))}</span></div></div></div></details>`;
 }
+const fwRow = (r) => { const d = r.derived; if (!isAct(r) || !d.driver) return ""; const w = r.fw; // the answer, the reason and where it stands
+  return `<dt>Field weakening</dt><dd>${d.fw == null ? "not stated" : d.fw ? "yes" : "no"}${w ? `<br><small class="muted">${esc(w.note)}</small> ${link(w.url, "Source ↗")}` : ""}</dd>`; };
 function textSpecs(r) { // non-plotted facts: bases, comms, IP, extra numbers, price breaks
   const bd = r.backdrivable == null ? null : (r.backdrivable ? "yes" : "no") + (r.backdrivable_cond ? ` (maker: “${r.backdrivable_cond}”)` : "");
   const t = [["Gear class", r.class_basis], ["Efficiency is", r.efficiency_cond], ["Backdrive torque is", r.T_backdrive_cond], ["Backdrivable", bd], ["Kt basis", r.Kt_basis], ["R basis", r.R_basis], ["Current basis", r.I_basis], ["Comms", r.comm], ["IP rating", r.ip_rating], ["Brake", r.brake == null ? null : r.brake ? "yes" : "no"],

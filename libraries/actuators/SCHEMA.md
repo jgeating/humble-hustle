@@ -66,6 +66,7 @@ All are optional numbers (null when unpublished); units are in the name; copy th
 | Bearing loads | `load_axial_N`, `load_radial_N`, `load_moment_Nm` |
 | Electrical | `voltage_V` (nominal), `voltage_min_V`, `voltage_max_V`, `I_rated_A`, `I_peak_A`, `I_basis` (rms/peak/dc), `Kt_out_NmA`, `Kt_motor_NmA`, `Kv_rpm_per_V`, `R_ohm`, `L_mH`, `pole_pairs`, `power_rated_W`, `power_peak_W` |
 | Feedback, control | `encoder_motor_bits`, `encoder_out_bits`, `control_rate_kHz`, `comm` (text: CAN, CAN-FD, EtherCAT, RS485…), `brake` (bool) |
+| Built-in driver: field weakening | not a drop field: `field_weakening.json` holds one sourced rule per maker or family, `field_weakening.py` applies it to joints with a built-in driver as `derived.fw` |
 | Environment | `temp_max_C` (winding or case limit), `temp_ambient_max_C`, `ip_rating` (text), `noise_dB` |
 | Commercial | `price_usd`, `price_breaks` ([{"qty", "usd"}]), `moq`, `lead_time_wk`, `warranty_months` |
 

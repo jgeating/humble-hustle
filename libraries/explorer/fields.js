@@ -44,6 +44,9 @@ const DRV = { true: ["Driver", "good", "motor driver built in"], false: ["No dri
 const drvOf = (r) => DRV[String(r.derived.driver ?? null)];
 const HOL = { true: ["Hollow", "good", "through-bore"], false: ["Solid", "warn", "no through-bore"], null: ["Bore ?", "", "not stated"] };
 const ENC = { true: ["2nd encoder", "good", "output-side encoder besides the motor one"], false: ["Motor encoder only", "warn", "no output-side encoder listed"], null: ["Encoder ?", "", "not stated"] };
+// can the built-in driver do field weakening (owner 2026-12-25; rules with their sources in actuators/field_weakening.json)
+const FW = { true: ["Field weakening", "good", "the built-in driver can do field weakening"], false: ["No field weakening", "warn", "the built-in driver cannot do field weakening"], null: ["Field weakening ?", "", "the maker does not say whether the built-in driver can do field weakening"] };
+const fwOf = (r) => (r.derived.driver ? FW[String(r.derived.fw ?? null)] : ["No driver, or not stated", "", "only joints with a built-in motor driver have an answer"]);
 const encOf = (r) => ENC[String(r.derived.enc2 ?? null)];
 const holOf = (r) => { const x = HOL[String(r.derived.hollow ?? null)]; return r.derived.hollow && r.derived.bore_any_mm ? [`Hollow Ø${fmt(r.derived.bore_any_mm)}`, x[1], x[2]] : x; };
 const madeKey = (r) => { const m = r.made_in || "", cc = (m.match(/\b(CN|US|DE|KR|JP|CA|SK|BY|CH|TW)\b/) || [""])[0]; const at = m.split(/[,;(/]| and /)[0].trim(); return at + (cc && cc !== at ? ", " + cc : ""); };
@@ -101,10 +104,10 @@ const TAB = {
     F: AF, data: () => S.A, kmKey: "Km_out", noun: "actuators",
     type: { label: "Gear", key: (r) => r.derived.class, col: (k) => CLASS_COL[k] || "--none", txt: (k) => CLASS_TXT[k] || k, all: Object.keys(CLASS_COL) },
     presets: [["Torque · mass", "mass_g", "T_peak_Nm", 1, 1], ["Cost · density", "Tpk_per_kg", "usd_per_Nm", 1, 1], ["Torque · size", "OD_mm", "T_peak_Nm", 0, 1], ["Km · mass", "mass_g", "Km_out", 1, 1], ["Dynamics · thermal FOM", "FoM1", "KmJ", 1, 1], ["Km · inertia", "J_at_out", "Km_out", 1, 1], ["Price · torque", "T_peak_Nm", "price_usd", 1, 1]],
-    cats: [["type", "Gear type"], ["src", "How to buy"], ["drv", "Motor driver"], ["hol", "Hollow bore"], ["enc", "Second encoder"], ["tier", "Evidence"], ["country", "Brand country"], ["made", "Made in"], ["clone", "Clone group"]],
+    cats: [["type", "Gear type"], ["src", "How to buy"], ["drv", "Motor driver"], ["fw", "Field weakening"], ["hol", "Hollow bore"], ["enc", "Second encoder"], ["tier", "Evidence"], ["country", "Brand country"], ["made", "Made in"], ["clone", "Clone group"]],
     evidence: (r) => r.tier === "T4" ? ["Two sources agree", "--good"] : ["Single source", "--warn"],
     clone: (r) => r.lineage_group ? [groupName(r.lineage_group), "g:" + r.lineage_group] : null,
-    cols: ["img", "name", "type", "ratio", "OD_mm", "mass_g", "T_peak_Nm", "Tpk_per_kg", "price_usd", "usd_per_Nm", "Km_out", "FoM1", "KmJ", "src", "drv", "hol", "enc", "n_fields", "made"],
+    cols: ["img", "name", "type", "ratio", "OD_mm", "mass_g", "T_peak_Nm", "Tpk_per_kg", "price_usd", "usd_per_Nm", "Km_out", "FoM1", "KmJ", "src", "drv", "fw", "hol", "enc", "n_fields", "made"],
     tiles: [["T_peak_Nm", 1], ["price_usd", 1], ["mass_g"], ["OD_mm"], ["Tpk_per_kg"], ["usd_per_Nm"], ["Km_motor"], ["Km_out"], ["W_at_rated"], ["FoM1"], ["KmJ"]],
     size: "Ø40–130, 1–200 N·m only", hint: "hides anything wider, narrower, stronger or weaker",
   },
@@ -121,7 +124,7 @@ const TAB = {
   },
 };
 const COL_LABEL = { ratio: "N", OD_mm: "Ø mm", L_mm: "L mm", mass_g: "g", T_peak_Nm: "Peak N·m", T_rated_Nm: "Rated N·m", Tpk_per_kg: "N·m/kg", price_usd: "USD",
-  usd_per_Nm: "$/N·m", Km_out: "Km out", Km: "Km", Km_per_kg: "Km/kg", FoM1: "Thermal", KmJ: "Km²/J", n_fields: "Specs", src: "Buy", drv: "Driver", hol: "Bore", enc: "2nd enc", made: "Made in", name: "Model" };
+  usd_per_Nm: "$/N·m", Km_out: "Km out", Km: "Km", Km_per_kg: "Km/kg", FoM1: "Thermal", KmJ: "Km²/J", n_fields: "Specs", src: "Buy", drv: "Driver", fw: "Field weak.", hol: "Bore", enc: "2nd enc", made: "Made in", name: "Model" };
 // lookups by id / group, built once after load (were a scan of every row per call: O(n²) when colouring by clone group)
 const GN = new Map();
 const groupName = (g) => { if (!GN.size) S.A.forEach((x) => x.lineage_group && (GN.get(x.lineage_group) || GN.set(x.lineage_group, new Set()).get(x.lineage_group)).add(x.vendor));
@@ -135,7 +138,7 @@ const GROUPS = {
   motors: [["vendor", "Vendor", (r) => r.vendor], ["type", "Topology", (r) => TOPO_TXT[r.derived.class] || r.derived.class], ["made", "Made in", (r) => (r.made_in ? madeKey(r) : "Unknown")],
     ["country", "Country", (r) => r.country || "?"], ["clone", "Category", (r) => (r.category ? r.category.replace(/ \(.*\)$/, "") : "?")], ["form", "Form factor", (r) => r.form_factor || "?"]],
 };
-const vDefault = (t) => ({ p: 0, color: "type", q: "", minSrc: 0, drv: "any", hol: "any", enc: "any", cad: "any", focus: false, types: new Set(TAB[t].type.all),
-  refd: true, hasKm: t === "motors", reflect: false, rng: {} }); // also what "Clear filters" goes back to (rail.js)
+const vDefault = (t) => ({ p: 0, color: "type", q: "", minSrc: 0, drv: "any", fw: "any", hol: "any", enc: "any", cad: "any", focus: false, types: new Set(TAB[t].type.all),
+  refd: true, hasKm: t === "motors", reflect: false, rng: {}, lim: [] }); // also what "Clear filters" goes back to (rail.js)
 const V = {};
 Object.keys(TAB).forEach((t) => (V[t] = vDefault(t)));

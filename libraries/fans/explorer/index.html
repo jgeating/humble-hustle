@@ -17,7 +17,7 @@
 <script>
 "use strict";
 const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
+const n = (v, u = "") => v == null ? "–" : (Math.abs(v) >= 1000 ? Math.round(v) : +(+v).toPrecision(3)).toLocaleString("en-US", { maximumFractionDigits: 12 }) + (u ? " " + u : "");
 const D = (k) => (r) => r.derived && r.derived[k];
 const GR = ["#1a9850", "#7fbc41", "#d4b106", "#f46d43", "#d73027"]; // better to worse
 let TH = null; fetch("thumbs.json").then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
@@ -71,6 +71,7 @@ window.CFG = {
 </script>
 <script src="linked.js"></script>
 <script src="role.js"></script>
+<script src="limits.js"></script>
 <script src="scatter.js"></script>
 <script src="gallery.js"></script>
 <script src="mobile.js"></script>

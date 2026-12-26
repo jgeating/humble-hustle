@@ -10,13 +10,13 @@ import filecmp, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BENCH = os.path.dirname(os.path.dirname(HERE))
-SCATTER = ("scatter.js", "scatter.css", "gallery.js", "gallery.css", "mobile.css", "mobile.js", "linked.js", "role.js")
+SCATTER = ("scatter.js", "scatter.css", "gallery.js", "gallery.css", "mobile.css", "mobile.js", "linked.js", "role.js", "limits.js")
 
 
 def targets():
     """Every <lib>/explorer page that loads scatter.js gets the whole viewer; the actuator page (explorer/, its own
     app) gets the phone layer only."""
-    out = {"explorer": ("mobile.css", "mobile.js", "linked.js", "role.js")}
+    out = {"explorer": ("mobile.css", "mobile.js", "linked.js", "role.js", "limits.js")}
     out["vendors"] = out["shops"] = ("role.js",)   # their own pages, the same role switch
     for d in sorted(os.listdir(BENCH)):
         page = os.path.join(BENCH, d, "explorer", "index.html")

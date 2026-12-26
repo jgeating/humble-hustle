@@ -38,6 +38,7 @@ Every library chart draws the same marker, so a reader learns it once. The share
 
 ## Big libraries: keep the page small (owner asked for a shared pattern, 2026-12-18)
 
+- **A limit on a number is one shared file.** `common/explorer/limits.js` draws and applies the "Add filter" rows for the shared viewer and the actuator and motor pages; every number in a page's `fields` is in its menu by itself, so a new field needs no filter of its own.
 - **Never put every record in the page as elements.** Fans has 15,000 records; a full table was 220,000 elements, which made every later click slower, even on other tabs. The viewer draws points on one canvas, the gallery and the strip show a window of cards, and the table shows 250 rows and adds 250 as the reader scrolls (`table()` in `scatter.js`).
 - **A new view of all records** (a list, a map, a grid) gets a window like these, or it does not ship.
 - **Slim first load plus shards** (done for motors, 2026-12-18): the motor page loads `meta.json` and `motors.json` (about 1 MB), merges `motors_detail/NNN.json` when a record opens, and fetches the 4.6 MB `actuators.json` only when the ÷ ratio rings are on or a link opens an actuator. The actuator page still loads everything; give it the same shape next.
