@@ -90,7 +90,8 @@ button { font:inherit; color:inherit; background:var(--soft); border:1px solid v
 #strip .sc > .n { margin-top:auto }
 #strip .sc .ckl { color:#d61f2c; font-size:10.5px } /* unchecked: marked on the card, not on the chart */
 #sidec td a, #gdlg td a { overflow-wrap:anywhere }
-.doubts { margin:4px 0; padding-left:18px } .doubts li { margin:3px 0 }
+.doubts { margin:4px 0; padding-left:18px } .doubts li { margin:3px 0; overflow-wrap:anywhere }
+#sidec a:where(:not([class])), #gdlg a:where(:not([class])) { color:var(--accent) }
 
 /* the Key flyout: what every part of a marker means */
 .keyb { position:absolute; top:10px; right:12px; z-index:5; font:600 12px system-ui; padding:4px 11px; border-radius:8px; border:1px solid var(--line); background:color-mix(in srgb, var(--panel) 90%, transparent); color:var(--ink); cursor:pointer }

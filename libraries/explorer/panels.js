@@ -7,8 +7,33 @@ const link = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc
 const PK = { maker: "Maker page", maker_doc: "Maker datasheet", distributor: "Distributor page", doc: "Document" };
 const goBtn = (u, t) => u ? `<a class="go" href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : "";
 const shopRow = (x) => `<div class="shop"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.host)}</a><span>${x.usd ? "$" + fmt(x.usd) : ""}</span></div>`;
+// a source's own name for a number, as a reader would say it: the field's label where there is one ("seller_T_peak_Nm" -> "Seller:
+// peak torque"), else its words ("stall_current_at_12p0v" -> "Stall current at 12.0 V"). unit = the unit already shown after the value.
+const _TOK = { noload: "no-load", avg: "average", LL: "line to line", temp: "temperature", max: "max", min: "min", emf: "EMF" };
+const _Q = { OD: ["outer diameter", /^mm|^in$/], ID: ["inner diameter", /^mm|^in$/], I: ["current", /^m?A\b/], T: ["torque", /N·m|kgf|oz|lb/], R: ["resistance", /^m?Ω/], J: ["inertia", /kg|g·|gm|gcm|lb/], L: ["length", /^mm|^in$/] }; // a lone letter is a quantity only when the unit says so; otherwise it is the maker's own code
+const _LEAD = { I: /^/, J: /^/, T: /^(peak|rated|max|avg|instant|motor|robot|start|stall|momentary|locked)$/ }; // first in the name: "I_peak_duration", "J_out_basis", "T_peak_duration"
+const _ODD = { L_R_at_temperature: "Inductance and resistance quoted at", L_tolerance: "Inductance tolerance", R_tolerance: "Resistance tolerance", L_basis: "Inductance basis", R_basis: "Resistance basis", T_housing_dims: "Housing size, T version", mass_T_joint: "Mass, T-joint version",
+  input_inertia_feedback_OD_OE: "Input inertia, feedback option OD/OE", bus_voltage_code_L: "Bus voltage, code L", bus_voltage_code_T: "Bus voltage, code T" };
+const _unit = (u) => String(u || "").trim().replace(/N[ .*]?m\b/, "N·m").replace(/^Arms\b/, "A rms").replace(/^(m?)ohms?\b/i, "$1Ω").replace(/kg[ .·]?m(2|²)/, "kg·m²");
+const _TU = { v: "V", V: "V", A: "A", W: "W", C: "°C", Nm: "N·m", rpm: "rpm", krpm: "krpm", mm: "mm", ms: "ms", s: "s", min: "min", h: "h", Hz: "Hz", kHz: "kHz", pct: "%", kg: "kg", g: "g", mH: "mH", uH: "µH", deg: "degrees", Arms: "A rms", ohm: "Ω", kgm2: "kg·m²", mA: "mA", "rad/s": "rad/s" };
+const specName = (key, F, unit) => { key = String(key);
+  const low = (t) => /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t, up = (t) => t && t[0].toUpperCase() + t.slice(1);
+  const own = (k) => (F[k] && k.includes("_") ? F[k][0] : null);
+  if (_ODD[key]) return _ODD[key]; if (own(key)) return own(key);
+  let w = key.replace(/(^|_)v(\d+)_(\d+)(?=_)/, "$1v$2.$3").replace(/(\d+)_(\d)(?=[vV](_|$))/, "$1.$2").replace(/(\d)rad_s(?=_|$)/, "$1rad/s").split("_"); // "4_8V" is 4.8 V
+  for (let i = 1; i < w.length - 1; i++) { const l = own(w.slice(i).join("_")); if (l) return up(w.slice(0, i).map((x) => (_Q[x] ? x : _TOK[x] || x)).join(" ")) + ": " + low(l); }
+  const u0 = _unit(unit), same = (x) => _TU[x] && (u0 === _TU[x] || u0.startsWith(_TU[x] + " ") || u0.startsWith(_TU[x] + ",")); // the unit already stands after the value
+  if (same("rpm") && w.includes("rpm") && !/speed|velocity/.test(key)) w[w.indexOf("rpm")] = "speed";
+  w = w.filter((x, i) => !i || !same(x));
+  const wound = (i) => /^(winding|option|dimension|type|version|variant|code)$/i.test(w[i - 1] || ""); // "winding_2P" is the maker's code, not 2 of anything
+  return up(w.map((x, i) => { const m = !wound(i) && x.match(/^(\d+)(?:p(\d+))?(\.\d+)?([A-Za-z/]+)$/), u = m && _TU[m[4]];
+    if (u) return `${i === w.length - 1 && (u === "V" || u === "°C") && !/^(at|to|from|and|under|over|x)$/.test(w[i - 1] || "at") ? "at " : ""}${m[1]}${m[2] ? "." + m[2] : m[3] || ""} ${u}`;
+    return x === "L" && /H$/.test(u0) ? "inductance" : _Q[x] ? (_Q[x][1].test(u0) || (!i && _LEAD[x] && _LEAD[x].test(w[1] || "")) ? _Q[x][0] : x) : _TOK[x] || x; }).join(" ")); };
+// how each estimated number was made, written out (a phone has no hover)
+const estWhy = (e, told) => esc((told ? String(e.how).split(/\. (?=Km_motor from)/)[0] : String(e.how)).replace(/\bT_rated\b/g, "rated torque").replace(/\bKm_out\b/g, "Km at the output").replace(/\bKm_motor\b/g, "Km of the motor").replace(/√R_LL/g, "√R line to line").replace(/ \(RMS \d+ %\)/, "").replace(/\b\d(?:\.\d+)?e\+\d+\b/g, (x) => (+x).toLocaleString("en-US")));
+const estHTML = (r, F) => { const L = Object.keys(r.est || {}).filter((k) => F[k] && isEst(r, k)); return L.length ? `<div class="esth"><b>≈ Estimated, not published</b>${L.map((k) => `<p><b>${F[k][0]}</b>, ${r.est[k].err_pct > 80 ? "rough, could be off by a factor of two" : `give or take ${r.est[k].err_pct} %`}: ${estWhy(r.est[k], L.includes("Km_motor"))}.</p>`).join("")}</div>` : ""; };
 // "conflict:speed_noload_rpm:60.0 vs 40.0 (drop name)" -> "No-load speed: sources disagree, 60.0 vs 40.0"
-const flagText = (f, F) => { const p = String(f).replace(/\s*\([^)]*_\d{6,8}[^)]*\)/g, "").split(":"), k = p[1] && F[p[1]] ? F[p[1]][0] : (p[1] || "").replace(/_/g, " ");
+const flagText = (f, F) => { const p = String(f).replace(/\s*\((?:[^)]*_\d{6,8}[^)]*|\d{8}_[^)]*|(?:claude|codex|gemini)_[^)]*)\)/g, "").split(":"), k = p[1] ? (F[p[1]] ? F[p[1]][0] : specName(p[1], F)) : "";
   if (p[0] === "implausible") return `${k} looks implausible`; if (p[0] === "from_drawing") return `${k} read off a drawing`;
   return /conflict|mismatch/.test(p[0]) && p[1] ? `${k}: sources disagree${p[2] ? ", " + p.slice(2).join(":").trim() : ""}` : p.map((x) => x.replace(/_/g, " ").trim()).join(": "); };
 const srcList = (r) => (r.sources || []).filter((s, i, a) => s.url && a.findIndex((x) => x.url === s.url) === i);
@@ -36,11 +61,11 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
      <span class="pill ${r.tier === "T4" ? "good" : "warn"}" title="${r.tier === "T4" ? "Two independent sources agree on its main numbers" : "Its numbers have not been matched against a second, independent source"}">${r.tier === "T4" ? "Two sources agree" : "Single source"}</span>
      ${isMotor(r) ? `<span class="pill ${evc.slice(2)}" title="How many separate ways to Km agree within 10 %; see Ways to Km under All specs">Km: ${esc(evl)}</span>` : ""}
      ${rel.length ? `<span class="pill" title="clone / white-label / shared parts">${rel.length} related</span>` : ""}</div>
-   <div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>
+   <div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>${estHTML(r, F)}
    ${part ? `<p class="hint" id="dLoad">Loading links, sources and specs…</p>` : ""}${goBtn(L.product, PK[L.product_kind] || "Product page")}
    ${curveHTML(r)}${isMotor(r) ? dimsHTML(r) : ""}${buyHTML(r)}${window.linkedHTML ? linkedHTML(r.id) : ""}${window.progressHTML ? progressHTML(r) : ""}${coHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
-   <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${fwRow(r)}${kmRow(r)}${textSpecs(r)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>
-   ${flags.length ? `<details><summary>Doubts <span class="pill ${flags.some((f) => /conflict|mismatch/.test(f)) ? "bad" : "warn"}">${flags.length}</span></summary><div class="pills">${flags.map((f) => `<span class="pill ${/conflict|mismatch/.test(f) ? "bad" : "warn"}">${esc(flagText(f, F))}</span>`).join("")}</div></details>` : ""}
+   <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${fwRow(r)}${kmRow(r)}${textSpecs(r, F)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>
+   ${flags.length ? `<details><summary>Doubts <span class="pill ${flags.some((f) => /conflict|mismatch/.test(f)) ? "bad" : "warn"}">${flags.length}</span></summary><ul class="doubts">${flags.map((f) => `<li${/conflict|mismatch/.test(f) ? ' class="bad"' : ""}>${esc(flagText(f, F).replace(/^[a-z]/, (c) => c.toUpperCase()))}</li>`).join("")}</ul></details>` : ""}
    <details><summary>Datasheets and sources <span class="muted">${srcList(r).length}</span></summary><div>${srcList(r).map((s) => `<div class="shop">${link(s.url, s.title || s.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}<span class="muted">${esc(s.kind || "")}</span></div>`).join("")}</div></details>
    ${isMotor(r) ? `<button class="go" id="dBuild" title="motor + gearbox → predicted actuator">Build an actuator with this motor</button>` : ""}`;
   bindDetailBar(r);
@@ -57,15 +82,15 @@ const curveHTML = (r) => ((r.ts_curve || []).length && window.tsCurveHTML ? `<de
 const kmRow = (r) => (r.km_ways && window.kmWaysHead ? `<dt>Ways to Km</dt><dd>${kmWaysHead(r.km_ways)}</dd><dd style="grid-column:1/-1">${kmWaysList(r.km_ways)}</dd>` : "");
 const fwRow = (r) => { const d = r.derived; if (!isAct(r) || !d.driver) return ""; const w = r.fw; // the answer, the reason and where it stands
   return `<dt>Field weakening</dt><dd>${d.fw == null ? "not stated" : d.fw ? "yes" : "no"}${w ? `<br><small class="muted">${esc(w.note)}</small> ${link(w.url, "Source ↗")}` : ""}</dd>`; };
-function textSpecs(r) { // non-plotted facts: bases, comms, IP, extra numbers, price breaks
+function textSpecs(r, F) { // non-plotted facts: bases, comms, IP, extra numbers, price breaks
   const bd = r.backdrivable == null ? null : (r.backdrivable ? "yes" : "no") + (r.backdrivable_cond ? ` (maker: “${r.backdrivable_cond}”)` : "");
   const t = [["Gear class", r.class_basis], ["Efficiency is", r.efficiency_cond], ["Backdrive torque is", r.T_backdrive_cond], ["Backdrivable", bd], ["Kt basis", r.Kt_basis], ["Resistance is", r.R_ohm == null ? null : r.R_basis_how === "terminal" ? "between the two terminals" : r.R_basis_how === "assumed" ? "line to line, assumed: the maker does not say" : { LL: "line to line", phase: "one phase" }[r.R_basis] || r.R_basis], ["Current basis", r.I_basis], ["Comms", r.comm], ["IP rating", r.ip_rating], ["Brake", r.brake == null ? null : r.brake ? "yes" : "no"],
-    ["Integration", (r.integration || []).join(", ")], ["Motor inside", r.motor_ref && r.motor_ref.motor_id], ["Price route", r.price_route],
+    ["Integration", (r.integration || []).map((x) => ({ encoder_motor: "motor encoder", encoder_output: "output encoder", can: "CAN" })[x] || String(x).replace(/_/g, " ")).join(", ")], ["Motor inside", r.motor_ref && r.motor_ref.motor_id], ["Price route", r.price_route],
     ["Form factor", r.form_factor], ["Series", r.series], ["Topology", r.topology_full], ["Category", r.category], ["Status", r.status], ["Buying", r.buy_note],
     ["Lead time", r.lead_time],
     ["Price (orig.)", r.price_orig && r.price_currency_orig && r.price_currency_orig !== "USD" ? `${r.price_currency_orig} ${fmt(r.price_orig)}` : null]];
   return t.filter(([, v]) => v).map(([l, v]) => `<dt>${l}</dt><dd>${esc(v)}</dd>`).join("") +
-    (r.specs_extra || []).map((e) => `<dt>${esc(String(e.key).replace(/_/g, " "))}</dt><dd title="${esc(e.basis || "")}">${typeof e.value === "number" ? fmt(e.value, 4) : esc(e.value)} ${esc(e.unit || "")}</dd>`).join("") +
+    (r.specs_extra || []).map((e) => `<dt>${esc(specName(e.key, F, e.unit))}</dt><dd title="${esc(e.basis || "")}">${typeof e.value === "number" ? fmt(e.value, 4) : esc(e.value)} ${esc(e.unit || "")}</dd>`).join("") +
     (r.price_breaks || []).map((b) => `<dt>Price at ${esc(b.qty)}+</dt><dd>$${fmt(b.usd)}</dd>`).join("");
 }
 const _big = (v) => { const [k, u] = v >= 999.5e9 ? [1e12, " trillion"] : v >= 999.5e6 ? [1e9, " billion"] : [1e6, " million"]; return "$" + +(v / k).toPrecision(v / k >= 100 ? 3 : 2) + u; };
