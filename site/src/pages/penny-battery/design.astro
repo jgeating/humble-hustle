@@ -69,10 +69,10 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
       </svg>
       <p class="key">Hottest cell, full to empty, from 25 °C. 3D simulation with new cells, not measured; point at a line for aged ones.</p>
       <p><b>Bursts are easy.</b> 120 A for 5 seconds warms the cells by about {d.heat.bursts[0].cell} °C, and 80 A for 30 seconds by about {d.heat.bursts[1].cell} °C. <b>Long hard pulls are not.</b> At 80 A the cells reach 60 °C after {Math.round(d.heat.rows[2].to60 / 60)} minutes, and about {d.heat.limit.new} A is the most they can give from full to empty without passing it ({d.heat.limit.aged} A when aged). <a href={url('penny-battery/') + '#module=packheat'}>Try any current in 3D</a></p>
-      <table class="heat"><thead><tr><th>Held to empty</th><th>Time</th><th>Hottest cell</th><th>Plastic at the port</th><th>BMS cuts</th></tr></thead>
-        {d.heat.rows.map((r) => <tr><th>{r.I} A</th><td>{Math.round(r.min)} min</td><td>{r.hot} °C</td><td>{r.plastic} °C</td><td>{r.cut ? `after ${(r.cut.s / 60).toFixed(1)} min, at the ${r.cut.by}` : 'never'}</td></tr>)}
+      <table class="heat"><thead><tr><th>Held to empty</th><th>Time</th><th>Hottest cell</th><th>Discharge port</th><th>BMS cuts</th></tr></thead>
+        {d.heat.rows.map((r) => <tr><th>{r.I} A</th><td>{Math.round(r.min)} min</td><td>{r.hot} °C</td><td>{r.port} °C</td><td>{r.cut ? `after ${(r.cut.s / 60).toFixed(1)} min, at the ${r.cut.by}` : 'never'}</td></tr>)}
       </table>
-      <p class="key">The table is for new cells held to empty; the BMS would cut first where the last column says so. <b>In long pulls above about 80 A the plastic around the discharge port passes 70 °C before new cells do</b>, so one of the two temperature sensors sits there. The times assume it reads the hottest plastic; a real sensor reads a little later. Aged cells get hot first: at 80 A they trip the cut after about 8 minutes. On a 35 °C day, add about 10 °C to everything. The box holds heat in: after a {d.heat.cool.I} A discharge the cells need about {d.heat.cool.to45} minutes to cool below 45 °C, the limit for charging, and {Math.round(d.heat.cool.to35 / 60)} hours to get below 35 °C.</p>
+      <p class="key">The table is for new cells held to empty; the BMS would cut first where the last column says so. <b>In long pulls above about 80 A the discharge port passes 70 °C before new cells do</b>, so one of the two temperature sensors sits there. The times use the hottest point of the port; a real sensor reads a little later. The box wall beside it stays up to 12 °C cooler. Aged cells get hot first: at 80 A they trip the cut after about 8 minutes. On a 35 °C day, add about 10 °C to everything. The box holds heat in: after a {d.heat.cool.I} A discharge the cells need about {d.heat.cool.to45} minutes to cool below 45 °C, the limit for charging, and {Math.round(d.heat.cool.to35 / 60)} hours to get below 35 °C.</p>
     </section>
   </div>
 
@@ -135,7 +135,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
         <tr><th>Button and gauge</th><td>On the front wall, which faces the open side of the robot. On today’s lid the frame half covers them. <a href={url('penny-battery/') + '#preset=front'}>See it in 3D</a></td></tr>
         <tr><th>Charge port</th><td>Turned so its key faces the open side of the robot, with a raised dot on the box to aim at</td></tr>
         <tr><th>Leads</th><td>Three, all 6 AWG: plus from the cells to the port ({d.wires['Plus: block to port, 6 AWG'].mm} mm), and minus from the cells to the BMS ({d.wires['Minus 1: block to BMS, 6 AWG'].mm} mm) and from the BMS to the port ({d.wires['Minus 2: BMS to port, 6 AWG'].mm} mm), measured in the model. Every lug gets a heat-shrink boot. Two saddles in the box hold the plus lead. <a href={url('penny-battery/') + '#preset=wires'}>See the wires</a></td></tr>
-        <tr><th>Assembly</th><td>Solder and join every lead on the bench, with the printed backing ring already on the discharge port. Lower the cell block, BMS and port into the box as one piece. Slide the port about 13 mm to the wall and fit its two M3 screws from outside; they go into brass inserts in the ring. Then close the lid; its posts hold the BMS down. <a href={url('penny-battery/') + '#preset=port'}>See it in 3D</a></td></tr>
+        <tr><th>Assembly</th><td>Solder and join every lead on the bench, with the printed backing ring already on the discharge port. Lower the cell block, BMS and port into the box as one piece. Slide the port about 13 mm to the wall and fit its two M3 screws from outside; they go into brass inserts in the ring. The charge port, button and gauge fit from outside, so their wires need small plugs, joined before the lid closes (not drawn yet). Then close the lid; its posts hold the BMS down. <a href={url('penny-battery/') + '#preset=port'}>See it in 3D</a></td></tr>
       </table>
     </section>
   </div>
@@ -162,7 +162,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
     <tr><th>Small fuses</th><td>One at each of the 13 sense taps, and 15 A in the charge lead. Not drawn yet</td></tr>
     <tr><th>Power button</th><td>Only puts the BMS to sleep for storage and shipping. It must not cut power while the robot draws current</td></tr>
     <tr><th>Gas path</th><td>Openings through the fish paper and copper at both ends of the block, and a blow-out path from the sealed box. The breather vent alone is too small for this</td></tr>
-    <tr><th>Temperature sensors</th><td>The BMS takes two: one on an inner cell, one at the back of the discharge port, which is the first plastic to get hot in a long pull. Print that corner and the port’s backing ring in a plastic that holds up above 90 °C, or the whole box. The ring touches the port, so it runs hotter than the wall figures above</td></tr>
+    <tr><th>Temperature sensors</th><td>The BMS takes two: one on an inner cell, one at the back of the discharge port, which is the first plastic to get hot in a long pull. Print that corner and the port’s backing ring in a plastic that holds up above 90 °C, or the whole box. The ring touches the port, so expect it to get nearly as hot</td></tr>
     <tr><th>Charge port label</th><td>“50.4 V only”. A 54.6 V charger from a 13S battery would overcharge these cells</td></tr>
   </table></div>
 
