@@ -142,6 +142,9 @@ def library(cfg: dict) -> dict:
     rev = levels.reviewed_ids(str(lib_dir / "reviews"))
     lv = [levels.level(lib, r, th) for r in rows]
     chk = [levels.checked(r, rev) for r in rows]
+    if cfg["rows"] is None:   # motors: the page's own "Checked" step, written by the actuator build
+        det = [r for f in sorted((ROOT / "explorer/motors_detail").glob("*.json")) for r in json.loads(f.read_text())["recs"]]
+        chk = [any(s["k"] == "checked" and s["state"] == "done" for s in r.get("progress") or []) for r in det]
     L = levels.LEVELS[lib]
     pct = lambda k: round(100 * k / n, 1) if n else 0.0  # noqa: E731
 

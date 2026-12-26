@@ -113,7 +113,7 @@ SAY = [(re.compile(p), t) for p, t in (   # each sentence may say only what the 
     (r"^ratio_specific_torque", "The torque for this gear ratio is not confirmed"),
     (r"^(?:rebadged|white_label)[^:]*:(\w+)", "This looks like another maker's product under a new name"),
 )]
-HEAD = re.compile(r"^(basis|note|audit|catalog_difference|R|J_rotor|Kt|T_rated|peak_basis|I_basis|variant_basis|doubt|conflict|\w+_(?:basis|unstated|difference|settled))\s*:\s*(?=\S+ \S+ \S+)")
+HEAD = re.compile(r"^(basis|note|audit|catalog_difference|R|J_rotor|Kt|T_rated|peak_basis|I_basis|variant_basis|conflict|\w+_(?:basis|unstated|difference|settled))\s*:\s*(?=\S+ \S+ \S+)")
 PAREN = re.compile(r"\s*\((?:[^()]*\d{8}[^()]*|(?:claude|codex|gemini|chatgpt)_[^()]*|x1e-?\d+|brief:[^()]*|manual_hunt[^()]*)\)", re.I)
 LABEL = {"Kt_motor_NmA": "torque constant", "Kt_out_NmA": "torque constant at the output", "Kt_NmA": "torque constant", "Kv_rpm_per_V": "speed constant", "R_ohm": "resistance",
          "L_mH": "inductance", "speed_noload_rpm": "no-load speed", "speed_rated_rpm": "rated speed", "speed_max_rpm": "top speed", "voltage_max_V": "highest voltage",
@@ -202,8 +202,12 @@ def sentence(flag):
     if not m and re.match(r"^(derived|from_drawing|read_from_image|read_in_search_result|doubt|check|price_\w+|image):", f):
         k, _, rest = f.partition(":")
         rest = rest.strip()
-        lead = {"derived": "Worked out, not printed", "from_drawing": "Read from a drawing", "read_from_image": "Read from a picture of the sheet", "read_in_search_result": "Read in a search result", "doubt": "Doubtful", "check": "To check", "image": "Picture"}.get(k)
-        return flag_text._cap(_clip(_tidy((f"{lead}: " if lead else k.replace("_", " ") + ": ") + rest)))
+        q = re.match(r"^([A-Za-z]\w*_\w+|Km|gear|ratio|speed|size)\s+(?=\S)", rest) if k == "doubt" else None
+        if q:   # "doubt:price_usd the shop now asks 55 USD" -> "Price: the shop now asks 55 USD"
+            joins = re.match(r"(and|or|of|is|was)\b", rest[q.end():])   # "resistance and inductance: ...", "bore is ..." already read on
+            return flag_text._cap(_clip(_tidy(f"{LABEL.get(q[1]) or flag_text._f(q[1])}{'' if joins else ':'} {rest[q.end():]}")))
+        lead = {"derived": "Worked out, not printed", "from_drawing": "Read from a drawing", "read_from_image": "Read from a picture of the sheet", "read_in_search_result": "Read in a search result", "doubt": "Doubtful" if " " not in rest else None, "check": "To check", "image": "Picture"}.get(k)
+        return flag_text._cap(_clip(_tidy((f"{lead}: " if lead else "" if k == "doubt" else k.replace("_", " ") + ": ") + rest)))
     f = f[m.end():] if m else f.replace("_", " ") if " " not in f and not _WORDS.search(f) else f
     return flag_text._cap(_clip(_tidy(f)))
 
@@ -226,6 +230,8 @@ def doubts(flags, r=None):
                 s = "The maker gives a maximum continuous current and no peak."
             elif s.startswith("The torque constant, peak current and peak torque were compared"):
                 s = None
+        if r and r.get("compared") and s in ("Values come from a web search summary; the maker's page was not read.", "Some figures were read in a search result, not on the page itself."):
+            s = None   # a later round opened the maker's page and compared the figures
         if s and not OURS.search(s) and s not in out:
             out.append(s)
     return out

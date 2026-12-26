@@ -116,7 +116,7 @@ def as_motors(direct, motors, key):
 
 
 BASE_SKIP = {"id", "name", "vendor", "category", "gear", "ratio", "sources", "field_src", "flags", "supersedes", "specs_extra", "drops", "notes",
-             "work_notes", "images", "derived", "motor_ref", "agree", "tier", "price_alt", "superseded", "filled_by", "clears"}
+             "work_notes", "images", "derived", "motor_ref", "agree", "tier", "price_alt", "superseded", "filled_by", "clears", "clears_extra"}
 
 
 def fill_base(motors, drops):
@@ -147,8 +147,16 @@ def fill_base(motors, drops):
             settled = tuple(f"doubt:{k}" for k in sup)   # a review that confirms the value also ends the doubt about it (2026-12-25)
             keep = [f for f in m["flags"] if not (settled and f.startswith(settled)) and f not in (r.get("clears") or [])]
             cleared, m["flags"] = len(keep) < len(m["flags"]), keep
-            if not new and not extra and not cleared:
+            if not new and not extra and not cleared and not r.get("clears_extra"):
                 continue
+            gone = set(r.get("clears_extra") or [])   # an extra figure the maker's sheet disproves
+            if gone:
+                m["specs_extra"] = [e for e in m.get("specs_extra") or [] if e.get("key") not in gone]
+            if "price_usd" in new:   # the shop row beside the price follows it
+                hosts = {re.sub(r"^www\.", "", re.sub(r"^https?://", "", s["url"]).split("/")[0]) for s in srcs}
+                for x in (m.get("links") or {}).get("maker_buy", []) + (m.get("links") or {}).get("distributors", []):
+                    if x.get("host") in hosts and x.get("usd") == m.get("price_usd"):
+                        x["usd"] = new["price_usd"]
             fs = r.get("field_src") or {}
             m["sources"] += srcs
             for k, v in new.items():

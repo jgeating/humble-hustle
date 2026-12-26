@@ -16,7 +16,7 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))  # libraries/, for common/
-from common import curves, records as rec, searchlog, progress, privacy, files, renown, pipeline as pl  # noqa: E402  (shared with the arms library)
+from common import levels, curves, records as rec, searchlog, progress, privacy, files, renown, pipeline as pl  # noqa: E402  (shared with the arms library)
 from common.records import slug, num  # noqa: E402,F401
 from common.countries import codes  # noqa: E402
 import lineage  # noqa: E402
@@ -319,6 +319,11 @@ def build(check=False):
     json.dump([{"id": r["id"], "images": r["images"]} for r in d11 if r.get("images")],   # photos.py: 1:1 records leave actuators.json
               open(os.path.join(OUT, "motor_images.json"), "w"), ensure_ascii=False, indent=0)
     pl.attach_photos(HERE, acts + d11)  # larger and more product photos (owner 2026-12-16; common/tools/photos.py)
+    # field-by-field comparisons began on 2026-12-24; earlier spot checks let wrong values through, so they do not count here
+    compared = levels.reviewed_ids(os.path.join(HERE, "reviews"), since="20261224")
+    for r in acts + d11 + motors:
+        if levels.checked(r, compared) and r["id"] in compared:
+            r["compared"] = True
     progress.attach("actuators", acts)  # per-record progress chain and blockers (owner 2026-12-16)
     for r in d11:
         r["flags"] = sorted(set(r["flags"] + rec.implausible(r, PLAUSIBLE)))

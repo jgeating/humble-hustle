@@ -1,0 +1,2418 @@
+{
+ "drop": "claude_n_zzzzzzzz-rc-known_20261226",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-26",
+ "fills": true,
+ "searched": [
+  "Siemens 1FW6 water-cooled configuration manual 6SN1197-0AE00: torque constant, phase resistance",
+  "1FW6 configuration manual 07/2017 6SN1197-0AE00-0BP9 on Siemens Industry Support",
+  "YASA P400 R and 750 R data sheets on yasa.com",
+  "MOONS' MSIFL012 MSIFL014 MSIFL016 MSIFL020 weight, inertia, inductance",
+  "MyActuator RMD-L-3108 and RMD-H-62-20 data sheet"
+ ],
+ "blocked": [
+  "https://yasa.com/yasa-p400-r/: P400R data sheet only on request through a form, not asked for",
+  "https://shop.odriverobotics.com: HTTP 403 for robots.txt and four product pages asked for in the same run, not retried",
+  "https://www.portescap.com: HTTP 403 for robots.txt and one product page, not retried",
+  "https://upload.gongkong.com: one of the release pictures did not load within the time limit, not needed"
+ ],
+ "leads": [
+  {
+   "name": "MyActuator RMD-H series 2026 handbook (H-50-15, H-70-15, H-90-15 with new figures)",
+   "url": "https://www.myactuator.com/_files/archives/cab28a_d9c3379a6048425fa127c71b0d8a6c99.zip?dn=RMD-H-62-20%20261218.zip",
+   "why_not_ingested": "new sizes, outside this comparison"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "Siemens",
+   "compared": 51,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 0,
+   "note": "All 51 agree with the 2016 catalogue NC 62 (tables on PDF pages 404 to 415, drawings 501 to 503) and, for the ten naturally cooled sizes, the 07/2017 configuration manual. The catalogue prints no torque constant or resistance for the water-cooled sizes; the configuration manual that does was not found on a Siemens address."
+  },
+  {
+   "space": "Yaskawa",
+   "compared": 81,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 0,
+   "note": "Ratings, torque constant, inertia, load limits, size and weight of all 81 agree with the Σ-7 direct-drive product manual (rating tables on PDF pages 49 to 53, 78, 95, 100, 119, 136 and 141, drawings beside them). Motor constant and winding loss were read on the same day in another run and were not read again. The manual prints no resistance, inductance or pole count."
+  },
+  {
+   "space": "Mitsubishi Electric",
+   "compared": 17,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 0,
+   "note": "All agree with the MR-J5 catalogue L(NA)03179 (specifications on PDF pages 174, 176 and 177, drawings on 182 to 187). It prints no torque constant, resistance, inductance or pole count."
+  },
+  {
+   "space": "HIWIN",
+   "compared": 13,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 0,
+   "note": "All agree with the TM-2 brochure MW99TE02-2402 (tables on PDF pages 8 to 10): outer diameter from the drawing and the model code, bore from the drawing, weight as rotor plus stator."
+  },
+  {
+   "space": "EMRAX",
+   "compared": 15,
+   "wrong": 2,
+   "corrected": 2,
+   "not_reachable": 0,
+   "note": "Data sheets v1.7 (page 2 of each). Two records named air-cooled carried the continuous power of the air-and-liquid version. Everything else agrees; the product pages give the 188 as 77 mm and the 348 as 112 mm long where the data sheets give 79 and 110, both already noted on file."
+  },
+  {
+   "space": "Nidec",
+   "compared": 5,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 1,
+   "note": "All five D-series sizes agree with sheet R031824; its speeds, currents, stall torque and inductance are added. The humanoid frameless programme prints no figures at all, so there is nothing to compare."
+  },
+  {
+   "space": "YASA",
+   "compared": 3,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 1,
+   "note": "YM360, YM720 and 750R agree with the maker's pages. The P400R page prints no figures; the data sheet is sent on request only. Pages about the older YASA 400 and YASA 750 describe other versions and were not used."
+  },
+  {
+   "space": "CubeMars",
+   "compared": 3,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 0,
+   "note": "All agree with the product-page tables and the G60 drawing."
+  },
+  {
+   "space": "MyActuator",
+   "compared": 11,
+   "wrong": 1,
+   "corrected": 1,
+   "not_reachable": 1,
+   "note": "Ten sizes agree with the 2025 product manual (PDF pages 35 to 57); the five FL kits are filed without the sensor connector, about 1.5 to 1.8 mm shorter than the overall length, which was confirmed on a separate drawing for the FL-85-23 only; the newer RMD-H-62-20 was compared with the drawing and handbook in the maker's own download archive, which corrected its voltage and power. The L-3108 is in none of the maker's open documents that could be opened (the L-series manual of 2025-10-29 does not list it)."
+  },
+  {
+   "space": "MOONS'",
+   "compared": 4,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 0,
+   "note": "All agree with the maker's table, published as a picture in its own release. No weight or inertia is printed."
+  },
+  {
+   "space": "SCHUNK",
+   "compared": 8,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 0,
+   "note": "Torque, speed, currents, constants, inertia, size and weight agree with the operating manual (PDF pages 64 to 66), with and without brake and for both housing heights. Bore and winding limit added."
+  },
+  {
+   "space": "Synapticon",
+   "compared": 5,
+   "wrong": 5,
+   "corrected": 5,
+   "not_reachable": 0,
+   "note": "Data sheets of 2025-09-22. Every number tested agrees; the torque constant is printed per ampere rms, which the file did not say. The sheets print no length or flange size, so those stay untested."
+  },
+  {
+   "space": "ODrive Robotics",
+   "compared": 0,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 6,
+   "note": "The constants, resistance, currents and pole pairs of all six agree with the maker's documentation page. Size, weight and rated torque are on the maker's shop, which refused, so none is marked compared."
+  },
+  {
+   "space": "Aerotech",
+   "compared": 15,
+   "wrong": 2,
+   "corrected": 2,
+   "not_reachable": 0,
+   "note": "S-series sheet D20250425 and the S-series hardware manual. Pole pairs of the S-180-69 and S-180-94 had been read from the S-240 column (13 instead of 9). The lengths of the S-240-43 and S-240-63 on file are those of the maker's dimension drawing and stay; its tables print 2 and 1 mm more. Speeds, currents, inductance and the ampere basis are added."
+  },
+  {
+   "space": "Portescap",
+   "compared": 1,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 1,
+   "note": "22ECP35 agrees with its data sheet (a copy saved earlier). The site refused, so the 16ECS52 could not be compared."
+  },
+  {
+   "space": "DJI RoboMaster",
+   "compared": 1,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 0,
+   "note": "All agree with the maker's 2018 Chinese manual, page 17 of the booklet (PDF page 12 of a copy on a university robotics site)."
+  },
+  {
+   "space": "Akribis Systems",
+   "compared": 35,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 0,
+   "note": "All agree with the maker's data sheets for the ACD, ACW, ADR-A, ADR-P, ADR-T, AXD and AXM series, as hosted by its British distributor. Weights of the frameless ADR-P kits are rotor plus stator."
+  },
+  {
+   "space": "Chieftek cpc",
+   "compared": 22,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 0,
+   "note": "All agree with the DD-motor catalogue (PDF pages 3 to 8, dimension table on page 7)."
+  },
+  {
+   "space": "Magnetic Innovations",
+   "compared": 12,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 0,
+   "note": "All agree with the MI-F brochure of 2023-02 (tables on PDF pages 11 to 25)."
+  },
+  {
+   "space": "Hobbywing",
+   "compared": 47,
+   "wrong": 0,
+   "corrected": 0,
+   "not_reachable": 0,
+   "note": "All 47 agree with the maker's product pages: specification lists for size, weight, resistance, currents, power and poles, and the full-throttle row of the propeller tests for peak torque. The resistance basis settled on 2026-12-25 was not reopened."
+  }
+ ],
+ "records": [
+  {
+   "id": "siemens_1fw6053_b03",
+   "vendor": "Siemens",
+   "name": "SIMOTICS T-1FW6053-0xB03-0F",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cache.industry.siemens.com/dl/files/198/69054198/att_840527/v1/1FW6_Naturally_cooled_config_man_0717_en-US.pdf#page=119",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "speed_noload_rpm": 0,
+    "speed_max_rpm": 0
+   },
+   "flags": [],
+   "pole_pairs": 11,
+   "speed_noload_rpm": 1440,
+   "speed_max_rpm": 2820,
+   "specs_extra": [
+    {
+     "key": "phase_inductance",
+     "value": 24.5,
+     "unit": "mH",
+     "basis": "one phase, as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "siemens_1fw6053_b05",
+   "vendor": "Siemens",
+   "name": "SIMOTICS T-1FW6053-0xB05-0F",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cache.industry.siemens.com/dl/files/198/69054198/att_840527/v1/1FW6_Naturally_cooled_config_man_0717_en-US.pdf#page=122",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "speed_noload_rpm": 0,
+    "speed_max_rpm": 0
+   },
+   "flags": [],
+   "pole_pairs": 11,
+   "speed_noload_rpm": 865,
+   "speed_max_rpm": 1730,
+   "specs_extra": [
+    {
+     "key": "phase_inductance",
+     "value": 39.1,
+     "unit": "mH",
+     "basis": "one phase, as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "siemens_1fw6053_b07",
+   "vendor": "Siemens",
+   "name": "SIMOTICS T-1FW6053-0xB07-0K",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cache.industry.siemens.com/dl/files/198/69054198/att_840527/v1/1FW6_Naturally_cooled_config_man_0717_en-US.pdf#page=125",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "speed_noload_rpm": 0,
+    "speed_max_rpm": 0
+   },
+   "flags": [],
+   "pole_pairs": 11,
+   "speed_noload_rpm": 1240,
+   "speed_max_rpm": 2480,
+   "specs_extra": [
+    {
+     "key": "phase_inductance",
+     "value": 11.9,
+     "unit": "mH",
+     "basis": "one phase, as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "siemens_1fw6053_b10",
+   "vendor": "Siemens",
+   "name": "SIMOTICS T-1FW6053-0xB10-0K",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cache.industry.siemens.com/dl/files/198/69054198/att_840527/v1/1FW6_Naturally_cooled_config_man_0717_en-US.pdf#page=128",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "speed_noload_rpm": 0,
+    "speed_max_rpm": 0
+   },
+   "flags": [],
+   "pole_pairs": 11,
+   "speed_noload_rpm": 869,
+   "speed_max_rpm": 1740,
+   "specs_extra": [
+    {
+     "key": "phase_inductance",
+     "value": 16.9,
+     "unit": "mH",
+     "basis": "one phase, as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "siemens_1fw6053_b15",
+   "vendor": "Siemens",
+   "name": "SIMOTICS T-1FW6053-0xB15-1J",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cache.industry.siemens.com/dl/files/198/69054198/att_840527/v1/1FW6_Naturally_cooled_config_man_0717_en-US.pdf#page=131",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "speed_noload_rpm": 0,
+    "speed_max_rpm": 0
+   },
+   "flags": [],
+   "pole_pairs": 11,
+   "speed_noload_rpm": 1160,
+   "speed_max_rpm": 2320,
+   "specs_extra": [
+    {
+     "key": "phase_inductance",
+     "value": 6.28,
+     "unit": "mH",
+     "basis": "one phase, as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "siemens_1fw6063_b03",
+   "vendor": "Siemens",
+   "name": "SIMOTICS T-1FW6063-0xB03-0F",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cache.industry.siemens.com/dl/files/198/69054198/att_840527/v1/1FW6_Naturally_cooled_config_man_0717_en-US.pdf#page=134",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "speed_noload_rpm": 0,
+    "speed_max_rpm": 0
+   },
+   "flags": [],
+   "pole_pairs": 15,
+   "speed_noload_rpm": 932,
+   "speed_max_rpm": 1860,
+   "specs_extra": [
+    {
+     "key": "phase_inductance",
+     "value": 24.2,
+     "unit": "mH",
+     "basis": "one phase, as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "siemens_1fw6063_b05",
+   "vendor": "Siemens",
+   "name": "SIMOTICS T-1FW6063-0xB05-0K",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cache.industry.siemens.com/dl/files/198/69054198/att_840527/v1/1FW6_Naturally_cooled_config_man_0717_en-US.pdf#page=137",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "speed_noload_rpm": 0,
+    "speed_max_rpm": 0
+   },
+   "flags": [],
+   "pole_pairs": 15,
+   "speed_noload_rpm": 886,
+   "speed_max_rpm": 1770,
+   "specs_extra": [
+    {
+     "key": "phase_inductance",
+     "value": 11.9,
+     "unit": "mH",
+     "basis": "one phase, as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "siemens_1fw6063_b07",
+   "vendor": "Siemens",
+   "name": "SIMOTICS T-1FW6063-0xB07-0K",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cache.industry.siemens.com/dl/files/198/69054198/att_840527/v1/1FW6_Naturally_cooled_config_man_0717_en-US.pdf#page=140",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "speed_noload_rpm": 0,
+    "speed_max_rpm": 0
+   },
+   "flags": [],
+   "pole_pairs": 15,
+   "speed_noload_rpm": 656,
+   "speed_max_rpm": 1310,
+   "specs_extra": [
+    {
+     "key": "phase_inductance",
+     "value": 16.4,
+     "unit": "mH",
+     "basis": "one phase, as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "siemens_1fw6063_b10",
+   "vendor": "Siemens",
+   "name": "SIMOTICS T-1FW6063-0xB10-1J",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cache.industry.siemens.com/dl/files/198/69054198/att_840527/v1/1FW6_Naturally_cooled_config_man_0717_en-US.pdf#page=143",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "speed_noload_rpm": 0,
+    "speed_max_rpm": 0
+   },
+   "flags": [],
+   "pole_pairs": 15,
+   "speed_noload_rpm": 913,
+   "speed_max_rpm": 1830,
+   "specs_extra": [
+    {
+     "key": "phase_inductance",
+     "value": 5.42,
+     "unit": "mH",
+     "basis": "one phase, as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "siemens_1fw6063_b15",
+   "vendor": "Siemens",
+   "name": "SIMOTICS T-1FW6063-0xB15-1J",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cache.industry.siemens.com/dl/files/198/69054198/att_840527/v1/1FW6_Naturally_cooled_config_man_0717_en-US.pdf#page=146",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "speed_noload_rpm": 0,
+    "speed_max_rpm": 0
+   },
+   "flags": [],
+   "pole_pairs": 15,
+   "speed_noload_rpm": 622,
+   "speed_max_rpm": 1240,
+   "specs_extra": [
+    {
+     "key": "phase_inductance",
+     "value": 8.09,
+     "unit": "mH",
+     "basis": "one phase, as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "mitsubishi_tm_rg2m009g30",
+   "vendor": "Mitsubishi Electric",
+   "name": "Mitsubishi TM-RG2M009G30",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://dl.mitsubishielectric.com/dl/fa/document/catalog/servo/l03179eng/l03179enga.pdf#page=183",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0
+   },
+   "flags": [],
+   "L_mm": 49.0
+  },
+  {
+   "id": "mitsubishi_tm_ru2m009g30",
+   "vendor": "Mitsubishi Electric",
+   "name": "Mitsubishi TM-RU2M009G30",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://dl.mitsubishielectric.com/dl/fa/document/catalog/servo/l03179eng/l03179enga.pdf#page=185",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0
+   },
+   "flags": [],
+   "L_mm": 54.0
+  },
+  {
+   "id": "emrax_188_mv",
+   "vendor": "EMRAX",
+   "name": "EMRAX 188 MV (Air-Cooled)",
+   "category": "High-Power EV / Heavy Robotics Axial Flux",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://emrax.com/wp-content/uploads/2026/08/EMRAX_188_datasheet_v1.7.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0
+   },
+   "flags": [
+    "the torque, weight and power filed here are for the air-cooled motor; 33 kW was the figure with air and liquid cooling together",
+    "doubt:bore_mm the maker's data sheet and manual print no bore"
+   ],
+   "power_rated_W": 23000.0,
+   "supersedes": {
+    "power_rated_W": "reviews/20261226_rc-known_spotcheck_flags.json"
+   },
+   "clears": [
+    "rated_values_combined_cooling"
+   ]
+  },
+  {
+   "id": "emrax_208_mv",
+   "vendor": "EMRAX",
+   "name": "EMRAX 208 MV (Air-Cooled)",
+   "category": "High-Power EV / Heavy Robotics Axial Flux",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://emrax.com/wp-content/uploads/2026/08/EMRAX_208_datasheet_v1.7.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0
+   },
+   "flags": [
+    "the torque, weight and power filed here are for the air-cooled motor; 52 kW was the figure with air and liquid cooling together",
+    "doubt:bore_mm the maker's data sheet and manual print no bore"
+   ],
+   "power_rated_W": 33000.0,
+   "supersedes": {
+    "power_rated_W": "reviews/20261226_rc-known_spotcheck_flags.json"
+   },
+   "clears": [
+    "rated_values_combined_cooling"
+   ]
+  },
+  {
+   "id": "nidec_d35",
+   "vendor": "Nidec Automation",
+   "name": "Nidec Automation D35 48V Frameless BLDC Kit",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://acim.nidec.com/motors/motion-control/-/media/Project/Nidec/MotionControl/PDFs/D-Series-Motors.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "T_stall_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "L_mH": 0,
+    "temp_max_C": 0
+   },
+   "flags": [],
+   "voltage_V": 48,
+   "speed_rated_rpm": 4800,
+   "speed_noload_rpm": 10000,
+   "T_stall_Nm": 0.183,
+   "power_rated_W": 73,
+   "I_rated_A": 3.14,
+   "I_peak_A": 9.68,
+   "I_basis": "rms",
+   "L_mH": 1.4,
+   "temp_max_C": 155
+  },
+  {
+   "id": "nidec_d52",
+   "vendor": "Nidec Automation",
+   "name": "Nidec Automation D52 48V Frameless BLDC Kit",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://acim.nidec.com/motors/motion-control/-/media/Project/Nidec/MotionControl/PDFs/D-Series-Motors.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "T_stall_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "L_mH": 0,
+    "temp_max_C": 0
+   },
+   "flags": [
+    "doubt:L_stack_mm the maker's table says 18.5 mm, its drawing 18 mm"
+   ],
+   "voltage_V": 48,
+   "speed_rated_rpm": 2400,
+   "speed_noload_rpm": 4500,
+   "T_stall_Nm": 0.46,
+   "power_rated_W": 98,
+   "I_rated_A": 3.61,
+   "I_peak_A": 12.46,
+   "I_basis": "rms",
+   "L_mH": 2.5,
+   "temp_max_C": 155
+  },
+  {
+   "id": "nidec_d64",
+   "vendor": "Nidec Automation",
+   "name": "Nidec Automation D64 48V Frameless BLDC Kit",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://acim.nidec.com/motors/motion-control/-/media/Project/Nidec/MotionControl/PDFs/D-Series-Motors.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "T_stall_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "L_mH": 0,
+    "temp_max_C": 0
+   },
+   "flags": [],
+   "voltage_V": 48,
+   "speed_rated_rpm": 2400,
+   "speed_noload_rpm": 3500,
+   "T_stall_Nm": 0.86,
+   "power_rated_W": 191,
+   "I_rated_A": 5.41,
+   "I_peak_A": 18.03,
+   "I_basis": "rms",
+   "L_mH": 1.51,
+   "temp_max_C": 155
+  },
+  {
+   "id": "nidec_d77",
+   "vendor": "Nidec Automation",
+   "name": "Nidec Automation D77 48V Frameless BLDC Kit",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://acim.nidec.com/motors/motion-control/-/media/Project/Nidec/MotionControl/PDFs/D-Series-Motors.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "T_stall_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "L_mH": 0,
+    "temp_max_C": 0
+   },
+   "flags": [],
+   "voltage_V": 48,
+   "speed_rated_rpm": 2400,
+   "speed_noload_rpm": 3300,
+   "T_stall_Nm": 1.88,
+   "power_rated_W": 425,
+   "I_rated_A": 11.19,
+   "I_peak_A": 36.47,
+   "I_basis": "rms",
+   "L_mH": 0.74,
+   "temp_max_C": 155
+  },
+  {
+   "id": "nidec_d100",
+   "vendor": "Nidec Automation",
+   "name": "Nidec Automation D100 48V Frameless BLDC Kit",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://acim.nidec.com/motors/motion-control/-/media/Project/Nidec/MotionControl/PDFs/D-Series-Motors.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "T_stall_Nm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "L_mH": 0,
+    "temp_max_C": 0
+   },
+   "flags": [],
+   "voltage_V": 48,
+   "speed_rated_rpm": 1600,
+   "speed_noload_rpm": 2900,
+   "T_stall_Nm": 3.23,
+   "power_rated_W": 498,
+   "I_rated_A": 17.44,
+   "I_peak_A": 55.63,
+   "I_basis": "rms",
+   "L_mH": 0.33,
+   "temp_max_C": 155
+  },
+  {
+   "id": "dji_robomaster_gm6020",
+   "vendor": "DJI RoboMaster",
+   "name": "DJI RoboMaster GM6020 Hollow-Shaft Direct-Drive",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://zju-helloworld.github.io/Wiki/%E7%BB%84%E4%BB%B6%E8%AF%B4%E6%98%8E/%E6%9C%BA%E5%99%A8%E4%BA%BA%E9%80%9A%E7%94%A8%E7%BB%84%E4%BB%B6/%E8%AE%BE%E5%A4%87%E5%BA%94%E7%94%A8/%E7%94%B5%E6%9C%BA%E8%AE%BE%E5%A4%87%E7%BB%84%E4%BB%B6.assets/RM%20GM6020%E7%9B%B4%E6%B5%81%E6%97%A0%E5%88%B7%E7%94%B5%E6%9C%BA%E4%BD%BF%E7%94%A8%E8%AF%B4%E6%98%8E.pdf#page=12",
+     "kind": "manual",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "T_stall_Nm": 0,
+    "pole_pairs": 0,
+    "temp_max_C": 0,
+    "temp_ambient_max_C": 0,
+    "encoder_motor_bits": 0
+   },
+   "flags": [],
+   "I_rated_A": 1.62,
+   "T_stall_Nm": 0.86,
+   "pole_pairs": 10,
+   "temp_max_C": 125.0,
+   "temp_ambient_max_C": 55.0,
+   "encoder_motor_bits": 13,
+   "specs_extra": [
+    {
+     "key": "phase_inductance",
+     "value": 5.78,
+     "unit": "mH",
+     "basis": "one phase, as published",
+     "src": 0
+    },
+    {
+     "key": "no_load_current",
+     "value": 0.078,
+     "unit": "A",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "stall_current_24V",
+     "value": 0.9,
+     "unit": "A",
+     "basis": "continuous stall, as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "cubemars_gl40_ii_82_5kv",
+   "vendor": "CubeMars",
+   "name": "CubeMars GL40 II 82.5KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/gl40-II-kv82-5-gimbal-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "hollow": 0
+   },
+   "flags": [],
+   "bore_mm": 12.5,
+   "hollow": true
+  },
+  {
+   "id": "myactuator_rmd_h_62_20_160_c",
+   "vendor": "MyActuator",
+   "name": "RMD-H-62-20-160-C",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.myactuator.com/_files/archives/cab28a_d9c3379a6048425fa127c71b0d8a6c99.zip?dn=RMD-H-62-20%20261218.zip",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "hollow": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_out_NmA": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "speed_max_rpm": 0,
+    "encoder_motor_bits": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "the archive's drawing of 2026-09-09 gives 24 V and 157 W; the series handbook in the same archive gives 24 to 48 V",
+    "resistance and inductance are printed as line resistance and line inductance",
+    "the printed rotor inertia of 4.45 kg·cm² would need the whole 463 g at the outer edge, so it is kept only as printed"
+   ],
+   "voltage_V": 24.0,
+   "supersedes": {
+    "voltage_V": "reviews/20261226_rc-known_spotcheck_flags.json",
+    "power_rated_W": "reviews/20261226_rc-known_spotcheck_flags.json"
+   },
+   "power_rated_W": 157.0,
+   "L_mm": 51.4,
+   "bore_mm": 10.0,
+   "hollow": true,
+   "Kt_motor_NmA": 0.121,
+   "Kt_out_NmA": 0.121,
+   "Kt_basis": "not stated",
+   "I_basis": "rms",
+   "speed_max_rpm": 1800.0,
+   "encoder_motor_bits": 20,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant_as_printed",
+     "value": 13.22,
+     "unit": "V/krpm",
+     "basis": "as published; peak or rms not stated",
+     "src": 0
+    },
+    {
+     "key": "rotor_inertia_as_printed",
+     "value": 4.45,
+     "unit": "kg·cm²",
+     "basis": "as published; too large for a motor of 463 g and 62 mm, not used",
+     "src": 0
+    }
+   ],
+   "R_basis": "LL"
+  },
+  {
+   "id": "myactuator_rmd_fl_50_08_180",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-50-08-180",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=47",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "the length leaves out the sensor connector; with it the manual gives 17.95 mm"
+   ]
+  },
+  {
+   "id": "myactuator_rmd_fl_50_15_200",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-50-15-200",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=48",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "the length leaves out the sensor connector; with it the manual gives 24.25 mm"
+   ]
+  },
+  {
+   "id": "myactuator_rmd_fl_70_10_250",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-70-10-250",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=49",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "the length leaves out the sensor connector; with it the manual gives 22.54 mm"
+   ]
+  },
+  {
+   "id": "myactuator_rmd_fl_85_13_500",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-85-13-500",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=51",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "the length leaves out the sensor connector; with it the manual gives 26.65 mm"
+   ]
+  },
+  {
+   "id": "myactuator_rmd_fl_85_23_750",
+   "vendor": "MyActuator",
+   "name": "RMD-FL-85-23-750",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://static1.squarespace.com/static/65098da04c5aa04f8f5ed336/t/687e92d71f42602362a7738c/1753125602005/MyActuator%2B2025%2Bproduct%2Bmanual.pdf#page=52",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "the length leaves out the sensor connector; with it the manual gives 36.65 mm"
+   ]
+  },
+  {
+   "id": "aerotech_s_50_39_a",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-50-39-A",
+   "category": "US Precision Slotless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)"
+   ],
+   "speed_rated_rpm": 4000.0,
+   "power_rated_W": 87.5,
+   "I_rated_A": 2.4,
+   "I_peak_A": 9.6,
+   "L_mH": 1.43,
+   "temp_max_C": 100.0,
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "voltage_max_V": 680.0,
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 0.034,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "aerotech_s_50_52_a_quarantined",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-50-52-A (Quarantined Manual Mass Typo)",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)"
+   ],
+   "mass_g": 480.0,
+   "speed_rated_rpm": 4000.0,
+   "power_rated_W": 133.6,
+   "I_rated_A": 2.3,
+   "I_peak_A": 9.2,
+   "L_mH": 1.98,
+   "temp_max_C": 100.0,
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "voltage_max_V": 680.0,
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 0.047,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "aerotech_s_50_86_a",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-50-86-A",
+   "category": "US Precision Slotless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)",
+    "doubt:L_mm the maker's table says 85.8 mm, its drawing 84.8 mm"
+   ],
+   "speed_rated_rpm": 3000.0,
+   "power_rated_W": 185.0,
+   "I_rated_A": 2.1,
+   "I_peak_A": 8.4,
+   "L_mH": 3.4,
+   "temp_max_C": 100.0,
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "voltage_max_V": 680.0,
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 0.077,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "aerotech_s_76_35_a",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-76-35-A",
+   "category": "US Precision Slotless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)"
+   ],
+   "speed_rated_rpm": 3000.0,
+   "power_rated_W": 151.6,
+   "I_rated_A": 2.0,
+   "I_peak_A": 8.0,
+   "L_mH": 1.97,
+   "temp_max_C": 100.0,
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "voltage_max_V": 680.0,
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 0.075,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "aerotech_s_76_85_a",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-76-85-A",
+   "category": "US Precision Slotless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)"
+   ],
+   "speed_rated_rpm": 3000.0,
+   "power_rated_W": 573.6,
+   "I_rated_A": 3.8,
+   "I_peak_A": 15.2,
+   "L_mH": 1.32,
+   "temp_max_C": 100.0,
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "voltage_max_V": 680.0,
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 0.199,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "aerotech_s_76_149_a",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-76-149-A",
+   "category": "US Precision Slotless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)"
+   ],
+   "speed_rated_rpm": 2000.0,
+   "power_rated_W": 645.1,
+   "I_rated_A": 4.9,
+   "I_peak_A": 19.6,
+   "L_mH": 1.06,
+   "temp_max_C": 100.0,
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "voltage_max_V": 680.0,
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 0.296,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "aerotech_s_130_39_a",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-130-39-A",
+   "category": "US Precision Slotless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)"
+   ],
+   "speed_rated_rpm": 2000.0,
+   "power_rated_W": 582.9,
+   "I_rated_A": 3.8,
+   "I_peak_A": 15.2,
+   "L_mH": 1.61,
+   "temp_max_C": 100.0,
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "voltage_max_V": 680.0,
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 0.299,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "aerotech_s_130_60_a",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-130-60-A",
+   "category": "US Precision Slotless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)"
+   ],
+   "speed_rated_rpm": 1000.0,
+   "power_rated_W": 540.9,
+   "I_rated_A": 3.4,
+   "I_peak_A": 13.6,
+   "L_mH": 2.63,
+   "temp_max_C": 100.0,
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "voltage_max_V": 680.0,
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 0.527,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "aerotech_s_130_102_a",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-130-102-A",
+   "category": "US Precision Slotless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)"
+   ],
+   "speed_rated_rpm": 500.0,
+   "power_rated_W": 503.9,
+   "I_rated_A": 3.1,
+   "I_peak_A": 12.4,
+   "L_mH": 4.59,
+   "temp_max_C": 100.0,
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "voltage_max_V": 680.0,
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 0.866,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "aerotech_s_180_44_a_quarantined",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-180-44-A (Quarantined OD/ID Doc Conflict)",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "bore_mm": 0,
+    "L_mm": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)"
+   ],
+   "OD_mm": 180.4,
+   "bore_mm": 82.5,
+   "L_mm": 43.2,
+   "speed_rated_rpm": 500.0,
+   "power_rated_W": 316.1,
+   "I_rated_A": 2.7,
+   "I_peak_A": 10.8,
+   "L_mH": 6.04,
+   "temp_max_C": 100.0,
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "voltage_max_V": 680.0,
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 0.628,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "aerotech_s_180_69_a",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-180-69-A",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "Kt_basis": 0,
+    "I_basis": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)"
+   ],
+   "pole_pairs": 9,
+   "supersedes": {
+    "pole_pairs": "reviews/20261226_rc-known_spotcheck_flags.json",
+    "Kt_basis": "reviews/20261226_rc-known_spotcheck_flags.json"
+   },
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 1.082,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ],
+   "clears": [
+    "derived:Kt per ampere DC, two phases conducting (published Kt, line-to-line R and Km agree only this way)"
+   ]
+  },
+  {
+   "id": "aerotech_s_180_94_a",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-180-94-A",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "Kt_basis": 0,
+    "I_basis": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)"
+   ],
+   "pole_pairs": 9,
+   "supersedes": {
+    "pole_pairs": "reviews/20261226_rc-known_spotcheck_flags.json",
+    "Kt_basis": "reviews/20261226_rc-known_spotcheck_flags.json"
+   },
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 1.465,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ],
+   "clears": [
+    "derived:Kt per ampere DC, two phases conducting (published Kt, line-to-line R and Km agree only this way)"
+   ]
+  },
+  {
+   "id": "aerotech_s_240_43_b",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-240-43-B",
+   "category": "US Precision Slotless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://help.aerotech.com/active-products-pdfs/S-Series-Hardware-Manual.pdf#page=32",
+     "kind": "manual",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)",
+    "doubt:L_mm the maker's dimension drawing says 40.7 mm, its specification tables say 42.7 mm"
+   ],
+   "speed_rated_rpm": 1200.0,
+   "power_rated_W": 1478.5,
+   "I_rated_A": 12.4,
+   "I_peak_A": 49.6,
+   "L_mH": 0.5,
+   "temp_max_C": 100.0,
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "voltage_max_V": 680.0,
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 0.901,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "aerotech_s_240_63_b",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-240-63-B",
+   "category": "US Precision Slotless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://help.aerotech.com/active-products-pdfs/S-Series-Hardware-Manual.pdf#page=32",
+     "kind": "manual",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)",
+    "doubt:L_mm the maker's dimension drawing says 61.7 mm, its specification tables say 62.7 mm"
+   ],
+   "speed_rated_rpm": 500.0,
+   "power_rated_W": 1213.2,
+   "I_rated_A": 11.8,
+   "I_peak_A": 47.2,
+   "L_mH": 0.77,
+   "temp_max_C": 100.0,
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "voltage_max_V": 680.0,
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 1.619,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "aerotech_s_240_83_b",
+   "vendor": "Aerotech",
+   "name": "Aerotech S-240-83-B",
+   "category": "US Precision Slotless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.aerotech.com/wp-content/uploads/2020/09/S-Series-Data-Sheet-D20250425.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0,
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "voltage_max_V": 0
+   },
+   "flags": [
+    "the rated torque is the continuous stall torque on the maker's heat sink",
+    "amperes are vector amplitudes, for a sine wave the peak value (note 6 of the sheet)"
+   ],
+   "speed_rated_rpm": 400.0,
+   "power_rated_W": 1445.8,
+   "I_rated_A": 11.6,
+   "I_peak_A": 46.4,
+   "L_mH": 1.03,
+   "temp_max_C": 100.0,
+   "Kt_basis": "per A peak",
+   "I_basis": "peak",
+   "voltage_max_V": 680.0,
+   "specs_extra": [
+    {
+     "key": "motor_constant_at_stall_hot",
+     "value": 2.207,
+     "unit": "N·m/√W",
+     "basis": "as published at continuous stall, winding 75 °C above a 25 °C room",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "schunk_ert_100_40_n_n_d_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 100-40-N-N-D-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf#page=64",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "temp_max_C": 0,
+    "I_basis": 0
+   },
+   "flags": [],
+   "bore_mm": 42.0,
+   "temp_max_C": 95.0,
+   "I_basis": "rms"
+  },
+  {
+   "id": "schunk_ert_12_40_b_n_d_2",
+   "vendor": "SCHUNK",
+   "name": "ERT 12-40-B-N-D-2",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf#page=64",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf#page=66",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "temp_max_C": 0,
+    "I_basis": 0
+   },
+   "flags": [
+    "the manual gives a holding brake torque of 1.2 N·m, the product page more"
+   ],
+   "bore_mm": 25.0,
+   "temp_max_C": 95.0,
+   "I_basis": "rms"
+  },
+  {
+   "id": "schunk_ert_12_40_n_n_h_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 12-40-N-N-H-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf#page=64",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "temp_max_C": 0,
+    "I_basis": 0
+   },
+   "flags": [],
+   "bore_mm": 25.0,
+   "temp_max_C": 95.0,
+   "I_basis": "rms"
+  },
+  {
+   "id": "schunk_ert_12_54_b_n_d_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 12-54-B-N-D-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf#page=64",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf#page=66",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "temp_max_C": 0,
+    "I_basis": 0
+   },
+   "flags": [
+    "the manual gives a holding brake torque of 1.2 N·m, the product page more"
+   ],
+   "bore_mm": 25.0,
+   "temp_max_C": 95.0,
+   "I_basis": "rms"
+  },
+  {
+   "id": "schunk_ert_12_54_b_n_h_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 12-54-B-N-H-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf#page=64",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf#page=66",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "temp_max_C": 0,
+    "I_basis": 0
+   },
+   "flags": [
+    "the manual gives a holding brake torque of 1.2 N·m, the product page more"
+   ],
+   "bore_mm": 25.0,
+   "temp_max_C": 95.0,
+   "I_basis": "rms"
+  },
+  {
+   "id": "schunk_ert_12_54_n_n_h_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 12-54-N-N-H-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf#page=64",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "temp_max_C": 0,
+    "I_basis": 0
+   },
+   "flags": [],
+   "bore_mm": 25.0,
+   "temp_max_C": 95.0,
+   "I_basis": "rms"
+  },
+  {
+   "id": "schunk_ert_50_40_b_n_h_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 50-40-B-N-H-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf#page=64",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf#page=66",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "temp_max_C": 0,
+    "I_basis": 0
+   },
+   "flags": [
+    "the manual gives a holding brake torque of 5.0 N·m, the product page more"
+   ],
+   "bore_mm": 42.0,
+   "temp_max_C": 95.0,
+   "I_basis": "rms"
+  },
+  {
+   "id": "schunk_ert_50_54_b_n_d_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 50-54-B-N-D-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf#page=64",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf#page=66",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "temp_max_C": 0,
+    "I_basis": 0
+   },
+   "flags": [
+    "the manual gives a holding brake torque of 5.0 N·m, the product page more"
+   ],
+   "bore_mm": 42.0,
+   "temp_max_C": 95.0,
+   "I_basis": "rms"
+  },
+  {
+   "id": "synapticon_actilink_sc_6_1",
+   "vendor": "Synapticon",
+   "name": "ACTILINK-SC 6-1",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://synapticon-resources.s3.eu-west-1.amazonaws.com/pdfs/Datasheet_ACTILINK-SC-6-1.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0
+   },
+   "flags": [],
+   "Kt_basis": "per A rms",
+   "supersedes": {
+    "Kt_basis": "reviews/20261226_rc-known_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "synapticon_actilink_sc_6_2",
+   "vendor": "Synapticon",
+   "name": "ACTILINK-SC 6-2",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://synapticon-resources.s3.eu-west-1.amazonaws.com/pdfs/Datasheet_ACTILINK-SC-6-2.pdf#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://synapticon-resources.s3.eu-west-1.amazonaws.com/pdfs/Datasheet_ACTILINK-SC-6-2.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "Kt_basis": 1
+   },
+   "flags": [],
+   "T_stall_Nm": 1.3,
+   "Kt_basis": "per A rms",
+   "supersedes": {
+    "Kt_basis": "reviews/20261226_rc-known_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "synapticon_actilink_sc_6_3",
+   "vendor": "Synapticon",
+   "name": "ACTILINK-SC 6-3",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://synapticon-resources.s3.eu-west-1.amazonaws.com/pdfs/Datasheet_ACTILINK-SC-6-3.pdf#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://synapticon-resources.s3.eu-west-1.amazonaws.com/pdfs/Datasheet_ACTILINK-SC-6-3.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "Kt_basis": 1
+   },
+   "flags": [],
+   "T_stall_Nm": 2.0,
+   "Kt_basis": "per A rms",
+   "supersedes": {
+    "Kt_basis": "reviews/20261226_rc-known_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "synapticon_actilink_sc_8_1",
+   "vendor": "Synapticon",
+   "name": "ACTILINK-SC 8-1",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://synapticon-resources.s3.eu-west-1.amazonaws.com/pdfs/Datasheet_ACTILINK-SC-8-1.pdf#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://synapticon-resources.s3.eu-west-1.amazonaws.com/pdfs/Datasheet_ACTILINK-SC-8-1.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "Kt_basis": 1
+   },
+   "flags": [],
+   "T_stall_Nm": 2.4,
+   "Kt_basis": "per A rms",
+   "supersedes": {
+    "Kt_basis": "reviews/20261226_rc-known_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "synapticon_actilink_sc_8_2",
+   "vendor": "Synapticon",
+   "name": "ACTILINK-SC 8-2",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://synapticon-resources.s3.eu-west-1.amazonaws.com/pdfs/Datasheet_ACTILINK-SC-8-2.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0
+   },
+   "flags": [],
+   "Kt_basis": "per A rms",
+   "supersedes": {
+    "Kt_basis": "reviews/20261226_rc-known_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "odrive_m8325s_100kv",
+   "vendor": "ODrive Robotics",
+   "name": "ODrive Robotics M8325s 100KV",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "phase_inductance",
+     "value": 0.0099,
+     "unit": "mH",
+     "basis": "one phase, as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "odrive_d5312s_kv330",
+   "vendor": "ODrive Robotics",
+   "name": "ODrive Robotics D5312s (330KV Dual-Shaft)",
+   "category": "Credit-Card Robotics Outrunner",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.odriverobotics.com/v/latest/hardware/odrive-motors.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "phase_inductance",
+     "value": 0.023,
+     "unit": "mH",
+     "basis": "one phase, as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "portescap_22ecp35_8b",
+   "vendor": "Portescap",
+   "name": "Portescap 22ECP35 8B-184.01",
+   "category": "Miniature Dexterous-Hand / Gripper Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.portescap.com/-/media/project/automation-specialty/portescap/portescap/pdf/specification-pdfs/specifications_22ecp35.pdf?rev=4a1557e1da224342b676ee638ae50032#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "L_mH": 0,
+    "speed_max_rpm": 0,
+    "temp_max_C": 0,
+    "pole_pairs": 0
+   },
+   "flags": [],
+   "voltage_V": 24.0,
+   "speed_noload_rpm": 13200.0,
+   "power_rated_W": 56.0,
+   "I_rated_A": 0.8,
+   "L_mH": 0.89,
+   "speed_max_rpm": 50000.0,
+   "temp_max_C": 125.0,
+   "pole_pairs": 1,
+   "specs_extra": [
+    {
+     "key": "mechanical_time_constant",
+     "value": 3.0,
+     "unit": "ms",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "akribis_acd120_80",
+   "vendor": "Akribis Systems",
+   "name": "ACD120-80",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://micromech.co.uk/wp-content/uploads/2024/01/akribis_acd_series_datasheet.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "doubt:L_mm the drawing on the sheet says 175 mm, which is the length of the bigger ACD120-175"
+   ]
+  },
+  {
+   "id": "chieftek_dr_80_24",
+   "vendor": "Chieftek cpc",
+   "name": "Chieftek cpc DR-80-24 Frameless Direct-Drive",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://chieftek.com/wp-content/uploads/2025/12/DD-motor_en-.pdf#page=6",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0
+   },
+   "flags": [],
+   "I_peak_A": 16.0,
+   "L_mH": 2.3,
+   "temp_max_C": 110.0
+  },
+  {
+   "id": "chieftek_dr_80_48",
+   "vendor": "Chieftek cpc",
+   "name": "Chieftek cpc DR-80-48 Frameless Direct-Drive",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://chieftek.com/wp-content/uploads/2025/12/DD-motor_en-.pdf#page=6",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "temp_max_C": 0
+   },
+   "flags": [],
+   "I_peak_A": 16.0,
+   "L_mH": 3.89,
+   "temp_max_C": 110.0
+  },
+  {
+   "id": "mag_innov_mi_f40_33",
+   "vendor": "Magnetic Innovations",
+   "name": "Magnetic Innovations MI-F40-33-3-N1-T0",
+   "category": "European Frameless Outrunner Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.magneticinnovations.com/wp-content/uploads/2023/10/EN-MI-F-Series-Torque-Motor-Web-202302.pdf#page=11",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "T_stall_Nm": 0,
+    "speed_noload_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "voltage_V": 0,
+    "temp_max_C": 0
+   },
+   "flags": [],
+   "T_rated_Nm": 0.29,
+   "T_peak_Nm": 0.97,
+   "T_stall_Nm": 0.22,
+   "speed_noload_rpm": 5225.0,
+   "I_rated_A": 7.9,
+   "I_peak_A": 23.0,
+   "I_basis": "rms",
+   "Kt_basis": "per A rms",
+   "L_mH": 0.0795,
+   "pole_pairs": 7,
+   "voltage_V": 60.0,
+   "temp_max_C": 160.0
+  },
+  {
+   "id": "magnetic_innovations_mi_f485_25_1",
+   "vendor": "Magnetic Innovations",
+   "name": "Magnetic Innovations MI-F485-25-1 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.magneticinnovations.com/wp-content/uploads/2023/10/EN-MI-F-Series-Torque-Motor-Web-202302.pdf#page=25",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "the rotor inertia row is headed g·m² on the sheet, which cannot be right for a rotor this size; it is read as kg·m²"
+   ]
+  },
+  {
+   "id": "magnetic_innovations_mi_f485_50_1",
+   "vendor": "Magnetic Innovations",
+   "name": "Magnetic Innovations MI-F485-50-1 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.magneticinnovations.com/wp-content/uploads/2023/10/EN-MI-F-Series-Torque-Motor-Web-202302.pdf#page=25",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "the rotor inertia row is headed g·m² on the sheet, which cannot be right for a rotor this size; it is read as kg·m²"
+   ]
+  },
+  {
+   "id": "magnetic_innovations_mi_f485_75_1",
+   "vendor": "Magnetic Innovations",
+   "name": "Magnetic Innovations MI-F485-75-1 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.magneticinnovations.com/wp-content/uploads/2023/10/EN-MI-F-Series-Torque-Motor-Web-202302.pdf#page=25",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "the rotor inertia row is headed g·m² on the sheet, which cannot be right for a rotor this size; it is read as kg·m²"
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "id": "aerotech_s_240_43_b",
+   "field": "L_mm",
+   "change": "correction taken out, 40.7 mm on file stays: it is the stator length in the maker's own dimension drawing (hardware manual, PDF page 32), and it equals the stack plus the two winding ends drawn on the sheet; the tables' 42.7 mm is noted as a doubt"
+  },
+  {
+   "id": "aerotech_s_240_63_b",
+   "field": "L_mm",
+   "change": "correction taken out, 61.7 mm on file stays: it is the stator length in the maker's own dimension drawing (hardware manual, PDF page 32), and it equals the stack plus the two winding ends drawn on the sheet; the tables' 62.7 mm is noted as a doubt"
+  },
+  {
+   "id": "myactuator_rmd_h_62_20_160_c",
+   "field": "J_rotor_kgm2",
+   "change": "filled value withheld: 4.45 kg·cm² equals the whole motor weight at the outer radius, which is not possible for the rotor alone; kept under the extra specs as printed"
+  }
+ ]
+}

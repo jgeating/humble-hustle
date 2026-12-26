@@ -1,0 +1,1924 @@
+{
+ "drop": "claude_n_zzzzzzzz-rc-frameless_20261226",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-26",
+ "fills": true,
+ "searched": [
+  "Tecnotion QTL and QMT data sheets, whole tables",
+  "ThinGap TG, TGI and TGO data sheets, the part set drawings and the TG series page",
+  "Lin Engineering frameless catalogue of 5-9-25, the frameless overview, and the FCP-077, FC-070, PC-T050 and DriveCore pages",
+  "Alva SlimTorq catalogue REV 1.14 and GearTorq catalogue REV 1.1",
+  "Beetle Motor, the product page of each of the 129 motors",
+  "Scorpion, the product page of each of the 30 motors",
+  "iFlight shop, the product page of each iPower motor",
+  "Constar data sheets and product pages",
+  "Genesis Motion LDX data sheet, Genesis Robotics LDD 1800 brochure",
+  "No web search was needed: every maker's document was reached directly"
+ ],
+ "blocked": [],
+ "leads": [
+  {
+   "name": "LiveDrive LDD 1800 series",
+   "url": "https://pub-mediabox-storage.rxweb-prd.com/exhibitor/document/exh-34922f14-3f51-43b5-8485-5c36baf08f3d/c2da9dde-275c-4548-9796-12599940a30b.pdf#page=12",
+   "why_not_ingested": "the row is a family, and its 16 exact versions are already on file; consider dropping the row"
+  },
+  {
+   "name": "iPower motors",
+   "url": "https://shop.iflight.com/ipower-motor-gm6208-150t-brushless-gimbal-motor-pro208",
+   "why_not_ingested": "the shop prices have moved since filing (GM6208 59.90 against 69 USD on file, GM110-10 189.99 against 167.19); prices were not part of this check"
+  },
+  {
+   "name": "DPC-T085CH026-48A",
+   "url": "https://www.linengineering.com/brushless-motors/drivecore/DPC-T085CH026-48A",
+   "why_not_ingested": "the maker's page has now been read and agrees, so the doubt that the values come from a search summary (flag snippet_only) can go"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "frameless and outrunner motors of nine makers, field by field against the maker",
+   "queries": 0,
+   "new_records": 0,
+   "saturated": true,
+   "notes": "288 of 288 compared; one is a family row and is not marked checked"
+  }
+ ],
+ "records": [
+  {
+   "id": "thingap_tg_4060",
+   "vendor": "ThinGap",
+   "name": "ThinGap TG 4060",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.thingap.com/wp-content/uploads/2026/11/TG4060-Top-Assembly.pdf#page=1",
+     "kind": "drawing",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "inductance_low",
+     "value": 0.072,
+     "unit": "mH",
+     "basis": "low end of the printed inductance range, 72 to 138 µH",
+     "src": 0
+    },
+    {
+     "key": "inductance_high",
+     "value": 0.138,
+     "unit": "mH",
+     "basis": "high end of the printed inductance range, 72 to 138 µH",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "lin_engineering_dpc_t085ch026_48a",
+   "vendor": "Lin Engineering",
+   "name": "DPC-T085CH026-48A",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.linengineering.com/brushless-motors/drivecore/DPC-T085CH026-48A",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "speed_rated_rpm": 0
+   },
+   "I_rated_A": 5.23,
+   "I_peak_A": 14.35,
+   "I_basis": "rms",
+   "speed_rated_rpm": 606,
+   "clears": [
+    "snippet_only"
+   ]
+  },
+  {
+   "id": "lin_engineering_pc_t094ch013_48a",
+   "vendor": "Lin Engineering",
+   "name": "Lin Engineering PC-T094CH013-48A",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://lin-web.s3.amazonaws.com/downloads/products/frameless-bldc-torque-motors/Frameless%20Torque%20Motors%20Catalog%20-%205-9-25.pdf#page=30",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "doubt:power_rated_W the catalogue prints 161 W and 1.17 N·m at 1,313 rpm with a 155 °C winding, but 248 W and 1.68 N·m for the same winding held to 85 °C, so the 161 W is probably a misprint"
+   ]
+  },
+  {
+   "id": "alva_stm_25_9_m",
+   "vendor": "Alva Industries",
+   "name": "Alva SlimTorq STM-25-9-M",
+   "category": "Western Slotless High-Bore Frameless",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.prod.website-files.com/699c4aff7e6c7ae9385d8997/6ad21b9ac5ce2259790592af_ONLINE%20VERSION%20SlimTorq%E2%84%A2%20Product%20Catalog%20REV1.14pdf.pdf#page=10",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_max_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "speed_max_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "temp_max_C": 0,
+    "T_peak_duration_s": 0
+   },
+   "T_peak_Nm": 0.081,
+   "T_max_Nm": 0.111,
+   "I_rated_A": 7.54,
+   "I_peak_A": 24.0,
+   "speed_max_rpm": 10000.0,
+   "L_mH": 0.000751,
+   "voltage_V": 72.0,
+   "temp_max_C": 140.0,
+   "T_peak_duration_s": 3,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.00948,
+     "unit": "N·m/√W",
+     "basis": "as published, windings at 20 °C",
+     "src": 0
+    },
+    {
+     "key": "peak_current_1s",
+     "value": 32.6,
+     "unit": "A",
+     "basis": "rms, 1 s",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "alva_stm_39_10_m",
+   "vendor": "Alva Industries",
+   "name": "Alva SlimTorq STM-39-10-M",
+   "category": "Western Slotless High-Bore Frameless",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.prod.website-files.com/699c4aff7e6c7ae9385d8997/6ad21b9ac5ce2259790592af_ONLINE%20VERSION%20SlimTorq%E2%84%A2%20Product%20Catalog%20REV1.14pdf.pdf#page=12",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_max_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "speed_max_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "temp_max_C": 0,
+    "T_peak_duration_s": 0
+   },
+   "T_peak_Nm": 0.233,
+   "T_max_Nm": 0.31,
+   "I_rated_A": 4.99,
+   "I_peak_A": 20.2,
+   "speed_max_rpm": 10000.0,
+   "L_mH": 0.00158,
+   "voltage_V": 72.0,
+   "temp_max_C": 140.0,
+   "T_peak_duration_s": 3,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.0194,
+     "unit": "N·m/√W",
+     "basis": "as published, windings at 20 °C",
+     "src": 0
+    },
+    {
+     "key": "peak_current_1s",
+     "value": 26.8,
+     "unit": "A",
+     "basis": "rms, 1 s",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "alva_stm_51_12_m",
+   "vendor": "Alva Industries",
+   "name": "Alva SlimTorq STM-51-12-M",
+   "category": "Western Slotless High-Bore Frameless",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.prod.website-files.com/699c4aff7e6c7ae9385d8997/6ad21b9ac5ce2259790592af_ONLINE%20VERSION%20SlimTorq%E2%84%A2%20Product%20Catalog%20REV1.14pdf.pdf#page=14",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_max_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "speed_max_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "temp_max_C": 0,
+    "T_peak_duration_s": 0
+   },
+   "T_peak_Nm": 0.664,
+   "T_max_Nm": 0.934,
+   "I_rated_A": 6.55,
+   "I_peak_A": 30.2,
+   "speed_max_rpm": 10000.0,
+   "L_mH": 0.00224,
+   "voltage_V": 72.0,
+   "temp_max_C": 140.0,
+   "T_peak_duration_s": 3,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.041,
+     "unit": "N·m/√W",
+     "basis": "as published, windings at 20 °C",
+     "src": 0
+    },
+    {
+     "key": "peak_current_1s",
+     "value": 42.4,
+     "unit": "A",
+     "basis": "rms, 1 s",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "alva_stm_75_20_l",
+   "vendor": "Alva Industries",
+   "name": "Alva SlimTorq STM-75-20-L",
+   "category": "Western Slotless High-Bore Frameless",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.prod.website-files.com/699c4aff7e6c7ae9385d8997/6ad21b9ac5ce2259790592af_ONLINE%20VERSION%20SlimTorq%E2%84%A2%20Product%20Catalog%20REV1.14pdf.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_max_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "speed_max_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "temp_max_C": 0,
+    "T_peak_duration_s": 0
+   },
+   "T_peak_Nm": 3.56,
+   "T_max_Nm": 5.22,
+   "I_rated_A": 12.0,
+   "I_peak_A": 65.0,
+   "speed_max_rpm": 8400.0,
+   "L_mH": 0.00384,
+   "voltage_V": 72.0,
+   "temp_max_C": 140.0,
+   "T_peak_duration_s": 3,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.132,
+     "unit": "N·m/√W",
+     "basis": "as published, windings at 20 °C",
+     "src": 0
+    },
+    {
+     "key": "peak_current_1s",
+     "value": 95.5,
+     "unit": "A",
+     "basis": "rms, 1 s",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "alva_stm_75_20_m",
+   "vendor": "Alva Industries",
+   "name": "Alva SlimTorq STM-75-20-M",
+   "category": "Western Slotless High-Bore Frameless",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.prod.website-files.com/699c4aff7e6c7ae9385d8997/6ad21b9ac5ce2259790592af_ONLINE%20VERSION%20SlimTorq%E2%84%A2%20Product%20Catalog%20REV1.14pdf.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_max_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "speed_max_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "temp_max_C": 0,
+    "T_peak_duration_s": 0
+   },
+   "T_peak_Nm": 4.83,
+   "T_max_Nm": 7.09,
+   "I_rated_A": 12.2,
+   "I_peak_A": 65.0,
+   "speed_max_rpm": 4800.0,
+   "L_mH": 0.00384,
+   "voltage_V": 72.0,
+   "temp_max_C": 140.0,
+   "T_peak_duration_s": 3,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.179,
+     "unit": "N·m/√W",
+     "basis": "as published, windings at 20 °C",
+     "src": 0
+    },
+    {
+     "key": "peak_current_1s",
+     "value": 95.5,
+     "unit": "A",
+     "basis": "rms, 1 s",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "alva_stm_85_24_l",
+   "vendor": "Alva Industries",
+   "name": "Alva SlimTorq STM-85-24-L",
+   "category": "Western Slotless High-Bore Frameless",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.prod.website-files.com/699c4aff7e6c7ae9385d8997/6ad21b9ac5ce2259790592af_ONLINE%20VERSION%20SlimTorq%E2%84%A2%20Product%20Catalog%20REV1.14pdf.pdf#page=18",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_max_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "speed_max_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "temp_max_C": 0,
+    "T_peak_duration_s": 0
+   },
+   "T_peak_Nm": 5.64,
+   "T_max_Nm": 7.98,
+   "I_rated_A": 10.1,
+   "I_peak_A": 53.5,
+   "speed_max_rpm": 7900.0,
+   "L_mH": 0.00569,
+   "voltage_V": 72.0,
+   "temp_max_C": 140.0,
+   "T_peak_duration_s": 3,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.188,
+     "unit": "N·m/√W",
+     "basis": "as published, windings at 20 °C",
+     "src": 0
+    },
+    {
+     "key": "peak_current_1s",
+     "value": 75.8,
+     "unit": "A",
+     "basis": "rms, 1 s",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "alva_stm_85_24_m",
+   "vendor": "Alva Industries",
+   "name": "Alva SlimTorq STM-85-24-M",
+   "category": "Western Slotless High-Bore Frameless",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.prod.website-files.com/699c4aff7e6c7ae9385d8997/6ad21b9ac5ce2259790592af_ONLINE%20VERSION%20SlimTorq%E2%84%A2%20Product%20Catalog%20REV1.14pdf.pdf#page=18",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_max_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "speed_max_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "temp_max_C": 0,
+    "T_peak_duration_s": 0
+   },
+   "T_peak_Nm": 7.57,
+   "T_max_Nm": 10.7,
+   "I_rated_A": 10.2,
+   "I_peak_A": 53.5,
+   "speed_max_rpm": 5100.0,
+   "L_mH": 0.00569,
+   "voltage_V": 72.0,
+   "temp_max_C": 140.0,
+   "T_peak_duration_s": 3,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.252,
+     "unit": "N·m/√W",
+     "basis": "as published, windings at 20 °C",
+     "src": 0
+    },
+    {
+     "key": "peak_current_1s",
+     "value": 75.8,
+     "unit": "A",
+     "basis": "rms, 1 s",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "alva_stm_105_17_m",
+   "vendor": "Alva Industries",
+   "name": "Alva SlimTorq STM-105-17-M",
+   "category": "Western Slotless High-Bore Frameless",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.prod.website-files.com/699c4aff7e6c7ae9385d8997/6ad21b9ac5ce2259790592af_ONLINE%20VERSION%20SlimTorq%E2%84%A2%20Product%20Catalog%20REV1.14pdf.pdf#page=20",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_max_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "speed_max_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "temp_max_C": 0,
+    "T_peak_duration_s": 0
+   },
+   "T_peak_Nm": 7.56,
+   "T_max_Nm": 10.5,
+   "I_rated_A": 8.9,
+   "I_peak_A": 48.5,
+   "speed_max_rpm": 4300.0,
+   "L_mH": 0.0052,
+   "voltage_V": 72.0,
+   "temp_max_C": 140.0,
+   "T_peak_duration_s": 3,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.259,
+     "unit": "N·m/√W",
+     "basis": "as published, windings at 20 °C",
+     "src": 0
+    },
+    {
+     "key": "peak_current_1s",
+     "value": 67.0,
+     "unit": "A",
+     "basis": "rms, 1 s",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "alva_stm_130_27_m",
+   "vendor": "Alva Industries",
+   "name": "Alva SlimTorq STM-130-27-M",
+   "category": "Western Slotless High-Bore Frameless",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.prod.website-files.com/699c4aff7e6c7ae9385d8997/6ad21b9ac5ce2259790592af_ONLINE%20VERSION%20SlimTorq%E2%84%A2%20Product%20Catalog%20REV1.14pdf.pdf#page=22",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_max_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "speed_max_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "temp_max_C": 0,
+    "T_peak_duration_s": 0
+   },
+   "T_peak_Nm": 22.4,
+   "T_max_Nm": 33.8,
+   "I_rated_A": 18.1,
+   "I_peak_A": 116.0,
+   "speed_max_rpm": 4200.0,
+   "L_mH": 0.006,
+   "voltage_V": 72.0,
+   "temp_max_C": 140.0,
+   "T_peak_duration_s": 3,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.507,
+     "unit": "N·m/√W",
+     "basis": "as published, windings at 20 °C",
+     "src": 0
+    },
+    {
+     "key": "peak_current_1s",
+     "value": 175.0,
+     "unit": "A",
+     "basis": "rms, 1 s",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "alva_stm_190_35_m",
+   "vendor": "Alva Industries",
+   "name": "Alva SlimTorq STM-190-35-M",
+   "category": "Western Slotless High-Bore Frameless",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.prod.website-files.com/699c4aff7e6c7ae9385d8997/6ad21b9ac5ce2259790592af_ONLINE%20VERSION%20SlimTorq%E2%84%A2%20Product%20Catalog%20REV1.14pdf.pdf#page=26",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "T_max_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "speed_max_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "temp_max_C": 0,
+    "T_peak_duration_s": 0
+   },
+   "T_peak_Nm": 62.1,
+   "T_max_Nm": 88.05,
+   "I_rated_A": 16.5,
+   "I_peak_A": 81.7,
+   "speed_max_rpm": 1136.0,
+   "L_mH": 0.015,
+   "voltage_V": 72.0,
+   "temp_max_C": 140.0,
+   "T_peak_duration_s": 3,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 1.08,
+     "unit": "N·m/√W",
+     "basis": "as published, windings at 20 °C",
+     "src": 0
+    },
+    {
+     "key": "peak_current_1s",
+     "value": 115.9,
+     "unit": "A",
+     "basis": "rms, 1 s",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "beetle_3806_ct",
+   "vendor": "Beetle Motor",
+   "name": "Beetle Motor Ultra 3806-CT",
+   "category": "Chinese TQ Clone / Alternative",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.beetlemotor.com/item/ultra-frameless-motor-3806-CT/",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "mass_g": 0,
+    "J_rotor_kgm2": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0,
+    "moq": 0
+   },
+   "voltage_V": 24.0,
+   "T_peak_Nm": 0.363,
+   "speed_rated_rpm": 5000.0,
+   "speed_max_rpm": 5000.0,
+   "power_rated_W": 67.0,
+   "I_rated_A": 4.0,
+   "I_peak_A": 12.5,
+   "Kt_motor_NmA": 0.0362,
+   "R_ohm": 0.86,
+   "L_mH": 0.1105,
+   "pole_pairs": 10.0,
+   "mass_g": 60.0,
+   "J_rotor_kgm2": 9.6e-07,
+   "price_usd": 340.0,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "price_orig": 340.0,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-26",
+   "qty": 1,
+   "moq": 5,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 2.19,
+     "unit": "V/krpm",
+     "basis": "rms, as printed",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "Kt_motor_NmA": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "R_ohm": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "mass_g": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "J_rotor_kgm2": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "price_usd": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "beetle_7013",
+   "vendor": "Beetle Motor",
+   "name": "Beetle Motor Precision 7013",
+   "category": "Chinese TQ Clone / Alternative",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.beetlemotor.com/item/precision-frameless-motor-7013/",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0,
+    "moq": 0
+   },
+   "voltage_V": 48.0,
+   "speed_rated_rpm": 3500.0,
+   "speed_max_rpm": 3850.0,
+   "power_rated_W": 275.0,
+   "I_rated_A": 6.4,
+   "I_peak_A": 21.4,
+   "L_mH": 0.3,
+   "pole_pairs": 10.0,
+   "price_usd": 400.0,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "price_orig": 400.0,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-26",
+   "qty": 1,
+   "moq": 5,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 8.7,
+     "unit": "V/krpm",
+     "basis": "rms, as printed (0.0087 V per rpm)",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.152,
+     "unit": "N·m/√W",
+     "basis": "as published on the motor's own table",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "price_usd": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   },
+   "flags": [
+    "doubt:Kt_motor_NmA printed as 0.12 N·m per A rms, while the back-EMF on the same page (0.0087 V rms per rpm) gives 0.144",
+    "doubt:motor_constant_Km the motor's own table prints 0.152 N·m/√W, the series table lower on the page 0.346"
+   ]
+  },
+  {
+   "id": "beetle_7020_b2",
+   "vendor": "Beetle Motor",
+   "name": "Beetle Motor Pro 7020-B2",
+   "category": "Chinese TQ Clone / Alternative",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.beetlemotor.com/item/pro-frameless-motor-7020-B2/",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0,
+    "moq": 0
+   },
+   "voltage_V": 48.0,
+   "speed_rated_rpm": 1500.0,
+   "speed_max_rpm": 1500.0,
+   "power_rated_W": 210.0,
+   "I_rated_A": 7.5,
+   "I_peak_A": 30.0,
+   "L_mH": 0.856,
+   "pole_pairs": 10.0,
+   "price_usd": 240.0,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "price_orig": 240.0,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-26",
+   "qty": 1,
+   "moq": 5,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 12.1,
+     "unit": "V/krpm",
+     "basis": "rms, as printed",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "price_usd": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "beetle_11554_a2",
+   "vendor": "Beetle Motor",
+   "name": "Beetle Motor Pro 11554-A2",
+   "category": "Chinese TQ Clone / Alternative",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.beetlemotor.com/item/pro-frameless-motor-11554-A2/",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "price_usd": 0,
+    "price_orig": 0,
+    "qty": 0,
+    "moq": 0
+   },
+   "voltage_V": 48.0,
+   "speed_rated_rpm": 700.0,
+   "speed_max_rpm": 700.0,
+   "power_rated_W": 740.0,
+   "I_rated_A": 28.0,
+   "I_peak_A": 170.0,
+   "L_mH": 0.3733,
+   "pole_pairs": 15.0,
+   "J_rotor_kgm2": 0.000842,
+   "price_usd": 500.0,
+   "I_basis": "rms",
+   "Kt_basis": "out_Arms",
+   "price_orig": 500.0,
+   "price_currency_orig": "USD",
+   "price_date": "2026-12-26",
+   "qty": 1,
+   "moq": 5,
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 25.0,
+     "unit": "V/krpm",
+     "basis": "rms, as printed",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "price_usd": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "beetle_precision_7021",
+   "vendor": "Beetle Motor",
+   "name": "Beetle Motor Precision 7021 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.beetlemotor.com/item/precision-frameless-motor-2506/",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "doubt:L_mm stator length: its own table prints 28.0 mm, the series table on the maker's pages 35.7 mm",
+    "doubt:mass_g the maker's series table gives 335 g"
+   ]
+  },
+  {
+   "id": "beetle_precision_8516",
+   "vendor": "Beetle Motor",
+   "name": "Beetle Motor Precision 8516 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.beetlemotor.com/item/precision-frameless-motor-2506/",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "doubt:L_mm stator length: its own table prints 26.0 mm, the series table on the maker's pages 33.6 mm"
+   ]
+  },
+  {
+   "id": "beetle_precision_8525",
+   "vendor": "Beetle Motor",
+   "name": "Beetle Motor Precision 8525 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.beetlemotor.com/item/precision-frameless-motor-2506/",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "doubt:L_mm stator length: its own table prints 38.0 mm, the series table on the maker's pages 43.0 mm"
+   ]
+  },
+  {
+   "id": "beetle_precision_8527",
+   "vendor": "Beetle Motor",
+   "name": "Beetle Motor Precision 8527 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.beetlemotor.com/item/precision-frameless-motor-2506/",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "doubt:L_mm stator length: its own table prints 41.6 mm, the series table on the maker's pages 45.2 mm"
+   ]
+  },
+  {
+   "id": "beetle_precision_11527",
+   "vendor": "Beetle Motor",
+   "name": "Beetle Motor Precision 11527 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.beetlemotor.com/item/precision-frameless-motor-2506/",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "doubt:L_mm stator length: its own table prints 40.0 mm, the series table on the maker's pages 42.1 mm"
+   ]
+  },
+  {
+   "id": "scorpion_a2_4010_580kv",
+   "vendor": "Scorpion",
+   "name": "Scorpion A2-4010-580KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.scorpionsystem.com/catalog/aeroplane/A2_series_acro_UAV/A2_40/A2_4010_580/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "L_mH": 0
+   },
+   "L_mH": 0.03843,
+   "specs_extra": [
+    {
+     "key": "inductance_test_frequency",
+     "value": 1,
+     "unit": "kHz",
+     "basis": "phase to phase, as printed",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "scorpion_a2_4010_900kv",
+   "vendor": "Scorpion",
+   "name": "Scorpion A2-4010-900KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.scorpionsystem.com/catalog/aeroplane/A2_series_acro_UAV/A2_40/A2_4010_900/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "L_mH": 0
+   },
+   "L_mH": 0.01695,
+   "specs_extra": [
+    {
+     "key": "inductance_test_frequency",
+     "value": 1,
+     "unit": "kHz",
+     "basis": "phase to phase, as printed",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "ipower_gm5208_12",
+   "vendor": "iPower / iFlight",
+   "name": "iPower / iFlight GM5208-12 Hollow-Shaft Pancake",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://shop.iflight.com/ipower-motor-gm5208-12-brushless-gimbal-motor-pro279",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "maximum_power",
+     "value": 40,
+     "unit": "W",
+     "basis": "printed as maximum power, not said whether electrical or at the shaft",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "ipower_gm6208_150t",
+   "vendor": "iPower / iFlight",
+   "name": "iPower / iFlight GM6208-150T (22mm Hollow Bore)",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://shop.iflight.com/ipower-motor-gm6208-150t-brushless-gimbal-motor-pro208",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "maximum_power",
+     "value": 25,
+     "unit": "W",
+     "basis": "printed as maximum power, not said whether electrical or at the shaft",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "ipower_gm8112",
+   "vendor": "iPower / iFlight",
+   "name": "iPower / iFlight GM8112 Heavy Hollow-Shaft Pancake",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://shop.iflight.com/ipower-motor-gm8112-brushless-gimbal-motor-pro195",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "maximum_power",
+     "value": 80,
+     "unit": "W",
+     "basis": "printed as maximum power, not said whether electrical or at the shaft",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "ipower_gm2804_100t",
+   "vendor": "iPower / iFlight",
+   "name": "iPower GM2804-100T Hollow-Shaft Gimbal Motor",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://shop.iflight.com/motion-control-systems-cat34/ipower-gm2804-gimbal-motor-pro1153",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "maximum_power",
+     "value": 25,
+     "unit": "W",
+     "basis": "printed as maximum power, not said whether electrical or at the shaft",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "ipower_gm3506_130t",
+   "vendor": "iPower / iFlight",
+   "name": "iPower GM3506 Hollow-Shaft Gimbal Motor",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://shop.iflight.com/ipower-motor-gm3506-brushless-gimbal-motor-pro967",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "maximum_power",
+     "value": 25,
+     "unit": "W",
+     "basis": "printed as maximum power, not said whether electrical or at the shaft",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "ipower_gm110_10_gimbal_motor",
+   "vendor": "iPower / iFlight",
+   "name": "iPower GM110-10 Gimbal Motor",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://shop.iflight.com/ipower-motor-gm110-10-brushless-gimbal-motor-pro1297",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "maximum_power",
+     "value": 80,
+     "unit": "W",
+     "basis": "printed as maximum power, not said whether electrical or at the shaft",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "ipower_gm110_8_gimbal_motor",
+   "vendor": "iPower / iFlight",
+   "name": "iPower GM110-8 Gimbal Motor",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://shop.iflight.com/ipower-motor-gm110-8-brushless-gimbal-motor-pro197",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "maximum_power",
+     "value": 60,
+     "unit": "W",
+     "basis": "printed as maximum power, not said whether electrical or at the shaft",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "ipower_gbm2804h_100t_gimbal_motor",
+   "vendor": "iPower / iFlight",
+   "name": "iPower GBM2804H-100T Gimbal Motor",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://shop.iflight.com/ipower-gimbal-brushless-motor-gbm2804h-100t-pro218",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "maximum_power",
+     "value": 25,
+     "unit": "W",
+     "basis": "printed as maximum power, not said whether electrical or at the shaft",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "ipower_gm4108h_gimbal_motor",
+   "vendor": "iPower / iFlight",
+   "name": "iPower GM4108H Gimbal Motor",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://shop.iflight.com/ipower-motor-gm4108h-120t-brushless-gimbal-motor-pro217",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "maximum_power",
+     "value": 25,
+     "unit": "W",
+     "basis": "printed as maximum power, not said whether electrical or at the shaft",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "ipower_gm5208_24_gimbal_motor",
+   "vendor": "iPower / iFlight",
+   "name": "iPower GM5208-24 Gimbal Motor",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://shop.iflight.com/ipower-motor-gm5208-24-brushless-gimbal-motor-pro1347",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "maximum_power",
+     "value": 40,
+     "unit": "W",
+     "basis": "printed as maximum power, not said whether electrical or at the shaft",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "constar_bs5016nfl",
+   "vendor": "Constar",
+   "name": "Constar BS5016NFL-A01 Frameless Kit",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.constarmotion.com/storage/other/20260121/8d980604f5f0a8595ec73e301a387ce8.pdf#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "pole_pairs": 0,
+    "power_peak_W": 0
+   },
+   "T_peak_Nm": null,
+   "T_stall_Nm": 3.0,
+   "I_rated_A": 3.1,
+   "speed_rated_rpm": 2125,
+   "pole_pairs": 10,
+   "power_peak_W": 223,
+   "specs_extra": [
+    {
+     "key": "stall_torque_48V",
+     "value": 3.0,
+     "unit": "N·m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "stall_current_48V",
+     "value": 19.2,
+     "unit": "A",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "thermal_resistance",
+     "value": 3.3,
+     "unit": "K/W",
+     "basis": "winding to ambient",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "notes": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   },
+   "notes": "Frameless joint kit for humanoids, 50 × 23.5 mm, 138 g, 48 V. The sheet's 3.00 N·m is stall torque; no peak torque is printed."
+  },
+  {
+   "id": "constar_bs10413nfl",
+   "vendor": "Constar",
+   "name": "Constar BS10413NFL-A01 Frameless Kit",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.constarmotion.com/storage/other/20260121/ac12737b6440e5a1f0681effc5024b06.pdf#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "pole_pairs": 0,
+    "power_peak_W": 0
+   },
+   "T_peak_Nm": null,
+   "T_stall_Nm": 14.5,
+   "I_rated_A": 4.0,
+   "speed_rated_rpm": 640,
+   "pole_pairs": 16,
+   "power_peak_W": 310,
+   "specs_extra": [
+    {
+     "key": "stall_torque_48V",
+     "value": 14.5,
+     "unit": "N·m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "stall_current_48V",
+     "value": 26.7,
+     "unit": "A",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "thermal_resistance",
+     "value": 2.3,
+     "unit": "K/W",
+     "basis": "winding to ambient",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "notes": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   },
+   "notes": "Light large-ring kit for humanoid hips, 104 × 21.5 mm, 405 g. The sheet's 14.5 N·m is stall torque; no peak torque is printed."
+  },
+  {
+   "id": "constar_bo1709nb2b",
+   "vendor": "Constar",
+   "name": "Constar BO1709NB2B-10V",
+   "category": "Miniature Dexterous-Hand / Gripper Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.constarmotion.com/storage/other/20250224/70c50d4006d35b80d8a306f4b629594d.pdf#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "Kt_motor_NmA": 0,
+    "Kv_rpm_per_V": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "pole_pairs": 0,
+    "power_peak_W": 0
+   },
+   "T_peak_Nm": null,
+   "T_stall_Nm": 0.0076,
+   "Kt_motor_NmA": 0.0034,
+   "Kv_rpm_per_V": 2600,
+   "voltage_V": 10,
+   "speed_noload_rpm": 26000,
+   "speed_rated_rpm": 16400,
+   "I_rated_A": 0.68,
+   "pole_pairs": 4,
+   "power_peak_W": 5.2,
+   "specs_extra": [
+    {
+     "key": "stall_torque_10V",
+     "value": 0.0076,
+     "unit": "N·m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "stall_current_10V",
+     "value": 2.3,
+     "unit": "A",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "speed_torque_gradient",
+     "value": 3384,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "Kt_motor_NmA": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "Kv_rpm_per_V": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "constar_bo2010nb2b",
+   "vendor": "Constar",
+   "name": "Constar BO2010NB2B-12V",
+   "category": "Miniature Dexterous-Hand / Gripper Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.constarmotion.com/storage/other/20250224/429dbb7fc5e2bc56ca88eecc16a68331.pdf#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "Kt_motor_NmA": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "power_peak_W": 0
+   },
+   "T_peak_Nm": null,
+   "T_stall_Nm": 0.0207,
+   "Kt_motor_NmA": 0.0039,
+   "Kv_rpm_per_V": null,
+   "voltage_V": 12,
+   "speed_noload_rpm": 28000,
+   "speed_rated_rpm": 21420,
+   "I_rated_A": 1.0,
+   "L_mH": 0.29,
+   "pole_pairs": 4,
+   "power_peak_W": 15,
+   "specs_extra": [
+    {
+     "key": "stall_torque_12V",
+     "value": 0.0207,
+     "unit": "N·m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 5.5,
+     "unit": "A",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "speed_torque_gradient",
+     "value": 1311,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "Kt_motor_NmA": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "Kv_rpm_per_V": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "constar_bo2414nbh2b",
+   "vendor": "Constar",
+   "name": "Constar BO2414NBH2B-12V",
+   "category": "Miniature Dexterous-Hand / Gripper Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.constarmotion.com/storage/other/20250224/efb4e51ff2cdb59cbd36a928a1aa2da0.pdf#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "Kt_motor_NmA": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "power_peak_W": 0
+   },
+   "T_peak_Nm": null,
+   "T_stall_Nm": 0.0374,
+   "Kt_motor_NmA": 0.0139,
+   "Kv_rpm_per_V": null,
+   "voltage_V": 12,
+   "speed_noload_rpm": 8000,
+   "speed_rated_rpm": 4480,
+   "I_rated_A": 0.9,
+   "L_mH": 1.3,
+   "pole_pairs": 6,
+   "power_peak_W": 7.8,
+   "specs_extra": [
+    {
+     "key": "stall_torque_12V",
+     "value": 0.0374,
+     "unit": "N·m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 2.8,
+     "unit": "A",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "speed_torque_gradient",
+     "value": 214,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "Kt_motor_NmA": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "Kv_rpm_per_V": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "constar_bo3518nb2b",
+   "vendor": "Constar",
+   "name": "Constar BO3518NB2B-12V",
+   "category": "Miniature Dexterous-Hand / Gripper Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.constarmotion.com/storage/other/20250224/409b97740c0c77f8bcb3379e8f8a9da6.pdf#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "Kt_motor_NmA": 0,
+    "Kv_rpm_per_V": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "pole_pairs": 0,
+    "power_peak_W": 0
+   },
+   "T_peak_Nm": null,
+   "T_stall_Nm": 0.0526,
+   "Kt_motor_NmA": 0.0457,
+   "Kv_rpm_per_V": 200,
+   "voltage_V": 12,
+   "speed_noload_rpm": 2400,
+   "speed_rated_rpm": 300,
+   "I_rated_A": 0.755,
+   "pole_pairs": 7,
+   "power_peak_W": 3.3,
+   "specs_extra": [
+    {
+     "key": "stall_torque_12V",
+     "value": 0.0526,
+     "unit": "N·m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 1.2,
+     "unit": "A",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "speed_torque_gradient",
+     "value": 45.6,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "Kt_motor_NmA": "reviews/20261226_rc-frameless_spotcheck_flags.json",
+    "Kv_rpm_per_V": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "constar_2233n5c",
+   "vendor": "Constar",
+   "name": "Constar 2233N5C 01-71-24.0",
+   "category": "Miniature Dexterous-Hand / Gripper Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.constarmotion.com/productDetail?id=22",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_stall_Nm": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0
+   },
+   "T_rated_Nm": 0.008,
+   "T_stall_Nm": 0.0436,
+   "voltage_V": 24,
+   "speed_noload_rpm": 7100,
+   "speed_rated_rpm": 5800,
+   "I_rated_A": 0.28,
+   "power_peak_W": 8.11,
+   "specs_extra": [
+    {
+     "key": "stall_torque_24V",
+     "value": 0.0436,
+     "unit": "N·m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "stall_current_24V",
+     "value": 1.41,
+     "unit": "A",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "speed_torque_gradient",
+     "value": 200,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "genesis_ldx_095_013b",
+   "vendor": "Genesis Motion",
+   "name": "Genesis Motion LiveDrive LDX 095-013B",
+   "category": "Canadian Direct-Drive Frameless Torque",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://npm-ht.co.jp/_assets/wp-content/uploads/2023/06/107768-A_LDX_Datasheet-20230421.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://npm-ht.co.jp/_assets/wp-content/uploads/2023/06/107768-A_LDX_Datasheet-20230421.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "speed_rated_rpm": 0,
+    "speed_noload_rpm": 0,
+    "power_rated_W": 0,
+    "voltage_V": 0,
+    "temp_max_C": 0,
+    "pole_pairs": 1
+   },
+   "T_peak_Nm": 4.07,
+   "I_rated_A": 2.26,
+   "I_peak_A": 4.2,
+   "I_basis": "rms",
+   "L_mH": 29.7,
+   "speed_rated_rpm": 2168,
+   "speed_noload_rpm": 3137,
+   "power_rated_W": 479,
+   "voltage_V": 230,
+   "temp_max_C": 120,
+   "pole_pairs": 10,
+   "specs_extra": [
+    {
+     "key": "motor_constant_Km",
+     "value": 0.313,
+     "unit": "N·m/√W",
+     "basis": "as published, winding at 20 °C",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_hot",
+     "value": 0.227,
+     "unit": "N·m/√W",
+     "basis": "as published, winding at 120 °C",
+     "src": 0
+    },
+    {
+     "key": "torque_constant_hot",
+     "value": 1.04,
+     "unit": "N·m/A",
+     "basis": "per A rms, winding at 120 °C",
+     "src": 0
+    },
+    {
+     "key": "torque_at_rated_speed",
+     "value": 2.11,
+     "unit": "N·m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "thermal_resistance",
+     "value": 0.933,
+     "unit": "K/W",
+     "basis": "on a 250 x 250 x 6.3 mm aluminium plate",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "doubt:voltage_V the design voltage is 230 V AC",
+    "doubt:T_peak_Nm the peak torque is with the winding at 20 °C"
+   ]
+  },
+  {
+   "id": "genesis_robotics_livedrive_ldd_1800_series",
+   "vendor": "Genesis Robotics",
+   "name": "LiveDrive LDD 1800 series",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://pub-mediabox-storage.rxweb-prd.com/exhibitor/document/exh-34922f14-3f51-43b5-8485-5c36baf08f3d/c2da9dde-275c-4548-9796-12599940a30b.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://pub-mediabox-storage.rxweb-prd.com/exhibitor/document/exh-34922f14-3f51-43b5-8485-5c36baf08f3d/c2da9dde-275c-4548-9796-12599940a30b.pdf#page=6",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://pub-mediabox-storage.rxweb-prd.com/exhibitor/document/exh-34922f14-3f51-43b5-8485-5c36baf08f3d/c2da9dde-275c-4548-9796-12599940a30b.pdf#page=8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://pub-mediabox-storage.rxweb-prd.com/exhibitor/document/exh-34922f14-3f51-43b5-8485-5c36baf08f3d/c2da9dde-275c-4548-9796-12599940a30b.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0
+   },
+   "T_peak_Nm": null,
+   "OD_mm": 180,
+   "specs_extra": [
+    {
+     "key": "peak_torque_LDD1830",
+     "value": 56,
+     "unit": "N·m",
+     "basis": "as published",
+     "src": 0
+    },
+    {
+     "key": "peak_torque_LDD1841",
+     "value": 110,
+     "unit": "N·m",
+     "basis": "as published",
+     "src": 1
+    },
+    {
+     "key": "peak_torque_LDD1850",
+     "value": 160,
+     "unit": "N·m",
+     "basis": "as published",
+     "src": 2
+    },
+    {
+     "key": "peak_torque_LDD1860",
+     "value": 210,
+     "unit": "N·m",
+     "basis": "as published",
+     "src": 3
+    }
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-frameless_spotcheck_flags.json"
+   },
+   "flags": [
+    "doubt:T_peak_Nm the series has four stack lengths with 56, 110, 160 and 210 N·m, so no single figure holds for the row"
+   ]
+  }
+ ],
+ "corrections": []
+}

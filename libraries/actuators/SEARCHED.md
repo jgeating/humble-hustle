@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-188 drops · 22 searchable spaces, 2 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+191 drops · 43 searchable spaces, 2 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -13,6 +13,27 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | actuators-checked | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 228 | 1 | 6 | no |
 | motor constant and inertia of geared joints of established makers | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 190 | 14 | 0 | no |
 | motor constant and inertia of joints for legged robots, humanoids and arms | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 11 | 0 | no |
+| frameless and outrunner motors of nine makers, field by field against the maker | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | yes |
+| Siemens | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Yaskawa | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Mitsubishi Electric | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| HIWIN | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| EMRAX | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Nidec | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| YASA | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| CubeMars | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| MyActuator | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| MOONS' | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| SCHUNK | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Synapticon | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| ODrive Robotics | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Aerotech | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Portescap | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| DJI RoboMaster | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Akribis Systems | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Chieftek cpc | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Magnetic Innovations | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Hobbywing | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
 | aliexpress-makers | searched | 3 | claude-subagent, claude-subagent (claude-opus-5-5) | 2026-12-16 | 61 | 32 | 57 | no |
 | motor constant and inertia of 1:1 motors | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 75 | 45 | 0 | no |
 | region-eu-us-other | searched | 17 | chatgpt, claude-subagent, gemini | 2026-12-12 | 435 | 259 | 552 | no |
@@ -206,6 +227,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | blog.daara.co.kr | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-04 | 4 |
 | bonsystems live korean product page pres | BonSystems live Korean product page presented a browser challenge. Used the previously retrieved indexed manufacturer table. | 2026-12-12 | 1 |
 | book.hightorque.cn | book.hightorque.cn/Module: HighTorque online joint-module product manual is password-protected (PDF viewer asks for a password); not attempt | 2026-12-14 | 1 |
+| boreasa | Boreasa: the data sheets sit in a folder its robots.txt closes, so neither motor was opened | 2026-12-26 | 1 |
 | bossgoo.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | botli.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | broost.ai | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
@@ -273,6 +295,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | deeprobotics.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | delta-line.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | deltaelektronik.dk | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| dephy | Dephy: no maker data sheet can be opened; the copy on scribd needs a login | 2026-12-26 | 1 |
 | detail.1688.com | Login wall / anti-bot slider on automated bulk HTML fetch; direct OEM catalogs harvested instead | 2026-11-27, 2026-12-02 | 2 |
 | detail.tmall.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-02 | 1 |
 | device.report | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -284,7 +307,9 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | digikey.com | HTTP Error 403: Forbidden | 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-13 | 5 |
 | digikey.com.br | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
 | dimension drawings in rs/el sheets are i | Dimension drawings in RS/EL sheets are images; only OD/height from the RS comparison table (p38) used | 2026-11-26 | 1 |
+| dings' motion | DINGS' Motion: the drawings on dingsmotion.com could not be opened: that site's security certificate fails | 2026-12-26 | 1 |
 | dingsmotionusa.com | Hosted retrieval could not read this sales card. Technical pages have no selected unit price. | 2026-12-04, 2026-12-06 | 2 |
+| direct drive tech | Direct Drive Tech: M1502D-133: no maker page or manual found for this version, only resellers | 2026-12-26 | 1 |
 | direct item pages return login/bot shell | Direct item pages return login/bot shell without authenticated session; search listing cards paginated to 2+ zero-hit pages instead. | 2026-12-03 | 1 |
 | direct pdp shells render empty footer wi | Direct PDP shells render empty footer without login session | 2026-12-04 | 1 |
 | direct-drive-technology.tenereteam.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -323,6 +348,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | ebay.com.sg | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | ebay.ie | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | ecer.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| ecm pcb stator | ECM PCB Stator: the site no longer describes the 0.5 hp evaluation motor | 2026-12-26 | 1 |
 | edge.realman-robotics.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | eet-china.com | www.eet-china.com   Timed out on mp/a405968.html & mp/a497186.html. | 2026-12-09 | 1 |
 | eimagevideo.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -415,6 +441,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | hacker-motor-shop.com | HTTP 403 | 2026-12-22 | 1 |
 | hackster.io | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
 | haitezhineng.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| halodi / 1x | Halodi / 1X: the maker's site no longer answers; only a trade directory describes the three REV01 motors | 2026-12-26 | 1 |
+| han's motor | Han's Motor: hansmotor.net answers with a server error | 2026-12-26 | 1 |
 | hannovermesse.de | www.hannovermesse.de/de/product/... detail page: HTTP 500 (search pages work, HM 2026 lists no longer online, 2027 list partial) | 2026-12-03, 2026-12-15 | 2 |
 | haozhihs.com | haozhihs.com/show.php?id=814: HTTP 403 to urllib/curl (direct spec PNG fetched cleanly) | 2026-11-29, 2026-12-02 | 2 |
 | haozhihs.net | T-housing drawing did not render. A–J, P and Q table symbols remain undimensioned by axis. | 2026-12-03 | 1 |
@@ -423,6 +451,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | harmonicdrive.partcommunity.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | harmony-motor.com | Hosted reader returned no readable document. | 2026-12-07 | 1 |
 | hc360.com | hc360.com: curl DNS error (rc=6) | 2026-11-30, 2026-12-02, 2026-12-05 | 3 |
+| hcfa | HCFA: the site's frameless motor page prints no models or figures | 2026-12-26 | 1 |
 | hds.co.jp | www.hds.co.jp: catalogue PDFs need a membership registration to download, not opened | 2026-11-28, 2026-12-02, 2026-12-24, 2026-12-25, 2026-12-26 | 6 |
 | hebirobotics.com | www.hebirobotics.com: robots.txt shuts out ClaudeBot, not opened (docs.hebi.us used instead) | 2026-12-25 | 1 |
 | hexfellow.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -442,6 +471,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | hobbyking.com | HTTP 403 | 2026-12-22 | 1 |
 | holocraft.dev | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | homwing.en.made-in-china.com | Hosted reader returned no readable public body. Excluded from page count. | 2026-12-04, 2026-12-07 | 2 |
+| honneybadger | Honneybadger: honneybadger.com no longer answers | 2026-12-26 | 1 |
+| honpine | Honpine: no maker page for the TDB-040-038 found; only a shop describes it | 2026-12-26 | 1 |
 | honpine.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | htcp-5031-06-cyc.zip | HTCP-5031-06-CYC.zip on hightorque.cn (CAD archive): not downloaded | 2026-11-26 | 1 |
 | htktjd.com | SSL certificate hostname mismatch | 2026-11-27, 2026-12-02 | 2 |
@@ -491,6 +522,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | jd.com | risk_handler anti-bot redirect | 2026-11-27, 2026-11-29, 2026-11-30, 2026-12-02 | 4 |
 | jdzj.com | www.jdzj.com   Shopfront szjmdz.jdzj.com (200 OK) serves prices & links, but individual  item URLs drop TCP connection on curl | 2026-12-05, 2026-12-07, 2026-12-09 | 3 |
 | jeffliulab.github.io | HTTP 404 (dead link, not a refusal) | 2026-12-16 | 1 |
+| jeo (yinci) | JEO (Yinci): the product list prints no figures for the 50H14 | 2026-12-26 | 1 |
 | jeomotor.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | jiaozuo.zfcg.henan.gov.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | jiecang.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -540,6 +572,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | laikezn.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | latinsatelital.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | leading-robotics.com | HTTP 430 refused; skipped without retries | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02 | 4 |
+| leadshine | Leadshine: store.leadshine.com refuses automated reading; compared instead with the maker's 2026 robot catalogue on its main site. That cata | 2026-12-26 | 1 |
 | leadshine.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-30, 2026-12-02, 2026-12-12 | 3 |
 | leiphone.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | leisai2.roboind.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -547,6 +580,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | ligpower.com | HTTP 403 | 2026-12-22 | 1 |
 | lingshuzhike.com | lingshuzhike.com ProId=35 (60 planetary joint): spec tab empty in HTML | 2026-11-26 | 1 |
 | lkmotor.cn | robots.txt shuts out bots; the maker's catalogue was read from a public copy instead of the site, a copy already cited in the library | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-12, 2026-12-22, 2026-12-25 | 8 |
+| lkmtech | LKMTECH: lkmotor.cn refuses automated reading, so the pages of the V3 versions were not opened; compared with the maker's November 2024 manu | 2026-12-26 | 1 |
 | lkmtech.com | lkmtech.com: 'Website Temporarily Unavailable' page 2026-12-14 | 2026-12-14 | 1 |
 | login redirect wall | Login redirect wall | 2026-12-01 | 1 |
 | lxrcmodel.com | Hosted reader returned HTTP 403. No alternate retrieval. | 2026-12-02 | 1 |
@@ -564,8 +598,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | m.tech.china.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
 | maairobot.store | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | mabrobotics.pl | mabrobotics.pl/motion-control/ma-h-harmonic: HTTP 404 | 2026-12-10, 2026-12-14 | 2 |
+| mad components | MAD Components: madcomponents.co answers with a server error and mad-motor.com's robots.txt closes its product pages | 2026-12-26 | 1 |
 | mad-motor.com | HTTP 429 after about 25 pages, stopped | 2026-12-22 | 1 |
 | made-in-china.com | made-in-china.com / cn.made-in-china.com: HTTP 403 Forbidden | 2026-11-29, 2026-12-01, 2026-12-04, 2026-12-07, 2026-12-08, 2026-12-13 | 6 |
+| magnax / traxial | Magnax / Traxial: the site no longer lists the AXF185 | 2026-12-26 | 1 |
 | maker hosts (all non-github) | maker hosts (all non-GitHub): DNS fails in this cloud session, WebFetch/curl not used; work from WebSearch snippets only | 2026-11-29 | 1 |
 | makerselectronics.com | robots.txt answers 403, not fetched | 2026-12-04, 2026-12-25 | 2 |
 | makiina.com | Connect timeout in headless morning session; requires interactive Hub browser window | 2026-12-01, 2026-12-02 | 3 |
@@ -613,6 +649,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | motioncontrolproducts.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
 | motioncontrolsystems.hiwin.com | no connection | 2026-12-26 | 1 |
 | motomcn.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| motor dr | Motor Dr: no maker site found; all eight come from one shop (its page still matches our figures, including a torque constant of 0.04 for the | 2026-12-26 | 1 |
 | motor.salma-robot.com | motor.salma-robot.com detail?id=29 and id=39: no response (timeout) | 2026-12-14 | 1 |
 | motorevo.cn | www.motorevo.cn /api product endpoints: not fetched (this session's own policy refused the probe; not a site refusal, not retried) | 2026-12-04, 2026-12-15 | 2 |
 | mp.ofweek.com | mp.ofweek.com   Returned HTTP 403 on all 4 OFweek leads (a556714453657, a656714222697, a756714887677, a856714437667). | 2026-12-09 | 1 |
@@ -683,7 +720,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | pololu.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
 | poolrobots.store | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | portal.sina.com.hk | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| portescap.com | www.portescap.com: 403 (22ECP35 read from a saved copy, 16ECS52 not read) | 2026-12-22, 2026-12-26 | 2 |
+| portescap.com | HTTP 403 for robots.txt and one product page, not retried | 2026-12-22, 2026-12-26 | 3 |
 | powertransmission.com | HTTP 406 on the Schaeffler report; left | 2026-12-25 | 1 |
 | precision.nabtesco.com | Login wall (/en/member/menu/login) | 2026-11-27, 2026-12-02, 2026-12-04 | 3 |
 | preprints.org | www.preprints.org: access denied on robots.txt, not opened | 2026-12-25 | 2 |
@@ -794,7 +831,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | shop.directdrive.com | shop.directdrive.com: 403 | 2026-12-25, 2026-12-26 | 2 |
 | shop.jw-tech.eu | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | shop.movella.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| shop.odriverobotics.com | shop.odriverobotics.com: HTTP 429, not retried | 2026-12-22, 2026-12-26 | 4 |
+| shop.odriverobotics.com | HTTP 403 for robots.txt and four product pages asked for in the same run, not retried | 2026-12-22, 2026-12-26 | 5 |
 | shop.unitree.com | HTTP Error 429: Too Many Requests | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02, 2026-12-24 | 7 |
 | shop.vaxor-motor.cn | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
 | shopactuators.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -874,6 +911,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | tmall.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 4 |
 | tmng-al.uspto.gov | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | tolerancelabs.ai | Indexed tariff-inclusive configuration table, direct product fetch unavailable. No unverified offer added. | 2026-12-03 | 2 |
+| tonghe intelligence | Tonghe Intelligence: the record is a family entry without figures, so there is nothing to compare; the page prints ranges per size | 2026-12-26 | 1 |
 | top.qcc.com | Automated challenge returned; search snippet used only for discovery. | 2026-11-28, 2026-12-02, 2026-12-07 | 3 |
 | torquemicro.com | HTTP Error 429: Too Many Requests | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-04 | 6 |
 | toyorobotics.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -890,10 +928,13 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | ueeshop.ly200-cdn.com | Second product detail image inaccessible. | 2026-12-06 | 1 |
 | ultimatehobbies.com.au | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | unitree.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
+| upload.gongkong.com | one of the release pictures did not load within the time limit, not needed | 2026-12-26 | 1 |
 | usaimages.oss-us-west-1.aliyuncs.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | vantageprecision.com.au | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
+| veichi | Veichi: the 2024 catalogue with the FT1-075 is gone from the site and the April 2026 one no longer lists it | 2026-12-26 | 1 |
 | veichi.cn | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
 | veichi.gongyimro.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| vertiq | Vertiq: the 150Kv version has no data sheet on the maker's site that we could find; only shops describe it. The 85Kv sheet was read from the | 2026-12-26 | 1 |
 | volza.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | vstone.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-04 | 4 |
 | wanxtech.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -936,6 +977,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | xynova.com.cn | HTTP 404 Not Found | 2026-11-28, 2026-12-02 | 2 |
 | xynova.tech | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | yahboom.net | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
+| yasa.com | P400R data sheet only on request through a form, not asked for | 2026-12-26 | 1 |
 | yaskawa.com | www.yaskawa.com: browser check | 2026-12-22, 2026-12-25 | 2 |
 | yaskawa.eu.com | www.yaskawa.eu.com peripheral device manual SIEP S800001 32K: HTTP 404 | 2026-12-26 | 1 |
 | yaskawavn.com | yaskawavn.com Σ-V catalogue: HTTP 404 | 2026-12-26 | 1 |
@@ -1167,6 +1209,90 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzz-ki-joints-robot_20261226**: 0 pages, 0 new records, saturated no. fills only; no new products
   Queries (11): 
+
+### frameless and outrunner motors of nine makers, field by field against the maker (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-frameless_20261226**: 0 pages, 0 new records, saturated yes. 288 of 288 compared; one is a family row and is not marked checked
+
+### Siemens (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Yaskawa (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Mitsubishi Electric (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### HIWIN (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### EMRAX (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Nidec (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### YASA (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### CubeMars (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### MyActuator (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### MOONS' (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### SCHUNK (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Synapticon (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### ODrive Robotics (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Aerotech (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Portescap (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### DJI RoboMaster (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Akribis Systems (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Chieftek cpc (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Magnetic Innovations (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Hobbywing (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
 
 ### aliexpress-makers (searched)
 

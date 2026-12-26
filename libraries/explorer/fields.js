@@ -89,7 +89,7 @@ const MF = {
   n_fields: AF.n_fields,
 };
 extra(MF, [["bore_mm", "Bore (ID)", "mm"], ["L_stack_mm", "Stack length", "mm"], ["rotor_ID_mm", "Rotor inner diameter", "mm"], ["stator_ID_mm", "Stator inner diameter", "mm"], ["mag_gap_mm", "Rotor to stator gap", "mm"], ["Kt_motor_NmA", "Kt", "N·m/A"], ["Kt_catalog_NmA", "Kt (catalog)", "N·m/A"],
-  ["R_ohm", "Resistance (line-line)", "Ω"], ["R_phase_ohm", "Resistance (phase)", "Ω"], ["L_mH", "Inductance (line-line)", "mH"], ["pole_pairs", "Pole pairs", ""], ["Kv_rpm_per_V", "Kv", "rpm/V"], ["Ke_Vpk_krpm", "Ke", "V pk/krpm"], ["voltage_V", "Voltage", "V"],
+  ["R_ohm", "Winding resistance", "Ω"], ["R_phase_ohm", "Resistance (phase)", "Ω"], ["L_mH", "Inductance (line-line)", "mH"], ["pole_pairs", "Pole pairs", ""], ["Kv_rpm_per_V", "Kv", "rpm/V"], ["Ke_Vpk_krpm", "Ke", "V pk/krpm"], ["voltage_V", "Voltage", "V"],
   ["speed_noload_rpm", "No-load speed", "rpm"], ["pcb_layers", "PCB layers", ""], ["lead_time_wk", "Lead time", "wk"]]);
 
 MF.J_rotor_kgm2 = F_("Rotor inertia", "kg·m²", (r) => r.derived.J_bad ? null : r.J_rotor_kgm2); // a doubted inertia stays off the charts; the record's doubts say why

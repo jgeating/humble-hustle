@@ -136,10 +136,12 @@ def has_price(lib, r):
     return _has(r.get(LEVELS[lib]["price"]))
 
 
-def reviewed_ids(reviews_dir):
-    """Ids a reviewer confirmed: the "checked" list of every reviews/*_spotcheck_flags.json."""
+def reviewed_ids(reviews_dir, since=""):
+    """Ids a reviewer confirmed: the "checked" list of every reviews/*_spotcheck_flags.json (dated since on or after)."""
     ids = set()
     for f in glob.glob(os.path.join(reviews_dir, "*_spotcheck_flags.json")):
+        if os.path.basename(f) < since:
+            continue
         j = json.load(open(f, encoding="utf-8"))
         ids.update(j.get("checked", []))
         ids.update("resolved:" + i for i in j.get("resolved", []))

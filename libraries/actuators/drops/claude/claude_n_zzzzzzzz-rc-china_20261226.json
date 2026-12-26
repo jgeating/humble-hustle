@@ -1,0 +1,7097 @@
+{
+ "drop": "claude_n_zzzzzzzz-rc-china_20261226",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-26",
+ "fills": true,
+ "searched": [
+  "Makers' files: files saved earlier for each maker were read first; then the makers' own sites and PDFs, about one request a second",
+  "Web search: 4 standard searches: HCFA 05016R060, Leadshine FM2, Motor Dr MDD, Veichi FT1-075"
+ ],
+ "blocked": [
+  "LKMTECH: lkmotor.cn refuses automated reading, so the pages of the V3 versions were not opened; compared with the maker's November 2024 manual (copy on GitHub). MHF5005-V3, MHF5015-V3, MHF7015-V3 and MHF9025-V3 are not in that manual",
+  "Direct Drive Tech: M1502D-133: no maker page or manual found for this version, only resellers",
+  "Leadshine: store.leadshine.com refuses automated reading; compared instead with the maker's 2026 robot catalogue on its main site. That catalogue prints no resistance, so the resistances stay untested",
+  "DINGS' Motion: the drawings on dingsmotion.com could not be opened: that site's security certificate fails",
+  "Vertiq: the 150Kv version has no data sheet on the maker's site that we could find; only shops describe it. The 85Kv sheet was read from the copy already saved",
+  "Halodi / 1X: the maker's site no longer answers; only a trade directory describes the three REV01 motors",
+  "Honneybadger: honneybadger.com no longer answers",
+  "Boreasa: the data sheets sit in a folder its robots.txt closes, so neither motor was opened",
+  "MAD Components: madcomponents.co answers with a server error and mad-motor.com's robots.txt closes its product pages",
+  "Magnax / Traxial: the site no longer lists the AXF185",
+  "ECM PCB Stator: the site no longer describes the 0.5 hp evaluation motor",
+  "HCFA: the site's frameless motor page prints no models or figures",
+  "Han's Motor: hansmotor.net answers with a server error",
+  "Veichi: the 2024 catalogue with the FT1-075 is gone from the site and the April 2026 one no longer lists it",
+  "JEO (Yinci): the product list prints no figures for the 50H14",
+  "Honpine: no maker page for the TDB-040-038 found; only a shop describes it",
+  "Dephy: no maker data sheet can be opened; the copy on scribd needs a login",
+  "Motor Dr: no maker site found; all eight come from one shop (its page still matches our figures, including a torque constant of 0.04 for the MDD115050R that its own torque and current contradict: they give about 0.59)",
+  "Tonghe Intelligence: the record is a family entry without figures, so there is nothing to compare; the page prints ranges per size"
+ ],
+ "leads": [
+  "Ti5 Robot: the maker sells the M series as frameless motors (stator and rotor only); our page lists all twelve as housed",
+  "KaiserDrive (Leaderdrive): all six records are the same motors as the Leaderdrive KMF records with the same code, so they can be merged; the figures marked as conflicting are printed that way by the maker",
+  "Sunsoar (Sinofaraday): its nine ungeared motors carry the same figures as the SEmotor SETZ motors with the same suffix",
+  "MUWEIDU: the L and K motors carry the same figures as LKMTECH's MS and MF motors, page for page; one of the two resells the other or both share a source",
+  "ChangingTek Robotics: all three are two-phase stepper motors with a built-in drive, not brushless direct-drive motors"
+ ],
+ "coverage": [],
+ "records": [
+  {
+   "id": "damiao_dm_d5730_1ec",
+   "vendor": "DAMIAO",
+   "name": "DM-D5730-1EC",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=57",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-%20Selection%20Guide-2026-10-28.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "voltage_min_V": 1,
+    "voltage_max_V": 1
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "L_mm": 67.7,
+   "supersedes": {
+    "L_mm": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "voltage_min_V": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "voltage_max_V": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "voltage_min_V": 20,
+   "voltage_max_V": 55
+  },
+  {
+   "id": "damiao_dm_d5730_1ee",
+   "vendor": "DAMIAO",
+   "name": "DM-D5730-1EE",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=58",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-%20Selection%20Guide-2026-10-28.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0,
+    "voltage_min_V": 1,
+    "voltage_max_V": 1
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "OD_mm": 57,
+   "L_mm": 67.7,
+   "voltage_min_V": 20,
+   "voltage_max_V": 55
+  },
+  {
+   "id": "damiao_dm_g6220",
+   "vendor": "DAMIAO",
+   "name": "DM-G6220",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=40",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "power_rated_W": 0,
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "T_peak_Nm": 2.7,
+   "power_rated_W": 15,
+   "bore_mm": 16,
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "power_rated_W": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "clears": [
+    "conflict:T_peak_Nm_vs_registry",
+    "conflict:maker_current_T_peak_Nm",
+    "conflict:power_rated_W_vs_registry",
+    "cross_source_difference:T_peak_Nm"
+   ]
+  },
+  {
+   "id": "damiao_dm_g8518",
+   "vendor": "DAMIAO",
+   "name": "DM-G8518",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=42",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "voltage_V": 24,
+   "bore_mm": 33
+  },
+  {
+   "id": "damiao_dm_h55",
+   "vendor": "DAMIAO",
+   "name": "DM-H55",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=47",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 587,
+   "supersedes": {
+    "speed_noload_rpm": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "damiao_dm_h65_1ec",
+   "vendor": "DAMIAO",
+   "name": "DM-H65-1EC",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-Product%20Selection%20Manual-2026-10-28.pdf#page=45",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://github.com/dmBots/dmBot/blob/master/2026-Damiao%20Technology-%20Selection%20Guide-2026-10-28.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "voltage_min_V": 1,
+    "voltage_max_V": 1
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "L_mm": 66.3,
+   "voltage_min_V": 20,
+   "voltage_max_V": 65,
+   "specs_extra": [
+    {
+     "key": "power_short_time_S2",
+     "value": 250,
+     "unit": "W",
+     "basis": "6 N·m at 400 rpm and 48 V, short-time duty (S2), as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "lkmtech_ms3008_revision_3",
+   "vendor": "LKMTECH",
+   "name": "MS3008 revision 3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/chen-jiangnan/LKMTECH_SDK/1a3ac8e0f49afa8a920eae5d87e01a005c3490c5/Document/%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C.pdf#page=11",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "power_peak_W": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "T_peak_Nm": 0.09,
+   "OD_mm": 30,
+   "L_mm": 25,
+   "power_peak_W": 4.6
+  },
+  {
+   "id": "lkmtech_ms4005_revision_3",
+   "vendor": "LKMTECH",
+   "name": "MS4005 revision 3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/chen-jiangnan/LKMTECH_SDK/1a3ac8e0f49afa8a920eae5d87e01a005c3490c5/Document/%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C.pdf#page=13",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "power_peak_W": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "OD_mm": 39.6,
+   "L_mm": 23,
+   "voltage_min_V": 7,
+   "voltage_max_V": 30,
+   "power_peak_W": 3.4
+  },
+  {
+   "id": "lkmtech_ms5010_revision_3",
+   "vendor": "LKMTECH",
+   "name": "MS5010 revision 3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/chen-jiangnan/LKMTECH_SDK/1a3ac8e0f49afa8a920eae5d87e01a005c3490c5/Document/%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C.pdf#page=17",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "power_peak_W": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "OD_mm": 49,
+   "L_mm": 28.9,
+   "voltage_min_V": 7,
+   "voltage_max_V": 30,
+   "power_peak_W": 4.7
+  },
+  {
+   "id": "lkmtech_ms6010_revision_3",
+   "vendor": "LKMTECH",
+   "name": "MS6010 revision 3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/chen-jiangnan/LKMTECH_SDK/1a3ac8e0f49afa8a920eae5d87e01a005c3490c5/Document/%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C.pdf#page=19",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "power_peak_W": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 530,
+   "OD_mm": 58,
+   "L_mm": 29,
+   "voltage_min_V": 7,
+   "voltage_max_V": 30,
+   "power_peak_W": 12.6
+  },
+  {
+   "id": "lkmtech_me7010",
+   "vendor": "LKMTECH",
+   "name": "ME7010",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/chen-jiangnan/LKMTECH_SDK/1a3ac8e0f49afa8a920eae5d87e01a005c3490c5/Document/%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C.pdf#page=81",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "OD_mm": 68,
+   "L_mm": 24
+  },
+  {
+   "id": "lkmtech_mhf5010_v3",
+   "vendor": "LKMTECH",
+   "name": "MHF5010-V3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/chen-jiangnan/LKMTECH_SDK/1a3ac8e0f49afa8a920eae5d87e01a005c3490c5/Document/%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C.pdf#page=86",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "power_peak_W": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "T_peak_Nm": 0.53,
+   "OD_mm": 49,
+   "L_mm": 28.9,
+   "bore_mm": 12.6,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32,
+   "power_peak_W": 12
+  },
+  {
+   "id": "lkmtech_mhf6015_v3",
+   "vendor": "LKMTECH",
+   "name": "MHF6015-V3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/chen-jiangnan/LKMTECH_SDK/1a3ac8e0f49afa8a920eae5d87e01a005c3490c5/Document/%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C.pdf#page=87",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "OD_mm": 58,
+   "L_mm": 33.8,
+   "bore_mm": 12.7
+  },
+  {
+   "id": "lkmtech_ms3506_revision_3",
+   "vendor": "LKMTECH",
+   "name": "MS3506 revision 3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/chen-jiangnan/LKMTECH_SDK/1a3ac8e0f49afa8a920eae5d87e01a005c3490c5/Document/%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C.pdf#page=12",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:mass_g the maker's 2024 manual gives 50 g for the plain model, a shop gives 63 g for this version"
+   ]
+  },
+  {
+   "id": "lkmtech_ms4015_revision_3",
+   "vendor": "LKMTECH",
+   "name": "MS4015 revision 3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/chen-jiangnan/LKMTECH_SDK/1a3ac8e0f49afa8a920eae5d87e01a005c3490c5/Document/%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C.pdf#page=15",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:mass_g the maker's 2024 manual gives 112 g for the plain model, a shop gives 120 g for this version"
+   ]
+  },
+  {
+   "id": "lkmtech_ms5005_revision_3",
+   "vendor": "LKMTECH",
+   "name": "MS5005 revision 3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/chen-jiangnan/LKMTECH_SDK/1a3ac8e0f49afa8a920eae5d87e01a005c3490c5/Document/%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C.pdf#page=16",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:mass_g the maker's 2024 manual gives 99 g for the plain model, a shop gives 92 g for this version"
+   ]
+  },
+  {
+   "id": "lkmtech_ms5015_revision_3",
+   "vendor": "LKMTECH",
+   "name": "MS5015 revision 3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/chen-jiangnan/LKMTECH_SDK/1a3ac8e0f49afa8a920eae5d87e01a005c3490c5/Document/%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C.pdf#page=18",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:mass_g the maker's 2024 manual gives 177 g for the plain model, a shop gives 174 g for this version"
+   ]
+  },
+  {
+   "id": "lkmtech_ms7025_revision_3",
+   "vendor": "LKMTECH",
+   "name": "MS7025 revision 3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/chen-jiangnan/LKMTECH_SDK/1a3ac8e0f49afa8a920eae5d87e01a005c3490c5/Document/%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C.pdf#page=23",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:mass_g the maker's 2024 manual gives 525 g for the plain model, a shop gives 540 g for this version"
+   ]
+  },
+  {
+   "id": "lkmtech_ms9025_revision_3",
+   "vendor": "LKMTECH",
+   "name": "MS9025 revision 3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/chen-jiangnan/LKMTECH_SDK/1a3ac8e0f49afa8a920eae5d87e01a005c3490c5/Document/%E4%BA%A7%E5%93%81%E6%89%8B%E5%86%8C.pdf#page=26",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:mass_g the maker's 2024 manual gives 945 g for the plain model, a shop gives 880 g for this version"
+   ]
+  },
+  {
+   "id": "steadywin_wk4315",
+   "vendor": "SteadyWin",
+   "name": "SteadyWin WK4315 Frameless Outrunner",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "pole_pairs": 0
+   },
+   "category": "Budget Chinese Web-Buyable Frameless",
+   "voltage_V": 24,
+   "I_rated_A": 0.59,
+   "speed_rated_rpm": 238,
+   "speed_max_rpm": 660,
+   "I_peak_A": 0.9,
+   "L_mH": 6.45,
+   "pole_pairs": 14
+  },
+  {
+   "id": "steadywin_wk8115_24v",
+   "vendor": "SteadyWin",
+   "name": "SteadyWin WK8115-1 (24V) Frameless Outrunner",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0
+   },
+   "category": "Budget Chinese Web-Buyable Frameless",
+   "voltage_V": 24,
+   "I_rated_A": 5.8,
+   "speed_rated_rpm": 954,
+   "speed_max_rpm": 1146,
+   "I_peak_A": 33.1,
+   "R_ohm": 0.35,
+   "L_mH": 0.25,
+   "pole_pairs": 21,
+   "supersedes": {
+    "R_ohm": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "steadywin_wk8115_36v",
+   "vendor": "SteadyWin",
+   "name": "SteadyWin WK8115-4 (36V) Frameless Outrunner",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0
+   },
+   "category": "Budget Chinese Web-Buyable Frameless",
+   "voltage_V": 36,
+   "I_rated_A": 2.1,
+   "speed_rated_rpm": 372,
+   "speed_max_rpm": 534,
+   "I_peak_A": 6.6,
+   "R_ohm": 3.81,
+   "L_mH": 3.27,
+   "pole_pairs": 21,
+   "supersedes": {
+    "R_ohm": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "steadywin_wk3510_bare",
+   "vendor": "SteadyWin",
+   "name": "SteadyWin WK3510 Bare Frameless Outrunner Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "voltage_V": 12,
+   "I_rated_A": 0.53,
+   "speed_rated_rpm": 363,
+   "speed_max_rpm": 965,
+   "I_peak_A": 0.8,
+   "L_mH": 1.9
+  },
+  {
+   "id": "steadywin_wk5515_bare",
+   "vendor": "SteadyWin",
+   "name": "SteadyWin WK5515 Bare Frameless Outrunner Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "voltage_V": 24,
+   "I_rated_A": 1.6,
+   "speed_rated_rpm": 264,
+   "speed_max_rpm": 558,
+   "I_peak_A": 3.2,
+   "L_mH": 3.98
+  },
+  {
+   "id": "steadywin_wk6010_bare",
+   "vendor": "SteadyWin",
+   "name": "SteadyWin WK6010 (WK6010_10) Bare Frameless Outrunner Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "voltage_V": 36,
+   "I_rated_A": 1.3,
+   "speed_rated_rpm": 294,
+   "speed_max_rpm": 564,
+   "I_peak_A": 2.7,
+   "L_mH": 12.35
+  },
+  {
+   "id": "steadywin_wk3510ch",
+   "vendor": "SteadyWin",
+   "name": "SteadyWin WK3510CH Frameless Outrunner Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_peak_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_peak_A": 0.8
+  },
+  {
+   "id": "steadywin_dd7010_servo",
+   "vendor": "SteadyWin",
+   "name": "SteadyWin DD7010-2 Integrated Direct-Drive Servo",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "I_peak_A": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "bore_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0
+   },
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "power_rated_W": 74.4,
+   "speed_rated_rpm": 618,
+   "I_peak_A": 16,
+   "OD_mm": 68,
+   "L_mm": 31,
+   "bore_mm": 22,
+   "voltage_min_V": 12,
+   "voltage_max_V": 40,
+   "R_basis": "LL",
+   "supersedes": {
+    "R_basis": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "notes": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "flags": [
+    "doubt:power_rated_W the printed power is rated voltage times rated current, so electrical input; torque times speed gives about 52 W at the shaft"
+   ],
+   "clears_extra": [
+    "winding_resistance_basis"
+   ],
+   "notes": "Turnkey 24 V direct-drive smart motor (DD7010-2: 261 g, 0.80 and 1.93 N·m, torque constant 0.22 N·m/A, 0.83 Ω between phases) with a 14-bit absolute encoder and CAN or RS-485 on board."
+  },
+  {
+   "id": "steadywin_dd6015",
+   "vendor": "SteadyWin",
+   "name": "DD6015",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "bore_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "power_rated_W": 38.4,
+   "speed_rated_rpm": 264,
+   "bore_mm": 22,
+   "voltage_min_V": 12,
+   "voltage_max_V": 40,
+   "flags": [
+    "doubt:power_rated_W the printed power is rated voltage times rated current, so electrical input; torque times speed gives about 18 W at the shaft"
+   ]
+  },
+  {
+   "id": "steadywin_dd5010",
+   "vendor": "SteadyWin",
+   "name": "DD5010",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "bore_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "power_rated_W": 21.6,
+   "speed_rated_rpm": 504,
+   "bore_mm": 12.6,
+   "voltage_min_V": 10,
+   "voltage_max_V": 28,
+   "flags": [
+    "doubt:power_rated_W the printed power is rated voltage times rated current, so electrical input; torque times speed gives about 11 W at the shaft"
+   ]
+  },
+  {
+   "id": "steadywin_dd4006",
+   "vendor": "SteadyWin",
+   "name": "DD4006",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "bore_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "power_rated_W": 13.2,
+   "speed_rated_rpm": 467,
+   "bore_mm": 12.6,
+   "voltage_min_V": 10,
+   "voltage_max_V": 28,
+   "flags": [
+    "doubt:power_rated_W the printed power is rated voltage times rated current, so electrical input; torque times speed gives about 4 W at the shaft"
+   ]
+  },
+  {
+   "id": "steadywin_dd9015",
+   "vendor": "SteadyWin",
+   "name": "DD9015",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "bore_mm": 35,
+   "voltage_min_V": 12,
+   "voltage_max_V": 40,
+   "flags": [
+    "doubt:T_rated_Nm two windings are sold under this name: 1.1 N·m rated and 5.17 N·m peak at 24 V, or 1.26 and 4.11 N·m at 36 V"
+   ]
+  },
+  {
+   "id": "steadywin_ot7213",
+   "vendor": "SteadyWin",
+   "name": "OT7213",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://steadywin-motor.com/products/hollow-shaft-brushless-dc-motor-1nm-center-hole-integrated-motor",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "power_rated_W": 0,
+    "OD_mm": 0,
+    "bore_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "Kt_motor_NmA": 0,
+    "speed_max_rpm": 0,
+    "J_rotor_kgm2": 0,
+    "R_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "voltage_min_V": 12,
+   "voltage_max_V": 36,
+   "T_peak_Nm": 2.5,
+   "T_rated_Nm": 1,
+   "I_peak_A": 10,
+   "I_rated_A": 1.5,
+   "power_peak_W": 360,
+   "power_rated_W": 54,
+   "OD_mm": 79,
+   "bore_mm": 31,
+   "L_mm": 32.6,
+   "mass_g": 420,
+   "pole_pairs": 21,
+   "R_ohm": 2,
+   "L_mH": 1,
+   "Kt_motor_NmA": 0.23,
+   "speed_max_rpm": 800,
+   "J_rotor_kgm2": 0.0001744,
+   "R_basis": "LL",
+   "flags": [
+    "doubt:I_rated_A the maker prints \"less than\" this figure; it is lower than rated torque over the torque constant, so it is probably the supply current",
+    "doubt:power_rated_W the printed power is the top supply voltage times that current, so electrical input rather than shaft power"
+   ],
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 24,
+     "unit": "V/krpm",
+     "basis": "printed as speed constant; peak or rms not stated",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 24,
+     "unit": "V/krpm",
+     "basis": "as printed under \"speed constant\"; peak or rms not stated",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "steadywin_ot5515",
+   "vendor": "SteadyWin",
+   "name": "OT5515",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://steadywin-motor.com/products/hollow-shaft-brushless-dc-motor-center-hole-high-torque-high-precision",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "power_rated_W": 0,
+    "OD_mm": 0,
+    "bore_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "Kt_motor_NmA": 0,
+    "speed_max_rpm": 0,
+    "J_rotor_kgm2": 0,
+    "R_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "voltage_min_V": 12,
+   "voltage_max_V": 24,
+   "T_peak_Nm": 1,
+   "T_rated_Nm": 0.4,
+   "I_peak_A": 6,
+   "I_rated_A": 1.5,
+   "power_peak_W": 144,
+   "power_rated_W": 36,
+   "OD_mm": 60,
+   "bore_mm": 16,
+   "L_mm": 33,
+   "mass_g": 290,
+   "pole_pairs": 14,
+   "R_ohm": 1.35,
+   "L_mH": 0.8,
+   "Kt_motor_NmA": 0.21,
+   "speed_max_rpm": 1000,
+   "J_rotor_kgm2": 5.97e-05,
+   "R_basis": "LL",
+   "flags": [
+    "doubt:I_rated_A the maker prints \"less than\" this figure; it is lower than rated torque over the torque constant, so it is probably the supply current",
+    "doubt:power_rated_W the printed power is the top supply voltage times that current, so electrical input rather than shaft power"
+   ],
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 21.8,
+     "unit": "V/krpm",
+     "basis": "printed as speed constant; peak or rms not stated",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 21.8,
+     "unit": "V/krpm",
+     "basis": "as printed under \"speed constant\"; peak or rms not stated",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "steadywin_ot10025",
+   "vendor": "SteadyWin",
+   "name": "OT10025",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://steadywin-motor.com/products/big-size-hollow-shaft-brushless-dc-motor-center-hole-high-torque-servo-motor",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "power_rated_W": 0,
+    "OD_mm": 0,
+    "bore_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "Kt_motor_NmA": 0,
+    "speed_max_rpm": 0,
+    "J_rotor_kgm2": 0,
+    "R_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "T_peak_Nm": 15,
+   "T_rated_Nm": 4,
+   "I_peak_A": 40,
+   "I_rated_A": 8,
+   "power_peak_W": 1900,
+   "power_rated_W": 384,
+   "OD_mm": 109,
+   "bore_mm": 50,
+   "L_mm": 49,
+   "mass_g": 1130,
+   "pole_pairs": 21,
+   "R_ohm": 0.51,
+   "L_mH": 0.28,
+   "Kt_motor_NmA": 0.375,
+   "speed_max_rpm": 1000,
+   "J_rotor_kgm2": 0.0009466,
+   "R_basis": "LL",
+   "flags": [
+    "doubt:I_rated_A the maker prints \"less than\" this figure; it is lower than rated torque over the torque constant, so it is probably the supply current",
+    "doubt:power_rated_W the printed power is the top supply voltage times that current, so electrical input rather than shaft power"
+   ],
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 43.63,
+     "unit": "V/krpm",
+     "basis": "printed as speed constant; peak or rms not stated",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 43.63,
+     "unit": "V/krpm",
+     "basis": "as printed under \"speed constant\"; peak or rms not stated",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "steadywin_ot4307",
+   "vendor": "SteadyWin",
+   "name": "OT4307",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://steadywin-motor.com/products/hollow-shaft-brushless-dc-motor-center-hole-gimbal-motor-with-built-in-driver",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "power_rated_W": 0,
+    "OD_mm": 0,
+    "bore_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "Kt_motor_NmA": 0,
+    "speed_max_rpm": 0,
+    "J_rotor_kgm2": 0,
+    "R_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "voltage_min_V": 12,
+   "voltage_max_V": 24,
+   "T_peak_Nm": 0.45,
+   "T_rated_Nm": 0.15,
+   "I_peak_A": 6,
+   "I_rated_A": 1.5,
+   "power_peak_W": 144,
+   "power_rated_W": 36,
+   "OD_mm": 49,
+   "bore_mm": 12.5,
+   "L_mm": 24,
+   "mass_g": 115,
+   "pole_pairs": 14,
+   "R_ohm": 0.86,
+   "L_mH": 0.3,
+   "Kt_motor_NmA": 0.076,
+   "speed_max_rpm": 2700,
+   "J_rotor_kgm2": 2.052e-05,
+   "R_basis": "LL",
+   "flags": [
+    "doubt:I_rated_A the maker prints \"less than\" this figure; it is lower than rated torque over the torque constant, so it is probably the supply current",
+    "doubt:power_rated_W the printed power is the top supply voltage times that current, so electrical input rather than shaft power"
+   ],
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 8,
+     "unit": "V/krpm",
+     "basis": "printed as speed constant; peak or rms not stated",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 8,
+     "unit": "V/krpm",
+     "basis": "as printed under \"speed constant\"; peak or rms not stated",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "steadywin_ot2206",
+   "vendor": "SteadyWin",
+   "name": "OT2206",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://steadywin-motor.com/products/bldc-hollow-shaft-servo-motor-actuator-with-built-in-driver",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "T_peak_Nm": 0,
+    "T_rated_Nm": 0,
+    "I_peak_A": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "power_rated_W": 0,
+    "OD_mm": 0,
+    "bore_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "Kt_motor_NmA": 0,
+    "speed_max_rpm": 0,
+    "J_rotor_kgm2": 0,
+    "R_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "voltage_min_V": 12,
+   "voltage_max_V": 24,
+   "T_peak_Nm": 0.05,
+   "T_rated_Nm": 0.025,
+   "I_peak_A": 2,
+   "I_rated_A": 0.8,
+   "power_peak_W": 48,
+   "power_rated_W": 19.2,
+   "OD_mm": 28.5,
+   "bore_mm": 4,
+   "L_mm": 20.7,
+   "mass_g": 33.8,
+   "pole_pairs": 7,
+   "R_ohm": 1.7,
+   "L_mH": 0.236,
+   "Kt_motor_NmA": 0.023,
+   "speed_max_rpm": 7000,
+   "J_rotor_kgm2": 2.081e-06,
+   "R_basis": "LL",
+   "flags": [
+    "doubt:I_rated_A the maker prints \"less than\" this figure; it is lower than rated torque over the torque constant, so it is probably the supply current",
+    "doubt:power_rated_W the printed power is the top supply voltage times that current, so electrical input rather than shaft power"
+   ],
+   "specs_extra": [
+    {
+     "key": "back_emf_constant",
+     "value": 2.4,
+     "unit": "V/krpm",
+     "basis": "printed as speed constant; peak or rms not stated",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 2.4,
+     "unit": "V/krpm",
+     "basis": "as printed under \"speed constant\"; peak or rms not stated",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "ti5_robot_m03205_5c_46_d3",
+   "vendor": "Ti5 Robot",
+   "name": "M03205-5C-46-D3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.ti5robot.com/uploads/20261211/4bc5009e5dda6fb6f0e5be15ff43da46.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "bore_mm": 18.6
+  },
+  {
+   "id": "ti5_robot_m03207_5c_50_a3",
+   "vendor": "Ti5 Robot",
+   "name": "M03207-5C-50-A3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.ti5robot.com/uploads/20261211/4bc5009e5dda6fb6f0e5be15ff43da46.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "bore_mm": 20.2
+  },
+  {
+   "id": "ti5_robot_m04305_98d_31_d3",
+   "vendor": "Ti5 Robot",
+   "name": "M04305-98D-31-D3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.ti5robot.com/uploads/20261211/4bc5009e5dda6fb6f0e5be15ff43da46.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "bore_mm": 22.0
+  },
+  {
+   "id": "ti5_robot_m04308_15c_50_c3",
+   "vendor": "Ti5 Robot",
+   "name": "M04308-15C-50-C3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.ti5robot.com/uploads/20261211/4bc5009e5dda6fb6f0e5be15ff43da46.pdf#page=4",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "bore_mm": 25.5
+  },
+  {
+   "id": "ti5_robot_m05005_185d_38_d3",
+   "vendor": "Ti5 Robot",
+   "name": "M05005-185D-38-D3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.ti5robot.com/uploads/20261211/4bc5009e5dda6fb6f0e5be15ff43da46.pdf#page=5",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "bore_mm": 28.0
+  },
+  {
+   "id": "ti5_robot_m05009_3b_50_d3",
+   "vendor": "Ti5 Robot",
+   "name": "M05009-3B-50-D3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.ti5robot.com/uploads/20261211/4bc5009e5dda6fb6f0e5be15ff43da46.pdf#page=5",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "bore_mm": 30.0
+  },
+  {
+   "id": "ti5_robot_m06010_45c_31_d3",
+   "vendor": "Ti5 Robot",
+   "name": "M06010-45C-31-D3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.ti5robot.com/uploads/20261211/4bc5009e5dda6fb6f0e5be15ff43da46.pdf#page=6",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "bore_mm": 35.6
+  },
+  {
+   "id": "ti5_robot_m06012_5b_40_d3",
+   "vendor": "Ti5 Robot",
+   "name": "M06012-5B-40-D3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.ti5robot.com/uploads/20261211/4bc5009e5dda6fb6f0e5be15ff43da46.pdf#page=6",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "bore_mm": 39.2
+  },
+  {
+   "id": "ti5_robot_m07010_67c_37_d3",
+   "vendor": "Ti5 Robot",
+   "name": "M07010-67C-37-D3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.ti5robot.com/uploads/20261211/4bc5009e5dda6fb6f0e5be15ff43da46.pdf#page=7",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "bore_mm": 42.0
+  },
+  {
+   "id": "ti5_robot_m08513_12b_30_d3",
+   "vendor": "Ti5 Robot",
+   "name": "M08513-12B-30-D3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.ti5robot.com/uploads/20261211/4bc5009e5dda6fb6f0e5be15ff43da46.pdf#page=8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "bore_mm": 52.0
+  },
+  {
+   "id": "ti5_robot_m10214_25b_20_d3",
+   "vendor": "Ti5 Robot",
+   "name": "M10214-25B-20-D3",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.ti5robot.com/uploads/20261211/4bc5009e5dda6fb6f0e5be15ff43da46.pdf#page=9",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "bore_mm": 63.0
+  },
+  {
+   "id": "ti5_robot_m11525_39b_14_d2",
+   "vendor": "Ti5 Robot",
+   "name": "M11525-39B-14-D2",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.ti5robot.com/uploads/20261211/4bc5009e5dda6fb6f0e5be15ff43da46.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "bore_mm": 74.0
+  },
+  {
+   "id": "mab_robotics_ma_d_gl30_290kv",
+   "vendor": "MAB Robotics",
+   "name": "MA-D gl30 (290KV)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-D-GL30_KV290.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 2.13,
+   "I_peak_A": 7.4
+  },
+  {
+   "id": "mab_robotics_ma_d_gl35_100kv",
+   "vendor": "MAB Robotics",
+   "name": "MA-D gl35 (100KV)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-D-GL35.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 1.3,
+   "I_peak_A": 4
+  },
+  {
+   "id": "mab_robotics_ma_d_gl40_70kv",
+   "vendor": "MAB Robotics",
+   "name": "MA-D gl40 (70KV)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-D-GL40_KV70.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 1.62,
+   "I_peak_A": 3.3
+  },
+  {
+   "id": "mab_robotics_ma_d_gl60_25kv",
+   "vendor": "MAB Robotics",
+   "name": "MA-D gl60 (25KV)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-D-GL60_KV25.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 1.35,
+   "I_peak_A": 4
+  },
+  {
+   "id": "mab_robotics_ma_d_gl80_60kv",
+   "vendor": "MAB Robotics",
+   "name": "MA-D gl80 (60KV)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-D-GL80_KV60.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 5.6,
+   "I_peak_A": 16.3
+  },
+  {
+   "id": "mab_robotics_ma_d_gl100_10kv",
+   "vendor": "MAB Robotics",
+   "name": "MA-D gl100 (10KV)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://github.com/mabrobotics/motor_configs/blob/main/MAB/MA-D-HS_GL100.cfg",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 2.9,
+   "I_peak_A": 7.8
+  },
+  {
+   "id": "direct_drive_tech_m1502d_233",
+   "vendor": "Direct Drive Tech",
+   "name": "M1502D-233",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://doc.switch-science.com/media/files/af909b0e-e7b2-429f-b8f5-f31c04ee66ca.pdf#page=32",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://doc.switch-science.com/media/files/af909b0e-e7b2-429f-b8f5-f31c04ee66ca.pdf#page=7",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "speed_noload_rpm": 0,
+    "OD_mm": 1,
+    "L_mm": 1
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "T_stall_Nm": 17,
+   "speed_noload_rpm": 200,
+   "flags": [
+    "doubt:OD_mm measured over the tyre, which is part of this motor",
+    "doubt:T_rated_Nm the maker prints 9.6 N·m as rated torque for short-time duty (S2), so it is not filed as continuous",
+    "doubt:T_stall_Nm the maker prints at least 17 N·m",
+    "doubt:speed_noload_rpm the maker prints at least 200 rpm"
+   ],
+   "OD_mm": 187,
+   "L_mm": 52
+  },
+  {
+   "id": "direct_drive_tech_m1502d_233_l",
+   "vendor": "Direct Drive Tech",
+   "name": "M1502D-233-L",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://doc.switch-science.com/media/files/af909b0e-e7b2-429f-b8f5-f31c04ee66ca.pdf#page=32",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://doc.switch-science.com/media/files/af909b0e-e7b2-429f-b8f5-f31c04ee66ca.pdf#page=7",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "speed_noload_rpm": 0,
+    "OD_mm": 1,
+    "L_mm": 1
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "T_stall_Nm": 17,
+   "speed_noload_rpm": 200,
+   "flags": [
+    "doubt:OD_mm measured over the tyre, which is part of this motor",
+    "doubt:T_rated_Nm the maker prints 9.6 N·m as rated torque for short-time duty (S2), so it is not filed as continuous",
+    "doubt:T_stall_Nm the maker prints at least 17 N·m",
+    "doubt:speed_noload_rpm the maker prints at least 200 rpm"
+   ],
+   "OD_mm": 187,
+   "L_mm": 52
+  },
+  {
+   "id": "direct_drive_tech_m1502d_233_r",
+   "vendor": "Direct Drive Tech",
+   "name": "M1502D-233-R",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://doc.switch-science.com/media/files/af909b0e-e7b2-429f-b8f5-f31c04ee66ca.pdf#page=32",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://doc.switch-science.com/media/files/af909b0e-e7b2-429f-b8f5-f31c04ee66ca.pdf#page=7",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "speed_noload_rpm": 0,
+    "OD_mm": 1,
+    "L_mm": 1
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "T_stall_Nm": 17,
+   "speed_noload_rpm": 200,
+   "flags": [
+    "doubt:OD_mm measured over the tyre, which is part of this motor",
+    "doubt:T_rated_Nm the maker prints 9.6 N·m as rated torque for short-time duty (S2), so it is not filed as continuous",
+    "doubt:T_stall_Nm the maker prints at least 17 N·m",
+    "doubt:speed_noload_rpm the maker prints at least 200 rpm"
+   ],
+   "OD_mm": 187,
+   "L_mm": 52
+  },
+  {
+   "id": "direct_drive_tech_m1502d_211",
+   "vendor": "Direct Drive Tech",
+   "name": "M1502D-211",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://doc.switch-science.com/media/files/bb32803a-dbdb-45a6-8cc5-0558f81eb66b.pdf#page=21",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0,
+    "T_stall_Nm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "mass_g": 2300,
+   "T_stall_Nm": 17,
+   "flags": [
+    "doubt:T_rated_Nm the maker prints 9.6 N·m as rated torque; its later manual says that is for short-time duty (S2)"
+   ]
+  },
+  {
+   "id": "direct_drive_tech_m0601c_111",
+   "vendor": "Direct Drive Tech",
+   "name": "M0601C-111",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://shop.directdrive.com/products/m0601c-111-direct-drive-motor",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "T_stall_Nm": 2,
+   "voltage_min_V": 7.5,
+   "voltage_max_V": 28,
+   "flags": [
+    "doubt:T_peak_Nm the maker prints this figure as stall torque and gives no separate peak"
+   ]
+  },
+  {
+   "id": "direct_drive_tech_m0602c_112",
+   "vendor": "Direct Drive Tech",
+   "name": "M0602C-112",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://shop.directdrive.com/products/m0602c-112-direct-drive-motor",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "T_stall_Nm": 1.1,
+   "voltage_min_V": 7.5,
+   "voltage_max_V": 28,
+   "flags": [
+    "doubt:T_peak_Nm the maker prints this figure as stall torque and gives no separate peak"
+   ]
+  },
+  {
+   "id": "direct_drive_tech_m1502e_111",
+   "vendor": "Direct Drive Tech",
+   "name": "M1502E-111",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://shop.directdrive.com/products/m1502e-111-direct-drive-motor",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "T_stall_Nm": 10,
+   "voltage_min_V": 12,
+   "voltage_max_V": 36,
+   "flags": [
+    "doubt:T_peak_Nm the maker prints this figure as stall torque and gives no separate peak"
+   ]
+  },
+  {
+   "id": "mjbots_mj5208",
+   "vendor": "mjbots",
+   "name": "mjbots mj5208 Brushless Outrunner",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://mjbots.com/products/mj5208",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_peak_W": 0,
+    "speed_max_rpm": 0
+   },
+   "category": "Curated Hobby / Quadruped Outrunner",
+   "power_peak_W": 600,
+   "speed_max_rpm": 7500
+  },
+  {
+   "id": "kaiserdrive_kmf_060al",
+   "vendor": "KaiserDrive (Leaderdrive)",
+   "name": "KaiserDrive (Leaderdrive) KMF-060AL 48V Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/KMF_Product_Introduction_Manual.pdf?v=1759475448#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "I_basis": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 130.0,
+   "speed_rated_rpm": 4200.0,
+   "I_rated_A": 5.06,
+   "I_peak_A": 16.7,
+   "L_mH": 0.352,
+   "voltage_V": 48,
+   "I_basis": "rms"
+  },
+  {
+   "id": "kaiserdrive_kmf_060bl_quarantined",
+   "vendor": "KaiserDrive (Leaderdrive)",
+   "name": "KaiserDrive (Leaderdrive) KMF-060BL 48V (Quarantined T/(Kt·I)=0.821 Mismatch)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/KMF_Product_Introduction_Manual.pdf?v=1759475448#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "I_basis": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 160.0,
+   "speed_rated_rpm": 2800.0,
+   "I_rated_A": 6.2,
+   "I_peak_A": 19.85,
+   "L_mH": 0.275,
+   "voltage_V": 48,
+   "I_basis": "rms"
+  },
+  {
+   "id": "kaiserdrive_kmf_076al",
+   "vendor": "KaiserDrive (Leaderdrive)",
+   "name": "KaiserDrive (Leaderdrive) KMF-076AL 48V Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/KMF_Product_Introduction_Manual.pdf?v=1759475448#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "I_basis": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 290.0,
+   "speed_rated_rpm": 3900.0,
+   "I_rated_A": 8.96,
+   "I_peak_A": 30.27,
+   "L_mH": 0.313,
+   "voltage_V": 48,
+   "I_basis": "rms"
+  },
+  {
+   "id": "kaiserdrive_kmf_076bl",
+   "vendor": "KaiserDrive (Leaderdrive)",
+   "name": "KaiserDrive (Leaderdrive) KMF-076BL 48V Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/KMF_Product_Introduction_Manual.pdf?v=1759475448#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "I_basis": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 350.0,
+   "speed_rated_rpm": 2200.0,
+   "I_rated_A": 9.87,
+   "I_peak_A": 33.18,
+   "L_mH": 0.244,
+   "voltage_V": 48,
+   "I_basis": "rms"
+  },
+  {
+   "id": "kaiserdrive_kmf_129al",
+   "vendor": "KaiserDrive (Leaderdrive)",
+   "name": "KaiserDrive (Leaderdrive) KMF-129AL 48V Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/KMF_Product_Introduction_Manual.pdf?v=1759475448#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "I_basis": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 600.0,
+   "speed_rated_rpm": 2400.0,
+   "I_rated_A": 18.96,
+   "I_peak_A": 48.3,
+   "L_mH": 0.265,
+   "voltage_V": 48,
+   "I_basis": "rms"
+  },
+  {
+   "id": "kaiserdrive_kmf_095am_quarantined",
+   "vendor": "KaiserDrive (Leaderdrive)",
+   "name": "KaiserDrive (Leaderdrive) KMF-095AM 220VAC (Quarantined T/(Kt·I)=0.595 Conflict)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0673/6848/5000/files/KMF_Product_Introduction_Manual.pdf?v=1759475448#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "voltage_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0,
+    "I_basis": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 500.0,
+   "speed_rated_rpm": 2900.0,
+   "I_rated_A": 4.93,
+   "I_peak_A": 14.79,
+   "Kt_motor_NmA": 0.794,
+   "R_ohm": 1.779,
+   "L_mH": 3.375,
+   "voltage_V": 220,
+   "R_basis": "phase",
+   "Kt_basis": "per A rms",
+   "I_basis": "rms",
+   "supersedes": {
+    "R_basis": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "flags": [
+    "doubt:voltage_V 220 V is the alternating supply; the maker gives no direct-current bus voltage",
+    "doubt:Kt_motor_NmA printed 0.794 N·m per A rms, but the printed torque over current gives 0.47 and the printed back-EMF (40.84 V rms per 1000 rpm) about 0.68"
+   ]
+  },
+  {
+   "id": "fulling_fl43hsv08_g",
+   "vendor": "Fulling Motor",
+   "name": "Fulling Motor FL43HSV08-G Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/86_331",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Humanoid Frameless Torque",
+   "I_rated_A": 2.2,
+   "I_basis": "rms",
+   "speed_rated_rpm": 3700.0,
+   "power_rated_W": 78.0,
+   "speed_max_rpm": 5600.0,
+   "I_peak_A": 8.8
+  },
+  {
+   "id": "fulling_fl50hsv08_g",
+   "vendor": "Fulling Motor",
+   "name": "Fulling Motor FL50HSV08-G Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/86_332",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Humanoid Frameless Torque",
+   "I_rated_A": 3.8,
+   "I_basis": "rms",
+   "speed_rated_rpm": 5500.0,
+   "power_rated_W": 173.0,
+   "speed_max_rpm": 6800.0,
+   "I_peak_A": 13.3
+  },
+  {
+   "id": "fulling_fl50hsv14_g",
+   "vendor": "Fulling Motor",
+   "name": "Fulling Motor FL50HSV14-G Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/86_332",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Humanoid Frameless Torque",
+   "I_rated_A": 3.8,
+   "I_basis": "rms",
+   "speed_rated_rpm": 3300.0,
+   "power_rated_W": 173.0,
+   "speed_max_rpm": 4000.0,
+   "I_peak_A": 13.3
+  },
+  {
+   "id": "fulling_fl70hsv10_g",
+   "vendor": "Fulling Motor",
+   "name": "Fulling Motor FL70HSV10-G Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/86_333",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "speed_max_rpm": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "pole_pairs": 0
+   },
+   "category": "Chinese Humanoid Frameless Torque",
+   "voltage_V": 48.0,
+   "I_rated_A": 4.5,
+   "I_basis": "rms",
+   "speed_rated_rpm": 2500.0,
+   "power_rated_W": 185.0,
+   "speed_max_rpm": 3300.0,
+   "T_peak_Nm": 2.7,
+   "I_peak_A": 22.5,
+   "L_mH": 1.0,
+   "pole_pairs": 10.0
+  },
+  {
+   "id": "fulling_fl70hsv13_g",
+   "vendor": "Fulling Motor",
+   "name": "Fulling Motor FL70HSV13-G Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/86_333",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "L_mm": 0,
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "speed_max_rpm": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "pole_pairs": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "L_mm": 24.8,
+   "voltage_V": 48.0,
+   "I_rated_A": 9.1,
+   "I_basis": "rms",
+   "speed_rated_rpm": 2600.0,
+   "power_rated_W": 272.0,
+   "speed_max_rpm": 4600.0,
+   "T_peak_Nm": 3.5,
+   "I_peak_A": 36.0,
+   "L_mH": 0.34,
+   "pole_pairs": 10.0
+  },
+  {
+   "id": "fulling_fl85hsv13_g_quarantined",
+   "vendor": "Fulling Motor",
+   "name": "Fulling Motor FL85HSV13-G (Quarantined 66.2 vs 66.8 mm Bore Conflict)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/86_334",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 48.0,
+   "I_rated_A": 11.0,
+   "I_basis": "rms",
+   "speed_rated_rpm": 2500.0,
+   "power_rated_W": 471.0,
+   "speed_max_rpm": 3100.0,
+   "I_peak_A": 55.0,
+   "L_mH": 0.24,
+   "flags": [
+    "doubt:bore_mm the maker prints 66.8 mm for the rotor bore but 66.2 mm for the potted ring outside it, which cannot both be right"
+   ]
+  },
+  {
+   "id": "fulling_fl85hsv22_g_quarantined",
+   "vendor": "Fulling Motor",
+   "name": "Fulling Motor FL85HSV22-G (Quarantined 66.2 vs 66.8 mm Bore Conflict)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/86_334",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 55.0,
+   "I_rated_A": 17.5,
+   "I_basis": "rms",
+   "speed_rated_rpm": 2500.0,
+   "power_rated_W": 628.0,
+   "speed_max_rpm": 4300.0,
+   "I_peak_A": 90.0,
+   "L_mH": 0.1,
+   "flags": [
+    "doubt:bore_mm the maker prints 66.8 mm for the rotor bore but 66.2 mm for the potted ring outside it, which cannot both be right"
+   ]
+  },
+  {
+   "id": "fulling_fl104hsv22_g",
+   "vendor": "Fulling Motor",
+   "name": "Fulling Motor FL104HSV22-G Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/86_335",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "speed_max_rpm": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Humanoid Frameless Torque",
+   "I_rated_A": 25.6,
+   "I_basis": "rms",
+   "speed_rated_rpm": 2500.0,
+   "power_rated_W": 1126.0,
+   "speed_max_rpm": 3500.0,
+   "I_peak_A": 108.0
+  },
+  {
+   "id": "fulling_fl49blw12",
+   "vendor": "Fulling Motor",
+   "name": "Fulling Motor FL49BLW12 Frameless Outrunner Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/87_336",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "T_rated_Nm": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "speed_max_rpm": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "pole_pairs": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 24.0,
+   "T_rated_Nm": 0.3,
+   "I_rated_A": 2.2,
+   "speed_rated_rpm": 1200.0,
+   "power_rated_W": 38.0,
+   "speed_max_rpm": 1820.0,
+   "T_peak_Nm": 1.1,
+   "I_peak_A": 7.9,
+   "L_mH": 0.68,
+   "pole_pairs": 14.0
+  },
+  {
+   "id": "fulling_fl88blw18",
+   "vendor": "Fulling Motor",
+   "name": "Fulling Motor FL88BLW18-48V Outrunner Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/87_339",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "T_rated_Nm": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "speed_max_rpm": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "L_mH": 0,
+    "L_mm": 0,
+    "pole_pairs": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 48.0,
+   "T_rated_Nm": 2.2,
+   "I_rated_A": 8.5,
+   "speed_rated_rpm": 1700.0,
+   "power_rated_W": 390.0,
+   "speed_max_rpm": 2000.0,
+   "T_peak_Nm": 6.6,
+   "I_peak_A": 26.0,
+   "L_mH": 0.28,
+   "L_mm": 25.35,
+   "pole_pairs": 20.0
+  },
+  {
+   "id": "haribit_5008_inner",
+   "vendor": "HARIBIT",
+   "name": "HARIBIT 5008 Bare Inner-Rotor Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/30/20260730135040000125_20260730135040A024.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "T_peak_Nm": 0,
+    "L_mH": 0,
+    "voltage_V": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 125.0,
+   "I_rated_A": 3.8,
+   "speed_rated_rpm": 4000.0,
+   "T_peak_Nm": 0.97,
+   "L_mH": 0.2,
+   "voltage_V": 48.0,
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "haribit_5014_inner",
+   "vendor": "HARIBIT",
+   "name": "HARIBIT 5014 Bare Inner-Rotor Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/30/20260730135040000125_20260730135040A024.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "mass_g": 135.0,
+   "power_rated_W": 210.0,
+   "I_rated_A": 4.0,
+   "speed_rated_rpm": 3870.0,
+   "L_mH": 0.33,
+   "voltage_V": 48.0,
+   "supersedes": {
+    "mass_g": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "notes": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "notes": "Compact 50 mm frameless kit with a wide 36.3 mm bore."
+  },
+  {
+   "id": "haribit_6025_inner",
+   "vendor": "HARIBIT",
+   "name": "HARIBIT 6025 Bare Inner-Rotor Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/30/20260730135040000125_20260730135040A024.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "T_rated_Nm": 0,
+    "speed_rated_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "T_peak_Nm": 0,
+    "L_mH": 0,
+    "voltage_V": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 418.0,
+   "I_rated_A": 9.0,
+   "T_rated_Nm": 1.0,
+   "speed_rated_rpm": 4000.0,
+   "Kt_motor_NmA": 0.11,
+   "T_peak_Nm": 3.0,
+   "L_mH": 0.67,
+   "voltage_V": 48.0,
+   "supersedes": {
+    "T_rated_Nm": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "T_peak_Nm": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "flags": [
+    "doubt:R_ohm printed as 1230 mΩ, higher than the smaller 5014 motor (790 mΩ) at a lower torque constant and more than twice the current; possibly a misprint"
+   ]
+  },
+  {
+   "id": "haribit_7010_inner",
+   "vendor": "HARIBIT",
+   "name": "HARIBIT 7010 Bare Inner-Rotor Kit (69.0 mm Stator OD)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/30/20260730135040000125_20260730135040A024.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "T_peak_Nm": 0,
+    "L_mH": 0,
+    "voltage_V": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "mass_g": 210.0,
+   "power_rated_W": 228.0,
+   "I_rated_A": 4.3,
+   "speed_rated_rpm": 3300.0,
+   "T_peak_Nm": 2.25,
+   "L_mH": 0.44,
+   "voltage_V": 48.0,
+   "supersedes": {
+    "mass_g": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "T_peak_Nm": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "notes": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "notes": "Thin ring kit, 69 × 20.2 mm, with a 49.6 mm bore."
+  },
+  {
+   "id": "haribit_7018_inner",
+   "vendor": "HARIBIT",
+   "name": "HARIBIT 7018 Bare Inner-Rotor Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/30/20260730135040000125_20260730135040A024.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 285.0,
+   "I_rated_A": 6.5,
+   "speed_rated_rpm": 2100.0,
+   "L_mH": 0.6,
+   "voltage_V": 48.0
+  },
+  {
+   "id": "haribit_8523_inner_quarantined",
+   "vendor": "HARIBIT",
+   "name": "HARIBIT 8523 Bare Inner-Rotor Kit (Quarantined 8523 vs 8526 WRC Conflict)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/30/20260730135040000125_20260730135040A024.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 392.0,
+   "I_rated_A": 10.0,
+   "speed_rated_rpm": 1500.0,
+   "L_mH": 0.66,
+   "voltage_V": 48.0
+  },
+  {
+   "id": "haribit_9522_inner",
+   "vendor": "HARIBIT",
+   "name": "HARIBIT 9522 Bare Inner-Rotor Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/30/20260730135040000125_20260730135040A024.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 1151.0,
+   "I_rated_A": 30.0,
+   "speed_rated_rpm": 2000.0,
+   "L_mH": 0.09,
+   "voltage_V": 72.0
+  },
+  {
+   "id": "haribit_11525_inner",
+   "vendor": "HARIBIT",
+   "name": "HARIBIT 11525 Bare Inner-Rotor Kit (86 mm Bore)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/30/20260730135040000125_20260730135040A024.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 563.0,
+   "I_rated_A": 9.97,
+   "speed_rated_rpm": 1280.0,
+   "L_mH": 0.23,
+   "voltage_V": 48.0
+  },
+  {
+   "id": "haribit_10525_outer_quarantined",
+   "vendor": "HARIBIT",
+   "name": "HARIBIT 10525 Bare Outer-Rotor Kit (Quarantined 2513 W Power Conflict)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/30/20260730135040000125_20260730135040A024.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 2513.0,
+   "I_rated_A": 16.0,
+   "speed_rated_rpm": 1300.0,
+   "L_mH": 0.27,
+   "voltage_V": 72.0,
+   "flags": [
+    "doubt:power_rated_W the printed power does not follow from the printed torque and speed (that gives 1090 W)"
+   ]
+  },
+  {
+   "id": "haribit_11525_outer",
+   "vendor": "HARIBIT",
+   "name": "HARIBIT 11525 Bare Outer-Rotor Kit (74 mm Stator ID)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/30/20260730135040000125_20260730135040A024.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 563.0,
+   "I_rated_A": 9.97,
+   "speed_rated_rpm": 1280.0,
+   "L_mH": 0.138,
+   "voltage_V": 48.0
+  },
+  {
+   "id": "haribit_15015_outer",
+   "vendor": "HARIBIT",
+   "name": "HARIBIT 15015 Bare Outer-Rotor Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/30/20260730135040000125_20260730135040A024.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0,
+    "voltage_V": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 4397.0,
+   "I_rated_A": 78.0,
+   "speed_rated_rpm": 3000.0,
+   "L_mH": 0.022,
+   "voltage_V": 72.0
+  },
+  {
+   "id": "yunxi_ytn28_05_a",
+   "vendor": "Yunxi (云熙机电)",
+   "name": "Yunxi YTN28-05-A",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yunxijidian.com/yunxi/Noframe/22.html",
+     "kind": "official",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Direct-Drive Frameless Torque",
+   "Kt_basis": "per A rms",
+   "I_basis": "rms",
+   "I_rated_A": 0.4,
+   "I_peak_A": 1.6
+  },
+  {
+   "id": "yunxi_yt28_12_a",
+   "vendor": "Yunxi (云熙机电)",
+   "name": "Yunxi YT28-12-A",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yunxijidian.com/yunxi/Noframe/22.html",
+     "kind": "official",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Direct-Drive Frameless Torque",
+   "Kt_basis": "per A rms",
+   "I_basis": "rms",
+   "I_rated_A": 1.75,
+   "I_peak_A": 3.5,
+   "flags": [
+    "doubt:J_rotor_kgm2 the maker prints 1.2e-7 kg·m², a quarter of its shorter YTN28-05-A and about a tenth of what the printed rotor size gives, so probably a misprint; left blank"
+   ]
+  },
+  {
+   "id": "yunxi_ytn40_15_a",
+   "vendor": "Yunxi (云熙机电)",
+   "name": "Yunxi YTN40-15-A",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yunxijidian.com/yunxi/Noframe/22.html",
+     "kind": "official",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Direct-Drive Frameless Torque",
+   "Kt_basis": "per A rms",
+   "I_basis": "rms",
+   "I_rated_A": 1.0,
+   "I_peak_A": 5.0
+  },
+  {
+   "id": "yunxi_ytn60_10_a",
+   "vendor": "Yunxi (云熙机电)",
+   "name": "Yunxi YTN60-10-A",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yunxijidian.com/yunxi/Noframe/22.html",
+     "kind": "official",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Direct-Drive Frameless Torque",
+   "Kt_basis": "per A rms",
+   "I_basis": "rms",
+   "I_rated_A": 1.5,
+   "I_peak_A": 3.0
+  },
+  {
+   "id": "yunxi_ytn65_10_a",
+   "vendor": "Yunxi (云熙机电)",
+   "name": "Yunxi YTN65-10-A",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yunxijidian.com/yunxi/Noframe/22.html",
+     "kind": "official",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Direct-Drive Frameless Torque",
+   "Kt_basis": "per A rms",
+   "I_basis": "rms",
+   "I_rated_A": 1.0,
+   "I_peak_A": 4.0
+  },
+  {
+   "id": "yunxi_yt75_15_b",
+   "vendor": "Yunxi (云熙机电)",
+   "name": "Yunxi YT75-15-B",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yunxijidian.com/yunxi/Noframe/22.html",
+     "kind": "official",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Direct-Drive Frameless Torque",
+   "Kt_basis": "per A rms",
+   "I_basis": "rms",
+   "I_rated_A": 2.8,
+   "I_peak_A": 14.0
+  },
+  {
+   "id": "yunxi_ytn85_20_a",
+   "vendor": "Yunxi (云熙机电)",
+   "name": "Yunxi YTN85-20-A",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yunxijidian.com/yunxi/Noframe/22.html",
+     "kind": "official",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Direct-Drive Frameless Torque",
+   "Kt_basis": "per A rms",
+   "I_basis": "rms",
+   "I_rated_A": 7.6,
+   "I_peak_A": 22.8
+  },
+  {
+   "id": "yunxi_yt85_50_a",
+   "vendor": "Yunxi (云熙机电)",
+   "name": "Yunxi YT85-50-A",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yunxijidian.com/yunxi/Noframe/22.html",
+     "kind": "official",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Direct-Drive Frameless Torque",
+   "Kt_basis": "per A rms",
+   "I_basis": "rms",
+   "I_rated_A": 14.0,
+   "I_peak_A": 42.0
+  },
+  {
+   "id": "yunxi_yt96_20_a",
+   "vendor": "Yunxi (云熙机电)",
+   "name": "Yunxi YT96-20-A",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yunxijidian.com/yunxi/Noframe/22.html",
+     "kind": "official",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Direct-Drive Frameless Torque",
+   "Kt_basis": "per A rms",
+   "I_basis": "rms",
+   "I_rated_A": 15.0,
+   "I_peak_A": 30.0
+  },
+  {
+   "id": "yunxi_yt110_08_b",
+   "vendor": "Yunxi (云熙机电)",
+   "name": "Yunxi YT110-08-B",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yunxijidian.com/yunxi/Noframe/22.html",
+     "kind": "official",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Direct-Drive Frameless Torque",
+   "Kt_basis": "per A rms",
+   "I_basis": "rms",
+   "I_rated_A": 2.6,
+   "I_peak_A": 13.0
+  },
+  {
+   "id": "yunxi_yt140_40_a",
+   "vendor": "Yunxi (云熙机电)",
+   "name": "Yunxi YT140-40-A",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yunxijidian.com/yunxi/Noframe/22.html",
+     "kind": "official",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0,
+    "I_basis": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Chinese Direct-Drive Frameless Torque",
+   "Kt_basis": "per A rms",
+   "I_basis": "rms",
+   "I_rated_A": 6.7,
+   "I_peak_A": 13.4
+  },
+  {
+   "id": "dings_38zwc15x_1",
+   "vendor": "DINGS' Motion",
+   "name": "DINGS' Motion 38ZWC15X-1 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.dingsmotionusa.com/38mm-frameless-bldc-motor",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:L_mm the maker's web table prints 11.3 mm overall, its drawing 15.8 mm"
+   ]
+  },
+  {
+   "id": "dings_38zwc22x_7",
+   "vendor": "DINGS' Motion",
+   "name": "DINGS' Motion 38ZWC22X-7 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.dingsmotionusa.com/38mm-frameless-bldc-motor",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:L_mm the maker's web table prints 18.3 mm overall, its drawing 22 mm"
+   ]
+  },
+  {
+   "id": "dings_50zwc15x_1",
+   "vendor": "DINGS' Motion",
+   "name": "DINGS' Motion 50ZWC15X-1 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.dingsmotionusa.com/50mm-frameless-bldc-motor",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:L_mm the maker's web table prints 13.2 mm overall, its drawing 16.3 mm"
+   ]
+  },
+  {
+   "id": "dings_50zwc25x_1",
+   "vendor": "DINGS' Motion",
+   "name": "DINGS' Motion 50ZWC25X-1 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.dingsmotionusa.com/50mm-frameless-bldc-motor",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:L_mm the maker's web table prints 19.5 mm overall, its drawing 22.6 mm"
+   ]
+  },
+  {
+   "id": "dings_60zwc25x_1",
+   "vendor": "DINGS' Motion",
+   "name": "DINGS' Motion 60ZWC25X-1 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.dingsmotionusa.com/60mm-frameless-bldc-motor",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "L_mH": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "L_mH": 0.42,
+   "speed_noload_rpm": 4000.0,
+   "voltage_V": 48.0,
+   "power_rated_W": 205.0,
+   "speed_rated_rpm": 3250.0,
+   "I_rated_A": 5.1,
+   "I_peak_A": 14.5
+  },
+  {
+   "id": "dings_70zwc20x_1",
+   "vendor": "DINGS' Motion",
+   "name": "DINGS' Motion 70ZWC20X-1 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.dingsmotionusa.com/70mm-frameless-bldc-motor",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:L_mm the maker's web table prints 15.9 mm overall, its drawing 20.3 mm"
+   ]
+  },
+  {
+   "id": "dings_70zwc25x_1",
+   "vendor": "DINGS' Motion",
+   "name": "DINGS' Motion 70ZWC25X-1 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.dingsmotionusa.com/70mm-frameless-bldc-motor",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "L_mH": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "L_mH": 0.35,
+   "speed_noload_rpm": 4400.0,
+   "voltage_V": 48.0,
+   "power_rated_W": 456.0,
+   "speed_rated_rpm": 3350.0,
+   "I_rated_A": 11.4,
+   "I_peak_A": 21.0,
+   "flags": [
+    "doubt:L_mm the maker's web table prints 21.5 mm overall; its drawings of the sister sizes come out about 4 to 5 mm longer than that table, so the length is left blank"
+   ]
+  },
+  {
+   "id": "dings_85zwc25x_1",
+   "vendor": "DINGS' Motion",
+   "name": "DINGS' Motion 85ZWC25X-1 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.dingsmotionusa.com/85mm-frameless-bldc-motor",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "L_mH": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "Kt_motor_NmA": 0,
+    "I_peak_A": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "L_mH": 0.34,
+   "speed_noload_rpm": 3650.0,
+   "voltage_V": 48.0,
+   "power_rated_W": 422.0,
+   "speed_rated_rpm": 3100.0,
+   "I_rated_A": 10.3,
+   "Kt_motor_NmA": 0.16,
+   "I_peak_A": 27.0,
+   "flags": [
+    "doubt:L_mm the maker's web table prints 20.3 mm overall; its drawings of the sister sizes come out about 4 to 5 mm longer than that table, so the length is left blank"
+   ]
+  },
+  {
+   "id": "dings_85zwc35x_1",
+   "vendor": "DINGS' Motion",
+   "name": "DINGS' Motion 85ZWC35X-1 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.dingsmotionusa.com/85mm-frameless-bldc-motor",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:L_mm the maker's web table prints 30.1 mm overall, its drawing 35 mm"
+   ]
+  },
+  {
+   "id": "dings_16zycc40_1",
+   "vendor": "DINGS' Motion",
+   "name": "DINGS' Motion 16ZYCC40-1",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.dingsmotionusa.com/brushed-coreless-dc-16-mm",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "L_mH": 0
+   },
+   "category": "Miniature Dexterous-Hand / Gripper Motor",
+   "voltage_V": 24,
+   "speed_noload_rpm": 6600,
+   "speed_rated_rpm": 4600,
+   "I_rated_A": 0.37,
+   "T_peak_Nm": 0.04,
+   "I_peak_A": 1.1,
+   "L_mH": 1.46
+  },
+  {
+   "id": "jiecang_jctm76",
+   "vendor": "Jiecang",
+   "name": "Jiecang JCTM76 Potted Frameless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.jiecang.cn/pd193201238.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 322.01,
+   "speed_rated_rpm": 2500.0,
+   "L_mH": 0.65
+  },
+  {
+   "id": "jiecang_jctm25",
+   "vendor": "Jiecang",
+   "name": "Jiecang JCTM25 Potted Frameless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.jiecang.cn/pd138201238.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 69.37,
+   "speed_rated_rpm": 10500.0,
+   "L_mH": 0.85
+  },
+  {
+   "id": "jiecang_jctm38",
+   "vendor": "Jiecang",
+   "name": "Jiecang JCTM38 Potted Frameless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.jiecang.cn/pd186201238.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 59.41,
+   "speed_rated_rpm": 4364.0,
+   "L_mH": 2.7
+  },
+  {
+   "id": "jiecang_jctm50",
+   "vendor": "Jiecang",
+   "name": "Jiecang JCTM50 Potted Frameless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.jiecang.cn/pd195201238.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 224.8,
+   "speed_rated_rpm": 4381.0,
+   "L_mH": 0.35
+  },
+  {
+   "id": "jiecang_jctm60",
+   "vendor": "Jiecang",
+   "name": "Jiecang JCTM60 Potted Frameless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.jiecang.cn/pd184201238.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 58.64,
+   "speed_rated_rpm": 1750.0,
+   "L_mH": 5.0
+  },
+  {
+   "id": "jiecang_jctm69",
+   "vendor": "Jiecang",
+   "name": "Jiecang JCTM69 Potted Frameless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.jiecang.cn/pd114201238.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 208.92,
+   "speed_rated_rpm": 1900.0,
+   "L_mH": 0.9
+  },
+  {
+   "id": "jiecang_jctm85",
+   "vendor": "Jiecang",
+   "name": "Jiecang JCTM85 Potted Frameless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.jiecang.cn/pd173201238.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 733.04,
+   "speed_rated_rpm": 3500.0,
+   "L_mH": 0.4
+  },
+  {
+   "id": "jiecang_jctm94",
+   "vendor": "Jiecang",
+   "name": "Jiecang JCTM94 Potted Frameless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.jiecang.cn/pd113201238.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 194.0,
+   "speed_rated_rpm": 700.0,
+   "L_mH": 2.564
+  },
+  {
+   "id": "jiecang_jctm115",
+   "vendor": "Jiecang",
+   "name": "Jiecang JCTM115 Potted Frameless Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.jiecang.cn/pd121201238.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 490.0,
+   "speed_rated_rpm": 1200.0,
+   "L_mH": 0.5
+  },
+  {
+   "id": "sunsoar_sinofaraday_rjm120_1fd_external_drive",
+   "vendor": "Sunsoar (Sinofaraday)",
+   "name": "RJM120-1FD external drive",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://sinofaraday.com/rjm120-ed/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 15.0,
+   "flags": [
+    "doubt:L_mm the maker prints 151 mm; SEmotor sells the same motor (same torque, speed, current and weight) as SETZ120-1FD at 51 mm"
+   ]
+  },
+  {
+   "id": "sunsoar_sinofaraday_rjm120_1ff_external_drive",
+   "vendor": "Sunsoar (Sinofaraday)",
+   "name": "RJM120-1FF external drive",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://sinofaraday.com/rjm120-ed/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 26.0
+  },
+  {
+   "id": "sunsoar_sinofaraday_rjm70_1ca_external_drive",
+   "vendor": "Sunsoar (Sinofaraday)",
+   "name": "RJM70-1CA external drive",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://sinofaraday.com/rjm70-ed/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 6.5
+  },
+  {
+   "id": "sunsoar_sinofaraday_rjm90_1fa_external_drive",
+   "vendor": "Sunsoar (Sinofaraday)",
+   "name": "RJM90-1FA external drive",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://sinofaraday.com/rjm90-ed/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 12.0
+  },
+  {
+   "id": "sunsoar_sinofaraday_rjms150_5ca_external_drive",
+   "vendor": "Sunsoar (Sinofaraday)",
+   "name": "RJMS150-5CA external drive",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://sinofaraday.com/rjms-ed/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 30.0
+  },
+  {
+   "id": "sunsoar_sinofaraday_rjms160_4da_external_drive",
+   "vendor": "Sunsoar (Sinofaraday)",
+   "name": "RJMS160-4DA external drive",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://sinofaraday.com/rjms-ed/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 50.0
+  },
+  {
+   "id": "sunsoar_sinofaraday_rjms220_11ca_external_drive",
+   "vendor": "Sunsoar (Sinofaraday)",
+   "name": "RJMS220-11CA external drive",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://sinofaraday.com/rjms-ed/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 56.0
+  },
+  {
+   "id": "sunsoar_sinofaraday_rjm70_1cb_external_drive",
+   "vendor": "Sunsoar (Sinofaraday)",
+   "name": "RJM70-1CB external drive",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://sinofaraday.com/rjm70-ed/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 9
+  },
+  {
+   "id": "sunsoar_sinofaraday_rjm90_1ga_external_drive",
+   "vendor": "Sunsoar (Sinofaraday)",
+   "name": "RJM90-1GA external drive",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://sinofaraday.com/rjm90-ed/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 12
+  },
+  {
+   "id": "rozum_fmi702001",
+   "vendor": "Rozum Robotics",
+   "name": "Rozum Robotics FMI702001 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://rozum.com/documentation/frameless-motors/fmi702001/datasheet/#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:Kt_motor_NmA the maker prints 120 with the unit rpm/V beside the words torque constant; read as mN·m/A it would be 0.12, left blank"
+   ]
+  },
+  {
+   "id": "conifer_ctm_58",
+   "vendor": "Conifer",
+   "name": "Conifer CTM-58",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://conifer.io/order",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "category": "Western High-Performance Axial Flux",
+   "Kt_motor_NmA": 0.09,
+   "I_rated_A": 6.7,
+   "I_basis": "rms",
+   "voltage_min_V": 24,
+   "voltage_max_V": 48
+  },
+  {
+   "id": "conifer_ctm_72",
+   "vendor": "Conifer",
+   "name": "Conifer CTM-72",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://conifer.io/order",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0,
+    "Kt_motor_NmA": 0,
+    "I_rated_A": 0,
+    "I_basis": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "Km": 0
+   },
+   "category": "Western High-Performance Axial Flux",
+   "mass_g": 213,
+   "Kt_motor_NmA": 0.21,
+   "I_rated_A": 6.2,
+   "I_basis": "rms",
+   "voltage_min_V": 24,
+   "voltage_max_V": 48,
+   "Km": 0.259,
+   "supersedes": {
+    "mass_g": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "Km": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "notes": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "notes": "Axial-flux motor made in the US without rare-earth magnets."
+  },
+  {
+   "id": "conifer_ctm_83",
+   "vendor": "Conifer",
+   "name": "Conifer CTM-83",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://conifer.io/order",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Western High-Performance Axial Flux",
+   "flags": [
+    "doubt:T_peak_Nm the maker no longer lists a CTM-83; its page now shows CTM-58, CTM-72 and CTM-85"
+   ]
+  },
+  {
+   "id": "h3x_hpdm_90s",
+   "vendor": "H3X Technologies",
+   "name": "H3X HPDM-90S",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.h3x.tech/products/hpdm-90s",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "voltage_min_V": 200,
+   "voltage_max_V": 450
+  },
+  {
+   "id": "waveshare_ddsm115",
+   "vendor": "Waveshare",
+   "name": "DDSM115",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/img/devkit/accessories/DDSM115/DDSM115-details-size.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "OD_mm": 100.7,
+   "L_mm": 50.5,
+   "flags": [
+    "doubt:L_mm body without the 15 mm connector block",
+    "doubt:OD_mm measured over the tyre, which is part of this motor"
+   ]
+  },
+  {
+   "id": "waveshare_ddsm210",
+   "vendor": "Waveshare",
+   "name": "DDSM210",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/img/devkit/accessories/DDSM210/DDSM210-details-size.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "OD_mm": 74.5,
+   "L_mm": 24.5,
+   "flags": [
+    "doubt:OD_mm measured over the tyre, which is part of this motor"
+   ]
+  },
+  {
+   "id": "waveshare_ddsm315",
+   "vendor": "Waveshare",
+   "name": "DDSM315",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/img/devkit/accessories/DDSM315/DDSM315-details-size.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "OD_mm": 78.16,
+   "L_mm": 39.81,
+   "flags": [
+    "doubt:OD_mm measured over the tyre, which is part of this motor"
+   ]
+  },
+  {
+   "id": "waveshare_ddsm350_ct",
+   "vendor": "Waveshare",
+   "name": "DDSM350-CT",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/img/devkit/accessories/DDSM350-CT/DDSM350-CT-details-size.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "OD_mm": 110,
+   "L_mm": 81.5,
+   "flags": [
+    "doubt:L_mm body without the 20 mm shaft",
+    "doubt:OD_mm measured over the tyre, which is part of this motor"
+   ]
+  },
+  {
+   "id": "waveshare_ddsm400",
+   "vendor": "Waveshare",
+   "name": "DDSM400",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.waveshare.com/img/devkit/accessories/DDSM400/DDSM400-details-size.jpg",
+     "kind": "drawing",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "OD_mm": 74.5,
+   "L_mm": 24.5,
+   "flags": [
+    "doubt:OD_mm measured over the tyre, which is part of this motor"
+   ]
+  },
+  {
+   "id": "muweidu_l3025",
+   "vendor": "MUWEIDU",
+   "name": "L3025",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 2000.0,
+   "Kt_motor_NmA": 0.06,
+   "R_ohm": 6.0,
+   "L_mH": 1.68,
+   "pole_pairs": 7.0,
+   "J_rotor_kgm2": 3.5e-06,
+   "voltage_min_V": 6.0,
+   "voltage_max_V": 16.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l3526",
+   "vendor": "MUWEIDU",
+   "name": "L3526",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=9",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 2100.0,
+   "Kt_motor_NmA": 0.06,
+   "R_ohm": 4.5,
+   "L_mH": 1.47,
+   "pole_pairs": 7.0,
+   "J_rotor_kgm2": 5.8e-06,
+   "voltage_min_V": 6.0,
+   "voltage_max_V": 16.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l4020",
+   "vendor": "MUWEIDU",
+   "name": "L4020",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=10",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 1090.0,
+   "Kt_motor_NmA": 0.1,
+   "R_ohm": 8.0,
+   "L_mH": 2.35,
+   "pole_pairs": 13.0,
+   "J_rotor_kgm2": 5.2e-06,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l4028",
+   "vendor": "MUWEIDU",
+   "name": "L4028",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=11",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 550.0,
+   "Kt_motor_NmA": 0.2,
+   "R_ohm": 11.6,
+   "L_mH": 3.95,
+   "pole_pairs": 13.0,
+   "J_rotor_kgm2": 8.1e-06,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l4030",
+   "vendor": "MUWEIDU",
+   "name": "L4030",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=12",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 675.0,
+   "Kt_motor_NmA": 0.2,
+   "R_ohm": 9.8,
+   "L_mH": 3.08,
+   "pole_pairs": 13.0,
+   "J_rotor_kgm2": 1.05e-05,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l5020",
+   "vendor": "MUWEIDU",
+   "name": "L5020",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=13",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 985.0,
+   "Kt_motor_NmA": 0.2,
+   "R_ohm": 6.6,
+   "L_mH": 2.83,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 1.36e-05,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l5028",
+   "vendor": "MUWEIDU",
+   "name": "L5028",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=14",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 505.0,
+   "Kt_motor_NmA": 0.3,
+   "R_ohm": 10.8,
+   "L_mH": 4.74,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 1.92e-05,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l5030",
+   "vendor": "MUWEIDU",
+   "name": "L5030",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=15",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 340.0,
+   "Kt_motor_NmA": 0.46,
+   "R_ohm": 13.5,
+   "L_mH": 6.56,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 2.68e-05,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l6020",
+   "vendor": "MUWEIDU",
+   "name": "L6020",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=16",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 530.0,
+   "Kt_motor_NmA": 0.41,
+   "R_ohm": 13.86,
+   "L_mH": 6.04,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 3.94e-05,
+   "L_mm": 29,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "L_mm": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l6030",
+   "vendor": "MUWEIDU",
+   "name": "L6030",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=17",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 360.0,
+   "Kt_motor_NmA": 0.62,
+   "R_ohm": 18.9,
+   "L_mH": 8.82,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 5.15e-05,
+   "L_mm": 34,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "L_mm": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l7028",
+   "vendor": "MUWEIDU",
+   "name": "L7028",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=18",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "power_peak_W": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 460.0,
+   "power_peak_W": 16.0,
+   "Kt_motor_NmA": 0.46,
+   "R_ohm": 5.9,
+   "L_mH": 13.03,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 7.48e-05,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "power_peak_W": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l7030",
+   "vendor": "MUWEIDU",
+   "name": "L7030",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=19",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 300.0,
+   "Kt_motor_NmA": 0.67,
+   "R_ohm": 7.5,
+   "L_mH": 3.7,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 9.33e-05,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l7050",
+   "vendor": "MUWEIDU",
+   "name": "L7050",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=20",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 215.0,
+   "Kt_motor_NmA": 1.01,
+   "R_ohm": 7.0,
+   "L_mH": 3.7,
+   "pole_pairs": 14.0,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated"
+  },
+  {
+   "id": "muweidu_l9030",
+   "vendor": "MUWEIDU",
+   "name": "L9030",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=21",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "power_peak_W": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 370.0,
+   "power_peak_W": 18.0,
+   "Kt_motor_NmA": 0.54,
+   "R_ohm": 8.2,
+   "L_mH": 30.0,
+   "pole_pairs": 14.0,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "power_peak_W": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l9040",
+   "vendor": "MUWEIDU",
+   "name": "L9040",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=22",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "power_peak_W": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 260.0,
+   "power_peak_W": 17.0,
+   "Kt_motor_NmA": 0.9,
+   "R_ohm": 5.8,
+   "L_mH": 33.0,
+   "mass_g": 650.0,
+   "pole_pairs": 14.0,
+   "OD_mm": 89,
+   "L_mm": 42,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated"
+  },
+  {
+   "id": "muweidu_l9050",
+   "vendor": "MUWEIDU",
+   "name": "L9050",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=23",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 150.0,
+   "Kt_motor_NmA": 1.4,
+   "R_ohm": 9.0,
+   "L_mH": 35.0,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 0.0004656,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_l12060",
+   "vendor": "MUWEIDU",
+   "name": "L12060",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=24",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 96.0,
+   "Kt_motor_NmA": 2.33,
+   "R_ohm": 10.5,
+   "L_mH": 4.8,
+   "pole_pairs": 21.0,
+   "L_mm": 63.2,
+   "voltage_min_V": 7.0,
+   "voltage_max_V": 30.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "L_mm": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k4020_25t",
+   "vendor": "MUWEIDU",
+   "name": "K4020 25T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=28",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 2390.0,
+   "Kt_motor_NmA": 0.05,
+   "R_ohm": 1.9,
+   "L_mH": 0.5,
+   "pole_pairs": 13.0,
+   "J_rotor_kgm2": 5.6e-06,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k4020_40t",
+   "vendor": "MUWEIDU",
+   "name": "K4020 40T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=28",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 1300.0,
+   "Kt_motor_NmA": 0.07,
+   "R_ohm": 4.3,
+   "L_mH": 1.2,
+   "pole_pairs": 13.0,
+   "J_rotor_kgm2": 5.6e-06,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k4028",
+   "vendor": "MUWEIDU",
+   "name": "K4028",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=29",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 1120.0,
+   "Kt_motor_NmA": 0.1,
+   "R_ohm": 3.0,
+   "L_mH": 1.0,
+   "pole_pairs": 13.0,
+   "J_rotor_kgm2": 8.1e-06,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k4030",
+   "vendor": "MUWEIDU",
+   "name": "K4030",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=30",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 1350.0,
+   "Kt_motor_NmA": 0.11,
+   "R_ohm": 3.0,
+   "L_mH": 1.0,
+   "mass_g": 116.0,
+   "pole_pairs": 13.0,
+   "J_rotor_kgm2": 8.1e-06,
+   "L_mm": 33,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "mass_g": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "L_mm": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k5020",
+   "vendor": "MUWEIDU",
+   "name": "K5020",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=31",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 1700.0,
+   "Kt_motor_NmA": 0.08,
+   "R_ohm": 2.0,
+   "L_mH": 0.65,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 1.36e-05,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k5028_10t",
+   "vendor": "MUWEIDU",
+   "name": "K5028 10T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=32",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 3050.0,
+   "Kt_motor_NmA": 0.05,
+   "R_ohm": 0.33,
+   "L_mH": 0.13,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 2.02e-05,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k5028_35t",
+   "vendor": "MUWEIDU",
+   "name": "K5028 35T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=32",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 870.0,
+   "Kt_motor_NmA": 0.18,
+   "R_ohm": 3.2,
+   "L_mH": 1.2,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 2.02e-05,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k5030_10t",
+   "vendor": "MUWEIDU",
+   "name": "K5030 10T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=33",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 2040.0,
+   "Kt_motor_NmA": 0.08,
+   "R_ohm": 0.48,
+   "L_mH": 0.19,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 2.02e-05,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k5030_35t",
+   "vendor": "MUWEIDU",
+   "name": "K5030 35T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=33",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 580.0,
+   "Kt_motor_NmA": 0.26,
+   "R_ohm": 4.0,
+   "L_mH": 1.76,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 2.02e-05,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k6020_15_25t",
+   "vendor": "MUWEIDU",
+   "name": "K6020 (15/25T)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=35",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 2200.0,
+   "R_ohm": 0.65,
+   "L_mH": 0.34,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 3.94e-05,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "flags": [
+    "doubt:I_rated_A the maker prints 3.1 A for the 15-turn winding and 5.3 A for the 25-turn one, which looks swapped; the same two figures stand the other way round on the curves of the identical LKMTECH MF6010",
+    "doubt:T_peak_Nm the figures here are those of the 15-turn winding; the 25-turn one is sold under the same name"
+   ]
+  },
+  {
+   "id": "muweidu_k6030_15_25t",
+   "vendor": "MUWEIDU",
+   "name": "K6030 (15/25T)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=36",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 1650.0,
+   "Kt_motor_NmA": 0.14,
+   "R_ohm": 0.89,
+   "L_mH": 0.49,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 5.15e-05,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "flags": [
+    "doubt:T_peak_Nm the figures here are those of the 15-turn winding; the 25-turn one is sold under the same name"
+   ]
+  },
+  {
+   "id": "muweidu_k7028_23t",
+   "vendor": "MUWEIDU",
+   "name": "K7028 23T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=37",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 1230.0,
+   "Kt_motor_NmA": 0.18,
+   "R_ohm": 0.71,
+   "L_mH": 0.86,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 7.48e-05,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k7028_45t",
+   "vendor": "MUWEIDU",
+   "name": "K7028 45T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=37",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 620.0,
+   "Kt_motor_NmA": 0.36,
+   "R_ohm": 2.73,
+   "L_mH": 3.3,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 7.48e-05,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k7030_10t",
+   "vendor": "MUWEIDU",
+   "name": "K7030 10T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=38",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 1890.0,
+   "Kt_motor_NmA": 0.12,
+   "R_ohm": 0.28,
+   "L_mH": 0.24,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 9.33e-05,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k7030_23t",
+   "vendor": "MUWEIDU",
+   "name": "K7030 23T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=38",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 805.0,
+   "Kt_motor_NmA": 0.28,
+   "R_ohm": 1.14,
+   "L_mH": 1.25,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 9.33e-05,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k7030_45t",
+   "vendor": "MUWEIDU",
+   "name": "K7030 45T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=38",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 410.0,
+   "Kt_motor_NmA": 0.51,
+   "R_ohm": 3.9,
+   "L_mH": 4.83,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 9.33e-05,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k7050_10t",
+   "vendor": "MUWEIDU",
+   "name": "K7050 10T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=39",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 1350.0,
+   "Kt_motor_NmA": 0.18,
+   "R_ohm": 0.28,
+   "L_mH": 0.24,
+   "pole_pairs": 14.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated"
+  },
+  {
+   "id": "muweidu_k7050_28t",
+   "vendor": "MUWEIDU",
+   "name": "K7050 28T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=39",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 462.0,
+   "Kt_motor_NmA": 0.48,
+   "R_ohm": 2.2,
+   "L_mH": 2.95,
+   "pole_pairs": 14.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated"
+  },
+  {
+   "id": "muweidu_k7050_45t",
+   "vendor": "MUWEIDU",
+   "name": "K7050 45T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=39",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 285.0,
+   "Kt_motor_NmA": 0.75,
+   "R_ohm": 5.5,
+   "L_mH": 7.6,
+   "pole_pairs": 14.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated"
+  },
+  {
+   "id": "muweidu_k9030_17t",
+   "vendor": "MUWEIDU",
+   "name": "K9030 17T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=40",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 1465.0,
+   "Kt_motor_NmA": 0.16,
+   "R_ohm": 0.29,
+   "L_mH": 0.53,
+   "pole_pairs": 14.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated"
+  },
+  {
+   "id": "muweidu_k9030_35t",
+   "vendor": "MUWEIDU",
+   "name": "K9030 35T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=40",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 690.0,
+   "Kt_motor_NmA": 0.33,
+   "R_ohm": 1.15,
+   "L_mH": 3.0,
+   "pole_pairs": 14.0,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated"
+  },
+  {
+   "id": "muweidu_k9040_16t",
+   "vendor": "MUWEIDU",
+   "name": "K9040 16T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=41",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 1085.0,
+   "Kt_motor_NmA": 0.23,
+   "R_ohm": 0.35,
+   "L_mH": 0.65,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 0.0003271,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k9040_35t",
+   "vendor": "MUWEIDU",
+   "name": "K9040 35T",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=41",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 500.0,
+   "Kt_motor_NmA": 0.5,
+   "R_ohm": 1.51,
+   "L_mH": 1.05,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 0.0003271,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_k9050_16t_35t",
+   "vendor": "MUWEIDU",
+   "name": "K9050 (16T/35T)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=42",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 710.0,
+   "Kt_motor_NmA": 0.32,
+   "R_ohm": 0.5,
+   "L_mH": 0.96,
+   "pole_pairs": 14.0,
+   "J_rotor_kgm2": 0.0004656,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "flags": [
+    "doubt:T_peak_Nm the figures here are those of the 16-turn winding; the 35-turn one is sold under the same name"
+   ]
+  },
+  {
+   "id": "muweidu_k12060",
+   "vendor": "MUWEIDU",
+   "name": "K12060",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=43",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "R_ohm": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "L_mm": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0,
+    "R_basis": 0,
+    "Kt_basis": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 250.0,
+   "Kt_motor_NmA": 1.25,
+   "R_ohm": 2.4,
+   "L_mH": 5.0,
+   "pole_pairs": 21.0,
+   "L_mm": 63.2,
+   "voltage_min_V": 7.4,
+   "voltage_max_V": 32.0,
+   "R_basis": "LL",
+   "Kt_basis": "not stated",
+   "supersedes": {
+    "L_mm": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "muweidu_zh5030",
+   "vendor": "MUWEIDU",
+   "name": "ZH5030",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mwdmotor.com/static/upload/file/20260809/1786239538406494.pdf#page=86",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "speed_noload_rpm": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "J_rotor_kgm2": 0,
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "speed_noload_rpm": 870,
+   "Kt_motor_NmA": 0.18,
+   "Kt_basis": "not stated",
+   "R_ohm": 3.2,
+   "R_basis": "unknown",
+   "L_mH": 1.2,
+   "pole_pairs": 14,
+   "J_rotor_kgm2": 2.02e-05,
+   "bore_mm": 12.6,
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "flags": [
+    "doubt:R_ohm the maker calls it phase resistance here, and prints the same 3.2 ohm as line resistance for its K5028 with the same winding"
+   ]
+  },
+  {
+   "id": "leadshine_fm2_04308ktn376",
+   "vendor": "Leadshine",
+   "name": "FM2-04308KTN376",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=12",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "mass_g": 0,
+    "L_mm": 0,
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 2.2,
+   "mass_g": 54,
+   "L_mm": 15.6,
+   "bore_mm": 27.5
+  },
+  {
+   "id": "leadshine_fm2_05008ktn556",
+   "vendor": "Leadshine",
+   "name": "Leadshine FM2-05008KTN556 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=13",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=11",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 1
+   },
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "power_rated_W": 207,
+   "I_rated_A": 4.9,
+   "speed_rated_rpm": 5500,
+   "voltage_V": 48,
+   "speed_noload_rpm": 6500
+  },
+  {
+   "id": "leadshine_fm2_05014ktn346",
+   "vendor": "Leadshine",
+   "name": "Leadshine FM2-05014KTN346 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=13",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=11",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 1
+   },
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "power_rated_W": 211,
+   "I_rated_A": 4.6,
+   "speed_rated_rpm": 3360,
+   "voltage_V": 48,
+   "flags": [
+    "doubt:bore_mm this catalogue prints 14.6 mm, the same figure as the rotor length; the maker's 2025 catalogue prints 30 mm"
+   ],
+   "speed_noload_rpm": 3970
+  },
+  {
+   "id": "leadshine_fm2_06011ktn386",
+   "vendor": "Leadshine",
+   "name": "FM2-06011KTN386",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=13",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "mass_g": 0,
+    "L_mm": 0,
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 6.5,
+   "mass_g": 175,
+   "L_mm": 21.2,
+   "bore_mm": 36
+  },
+  {
+   "id": "leadshine_fm2_06008ktn506",
+   "vendor": "Leadshine",
+   "name": "Leadshine FM2-06008KTN506 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=13",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=11",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 1
+   },
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "I_rated_A": 7.1,
+   "speed_rated_rpm": 5000,
+   "voltage_V": 48,
+   "flags": [
+    "doubt:T_rated_Nm the maker's 2026 catalogue prints 0.48 N·m rated and 1.43 N·m peak for this size, its store 0.56 and 1.68; the store page could not be opened to settle it"
+   ],
+   "speed_noload_rpm": 6500
+  },
+  {
+   "id": "leadshine_fm2_07010ktn256",
+   "vendor": "Leadshine",
+   "name": "FM2-07010KTN256",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=14",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "mass_g": 0,
+    "L_mm": 0,
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 4.35,
+   "mass_g": 211,
+   "L_mm": 21.5,
+   "bore_mm": 42
+  },
+  {
+   "id": "leadshine_fm2_07013ktn266",
+   "vendor": "Leadshine",
+   "name": "FM2-07013KTN266",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=14",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "mass_g": 0,
+    "L_mm": 0,
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 9.5,
+   "mass_g": 211,
+   "L_mm": 24.6,
+   "bore_mm": 42,
+   "flags": [
+    "doubt:mass_g the maker prints 0.211 kg for this and for the 3 mm shorter FM2-07010, so one of the two is probably a slip"
+   ]
+  },
+  {
+   "id": "leadshine_fm2_07018ktn306",
+   "vendor": "Leadshine",
+   "name": "FM2-07018KTN306",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=14",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "mass_g": 0,
+    "L_mm": 0,
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "power_rated_W": 440,
+   "I_rated_A": 11.3,
+   "mass_g": 330,
+   "L_mm": 29.6,
+   "bore_mm": 42,
+   "supersedes": {
+    "power_rated_W": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "leadshine_fm2_08513ktn256",
+   "vendor": "Leadshine",
+   "name": "FM2-08513KTN256",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=14",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "I_rated_A": 0,
+    "mass_g": 0,
+    "L_mm": 0,
+    "bore_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "I_rated_A": 11,
+   "mass_g": 330,
+   "L_mm": 24.8,
+   "bore_mm": 58.5,
+   "flags": [
+    "doubt:power_rated_W the catalogue prints 471 W in its selection table and 481 W in the size table"
+   ]
+  },
+  {
+   "id": "leadshine_fm2_08523ktn256",
+   "vendor": "Leadshine",
+   "name": "Leadshine FM2-08523KTN256 Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=14",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://www.leadshine.com/upfiles/downloads/fed5f075b62164985a8e827d0b78a3b6_1787641175740.pdf#page=11",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "speed_rated_rpm": 0,
+    "voltage_V": 0,
+    "speed_noload_rpm": 1
+   },
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "power_rated_W": 670,
+   "I_rated_A": 18.7,
+   "speed_rated_rpm": 2500,
+   "voltage_V": 48,
+   "speed_noload_rpm": 3550
+  },
+  {
+   "id": "yujie_ctsm33_04a53",
+   "vendor": "Hebei Yujie",
+   "name": "Hebei Yujie CTSM33-04A53 Micro Frameless Torque Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cn.dctorquemotor.com/products/ctsm-series-sine-wave-brushless-dc-torque-motor-654389.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_max_rpm": 0,
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "L_mm": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 18,
+   "speed_max_rpm": 5300,
+   "voltage_V": 48,
+   "I_rated_A": 0.55,
+   "Kt_motor_NmA": 0.082,
+   "L_mH": 1.05,
+   "L_mm": 9
+  },
+  {
+   "id": "yujie_ctsm33_08a50",
+   "vendor": "Hebei Yujie",
+   "name": "Hebei Yujie CTSM33-08A50 Micro Frameless Torque Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cn.dctorquemotor.com/products/ctsm-series-sine-wave-brushless-dc-torque-motor-654389.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_max_rpm": 0,
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "L_mm": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 33,
+   "speed_max_rpm": 5000,
+   "voltage_V": 48,
+   "I_rated_A": 0.85,
+   "Kt_motor_NmA": 0.088,
+   "L_mH": 0.7,
+   "L_mm": 14
+  },
+  {
+   "id": "yujie_ctam33_20a40",
+   "vendor": "Hebei Yujie",
+   "name": "Hebei Yujie CTAM33-20A40 Micro Frameless Torque Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cn.dctorquemotor.com/products/ctsm-series-sine-wave-brushless-dc-torque-motor-654389.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "speed_max_rpm": 0,
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "L_mm": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 60,
+   "speed_max_rpm": 4000,
+   "voltage_V": 48,
+   "I_rated_A": 1.6,
+   "Kt_motor_NmA": 0.1,
+   "L_mH": 0.35,
+   "L_mm": 27
+  },
+  {
+   "id": "yujie_ctsm50_14a40",
+   "vendor": "Hebei Yujie",
+   "name": "Hebei Yujie CTSM50-14A40 Frameless Torque Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cn.dctorquemotor.com/products/sine-wave-brushless-dc-torque-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "power_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "speed_max_rpm": 0,
+    "J_rotor_kgm2": 0,
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0,
+    "pole_pairs": 0,
+    "L_mm": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "power_rated_W": 150,
+   "T_rated_Nm": 0.4,
+   "T_peak_Nm": 1,
+   "speed_max_rpm": 4000,
+   "J_rotor_kgm2": 1.13e-05,
+   "voltage_V": 48,
+   "I_rated_A": 3.7,
+   "Kt_motor_NmA": 0.108,
+   "L_mH": 0.4,
+   "pole_pairs": 8,
+   "L_mm": 22
+  },
+  {
+   "id": "zhuoyu_jmf4_03806at",
+   "vendor": "Zhuoyu (JOY-MOTION)",
+   "name": "Zhuoyu (JOY-MOTION) JMF4-03806AT 4th-Gen Bare Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "I_peak_A": 0,
+    "Kt_motor_NmA": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 24,
+   "speed_rated_rpm": 12000,
+   "power_rated_W": 151,
+   "I_rated_A": 7.7,
+   "power_peak_W": 268,
+   "I_peak_A": 25,
+   "Kt_motor_NmA": 0.01803
+  },
+  {
+   "id": "zhuoyu_jmf4_07018al",
+   "vendor": "Zhuoyu (JOY-MOTION)",
+   "name": "Zhuoyu (JOY-MOTION) JMF4-07018AL 4th-Gen Bare Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "I_peak_A": 0,
+    "Kt_motor_NmA": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 48,
+   "speed_rated_rpm": 4500,
+   "power_rated_W": 707,
+   "I_rated_A": 16.8,
+   "power_peak_W": 1490,
+   "I_peak_A": 56,
+   "Kt_motor_NmA": 0.09957
+  },
+  {
+   "id": "zhuoyu_jmf4_10430al_quarantined",
+   "vendor": "Zhuoyu (JOY-MOTION)",
+   "name": "Zhuoyu (JOY-MOTION) JMF4-10430AL (Quarantined Duplicate Col 45 vs 46 Conflict)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "I_peak_A": 0,
+    "Kt_motor_NmA": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 48,
+   "speed_rated_rpm": 2000,
+   "power_rated_W": 1320,
+   "I_rated_A": 31,
+   "power_peak_W": 2760,
+   "I_peak_A": 108,
+   "Kt_motor_NmA": 0.2266,
+   "flags": [
+    "doubt:speed_rated_rpm the maker prints two columns named JMF4-10430AL; these figures are the 2000 rpm one, the other (900 rpm, 0.29 ohm) is probably JMF4-10430BL"
+   ]
+  },
+  {
+   "id": "zhuoyu_jmf4_12720bl_quarantined",
+   "vendor": "Zhuoyu (JOY-MOTION)",
+   "name": "Zhuoyu (JOY-MOTION) JMF4-12720BL (Quarantined 0.02 Ohm Line-R Anomaly)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/29/20260729161329000901_20260729161329A775.pdf#page=1",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_rated_rpm": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0,
+    "power_peak_W": 0,
+    "I_peak_A": 0,
+    "Kt_motor_NmA": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 48,
+   "speed_rated_rpm": 1000,
+   "power_rated_W": 733,
+   "I_rated_A": 18,
+   "power_peak_W": 1170,
+   "I_peak_A": 62,
+   "Kt_motor_NmA": 0.43831,
+   "flags": [
+    "doubt:R_ohm the maker prints 0.02 ohm, less than its faster sister winding (0.07 ohm), so probably a misprint"
+   ]
+  },
+  {
+   "id": "m5stack_unit_rollercan_lite_u188_lite",
+   "vendor": "M5Stack",
+   "name": "Unit RollerCAN Lite (U188-Lite)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.m5stack.com/en/unit/Unit_RollerCAN-Lite",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "width_mm": 40,
+   "height_mm": 40,
+   "L_mm": 40,
+   "clears": [
+    "via_search_summary"
+   ],
+   "notes": "M5Stack maker-platform FOC BLDC unit, direct drive (no gearbox), OLED, LEGO/M3 mounts; sold as a robot-joint/motion module. kgf·cm torque converted by maker. The stall torque is the maker's 'Output Torque' at 16 V (a retailer calls it maximum holding torque). Rated and peak current are phase currents (continuous without forced cooling / short-term), rms vs peak not stated.",
+   "supersedes": {
+    "notes": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "m5stack_unit_roller485_lite_u182_lite",
+   "vendor": "M5Stack",
+   "name": "Unit Roller485 Lite (U182-Lite)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.m5stack.com/en/unit/Unit_Roller485-Lite",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "width_mm": 0,
+    "height_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "width_mm": 40,
+   "height_mm": 40,
+   "L_mm": 40,
+   "mass_g": 71,
+   "clears": [
+    "mass_unpublished_in_snippet",
+    "via_search_summary"
+   ],
+   "notes": "M5Stack maker-platform FOC BLDC unit, direct drive (no gearbox), OLED, LEGO/M3 mounts; sold as a robot-joint/motion module. kgf·cm torque converted by maker. The stall torque is the maker's 'Output Torque' at 16 V (a retailer calls it maximum holding torque). Rated and peak current are phase currents (continuous without forced cooling / short-term), rms vs peak not stated.",
+   "supersedes": {
+    "notes": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "zhaowei_mc0408",
+   "vendor": "ZHAOWEI",
+   "name": "ZHAOWEI MC0408 4 mm Micro Slotless BLDC",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.zwgear.com/products/micromotor/blesshcmotor/%CE%A64mmwskxbdjmc.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "T_stall_Nm": 0,
+    "L_mH": 0,
+    "Kt_motor_NmA": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 5,
+   "speed_noload_rpm": 58000,
+   "speed_rated_rpm": 41900,
+   "I_rated_A": 0.095,
+   "T_stall_Nm": 7e-05,
+   "L_mH": 0.07,
+   "Kt_motor_NmA": 0.0006
+  },
+  {
+   "id": "zhaowei_mc0820",
+   "vendor": "ZHAOWEI",
+   "name": "ZHAOWEI MC0820 8 mm Micro Slotless BLDC",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.zwgear.com/products/micromotor/blesshcmotor/%CE%A68mmwskxbdjmc.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "T_stall_Nm": 0,
+    "L_mH": 0,
+    "Kt_motor_NmA": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 5,
+   "speed_noload_rpm": 18000,
+   "speed_rated_rpm": 15000,
+   "I_rated_A": 0.13,
+   "T_stall_Nm": 0.00108,
+   "L_mH": 0.14,
+   "Kt_motor_NmA": 0.0024
+  },
+  {
+   "id": "zhaowei_mc1237_quarantined",
+   "vendor": "ZHAOWEI",
+   "name": "ZHAOWEI MC1237 12 mm Slotless BLDC (Quarantined 24V vs 12V Conflict)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.zwgear.com/products/micromotor/blesshcmotor/%CE%A612mmwskxbdjmc1237.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "T_stall_Nm": 0,
+    "L_mH": 0,
+    "Kt_motor_NmA": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 12,
+   "speed_noload_rpm": 24000,
+   "speed_rated_rpm": 19000,
+   "I_rated_A": 0.65,
+   "T_stall_Nm": 0.019,
+   "L_mH": 0.179,
+   "Kt_motor_NmA": 0.0087,
+   "flags": [
+    "doubt:R_ohm 12 V over 10.2 ohm gives 1.2 A, but the maker prints a 2.3 A stall current"
+   ]
+  },
+  {
+   "id": "changingtek_robotics_ctsdm35_a1",
+   "vendor": "ChangingTek Robotics",
+   "name": "CTSDM35-A1",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://en.changingtek.com/ythzxq/249",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "voltage_V": 24
+  },
+  {
+   "id": "mosrac_u1625_200",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac U1625-200 (Linear-Joint Kit)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/products/frameless-motor-for-linear-joint/u1625-200-frameless.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "power_rated_W": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 12,
+   "power_rated_W": 3.14,
+   "flags": [
+    "doubt:T_peak_Nm the same page prints 0.04 N·m in one table and 0.05 in another",
+    "doubt:mass_g the same page prints 0.037 kg in one table and 0.20 kg in another"
+   ]
+  },
+  {
+   "id": "mosrac_ue2208",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac UE2208",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/lists/mosrac-ue2208-outrunner-motor-drawing.pdf#page=1",
+     "kind": "drawing",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "power_rated_W": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 24,
+   "power_rated_W": 7.5,
+   "flags": [
+    "doubt:T_rated_Nm this drawing prints 0.12 N·m, more than its own peak; the maker's model table and the printed current both give 0.012"
+   ]
+  },
+  {
+   "id": "sunnysky_x8318s_kv100",
+   "vendor": "SunnySky",
+   "name": "SunnySky X8318S KV100",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://en.rcsunnysky.com/xs-multi-rotorpowered/1096.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "R_ohm": 0,
+    "pole_pairs": 0,
+    "I_peak_A": 0,
+    "power_peak_W": 0
+   },
+   "category": "Curated Hobby / Quadruped Outrunner",
+   "OD_mm": 91.6,
+   "L_mm": 46.5,
+   "mass_g": 645,
+   "R_ohm": 0.049,
+   "pole_pairs": 21,
+   "I_peak_A": 59,
+   "power_peak_W": 2832,
+   "supersedes": {
+    "OD_mm": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "L_mm": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "mass_g": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "R_ohm": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "notes": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "notes": "A low-cost outrunner with a high motor constant for its price, under $100."
+  },
+  {
+   "id": "sunnysky_v4006_kv380",
+   "vendor": "SunnySky",
+   "name": "SunnySky V4006 KV380 Pancake",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://sunnyskyusa.com/products/sunnysky-v4006-motors",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "L_mm": 0,
+    "mass_g": 0,
+    "R_ohm": 0,
+    "pole_pairs": 0,
+    "I_peak_A": 0,
+    "power_peak_W": 0
+   },
+   "category": "Curated Hobby / Quadruped Outrunner",
+   "OD_mm": 43.6,
+   "L_mm": 18,
+   "mass_g": 66,
+   "R_ohm": 0.17,
+   "pole_pairs": 12,
+   "I_peak_A": 18,
+   "power_peak_W": 450,
+   "supersedes": {
+    "OD_mm": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "L_mm": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "mass_g": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "R_ohm": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "flags": [
+    "doubt:price_usd the maker's US shop now asks 55.20 USD"
+   ]
+  },
+  {
+   "id": "wheemo_wxf_70x24_gt",
+   "vendor": "Wheemo",
+   "name": "Wheemo WxF-70x24 GT Axial-Flux Prototype",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://wheemo.dev/wxseries/frameless",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "OD_mm": 0,
+    "voltage_V": 0,
+    "T_peak_Nm": 0,
+    "speed_rated_rpm": 0
+   },
+   "category": "Incomplete-Spec Watchlist (Novel / R&D Architecture)",
+   "OD_mm": 70,
+   "voltage_V": 48,
+   "T_peak_Nm": 5,
+   "speed_rated_rpm": 2500,
+   "flags": [
+    "doubt:OD_mm the same page prints 70.0 mm in the motor's own table and 68 mm in the family table; peak torque likewise 5.0 and 4.85 N·m"
+   ]
+  },
+  {
+   "id": "axflux_setz70_1ca",
+   "vendor": "AxFlux",
+   "name": "AxFlux SETZ70-1CA Axial-Flux Joint Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.axfluxtech.com/products/22-Humanoid-Robot-Joint-SETZ70-Series.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "power_peak_W": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0
+   },
+   "category": "Incomplete-Spec Watchlist (Novel / R&D Architecture)",
+   "voltage_V": 48,
+   "power_rated_W": 200,
+   "power_peak_W": 700,
+   "speed_rated_rpm": 1600,
+   "speed_max_rpm": 2800,
+   "I_rated_A": 6.5,
+   "I_peak_A": 40,
+   "I_basis": "rms"
+  },
+  {
+   "id": "axflux_setz90_1fa",
+   "vendor": "AxFlux",
+   "name": "AxFlux SETZ90-1FA Axial-Flux Joint Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.axfluxtech.com/products/20-Humanoid%20robot%20joint%20motor.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "power_peak_W": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0
+   },
+   "category": "Incomplete-Spec Watchlist (Novel / R&D Architecture)",
+   "voltage_V": 48,
+   "power_rated_W": 450,
+   "power_peak_W": 1050,
+   "speed_rated_rpm": 1600,
+   "speed_max_rpm": 2600,
+   "I_rated_A": 12,
+   "I_peak_A": 75,
+   "I_basis": "rms"
+  },
+  {
+   "id": "axflux_technology_limited_setz90_1da",
+   "vendor": "AxFlux Technology Limited",
+   "name": "SETZ90-1DA",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.axfluxtech.com/products/31-hub-motor-SETZ90series.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:power_rated_W the maker prints 1.25 kW rated and 1.05 kW peak; 1.5 N·m at 1600 rpm is 0.25 kW, so the rated figure is probably a misprint"
+   ]
+  },
+  {
+   "id": "vertiq_81_08_85kv_module",
+   "vendor": "Vertiq",
+   "name": "81-08 85Kv module",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.unmannedsystemstechnology.com/wp-content/uploads/2022/08/Vertiq_81-08_85Kv_module_datasheet.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:T_rated_Nm these are the figures of the first data sheet; the maker's current one for the same motor gives 2.3 N·m, 20.5 A, 50 A peak and 287 g, and a newer G2 version exists"
+   ],
+   "clears": [
+    "values_from_search_snippet"
+   ]
+  },
+  {
+   "id": "kontronik_pyro_700_52",
+   "vendor": "Kontronik",
+   "name": "Kontronik Pyro 700-52 L Competition",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://kontronik.com/en/produkt/pyro-700-52-l-competition",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0,
+    "speed_max_rpm": 0,
+    "power_rated_W": 0,
+    "pole_pairs": 0
+   },
+   "category": "Curated Hobby / Quadruped Outrunner",
+   "mass_g": 430,
+   "speed_max_rpm": 30000,
+   "power_rated_W": 3500,
+   "pole_pairs": 5,
+   "supersedes": {
+    "mass_g": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "flags": [
+    "doubt:price_usd the maker's shop now asks 529.90 EUR including 19 % tax"
+   ]
+  },
+  {
+   "id": "tarot_4008_tl2955",
+   "vendor": "Tarot",
+   "name": "Tarot 4008 Martin KV330 Pancake (TL2955)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "http://www.tarotrc.com/Product/Detail.aspx?Lang=en&Id=9fc38c24-b74d-469d-b568-3d5ea644874a",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "power_rated_W": 0,
+    "I_rated_A": 0
+   },
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "pole_pairs": 12,
+   "power_rated_W": 420,
+   "I_rated_A": 20
+  },
+  {
+   "id": "flipsky_80100_kv130",
+   "vendor": "Flipsky",
+   "name": "Flipsky 80100 (130KV, 7kW Heavy Outrunner)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://flipsky.net/products/brushless-dc-motor-80100-130kv-7000w-for-electric-bike-electric-skateboard-go-cart",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "power_peak_W": 0,
+    "speed_max_rpm": 0
+   },
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "T_peak_Nm": 17,
+   "I_peak_A": 148,
+   "power_peak_W": 7000,
+   "speed_max_rpm": 8500
+  },
+  {
+   "id": "kde_4215xf_465",
+   "vendor": "KDE Direct",
+   "name": "KDE Direct KDE4215XF-465",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.kdedirect.com/products/kde4215xf-465",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "pole_pairs": 0,
+    "I_peak_A": 0,
+    "power_peak_W": 0,
+    "voltage_min_V": 0,
+    "voltage_max_V": 0
+   },
+   "category": "High-Performance UAV / QDD Outrunner",
+   "pole_pairs": 11,
+   "I_peak_A": 62,
+   "power_peak_W": 1375,
+   "voltage_min_V": 14.8,
+   "voltage_max_V": 26.1
+  },
+  {
+   "id": "orbray_cms16_2309",
+   "vendor": "Orbray",
+   "name": "Orbray (Namiki) CMS16-2309",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://orbray.com/en/product/dccorelessmotor/brushed_ca_cms16-23.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_stall_Nm": 0,
+    "I_rated_A": 0,
+    "J_rotor_kgm2": 0,
+    "L_mH": 0
+   },
+   "category": "Miniature Dexterous-Hand / Gripper Motor",
+   "voltage_V": 12,
+   "speed_noload_rpm": 15500,
+   "speed_rated_rpm": 14000,
+   "T_stall_Nm": 0.00967,
+   "I_rated_A": 0.145,
+   "J_rotor_kgm2": 5.5e-08,
+   "L_mH": 0.083
+  },
+  {
+   "id": "sinbad_xbd_1625_24v",
+   "vendor": "Sinbad Motor",
+   "name": "Sinbad Motor XBD-1625 (24V Coreless DC)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.sinbadmotor.com/xbd-1625-precious-metal-brushed-dc-motor-product/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "T_stall_Nm": 0,
+    "I_rated_A": 0,
+    "L_mH": 0
+   },
+   "category": "Miniature Dexterous-Hand / Gripper Motor",
+   "voltage_V": 24,
+   "speed_noload_rpm": 11000,
+   "speed_rated_rpm": 8800,
+   "T_stall_Nm": 0.0152,
+   "I_rated_A": 0.15,
+   "L_mH": 1.32,
+   "flags": [
+    "doubt:T_peak_Nm this is the stall torque; the maker prints no separate peak"
+   ]
+  },
+  {
+   "id": "topband_cbge1028n",
+   "vendor": "Topband",
+   "name": "Topband CBGE1028N 10 mm Coreless Gripper Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://cn.topbandmotor.com.cn/Product/1421.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "speed_noload_rpm": 0,
+    "speed_rated_rpm": 0,
+    "I_rated_A": 0,
+    "T_stall_Nm": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 12,
+   "speed_noload_rpm": 33598,
+   "speed_rated_rpm": 29568,
+   "I_rated_A": 0.41,
+   "T_stall_Nm": 0.00906,
+   "flags": [
+    "doubt:T_peak_Nm this is the stall torque; the maker prints no separate peak",
+    "doubt:mass_g the maker prints 15 to 20 g"
+   ]
+  },
+  {
+   "id": "tiger_fl060r20c30",
+   "vendor": "Tiger Motion",
+   "name": "Tiger Motion FL060R20C30 58 mm 48V Bare Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.tigersmotion.com/58MM-200W-48VDC-frameless-motor-pd598680558.html",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "I_basis": 0,
+    "Kt_motor_NmA": 0,
+    "L_mH": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 48,
+   "power_rated_W": 200,
+   "speed_rated_rpm": 3000,
+   "speed_max_rpm": 3600,
+   "I_rated_A": 5,
+   "I_peak_A": 15.4,
+   "I_basis": "rms",
+   "Kt_motor_NmA": 0.131,
+   "L_mH": 1.36
+  },
+  {
+   "id": "genisom_champ_w150_s",
+   "vendor": "Genisom AI",
+   "name": "CHAMP W150-S",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://qiniu.mfdemo.cn/zhishen/2026/12/07/uNoFm4HuPd2lX.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0
+   },
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "T_rated_Nm": 3.1,
+   "T_peak_Nm": 13,
+   "supersedes": {
+    "T_rated_Nm": "reviews/20261226_rc-china_spotcheck_flags.json",
+    "T_peak_Nm": "reviews/20261226_rc-china_spotcheck_flags.json"
+   },
+   "flags": [
+    "doubt:T_rated_Nm the maker's September 2026 sheet gave 3.5 N·m rated and 11 N·m peak; the newer December one is used",
+    "doubt:mass_g includes the tyre"
+   ]
+  },
+  {
+   "id": "kinco_fmk05008",
+   "vendor": "Kinco",
+   "name": "Kinco FMK05008-0016-5030N Frameless Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.kincoautomation.com/product/robot/fmk",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "power_rated_W": 0,
+    "T_rated_Nm": 0,
+    "T_peak_Nm": 0,
+    "I_rated_A": 0,
+    "I_peak_A": 0,
+    "speed_rated_rpm": 0,
+    "speed_max_rpm": 0,
+    "Kt_motor_NmA": 0
+   },
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "voltage_V": 48,
+   "power_rated_W": 157,
+   "T_rated_Nm": 0.3,
+   "T_peak_Nm": 0.9,
+   "I_rated_A": 3.7,
+   "I_peak_A": 10.8,
+   "speed_rated_rpm": 5000,
+   "speed_max_rpm": 6200,
+   "Kt_motor_NmA": 0.089,
+   "flags": [
+    "doubt:L_mm 16 mm is not printed; the 0016 in the model code is the power (16 x 10 W), so the length is probably wrong"
+   ]
+  },
+  {
+   "id": "motor_dr_mdd115050r",
+   "vendor": "Motor Dr",
+   "name": "MDD115050R",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://aifitlab.com/products/motor-dr-mdd115050r-motor",
+     "kind": "store",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "flags": [
+    "doubt:Kt_motor_NmA 0.04 N·m/A as printed cannot be right: the same page gives 9.37 N·m at 15.8 A, about 0.59"
+   ]
+  },
+  {
+   "id": "m5stack_unit_rollercan_u188",
+   "vendor": "M5Stack",
+   "name": "Unit RollerCAN (U188)",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.m5stack.com/en/unit/Unit-RollerCAN",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "clears": [
+    "via_search_summary"
+   ],
+   "notes": "M5Stack maker-platform FOC BLDC unit, direct drive (no gearbox), OLED, LEGO/M3 mounts; sold as a robot-joint/motion module. kgf·cm torque converted by maker. The stall torque is the maker's 'Output Torque' at 16 V (a retailer calls it maximum holding torque). Rated and peak current are phase currents (continuous without forced cooling / short-term), rms vs peak not stated.",
+   "supersedes": {
+    "notes": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "m5stack_unit_roller485_u182",
+   "vendor": "M5Stack",
+   "name": "Unit Roller485 (U182)",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://docs.m5stack.com/en/unit/Unit-Roller485",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "clears": [
+    "via_search_summary"
+   ],
+   "notes": "M5Stack maker-platform FOC BLDC unit, direct drive (no gearbox), OLED, LEGO/M3 mounts; sold as a robot-joint/motion module. kgf·cm torque converted by maker. The stall torque is the maker's 'Output Torque' at 16 V (a retailer calls it maximum holding torque). Rated and peak current are phase currents (continuous without forced cooling / short-term), rms vs peak not stated.",
+   "supersedes": {
+    "notes": "reviews/20261226_rc-china_spotcheck_flags.json"
+   }
+  }
+ ],
+ "corrections": [
+  {
+   "id": "steadywin_ot7213",
+   "what": "speed constant taken out: the maker prints only a back-EMF constant, now in specs_extra; doubts added on rated current and power"
+  },
+  {
+   "id": "steadywin_ot5515",
+   "what": "speed constant taken out: the maker prints only a back-EMF constant, now in specs_extra; doubts added on rated current and power"
+  },
+  {
+   "id": "steadywin_ot10025",
+   "what": "speed constant taken out: the maker prints only a back-EMF constant, now in specs_extra; doubts added on rated current and power"
+  },
+  {
+   "id": "steadywin_ot4307",
+   "what": "speed constant taken out: the maker prints only a back-EMF constant, now in specs_extra; doubts added on rated current and power"
+  },
+  {
+   "id": "steadywin_ot2206",
+   "what": "speed constant taken out: the maker prints only a back-EMF constant, now in specs_extra; doubts added on rated current and power"
+  },
+  {
+   "id": "steadywin_dd7010_servo",
+   "what": "resistance basis corrected from phase to between leads: the Chinese row name says between phases, the sister sizes are filed that way, and the DD9015 in the same row (0.33 ohm) matches the same winding printed as 0.35 ohm between leads"
+  },
+  {
+   "id": "steadywin_dd7010_servo",
+   "what": "doubt added: printed rated power is electrical input"
+  },
+  {
+   "id": "steadywin_dd6015",
+   "what": "doubt added: printed rated power is electrical input"
+  },
+  {
+   "id": "steadywin_dd5010",
+   "what": "doubt added: printed rated power is electrical input"
+  },
+  {
+   "id": "steadywin_dd4006",
+   "what": "doubt added: printed rated power is electrical input"
+  },
+  {
+   "id": "damiao_dm_h65_1ec",
+   "what": "rated power 250 W taken out: the maker gives it for short-time duty at 400 rpm, not for the filed 120 rpm; kept in specs_extra"
+  },
+  {
+   "id": "yunxi_yt28_12_a",
+   "what": "rotor inertia taken out: printed figure is about ten times too small for the printed rotor size"
+  },
+  {
+   "id": "kaiserdrive_kmf_095am_quarantined",
+   "what": "doubt added on the torque constant"
+  },
+  {
+   "id": "haribit_6025_inner",
+   "what": "doubt added on the resistance"
+  },
+  {
+   "id": "leadshine_fm2_05008ktn556",
+   "what": "6500 rpm moved from top speed to no-load speed and its page corrected from the size table to page 11, where it is printed as no-load speed"
+  },
+  {
+   "id": "leadshine_fm2_05014ktn346",
+   "what": "3970 rpm moved from top speed to no-load speed and its page corrected from the size table to page 11, where it is printed as no-load speed"
+  },
+  {
+   "id": "leadshine_fm2_06008ktn506",
+   "what": "6500 rpm moved from top speed to no-load speed and its page corrected from the size table to page 11, where it is printed as no-load speed"
+  },
+  {
+   "id": "leadshine_fm2_08523ktn256",
+   "what": "3550 rpm moved from top speed to no-load speed and its page corrected from the size table to page 11, where it is printed as no-load speed"
+  },
+  {
+   "id": "leadshine_fm2_08513ktn256",
+   "what": "doubt added: the same catalogue prints two rated powers"
+  },
+  {
+   "id": "sunnysky_v4006_kv380",
+   "what": "doubt added on the price"
+  },
+  {
+   "id": "kontronik_pyro_700_52",
+   "what": "doubt added on the price"
+  }
+ ],
+ "coverage_notes": [
+  "DAMIAO: 8 of 8 against the 2026-10-28 selection manual and guide",
+  "LKMTECH: 9 of 19 compared in full; 6 V3 versions agree with the manual on torque and winding but not on weight, left open; 4 hollow-shaft versions not in the manual",
+  "SteadyWin: 17 of 17 against the maker's 2025 catalogue tables and store pages",
+  "Ti5 Robot: 12 of 12 against the maker's December 2026 M-series sheet, every printed figure",
+  "MAB Robotics: 6 of 6 against the maker's MA-D data sheet and its published motor settings files",
+  "Direct Drive Tech: 7 of 8 against the maker's manuals and shop pages",
+  "mjbots: 1 of 1; the maker's page prints no resistance, so 0.0779 ohm on file stays untested",
+  "Leaderdrive: 16 of 16 against the KMF table in the maker's manual; no length or bore is printed",
+  "KaiserDrive (Leaderdrive): 6 of 6 against the same table; four of these repeat a Leaderdrive record of the same motor",
+  "Leadshine: 9 of 10 against the maker's 2026 catalogue; FM2-06008 left open because catalogue and store give different torques",
+  "Fulling Motor: 35 of 35 against the maker's own product tables, every printed figure",
+  "HARIBIT: 11 of 11 against the table in the maker's July 2026 brochure",
+  "Yunxi (云熙机电): 11 of 11 against the maker's table",
+  "DINGS' Motion: 13 of 13 compared on every electrical figure, diameter, bore and weight; six of them stay open because table and drawing give different lengths",
+  "Jiecang: 9 of 9 against the maker's product pages",
+  "Sunsoar (Sinofaraday): 9 of 9 against the maker's tables",
+  "Rozum Robotics: 5 of 5 against the maker's data sheet",
+  "Conifer: 3 of 4; CTM-83 is no longer on the maker's site",
+  "H3X Technologies: 4 of 4 against the maker's product pages",
+  "SEmotor: 10 of 10 against the maker's site tables and catalogue",
+  "Waveshare: 5 of 5 against the maker's product pages",
+  "MUWEIDU: 43 of 43 against the maker's August 2026 catalogue",
+  "Hebei Yujie: 4 of 4 against the maker's tables; length is stack plus both winding heads",
+  "Zhuoyu (JOY-MOTION): 4 of 4 against the table in the maker's 2026 brochure",
+  "Keigan: 4 of 4",
+  "M5Stack: 4 of 4 against the maker's product documents",
+  "ZHAOWEI: 3 of 3 against the maker's pages; no weight is printed",
+  "ChangingTek Robotics: 3 of 3; the maker prints no weight",
+  "Shenzhen Mosrac: 2 of 2",
+  "SunnySky: 2 of 2; both were wrong in size, weight and resistance",
+  "Wheemo: 2 of 2; prototypes, no weight printed",
+  "AxFlux: 2 of 2",
+  "AxFlux Technology Limited: 1 of 1",
+  "MARHE: 2 of 2; the maker prints only these figures",
+  "Vertiq: 1 of 2",
+  "Kontronik: 1 of 1; the page prints no size or resistance",
+  "Tarot: 1 of 1",
+  "Flipsky: 1 of 1",
+  "KDE Direct: 1 of 1",
+  "Orbray: 1 of 1",
+  "Sinbad Motor: 1 of 1",
+  "Topband: 1 of 1",
+  "Tiger Motion: 1 of 1",
+  "Genisom AI: 1 of 1",
+  "RobotDigg: 1 of 1; torque is printed as \"without gear\", no size or weight",
+  "Kinco: 0 of 1 in full: torque, speed and current filled, but the page prints no size or weight to compare",
+  "Halodi / 1X: 0 of 3",
+  "Honneybadger: 0 of 2",
+  "Boreasa: 0 of 2",
+  "MAD Components: 0 of 4",
+  "Magnax / Traxial: 0 of 1",
+  "ECM PCB Stator: 0 of 1",
+  "HCFA: 0 of 1",
+  "Han's Motor: 0 of 1",
+  "Veichi: 0 of 1",
+  "JEO (Yinci): 0 of 1",
+  "Honpine: 0 of 1",
+  "Dephy: 0 of 1",
+  "Motor Dr: 0 of 8",
+  "Tonghe Intelligence: 0 of 1"
+ ]
+}
