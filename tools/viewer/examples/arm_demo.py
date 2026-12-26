@@ -1,7 +1,7 @@
 """A made-up two-joint arm to try modules and presets on (MODULES.md): motors, brackets, covers, a cable held by clamps, and two
 tiny studies with invented numbers.
 
-    python examples/arm_demo.py      # writes examples/arm-demo.cvz, .presets.json, .structures.cvs, .thermals.cvs and arm-demo.json
+    python examples/arm_demo.py      # writes examples/arm-demo.cvz, .presets.json, .structures.cvs, .stress.cvs, .thermals.cvs, arm-demo.json and arm-stress.json
 """
 import json
 import sys
@@ -144,10 +144,62 @@ def demo_structures():
                       kinds=[{"id": "gears", "n": "Motor gears"}, {"id": "bearings", "n": "Motor bearings"}, {"id": "tubes", "n": "Arms"}, {"id": "brackets", "n": "Foot"}], caveats=["Made up, to show how the module reads its study: rods for the metal, invented motors"])
 
 
+def demo_stress():
+    """Stress on the tube and the beam from beam formulas, and one made-up load on the tool plate by itself: for the Stress page."""
+    from cadview.structures import add_skins, mises
+    s = demo_structures()
+
+    def grid(rows, cols, at):               # a closed ring of `cols` points, `rows` times: wraps both ways, so it has no edge
+        P = np.array([at(i, j) for i in range(rows) for j in range(cols)], float); q = lambda i, j: (i % rows) * cols + j % cols
+        T = np.array([t for i in range(rows) for j in range(cols) for t in ((q(i, j), q(i + 1, j), q(i + 1, j + 1)), (q(i, j), q(i + 1, j + 1), q(i, j + 1)))])
+        a, b, c = P[T[:, 0]], P[T[:, 1]], P[T[:, 2]]
+        return P, T if (a * np.cross(b - a, c - a)).sum() > 0 else T[:, ::-1]
+
+    def beam_stress(P, mid, end, A, Iy, Iz, J, kg):
+        S = np.zeros((len(P), 9, 6)); y, z = P[:, 1] - mid[1], P[:, 2] - mid[2]
+        for l in range(9):
+            F, M = np.zeros(3), np.zeros(3)
+            if l < 3: F[l] = 1
+            elif l < 6: M[l - 3] = 1
+            arm = np.stack([end[0] - P[:, 0], np.full(len(P), end[1] - mid[1]), np.full(len(P), end[2] - mid[2])], 1); f = np.tile(F, (len(P), 1))
+            if l > 5: share = np.clip(arm[:, 0] / 250, 0, 1); f[:, l - 6] = kg * 9.80665 * share; arm[:, 0] /= 2
+            m = M + np.cross(arm, f); S[:, l, 0] = f[:, 0] / A + m[:, 1] * z / Iy - m[:, 2] * y / Iz; S[:, l, 3] = -m[:, 0] * z / J; S[:, l, 5] = m[:, 0] * y / J
+        return S
+
+    def pack(S): k = np.maximum(np.abs(S).max(0), 1e-12); return np.rint(S / k * 32767).astype("i2"), k
+    xs, N = np.linspace(55, 285, 47), 48
+    around = [(x, 20) for x in xs] + [(x, 18) for x in xs[::-1]]
+    P, T = grid(len(around), N, lambda i, j: (around[i][0], around[i][1] * np.cos(2 * np.pi * j / N), 130 + around[i][1] * np.sin(2 * np.pi * j / N)))
+    I = np.pi / 4 * (20**4 - 18**4); S, k = pack(beam_stress(P, (0, 0, 130), (300, 0, 130), np.pi * 76, I, I, 2 * I, 1.4))
+    pre = np.zeros((len(P), 6)); pre[P[:, 0] < 90, 0] = 4; pq = np.rint(pre / 4 * 32767).astype("i2")
+    tube = {"n": "tube", "label": "Upper arm tube", "bar": "upper-arm", "parts": ["Structure/Upper arm/Upper arm: tube"], "P": P, "T": T, "S": S, "k": k, "pre": pq, "prek": np.full(6, 4.0), "preSay": "Tightening added to the load as a sum.",
+            "date": "2026-01-02", "limit": 40, "limitName": "made-up plastic", "unsure": (P[:, 0] > 280).astype("u1"), "unsureWhy": "The load is let in here. Second sentence.", "reads": "beam formulas"}
+
+    def box(lo, hi, n):                     # six gridded faces, shared points merged
+        Ps, Ts, lo, hi = [], [], np.array(lo, float), np.array(hi, float)
+        for d in range(3):
+            u, w = [q for q in range(3) if q != d]
+            for v in (lo[d], hi[d]):
+                gu, gw = np.meshgrid(np.linspace(lo[u], hi[u], n[u] + 1), np.linspace(lo[w], hi[w], n[w] + 1), indexing="ij"); q = np.zeros((gu.size, 3)); q[:, d], q[:, u], q[:, w] = v, gu.ravel(), gw.ravel(); c = n[w] + 1
+                t = np.array([t for i in range(n[u]) for j in range(n[w]) for t in ((i * c + j, i * c + c + j, i * c + c + j + 1), (i * c + j, i * c + c + j + 1, i * c + j + 1))])
+                e = np.cross(q[t[0, 1]] - q[t[0, 0]], q[t[0, 2]] - q[t[0, 0]])[d]; t = t if (e > 0) == (v == hi[d]) else t[:, ::-1]; Ts.append(t + sum(map(len, Ps))); Ps.append(q)
+        P, back = np.unique(np.round(np.concatenate(Ps), 6), axis=0, return_inverse=True); return P, back.ravel()[np.concatenate(Ts)]
+    P, T = box((295, 9, 115), (495, 23, 145), (60, 5, 10)); S, k = pack(beam_stress(P, (0, 16, 130), (492, 16, 130), 14 * 30, 14 * 30**3 / 12, 30 * 14**3 / 12, 2e4, 0.6))
+    beam = {"n": "beam", "label": "Forearm beam", "bar": "forearm", "parts": ["Structure/Forearm/Forearm: beam"], "P": P, "T": T, "S": S, "k": k, "limit": 40, "limitName": "made-up plastic", "reads": "beam formulas"}
+    P, T = box((485, -4, 110), (499, 36, 150), (4, 12, 12)); r = np.hypot(P[:, 1] - 16, P[:, 2] - 130); vm = np.clip(1 - r / 30, 0, 1); d = np.zeros((len(P), 3)); d[:, 0] = vm
+    plate = {"n": "plate", "label": "Tool plate", "bar": "forearm", "parts": ["Structure/Forearm/Forearm: tool plate"], "P": P, "T": T, "limit": 40, "limitName": "made-up plastic", "reads": "invented",
+             "whole": [{"case": "push", "n": "Pushed in the middle", "a": 0, "b": 50, "vm": np.rint(vm * 65535).astype("u2"), "disp": np.rint(d * 32767).astype("i2"), "k": [0.2, 0.2, 0.2], "status": "fails", "verdict": "Past its limit in the middle.", "shape": "an older plate",
+                        "peak": 52.0, "at": [499, 16, 130], "peakNote": "From a finer mesh"}]}
+    for q in (tube, beam):                  # the sum against the formula itself: whole numbers must not have cost anything
+        L = np.array([0, 0, -9.81, 0, 0, 0, 0, 0, 0]); have = mises(np.einsum("nlc,l->nc", q["S"] / 32767 * q["k"], L)).max(); q["checks"] = [{"case": "down", "sure": [float(have), float(have)]}]
+    return add_skins(s, [tube, beam, plate], open_on="down", margin=1.25)
+
+
 if __name__ == "__main__":
     cadview.save(items, HERE / "arm-demo.cvz", title="Example arm", detail="coarse", bodies=bodies, motions=motions, faces=True)
     write(HERE / "arm-demo.presets.json", presets, HERE / "arm-demo.cvz", wiring={"runs": [{"n": "Arm cable", "parts": ["Cables/*: cable"]}, {"n": "Power to the motors", "parts": ["Cables/*power*"]}]})
-    demo_structures().save(HERE / "arm-demo.structures.cvs")
+    demo_structures().save(HERE / "arm-demo.structures.cvs"); demo_stress().save(HERE / "arm-demo.stress.cvs")
+    (HERE / "arm-stress.json").write_text(json.dumps({"models": [{"id": "arm", "title": "Example arm", "versions": [{"v": 1, "file": "arm-demo.cvz", "studies": {"structures": "arm-demo.stress.cvs"}}]}]}, indent=1) + "\n")
     thermal_example().save(HERE / "arm-demo.thermals.cvs")
     (HERE / "arm-demo.json").write_text(json.dumps({"models": [{"id": "arm", "title": "Example arm", "versions": [
         {"v": 1, "file": "arm-demo.cvz", "name": "Example", "presets": "arm-demo.presets.json",

@@ -117,3 +117,75 @@ def structures(bodies, joints, bars, tip, cases, *, kinds, checks=(), within: fl
     s["g"], s["bodies"], s["joints"], s["tip"], s["bars"], s["kinds"], s["cases"] = G, bodies, joints, {"o": list(map(float, tip))}, out, list(kinds), list(cases)
     s["checks"], s["mesh"], s["stress"] = done, list(mesh), list(stress)
     return s
+
+
+STATUS = ("holds", "marginal", "fails", "not judged")
+
+
+def mises(s) -> np.ndarray:
+    """Von Mises of (..., 6) components xx yy zz xy yz zx, true shear."""
+    s = np.asarray(s, float)
+    return np.sqrt(np.maximum(0, .5 * ((s[..., 0] - s[..., 1]) ** 2 + (s[..., 1] - s[..., 2]) ** 2 + (s[..., 2] - s[..., 0]) ** 2) + 3 * (s[..., 3:] ** 2).sum(-1)))
+
+
+def add_skins(s: Study, skins, *, within: float = 0.02, open_on: str | None = None, unsure_say: str = "", margin: float | None = None) -> Study:
+    """Solved stress on the parts' own surfaces, for the Stress page. Changes the study and returns it.
+
+    Each skin: "n", "parts" (patterns), "bar" (a metal bar's id) or "body" (number), "P" (n, 3) mm, "T" (m, 3) triangles, closed;
+      "S" (n, 9, 6) int16 with "k" (9, 6): stress = S / 32767 * k, MPa per unit load, in the body's axes, components xx yy zz xy yz zx;
+      "pre" (n, 6) int16 with "prek" (6): what is there with no load, such as bolts tightened, and "preSay" how fair adding it is;
+      "limit" MPa and "limitName", or "mats" [{"limit", "limitName"}] with "mat" (n) uint8; "unsure" (n) uint8: 1 where the number
+      is not to be trusted, and "unsureWhy" the reason, its first sentence able to stand alone; "reads", "mesh", "date", "run", "shape", "label" the name shown;
+      "whole": loads solved whole on this part by itself: {"case", "n", "vm" (n) uint16 with "a", "b", "disp" (n, 3) int16 with "k",
+      "status", "verdict", "shape", "short" (its name in the menu, up to about 30 letters), "peak", "at", "peakNote"}; a skin may have these and no "S";
+      "checks": [{"case", "sure": [sum, solved whole]}] the peak where it is trusted. More than `within` apart is refused.
+
+    margin: every limit on the page is yield divided by this. A case of the study may have "stressSay", a line shown with its stress."""
+    bars, cases, out = {b["id"]: b for b in s["bars"]}, {c["id"] for c in s["cases"]}, []
+    for q in skins:
+        name = q["n"]; P, T = np.asarray(q["P"], "f4"), np.asarray(q["T"]); n = len(P)
+        def bad(why): raise ValueError(f"skin {name!r}: {why}")
+        if any(o["n"] == name for o in out): bad("two skins share a name")
+        if q.get("bar") is not None and (q["bar"] not in bars or "body" not in bars[q["bar"]]): bad(f"bar {q['bar']!r} is not a metal bar of this study")
+        if q.get("bar") is None and q.get("body") is None: bad("say its bar or its body")
+        if T.min() < 0 or T.max() >= n: bad("a triangle names a point that is not there")
+        e = np.sort(np.concatenate([T[:, :2], T[:, 1:], T[:, [2, 0]]]).astype("i8"), 1)
+        if (np.unique(e, axis=0, return_counts=True)[1] % 2).any(): bad("the surface is not closed")
+        a, b, c = P[T[:, 0]].astype(float), P[T[:, 1]], P[T[:, 2]]
+        if (a * np.cross(b - a, c - a)).sum() <= 0: bad("the triangles face inwards")
+        if not q.get("limit") and not q.get("mats"): bad("no limit")
+        if "S" not in q and not q.get("whole"): bad("neither unit loads nor a load solved whole")
+        x = {k: v for k, v in q.items() if k not in ("P", "T", "S", "k", "pre", "prek", "unsure", "mat", "whole")}
+        x["P"], x["T"] = s.put(P, "f4"), s.put(T, "u4")
+        if "S" in q:
+            if np.shape(q["S"]) != (n, LOADS, 6) or np.shape(q["k"]) != (LOADS, 6): bad(f"S must be {n} x {LOADS} x 6 and k {LOADS} x 6")
+            x["S"], x["k"] = s.put(q["S"], "i2"), s.put(q["k"], "f4")
+            if not q.get("checks"): bad("no check of the sum against a load solved whole")
+            for ch in q["checks"]:
+                have, want = ch["sure"]
+                if abs(have - want) > within * max(abs(want), 1e-9) and abs(have - want) > 0.05: bad(f"case {ch['case']!r}: the sum gives {have:.2f} MPa and the whole solve {want:.2f}")
+        if "pre" in q:
+            if np.shape(q["pre"]) != (n, 6): bad("pre must be one row of six per point")
+            if not q.get("preSay"): bad("say how fair it is to add `pre` to the loads (preSay)")
+            x["pre"], x["prek"] = s.put(q["pre"], "i2"), s.put(q["prek"], "f4")
+        for k in ("unsure", "mat"):
+            if k in q:
+                if len(q[k]) != n: bad(f"{k} must have one number per point")
+                x[k] = s.put(q[k], "u1")
+        if "unsure" in q and np.asarray(q["unsure"]).all(): bad("no point is to be trusted")
+        w = []
+        for y in q.get("whole", []):
+            if y.get("status") not in STATUS: bad(f"load {y['n']!r}: status is one of {', '.join(STATUS)}")
+            if len(y["vm"]) != n: bad(f"load {y['n']!r}: one number per point of this surface; a load solved on another shape is a skin of its own")
+            z = {k: v for k, v in y.items() if k not in ("vm", "disp")}; z["vm"] = s.put(y["vm"], "u2")
+            if "disp" in y: z["disp"] = s.put(y["disp"], "i2")
+            w.append(z)
+        if w: x["whole"] = w
+        out.append(x)
+    if open_on is not None:
+        if open_on not in cases: raise ValueError(f"open_on: no case {open_on!r}")
+        s["open"] = open_on
+    s["skins"] = out
+    if margin: s["margin"] = float(margin)
+    if unsure_say: s["unsureSay"] = unsure_say
+    return s

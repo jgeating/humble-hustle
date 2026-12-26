@@ -46,3 +46,9 @@ test('shares in words, and the order of the polynomial’s terms', () => {
   assert.equal(fraction(0.34), 'a third'); assert.equal(fraction(0.52), 'half'); assert.equal(fraction(0.02), 'a little');
   assert.deepEqual(powers(1), [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]]); assert.equal(powers(3).length, 20);
 });
+
+test('the stress of a load is the sum of its parts, and only then von Mises', async () => {
+  const { sum, mises, creased } = await import('../src/modules/skins.js'), S = new Int16Array(54), k = new Float32Array(54).fill(2); S[0] = 32767; S[6 * 3 + 3] = 32767;       // 2 MPa pull per N along x, 2 MPa shear per N mm about x
+  const s = sum(S, k, [3, 0, 0, 4, 0, 0, 0, 0, 0]); near(s[0], 6, 1e-6); near(s[3], 8, 1e-6); near(mises(...s), Math.hypot(6, 8 * Math.sqrt(3)), 1e-6);
+  const P = [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1], I = [0, 2, 1, 0, 1, 3, 1, 2, 3, 0, 3, 2], c = creased(P, I); assert.equal(c.src.length, 12); assert.equal(c.ev.length, 12);      // a sharp solid: every corner split three ways, every edge drawn once
+});

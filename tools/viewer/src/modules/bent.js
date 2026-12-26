@@ -21,10 +21,26 @@ function finer(P, N, I) {
 }
 
 // h, array: the study. sets: Map bar id -> { bar, chunks: [{ parts: [part numbers], bend }] }
-export function bentModel({ v, addLayer, chain, study, sets }) {
+// skins: solved surfaces drawn in place of the page's own parts (stress.js): { bar, bend (one of the bar's, or none: it moves
+// as a rigid piece), P, N, I, edges, k, dress(mat) }.
+export function bentModel({ v, addLayer, chain, study, sets, skins = [] }) {
   const T = v.THREE, u = { bend: { value: 0 }, play: { value: 0 } }, group = new T.Group(), groups = [];
   const move = (sh, a, b) => { sh.uniforms.kBend = u.bend; sh.uniforms.kPlay = u.play; sh.vertexShader = `uniform float kBend, kPlay; ${a}\n` + sh.vertexShader; };
   const tm = (x, at) => [x[0] * at[0] + x[1] * at[1] + x[2] * at[2] + (x[3] || 0), x[4] * at[0] + x[5] * at[1] + x[6] * at[2] + (x[7] || 0), x[8] * at[0] + x[9] * at[1] + x[10] * at[2] + (x[11] || 0)];
+  const cat = (A, C) => { const o = new C(A.reduce((s, a) => s + a.length, 0)); let i = 0; for (const a of A) { o.set(a, i); i += a.length; } return o; };
+  const add = (bar, chunks, rest, rn, I, er, runs, more = {}) => {
+    const geom = new T.BufferGeometry(), at = (n, s) => { const a = new T.BufferAttribute(new Float32Array(n), 3); geom.setAttribute(s, a); return a; };
+    const pos = at(rest.length, 'position'), nor = at(rest.length, 'normal'), bend = at(rest.length, 'aBend'), play = at(rest.length, 'aPlay'); geom.setIndex(new T.BufferAttribute(I, 1));
+    const mat = v.standard({ color: '#b9c0c4', metalness: 0.05, roughness: 0.6 }), base = mat.onBeforeCompile; mat.customProgramCacheKey = () => 'cvm-bent';
+    mat.onBeforeCompile = (sh) => { base(sh); move(sh, 'attribute vec3 aBend, aPlay;'); sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += kBend * aBend + kPlay * aPlay;'); };
+    const mesh = new T.Mesh(geom, mat); mesh.frustumCulled = false;
+    const lg = new T.LineSegmentsGeometry(); lg.setPositions(new Float32Array(er.length)); const ld = lg.getAttribute('instanceStart').data;
+    const inst = (names) => { const d = new T.InstancedInterleavedBuffer(new Float32Array(er.length), 6, 1); lg.setAttribute(names + '0', new T.InterleavedBufferAttribute(d, 3, 0)); lg.setAttribute(names + '1', new T.InterleavedBufferAttribute(d, 3, 3)); return d; };
+    const lb = inst('lBend'), lp = inst('lPlay'), lm = v.edgeMat.clone(), lbase = v.edgeMat.onBeforeCompile; lm.customProgramCacheKey = () => 'cvm-bentline'; lm.linewidth = 0.8 * v.edgeMat.linewidth; lm.resolution = v.edgeMat.resolution;
+    lm.onBeforeCompile = (sh) => { lbase(sh); move(sh, 'attribute vec3 lBend0, lBend1, lPlay0, lPlay1;'); sh.vertexShader = sh.vertexShader.replace('modelViewMatrix * vec4( instanceStart, 1.0 )', 'modelViewMatrix * vec4( instanceStart + kBend * lBend0 + kPlay * lPlay0, 1.0 )').replace('modelViewMatrix * vec4( instanceEnd, 1.0 )', 'modelViewMatrix * vec4( instanceEnd + kBend * lBend1 + kPlay * lPlay1, 1.0 )'); };
+    const line = new T.LineSegments2(lg, lm); line.frustumCulled = false; line.renderOrder = 1; group.add(mesh, line);
+    groups.push({ bar, chunks, rest, rn, er, geom, pos, nor, bend, play, ld, lb, lp, mat, lm, mesh, line, runs, ...more }); return groups.at(-1);
+  };
   for (const { bar, chunks } of sets.values()) {
     const Ps = [], Ns = [], Is = [], Es = [], runs = []; let nv = 0, ne = 0;
     for (const { parts, bend } of chunks) {
@@ -38,19 +54,11 @@ export function bentModel({ v, addLayer, chain, study, sets }) {
       }
       bend.range = [from, nv]; bend.erange = [efrom, ne];
     }
-    const cat = (A, C) => { const o = new C(A.reduce((s, a) => s + a.length, 0)); let i = 0; for (const a of A) { o.set(a, i); i += a.length; } return o; };
-    const rest = cat(Ps, Float32Array), rn = cat(Ns, Float32Array), er = Float32Array.from(Es); if (!rest.length) continue;
-    const geom = new T.BufferGeometry(), at = (n, s) => { const a = new T.BufferAttribute(new Float32Array(n), 3); geom.setAttribute(s, a); return a; };
-    const pos = at(rest.length, 'position'), nor = at(rest.length, 'normal'), bend = at(rest.length, 'aBend'), play = at(rest.length, 'aPlay'); geom.setIndex(new T.BufferAttribute(cat(Is, Uint32Array), 1));
-    const mat = v.standard({ color: '#b9c0c4', metalness: 0.05, roughness: 0.6 }), base = mat.onBeforeCompile; mat.customProgramCacheKey = () => 'cvm-bent';
-    mat.onBeforeCompile = (sh) => { base(sh); move(sh, 'attribute vec3 aBend, aPlay;'); sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n transformed += kBend * aBend + kPlay * aPlay;'); };
-    const mesh = new T.Mesh(geom, mat); mesh.frustumCulled = false;
-    const lg = new T.LineSegmentsGeometry(); lg.setPositions(new Float32Array(er.length)); const ld = lg.getAttribute('instanceStart').data;
-    const inst = (names) => { const d = new T.InstancedInterleavedBuffer(new Float32Array(er.length), 6, 1); lg.setAttribute(names + '0', new T.InterleavedBufferAttribute(d, 3, 0)); lg.setAttribute(names + '1', new T.InterleavedBufferAttribute(d, 3, 3)); return d; };
-    const lb = inst('lBend'), lp = inst('lPlay'), lm = v.edgeMat.clone(), lbase = v.edgeMat.onBeforeCompile; lm.customProgramCacheKey = () => 'cvm-bentline'; lm.linewidth = 0.8 * v.edgeMat.linewidth; lm.resolution = v.edgeMat.resolution;
-    lm.onBeforeCompile = (sh) => { lbase(sh); move(sh, 'attribute vec3 lBend0, lBend1, lPlay0, lPlay1;'); sh.vertexShader = sh.vertexShader.replace('modelViewMatrix * vec4( instanceStart, 1.0 )', 'modelViewMatrix * vec4( instanceStart + kBend * lBend0 + kPlay * lPlay0, 1.0 )').replace('modelViewMatrix * vec4( instanceEnd, 1.0 )', 'modelViewMatrix * vec4( instanceEnd + kBend * lBend1 + kPlay * lPlay1, 1.0 )'); };
-    const line = new T.LineSegments2(lg, lm); line.frustumCulled = false; line.renderOrder = 1; group.add(mesh, line);
-    groups.push({ bar, chunks, rest, rn, er, geom, pos, nor, bend, play, ld, lb, lp, mat, lm, mesh, line, runs });
+    const rest = cat(Ps, Float32Array); if (!rest.length) continue; add(bar, chunks, rest, cat(Ns, Float32Array), cat(Is, Uint32Array), Float32Array.from(Es), runs);
+  }
+  for (const q of skins) {
+    const bend = q.bend ? { ...q.bend, range: [0, q.P.length / 3], erange: [0, q.edges.length / 3] } : { range: [0, q.P.length / 3], erange: [0, q.edges.length / 3] };
+    const g = add(q.bar, [{ bend, parts: [q.k] }], q.P, q.N, q.I, q.edges, [{ k: q.k, i0: 0, n: q.I.length }], { skin: q }); q.dress(g);
   }
   addLayer(group);
 
@@ -63,11 +71,11 @@ export function bentModel({ v, addLayer, chain, study, sets }) {
       for (const b of study.header.bars) if (b.body === i && b.id !== g.bar.id && on(b) && b.carry?.[g.bar.id]) { const m = chain.local(study.array(b.carry[g.bar.id]), L); lt = vec.add(lt, m.slice(0, 3)); lr = vec.add(lr, m.slice(3)); }
       const self = on(g.bar);
       const place = (src, from, to, bend, pos, nrm, out, off, outP) => {
-        const n = bend.n, E = powers(n), k = study.array(bend.k), A = new Float64Array(E.length * 3); for (let e = 0; e < E.length; e++) for (let d = 0; d < 3; d++) { let s = 0; for (let l = 0; l < 9; l++) s += k[(3 * e + d) * 9 + l] * L[l]; A[3 * e + d] = s; }
+        const n = bend.k ? bend.n : 0, E = bend.k ? powers(n) : [], k = bend.k && study.array(bend.k), A = new Float64Array(E.length * 3); for (let e = 0; e < E.length; e++) for (let d = 0; d < 3; d++) { let s = 0; for (let l = 0; l < 9; l++) s += k[(3 * e + d) * 9 + l] * L[l]; A[3 * e + d] = s; }
         const px = new Float64Array(n + 1).fill(1), py = px.slice(), pz = px.slice();
         for (let q = from; q < to; q++) {
           const x = src[3 * q], y = src[3 * q + 1], z = src[3 * q + 2]; let ux = lt[0] + lr[1] * (z - o[2]) - lr[2] * (y - o[1]), uy = lt[1] + lr[2] * (x - o[0]) - lr[0] * (z - o[2]), uz = lt[2] + lr[0] * (y - o[1]) - lr[1] * (x - o[0]);
-          if (self) { const X = (x - bend.at[0]) / bend.size[0], Y = (y - bend.at[1]) / bend.size[1], Z = (z - bend.at[2]) / bend.size[2]; for (let d = 1; d <= n; d++) { px[d] = px[d - 1] * X; py[d] = py[d - 1] * Y; pz[d] = pz[d - 1] * Z; }
+          if (self && bend.k) { const X = (x - bend.at[0]) / bend.size[0], Y = (y - bend.at[1]) / bend.size[1], Z = (z - bend.at[2]) / bend.size[2]; for (let d = 1; d <= n; d++) { px[d] = px[d - 1] * X; py[d] = py[d - 1] * Y; pz[d] = pz[d - 1] * Z; }
             for (let e = 0; e < E.length; e++) { const w = px[E[e][0]] * py[E[e][1]] * pz[E[e][2]]; ux += w * A[3 * e]; uy += w * A[3 * e + 1]; uz += w * A[3 * e + 2]; } }
           const wx = R[0][0] * x + R[0][1] * y + R[0][2] * z + c[0], wy = R[1][0] * x + R[1][1] * y + R[1][2] * z + c[1], wz = R[2][0] * x + R[2][1] * y + R[2][2] * z + c[2], j = 3 * q;
           pos[j] = wx; pos[j + 1] = wy; pos[j + 2] = wz;
@@ -85,8 +93,8 @@ export function bentModel({ v, addLayer, chain, study, sets }) {
   function hit(x, y) {
     const r = v.canvas.getBoundingClientRect(), ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2), v.camera); let best = null;
     for (const g of groups) {
-      const p = g.pos.array, keep = p.slice(); for (let i = 0; i < p.length; i++) p[i] += u.bend.value * g.bend.array[i] + u.play.value * g.play.array[i]; g.geom.boundingSphere = null; g.geom.boundingBox = null;
-      const h = ray.intersectObject(g.mesh, false).find((q) => v.clip.distanceToPoint(q.point) >= 0); p.set(keep); if (h && (!best || h.distance < best.distance)) best = { distance: h.distance, bar: g.bar, k: g.runs.find((q) => h.faceIndex * 3 < q.i0 + q.n).k };
+      if (!g.mesh.visible) continue; const p = g.pos.array, keep = p.slice(); for (let i = 0; i < p.length; i++) p[i] += u.bend.value * g.bend.array[i] + u.play.value * g.play.array[i]; g.geom.boundingSphere = null; g.geom.boundingBox = null;
+      const h = ray.intersectObject(g.mesh, false).find((q) => v.clip.distanceToPoint(q.point) >= 0); p.set(keep); if (h && (!best || h.distance < best.distance)) best = { distance: h.distance, p: h.point, bar: g.bar, k: g.runs.find((q) => h.faceIndex * 3 < q.i0 + q.n).k };
     }
     return best;
   }

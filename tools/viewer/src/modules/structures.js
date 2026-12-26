@@ -2,13 +2,15 @@
 // unit loads per body (MODULES.md, Structures); chain.js adds them up, bent.js draws them. Nothing here names a project.
 import { chain, fraction, vec } from './chain.js';
 import { bentModel } from './bent.js';
+import { arrows, pageTabs, wave } from './loads.js';
+import * as stress from './stress.js';
 
 const icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3v10M2 6c5 0 8 1.5 11.5 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M13.5 4v4M11.8 6.4l1.7 1.8 1.7-1.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const eye = () => { const s = document.createElement('span'); s.className = 'cvm-eye'; s.dataset.tip = 'The output encoder can see this'; s.innerHTML = '<svg viewBox="0 0 16 16" aria-label="seen by the output encoder" role="img"><path d="M1.5 8C3.5 4.8 5.6 3.5 8 3.5S12.5 4.8 14.5 8c-2 3.2-4.1 4.5-6.5 4.5S3.5 11.2 1.5 8Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>'; return s; };
 const NICE = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000];
 const EST = [['stiff', 'Stiff'], ['likely', 'Likely'], ['soft', 'Soft']];
 const HUE = { light: { sim: '#2a78d6', est: '#eb6834', rest: '#c3c9cb' }, dark: { sim: '#3987e5', est: '#d95926', rest: '#59646a' } };
-let s = null;
+let s = null, page = 'moves';
 
 export default {
   id: 'structures', name: 'Structures', icon, tip: 'How it bends under load, and which part is to blame',
@@ -26,9 +28,10 @@ export default {
     .cvm-legend { display: flex; flex-wrap: wrap; gap: 3px 12px; color: var(--cv-muted); font-size: 11.5px; } .cvm-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; background: var(--k); }
     .cvm-two { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; } .cvm-two .cv-seg button { padding: 6px 8px; font-size: 12px; font-weight: 450; }
     .cvm-one { background: var(--cv-soft); border-radius: 8px; padding: 9px 10px; display: grid; gap: 5px; font-size: 12.5px; } .cvm-one a { color: var(--cv-accent); font-weight: 600; } .cvm-one small { color: var(--cv-muted); }
-    .cvm-sure { color: var(--cv-muted); font-size: 12px; margin-top: -5px !important; } .cvm-sure:empty { display: none; } .cvm-check small, .cvm-play small { color: var(--cv-muted); } .cvm-checks { display: grid; gap: 6px; } .cvm-play { font-size: 12.5px; }`,
+    .cvm-sure { color: var(--cv-muted); font-size: 12px; margin-top: -5px !important; } .cvm-sure:empty { display: none; } .cvm-check small, .cvm-play small { color: var(--cv-muted); } .cvm-checks { display: grid; gap: 6px; } .cvm-play { font-size: 12.5px; } .cvm-pages { justify-self: start; } ${stress.css}`,
 
   async open(ctx, study, state) {
+    page = study.header.skins?.length && state.page !== 'moves' ? 'stress' : 'moves'; if (page === 'stress') { stress.open(ctx, study, state); return; }
     const { v, el, btn, panel } = ctx, h = study.header, X = {}; for (const b of h.bars) if (b.X) X[b.id] = study.array(b.X);
     const C = chain(h, X), sets = new Map(), partBar = new Map(), used = new Set();
     for (const bar of h.bars) if (bar.bends?.length) sets.set(bar.id, { bar, chunks: bar.bends.map((bend) => ({ bend, parts: v.match(bend.parts).filter((k) => !used.has(k) && used.add(k)) })) });
@@ -42,7 +45,7 @@ export default {
     const check = (n, small, on, set, tip) => el('label', { class: 'cvm-check', 'data-tip': tip }, el('input', { type: 'checkbox', checked: on, onchange: (e) => { set(e.target.checked); again(); } }), el('span', {}, n, ' ', el('small', { text: small })));
     const toggle = (part, n, tip) => check(n, 'estimated', !s.off.has(part), (on) => (on ? s.off.delete(part) : s.off.add(part)), tip);
     const has = (p) => h.bars.some((b) => b.part === p);
-    panel.append(s.say = el('p', { class: 'cvm-say', 'aria-live': 'polite' }), s.sure = el('p', { class: 'cvm-sure' }),
+    if (h.skins?.length) panel.append(pageTabs(ctx, 'moves')); panel.append(s.say = el('p', { class: 'cvm-say', 'aria-live': 'polite' }), s.sure = el('p', { class: 'cvm-sure' }),
       el('div', { class: 'cvm-cases', role: 'group', 'aria-label': 'Load' }, ...h.cases.map((c) => btn(c.n, null, { 'data-c': c.id, onclick: () => pick(c) }))),
       s.head = el('h4', { class: 'cvm-head2' }), s.bars = el('div', { class: 'cvm-bars' }), s.one = el('div', { class: 'cvm-one', hidden: true }),
       s.legend = el('div', { class: 'cvm-legend' }, el('span', {}, el('i', { class: 'sim' }), 'metal, simulated'), el('span', {}, el('i', { class: 'est' }), 'motors, estimated'), el('span', {}, eye(), ' encoder can see it')),
@@ -58,20 +61,19 @@ export default {
       s.bent.scale(k * s.amp, p * s.amp); const m = vec.add(vec.add(s.tip, s.res.t, k * s.amp), s.rat, p * s.amp); s.arrow?.position.set(...m); return true;
     });
   },
-  close() { if (s?.result >= 0) s.ctx.v.setResult(s.result); s = null; },
+  close() { stress.close(); if (s?.result >= 0) s.ctx.v.setResult(s.result); s = null; },
   state() {
-    if (!s) return {}; const o = { case: s.case.id }; if (s.est !== 'likely') o.est = s.est; if (s.off.size) o.off = [...s.off]; if (s.play) o.play = 1; if (s.bar) o.bar = s.bar.id || s.bar.kind; if (s.open.size) o.open = [...s.open]; if (!s.run) o.still = 1; if (s.real) o.real = 1; if (s.own) o.pose = Object.fromEntries(s.ctx.v.joints.map((j) => [j.body, j.q])); return o;
+    if (page === 'stress') return stress.state(); if (!s) return {}; const o = { case: s.case.id }; if (s.h.skins?.length) o.page = 'moves'; if (s.est !== 'likely') o.est = s.est; if (s.off.size) o.off = [...s.off]; if (s.play) o.play = 1; if (s.bar) o.bar = s.bar.id || s.bar.kind; if (s.open.size) o.open = [...s.open]; if (!s.run) o.still = 1; if (s.real) o.real = 1; if (s.own) o.pose = Object.fromEntries(s.ctx.v.joints.map((j) => [j.body, j.q])); return o;
   },
-  tap(ref, e) { if (!s) return false; const x = e && s.bent.hit(e.x, e.y); if (!x) { if (s.bar) choose(null); return true; }
+  tap(ref, e) { if (page === 'stress') return stress.tap(ref, e); if (!s) return false; const x = e && s.bent.hit(e.x, e.y); if (!x) { if (s.bar) choose(null); return true; }
     // a motor is one part and several bars: its largest
     const bs = (s.partBar.get(x.k) || [x.bar]).filter(counted), b = bs.sort((a, c) => (s.res.share[c.id] || 0) - (s.res.share[a.id] || 0))[0] || x.bar; choose(s.bar?.id === b.id ? null : b, x.k); return true; },
-  hint() { return s ? 'Click a part for its share' : ''; },
+  hint() { return page === 'stress' ? stress.hint() : s ? 'Click a part for its share' : ''; },
 };
 
 // a choice is a bar of the study, or a whole kind of them: { kind }
 const byId = (id) => (id ? s.h.bars.find((b) => b.id === id) || (s.h.kinds.some((k) => k.id === id) ? { kind: id } : null) : null);
 const counted = (b) => !s.off.has(b.part), of = (c) => (b) => (c.id ? b.id === c.id : b.kind === c.kind) && (c.id || counted(b));
-const wave = (t) => { const p = (t / 3.2) % 1; return p < 0.4 ? 0.5 - 0.5 * Math.cos(p / 0.4 * Math.PI) : p < 0.6 ? 1 : p < 0.95 ? 0.5 + 0.5 * Math.cos((p - 0.6) / 0.35 * Math.PI) : 0; };       // on, held, off, rest
 const mm = (x) => (x >= 9.95 ? x.toFixed(1) : x >= 0.0995 ? x.toFixed(2) : x >= 0.00095 ? x.toFixed(3) : x > 1e-9 ? 'under 0.001' : '0'), num = (x) => (s.case.read === 'turn' ? `${mm(x * 180 / Math.PI)}°` : `${mm(x)} mm`);
 const low = (n) => (/^[A-Z][a-z]/.test(n) ? n[0].toLowerCase() + n.slice(1) : n);
 
@@ -89,7 +91,7 @@ function again() {
   // one factor for a load, so that switching something off is seen as less movement; a single bar gets its own
   const full = C.solve(c, { est: s.est }), size = vec.norm(on === counted ? full.t : shown.t) + (pl ? pl.half : 0), turn = c.read === 'turn' ? vec.norm(on === counted ? full.r : shown.r) * 200 : 0, want = 0.1 * s.ctx.v.cam.R * 2 / Math.max(size, turn, 1e-6);
   s.big = NICE.filter((x) => x <= want).pop() || 1; s.amp = s.real ? 1 : s.big; s.res = best; s.shown = shown; const res = { ...best, t: shown.t, r: shown.r }; s.bent.set(res, on, pl); s.res = res; s.key = {};
-  s.total = best.total; arrows(c); paint(); chart(); label(); s.ctx.changed();
+  s.total = best.total; arrows(c, s); paint(); chart(); label(); s.ctx.changed();
 }
 
 // Each part's colour says how much of the movement it makes; hue says simulated metal or estimated motor.
@@ -142,6 +144,7 @@ function one() {
   const x = s.res.share[b.id], a = Math.min(s.lo.share[b.id], s.hi.share[b.id]), z = Math.max(s.lo.share[b.id], s.hi.share[b.id]), r = (s.h.stress || []).filter((q) => q.bar === b.id);
   s.one.append(el('div', {}, el('b', { text: b.n }), `: ${num(x)}`, b.known === 'simulated' ? ', simulated' : `, estimated (${num(a).replace(/ mm|°/, '')} to ${num(z)})`), el('small', { text: b.seen ? 'The motor’s output encoder can see this, so the controller could correct it.' : 'The motor’s output encoder cannot see this.' }));
   if (b.joint !== undefined) return;
+  if (s.h.skins?.length) { const q = s.h.skins.filter((x) => x.bar === b.id); s.one.append(q.length ? el('small', { text: 'Its stress: ' }) : el('small', { text: 'Its stress is not solved.' }), ...q.map((x) => s.ctx.btn(x.label || x.n, 'See the stress on this part', { 'data-stress': x.n, onclick: () => s.ctx.again({ page: 'stress', part: x.n, case: s.case.id }) }))); return; }
   if (!r.length) s.one.append(el('small', { text: 'No stress result for this part in the viewer yet.' }));
   for (const q of r) {
     const mark = { holds: 'Holds', marginal: 'Just holds', fails: 'Fails' }[q.status];
@@ -156,18 +159,4 @@ function hot(b) { if (!s) return; s.hot = b; paint(); }
 function label() {
   if (!s) return; const { h } = s, f = s.amp === 1 ? 'true size' : `drawn ${s.amp} × larger`, b = s.bar, n = b && (b.id ? h.bars.find((x) => x.id === b.id).n : h.kinds.find((k) => k.id === b.kind).n), x = s.case.read === 'turn' ? vec.norm(s.shown.r) : vec.norm(s.shown.t);
   s.ctx.pins([{ on: h.bodies.at(-1).n, at: h.tip.o, t: `${b ? `${n} alone: ` : ''}${num(x)}, ${f}` }]); s.go.textContent = s.run ? 'Pause' : 'Play'; s.key = {};
-}
-
-// the load, as an arrow at the tool (a bent one for a twist); the arm's own weight as small ones at each body
-function arrows(c) {
-  const { v, addLayer } = s.ctx, T = v.THREE, R = v.cam.R; s.arrowOff?.(); s.arrow = null; const g = new T.Group(), tip = new T.Group(); g.add(tip); const mat = new T.MeshBasicMaterial({ color: s.ctx.theme() === 'dark' ? '#ffffff' : '#111827', depthTest: false, transparent: true });          // never hidden inside the part it pulls on
-  const one = (to, d, len, w) => { const a = new T.Group(), rod = new T.Mesh(new T.CylinderGeometry(w, w, len * 0.72, 12), mat), head = new T.Mesh(new T.ConeGeometry(w * 3, len * 0.28, 16), mat); rod.position.y = -len * 0.64; head.position.y = -len * 0.14; a.add(rod, head); a.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(...vec.unit(d))); to.add(a); return a; };
-  const f = c.tip?.slice(0, 3) || [0, 0, 0], m = c.tip?.slice(3) || [0, 0, 0];
-  if (vec.norm(f) > 0) { const d = vec.unit(f); one(tip, d, R * 0.17, R * 0.005).position.set(...d.map((x) => x * R * 0.19)); }
-  const round = (to, d, r) => { const P = (a) => new T.Vector3(r * Math.cos(a), r * Math.sin(a), 0), tw = new T.Group(), end = new T.Mesh(new T.ConeGeometry(R * 0.015, R * 0.045, 16), mat); tw.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(Array.from({ length: 24 }, (_, i) => P(i / 23 * 4.4))), 48, R * 0.005, 10), mat), end);
-    end.position.copy(P(4.4 + 0.022 * R / r)); end.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), new T.Vector3(-Math.sin(4.45), Math.cos(4.45), 0)); tw.quaternion.setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3(...vec.unit(d))); to.add(tw); return tw; };
-  if (vec.norm(m) > 0) round(tip, m, R * 0.085);
-  if (s.res.spin) round(g, s.res.spin.ax, R * 0.16).position.set(...s.res.spin.o);
-  if (c.weight) s.h.bodies.forEach((b, i) => { if (i) { const l = R * 0.09 * Math.sqrt(b.kg / Math.max(...s.h.bodies.slice(1).map((x) => x.kg))), a = one(g, [0, 0, -1], l, R * 0.0035); a.position.set(...vec.add(s.C.at(s.res.P[i], b.com), [0, 0, -R * 0.13 - l])); } });
-  g.traverse((x) => { x.renderOrder = 50; }); tip.position.set(...s.tip); s.arrow = tip; s.arrowOff = addLayer(g);
 }

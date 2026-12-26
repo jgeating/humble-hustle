@@ -20,7 +20,7 @@ import { execFile, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { chromium } from 'playwright-core';
 
-const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;        // one group of checks: explain, modes, turn
+const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null;        // one group of checks: explain, modes, stress, turn
 const LIVE = process.argv.includes('--live') ? process.argv[process.argv.indexOf('--live') + 1] : null;
 function accessHeaders() {
   const kc = (a) => { try { return execFileSync('security', ['find-generic-password', '-s', 'humblehustle-lab-access', '-a', a, '-w'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
@@ -662,7 +662,37 @@ async function structuresAddsUp() {
     await page.evaluate(() => window.cadview.viewer.setJoint('Forearm', 30)); await page.waitForTimeout(100); check(/In this pose/.test((await read()).text), 'structures: any other pose is worked out too');
   });
 }
-const explainChecks = () => [modulesOpenAndClose(), thermalsPage(), presetViews(), presetMenu(), wiringView(), explainFramed(), explainPhone(), slowStart(), leavingRestores(), darkAndCut(), wrongPattern(), otherTab(), otherVersion(), solvedShape(), onePanel(), looksAndFrames(), structuresAddsUp()];
+// Stress: opens first when the study has it, true shape and held; one part alone; bending is a switch of its own; an unsolved part has no colour
+async function stressPage() {
+  for (const dark of [false, true]) {
+    const L = `stress${dark ? ' dark' : ''}`, ctx = await browser.newContext({ viewport: dark ? { width: 2560, height: 1300 } : { width: 1280, height: 720 }, colorScheme: dark ? 'dark' : 'light' }), page = await ctx.newPage(), errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (/^cadview|could not be opened|shader/i.test(m.text())) errs.push(m.text()); });
+    await page.goto(`http://127.0.0.1:${PORT}/index.html?src=examples/arm-stress.json&ui=full&mode=public`); await page.waitForFunction(() => window.cadview?.modules?.available().length); await page.evaluate(() => window.cadview.modules.open('structures')); await page.waitForTimeout(500);
+    const read = () => page.evaluate(() => { const q = (x) => [...document.querySelectorAll(x)]; return { page: document.querySelector('.cvm-pages [aria-pressed="true"]')?.textContent, say: document.querySelector('.cvm-say').innerText, note: document.querySelector('.cvm-panel .cvt-note')?.innerText || '', st: window.cadview.modules.state(), pins: q('.cv-pin').map((x) => x.innerText).join(), rows: q('.cvt-list button').length, bend: q('.cvm-check').find((x) => /bending/.test(x.innerText))?.innerText, wide: document.querySelector('.cvm-panel').scrollWidth <= document.querySelector('.cvm-panel').clientWidth + 1 }; });
+    // how many pixels of the picture are coloured at all (grey and faint ones are not)
+    const hue = async () => { const b = (await page.screenshot({ clip: { x: 20, y: 120, width: (dark ? 2560 : 1280) - 480, height: (dark ? 1300 : 720) - 260 } })).toString('base64'); return page.evaluate(async (b) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let k = 0; k < d.length; k += 4) if (Math.max(d[k], d[k + 1], d[k + 2]) - Math.min(d[k], d[k + 1], d[k + 2]) > 60) n++; return n; }, b); };
+    const a = await read(), h0 = await hue(); check(a.page === 'Stress' && /MPa/.test(a.say) && /tube is closest/.test(a.say) && a.rows === 2 && !a.st.bend && !a.st.run && h0 > 3000, `${L}: opens on the solved stress, held, in its true shape (${a.say.slice(0, 60)}; ${h0} coloured px)`);
+    check(/2026-01-02/.test(await page.locator('.cvm-foot').innerText()), `${L}: the foot gives the date of the stress solve`);
+    check(/other parts are not solved/.test(await page.locator('.cvm-panel').innerText()) && a.wide, `${L}: says what is not solved, and the panel is not cut off`);
+    // the tube's untrusted end, made to read high: the whole view gives the part and one reason, the part's own view all of it
+    const key = () => page.locator('.cvt-key').innerText(); await page.click('[data-part="tube"]'); await page.waitForTimeout(200); check(/The load is let in here\. Second sentence\./.test(await key()), `${L}: a part says in full why some spots are not to be trusted`); await page.click('.cvt-back'); await page.waitForTimeout(200); check(!/reads up to/.test(await key()) || /reads up to [\d.]+ MPa on the .+: ./.test(await key()), `${L}: a high number there never stands without its reason`);
+    check(/and over/.test(await page.locator('.cvt-ramp').innerText()), `${L}: opens with the colours spread over the ordinary stress, and says so`); await page.click('.cvm-panel [data-id="load"]'); check(!/and over/.test(await page.locator('.cvt-ramp').innerText()), `${L}: or up to the peak`);
+    // the bolt switch: the tube's root has 4 MPa of tightening
+    const num = (x) => parseFloat(x.say.match(/([\d.]+) of \d+ MPa/)[1]); await page.locator('.cvm-check', { hasText: 'Bolts' }).locator('input').click(); const b = await read(); check(num(b) < num(a), `${L}: without the bolts' tightening it is less (${num(a)} and ${num(b)} MPa)`);
+    await page.click('[data-part="beam"]'); await page.waitForTimeout(400); const c = await read(), only = await page.evaluate(() => window.cadview.viewer.items.filter((i) => i.on).map((i) => i.p.n).join()); check(c.st.part === 'beam' && only === 'Forearm: beam' && /tightening not included/.test(c.note), `${L}: one part alone, and what it leaves out (${only})`);
+    const px = () => page.screenshot({ clip: { x: 20, y: 120, width: (dark ? 2560 : 1280) - 480, height: (dark ? 1300 : 720) - 260 } }), still = await px(); await page.waitForTimeout(400); check(still.equals(await px()), `${L}: a held load stands still`);
+    await page.locator('.cvm-check', { hasText: 'bending' }).locator('input').click(); await page.waitForTimeout(300); const bent = await px(), d = await read(); check(!bent.equals(still) && /\d+ × larger/.test(d.bend), `${L}: bending is a switch of its own, with how much larger (${d.bend})`);
+    await page.locator('.cvm-panel [data-id="run"]').click(); await page.waitForTimeout(900); const m1 = await px(); await page.waitForTimeout(500); check(!m1.equals(await px()), `${L}: the load comes and goes`); await page.locator('.cvm-panel [data-id="still"]').click();
+    const spot = await page.evaluate(() => { const v = window.cadview.viewer, r = v.canvas.getBoundingClientRect(), s = v.toScreen(v.items.find((i) => i.p.n === 'Forearm: beam').center); return [s[0] + r.left, s[1] + r.top]; }); await page.mouse.click(...spot); await page.waitForTimeout(200); check(/MPa here/.test((await read()).pins), `${L}: a click reads the stress there`);
+    await page.click('.cvt-back'); await page.click('[data-part="plate"]'); await page.waitForTimeout(300); const e = await read(); check(e.st.whole === 'push' && /52 of 32 MPa/.test(e.say) && /margin of 1.25/.test(e.note) && /Fails/.test(e.say) && /older plate/.test(e.note) && /finer mesh/.test(e.note), `${L}: a load on the part by itself, with its verdict and the shape it was solved on (${e.say})`);
+    await page.selectOption('.cvt-load', 'c:side'); await page.waitForTimeout(300); const f = await read(); check(/not solved for this load/.test(f.say) && await hue() < 300, `${L}: under a load it was not solved for it has no colour and no number`);
+    await page.click('.cvt-back'); await page.click('[data-page="moves"]'); await page.waitForFunction(() => document.querySelector('.cvm-bars')); check((await read()).page === 'What moves', `${L}: the chart of the movement is the second page`);
+    await page.evaluate(() => { document.querySelector('[data-bar="tubes"]').click(); document.querySelector('[data-bar="forearm"]').click(); }); await page.click('[data-stress="beam"]'); await page.waitForFunction(() => document.querySelector('.cvt-back')); check((await read()).st.part === 'beam', `${L}: from a bar of the chart to the stress on its part`); await page.click('.cvt-back');
+    await page.click('[data-page="moves"]'); await page.waitForFunction(() => document.querySelector('.cvm-bars'));
+    await page.click('[data-page="stress"]'); await page.waitForFunction(() => document.querySelector('.cvt-list')); const was = await page.evaluate(() => window.cadview.viewer.items.filter((i) => i.on).length); await page.evaluate(() => window.cadview.modules.close()); const now = await page.evaluate(() => window.cadview.viewer.items.every((i) => i.on && !i.gh)); check(was > 3 && now, `${L}: closing puts everything back`);
+    check(!errs.length, `${L}: no errors (${errs.join('; ') || 'none'})`); await ctx.close();
+  }
+}
+const explainChecks = () => [stressPage(), modulesOpenAndClose(), thermalsPage(), presetViews(), presetMenu(), wiringView(), explainFramed(), explainPhone(), slowStart(), leavingRestores(), darkAndCut(), wrongPattern(), otherTab(), otherVersion(), solvedShape(), onePanel(), looksAndFrames(), structuresAddsUp()];
 async function modulesOpenAndClose() {
   await demo('modules', async (page) => {
     const S = () => page.evaluate(() => JSON.stringify(window.cadview.viewer.getState())), was = await S();
@@ -1039,6 +1069,7 @@ try {
     await run('live', { width: 1280, height: 800 }, LIVE, true, { headers: accessHeaders(), expect: up ? 'server' : 'browser' });
   } else if (ONLY === 'explain') await Promise.all(explainChecks());
   else if (ONLY === 'modes') await Promise.all([clips(), backLeaves(), reloadInMode(), restingPointer(), modesAreas(), modesOf(false), modesOf(true), modesMoving()]);
+  else if (ONLY === 'stress') await stressPage();
   else if (ONLY === 'turn') await turnsAboutModel();
   else {
   const solo = `http://127.0.0.1:${PORT}/index.html?src=examples/joint.cvz&ui=full&sketchpad=${DEAD}`;

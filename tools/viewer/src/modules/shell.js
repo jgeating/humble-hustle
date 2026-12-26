@@ -52,7 +52,7 @@ export function mountModules({ v, view, host, el, btn, source, sync, quietly, sa
       theme: () => (dark() ? 'dark' : 'light'), onTheme: (fn) => keep(v.on('theme', fn)), on: (ev, fn) => keep(v.on(ev, fn)),
       // the same as v's, taken out by themselves when the module closes
       addLayer: (o, opt) => keep(v.addLayer(o, opt)), onFrame: (fn) => keep(v.onFrame(fn)),
-      pins: (list) => pins.set(list), changedParts: (study) => changedParts(study.header), changed: () => onChange(), stage, kit: () => kit(context(m)), Arrows, Turn, heat, HEAT, fmt, LINES, icon, view, ground: (o) => ground(v.THREE, o),
+      pins: (list) => pins.set(list), changedParts: (study) => changedParts(study.header), changed: () => onChange(), again: (state) => open(m.id, state, true), about: provenance, stage, kit: () => kit(context(m)), Arrows, Turn, heat, HEAT, fmt, LINES, icon, view, ground: (o) => ground(v.THREE, o),
     };
   }
   // The parts a study was solved on that are no longer the same in this model, by the fingerprint of their shape (`h`, FORMAT.md):

@@ -67,3 +67,18 @@ def test_the_viewer_adds_up_the_same():
     got = json.loads(subprocess.run(["node", "--input-type=module", "-e", js], cwd=HERE.parent, capture_output=True, text=True, check=True).stdout)
     for c, g in zip(h["cases"], got):
         for est, t in zip(("stiff", "likely", "soft"), g): assert np.allclose(tool(h["bodies"], h["joints"], bars, h["tip"]["o"], c, est)["shift"], t, rtol=1e-9, atol=1e-12), (c["id"], est)
+
+
+def test_stress_skins_keep_their_numbers_and_refuse_what_would_mislead(tmp_path):
+    from arm_demo import demo_stress
+    from cadview.structures import add_skins, mises
+    s = read(demo_stress().save(tmp_path / "a.cvs")); q = s["skins"][0]; assert s["open"] == "down"
+    S = s.array(q["S"]) / 32767 * s.array(q["k"]); P = s.array(q["P"]); down = np.einsum("nlc,l->nc", S, [0, 0, -10, 0, 0, 0, 0, 0, 0])
+    I = np.pi / 4 * (20**4 - 18**4); assert mises(down).max() == pytest.approx(10 * (300 - 55) * 20 / I, rel=1e-3); assert P[mises(down).argmax(), 0] == pytest.approx(55)
+    assert mises([0, 0, 0, 1, 0, 0]) == pytest.approx(3**.5)
+    a = [[0, 0, 0], [1, 0, 0], [0, 1, 0], [0, 0, 1]]; T = np.array([[0, 2, 1], [0, 1, 3], [1, 2, 3], [0, 3, 2]])
+    good = {"n": "x", "bar": "forearm", "parts": ["*"], "P": a, "T": T, "S": np.zeros((4, 9, 6), int), "k": np.ones((9, 6)), "limit": 10, "checks": [{"case": "down", "sure": [5, 5]}]}
+    ok = lambda **kw: add_skins(read(s.encode()), [{**good, **kw}]); ok()
+    for why, kw in {"not closed": {"T": T[:3]}, "face inwards": {"T": T[:, ::-1]}, "no limit": {"limit": None}, "no check": {"checks": []}, "whole solve": {"checks": [{"case": "down", "sure": [5, 6]}]}, "how fair": {"pre": np.zeros((4, 6), int), "prek": np.ones(6)},
+                    "to be trusted": {"unsure": np.ones(4, int)}, "metal bar": {"bar": "elbow-gear"}, "status": {"whole": [{"case": "w", "n": "w", "vm": np.zeros(4, int), "a": 0, "b": 1, "status": "simulated"}]}}.items():
+        with pytest.raises(ValueError, match=why): ok(**kw)

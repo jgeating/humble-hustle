@@ -215,7 +215,23 @@ Header, beside the common fields:
 | `checks[]`, `mesh[]` | the sum against the whole solve; the same numbers on coarser and finer meshes |
 | `stress[]` | a bar's own strength result: `bar`, `n`, `say`, `status`, `shape`, and `file`, a `.cvz` with `results` (FORMAT.md): that stays the one stress system, opened by itself |
 
-Rules it keeps: a bar's size is its movement along the tool's total movement, so the bars add up to the sentence. Orange is a motor
+**Stress on the parts** (`skins`, optional; `stress.js`, `skins.js`, `loads.js`). With it the mode opens on a *Stress* page and the chart above is
+its second page, *What moves*. Each solved part brings its own surface with six stress components per point for the same nine unit loads,
+so any load and pose is a sum, and von Mises is taken after the sum (it cannot be added). `structures.add_skins(study, skins)` writes them,
+says what each field is, and refuses an open or inside-out surface, a missing limit and a sum more than 2 % off a whole solve.
+
+- `S`, `k` unit loads; `pre`, `prek`, `preSay` what is there with no load (bolts tightened) and how fair adding it is; `limit` or `mats`;
+  `unsure` points are hatched and left out of every peak; `label` the name shown. In the header, `open` is the load it opens on
+  and `margin` divides every yield into the limit the page judges by; a case's `stressSay` is a line shown with its stress.
+- `whole`: loads solved on that part by itself (contact opening, a stop hit): shown held, never scaled, with `status`, `verdict`, `shape`,
+  and `peak`, `at`, `peakNote` where a finer mesh knows better than this surface. A skin may have these and no `S`.
+- What it promises: it opens held and in the true shape. Bending drawn larger is a switch of its own with its factor, apart from the
+  joints' motion. A part without a skin is faint and called not solved, never coloured; so is a skin under a load it was not solved for.
+- Try it: `index.html?src=examples/arm-stress.json#module=structures` (`examples/arm_demo.py`, `demo_stress`). Check: `npm run check -- --only stress`.
+
+State of this page: `case`, `part`, `whole`, `run`, `bend`, `loose` (bolts left out), `scale` (`fine`, the start: spread over the ordinary stress, or a single hot spot would leave the rest one blue; `load`, `limit`), `pose`; `page: "moves"` for the other.
+
+Rules the chart keeps: a bar's size is its movement along the tool's total movement, so the bars add up to the sentence. Orange is a motor
 estimate, blue is solved metal; whiskers run from the stiff to the soft estimate. Free play is a range beside the chart, never a
 bar. Moving a joint by hand works out that pose. The factor is on the model.
 
