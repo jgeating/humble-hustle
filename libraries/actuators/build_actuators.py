@@ -182,6 +182,8 @@ def derive(r):
             d["W_at_rated"] = round((tr / km) ** 2, 1)
     if n and n > 1:
         merit.attach_actuator(r, d)   # Km, inertia at the output, figures of merit (2026-12-25)
+    elif not n:
+        merit.at_unknown_ratio(r, d)
     d["n_fields"] = sum(r.get(f) is not None for f in NUM_FIELDS) + len(r.get("specs_extra") or [])
     d["sourceability"] = sourceability(r)
     gear_class.attach(r, d)  # planetary 1 / 2+ stage, strain-wave, ... (owner 2026-12-16)
@@ -331,6 +333,8 @@ def build(check=False):
     for m in motors:
         merit.attach_motor(m)
     for m in motors:
+        if km_methods.settle(m):
+            merit.attach_motor(m)
         km_methods.attach(m, m.get("Km"))
         km_methods.check_mark(m)
     motor_est = motorlib.attach_estimates(motors)

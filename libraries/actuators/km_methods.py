@@ -9,8 +9,9 @@ All values are on the page's side. A way is worked out only when the sheet state
     flux     1.5 x pole pairs x flux linkage, per A peak
     kv       speed constant                             emf      line-to-line back-EMF constant
     kt       torque constant, current basis stated      noload   no-load speed at the rated voltage, when no Kv is printed
-    maker    the maker's own Km
-Agree = within 10 % of each other: the largest such group wins, on a tie the one holding the Km shown.
+    maker    the maker's own Km                              listed   the Km shown, when none of the others gives it
+Agree = within 10 % of each other: the largest such group wins, on a tie the one holding the Km shown. {"why": ...} = nothing on file to work it out from.
+A maker's Km that is its torque constant over the root of the resistance is under another definition: also "open".
 noload reads high when the drive or the test voltage limits the speed, so above the others it is "open", not "off".
 load ways (peak and rated torque over current) carry gear loss, drag and saturation: they belong below the rest, so they never count
 as agreeing; more than 10 % above means the current is on another basis than filed ("load_high").
@@ -26,7 +27,6 @@ import field_weakening
 import merit
 
 NEAR, SAME = 0.10, 0.005
-LABEL = {"flux": "flux linkage", "kv": "speed constant", "emf": "back-EMF", "kt": "torque constant", "noload": "no-load speed", "maker": "maker's own Km"}
 OWN = ("motor_constant_Km", "Km_motor_constant", "motor_constant_20C", "Km_published_20C")
 RMS, PEAK = re.compile(r"^(A?rms)\b", re.I), re.compile(r"^(peak|peak_phase)\b", re.I)
 
@@ -41,6 +41,8 @@ def ways(r):
     """{way: Km at the motor} and {load way: Km at the motor}."""
     R, n, v, load = merit.r_ll(r), r.get("ratio") or 1, {}, {}
     own = [e["value"] for e in merit._extra(r, *OWN) if "W" in str(e.get("unit"))]
+    if not own:   # printed squared
+        own = [math.sqrt(e["value"]) for e in merit._extra(r, "motor_constant_squared") if e["value"] > 0]
     if own:
         v["maker"] = own[0]
     if not R:
@@ -70,23 +72,25 @@ def ways(r):
     return v, load
 
 
-def attach(r, km):
-    r.pop("km_ways", None)
-    d = r["derived"]
-    if not km or merit.doubted(r):
-        return
+def other_convention(r, own):
+    """The maker's Km is its printed torque constant over the root of the resistance, whatever the ampere: another definition, not another
+    measurement (CubeMars, 2026-12-26)."""
+    R = r.get("R_ohm")
     n = (r.get("ratio") or 1) if r.get("kind") != "motor" else 1
-    v, load = ways(r)
-    v, load = {k: x * n for k, x in v.items()}, {k: x * n for k, x in load.items()}
-    if not v:
-        return
+    return bool(R) and any(kt and abs(kt / math.sqrt(R) / own - 1) < 0.02 for kt in (r.get("Kt_motor_NmA"), r.get("Kt_catalog_NmA"), (r.get("Kt_out_NmA") or 0) / n))
+
+
+def count(v, load, km, restated=False):
+    """The km_ways record for these ways (all on one side) and the Km shown. restated: the maker's Km is under another definition."""
     near = lambda a, b: abs(a - b) <= NEAR * min(a, b)   # noqa: E731
-    solid = {k: x for k, x in v.items() if k != "noload"} or v
+    if not any(near(x, km) for x in v.values()):   # the Km shown comes from none of them: it stands beside them, never behind their mark
+        v = {**v, "listed": km}
+    solid = {k: x for k, x in v.items() if k != "noload" and not (k == "maker" and restated)} or v
     groups = [[k for k, x in v.items() if near(x, c)] for c in solid.values()]
     best = max(groups, key=lambda g: (len(g), min(abs(v[k] - km) for k in g) <= NEAR * km))
     mid = sorted(v[k] for k in best)[len(best) // 2]
     rest = [k for k in v if k not in best]
-    opened = [k for k in rest if k == "noload" and v[k] > mid]
+    opened = [k for k in rest if k == "noload" and v[k] > mid or k == "maker" and restated]
     off = [k for k in rest if k not in opened]
     agree = best if len(best) > 1 else []
     if len(best) == 1 and off:   # two or more ways and no two agree: all of them are in dispute
@@ -95,32 +99,79 @@ def attach(r, km):
     for x in sorted(v[k] for k in agree):
         if not distinct or x / distinct[-1] - 1 > SAME:
             distinct.append(x)
-    w = {"v": {k: merit._sig(x) for k, x in v.items()}, "agree": agree, "off": off, "open": opened, "ind": len(distinct)}
+    w = {"v": {k: float(f"{x:.4g}") for k, x in v.items()}, "agree": agree, "off": off, "open": opened, "ind": len(distinct)}
     if load:
-        w["load"] = {k: merit._sig(x) for k, x in load.items()}
+        w["load"] = {k: float(f"{x:.4g}") for k, x in load.items()}
         w["load_high"] = [k for k, x in load.items() if x > (1 + NEAR) * mid]
-    r["km_ways"] = {k: x for k, x in w.items() if x or k == "v"}
-    d["km_agree"] = len(agree)
-    if off:
-        d["km_off"] = len(off)
+    return {k: x for k, x in w.items() if x or k == "v"}
+
+
+def put(r, w):
+    d, r["km_ways"] = r["derived"], w
+    if "why" not in w:
+        d["km_agree"] = len(w.get("agree") or [])
+        if w.get("off"):
+            d["km_off"] = len(w["off"])
+
+
+def attach(r, km):
+    """Every record with a Km gets km_ways; with nothing to work it out from, {"why": reason} instead of the ways."""
+    r.pop("km_ways", None)
+    d = r["derived"]
+    d.pop("km_agree", None), d.pop("km_off", None)
+    if not km:
+        return
+    kt_only = merit.doubt_only_kt(r)
+    if merit.doubted(r) and not kt_only:
+        return put(r, {"why": "its own record doubts the resistance or a constant"})
+    n = (r.get("ratio") or 1) if r.get("kind") != "motor" else 1
+    v, load = ways(r)
+    if kt_only:
+        v.pop("kt", None)
+        load = {}
+    if not v:
+        return put(r, {"why": "no resistance is on file" if not r.get("R_ohm") else "no constant with a stated current is on file"})
+    put(r, count({k: x * n for k, x in v.items()}, {k: x * n for k, x in load.items()}, km, "maker" in v and other_convention(r, v["maker"])))
+
+
+def settle(m):
+    """A motor's Km that none of its own published numbers gives (the motor base worked nine out from a torque constant whose current is
+    not stated) gives way to the one they do give. Returns True when it changed; the figures of merit are then worked out again."""
+    v = ways(m)[0] if m.get("Km") and not merit.doubted(m) else {}
+    v.pop("noload", None)
+    if not v or any(abs(x - m["Km"]) <= NEAR * min(x, m["Km"]) for x in v.values()):
+        return False
+    km, how = merit.km_motor(m)
+    if how == "maker's own figure" and "kv" in v and other_convention(m, v["maker"]):
+        km, how = v["kv"], "speed constant and resistance"
+    if not km:
+        return False
+    m.setdefault("superseded", []).append({"field": "Km", "was": m["Km"], "by": "worked out again", "ref": "km_methods.settle"})
+    m["Km"], m["derived"]["Km_how"] = merit._sig(km), how
+    if m.get("mass_g"):
+        m["derived"]["Km_per_kg"] = round(km / (m["mass_g"] / 1000), 3)
+    if m.get("T_rated_Nm"):
+        m["derived"]["W_at_rated"] = round((m["T_rated_Nm"] / km) ** 2, 2)
+    return True
 
 
 def check_mark(m):
-    """The motor page's "Km check" mark, from the count, when two ways or more exist (the motor base's own mark covers the rest)."""
-    w = m.get("km_ways")
-    if not w or len(w["v"]) - len(w.get("open") or []) < 2:
-        return
-    a, o = w.get("agree") or [], w.get("off") or []
-    st, cls = (f"{len(a)} ways agree", "good") if a and not o else (f"{len(a)} agree, {len(o)} off", "warn") if a else ("ways disagree", "bad")
-    m["km_check"] = {"status": st, "cls": cls, "badge": ""}
+    """The motor page's "Km" mark, from the count alone (the motor base's own marks used other words and a wider limit)."""
     m["flags"] = [f for f in m["flags"] if not f.startswith("Km check:")]
+    w = m.get("km_ways")
+    a, o = (w or {}).get("agree") or [], (w or {}).get("off") or []
+    st, cls = (("", "") if not w else ("not checked", "") if "why" in w else (f"{len(a)} agree, {len(o)} off", "warn") if a and o else
+               ("ways disagree", "bad") if o else (f"{len(a)} ways agree", "good") if a and w["ind"] > 1 else
+               ("ways give the same number", "") if a else ("one way only", ""))
+    m["km_check"] = {"status": st or None, "cls": cls}
 
 
 def summary(rows, km):
     """Counts for meta and the dashboard: how many rows with a Km rest on one way, on agreeing ways, or on ways that disagree.
     not_counted: the Km is on file but the numbers to work it out again are not, or its own record doubts them."""
     have = [r for r in rows if km(r)]
-    a = [((r.get("derived") or {}).get("km_agree"), (r.get("derived") or {}).get("km_off") or 0, r) for r in have]
+    unit = lambda r: "why" not in (r.get("km_ways") or {"why": 1})   # noqa: E731
+    a = [((r.get("derived") or {}).get("km_agree") if unit(r) else None, (r.get("derived") or {}).get("km_off") or 0, r) for r in have]
     out = {"with_km": len(have), "r_assumed_LL": sum(r.get("R_basis_how") == "assumed" for r in rows),
            "km_on_assumed_LL": sum(r.get("R_basis_how") == "assumed" for r in have),
            "agree_2_or_more": sum((x or 0) >= 2 for x, _, _ in a), "agree_3_or_more": sum((x or 0) >= 3 for x, _, _ in a),

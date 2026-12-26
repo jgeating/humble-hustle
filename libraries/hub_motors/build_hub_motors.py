@@ -15,6 +15,8 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 from common import records as rec, coverage as cov, pipeline as pl, searchlog  # noqa: E402
+sys.path.append(os.path.join(os.path.dirname(HERE), "actuators"))
+import km_methods  # noqa: E402  (how many ways lead to Km, one count for every motor library)
 
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))  # libraries/<lib> -> repository root
 FX = {"USD": 1.0, "CNY": 1 / 7.2, "RMB": 1 / 7.2, "EUR": 1.08, "GBP": 1.27, "JPY": 1 / 150, "INR": 1 / 84, "SEK": 1 / 10.5, "CHF": 1.15, "NZD": 0.54}
@@ -81,11 +83,26 @@ def motor_constant(r):
     return None, None
 
 
+def km_ways(r, km):
+    """Every separate way to the Km at the wheel and how many agree, counted as for motors and joints (actuators/km_methods.py)."""
+    bad = {f.split(":", 1)[1] for f in r["flags"] if f.startswith(("implausible:", "conflict:", "doubt:"))}
+    root, v, load = math.sqrt(r["R_ll_mohm"] / 1000), {}, {}
+    if r.get("KV") and "KV" not in bad:
+        v["kv"] = 9.55 / r["KV"] / root
+    if r.get("Kt_Nm_A") and r.get("Kt_basis") and "Kt_Nm_A" not in bad:
+        v["kt"] = r["Kt_Nm_A"] / (root * {"dc": 1, "peak": math.sqrt(.75), "rms": math.sqrt(1.5)}[r["Kt_basis"]])
+    if r.get("rpm_noload") and r.get("V_nom") and not r.get("KV"):
+        v["noload"] = 9.55 * r["V_nom"] / r["rpm_noload"] / root
+    return km_methods.count(v, load, km)
+
+
 def derive(r):
     """Figures of merit for the charts (never entered by a drop)."""
     d = {}
     km, how = motor_constant(r)
     if km:
+        r["km_ways"] = w = km_ways(r, km)
+        d["km_agree"], d["km_off"] = len(w.get("agree") or []), len(w.get("off") or [])
         d.update(Km=round(km, 3), Km_from=how, heat_10Nm_W=round((10 / km) ** 2, 1))
         if r.get("mass_kg"):
             d["Km_per_kg"] = round(km / r["mass_kg"], 3)

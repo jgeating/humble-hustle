@@ -16,12 +16,12 @@ SCATTER = ("scatter.js", "scatter.css", "gallery.js", "gallery.css", "mobile.css
 def targets():
     """Every <lib>/explorer page that loads scatter.js gets the whole viewer; the actuator page (explorer/, its own
     app) gets the phone layer only."""
-    out = {"explorer": ("mobile.css", "mobile.js", "linked.js", "role.js", "limits.js")}
+    out = {"explorer": ("mobile.css", "mobile.js", "linked.js", "role.js", "limits.js", "kmways.js")}
     out["vendors"] = out["shops"] = ("role.js",)   # their own pages, the same role switch
     for d in sorted(os.listdir(BENCH)):
         page = os.path.join(BENCH, d, "explorer", "index.html")
         if os.path.exists(page) and "scatter.js" in open(page, encoding="utf-8").read():
-            out[d + "/explorer"] = SCATTER
+            out[d + "/explorer"] = SCATTER + (("kmways.js",) if d == "hub_motors" else ())   # the ways to a motor constant
     return out
 
 

@@ -191,7 +191,7 @@ def library(cfg: dict) -> dict:
         "priced": sum(bool(levels.has_price(lib, r)) for r in rows),
         "price_pct": pct(sum(levels.has_price(lib, r) for r in rows)),
         "missing": missing.most_common(6), "pictured": pictured,
-        "metrics": metrics.metrics(lib, rows, th), "km_methods": meta.get("km_methods") if lib == "actuators" else am.get("km_methods_motors") if lib == "motors" else None,
+        "metrics": (m := metrics.metrics(lib, rows, th)) and m + [["checked", sum(chk)]], "km_methods": meta.get("km_methods") if lib == "actuators" else am.get("km_methods_motors") if lib == "motors" else None,
         "flagged": flagged, "flags": dict(flags),
         "drops": len(meta.get("drops", [])), "by_agent": dict(by_agent), "open_leads": open_leads,
         "timeline": {k: dict(v) for k, v in sorted(timeline.items())},

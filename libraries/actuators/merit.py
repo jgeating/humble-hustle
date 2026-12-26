@@ -21,6 +21,8 @@ import field_weakening
 RPM = 60 / (2 * math.pi)
 DOUBT = re.compile(r"^(doubt|conflict):\s*(R_ohm|R_basis|Kv_rpm_per_V|Kt(_motor|_out)?(_NmA|_basis|_current_basis)?|Km)\b(?! of winding)")
 J_DOUBT = re.compile(r"^(doubt|conflict)[:_ ]*J_", re.I)
+TERMINAL = re.compile(r"terminal[ _]resistance", re.I)
+EMF_KEYS = ("back_emf_line_line_20C", "line_line_back_emf_constant", "motor_line_back_emf")
 KM_KEYS = ("motor_constant_Km", "Km_motor_constant")
 J_KEYS = ("motor_side_actuator_inertia_without_brake", "assembled_inertia_motor_side", "assembled_inertia_at_input", "inertia_at_motor")
 J_UNIT = {"kg·m²": 1, "kg·cm²": 1e-4, "kg*cm2": 1e-4, "kg cm²": 1e-4, "g·cm²": 1e-7, "g cm²": 1e-7, "kg·mm²": 1e-6}
@@ -37,15 +39,19 @@ def _extra(r, *keys):
 def default_basis(r):
     """No stated basis: line to line, marked as assumed (owner, 2026-12-26). Run once, after the drops are merged."""
     if r.get("R_ohm") and r.get("R_basis") not in ("LL", "phase"):
-        r["R_basis"], r["R_basis_how"] = "LL", "assumed"
+        said = str(r.get("R_basis")) + " ".join(str(f) for f in r.get("flags") or []) + " ".join(str(e.get("key")) for e in r.get("specs_extra") or [])
+        r["R_basis"], r["R_basis_how"] = "LL", "terminal" if TERMINAL.search(said) else "assumed"   # between the two terminals: the sheet does say it
 
 
 def back_emf(r):
     """Line-to-line back-EMF constant in V peak per rad/s, or None."""
-    for e in _extra(r, "back_emf_line_line_20C", "line_line_back_emf_constant"):
+    for e in _extra(r, *EMF_KEYS):
         if "RMS" in str(e.get("unit")).upper():
             return e["value"] * math.sqrt(2) / 1000 * RPM
-    return None
+    for e in _extra(r, "motor_back_emf", "back_emf_constant_24V", "back_emf_constant_as_printed"):   # peak volts stated: Spinea; MyActuator by its note
+        if "peak" in str(e.get("unit")).lower() or "peak volts line to line" in str(e.get("basis")):
+            return e["value"] / 1000 * RPM
+    return r["Ke_Vpk_krpm"] / 1000 * RPM if r.get("Ke_Vpk_krpm") else None
 
 
 def kv_at_motor(r):
@@ -125,6 +131,22 @@ def j_motor(r):
     if r.get("J_out_kgm2") and r.get("ratio"):
         return r["J_out_kgm2"] / r["ratio"] ** 2, "output inertia over the ratio squared"
     return None, None
+
+
+def doubt_only_kt(r):
+    """The doubts are about the torque constant alone: the resistance, speed constant, back-EMF and the maker's own Km still stand."""
+    f = [str(x) for x in r.get("flags") or [] if DOUBT.match(str(x)) and not _harmless(str(x))]
+    return bool(f) and all(re.match(r"^(doubt|conflict):\s*Kt", x) for x in f)
+
+
+def at_unknown_ratio(r, d):
+    """A brushed servo with its output torque constant and resistance: Km at the output needs no ratio."""
+    if not r.get("ratio") and r.get("Kt_out_NmA") and r_ll(r) and field_weakening.brushed(r) and not doubted(r):
+        km = r["Kt_out_NmA"] / math.sqrt(r_ll(r))
+        d["Km_out"], d["Km_how"] = _sig(km), "torque constant and resistance of a brushed motor" + (ASSUMED if r.get("R_basis_how") == "assumed" else "")
+        if r.get("T_rated_Nm"):
+            d["W_at_rated"] = round((r["T_rated_Nm"] / km) ** 2, 1)
+        figures(d, km, r.get("mass_g"), r.get("OD_mm"), None)
 
 
 def doubted(r):

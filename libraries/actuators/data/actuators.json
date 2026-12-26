@@ -268417,9 +268417,9 @@
 "n_est": 359,
 "fits": {
 "Radial Frameless Inrunner": {
-"a": -12.025933729582322,
-"b": 1.8333064985380285,
-"c": 0.7530813989953631,
+"a": -12.025478486107831,
+"b": 1.8329570660013332,
+"c": 0.7533820401379534,
 "rms_pct": 34,
 "n": 779
 },
@@ -268438,9 +268438,9 @@
 "n": 90
 },
 "Radial Frameless Outrunner": {
-"a": -12.838465654834025,
-"b": 2.0241667366452347,
-"c": 0.7101685319566833,
+"a": -12.83803700610513,
+"b": 2.0247715980768084,
+"c": 0.7094582812754009,
 "rms_pct": 40,
 "n": 201
 },
@@ -268452,9 +268452,9 @@
 "n": 191
 },
 "Radial Housed Outrunner": {
-"a": -13.48542086211008,
-"b": 2.0441939881319695,
-"c": 0.8663351960556042,
+"a": -13.48627832111275,
+"b": 2.0477791487482886,
+"c": 0.8624655500423912,
 "rms_pct": 25,
 "n": 169
 },
@@ -268475,41 +268475,41 @@
 "drawing": 298
 },
 "km_methods": {
-"with_km": 2063,
-"r_assumed_LL": 101,
-"km_on_assumed_LL": 42,
-"agree_2_or_more": 79,
+"with_km": 2065,
+"r_assumed_LL": 65,
+"km_on_assumed_LL": 12,
+"agree_2_or_more": 140,
 "agree_3_or_more": 18,
-"independent_2_or_more": 32,
-"one_way_only": 1889,
+"independent_2_or_more": 91,
+"one_way_only": 1798,
 "not_counted": 0,
-"disagree": 95,
-"disagree_and_none_agree": 95,
+"disagree": 127,
+"disagree_and_none_agree": 127,
 "off_by_way": {
-"maker": 7,
-"kv": 7,
-"emf": 84,
-"kt": 88,
+"maker": 3,
+"kv": 3,
+"emf": 120,
+"kt": 124,
 "noload": 4
 },
-"load_high": 26
+"load_high": 27
 },
 "km_methods_motors": {
 "with_km": 1549,
 "r_assumed_LL": 3,
 "km_on_assumed_LL": 1,
-"agree_2_or_more": 552,
+"agree_2_or_more": 587,
 "agree_3_or_more": 43,
 "independent_2_or_more": 226,
-"one_way_only": 705,
-"not_counted": 208,
-"disagree": 84,
-"disagree_and_none_agree": 84,
+"one_way_only": 714,
+"not_counted": 180,
+"disagree": 68,
+"disagree_and_none_agree": 68,
 "off_by_way": {
-"kv": 31,
-"kt": 66,
-"maker": 63,
+"kv": 17,
+"kt": 64,
 "emf": 7,
+"maker": 47,
 "noload": 1
 },
 "load_high": 11
@@ -268672,10 +268672,10 @@
 {
 "space": "completeness",
 "what": "missing fields on rows already in the base (`data/registry.json` \"missing\")",
-"nights": 22,
-"last": "2026-12-25",
+"nights": 23,
+"last": "2026-12-26",
 "records": 1515,
-"fields": 35445,
+"fields": 35463,
 "status": "searched"
 },
 {
@@ -285713,6 +285713,16 @@
 "why_not_ingested": "the files do not say which eRob80 version was tested"
 }
 ]
+},
+{
+"drop": "claude_n_zzzzz-km-ways_20261226",
+"kind": "records",
+"path": "libraries/actuators/drops/claude/claude_n_zzzzz-km-ways_20261226.json",
+"n": 18,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-26",
+"blocked": [],
+"leads": []
 }
 ],
 "progress": {
@@ -285731,8 +285741,8 @@
 },
 "deep": {
 "human": 1967,
-"none": 2527,
-"done": 2063
+"none": 2525,
+"done": 2065
 },
 "cad": {
 "todo": 4855,
@@ -507881,8 +507891,7 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0,
-"km_off": 2
+"km_agree": 0
 },
 "tier": "T4",
 "links": {
@@ -507929,9 +507938,8 @@
 "maker": 2.4,
 "kv": 1.831
 },
-"off": [
-"maker",
-"kv"
+"open": [
+"maker"
 ]
 },
 "est": {
@@ -508481,8 +508489,7 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": true,
-"km_agree": 0,
-"km_off": 2
+"km_agree": 0
 },
 "tier": "T5",
 "agree": [],
@@ -508526,9 +508533,8 @@
 "maker": 2.4,
 "kv": 1.942
 },
-"off": [
-"maker",
-"kv"
+"open": [
+"maker"
 ]
 },
 "est": {
@@ -510472,8 +510478,7 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": true,
-"km_agree": 0,
-"km_off": 2
+"km_agree": 0
 },
 "tier": "T5",
 "agree": [],
@@ -510517,9 +510522,8 @@
 "maker": 4.05,
 "kv": 3.244
 },
-"off": [
-"maker",
-"kv"
+"open": [
+"maker"
 ]
 },
 "est": {
@@ -513524,8 +513528,7 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0,
-"km_off": 2
+"km_agree": 0
 },
 "tier": "T5",
 "agree": [],
@@ -513577,9 +513580,8 @@
 "maker": 18.56,
 "kv": 16.29
 },
-"off": [
-"maker",
-"kv"
+"open": [
+"maker"
 ]
 },
 "est": {
@@ -738616,6 +738618,10 @@
 "class_basis": "gear: spur",
 "derived": {
 "Trated_per_kg": 7.14,
+"Km_out": 0.2637,
+"Km_how": "torque constant and resistance of a brushed motor (the sheet does not say how it is measured; read as line to line)",
+"W_at_rated": 0.3,
+"Km_per_kg": 12.8,
 "n_fields": 50,
 "sourceability": 3,
 "class": "spur",
@@ -738624,7 +738630,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": true,
-"fw": false
+"fw": false,
+"km_agree": 0
 },
 "tier": "T5",
 "links": {
@@ -738657,6 +738664,18 @@
 "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
 "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3606-c001/main/",
 "how": "brushed motor"
+},
+"km_ways": {
+"v": {
+"kt": 0.2637,
+"noload": 0.3085
+},
+"open": [
+"noload"
+],
+"load": {
+"rated": 0.2512
+}
 },
 "est": {},
 "photos": [
@@ -738697,8 +738716,8 @@
 {
 "k": "deep",
 "label": "Km",
-"state": "none",
-"note": "Torque constant and resistance are known, but the sheet doesn't say which current the torque constant is per."
+"state": "done",
+"note": "Km from the torque constant and resistance of a brushed motor (the sheet does not say how it is measured; read as line to line)."
 },
 {
 "k": "cad",
@@ -759093,7 +759112,7 @@
 "price_date": "2026-12-03",
 "buy": "cc_direct",
 "qty": 1,
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -759975,7 +759994,7 @@
 "price_date": "2026-12-03",
 "buy": "cc_direct",
 "qty": 1,
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -759983,6 +760002,10 @@
 "class_basis": "gear: spur",
 "derived": {
 "Trated_per_kg": 10.9,
+"Km_out": 0.8869,
+"Km_how": "torque constant and resistance of a brushed motor",
+"W_at_rated": 4.9,
+"Km_per_kg": 4.927,
 "n_fields": 49,
 "sourceability": 3,
 "class": "spur",
@@ -759991,7 +760014,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": true,
-"fw": false
+"fw": false,
+"km_agree": 0
 },
 "tier": "T5",
 "links": {
@@ -760024,6 +760048,21 @@
 "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
 "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sm-60cl-c001/main/",
 "how": "brushed motor"
+},
+"km_ways": {
+"v": {
+"kt": 0.8869,
+"noload": 1.851
+},
+"open": [
+"noload"
+],
+"load": {
+"rated": 1.386
+},
+"load_high": [
+"rated"
+]
 },
 "est": {},
 "photos": [
@@ -760064,8 +760103,8 @@
 {
 "k": "deep",
 "label": "Km",
-"state": "none",
-"note": "Torque constant and resistance are known, but the sheet doesn't say which current the torque constant is per."
+"state": "done",
+"note": "Km from the torque constant and resistance of a brushed motor."
 },
 {
 "k": "cad",
@@ -771399,13 +771438,13 @@
 "I_peak_A": 2.0,
 "I_basis": "dc",
 "brake": false,
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "class_basis": "gear: spur",
 "derived": {
 "Trated_per_kg": 11.59,
 "Km_motor_side": 0.001438,
 "Km_out": 0.4962,
-"Km_how": "torque constant and resistance of a brushed motor (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "torque constant and resistance of a brushed motor",
 "W_at_rated": 1.7,
 "Km_per_kg": 9.022,
 "n_fields": 74,
@@ -771558,7 +771597,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the torque constant and resistance of a brushed motor (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the torque constant and resistance of a brushed motor."
 },
 {
 "k": "cad",
@@ -773740,7 +773779,7 @@
 }
 ],
 "buy": "cc_direct",
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -777422,7 +777461,7 @@
 "price_orig": 25,
 "price_currency_orig": "USD",
 "qty": 1,
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -802187,7 +802226,7 @@
 "brake": false,
 "I_peak_A": 2.4,
 "I_basis": "dc",
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "class_basis": "gear: spur",
 "derived": {
 "Tpk_per_kg": 65.81,
@@ -833043,6 +833082,12 @@
 "accessed": "2026-12-08",
 "note": "Gasgoo corporate registry: USCC 914401010701766181",
 "drop": "20261208_gemini_ans7008_leads_inertia_spaces"
+},
+{
+"url": "https://www.sssk.co.jp/wp-content/uploads/2022/10/CJU-CN.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -833113,6 +833158,13 @@
 "value": "reflected_rotor_at_output_N2_J_rotor",
 "basis": "Scales as N² across 80/100 ratios (CJU32 row repeats CJU25 inertia verbatim in CJU-CN.pdf)",
 "src": 0
+},
+{
+"key": "line_line_back_emf_constant",
+"value": 6.32,
+"unit": "Vrms/krpm",
+"basis": "printed in Vrms per krpm; line to line by the supply: at the printed top speed it needs 44 V peak of the 48 V, and as one phase it would need 77 V",
+"src": 2
 }
 ],
 "flags": [
@@ -833122,7 +833174,8 @@
 "notes": "Guangzhou Accuglen CJU-CN.pdf p.2: 48 VDC EtherCAT hollow-shaft harmonic joint, dual 25-bit BiSS-C encoders, ±8\" accuracy, ±2\" repeatability, start/stop T_peak_Nm=25.3 Nm, average load torque limit=12.9 Nm (= Kt_out*I_rated).",
 "id": "guangzhou_accuglen_cju17a",
 "drops": [
-"20261208_gemini_ans7008_leads_inertia_spaces"
+"20261208_gemini_ans7008_leads_inertia_spaces",
+"claude_n_zzzzz-km-ways_20261226"
 ],
 "motor_ref": {
 "motor_id": null,
@@ -833143,7 +833196,7 @@
 "FoM2": 3.91,
 "KmJ": 6.879,
 "FoM3": 117.3,
-"n_fields": 26,
+"n_fields": 27,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": true,
@@ -833151,7 +833204,8 @@
 "hollow": true,
 "bore_any_mm": 7.0,
 "enc2": true,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -833173,8 +833227,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 6.51,
 "kt": 1.759
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 1.094
 }
@@ -833185,7 +833244,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -833290,6 +833349,12 @@
 "accessed": "2026-12-08",
 "note": "Gasgoo corporate registry: USCC 914401010701766181",
 "drop": "20261208_gemini_ans7008_leads_inertia_spaces"
+},
+{
+"url": "https://www.sssk.co.jp/wp-content/uploads/2022/10/CJU-CN.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -833360,6 +833425,13 @@
 "value": "reflected_rotor_at_output_N2_J_rotor",
 "basis": "Scales as N² across 80/100 ratios (CJU32 row repeats CJU25 inertia verbatim in CJU-CN.pdf)",
 "src": 0
+},
+{
+"key": "line_line_back_emf_constant",
+"value": 6.32,
+"unit": "Vrms/krpm",
+"basis": "printed in Vrms per krpm; line to line by the supply: at the printed top speed it needs 44 V peak of the 48 V, and as one phase it would need 77 V",
+"src": 2
 }
 ],
 "flags": [
@@ -833369,7 +833441,8 @@
 "notes": "Guangzhou Accuglen CJU-CN.pdf p.2: 48 VDC EtherCAT hollow-shaft harmonic joint, dual 25-bit BiSS-C encoders, ±8\" accuracy, ±2\" repeatability, start/stop T_peak_Nm=27.5 Nm, average load torque limit=11.9 Nm (= Kt_out*I_rated).",
 "id": "guangzhou_accuglen_cju14a",
 "drops": [
-"20261208_gemini_ans7008_leads_inertia_spaces"
+"20261208_gemini_ans7008_leads_inertia_spaces",
+"claude_n_zzzzz-km-ways_20261226"
 ],
 "motor_ref": {
 "motor_id": null,
@@ -833390,7 +833463,7 @@
 "FoM2": 7.04,
 "KmJ": 11.4,
 "FoM3": 196.7,
-"n_fields": 26,
+"n_fields": 27,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": true,
@@ -833398,7 +833471,8 @@
 "hollow": true,
 "bore_any_mm": 7.0,
 "enc2": true,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -833420,8 +833494,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 6.51,
 "kt": 1.619
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 1.189
 }
@@ -833432,7 +833511,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -833537,6 +833616,12 @@
 "accessed": "2026-12-08",
 "note": "Gasgoo corporate registry: USCC 914401010701766181",
 "drop": "20261208_gemini_ans7008_leads_inertia_spaces"
+},
+{
+"url": "https://www.sssk.co.jp/wp-content/uploads/2022/10/CJU-CN.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -833607,6 +833692,13 @@
 "value": "reflected_rotor_at_output_N2_J_rotor",
 "basis": "Scales as N² across 80/100 ratios (CJU32 row repeats CJU25 inertia verbatim in CJU-CN.pdf)",
 "src": 0
+},
+{
+"key": "line_line_back_emf_constant",
+"value": 6.32,
+"unit": "Vrms/krpm",
+"basis": "printed in Vrms per krpm; line to line by the supply: at the printed top speed it needs 45 V peak of the 48 V, and as one phase it would need 77 V",
+"src": 2
 }
 ],
 "flags": [
@@ -833616,7 +833708,8 @@
 "notes": "Guangzhou Accuglen CJU-CN.pdf p.2: 48 VDC EtherCAT hollow-shaft harmonic joint, dual 25-bit BiSS-C encoders, ±8\" accuracy, ±2\" repeatability, start/stop T_peak_Nm=30.1 Nm, average load torque limit=11.9 Nm (= Kt_out*I_rated).",
 "id": "guangzhou_accuglen_cju14b",
 "drops": [
-"20261208_gemini_ans7008_leads_inertia_spaces"
+"20261208_gemini_ans7008_leads_inertia_spaces",
+"claude_n_zzzzz-km-ways_20261226"
 ],
 "motor_ref": {
 "motor_id": null,
@@ -833637,7 +833730,7 @@
 "FoM2": 5.224,
 "KmJ": 8.458,
 "FoM3": 146.0,
-"n_fields": 26,
+"n_fields": 27,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": true,
@@ -833645,7 +833738,8 @@
 "hollow": true,
 "bore_any_mm": 7.0,
 "enc2": true,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -833667,8 +833761,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 8.138,
 "kt": 1.619
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 1.302
 }
@@ -833679,7 +833778,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -833784,6 +833883,12 @@
 "accessed": "2026-12-08",
 "note": "Gasgoo corporate registry: USCC 914401010701766181",
 "drop": "20261208_gemini_ans7008_leads_inertia_spaces"
+},
+{
+"url": "https://www.sssk.co.jp/wp-content/uploads/2022/10/CJU-CN.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -833854,6 +833959,13 @@
 "value": "reflected_rotor_at_output_N2_J_rotor",
 "basis": "Scales as N² across 80/100 ratios (CJU32 row repeats CJU25 inertia verbatim in CJU-CN.pdf)",
 "src": 0
+},
+{
+"key": "line_line_back_emf_constant",
+"value": 6.32,
+"unit": "Vrms/krpm",
+"basis": "printed in Vrms per krpm; line to line by the supply: at the printed top speed it needs 45 V peak of the 48 V, and as one phase it would need 77 V",
+"src": 2
 }
 ],
 "flags": [
@@ -833863,7 +833975,8 @@
 "notes": "Guangzhou Accuglen CJU-CN.pdf p.2: 48 VDC EtherCAT hollow-shaft harmonic joint, dual 25-bit BiSS-C encoders, ±8\" accuracy, ±2\" repeatability, start/stop T_peak_Nm=31.6 Nm, average load torque limit=19.2 Nm (= Kt_out*I_rated).",
 "id": "guangzhou_accuglen_cju17b",
 "drops": [
-"20261208_gemini_ans7008_leads_inertia_spaces"
+"20261208_gemini_ans7008_leads_inertia_spaces",
+"claude_n_zzzzz-km-ways_20261226"
 ],
 "motor_ref": {
 "motor_id": null,
@@ -833884,7 +833997,7 @@
 "FoM2": 4.699,
 "KmJ": 12.36,
 "FoM3": 210.8,
-"n_fields": 26,
+"n_fields": 27,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": true,
@@ -833892,7 +834005,8 @@
 "hollow": true,
 "bore_any_mm": 7.0,
 "enc2": true,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -833914,8 +834028,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 8.138,
 "kt": 2.631
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 1.367
 }
@@ -833926,7 +834045,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -834031,6 +834150,12 @@
 "accessed": "2026-12-08",
 "note": "Gasgoo corporate registry: USCC 914401010701766181",
 "drop": "20261208_gemini_ans7008_leads_inertia_spaces"
+},
+{
+"url": "https://www.sssk.co.jp/wp-content/uploads/2022/10/CJU-CN.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -834101,6 +834226,13 @@
 "value": "reflected_rotor_at_output_N2_J_rotor",
 "basis": "Scales as N² across 80/100 ratios (CJU32 row repeats CJU25 inertia verbatim in CJU-CN.pdf)",
 "src": 0
+},
+{
+"key": "line_line_back_emf_constant",
+"value": 7.98,
+"unit": "Vrms/krpm",
+"basis": "printed in Vrms per krpm; line to line by the supply: at the printed top speed it needs 45 V peak of the 48 V, and as one phase it would need 78 V",
+"src": 2
 }
 ],
 "flags": [
@@ -834110,7 +834242,8 @@
 "notes": "Guangzhou Accuglen CJU-CN.pdf p.2: 48 VDC EtherCAT hollow-shaft harmonic joint, dual 25-bit BiSS-C encoders, ±8\" accuracy, ±2\" repeatability, start/stop T_peak_Nm=92.7 Nm, average load torque limit=51.1 Nm (= Kt_out*I_rated).",
 "id": "guangzhou_accuglen_cju20a",
 "drops": [
-"20261208_gemini_ans7008_leads_inertia_spaces"
+"20261208_gemini_ans7008_leads_inertia_spaces",
+"claude_n_zzzzz-km-ways_20261226"
 ],
 "motor_ref": {
 "motor_id": null,
@@ -834131,7 +834264,7 @@
 "FoM2": 9.164,
 "KmJ": 53.75,
 "FoM3": 771.0,
-"n_fields": 26,
+"n_fields": 27,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": true,
@@ -834139,7 +834272,8 @@
 "hollow": true,
 "bore_any_mm": 10.0,
 "enc2": true,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -834161,8 +834295,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 10.3,
 "kt": 5.865
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 3.619
 }
@@ -834173,7 +834312,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -834278,6 +834417,12 @@
 "accessed": "2026-12-08",
 "note": "Gasgoo corporate registry: USCC 914401010701766181",
 "drop": "20261208_gemini_ans7008_leads_inertia_spaces"
+},
+{
+"url": "https://www.sssk.co.jp/wp-content/uploads/2022/10/CJU-CN.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -834348,6 +834493,13 @@
 "value": "reflected_rotor_at_output_N2_J_rotor",
 "basis": "Scales as N² across 80/100 ratios (CJU32 row repeats CJU25 inertia verbatim in CJU-CN.pdf)",
 "src": 0
+},
+{
+"key": "line_line_back_emf_constant",
+"value": 7.98,
+"unit": "Vrms/krpm",
+"basis": "printed in Vrms per krpm; line to line by the supply: at the printed top speed it needs 45 V peak of the 48 V, and as one phase it would need 78 V",
+"src": 2
 }
 ],
 "flags": [
@@ -834357,7 +834509,8 @@
 "notes": "Guangzhou Accuglen CJU-CN.pdf p.2: 48 VDC EtherCAT hollow-shaft harmonic joint, dual 25-bit BiSS-C encoders, ±8\" accuracy, ±2\" repeatability, start/stop T_peak_Nm=104.2 Nm, average load torque limit=53.9 Nm (= Kt_out*I_rated).",
 "id": "guangzhou_accuglen_cju20b",
 "drops": [
-"20261208_gemini_ans7008_leads_inertia_spaces"
+"20261208_gemini_ans7008_leads_inertia_spaces",
+"claude_n_zzzzz-km-ways_20261226"
 ],
 "motor_ref": {
 "motor_id": null,
@@ -834378,7 +834531,7 @@
 "FoM2": 6.313,
 "KmJ": 39.06,
 "FoM3": 560.3,
-"n_fields": 26,
+"n_fields": 27,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": true,
@@ -834386,7 +834539,8 @@
 "hollow": true,
 "bore_any_mm": 10.0,
 "enc2": true,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -834408,8 +834562,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 12.88,
 "kt": 6.187
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 4.068
 }
@@ -834420,7 +834579,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -834525,6 +834684,12 @@
 "accessed": "2026-12-08",
 "note": "Gasgoo corporate registry: USCC 914401010701766181",
 "drop": "20261208_gemini_ans7008_leads_inertia_spaces"
+},
+{
+"url": "https://www.sssk.co.jp/wp-content/uploads/2022/10/CJU-CN.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -834595,6 +834760,13 @@
 "value": "reflected_rotor_at_output_N2_J_rotor",
 "basis": "Scales as N² across 80/100 ratios (CJU32 row repeats CJU25 inertia verbatim in CJU-CN.pdf)",
 "src": 0
+},
+{
+"key": "line_line_back_emf_constant",
+"value": 10.57,
+"unit": "Vrms/krpm",
+"basis": "printed in Vrms per krpm; line to line by the supply: at the printed top speed it needs 51 V peak of the 48 V, and as one phase it would need 89 V",
+"src": 2
 }
 ],
 "flags": [
@@ -834604,7 +834776,8 @@
 "notes": "Guangzhou Accuglen CJU-CN.pdf p.2: 48 VDC EtherCAT hollow-shaft harmonic joint, dual 25-bit BiSS-C encoders, ±8\" accuracy, ±2\" repeatability, start/stop T_peak_Nm=123.9 Nm, average load torque limit=86.6 Nm (= Kt_out*I_rated).",
 "id": "guangzhou_accuglen_cju25a",
 "drops": [
-"20261208_gemini_ans7008_leads_inertia_spaces"
+"20261208_gemini_ans7008_leads_inertia_spaces",
+"claude_n_zzzzz-km-ways_20261226"
 ],
 "motor_ref": {
 "motor_id": null,
@@ -834625,7 +834798,7 @@
 "FoM2": 5.031,
 "KmJ": 32.91,
 "FoM3": 334.5,
-"n_fields": 26,
+"n_fields": 27,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": true,
@@ -834633,7 +834806,8 @@
 "hollow": true,
 "bore_any_mm": 12.0,
 "enc2": true,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -834655,8 +834829,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 16.48,
 "kt": 6.541
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 3.65
 }
@@ -834667,7 +834846,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -834772,6 +834951,12 @@
 "accessed": "2026-12-08",
 "note": "Gasgoo corporate registry: USCC 914401010701766181",
 "drop": "20261208_gemini_ans7008_leads_inertia_spaces"
+},
+{
+"url": "https://www.sssk.co.jp/wp-content/uploads/2022/10/CJU-CN.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -834842,6 +835027,13 @@
 "value": "reflected_rotor_at_output_N2_J_rotor",
 "basis": "Scales as N² across 80/100 ratios (CJU32 row repeats CJU25 inertia verbatim in CJU-CN.pdf)",
 "src": 0
+},
+{
+"key": "line_line_back_emf_constant",
+"value": 10.57,
+"unit": "Vrms/krpm",
+"basis": "printed in Vrms per krpm; line to line by the supply: at the printed top speed it needs 52 V peak of the 48 V, and as one phase it would need 91 V",
+"src": 2
 }
 ],
 "flags": [
@@ -834851,7 +835043,8 @@
 "notes": "Guangzhou Accuglen CJU-CN.pdf p.2: 48 VDC EtherCAT hollow-shaft harmonic joint, dual 25-bit BiSS-C encoders, ±8\" accuracy, ±2\" repeatability, start/stop T_peak_Nm=142.6 Nm, average load torque limit=107.9 Nm (= Kt_out*I_rated).",
 "id": "guangzhou_accuglen_cju25b",
 "drops": [
-"20261208_gemini_ans7008_leads_inertia_spaces"
+"20261208_gemini_ans7008_leads_inertia_spaces",
+"claude_n_zzzzz-km-ways_20261226"
 ],
 "motor_ref": {
 "motor_id": null,
@@ -834872,7 +835065,7 @@
 "FoM2": 4.012,
 "KmJ": 32.67,
 "FoM3": 332.1,
-"n_fields": 26,
+"n_fields": 27,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": true,
@@ -834880,7 +835073,8 @@
 "hollow": true,
 "bore_any_mm": 12.0,
 "enc2": true,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -834902,8 +835096,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 20.6,
 "kt": 8.144
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 4.201
 }
@@ -834914,7 +835113,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -835019,6 +835218,12 @@
 "accessed": "2026-12-08",
 "note": "Gasgoo corporate registry: USCC 914401010701766181",
 "drop": "20261208_gemini_ans7008_leads_inertia_spaces"
+},
+{
+"url": "https://www.sssk.co.jp/wp-content/uploads/2022/10/CJU-CN.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -835089,6 +835294,13 @@
 "value": "reflected_rotor_at_output_N2_J_rotor",
 "basis": "Scales as N² across 80/100 ratios (CJU32 row repeats CJU25 inertia verbatim in CJU-CN.pdf)",
 "src": 0
+},
+{
+"key": "line_line_back_emf_constant",
+"value": 10.57,
+"unit": "Vrms/krpm",
+"basis": "printed in Vrms per krpm; line to line by the supply: at the printed top speed it needs 51 V peak of the 48 V, and as one phase it would need 89 V",
+"src": 2
 }
 ],
 "flags": [
@@ -835100,7 +835312,8 @@
 "notes": "Guangzhou Accuglen CJU-CN.pdf p.2: 48 VDC EtherCAT hollow-shaft harmonic joint, dual 25-bit BiSS-C encoders, ±8\" accuracy, ±2\" repeatability, start/stop T_peak_Nm=199.8 Nm, average load torque limit=116.2 Nm (= Kt_out*I_rated).",
 "id": "guangzhou_accuglen_cju32a",
 "drops": [
-"20261208_gemini_ans7008_leads_inertia_spaces"
+"20261208_gemini_ans7008_leads_inertia_spaces",
+"claude_n_zzzzz-km-ways_20261226"
 ],
 "motor_ref": {
 "motor_id": null,
@@ -835121,7 +835334,7 @@
 "FoM2": 6.745,
 "KmJ": 59.14,
 "FoM3": 324.2,
-"n_fields": 26,
+"n_fields": 27,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": false,
@@ -835129,7 +835342,8 @@
 "hollow": true,
 "bore_any_mm": 18.0,
 "enc2": true,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -835151,8 +835365,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 16.48,
 "kt": 8.768
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 5.887
 }
@@ -835163,7 +835382,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -835268,6 +835487,12 @@
 "accessed": "2026-12-08",
 "note": "Gasgoo corporate registry: USCC 914401010701766181",
 "drop": "20261208_gemini_ans7008_leads_inertia_spaces"
+},
+{
+"url": "https://www.sssk.co.jp/wp-content/uploads/2022/10/CJU-CN.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -835338,6 +835563,13 @@
 "value": "reflected_rotor_at_output_N2_J_rotor",
 "basis": "Scales as N² across 80/100 ratios (CJU32 row repeats CJU25 inertia verbatim in CJU-CN.pdf)",
 "src": 0
+},
+{
+"key": "line_line_back_emf_constant",
+"value": 10.57,
+"unit": "Vrms/krpm",
+"basis": "printed in Vrms per krpm; line to line by the supply: at the printed top speed it needs 52 V peak of the 48 V, and as one phase it would need 91 V",
+"src": 2
 }
 ],
 "flags": [
@@ -835349,7 +835581,8 @@
 "notes": "Guangzhou Accuglen CJU-CN.pdf p.2: 48 VDC EtherCAT hollow-shaft harmonic joint, dual 25-bit BiSS-C encoders, ±8\" accuracy, ±2\" repeatability, start/stop T_peak_Nm=302.1 Nm, average load torque limit=151.0 Nm (= Kt_out*I_rated).",
 "id": "guangzhou_accuglen_cju32b",
 "drops": [
-"20261208_gemini_ans7008_leads_inertia_spaces"
+"20261208_gemini_ans7008_leads_inertia_spaces",
+"claude_n_zzzzz-km-ways_20261226"
 ],
 "motor_ref": {
 "motor_id": null,
@@ -835370,7 +835603,7 @@
 "FoM2": 5.614,
 "KmJ": 63.98,
 "FoM3": 350.8,
-"n_fields": 26,
+"n_fields": 27,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": false,
@@ -835378,7 +835611,8 @@
 "hollow": true,
 "bore_any_mm": 18.0,
 "enc2": true,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -835400,8 +835634,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 20.6,
 "kt": 11.4
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 8.901
 }
@@ -835412,7 +835651,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -892575,6 +892814,13 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-actuators_20261222"
+},
+{
+"url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Projektierungsanleitungen/ED_PMA_E_1019821_02_2021_V02.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"note": "actuator data table and glossary",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -892640,9 +892886,21 @@
 ],
 "work_notes": "Continuous torque is the maker's continuous stall torque (T0). The printed rotor inertia (0.0002) does not fit the printed output inertia; about 0.0015 would.",
 "drops": [
-"claude_n_famous-actuators_20261222"
+"claude_n_famous-actuators_20261222",
+"claude_n_zzzzz-km-ways_20261226"
 ],
-"R_basis_how": "assumed",
+"filled_by": {
+"R_basis": "claude_n_zzzzz-km-ways_20261226"
+},
+"specs_extra": [
+{
+"key": "line_line_back_emf_constant",
+"value": 1.35,
+"unit": "Vrms/krpm",
+"basis": "printed as the back-EMF constant; the glossary defines it at the motor terminals, and the resistance between two conductors",
+"src": 2
+}
+],
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -892655,10 +892913,10 @@
 "Km_out": 0.1681,
 "Km_motor_side": 0.0034,
 "W_at_rated": 1.4,
-"Km_how": "torque constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "torque constant and resistance",
 "Km_per_kg": 1.681,
 "FoM1": 53.16,
-"n_fields": 16,
+"n_fields": 17,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": false,
@@ -892666,7 +892924,8 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -892688,8 +892947,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 0.3351,
 "kt": 0.1681
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 0.1377,
 "rated": 0.1364
@@ -892710,7 +892974,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -892728,7 +892992,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the torque constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the torque constant and resistance."
 },
 {
 "k": "cad",
@@ -892807,6 +893071,13 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-actuators_20261222"
+},
+{
+"url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Projektierungsanleitungen/ED_PMA_E_1019821_02_2021_V02.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"note": "actuator data table and glossary",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -892872,9 +893143,21 @@
 ],
 "work_notes": "Continuous torque is the maker's continuous stall torque (T0). The printed rotor inertia (0.0002) does not fit the printed output inertia; about 0.0015 would.",
 "drops": [
-"claude_n_famous-actuators_20261222"
+"claude_n_famous-actuators_20261222",
+"claude_n_zzzzz-km-ways_20261226"
 ],
-"R_basis_how": "assumed",
+"filled_by": {
+"R_basis": "claude_n_zzzzz-km-ways_20261226"
+},
+"specs_extra": [
+{
+"key": "line_line_back_emf_constant",
+"value": 1.35,
+"unit": "Vrms/krpm",
+"basis": "printed as the back-EMF constant; the glossary defines it at the motor terminals, and the resistance between two conductors",
+"src": 2
+}
+],
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -892887,10 +893170,10 @@
 "Km_out": 0.3422,
 "Km_motor_side": 0.0034,
 "W_at_rated": 1.7,
-"Km_how": "torque constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "torque constant and resistance",
 "Km_per_kg": 3.422,
 "FoM1": 108.2,
-"n_fields": 16,
+"n_fields": 17,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": false,
@@ -892898,7 +893181,8 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -892920,8 +893204,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 0.6702,
 "kt": 0.3422
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 0.2655,
 "rated": 0.307
@@ -892942,7 +893231,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -892960,7 +893249,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the torque constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the torque constant and resistance."
 },
 {
 "k": "cad",
@@ -894617,6 +894906,13 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-actuators_20261222"
+},
+{
+"url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Projektierungsanleitungen/ED_PMA_E_1019821_02_2021_V02.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"note": "actuator data table and glossary",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -894681,9 +894977,21 @@
 ],
 "work_notes": "Continuous torque is the maker's continuous stall torque (T0).",
 "drops": [
-"claude_n_famous-actuators_20261222"
+"claude_n_famous-actuators_20261222",
+"claude_n_zzzzz-km-ways_20261226"
 ],
-"R_basis_how": "assumed",
+"filled_by": {
+"R_basis": "claude_n_zzzzz-km-ways_20261226"
+},
+"specs_extra": [
+{
+"key": "line_line_back_emf_constant",
+"value": 4.59,
+"unit": "Vrms/krpm",
+"basis": "printed as the back-EMF constant; the glossary defines it at the motor terminals, and the resistance between two conductors",
+"src": 2
+}
+],
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -894696,7 +895004,7 @@
 "Km_out": 0.5441,
 "Km_motor_side": 0.0109,
 "W_at_rated": 3.1,
-"Km_how": "torque constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "torque constant and resistance",
 "J_motor": 1.3e-06,
 "J_at_out": 0.00328,
 "J_how": "rotor inertia",
@@ -894705,7 +895013,7 @@
 "FoM2": 165.9,
 "KmJ": 90.26,
 "FoM3": 10940.0,
-"n_fields": 16,
+"n_fields": 17,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": false,
@@ -894713,7 +895021,8 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -894735,8 +895044,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 1.099,
 "kt": 0.5441
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 0.553,
 "rated": 0.463
@@ -894757,7 +895071,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -894775,7 +895089,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the torque constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the torque constant and resistance."
 },
 {
 "k": "cad",
@@ -896432,6 +896746,13 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-actuators_20261222"
+},
+{
+"url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Projektierungsanleitungen/ED_PMA_E_1019821_02_2021_V02.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"note": "actuator data table and glossary",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -896496,9 +896817,21 @@
 ],
 "work_notes": "Continuous torque is the maker's continuous stall torque (T0).",
 "drops": [
-"claude_n_famous-actuators_20261222"
+"claude_n_famous-actuators_20261222",
+"claude_n_zzzzz-km-ways_20261226"
 ],
-"R_basis_how": "assumed",
+"filled_by": {
+"R_basis": "claude_n_zzzzz-km-ways_20261226"
+},
+"specs_extra": [
+{
+"key": "line_line_back_emf_constant",
+"value": 4.59,
+"unit": "Vrms/krpm",
+"basis": "printed as the back-EMF constant; the glossary defines it at the motor terminals, and the resistance between two conductors",
+"src": 2
+}
+],
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -896511,7 +896844,7 @@
 "Km_out": 1.0852,
 "Km_motor_side": 0.0109,
 "W_at_rated": 3.6,
-"Km_how": "torque constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "torque constant and resistance",
 "J_motor": 1.3e-06,
 "J_at_out": 0.0131,
 "J_how": "rotor inertia",
@@ -896520,7 +896853,7 @@
 "FoM2": 82.84,
 "KmJ": 89.9,
 "FoM3": 10890.0,
-"n_fields": 16,
+"n_fields": 17,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": false,
@@ -896528,7 +896861,8 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -896550,8 +896884,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 2.197,
 "kt": 1.085
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 1.124,
 "rated": 0.9936
@@ -896572,7 +896911,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -896590,7 +896929,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the torque constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the torque constant and resistance."
 },
 {
 "k": "cad",
@@ -899825,6 +900164,13 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-actuators_20261222"
+},
+{
+"url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Projektierungsanleitungen/ED_PMA_E_1019821_02_2021_V02.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"note": "actuator data table and glossary",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -899889,9 +900235,21 @@
 ],
 "work_notes": "Continuous torque is the maker's continuous stall torque (T0).",
 "drops": [
-"claude_n_famous-actuators_20261222"
+"claude_n_famous-actuators_20261222",
+"claude_n_zzzzz-km-ways_20261226"
 ],
-"R_basis_how": "assumed",
+"filled_by": {
+"R_basis": "claude_n_zzzzz-km-ways_20261226"
+},
+"specs_extra": [
+{
+"key": "line_line_back_emf_constant",
+"value": 4.0,
+"unit": "Vrms/krpm",
+"basis": "printed as the back-EMF constant; the glossary defines it at the motor terminals, and the resistance between two conductors",
+"src": 2
+}
+],
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -899904,7 +900262,7 @@
 "Km_out": 1.1238,
 "Km_motor_side": 0.0225,
 "W_at_rated": 6.2,
-"Km_how": "torque constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "torque constant and resistance",
 "J_motor": 4.4e-06,
 "J_at_out": 0.0109,
 "J_how": "rotor inertia",
@@ -899913,7 +900271,7 @@
 "FoM2": 103.1,
 "KmJ": 115.9,
 "FoM3": 8192.0,
-"n_fields": 16,
+"n_fields": 17,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": true,
@@ -899921,7 +900279,8 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -899943,8 +900302,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 2.149,
 "kt": 1.124
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 0.9695,
 "rated": 1.01
@@ -899965,7 +900329,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -899983,7 +900347,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the torque constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the torque constant and resistance."
 },
 {
 "k": "cad",
@@ -900062,6 +900426,13 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-actuators_20261222"
+},
+{
+"url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Projektierungsanleitungen/ED_PMA_E_1019821_02_2021_V02.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"note": "actuator data table and glossary",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -900126,9 +900497,21 @@
 ],
 "work_notes": "Continuous torque is the maker's continuous stall torque (T0).",
 "drops": [
-"claude_n_famous-actuators_20261222"
+"claude_n_famous-actuators_20261222",
+"claude_n_zzzzz-km-ways_20261226"
 ],
-"R_basis_how": "assumed",
+"filled_by": {
+"R_basis": "claude_n_zzzzz-km-ways_20261226"
+},
+"specs_extra": [
+{
+"key": "line_line_back_emf_constant",
+"value": 4.0,
+"unit": "Vrms/krpm",
+"basis": "printed as the back-EMF constant; the glossary defines it at the motor terminals, and the resistance between two conductors",
+"src": 2
+}
+],
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -900141,7 +900524,7 @@
 "Km_out": 2.254,
 "Km_motor_side": 0.0225,
 "W_at_rated": 6.9,
-"Km_how": "torque constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "torque constant and resistance",
 "J_motor": 4.4e-06,
 "J_at_out": 0.0437,
 "J_how": "rotor inertia",
@@ -900150,7 +900533,7 @@
 "FoM2": 51.58,
 "KmJ": 116.3,
 "FoM3": 8222.0,
-"n_fields": 16,
+"n_fields": 17,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": true,
@@ -900158,7 +900541,8 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -900180,8 +900564,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 4.298,
 "kt": 2.254
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 2.053,
 "rated": 2.129
@@ -900202,7 +900591,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -900220,7 +900609,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the torque constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the torque constant and resistance."
 },
 {
 "k": "cad",
@@ -906624,6 +907013,13 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-actuators_20261222"
+},
+{
+"url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Projektierungsanleitungen/ED_PMA_E_1019821_02_2021_V02.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"note": "actuator data table and glossary",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -906688,9 +907084,21 @@
 ],
 "work_notes": "Continuous torque is the maker's continuous stall torque (T0).",
 "drops": [
-"claude_n_famous-actuators_20261222"
+"claude_n_famous-actuators_20261222",
+"claude_n_zzzzz-km-ways_20261226"
 ],
-"R_basis_how": "assumed",
+"filled_by": {
+"R_basis": "claude_n_zzzzz-km-ways_20261226"
+},
+"specs_extra": [
+{
+"key": "line_line_back_emf_constant",
+"value": 6.0,
+"unit": "Vrms/krpm",
+"basis": "printed as the back-EMF constant; the glossary defines it at the motor terminals, and the resistance between two conductors",
+"src": 2
+}
+],
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -906703,7 +907111,7 @@
 "Km_out": 1.1663,
 "Km_motor_side": 0.0233,
 "W_at_rated": 11.8,
-"Km_how": "torque constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "torque constant and resistance",
 "J_motor": 1.03e-05,
 "J_at_out": 0.0257,
 "J_how": "rotor inertia",
@@ -906712,7 +907120,7 @@
 "FoM2": 45.38,
 "KmJ": 52.93,
 "FoM3": 2428.0,
-"n_fields": 16,
+"n_fields": 17,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": true,
@@ -906720,7 +907128,8 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -906742,8 +907151,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 2.796,
 "kt": 1.166
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 1.214,
 "rated": 0.9391
@@ -906764,7 +907178,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -906782,7 +907196,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the torque constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the torque constant and resistance."
 },
 {
 "k": "cad",
@@ -910598,6 +911012,13 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-actuators_20261222"
+},
+{
+"url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Projektierungsanleitungen/ED_PMA_E_1019821_02_2021_V02.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"note": "actuator data table and glossary",
+"drop": "claude_n_zzzzz-km-ways_20261226"
 }
 ],
 "field_src": {
@@ -910662,9 +911083,21 @@
 ],
 "work_notes": "Continuous torque is the maker's continuous stall torque (T0).",
 "drops": [
-"claude_n_famous-actuators_20261222"
+"claude_n_famous-actuators_20261222",
+"claude_n_zzzzz-km-ways_20261226"
 ],
-"R_basis_how": "assumed",
+"filled_by": {
+"R_basis": "claude_n_zzzzz-km-ways_20261226"
+},
+"specs_extra": [
+{
+"key": "line_line_back_emf_constant",
+"value": 6.0,
+"unit": "Vrms/krpm",
+"basis": "printed as the back-EMF constant; the glossary defines it at the motor terminals, and the resistance between two conductors",
+"src": 2
+}
+],
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -910677,7 +911110,7 @@
 "Km_out": 2.5693,
 "Km_motor_side": 0.0257,
 "W_at_rated": 12.3,
-"Km_how": "torque constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "torque constant and resistance",
 "J_motor": 1.03e-05,
 "J_at_out": 0.1026,
 "J_how": "rotor inertia",
@@ -910686,7 +911119,7 @@
 "FoM2": 25.04,
 "KmJ": 64.34,
 "FoM3": 2952.0,
-"n_fields": 16,
+"n_fields": 17,
 "sourceability": 1,
 "class": "strain-wave",
 "in_focus": true,
@@ -910694,7 +911127,8 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -910716,8 +911150,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 5.591,
 "kt": 2.569
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "peak": 2.348,
 "rated": 2.305
@@ -910738,7 +911177,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -910756,7 +911195,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the torque constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the torque constant and resistance."
 },
 {
 "k": "cad",
@@ -1769523,7 +1769962,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1769553,8 +1769992,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 3.442,
 "kt": 3.678
 },
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2,
 "load": {
 "rated": 3.503
 }
@@ -1770099,7 +1770544,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1770129,8 +1770574,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 3.61,
 "kt": 3.858
 },
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2,
 "load": {
 "rated": 3.674
 }
@@ -1771794,7 +1772245,7 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1771828,8 +1772279,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 3.632,
 "kt": 3.681
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1772382,7 +1772839,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "links": {
@@ -1772411,8 +1772868,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 3.632,
 "kt": 3.681
 },
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2,
 "load": {
 "peak": 2.134,
 "rated": 4.629
@@ -1772855,7 +1773318,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1772885,8 +1773348,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 3.61,
 "kt": 3.429
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1773323,7 +1773792,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1773353,8 +1773822,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 3.61,
 "kt": 3.429
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1773811,7 +1774286,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1773837,8 +1774312,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 3.632,
 "kt": 3.681
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1774295,7 +1774776,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1774321,8 +1774802,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 3.61,
 "kt": 3.429
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1774779,7 +1775266,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1774805,8 +1775292,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 3.61,
 "kt": 3.429
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1779103,7 +1779596,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1779133,8 +1779626,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 10.59,
 "kt": 10.2
 },
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2,
 "load": {
 "rated": 8.951
 }
@@ -1779601,7 +1780100,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1779631,8 +1780131,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 12.01,
 "kt": 10.88
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "rated": 9.572
 }
@@ -1780476,7 +1780981,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1780506,8 +1781011,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 13.94,
 "kt": 13.43
 },
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2,
 "load": {
 "rated": 8.951
 }
@@ -1780974,7 +1781485,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1781004,8 +1781516,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 15.8,
 "kt": 14.31
 },
+"off": [
+"emf",
+"kt"
+],
 "load": {
 "rated": 9.572
 }
@@ -1783823,7 +1784340,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1783853,8 +1784370,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 8.605,
 "kt": 8.739
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1784263,7 +1784786,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1784293,8 +1784817,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 9.017,
 "kt": 7.111
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1784703,7 +1785232,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1784733,8 +1785263,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 9.032,
 "kt": 7.971
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1785155,7 +1785690,7 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1785189,8 +1785724,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 11.32,
 "kt": 11.5
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1785743,7 +1786284,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "links": {
@@ -1785772,8 +1786313,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 11.32,
 "kt": 11.5
 },
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2,
 "load": {
 "peak": 5.112,
 "rated": 8.71
@@ -1786185,7 +1786732,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1786215,8 +1786763,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 11.86,
 "kt": 9.357
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1786625,7 +1787178,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1786655,8 +1787209,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 11.88,
 "kt": 10.49
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1787155,7 +1787714,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1787181,8 +1787740,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 8.605,
 "kt": 8.739
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1787681,7 +1788246,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1787707,8 +1788273,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 9.017,
 "kt": 7.111
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1788207,7 +1788778,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1788233,8 +1788805,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 9.032,
 "kt": 7.971
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1788733,7 +1789310,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1788759,8 +1789336,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 11.32,
 "kt": 11.5
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1789259,7 +1789842,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1789285,8 +1789869,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 11.86,
 "kt": 9.357
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1789785,7 +1790374,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1789811,8 +1790401,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 11.88,
 "kt": 10.49
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1790778,7 +1791373,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1790808,8 +1791403,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 21.6,
 "kt": 20.89
 },
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2,
 "load": {
 "rated": 13.52
 }
@@ -1791263,7 +1791864,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1791293,8 +1791894,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 20.68,
 "kt": 19.12
 },
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2,
 "load": {
 "rated": 12.37
 }
@@ -1792112,7 +1792719,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1792142,8 +1792749,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 28.11,
 "kt": 27.18
 },
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2,
 "load": {
 "rated": 13.52
 }
@@ -1792597,7 +1793210,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1792627,8 +1793240,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 26.91,
 "kt": 24.88
 },
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2,
 "load": {
 "rated": 12.37
 }
@@ -1793066,7 +1793685,7 @@
 "hollow": false,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1793100,8 +1793719,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 13.45,
 "kt": 13.59
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1793654,7 +1794279,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": false,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "links": {
@@ -1793683,8 +1794308,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 13.45,
 "kt": 13.59
 },
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2,
 "load": {
 "peak": 5.737,
 "rated": 11.27
@@ -1794110,7 +1794741,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1794140,8 +1794772,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 15.91,
 "kt": 13.6
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1794564,7 +1795201,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1794594,8 +1795232,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 15.69,
 "kt": 13.13
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1795018,7 +1795661,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1795048,8 +1795691,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 17.5,
 "kt": 17.69
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1795472,7 +1796121,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1795502,8 +1796152,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 20.7,
 "kt": 17.7
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1795926,7 +1796581,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1795956,8 +1796612,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 20.42,
 "kt": 17.09
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1796484,7 +1797145,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1796510,8 +1797171,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 13.45,
 "kt": 13.59
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1797038,7 +1797705,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1797064,8 +1797732,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 15.91,
 "kt": 13.6
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1797592,7 +1798265,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1797618,8 +1798292,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 15.69,
 "kt": 13.13
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1798174,7 +1798853,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1798204,8 +1798883,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 17.5,
 "kt": 17.69
 },
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2,
 "load": {
 "peak": 5.737,
 "rated": 11.27
@@ -1798736,7 +1799421,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1798762,8 +1799448,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 20.7,
 "kt": 17.7
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1799290,7 +1799981,8 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 0,
+"km_off": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1799316,8 +1800008,13 @@
 },
 "km_ways": {
 "v": {
+"emf": 20.42,
 "kt": 17.09
-}
+},
+"off": [
+"emf",
+"kt"
+]
 },
 "est": {},
 "photos": [
@@ -1804511,7 +1805208,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1804541,8 +1805238,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 31.15,
 "kt": 29.96
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1804945,7 +1805648,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1804975,8 +1805678,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 30.82,
 "kt": 30.05
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1805379,7 +1806088,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1805409,8 +1806118,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 31.07,
 "kt": 29.4
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1805813,7 +1806528,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1805843,8 +1806558,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 41.38,
 "kt": 39.8
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1806247,7 +1806968,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1806277,8 +1806998,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 40.94,
 "kt": 39.92
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1806681,7 +1807408,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1806711,8 +1807438,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 41.27,
 "kt": 39.05
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1807115,7 +1807848,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1807145,8 +1807878,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 55.33,
 "kt": 53.22
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1807549,7 +1808288,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1807579,8 +1808318,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 54.74,
 "kt": 53.38
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1807983,7 +1808728,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1808013,8 +1808758,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 55.18,
 "kt": 52.22
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1808465,7 +1809216,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1808491,8 +1809242,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 31.15,
 "kt": 29.96
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1808943,7 +1809700,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1808969,8 +1809726,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 30.82,
 "kt": 30.05
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1809421,7 +1810184,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1809447,8 +1810210,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 31.07,
 "kt": 29.4
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1809899,7 +1810668,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1809925,8 +1810694,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 41.38,
 "kt": 39.8
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1810377,7 +1811152,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1810403,8 +1811178,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 40.94,
 "kt": 39.92
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1810855,7 +1811636,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1810881,8 +1811662,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 41.27,
 "kt": 39.05
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1811333,7 +1812120,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1811359,8 +1812146,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 55.33,
 "kt": 53.22
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1811811,7 +1812604,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1811837,8 +1812630,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 54.74,
 "kt": 53.38
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1812289,7 +1813088,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1812315,8 +1813114,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 55.18,
 "kt": 52.22
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1815749,7 +1816554,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1815779,8 +1816584,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 20.53,
 "kt": 21.41
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1816156,7 +1816967,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1816186,8 +1816997,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 31.19,
 "kt": 31.05
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 1
 },
 "est": {},
 "photos": [
@@ -1816563,7 +1817380,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1816593,8 +1817410,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 32.31,
 "kt": 31.09
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1816969,7 +1817792,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1816999,8 +1817822,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 38.45,
 "kt": 40.09
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1817375,7 +1818204,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1817405,8 +1818234,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 58.41,
 "kt": 58.16
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 1
 },
 "est": {},
 "photos": [
@@ -1817781,7 +1818616,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1817811,8 +1818646,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 60.51,
 "kt": 58.23
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1819785,7 +1820626,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1819815,8 +1820656,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 42.29,
 "kt": 41.02
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1820220,7 +1821067,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1820250,8 +1821097,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 41.51,
 "kt": 40.56
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1820655,7 +1821508,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1820685,8 +1821538,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 42.23,
 "kt": 40.98
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1822627,7 +1823486,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1822657,8 +1823516,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 70.48,
 "kt": 68.37
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1823061,7 +1823926,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1823091,8 +1823956,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 69.18,
 "kt": 67.61
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1823495,7 +1824366,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1823525,8 +1824396,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 70.38,
 "kt": 68.31
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1827402,7 +1828279,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1827432,8 +1828309,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 68.35,
 "kt": 66.41
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1827856,7 +1828739,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1827886,8 +1828769,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 73.24,
 "kt": 67.51
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1828318,7 +1829207,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1828348,8 +1829237,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 118.3,
 "kt": 114.9
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1828780,7 +1829675,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1828810,8 +1829705,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 126.7,
 "kt": 116.8
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1829242,7 +1830143,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1829272,8 +1830173,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 144.3,
 "kt": 140.2
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -1829704,7 +1830611,7 @@
 "hollow": null,
 "bore_any_mm": null,
 "enc2": null,
-"km_agree": 0
+"km_agree": 2
 },
 "tier": "T5",
 "agree": [],
@@ -1829734,8 +1830641,14 @@
 },
 "km_ways": {
 "v": {
+"emf": 154.6,
 "kt": 142.5
-}
+},
+"agree": [
+"emf",
+"kt"
+],
+"ind": 2
 },
 "est": {},
 "photos": [
@@ -2180340,7 +2181253,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2180351,7 +2181264,7 @@
 "T_motor_side_Nm": 0.008,
 "Km_motor_side": 0.005925,
 "Km_out": 0.1777,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 8.4e-08,
 "J_at_out": 7.56e-05,
 "J_how": "rotor inertia",
@@ -2180413,15 +2181326,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0059,
-"how": "from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.177,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0059 × ratio 30 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0059 × ratio 30 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2180456,7 +2181369,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2180685,7 +2181598,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2180696,7 +2181609,7 @@
 "T_motor_side_Nm": 0.008,
 "Km_motor_side": 0.005925,
 "Km_out": 0.1777,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 8.4e-08,
 "J_at_out": 7.56e-05,
 "J_how": "rotor inertia",
@@ -2180758,15 +2181671,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0059,
-"how": "from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.177,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0059 × ratio 30 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0059 × ratio 30 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2180801,7 +2181714,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2181030,7 +2181943,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2181041,7 +2181954,7 @@
 "T_motor_side_Nm": 0.008,
 "Km_motor_side": 0.005925,
 "Km_out": 0.1777,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 8.4e-08,
 "J_at_out": 7.56e-05,
 "J_how": "rotor inertia",
@@ -2181103,15 +2182016,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0059,
-"how": "from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.177,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0059 × ratio 30 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0059 × ratio 30 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2181146,7 +2182059,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2181375,7 +2182288,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2181386,7 +2182299,7 @@
 "T_motor_side_Nm": 0.008,
 "Km_motor_side": 0.005925,
 "Km_out": 0.1777,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 8.4e-08,
 "J_at_out": 7.56e-05,
 "J_how": "rotor inertia",
@@ -2181448,15 +2182361,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0059,
-"how": "from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.177,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0059 × ratio 30 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0059 × ratio 30 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2181491,7 +2182404,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2181702,7 +2182615,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2181713,7 +2182626,7 @@
 "T_motor_side_Nm": 0.019,
 "Km_motor_side": 0.01187,
 "Km_out": 0.1781,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 1e-07,
 "J_at_out": 2.25e-05,
 "J_how": "rotor inertia",
@@ -2181771,15 +2182684,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0119,
-"how": "from Kv 323 rpm/V and R 6.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 323 rpm/V and R 6.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.1785,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0119 × ratio 15 (ideal gear). Km_motor from Kv 323 rpm/V and R 6.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0119 × ratio 15 (ideal gear). Km_motor from Kv 323 rpm/V and R 6.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2181814,7 +2182727,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2182025,7 +2182938,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2182036,7 +2182949,7 @@
 "T_motor_side_Nm": 0.019,
 "Km_motor_side": 0.01187,
 "Km_out": 0.1781,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 1e-07,
 "J_at_out": 2.25e-05,
 "J_how": "rotor inertia",
@@ -2182094,15 +2183007,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0119,
-"how": "from Kv 323 rpm/V and R 6.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 323 rpm/V and R 6.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.1785,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0119 × ratio 15 (ideal gear). Km_motor from Kv 323 rpm/V and R 6.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0119 × ratio 15 (ideal gear). Km_motor from Kv 323 rpm/V and R 6.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2182137,7 +2183050,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2182366,7 +2183279,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2182377,7 +2183290,7 @@
 "T_motor_side_Nm": 0.008,
 "Km_motor_side": 0.005925,
 "Km_out": 0.2962,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 8.4e-08,
 "J_at_out": 0.00021,
 "J_how": "rotor inertia",
@@ -2182439,15 +2183352,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0059,
-"how": "from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.295,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0059 × ratio 50 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0059 × ratio 50 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2182482,7 +2183395,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2182711,7 +2183624,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2182722,7 +2183635,7 @@
 "T_motor_side_Nm": 0.008,
 "Km_motor_side": 0.005925,
 "Km_out": 0.2962,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 8.4e-08,
 "J_at_out": 0.00021,
 "J_how": "rotor inertia",
@@ -2182784,15 +2183697,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0059,
-"how": "from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.295,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0059 × ratio 50 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0059 × ratio 50 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2182827,7 +2183740,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2183056,7 +2183969,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2183067,7 +2183980,7 @@
 "T_motor_side_Nm": 0.008,
 "Km_motor_side": 0.005925,
 "Km_out": 0.2962,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 8.4e-08,
 "J_at_out": 0.00021,
 "J_how": "rotor inertia",
@@ -2183129,15 +2184042,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0059,
-"how": "from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.295,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0059 × ratio 50 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0059 × ratio 50 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2183172,7 +2184085,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2183401,7 +2184314,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2183412,7 +2184325,7 @@
 "T_motor_side_Nm": 0.008,
 "Km_motor_side": 0.005925,
 "Km_out": 0.2962,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 8.4e-08,
 "J_at_out": 0.00021,
 "J_how": "rotor inertia",
@@ -2183474,15 +2184387,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0059,
-"how": "from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.295,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0059 × ratio 50 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0059 × ratio 50 (ideal gear). Km_motor from Kv 658 rpm/V and R 6 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2183517,7 +2184430,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2183728,7 +2184641,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2183739,7 +2184652,7 @@
 "T_motor_side_Nm": 0.018,
 "Km_motor_side": 0.01187,
 "Km_out": 0.3562,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 1e-07,
 "J_at_out": 9e-05,
 "J_how": "rotor inertia",
@@ -2183797,15 +2184710,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0119,
-"how": "from Kv 323 rpm/V and R 6.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 323 rpm/V and R 6.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.357,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0119 × ratio 30 (ideal gear). Km_motor from Kv 323 rpm/V and R 6.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0119 × ratio 30 (ideal gear). Km_motor from Kv 323 rpm/V and R 6.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2183840,7 +2184753,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2184051,7 +2184964,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2184062,7 +2184975,7 @@
 "T_motor_side_Nm": 0.018,
 "Km_motor_side": 0.01187,
 "Km_out": 0.3562,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 1e-07,
 "J_at_out": 9e-05,
 "J_how": "rotor inertia",
@@ -2184120,15 +2185033,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0119,
-"how": "from Kv 323 rpm/V and R 6.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 323 rpm/V and R 6.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.357,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0119 × ratio 30 (ideal gear). Km_motor from Kv 323 rpm/V and R 6.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0119 × ratio 30 (ideal gear). Km_motor from Kv 323 rpm/V and R 6.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2184163,7 +2185076,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2184374,7 +2185287,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2184385,7 +2185298,7 @@
 "T_motor_side_Nm": 0.016,
 "Km_motor_side": 0.01187,
 "Km_out": 0.5937,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 1e-07,
 "J_at_out": 0.00025,
 "J_how": "rotor inertia",
@@ -2184443,15 +2185356,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0119,
-"how": "from Kv 323 rpm/V and R 6.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 323 rpm/V and R 6.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.595,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0119 × ratio 50 (ideal gear). Km_motor from Kv 323 rpm/V and R 6.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0119 × ratio 50 (ideal gear). Km_motor from Kv 323 rpm/V and R 6.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2184486,7 +2185399,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2184697,7 +2185610,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2184708,7 +2185621,7 @@
 "T_motor_side_Nm": 0.016,
 "Km_motor_side": 0.01187,
 "Km_out": 0.5937,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 1e-07,
 "J_at_out": 0.00025,
 "J_how": "rotor inertia",
@@ -2184766,15 +2185679,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0119,
-"how": "from Kv 323 rpm/V and R 6.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 323 rpm/V and R 6.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.595,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0119 × ratio 50 (ideal gear). Km_motor from Kv 323 rpm/V and R 6.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0119 × ratio 50 (ideal gear). Km_motor from Kv 323 rpm/V and R 6.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2184809,7 +2185722,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2184998,7 +2185911,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2185009,7 +2185922,7 @@
 "T_motor_side_Nm": 0.048,
 "Km_motor_side": 0.02512,
 "Km_out": 0.7537,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 1.58e-06,
 "J_at_out": 0.001422,
 "J_how": "rotor inertia",
@@ -2185065,15 +2185978,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0251,
-"how": "from Kv 347 rpm/V and R 1.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 347 rpm/V and R 1.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.753,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0251 × ratio 30 (ideal gear). Km_motor from Kv 347 rpm/V and R 1.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0251 × ratio 30 (ideal gear). Km_motor from Kv 347 rpm/V and R 1.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2185115,7 +2186028,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2185304,7 +2186217,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2185315,7 +2186228,7 @@
 "T_motor_side_Nm": 0.048,
 "Km_motor_side": 0.02512,
 "Km_out": 0.7537,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 1.58e-06,
 "J_at_out": 0.001422,
 "J_how": "rotor inertia",
@@ -2185371,15 +2186284,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0251,
-"how": "from Kv 347 rpm/V and R 1.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 347 rpm/V and R 1.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.753,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0251 × ratio 30 (ideal gear). Km_motor from Kv 347 rpm/V and R 1.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0251 × ratio 30 (ideal gear). Km_motor from Kv 347 rpm/V and R 1.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2185421,7 +2186334,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2185610,7 +2186523,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2185621,7 +2186534,7 @@
 "T_motor_side_Nm": 0.05,
 "Km_motor_side": 0.02158,
 "Km_out": 0.6474,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 6.1e-07,
 "J_at_out": 0.000549,
 "J_how": "rotor inertia",
@@ -2185677,15 +2186590,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0216,
-"how": "from Kv 227 rpm/V and R 3.8 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 227 rpm/V and R 3.8 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.648,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0216 × ratio 30 (ideal gear). Km_motor from Kv 227 rpm/V and R 3.8 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0216 × ratio 30 (ideal gear). Km_motor from Kv 227 rpm/V and R 3.8 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2185727,7 +2186640,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2185916,7 +2186829,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2185927,7 +2186840,7 @@
 "T_motor_side_Nm": 0.05,
 "Km_motor_side": 0.02158,
 "Km_out": 0.6474,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 6.1e-07,
 "J_at_out": 0.000549,
 "J_how": "rotor inertia",
@@ -2185983,15 +2186896,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0216,
-"how": "from Kv 227 rpm/V and R 3.8 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 227 rpm/V and R 3.8 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 0.648,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0216 × ratio 30 (ideal gear). Km_motor from Kv 227 rpm/V and R 3.8 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0216 × ratio 30 (ideal gear). Km_motor from Kv 227 rpm/V and R 3.8 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2186033,7 +2186946,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2186223,7 +2187136,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2186234,7 +2187147,7 @@
 "T_motor_side_Nm": 0.036,
 "Km_motor_side": 0.02158,
 "Km_out": 1.079,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 6.1e-07,
 "J_at_out": 0.001525,
 "J_how": "rotor inertia",
@@ -2186290,15 +2187203,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0216,
-"how": "from Kv 227 rpm/V and R 3.8 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 227 rpm/V and R 3.8 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 1.08,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0216 × ratio 50 (ideal gear). Km_motor from Kv 227 rpm/V and R 3.8 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0216 × ratio 50 (ideal gear). Km_motor from Kv 227 rpm/V and R 3.8 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2186340,7 +2187253,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2186530,7 +2187443,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2186541,7 +2187454,7 @@
 "T_motor_side_Nm": 0.036,
 "Km_motor_side": 0.02158,
 "Km_out": 1.079,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 6.1e-07,
 "J_at_out": 0.001525,
 "J_how": "rotor inertia",
@@ -2186597,15 +2187510,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0216,
-"how": "from Kv 227 rpm/V and R 3.8 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 227 rpm/V and R 3.8 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 1.08,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0216 × ratio 50 (ideal gear). Km_motor from Kv 227 rpm/V and R 3.8 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0216 × ratio 50 (ideal gear). Km_motor from Kv 227 rpm/V and R 3.8 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2186647,7 +2187560,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2186837,7 +2187750,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2186848,7 +2187761,7 @@
 "T_motor_side_Nm": 0.044,
 "Km_motor_side": 0.02512,
 "Km_out": 1.256,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 1.58e-06,
 "J_at_out": 0.00395,
 "J_how": "rotor inertia",
@@ -2186904,15 +2187817,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0251,
-"how": "from Kv 347 rpm/V and R 1.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 347 rpm/V and R 1.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 1.255,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0251 × ratio 50 (ideal gear). Km_motor from Kv 347 rpm/V and R 1.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0251 × ratio 50 (ideal gear). Km_motor from Kv 347 rpm/V and R 1.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2186954,7 +2187867,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
@@ -2187144,7 +2188057,7 @@
 "drops": [
 "codex_mass_queue_20261203"
 ],
-"R_basis_how": "assumed",
+"R_basis_how": "terminal",
 "motor_ref": {
 "motor_id": null,
 "how": "none"
@@ -2187155,7 +2188068,7 @@
 "T_motor_side_Nm": 0.044,
 "Km_motor_side": 0.02512,
 "Km_out": 1.256,
-"Km_how": "speed constant and resistance (the sheet does not say how it is measured; read as line to line)",
+"Km_how": "speed constant and resistance",
 "J_motor": 1.58e-06,
 "J_at_out": 0.00395,
 "J_how": "rotor inertia",
@@ -2187211,15 +2188124,15 @@
 "est": {
 "Km_motor": {
 "v": 0.0251,
-"how": "from Kv 347 rpm/V and R 1.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
-"err_pct": 35,
+"how": "from Kv 347 rpm/V and R 1.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)",
+"err_pct": 25,
 "route": "K"
 },
 "Km_out": {
 "v": 1.255,
-"err_pct": 35,
+"err_pct": 25,
 "route": "K",
-"how": "Km_motor 0.0251 × ratio 50 (ideal gear). Km_motor from Kv 347 rpm/V and R 1.2 Ω (basis unstated, taken as line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
+"how": "Km_motor 0.0251 × ratio 50 (ideal gear). Km_motor from Kv 347 rpm/V and R 1.2 Ω (line-line); Kv taken as motor side (no no-load speed to check); Km = 9.55 / (Kv √R_LL)"
 }
 },
 "photos": [
@@ -2187261,7 +2188174,7 @@
 "k": "deep",
 "label": "Km",
 "state": "done",
-"note": "Km from the speed constant and resistance (the sheet does not say how it is measured; read as line to line)."
+"note": "Km from the speed constant and resistance."
 },
 {
 "k": "cad",
