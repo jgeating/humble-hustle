@@ -41,6 +41,7 @@ export function open(ctx, study, state) {
     s.listHead = el('h4', { class: 'cvm-head2', text: 'Closest to the limit first' }), s.list = el('div', { class: 'cvt-list' }), s.rest = el('p', { class: 'cvt-note' }));
   ctx.onTheme(() => again()); ctx.on('pose', () => { if (!s || s.posing) return; s.own = true; again(); });
   pose(state.pose); look(); again(); if (state.part === undefined && !s.part) frame(); else if (s.part) frame();
+  let turned = 0; ctx.on('frame', () => { if (!s?.part || turned) return; turned = setTimeout(() => { turned = 0; if (s?.part && hidden() !== s.far) label(); }, 120); });
   let last = null; ctx.onFrame((dt) => { if (!s) return false; const go = s.run && !s.whole; if (go) s.t += dt; const k = go ? wave(s.t) : 1; if (!go && last === s.key) return false; last = s.key; for (const q of s.skins) q.u.uK.value = k; s.M.scale(s.bend ? k * s.amp : 0, 0); return true; });
 }
 export function close() { s = null; }
@@ -62,11 +63,26 @@ const colored = (q) => !!(s.whole ? q === s.part : q.S);
 function pose(own) { const { v } = s.ctx, q = own || s.case.pose || {}; s.own = !!own; s.posing = true; v.setPose(Object.fromEntries(v.joints.map((j) => [j.body, q[j.body] ?? j.home]))); s.posing = false; }
 function frame() {
   const { v } = s.ctx, q = s.part, p = q?.peak?.at;
-  if (p) { let best = 1e30, i = 0; const mid = [0, 0, 0]; for (let j = 0; j < q.P.length; j += 3) { const d = (q.P[j] - p[0]) ** 2 + (q.P[j + 1] - p[1]) ** 2 + (q.P[j + 2] - p[2]) ** 2; if (d < best) { best = d; i = j; } for (let k = 0; k < 3; k++) mid[k] += 3 * q.P[j + k] / q.P.length; }
-    const R = s.res.P[q.bar.body].R, d = vec.add([q.N[i], q.N[i + 1], q.N[i + 2]], vec.unit(vec.add(p, mid, -1)), 0.5), w = R.map((r) => vec.dot(r, vec.unit(d))); v.lookFrom(vec.add(w, [0.12, -0.2, 0.3])); }
+  if (p) { const n = outward(q, p), mid = [0, 0, 0]; for (let j = 0; j < q.P.length; j++) mid[j % 3] += 3 * q.P[j] / q.P.length;
+    const out = s.res.P[q.bar.body].R.map((r) => vec.dot(r, vec.unit(vec.add(p, mid, -1)))); for (const d of clearViews(q, p, n, vec.unit(vec.add(vec.add(n, out, 0.5), [0.12, -0.2, 0.3])))) { v.lookFrom(d); v.fit(q.its); if (!hidden()) return; } }          // from the eye itself, not only along the direction
   else if (!q && s.case.look) v.lookFrom(s.case.look, [0, 0, 1]); v.fit(q ? q.its : [...s.solved.keys()]);
 }
 function choose(id) { const [kind, x] = [id.slice(0, 2), id.slice(2)]; s.read = null; s.t = 0; if (kind === 'w:') s.whole = s.part.whole.find((y) => y.case === x); else if (kind === 'c:') { s.case = s.h.cases.find((y) => y.id === x); s.whole = null; pose(); } again(); frame(); }
+// which way the surface faces at a place, in room axes; on a sharp edge, between the faces that meet there
+function outward(q, at) {
+  let best = 1e30, n = [0, 0, 0]; for (let j = 0; j < q.P.length; j += 3) { const d = (q.P[j] - at[0]) ** 2 + (q.P[j + 1] - at[1]) ** 2 + (q.P[j + 2] - at[2]) ** 2; if (d > best + 1e-6) continue; if (d < best - 1e-6) { best = d; n = [0, 0, 0]; } n = vec.add(n, [q.N[j], q.N[j + 1], q.N[j + 2]]); }
+  return s.res.P[q.bar.body].R.map((r) => vec.dot(r, vec.unit(n)));
+}
+// is a place on a part in plain sight along a direction (room axes)? The part itself is all that can hide it: it is alone on the screen
+function seen(q, at, n, d) {
+  const { v } = s.ctx, T = v.THREE, P = s.res.P[q.bar.body], o = vec.add(vec.add(P.R.map((r) => vec.dot(r, at)), P.c), n, 1e-3 * v.cam.R), ray = new T.Raycaster(new T.Vector3(...o), new T.Vector3(...d)), side = q.g.mat.side; q.g.geom.boundingSphere = q.g.geom.boundingBox = null; q.g.mat.side = T.DoubleSide;
+  const hit = ray.intersectObject(q.g.mesh, false).length; q.g.mat.side = side; return !hit;
+}
+// directions from which the peak is in plain sight, nearest to the one wanted first: it may lie deep in a pocket
+function clearViews(q, at, n, want) {
+  const all = [want]; for (let i = 0; i < 160; i++) { const z = 1 - (2 * i + 1) / 160, r = Math.sqrt(1 - z * z), a = 2.399963 * i; all.push([r * Math.cos(a), r * Math.sin(a), z]); }
+  const near = all.map((d) => [vec.dot(d, want) + 0.6 * vec.dot(d, n) - (Math.abs(d[2]) > 0.95 ? 0.3 : 0), d]).sort((a, b) => b[0] - a[0]); const out = []; for (const [, d] of [[9, want], ...near]) if (vec.dot(d, n) > 0.12 && seen(q, at, n, d) && out.push(d) > 11) break; return out.length ? out : [want];
+}
 function pick(q) { s.part = q; s.whole = q && !q.S ? q.whole?.[0] || null : null; s.read = null; look(); again(); frame(); let e = s.head; while (e && e !== s.ctx.view) { e.scrollTop = 0; e = e.parentElement; } }
 // what is on screen: every solved part's own surface, the rest faint; or one part and nothing else
 function look() { const { v } = s.ctx; s.ctx.quietly(() => { v.items.forEach((it, k) => { it.on = s.part ? s.part.its.includes(k) : s.seen[k]; }); v.unghost?.(); v.ghost(['*'], 0.06); }); for (const q of s.skins) q.g.mesh.visible = q.g.line.visible = !s.part || q === s.part; }
@@ -120,7 +136,7 @@ function draw(on) {
   const load = w ? w.n : s.own ? `${s.case.n}, in this pose` : s.case.n, name = (x) => x.label || x.n; s.say.textContent = '';
   if (q && !colored(q)) s.say.append(`${load}: `, el('b', { text: 'not solved for this load.' })); else if (f) s.say.append(`${load}: `, q ? '' : `${name(first)} is closest to its limit, at `, el('b', { text: `${mpa(f.x)} of ${Math.round(f.lim)} MPa` }), `, ${share(f.use)}.`, w?.status && !(w.verdict || '').startsWith(STATUS[w.status]) ? ` ${STATUS[w.status] || w.status}.` : '', w?.verdict ? ` ${w.verdict}` : '');
   const say = []; if (f?.said) say.push(f.said[0].toUpperCase() + f.said.slice(1).replace(/\.$/, '') + '.'); if (w?.shape && bare(w.shape) !== bare(h.solved?.shape)) say.push(`Solved on ${w.shape}.`); if (!w && s.case.stressSay) say.push(s.case.stressSay); if (w) say.push('Solved whole, so it is shown held.');
-  const bolts = q ? [q] : s.skins.filter((x) => x.S); if (!w && bolts.some((x) => !x.pre)) say.push(q ? 'Bolt tightening not included.' : s.boltBox ? 'Bolt tightening is counted in the clamps only.' : 'Bolt tightening not included.'); if (!w && q?.pre && s.bolts && q.preSay) say.push(q.preSay); if (h.margin && f) say.push(`Limits are yield with a margin of ${h.margin}.`); s.note.textContent = say.join(' ');
+  const bolts = q ? [q] : s.skins.filter((x) => x.S); if (!w && bolts.some((x) => !x.pre)) say.push(q ? 'Bolt tightening not included.' : s.boltBox ? 'Bolt tightening is counted only in the parts it was solved for.' : 'Bolt tightening not included.'); if (!w && q?.pre && s.bolts && q.preSay) say.push(q.preSay); if (h.margin && f) say.push(`Limits are yield with a margin of ${h.margin}.`); s.note.textContent = say.join(' ');
   const mine = q?.whole || [], opt = (id, n) => el('option', { value: id, text: n }), arm = h.cases.map((x) => opt('c:' + x.id, x.n));
   s.cases.replaceChildren(...(s.own ? [opt('own', `${s.case.n}, in this pose`)] : []), ...(mine.length ? [el('optgroup', { label: 'Loads on the whole' }, ...arm), el('optgroup', { label: 'This part by itself' }, ...mine.map((x) => opt('w:' + x.case, x.short || x.n)))] : arm)); s.cases.value = w ? 'w:' + w.case : s.own ? 'own' : 'c:' + s.case.id;
   // a high number at a spot not to be trusted never stands there without its reason: all of it for one part, its first sentence for the whole
@@ -138,8 +154,13 @@ function drawn(q, at) {
   if (!s.bend || (s.run && !s.whole)) return at; const P = q.P, R = s.res.P[q.bar.body].R, b = q.g.bend.array; let best = 1e30, i = 0; for (let j = 0; j < P.length; j += 3) { const d = (P[j] - at[0]) ** 2 + (P[j + 1] - at[1]) ** 2 + (P[j + 2] - at[2]) ** 2; if (d < best) { best = d; i = j; } }
   return at.map((x, k) => x + s.amp * (R[0][k] * b[i] + R[1][k] * b[i + 1] + R[2][k] * b[i + 2]));
 }
+// the peak turned away from the reader as the view turns: the label says so rather than point at a plain spot
+function hidden() {
+  const { v } = s.ctx, q = s.part, p = q?.peak?.at; if (!p) return false; const P = s.res.P[q.bar.body], w = vec.add(P.R.map((r) => vec.dot(r, p)), P.c), e = v.camera.position.toArray(), f = v.state.ortho ? v.camera.getWorldDirection(new v.THREE.Vector3()).negate().toArray() : vec.unit(vec.add(e, w, -1));
+  return !seen(q, p, outward(q, p), f);
+}
 function label() {
-  const L = [], q = s.first, on = (x) => s.h.bodies[x.bar.body]?.n; if (q?.peak?.at) L.push({ on: on(q), at: drawn(q, q.peak.at), t: `${mpa(q.peak.x)} MPa${s.part ? ', the peak' : `, ${q.label || q.n}`}` });
+  const L = [], q = s.first, far = s.far = hidden(), on = (x) => s.h.bodies[x.bar.body]?.n; if (q?.peak?.at) L.push({ on: on(q), at: drawn(q, q.peak.at), t: `${mpa(q.peak.x)} MPa${s.part ? `, the peak${far ? ', on the far side' : ''}` : `, ${q.label || q.n}`}` });
   if (s.read && s.read.q.now) { const { q: r, p } = s.read; L.push({ on: on(r), at: drawn(r, [...r.P0.subarray(3 * p, 3 * p + 3)]), t: `${mpa(r.now(p))} MPa here${r.un?.[p] ? ', not to be trusted' : ''}` }); } s.ctx.pins(L);
 }
 // the solved point of a part nearest to a place on the screen, on the side that faces the reader

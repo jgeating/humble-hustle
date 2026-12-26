@@ -227,6 +227,7 @@ says what each field is, and refuses an open or inside-out surface, a missing li
   and `peak`, `at`, `peakNote` where a finer mesh knows better than this surface. A skin may have these and no `S`.
 - What it promises: it opens held and in the true shape. Bending drawn larger is a switch of its own with its factor, apart from the
   joints' motion. A part without a skin is faint and called not solved, never coloured; so is a skin under a load it was not solved for.
+- A part opens from a side where its peak is in plain sight, even deep in a hole; turned away, the label says "on the far side".
 - Try it: `index.html?src=examples/arm-stress.json#module=structures` (`examples/arm_demo.py`, `demo_stress`). Check: `npm run check -- --only stress`.
 
 State of this page: `case`, `part`, `whole`, `run`, `bend`, `loose` (bolts left out), `scale` (`fine`, the start: spread over the ordinary stress, or a single hot spot would leave the rest one blue; `load`, `limit`), `pose`; `page: "moves"` for the other.
