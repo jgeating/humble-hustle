@@ -348,6 +348,54 @@
    }
   },
   {
+   "id": "port",
+   "n": "The discharge port goes in from inside",
+   "group": "Service",
+   "say": "Solder on the bench, lower port, leads and BMS in as one piece, then fit two screws from outside.",
+   "only": [
+    "Ports/*",
+    "Wiring/*",
+    "Electronics/*"
+   ],
+   "ghost": [
+    "Printed parts/Box*"
+   ],
+   "ghostTo": 0.18,
+   "hide": [
+    "Cell block/*",
+    "Fasteners/*",
+    "Seals/*",
+    "Printed parts/Lid*",
+    "Printed parts/Soft*",
+    "Printed parts/Base*",
+    "Switch and gauge/*"
+   ],
+   "cam": {
+    "from": [
+     1,
+     0.75,
+     0.6
+    ],
+    "fit": [
+     "Ports/*"
+    ]
+   },
+   "pins": [
+    {
+     "on": "Ports/Port backing ring*",
+     "t": "printed ring with inserts"
+    },
+    {
+     "at": [
+      150,
+      142.75,
+      41.3
+     ],
+     "t": "screws from outside"
+    }
+   ]
+  },
+  {
    "id": "front",
    "n": "Button and gauge on the front",
    "group": "Service",

@@ -43,7 +43,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
         <tr><th>A. Whole battery</th><td>The builder makes everything and tests it as one unit. Josh sends the printed parts, or the files to print them</td></tr>
         <tr><th>B. Insides only</th><td>The builder delivers the wrapped cell block and the wired BMS on its plate, tested. Josh assembles and seals the box</td></tr>
         <tr><th>The cell block</th><td>36 cells in staggered holders, nickel-copper joints, fish paper, heat-shrink, two power leads and one sense plug. {d.checks[0]} × {d.checks[1]} × {d.checks[2]} mm. The same in A and B</td></tr>
-        <tr><th>Printed parts</th><td>Box, lid, base, cell holders, block covers with the cell map, soft liner and pads, hand knobs</td></tr>
+        <tr><th>Printed parts</th><td>Box, lid, base, cell holders, block covers with the cell map, soft liner and pads, hand knobs, port backing ring</td></tr>
         <tr><th>Kept from today</th><td>Button and charge gauge (moved from the lid to the front wall), XT90 discharge port, Weipu SP13 charge port, mounting threads in the robot</td></tr>
       </table>
       <p><a class="btn" href={url('penny-battery/')}>Open in 3D</a> <a class="btn" href={url('penny-battery/') + '#module=packheat'}>See the heat in 3D</a> <a class="btn" href="/projects/battery/Penny_12S3P_battery_STEP.zip" download>Download STEP ({stepMB} MB zip)</a></p>
@@ -120,7 +120,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
       <h2>Sealed box, aimed at IP67</h2>
       <table>
         <tr><th>Lid and base</th><td>No openings in either. RTV silicone on an unbroken printed face around the screws, so the box is meant to stay shut. The screws go into brass inserts in blind holes, so they never open a path inside</td></tr>
-        <tr><th>Discharge port</th><td>A printed collar behind it is filled with RTV. It needs a cap when unplugged</td></tr>
+        <tr><th>Discharge port</th><td>Its flange sits against the inside of the wall, as on today’s battery, with RTV between the two and under the heads of its two screws. It needs a cap when unplugged</td></tr>
         <tr><th>Charge port and button</th><td>Their own seals, with RTV under the flange. The button’s O-ring sits in a groove in the front wall. Cap the charge port when unplugged</td></tr>
         <tr><th>Gauge</th><td>RTV around the edge and a clear film over the face</td></tr>
         <tr><th>Vent</th><td>M12 breather vent, sunk into the side wall. It lets pressure even out. A larger blow-out path for a failing cell is still to be designed</td></tr>
@@ -135,7 +135,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
         <tr><th>Button and gauge</th><td>On the front wall, which faces the open side of the robot. On today’s lid the frame half covers them. <a href={url('penny-battery/') + '#preset=front'}>See it in 3D</a></td></tr>
         <tr><th>Charge port</th><td>Turned so its key faces the open side of the robot, with a raised dot on the box to aim at</td></tr>
         <tr><th>Leads</th><td>Three, all 6 AWG: plus from the cells to the port ({d.wires['Plus: block to port, 6 AWG'].mm} mm), and minus from the cells to the BMS ({d.wires['Minus 1: block to BMS, 6 AWG'].mm} mm) and from the BMS to the port ({d.wires['Minus 2: BMS to port, 6 AWG'].mm} mm), measured in the model. Every lug gets a heat-shrink boot. Two saddles in the box hold the plus lead. <a href={url('penny-battery/') + '#preset=wires'}>See the wires</a></td></tr>
-        <tr><th>Assembly</th><td>Wire the BMS on the bench. Lower its sled and the cell block together. Join the leads to the two end plates and the port, then close the lid. The lid’s posts hold the sled down</td></tr>
+        <tr><th>Assembly</th><td>Solder and join every lead on the bench, with the printed backing ring already on the discharge port. Lower the cell block, BMS and port into the box as one piece. Slide the port about 13 mm to the wall and fit its two M3 screws from outside; they go into brass inserts in the ring. Then close the lid; its posts hold the BMS down. <a href={url('penny-battery/') + '#preset=port'}>See it in 3D</a></td></tr>
       </table>
     </section>
   </div>
@@ -162,7 +162,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
     <tr><th>Small fuses</th><td>One at each of the 13 sense taps, and 15 A in the charge lead. Not drawn yet</td></tr>
     <tr><th>Power button</th><td>Only puts the BMS to sleep for storage and shipping. It must not cut power while the robot draws current</td></tr>
     <tr><th>Gas path</th><td>Openings through the fish paper and copper at both ends of the block, and a blow-out path from the sealed box. The breather vent alone is too small for this</td></tr>
-    <tr><th>Temperature sensors</th><td>The BMS takes two: one on an inner cell, one at the back of the discharge port, which is the first plastic to get hot in a long pull. Print that corner in a plastic that holds up above 90 °C, or the whole box</td></tr>
+    <tr><th>Temperature sensors</th><td>The BMS takes two: one on an inner cell, one at the back of the discharge port, which is the first plastic to get hot in a long pull. Print that corner and the port’s backing ring in a plastic that holds up above 90 °C, or the whole box. The ring touches the port, so it runs hotter than the wall figures above</td></tr>
     <tr><th>Charge port label</th><td>“50.4 V only”. A 54.6 V charger from a 13S battery would overcharge these cells</td></tr>
   </table></div>
 
