@@ -1,20 +1,20 @@
 {
 "meta": {
 "built": "2026-12-25",
-"n": 1354,
-"n_suppliers": 55,
+"n": 1380,
+"n_suppliers": 59,
 "by_alloy": {
 "6061/6063 (either)": 23,
-"6063": 514,
-"not stated": 730,
-"other": 87
+"6063": 517,
+"not stated": 746,
+"other": 94
 },
 "by_route": {
 "None": 0,
 "both": 5,
-"credit_card": 108,
+"credit_card": 110,
 "distributor": 450,
-"rfq": 657
+"rfq": 681
 },
 "n_svg": 248,
 "E_GPa": 69.0,
@@ -173,15 +173,6 @@
 "status": "searched"
 },
 {
-"space": "enclosure-extrusions-2",
-"what": "(new space)",
-"nights": 2,
-"last": "2026-12-22",
-"records": 43,
-"fields": 42,
-"status": "searched"
-},
-{
 "space": "fixes",
 "what": "(new space)",
 "nights": 2,
@@ -209,15 +200,6 @@
 "status": "searched"
 },
 {
-"space": "extrusion-catalogs",
-"what": "standard-section catalogues of extruders: Hydro, Alumil, Bonnell, Kaiser, Sapa, Gutmann, P",
-"nights": 3,
-"last": "2026-12-24",
-"records": 25,
-"fields": 32,
-"status": "searched"
-},
-{
 "space": "aliexpress",
 "what": "stage 1: AliExpress search results for cylinder barrel tube and closed corner-hole profile",
 "nights": 3,
@@ -236,10 +218,28 @@
 "status": "searched"
 },
 {
+"space": "enclosure-extrusions-2",
+"what": "(new space)",
+"nights": 3,
+"last": "2026-12-25",
+"records": 43,
+"fields": 62,
+"status": "searched"
+},
+{
+"space": "extrusion-catalogs",
+"what": "standard-section catalogues of extruders: Hydro, Alumil, Bonnell, Kaiser, Sapa, Gutmann, P",
+"nights": 4,
+"last": "2026-12-25",
+"records": 51,
+"fields": 32,
+"status": "searched"
+},
+{
 "space": "pneumatic-tube-eu",
 "what": "European barrel-tube suppliers and kit sellers (Germany, Italy, Poland, Turkey, UK)",
-"nights": 4,
-"last": "2026-12-17",
+"nights": 5,
+"last": "2026-12-25",
 "records": 104,
 "fields": 35,
 "status": "searched"
@@ -2437,42 +2437,89 @@
 "why_not_ingested": "Web search summaries returned approximate (~) outer widths rather than exact catalog table cells; deferred until direct PDF catalog download."
 }
 ]
+},
+{
+"drop": "claude_n_zzz-extrusions_20261225",
+"path": "libraries/extrusions/drops/claude/claude_n_zzz-extrusions_20261225.json",
+"n": 31,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-25",
+"blocked": [
+"https://alu-verkauf.de/: 403 on robots.txt, not read",
+"https://www.norelem.de/: 403 on robots.txt, not read",
+"https://moduasm.co.za/: 403 on robots.txt; the sitemap was asked for once in the same step and also refused",
+"https://www.bosch-rexroth.com and https://www.kjnltd.co.uk: no connection",
+"Not opened because already listed as refusing: buerklin.com, directindustry.com, docs.rs-online.com, digikey.com, mk-group.com, festo.com",
+"tme.com: not opened, same company as tme.eu, which refused before"
+],
+"leads": [
+{
+"name": "Lincoln Binns E-Case A, B, C, D, F: drawing link on file is a web page marked pdf",
+"url": "https://lincolnbinns.com/mwdownloads/download/link/id/55",
+"why_not_ingested": "This drop carries the maker's DXF links in 'drawing', but the merge keeps the older link. To swap it, a review file has to list the five ids with 'drawing' and the records need 'supersedes'; no review file was in this brief."
+},
+{
+"name": "Alusic AC line 084.101.063 (50x50), 084.101.070 (50x95), 084.101.071 (95x95)",
+"url": "https://alusic.com/files/catalogs/1_ACLine-Profiles_and_accessories.pdf",
+"why_not_ingested": "Closed one-chamber sleeves with inner ribs and no core or corner bore; outside the library's written scope. Printed size, area, kg/m and inertia are on catalogue pages 73 and 74."
+},
+{
+"name": "Alusic profile atlas: about 250 section outlines as SVG",
+"url": "https://www.alusic.com/alusic-profile-map/",
+"why_not_ingested": "Only the AC, BH and IM catalogue pages were checked for closed profiles; dies of the conveyor, stair and linear-axis lines were not."
+},
+{
+"name": "Airon Pneumatic ISO 15552 HF, HL and HP barrels, bore 32 to 200",
+"url": "https://cms.airon-pneumatic.com/wp-content/uploads/2025/11/CATALOGO-2024-Web.pdf",
+"why_not_ingested": "Barrels come only inside complete cylinders; no bare profile is offered. The table of outer sizes was not worked through."
+},
+{
+"name": "Teko TEKAL, TEKAM; Gainta ALUG7xx prices",
+"url": "https://www.teko.it/en",
+"why_not_ingested": "Priced only at dealers that refused us before."
+},
+{
+"name": "item closed profiles: price",
+"url": "https://www.item24.com/en-de/profile-8-40x40-4no-light-natural-48911",
+"why_not_ingested": "Price shows only after login. The STEP file named in the page data is of a three-slot variant, not the closed one."
+}
+]
 }
 ],
 "levels": {
 "0": 96,
-"1": 1010,
+"1": 1036,
 "2": 248
 },
-"checked": 393,
+"checked": 424,
 "progress": {
 "found": {
-"done": 1354
+"done": 1380
 },
 "datasheet": {
-"part": 898,
-"todo": 281,
+"part": 922,
+"todo": 283,
 "done": 175
 },
 "specs": {
-"done": 1258,
+"done": 1284,
 "part": 96
 },
 "deep": {
-"human": 984,
+"human": 1010,
 "none": 122,
 "done": 219,
 "part": 29
 },
 "cad": {
-"todo": 526,
-"human": 376,
+"todo": 528,
+"human": 400,
 "part": 154,
 "none": 298
 },
 "checked": {
-"todo": 961,
-"done": 393
+"todo": 956,
+"done": 424
 }
 },
 "companies": {
@@ -8382,6 +8429,1814 @@
 "work_notes": "From AliExpress search-result rows only (item page unreachable: login cookie redirect loop).",
 "fame": 0,
 "co": "AliExpress store (name not shown in search results)"
+},
+{
+"id": "alusic_ar023_023_020",
+"supplier": "Alusic S.p.A.",
+"maker": "Alusic S.p.A.",
+"seller_role": "maker",
+"vendor_id": "alusic",
+"part_number": "AR023.023.020",
+"country": "IT",
+"name": "SA compressed air profile, bore 20",
+"kind": "other",
+"outer_w_mm": 23.0,
+"outer_h_mm": 23.0,
+"bore_mm": 20.0,
+"bore_shape": "round",
+"alloy": "6060",
+"temper": "T6",
+"area_mm2": 139.0,
+"mass_kg_m": 0.37,
+"Ix_mm4": 9100.0,
+"Iy_mm4": 9100.0,
+"Wx_mm3": 800.0,
+"Wy_mm3": 800.0,
+"lengths_mm": [
+6000
+],
+"bore_finish": "anodised",
+"drawing": {
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.alusic.com/wp-content/uploads/2024/12/ALUSIC-spec_sa-pipes.webp",
+"page": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"kind": "product"
+}
+],
+"flags": [
+"image:series_level",
+"no_corner_holes"
+],
+"notes": "Extruded for compressed air up to 18 bar: a square body with one round bore of 20 mm and an open groove cut into each corner. There are no closed corner holes. Also sold in a second colour. Bars of 6 m.",
+"work_notes": "Vector section drawing with letter dimensions A, B, C and a table on catalogue page 125.",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"sources": [
+{
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"bore_mm": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"alusic_ar023_023_020"
+],
+"alloy_group": "other",
+"calc": {
+"drawing_url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"w": 150,
+"h": 150,
+"src": "photos/1def0544b6d011f8.webp",
+"credit": "alusic.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"The photo shows the series, not this exact model.",
+"No number of corner holes."
+],
+"fame": 0
+},
+{
+"id": "alusic_ar028_028_025",
+"supplier": "Alusic S.p.A.",
+"maker": "Alusic S.p.A.",
+"seller_role": "maker",
+"vendor_id": "alusic",
+"part_number": "AR028.028.025",
+"country": "IT",
+"name": "SA compressed air profile, bore 25",
+"kind": "other",
+"outer_w_mm": 28.0,
+"outer_h_mm": 28.0,
+"bore_mm": 25.0,
+"bore_shape": "round",
+"alloy": "6060",
+"temper": "T6",
+"area_mm2": 214.1,
+"mass_kg_m": 0.58,
+"Ix_mm4": 21300.0,
+"Iy_mm4": 21300.0,
+"Wx_mm3": 1520.0,
+"Wy_mm3": 1520.0,
+"lengths_mm": [
+6000
+],
+"bore_finish": "anodised",
+"drawing": {
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.alusic.com/wp-content/uploads/2024/12/ALUSIC-spec_sa-pipes.webp",
+"page": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"kind": "product"
+}
+],
+"flags": [
+"image:series_level",
+"no_corner_holes"
+],
+"notes": "Extruded for compressed air up to 18 bar: a square body with one round bore of 25 mm and an open groove cut into each corner. There are no closed corner holes. Also sold in a second colour. Bars of 6 m.",
+"work_notes": "Vector section drawing with letter dimensions A, B, C and a table on catalogue page 125.",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"sources": [
+{
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"bore_mm": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"alusic_ar028_028_025"
+],
+"alloy_group": "other",
+"calc": {
+"drawing_url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"w": 150,
+"h": 150,
+"src": "photos/1def0544b6d011f8.webp",
+"credit": "alusic.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"The photo shows the series, not this exact model.",
+"No number of corner holes."
+],
+"fame": 0
+},
+{
+"id": "alusic_059_025_016",
+"supplier": "Alusic S.p.A.",
+"maker": "Alusic S.p.A.",
+"seller_role": "maker",
+"vendor_id": "alusic",
+"part_number": "059.025.016",
+"country": "IT",
+"name": "S2 double-bore profile 30x70, bores 25 and 16",
+"kind": "other",
+"outer_w_mm": 30.0,
+"outer_h_mm": 70.0,
+"bore_mm": 25.0,
+"bore_shape": "round",
+"area_mm2": 608.27,
+"mass_kg_m": 1.64,
+"Ix_mm4": 303200.0,
+"Iy_mm4": 42900.0,
+"Wx_mm3": 8660.0,
+"Wy_mm3": 2860.0,
+"lengths_mm": [
+6040
+],
+"drawing": {
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.alusic.com/wp-content/uploads/2024/12/ALUSIC-spec_s2-pipes.webp",
+"page": "https://www.alusic.com/s2-series-multifunctional-system-with-dual-distribution-channel/",
+"kind": "product"
+}
+],
+"flags": [
+"from_drawing:bore_mm",
+"from_drawing:outer_h_mm",
+"from_drawing:outer_w_mm"
+],
+"notes": "Two parallel round bores, 25 mm and 16 mm, in one profile, so it can carry two pressures or two fluids. Mounting slots run along one side. Sold in bars of 6.04 m.",
+"work_notes": "Dimensioned vector section drawing on catalogue page 105.",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"sources": [
+{
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.alusic.com/s2-series-multifunctional-system-with-dual-distribution-channel/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"bore_mm": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"alusic_059_025_016"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.alusic.com/s2-series-multifunctional-system-with-dual-distribution-channel/",
+"w": 150,
+"h": 150,
+"src": "photos/fd6e7773926ee3f3.webp",
+"credit": "alusic.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Bore measured from a drawing.",
+"Height measured from a drawing.",
+"Width measured from a drawing."
+],
+"fame": 0
+},
+{
+"id": "alusic_ar043_043_040",
+"supplier": "Alusic S.p.A.",
+"maker": "Alusic S.p.A.",
+"seller_role": "maker",
+"vendor_id": "alusic",
+"part_number": "AR043.043.040",
+"country": "IT",
+"name": "SA compressed air profile, bore 40",
+"kind": "other",
+"outer_w_mm": 43.0,
+"outer_h_mm": 43.0,
+"bore_mm": 40.0,
+"bore_shape": "round",
+"alloy": "6060",
+"temper": "T6",
+"area_mm2": 402.0,
+"mass_kg_m": 1.09,
+"Ix_mm4": 97500.0,
+"Iy_mm4": 97500.0,
+"Wx_mm3": 4530.0,
+"Wy_mm3": 4530.0,
+"lengths_mm": [
+6000
+],
+"bore_finish": "anodised",
+"drawing": {
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.alusic.com/wp-content/uploads/2024/12/ALUSIC-spec_sa-pipes.webp",
+"page": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"kind": "product"
+}
+],
+"flags": [
+"image:series_level",
+"no_corner_holes"
+],
+"notes": "Extruded for compressed air up to 18 bar: a square body with one round bore of 40 mm and an open groove cut into each corner. There are no closed corner holes. Also sold in a second colour. Bars of 6 m.",
+"work_notes": "Vector section drawing with letter dimensions A, B, C and a table on catalogue page 125.",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"sources": [
+{
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"bore_mm": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"alusic_ar043_043_040"
+],
+"alloy_group": "other",
+"calc": {
+"drawing_url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"w": 150,
+"h": 150,
+"src": "photos/1def0544b6d011f8.webp",
+"credit": "alusic.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"The photo shows the series, not this exact model.",
+"No number of corner holes."
+],
+"fame": 0
+},
+{
+"id": "alusic_084_101_059",
+"supplier": "Alusic S.p.A.",
+"maker": "Alusic S.p.A.",
+"seller_role": "maker",
+"vendor_id": "alusic",
+"part_number": "084.101.059",
+"country": "IT",
+"name": "Profile 45x45, all faces closed",
+"kind": "corner_hole_structural",
+"outer_w_mm": 45.0,
+"outer_h_mm": 45.0,
+"area_mm2": 584.5,
+"mass_kg_m": 1.58,
+"Ix_mm4": 117300.0,
+"Iy_mm4": 117300.0,
+"Wx_mm3": 5200.0,
+"Wy_mm3": 5200.0,
+"temper": "T5/T6",
+"bore_finish": "anodised, natural",
+"lengths_mm": [
+6040
+],
+"corner_hole_type": "unknown",
+"drawing": {
+"url": "https://alusic.com/files/catalogs/1_ACLine-Profiles_and_accessories.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.alusic.com/wp-content/uploads/2026/10/084101059_INDEX.svg",
+"page": "https://www.alusic.com/alusic-profile-map/",
+"kind": "section_drawing"
+}
+],
+"flags": [
+"borderline:slotted"
+],
+"notes": "Light 45 mm profile: round core bore in the middle, a hollow chamber in each corner, and four wide chambers where the slots would be. Every outer face is closed, with no open slot. Sold in bars of 6040 mm.",
+"work_notes": "Vector section drawing on catalogue page 56; the maker's profile atlas also carries the outline as an SVG (https://www.alusic.com/wp-content/uploads/2026/10/084101059_INDEX.svg). Alloy per die is not stated.",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"sources": [
+{
+"url": "https://alusic.com/files/catalogs/1_ACLine-Profiles_and_accessories.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.alusic.com/alusic-profile-map/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"alusic_084_101_059"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://alusic.com/files/catalogs/1_ACLine-Profiles_and_accessories.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"fame": 0
+},
+{
+"id": "alusic_084_101_031_twinweb",
+"supplier": "Alusic S.p.A.",
+"maker": "Alusic S.p.A.",
+"seller_role": "maker",
+"vendor_id": "alusic",
+"part_number": "084.101.031",
+"country": "IT",
+"name": "Profile 45x45, all faces closed",
+"kind": "corner_hole_structural",
+"outer_w_mm": 45.0,
+"outer_h_mm": 45.0,
+"area_mm2": 509.0,
+"mass_kg_m": 1.37,
+"Ix_mm4": 123000.0,
+"Iy_mm4": 110000.0,
+"Wx_mm3": 5460.0,
+"Wy_mm3": 4880.0,
+"temper": "T5/T6",
+"bore_finish": "anodised, natural",
+"lengths_mm": [
+6040
+],
+"corner_hole_type": "unknown",
+"drawing": {
+"url": "https://alusic.com/files/catalogs/1_ACLine-Profiles_and_accessories.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.alusic.com/wp-content/uploads/2026/10/084101031_INDEX.svg",
+"page": "https://www.alusic.com/alusic-profile-map/",
+"kind": "section_drawing"
+}
+],
+"flags": [
+"borderline:slotted"
+],
+"notes": "The lightest closed 45 mm profile of the range: a round core bore held by two webs, with a tall chamber on each side. Every outer face is closed, with no open slot. Sold in bars of 6040 mm.",
+"work_notes": "Vector section drawing on catalogue page 55; the maker's profile atlas also carries the outline as an SVG (https://www.alusic.com/wp-content/uploads/2026/10/084101031_INDEX.svg). Alloy per die is not stated.",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"sources": [
+{
+"url": "https://alusic.com/files/catalogs/1_ACLine-Profiles_and_accessories.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.alusic.com/alusic-profile-map/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"alusic_084_101_031_twinweb"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://alusic.com/files/catalogs/1_ACLine-Profiles_and_accessories.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"fame": 0
+},
+{
+"id": "alusic_ar055_055_050",
+"supplier": "Alusic S.p.A.",
+"maker": "Alusic S.p.A.",
+"seller_role": "maker",
+"vendor_id": "alusic",
+"part_number": "AR055.055.050",
+"country": "IT",
+"name": "SA compressed air profile, bore 50",
+"kind": "other",
+"outer_w_mm": 55.0,
+"outer_h_mm": 55.0,
+"bore_mm": 50.0,
+"bore_shape": "round",
+"alloy": "6060",
+"temper": "T6",
+"area_mm2": 545.4,
+"mass_kg_m": 1.48,
+"Ix_mm4": 199300.0,
+"Iy_mm4": 199300.0,
+"Wx_mm3": 7380.0,
+"Wy_mm3": 7380.0,
+"lengths_mm": [
+6000
+],
+"bore_finish": "anodised",
+"drawing": {
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.alusic.com/wp-content/uploads/2024/12/ALUSIC-spec_sa-pipes.webp",
+"page": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"kind": "product"
+}
+],
+"flags": [
+"image:series_level",
+"no_corner_holes"
+],
+"notes": "Extruded for compressed air up to 18 bar: a square body with one round bore of 50 mm and an open groove cut into each corner. There are no closed corner holes. Also sold in a second colour. Bars of 6 m.",
+"work_notes": "Vector section drawing with letter dimensions A, B, C and a table on catalogue page 125.",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"sources": [
+{
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"bore_mm": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"alusic_ar055_055_050"
+],
+"alloy_group": "other",
+"calc": {
+"drawing_url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"w": 150,
+"h": 150,
+"src": "photos/1def0544b6d011f8.webp",
+"credit": "alusic.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"The photo shows the series, not this exact model.",
+"No number of corner holes."
+],
+"fame": 0
+},
+{
+"id": "alusic_084_107_007",
+"supplier": "Alusic S.p.A.",
+"maker": "Alusic S.p.A.",
+"seller_role": "maker",
+"vendor_id": "alusic",
+"part_number": "084.107.007",
+"country": "IT",
+"name": "Profile 60x60, all faces closed",
+"kind": "corner_hole_structural",
+"outer_w_mm": 60.0,
+"outer_h_mm": 60.0,
+"area_mm2": 923.6,
+"mass_kg_m": 2.5,
+"Ix_mm4": 374900.0,
+"Iy_mm4": 374900.0,
+"Wx_mm3": 12490.0,
+"Wy_mm3": 12490.0,
+"temper": "T5/T6",
+"bore_finish": "anodised, natural",
+"lengths_mm": [
+6040
+],
+"corner_hole_type": "unknown",
+"drawing": {
+"url": "https://alusic.com/files/catalogs/2_BHLine-Profiles_and_accessories.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.alusic.com/wp-content/uploads/2026/10/084107007_INDEX.svg",
+"page": "https://www.alusic.com/alusic-profile-map/",
+"kind": "section_drawing"
+}
+],
+"flags": [
+"borderline:slotted"
+],
+"notes": "A large central chamber with four ribbed cores and a small square chamber in each corner. Every outer face is closed, with no open slot. Sold in bars of 6040 mm.",
+"work_notes": "Vector section drawing on catalogue page 30; the maker's profile atlas also carries the outline as an SVG (https://www.alusic.com/wp-content/uploads/2026/10/084107007_INDEX.svg). Alloy per die is not stated.",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"sources": [
+{
+"url": "https://alusic.com/files/catalogs/2_BHLine-Profiles_and_accessories.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.alusic.com/alusic-profile-map/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"alusic_084_107_007"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://alusic.com/files/catalogs/2_BHLine-Profiles_and_accessories.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"fame": 0
+},
+{
+"id": "alusic_ar069_069_063",
+"supplier": "Alusic S.p.A.",
+"maker": "Alusic S.p.A.",
+"seller_role": "maker",
+"vendor_id": "alusic",
+"part_number": "AR069.069.063",
+"country": "IT",
+"name": "SA compressed air profile, bore 63",
+"kind": "other",
+"outer_w_mm": 69.0,
+"outer_h_mm": 69.0,
+"bore_mm": 63.0,
+"bore_shape": "round",
+"alloy": "6060",
+"temper": "T6",
+"area_mm2": 654.8,
+"mass_kg_m": 1.77,
+"Ix_mm4": 366100.0,
+"Iy_mm4": 366100.0,
+"Wx_mm3": 11620.0,
+"Wy_mm3": 11620.0,
+"lengths_mm": [
+6000
+],
+"bore_finish": "anodised",
+"drawing": {
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.alusic.com/wp-content/uploads/2024/12/ALUSIC-spec_sa-pipes.webp",
+"page": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"kind": "product"
+}
+],
+"flags": [
+"image:series_level",
+"no_corner_holes"
+],
+"notes": "Extruded for compressed air up to 18 bar: a square body with one round bore of 63 mm and an open groove cut into each corner. There are no closed corner holes. Also sold in a second colour. Bars of 6 m.",
+"work_notes": "Vector section drawing with letter dimensions A, B, C and a table on catalogue page 125.",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"sources": [
+{
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"bore_mm": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"alusic_ar069_069_063"
+],
+"alloy_group": "other",
+"calc": {
+"drawing_url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.alusic.com/sa-series-high-performance-square-tube-system/",
+"w": 150,
+"h": 150,
+"src": "photos/1def0544b6d011f8.webp",
+"credit": "alusic.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"The photo shows the series, not this exact model.",
+"No number of corner holes."
+],
+"fame": 0
+},
+{
+"id": "alusic_ar085_085_080",
+"supplier": "Alusic S.p.A.",
+"maker": "Alusic S.p.A.",
+"seller_role": "maker",
+"vendor_id": "alusic",
+"part_number": "AR085.085.080",
+"country": "IT",
+"name": "S1 compressed air profile, bore 80",
+"kind": "tie_rod_profile",
+"outer_w_mm": 85.0,
+"outer_h_mm": 85.0,
+"bore_mm": 80.0,
+"bore_shape": "round",
+"corner_hole_d_mm": 5.15,
+"corner_holes": 4.0,
+"corner_hole_type": "unknown",
+"area_mm2": 1128.0,
+"mass_kg_m": 3.06,
+"Ix_mm4": 1072000.0,
+"Iy_mm4": 1072000.0,
+"Wx_mm3": 25500.0,
+"Wy_mm3": 25500.0,
+"lengths_mm": [
+6040
+],
+"drawing": {
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.alusic.com/wp-content/uploads/2024/12/ALUSIC-spec_s1-pipes.webp",
+"page": "https://www.alusic.com/s1-series-profiles-and-fittings-for-compressed-air/",
+"kind": "product"
+}
+],
+"flags": [
+"from_drawing:corner_holes",
+"image:series_level"
+],
+"notes": "Extruded for compressed air mains: one round bore of 80 mm with a round hole of 5.15 mm in each corner and an open groove outside it. Sold in bars of 6.04 m.",
+"work_notes": "Vector section drawing with letter dimensions A, B, C and a table on catalogue page 90. The alloy is not stated for this series.",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"sources": [
+{
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.alusic.com/s1-series-profiles-and-fittings-for-compressed-air/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"bore_mm": 0,
+"lengths_mm": 0,
+"corner_hole_d_mm": 0,
+"corner_holes": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"alusic_ar085_085_080"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.alusic.com/s1-series-profiles-and-fittings-for-compressed-air/",
+"w": 150,
+"h": 150,
+"src": "photos/811b30e420640f68.webp",
+"credit": "alusic.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Number of corner holes measured from a drawing.",
+"The photo shows the series, not this exact model."
+],
+"fame": 0
+},
+{
+"id": "alusic_084_101_067",
+"supplier": "Alusic S.p.A.",
+"maker": "Alusic S.p.A.",
+"seller_role": "maker",
+"vendor_id": "alusic",
+"part_number": "084.101.067",
+"country": "IT",
+"name": "Profile 45x90, all faces closed",
+"kind": "corner_hole_structural",
+"outer_w_mm": 90.0,
+"outer_h_mm": 45.0,
+"area_mm2": 1176.0,
+"mass_kg_m": 3.18,
+"Ix_mm4": 247700.0,
+"Iy_mm4": 986100.0,
+"Wx_mm3": 11010.0,
+"Wy_mm3": 21930.0,
+"temper": "T5/T6",
+"bore_finish": "anodised, natural",
+"lengths_mm": [
+6040
+],
+"corner_hole_type": "unknown",
+"drawing": {
+"url": "https://alusic.com/files/catalogs/1_ACLine-Profiles_and_accessories.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.alusic.com/wp-content/uploads/2026/10/084101067_INDEX.svg",
+"page": "https://www.alusic.com/alusic-profile-map/",
+"kind": "section_drawing"
+}
+],
+"flags": [
+"borderline:slotted"
+],
+"notes": "Two round core bores and a large chamber between them, with a hollow chamber in each corner. Every outer face is closed, with no open slot. Sold in bars of 6040 mm.",
+"work_notes": "Vector section drawing on catalogue page 66; the maker's profile atlas also carries the outline as an SVG (https://www.alusic.com/wp-content/uploads/2026/10/084101067_INDEX.svg). Alloy per die is not stated.",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"sources": [
+{
+"url": "https://alusic.com/files/catalogs/1_ACLine-Profiles_and_accessories.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.alusic.com/alusic-profile-map/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"alusic_084_101_067"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://alusic.com/files/catalogs/1_ACLine-Profiles_and_accessories.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"fame": 0
+},
+{
+"id": "alusic_084_101_050",
+"supplier": "Alusic S.p.A.",
+"maker": "Alusic S.p.A.",
+"seller_role": "maker",
+"vendor_id": "alusic",
+"part_number": "084.101.050",
+"country": "IT",
+"name": "Profile 90x90, all faces closed",
+"kind": "corner_hole_structural",
+"outer_w_mm": 90.0,
+"outer_h_mm": 90.0,
+"area_mm2": 1740.0,
+"mass_kg_m": 4.7,
+"Ix_mm4": 1653800.0,
+"Iy_mm4": 1653800.0,
+"Wx_mm3": 36750.0,
+"Wy_mm3": 36750.0,
+"temper": "T5/T6",
+"bore_finish": "anodised, natural",
+"lengths_mm": [
+6040
+],
+"corner_hole_type": "unknown",
+"drawing": {
+"url": "https://alusic.com/files/catalogs/1_ACLine-Profiles_and_accessories.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.alusic.com/wp-content/uploads/2026/10/084101050_INDEX.svg",
+"page": "https://www.alusic.com/alusic-profile-map/",
+"kind": "section_drawing"
+}
+],
+"flags": [
+"borderline:slotted"
+],
+"notes": "A large central chamber with four ribbed cores and a hollow chamber in each corner. Every outer face is closed, with no open slot. Sold in bars of 6040 mm.",
+"work_notes": "Vector section drawing on catalogue page 71; the maker's profile atlas also carries the outline as an SVG (https://www.alusic.com/wp-content/uploads/2026/10/084101050_INDEX.svg). Alloy per die is not stated.",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"sources": [
+{
+"url": "https://alusic.com/files/catalogs/1_ACLine-Profiles_and_accessories.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.alusic.com/alusic-profile-map/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"alusic_084_101_050"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://alusic.com/files/catalogs/1_ACLine-Profiles_and_accessories.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"fame": 0
+},
+{
+"id": "alusic_ar115_115_110",
+"supplier": "Alusic S.p.A.",
+"maker": "Alusic S.p.A.",
+"seller_role": "maker",
+"vendor_id": "alusic",
+"part_number": "AR115.115.110",
+"country": "IT",
+"name": "S1 compressed air profile, bore 110",
+"kind": "tie_rod_profile",
+"outer_w_mm": 115.0,
+"outer_h_mm": 115.0,
+"bore_mm": 110.0,
+"bore_shape": "round",
+"corner_hole_d_mm": 7.3,
+"corner_holes": 4.0,
+"corner_hole_type": "unknown",
+"area_mm2": 1558.7,
+"mass_kg_m": 4.2,
+"Ix_mm4": 2709000.0,
+"Iy_mm4": 2709000.0,
+"Wx_mm3": 47100.0,
+"Wy_mm3": 47100.0,
+"lengths_mm": [
+6040
+],
+"drawing": {
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.alusic.com/wp-content/uploads/2024/12/ALUSIC-spec_s1-pipes.webp",
+"page": "https://www.alusic.com/s1-series-profiles-and-fittings-for-compressed-air/",
+"kind": "product"
+}
+],
+"flags": [
+"from_drawing:corner_holes",
+"image:series_level"
+],
+"notes": "Extruded for compressed air mains: one round bore of 110 mm with a round hole of 7.3 mm in each corner and an open groove outside it. Sold in bars of 6.04 m.",
+"work_notes": "Vector section drawing with letter dimensions A, B, C and a table on catalogue page 90. The alloy is not stated for this series.",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"sources": [
+{
+"url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.alusic.com/s1-series-profiles-and-fittings-for-compressed-air/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"bore_mm": 0,
+"lengths_mm": 0,
+"corner_hole_d_mm": 0,
+"corner_holes": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"alusic_ar115_115_110"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://alusic.com/files/catalogs/14_STLine-Compressed_air_distribution.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.alusic.com/s1-series-profiles-and-fittings-for-compressed-air/",
+"w": 150,
+"h": 150,
+"src": "photos/811b30e420640f68.webp",
+"credit": "alusic.com product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Number of corner holes measured from a drawing.",
+"The photo shows the series, not this exact model."
+],
+"fame": 0
 },
 {
 "id": "aventics_cci_16",
@@ -132554,38 +134409,95 @@
 "kind": "store",
 "accessed": "2026-12-24",
 "drop": "gemini_n_spare_20261224_1534"
+},
+{
+"url": "https://lincolnbinns.com/e-case-a.html",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://lincolnbinns.com/mwdownloads/download/link/id/55",
+"kind": "drawing",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://lincolnbinns.com/mwdownloads/download/link/id/2",
+"kind": "drawing",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
 }
 ],
 "field_src": {
 "outer_w_mm": 0,
 "outer_h_mm": 0,
-"corner_holes": 0
+"corner_holes": 0,
+"inner_h_mm": 4,
+"corner_hole_pitch_mm": 4,
+"mass_kg_m": 2,
+"price_usd_m": 2
 },
-"flags": [],
+"flags": [
+"doubt:price_usd_m the shop does not say whether VAT is included",
+"from_drawing:corner_hole_pitch_mm",
+"from_drawing:inner_h_mm"
+],
 "notes": "Lincoln Binns E-Case closed box extruded aluminium 6063 profile with 4 corner screw channels; custom cut lengths up to 1500 mm (UK) / 1000 mm (international).",
 "drops": [
+"claude_n_zzz-extrusions_20261225",
 "gemini_n_spare_20261224_1534"
 ],
 "ids": [
 "lincolnbinns_ecase_a"
 ],
+"inner_h_mm": 26.3,
+"filled_by": {
+"inner_h_mm": "claude_n_zzz-extrusions_20261225",
+"corner_hole_pitch_mm": "claude_n_zzz-extrusions_20261225",
+"mass_kg_m": "claude_n_zzz-extrusions_20261225",
+"price_usd_m": "claude_n_zzz-extrusions_20261225"
+},
+"corner_hole_pitch_mm": 51.5,
+"mass_kg_m": 1.0,
+"price_usd_m": 116.84,
+"price_orig": 3.68,
+"price_currency_orig": "GBP",
+"price_unit": "per_piece_40mm",
+"price_date": "2026-12-25",
+"images": [
+{
+"url": "https://lincolnbinns.com/media/catalog/product/cache/0ee050c3ffc3555709b9bb6062f4d7e9/e/-/e-case_a_dimensions_16.png",
+"page": "https://lincolnbinns.com/e-case-a.html",
+"kind": "section_drawing"
+}
+],
 "alloy_group": "6063",
 "calc": {
 "drawing_url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
 "geometry": "no exact section on file",
-"sourceability": 0
+"sourceability": 3
 },
 "level": 1,
 "missing": [
 "vector section"
 ],
-"checked": false,
+"checked": true,
+"photos": [
+{
+"page": "https://lincolnbinns.com/e-case-a.html",
+"w": 600,
+"h": 600,
+"src": "photos/d5eb20e73f63714d.webp",
+"credit": "lincolnbinns.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -132616,12 +134528,15 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Price is doubtful: the shop does not say whether VAT is included.",
+"Corner hole pitch measured from a drawing.",
+"Inner h measured from a drawing."
+],
 "work_notes": null,
 "fame": 0
 },
@@ -132671,38 +134586,95 @@
 "kind": "store",
 "accessed": "2026-12-24",
 "drop": "gemini_n_spare_20261224_1534"
+},
+{
+"url": "https://lincolnbinns.com/e-case-b.html",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://lincolnbinns.com/mwdownloads/download/link/id/56",
+"kind": "drawing",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://lincolnbinns.com/mwdownloads/download/link/id/4",
+"kind": "drawing",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
 }
 ],
 "field_src": {
 "outer_w_mm": 0,
 "outer_h_mm": 0,
-"corner_holes": 0
+"corner_holes": 0,
+"inner_h_mm": 4,
+"corner_hole_pitch_mm": 4,
+"mass_kg_m": 2,
+"price_usd_m": 2
 },
-"flags": [],
+"flags": [
+"doubt:price_usd_m the shop does not say whether VAT is included",
+"from_drawing:corner_hole_pitch_mm",
+"from_drawing:inner_h_mm"
+],
 "notes": "Lincoln Binns E-Case closed box extruded aluminium 6063 profile with 4 corner screw channels; custom cut lengths up to 1500 mm (UK) / 1000 mm (international).",
 "drops": [
+"claude_n_zzz-extrusions_20261225",
 "gemini_n_spare_20261224_1534"
 ],
 "ids": [
 "lincolnbinns_ecase_b"
 ],
+"inner_h_mm": 26.3,
+"filled_by": {
+"inner_h_mm": "claude_n_zzz-extrusions_20261225",
+"corner_hole_pitch_mm": "claude_n_zzz-extrusions_20261225",
+"mass_kg_m": "claude_n_zzz-extrusions_20261225",
+"price_usd_m": "claude_n_zzz-extrusions_20261225"
+},
+"corner_hole_pitch_mm": 96.5,
+"mass_kg_m": 1.38,
+"price_usd_m": 110.49,
+"price_orig": 6.96,
+"price_currency_orig": "GBP",
+"price_unit": "per_piece_80mm",
+"price_date": "2026-12-25",
+"images": [
+{
+"url": "https://lincolnbinns.com/media/catalog/product/cache/0ee050c3ffc3555709b9bb6062f4d7e9/e/-/e-case_b_dimensions_7.png",
+"page": "https://lincolnbinns.com/e-case-b.html",
+"kind": "section_drawing"
+}
+],
 "alloy_group": "6063",
 "calc": {
 "drawing_url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
 "geometry": "no exact section on file",
-"sourceability": 0
+"sourceability": 3
 },
 "level": 1,
 "missing": [
 "vector section"
 ],
-"checked": false,
+"checked": true,
+"photos": [
+{
+"page": "https://lincolnbinns.com/e-case-b.html",
+"w": 600,
+"h": 600,
+"src": "photos/a4c259d9a43d96ec.webp",
+"credit": "lincolnbinns.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -132733,12 +134705,15 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Price is doubtful: the shop does not say whether VAT is included.",
+"Corner hole pitch measured from a drawing.",
+"Inner h measured from a drawing."
+],
 "work_notes": null,
 "fame": 0
 },
@@ -132788,38 +134763,95 @@
 "kind": "store",
 "accessed": "2026-12-24",
 "drop": "gemini_n_spare_20261224_1534"
+},
+{
+"url": "https://lincolnbinns.com/e-case-c.html",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://lincolnbinns.com/mwdownloads/download/link/id/57",
+"kind": "drawing",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://lincolnbinns.com/mwdownloads/download/link/id/7",
+"kind": "drawing",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
 }
 ],
 "field_src": {
 "outer_w_mm": 0,
 "outer_h_mm": 0,
-"corner_holes": 0
+"corner_holes": 0,
+"inner_h_mm": 4,
+"corner_hole_pitch_mm": 4,
+"mass_kg_m": 2,
+"price_usd_m": 2
 },
-"flags": [],
+"flags": [
+"doubt:price_usd_m the shop does not say whether VAT is included",
+"from_drawing:corner_hole_pitch_mm",
+"from_drawing:inner_h_mm"
+],
 "notes": "Lincoln Binns E-Case closed box extruded aluminium 6063 profile with 4 corner screw channels; custom cut lengths up to 1500 mm (UK) / 1000 mm (international).",
 "drops": [
+"claude_n_zzz-extrusions_20261225",
 "gemini_n_spare_20261224_1534"
 ],
 "ids": [
 "lincolnbinns_ecase_c"
 ],
+"inner_h_mm": 41.3,
+"filled_by": {
+"inner_h_mm": "claude_n_zzz-extrusions_20261225",
+"corner_hole_pitch_mm": "claude_n_zzz-extrusions_20261225",
+"mass_kg_m": "claude_n_zzz-extrusions_20261225",
+"price_usd_m": "claude_n_zzz-extrusions_20261225"
+},
+"corner_hole_pitch_mm": 96.5,
+"mass_kg_m": 1.63,
+"price_usd_m": 124.46,
+"price_orig": 7.84,
+"price_currency_orig": "GBP",
+"price_unit": "per_piece_80mm",
+"price_date": "2026-12-25",
+"images": [
+{
+"url": "https://lincolnbinns.com/media/catalog/product/cache/0ee050c3ffc3555709b9bb6062f4d7e9/e/-/e-case_c_dimensions.png",
+"page": "https://lincolnbinns.com/e-case-c.html",
+"kind": "section_drawing"
+}
+],
 "alloy_group": "6063",
 "calc": {
 "drawing_url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
 "geometry": "no exact section on file",
-"sourceability": 0
+"sourceability": 3
 },
 "level": 1,
 "missing": [
 "vector section"
 ],
-"checked": false,
+"checked": true,
+"photos": [
+{
+"page": "https://lincolnbinns.com/e-case-c.html",
+"w": 600,
+"h": 600,
+"src": "photos/b4ac65780c05e69b.webp",
+"credit": "lincolnbinns.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -132850,12 +134882,15 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Price is doubtful: the shop does not say whether VAT is included.",
+"Corner hole pitch measured from a drawing.",
+"Inner h measured from a drawing."
+],
 "work_notes": null,
 "fame": 0
 },
@@ -132905,38 +134940,95 @@
 "kind": "store",
 "accessed": "2026-12-24",
 "drop": "gemini_n_spare_20261224_1534"
+},
+{
+"url": "https://lincolnbinns.com/e-case-f.html",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://lincolnbinns.com/mwdownloads/download/link/id/169",
+"kind": "drawing",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://lincolnbinns.com/mwdownloads/download/link/id/170",
+"kind": "drawing",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
 }
 ],
 "field_src": {
 "outer_w_mm": 0,
 "outer_h_mm": 0,
-"corner_holes": 0
+"corner_holes": 0,
+"inner_h_mm": 4,
+"corner_hole_pitch_mm": 4,
+"mass_kg_m": 2,
+"price_usd_m": 2
 },
-"flags": [],
+"flags": [
+"doubt:price_usd_m the shop does not say whether VAT is included",
+"from_drawing:corner_hole_pitch_mm",
+"from_drawing:inner_h_mm"
+],
 "notes": "Lincoln Binns E-Case closed box extruded aluminium 6063 profile with 4 corner screw channels; custom cut lengths up to 1500 mm (UK) / 1000 mm (international).",
 "drops": [
+"claude_n_zzz-extrusions_20261225",
 "gemini_n_spare_20261224_1534"
 ],
 "ids": [
 "lincolnbinns_ecase_f"
 ],
+"inner_h_mm": 25.9,
+"filled_by": {
+"inner_h_mm": "claude_n_zzz-extrusions_20261225",
+"corner_hole_pitch_mm": "claude_n_zzz-extrusions_20261225",
+"mass_kg_m": "claude_n_zzz-extrusions_20261225",
+"price_usd_m": "claude_n_zzz-extrusions_20261225"
+},
+"corner_hole_pitch_mm": 156.5,
+"mass_kg_m": 2.24,
+"price_usd_m": 136.37,
+"price_orig": 8.59,
+"price_currency_orig": "GBP",
+"price_unit": "per_piece_80mm",
+"price_date": "2026-12-25",
+"images": [
+{
+"url": "https://lincolnbinns.com/media/catalog/product/cache/0ee050c3ffc3555709b9bb6062f4d7e9/e/-/e-case_f_dimensions.png",
+"page": "https://lincolnbinns.com/e-case-f.html",
+"kind": "section_drawing"
+}
+],
 "alloy_group": "6063",
 "calc": {
 "drawing_url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
 "geometry": "no exact section on file",
-"sourceability": 0
+"sourceability": 3
 },
 "level": 1,
 "missing": [
 "vector section"
 ],
-"checked": false,
+"checked": true,
+"photos": [
+{
+"page": "https://lincolnbinns.com/e-case-f.html",
+"w": 600,
+"h": 600,
+"src": "photos/7e2fd6b330869fe7.webp",
+"credit": "lincolnbinns.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -132967,12 +135059,15 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Price is doubtful: the shop does not say whether VAT is included.",
+"Corner hole pitch measured from a drawing.",
+"Inner h measured from a drawing."
+],
 "work_notes": null,
 "fame": 0
 },
@@ -133022,38 +135117,95 @@
 "kind": "store",
 "accessed": "2026-12-24",
 "drop": "gemini_n_spare_20261224_1534"
+},
+{
+"url": "https://lincolnbinns.com/e-case-d.html",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://lincolnbinns.com/mwdownloads/download/link/id/58",
+"kind": "drawing",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://lincolnbinns.com/mwdownloads/download/link/id/13",
+"kind": "drawing",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
 }
 ],
 "field_src": {
 "outer_w_mm": 0,
 "outer_h_mm": 0,
-"corner_holes": 0
+"corner_holes": 0,
+"inner_h_mm": 4,
+"corner_hole_pitch_mm": 4,
+"mass_kg_m": 2,
+"price_usd_m": 2
 },
-"flags": [],
+"flags": [
+"doubt:price_usd_m the shop does not say whether VAT is included",
+"from_drawing:corner_hole_pitch_mm",
+"from_drawing:inner_h_mm"
+],
 "notes": "Lincoln Binns E-Case closed box extruded aluminium 6063 profile with 4 corner screw channels; custom cut lengths up to 1500 mm (UK) / 1000 mm (international).",
 "drops": [
+"claude_n_zzz-extrusions_20261225",
 "gemini_n_spare_20261224_1534"
 ],
 "ids": [
 "lincolnbinns_ecase_d"
 ],
+"inner_h_mm": 48.0,
+"filled_by": {
+"inner_h_mm": "claude_n_zzz-extrusions_20261225",
+"corner_hole_pitch_mm": "claude_n_zzz-extrusions_20261225",
+"mass_kg_m": "claude_n_zzz-extrusions_20261225",
+"price_usd_m": "claude_n_zzz-extrusions_20261225"
+},
+"corner_hole_pitch_mm": 157.4,
+"mass_kg_m": 3.4,
+"price_usd_m": 230.19,
+"price_orig": 14.5,
+"price_currency_orig": "GBP",
+"price_unit": "per_piece_80mm",
+"price_date": "2026-12-25",
+"images": [
+{
+"url": "https://lincolnbinns.com/media/catalog/product/cache/0ee050c3ffc3555709b9bb6062f4d7e9/e/-/e-case_d_dimensions.png",
+"page": "https://lincolnbinns.com/e-case-d.html",
+"kind": "section_drawing"
+}
+],
 "alloy_group": "6063",
 "calc": {
 "drawing_url": "https://lincolnbinns.com/aluminium-enclosures/e-case-range.html",
 "geometry": "no exact section on file",
-"sourceability": 0
+"sourceability": 3
 },
 "level": 1,
 "missing": [
 "vector section"
 ],
-"checked": false,
+"checked": true,
+"photos": [
+{
+"page": "https://lincolnbinns.com/e-case-d.html",
+"w": 600,
+"h": 600,
+"src": "photos/3f3301c01ea31bb5.webp",
+"credit": "lincolnbinns.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -133084,13 +135236,1151 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Price is doubtful: the shop does not say whether VAT is included.",
+"Corner hole pitch measured from a drawing.",
+"Inner h measured from a drawing."
+],
+"work_notes": null,
+"fame": 0
+},
+{
+"id": "maytec_1_14_030030_03lp0",
+"supplier": "MayTec Aluminium Systemtechnik GmbH",
+"maker": "MayTec Aluminium Systemtechnik GmbH",
+"seller_role": "maker",
+"vendor_id": "maytec",
+"part_number": "1.14.030030.03LP0",
+"name": "Profile 30x30 0F, light, all faces closed",
+"country": "DE",
+"kind": "corner_hole_structural",
+"outer_w_mm": 30.0,
+"outer_h_mm": 30.0,
+"mass_kg_m": 1.1,
+"Ix_mm4": 38000.0,
+"Iy_mm4": 38000.0,
+"Wx_mm3": 2400.0,
+"Wy_mm3": 2400.0,
+"corner_hole_type": "unknown",
+"lengths_mm": [
+6000
+],
+"bore_finish": "anodised",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"drawing": {
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/05/1.14.030030.03LP0.jpg",
+"page": "https://www.maytec.de/en/products/profiles/panel-profile-30x30-0f-light-plain/",
+"kind": "product"
+}
+],
+"flags": [
+"borderline:slotted"
+],
+"notes": "Light 30 mm profile with a square, ribbed core sized for an M14 thread, and hollow chambers all round it. Every outer face is smooth, with no open slot. Sold in 6 m bars.",
+"work_notes": "Catalogue 'The Profile System 1.2023' is a scan: the section drawing is not vector. The product page heads the moments of inertia 'cm3'; the catalogue gives the same figures as cm4, which is used here.",
+"sources": [
+{
+"url": "https://www.maytec.de/en/products/profiles/panel-profile-30x30-0f-light-plain/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 1,
+"Wy_mm3": 1,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"maytec_1_14_030030_03lp0"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.maytec.de/en/products/profiles/panel-profile-30x30-0f-light-plain/",
+"w": 232,
+"h": 158,
+"src": "photos/3458ad2828a63c2d.webp",
+"credit": "maytec.de product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [],
-"work_notes": null,
+"fame": 0
+},
+{
+"id": "maytec_1_11_030030_03sp",
+"supplier": "MayTec Aluminium Systemtechnik GmbH",
+"maker": "MayTec Aluminium Systemtechnik GmbH",
+"seller_role": "maker",
+"vendor_id": "maytec",
+"part_number": "1.11.030030.03SP",
+"name": "Profile 30x30 0F, heavy, all faces closed",
+"country": "DE",
+"kind": "corner_hole_structural",
+"outer_w_mm": 30.0,
+"outer_h_mm": 30.0,
+"bore_mm": 12.0,
+"bore_shape": "round",
+"mass_kg_m": 1.3,
+"Ix_mm4": 44000.0,
+"Iy_mm4": 44000.0,
+"Wx_mm3": 2300.0,
+"Wy_mm3": 2300.0,
+"corner_hole_type": "unknown",
+"lengths_mm": [
+6000
+],
+"bore_finish": "anodised",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"drawing": {
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/05/1.11.030030.03SP.jpg",
+"page": "https://www.maytec.de/en/products/profiles/profile-30x30-0f-heavy-plain/",
+"kind": "product"
+}
+],
+"flags": [
+"borderline:slotted",
+"from_drawing:bore_mm"
+],
+"notes": "A round core bore of 12.0 mm runs down the middle, sized for an M14 thread. Four webs tie it to the closed outer square. Every outer face is smooth, with no open slot. Sold in 6 m bars.",
+"work_notes": "Catalogue 'The Profile System 1.2023' is a scan: the section drawing is not vector. The product page heads the moments of inertia 'cm3'; the catalogue gives the same figures as cm4, which is used here.",
+"sources": [
+{
+"url": "https://www.maytec.de/en/products/profiles/profile-30x30-0f-heavy-plain/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 1,
+"Wy_mm3": 1,
+"bore_mm": 1,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"maytec_1_11_030030_03sp"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.maytec.de/en/products/profiles/profile-30x30-0f-heavy-plain/",
+"w": 232,
+"h": 158,
+"src": "photos/14aa87aeb0ed4e5a.webp",
+"credit": "maytec.de product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Bore measured from a drawing."
+],
+"fame": 0
+},
+{
+"id": "maytec_1_11_030060_04sp_double",
+"supplier": "MayTec Aluminium Systemtechnik GmbH",
+"maker": "MayTec Aluminium Systemtechnik GmbH",
+"seller_role": "maker",
+"vendor_id": "maytec",
+"part_number": "1.11.030060.04SP",
+"name": "Profile 30x60 0F, heavy, all faces closed",
+"country": "DE",
+"kind": "corner_hole_structural",
+"outer_w_mm": 30.0,
+"outer_h_mm": 60.0,
+"bore_mm": 12.0,
+"bore_shape": "round",
+"mass_kg_m": 2.2,
+"Ix_mm4": 290000.0,
+"Iy_mm4": 78000.0,
+"Wx_mm3": 9600.0,
+"Wy_mm3": 5200.0,
+"corner_hole_type": "unknown",
+"lengths_mm": [
+6000
+],
+"bore_finish": "anodised",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"drawing": {
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/05/1.11.030060.04SP.jpg",
+"page": "https://www.maytec.de/en/products/profiles/profile-30x60-0f-heavy-plain/",
+"kind": "product"
+}
+],
+"flags": [
+"borderline:slotted",
+"from_drawing:bore_mm"
+],
+"notes": "Two round core bores of 12.0 mm, 30 mm apart, each sized for an M14 thread, in one closed 30 x 60 mm body. Every outer face is smooth, with no open slot. Sold in 6 m bars.",
+"work_notes": "Catalogue 'The Profile System 1.2023' is a scan: the section drawing is not vector. The product page heads the moments of inertia 'cm3'; the catalogue gives the same figures as cm4, which is used here.",
+"sources": [
+{
+"url": "https://www.maytec.de/en/products/profiles/profile-30x60-0f-heavy-plain/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 1,
+"Wy_mm3": 1,
+"bore_mm": 1,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"maytec_1_11_030060_04sp_double"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.maytec.de/en/products/profiles/profile-30x60-0f-heavy-plain/",
+"w": 232,
+"h": 245,
+"src": "photos/e9aa9b7959a866ea.webp",
+"credit": "maytec.de product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Bore measured from a drawing."
+],
+"fame": 0
+},
+{
+"id": "maytec_1_11_040040_03sp",
+"supplier": "MayTec Aluminium Systemtechnik GmbH",
+"maker": "MayTec Aluminium Systemtechnik GmbH",
+"seller_role": "maker",
+"vendor_id": "maytec",
+"part_number": "1.11.040040.03SP",
+"name": "Profile 40x40 0E, heavy, all faces closed",
+"country": "DE",
+"kind": "corner_hole_structural",
+"outer_w_mm": 40.0,
+"outer_h_mm": 40.0,
+"bore_mm": 12.0,
+"bore_shape": "round",
+"mass_kg_m": 2.0,
+"Ix_mm4": 126000.0,
+"Iy_mm4": 126000.0,
+"Wx_mm3": 6300.0,
+"Wy_mm3": 6300.0,
+"corner_hole_d_mm": 5.0,
+"corner_holes": 4.0,
+"corner_thread": "M6",
+"corner_hole_type": "tap_ready",
+"corner_hole_pitch_mm": 30.0,
+"lengths_mm": [
+6000
+],
+"bore_finish": "anodised",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"drawing": {
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/05/1.11.040040.03SP.jpg",
+"page": "https://www.maytec.de/en/products/profiles/profile-40x40-0e-heavy-plain/",
+"kind": "product"
+}
+],
+"flags": [
+"borderline:slotted",
+"from_drawing:bore_mm",
+"from_drawing:corner_hole_d_mm",
+"from_drawing:corner_hole_pitch_mm",
+"from_drawing:corner_holes"
+],
+"notes": "A round core bore of 12.0 mm runs down the middle, sized for an M14 thread. Four more bores of 5.0 mm sit in the corners, 30 mm apart, sized for M6 threads. Every outer face is smooth, with no open slot. Sold in 6 m bars.",
+"work_notes": "Catalogue 'The Profile System 1.2023' is a scan: the section drawing is not vector. The product page heads the moments of inertia 'cm3'; the catalogue gives the same figures as cm4, which is used here.",
+"sources": [
+{
+"url": "https://www.maytec.de/en/products/profiles/profile-40x40-0e-heavy-plain/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 1,
+"Wy_mm3": 1,
+"bore_mm": 1,
+"lengths_mm": 0,
+"corner_hole_d_mm": 1,
+"corner_holes": 1,
+"corner_hole_pitch_mm": 1
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"maytec_1_11_040040_03sp"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.maytec.de/en/products/profiles/profile-40x40-0e-heavy-plain/",
+"w": 245,
+"h": 173,
+"src": "photos/eea70cb96af74dc4.webp",
+"credit": "maytec.de product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Bore measured from a drawing.",
+"Corner hole size measured from a drawing.",
+"Corner hole pitch measured from a drawing.",
+"Number of corner holes measured from a drawing."
+],
+"fame": 0
+},
+{
+"id": "maytec_1_11_040080_04lp",
+"supplier": "MayTec Aluminium Systemtechnik GmbH",
+"maker": "MayTec Aluminium Systemtechnik GmbH",
+"seller_role": "maker",
+"vendor_id": "maytec",
+"part_number": "1.11.040080.04LP",
+"name": "Profile 40x80 0E, light, all faces closed",
+"country": "DE",
+"kind": "corner_hole_structural",
+"outer_w_mm": 40.0,
+"outer_h_mm": 80.0,
+"mass_kg_m": 2.7,
+"Ix_mm4": 668000.0,
+"Iy_mm4": 184000.0,
+"Wx_mm3": 16700.0,
+"Wy_mm3": 9200.0,
+"corner_hole_d_mm": 5.0,
+"corner_holes": 4.0,
+"corner_thread": "M6",
+"corner_hole_type": "screw_channel",
+"corner_hole_pitch_mm": 30.0,
+"lengths_mm": [
+6000
+],
+"bore_finish": "anodised",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"drawing": {
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/05/1.11.040080.04LP.jpg",
+"page": "https://www.maytec.de/en/products/profiles/profile-40x80-0e-light-plain/",
+"kind": "product"
+}
+],
+"flags": [
+"borderline:slotted",
+"from_drawing:corner_hole_d_mm",
+"from_drawing:corner_hole_pitch_mm",
+"from_drawing:corner_holes"
+],
+"notes": "Two square, ribbed cores sized for M14 threads, 40 mm apart, and four screw channels in the corners for M6 threads. A large open chamber lies between the cores. Every outer face is smooth, with no open slot. Sold in 6 m bars.",
+"work_notes": "Catalogue 'The Profile System 1.2023' is a scan: the section drawing is not vector. The product page heads the moments of inertia 'cm3'; the catalogue gives the same figures as cm4, which is used here.",
+"sources": [
+{
+"url": "https://www.maytec.de/en/products/profiles/profile-40x80-0e-light-plain/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 1,
+"Wy_mm3": 1,
+"lengths_mm": 0,
+"corner_hole_d_mm": 1,
+"corner_holes": 1,
+"corner_hole_pitch_mm": 1
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"maytec_1_11_040080_04lp"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.maytec.de/en/products/profiles/profile-40x80-0e-light-plain/",
+"w": 246,
+"h": 274,
+"src": "photos/a2d8ccb426c803aa.webp",
+"credit": "maytec.de product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Corner hole size measured from a drawing.",
+"Corner hole pitch measured from a drawing.",
+"Number of corner holes measured from a drawing."
+],
+"fame": 0
+},
+{
+"id": "maytec_1_11_045045_03lp",
+"supplier": "MayTec Aluminium Systemtechnik GmbH",
+"maker": "MayTec Aluminium Systemtechnik GmbH",
+"seller_role": "maker",
+"vendor_id": "maytec",
+"part_number": "1.11.045045.03LP",
+"name": "Profile 45x45 0E, light, all faces closed",
+"country": "DE",
+"kind": "corner_hole_structural",
+"outer_w_mm": 45.0,
+"outer_h_mm": 45.0,
+"mass_kg_m": 2.2,
+"Ix_mm4": 155000.0,
+"Iy_mm4": 155000.0,
+"Wx_mm3": 6900.0,
+"Wy_mm3": 6900.0,
+"corner_hole_type": "unknown",
+"lengths_mm": [
+6000
+],
+"bore_finish": "anodised",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"drawing": {
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/05/1.11.045045.03LP.jpg",
+"page": "https://www.maytec.de/en/products/profiles/profile-45x45-0e-light-plain/",
+"kind": "product"
+}
+],
+"flags": [
+"borderline:slotted"
+],
+"notes": "One ribbed core sized for an M14 thread, with a square hollow chamber in each corner. Every outer face is smooth, with no open slot. Sold in 6 m bars.",
+"work_notes": "Catalogue 'The Profile System 1.2023' is a scan: the section drawing is not vector. The product page heads the moments of inertia 'cm3'; the catalogue gives the same figures as cm4, which is used here.",
+"sources": [
+{
+"url": "https://www.maytec.de/en/products/profiles/profile-45x45-0e-light-plain/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 1,
+"Wy_mm3": 1,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"maytec_1_11_045045_03lp"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.maytec.de/en/products/profiles/profile-45x45-0e-light-plain/",
+"w": 251,
+"h": 180,
+"src": "photos/36199a35778b7f79.webp",
+"credit": "maytec.de product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"fame": 0
+},
+{
+"id": "maytec_1_11_045090_04lp_double",
+"supplier": "MayTec Aluminium Systemtechnik GmbH",
+"maker": "MayTec Aluminium Systemtechnik GmbH",
+"seller_role": "maker",
+"vendor_id": "maytec",
+"part_number": "1.11.045090.04LP",
+"name": "Profile 45x90 0E, light, all faces closed",
+"country": "DE",
+"kind": "corner_hole_structural",
+"outer_w_mm": 45.0,
+"outer_h_mm": 90.0,
+"mass_kg_m": 3.6,
+"Ix_mm4": 1075000.0,
+"Iy_mm4": 304000.0,
+"Wx_mm3": 23900.0,
+"Wy_mm3": 13500.0,
+"corner_hole_type": "unknown",
+"lengths_mm": [
+6000
+],
+"bore_finish": "anodised",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"drawing": {
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/05/1.11.045090.04LP.jpg",
+"page": "https://www.maytec.de/en/products/profiles/profile-45x90-0e-light-plain/",
+"kind": "product"
+}
+],
+"flags": [
+"borderline:slotted"
+],
+"notes": "Two ribbed cores sized for M14 threads, 45 mm apart, square chambers in the corners and a large chamber between the cores. Every outer face is smooth, with no open slot. Sold in 6 m bars.",
+"work_notes": "Catalogue 'The Profile System 1.2023' is a scan: the section drawing is not vector. The product page heads the moments of inertia 'cm3'; the catalogue gives the same figures as cm4, which is used here.",
+"sources": [
+{
+"url": "https://www.maytec.de/en/products/profiles/profile-45x90-0e-light-plain/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 1,
+"Wy_mm3": 1,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"maytec_1_11_045090_04lp_double"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.maytec.de/en/products/profiles/profile-45x90-0e-light-plain/",
+"w": 252,
+"h": 287,
+"src": "photos/0ccc0274a8819191.webp",
+"credit": "maytec.de product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [],
+"fame": 0
+},
+{
+"id": "maytec_1_11_080080_03lp",
+"supplier": "MayTec Aluminium Systemtechnik GmbH",
+"maker": "MayTec Aluminium Systemtechnik GmbH",
+"seller_role": "maker",
+"vendor_id": "maytec",
+"part_number": "1.11.080080.03LP",
+"name": "Profile 80x80 0E, light, all faces closed",
+"country": "DE",
+"kind": "corner_hole_structural",
+"outer_w_mm": 80.0,
+"outer_h_mm": 80.0,
+"mass_kg_m": 4.7,
+"Ix_mm4": 1350000.0,
+"Iy_mm4": 1350000.0,
+"corner_hole_d_mm": 5.0,
+"corner_holes": 4.0,
+"corner_thread": "M6",
+"corner_hole_type": "screw_channel",
+"lengths_mm": [
+6000
+],
+"bore_finish": "anodised",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"drawing": {
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "pdf"
+},
+"images": [
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/05/1.11.080080.03LP.jpg",
+"page": "https://www.maytec.de/en/products/profiles/profile-80x80-0e-light-plain/",
+"kind": "product"
+}
+],
+"flags": [
+"borderline:slotted",
+"doubt:Ix_mm4 product page says 135.0 cm4, the 2023 catalogue 123.3 cm4",
+"doubt:mass_kg_m product page says 4.70, the 2023 catalogue 4.5",
+"from_drawing:corner_hole_d_mm",
+"from_drawing:corner_holes"
+],
+"notes": "Four ribbed cores sized for M14 threads, 40 mm apart, around a large central chamber, with a screw channel for M6 in each corner. Every outer face is smooth, with no open slot. Sold in 6 m bars.",
+"work_notes": "Catalogue 'The Profile System 1.2023' is a scan: the section drawing is not vector. The product page heads the moments of inertia 'cm3'; the catalogue gives the same figures as cm4, which is used here. 80x80: page and catalogue disagree, so the page's figures are filed and the catalogue's section moduli (30.9 cm3) left out.",
+"sources": [
+{
+"url": "https://www.maytec.de/en/products/profiles/profile-80x80-0e-light-plain/",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+},
+{
+"url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"lengths_mm": 0,
+"corner_hole_d_mm": 1,
+"corner_holes": 1
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"maytec_1_11_080080_03lp"
+],
+"alloy_group": "not stated",
+"calc": {
+"drawing_url": "https://www.maytec.de/wp-content/uploads/2024/07/The-Profile-System-01_2023_GB.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.maytec.de/en/products/profiles/profile-80x80-0e-light-plain/",
+"w": 341,
+"h": 281,
+"src": "photos/532e63f17e06ca72.webp",
+"credit": "maytec.de product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 2 sources."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Ix mm4 product page says 135.0 cm4 and the 2023 catalogue 123.3 cm4 is doubtful.",
+"Mass per metre is doubtful: product page says 4.70, the 2023 catalogue 4.5.",
+"Corner hole size measured from a drawing.",
+"Number of corner holes measured from a drawing."
+],
 "fame": 0
 },
 {
@@ -137421,6 +140711,369 @@
 "co": "MiniTec"
 },
 {
+"id": "mk_2040_96",
+"supplier": "mk Technology Group",
+"maker": "mk Technology Group",
+"seller_role": "maker",
+"vendor_id": "mk-technology-group",
+"part_number": "mk 2040.96",
+"name": "Cleanroom profile mk 2040.96, 40x40, all slots closed",
+"country": "DE",
+"kind": "corner_hole_structural",
+"outer_w_mm": 40.0,
+"outer_h_mm": 40.0,
+"area_mm2": 659.0,
+"mass_kg_m": 1.78,
+"Ix_mm4": 115000.0,
+"Iy_mm4": 115000.0,
+"Wx_mm3": 5740.0,
+"Wy_mm3": 5740.0,
+"alloy": "6063",
+"temper": "T66",
+"bore_finish": "anodised",
+"lengths_mm": [
+5100
+],
+"cut_to_length": true,
+"corner_hole_type": "unknown",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"drawing": {
+"url": "https://archimedes.pl/wp-content/uploads/2024/02/mk_profile_technology_7.0.pdf",
+"kind": "pdf"
+},
+"flags": [
+"aggregator_source:maker_catalogue_on_dealer_site",
+"borderline:slotted"
+],
+"notes": "Cleanroom profile with a hollow core and four hollow corners. The slots sit behind a thin wall that can be cut open where a fastener is needed, so every outer face is smooth. Sold as 5.1 m bars or cut to length.",
+"work_notes": "Maker's catalogue Profile Technology 7.0 as hosted by its Polish dealer; section drawings (overall sizes only) and table on pages 26 and 57. The maker's own site refused us before. No picture filed: none with its own address was found.",
+"sources": [
+{
+"url": "https://archimedes.pl/wp-content/uploads/2024/02/mk_profile_technology_7.0.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"mk_2040_96"
+],
+"alloy_group": "6063",
+"calc": {
+"drawing_url": "https://archimedes.pl/wp-content/uploads/2024/02/mk_profile_technology_7.0.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Values come from a third-party listing, not the maker."
+],
+"fame": 0
+},
+{
+"id": "mk_2040_104",
+"supplier": "mk Technology Group",
+"maker": "mk Technology Group",
+"seller_role": "maker",
+"vendor_id": "mk-technology-group",
+"part_number": "mk 2040.104",
+"name": "Cleanroom profile mk 2040.104, 40x80, all slots closed",
+"country": "DE",
+"kind": "corner_hole_structural",
+"outer_w_mm": 40.0,
+"outer_h_mm": 80.0,
+"area_mm2": 1140.0,
+"mass_kg_m": 3.07,
+"Ix_mm4": 755000.0,
+"Iy_mm4": 206000.0,
+"Wx_mm3": 18800.0,
+"Wy_mm3": 10300.0,
+"alloy": "6063",
+"temper": "T66",
+"bore_finish": "anodised",
+"lengths_mm": [
+5100
+],
+"cut_to_length": true,
+"corner_hole_type": "unknown",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"drawing": {
+"url": "https://archimedes.pl/wp-content/uploads/2024/02/mk_profile_technology_7.0.pdf",
+"kind": "pdf"
+},
+"flags": [
+"aggregator_source:maker_catalogue_on_dealer_site",
+"borderline:slotted"
+],
+"notes": "Cleanroom profile with two hollow cores. The slots sit behind a thin wall that can be cut open where a fastener is needed, so every outer face is smooth. Sold as 5.1 m bars or cut to length.",
+"work_notes": "Maker's catalogue Profile Technology 7.0 as hosted by its Polish dealer; section drawings (overall sizes only) and table on pages 27 and 57. The maker's own site refused us before. No picture filed: none with its own address was found.",
+"sources": [
+{
+"url": "https://archimedes.pl/wp-content/uploads/2024/02/mk_profile_technology_7.0.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"mk_2040_104"
+],
+"alloy_group": "6063",
+"calc": {
+"drawing_url": "https://archimedes.pl/wp-content/uploads/2024/02/mk_profile_technology_7.0.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Values come from a third-party listing, not the maker."
+],
+"fame": 0
+},
+{
+"id": "mk_2040_109",
+"supplier": "mk Technology Group",
+"maker": "mk Technology Group",
+"seller_role": "maker",
+"vendor_id": "mk-technology-group",
+"part_number": "mk 2040.109",
+"name": "Cleanroom profile mk 2040.109, 80x80, all slots closed",
+"country": "DE",
+"kind": "corner_hole_structural",
+"outer_w_mm": 80.0,
+"outer_h_mm": 80.0,
+"area_mm2": 1860.0,
+"mass_kg_m": 5.04,
+"Ix_mm4": 1380000.0,
+"Iy_mm4": 1380000.0,
+"Wx_mm3": 34500.0,
+"Wy_mm3": 34500.0,
+"alloy": "6063",
+"temper": "T66",
+"bore_finish": "anodised",
+"lengths_mm": [
+5100
+],
+"cut_to_length": true,
+"corner_hole_type": "unknown",
+"purchase_route": "rfq",
+"ship_region": [
+"EU"
+],
+"drawing": {
+"url": "https://archimedes.pl/wp-content/uploads/2024/02/mk_profile_technology_7.0.pdf",
+"kind": "pdf"
+},
+"flags": [
+"aggregator_source:maker_catalogue_on_dealer_site",
+"borderline:slotted"
+],
+"notes": "Cleanroom profile with a large central chamber and four hollow cores near the corners. The slots sit behind a thin wall that can be cut open where a fastener is needed, so every outer face is smooth. Sold as 5.1 m bars or cut to length.",
+"work_notes": "Maker's catalogue Profile Technology 7.0 as hosted by its Polish dealer; section drawings (overall sizes only) and table on pages 28 and 57. The maker's own site refused us before. No picture filed: none with its own address was found.",
+"sources": [
+{
+"url": "https://archimedes.pl/wp-content/uploads/2024/02/mk_profile_technology_7.0.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"area_mm2": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"lengths_mm": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"mk_2040_109"
+],
+"alloy_group": "6063",
+"calc": {
+"drawing_url": "https://archimedes.pl/wp-content/uploads/2024/02/mk_profile_technology_7.0.pdf",
+"geometry": "no exact section on file",
+"sourceability": 1
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "human",
+"note": "Sold by quote only; makers like this one usually send a DXF with a quote, if asked.",
+"who": "owner"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"Values come from a third-party listing, not the maker."
+],
+"fame": 0
+},
+{
 "id": "mouser_bopla_abp1000_1000",
 "supplier": "Mouser Electronics (US distributor for Bopla)",
 "maker": "Bopla Gehäuse Systeme (Phoenix Mecano)",
@@ -137542,6 +141195,312 @@
 "work_notes": null,
 "fame": 42,
 "co": "Mouser Electronics"
+},
+{
+"id": "myaluprofil_h11040404n",
+"supplier": "myaluprofil (H&S Industrietechnik GmbH)",
+"maker": null,
+"seller_role": "reseller",
+"part_number": "H11040404N-ZL",
+"name": "Profile 10 40x40 4N, all faces closed",
+"country": "DE",
+"kind": "corner_hole_structural",
+"outer_w_mm": 40.0,
+"outer_h_mm": 40.0,
+"mass_kg_m": 1.635,
+"Ix_mm4": 108300.0,
+"Iy_mm4": 108300.0,
+"Wx_mm3": 5410.0,
+"Wy_mm3": 5410.0,
+"alloy": "AlMgSi0,5",
+"temper": "F25",
+"bore_finish": "anodised, natural",
+"lengths_mm": [
+6000
+],
+"cut_to_length": true,
+"corner_hole_type": "unknown",
+"price_usd_m": 25.28,
+"price_orig": 23.41,
+"price_currency_orig": "EUR",
+"price_unit": "per_m",
+"price_date": "2026-12-25",
+"purchase_route": "credit_card",
+"ship_region": [
+"EU"
+],
+"drawing": {
+"url": "https://www.myaluprofil.de/media/17/53/31/1789675206/H11040404N_2.jpg",
+"kind": "image"
+},
+"images": [
+{
+"url": "https://www.myaluprofil.de/media/17/53/31/1789675206/H11040404N_2.jpg",
+"page": "https://www.myaluprofil.de/profil-10-40x40-4n/h11040404n-zl",
+"kind": "section_drawing"
+},
+{
+"url": "https://www.myaluprofil.de/media/ae/e0/ff/1789675206/H11040404N_1.jpg",
+"page": "https://www.myaluprofil.de/profil-10-40x40-4n/h11040404n-zl",
+"kind": "product"
+}
+],
+"flags": [
+"borderline:slotted",
+"price_includes_vat"
+],
+"notes": "All four slots are closed over, so every outer face is smooth. Hollow core in the middle and a chamber in each corner. Cut to any length from 40 to 6000 mm. EUR 23.41 per metre including German VAT, before shipping; an M12 thread cut in the end of the core costs EUR 2.00 more.",
+"work_notes": "Alloy printed as AlMgSi0,5 F25 (EN AW-6060 family). The section drawing prints overall size, slot width and corner radius only. The shop does not name the extruder.",
+"sources": [
+{
+"url": "https://www.myaluprofil.de/profil-10-40x40-4n/h11040404n-zl",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"lengths_mm": 0,
+"price_usd_m": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"myaluprofil_h11040404n"
+],
+"alloy_group": "other",
+"calc": {
+"drawing_url": "https://www.myaluprofil.de/media/17/53/31/1789675206/H11040404N_2.jpg",
+"geometry": "no exact section on file",
+"sourceability": 3
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.myaluprofil.de/profil-10-40x40-4n/h11040404n-zl",
+"w": 1000,
+"h": 773,
+"src": "photos/5296ae70d587be20.webp",
+"credit": "myaluprofil.de product page"
+},
+{
+"page": "https://www.myaluprofil.de/profil-10-40x40-4n/h11040404n-zl",
+"w": 1000,
+"h": 667,
+"src": "photos/cdf0bb9b12cd1d5e.webp",
+"credit": "myaluprofil.de product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "todo",
+"note": "Not searched for a DXF yet.",
+"who": "agent"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"The price includes sales tax."
+],
+"fame": 0
+},
+{
+"id": "myaluprofil_h11045454n",
+"supplier": "myaluprofil (H&S Industrietechnik GmbH)",
+"maker": null,
+"seller_role": "reseller",
+"part_number": "H11045454N-ZL",
+"name": "Profile 10 45x45 4N, all faces closed",
+"country": "DE",
+"kind": "corner_hole_structural",
+"outer_w_mm": 45.0,
+"outer_h_mm": 45.0,
+"mass_kg_m": 1.5,
+"Ix_mm4": 135500.0,
+"Iy_mm4": 135500.0,
+"Wx_mm3": 6100.0,
+"Wy_mm3": 6100.0,
+"alloy": "AlMgSi0,5",
+"temper": "F25",
+"bore_finish": "anodised, natural",
+"lengths_mm": [
+6000
+],
+"cut_to_length": true,
+"corner_hole_type": "unknown",
+"price_usd_m": 25.63,
+"price_orig": 23.73,
+"price_currency_orig": "EUR",
+"price_unit": "per_m",
+"price_date": "2026-12-25",
+"purchase_route": "credit_card",
+"ship_region": [
+"EU"
+],
+"drawing": {
+"url": "https://www.myaluprofil.de/media/5f/a7/01/1789675289/H11045454N_2.jpg",
+"kind": "image"
+},
+"images": [
+{
+"url": "https://www.myaluprofil.de/media/5f/a7/01/1789675289/H11045454N_2.jpg",
+"page": "https://www.myaluprofil.de/profil-10-45x45-4n/h11045454n-zl",
+"kind": "section_drawing"
+},
+{
+"url": "https://www.myaluprofil.de/media/bf/e9/14/1789675289/H11045454N_1.jpg",
+"page": "https://www.myaluprofil.de/profil-10-45x45-4n/h11045454n-zl",
+"kind": "product"
+}
+],
+"flags": [
+"borderline:slotted",
+"price_includes_vat"
+],
+"notes": "All four slots are closed over, so every outer face is smooth. Hollow core in the middle and a chamber in each corner. Cut to any length from 40 to 6000 mm. EUR 23.73 per metre including German VAT, before shipping; an M12 thread cut in the end of the core costs EUR 2.00 more.",
+"work_notes": "Alloy printed as AlMgSi0,5 F25 (EN AW-6060 family). The section drawing prints overall size, slot width and corner radius only. The shop does not name the extruder.",
+"sources": [
+{
+"url": "https://www.myaluprofil.de/profil-10-45x45-4n/h11045454n-zl",
+"kind": "store",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzz-extrusions_20261225"
+}
+],
+"field_src": {
+"outer_w_mm": 0,
+"outer_h_mm": 0,
+"mass_kg_m": 0,
+"Ix_mm4": 0,
+"Iy_mm4": 0,
+"Wx_mm3": 0,
+"Wy_mm3": 0,
+"lengths_mm": 0,
+"price_usd_m": 0
+},
+"drops": [
+"claude_n_zzz-extrusions_20261225"
+],
+"ids": [
+"myaluprofil_h11045454n"
+],
+"alloy_group": "other",
+"calc": {
+"drawing_url": "https://www.myaluprofil.de/media/5f/a7/01/1789675289/H11045454N_2.jpg",
+"geometry": "no exact section on file",
+"sourceability": 3
+},
+"level": 1,
+"missing": [
+"vector section"
+],
+"checked": true,
+"photos": [
+{
+"page": "https://www.myaluprofil.de/profil-10-45x45-4n/h11045454n-zl",
+"w": 1000,
+"h": 773,
+"src": "photos/d28690ec088688d7.webp",
+"credit": "myaluprofil.de product page"
+},
+{
+"page": "https://www.myaluprofil.de/profil-10-45x45-4n/h11045454n-zl",
+"w": 1000,
+"h": 667,
+"src": "photos/f1fc3f9bce5f0437.webp",
+"credit": "myaluprofil.de product page"
+}
+],
+"progress": [
+{
+"k": "found",
+"label": "Listed",
+"state": "done",
+"note": "Found on 1 source."
+},
+{
+"k": "datasheet",
+"label": "Datasheet",
+"state": "todo",
+"note": "No datasheet searched for yet; only the product page is on file.",
+"who": "agent"
+},
+{
+"k": "specs",
+"label": "Key specs",
+"state": "done",
+"note": "Every number needed to plot it is on file."
+},
+{
+"k": "deep",
+"label": "Exact section",
+"state": "human",
+"note": "The maker's drawing is on file; not re-drawn to scale yet.",
+"who": "owner"
+},
+{
+"k": "cad",
+"label": "DXF",
+"state": "todo",
+"note": "Not searched for a DXF yet.",
+"who": "agent"
+},
+{
+"k": "checked",
+"label": "Checked",
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
+}
+],
+"doubts": [
+"The price includes sales tax."
+],
+"fame": 0
 },
 {
 "id": "changhe_35b_34",
@@ -146104,6 +150063,15 @@
 "vector section"
 ],
 "checked": true,
+"photos": [
+{
+"page": "https://langchautomation.en.made-in-china.com/product/QjhxqoJGvMWm/China-Different-Type-Si-DNC-Sc-Advu-Aluminum-Cylinder-Parts-Cylinder-Tube.html",
+"w": 639,
+"h": 354,
+"src": "photos/c626216e061422f7.webp",
+"credit": "langchautomation.en.made-in-china.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
@@ -149048,6 +153016,15 @@
 "vector section"
 ],
 "checked": false,
+"photos": [
+{
+"page": "https://langchautomation.en.made-in-china.com/product/QjhxqoJGvMWm/China-Different-Type-Si-DNC-Sc-Advu-Aluminum-Cylinder-Parts-Cylinder-Tube.html",
+"w": 639,
+"h": 354,
+"src": "photos/c626216e061422f7.webp",
+"credit": "langchautomation.en.made-in-china.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
@@ -149857,6 +153834,15 @@
 "vector section"
 ],
 "checked": false,
+"photos": [
+{
+"page": "https://langchautomation.en.made-in-china.com/product/QjhxqoJGvMWm/China-Different-Type-Si-DNC-Sc-Advu-Aluminum-Cylinder-Parts-Cylinder-Tube.html",
+"w": 639,
+"h": 354,
+"src": "photos/c626216e061422f7.webp",
+"credit": "langchautomation.en.made-in-china.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
@@ -154915,6 +158901,15 @@
 "vector section"
 ],
 "checked": false,
+"photos": [
+{
+"page": "https://langchautomation.en.made-in-china.com/product/QjhxqoJGvMWm/China-Different-Type-Si-DNC-Sc-Advu-Aluminum-Cylinder-Parts-Cylinder-Tube.html",
+"w": 639,
+"h": 354,
+"src": "photos/c626216e061422f7.webp",
+"credit": "langchautomation.en.made-in-china.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
@@ -157805,6 +161800,15 @@
 "vector section"
 ],
 "checked": false,
+"photos": [
+{
+"page": "https://langchautomation.en.made-in-china.com/product/QjhxqoJGvMWm/China-Different-Type-Si-DNC-Sc-Advu-Aluminum-Cylinder-Parts-Cylinder-Tube.html",
+"w": 639,
+"h": 354,
+"src": "photos/c626216e061422f7.webp",
+"credit": "langchautomation.en.made-in-china.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
@@ -158447,6 +162451,15 @@
 "vector section"
 ],
 "checked": false,
+"photos": [
+{
+"page": "https://langchautomation.en.made-in-china.com/product/QjhxqoJGvMWm/China-Different-Type-Si-DNC-Sc-Advu-Aluminum-Cylinder-Parts-Cylinder-Tube.html",
+"w": 639,
+"h": 354,
+"src": "photos/c626216e061422f7.webp",
+"credit": "langchautomation.en.made-in-china.com product page"
+}
+],
 "progress": [
 {
 "k": "found",
@@ -162299,6 +166312,15 @@
 "outer size"
 ],
 "checked": false,
+"photos": [
+{
+"page": "https://xcpcpneumatic.en.made-in-china.com/product/qFtEhugvhGWk/China-China-Xcpc-Professional-Pneumatic-Manufacturer-Square-Aluminum-Profile-for-ISO15552-DNC-Air-Cylinder.html",
+"w": 550,
+"h": 550,
+"src": "photos/43bc7779f59d8f5a.webp",
+"credit": "xcpcpneumatic.en.made-in-china.com product page"
+}
+],
 "progress": [
 {
 "k": "found",

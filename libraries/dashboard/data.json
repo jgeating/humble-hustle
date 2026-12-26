@@ -13,20 +13,20 @@
    "page": "extrusions/explorer/",
    "focus": true,
    "built": "2026-12-25",
-   "records": 1354,
-   "makers": 66,
+   "records": 1380,
+   "makers": 70,
    "levels": [
     96,
-    1010,
+    1036,
     248
    ],
-   "plottable": 1258,
-   "checked": 393,
-   "checked_pct": 29.0,
+   "plottable": 1284,
+   "checked": 424,
+   "checked_pct": 30.7,
    "l1_fields": [
     {
      "label": "outer size",
-     "pct": 92.9
+     "pct": 93.0
     },
     {
      "label": "section image",
@@ -36,15 +36,15 @@
    "l2_fields": [
     {
      "label": "vector section",
-     "pct": 18.3
+     "pct": 18.0
     }
    ],
-   "priced": 274,
-   "price_pct": 20.2,
+   "priced": 281,
+   "price_pct": 20.4,
    "missing": [
     [
      "vector section",
-     1010
+     1036
     ],
     [
      "outer size",
@@ -55,7 +55,7 @@
      7
     ]
    ],
-   "pictured": 796,
+   "pictured": 825,
    "flagged": 79,
    "flags": {
     "conflict": 3,
@@ -63,26 +63,26 @@
     "check": 1,
     "implausible": 2
    },
-   "drops": 31,
+   "drops": 32,
    "by_agent": {
     "claude": {
-     "drops": 29,
-     "filed": 1642,
-     "records": 1266,
-     "l1": 1170,
-     "checked": 393,
-     "only": 1118
+     "drops": 30,
+     "filed": 1673,
+     "records": 1297,
+     "l1": 1201,
+     "checked": 424,
+     "only": 1144
     },
     "gemini": {
      "drops": 2,
      "filed": 236,
      "records": 236,
      "l1": 227,
-     "checked": 110,
-     "only": 88
+     "checked": 115,
+     "only": 83
     }
    },
-   "open_leads": 351,
+   "open_leads": 357,
    "timeline": {
     "2026-12-13": {
      "claude": 118
@@ -105,6 +105,9 @@
     },
     "2026-12-24": {
      "gemini": 157
+    },
+    "2026-12-25": {
+     "claude": 31
     }
    },
    "drop_dates_all": [
@@ -138,7 +141,8 @@
     "2026-12-17",
     "2026-12-17",
     "2026-12-22",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
    ],
    "spaces": [
     {
@@ -247,13 +251,6 @@
      "records": 1
     },
     {
-     "space": "enclosure-extrusions-2",
-     "status": "searched",
-     "nights": 2,
-     "last": "2026-12-22",
-     "records": 43
-    },
-    {
      "space": "fixes",
      "status": "searched",
      "nights": 2,
@@ -275,13 +272,6 @@
      "records": 319
     },
     {
-     "space": "extrusion-catalogs",
-     "status": "searched",
-     "nights": 3,
-     "last": "2026-12-24",
-     "records": 25
-    },
-    {
      "space": "aliexpress",
      "status": "searched",
      "nights": 3,
@@ -296,10 +286,24 @@
      "records": 36
     },
     {
-     "space": "pneumatic-tube-eu",
+     "space": "enclosure-extrusions-2",
+     "status": "searched",
+     "nights": 3,
+     "last": "2026-12-25",
+     "records": 43
+    },
+    {
+     "space": "extrusion-catalogs",
      "status": "searched",
      "nights": 4,
-     "last": "2026-12-17",
+     "last": "2026-12-25",
+     "records": 51
+    },
+    {
+     "space": "pneumatic-tube-eu",
+     "status": "searched",
+     "nights": 5,
+     "last": "2026-12-25",
      "records": 104
     },
     {
@@ -924,16 +928,16 @@
    "page": "gearboxes/explorer/",
    "focus": true,
    "built": "2026-12-25",
-   "records": 4683,
-   "makers": 27,
+   "records": 7838,
+   "makers": 34,
    "levels": [
-    995,
-    372,
-    3316
+    1574,
+    2281,
+    3983
    ],
-   "plottable": 3688,
-   "checked": 3030,
-   "checked_pct": 64.7,
+   "plottable": 6264,
+   "checked": 6185,
+   "checked_pct": 78.9,
    "l1_fields": [
     {
      "label": "ratio",
@@ -941,77 +945,78 @@
     },
     {
      "label": "diameter",
-     "pct": 96.2
+     "pct": 94.9
     },
     {
      "label": "torque",
-     "pct": 99.6
+     "pct": 99.7
     },
     {
      "label": "efficiency",
-     "pct": 79.6
+     "pct": 83.2
     }
    ],
    "l2_fields": [
     {
      "label": "peak torque",
-     "pct": 98.7
+     "pct": 75.5
     },
     {
      "label": "mass",
-     "pct": 92.6
+     "pct": 95.6
     },
     {
      "label": "length",
-     "pct": 88.8
+     "pct": 81.3
     },
     {
      "label": "backlash",
-     "pct": 95.9
+     "pct": 97.0
     }
    ],
-   "priced": 67,
-   "price_pct": 1.4,
+   "priced": 201,
+   "price_pct": 2.6,
    "missing": [
     [
+     "peak torque",
+     1856
+    ],
+    [
      "efficiency",
-     955
+     1314
     ],
     [
      "length",
-     264
+     956
     ],
     [
      "diameter",
-     180
+     401
     ],
     [
      "backlash",
-     106
+     176
     ],
     [
      "mass",
-     59
-    ],
-    [
-     "peak torque",
-     38
+     85
     ]
    ],
-   "pictured": 4133,
-   "flagged": 7,
+   "pictured": 4455,
+   "flagged": 10,
    "flags": {
-    "spotcheck": 7
+    "spotcheck": 7,
+    "implausible": 3
    },
-   "drops": 12,
+   "drops": 13,
    "by_agent": {
     "claude": {
-     "drops": 1,
-     "filed": 4055,
-     "records": 4055,
-     "l1": 3335,
-     "checked": 3014,
-     "only": 3620
+     "drops": 2,
+     "filed": 7236,
+     "records": 7210,
+     "l1": 5911,
+     "checked": 6169,
+     "only": 6775
     },
     "gemini": {
      "drops": 11,
@@ -1022,7 +1027,7 @@
      "only": 628
     }
    },
-   "open_leads": 23,
+   "open_leads": 35,
    "timeline": {
     "2026-12-17": {
      "gemini": 1217
@@ -1032,6 +1037,9 @@
     },
     "2026-12-22": {
      "claude": 4055
+    },
+    "2026-12-25": {
+     "claude": 3181
     }
    },
    "drop_dates_all": [
@@ -1046,7 +1054,8 @@
     "2026-12-18",
     "2026-12-18",
     "2026-12-18",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-25"
    ],
    "spaces": [
     {
@@ -1059,30 +1068,30 @@
     {
      "space": "robotics-shops",
      "status": "searched",
-     "nights": 2,
-     "last": "2026-12-18",
-     "records": 61
+     "nights": 3,
+     "last": "2026-12-25",
+     "records": 195
     },
     {
      "space": "harmonic-makers",
      "status": "searched",
-     "nights": 3,
-     "last": "2026-12-22",
-     "records": 1607
+     "nights": 4,
+     "last": "2026-12-25",
+     "records": 2299
     },
     {
      "space": "planetary-makers",
      "status": "searched",
-     "nights": 3,
-     "last": "2026-12-22",
-     "records": 2592
+     "nights": 4,
+     "last": "2026-12-25",
+     "records": 4833
     },
     {
      "space": "cycloid-rv-makers",
      "status": "searched",
-     "nights": 3,
-     "last": "2026-12-22",
-     "records": 423
+     "nights": 4,
+     "last": "2026-12-25",
+     "records": 511
     },
     {
      "space": "cn-taobao",
@@ -4089,10 +4098,10 @@
    "date": "2026-12-25",
    "libs": {
     "extrusions": {
-     "records": 1354,
-     "plottable": 1258,
+     "records": 1380,
+     "plottable": 1284,
      "l2": 248,
-     "checked": 393
+     "checked": 424
     },
     "fans": {
      "records": 16278,
@@ -4107,10 +4116,10 @@
      "checked": 2185
     },
     "gearboxes": {
-     "records": 4683,
-     "plottable": 3688,
-     "l2": 3316,
-     "checked": 3030
+     "records": 7838,
+     "plottable": 6264,
+     "l2": 3983,
+     "checked": 6185
     },
     "linear_transmissions": {
      "records": 3183,
