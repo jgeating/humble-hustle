@@ -3,13 +3,13 @@
 attach(r, km) needs r["derived"]; km is the Km the page shows, on the page's side (output of a joint, shaft of a motor). It writes
     r["km_ways"]           {"v": {way: Km}, "agree": [ways], "off": [ways], "open": [ways], "ind": n, "load": {way: Km}, "load_high": [ways]}
     derived["km_agree"]    how many ways agree with each other (0 when only one way could be worked out)
-    derived["km_off"]      how many ways disagree, absent when none does
+    derived["km_off"]      how many ways disagree
 All values are on the page's side. A way is worked out only when the sheet states what it needs; nothing is fitted.
 
     flux     1.5 x pole pairs x flux linkage, per A peak
     kv       speed constant                             emf      line-to-line back-EMF constant
     kt       torque constant, current basis stated      noload   no-load speed at the rated voltage, when no Kv is printed
-    maker    the maker's own Km                              listed   the Km shown, when none of the others gives it
+    maker    the maker's own Km                              listed   the Km shown, when none of the others gives it (never counted)
 Agree = within 10 % of each other: the largest such group wins, on a tie the one holding the Km shown. {"why": ...} = nothing on file to work it out from.
 A maker's Km that is its torque constant over the root of the resistance is under another definition: also "open".
 noload reads high when the drive or the test voltage limits the speed, so above the others it is "open", not "off".
@@ -83,14 +83,19 @@ def other_convention(r, own):
 def count(v, load, km, restated=False):
     """The km_ways record for these ways (all on one side) and the Km shown. restated: the maker's Km is under another definition."""
     near = lambda a, b: abs(a - b) <= NEAR * min(a, b)   # noqa: E731
-    if not any(near(x, km) for x in v.values()):   # the Km shown comes from none of them: it stands beside them, never behind their mark
+    solid = [k for k in v if k != "noload" and not (k == "maker" and restated)]
+    if not any(near(x, km) for x in v.values()):   # the Km shown comes from none of them: it is listed beside them and never counted
         v = {**v, "listed": km}
-    solid = {k: x for k, x in v.items() if k != "noload" and not (k == "maker" and restated)} or v
-    groups = [[k for k, x in v.items() if near(x, c)] for c in solid.values()]
-    best = max(groups, key=lambda g: (len(g), min(abs(v[k] - km) for k in g) <= NEAR * km))
+        if not solid:
+            return {"v": {k: float(f"{x:.4g}") for k, x in v.items()}, "open": list(v)}
+    solid = solid or list(v)
+    ways_ = {k: x for k, x in v.items() if k != "listed"}
+    groups = [[k for k, x in ways_.items() if lo <= x <= lo * (1 + NEAR)] for lo in ways_.values()]   # every pair within 10 %
+    groups = [g for g in groups if any(k in solid for k in g)]
+    best = max(groups, key=lambda g: (len(g), sum(k in solid for k in g), min(abs(v[k] - km) for k in g) <= NEAR * km))
     mid = sorted(v[k] for k in best)[len(best) // 2]
     rest = [k for k in v if k not in best]
-    opened = [k for k in rest if k == "noload" and v[k] > mid or k == "maker" and restated]
+    opened = [k for k in rest if k == "listed" or k == "noload" and v[k] > mid or k == "maker" and restated]
     off = [k for k in rest if k not in opened]
     agree = best if len(best) > 1 else []
     if len(best) == 1 and off:   # two or more ways and no two agree: all of them are in dispute
@@ -110,8 +115,7 @@ def put(r, w):
     d, r["km_ways"] = r["derived"], w
     if "why" not in w:
         d["km_agree"] = len(w.get("agree") or [])
-        if w.get("off"):
-            d["km_off"] = len(w["off"])
+        d["km_off"] = len(w.get("off") or [])
 
 
 def attach(r, km):
@@ -161,7 +165,7 @@ def check_mark(m):
     w = m.get("km_ways")
     a, o = (w or {}).get("agree") or [], (w or {}).get("off") or []
     st, cls = (("", "") if not w else ("not checked", "") if "why" in w else (f"{len(a)} agree, {len(o)} off", "warn") if a and o else
-               ("ways disagree", "bad") if o else (f"{len(a)} ways agree", "good") if a and w["ind"] > 1 else
+               ("ways disagree", "bad") if o else ("not confirmed", "") if len(w.get("open") or []) == len(w["v"]) else (f"{len(a)} ways agree", "good") if a and w["ind"] > 1 else
                ("ways give the same number", "") if a else ("one way only", ""))
     m["km_check"] = {"status": st or None, "cls": cls}
 

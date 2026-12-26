@@ -53,7 +53,7 @@ function tqHTML(r) { // owner rule: every motor next to the nearest TQ ILM
   return `<details open><summary>Next to TQ <span class="pill ${q.beats ? "good" : ""}">${q.beats ? "beats best" : "nearest OD"}</span></summary><div>
     <div class="rel tq" data-mid="${o ? esc(o.id) : ""}">${o ? thumb(o) : ""}<div>${esc(q.name)}<br><span class="muted">${esc((q.note || "").replace(/FoM1/g, "thermal FOM"))}</span></div></div></div></details>`;
 }
-const kmRow = (r) => (r.km_ways && window.kmWaysHTML ? `<dt>Ways to Km</dt><dd>${kmWaysHTML(r.km_ways)}</dd>` : "");
+const kmRow = (r) => (r.km_ways && window.kmWaysHead ? `<dt>Ways to Km</dt><dd>${kmWaysHead(r.km_ways)}</dd><dd style="grid-column:1/-1">${kmWaysList(r.km_ways)}</dd>` : "");
 const fwRow = (r) => { const d = r.derived; if (!isAct(r) || !d.driver) return ""; const w = r.fw; // the answer, the reason and where it stands
   return `<dt>Field weakening</dt><dd>${d.fw == null ? "not stated" : d.fw ? "yes" : "no"}${w ? `<br><small class="muted">${esc(w.note)}</small> ${link(w.url, "Source ↗")}` : ""}</dd>`; };
 function textSpecs(r) { // non-plotted facts: bases, comms, IP, extra numbers, price breaks
