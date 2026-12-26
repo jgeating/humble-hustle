@@ -142,6 +142,7 @@ def fill_base(motors, drops):
                     new[k], filled = v, filled + 1
             if "R_ohm" in new and r.get("R_basis"):
                 new["R_basis"] = r["R_basis"]
+                m.pop("R_basis_how", None)
             extra = r.get("specs_extra") or []
             settled = tuple(f"doubt:{k}" for k in sup)   # a review that confirms the value also ends the doubt about it (2026-12-25)
             keep = [f for f in m["flags"] if not (settled and f.startswith(settled)) and f not in (r.get("clears") or [])]

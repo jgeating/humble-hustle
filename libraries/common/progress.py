@@ -156,9 +156,7 @@ def deep_actuator(r):
         return _step("deep", "Km", "none", "The stated torque constant looks like the motor side, not the output, "
                      "so Km is held back." + tail, "agent")
     if kt and R:
-        miss = [w for w, ok in (("how the resistance is measured", r.get("R_basis") in ("LL", "phase")),
-                                ("which current the torque constant is per", (r.get("Kt_basis") or "").startswith("out_A")))
-                if not ok]
+        miss = ["which current the torque constant is per"]   # an unstated resistance is read as line to line (owner 2026-12-26)
         return _step("deep", "Km", "none", "Torque constant and resistance are known, but the sheet doesn't say "
                      + " or ".join(miss) + "." + tail, "agent")
     gap = ("Neither a torque constant nor a winding resistance is published" if not (kt or R or r.get("Kt_motor_NmA")) else

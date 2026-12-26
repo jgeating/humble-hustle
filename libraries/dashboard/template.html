@@ -133,6 +133,7 @@ $('libs').innerHTML=L.map(l=>{
     ${l.records?`<div class="lv">${l.levels.map((c,i)=>c?`<i class="l${i}" style="width:${100*c/n}%" title="L${i}: ${fmt(c)}"></i>`:'').join('')}</div>`:'<p class="mute small">No records yet: first drops tonight.</p>'}
     <h3>L1: needed to plot</h3>${l.l1_fields.map(f=>row(f.label,f.pct)).join('')}
     <h3>L2: complete</h3>${l.l2_fields.map(f=>row(f.label,f.pct)).join('')}
+    ${l.metrics?`<h3>The seven that count, in order</h3>${l.metrics.map(([k,v])=>row(k,Math.round(1000*v/l.records)/10)).join('')}`:''}
     <div class="price">${row('price',l.price_pct)}</div>
     ${v?`<h3>Vendor master: ${fmt(v.n)} vendors</h3><p class="small">${fmt(v.makers)} makers · ${fmt(v.resellers)} resellers · <span class="${v.role_unknown?'low':''}">${fmt(v.role_unknown)} role unknown</span> · ${fmt(v.leads)} leads · ${Object.entries(v.status).map(([s,c])=>`${fmt(c)} ${esc(s)}`).join(', ')}</p>`:''}
     <h3>Search spaces: ${l.exhausted} of ${l.searchable} exhausted</h3>

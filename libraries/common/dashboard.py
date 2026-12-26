@@ -24,7 +24,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import levels, spare, groups  # noqa: E402
+from common import levels, metrics, spare, groups  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]          # libraries/
 OUT = ROOT / "dashboard"
@@ -136,7 +136,7 @@ def library(cfg: dict) -> dict:
         rows, meta = d, {"built": am.get("built"), "drops": [{"drop": "motor base", "path": "actuators/drops/motors.json",
                                                               "n": am.get("n_motors"), "date": None}]}
     else:
-        rows, meta = d[cfg["rows"]], d.get("meta", {})
+        rows, meta, am = d[cfg["rows"]], d.get("meta", {}), {}
     n = len(rows)
     th = levels.thumbs_of(str(ROOT / cfg["explorer"]))
     rev = levels.reviewed_ids(str(lib_dir / "reviews"))
@@ -191,6 +191,7 @@ def library(cfg: dict) -> dict:
         "priced": sum(bool(levels.has_price(lib, r)) for r in rows),
         "price_pct": pct(sum(levels.has_price(lib, r) for r in rows)),
         "missing": missing.most_common(6), "pictured": pictured,
+        "metrics": metrics.metrics(lib, rows, th), "km_methods": meta.get("km_methods") if lib == "actuators" else am.get("km_methods_motors") if lib == "motors" else None,
         "flagged": flagged, "flags": dict(flags),
         "drops": len(meta.get("drops", [])), "by_agent": dict(by_agent), "open_leads": open_leads,
         "timeline": {k: dict(v) for k, v in sorted(timeline.items())},

@@ -17,7 +17,7 @@ import os
 import shutil
 
 SHARD = 64
-LATE = ("price_orig", "price_currency_orig", "Kt_basis", "R_basis", "I_basis", "qty", "comm", "ip_rating")   # shown only in an open record, both lists
+LATE = ("price_orig", "price_currency_orig", "Kt_basis", "R_basis", "R_basis_how", "I_basis", "km_ways", "ts_curve", "qty", "comm", "ip_rating")   # shown only in an open record, both lists
 DETAIL = LATE + ("specs_extra", "sources", "lineage", "links", "maker", "flags", "notes", "price_breaks", "motor_ref", "integration",
           "class_basis", "efficiency_cond", "T_backdrive_cond", "backdrivable_cond", "progress", "photos", "fw")
 UNUSED = ("field_src", "filled_by", "drops", "agree", "images", "price_date", "price_alt", "work_notes", "vendor_id",

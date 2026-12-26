@@ -75,6 +75,14 @@ start-stop (repeated, 启停) peak in `T_peak_Nm` and the one-off instantaneous 
 `T_max_Nm`. When the maker prints a single peak without saying which, it goes in `T_peak_Nm` with flag
 `peak_basis_unknown`. A row flagged `T_peak_is_instant...` is kept but left out of peak rankings until fixed.
 
+**Resistance: line to line unless the maker says otherwise (owner 2026-12-26).** In robot motors and joints a resistance printed without
+a basis is nearly always line to line. A drop still files only what the sheet says (`R_basis` `unknown` or missing); the builder then
+sets `R_basis` to `LL` with `R_basis_how` `assumed`, and the page says so. A sheet that says one phase stays `phase`. Two sources that
+state different bases still withhold Km. The ampere behind a torque constant is not covered by this rule: unstated stays unused.
+
+**Torque-speed curve:** `ts_curve`: `[{"V": 48, "kind": "peak|continuous|measured", "points": [[rpm, N·m], ...], "src": 0}]`, at the
+output for a joint, read off the maker's or a tester's chart.
+
 Anything else with a number (thermal resistance, time constants, holding torque, repeatability…)
 goes in `specs_extra`: `[{"key": "thermal_resistance", "value": 1.2, "unit": "K/W", "basis": "...", "src": 0}]`.
 Each filled number gets its `field_src` index. A completeness drop may carry only `vendor`, `name`
@@ -91,7 +99,8 @@ distributor · 1 = RFQ / quote only · 0 = discontinued or no buying route found
 |---|---|---|
 | Peak torque density | T_peak / m [N·m/kg] | the headline actuator number |
 | Cost per peak N·m | price / T_peak [$/N·m] | the owner's cost lens |
-| Output Km | Kt_out / √R (only when both bases are stated) | heat per torque at the output |
+| Output Km | Kt_out / √R (only when the ampere is stated), else speed constant, back-EMF or flux linkage with R (`merit.py`) | heat per torque at the output |
+| `km_ways`, `km_agree`, `km_off` | every separate way to Km the sheet allows, how many agree within 10 % and how many do not (`km_methods.py`) | can the number be trusted |
 | Watts at rated torque | (T_rated / Km_out)² | owner rule: every operating point shows dissipation |
 | Motor-side peak torque | T_peak / ratio | the link below |
 

@@ -67,6 +67,7 @@ const AF = {
   Km_per_kg: F_("Output Km per kg", "N·m/√W/kg", der("Km_per_kg"), "Km/kg"), J_at_out: F_("Inertia at the output", "kg·m²", der("J_at_out"), "J out"), J_motor: F_("Inertia at the motor", "kg·m²", der("J_motor"), "J motor"),
   FoM1: F_("Thermal FOM Km/(radius·√mass)", "", der("FoM1"), "Thermal"), FoM2: F_("Dynamics FOM Km/J at the output", "", der("FoM2"), "FoM2"), FoM3: F_("Combined FOM (thermal × dynamics)", "", (r) => r.derived.FoM1 && r.derived.FoM2 ? r.derived.FoM1 * r.derived.FoM2 : null, "FoM3"),
   KmJ: F_("Dynamics FOM Km²/J (same at any gear ratio)", "1/s", der("KmJ"), "Km²/J"),
+  km_agree: F_("Ways to Km that agree", "", der("km_agree"), "Km ways"), km_off: F_("Ways to Km that disagree", "", der("km_off"), "Km off"),
   T_motor_side_Nm: F_("Motor-side peak torque", "N·m", der("T_motor_side_Nm"), "T ÷ N"), backlash_arcmin: F_("Backlash", "arcmin", own("backlash_arcmin")),
   speed_noload_rpm: F_("No-load speed", "rpm", own("speed_noload_rpm"), "Speed"), n_fields: F_("Numbers published", "count", der("n_fields"), "Specs"),
 };
@@ -84,7 +85,7 @@ const MF = {
   T_peak_Nm: AF.T_peak_Nm, T_rated_Nm: AF.T_rated_Nm, mass_g: AF.mass_g, OD_mm: AF.OD_mm, L_mm: AF.L_mm, price_usd: AF.price_usd,
   usd_per_Nm: AF.usd_per_Nm, Tpk_per_kg: AF.Tpk_per_kg, W_at_rated: F_("Copper loss at rated", "W", (r) => withEst(r, "W_at_rated", r.derived.W_at_rated), "Loss"),
   FoM1: F_("Thermal FOM Km/(radius·√mass)", "", own("FoM1"), "Thermal"), FoM2: F_("Dynamics FOM Km/J", "", own("FoM2"), "FoM2"), FoM3: F_("Combined FOM (thermal × dynamics)", "", own("FoM3"), "FoM3"),
-  KmJ: AF.KmJ,
+  KmJ: AF.KmJ, km_agree: AF.km_agree, km_off: AF.km_off,
   n_fields: AF.n_fields,
 };
 extra(MF, [["bore_mm", "Bore (ID)", "mm"], ["L_stack_mm", "Stack length", "mm"], ["rotor_ID_mm", "Rotor inner diameter", "mm"], ["stator_ID_mm", "Stator inner diameter", "mm"], ["mag_gap_mm", "Rotor to stator gap", "mm"], ["Kt_motor_NmA", "Kt", "N·m/A"], ["Kt_catalog_NmA", "Kt (catalog)", "N·m/A"],

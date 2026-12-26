@@ -24,6 +24,13 @@ def rules(path=RULES):
     return out
 
 
+def brushed(r, _rs=[]):
+    """The rules name it a brushed motor: its currents and constants are plain DC."""
+    if not _rs:
+        _rs.append([(v, rx) for v, rx, x in rules() if x["how"] == "brushed motor"])
+    return any(r["vendor"] in v and rx.search(r["name"]) for v, rx in _rs[0])
+
+
 def attach(acts, rs=None):
     rs, n, used = rules() if rs is None else rs, {True: 0, False: 0}, set()
     for r in acts:

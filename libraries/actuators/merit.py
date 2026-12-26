@@ -1,6 +1,8 @@
 """Motor constant and inertia on one footing, and the figures of merit made from them (owner, 2026-12-25).
 
-Only published numbers go in; a value whose basis the maker does not state is left out, not guessed. Conventions:
+Only published numbers go in. A resistance whose basis the maker does not state is read as line to line, the usual meaning for robot
+motors and joints (owner, 2026-12-26), and marked: R_basis "LL" with R_basis_how "assumed" (no R_basis_how = the sheet says it). A sheet
+that says one phase stays "phase". A torque constant per an unstated ampere is still left out. Conventions:
 sinusoidal, star, copper loss only, cold. Km = Ke_LL,peak / sqrt(R_LL), with Ke in V per rad/s, which is the same number as
 Kt(A rms) / sqrt(1.5 R_LL). The speed constant gives Ke directly, so it needs no word on rms or peak. Checked 2026-12-25 against
 the Km already on file: CubeMars, Allied, Nanotec, maxon, Faulhaber and ODrive each have a median ratio of 0.99 to 1.01 (single
@@ -14,6 +16,7 @@ import math
 import re
 
 import estimate
+import field_weakening
 
 RPM = 60 / (2 * math.pi)
 DOUBT = re.compile(r"^(doubt|conflict):\s*(R_ohm|R_basis|Kv_rpm_per_V|Kt(_motor|_out)?(_NmA|_basis|_current_basis)?|Km)\b(?! of winding)")
@@ -23,11 +26,58 @@ J_KEYS = ("motor_side_actuator_inertia_without_brake", "assembled_inertia_motor_
 J_UNIT = {"kg·m²": 1, "kg·cm²": 1e-4, "kg*cm2": 1e-4, "kg cm²": 1e-4, "g·cm²": 1e-7, "g cm²": 1e-7, "kg·mm²": 1e-6}
 
 
+ASSUMED = " (the sheet does not say how it is measured; read as line to line)"
 KMJ_MIN, KMJ_MAX = 5, 5000   # 1/s; outside this one of the two numbers is on another shaft or in another unit, so no figure is shown
 
 
 def _extra(r, *keys):
     return [e for e in r.get("specs_extra") or [] if e.get("key") in keys and isinstance(e.get("value"), (int, float))]
+
+
+def default_basis(r):
+    """No stated basis: line to line, marked as assumed (owner, 2026-12-26). Run once, after the drops are merged."""
+    if r.get("R_ohm") and r.get("R_basis") not in ("LL", "phase"):
+        r["R_basis"], r["R_basis_how"] = "LL", "assumed"
+
+
+def back_emf(r):
+    """Line-to-line back-EMF constant in V peak per rad/s, or None."""
+    for e in _extra(r, "back_emf_line_line_20C", "line_line_back_emf_constant"):
+        if "RMS" in str(e.get("unit")).upper():
+            return e["value"] * math.sqrt(2) / 1000 * RPM
+    return None
+
+
+def kv_at_motor(r):
+    """Speed constant at the motor shaft, or None when nothing says which shaft it is for."""
+    kv, n, side = r.get("Kv_rpm_per_V"), r.get("ratio") or 1, estimate.kv_check(r)
+    if not kv or side == "bad" and n > 1:
+        return None
+    if side in ("motor", "out"):
+        return kv * (n if side == "out" else 1)
+    kt = r.get("Kt_motor_NmA")   # a torque constant at the motor that fits it puts it at the motor too
+    return kv if n == 1 or kt and 0.95 <= kt * kv / RPM <= 1.3 else None
+
+
+def kt_at_motor(r):
+    """(torque constant at the motor, k) with Km = Kt / sqrt(k R_LL), only with a stated ampere; or (None, None)."""
+    n, b = r.get("ratio") or 1, r.get("Kt_basis") or ""
+    out = r.get("Kt_out_NmA") if not any(str(f).startswith("Kt_out_looks_motor_side") for f in r.get("flags") or []) else None
+    if b in ("out_Arms", "out_Apk"):
+        kt = out / n if out else r.get("Kt_motor_NmA") if n == 1 else None
+        if kt:
+            return kt, 1.5 if b == "out_Arms" else 0.75
+    if r.get("Kt_motor_NmA") and any(e.get("key") == "motor_torque_constant_current_basis" and str(e.get("value")).upper() == "RMS" for e in r.get("specs_extra") or []):
+        return r["Kt_motor_NmA"], 1.5
+    if out and field_weakening.brushed(r):   # a brushed motor has one kind of ampere
+        return out / n, 1
+    return None, None
+
+
+def km_flux(r):
+    """From the flux linkage: Kt per A peak = 1.5 x pole pairs x flux."""
+    f = [e["value"] for e in _extra(r, "flux_linkage") if e.get("unit") == "Wb"]
+    return 1.5 * r["pole_pairs"] * f[0] / math.sqrt(0.75 * r_ll(r)) if f and r.get("pole_pairs") else None
 
 
 def r_ll(r):
@@ -48,12 +98,15 @@ def km_motor(r):
             if "RMS" in str(e.get("unit")).upper():
                 return e["value"] * math.sqrt(2) / 1000 * RPM / math.sqrt(R), "line-to-line back-EMF and resistance"
         n = r.get("ratio") or 1
-        side = estimate.kv_check(r)
-        if r.get("Kv_rpm_per_V") and (side in ("motor", "out") or (n == 1 and side is None)):
-            kv = r["Kv_rpm_per_V"] * (n if side == "out" else 1)
+        side, kv = estimate.kv_check(r), kv_at_motor(r)
+        if kv and side != "bad":
             # a torque constant on the same sheet must fit the speed constant: 1.0 per A peak or DC, 1.22 per A rms
             if not kt or 0.8 <= kt * kv / RPM <= 1.3:
                 return RPM / kv / math.sqrt(R), "speed constant and resistance"
+        if km_flux(r):
+            return km_flux(r), "flux linkage and resistance"
+        if n > 1 and field_weakening.brushed(r) and kt_at_motor(r)[0]:
+            return kt_at_motor(r)[0] / math.sqrt(R), "torque constant and resistance of a brushed motor"
     for e in _extra(r, *KM_KEYS):
         if "W" in str(e.get("unit")):
             return e["value"], "maker's own figure"
@@ -105,6 +158,8 @@ def attach_actuator(r, d):
             d["Km_motor_side"], d["Km_out"], d["Km_how"] = _sig(km), _sig(km * n), how
             if r.get("T_rated_Nm"):
                 d["W_at_rated"] = round((r["T_rated_Nm"] / (km * n)) ** 2, 1)
+    if d.get("Km_out") and r.get("R_basis_how") == "assumed" and "maker's own" not in d["Km_how"]:
+        d["Km_how"] += ASSUMED
     j, jhow = j_motor(r)
     if j:
         out, seen = r.get("J_out_kgm2"), j * n * n
@@ -144,7 +199,7 @@ def attach_motor(m):
         km, how = km_motor(m)
         if km:
             m["Km"] = _sig(km)
-            m["derived"]["Km_how"] = how
+            m["derived"]["Km_how"] = how + (ASSUMED if m.get("R_basis_how") == "assumed" and "maker's own" not in how else "")
             if m.get("mass_g"):
                 m["derived"]["Km_per_kg"] = round(km / (m["mass_g"] / 1000), 3)
             if m.get("T_rated_Nm"):

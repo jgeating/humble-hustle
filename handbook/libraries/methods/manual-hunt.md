@@ -33,9 +33,15 @@ Km (from published Kt and R) and inertia now plot for the family; the spot-check
 
 `libraries/actuators/merit.py` is the one place Km, inertia and the figures of merit are worked out, and says how for each record. It needs one of:
 
-- torque constant with its current stated (A rms or A peak) and resistance with its basis (phase to phase, or per phase);
+- torque constant with its current stated (A rms or A peak) and resistance (read as phase to phase when the sheet does not say; per phase only when it says so; owner, 2026-12-26);
+- flux linkage with pole pairs and that resistance;
 - line-to-line back-EMF in V rms per krpm and that resistance;
 - speed constant and that resistance; on a geared joint also voltage and no-load speed, which prove the side it was measured on;
 - the Km the maker prints.
+
+**How many ways, and do they agree** (`km_methods.py`, owner 2026-12-26). Each way is worked out on its own and compared at 10 %. Three traps:
+all ways that use the resistance agree whether it is line to line or one phase, so agreement proves the rest of the sheet, not that
+reading; a printed torque constant is often the speed constant rescaled, so equal numbers count once (`ind`); peak or rated torque over
+current holds gear loss and saturation, so it should land 5 to 30 % below the others, and above them means the current is on another basis.
 
 One statement of basis in a manual often unlocks a whole family, so look for that before single values. Check with the maker's own numbers: torque constant times speed constant over 9.549 is 1.00 per A peak or DC and 1.22 per A rms. Km²/J is the same on both sides of an ideal gear; outside about 30 to 4,000 per second one of the two is on another shaft or in another unit.

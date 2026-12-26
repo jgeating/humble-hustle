@@ -3,6 +3,9 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-26 **A resistance with no stated basis is read as line to line** (owner, through another chat): that is the custom in robot motors and joints. The page says when it is assumed. A maker that says one phase is taken at its word.
+- 2026-12-26 **Every motor constant says how many ways lead to it** (owner, through another chat): how many agree within 10 % and which do not, in an open record and as a number to filter or plot by.
+- 2026-12-26 **Seven things measure the motor libraries, in this order** (owner, through another chat): basic specs, picture, Km, Km with inertia, price and where to buy, torque-speed curve, datasheet and the rest. The overview pages show them for motors, actuators and hub motors.
 - 2026-12-25 **Any number of filters on any number** (owner, in chat): "Add filter" in the filter pane of every parts library with a chart limits any published number (at most, at least, between), whether or not the chart plots it. A record that doesn't state the number is hidden, and the filter says how many that is. Chart, gallery and table all follow it.
 - 2026-12-25 **Actuators say whether the built-in driver can do field weakening** (owner, in chat): yes, no or not stated, each answer with its source, as a filter, a colour and a table column.
 - 2026-12-25 **A 3D tab on Robot arm and on Penny** (owner, in chat): the 3-D viewer with all its modes is a tab of its own beside the story and the other pages, full height under the page's tabs. For the arm it replaces the owner's private hub page: one page, and signed in he also has sketching, notes and every version there. The public one shows the current design only. A new kind of tab, `tool` in nav.ts; the gate opens every one and each of its modes.

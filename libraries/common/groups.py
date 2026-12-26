@@ -111,6 +111,7 @@ def build(libs, hist, sh):
                                       sum(sum(v.values()) for d, v in (L.get("timeline") or {}).items() if d >= since)),
                          "drop_runs_7d": sum(d >= since for d in L.get("drop_dates") or L.get("drop_dates_all") or []),
                          "maturity_pct": s.get("maturity_pct"), "blocker": BLOCKERS.get(k), **mat,
+                         **({"metrics": L["metrics"]} if L.get("metrics") else {}),   # the owner's seven, for motor-like libraries (common/metrics.py)
                          "spare": {x: s.get(x) for x in ("share_pct", "pinned", "why", "spent_points_30d", "runs_30d")}})
         groups.append({"id": gid, "title": title, "records": sum(r["records"] for r in rows), "libs": rows,
                        "spare": {"share_pct": round(sum((r["spare"]["share_pct"] or 0) for r in rows), 1),

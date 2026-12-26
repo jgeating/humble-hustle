@@ -55,9 +55,19 @@ function tqHTML(r) { // owner rule: every motor next to the nearest TQ ILM
 }
 const fwRow = (r) => { const d = r.derived; if (!isAct(r) || !d.driver) return ""; const w = r.fw; // the answer, the reason and where it stands
   return `<dt>Field weakening</dt><dd>${d.fw == null ? "not stated" : d.fw ? "yes" : "no"}${w ? `<br><small class="muted">${esc(w.note)}</small> ${link(w.url, "Source ↗")}` : ""}</dd>`; };
+const WAY = { flux: "flux linkage", kv: "speed constant", emf: "back-EMF", kt: "torque constant", noload: "no-load speed", maker: "maker's own Km", peak: "peak torque and current", rated: "rated torque and current" };
+function kmWays(r) { // every separate way to the motor constant, and whether they agree within 10 % (actuators/km_methods.py)
+  const w = r.km_ways; if (!w) return null;
+  const ls = (ks, v) => ks.map((k) => `${WAY[k]} ${fmt(v[k])}`).join(", "), a = w.agree || [], o = w.off || [], p = w.open || [], all = Object.keys(w.v), out = [];
+  if (a.length) out.push(`${a.length} agree: ${ls(a, w.v)}`); else if (!o.length) out.push(`one: ${ls(all.filter((k) => !p.includes(k)), w.v)}`);
+  if (o.length) out.push(`${a.length ? `${o.length} off` : "they disagree"}: ${ls(o, w.v)}`);
+  if (p.length) out.push(`${ls(p, w.v)}, high because the drive or test voltage can limit the speed`);
+  if (w.load) out.push(`under load: ${ls(Object.keys(w.load), w.load)}${w.load_high ? " (too high: the current may be on another basis)" : ""}`);
+  return out.join("; ");
+}
 function textSpecs(r) { // non-plotted facts: bases, comms, IP, extra numbers, price breaks
   const bd = r.backdrivable == null ? null : (r.backdrivable ? "yes" : "no") + (r.backdrivable_cond ? ` (maker: “${r.backdrivable_cond}”)` : "");
-  const t = [["Gear class", r.class_basis], ["Efficiency is", r.efficiency_cond], ["Backdrive torque is", r.T_backdrive_cond], ["Backdrivable", bd], ["Kt basis", r.Kt_basis], ["R basis", r.R_basis], ["Current basis", r.I_basis], ["Comms", r.comm], ["IP rating", r.ip_rating], ["Brake", r.brake == null ? null : r.brake ? "yes" : "no"],
+  const t = [["Gear class", r.class_basis], ["Efficiency is", r.efficiency_cond], ["Backdrive torque is", r.T_backdrive_cond], ["Backdrivable", bd], ["Kt basis", r.Kt_basis], ["Resistance is", r.R_basis_how === "assumed" ? "line to line, assumed: the maker does not say" : { LL: "line to line", phase: "one phase" }[r.R_basis] || r.R_basis], ["Ways to Km", kmWays(r)], ["Current basis", r.I_basis], ["Comms", r.comm], ["IP rating", r.ip_rating], ["Brake", r.brake == null ? null : r.brake ? "yes" : "no"],
     ["Integration", (r.integration || []).join(", ")], ["Motor inside", r.motor_ref && r.motor_ref.motor_id], ["Price route", r.price_route],
     ["Form factor", r.form_factor], ["Series", r.series], ["Topology", r.topology_full], ["Category", r.category], ["Status", r.status], ["Buying", r.buy_note],
     ["Lead time", r.lead_time], ["Km check", r.km_check && r.km_check.badge],

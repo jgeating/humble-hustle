@@ -23,6 +23,7 @@ import lineage  # noqa: E402
 import links  # noqa: E402
 import estimate  # noqa: E402
 import merit  # noqa: E402  (Km, inertia, figures of merit, owner 2026-12-25)
+import km_methods  # noqa: E402  (how many ways lead to Km, owner 2026-12-26)
 import coverage  # noqa: E402
 import motors as motorlib  # noqa: E402
 import explorer_data  # noqa: E402
@@ -55,7 +56,7 @@ NUM_FIELDS = ["ratio", "voltage_V", "voltage_min_V", "voltage_max_V", "OD_mm", "
               "I_rated_A", "I_peak_A", "Kt_out_NmA", "Kt_motor_NmA", "Kv_rpm_per_V", "R_ohm", "L_mH", "pole_pairs",
               "power_rated_W", "power_peak_W", "encoder_motor_bits", "encoder_out_bits", "control_rate_kHz",
               "temp_max_C", "temp_ambient_max_C", "noise_dB", "price_usd", "moq", "lead_time_wk", "warranty_months"]
-TEXT_FIELDS = ["integration", "I_basis", "comm", "ip_rating", "brake", "hollow", "Kt_basis", "R_basis", "vendor_local", "country",
+TEXT_FIELDS = ["integration", "ts_curve", "I_basis", "comm", "ip_rating", "brake", "hollow", "Kt_basis", "R_basis", "vendor_local", "country",
                "price_route", "price_date", "price_orig", "price_currency_orig", "buy", "qty", "notes"]
 # plausible ranges: a value outside is flagged "implausible:<field>" for review, never changed (unit slips)
 PLAUSIBLE = {"R_ohm": (0.005, 60), "L_mH": (0.001, 100), "Kv_rpm_per_V": (0.05, 2000), "J_out_kgm2": (1e-7, 5),
@@ -289,6 +290,8 @@ def build(check=False):
         if r["gear"] == "direct" and not direct.is_direct(r):
             r["gear"] = "other"   # a ratio above 1:1 is geared, whatever the label says
     motors = motors_compact()
+    for r in acts + motors:
+        merit.default_basis(r)   # an unstated resistance is line to line (owner 2026-12-26)
     base_fill = direct.fill_base(motors, drops)   # corrections and fills for the motor base (2026-12-24)
     for m in motors:
         merit.attach_motor(m)
@@ -304,6 +307,8 @@ def build(check=False):
     acts.sort(key=lambda r: (r["vendor"].lower(), r.get("T_peak_Nm") or 0))
     links.attach(acts)  # product page, maker shop vs distributors, driver flag
     field_weakening.attach(acts)  # can the built-in driver do it (owner 2026-12-25)
+    for r in acts:
+        km_methods.attach(r, r["derived"].get("Km_out"))   # how many ways to Km, and do they agree (owner 2026-12-26)
     est = estimate.attach(acts)  # estimated Km etc., kept apart in r['est']
     for r in acts:
         merit.drop_bad_estimates(r)
@@ -325,6 +330,9 @@ def build(check=False):
     progress.attach("motors", base)
     for m in motors:
         merit.attach_motor(m)
+    for m in motors:
+        km_methods.attach(m, m.get("Km"))
+        km_methods.check_mark(m)
     motor_est = motorlib.attach_estimates(motors)
     progress.attach("motors", moved, direct.merged_ledger(files.load("motors"), files.load("actuators")))   # after the CAD links are on
     n_thumb = direct.retag_thumbs(os.path.join(EXPLORER, "thumbs.json"),
@@ -343,7 +351,8 @@ def build(check=False):
             "n_vendors": len({r["vendor"] for r in acts}), "n_motors": len(motors),
             "split": {"rule": "motor = gear ratio 1:1; actuator = gear ratio > 1 (owner 2026-12-18)", "moved_to_motors": len(moved),
                       "already_in_motor_base": dup, "thumbs_moved": n_thumb},
-            "lineage": lin, "clone_candidates": cands, "estimates": est, "motor_estimates": motor_est, "motor_dims": dims, "coverage": coverage.summarize(drops),
+            "lineage": lin, "clone_candidates": cands, "estimates": est, "motor_estimates": motor_est, "motor_dims": dims,
+            "km_methods": km_methods.summary(acts, lambda r: r["derived"].get("Km_out")), "km_methods_motors": km_methods.summary(motors, lambda m: m.get("Km")), "coverage": coverage.summarize(drops),
             "drops": [{"drop": d.get("drop"), "kind": d.get("kind", "records"), "path": d["path"],
                        "n": len(d.get("records", [])) or len(d.get("links", [])) + len(d.get("vendors", [])),
                        "author": d.get("author"), "date": d.get("date"),
