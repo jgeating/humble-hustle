@@ -43,7 +43,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
         <tr><th>A. Whole battery</th><td>The builder makes everything and tests it as one unit. Josh sends the printed parts, or the files to print them</td></tr>
         <tr><th>B. Insides only</th><td>The builder delivers the wrapped cell block and the wired BMS on its plate, tested. Josh assembles and seals the box</td></tr>
         <tr><th>The cell block</th><td>36 cells in staggered holders, nickel-copper joints, fish paper, heat-shrink, two power leads and one sense plug. {d.checks[0]} × {d.checks[1]} × {d.checks[2]} mm. The same in A and B</td></tr>
-        <tr><th>Printed parts</th><td>Box, lid, base, cell holders, block covers with the cell map, soft liner and pads, hand knobs, port backing ring. The box is one 2.4 mm wall with a web behind each screw; lid and base are ribbed inside. <a href={url('penny-battery/') + '#preset=box'}>See the box</a></td></tr>
+        <tr><th>Printed parts</th><td>Box, lid, base, cell holders, block covers with the cell map, soft liner and pads, hand knobs, port backing ring. The box is one 2.4 mm wall with thin webs inside; lid and base are ribbed inside. <a href={url('penny-battery/') + '#preset=box'}>See the box</a></td></tr>
         <tr><th>Kept from today</th><td>Button and charge gauge (moved from the lid to the front wall), XT90 discharge port, Weipu SP13 charge port, mounting threads in the robot</td></tr>
       </table>
       <p><a class="btn" href={url('penny-battery/')}>Open in 3D</a> <a class="btn" href={url('penny-battery/') + '#module=packheat'}>See the heat in 3D</a> <a class="btn" href="/projects/battery/Penny_12S3P_battery_STEP.zip" download>Download STEP ({stepMB} MB zip)</a></p>
@@ -68,7 +68,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
         {Object.keys(d.curves).map((I) => { const k = d.curves[I], n = k.t.length - 1; return <g class="hov" data-tip={`${I} A until empty (${Math.round(k.t[n] / 60)} min): ${Math.round(k.new[n])} °C with new cells, ${Math.round(k.worst[n])} °C with aged or cold ones.`}><path d={curve(I)} class="hit" /><path d={curve(I)} class="ln" style={`opacity:${shades[I]}`} /><circle cx={TX(k.t[n])} cy={TY(k.new[n])} r="4" class="dot" style={`opacity:${shades[I]}`} /><text x={TX(k.t[n]) + 8} y={TY(k.new[n]) + 4} class="val">{I} A</text></g>; })}
       </svg>
       <p class="key">Hottest cell, full to empty, from 25 °C. 3D simulation with new cells, not measured; point at a line for aged ones.</p>
-      <p><b>Bursts are easy.</b> 120 A for 5 seconds warms the cells by about {d.heat.bursts[0].cell} °C, and 80 A for 30 seconds by about {d.heat.bursts[1].cell} °C. <b>Long hard pulls are not.</b> At 80 A the cells reach 60 °C after {Math.round(d.heat.rows[2].to60 / 60)} minutes, and about {d.heat.limit.new} A is the most they can give from full to empty without passing it ({d.heat.limit.aged} A when aged). The leads and the port reach their limit sooner, so in a long pull above about {d.heat.steady} A the BMS cuts before the cells get there. <a href={url('penny-battery/') + '#module=packheat'}>Try any current in 3D</a></p>
+      <p><b>Bursts are easy.</b> 120 A for 5 seconds warms the cells by about {d.heat.bursts[0].cell} °C, and 80 A for 30 seconds by about {d.heat.bursts[1].cell} °C. <b>Long hard pulls are not.</b> At 80 A the cells reach 60 °C after {Math.round(d.heat.rows[2].to60 / 60)} minutes, and about {d.heat.limit.new} A is the most they can give from full to empty without passing it ({d.heat.limit.aged} A when aged). The leads and the port reach their limit sooner, as the table shows. <a href={url('penny-battery/') + '#module=packheat'}>Try any current in 3D</a></p>
       <table class="heat"><thead><tr><th>Held to empty</th><th>Time</th><th>Hottest cell</th><th>Discharge port</th><th>BMS cuts</th></tr></thead>
         {d.heat.rows.map((r) => <tr><th>{r.I} A</th><td>{Math.round(r.min)} min</td><td>{r.hot} °C</td><td>{r.port} °C</td><td>{r.cut ? `after ${(r.cut.s / 60).toFixed(1)} min, at the ${r.cut.by}` : 'never'}</td></tr>)}
       </table>
@@ -124,7 +124,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
         <tr><th>Charge port and button</th><td>Their own seals, with RTV under the flange. The button’s O-ring sits in a groove in the front wall. Cap the charge port when unplugged</td></tr>
         <tr><th>Gauge</th><td>RTV around the edge and a clear film over the face</td></tr>
         <tr><th>Vent</th><td>M12 breather vent, sunk into the side wall. It lets pressure even out. A larger blow-out path for a failing cell is still to be designed</td></tr>
-        <tr><th>Printed walls</th><td>Thin prints can weep. The box is one even 2.4 mm wall, six lines wide with a 0.4 mm nozzle. Print it solid and coat the inside with epoxy</td></tr>
+        <tr><th>Printed walls</th><td>Thin prints can weep. Flame-retardant polycarbonate, not PETG, which softens from about 70 °C. The box is one even 2.4 mm wall, six lines wide with a 0.4 mm nozzle. Print it solid and coat the inside with epoxy</td></tr>
         <tr><th>Proof</th><td>Not IP67 until tested: print, seal, then 30 minutes under 1 m of water with a dummy block before any cells go in</td></tr>
       </table>
     </section>
@@ -149,7 +149,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
     <tr><th>Low cell</th><td>3.0 V under load</td><td>2.5 V for 3 s</td><td>Datasheet floor is 2.5 V. A 120 A burst sags each cell by about 0.3 to 0.4 V</td></tr>
     <tr><th>High cell</th><td>Braking current fades from 4.10 V to nothing at 4.18 V</td><td>4.22 V</td><td>The cell maker wants protection to act below 4.25 V</td></tr>
     <tr><th>Braking current</th><td>45 A. A brake resistor in the robot takes the rest, and all of it when the battery is full</td><td>70 A for 3 s, as a backstop</td><td>Cells are rated to charge at 15 A each. If the BMS refuses braking current with no resistor, the robot’s voltage spikes</td></tr>
-    <tr><th>Cell heat, riding</th><td>Slows from 60 °C. No braking into the battery above 60 °C or below 0 °C</td><td>70 °C at either sensor</td><td>The cell’s surface limit is 80 °C, but printed plastic such as PETG softens from about 70 °C</td></tr>
+    <tr><th>Cell heat, riding</th><td>Slows from 60 °C. No braking into the battery above 60 °C or below 0 °C</td><td>70 °C at either sensor</td><td>The cell’s surface limit is 80 °C, so this leaves 10 °C of margin</td></tr>
     <tr><th>Cell heat, on the charger</th><td>–</td><td>Below 0 °C or above 45 °C, charge port only</td><td>The BMS must not apply this limit to braking</td></tr>
   </table></div>
 
