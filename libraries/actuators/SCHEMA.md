@@ -87,6 +87,8 @@ for a motor. Only published curves, never one worked out from Kt and R; `calcula
 
 Anything else with a number (thermal resistance, time constants, holding torque, repeatability…)
 goes in `specs_extra`: `[{"key": "thermal_resistance", "value": 1.2, "unit": "K/W", "basis": "...", "src": 0}]`.
+Keys the builder reads for Km: `stall_torque_<V>V` with `stall_current_<V>V` (supply amps, `7_4V` for 7.4 V), `speed_torque_gradient`
+(rpm/mN·m), `mechanical_time_constant` (ms), `motor_constant_Km` (N·m/√W; a basis starting "worked out" when the maker does not print it).
 Each filled number gets its `field_src` index. A completeness drop may carry only `vendor`, `name`
 (exactly as in the registry, so it merges onto the existing row), the fields it adds, and sources.
 

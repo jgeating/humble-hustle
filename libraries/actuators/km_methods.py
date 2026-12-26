@@ -41,7 +41,7 @@ def _amps(basis):
 def ways(r):
     """{way: Km at the motor} and {load way: Km at the motor}."""
     R, n, v, load = merit.r_ll(r), r.get("ratio") or 1, {}, {}
-    own = [e["value"] for e in merit._extra(r, *OWN) if "W" in str(e.get("unit"))]
+    own = [e["value"] for e in merit._extra(r, *OWN) if "W" in str(e.get("unit")) and not merit.worked_out(e)]
     if not own:   # printed squared
         own = [math.sqrt(e["value"]) for e in merit._extra(r, "motor_constant_squared") if e["value"] > 0]
     if own:

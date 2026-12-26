@@ -112,9 +112,14 @@ def derive(r):
         d["Km_test"], d["Km_test_how"] = round(t[0], 3), t[1]
     j = [e["value"] for e in r.get("specs_extra") or [] if e.get("key") == "rotor_inertia" and e.get("unit") == "kg·m²" and isinstance(e.get("value"), (int, float))]
     if j:
-        d["J"] = j[0]
-        if km and 5 <= km * km / j[0] <= 5000:
-            d["KmJ"] = float(f"{km * km / j[0]:.4g}")
+        at = [str(e.get("basis")) for e in r["specs_extra"] if e.get("key") == "rotor_inertia"][0]
+        n = (r.get("ratio") or 0) if "motor shaft" in at else 1   # a rotor before the gear is felt at the wheel times the ratio squared
+        if n and "wheel and tire included" in at:   # not a rotor's: kept apart
+            d["J_drive"] = float(f"{j[0] * n * n:.4g}")
+        elif n:
+            d["J"] = float(f"{j[0] * n * n:.4g}")
+            if km and 5 <= km * km / d["J"] <= 5000:
+                d["KmJ"] = float(f"{km * km / d['J']:.4g}")
     if r.get("T_peak_Nm") and r.get("mass_kg"):
         d["Nm_per_kg"] = round(r["T_peak_Nm"] / r["mass_kg"], 2)
     dia = r.get("OD_mm") or (r.get("nominal_in") or 0) * 25.4

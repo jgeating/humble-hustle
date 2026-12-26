@@ -51,6 +51,8 @@ tire when weight or size differs). Colours are not records.
 Never work torque out from watts. A dynamometer or teardown result by an independent tester (measured torque, resistance,
 winding temperature after a run) goes in `specs_extra`: `[{"key": "stall_heat", "value": 90, "unit": "C", "basis": "20 N·m, 5 min", "src": 1}]`,
 and a measured KV, resistance or weight may fill its own field with the source `kind` `review`.
+Rotor inertia: `{"key": "rotor_inertia", "unit": "kg·m²"}`; write "motor shaft" in the basis when it is before a gear, and the builder
+multiplies by the ratio squared. A figure with wheel and tire says "wheel and tire included" and is shown apart from the rotors'.
 
 ## Derived (computed by the builder, never entered)
 

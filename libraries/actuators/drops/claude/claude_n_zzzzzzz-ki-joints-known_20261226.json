@@ -1,0 +1,5747 @@
+{
+ "drop": "claude_n_zzzzzzz-ki-joints-known_20261226",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-26",
+ "fills": true,
+ "searched": [
+  "ROBOTIS e-Manual source on GitHub and all 105 model pages of docs.robotis.com: resistance, inertia, torque constant",
+  "Harmonic Drive RSF-17A to 32A manual",
+  "HIWIN DATORKER DRA motor data; HIWIN FRLS, FRMS and EM1 motor tables (3 searches)",
+  "SENSODRIVE SensoJoint datasheet, manual and identified models (2 searches)",
+  "DYNAMIXEL-P and PRO rotor inertia, identified parameters (2 searches)",
+  "DYNAMIXEL X servos identified in MuJoCo papers",
+  "Harmonic Drive SHA-M and LPA manuals",
+  "maxon HEJ gear ratio and motor constants",
+  "KaiserDrive KGU datasheet",
+  "WITTENSTEIN SAGM and Galaxie",
+  "Panasonic MINAS A5 and A6 motor constants (3 searches)",
+  "HEBI X-Series motor table",
+  "Kollmorgen RGM gear ratio, resistance and inertia",
+  "Read again from the saved sheets: ZeroErr manual 3.10, HIWIN DRA, Kollmorgen RGM manual, maxon HEJ sheets, SENSODRIVE brochures, Nabtesco AF, Harmonic Drive catalogue"
+ ],
+ "blocked": [
+  "https://www.robotis.com/service/download.php (moment-of-inertia files of the X, P and PM servos): answers with a waiting page that never delivers the file; what they contain is not known",
+  "https://fs-ep-eu-p-industry-pim.wd.pisceu.panasonic.eu (MINAS A6 additional technical information) and https://industry.panasonic.eu: robots.txt answers 403, not opened",
+  "https://www.wittenstein.de and wittenstein.de (SAGM data sheets): off limits, not opened",
+  "https://www.harmonicdrive.net documents: HTTP 404; the snapshots of web.archive.org were read instead",
+  "https://harmonicdrive.de ED_IHD and ED_FPA manuals: HTTP 404",
+  "https://motioncontrolsystems.hiwin.com: no connection",
+  "https://purelogic.ru HIWIN catalogue: HTTP 404, read as a web.archive.org snapshot",
+  "https://www.kollmorgen.com: refused on earlier days, not asked",
+  "note: manual V3.49 of ZeroErr and the hosts dl.zeroerr.cn and harmonicdrive.net have no robots.txt (404)"
+ ],
+ "leads": [
+  {
+   "name": "ROBOTIS DYNAMIXEL moment-of-inertia files",
+   "url": "https://docs.robotis.com/docs/dxl/model_reference/x_series/xm_series/xm430-w350",
+   "why_not_ingested": "the download page never delivers them to a script; a person with a browser can. They may hold only the housing's mass properties"
+  },
+  {
+   "name": "WITTENSTEIN SAGM090 and SAGM110",
+   "url": "https://wittenstein.de/download/data-sheet-sagm-090-en.pdf",
+   "why_not_ingested": "a search result shows that the sheet prints torque and voltage constants for 48 V and 560 V; the host is off limits"
+  },
+  {
+   "name": "Harmonic Drive SHA25M and SHA32M listings (4 joints)",
+   "url": "https://web.archive.org/web/20260210032808/https://www.harmonicdrive.net/_hd/content/DOCUMENTS/SHA-M_Series%20Manual_AC_Mitsubishi.pdf#page=19",
+   "why_not_ingested": "the manual prints 1.2 and 0.33 ohm per phase with torque constants and inertias, but the listed codes name motor size 15, which the manual gives to size 40 only, so it may be another motor"
+  },
+  {
+   "name": "Harmonic Drive FHA-17C-50-E250-SP and FHA-25C-50-E250-C-SP",
+   "url": "https://www.harmonicdrive.net",
+   "why_not_ingested": "SP marks a special version; the 24 V winding is one of them, so the 200 V constants were not carried over"
+  },
+  {
+   "name": "ZeroErr eRob70 V5, eRob80 V6, eRob90 V6 (13 joints)",
+   "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+   "why_not_ingested": "the motor table of the newest manual does not list these versions; the inertia is on file"
+  },
+  {
+   "name": "ZeroErr joints on file without a ratio (13)",
+   "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+   "why_not_ingested": "resistance and torque constant are known for the size, but without a ratio nothing can be shown at the output"
+  },
+  {
+   "name": "maxon HPJ (5 joints) and HEJ (5)",
+   "url": "https://global.maxongroup.com/high-efficiency-joints",
+   "why_not_ingested": "HPJ prints torque constant and resistance and HEJ prints the inertia at the joint, but no gear ratio, so neither can be shown"
+  },
+  {
+   "name": "Harmonic Drive LLC LPA-20A IDT",
+   "url": "https://web.archive.org/web/20260814005942/https://www.harmonicdrive.net/_hd/content/DOCUMENTS1/LPA%20Manual.pdf#page=17",
+   "why_not_ingested": "the manual was found and its table read: no resistance, no voltage constant"
+  },
+  {
+   "name": "Nabtesco AF: motor constant",
+   "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo",
+   "why_not_ingested": "the Panasonic motors inside are known; their pages print rotor inertia but no resistance or torque constant"
+  },
+  {
+   "name": "ZeroErr first-generation torque constant",
+   "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+   "why_not_ingested": "printed 0.075 to 0.153 N·m/A does not fit its own voltage constant; left out, the voltage constant is used"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "motor constant and inertia of geared joints of established makers",
+   "queries": [
+    "ROBOTIS e-Manual source on GitHub and all 105 model pages of docs.robotis.com: resistance, inertia, torque constant",
+    "Harmonic Drive RSF-17A to 32A manual",
+    "HIWIN DATORKER DRA motor data; HIWIN FRLS, FRMS and EM1 motor tables (3 searches)",
+    "SENSODRIVE SensoJoint datasheet, manual and identified models (2 searches)",
+    "DYNAMIXEL-P and PRO rotor inertia, identified parameters (2 searches)",
+    "DYNAMIXEL X servos identified in MuJoCo papers",
+    "Harmonic Drive SHA-M and LPA manuals",
+    "maxon HEJ gear ratio and motor constants",
+    "KaiserDrive KGU datasheet",
+    "WITTENSTEIN SAGM and Galaxie",
+    "Panasonic MINAS A5 and A6 motor constants (3 searches)",
+    "HEBI X-Series motor table",
+    "Kollmorgen RGM gear ratio, resistance and inertia",
+    "Read again from the saved sheets: ZeroErr manual 3.10, HIWIN DRA, Kollmorgen RGM manual, maxon HEJ sheets, SENSODRIVE brochures, Nabtesco AF, Harmonic Drive catalogue"
+   ],
+   "pages_read": 190,
+   "new_records": 0,
+   "saturated": false,
+   "notes": "Fills only. WITTENSTEIN TPM+ and premo (189), Laifual (64), Sumitomo (6) and 124 of 130 Spinea joints already show both figures in the build of 2026-12-26, so nothing was filed for them. Not found: SENSODRIVE, KaiserDrive KGU, Kollmorgen RGM, Schaeffler, RSF-17A to 32A, WITTENSTEIN SAGM and Galaxie, Spinea 24 V windings."
+  }
+ ],
+ "records": [
+  {
+   "id": "robotis_dynamixel_xc330_m288_t",
+   "name": "DYNAMIXEL XC330-M288-T",
+   "vendor": "ROBOTIS",
+   "gear": "spur",
+   "ratio": 288.35,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2610.37652#page=14",
+     "kind": "paper",
+     "accessed": "2026-12-26",
+     "note": "table III"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "measured_torque_constant",
+     "value": 0.571,
+     "unit": "N·m/A",
+     "basis": "at the output, authors of a 16-joint robot hand, fitted to 240 pendulum trajectories of one servo with the Rhoban BAM m5 model",
+     "src": 0
+    },
+    {
+     "key": "measured_phase_resistance",
+     "value": 2.327,
+     "unit": "Ω",
+     "basis": "winding resistance of the brushed-motor circuit, same fit",
+     "src": 0
+    },
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.00183,
+     "unit": "kg·m²",
+     "basis": "armature at the output, same fit",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "robotis_dynamixel_xl330_m077_t",
+   "name": "DYNAMIXEL XL330-M077-T",
+   "vendor": "ROBOTIS",
+   "gear": "spur",
+   "ratio": 77.5,
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2610.02728#page=7",
+     "kind": "paper",
+     "accessed": "2026-12-26",
+     "note": "table IV and appendix A"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "measured_reflected_inertia",
+     "value": 0.000657,
+     "unit": "kg·m²",
+     "basis": "rotor armature at the output, authors of a 270 g quadruped, fitted in MuJoCo to step and sweep tests of a leg; partly degenerate with stiffness, so approximate",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "robotis_dynamixel_xd540_t150_t",
+   "name": "DYNAMIXEL XD540-T150-T",
+   "vendor": "ROBOTIS",
+   "gear": "spur",
+   "ratio": 152.3,
+   "sources": [
+    {
+     "url": "https://docs.robotis.com/docs/dxl/model_reference/x_series/xd_series/xd540-t150",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "the page covers XD540-T150-T and -R"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "stall_torque_11.1V",
+     "value": 6.6,
+     "unit": "N·m",
+     "basis": "Static stall at 11.1 V and 4.5 A.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_11.1V",
+     "value": 4.5,
+     "unit": "A",
+     "basis": "Static stall at 11.1 V.",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_12V",
+     "value": 7.1,
+     "unit": "N·m",
+     "basis": "Static stall at 12 V and 4.9 A.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_12V",
+     "value": 4.9,
+     "unit": "A",
+     "basis": "Static stall at 12 V.",
+     "src": 0
+    },
+    {
+     "key": "stall_torque_14.8V",
+     "value": 8.5,
+     "unit": "N·m",
+     "basis": "Static stall at 14.8 V and 5.9 A.",
+     "src": 0
+    },
+    {
+     "key": "stall_current_14.8V",
+     "value": 5.9,
+     "unit": "A",
+     "basis": "Static stall at 14.8 V.",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "hebi_robotics_x5_1",
+   "name": "X5-1",
+   "vendor": "HEBI Robotics",
+   "gear": "other",
+   "ratio": 272.222,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20210126120253/https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "HEBI hardware documentation as of 2021-01-26, motor tables; today's page no longer lists the X series"
+    },
+    {
+     "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "supply 24 to 48 V"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "Kt_out_NmA": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "voltage_V": 1
+   },
+   "flags": [
+    "speed constant is the maker's rounded value at the output; HEBI defines winding resistance as terminal, line to line",
+    "voltage_V is the lower end of the 24 to 48 V supply range"
+   ],
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 1.8e-08,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ],
+   "J_rotor_kgm2": 4.3e-08,
+   "Kt_out_NmA": 1.1,
+   "Kv_rpm_per_V": 5.6,
+   "R_ohm": 10.0,
+   "R_basis": "LL",
+   "voltage_V": 24.0
+  },
+  {
+   "id": "hebi_robotics_x5_4",
+   "name": "X5-4",
+   "vendor": "HEBI Robotics",
+   "gear": "other",
+   "ratio": 762.222,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20210126120253/https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "HEBI hardware documentation as of 2021-01-26, motor tables; today's page no longer lists the X series"
+    },
+    {
+     "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "supply 24 to 48 V"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 1.6e-08,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ],
+   "J_rotor_kgm2": 4.3e-08
+  },
+  {
+   "id": "hebi_robotics_x5_9",
+   "name": "X5-9",
+   "vendor": "HEBI Robotics",
+   "gear": "other",
+   "ratio": 1742.222,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20210126120253/https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "HEBI hardware documentation as of 2021-01-26, motor tables; today's page no longer lists the X series"
+    },
+    {
+     "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "supply 24 to 48 V"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 1.5e-08,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ],
+   "J_rotor_kgm2": 4.3e-08
+  },
+  {
+   "id": "hebi_robotics_x8_3",
+   "name": "X8-3",
+   "vendor": "HEBI Robotics",
+   "gear": "other",
+   "ratio": 272.222,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20210126120253/https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "HEBI hardware documentation as of 2021-01-26, motor tables; today's page no longer lists the X series"
+    },
+    {
+     "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "supply 24 to 48 V"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "Kt_out_NmA": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "voltage_V": 1
+   },
+   "flags": [
+    "speed constant is the maker's rounded value at the output; HEBI defines winding resistance as terminal, line to line",
+    "voltage_V is the lower end of the 24 to 48 V supply range"
+   ],
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 1.9e-08,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ],
+   "J_rotor_kgm2": 8.5e-08,
+   "Kt_out_NmA": 1.6,
+   "Kv_rpm_per_V": 3.8,
+   "R_ohm": 5.3,
+   "R_basis": "LL",
+   "voltage_V": 24.0
+  },
+  {
+   "id": "hebi_robotics_x8_9",
+   "name": "X8-9",
+   "vendor": "HEBI Robotics",
+   "gear": "other",
+   "ratio": 762.222,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20210126120253/https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "HEBI hardware documentation as of 2021-01-26, motor tables; today's page no longer lists the X series"
+    },
+    {
+     "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "supply 24 to 48 V"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 1.4e-08,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ],
+   "J_rotor_kgm2": 8.5e-08
+  },
+  {
+   "id": "hebi_robotics_x8_16",
+   "name": "X8-16",
+   "vendor": "HEBI Robotics",
+   "gear": "other",
+   "ratio": 1462.222,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20210126120253/https://docs.hebi.us/hardware.html",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "HEBI hardware documentation as of 2021-01-26, motor tables; today's page no longer lists the X series"
+    },
+    {
+     "url": "https://docs.hebi.us/resources/datasheets/X-SeriesDatasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "supply 24 to 48 V"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "Kv_rpm_per_V": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "voltage_V": 1
+   },
+   "flags": [
+    "speed constant is the maker's rounded value at the output; HEBI defines winding resistance as terminal, line to line",
+    "voltage_V is the lower end of the 24 to 48 V supply range"
+   ],
+   "specs_extra": [
+    {
+     "key": "gear_inertia_at_motor",
+     "value": 1.3e-08,
+     "unit": "kg·m²",
+     "basis": "gear train seen at the motor, as published in g·mm²",
+     "src": 0
+    }
+   ],
+   "J_rotor_kgm2": 8.5e-08,
+   "Kv_rpm_per_V": 0.7,
+   "R_ohm": 5.3,
+   "R_basis": "LL",
+   "voltage_V": 24.0
+  },
+  {
+   "id": "zeroerr_erob70n50_braked_manual_3_10",
+   "name": "eRob70N50 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.42,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 1.75,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob70h50_braked_manual_3_10",
+   "name": "eRob70H50 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.42,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 1.75,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob70n80_braked_manual_3_10",
+   "name": "eRob70N80 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.42,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 1.75,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob70n100_braked_manual_3_10",
+   "name": "eRob70N100 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.42,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 1.75,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob70h80_braked_manual_3_10",
+   "name": "eRob70H80 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.42,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 1.75,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob80n50_braked_manual_3_10",
+   "name": "eRob80N50 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.36,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.7,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob80n80_braked_manual_3_10",
+   "name": "eRob80N80 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.36,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.7,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob80h50_braked_manual_3_10",
+   "name": "eRob80H50 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.36,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.7,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob80n100_braked_manual_3_10",
+   "name": "eRob80N100 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.36,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.7,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob80h80_braked_manual_3_10",
+   "name": "eRob80H80 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.36,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.7,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob90n50_braked_manual_3_10",
+   "name": "eRob90N50 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.43,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.22,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob90h50_braked_manual_3_10",
+   "name": "eRob90H50 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.43,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.22,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob90n80_braked_manual_3_10",
+   "name": "eRob90N80 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.43,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.22,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob90n100_braked_manual_3_10",
+   "name": "eRob90N100 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.43,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.22,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob90h80_braked_manual_3_10",
+   "name": "eRob90H80 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.43,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.22,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob110n50_braked_manual_3_10",
+   "name": "eRob110N50 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.65,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.119,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob90h100_braked_manual_3_10",
+   "name": "eRob90H100 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.43,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.22,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob110h50_braked_manual_3_10",
+   "name": "eRob110H50 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.65,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.119,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob110n80_braked_manual_3_10",
+   "name": "eRob110N80 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.65,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.119,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob110n100_braked_manual_3_10",
+   "name": "eRob110N100 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.65,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.119,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob110n120_braked_manual_3_10",
+   "name": "eRob110N120 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 120.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.65,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.119,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob110h80_braked_manual_3_10",
+   "name": "eRob110H80 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.65,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.119,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob110h100_braked_manual_3_10",
+   "name": "eRob110H100 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.65,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.119,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob142n50_braked_manual_3_10",
+   "name": "eRob142N50 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob110h120_braked_manual_3_10",
+   "name": "eRob110H120 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 120.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.65,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.119,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob142h50_braked_manual_3_10",
+   "name": "eRob142H50 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob142n80_braked_manual_3_10",
+   "name": "eRob142N80 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob142n100_braked_manual_3_10",
+   "name": "eRob142N100 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob142n120_braked_manual_3_10",
+   "name": "eRob142N120 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 120.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob142h80_braked_manual_3_10",
+   "name": "eRob142H80 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob170n50_braked_manual_3_10",
+   "name": "eRob170N50 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob142h100_braked_manual_3_10",
+   "name": "eRob142H100 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob142h120_braked_manual_3_10",
+   "name": "eRob142H120 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 120.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob170n80_braked_manual_3_10",
+   "name": "eRob170N80 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob170h50_braked_manual_3_10",
+   "name": "eRob170H50 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob170n100_braked_manual_3_10",
+   "name": "eRob170N100 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob170n120_braked_manual_3_10",
+   "name": "eRob170N120 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 120.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob170h80_braked_manual_3_10",
+   "name": "eRob170H80 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob170h100_braked_manual_3_10",
+   "name": "eRob170H100 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob170h120_braked_manual_3_10",
+   "name": "eRob170H120 (braked, manual 3.10)",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 120.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column V3_MC1"
+    },
+    {
+     "url": "https://www.zeroerr.cn/d/file/download/eRob%E6%9C%BA%E5%99%A8%E4%BA%BA%E5%85%B3%E8%8A%82%E6%A8%A1%E7%BB%84%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C3.10.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "tables 3-1, 3-2 and 4-1: motor power, rated and peak current"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "motor generation V3_MC1: manual 3.10 prints the same motor power and rated current as that column of manual V3.49",
+    "the torque constant printed in that column is only 0.5 to 0.8 of what its own voltage constant gives, so it is left out"
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 12.2,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1 'Voltage Constant (V/kRPM)', first motor generation (V3_MC1). Line to line and rms: in the same row torque constant = sqrt(3) x this value on the second generation, and read as peak volts the printed motor torque per ampere of the 90, 110 and 142 sizes would be higher than an ideal motor gives",
+     "src": 0
+    }
+   ],
+   "R_ohm": 0.069,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob142h_160",
+   "name": "eRob142H-160",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 160.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column eRob142 V4_MC2"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the table gives the voltage constant beside it: torque constant = sqrt(3) x voltage constant within 4 %, which holds only for V rms line to line and A rms",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 13.5,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1, 'Voltage Constant'",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.22,
+   "Kt_basis": "motor",
+   "R_ohm": 0.059,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob170h_160",
+   "name": "eRob170H-160",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 160.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column eRob170 V3_MC2"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "V3_MC2 taken: the 1:160 ratio is not in manual 3.10, which covers the first motor generation"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the table gives the voltage constant beside it: torque constant = sqrt(3) x voltage constant within 4 %, which holds only for V rms line to line and A rms",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 13.5,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1, 'Voltage Constant'",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.22,
+   "Kt_basis": "motor",
+   "R_ohm": 0.059,
+   "R_basis": "LL"
+  },
+  {
+   "id": "zeroerr_erob70f100i_bm_18en",
+   "name": "eRob70F100I-BM-18EN",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column eRob70F V3_MC2"
+    },
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=19",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 2-3, eRob70F (V3), with brake"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 1
+   },
+   "flags": [
+    "structural version V3 taken: this order example predates the V4",
+    "J_rotor is the input-side inertia with brake (43656 g·mm² without)"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the table gives the voltage constant beside it: torque constant = sqrt(3) x voltage constant within 4 %, which holds only for V rms line to line and A rms",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1, 'Voltage Constant'",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.134,
+   "Kt_basis": "motor",
+   "R_ohm": 3.87,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.6885e-05
+  },
+  {
+   "id": "zeroerr_erob_70_t_50_1_canopen_torque_sensor_without_multi_turn_memory",
+   "name": "eRob 70 T 50:1 CANopen, torque sensor, without multi-turn memory",
+   "vendor": "ZeroErr",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=136",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 26-1, column eRob70 V4_MC2"
+    },
+    {
+     "url": "https://dl.zeroerr.cn/static/en/eRob%20Rotary%20Actuator%20User%20Manual_V3.49.pdf#page=21",
+     "kind": "manual",
+     "accessed": "2026-12-26",
+     "note": "table 2-4, eRob70H, without brake"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 1
+   },
+   "flags": [
+    "appendix C lists the eRob70T in structural version V4 only",
+    "J_rotor is the input-side inertia without brake"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the table gives the voltage constant beside it: torque constant = sqrt(3) x voltage constant within 4 %, which holds only for V rms line to line and A rms",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 8.3,
+     "unit": "Vrms/krpm",
+     "basis": "table 26-1, 'Voltage Constant'",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.132,
+   "Kt_basis": "motor",
+   "R_ohm": 2,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.7767e-05
+  },
+  {
+   "id": "hiwin_dra20050_ubd",
+   "name": "DRA20050-UBD",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=31",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRLS202, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRLS202: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (1.7 and 5.1 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 26,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.43,
+   "Kt_basis": "motor",
+   "R_ohm": 4.3,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 2.1e-05
+  },
+  {
+   "id": "hiwin_dra20050_ube",
+   "name": "DRA20050-UBE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM202, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM202: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (1.6 and 6.4 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 27.23,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.4,
+   "Kt_basis": "motor",
+   "R_ohm": 5.53,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 3.26e-05
+  },
+  {
+   "id": "hiwin_dra20050_und",
+   "name": "DRA20050-UND",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=31",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRLS202, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRLS202: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (1.7 and 5.1 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 26,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.43,
+   "Kt_basis": "motor",
+   "R_ohm": 4.3,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 1.7e-05
+  },
+  {
+   "id": "hiwin_dra20050_une",
+   "name": "DRA20050-UNE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM202, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM202: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (1.6 and 6.4 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 27.23,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.4,
+   "Kt_basis": "motor",
+   "R_ohm": 5.53,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 2.63e-05
+  },
+  {
+   "id": "hiwin_dra20080_ubd",
+   "name": "DRA20080-UBD",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=31",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRLS202, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRLS202: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (1.7 and 5.1 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 26,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.43,
+   "Kt_basis": "motor",
+   "R_ohm": 4.3,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 2.1e-05
+  },
+  {
+   "id": "hiwin_dra20080_ube",
+   "name": "DRA20080-UBE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM202, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM202: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (1.6 and 6.4 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 27.23,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.4,
+   "Kt_basis": "motor",
+   "R_ohm": 5.53,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 3.26e-05
+  },
+  {
+   "id": "hiwin_dra20080_und",
+   "name": "DRA20080-UND",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=31",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRLS202, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRLS202: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (1.7 and 5.1 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 26,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.43,
+   "Kt_basis": "motor",
+   "R_ohm": 4.3,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 1.7e-05
+  },
+  {
+   "id": "hiwin_dra20080_une",
+   "name": "DRA20080-UNE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM202, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM202: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (1.6 and 6.4 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 27.23,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.4,
+   "Kt_basis": "motor",
+   "R_ohm": 5.53,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 2.63e-05
+  },
+  {
+   "id": "hiwin_dra20100_ubd",
+   "name": "DRA20100-UBD",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=31",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRLS202, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRLS202: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (1.7 and 5.1 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 26,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.43,
+   "Kt_basis": "motor",
+   "R_ohm": 4.3,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 2.1e-05
+  },
+  {
+   "id": "hiwin_dra20100_ube",
+   "name": "DRA20100-UBE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM202, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM202: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (1.6 and 6.4 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 27.23,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.4,
+   "Kt_basis": "motor",
+   "R_ohm": 5.53,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 3.26e-05
+  },
+  {
+   "id": "hiwin_dra20100_und",
+   "name": "DRA20100-UND",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=31",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRLS202, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRLS202: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (1.7 and 5.1 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 26,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.43,
+   "Kt_basis": "motor",
+   "R_ohm": 4.3,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 1.7e-05
+  },
+  {
+   "id": "hiwin_dra20100_une",
+   "name": "DRA20100-UNE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM202, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM202: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (1.6 and 6.4 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 27.23,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.4,
+   "Kt_basis": "motor",
+   "R_ohm": 5.53,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 2.63e-05
+  },
+  {
+   "id": "hiwin_dra25050_ubd",
+   "name": "DRA25050-UBD",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=32",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRMS402, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRMS402: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (2.6 and 7.8 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 29.61,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.48,
+   "Kt_basis": "motor",
+   "R_ohm": 4.13,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.8e-05
+  },
+  {
+   "id": "hiwin_dra25050_ube",
+   "name": "DRA25050-UBE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM402, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM402: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (2.5 and 10 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 33.87,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.508,
+   "Kt_basis": "motor",
+   "R_ohm": 3.59,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.9e-05
+  },
+  {
+   "id": "hiwin_dra25050_und",
+   "name": "DRA25050-UND",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=32",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRMS402, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRMS402: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (2.6 and 7.8 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 29.61,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.48,
+   "Kt_basis": "motor",
+   "R_ohm": 4.13,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.4e-05
+  },
+  {
+   "id": "hiwin_dra25050_une",
+   "name": "DRA25050-UNE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM402, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM402: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (2.5 and 10 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 33.87,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.508,
+   "Kt_basis": "motor",
+   "R_ohm": 3.59,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.8e-05
+  },
+  {
+   "id": "hiwin_dra25080_ubd",
+   "name": "DRA25080-UBD",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=32",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRMS402, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRMS402: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (2.6 and 7.8 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 29.61,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.48,
+   "Kt_basis": "motor",
+   "R_ohm": 4.13,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.8e-05
+  },
+  {
+   "id": "hiwin_dra25080_ube",
+   "name": "DRA25080-UBE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM402, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM402: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (2.5 and 10 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 33.87,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.508,
+   "Kt_basis": "motor",
+   "R_ohm": 3.59,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.9e-05
+  },
+  {
+   "id": "hiwin_dra25080_und",
+   "name": "DRA25080-UND",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=32",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRMS402, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRMS402: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (2.6 and 7.8 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 29.61,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.48,
+   "Kt_basis": "motor",
+   "R_ohm": 4.13,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.4e-05
+  },
+  {
+   "id": "hiwin_dra25080_une",
+   "name": "DRA25080-UNE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM402, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM402: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (2.5 and 10 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 33.87,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.508,
+   "Kt_basis": "motor",
+   "R_ohm": 3.59,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.8e-05
+  },
+  {
+   "id": "hiwin_dra25100_ubd",
+   "name": "DRA25100-UBD",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=32",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRMS402, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRMS402: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (2.6 and 7.8 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 29.61,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.48,
+   "Kt_basis": "motor",
+   "R_ohm": 4.13,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.8e-05
+  },
+  {
+   "id": "hiwin_dra25100_ube",
+   "name": "DRA25100-UBE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM402, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM402: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (2.5 and 10 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 33.87,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.508,
+   "Kt_basis": "motor",
+   "R_ohm": 3.59,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.9e-05
+  },
+  {
+   "id": "hiwin_dra25100_und",
+   "name": "DRA25100-UND",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=32",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRMS402, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRMS402: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (2.6 and 7.8 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 29.61,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.48,
+   "Kt_basis": "motor",
+   "R_ohm": 4.13,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.4e-05
+  },
+  {
+   "id": "hiwin_dra25100_une",
+   "name": "DRA25100-UNE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM402, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM402: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (2.5 and 10 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 33.87,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.508,
+   "Kt_basis": "motor",
+   "R_ohm": 3.59,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.8e-05
+  },
+  {
+   "id": "hiwin_dra32050_ubd",
+   "name": "DRA32050-UBD",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=33",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRMS752, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRMS752: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (5.1 and 15.3 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 28.4,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.47,
+   "Kt_basis": "motor",
+   "R_ohm": 0.813,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000146
+  },
+  {
+   "id": "hiwin_dra32050_ube",
+   "name": "DRA32050-UBE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM752, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM752: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (4.65 and 18.6 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 33.48,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.514,
+   "Kt_basis": "motor",
+   "R_ohm": 1.08,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000147
+  },
+  {
+   "id": "hiwin_dra32050_und",
+   "name": "DRA32050-UND",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=33",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRMS752, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRMS752: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (5.1 and 15.3 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 28.4,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.47,
+   "Kt_basis": "motor",
+   "R_ohm": 0.813,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.00014
+  },
+  {
+   "id": "hiwin_dra32050_une",
+   "name": "DRA32050-UNE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM752, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM752: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (4.65 and 18.6 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 33.48,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.514,
+   "Kt_basis": "motor",
+   "R_ohm": 1.08,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000144
+  },
+  {
+   "id": "hiwin_dra32080_ubd",
+   "name": "DRA32080-UBD",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=33",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRMS752, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRMS752: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (5.1 and 15.3 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 28.4,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.47,
+   "Kt_basis": "motor",
+   "R_ohm": 0.813,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000146
+  },
+  {
+   "id": "hiwin_dra32080_ube",
+   "name": "DRA32080-UBE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM752, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM752: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (4.65 and 18.6 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 33.48,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.514,
+   "Kt_basis": "motor",
+   "R_ohm": 1.08,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000147
+  },
+  {
+   "id": "hiwin_dra32080_und",
+   "name": "DRA32080-UND",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=33",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRMS752, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRMS752: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (5.1 and 15.3 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 28.4,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.47,
+   "Kt_basis": "motor",
+   "R_ohm": 0.813,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.00014
+  },
+  {
+   "id": "hiwin_dra32080_une",
+   "name": "DRA32080-UNE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 80.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM752, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM752: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (4.65 and 18.6 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 33.48,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.514,
+   "Kt_basis": "motor",
+   "R_ohm": 1.08,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000144
+  },
+  {
+   "id": "hiwin_dra32100_ubd",
+   "name": "DRA32100-UBD",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=33",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRMS752, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRMS752: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (5.1 and 15.3 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 28.4,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.47,
+   "Kt_basis": "motor",
+   "R_ohm": 0.813,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000146
+  },
+  {
+   "id": "hiwin_dra32100_ube",
+   "name": "DRA32100-UBE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM752, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM752: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (4.65 and 18.6 A rms); it does not name the motor",
+    "J_rotor is the motor with its brake; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 33.48,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.514,
+   "Kt_basis": "motor",
+   "R_ohm": 1.08,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000147
+  },
+  {
+   "id": "hiwin_dra32100_und",
+   "name": "DRA32100-UND",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2023/https://purelogic.ru/data/docs/elektroprivod/Servodrivery_servodvigateli_%20i%20_kabeli_HIWIN_instruction_en.pdf#page=33",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor FRMS752, catalogue Drives & Servo Motors 1809, distributor copy"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor FRMS752: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (5.1 and 15.3 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 28.4,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.47,
+   "Kt_basis": "motor",
+   "R_ohm": 0.813,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.00014
+  },
+  {
+   "id": "hiwin_dra32100_une",
+   "name": "DRA32100-UNE",
+   "vendor": "HIWIN",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://pneu-hyd.co.th/images/Products/hiwinmikrosystem-product/ac-servo-motors/e1-series/E1_spec.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "HIWIN's data of its servo motor EM1CM752, E1 series sheet at a distributor"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "motor data are HIWIN's for its servo motor EM1CM752: the DRA sheet pairs the actuator with the same drive series and prints the same rated and peak current (4.65 and 18.6 A rms); it does not name the motor",
+    "J_rotor is the motor; the wave generator of the gear is not in it"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms (Aeff)",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 33.48,
+     "unit": "Vrms/krpm",
+     "basis": "voltage constant of the same sheet",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.514,
+   "Kt_basis": "motor",
+   "R_ohm": 1.08,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.000144
+  },
+  {
+   "id": "harmonic_drive_se_ihd_17a_50",
+   "name": "IHD-17A-50",
+   "vendor": "Harmonic Drive SE",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "mechanical_time_constant",
+     "value": 5.7,
+     "unit": "ms",
+     "basis": "tm, without brake, whole motor (not per winding pair): on the maker's BHA at 48 V, where the resistance L-L is printed too, inertia over this constant equals torque constant squared over 1.5 x resistance within 5 % on sizes 17A and 25A and 20 % on 20A",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 4.0,
+     "unit": "Vrms/krpm",
+     "basis": "AC voltage constant (L-L, 20 °C)",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "harmonic_drive_se_ihd_17a_100",
+   "name": "IHD-17A-100",
+   "vendor": "Harmonic Drive SE",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "mechanical_time_constant",
+     "value": 5.7,
+     "unit": "ms",
+     "basis": "tm, without brake, whole motor (not per winding pair): on the maker's BHA at 48 V, where the resistance L-L is printed too, inertia over this constant equals torque constant squared over 1.5 x resistance within 5 % on sizes 17A and 25A and 20 % on 20A",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 4.0,
+     "unit": "Vrms/krpm",
+     "basis": "AC voltage constant (L-L, 20 °C)",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "harmonic_drive_se_ihd_20a_50",
+   "name": "IHD-20A-50",
+   "vendor": "Harmonic Drive SE",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "mechanical_time_constant",
+     "value": 6.2,
+     "unit": "ms",
+     "basis": "tm, without brake, whole motor (not per winding pair): on the maker's BHA at 48 V, where the resistance L-L is printed too, inertia over this constant equals torque constant squared over 1.5 x resistance within 5 % on sizes 17A and 25A and 20 % on 20A",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 4.0,
+     "unit": "Vrms/krpm",
+     "basis": "AC voltage constant (L-L, 20 °C)",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "harmonic_drive_se_ihd_20a_100",
+   "name": "IHD-20A-100",
+   "vendor": "Harmonic Drive SE",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "mechanical_time_constant",
+     "value": 6.2,
+     "unit": "ms",
+     "basis": "tm, without brake, whole motor (not per winding pair): on the maker's BHA at 48 V, where the resistance L-L is printed too, inertia over this constant equals torque constant squared over 1.5 x resistance within 5 % on sizes 17A and 25A and 20 % on 20A",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 4.0,
+     "unit": "Vrms/krpm",
+     "basis": "AC voltage constant (L-L, 20 °C)",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "harmonic_drive_se_ihd_20a_160",
+   "name": "IHD-20A-160",
+   "vendor": "Harmonic Drive SE",
+   "gear": "strain_wave",
+   "ratio": 160.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "mechanical_time_constant",
+     "value": 6.2,
+     "unit": "ms",
+     "basis": "tm, without brake, whole motor (not per winding pair): on the maker's BHA at 48 V, where the resistance L-L is printed too, inertia over this constant equals torque constant squared over 1.5 x resistance within 5 % on sizes 17A and 25A and 20 % on 20A",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 4.0,
+     "unit": "Vrms/krpm",
+     "basis": "AC voltage constant (L-L, 20 °C)",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "harmonic_drive_se_ihd_25a_50",
+   "name": "IHD-25A-50",
+   "vendor": "Harmonic Drive SE",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=17",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "flags": [
+    "doubt:Km the printed 11.2 ms gives 0.153 N·m/√W, but the maker's BHA-25A at 48 V, with the same inertia (2.62e-4 kg·m²), torque and voltage constants and electrical time constant, prints 5.0 ms and 0.064 ohm, which give 0.23; the 11.2 ms looks like a misprint, so no motor constant is worked out"
+   ],
+   "specs_extra": [
+    {
+     "key": "mechanical_time_constant",
+     "value": 11.2,
+     "unit": "ms",
+     "basis": "tm, without brake, whole motor (not per winding pair): on the maker's BHA at 48 V, where the resistance L-L is printed too, inertia over this constant equals torque constant squared over 1.5 x resistance within 5 % on sizes 17A and 25A and 20 % on 20A",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 4.7,
+     "unit": "Vrms/krpm",
+     "basis": "AC voltage constant (L-L, 20 °C)",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "harmonic_drive_se_ihd_25a_100",
+   "name": "IHD-25A-100",
+   "vendor": "Harmonic Drive SE",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=17",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "flags": [
+    "doubt:Km the printed 11.2 ms gives 0.153 N·m/√W, but the maker's BHA-25A at 48 V, with the same inertia (2.62e-4 kg·m²), torque and voltage constants and electrical time constant, prints 5.0 ms and 0.064 ohm, which give 0.23; the 11.2 ms looks like a misprint, so no motor constant is worked out"
+   ],
+   "specs_extra": [
+    {
+     "key": "mechanical_time_constant",
+     "value": 11.2,
+     "unit": "ms",
+     "basis": "tm, without brake, whole motor (not per winding pair): on the maker's BHA at 48 V, where the resistance L-L is printed too, inertia over this constant equals torque constant squared over 1.5 x resistance within 5 % on sizes 17A and 25A and 20 % on 20A",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 4.7,
+     "unit": "Vrms/krpm",
+     "basis": "AC voltage constant (L-L, 20 °C)",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "harmonic_drive_se_ihd_25a_160",
+   "name": "IHD-25A-160",
+   "vendor": "Harmonic Drive SE",
+   "gear": "strain_wave",
+   "ratio": 160.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=17",
+     "kind": "catalog",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "flags": [
+    "doubt:Km the printed 11.2 ms gives 0.153 N·m/√W, but the maker's BHA-25A at 48 V, with the same inertia (2.62e-4 kg·m²), torque and voltage constants and electrical time constant, prints 5.0 ms and 0.064 ohm, which give 0.23; the 11.2 ms looks like a misprint, so no motor constant is worked out"
+   ],
+   "specs_extra": [
+    {
+     "key": "mechanical_time_constant",
+     "value": 11.2,
+     "unit": "ms",
+     "basis": "tm, without brake, whole motor (not per winding pair): on the maker's BHA at 48 V, where the resistance L-L is printed too, inertia over this constant equals torque constant squared over 1.5 x resistance within 5 % on sizes 17A and 25A and 20 % on 20A",
+     "src": 0
+    },
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 4.7,
+     "unit": "Vrms/krpm",
+     "basis": "AC voltage constant (L-L, 20 °C)",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "harmonic_drive_se_fha_14c_30_d200_sp230v",
+   "name": "FHA-14C-30-D200-SP230V",
+   "vendor": "Harmonic Drive SE",
+   "gear": "strain_wave",
+   "ratio": 30.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/user_upload/ED_FHA_C_mini_E_1018855_07_2019_V05.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "FHA-14C-30, D200 winding"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_out_kgm2": 0
+   },
+   "flags": [
+    "constants of the FHA-14C-30-D200: this special version prints the same rated torque (3.5 N·m) and current (1.27 A)"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the sheet heads it N·m/Arms",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.15,
+   "Kt_basis": "motor",
+   "R_ohm": 2.8,
+   "R_basis": "LL",
+   "J_out_kgm2": 0.018
+  },
+  {
+   "id": "harmonic_drive_se_pma_5a_50",
+   "name": "PMA-5A-50",
+   "vendor": "Harmonic Drive SE",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Projektierungsanleitungen/ED_PMA_E_1019821_02_2021_V02.pdf#page=12",
+     "kind": "manual",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "J_rotor worked out from the printed output inertia over the ratio squared (both ratios give 1.47e-7); the 0.0002e-4 printed at the motor cannot belong to it, while on the PMA-8A, 11A and 14A the two agree"
+   ],
+   "J_rotor_kgm2": 1.47e-07,
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_ki-joints-known_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "harmonic_drive_se_pma_5a_100",
+   "name": "PMA-5A-100",
+   "vendor": "Harmonic Drive SE",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Projektierungsanleitungen/ED_PMA_E_1019821_02_2021_V02.pdf#page=12",
+     "kind": "manual",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "J_rotor worked out from the printed output inertia over the ratio squared (both ratios give 1.47e-7); the 0.0002e-4 printed at the motor cannot belong to it, while on the PMA-8A, 11A and 14A the two agree"
+   ],
+   "J_rotor_kgm2": 1.47e-07,
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_ki-joints-known_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "harmonic_drive_llc_sha_20a_51_idt",
+   "name": "SHA-20A-51 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 51.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2022/https://www.harmonicdrive.net/_hd/content/documents/SHA20_LV_Specification.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA20A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-20A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.222,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_20a_81_idt",
+   "name": "SHA-20A-81 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 81.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2022/https://www.harmonicdrive.net/_hd/content/documents/SHA20_LV_Specification.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA20A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-20A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.222,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_25a_51_idt",
+   "name": "SHA-25A-51 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 51.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20230802045053/https://www.harmonicdrive.net/_hd/content/documents/SHA25_32_SG_LV_Specification.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA25A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-25A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.095,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_20a_101_idt",
+   "name": "SHA-20A-101 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 101.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2022/https://www.harmonicdrive.net/_hd/content/documents/SHA20_LV_Specification.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA20A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-20A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.222,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_20a_121_idt",
+   "name": "SHA-20A-121 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 121.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2022/https://www.harmonicdrive.net/_hd/content/documents/SHA20_LV_Specification.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA20A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-20A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.222,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_20a_161_idt",
+   "name": "SHA-20A-161 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 161.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/2022/https://www.harmonicdrive.net/_hd/content/documents/SHA20_LV_Specification.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA20A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-20A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.222,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_32a_51_idt",
+   "name": "SHA-32A-51 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 51.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20230802045053/https://www.harmonicdrive.net/_hd/content/documents/SHA25_32_SG_LV_Specification.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA32A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-32A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.056,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_25a_81_idt",
+   "name": "SHA-25A-81 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 81.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20230802045053/https://www.harmonicdrive.net/_hd/content/documents/SHA25_32_SG_LV_Specification.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA25A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-25A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.095,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_25a_101_idt",
+   "name": "SHA-25A-101 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 101.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20230802045053/https://www.harmonicdrive.net/_hd/content/documents/SHA25_32_SG_LV_Specification.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA25A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-25A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.095,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_25a_121_idt",
+   "name": "SHA-25A-121 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 121.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20230802045053/https://www.harmonicdrive.net/_hd/content/documents/SHA25_32_SG_LV_Specification.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA25A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-25A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.095,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_25a_161_idt",
+   "name": "SHA-25A-161 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 161.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20230802045053/https://www.harmonicdrive.net/_hd/content/documents/SHA25_32_SG_LV_Specification.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA25A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-25A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.095,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_32a_81_idt",
+   "name": "SHA-32A-81 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 81.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20230802045053/https://www.harmonicdrive.net/_hd/content/documents/SHA25_32_SG_LV_Specification.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA32A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-32A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.056,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_32a_101_idt",
+   "name": "SHA-32A-101 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 101.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20230802045053/https://www.harmonicdrive.net/_hd/content/documents/SHA25_32_SG_LV_Specification.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA32A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-32A-SG low-voltage actuator without drive, which has the same continuous and peak current; the sheet of the version with drive prints none. Its torque constant at 101:1 is 16.0 N·m/A, against 15.0 on file here; the other four ratios agree, so 15.0 may be a misprint (Km then 7 % low)"
+   ],
+   "R_ohm": 0.056,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_32a_121_idt",
+   "name": "SHA-32A-121 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 121.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20230802045053/https://www.harmonicdrive.net/_hd/content/documents/SHA25_32_SG_LV_Specification.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA32A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-32A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.056,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_32a_161_idt",
+   "name": "SHA-32A-161 IDT",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 161.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20230802045053/https://www.harmonicdrive.net/_hd/content/documents/SHA25_32_SG_LV_Specification.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "maker's specification of the SHA32A-SG for 20 to 90 V DC"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "flags": [
+    "resistance is that of the SHA-32A-SG low-voltage actuator without drive, which has the same torque constant at the output, continuous current and peak current; the sheet of the version with drive prints none"
+   ],
+   "R_ohm": 0.056,
+   "R_basis": "phase"
+  },
+  {
+   "id": "harmonicdrive_fha_17c_160_24v",
+   "name": "FHA-17C-160 (24 VDC winding)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 160.0,
+   "sources": [
+    {
+     "url": "https://web.archive.org/web/20230121154838/https://www.harmonicdrive.net/_hd/content/documents/FHA17CUS25024V.pdf#page=3",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "B2N1631-A, table 2, motor"
+    },
+    {
+     "url": "https://web.archive.org/web/20230121154838/https://www.harmonicdrive.net/_hd/content/documents/FHA17CUS25024V.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "table 1"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0,
+    "Kt_basis": 0,
+    "voltage_V": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0
+   },
+   "flags": [
+    "A rms: the motor's voltage constant on the same sheet, 0.032 V per rad/s, is the maker's '3 x phase' constant and equals the torque per A rms of 0.030 at the motor plus gear loss"
+   ],
+   "R_ohm": 0.07,
+   "R_basis": "phase",
+   "Kt_basis": "out_Arms",
+   "voltage_V": 24.0,
+   "J_rotor_kgm2": 5.5e-05,
+   "pole_pairs": 6
+  },
+  {
+   "id": "harmonic_drive_llc_fla_11a_50fb_24_v",
+   "name": "FLA-11A-50FB (24 V)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: same resistance and rotor inertia; the smaller one printed for this version includes gear loss, since its peak torque per ampere is above it"
+   ],
+   "Kt_motor_NmA": 0.026,
+   "supersedes": {
+    "Kt_motor_NmA": "reviews/20261226_ki-joints-known_spotcheck_flags.json"
+   },
+   "clears": [
+    "doubt:Kt_motor_NmA printed for this strain-wave version only 0.5 to 0.75 of that of the planetary version with the same motor, so it includes gear losses and is not the motor's"
+   ]
+  },
+  {
+   "id": "harmonic_fla_11a_50_fb",
+   "name": "FLA-11A-50 (FB)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: same resistance and rotor inertia; the smaller one printed for this version includes gear loss, since its peak torque per ampere is above it"
+   ],
+   "Kt_motor_NmA": 0.049,
+   "supersedes": {
+    "Kt_motor_NmA": "reviews/20261226_ki-joints-known_spotcheck_flags.json"
+   },
+   "clears": [
+    "doubt:Kt_motor_NmA printed for this strain-wave version only 0.5 to 0.75 of that of the planetary version with the same motor, so it includes gear losses and is not the motor's"
+   ]
+  },
+  {
+   "id": "harmonic_drive_llc_fla_11a_100fb_24_v",
+   "name": "FLA-11A-100FB (24 V)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: the 50:1 version has the same rotor inertia and resistance as it, and the output inertia here fits that rotor; none is printed for 100:1"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the maker's table heads it KT [Nm/Arms]",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.026,
+   "Kt_basis": "motor",
+   "R_ohm": 0.9,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 1.7e-06
+  },
+  {
+   "id": "harmonic_fla_11a_100_fb",
+   "name": "FLA-11A-100 (FB)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: the 50:1 version has the same rotor inertia and resistance as it, and the output inertia here fits that rotor; none is printed for 100:1"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the maker's table heads it KT [Nm/Arms]",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.049,
+   "Kt_basis": "motor",
+   "R_ohm": 3.3,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 1.7e-06
+  },
+  {
+   "id": "harmonic_drive_llc_fla_14a_50fb_24_v",
+   "name": "FLA-14A-50FB (24 V)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: same resistance and rotor inertia; the smaller one printed for this version includes gear loss, since its peak torque per ampere is above it"
+   ],
+   "Kt_motor_NmA": 0.038,
+   "supersedes": {
+    "Kt_motor_NmA": "reviews/20261226_ki-joints-known_spotcheck_flags.json"
+   },
+   "clears": [
+    "doubt:Kt_motor_NmA printed for this strain-wave version only 0.5 to 0.75 of that of the planetary version with the same motor, so it includes gear losses and is not the motor's"
+   ]
+  },
+  {
+   "id": "harmonic_fla_14a_50_fb",
+   "name": "FLA-14A-50 (FB)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: same resistance and rotor inertia; the smaller one printed for this version includes gear loss, since its peak torque per ampere is above it"
+   ],
+   "Kt_motor_NmA": 0.053,
+   "supersedes": {
+    "Kt_motor_NmA": "reviews/20261226_ki-joints-known_spotcheck_flags.json"
+   },
+   "clears": [
+    "doubt:Kt_motor_NmA printed for this strain-wave version only 0.5 to 0.75 of that of the planetary version with the same motor, so it includes gear losses and is not the motor's"
+   ]
+  },
+  {
+   "id": "harmonic_drive_llc_fla_14a_100fb_24_v",
+   "name": "FLA-14A-100FB (24 V)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: the 50:1 version has the same rotor inertia and resistance as it, and the output inertia here fits that rotor; none is printed for 100:1"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the maker's table heads it KT [Nm/Arms]",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.038,
+   "Kt_basis": "motor",
+   "R_ohm": 0.22,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.4e-06
+  },
+  {
+   "id": "harmonic_fla_14a_100_fb",
+   "name": "FLA-14A-100 (FB)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: the 50:1 version has the same rotor inertia and resistance as it, and the output inertia here fits that rotor; none is printed for 100:1"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the maker's table heads it KT [Nm/Arms]",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.053,
+   "Kt_basis": "motor",
+   "R_ohm": 0.7,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 4.4e-06
+  },
+  {
+   "id": "harmonic_drive_llc_fla_17a_50fb_24_v",
+   "name": "FLA-17A-50FB (24 V)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: same resistance and rotor inertia; the smaller one printed for this version includes gear loss, since its peak torque per ampere is above it"
+   ],
+   "Kt_motor_NmA": 0.043,
+   "supersedes": {
+    "Kt_motor_NmA": "reviews/20261226_ki-joints-known_spotcheck_flags.json"
+   },
+   "clears": [
+    "doubt:Kt_motor_NmA printed for this strain-wave version only 0.5 to 0.75 of that of the planetary version with the same motor, so it includes gear losses and is not the motor's"
+   ]
+  },
+  {
+   "id": "harmonic_fla_17a_50_fb",
+   "name": "FLA-17A-50 (FB)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: same resistance and rotor inertia; the smaller one printed for this version includes gear loss, since its peak torque per ampere is above it"
+   ],
+   "Kt_motor_NmA": 0.066,
+   "supersedes": {
+    "Kt_motor_NmA": "reviews/20261226_ki-joints-known_spotcheck_flags.json"
+   },
+   "clears": [
+    "doubt:Kt_motor_NmA printed for this strain-wave version only 0.5 to 0.75 of that of the planetary version with the same motor, so it includes gear losses and is not the motor's"
+   ]
+  },
+  {
+   "id": "harmonic_drive_llc_fla_20a_50fb_24_v",
+   "name": "FLA-20A-50FB (24 V)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: same resistance and rotor inertia; the smaller one printed for this version includes gear loss, since its peak torque per ampere is above it"
+   ],
+   "Kt_motor_NmA": 0.057,
+   "supersedes": {
+    "Kt_motor_NmA": "reviews/20261226_ki-joints-known_spotcheck_flags.json"
+   },
+   "clears": [
+    "doubt:Kt_motor_NmA printed for this strain-wave version only 0.5 to 0.75 of that of the planetary version with the same motor, so it includes gear losses and is not the motor's"
+   ]
+  },
+  {
+   "id": "harmonic_fla_20a_50_fb",
+   "name": "FLA-20A-50 (FB)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 50.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: same resistance and rotor inertia; the smaller one printed for this version includes gear loss, since its peak torque per ampere is above it"
+   ],
+   "Kt_motor_NmA": 0.08,
+   "supersedes": {
+    "Kt_motor_NmA": "reviews/20261226_ki-joints-known_spotcheck_flags.json"
+   },
+   "clears": [
+    "doubt:Kt_motor_NmA printed for this strain-wave version only 0.5 to 0.75 of that of the planetary version with the same motor, so it includes gear losses and is not the motor's"
+   ]
+  },
+  {
+   "id": "harmonic_drive_llc_fla_17a_100fb_24_v",
+   "name": "FLA-17A-100FB (24 V)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: the 50:1 version has the same rotor inertia and resistance as it, and the output inertia here fits that rotor; none is printed for 100:1"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the maker's table heads it KT [Nm/Arms]",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.043,
+   "Kt_basis": "motor",
+   "R_ohm": 0.1,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 1.17e-05
+  },
+  {
+   "id": "harmonic_fla_17a_100_fb",
+   "name": "FLA-17A-100 (FB)",
+   "vendor": "Harmonic Drive LLC",
+   "gear": "strain_wave",
+   "ratio": 100.0,
+   "sources": [
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=112",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-HP table"
+    },
+    {
+     "url": "https://harmonicdrive.de/fileadmin/Downloads/Produkte/Kataloge/Harmonic_Drive_Mechatronics_EN_1053524.pdf#page=113",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "FLA-FB table"
+    }
+   ],
+   "field_src": {
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "torque constant of the motor from the planetary version (HP) of the same size and voltage: the 50:1 version has the same rotor inertia and resistance as it, and the output inertia here fits that rotor; none is printed for 100:1"
+   ],
+   "specs_extra": [
+    {
+     "key": "motor_torque_constant_current_basis",
+     "value": "RMS",
+     "unit": "A",
+     "basis": "the maker's table heads it KT [Nm/Arms]",
+     "src": 0
+    }
+   ],
+   "Kt_motor_NmA": 0.066,
+   "Kt_basis": "motor",
+   "R_ohm": 0.3,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 1.17e-05
+  },
+  {
+   "id": "nabtesco_af017n081_p01_0b_s0",
+   "name": "AF017N081-P01-0B-S0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 81.0,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mhmf042l1u2m",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MHMF042L1U2M"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MHMF042), without brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 5.6e-05
+  },
+  {
+   "id": "nabtesco_af017n081_p01_bb_s0",
+   "name": "AF017N081-P01-BB-S0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 81.0,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mhmf042l1v2m",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MHMF042L1V2M"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MHMF042), with brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 5.8e-05
+  },
+  {
+   "id": "nabtesco_af017n126_p11_bb_s0",
+   "name": "AF017N126-P11-BB-S0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 126.0,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mdmf102l1h8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MDMF102L1H8"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MDMF102), with brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.00074
+  },
+  {
+   "id": "nabtesco_af042n126_p11_bb_s0",
+   "name": "AF042N126-P11-BB-S0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 126.0,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mdmf102l1h8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MDMF102L1H8"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MDMF102), with brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.00074
+  },
+  {
+   "id": "nabtesco_af042n126_p61_bb_s0",
+   "name": "AF042N126-P61-BB-S0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 126.0,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mdmf152l1h8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MDMF152L1H8"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MDMF152), with brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.00104
+  },
+  {
+   "id": "nabtesco_af050c120_p11_0b_d0",
+   "name": "AF050C120-P11-0B-D0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 120.47,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mdmf102l1g8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MDMF102L1G8"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=17",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MDMF102), without brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.000618
+  },
+  {
+   "id": "nabtesco_af080n129_p71_bb_s0",
+   "name": "AF080N129-P71-BB-S0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 129.0,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mdmf202l1h8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MDMF202L1H8"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MDMF202), with brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.00133
+  },
+  {
+   "id": "nabtesco_af120c120_p71_0b_d0",
+   "name": "AF120C120-P71-0B-D0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 120.0,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mdmf202l1g8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MDMF202L1G8"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=17",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MDMF202), without brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.00121
+  },
+  {
+   "id": "nabtesco_af125n102_p20_ba_s0",
+   "name": "AF125N102-P20-BA-S0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 102.18,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mhme302s1h",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MHME302S1H"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=15",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MHME302), with brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.00921
+  },
+  {
+   "id": "nabtesco_af125n102_p21_bb_s0",
+   "name": "AF125N102-P21-BB-S0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 102.18,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mhmf302l1h8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MHMF302L1H8"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MHMF302), with brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.00907
+  },
+  {
+   "id": "nabtesco_af200c155_p20_ba_d0",
+   "name": "AF200C155-P20-BA-D0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 155.96,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mdme302s1h",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MDME302S1H"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=15",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MDME302), with brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.00142
+  },
+  {
+   "id": "nabtesco_af320c157_p50_ba_d0",
+   "name": "AF320C157-P50-BA-D0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 157.0,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mdme502s1h",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MDME502S1H"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=15",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MDME502), with brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.00533
+  },
+  {
+   "id": "nabtesco_af320c157_p51_bb_d0",
+   "name": "AF320C157-P51-BB-D0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 157.0,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mhmf502l1h8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MHMF502L1H8"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=17",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MHMF502), with brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.0151
+  },
+  {
+   "id": "nabtesco_af380n217_p30_ba_s0",
+   "name": "AF380N217-P30-BA-S0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 217.86,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mdme402s1h",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MDME402S1H"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=15",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MDME402), with brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.00429
+  },
+  {
+   "id": "nabtesco_af500n252_p31_bb_s0",
+   "name": "AF500N252-P31-BB-S0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 252.33,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mdmf402l1h8",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MDMF402L1H8"
+    },
+    {
+     "url": "https://aurotek.com/wp-content/uploads/2025/07/Nabtesco-AF-%E4%B8%AD%E6%96%87%E5%9E%8B%E9%8C%84.pdf#page=16",
+     "kind": "catalog",
+     "accessed": "2026-12-26",
+     "note": "AF catalogue, rating table: representative motor"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the motor the maker names (MDMF402), with brake; the input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.00523
+  },
+  {
+   "id": "nabtesco_af042n093_p10_ba_s0",
+   "name": "AF042N093-P10-BA-S0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 93.0,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mdme102s1h",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MDME102S1H"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the MDME102 with brake: the type code and the rated current (5.7 A rms) point to a 1.0 kW MINAS A5 motor; the catalogue on file does not list this version. The input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.00059
+  },
+  {
+   "id": "nabtesco_af500n252_p30_ba_s0",
+   "name": "AF500N252-P30-BA-S0",
+   "vendor": "Nabtesco",
+   "gear": "cycloid",
+   "ratio": 252.33,
+   "sources": [
+    {
+     "url": "https://industry.panasonic.com/ap/en/products/motor/fa-motor/ac-servo/number/mdme402s1h",
+     "kind": "datasheet",
+     "accessed": "2026-12-26",
+     "note": "Panasonic page of the MDME402S1H"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [
+    "rotor of the MDME402 with brake: the type code and the rated current (21 A rms) point to the 4.0 kW MINAS A5 motor of the AF380N with the same P30 code; the catalogue on file does not list this version. The input side of the RV gear is not in it"
+   ],
+   "J_rotor_kgm2": 0.00429
+  }
+ ],
+ "corrections": [
+  {
+   "id": "harmonic_drive_se_ihd_25a_50",
+   "field": "Km",
+   "change": "motor constant withheld: the printed mechanical time constant contradicts the maker's own sheet for the same motor by a factor of 2.2"
+  },
+  {
+   "id": "harmonic_drive_se_ihd_25a_100",
+   "field": "Km",
+   "change": "motor constant withheld: the printed mechanical time constant contradicts the maker's own sheet for the same motor by a factor of 2.2"
+  },
+  {
+   "id": "harmonic_drive_se_ihd_25a_160",
+   "field": "Km",
+   "change": "motor constant withheld: the printed mechanical time constant contradicts the maker's own sheet for the same motor by a factor of 2.2"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_32a_101_idt",
+   "field": "flags",
+   "change": "flag no longer says the torque constants are equal: 15.0 against 16.0"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_20a_51_idt",
+   "field": "sources",
+   "change": "page 4 holds only curves; the resistance is on page 2"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_20a_81_idt",
+   "field": "sources",
+   "change": "page 4 holds only curves; the resistance is on page 2"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_20a_101_idt",
+   "field": "sources",
+   "change": "page 4 holds only curves; the resistance is on page 2"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_20a_121_idt",
+   "field": "sources",
+   "change": "page 4 holds only curves; the resistance is on page 2"
+  },
+  {
+   "id": "harmonic_drive_llc_sha_20a_161_idt",
+   "field": "sources",
+   "change": "page 4 holds only curves; the resistance is on page 2"
+  }
+ ]
+}

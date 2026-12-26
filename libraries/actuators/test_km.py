@@ -62,8 +62,7 @@ def stall_km(r):
     v, t, a = p[-1]
     if field_weakening.brushed(r) and r.get("speed_noload_rpm") and t * r["speed_noload_rpm"] * math.pi / 30 > 1.1 * v * a:
         return None   # a brushed motor's stall torque x no-load speed cannot exceed the stall power: one of the numbers is wrong (10 servos)
-    return k[len(k) // 2], (f"stall test on the sheet: {t:.3g} N·m from {v:g} V × {a:.3g} A{f' and {len(p) - 1} more' if len(p) > 1 else ''}, all of it heat; "
-                            "gear friction and driver loss included, so the motor alone is better")
+    return k[len(k) // 2], (f"stall test: {t:.3g} N·m from {v:g} V × {a:.3g} A, all heat; gear and driver loss included, so it reads low")
 
 
 def test_km(r):

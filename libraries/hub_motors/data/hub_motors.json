@@ -1286,6 +1286,66 @@
 ]
 },
 {
+"drop": "claude_n_zzzzzzz-ki-hub_20261226",
+"path": "libraries/hub_motors/drops/claude/claude_n_zzzzzzz-ki-hub_20261226.json",
+"n": 47,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-26",
+"blocked": [
+"www.zlingkj.com: security certificate expired, site not opened",
+"www.moonsindustries.com: robots.txt answers 403",
+"pev.dev: robots.txt shuts out ClaudeBot",
+"openelab.io: robots.txt shuts out ClaudeBot",
+"www.ketterer.de and www.ketterer-drives.com: 403",
+"anaheimautomation.com: 403",
+"motioncontrolproducts.com PDFs: 403",
+"emeia.sumitomodrive.com: 429 on two brochures after the first",
+"core.ac.uk: 403",
+"www.bibusfrance.fr PDFs: 403",
+"www.idec.com, www.lafert.com, peiscooter.com: robots.txt 403",
+"www.dfrobot.com: 401",
+"theses.cz: no answer",
+"www.digikey.com: browser check"
+],
+"leads": [
+{
+"name": "UU Motor P185T 4 (400 N·m, 4:1, 12.1 kg)",
+"url": "https://www.uumotor.com/strong-high-torque-low-speed-geared-in-wheel-hub-motor.html",
+"why_not_ingested": "not in the library: 59.95 mohm, Lq 144.4 and Ld 107.6 uH, 21.364 mWb, 20 pole pairs, a controller reading (likely per phase)"
+},
+{
+"name": "Ketterer i-Wheel 3213 rotor inertia",
+"url": "https://www.ketterer-drives.com/media/bldc-wheel-hub-motors-automated-guides-vehicles-brochure.pdf",
+"why_not_ingested": "the site refuses us; a search summary gives 2,900 kg·mm² for the small wheel and 14,500 kg·mm² for the 2XXX. A person should open the brochure"
+},
+{
+"name": "ZLTECH ZLLG80ASM250 V1.0 and V3.0",
+"url": "https://www.robotmotor.com/zltech-8inch-36v-48v-250w-4n-m-100kg-single-shaft-double-hub-motor-for-delivery-robot-product/",
+"why_not_ingested": "resistance and inductance are those of the ZLLG65ASM250 (0.057 V/rpm), the catalogue prints 0.57 V/rpm; still no page with a corrected back-EMF"
+},
+{
+"name": "ZLTECH ZLLG55, 65, 80 and 10 inch inertia",
+"url": "https://www.robotmotor.com/",
+"why_not_ingested": "the maker prints inertia only on its 4, 4.5 and 5 inch pages"
+},
+{
+"name": "Damiao DM-H65 and DM-H55 hub motors",
+"url": "https://raw.githubusercontent.com/dmBots/dmBot/HEAD/2026-Damiao%20Technology-%20Selection%20Guide-2026-10-28.pdf",
+"why_not_ingested": "not in the library: 0.42 and 0.281 ohm between phases, 0.024964 and 0.018163 Wb, inertia 1.68e-3 and 2.07e-3 kg·m², 6 and 3.5 N·m rated"
+},
+{
+"name": "SmartESC motor file for the Xiaomi M365",
+"url": "https://github.com/Koxx3/SmartESC_STM32_v2/blob/master/m365.stmcx",
+"why_not_ingested": "0.17 ohm, 40 V rms per 1000 rpm and 15 pole pairs, but the file names the motor Hoverboard and the G30P project carries the same numbers: a starting value, not a measurement of either scooter"
+},
+{
+"name": "Onewheel, Fungineers, Floatwheel inertia",
+"url": "https://pev.dev",
+"why_not_ingested": "nobody was found to have published one; the community site shuts out ClaudeBot"
+}
+]
+},
+{
 "drop": "gemini_n_spare_20261224_1242",
 "path": "libraries/hub_motors/drops/gemini/gemini_n_spare_20261224_1242.json",
 "n": 41,
@@ -1312,8 +1372,8 @@
 ],
 "levels": {
 "0": 180,
-"1": 319,
-"2": 4
+"1": 312,
+"2": 11
 },
 "checked": 482,
 "progress": {
@@ -1321,16 +1381,16 @@
 "done": 503
 },
 "datasheet": {
-"todo": 275,
-"part": 228
+"todo": 267,
+"part": 236
 },
 "specs": {
 "part": 180,
 "done": 323
 },
 "deep": {
-"none": 499,
-"done": 4
+"none": 492,
+"done": 11
 },
 "checked": {
 "todo": 21,
@@ -19222,6 +19282,8 @@
 "KV": "gemini_n_spare_20261224_1242"
 },
 "derived": {
+"Km_test": 1.355,
+"Km_test_how": "the maker's efficiency test: 24.8 N·m with 335 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 8.6,
 "push_N": 230,
 "n_fields": 19,
@@ -21539,6 +21601,8 @@
 }
 ],
 "derived": {
+"Km_test": 2.493,
+"Km_test_how": "the maker's efficiency test: 59.3 N·m with 566 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 9.83,
 "push_N": 472,
 "n_fields": 16,
@@ -22911,6 +22975,8 @@
 }
 ],
 "derived": {
+"Km_test": 0.804,
+"Km_test_how": "the maker's efficiency test: 5.9 N·m with 53.9 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "push_N": 124,
 "n_fields": 10,
 "n_curves": 1
@@ -23215,6 +23281,8 @@
 }
 ],
 "derived": {
+"Km_test": 1.174,
+"Km_test_how": "the maker's efficiency test: 11.2 N·m with 91.5 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "push_N": 126,
 "n_fields": 10,
 "n_curves": 1
@@ -23503,6 +23571,8 @@
 }
 ],
 "derived": {
+"Km_test": 1.023,
+"Km_test_how": "the maker's efficiency test: 10.9 N·m with 113 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "push_N": 111,
 "n_fields": 10,
 "n_curves": 1
@@ -23825,6 +23895,8 @@
 }
 ],
 "derived": {
+"Km_test": 0.579,
+"Km_test_how": "the maker's efficiency test: 9.94 N·m with 294 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 3.23,
 "push_N": 111,
 "n_fields": 13,
@@ -24255,6 +24327,8 @@
 }
 ],
 "derived": {
+"Km_test": 3.254,
+"Km_test_how": "the maker's efficiency test: 81 N·m with 620 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 14.29,
 "push_N": 741,
 "n_fields": 21,
@@ -24946,6 +25020,8 @@
 }
 ],
 "derived": {
+"Km_test": 3.662,
+"Km_test_how": "the maker's efficiency test: 37.5 N·m with 105 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 13.33,
 "push_N": 593,
 "n_fields": 22,
@@ -25592,6 +25668,8 @@
 }
 ],
 "derived": {
+"Km_test": 3.662,
+"Km_test_how": "the maker's efficiency test: 37.5 N·m with 105 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 13.33,
 "push_N": 593,
 "n_fields": 17,
@@ -26388,6 +26466,8 @@
 }
 ],
 "derived": {
+"Km_test": 3.662,
+"Km_test_how": "the maker's efficiency test: 37.5 N·m with 105 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 11.43,
 "push_N": 593,
 "n_fields": 15,
@@ -27017,6 +27097,8 @@
 }
 ],
 "derived": {
+"Km_test": 1.162,
+"Km_test_how": "the maker's efficiency test: 20.1 N·m with 298 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 5.57,
 "push_N": 158,
 "n_fields": 15,
@@ -28344,8 +28426,10 @@
 }
 ],
 "flags": [
+"back_emf_basis_by_elimination",
 "basis_not_stated:Kt_Nm_A",
 "basis_not_stated:R_ll_mohm",
+"derived:KV",
 "doubt:nominal_in sold as 4.7 inch, but the drawing shows 138 mm, the same as the 5.5 inch wheel",
 "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
 "from_drawing:OD_mm",
@@ -28388,6 +28472,12 @@
 "kind": "drawing",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-deep_20261225"
+},
+{
+"url": "https://3xmotion.com/product/showproduct.php?lang=en&id=898",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -28408,24 +28498,39 @@
 "load_kg": 0,
 "mass_kg": 0,
 "R_ll_mohm": 0,
-"L_ll_uH": 0
+"L_ll_uH": 0,
+"KV": 2
 },
 "drops": [
-"claude_n_zz-deep_20261225"
+"claude_n_zz-deep_20261225",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
+"KV": 22.81,
+"filled_by": {
+"KV": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"km_ways": {
+"v": {
+"kv": 0.6445
+}
+},
 "derived": {
+"km_agree": 0,
+"km_off": 0,
+"Km": 0.644,
+"Km_from": "KV",
+"heat_10Nm_W": 240.7,
+"Km_per_kg": 0.322,
 "Nm_per_kg": 3.7,
 "push_N": 107,
-"n_fields": 19
+"n_fields": 20
 },
 "rank": 3,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"motor constant"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -28441,14 +28546,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -28459,8 +28563,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: motor constant."
+"state": "done",
+"note": "Motor constant, weight, voltage and heat path all on file."
 },
 {
 "k": "checked",
@@ -28470,8 +28574,10 @@
 }
 ],
 "doubts": [
+"Back emf basis by elimination.",
 "Basis not stated: torque constant.",
 "The source does not say whether the resistance is per phase or between two wires.",
+"Speed per volt (KV) worked out from other published figures.",
 "The size it is sold as is doubtful: sold as 4.7 inch, but the drawing shows 138 mm, the same as the 5.5 inch wheel.",
 "Pole pairs the page calls it number of poles and but other wheels of the series show an odd 15 and so it must mean pairs is doubtful.",
 "Outer diameter measured from a drawing.",
@@ -28481,7 +28587,7 @@
 "Picture is of the series.",
 "Tolerance 7 percent: winding resistance."
 ],
-"fame": 9
+"fame": 39
 },
 {
 "id": "3x_motion_5in_6nm",
@@ -28539,8 +28645,10 @@
 }
 ],
 "flags": [
+"back_emf_basis_by_elimination",
 "basis_not_stated:Kt_Nm_A",
 "basis_not_stated:R_ll_mohm",
+"derived:KV",
 "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
 "from_drawing:OD_mm",
 "from_drawing:axle_mm",
@@ -28582,6 +28690,12 @@
 "kind": "drawing",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-deep_20261225"
+},
+{
+"url": "https://3xmotion.com/product/showproduct.php?lang=en&id=902",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -28602,24 +28716,39 @@
 "load_kg": 0,
 "mass_kg": 0,
 "R_ll_mohm": 0,
-"L_ll_uH": 0
+"L_ll_uH": 0,
+"KV": 2
 },
 "drops": [
-"claude_n_zz-deep_20261225"
+"claude_n_zz-deep_20261225",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
+"KV": 20.5,
+"filled_by": {
+"KV": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"km_ways": {
+"v": {
+"kv": 0.6543
+}
+},
 "derived": {
+"km_agree": 0,
+"km_off": 0,
+"Km": 0.654,
+"Km_from": "KV",
+"heat_10Nm_W": 233.6,
+"Km_per_kg": 0.242,
 "Nm_per_kg": 3.33,
 "push_N": 138,
-"n_fields": 19
+"n_fields": 20
 },
 "rank": 3,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"motor constant"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -28635,14 +28764,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -28653,8 +28781,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: motor constant."
+"state": "done",
+"note": "Motor constant, weight, voltage and heat path all on file."
 },
 {
 "k": "checked",
@@ -28664,8 +28792,10 @@
 }
 ],
 "doubts": [
+"Back emf basis by elimination.",
 "Basis not stated: torque constant.",
 "The source does not say whether the resistance is per phase or between two wires.",
+"Speed per volt (KV) worked out from other published figures.",
 "Pole pairs the page calls it number of poles and but other wheels of the series show an odd 15 and so it must mean pairs is doubtful.",
 "Outer diameter measured from a drawing.",
 "Axle size measured from a drawing.",
@@ -28674,7 +28804,7 @@
 "Picture is of the series.",
 "Tolerance 7 percent: winding resistance."
 ],
-"fame": 10
+"fame": 40
 },
 {
 "id": "3x_motion_5_5in_3nm",
@@ -28736,8 +28866,10 @@
 }
 ],
 "flags": [
+"back_emf_basis_by_elimination",
 "basis_not_stated:Kt_Nm_A",
 "basis_not_stated:R_ll_mohm",
+"derived:KV",
 "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
 "from_drawing:OD_mm",
 "from_drawing:axle_mm",
@@ -28779,6 +28911,12 @@
 "kind": "drawing",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-deep_20261225"
+},
+{
+"url": "https://3xmotion.com/product/showproduct.php?lang=en&id=899",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -28799,24 +28937,39 @@
 "load_kg": 0,
 "mass_kg": 0,
 "R_ll_mohm": 0,
-"L_ll_uH": 0
+"L_ll_uH": 0,
+"KV": 2
 },
 "drops": [
-"claude_n_zz-deep_20261225"
+"claude_n_zz-deep_20261225",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
+"KV": 22.81,
+"filled_by": {
+"KV": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"km_ways": {
+"v": {
+"kv": 0.6445
+}
+},
 "derived": {
+"km_agree": 0,
+"km_off": 0,
+"Km": 0.644,
+"Km_from": "KV",
+"heat_10Nm_W": 240.7,
+"Km_per_kg": 0.322,
 "Nm_per_kg": 3.7,
 "push_N": 107,
-"n_fields": 19
+"n_fields": 20
 },
 "rank": 3,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"motor constant"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -28832,14 +28985,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -28850,8 +29002,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: motor constant."
+"state": "done",
+"note": "Motor constant, weight, voltage and heat path all on file."
 },
 {
 "k": "checked",
@@ -28861,8 +29013,10 @@
 }
 ],
 "doubts": [
+"Back emf basis by elimination.",
 "Basis not stated: torque constant.",
 "The source does not say whether the resistance is per phase or between two wires.",
+"Speed per volt (KV) worked out from other published figures.",
 "Pole pairs the page calls it number of poles and but other wheels of the series show an odd 15 and so it must mean pairs is doubtful.",
 "Outer diameter measured from a drawing.",
 "Axle size measured from a drawing.",
@@ -28871,7 +29025,7 @@
 "Picture is of the series.",
 "Tolerance 7 percent: winding resistance."
 ],
-"fame": 9
+"fame": 39
 },
 {
 "id": "3x_motion_5_5in_4_5nm",
@@ -28929,7 +29083,9 @@
 }
 ],
 "flags": [
+"back_emf_basis_by_elimination",
 "basis_not_stated:Kt_Nm_A",
+"derived:KV",
 "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
 "from_drawing:OD_mm",
 "from_drawing:axle_mm",
@@ -28968,6 +29124,12 @@
 "kind": "drawing",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-deep_20261225"
+},
+{
+"url": "https://3xmotion.com/product/showproduct.php?lang=en&id=900",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -28986,16 +29148,22 @@
 "Kt_Nm_A": 0,
 "pole_pairs": 0,
 "load_kg": 0,
-"mass_kg": 0
+"mass_kg": 0,
+"KV": 2
 },
 "drops": [
-"claude_n_zz-deep_20261225"
+"claude_n_zz-deep_20261225",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
+"KV": 20.5,
+"filled_by": {
+"KV": "claude_n_zzzzzzz-ki-hub_20261226"
+},
 "derived": {
 "Nm_per_kg": 3.33,
 "push_N": 130,
-"n_fields": 17
+"n_fields": 18
 },
 "rank": 3,
 "tier": "T5",
@@ -29019,7 +29187,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -29048,7 +29216,9 @@
 }
 ],
 "doubts": [
+"Back emf basis by elimination.",
 "Basis not stated: torque constant.",
+"Speed per volt (KV) worked out from other published figures.",
 "Pole pairs the page calls it number of poles and but other wheels of the series show an odd 15 and so it must mean pairs is doubtful.",
 "Outer diameter measured from a drawing.",
 "Axle size measured from a drawing.",
@@ -29114,8 +29284,10 @@
 }
 ],
 "flags": [
+"back_emf_basis_by_elimination",
 "basis_not_stated:Kt_Nm_A",
 "basis_not_stated:R_ll_mohm",
+"derived:KV",
 "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
 "from_drawing:OD_mm",
 "from_drawing:axle_mm",
@@ -29157,6 +29329,12 @@
 "kind": "drawing",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-deep_20261225"
+},
+{
+"url": "https://3xmotion.com/product/showproduct.php?lang=en&id=901",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -29177,24 +29355,39 @@
 "load_kg": 0,
 "mass_kg": 0,
 "R_ll_mohm": 0,
-"L_ll_uH": 0
+"L_ll_uH": 0,
+"KV": 2
 },
 "drops": [
-"claude_n_zz-deep_20261225"
+"claude_n_zz-deep_20261225",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
+"KV": 14.58,
+"filled_by": {
+"KV": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"km_ways": {
+"v": {
+"kv": 1.984
+}
+},
 "derived": {
+"km_agree": 0,
+"km_off": 0,
+"Km": 1.984,
+"Km_from": "KV",
+"heat_10Nm_W": 25.4,
+"Km_per_kg": 0.484,
 "Nm_per_kg": 5.61,
 "push_N": 329,
-"n_fields": 19
+"n_fields": 20
 },
 "rank": 3,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"motor constant"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -29210,14 +29403,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -29228,8 +29420,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: motor constant."
+"state": "done",
+"note": "Motor constant, weight, voltage and heat path all on file."
 },
 {
 "k": "checked",
@@ -29239,8 +29431,10 @@
 }
 ],
 "doubts": [
+"Back emf basis by elimination.",
 "Basis not stated: torque constant.",
 "The source does not say whether the resistance is per phase or between two wires.",
+"Speed per volt (KV) worked out from other published figures.",
 "Pole pairs the page calls it number of poles and but other wheels of the series show an odd 15 and so it must mean pairs is doubtful.",
 "Outer diameter measured from a drawing.",
 "Axle size measured from a drawing.",
@@ -29249,7 +29443,7 @@
 "Picture is of the series.",
 "Tolerance 7 percent: winding resistance."
 ],
-"fame": 14
+"fame": 44
 },
 {
 "id": "3x_motion_6_5in_11nm",
@@ -29311,8 +29505,10 @@
 }
 ],
 "flags": [
+"back_emf_basis_by_elimination",
 "basis_not_stated:Kt_Nm_A",
 "basis_not_stated:R_ll_mohm",
+"derived:KV",
 "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
 "from_drawing:OD_mm",
 "from_drawing:axle_mm",
@@ -29354,6 +29550,12 @@
 "kind": "drawing",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-deep_20261225"
+},
+{
+"url": "https://3xmotion.com/product/showproduct.php?lang=en&id=905",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -29374,24 +29576,39 @@
 "load_kg": 0,
 "mass_kg": 0,
 "R_ll_mohm": 0,
-"L_ll_uH": 0
+"L_ll_uH": 0,
+"KV": 2
 },
 "drops": [
-"claude_n_zz-deep_20261225"
+"claude_n_zz-deep_20261225",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
+"KV": 10.71,
+"filled_by": {
+"KV": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"km_ways": {
+"v": {
+"kv": 1.305
+}
+},
 "derived": {
+"km_agree": 0,
+"km_off": 0,
+"Km": 1.305,
+"Km_from": "KV",
+"heat_10Nm_W": 58.7,
+"Km_per_kg": 0.343,
 "Nm_per_kg": 5.53,
 "push_N": 247,
-"n_fields": 19
+"n_fields": 20
 },
 "rank": 3,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"motor constant"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -29407,14 +29624,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -29425,8 +29641,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: motor constant."
+"state": "done",
+"note": "Motor constant, weight, voltage and heat path all on file."
 },
 {
 "k": "checked",
@@ -29436,8 +29652,10 @@
 }
 ],
 "doubts": [
+"Back emf basis by elimination.",
 "Basis not stated: torque constant.",
 "The source does not say whether the resistance is per phase or between two wires.",
+"Speed per volt (KV) worked out from other published figures.",
 "Pole pairs the page calls it number of poles and but other wheels of the series show an odd 15 and so it must mean pairs is doubtful.",
 "Outer diameter measured from a drawing.",
 "Axle size measured from a drawing.",
@@ -29446,7 +29664,7 @@
 "Picture is of the series.",
 "Tolerance 7 percent: winding resistance."
 ],
-"fame": 13
+"fame": 43
 },
 {
 "id": "3x_motion_6_5in_5nm",
@@ -29508,8 +29726,10 @@
 }
 ],
 "flags": [
+"back_emf_basis_by_elimination",
 "basis_not_stated:Kt_Nm_A",
 "basis_not_stated:R_ll_mohm",
+"derived:KV",
 "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
 "from_drawing:OD_mm",
 "from_drawing:axle_mm",
@@ -29551,6 +29771,12 @@
 "kind": "drawing",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-deep_20261225"
+},
+{
+"url": "https://3xmotion.com/product/showproduct.php?lang=en&id=903",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -29571,24 +29797,39 @@
 "load_kg": 0,
 "mass_kg": 0,
 "R_ll_mohm": 0,
-"L_ll_uH": 0
+"L_ll_uH": 0,
+"KV": 2
 },
 "drops": [
-"claude_n_zz-deep_20261225"
+"claude_n_zz-deep_20261225",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
+"KV": 12.41,
+"filled_by": {
+"KV": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"km_ways": {
+"v": {
+"kv": 1.577
+}
+},
 "derived": {
+"km_agree": 0,
+"km_off": 0,
+"Km": 1.577,
+"Km_from": "KV",
+"heat_10Nm_W": 40.2,
+"Km_per_kg": 0.563,
 "Nm_per_kg": 3.57,
 "push_N": 118,
-"n_fields": 19
+"n_fields": 20
 },
 "rank": 3,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"motor constant"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -29604,14 +29845,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -29622,8 +29862,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: motor constant."
+"state": "done",
+"note": "Motor constant, weight, voltage and heat path all on file."
 },
 {
 "k": "checked",
@@ -29633,8 +29873,10 @@
 }
 ],
 "doubts": [
+"Back emf basis by elimination.",
 "Basis not stated: torque constant.",
 "The source does not say whether the resistance is per phase or between two wires.",
+"Speed per volt (KV) worked out from other published figures.",
 "Pole pairs the page calls it number of poles and but other wheels of the series show an odd 15 and so it must mean pairs is doubtful.",
 "Outer diameter measured from a drawing.",
 "Axle size measured from a drawing.",
@@ -29643,7 +29885,7 @@
 "Picture is of the series.",
 "Tolerance 7 percent: winding resistance."
 ],
-"fame": 10
+"fame": 40
 },
 {
 "id": "3x_motion_6_5in_8nm",
@@ -29705,8 +29947,10 @@
 }
 ],
 "flags": [
+"back_emf_basis_by_elimination",
 "basis_not_stated:Kt_Nm_A",
 "basis_not_stated:R_ll_mohm",
+"derived:KV",
 "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
 "from_drawing:OD_mm",
 "from_drawing:axle_mm",
@@ -29748,6 +29992,12 @@
 "kind": "drawing",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-deep_20261225"
+},
+{
+"url": "https://3xmotion.com/product/showproduct.php?lang=en&id=904",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -29768,24 +30018,39 @@
 "load_kg": 0,
 "mass_kg": 0,
 "R_ll_mohm": 0,
-"L_ll_uH": 0
+"L_ll_uH": 0,
+"KV": 2
 },
 "drops": [
-"claude_n_zz-deep_20261225"
+"claude_n_zz-deep_20261225",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
+"KV": 12.41,
+"filled_by": {
+"KV": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"km_ways": {
+"v": {
+"kv": 1.605
+}
+},
 "derived": {
+"km_agree": 0,
+"km_off": 0,
+"Km": 1.605,
+"Km_from": "KV",
+"heat_10Nm_W": 38.8,
+"Km_per_kg": 0.501,
 "Nm_per_kg": 6.25,
 "push_N": 235,
-"n_fields": 19
+"n_fields": 20
 },
 "rank": 3,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"motor constant"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -29801,14 +30066,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -29819,8 +30083,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: motor constant."
+"state": "done",
+"note": "Motor constant, weight, voltage and heat path all on file."
 },
 {
 "k": "checked",
@@ -29830,8 +30094,10 @@
 }
 ],
 "doubts": [
+"Back emf basis by elimination.",
 "Basis not stated: torque constant.",
 "The source does not say whether the resistance is per phase or between two wires.",
+"Speed per volt (KV) worked out from other published figures.",
 "Pole pairs the page calls it number of poles and but other wheels of the series show an odd 15 and so it must mean pairs is doubtful.",
 "Outer diameter measured from a drawing.",
 "Axle size measured from a drawing.",
@@ -29840,7 +30106,7 @@
 "Picture is of the series.",
 "Tolerance 7 percent: winding resistance."
 ],
-"fame": 13
+"fame": 43
 },
 {
 "id": "3x_motion_8in_25nm",
@@ -29898,8 +30164,10 @@
 }
 ],
 "flags": [
+"back_emf_basis_by_elimination",
 "basis_not_stated:Kt_Nm_A",
 "basis_not_stated:R_ll_mohm",
+"derived:KV",
 "doubt:axle small print in the drawing",
 "doubt:pole_pairs the page calls it number of poles, but other wheels of the series show an odd 15, so it must mean pairs",
 "from_drawing:OD_mm",
@@ -29942,6 +30210,12 @@
 "kind": "drawing",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-deep_20261225"
+},
+{
+"url": "https://3xmotion.com/product/showproduct.php?lang=en&id=906",
+"kind": "product",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -29962,24 +30236,39 @@
 "load_kg": 0,
 "mass_kg": 0,
 "R_ll_mohm": 0,
-"L_ll_uH": 0
+"L_ll_uH": 0,
+"KV": 2
 },
 "drops": [
-"claude_n_zz-deep_20261225"
+"claude_n_zz-deep_20261225",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
+"KV": 8.62,
+"filled_by": {
+"KV": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"km_ways": {
+"v": {
+"kv": 2.252
+}
+},
 "derived": {
+"km_agree": 0,
+"km_off": 0,
+"Km": 2.252,
+"Km_from": "KV",
+"heat_10Nm_W": 19.7,
+"Km_per_kg": 0.282,
 "Nm_per_kg": 6.25,
 "push_N": 500,
-"n_fields": 19
+"n_fields": 20
 },
 "rank": 3,
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"motor constant"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -29995,14 +30284,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -30013,8 +30301,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: motor constant."
+"state": "done",
+"note": "Motor constant, weight, voltage and heat path all on file."
 },
 {
 "k": "checked",
@@ -30024,8 +30312,10 @@
 }
 ],
 "doubts": [
+"Back emf basis by elimination.",
 "Basis not stated: torque constant.",
 "The source does not say whether the resistance is per phase or between two wires.",
+"Speed per volt (KV) worked out from other published figures.",
 "Axle is doubtful: small print in the drawing.",
 "Pole pairs the page calls it number of poles and but other wheels of the series show an odd 15 and so it must mean pairs is doubtful.",
 "Outer diameter measured from a drawing.",
@@ -30035,7 +30325,7 @@
 "Picture is of the series.",
 "Tolerance 7 percent: winding resistance."
 ],
-"fame": 17
+"fame": 47
 },
 {
 "id": "abm_tdh230",
@@ -39418,7 +39708,9 @@
 "basis_not_stated:R_ll_mohm",
 "efficiency_pct is the published peak",
 "from_search_excerpt",
-"rated_is_continuous_stall"
+"page_opened_2026-12-26: Kt, resistance and voltage on file match the maker's page",
+"rated_is_continuous_stall",
+"the maker's drive table heads the stall currents 'ARMS'; the torque constant is still read per DC amp, because it equals the printed voltage constant and gives the printed motor constant"
 ],
 "price_route": "rfq",
 "notes": "A gearless robot wheel of 140 mm with a solid tire, from an American motor maker. It holds 9 N·m at standstill and 24 N·m at most.",
@@ -39447,6 +39739,12 @@
 "accessed": "2026-12-26",
 "note": "Speed / Torque Curves picture for the MPW140H, one chart for both windings",
 "drop": "claude_n_zzzzzz-ts-servos-hubs_20261226"
+},
+{
+"url": "https://electrocraft.com/products/wheel-drives/mpw140-h/",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -39461,12 +39759,14 @@
 "rpm_rated": 0,
 "load_kg": 0,
 "L_ll_uH": 0,
-"efficiency_pct": 0
+"efficiency_pct": 0,
+"mass_kg": 2
 },
 "efficiency_pct": 80.0,
 "drops": [
 "claude_n_zz-deep_20261225",
-"claude_n_zzzzzz-ts-servos-hubs_20261226"
+"claude_n_zzzzzz-ts-servos-hubs_20261226",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "ts_curve": [
@@ -39523,9 +39823,58 @@
 "url": "https://electrocraft.com/products/wheel-drives/mpw140-h/"
 }
 ],
+"mass_kg": 4.5,
+"filled_by": {
+"mass_kg": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"Kt_basis": "dc",
+"specs_extra": [
+{
+"key": "rotor_inertia",
+"value": 0.00615,
+"unit": "kg·m²",
+"basis": "printed as 61500 g-cm² (336 oz-in²); gearless wheel, the page does not say whether the tire is included",
+"src": 2
+},
+{
+"key": "back_emf_constant",
+"value": 107,
+"unit": "V per 1000 rpm",
+"basis": "as printed; in SI units it equals the printed torque constant",
+"src": 2
+},
+{
+"key": "motor_constant_Km",
+"value": 1.26,
+"unit": "N·m/√W",
+"basis": "as printed",
+"src": 2
+},
+{
+"key": "mechanical_time_constant",
+"value": 3.9,
+"unit": "ms",
+"basis": "as printed; equals inertia over the square of the printed motor constant",
+"src": 2
+}
+],
+"km_ways": {
+"v": {
+"kt": 1.265
+}
+},
 "derived": {
+"km_agree": 0,
+"km_off": 0,
+"Km": 1.265,
+"Km_from": "torque constant",
+"heat_10Nm_W": 62.5,
+"Km_per_kg": 0.281,
+"J": 0.00615,
+"KmJ": 260.3,
+"Nm_per_kg": 5.33,
 "push_N": 343,
-"n_fields": 13,
+"n_fields": 14,
 "n_curves": 2
 },
 "rank": 3,
@@ -39541,7 +39890,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -39559,7 +39908,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: motor constant, weight, heat path."
+"note": "Not published: heat path."
 },
 {
 "k": "checked",
@@ -39574,9 +39923,11 @@
 "The source does not say whether the resistance is per phase or between two wires.",
 "Forward efficiency is the published peak.",
 "The seller's figures were read in search results; the page itself could not be opened.",
-"Rated is continuous stall."
+"Page opened 2026-12-26:  Kt, resistance and voltage on file match the maker's page.",
+"Rated is continuous stall.",
+"The maker's drive table heads the stall currents 'ARMS'."
 ],
-"fame": -26
+"fame": 4
 },
 {
 "id": "electrocraft_mpw140h_48v",
@@ -39598,7 +39949,9 @@
 "doubt:T_rated_Nm published for the 24 V version",
 "efficiency_pct is the published peak",
 "from_search_excerpt",
-"rated_is_continuous_stall"
+"page_opened_2026-12-26: Kt, resistance and voltage on file match the maker's page",
+"rated_is_continuous_stall",
+"the maker's drive table heads the stall currents 'ARMS'; the torque constant is still read per DC amp, because it equals the printed voltage constant and gives the printed motor constant"
 ],
 "price_route": "rfq",
 "notes": "A gearless robot wheel of 140 mm with a solid tire, from an American motor maker. It holds 9 N·m at standstill and 24 N·m at most.",
@@ -39626,6 +39979,12 @@
 "accessed": "2026-12-26",
 "note": "Speed / Torque Curves picture for the MPW140H, one chart for both windings",
 "drop": "claude_n_zzzzzz-ts-servos-hubs_20261226"
+},
+{
+"url": "https://electrocraft.com/products/wheel-drives/mpw140-h/",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -39640,13 +39999,15 @@
 "rpm_rated": 0,
 "load_kg": 0,
 "L_ll_uH": 0,
-"efficiency_pct": 0
+"efficiency_pct": 0,
+"mass_kg": 2
 },
 "L_ll_uH": 6860.0,
 "efficiency_pct": 80.0,
 "drops": [
 "claude_n_zz-deep_20261225",
-"claude_n_zzzzzz-ts-servos-hubs_20261226"
+"claude_n_zzzzzz-ts-servos-hubs_20261226",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "ts_curve": [
@@ -39703,9 +40064,58 @@
 "url": "https://electrocraft.com/products/wheel-drives/mpw140-h/"
 }
 ],
+"mass_kg": 4.5,
+"filled_by": {
+"mass_kg": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"Kt_basis": "dc",
+"specs_extra": [
+{
+"key": "rotor_inertia",
+"value": 0.00615,
+"unit": "kg·m²",
+"basis": "printed as 61500 g-cm² (336 oz-in²); gearless wheel, the page does not say whether the tire is included",
+"src": 2
+},
+{
+"key": "back_emf_constant",
+"value": 213,
+"unit": "V per 1000 rpm",
+"basis": "as printed; in SI units it equals the printed torque constant",
+"src": 2
+},
+{
+"key": "motor_constant_Km",
+"value": 1.3,
+"unit": "N·m/√W",
+"basis": "as printed",
+"src": 2
+},
+{
+"key": "mechanical_time_constant",
+"value": 3.9,
+"unit": "ms",
+"basis": "as printed; equals inertia over the square of the printed motor constant",
+"src": 2
+}
+],
+"km_ways": {
+"v": {
+"kt": 1.298
+}
+},
 "derived": {
+"km_agree": 0,
+"km_off": 0,
+"Km": 1.298,
+"Km_from": "torque constant",
+"heat_10Nm_W": 59.4,
+"Km_per_kg": 0.288,
+"J": 0.00615,
+"KmJ": 274.0,
+"Nm_per_kg": 5.33,
 "push_N": 343,
-"n_fields": 13,
+"n_fields": 14,
 "n_curves": 2
 },
 "rank": 3,
@@ -39721,7 +40131,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -39739,7 +40149,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: motor constant, weight, heat path."
+"note": "Not published: heat path."
 },
 {
 "k": "checked",
@@ -39755,9 +40165,11 @@
 "Rated torque is doubtful: published for the 24 V version.",
 "Forward efficiency is the published peak.",
 "The seller's figures were read in search results; the page itself could not be opened.",
-"Rated is continuous stall."
+"Page opened 2026-12-26:  Kt, resistance and voltage on file match the maker's page.",
+"Rated is continuous stall.",
+"The maker's drive table heads the stall currents 'ARMS'."
 ],
-"fame": -26
+"fame": 4
 },
 {
 "id": "eriksen_hp8",
@@ -42621,6 +43033,13 @@
 "unit": "V per 1000 rpm",
 "basis": "at the motor, before the gear",
 "src": 0
+},
+{
+"key": "rotor_inertia",
+"value": 2.9e-05,
+"unit": "kg·m²",
+"basis": "rotor only, at the motor shaft before the gear, no wheel or tire: printed as 0.29 kg.cm²",
+"src": 3
 }
 ],
 "notes": "A robot drive wheel whose maker publishes the winding: resistance, inductance and torque constant. The 9:1 planetary gear is in the wheel, the servo motor behind it. The torque constant is 0.107 N·m per amp at the motor, before the gear. It carries 800 N on the wheel.",
@@ -42642,6 +43061,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.fullingmotor.com/product/82_321",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -42668,7 +43093,8 @@
 "mass_with_tire": true,
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "Kt_Nm_A": 0.963,
@@ -42694,6 +43120,8 @@
 "Km_from": "torque constant",
 "heat_10Nm_W": 61.5,
 "Km_per_kg": 0.323,
+"J": 0.002349,
+"KmJ": 692.6,
 "Nm_per_kg": 4.1,
 "push_N": 216,
 "n_fields": 16
@@ -42720,7 +43148,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -42820,6 +43248,13 @@
 "unit": "V per 1000 rpm",
 "basis": "at the motor, before the gear",
 "src": 0
+},
+{
+"key": "rotor_inertia",
+"value": 3.9e-05,
+"unit": "kg·m²",
+"basis": "rotor only, at the motor shaft before the gear, no wheel or tire: printed as 0.39 kg.cm²",
+"src": 3
 }
 ],
 "notes": "A robot drive wheel whose maker publishes the winding: resistance, inductance and torque constant. The 9:1 planetary gear is in the wheel, the servo motor behind it. The torque constant is 0.107 N·m per amp at the motor, before the gear. It carries 800 N on the wheel.",
@@ -42841,6 +43276,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.fullingmotor.com/product/82_321",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -42867,7 +43308,8 @@
 "mass_with_tire": true,
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "Kt_Nm_A": 0.963,
@@ -42893,6 +43335,8 @@
 "Km_from": "torque constant",
 "heat_10Nm_W": 37.2,
 "Km_per_kg": 0.377,
+"J": 0.003159,
+"KmJ": 850.9,
 "Nm_per_kg": 7.45,
 "push_N": 432,
 "n_fields": 16
@@ -42919,7 +43363,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -43020,6 +43464,13 @@
 "unit": "V per 1000 rpm",
 "basis": "at the motor, before the gear",
 "src": 0
+},
+{
+"key": "rotor_inertia",
+"value": 0.000156,
+"unit": "kg·m²",
+"basis": "rotor only, at the motor shaft before the gear, no wheel or tire: printed as 1.56 kg.cm² (1.685 with brake)",
+"src": 3
 }
 ],
 "notes": "A robot drive wheel whose maker publishes the winding: resistance, inductance and torque constant. The 20:1 planetary gear is in the wheel, the servo motor behind it. The torque constant is 0.125 N·m per amp at the motor, before the gear. It carries 4500 N on the wheel.",
@@ -43041,6 +43492,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.fullingmotor.com/product/82_322",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -43067,7 +43524,8 @@
 "mass_with_tire": true,
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "Kt_Nm_A": 2.5,
@@ -43093,6 +43551,8 @@
 "Km_from": "torque constant",
 "heat_10Nm_W": 1.7,
 "Km_per_kg": 1.265,
+"J": 0.0624,
+"KmJ": 953.9,
 "Nm_per_kg": 22.08,
 "push_N": 1347,
 "n_fields": 16
@@ -43119,7 +43579,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -43221,6 +43681,13 @@
 "unit": "V per 1000 rpm",
 "basis": "at the motor, before the gear",
 "src": 0
+},
+{
+"key": "rotor_inertia",
+"value": 0.000156,
+"unit": "kg·m²",
+"basis": "rotor only, at the motor shaft before the gear, no wheel or tire: printed as 1.56 kg.cm² (1.685 with brake)",
+"src": 3
 }
 ],
 "notes": "A robot drive wheel whose maker publishes the winding: resistance, inductance and torque constant. The 28:1 planetary gear is in the wheel, the servo motor behind it. The torque constant is 0.133 N·m per amp at the motor, before the gear. It carries 4500 N on the wheel.",
@@ -43242,6 +43709,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.fullingmotor.com/product/82_322",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -43268,7 +43741,8 @@
 "mass_with_tire": true,
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "Kt_Nm_A": 3.724,
@@ -43292,6 +43766,8 @@
 "Km_from": "torque constant",
 "heat_10Nm_W": 0.9,
 "Km_per_kg": 1.751,
+"J": 0.1223,
+"KmJ": 933.3,
 "Nm_per_kg": 34.43,
 "push_N": 2100,
 "n_fields": 16
@@ -43318,7 +43794,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -43404,6 +43880,7 @@
 "flags": [
 "doubt:T_rated_Nm 32 A through the published motor constant and the 15:1 gear would give far more than 40 N·m, so 40 is probably what the gear stands",
 "doubt:rpm_rated power and torque give about 240 rpm",
+"kt_at_wheel_from_ratio",
 "motor_beside_wheel",
 "rpm_noload is the published maximum speed"
 ],
@@ -43421,6 +43898,13 @@
 "unit": "V rms per 1000 rpm",
 "basis": "at the motor, before the gear",
 "src": 0
+},
+{
+"key": "rotor_inertia",
+"value": 0.000334,
+"unit": "kg·m²",
+"basis": "rotor only, at the motor shaft before the gear, no wheel or tire: printed as 3.34x10^-4 kg.m²",
+"src": 3
 }
 ],
 "notes": "A robot drive wheel whose maker publishes the winding: resistance, inductance and torque constant. The 15:1 planetary gear is in the wheel, the servo motor behind it. The torque constant is 0.124 N·m per amp at the motor, before the gear. It carries 3000 N on the wheel.",
@@ -43442,6 +43926,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.fullingmotor.com/product/82_323",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -43459,25 +43949,49 @@
 "R_ll_mohm": 0,
 "L_ll_uH": 0,
 "pole_pairs": 0,
-"mass_kg": 0
+"mass_kg": 0,
+"Kt_Nm_A": 3
 },
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
+"Kt_Nm_A": 1.86,
+"filled_by": {
+"Kt_Nm_A": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"Kt_basis": "rms",
+"km_ways": {
+"v": {
+"kt": 8.118,
+"noload": 4.415
+},
+"off": [
+"kt",
+"noload"
+]
+},
 "derived": {
+"km_agree": 0,
+"km_off": 2,
+"Km": 8.118,
+"Km_from": "torque constant",
+"heat_10Nm_W": 1.5,
+"Km_per_kg": 0.706,
+"J": 0.07515,
+"KmJ": 876.9,
 "Nm_per_kg": 8.61,
 "push_N": 1100,
-"n_fields": 15
+"n_fields": 16
 },
 "rank": 3,
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"motor constant",
 "heat path"
 ],
 "checked": true,
@@ -43495,7 +44009,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -43513,7 +44027,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: motor constant, heat path."
+"note": "Not published: heat path."
 },
 {
 "k": "checked",
@@ -43525,11 +44039,12 @@
 "doubts": [
 "Rated torque is doubtful.",
 "Rated speed is doubtful: power and torque give about 240 rpm.",
+"The torque constant is the motor's, multiplied by the gear ratio.",
 "The gears sit inside the wheel, but the motor sticks out beside it.",
 "No-load speed is the published maximum speed."
 ],
 "work_notes": null,
-"fame": 20,
+"fame": 50,
 "co": "Fulling Motor"
 },
 {
@@ -43595,6 +44110,13 @@
 "unit": "V rms per 1000 rpm",
 "basis": "at the motor, before the gear",
 "src": 0
+},
+{
+"key": "rotor_inertia",
+"value": 0.000197,
+"unit": "kg·m²",
+"basis": "rotor only, at the motor shaft before the gear, no wheel or tire: printed as 1.97x10^-4 kg.m²",
+"src": 3
 }
 ],
 "notes": "A robot drive wheel whose maker publishes the winding: resistance, inductance and torque constant. The 9:1 planetary gear is in the wheel, the servo motor behind it. The torque constant is 0.153 N·m per amp at the motor, before the gear. It carries 3000 N on the wheel.",
@@ -43616,6 +44138,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.fullingmotor.com/product/82_323",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -43639,7 +44167,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "Kt_Nm_A": 1.377,
@@ -43665,6 +44194,8 @@
 "Km_from": "torque constant",
 "heat_10Nm_W": 7.9,
 "Km_per_kg": 0.711,
+"J": 0.01596,
+"KmJ": 792.0,
 "Nm_per_kg": 13.2,
 "push_N": 800,
 "n_fields": 16
@@ -43691,7 +44222,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -43773,6 +44304,13 @@
 "unit": "N·m",
 "basis": "at 6 A, 18.5 cm lever on a kitchen scale, simulator builder",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 0.00701,
+"unit": "kg·m²",
+"basis": "ODrive's teardown: 1516 g rotor weighed with its cover, rim and tire, times the square of the 68 mm mean radius the tester marked on a drawing; worked out, not measured by spinning",
+"src": 4
 }
 ],
 "notes": "The ordinary hoverboard wheel, taken apart and measured by ODrive: 27 slots, 30 magnets, a clean sine back-EMF. Hoverboard wheels come from many factories, so expect other samples to differ.",
@@ -43819,6 +44357,12 @@
 "kind": "forum",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-deep_20261225"
+},
+{
+"url": "https://discourse.odriverobotics.com/t/project-hoverarm/441",
+"kind": "review",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -43838,7 +44382,8 @@
 ],
 "drops": [
 "claude_n_hub-performance_20261223",
-"claude_n_zz-deep_20261225"
+"claude_n_zz-deep_20261225",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "mount": "unknown",
@@ -43854,6 +44399,8 @@
 "Km_from": "KV",
 "heat_10Nm_W": 95.2,
 "Km_per_kg": 0.326,
+"J": 0.00701,
+"KmJ": 149.8,
 "n_fields": 8
 },
 "rank": 3,
@@ -43892,7 +44439,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -47524,6 +48071,7 @@
 "flags": [
 "Kt_basis not stated",
 "T_peak_Nm is the stall torque",
+"derived:KV",
 "doubt:efficiency_pct the maker's page says 88.6 %, its brochure 86 %",
 "from_drawing:width_mm",
 "mass_kg includes the brake",
@@ -47548,6 +48096,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.ketterer.de/media/bldc-radnabenmotoren-fahrerlose-transportfahrzeuge-broschuere.pdf",
+"kind": "catalog",
+"accessed": "2026-12-25",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -47567,7 +48121,8 @@
 "L_ll_uH": 0,
 "pole_pairs": 0,
 "efficiency_pct": 0,
-"mass_kg": 0
+"mass_kg": 0,
+"KV": 3
 },
 "seller_role": "maker",
 "specs_extra": [
@@ -47581,20 +48136,35 @@
 ],
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
+"KV": 20.31,
+"filled_by": {
+"KV": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"km_ways": {
+"v": {
+"kv": 0.5832
+}
+},
 "derived": {
+"km_agree": 0,
+"km_off": 0,
+"Km": 0.583,
+"Km_from": "KV",
+"heat_10Nm_W": 294.0,
+"Km_per_kg": 0.13,
 "Nm_per_kg": 1.2,
 "push_N": 64,
-"n_fields": 17
+"n_fields": 18
 },
 "rank": 3,
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"motor constant",
 "heat path"
 ],
 "checked": true,
@@ -47619,7 +48189,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -47637,7 +48207,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: motor constant, heat path."
+"note": "Not published: heat path."
 },
 {
 "k": "checked",
@@ -47649,13 +48219,14 @@
 "doubts": [
 "Kt basis not stated.",
 "Peak torque is the stall torque.",
+"Speed per volt (KV) worked out from other published figures.",
 "Forward efficiency is doubtful: the maker's page says 88.6 %, its brochure 86 %.",
 "Width measured from a drawing.",
 "Mass includes the brake.",
 "Published speed per volt (KV) left out:  it does not fit the no-load speed."
 ],
 "work_notes": null,
-"fame": 7
+"fame": 37
 },
 {
 "vendor": "Ketterer",
@@ -55963,6 +56534,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD07530-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -55983,7 +56560,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "pole_pairs": 10.0,
@@ -55997,9 +56575,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.43e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 24.3 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.003361,
 "Nm_per_kg": 8.61,
 "push_N": 390,
 "n_fields": 13
@@ -56027,7 +56613,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -56133,6 +56719,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD07530-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -56153,7 +56745,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "pole_pairs": 10.0,
@@ -56167,9 +56760,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.36e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 23.6 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.005633,
 "Nm_per_kg": 11.31,
 "push_N": 513,
 "n_fields": 13
@@ -56197,7 +56798,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -56303,6 +56904,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD07530-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -56323,7 +56930,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "pole_pairs": 10.0,
@@ -56337,9 +56945,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.3e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 23.0 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.009798,
 "Nm_per_kg": 15.11,
 "push_N": 685,
 "n_fields": 13
@@ -56367,7 +56983,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -56473,6 +57089,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD07530-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -56493,7 +57115,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "pole_pairs": 10.0,
@@ -56507,9 +57130,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.28e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 22.8 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.01497,
 "Nm_per_kg": 15.46,
 "push_N": 701,
 "n_fields": 13
@@ -56537,7 +57168,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -56644,6 +57275,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD10030-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -56665,7 +57302,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "motor_OD_mm": 62.0,
@@ -56681,9 +57319,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.65e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 26.5 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.003665,
 "Nm_per_kg": 8.61,
 "push_N": 293,
 "n_fields": 14
@@ -56711,7 +57357,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -56819,6 +57465,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD10030-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -56840,7 +57492,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "motor_OD_mm": 62.0,
@@ -56856,9 +57509,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.49e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 24.9 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.005944,
 "Nm_per_kg": 11.31,
 "push_N": 385,
 "n_fields": 14
@@ -56886,7 +57547,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -56994,6 +57655,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD10030-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -57015,7 +57682,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "motor_OD_mm": 62.0,
@@ -57031,9 +57699,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.38e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 23.8 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.01014,
 "Nm_per_kg": 15.11,
 "push_N": 514,
 "n_fields": 14
@@ -57061,7 +57737,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -57169,6 +57845,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD10030-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -57190,7 +57872,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "motor_OD_mm": 62.0,
@@ -57206,9 +57889,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.33e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 23.3 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.01529,
 "Nm_per_kg": 15.46,
 "push_N": 526,
 "n_fields": 14
@@ -57236,7 +57927,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -57343,6 +58034,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD12530-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -57363,7 +58060,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "pole_pairs": 10.0,
@@ -57377,9 +58075,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 3.04e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 30.4 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.004204,
 "Nm_per_kg": 8.61,
 "push_N": 234,
 "n_fields": 13
@@ -57407,7 +58113,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -57513,6 +58219,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD12530-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -57533,7 +58245,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "pole_pairs": 10.0,
@@ -57547,9 +58260,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.71e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 27.1 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.006469,
 "Nm_per_kg": 11.31,
 "push_N": 308,
 "n_fields": 13
@@ -57577,7 +58298,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -57683,6 +58404,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD12530-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -57703,7 +58430,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "pole_pairs": 10.0,
@@ -57717,9 +58445,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.5e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 25.0 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.01065,
 "Nm_per_kg": 15.11,
 "push_N": 411,
 "n_fields": 13
@@ -57747,7 +58483,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -57853,6 +58589,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD12530-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -57873,7 +58615,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "pole_pairs": 10.0,
@@ -57887,9 +58630,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.41e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 24.1 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.01582,
 "Nm_per_kg": 15.46,
 "push_N": 420,
 "n_fields": 13
@@ -57917,7 +58668,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -58023,6 +58774,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD14030-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -58043,7 +58800,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "pole_pairs": 10.0,
@@ -58057,9 +58815,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 3.41e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 34.1 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.004716,
 "Nm_per_kg": 8.61,
 "push_N": 209,
 "n_fields": 13
@@ -58087,7 +58853,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -58193,6 +58959,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD14030-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -58213,7 +58985,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "pole_pairs": 10.0,
@@ -58227,9 +59000,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.93e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 29.3 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.006994,
 "Nm_per_kg": 11.31,
 "push_N": 275,
 "n_fields": 13
@@ -58257,7 +59038,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -58363,6 +59144,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD14030-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -58383,7 +59170,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "pole_pairs": 10.0,
@@ -58397,9 +59185,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.62e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 26.2 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.01116,
 "Nm_per_kg": 15.11,
 "push_N": 367,
 "n_fields": 13
@@ -58427,7 +59223,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -58533,6 +59329,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD14030-42xx-50-E4.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -58553,7 +59355,8 @@
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "pole_pairs": 10.0,
@@ -58567,9 +59370,17 @@
 "unit": "rpm",
 "basis": "at the motor, before the gear",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 2.49e-05,
+"unit": "kg·m²",
+"basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 24.9 x 10^-6 kg m²",
+"src": 4
 }
 ],
 "derived": {
+"J_drive": 0.01634,
 "Nm_per_kg": 15.46,
 "push_N": 375,
 "n_fields": 13
@@ -58597,7 +59408,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -58666,6 +59477,8 @@
 }
 ],
 "flags": [
+"derived:KV",
+"kv_at_wheel_from_ratio",
 "motor_beside_wheel",
 "picture shows the range",
 "winding data from the data sheet of the motor alone"
@@ -58689,6 +59502,18 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/BLDC_IP/APBA60/APBA60L048030-E.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/WD14050/WD14050-56xx-60C.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -58704,12 +59529,14 @@
 "I_peak_A": 2,
 "R_ll_mohm": 2,
 "L_ll_uH": 2,
-"pole_pairs": 2
+"pole_pairs": 2,
+"KV": 3
 },
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "I_rated_A": 12.0,
@@ -58718,7 +59545,8 @@
 "I_peak_A": "claude_n_zzz-makers_20261225b",
 "R_ll_mohm": "claude_n_zzz-makers_20261225b",
 "L_ll_uH": "claude_n_zzz-makers_20261225b",
-"pole_pairs": "claude_n_zzz-makers_20261225b"
+"pole_pairs": "claude_n_zzz-makers_20261225b",
+"KV": "claude_n_zzzzzzz-ki-hub_20261226"
 },
 "I_peak_A": 36.0,
 "R_ll_mohm": 250.0,
@@ -58745,18 +59573,44 @@
 "unit": "N·m",
 "basis": "at the motor, before the gear",
 "src": 2
+},
+{
+"key": "rotor_inertia",
+"value": 4.3e-05,
+"unit": "kg·m²",
+"basis": "motor rotor only, at the motor shaft before the gear, no wheel or tire",
+"src": 3
+},
+{
+"key": "wheel_and_gear_inertia_motor_side",
+"value": 5.8e-05,
+"unit": "kg·m²",
+"basis": "wheel with tire and gear, seen at the gear input: printed as 'Inertia' in the wheel drive table",
+"src": 4
 }
 ],
+"KV": 9.417,
+"km_ways": {
+"v": {
+"kv": 2.028
+}
+},
 "derived": {
+"km_agree": 0,
+"km_off": 0,
+"Km": 2.028,
+"Km_from": "KV",
+"heat_10Nm_W": 24.3,
+"J": 0.005053,
+"KmJ": 814.1,
 "push_N": 554,
-"n_fields": 13
+"n_fields": 14
 },
 "rank": 3,
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"motor constant",
 "weight",
 "heat path"
 ],
@@ -58775,7 +59629,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -58793,7 +59647,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: motor constant, weight, heat path."
+"note": "Not published: weight, heat path."
 },
 {
 "k": "checked",
@@ -58803,12 +59657,14 @@
 }
 ],
 "doubts": [
+"Speed per volt (KV) worked out from other published figures.",
+"Kv at wheel from ratio.",
 "The gears sit inside the wheel, but the motor sticks out beside it.",
 "Picture shows the range.",
 "Winding data from the data sheet of the motor alone."
 ],
 "work_notes": null,
-"fame": 44,
+"fame": 74,
 "co": "Nanotec"
 },
 {
@@ -58845,6 +59701,8 @@
 }
 ],
 "flags": [
+"derived:KV",
+"kv_at_wheel_from_ratio",
 "motor_beside_wheel",
 "picture shows the range"
 ],
@@ -58861,6 +59719,18 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/Plug_Drive/PD4-EB59/PD4-EB59CD-E-65-1.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/WD16050/WD16050-56xx-23E.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -58871,16 +59741,46 @@
 "P_rated_W": 0,
 "T_rated_Nm": 0,
 "T_peak_Nm": 0,
-"load_kg": 0
+"load_kg": 0,
+"KV": 2
 },
 "seller_role": "maker",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
+"KV": 4.68,
+"filled_by": {
+"KV": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"specs_extra": [
+{
+"key": "rotor_inertia",
+"value": 1.73e-05,
+"unit": "kg·m²",
+"basis": "motor rotor only, at the motor shaft before the gear, no wheel or tire",
+"src": 2
+},
+{
+"key": "wheel_and_gear_inertia_motor_side",
+"value": 2.2e-05,
+"unit": "kg·m²",
+"basis": "wheel with tire and gear, seen at the gear input: printed as 'Inertia' in the wheel drive table",
+"src": 3
+},
+{
+"key": "motor_torque_constant",
+"value": 0.1,
+"unit": "N·m/A",
+"basis": "at the motor, before the gear; kind of amp not stated",
+"src": 2
+}
+],
 "derived": {
+"J": 0.006941,
 "push_N": 424,
-"n_fields": 8
+"n_fields": 9
 },
 "rank": 3,
 "tier": "T5",
@@ -58906,7 +59806,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -58934,6 +59834,8 @@
 }
 ],
 "doubts": [
+"Speed per volt (KV) worked out from other published figures.",
+"Kv at wheel from ratio.",
 "The gears sit inside the wheel, but the motor sticks out beside it.",
 "Picture shows the range."
 ],
@@ -58976,6 +59878,9 @@
 }
 ],
 "flags": [
+"derived:KV",
+"kt_at_wheel_from_ratio",
+"kv_at_wheel_from_ratio",
 "motor_beside_wheel",
 "picture shows the range",
 "winding data from the data sheet of the motor alone"
@@ -58999,6 +59904,18 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/BLDC/DFA90/DFA90L048017-E.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/WD20050/WD20050-56xx-95G.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -59014,12 +59931,15 @@
 "I_peak_A": 2,
 "R_ll_mohm": 2,
 "L_ll_uH": 2,
-"pole_pairs": 2
+"pole_pairs": 2,
+"KV": 3,
+"Kt_Nm_A": 3
 },
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "I_rated_A": 4.3,
@@ -59028,7 +59948,9 @@
 "I_peak_A": "claude_n_zzz-makers_20261225b",
 "R_ll_mohm": "claude_n_zzz-makers_20261225b",
 "L_ll_uH": "claude_n_zzz-makers_20261225b",
-"pole_pairs": "claude_n_zzz-makers_20261225b"
+"pole_pairs": "claude_n_zzz-makers_20261225b",
+"KV": "claude_n_zzzzzzz-ki-hub_20261226",
+"Kt_Nm_A": "claude_n_zzzzzzz-ki-hub_20261226"
 },
 "I_peak_A": 13.0,
 "R_ll_mohm": 530.0,
@@ -59055,18 +59977,52 @@
 "unit": "N·m",
 "basis": "at the motor, before the gear",
 "src": 2
+},
+{
+"key": "rotor_inertia",
+"value": 0.0005,
+"unit": "kg·m²",
+"basis": "motor rotor only, at the motor shaft before the gear, no wheel or tire",
+"src": 3
+},
+{
+"key": "wheel_and_gear_inertia_motor_side",
+"value": 0.000106,
+"unit": "kg·m²",
+"basis": "wheel with tire and gear, seen at the gear input: printed as 'Inertia' in the wheel drive table; sheet of the 95G version, the present flange of the same 200 mm wheel",
+"src": 4
 }
 ],
+"KV": 3.844,
+"Kt_Nm_A": 2.493,
+"Kt_basis": "dc",
+"km_ways": {
+"v": {
+"kv": 3.413,
+"kt": 3.424
+},
+"agree": [
+"kv",
+"kt"
+],
+"ind": 1
+},
 "derived": {
+"km_agree": 2,
+"km_off": 0,
+"Km": 3.424,
+"Km_from": "torque constant",
+"heat_10Nm_W": 8.5,
+"J": 0.05875,
+"KmJ": 199.6,
 "push_N": 306,
-"n_fields": 13
+"n_fields": 15
 },
 "rank": 3,
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"motor constant",
 "weight",
 "heat path"
 ],
@@ -59085,7 +60041,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -59103,7 +60059,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: motor constant, weight, heat path."
+"note": "Not published: weight, heat path."
 },
 {
 "k": "checked",
@@ -59113,12 +60069,15 @@
 }
 ],
 "doubts": [
+"Speed per volt (KV) worked out from other published figures.",
+"The torque constant is the motor's, multiplied by the gear ratio.",
+"Kv at wheel from ratio.",
 "The gears sit inside the wheel, but the motor sticks out beside it.",
 "Picture shows the range.",
 "Winding data from the data sheet of the motor alone."
 ],
 "work_notes": null,
-"fame": 43,
+"fame": 73,
 "co": "Nanotec"
 },
 {
@@ -59156,6 +60115,9 @@
 }
 ],
 "flags": [
+"derived:KV",
+"kt_at_wheel_from_ratio",
+"kv_at_wheel_from_ratio",
 "motor_beside_wheel",
 "picture shows the range",
 "winding data from the data sheet of the motor alone"
@@ -59179,6 +60141,18 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-makers_20261225b"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/BLDC/DFA90/DFA90L048017-E.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+{
+"url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/WD20050/WD20050-56xx-95G.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -59194,12 +60168,15 @@
 "I_peak_A": 2,
 "R_ll_mohm": 2,
 "L_ll_uH": 2,
-"pole_pairs": 2
+"pole_pairs": 2,
+"KV": 3,
+"Kt_Nm_A": 3
 },
 "seller_role": "maker",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-makers_20261225b"
+"claude_n_zzz-makers_20261225b",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "I_rated_A": 4.3,
@@ -59208,7 +60185,9 @@
 "I_peak_A": "claude_n_zzz-makers_20261225b",
 "R_ll_mohm": "claude_n_zzz-makers_20261225b",
 "L_ll_uH": "claude_n_zzz-makers_20261225b",
-"pole_pairs": "claude_n_zzz-makers_20261225b"
+"pole_pairs": "claude_n_zzz-makers_20261225b",
+"KV": "claude_n_zzzzzzz-ki-hub_20261226",
+"Kt_Nm_A": "claude_n_zzzzzzz-ki-hub_20261226"
 },
 "I_peak_A": 13.0,
 "R_ll_mohm": 530.0,
@@ -59235,18 +60214,52 @@
 "unit": "N·m",
 "basis": "at the motor, before the gear",
 "src": 2
+},
+{
+"key": "rotor_inertia",
+"value": 0.0005,
+"unit": "kg·m²",
+"basis": "motor rotor only, at the motor shaft before the gear, no wheel or tire",
+"src": 3
+},
+{
+"key": "wheel_and_gear_inertia_motor_side",
+"value": 5.6e-05,
+"unit": "kg·m²",
+"basis": "wheel with tire and gear, seen at the gear input: printed as 'Inertia' in the wheel drive table; sheet of the 95G version, the present flange of the same 200 mm wheel",
+"src": 4
 }
 ],
+"KV": 2.686,
+"Kt_Nm_A": 3.567,
+"Kt_basis": "dc",
+"km_ways": {
+"v": {
+"kv": 4.884,
+"kt": 4.9
+},
+"agree": [
+"kv",
+"kt"
+],
+"ind": 1
+},
 "derived": {
+"km_agree": 2,
+"km_off": 0,
+"Km": 4.9,
+"Km_from": "torque constant",
+"heat_10Nm_W": 4.2,
+"J": 0.1203,
+"KmJ": 199.6,
 "push_N": 437,
-"n_fields": 13
+"n_fields": 15
 },
 "rank": 3,
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"motor constant",
 "weight",
 "heat path"
 ],
@@ -59265,7 +60278,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -59283,7 +60296,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: motor constant, weight, heat path."
+"note": "Not published: weight, heat path."
 },
 {
 "k": "checked",
@@ -59293,12 +60306,15 @@
 }
 ],
 "doubts": [
+"Speed per volt (KV) worked out from other published figures.",
+"The torque constant is the motor's, multiplied by the gear ratio.",
+"Kv at wheel from ratio.",
 "The gears sit inside the wheel, but the motor sticks out beside it.",
 "Picture shows the range.",
 "Winding data from the data sheet of the motor alone."
 ],
 "work_notes": null,
-"fame": 44,
+"fame": 74,
 "co": "Nanotec"
 },
 {
@@ -60865,6 +61881,8 @@
 ],
 "cooling": "air cooling; operating temperature -20 to 100 C; integrated KTY84-130 temperature sensor",
 "derived": {
+"Km_test": 2.382,
+"Km_test_how": "the maker's efficiency test: 47.8 N·m with 403 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 11.25,
 "push_N": 900,
 "n_fields": 14,
@@ -61341,6 +62359,12 @@
 "url": "https://ozo-electric.com/en/brushless-electric-motors/440864-electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.html",
 "kind": "product",
 "accessed": "2026-12-24",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+{
+"url": "https://ozo-electric.com/en/brushless-electric-motors/440864-electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.html",
+"kind": "product",
+"accessed": "2026-12-24",
 "drop": "gemini_n_spare_20261224_1242"
 }
 ],
@@ -61366,17 +62390,19 @@
 "price_usd": 0,
 "T_rated_Nm": 3,
 "rpm_rated": 3,
-"R_ll_mohm": 5,
-"L_ll_uH": 5
+"R_ll_mohm": 6,
+"L_ll_uH": 6
 },
 "flags": [
 "basis_not_stated:R_ll_mohm",
 "derived:KV",
 "doubt:P_rated_W product page says 600 W, datasheet says 200 W",
+"doubt:R_ll_mohm",
 "doubt:T_rated_Nm the test report marks 5.3 N·m at 5.7 A as the rated point; the datasheet rates the motor at 8 A",
 "price_converted_eur",
 "price_includes_vat",
-"sheet_and_bench_disagree: the sheet says 7.5 rpm/V, 280 rpm and 88 %, the page 4.17 rpm/V"
+"sheet_and_bench_disagree: the sheet says 7.5 rpm/V, 280 rpm and 88 %, the page 4.17 rpm/V",
+"winding_mismatch: the 2 ohm on the product page belongs to the slower 4.17 rpm/V winding, the speed constant to the faster one of the test, so no motor constant is worked out"
 ],
 "notes": "A polyurethane-tired 160 mm wheel motor for trolleys and logistics carts, with an axle end on each side and a temperature sensor inside. The bench run confirms 37 N·m at standstill, at 24 A from the battery, but it is well short of the datasheet elsewhere: best efficiency 56 % against 88 % claimed. The product page describes a slower winding with 2 ohm resistance.",
 "rpm_noload": 218.4,
@@ -61416,6 +62442,7 @@
 "claude_n_zz-hub-new_20261223",
 "claude_n_zz-hub-tests_20261224",
 "claude_n_zzzzzz-ts-servos-hubs_20261226",
+"claude_n_zzzzzzz-ki-hub_20261226",
 "gemini_n_spare_20261224_1242"
 ],
 "heat_path": null,
@@ -61578,18 +62605,9 @@
 "R_ll_mohm": 2000.0,
 "L_ll_uH": 5500.0,
 "cooling": "passive air cooling; integrated temperature sensor",
-"km_ways": {
-"v": {
-"kv": 1.137
-}
-},
 "derived": {
-"km_agree": 0,
-"km_off": 0,
-"Km": 1.137,
-"Km_from": "KV",
-"heat_10Nm_W": 77.4,
-"Km_per_kg": 0.203,
+"Km_test": 1.403,
+"Km_test_how": "the maker's efficiency test: 36.7 N·m with 684 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 6.61,
 "push_N": 462,
 "n_fields": 23,
@@ -61598,8 +62616,10 @@
 "rank": 3,
 "tier": "T5",
 "agree": [],
-"level": 2,
-"missing": [],
+"level": 1,
+"missing": [
+"motor constant"
+],
 "checked": true,
 "photos": [
 {
@@ -61629,7 +62649,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 6 sources."
+"note": "Found on 7 sources."
 },
 {
 "k": "datasheet",
@@ -61646,8 +62666,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "done",
-"note": "Motor constant, weight, voltage and heat path all on file."
+"state": "none",
+"note": "Not published: motor constant."
 },
 {
 "k": "checked",
@@ -61660,13 +62680,15 @@
 "The source does not say whether the resistance is per phase or between two wires.",
 "Speed per volt (KV) worked out from other published figures.",
 "Rated power is doubtful: product page says 600 W, datasheet says 200 W.",
+"Winding resistance is doubtful.",
 "Rated torque is doubtful: the test report marks 5.3 N·m at 5.7 A as the rated point; the datasheet rates the motor at 8 A.",
 "Price converted from another currency.",
 "The price includes sales tax.",
-"The data sheet and the bench test disagree: the sheet says 7.5 rpm/V, 280 rpm and 88 %, the page 4.17 rpm/V."
+"The data sheet and the bench test disagree: the sheet says 7.5 rpm/V, 280 rpm and 88 %, the page 4.17 rpm/V.",
+"Winding mismatch."
 ],
 "work_notes": null,
-"fame": 60,
+"fame": 30,
 "co": "OZO"
 },
 {
@@ -61990,6 +63012,8 @@
 ],
 "cooling": "passive air cooling; integrated temperature sensor",
 "derived": {
+"Km_test": 2.148,
+"Km_test_how": "the maker's efficiency test: 32.6 N·m with 231 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 6.52,
 "push_N": 450,
 "n_fields": 21,
@@ -62387,6 +63411,8 @@
 ],
 "cooling": "passive air cooling; integrated temperature sensor",
 "derived": {
+"Km_test": 2.148,
+"Km_test_how": "the maker's efficiency test: 32.6 N·m with 231 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 6.52,
 "push_N": 409,
 "n_fields": 21,
@@ -65753,6 +66779,8 @@
 }
 ],
 "derived": {
+"Km_test": 2.469,
+"Km_test_how": "the maker's efficiency test: 77.1 N·m with 975 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 7.95,
 "push_N": 857,
 "n_fields": 19,
@@ -66003,6 +67031,8 @@
 }
 ],
 "derived": {
+"Km_test": 1.134,
+"Km_test_how": "the maker's efficiency test: 16.9 N·m with 222 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 4.44,
 "push_N": 280,
 "n_fields": 12,
@@ -67154,6 +68184,8 @@
 }
 ],
 "derived": {
+"Km_test": 1.966,
+"Km_test_how": "the maker's efficiency test: 28.4 N·m with 208 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 12.25,
 "push_N": 558,
 "n_fields": 16,
@@ -67870,6 +68902,8 @@
 }
 ],
 "derived": {
+"Km_test": 1.966,
+"Km_test_how": "the maker's efficiency test: 28.4 N·m with 208 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "push_N": 500,
 "n_fields": 16,
 "n_curves": 1
@@ -68467,6 +69501,8 @@
 }
 ],
 "derived": {
+"Km_test": 1.565,
+"Km_test_how": "the maker's efficiency test: 21.3 N·m with 185 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 20.83,
 "push_N": 775,
 "n_fields": 17,
@@ -69081,6 +70117,8 @@
 }
 ],
 "derived": {
+"Km_test": 1.565,
+"Km_test_how": "the maker's efficiency test: 21.3 N·m with 185 W lost in all (iron, gear and driver included), so the winding is at least this good",
 "Nm_per_kg": 20.83,
 "push_N": 862,
 "n_fields": 17,
@@ -76470,6 +77508,13 @@
 "unit": "rpm",
 "basis": "maker's drawing",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 0.001,
+"unit": "kg·m²",
+"basis": "printed as 'Rotor Inertia(kg·m²)' on the maker's English site; outer rotor at the wheel, the page does not say whether the tire is included",
+"src": 5
 }
 ],
 "sources": [
@@ -76502,6 +77547,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-performance_20261223"
+},
+{
+"url": "https://www.robotmotor.com/zltech-4inch-24v-100w-50kg-encoder-wheel-hub-motor-for-robot-product/",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "images": [
@@ -76539,7 +77590,8 @@
 },
 "drops": [
 "claude_n_hub-makers_20261223",
-"claude_n_hub-performance_20261223"
+"claude_n_hub-performance_20261223",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "km_ways": {
@@ -76554,6 +77606,8 @@
 "Km_from": "KV",
 "heat_10Nm_W": 210.2,
 "Km_per_kg": 0.46,
+"J": 0.001,
+"KmJ": 475.8,
 "Nm_per_kg": 4.0,
 "push_N": 112,
 "n_fields": 19
@@ -76587,7 +77641,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 5 sources."
+"note": "Found on 6 sources."
 },
 {
 "k": "datasheet",
@@ -76685,6 +77739,13 @@
 "unit": "V/rpm",
 "basis": "as printed in the catalogue, +-10 %",
 "src": 0
+},
+{
+"key": "rotor_inertia",
+"value": 0.001,
+"unit": "kg·m²",
+"basis": "printed as 'Rotor Inertia(kg·m²)' on the maker's English site; outer rotor at the wheel, the page does not say whether the tire is included",
+"src": 3
 }
 ],
 "sources": [
@@ -76705,6 +77766,12 @@
 "kind": "drawing",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-makers_20261223"
+},
+{
+"url": "https://www.robotmotor.com/zltech-4inch-24v-100w-50kg-encoder-wheel-hub-motor-for-robot-product/",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "images": [
@@ -76742,7 +77809,8 @@
 "mass_kg": 0
 },
 "drops": [
-"claude_n_hub-makers_20261223"
+"claude_n_hub-makers_20261223",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "km_ways": {
@@ -76757,6 +77825,8 @@
 "Km_from": "KV",
 "heat_10Nm_W": 210.2,
 "Km_per_kg": 0.431,
+"J": 0.001,
+"KmJ": 475.8,
 "Nm_per_kg": 3.75,
 "push_N": 112,
 "n_fields": 20
@@ -76790,7 +77860,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -76900,6 +77970,13 @@
 "unit": "rpm",
 "basis": "maker's drawing",
 "src": 2
+},
+{
+"key": "rotor_inertia",
+"value": 0.0027,
+"unit": "kg·m²",
+"basis": "printed as 'Rotor Inertia(kg·m²)' on the maker's English site; outer rotor at the wheel, the page does not say whether the tire is included",
+"src": 4
 }
 ],
 "sources": [
@@ -76926,6 +78003,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-performance_20261223"
+},
+{
+"url": "https://www.robotmotor.com/zltech-4-5inch-24v-48v-150kg-rubber-wheel-hub-motor-for-agv-product/",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "images": [
@@ -76964,7 +78047,8 @@
 },
 "drops": [
 "claude_n_hub-makers_20261223",
-"claude_n_hub-performance_20261223"
+"claude_n_hub-performance_20261223",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "width_mm": 51.0,
@@ -76988,6 +78072,8 @@
 "Km_from": "KV",
 "heat_10Nm_W": 66.7,
 "Km_per_kg": 0.408,
+"J": 0.0027,
+"KmJ": 555.1,
 "Nm_per_kg": 5.0,
 "push_N": 234,
 "n_fields": 20
@@ -77021,7 +78107,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -77120,6 +78206,13 @@
 "unit": "V/rpm",
 "basis": "as printed in the catalogue, +-10 %",
 "src": 0
+},
+{
+"key": "rotor_inertia",
+"value": 0.0023,
+"unit": "kg·m²",
+"basis": "printed as 'Rotor Inertia(kg·m²)' on the maker's English site; outer rotor at the wheel, the page does not say whether the tire is included",
+"src": 3
 }
 ],
 "sources": [
@@ -77140,6 +78233,12 @@
 "kind": "drawing",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-makers_20261223"
+},
+{
+"url": "https://www.robotmotor.com/zltech-5inch-24v-bldc-hub-motor-with-encoder-for-wheelchair-product/",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "images": [
@@ -77172,7 +78271,8 @@
 "mass_kg": 0
 },
 "drops": [
-"claude_n_hub-makers_20261223"
+"claude_n_hub-makers_20261223",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "km_ways": {
@@ -77187,6 +78287,8 @@
 "Km_from": "KV",
 "heat_10Nm_W": 140.5,
 "Km_per_kg": 0.422,
+"J": 0.0023,
+"KmJ": 309.5,
 "Nm_per_kg": 4.5,
 "push_N": 138,
 "n_fields": 20
@@ -77213,7 +78315,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -77311,6 +78413,13 @@
 "unit": "V/rpm",
 "basis": "as printed in the catalogue, +-10 %",
 "src": 0
+},
+{
+"key": "rotor_inertia",
+"value": 0.0023,
+"unit": "kg·m²",
+"basis": "printed as 'Rotor Inertia(kg·m²)' on the maker's English site; outer rotor at the wheel, the page does not say whether the tire is included",
+"src": 3
 }
 ],
 "sources": [
@@ -77331,6 +78440,12 @@
 "kind": "drawing",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-makers_20261223"
+},
+{
+"url": "https://www.robotmotor.com/zltech-5inch-24v-bldc-hub-motor-with-encoder-for-wheelchair-product/",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "images": [
@@ -77367,7 +78482,8 @@
 "mass_kg": 0
 },
 "drops": [
-"claude_n_hub-makers_20261223"
+"claude_n_hub-makers_20261223",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "km_ways": {
@@ -77382,6 +78498,8 @@
 "Km_from": "KV",
 "heat_10Nm_W": 140.5,
 "Km_per_kg": 0.422,
+"J": 0.0023,
+"KmJ": 309.5,
 "Nm_per_kg": 4.5,
 "push_N": 138,
 "n_fields": 19
@@ -77415,7 +78533,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -77530,6 +78648,13 @@
 "unit": "rpm",
 "basis": "maker's drawing",
 "src": 3
+},
+{
+"key": "rotor_inertia",
+"value": 0.0023,
+"unit": "kg·m²",
+"basis": "printed as 'Rotor Inertia(kg·m²)' on the maker's English site; outer rotor at the wheel, the page does not say whether the tire is included",
+"src": 5
 }
 ],
 "sources": [
@@ -77562,6 +78687,12 @@
 "kind": "product",
 "accessed": "2026-12-23",
 "drop": "claude_n_hub-performance_20261223"
+},
+{
+"url": "https://www.robotmotor.com/zltech-5inch-24v-bldc-hub-motor-with-encoder-for-wheelchair-product/",
+"kind": "product",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "images": [
@@ -77604,7 +78735,8 @@
 },
 "drops": [
 "claude_n_hub-makers_20261223",
-"claude_n_hub-performance_20261223"
+"claude_n_hub-performance_20261223",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "km_ways": {
@@ -77619,6 +78751,8 @@
 "Km_from": "KV",
 "heat_10Nm_W": 140.5,
 "Km_per_kg": 0.433,
+"J": 0.0023,
+"KmJ": 309.5,
 "Nm_per_kg": 4.62,
 "push_N": 137,
 "n_fields": 19
@@ -77659,7 +78793,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 5 sources."
+"note": "Found on 6 sources."
 },
 {
 "k": "datasheet",
@@ -83019,7 +84153,8 @@
 ],
 "flags": [
 "I_rated_A is phase current",
-"doubt:width_mm 42.5 mm in the maker's catalogue, 44.5 mm at the shop"
+"doubt:width_mm 42.5 mm in the maker's catalogue, 44.5 mm at the shop",
+"kt_basis_from_flux: 1.5 x 14 pole pairs x 0.022 Wb = 0.462, so the constant is per A peak"
 ],
 "notes": "A small hub motor for balancing robots with the drive built in and CAN control. The maker states its resistance and inductance between two phases, so there is no guessing about the convention. It comes without a wheel or tire.",
 "motor_OD_mm": 68.0,
@@ -83056,6 +84191,12 @@
 "accessed": "2026-12-26",
 "note": "H6215 motor performance curve at 24 V, 120 rpm",
 "drop": "claude_n_zzzzzz-ts-servos-hubs_20261226"
+},
+{
+"url": "https://raw.githubusercontent.com/dmBots/dmBot/HEAD/2026-Damiao%20Technology-%20Selection%20Guide-2026-10-28.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-26",
+"drop": "claude_n_zzzzzzz-ki-hub_20261226"
 }
 ],
 "field_src": {
@@ -83073,11 +84214,14 @@
 "L_ll_uH": 0,
 "pole_pairs": 0,
 "mass_kg": 0,
-"price_usd": 1
+"price_usd": 1,
+"KV": 3,
+"Kt_Nm_A": 3
 },
 "drops": [
 "claude_n_zz-deep_20261225",
-"claude_n_zzzzzz-ts-servos-hubs_20261226"
+"claude_n_zzzzzz-ts-servos-hubs_20261226",
+"claude_n_zzzzzzz-ki-hub_20261226"
 ],
 "heat_path": null,
 "ts_curve": [
@@ -83165,9 +84309,53 @@
 "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/30/%E8%BE%BE%E5%A6%99%E7%A7%91%E6%8A%80DAMIAO%20-%202025%E5%B9%B4%E4%BA%A7%E5%93%81%E9%80%89%E5%9E%8B%E6%89%8B%E5%86%8C_20250630192546A441.pdf#page=23"
 }
 ],
+"KV": 17.9,
+"filled_by": {
+"KV": "claude_n_zzzzzzz-ki-hub_20261226",
+"Kt_Nm_A": "claude_n_zzzzzzz-ki-hub_20261226"
+},
+"Kt_Nm_A": 0.462,
+"Kt_basis": "peak",
+"specs_extra": [
+{
+"key": "rotor_inertia",
+"value": 0.00018,
+"unit": "kg·m²",
+"basis": "printed as 'Rotor Inertia' 1.80E-04 kg·m²; the motor is sold without a wheel or tire",
+"src": 3
+},
+{
+"key": "flux_linkage",
+"value": 0.022,
+"unit": "Wb",
+"basis": "as printed, 14 pole pairs",
+"src": 3
+}
+],
+"km_ways": {
+"v": {
+"kv": 0.3374,
+"kt": 0.3374
+},
+"agree": [
+"kv",
+"kt"
+],
+"ind": 1
+},
 "derived": {
+"km_agree": 2,
+"km_off": 0,
+"Km": 0.337,
+"Km_from": "torque constant",
+"heat_10Nm_W": 878.5,
+"Km_per_kg": 0.937,
+"Km_test": 0.295,
+"Km_test_how": "the maker's efficiency test: 1.55 N·m with 27.5 W lost in all (iron, gear and driver included), so the winding is at least this good",
+"J": 0.00018,
+"KmJ": 632.4,
 "Nm_per_kg": 5.56,
-"n_fields": 17,
+"n_fields": 19,
 "n_curves": 1
 },
 "rank": 2,
@@ -83192,7 +84380,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -83210,7 +84398,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: motor constant, heat path."
+"note": "Not published: heat path."
 },
 {
 "k": "checked",
@@ -83221,10 +84409,11 @@
 ],
 "doubts": [
 "Rated current is phase current.",
-"Width is doubtful: 42.5 mm in the maker's catalogue, 44.5 mm at the shop."
+"Width is doubtful: 42.5 mm in the maker's catalogue, 44.5 mm at the shop.",
+"Kt basis from flux:  1.5 x 14 pole pairs x 0.022 Wb = 0.462, so the constant is per A peak."
 ],
 "work_notes": null,
-"fame": 31,
+"fame": 61,
 "co": "DAMIAO"
 },
 {

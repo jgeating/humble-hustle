@@ -47,6 +47,20 @@ def lineage_links(acts):
     return out
 
 
+def needed_est(r, own):
+    """The estimates the page can show: only where the record has no own value (site budget: 8 MB before the page is usable)."""
+    return {k: e for k, e in (r.get("est") or {}).items() if own(r, k) is None}
+
+
+def own_actuator(r, k):
+    d = r.get("derived") or {}
+    return d.get("Km_motor_side" if k == "Km_motor" else k)
+
+
+def own_motor(r, k):
+    return r.get("Km") if k == "Km" else (r.get("derived") or {}).get(k)
+
+
 def write(explorer, meta, acts):
     os.makedirs(explorer, exist_ok=True)
     twins = {}
@@ -54,7 +68,7 @@ def write(explorer, meta, acts):
         for k in (p.get("a"), p.get("b")):
             twins.setdefault(k, []).append(p)
     slim = [{k: ({dk: dv for dk, dv in v.items() if dk not in UNUSED_DERIVED and dv is not None} if k == "derived" else v)
-             for k, v in r.items() if k not in DETAIL and k not in UNUSED and v not in (None, "", [], {})} for r in acts]
+             for k, v in r.items() if k not in DETAIL and k not in UNUSED and v not in (None, "", [], {})} for r in ({**a, "est": needed_est(a, own_actuator)} for a in acts)]
     m = {k: v for k, v in meta.items() if k not in META_LAZY}
     m["detail"] = {"dir": "actuators_detail", "shard": SHARD, "n": (len(acts) + SHARD - 1) // SHARD}
     _dump({"meta": m, "actuators": slim}, os.path.join(explorer, "actuators.json"))
@@ -89,7 +103,9 @@ def split_thumbs(explorer):
 def write_motors(explorer, meta_path, motors):
     """explorer/motors.json (chart and card fields, a list) + explorer/motors_detail/NNN.json (MOTOR_DETAIL keys of SHARD
     records each, by position, {"recs": [...]}); meta.json gains "detail_motors": {dir, shard, n}."""
-    slim = [{k: v for k, v in r.items() if k not in MOTOR_DETAIL and k not in UNUSED} for r in motors]
+    slim = [{k: ({dk: dv for dk, dv in v.items() if dk not in UNUSED_DERIVED and dv is not None} if k == "derived" else v)
+             for k, v in r.items() if k not in MOTOR_DETAIL and k not in UNUSED and v not in (None, "", [], {}) and not (k == "km_check" and not v.get("status"))}
+            for r in ({**m, "est": needed_est(m, own_motor)} for m in motors)]
     _dump(slim, os.path.join(explorer, "motors.json"))
     d = os.path.join(explorer, "motors_detail")
     shutil.rmtree(d, ignore_errors=True)

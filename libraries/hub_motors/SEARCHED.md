@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-16 drops · 9 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+17 drops · 9 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -10,7 +10,7 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 |---|---|---|---|---|---|---|---|---|
 | marketplaces | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 400 | 4 | 49 | no |
 | pictures | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 4 | 0 | 0 | no |
-| completeness | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| completeness | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 1 | 0 | no |
 | testers | searched | 4 | claude-subagent (claude-opus-5-6), gemini (spare compute) | 2026-12-25 | 91 | 9 | 3 | no |
 | self-balancing board and wheel hubs | searched | 4 | claude-subagent (claude-opus-5-6), gemini (spare compute) | 2026-12-24 | 77 | 10 | 18 | no |
 | measured scooter hubs | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 120 | 3 | 12 | no |
@@ -44,16 +44,19 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | alienrides.com | 429 | 2026-12-23 | 1 |
 | aliexpress.us | redirected to a login host | 2026-12-23 | 1 |
 | amps-tech.com | www.amps-tech.com: no answer on the general catalogue of 2026 (18 MB), the other files open | 2026-12-25 | 3 |
+| anaheimautomation.com | anaheimautomation.com: 403 | 2026-12-26 | 1 |
 | atomicev.co.nz | store data: 406 | 2026-12-24 | 1 |
 | automate.org | www.automate.org: 403 | 2026-12-25 | 1 |
+| bibusfrance.fr | www.bibusfrance.fr PDFs: 403 | 2026-12-26 | 1 |
 | cenex.co.uk | 403 | 2026-12-25 | 1 |
 | china.org.ru | china.org.ru: 403 | 2026-12-25 | 1 |
 | cluw.co.jp | 403 (HSM hub servo) | 2026-12-23 | 1 |
 | computer-automation.de | www.computer-automation.de: 403 | 2026-12-25 | 1 |
-| core.ac.uk | 403 (scooter hub motor thesis) | 2026-12-23 | 1 |
+| core.ac.uk | core.ac.uk: 403 | 2026-12-23, 2026-12-26 | 2 |
 | crossco.com | crossco.com: 403 | 2026-12-25 | 1 |
 | datasheets.globalspec.com | 403 | 2026-12-25 | 1 |
-| digikey.com | (Openwheel article): 403 | 2026-12-23, 2026-12-25 | 2 |
+| dfrobot.com | www.dfrobot.com: 401 | 2026-12-26 | 1 |
+| digikey.com | www.digikey.com: browser check | 2026-12-23, 2026-12-25, 2026-12-26 | 3 |
 | digitec.ch | 403 | 2026-12-23 | 1 |
 | directindustry.com | 403 (Ketterer, Honpine, Amer, Jiecang) | 2026-12-23 | 1 |
 | divapps.parker.com | divapps.parker.com: 403 (servo wheel catalogue) | 2026-12-23 | 1 |
@@ -69,7 +72,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | electric-skateboard.builders | 530 | 2026-12-23 | 1 |
 | electrocraft.com | 403 (MPW140H direct-drive hub, MPW86, MPW52) | 2026-12-23 | 1 |
 | elektroda.pl | no answer | 2026-12-25 | 1 |
-| emeia.sumitomodrive.com | emeia.sumitomodrive.com: 403 | 2026-12-25 | 1 |
+| emeia.sumitomodrive.com | emeia.sumitomodrive.com: 429 on two brochures after the first | 2026-12-25, 2026-12-26 | 2 |
 | en.developmentscout.com | no answer | 2026-12-23 | 1 |
 | endless-sphere.com | bot check on every page | 2026-12-25 | 1 |
 | ez-wheel.com | www.ez-wheel.com and www.idec.com: no SWD 150 page with figures yet | 2026-12-25 | 1 |
@@ -85,6 +88,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | hansbuch.dk | Fulling hub servo PDF: 404 | 2026-12-23, 2026-12-25 | 2 |
 | hiboy.com | www.hiboy.com: 403, browser check | 2026-12-23 | 1 |
 | howlingmoto.com | 403 | 2026-12-23 | 1 |
+| idec.com | www.idec.com, www.lafert.com, peiscooter.com: robots.txt 403 | 2026-12-26 | 1 |
 | imall.com | 403 | 2026-12-23 | 1 |
 | industrial-production.de | www.industrial-production.de: 403 | 2026-12-25 | 1 |
 | inmotionworld.com | inmotionworld.com: 403 | 2026-12-23 | 1 |
@@ -92,6 +96,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | joeybabcock.me | joeybabcock.me: 403 on pictures | 2026-12-25 | 1 |
 | kaabo.com | www.kaabo.com: 403 | 2026-12-25 | 1 |
 | kaabousa.com | kaabousa.com: 403, browser check | 2026-12-23 | 1 |
+| ketterer.de | www.ketterer.de and www.ketterer-drives.com: 403 | 2026-12-26 | 1 |
 | kinco.cn | kinco.cn: no answer or no valid certificate | 2026-12-23, 2026-12-25 | 2 |
 | kugooescooters.com | 403 | 2026-12-24 | 1 |
 | leadwheel.com | 403, the domain is for sale | 2026-12-23 | 1 |
@@ -107,8 +112,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | moen.nidec.com | moen.nidec.com: 404 on the LD AGV motor | 2026-12-25 | 1 |
 | monorim.store | 429 | 2026-12-25 | 1 |
 | monsterscooterparts.com | 429 on the hub motor collection (one product page read before) | 2026-12-23 | 1 |
-| moonsindustries.com | www.moonsindustries.com: robots.txt keeps the PDF data sheets closed | 2026-12-25, 2026-12-26 | 2 |
-| motioncontrolproducts.com | motioncontrolproducts.com: robots.txt keeps automated readers out of one of two catalogue copies | 2026-12-25 | 2 |
+| moonsindustries.com | www.moonsindustries.com: robots.txt answers 403 | 2026-12-25, 2026-12-26 | 3 |
+| motioncontrolproducts.com | motioncontrolproducts.com PDFs: 403 | 2026-12-25, 2026-12-26 | 3 |
 | mro.massey.ac.nz | no answer (skateboard hub thesis) | 2026-12-25 | 1 |
 | mwmotors.cz | 404 on the in-wheel motor test PDF | 2026-12-23 | 1 |
 | nami-usa.com | www.nami-usa.com: no answer | 2026-12-23 | 1 |
@@ -118,11 +123,12 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | not asked, refused before | not asked, refused before: dunkermotoren.com, electrocraft.com, maxongroup.com, directindustry.com, robotshop.com, aifitlab.com, switch-scie | 2026-12-25 | 3 |
 | not asked, refused earlier today | not asked, refused earlier today: ebikes.ca, spintend.com, monsterscooterparts.com | 2026-12-23 | 1 |
 | openelab.com | openelab.com: 403 | 2026-12-25 | 1 |
-| openelab.io | openelab.io: 403 | 2026-12-25 | 1 |
+| openelab.io | openelab.io: robots.txt shuts out ClaudeBot | 2026-12-25, 2026-12-26 | 2 |
 | parallax.com | www.parallax.com: 403 | 2026-12-25 | 1 |
 | parts.eevees.com | parts.eevees.com: 403 | 2026-12-23 | 1 |
 | pcvarge.com | listing answers 404 | 2026-12-23 | 1 |
 | peipeiscooter.com | 403 on the one page asked; listing figures come from search-engine text | 2026-12-23 | 1 |
+| pev.dev | pev.dev: robots.txt shuts out ClaudeBot | 2026-12-26 | 1 |
 | ph.parker.com | ph.parker.com: 403 | 2026-12-23 | 1 |
 | rcdrone.top | rcdrone.top: 403 | 2026-12-25 | 2 |
 | reach.dog | Lunyee 10 inch geared hub: 410 | 2026-12-23 | 1 |
@@ -147,7 +153,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | tecowheel.com | 500 on store data | 2026-12-23 | 1 |
 | teverunusa.com | teverunusa.com: 403, browser check | 2026-12-23 | 1 |
 | thefloatlife.com | 429 | 2026-12-23 | 1 |
-| theses.cz | no document returned | 2026-12-23 | 1 |
+| theses.cz | theses.cz: no answer | 2026-12-23, 2026-12-26 | 2 |
 | thevescbible.notion.site | page text needs scripts, nothing readable | 2026-12-23 | 1 |
 | us.framo-morat.com | us.framo-morat.com: 404 on the US technical documentation | 2026-12-25 | 1 |
 | us.sumitomodrive.com | us.sumitomodrive.com: 403 | 2026-12-25 | 1 |
@@ -163,7 +169,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | wittenstein.de | www.wittenstein.de: 403 | 2026-12-25 | 1 |
 | woolworths.com.au | www.woolworths.com.au (Kasa T1 Pro 10 inch motor): 403 | 2026-12-25 | 1 |
 | wxjhmotor.com | 403 on the product page | 2026-12-23 | 1 |
-| zlingkj.com | www.zlingkj.com: security certificate expired, not opened | 2026-12-26 | 1 |
+| zlingkj.com | www.zlingkj.com: security certificate expired, site not opened | 2026-12-26 | 2 |
 
 ## Blocked by our own network or tools (may be retried from a session with open network)
 
@@ -187,6 +193,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 ### completeness (searched)
 
 - **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzz-ts-servos-hubs_20261226**: 0 pages, 0 new records, saturated no. 
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzz-ki-hub_20261226**: 0 pages, 0 new records, saturated no. Km and inertia of hub motors. Drive wheels with the motor beside the wheel carry the inertia at the motor shaft (say so in each basis): multiply by the ratio squared before comparing with the Km at the wheel.
+  Queries (1): hub servo motor rotor inertia, back-EMF, resistance, torque constant
 
 ### testers (searched)
 

@@ -1,0 +1,4160 @@
+{
+ "drop": "claude_n_zzzzzzz-ki-motors_20261226",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-26",
+ "fills": true,
+ "searched": [
+  "Yaskawa Servomotor Winding Resistance Loss curves SGM7D, SGM7E, SGM7F, SGMCS, SGMCV (3 searches)",
+  "SIMOTICS T-1FW6 water-cooled configuration manual, motor constant and phase resistance (4 searches)",
+  "Kollmorgen Cartridge DDR torque constant and resistance (4 searches, distributor catalogues opened)",
+  "Mitsubishi TM-RFM torque constant, winding resistance, dynamic brake (2 searches)",
+  "T-Motor U8, U10, U12, MN, P60 rotor inertia measured (4 searches)",
+  "ODrive D6374, D5065, M8325s rotor inertia",
+  "iPower GM motors rotor inertia",
+  "YASA 750R and P400R data sheet",
+  "SteadyWin OT motors",
+  "MUWEIDU K and L motors in Chinese",
+  "MOONS' MSIFL frameless",
+  "Motor Dr MDD",
+  "Fulling frameless rotor inertia"
+ ],
+ "blocked": [
+  "www.kollmorgen.com: robots.txt answers 403, not opened",
+  "acomee.com.mx: robots.txt shuts out ClaudeBot",
+  "baoanjsc.com.vn: robots.txt shuts out ClaudeBot",
+  "www.avigan.com.ua: HTTP 410 on the 1FW6 catalogue",
+  "yaskawavn.com Σ-V catalogue: HTTP 404",
+  "www.yaskawa.eu.com peripheral device manual SIEP S800001 32K: HTTP 404",
+  "shop.odriverobotics.com: HTTP 429, not retried",
+  "store.tmotor.com, aifitlab.com, rcdrone.top: off limits or refused earlier, not opened"
+ ],
+ "leads": [
+  {
+   "name": "build label for the Yaskawa and Beetle Km",
+   "url": "https://www.yaskawa.eu.com/_downloads/download_d2721",
+   "why_not_ingested": "filed, but merit.py names every motor_constant_Km \"maker's own figure\". On these 82 records it is worked out: 79 Yaskawa from the maker's loss curve (raw watts under winding_loss_at_rated_current), 3 Beetle from back-EMF and resistance. The label should say so"
+  },
+  {
+   "name": "Yaskawa SGM7F-02A and SGM7F-05A",
+   "url": "https://www.yaskawa.eu.com/_downloads/download_d2721",
+   "why_not_ingested": "their loss plot (p. 515) is a copy of the plot of the SGM7E-02B, 05B and 07B, a different motor type, so it is probably a misprint"
+  },
+  {
+   "name": "Mosrac back-EMF constants for the motors that already have a Km",
+   "url": "https://www.mosrac.com",
+   "why_not_ingested": "the sheets print one for nearly every motor and it is line to line in V rms; the printed torque constant is rated torque over rated current, so the Km on file from it is typically 10 to 20 % low, up to half on a few. Not changed here, because those records were not missing a Km"
+  },
+  {
+   "name": "Mosrac U16060, U20025, U20035, U20060",
+   "url": "https://www.mosrac.com",
+   "why_not_ingested": "back-EMF constants of the 48 V and 220 V windings give motor constants up to 1.8 times apart for one motor, so the doubt on file stays"
+  },
+  {
+   "name": "Siemens 1FW6 water-cooled, 41 sizes",
+   "url": "https://support.industry.siemens.com",
+   "why_not_ingested": "only the manuals for the naturally cooled, high-speed and external-rotor versions are open; the water-cooled one (6SN1197-0AE00-0BP9) was not found"
+  },
+  {
+   "name": "Kollmorgen Cartridge DDR, 17 sizes",
+   "url": "https://www.kollmorgen.com/sites/default/files/2023-09/ddc_deis_4.pdf",
+   "why_not_ingested": "the product manual has the constants but the maker's site refuses; the distributors' selection guides print torque, current and inertia only"
+  },
+  {
+   "name": "Mitsubishi TM-RFM, TM-RG2M, TM-RU2M, 17 motors",
+   "url": "https://dl.mitsubishielectric.com/dl/fa/document/catalog/servo/l03179eng/l03179enga.pdf",
+   "why_not_ingested": "no torque constant or resistance is published; the instruction manual has only a curve of the dynamic brake time constant, which mixes winding, brake resistor and inductance"
+  },
+  {
+   "name": "MyActuator RMD-FL-38-08, FL-50-15, FL-85-23 inertia",
+   "url": "https://www.dingsmotionusa.com/85mm-frameless-bldc-motor",
+   "why_not_ingested": "DINGS' sells motors with nearly the same torque and resistance (10, 135 and 1,520 g·cm²), but no MyActuator page prints an inertia"
+  },
+  {
+   "name": "iPower and iFlight gimbal motors, 10",
+   "url": "https://shop.iflight.com/ipower-motor-gm5208-12-brushless-gimbal-motor-pro279",
+   "why_not_ingested": "no speed constant is printed; the build already knows the route from no-load speed and voltage but does not make a Km from it alone"
+  },
+  {
+   "name": "Scorpion A-5025-215 and A-6528-200",
+   "url": "https://www.scorpionsystem.com/catalog/aeroplane/a_series/A_50_series/A_5025_215/",
+   "why_not_ingested": "their printed resistance would give 1.5 to 1.8 times the motor constant for size and mass of every other Scorpion motor, so the doubt stays"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "motor constant and inertia of 1:1 motors",
+   "queries": 30,
+   "new_records": 0,
+   "saturated": false,
+   "notes": "fills only. Rotor inertia of the T-Motor, Hobbywing, Scorpion and ODrive outrunners is not published by the makers, and no measured value of an exact model on file was found"
+  }
+ ],
+ "records": [
+  {
+   "id": "yaskawa_sgm7d_30f",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-30F",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 21.4,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 7.7,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 6.25 N·m per A rms times the rated current 5.7 A, over the root of 21.4 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 6.49",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_1af",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-1AF",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 39.1,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 19.6,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 24.5 N·m per A rms times the rated current 5 A, over the root of 39.1 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 17.6",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the maker plots one loss curve for SGM7D-58F and SGM7D-1AF"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_90f",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-90F",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 45.5,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 15.6,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 17.8 N·m per A rms times the rated current 5.9 A, over the root of 45.5 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 13.3",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_08g",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-08G",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 11.1,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 2.88,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 2.82 N·m per A rms times the rated current 3.4 A, over the root of 11.1 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 2.4",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_18g",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-18G",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 16.6,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 4.81,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 5.76 N·m per A rms times the rated current 3.4 A, over the root of 16.6 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 4.42",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_01g",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-01G",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 20.1,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.413,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 1.09 N·m per A rms times the rated current 1.7 A, over the root of 20.1 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 0.29",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_05g",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-05G",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 21.6,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.32,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.84 N·m per A rms times the rated current 1.6 A, over the root of 21.6 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.08",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_24g",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-24G",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 18.6,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 6.16,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 8.57 N·m per A rms times the rated current 3.1 A, over the root of 18.6 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 5.56",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_34g",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-34G",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 27.3,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 7.07,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 11.2 N·m per A rms times the rated current 3.3 A, over the root of 27.3 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 6.51",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_45g",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-45G",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 48.2,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 7.05,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 10.2 N·m per A rms times the rated current 4.8 A, over the root of 48.2 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 6.48",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_03h",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-03H",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 6.2,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.33,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.01 N·m per A rms times the rated current 1.1 A, over the root of 6.2 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.2",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_28i",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-28I",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 18.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 8.46,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 6.9 N·m per A rms times the rated current 5.2 A, over the root of 18 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 6.6",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_70i",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-70I",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 30.6,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 14.1,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 13.9 N·m per A rms times the rated current 5.6 A, over the root of 30.6 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 12.7",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_1zi",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-1ZI",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 40.7,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 17.9,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 20.8 N·m per A rms times the rated current 5.5 A, over the root of 40.7 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 15.7",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_1ci",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-1CI",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 44.3,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 20.9,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 27.8 N·m per A rms times the rated current 5 A, over the root of 44.3 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 19.5",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_2di",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-2DI",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 69.9,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 31.2,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 54.4 N·m per A rms times the rated current 4.8 A, over the root of 69.9 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 28.7",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_2bi",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-2BI",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 72.2,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 27.4,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 41.5 N·m per A rms times the rated current 5.6 A, over the root of 72.2 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 25.9",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_09j",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-09J",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 11.3,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 514, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 3.33,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.29 N·m per A rms times the rated current 3.4 A, over the root of 11.3 W, the winding resistance loss at that current on the curve of p. 514; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 2.68",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_06j",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-06J",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 13.1,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 514, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.89,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 1.71 N·m per A rms times the rated current 4 A, over the root of 13.1 W, the winding resistance loss at that current on the curve of p. 514; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.66",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_20j",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-20J",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 10.6,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 514, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 6.68,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 9.88 N·m per A rms times the rated current 2.2 A, over the root of 10.6 W, the winding resistance loss at that current on the curve of p. 514; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 6.14",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_18j",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-18J",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 14.3,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 514, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 5.25,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 6.62 N·m per A rms times the rated current 3 A, over the root of 14.3 W, the winding resistance loss at that current on the curve of p. 514; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 4.76",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_38j",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-38J",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 24.4,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 514, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 8.35,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 13.3 N·m per A rms times the rated current 3.1 A, over the root of 24.4 W, the winding resistance loss at that current on the curve of p. 514; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 7.69",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_02k",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-02K",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 15.3,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 514, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.749,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 1.83 N·m per A rms times the rated current 1.6 A, over the root of 15.3 W, the winding resistance loss at that current on the curve of p. 514; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 0.527",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_06k",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-06K",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 32.3,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 514, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.16,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.67 N·m per A rms times the rated current 1.8 A, over the root of 32.3 W, the winding resistance loss at that current on the curve of p. 514; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.06",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_08k",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-08K",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 36.4,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 514, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.46,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 5.5 N·m per A rms times the rated current 1.6 A, over the root of 36.4 W, the winding resistance loss at that current on the curve of p. 514; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.33",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_06l",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-06L",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 33.4,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 514, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.21,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 4.13 N·m per A rms times the rated current 1.7 A, over the root of 33.4 W, the winding resistance loss at that current on the curve of p. 514; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.04",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_12l",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-12L",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 55.1,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 514, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.86,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 6.59 N·m per A rms times the rated current 2.1 A, over the root of 55.1 W, the winding resistance loss at that current on the curve of p. 514; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.62",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the leaders of 12L and 30L end on the same curve; the neighbouring curve would give a Km about 2 % higher"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_30l",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-30L",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 55.1,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 514, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 4.31,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.95 N·m per A rms times the rated current 8.1 A, over the root of 55.1 W, the winding resistance loss at that current on the curve of p. 514; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 4.04",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7e_10c",
+   "vendor": "Yaskawa",
+   "name": "SGM7E-10C",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 66.7,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.36,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 5.05 N·m per A rms times the rated current 2.2 A, over the root of 66.7 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.22",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7e_14c",
+   "vendor": "Yaskawa",
+   "name": "SGM7E-14C",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 59.9,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.95,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 5.39 N·m per A rms times the rated current 2.8 A, over the root of 59.9 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.81",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7e_04c",
+   "vendor": "Yaskawa",
+   "name": "SGM7E-04C",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 61.2,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.574,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 2.04 N·m per A rms times the rated current 2.2 A, over the root of 61.2 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 0.511",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7e_07b",
+   "vendor": "Yaskawa",
+   "name": "SGM7E-07B",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 47.8,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.1,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 5.44 N·m per A rms times the rated current 1.4 A, over the root of 47.8 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.01",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7e_05b",
+   "vendor": "Yaskawa",
+   "name": "SGM7E-05B",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 45.8,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.796,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.17 N·m per A rms times the rated current 1.7 A, over the root of 45.8 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 0.739",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7e_02b",
+   "vendor": "Yaskawa",
+   "name": "SGM7E-02B",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 37.6,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.346,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 1.18 N·m per A rms times the rated current 1.8 A, over the root of 37.6 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 0.326",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7e_35e",
+   "vendor": "Yaskawa",
+   "name": "SGM7E-35E",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 96.9,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 3.95,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 11.1 N·m per A rms times the rated current 3.5 A, over the root of 96.9 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 3.56",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7e_16e",
+   "vendor": "Yaskawa",
+   "name": "SGM7E-16E",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 101.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.83,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 5.58 N·m per A rms times the rated current 3.3 A, over the root of 101 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.59",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7e_25d",
+   "vendor": "Yaskawa",
+   "name": "SGM7E-25D",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 74.3,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 3.26,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 10.8 N·m per A rms times the rated current 2.6 A, over the root of 74.3 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 2.9",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7e_17d",
+   "vendor": "Yaskawa",
+   "name": "SGM7E-17D",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 57.4,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 2.57,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 7.79 N·m per A rms times the rated current 2.5 A, over the root of 57.4 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 2.24",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7e_08d",
+   "vendor": "Yaskawa",
+   "name": "SGM7E-08D",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 62.3,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.23,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 5.1 N·m per A rms times the rated current 1.9 A, over the root of 62.3 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.01",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_04b",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-04B",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 31.6,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.786,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 2.21 N·m per A rms times the rated current 2 A, over the root of 31.6 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 0.712",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_10b",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-10B",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 55.1,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.44,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.81 N·m per A rms times the rated current 2.8 A, over the root of 55.1 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.35",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_14b",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-14B",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 57.5,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.98,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.27 N·m per A rms times the rated current 4.6 A, over the root of 57.5 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.85",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_08c",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-08C",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 39.6,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.34,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.52 N·m per A rms times the rated current 2.4 A, over the root of 39.6 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.27",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_17c",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-17C",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 60.8,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 2.33,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 4.04 N·m per A rms times the rated current 4.5 A, over the root of 60.8 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 2.18",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_25c",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-25C",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 72.7,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 3.19,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 6.04 N·m per A rms times the rated current 4.5 A, over the root of 72.7 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 2.93",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_16d",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-16D",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 45.3,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 2.49,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.35 N·m per A rms times the rated current 5 A, over the root of 45.3 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 2.38",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_35d",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-35D",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 65.1,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 4.54,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 7.33 N·m per A rms times the rated current 5 A, over the root of 65.1 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 4.34",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_2zn",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-2ZN",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 236.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 14.1,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 11.5 N·m per A rms times the rated current 18.9 A, over the root of 236 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 13",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_1en",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-1EN",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 280.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 9.41,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 9.05 N·m per A rms times the rated current 17.4 A, over the root of 280 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 8.96",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_80n",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-80N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 161.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 6.73,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 9.08 N·m per A rms times the rated current 9.4 A, over the root of 161 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 6.3",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_45m",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-45M",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 143.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 4.07,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 8.39 N·m per A rms times the rated current 5.8 A, over the root of 143 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 3.76",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_1am",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-1AM",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 214.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 7.74,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 8.45 N·m per A rms times the rated current 13.4 A, over the root of 214 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 7.52",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7f_80m",
+   "vendor": "Yaskawa",
+   "name": "SGM7F-80M",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 191.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 515, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 6.25,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 8.91 N·m per A rms times the rated current 9.7 A, over the root of 191 W, the winding resistance loss at that current on the curve of p. 515; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 5.79",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcv_04b",
+   "vendor": "Yaskawa",
+   "name": "SGMCV-04B",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 31.6,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.786,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 2.21 N·m per A rms times the rated current 2 A, over the root of 31.6 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 0.712",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcv_10b",
+   "vendor": "Yaskawa",
+   "name": "SGMCV-10B",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 55.1,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.44,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.81 N·m per A rms times the rated current 2.8 A, over the root of 55.1 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.35",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcv_14b",
+   "vendor": "Yaskawa",
+   "name": "SGMCV-14B",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 57.5,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.98,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.27 N·m per A rms times the rated current 4.6 A, over the root of 57.5 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.85",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcv_08c",
+   "vendor": "Yaskawa",
+   "name": "SGMCV-08C",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 39.6,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.34,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.52 N·m per A rms times the rated current 2.4 A, over the root of 39.6 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.27",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcv_17c",
+   "vendor": "Yaskawa",
+   "name": "SGMCV-17C",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 60.8,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 2.33,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 4.04 N·m per A rms times the rated current 4.5 A, over the root of 60.8 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 2.18",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcv_25c",
+   "vendor": "Yaskawa",
+   "name": "SGMCV-25C",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 72.7,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 3.19,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 6.04 N·m per A rms times the rated current 4.5 A, over the root of 72.7 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 2.93",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcv_16d",
+   "vendor": "Yaskawa",
+   "name": "SGMCV-16D",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 45.3,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 2.49,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.35 N·m per A rms times the rated current 5 A, over the root of 45.3 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 2.38",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcv_35d",
+   "vendor": "Yaskawa",
+   "name": "SGMCV-35D",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 65.1,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 4.54,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 7.33 N·m per A rms times the rated current 5 A, over the root of 65.1 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 4.34",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_10c",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-10C",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 66.7,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.36,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 5.05 N·m per A rms times the rated current 2.2 A, over the root of 66.7 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.22",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_14c",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-14C",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 59.9,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.95,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 5.39 N·m per A rms times the rated current 2.8 A, over the root of 59.9 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.81",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_04c",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-04C",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 61.2,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.574,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 2.04 N·m per A rms times the rated current 2.2 A, over the root of 61.2 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 0.511",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_07b",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-07B",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 47.8,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.1,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 5.44 N·m per A rms times the rated current 1.4 A, over the root of 47.8 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.01",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_05b",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-05B",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 45.8,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.796,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 3.17 N·m per A rms times the rated current 1.7 A, over the root of 45.8 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 0.739",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_02b",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-02B",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 37.6,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.346,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 1.18 N·m per A rms times the rated current 1.8 A, over the root of 37.6 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 0.326",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_35e",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-35E",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 96.9,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 3.95,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 11.1 N·m per A rms times the rated current 3.5 A, over the root of 96.9 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 3.56",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_16e",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-16E",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 101.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.83,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 5.58 N·m per A rms times the rated current 3.3 A, over the root of 101 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.59",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_25d",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-25D",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 74.3,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 3.26,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 10.8 N·m per A rms times the rated current 2.6 A, over the root of 74.3 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 2.9",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_17d",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-17D",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 57.4,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 2.57,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 7.79 N·m per A rms times the rated current 2.5 A, over the root of 57.4 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 2.24",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_08d",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-08D",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 62.3,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.23,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 5.1 N·m per A rms times the rated current 1.9 A, over the root of 62.3 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 1.01",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_2zn",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-2ZN",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 236.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 14.1,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 11.5 N·m per A rms times the rated current 18.9 A, over the root of 236 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 13",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_1en",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-1EN",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 280.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 9.41,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 9.05 N·m per A rms times the rated current 17.4 A, over the root of 280 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 8.96",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_80n",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-80N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 161.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 6.73,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 9.08 N·m per A rms times the rated current 9.4 A, over the root of 161 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 6.3",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_45m",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-45M",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 143.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 4.07,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 8.39 N·m per A rms times the rated current 5.8 A, over the root of 143 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 3.76",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_1am",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-1AM",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 214.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 7.74,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 8.45 N·m per A rms times the rated current 13.4 A, over the root of 214 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 7.52",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgmcs_80m",
+   "vendor": "Yaskawa",
+   "name": "SGMCS-80M",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://peko.com.ua/image/catalog/download/catalogues/yaskawa/yaskawa-sigma7-catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 191.0,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 547, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 6.25,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 8.91 N·m per A rms times the rated current 9.7 A, over the root of 191 W, the winding resistance loss at that current on the curve of p. 547; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 5.79",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the curve is in another edition of the maker's Σ-7 200 V catalogue, read from a public copy on a distributor's site; the edition on the maker's own site does not list this motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "yaskawa_sgm7d_58f",
+   "vendor": "Yaskawa",
+   "name": "SGM7D-58F",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.yaskawa.eu.com/Global%20Assets/Downloads/Brochures_Catalogues/Servo_Drives/Sigma7_Series/Sigma7_Standard/YEU_MuC_Sigma7_200V_Catalog.pdf",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "winding_loss_at_rated_current",
+     "value": 39.1,
+     "unit": "W",
+     "basis": "Servomotor Winding Resistance Loss, p. 513, read from the curve at 100 %, the rated current: the SGM7D curves end at peak over rated current, not at peak over rated torque. Winding temperature not stated",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 12.8,
+     "unit": "N·m/√W",
+     "basis": "worked out: printed torque constant 12.5 N·m per A rms times the rated current 6.4 A, over the root of 39.1 W, the winding resistance loss at that current on the curve of p. 513; the same as torque constant over the root of 1.5 times the line resistance. Winding temperature not stated. The rated torque over the same root is 9.28",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out, not printed: torque constant times rated current over the root of the winding resistance loss the maker plots at 100 %; the curve was read from the vector drawing, about 1 % of full scale",
+    "the maker plots one loss curve for SGM7D-58F and SGM7D-1AF"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "schunk_ert_100_40_n_n_d_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 100-40-N-N-D-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mH": 0
+   },
+   "Kt_out_NmA": 6.52,
+   "Kt_motor_NmA": 6.52,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 8.2,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.0057,
+   "pole_pairs": 14,
+   "L_mH": 26.1,
+   "flags": [
+    "constants from the operating manual, p. 64 and 65: torque constant in N·m per A rms (Aeff), winding resistance and inductance phase to phase at 20 °C",
+    "J_rotor_kgm2 is the \"intrinsic inertia\" of the unit (p. 64), the moving side of a 1:1 drive; one value is printed for the versions with and without holding brake"
+   ]
+  },
+  {
+   "id": "schunk_ert_12_40_b_n_d_2",
+   "vendor": "SCHUNK",
+   "name": "ERT 12-40-B-N-D-2",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mH": 0
+   },
+   "Kt_out_NmA": 1.46,
+   "Kt_motor_NmA": 1.46,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 16.6,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.0007,
+   "pole_pairs": 14,
+   "L_mH": 14.6,
+   "flags": [
+    "constants from the operating manual, p. 64 and 65: torque constant in N·m per A rms (Aeff), winding resistance and inductance phase to phase at 20 °C",
+    "J_rotor_kgm2 is the \"intrinsic inertia\" of the unit (p. 64), the moving side of a 1:1 drive; one value is printed for the versions with and without holding brake"
+   ]
+  },
+  {
+   "id": "schunk_ert_12_40_n_n_h_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 12-40-N-N-H-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mH": 0
+   },
+   "Kt_out_NmA": 1.46,
+   "Kt_motor_NmA": 1.46,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 16.6,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.0007,
+   "pole_pairs": 14,
+   "L_mH": 14.6,
+   "flags": [
+    "constants from the operating manual, p. 64 and 65: torque constant in N·m per A rms (Aeff), winding resistance and inductance phase to phase at 20 °C",
+    "J_rotor_kgm2 is the \"intrinsic inertia\" of the unit (p. 64), the moving side of a 1:1 drive; one value is printed for the versions with and without holding brake"
+   ]
+  },
+  {
+   "id": "schunk_ert_12_54_b_n_d_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 12-54-B-N-D-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mH": 0
+   },
+   "Kt_out_NmA": 1.46,
+   "Kt_motor_NmA": 1.46,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 16.6,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.0007,
+   "pole_pairs": 14,
+   "L_mH": 14.6,
+   "flags": [
+    "constants from the operating manual, p. 64 and 65: torque constant in N·m per A rms (Aeff), winding resistance and inductance phase to phase at 20 °C",
+    "J_rotor_kgm2 is the \"intrinsic inertia\" of the unit (p. 64), the moving side of a 1:1 drive; one value is printed for the versions with and without holding brake"
+   ]
+  },
+  {
+   "id": "schunk_ert_12_54_b_n_h_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 12-54-B-N-H-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mH": 0
+   },
+   "Kt_out_NmA": 1.46,
+   "Kt_motor_NmA": 1.46,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 16.6,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.0007,
+   "pole_pairs": 14,
+   "L_mH": 14.6,
+   "flags": [
+    "constants from the operating manual, p. 64 and 65: torque constant in N·m per A rms (Aeff), winding resistance and inductance phase to phase at 20 °C",
+    "J_rotor_kgm2 is the \"intrinsic inertia\" of the unit (p. 64), the moving side of a 1:1 drive; one value is printed for the versions with and without holding brake"
+   ]
+  },
+  {
+   "id": "schunk_ert_12_54_n_n_h_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 12-54-N-N-H-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mH": 0
+   },
+   "Kt_out_NmA": 1.46,
+   "Kt_motor_NmA": 1.46,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 16.6,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.0007,
+   "pole_pairs": 14,
+   "L_mH": 14.6,
+   "flags": [
+    "constants from the operating manual, p. 64 and 65: torque constant in N·m per A rms (Aeff), winding resistance and inductance phase to phase at 20 °C",
+    "J_rotor_kgm2 is the \"intrinsic inertia\" of the unit (p. 64), the moving side of a 1:1 drive; one value is printed for the versions with and without holding brake"
+   ]
+  },
+  {
+   "id": "schunk_ert_50_40_b_n_h_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 50-40-B-N-H-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mH": 0
+   },
+   "Kt_out_NmA": 2.89,
+   "Kt_motor_NmA": 2.89,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 4.68,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.0039,
+   "pole_pairs": 14,
+   "L_mH": 11.8,
+   "flags": [
+    "constants from the operating manual, p. 64 and 65: torque constant in N·m per A rms (Aeff), winding resistance and inductance phase to phase at 20 °C",
+    "J_rotor_kgm2 is the \"intrinsic inertia\" of the unit (p. 64), the moving side of a 1:1 drive; one value is printed for the versions with and without holding brake"
+   ]
+  },
+  {
+   "id": "schunk_ert_50_54_b_n_d_n",
+   "vendor": "SCHUNK",
+   "name": "ERT 50-54-B-N-D-N",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://d16vz4puxlsxm1.cloudfront.net/asset/076200133045-Prod/document_lvrv07mo1h11f0lmrc00av7n4u/ERT%20Operating%20Manual.pdf",
+     "kind": "manual",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_out_NmA": 0,
+    "Kt_motor_NmA": 0,
+    "Kt_basis": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mH": 0
+   },
+   "Kt_out_NmA": 2.89,
+   "Kt_motor_NmA": 2.89,
+   "Kt_basis": "out_Arms",
+   "R_ohm": 4.68,
+   "R_basis": "LL",
+   "J_rotor_kgm2": 0.0039,
+   "pole_pairs": 14,
+   "L_mH": 11.8,
+   "flags": [
+    "constants from the operating manual, p. 64 and 65: torque constant in N·m per A rms (Aeff), winding resistance and inductance phase to phase at 20 °C",
+    "J_rotor_kgm2 is the \"intrinsic inertia\" of the unit (p. 64), the moving side of a 1:1 drive; one value is printed for the versions with and without holding brake"
+   ]
+  },
+  {
+   "id": "constar_bs5016nfl",
+   "vendor": "Constar",
+   "name": "Constar BS5016NFL-A01 Frameless Kit",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://en.constarmotion.com/productDetail?id=246",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "L_mH": 0
+   },
+   "Kv_rpm_per_V": 60,
+   "Kt_motor_NmA": 0.15,
+   "speed_noload_rpm": 2880,
+   "voltage_V": 48,
+   "L_mH": 1.3,
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.974,
+     "unit": "rpm/mN·m",
+     "basis": "printed 974 rpm/Nm",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "torque constant printed per A without its kind; times the speed constant over 9.549 it gives 0.94, the value per ampere of direct current or peak"
+   ]
+  },
+  {
+   "id": "constar_bs10413nfl",
+   "vendor": "Constar",
+   "name": "Constar BS10413NFL-A01 Frameless Kit",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://en.constarmotion.com/productDetail?id=249",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "speed_noload_rpm": 0,
+    "voltage_V": 0,
+    "L_mH": 0
+   },
+   "Kv_rpm_per_V": 17.7,
+   "Kt_motor_NmA": 0.54,
+   "speed_noload_rpm": 850,
+   "voltage_V": 48,
+   "L_mH": 1.7,
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.059,
+     "unit": "rpm/mN·m",
+     "basis": "printed 59 rpm/Nm",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "torque constant printed per A without its kind; times the speed constant over 9.549 it gives 1.00, the value per ampere of direct current or peak"
+   ]
+  },
+  {
+   "id": "constar_2233n5c",
+   "vendor": "Constar",
+   "name": "Constar 2233N5C 01-71-24.0",
+   "category": "Miniature Dexterous-Hand / Gripper Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.constarmotion.com/productDetail?id=22",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 2.5e-07,
+   "flags": [
+    "unit_converted: rotor inertia printed as 2.5 gcm²"
+   ]
+  },
+  {
+   "id": "dings_16zycc40_1",
+   "vendor": "DINGS' Motion",
+   "name": "DINGS' Motion 16ZYCC40-1",
+   "category": "Miniature Dexterous-Hand / Gripper Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.dingsmotionusa.com/brushed-coreless-dc-16-mm",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 2.8e-07,
+   "specs_extra": [
+    {
+     "key": "mechanical_time_constant",
+     "value": 5.02,
+     "unit": "ms",
+     "basis": "brushed motor, one winding between two terminals; equals the printed resistance times inertia over the torque constant squared",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "unit_converted: rotor inertia printed as 2.8 g.cm²"
+   ]
+  },
+  {
+   "id": "mag_innov_mi_f40_33",
+   "vendor": "Magnetic Innovations",
+   "name": "Magnetic Innovations MI-F40-33-3-N1-T0",
+   "category": "European Frameless Outrunner Kit",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.magneticinnovations.com/wp-content/uploads/2023/10/EN-MI-F-Series-Torque-Motor-Web-202302.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 5.1e-05,
+   "flags": [
+    "unit_converted: rotor inertia printed as 51 kg·mm², the same for all four windings of this length"
+   ]
+  },
+  {
+   "id": "magnetic_innovations_mi_f485_25_1",
+   "vendor": "Magnetic Innovations",
+   "name": "Magnetic Innovations MI-F485-25-1 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.magneticinnovations.com/wp-content/uploads/2023/10/EN-MI-F-Series-Torque-Motor-Web-202302.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 0.328,
+   "flags": [
+    "unit_slip: rotor inertia printed as 0.328 with the unit g·m², read as kg·m²: with the rotor mass on the same sheet (5.54 kg) it puts the mass at a radius of 243 mm in a motor of 520 mm outer diameter; the three lengths give 241 to 243 mm"
+   ],
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_ki-motors_spotcheck_flags.json"
+   },
+   "clears": [
+    "doubt:J_rotor_kgm2: printed as 0.33 to 0.74 g·m² for a 520 mm ring, far too low, left out"
+   ]
+  },
+  {
+   "id": "magnetic_innovations_mi_f485_50_1",
+   "vendor": "Magnetic Innovations",
+   "name": "Magnetic Innovations MI-F485-50-1 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.magneticinnovations.com/wp-content/uploads/2023/10/EN-MI-F-Series-Torque-Motor-Web-202302.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 0.533,
+   "flags": [
+    "unit_slip: rotor inertia printed as 0.533 with the unit g·m², read as kg·m²: with the rotor mass on the same sheet (9.14 kg) it puts the mass at a radius of 241 mm in a motor of 520 mm outer diameter; the three lengths give 241 to 243 mm"
+   ],
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_ki-motors_spotcheck_flags.json"
+   },
+   "clears": [
+    "doubt:J_rotor_kgm2: printed as 0.33 to 0.74 g·m² for a 520 mm ring, far too low, left out"
+   ]
+  },
+  {
+   "id": "magnetic_innovations_mi_f485_75_1",
+   "vendor": "Magnetic Innovations",
+   "name": "Magnetic Innovations MI-F485-75-1 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.magneticinnovations.com/wp-content/uploads/2023/10/EN-MI-F-Series-Torque-Motor-Web-202302.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 0.739,
+   "flags": [
+    "unit_slip: rotor inertia printed as 0.739 with the unit g·m², read as kg·m²: with the rotor mass on the same sheet (12.7 kg) it puts the mass at a radius of 241 mm in a motor of 520 mm outer diameter; the three lengths give 241 to 243 mm"
+   ],
+   "supersedes": {
+    "J_rotor_kgm2": "reviews/20261226_ki-motors_spotcheck_flags.json"
+   },
+   "clears": [
+    "doubt:J_rotor_kgm2: printed as 0.33 to 0.74 g·m² for a 520 mm ring, far too low, left out"
+   ]
+  },
+  {
+   "id": "steadywin_dd4006",
+   "vendor": "SteadyWin",
+   "name": "DD4006",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=8",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "T_rated_Nm": 0,
+    "speed_noload_rpm": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "mass_g": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "voltage_V": 12,
+   "I_rated_A": 1.1,
+   "T_rated_Nm": 0.09,
+   "speed_noload_rpm": 1412,
+   "T_peak_Nm": 0.15,
+   "I_peak_A": 1.9,
+   "Kv_rpm_per_V": 117,
+   "Kt_motor_NmA": 0.08,
+   "J_rotor_kgm2": 6.5e-06,
+   "pole_pairs": 11,
+   "R_ohm": 3.17,
+   "R_basis": "LL",
+   "L_mH": 0.54,
+   "mass_g": 70,
+   "OD_mm": 40,
+   "L_mm": 24,
+   "flags": [
+    "constants of the DD4006-7, the only winding of this size in the maker's DD table (p. 13 of the catalogue)",
+    "the Chinese row name says resistance between phases (相间电阻); the English one says phase resistance",
+    "unit_converted: rotor inertia printed as 65 gcm²",
+    "torque constant printed per A without its kind"
+   ]
+  },
+  {
+   "id": "steadywin_dd5010",
+   "vendor": "SteadyWin",
+   "name": "DD5010",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=8",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "T_rated_Nm": 0,
+    "speed_noload_rpm": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "mass_g": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "voltage_V": 24,
+   "I_rated_A": 0.9,
+   "T_rated_Nm": 0.2,
+   "speed_noload_rpm": 828,
+   "T_peak_Nm": 0.49,
+   "I_peak_A": 1.9,
+   "Kv_rpm_per_V": 34.4,
+   "Kt_motor_NmA": 0.23,
+   "J_rotor_kgm2": 1.95e-05,
+   "pole_pairs": 14,
+   "R_ohm": 5.16,
+   "R_basis": "LL",
+   "L_mH": 1.63,
+   "mass_g": 134,
+   "OD_mm": 49,
+   "L_mm": 29,
+   "flags": [
+    "constants of the DD5010-10, the only winding of this size in the maker's DD table (p. 13 of the catalogue)",
+    "the Chinese row name says resistance between phases (相间电阻); the English one says phase resistance",
+    "unit_converted: rotor inertia printed as 195 gcm²",
+    "torque constant printed per A without its kind"
+   ]
+  },
+  {
+   "id": "steadywin_dd6015",
+   "vendor": "SteadyWin",
+   "name": "DD6015",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=8",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "I_rated_A": 0,
+    "T_rated_Nm": 0,
+    "speed_noload_rpm": 0,
+    "T_peak_Nm": 0,
+    "I_peak_A": 0,
+    "Kv_rpm_per_V": 0,
+    "Kt_motor_NmA": 0,
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "R_ohm": 0,
+    "R_basis": 0,
+    "L_mH": 0,
+    "mass_g": 0,
+    "OD_mm": 0,
+    "L_mm": 0
+   },
+   "voltage_V": 24,
+   "I_rated_A": 1.6,
+   "T_rated_Nm": 0.65,
+   "speed_noload_rpm": 558,
+   "T_peak_Nm": 1.26,
+   "I_peak_A": 3.2,
+   "Kv_rpm_per_V": 23.3,
+   "Kt_motor_NmA": 0.43,
+   "J_rotor_kgm2": 5.04e-05,
+   "pole_pairs": 14,
+   "R_ohm": 5.77,
+   "R_basis": "LL",
+   "L_mH": 3.82,
+   "mass_g": 251,
+   "OD_mm": 60,
+   "L_mm": 34,
+   "flags": [
+    "constants of the DD6015-6, the only winding of this size in the maker's DD table (p. 13 of the catalogue)",
+    "the Chinese row name says resistance between phases (相间电阻); the English one says phase resistance",
+    "unit_converted: rotor inertia printed as 504 gcm²",
+    "torque constant printed per A without its kind"
+   ]
+  },
+  {
+   "id": "steadywin_dd9015",
+   "vendor": "SteadyWin",
+   "name": "DD9015",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/23/20250723171358000848_20250723171358A002.pdf#page=8",
+     "kind": "catalogue",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "OD_mm": 0,
+    "L_mm": 0,
+    "pole_pairs": 0
+   },
+   "J_rotor_kgm2": 0.0002574,
+   "mass_g": 534,
+   "OD_mm": 89,
+   "L_mm": 38,
+   "pole_pairs": 21,
+   "flags": [
+    "unit_converted: rotor inertia printed as 2574 gcm², the same for both windings (DD9015-1 and DD9015-4)",
+    "the maker sells two windings under this name (0.33 Ω with 47.8 rpm/V, 3.89 Ω with 14.8 rpm/V); this record does not say which, so neither is filled in"
+   ]
+  },
+  {
+   "id": "beetle_pro_3806_a2",
+   "vendor": "Beetle Motor",
+   "name": "Beetle Motor Pro 3806-A2 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.beetlemotor.com/item/pro-frameless-motor-3806-A2/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 0.9,
+     "unit": "Vrms/krpm",
+     "basis": "the page does not say between which points; line to line, because rated torque over rated current fits that and would be half of what a phase value gives.",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.0234,
+     "unit": "N·m/√W",
+     "basis": "worked out: root of 2 times 0.9 Vrms/krpm (line to line) over the root of the printed terminal resistance 0.27 Ω; the printed torque constant is not used, it is 3.07 times what the rated torque and current give",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out from the back-EMF and terminal resistance, not printed"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "beetle_pro_3806_b2",
+   "vendor": "Beetle Motor",
+   "name": "Beetle Motor Pro 3806-B2 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.beetlemotor.com/item/pro-frameless-motor-3806-B2/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 1.9,
+     "unit": "Vrms/krpm",
+     "basis": "the page does not say between which points; line to line, because rated torque over rated current fits that and would be half of what a phase value gives.",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.0257,
+     "unit": "N·m/√W",
+     "basis": "worked out: root of 2 times 1.9 Vrms/krpm (line to line) over the root of the printed terminal resistance 0.999 Ω; the printed torque constant is not used, it is 1.57 times what the rated torque and current give",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out from the back-EMF and terminal resistance, not printed"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "beetle_pro_3812_a2",
+   "vendor": "Beetle Motor",
+   "name": "Beetle Motor Pro 3812-A2 Frameless Kit",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.beetlemotor.com/item/pro-frameless-motor-3812-A2/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 2.1,
+     "unit": "Vrms/krpm",
+     "basis": "the page does not say between which points; line to line, because rated torque over rated current fits that and would be half of what a phase value gives. The page heads the row Vrms/rpm, a slip for Vrms/krpm as on the sister pages.",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 0.0408,
+     "unit": "N·m/√W",
+     "basis": "worked out: root of 2 times 2.1 Vrms/krpm (line to line) over the root of the printed terminal resistance 0.484 Ω; the printed torque constant is not used, it is 2.37 times what the rated torque and current give",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km is worked out from the back-EMF and terminal resistance, not printed"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "scorpion_a2_6518_210kv",
+   "vendor": "Scorpion",
+   "name": "Scorpion A2-6518-210KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.scorpionsystem.com/catalog/aeroplane/A2_series_acro_UAV/a2_65/A2_6518_210/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://www.scorpionsystem.com/catalog/aeroplane/A2_series_acro_UAV/A2_40/A2_4010_900/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "R_basis": 0
+   },
+   "R_ohm": 0.0215,
+   "R_basis": "LL",
+   "flags": [
+    "resistance read as phase to phase: this page says \"Motor Internal Resistance\"; the maker's page of the A2-4010-900 in the same series says \"Motor Internal Resistance (phase-phase)\""
+   ],
+   "supersedes": {
+    "R_ohm": "reviews/20261226_ki-motors_spotcheck_flags.json"
+   },
+   "clears": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "mosrac_u1208",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac U1208",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/mosrac-u1208-motor-catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 0.96,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says Vrms/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "resistance, back-EMF and rotor inertia on this sheet are the same as on the sheet of the longer U1210, so the figures of one may have been copied to the other"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "mosrac_u1210",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac U1210",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/mosrac-u1210-motor-catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 0.96,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says Vrms/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "mosrac_u1220",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac U1220",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/mosrac-u1220-motor-catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 1.4,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says Vrms/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "mosrac_u01308",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac U01308",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/mosrac-u01308-motor-catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 0.72,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says Vrms/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "mosrac_u1410",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac U1410",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/mosrac-u1410-motor-catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 0.94,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says Vrms/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "mosrac_u1919",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac U1919",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/mosrac-u1919-motor-catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 2.3,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says Vrms/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "the printed torque constant and rated torque over rated current are only 0.48 of what this back-EMF constant gives per A rms, so a Km worked out from the torque constant would be about half"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "mosrac_u1934",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac U1934",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/mosrac-u1934-motor-catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 2.4,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says Vrms/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "the printed torque constant and rated torque over rated current are only 0.40 of what this back-EMF constant gives per A rms, so a Km worked out from the torque constant would be about half"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "mosrac_u3212_48v",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac U3212 (48V)",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/mosrac-u3212-motor-catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 4.9,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says Vrms/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "the printed torque constant and rated torque over rated current are only 0.45 of what this back-EMF constant gives per A rms, so a Km worked out from the torque constant would be about half",
+    "the 24 V winding of the same motor gives the same Km from its back-EMF (0.0325) and its own torque constant agrees with that within 22 %, which supports the back-EMF here"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "mosrac_u4315",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac U4315",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/mosrac-u4315-motor-catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 5.5,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says Vrms/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "the printed torque constant and rated torque over rated current are only 0.46 of what this back-EMF constant gives per A rms, so a Km worked out from the torque constant would be about half"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "mosrac_u16035_220v",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac U16035 (220V)",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/mosrac-u16035-motor-catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 100.0,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says Vrms/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "Km squared over the printed inertia is above 4,000 per second, higher than for nearly every other motor; the inertia of the sheet (7 kg·cm²) looks low for a 160 mm motor"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "mosrac_u2527_400",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac U2527-400 (Linear-Joint Kit)",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/mosrac-u2527-400-motor-catalog.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 7e-07,
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 3.5,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says Vrms/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "unit_converted: rotor inertia printed as 0.007 Kg.cm2"
+   ]
+  },
+  {
+   "id": "mosrac_ue2208",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac UE2208",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/lists/mosrac-ue2208-outrunner-motor-drawing.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 2.0,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says V/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "mosrac_ue4918",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac UE4918",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/lists/mosrac-ue4918-outrunner-motor-drawing.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 11.0,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says V/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "the printed torque constant and rated torque over rated current are only 0.53 of what this back-EMF constant gives per A rms, so a Km worked out from the torque constant would be about half"
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "mosrac_ue8030",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac UE8030",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/lists/mosrac-ue8030-outrunner-motor-drawing.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "specs_extra": [
+    {
+     "key": "line_line_back_emf_constant",
+     "value": 11.9,
+     "unit": "Vrms/krpm",
+     "basis": "the sheet says V/krpm, not between which points. Line to line: over 60 sheets of this maker the constant times the printed maximum speed comes to about the supply voltage over the root of 2 (median 0.98 of it); for one phase it would be 1.7 times lower",
+     "src": 0
+    }
+   ],
+   "field_src": {}
+  },
+  {
+   "id": "mosrac_u1625_12v",
+   "vendor": "Shenzhen Mosrac",
+   "name": "Mosrac U1625 (12V)",
+   "category": "Incomplete-Spec Watchlist (OEM / Convention-Quarantined)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.mosrac.com/uploads/pdf/mosrac-u1625-motor-catalog.pdf#page=2",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "J_rotor_kgm2": 1e-07,
+   "flags": [
+    "rotor inertia (0.001 Kg.cm2) is from the page of the 24 V winding of the same motor, with the same dimensions; the page of the 12 V winding prints 0.0000005 Kg.cm2, which cannot be right"
+   ]
+  }
+ ],
+ "corrections": [
+  "Yaskawa, 79 records: motor_constant_Km changed from rated torque over root loss to printed torque constant (per A rms) times rated current over root loss. The 100 % of the plot is rated current (the SGM7D curves end at peak over rated current, e.g. 344 % against 342 %, while peak over rated torque is 188 %), and the rated torque holds at a hot winding on SGM7E and SGM7F. Values rise 3 to 28 %, SGM7D-58F, 01G and 02K by 38 to 42 %, and are now on the footing of every other motor",
+  "mosrac_u1414: record removed. Its sheet repeats the resistance, inductance and back-EMF of the 8 mm long U1408 (15.6 ohm, 0.9 mH, 1.18 V rms/krpm), and at the printed 0.8 A they would mean 15 W of copper loss in a 7.5 W motor of 6.8 g"
+ ]
+}

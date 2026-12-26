@@ -91,6 +91,12 @@ def r_ll(r):
     return None if not R or b not in ("LL", "phase") else 2 * R if b == "phase" else R
 
 
+def worked_out(e):
+    """A Km an agent worked out from other printed numbers and filed under the maker's key: shown, never called the maker's own."""
+    b = str(e.get("basis")).lower()
+    return b.startswith("worked out") and ("torque constant, rated current and the maker's winding loss chart" if "loss" in b else "back-EMF and resistance")
+
+
 def km_motor(r):
     """(Km at the motor, how) from published numbers with a stated basis, or (None, None)."""
     if doubted(r):
@@ -115,7 +121,7 @@ def km_motor(r):
             return kt_at_motor(r)[0] / math.sqrt(R), "torque constant and resistance of a brushed motor"
     for e in _extra(r, *KM_KEYS):
         if "W" in str(e.get("unit")):
-            return e["value"], "maker's own figure"
+            return e["value"], worked_out(e) or "maker's own figure"
     if km_gradient(r):
         return km_gradient(r), "speed/torque gradient"
     if km_tau(r):

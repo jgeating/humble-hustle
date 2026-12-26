@@ -127,7 +127,7 @@ def attach(acts):
         if t:   # measured on the product itself: better than a fit to other motors
             r["est"].pop("Km_motor", None)
             if N:
-                r["est"]["Km_motor"] = {"v": round(t[0] / N, 5), "how": f"Km at the output over the ratio {N:g}; {t[1]}", "err_pct": 40, "route": "T"}
+                r["est"]["Km_motor"] = {"v": round(t[0] / N, 5), "how": f"Km at the output over the ratio {N:g}; a test of the whole product, losses included", "err_pct": 40, "route": "T"}
             r["est"]["Km_out"] = {"v": round(t[0], 4), "how": t[1], "err_pct": 40, "route": "T"}
             if r.get("T_rated_Nm"):
                 r["est"]["W_at_rated"] = {"v": round((r["T_rated_Nm"] / t[0]) ** 2, 1), "err_pct": 80, "route": "T", "how": f"(T_rated {r['T_rated_Nm']:g} N·m / Km_out {t[0]:.3g})², all losses at stall"}

@@ -1401,11 +1401,11 @@
     ],
     [
      "Km",
-     2065
+     2299
     ],
     [
      "Km and inertia",
-     1900
+     2154
     ],
     [
      "price, and where to buy",
@@ -1417,7 +1417,7 @@
     ],
     [
      "datasheet",
-     5634
+     5673
     ],
     [
      "checked",
@@ -1425,32 +1425,32 @@
     ]
    ],
    "km_methods": {
-    "with_km": 2065,
-    "r_assumed_LL": 65,
-    "km_on_assumed_LL": 12,
-    "agree_2_or_more": 140,
-    "agree_3_or_more": 18,
-    "independent_2_or_more": 91,
-    "one_way_only": 1798,
+    "with_km": 2299,
+    "r_assumed_LL": 60,
+    "km_on_assumed_LL": 4,
+    "agree_2_or_more": 173,
+    "agree_3_or_more": 19,
+    "independent_2_or_more": 112,
+    "one_way_only": 1986,
     "not_counted": 0,
-    "disagree": 127,
-    "disagree_and_none_agree": 127,
+    "disagree": 140,
+    "disagree_and_none_agree": 140,
     "off_by_way": {
      "maker": 3,
      "kv": 3,
-     "emf": 120,
-     "kt": 124,
+     "emf": 133,
+     "kt": 137,
      "noload": 4
     },
-    "load_high": 27
+    "load_high": 28
    },
-   "flagged": 1477,
+   "flagged": 1467,
    "flags": {
-    "conflict": 1290,
-    "implausible": 247,
+    "conflict": 1281,
+    "implausible": 245,
     "check": 1
    },
-   "drops": 184,
+   "drops": 188,
    "by_agent": {
     "chatgpt": {
      "drops": 21,
@@ -1458,14 +1458,14 @@
      "records": 3870,
      "l1": 2808,
      "checked": 1000,
-     "only": 1104
+     "only": 912
     },
     "claude": {
-     "drops": 126,
-     "filed": 13310,
-     "records": 4376,
-     "l1": 3537,
-     "checked": 1678,
+     "drops": 130,
+     "filed": 14253,
+     "records": 4628,
+     "l1": 3649,
+     "checked": 1743,
      "only": 917
     },
     "gemini": {
@@ -1474,10 +1474,10 @@
      "records": 3498,
      "l1": 2896,
      "checked": 973,
-     "only": 668
+     "only": 658
     }
    },
-   "open_leads": 1820,
+   "open_leads": 1856,
    "timeline": {
     "2026-11-26": {
      "claude": 1077,
@@ -1577,7 +1577,7 @@
      "claude": 4606
     },
     "2026-12-26": {
-     "claude": 1552
+     "claude": 2495
     }
    },
    "drop_dates_all": [
@@ -1764,6 +1764,10 @@
     "2026-12-26",
     "2026-12-26",
     "2026-12-26",
+    "2026-12-26",
+    "2026-12-26",
+    "2026-12-26",
+    "2026-12-26",
     "2026-12-26"
    ],
    "spaces": [
@@ -1789,10 +1793,17 @@
      "records": 6
     },
     {
-     "space": "motor constant and inertia of 1:1 motors",
+     "space": "motor constant and inertia of geared joints of established makers",
      "status": "searched",
      "nights": 1,
-     "last": "2026-12-25",
+     "last": "2026-12-26",
+     "records": 0
+    },
+    {
+     "space": "motor constant and inertia of joints for legged robots, humanoids and arms",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-26",
      "records": 0
     },
     {
@@ -1801,6 +1812,13 @@
      "nights": 2,
      "last": "2026-12-16",
      "records": 57
+    },
+    {
+     "space": "motor constant and inertia of 1:1 motors",
+     "status": "searched",
+     "nights": 2,
+     "last": "2026-12-26",
+     "records": 0
     },
     {
      "space": "region-eu-us-other",
@@ -1929,7 +1947,7 @@
      "records": 16
     }
    ],
-   "searchable": 20,
+   "searchable": 22,
    "exhausted": 2,
    "links": null,
    "reviews": {
@@ -1947,35 +1965,35 @@
    "records": 1983,
    "makers": 104,
    "levels": [
-    169,
-    547,
-    1267
+    166,
+    474,
+    1343
    ],
-   "plottable": 1814,
+   "plottable": 1817,
    "checked": 34,
    "checked_pct": 1.7,
    "l1_fields": [
     {
      "label": "diameter",
-     "pct": 96.0
+     "pct": 96.2
     },
     {
      "label": "torque",
-     "pct": 95.9
+     "pct": 96.1
     },
     {
      "label": "mass",
-     "pct": 96.9
+     "pct": 97.1
     }
    ],
    "l2_fields": [
     {
      "label": "Km",
-     "pct": 78.1
+     "pct": 83.7
     },
     {
      "label": "length",
-     "pct": 93.7
+     "pct": 93.9
     },
     {
      "label": "image",
@@ -1986,35 +2004,35 @@
    "price_pct": 26.2,
    "missing": [
     [
-     "Km",
-     331
-    ],
-    [
      "image",
      268
     ],
     [
+     "Km",
+     233
+    ],
+    [
      "torque",
-     81
+     78
     ],
     [
      "diameter",
-     79
-    ],
-    [
-     "mass",
-     62
+     75
     ],
     [
      "length",
      60
+    ],
+    [
+     "mass",
+     58
     ]
    ],
    "pictured": 1715,
    "metrics": [
     [
      "basic specs",
-     1814
+     1817
     ],
     [
      "picture",
@@ -2022,11 +2040,11 @@
     ],
     [
      "Km",
-     1549
+     1659
     ],
     [
      "Km and inertia",
-     1340
+     1451
     ],
     [
      "price, and where to buy",
@@ -2038,7 +2056,7 @@
     ],
     [
      "datasheet",
-     1806
+     1814
     ],
     [
      "checked",
@@ -2046,14 +2064,14 @@
     ]
    ],
    "km_methods": {
-    "with_km": 1549,
+    "with_km": 1659,
     "r_assumed_LL": 3,
     "km_on_assumed_LL": 1,
-    "agree_2_or_more": 587,
-    "agree_3_or_more": 42,
-    "independent_2_or_more": 226,
-    "one_way_only": 714,
-    "not_counted": 180,
+    "agree_2_or_more": 623,
+    "agree_3_or_more": 47,
+    "independent_2_or_more": 229,
+    "one_way_only": 709,
+    "not_counted": 259,
     "disagree": 68,
     "disagree_and_none_agree": 68,
     "off_by_way": {
@@ -2263,8 +2281,8 @@
    "makers": 80,
    "levels": [
     180,
-    319,
-    4
+    312,
+    11
    ],
    "plottable": 323,
    "checked": 482,
@@ -2286,11 +2304,11 @@
    "l2_fields": [
     {
      "label": "motor constant",
-     "pct": 12.9
+     "pct": 15.9
     },
     {
      "label": "weight",
-     "pct": 54.1
+     "pct": 54.5
     },
     {
      "label": "voltage",
@@ -2310,7 +2328,7 @@
     ],
     [
      "motor constant",
-     277
+     265
     ],
     [
      "torque",
@@ -2341,11 +2359,11 @@
     ],
     [
      "Km",
-     65
+     80
     ],
     [
      "Km and inertia",
-     0
+     19
     ],
     [
      "price, and where to buy",
@@ -2357,7 +2375,7 @@
     ],
     [
      "datasheet",
-     228
+     236
     ],
     [
      "checked",
@@ -2369,11 +2387,11 @@
    "flags": {
     "implausible": 9
    },
-   "drops": 16,
+   "drops": 17,
    "by_agent": {
     "claude": {
-     "drops": 15,
-     "filed": 733,
+     "drops": 16,
+     "filed": 780,
      "records": 502,
      "l1": 322,
      "checked": 481,
@@ -2388,7 +2406,7 @@
      "only": 1
     }
    },
-   "open_leads": 181,
+   "open_leads": 188,
    "timeline": {
     "2026-12-23": {
      "claude": 274
@@ -2401,7 +2419,7 @@
      "claude": 351
     },
     "2026-12-26": {
-     "claude": 64
+     "claude": 111
     }
    },
    "drop_dates_all": [
@@ -2420,6 +2438,7 @@
     "2026-12-25",
     "2026-12-25",
     "2026-12-25",
+    "2026-12-26",
     "2026-12-26"
    ],
    "spaces": [
@@ -4424,8 +4443,8 @@
     },
     "motors": {
      "records": 1983,
-     "plottable": 1814,
-     "l2": 1267,
+     "plottable": 1817,
+     "l2": 1343,
      "checked": 34
     },
     "printers": {
@@ -4437,7 +4456,7 @@
     "hub_motors": {
      "records": 503,
      "plottable": 323,
-     "l2": 4,
+     "l2": 11,
      "checked": 482
     },
     "controllers": {
