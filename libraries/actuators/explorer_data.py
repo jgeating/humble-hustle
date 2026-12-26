@@ -16,16 +16,18 @@ import json
 import os
 import shutil
 
+import reader
+
 SHARD = 64
 LATE = ("price_orig", "price_currency_orig", "Kt_basis", "R_basis", "R_basis_how", "I_basis", "km_ways", "ts_curve", "qty", "comm", "ip_rating")   # shown only in an open record, both lists
-DETAIL = LATE + ("specs_extra", "sources", "lineage", "links", "maker", "flags", "notes", "price_breaks", "motor_ref", "integration",
+DETAIL = LATE + ("specs_extra", "sources", "lineage", "links", "maker", "doubts", "notes", "price_breaks", "motor_ref", "integration",
           "class_basis", "efficiency_cond", "T_backdrive_cond", "backdrivable_cond", "progress", "photos", "fw")
-UNUSED = ("field_src", "filled_by", "drops", "agree", "images", "price_date", "price_alt", "work_notes", "vendor_id",
+UNUSED = ("flags", "field_src", "filled_by", "drops", "agree", "images", "price_date", "price_alt", "work_notes", "vendor_id",
           "seller_role", "temp_ambient_min_C", "image_kind", "image_local", "from_actuators", "superseded", "supersedes")  # the viewer never reads these; in data/ only
 UNUSED_DERIVED = ("Trated_per_kg", "J_how", "Km_how", "FoM3")   # how Km was worked out is told in the progress chain
 # motors (owner 2026-12-18 via the site master): the motor page fetches meta.json + motors.json first and these
 # detail shards when a record opens, so it no longer parses the actuator file up front
-MOTOR_DETAIL = LATE + ("sources", "links", "maker", "flags", "notes", "specs_extra", "progress", "photos", "tq_ref", "class_basis",
+MOTOR_DETAIL = LATE + ("sources", "links", "maker", "doubts", "notes", "specs_extra", "progress", "photos", "tq_ref", "class_basis",
                 "dims", "buy_note", "topology_full", "status", "lead_time")
 META_LAZY = ("clone_candidates", "drops")  # twins go to the shards, drops to actuators_more.json
 
@@ -77,7 +79,7 @@ def write(explorer, meta, acts):
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)
     for s in range(m["detail"]["n"]):
-        part = acts[s * SHARD:(s + 1) * SHARD]
+        part = [reader.for_page(r) for r in acts[s * SHARD:(s + 1) * SHARD]]
         _dump({"recs": [{k: r[k] for k in DETAIL if k in r} for r in part],  # by position: ids are not unique
                "twins": {r["id"]: twins[r["id"]] for r in part if r["id"] in twins}},
               os.path.join(d, f"{s:03d}.json"))
@@ -112,7 +114,7 @@ def write_motors(explorer, meta_path, motors):
     os.makedirs(d)
     n = (len(motors) + SHARD - 1) // SHARD
     for s in range(n):
-        _dump({"recs": [{k: r[k] for k in MOTOR_DETAIL if k in r} for r in motors[s * SHARD:(s + 1) * SHARD]]},
+        _dump({"recs": [{k: r[k] for k in MOTOR_DETAIL if k in r} for r in (reader.for_page(x, motor=True) for x in motors[s * SHARD:(s + 1) * SHARD])]},
               os.path.join(d, f"{s:03d}.json"))
     meta = json.load(open(meta_path, encoding="utf-8"))
     meta["detail_motors"] = {"dir": "motors_detail", "shard": SHARD, "n": n}
