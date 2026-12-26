@@ -5,9 +5,9 @@ import Shell from '../../layouts/Page.astro';
 import { url } from '../../nav';
 import d from '../../data/penny-battery.json';
 import { statSync } from 'node:fs';
-const stepMB = (statSync('public/projects/battery/Penny_12S3P_battery_STEP.zip').size / 1e6).toFixed(1);
+const stepMB = (statSync('public/projects/battery/Penny_12S4P_battery_STEP.zip').size / 1e6).toFixed(1);
 const tabs = [{ href: url('penny-battery/'), title: '3D', on: false }, { href: url('penny-battery/design/'), title: 'Design', on: true }];
-const M = 1.72, X = (x) => 6 + (x - 12.6) * M, Y = (y) => 6 + (112.2 - y) * M;              // cell map, seen from above
+const M = 1.72, X = (x) => 6 + (x - 5.2) * M, Y = (y) => 6 + (143.9 - y) * M;              // cell map, seen from above
 const near = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) < d.pitch * 1.05;
 const links = (a, b) => a.flatMap((p) => b.filter((q) => near(p, q)).map((q) => [p, q]));
 const bars = [
@@ -15,38 +15,38 @@ const bars = [
   ['Highest peak in ride logs', d.ride_peak, 'use', 'A few hundredths of a second. Estimated, ±15 %'],
   ['Simulated hard lean', 87, 'use', 'Simulation, no current limit'],
   ['Target for 5 seconds', 120, 'use', 'The design target'],
-  ['Cells, continuous', 120, 'can', '3 × 40 A, Tenpower datasheet. Heat sets how long: see below'],
+  ['Cells, continuous', 160, 'can', '4 × 40 A, Tenpower datasheet. Heat sets how long: see below'],
   ['BMS, continuous', 125, 'can', 'Enepaq datasheet, TinyBMS v2.2 High Power. Not yet shown inside this plastic box'],
   ['BMS, peak', 200, 'can', 'Enepaq datasheet; it gives no duration'],
 ];
-const TX = (t) => 46 + t / 1300 * 520, TY = (c) => 250 - (c - 20) / 80 * 226;
+const TX = (t) => 46 + t / 1800 * 520, TY = (c) => 250 - (c - 20) / 80 * 226;
 const curve = (I) => d.curves[I].new.map((c, i) => `${i ? 'L' : 'M'}${TX(d.curves[I].t[i]).toFixed(1)},${TY(c).toFixed(1)}`).join('');
 const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
 ---
-<Shell title="Design · Penny battery, 12S3P" section="projects" heading="Penny battery, 12S3P" description="Proposed design of a high-current battery for Penny." robots="noindex, nofollow" tabs={tabs}>
+<Shell title="Design · Penny battery, 12S4P" section="projects" heading="Penny battery, 12S4P" description="Proposed design of a high-current battery for Penny." robots="noindex, nofollow" tabs={tabs}>
 <article class="pb">
   <p class="lead">A swap-in battery for <a href="/projects/penny/">Penny</a>, a robot you stand on. The builder makes one wrapped cell block with leads, the way custom “naked” packs are normally built. A 3D-printed box does the rest: sealing, button, charge gauge, wire guides and mounting. <b>This is a proposal for the builder to change. Nothing has been built, and the calculated numbers are not measured.</b></p>
 
   <div class="top">
-    <a href={url('penny-battery/')}><img src="/projects/battery/exploded.webp" alt="The battery pulled apart, seen from the front: lid, printed covers, cells, box, electronics, button, charge gauge and hand knobs" width="1365" height="1623" /></a>
+    <a href={url('penny-battery/')}><img src="/projects/battery/exploded.webp" alt="The battery pulled apart, seen from the front: lid with gauge and button, printed covers, cells, box, electronics and hand knobs" width="1365" height="1516" /></a>
     <div>
       <div class="tiles">
-        <div><b>12S3P</b><span>36 Tenpower 50XG cells</span></div>
-        <div><b>43.2 V, 15 Ah</b><span>648 Wh. 50.4 V full, never higher</span></div>
+        <div><b>12S4P</b><span>48 Tenpower 50XG cells</span></div>
+        <div><b>43.2 V, 20 Ah</b><span>864 Wh. 50.4 V full, never higher</span></div>
         <div><b>120 A bursts</b><span>125 A continuous and 200 A peak through the BMS</span></div>
-        <div><b>225 × 165 × 88 mm</b><span>same box and ports as now; the knobs add 7 mm at the front and 6 mm at each side</span></div>
-        <div><b>About 4 kg</b><span>estimate; the cells are at most 2.7 kg</span></div>
+        <div><b>225 × 167 × 87 mm</b><span>today’s box, 2 mm deeper at the front; the knobs add 5 mm there and 6 mm at each side</span></div>
+        <div><b>About 5 kg</b><span>estimate; the cells are at most 3.6 kg</span></div>
         <div><b>{d.pack_mohm[0]} to {d.pack_mohm[1]} mΩ</b><span>calculated, new to aged or cold</span></div>
       </div>
       <h2>Two ways to build it</h2>
       <table>
         <tr><th>A. Whole battery</th><td>The builder makes everything and tests it as one unit. Josh sends the printed parts, or the files to print them</td></tr>
         <tr><th>B. Insides only</th><td>The builder delivers the wrapped cell block and the wired BMS on its plate, tested. Josh assembles and seals the box</td></tr>
-        <tr><th>The cell block</th><td>36 cells in staggered holders, nickel-copper joints, fish paper, heat-shrink, two power leads and one sense plug. {d.checks[0]} × {d.checks[1]} × {d.checks[2]} mm. The same in A and B</td></tr>
-        <tr><th>Printed parts</th><td>Box, lid, base, cell holders, block covers with the cell map, soft liner and pads, hand knobs, port backing ring. The box is one 2.4 mm wall with thin webs inside; lid and base are ribbed inside. <a href={url('penny-battery/') + '#preset=box'}>See the box</a></td></tr>
-        <tr><th>Kept from today</th><td>Button and charge gauge (moved from the lid to the front wall), XT90 discharge port, Weipu SP13 charge port, mounting threads in the robot</td></tr>
+        <tr><th>The cell block</th><td>48 cells in staggered holders, nickel-copper joints, fish paper, heat-shrink, two power leads and one sense plug. {d.checks[0]} × {d.checks[1]} × {d.checks[2]} mm. The same in A and B</td></tr>
+        <tr><th>Printed parts</th><td>Box, lid, cell holders, block covers with the cell map, soft liner and pads, hand knobs, port backing ring. The floor and the 2.4 mm walls are one print; floor and lid are ribbed inside. <a href={url('penny-battery/') + '#preset=box'}>See the box</a></td></tr>
+        <tr><th>Kept from today</th><td>Charge gauge (moved on the lid), XT90 discharge port, mounting threads in the robot. New: a push-pull charge port and a smaller button</td></tr>
       </table>
-      <p><a class="btn" href={url('penny-battery/')}>Open in 3D</a> <a class="btn" href={url('penny-battery/') + '#module=packheat'}>See the heat in 3D</a> <a class="btn" href="/projects/battery/Penny_12S3P_battery_STEP.zip" download>Download STEP ({stepMB} MB zip)</a></p>
+      <p><a class="btn" href={url('penny-battery/')}>Open in 3D</a> <a class="btn" href={url('penny-battery/') + '#module=packheat'}>See the heat in 3D</a> <a class="btn" href="/projects/battery/Penny_12S4P_battery_STEP.zip" download>Download STEP ({stepMB} MB zip)</a></p>
     </div>
   </div>
 
@@ -63,12 +63,12 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
       <h2>Heat: short pulls are easy, long ones are not</h2>
       <svg viewBox="0 0 640 292" id="heat" role="img" aria-label="Simulated temperature of the hottest cell over a full discharge at 40 to 120 amps">
         {[20, 40, 60, 80, 100].map((c) => <><line x1="46" x2="566" y1={TY(c)} y2={TY(c)} class="grid" /><text x="40" y={TY(c) + 4} class="ax end">{c} °C</text></>)}
-        {[0, 5, 10, 15, 20].map((m) => <text x={TX(m * 60)} y="270" class="ax mid">{m} min</text>)}
+        {[0, 5, 10, 15, 20, 25].map((m) => <text x={TX(m * 60)} y="270" class="ax mid">{m} min</text>)}
         <line x1="46" x2="566" y1={TY(70)} y2={TY(70)} class="lim" /><text x="560" y={TY(70) - 6} class="ax end">70 °C limit</text>
         {Object.keys(d.curves).map((I) => { const k = d.curves[I], n = k.t.length - 1; return <g class="hov" data-tip={`${I} A until empty (${Math.round(k.t[n] / 60)} min): ${Math.round(k.new[n])} °C with new cells, ${Math.round(k.worst[n])} °C with aged or cold ones.`}><path d={curve(I)} class="hit" /><path d={curve(I)} class="ln" style={`opacity:${shades[I]}`} /><circle cx={TX(k.t[n])} cy={TY(k.new[n])} r="4" class="dot" style={`opacity:${shades[I]}`} /><text x={TX(k.t[n]) + 8} y={TY(k.new[n]) + 4} class="val">{I} A</text></g>; })}
       </svg>
       <p class="key">Hottest cell, full to empty, from 25 °C. 3D simulation with new cells, not measured; point at a line for aged ones.</p>
-      <p><b>Bursts are easy.</b> 120 A for 5 seconds warms the cells by about {d.heat.bursts[0].cell} °C, and 80 A for 30 seconds by about {d.heat.bursts[1].cell} °C. <b>Long hard pulls are not.</b> At 80 A the cells reach 60 °C after {Math.round(d.heat.rows[2].to60 / 60)} minutes, and about {d.heat.limit.new} A is the most they can give from full to empty without passing it ({d.heat.limit.aged} A when aged). The discharge port reaches its limit sooner, as the table shows. <a href={url('penny-battery/') + '#module=packheat'}>Try any current in 3D</a></p>
+      <p><b>Bursts are easy.</b> 120 A for 5 seconds warms the cells by about {d.heat.bursts[0].cell} °C, and 80 A for 30 seconds by about {d.heat.bursts[1].cell} °C. <b>Long hard pulls are not.</b> At 80 A the cells would reach 60 °C after {Math.round(d.heat.rows[2].to60 / 60)} minutes, and about {d.heat.limit.new} A is the most they can give from full to empty without passing it ({d.heat.limit.aged} A when aged). The discharge port reaches its limit sooner, as the table shows. <a href={url('penny-battery/') + '#module=packheat'}>Try any current in 3D</a></p>
       <table class="heat"><thead><tr><th>Held to empty</th><th>Time</th><th>Hottest cell</th><th>Discharge port</th><th>BMS cuts</th></tr></thead>
         {d.heat.rows.map((r) => <tr><th>{r.I} A</th><td>{Math.round(r.min)} min</td><td>{r.hot} °C</td><td>{r.port} °C</td><td>{r.cut ? `after ${(r.cut.s / 60).toFixed(1)} min, at the ${r.cut.by}` : 'never'}</td></tr>)}
       </table>
@@ -79,7 +79,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
   <div class="two">
     <section>
       <h2>Cell layout and copper joints</h2>
-      <svg viewBox="0 0 320 182" role="img" aria-label="36 cells from above, numbered by series group, with the copper joints between groups">
+      <svg viewBox="0 0 336 248" role="img" aria-label="48 cells from above, numbered by series group, with the copper joints between groups">
         {d.groups.map((g, i) => g.map((c) => <circle cx={X(c[0])} cy={Y(c[1])} r={d.d / 2 * M} class={i % 2 ? 'cell even' : 'cell odd'} />))}
         {d.groups.slice(0, 11).map((g, i) => links(g, d.groups[i + 1]).map(([p, q]) => <line x1={X(p[0])} y1={Y(p[1])} x2={X(q[0])} y2={Y(q[1])} class={i % 2 ? 'jt' : 'jt base'} />))}
         {d.groups.map((g, i) => g.map((c) => <><circle cx={X(c[0])} cy={Y(c[1])} r="8.5" class={i % 2 ? 'cell even' : 'cell odd'} /><text x={X(c[0])} y={Y(c[1]) + 4} class="cn">{i + 1}</text></>))}
@@ -87,11 +87,11 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
       <p class="key"><i class="even"></i>plus end up <i class="odd"></i>plus end down. Numbers are the series order. Brown lines are the copper joints between groups: solid on top, dashed underneath. Seen from above. <a href={url('penny-battery/') + '#preset=cells'}>See it in 3D</a></p>
       <table>
         <tr><th>Spacing</th><td>{d.pitch} mm between centres, 0.75 mm between cells at their largest size</td></tr>
-        <tr><th>Joint shapes</th><td>Four cut shapes cover all eleven joints, turned or flipped to fit, and one plate serves both ends. {Object.entries(d.shapes).map(([k, v]) => `${k}: ${v.length}`).join(', ')}. Touching cells are at most six groups apart, about 25 V. <a href={url('penny-battery/') + '#preset=tabs'}>See them in 3D</a></td></tr>
-        <tr><th>Joints</th><td>0.3 mm copper with 0.15 mm nickel on top, doubled at the two terminal tabs. At least three cell-to-cell paths cross every series joint</td></tr>
+        <tr><th>Joint shapes</th><td>Six cut shapes cover all eleven joints, turned or flipped to fit, plus one plate at each end. {Object.entries(d.shapes).map(([k, v]) => `${k}: ${v.length}`).join(', ')}. Touching cells are at most six groups apart, about 25 V. <a href={url('penny-battery/') + '#preset=tabs'}>See them in 3D</a></td></tr>
+        <tr><th>Joints</th><td>0.3 mm copper with 0.15 mm nickel on top, doubled at the two terminal tabs. At least four cell-to-cell paths cross every series joint</td></tr>
         <tr><th>Holders</th><td>Printed in flame-retardant polycarbonate (UL94 V-0, holds its shape to about 108 °C), 8 mm deep at each end, 0.55 mm between holes at the closest point, so a test ring comes first. If you prefer your own staggered holders, tell me their spacing and I will fit the box to them</td></tr>
         <tr><th>Between cells</th><td>0.25 mm fire-resistant sleeve on each cell. It has not been shown to stop one failing cell from igniting the next</td></tr>
-        <tr><th>Around the block</th><td>Fish paper and heat-shrink, then a soft printed liner. Every cell stays at least 2.8 mm from the box. <a href={url('penny-battery/') + '#preset=sleeve'}>See it in 3D</a></td></tr>
+        <tr><th>Around the block</th><td>Fish paper and heat-shrink, then a soft printed liner. Every cell stays at least 2.8 mm from the walls, and 1.8 mm from the thicker rim under the lid. <a href={url('penny-battery/') + '#preset=sleeve'}>See it in 3D</a></td></tr>
         <tr><th>Ends</th><td>Fish paper over the copper, then a printed cover that shows each cell’s group and direction. The cover has gas holes; matching openings in the copper and fish paper are still to be agreed. <a href={url('penny-battery/') + '#preset=map'}>See the map</a></td></tr>
       </table>
     </section>
@@ -100,7 +100,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
       <svg viewBox="0 0 640 230" role="img" aria-label="Wiring diagram: cells straight to the discharge port on the plus side, cells to BMS to discharge port on the minus side">
         <g class="bx"><rect x="10" y="50" width="130" height="130" rx="8" /><rect x="235" y="128" width="150" height="80" rx="8" /><rect x="510" y="60" width="120" height="100" rx="8" /></g>
         <path d="M140 66 H490 V84 H510" class="w plus" /><path d="M140 164 H235 M385 164 H470 V136 H510" class="w minus" /><path d="M140 145 H235" class="w thin" /><path d="M310 128 V104 H366" class="w thin" />
-        <text x="75" y="110" class="lab mid">36 cells</text><text x="75" y="128" class="ax mid">12S3P</text>
+        <text x="75" y="110" class="lab mid">48 cells</text><text x="75" y="128" class="ax mid">12S4P</text>
         <text x="310" y="164" class="lab mid">BMS</text><text x="310" y="182" class="ax mid">TinyBMS v2.2 HP</text><text x="570" y="106" class="lab mid">XT90 port</text><text x="570" y="124" class="ax mid">discharge</text>
         <text x="187" y="138" class="ax mid">13 sense wires</text><text x="372" y="101" class="ax">button,</text><text x="372" y="116" class="ax">CAN to robot</text>
         <text x="150" y="56" class="ax">+</text><text x="150" y="182" class="ax">−</text>
@@ -108,9 +108,9 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
       <p class="key">Drawn with the BMS in the minus lead. Follow Enepaq’s manual for the real terminals. Charging current also passes the BMS. <a href={url('penny-battery/') + '#preset=current-path'}>See the current path in 3D</a></p>
       <table>
         <tr><th>Discharge and braking</th><td>Same path through the BMS: ±125 A continuous, ±200 A peak. Logged braking has pushed about {Math.round(-d.regen)} A back into the battery for a moment</td></tr>
-        <tr><th>Charger</th><td>50.4 V, 7.5 A for a standard charge</td></tr>
-        <tr><th>Charge level</th><td>BMS estimate over CAN or Bluetooth. The front gauge gives a quick reading at rest</td></tr>
-        <tr><th>Main fuse</th><td>None in this version. The first draft had a 200 A fuse; it was taken out to simplify the build. That leaves only the BMS to stop a short outside the battery, and its transistors can fail stuck on. It sits in the minus lead, so nothing stops a short inside, from the plus lead to the cells. A dead short is about 1,600 A by calculation. <b>What do you normally do, and would you put one back?</b></td></tr>
+        <tr><th>Charger</th><td>50.4 V, up to 10 A. A 7.5 A charger takes about 3 hours</td></tr>
+        <tr><th>Charge level</th><td>BMS estimate over CAN or Bluetooth. The gauge on the lid gives a quick reading at rest</td></tr>
+        <tr><th>Main fuse</th><td>None in this version. The first draft had a 200 A fuse; it was taken out to simplify the build. That leaves only the BMS to stop a short outside the battery, and its transistors can fail stuck on. It sits in the minus lead, so nothing stops a short inside, from the plus lead to the cells. A dead short is about 2,000 A by calculation. <b>What do you normally do, and would you put one back?</b></td></tr>
       </table>
     </section>
   </div>
@@ -119,9 +119,9 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
     <section>
       <h2>Sealed box, aimed at IP67</h2>
       <table>
-        <tr><th>Lid and base</th><td>No openings in either. RTV silicone on an unbroken printed face around the screws, so the box is meant to stay shut. The screws go into brass inserts in blind holes, so they never open a path inside</td></tr>
+        <tr><th>Lid</th><td>The only seam. Floor and walls are one print, and RTV silicone bonds the lid to the top of the wall, at least 3.6 mm wide. Ten screws clamp it where there is room; the cells leave none along the back wall and most of the front and left, so there the silicone does the work. A tongue under the lid lines it up. The box is meant to stay shut</td></tr>
         <tr><th>Discharge port</th><td>An inside-mount XT90: the flange sits behind the wall and the nose comes through, as on today’s battery. RTV goes between flange and wall and under the heads of its two screws. No maker’s drawing was found, so its nose and screw spacing are scaled from a photo and need checking against the real part. It needs a cap when unplugged</td></tr>
-        <tr><th>Charge port and button</th><td>Their own seals, with RTV under the flange. The button’s O-ring sits in a groove in the front wall. Cap the charge port when unplugged</td></tr>
+        <tr><th>Charge port and button</th><td>Their own seals, with RTV under the flanges. Weipu rates the charge port IP67 when it is plugged in, so cap it when it is not</td></tr>
         <tr><th>Gauge</th><td>RTV around the edge and a clear film over the face</td></tr>
         <tr><th>Vent</th><td>M12 breather vent, sunk into the side wall. It lets pressure even out. A larger blow-out path for a failing cell is still to be designed</td></tr>
         <tr><th>Printed walls</th><td>Thin prints can weep. Flame-retardant polycarbonate, not PETG, which softens from about 70 °C. The box is one even 2.4 mm wall, six lines wide with a 0.4 mm nozzle. Print it solid and coat the inside with epoxy</td></tr>
@@ -132,10 +132,10 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
       <h2>Quick to swap and service</h2>
       <table>
         <tr><th>Mounting</th><td>Two hand knobs, bonded with epoxy onto the captive M5 screws. They use the same threads in the robot, so old and new batteries both fit. A hex key still reaches through the knob</td></tr>
-        <tr><th>Button and gauge</th><td>On the front wall, which faces the open side of the robot. On today’s lid the frame half covers them. <a href={url('penny-battery/') + '#preset=front'}>See it in 3D</a></td></tr>
-        <tr><th>Charge port</th><td>Turned so its key faces the open side of the robot, with a raised dot on the box to aim at</td></tr>
-        <tr><th>Leads</th><td>Three, all 10 AWG: plus from the cells to the port ({d.wires['Plus: block to port, 10 AWG'].mm} mm), and minus from the cells to the BMS ({d.wires['Minus 1: block to BMS, 10 AWG'].mm} mm) and from the BMS to the port ({d.wires['Minus 2: BMS to port, 10 AWG'].mm} mm), measured in the model. Every lug gets a heat-shrink boot. Two brackets in the box hold the plus lead. <a href={url('penny-battery/') + '#preset=wires'}>See the wires</a></td></tr>
-        <tr><th>Assembly</th><td>Solder and join every power lead on the bench, with the printed backing ring already on the discharge port. Lower the cell block, BMS and port into the box as one piece. Keep the port about 16 mm inboard while it passes the charge port, then slide it to the wall and fit its two M3 screws from outside; they go into brass inserts in the ring. The charge port, button and gauge fit from outside, so their wires need small plugs, joined before the lid closes (not drawn yet). Then close the lid; its posts hold the BMS down. <a href={url('penny-battery/') + '#preset=port'}>See it in 3D</a></td></tr>
+        <tr><th>Button and gauge</th><td>On the lid, inside the opening in the robot’s top plate. On today’s lid the frame half covers them. The gauge is today’s; the button is an 8 mm sealed one. <a href={url('penny-battery/') + '#preset=front'}>See it in 3D</a></td></tr>
+        <tr><th>Charge port</th><td>Weipu SF1215, 2-pin, 13 A: it pushes on and pulls off, with nothing to thread. The charger’s lead needs the matching SF1210 plug. It mounts from inside with its nut outside. The battery side has the sockets, so no live pin is exposed</td></tr>
+        <tr><th>Leads</th><td>Three, all 10 AWG: plus from the cells to the port ({d.wires['Plus: block to port, 10 AWG'].mm} mm), and minus from the cells to the BMS ({d.wires['Minus 1: block to BMS, 10 AWG'].mm} mm) and from the BMS to the port ({d.wires['Minus 2: BMS to port, 10 AWG'].mm} mm), measured in the model. Every lug gets a heat-shrink boot. <a href={url('penny-battery/') + '#preset=wires'}>See the wires</a></td></tr>
+        <tr><th>Assembly</th><td>Solder and join every power lead on the bench, with the printed backing ring already on the discharge port. Lower the cell block, BMS and port into the box as one piece. Keep the port about 16 mm inboard while it passes the charge port, then slide it to the wall and fit its two M3 screws from outside; they go into brass inserts in the ring. Do the same with the charge port, whose nut goes on from outside. The gauge and button sit in the lid, so their wires need small plugs, joined before the lid closes (not drawn yet). Then close the lid; its posts hold the BMS down. <a href={url('penny-battery/') + '#preset=port'}>See it in 3D</a></td></tr>
       </table>
     </section>
   </div>
@@ -146,7 +146,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
     <thead><tr><th>Limit</th><th>Robot slows down</th><th>BMS cuts</th><th>Why</th></tr></thead>
     <tr><th>Discharge current</th><td>120 A bursts</td><td>140 A for 10 s, and 180 A for 1 s if it has a second level</td><td>The BMS is rated 125 A continuous and 200 A peak.</td></tr>
     <tr><th>Short circuit</th><td>–</td><td>BMS default</td><td>Enepaq does not publish its trip point. Nothing backs it up without a main fuse</td></tr>
-    <tr><th>Low cell</th><td>3.0 V under load</td><td>2.5 V for 3 s</td><td>Datasheet floor is 2.5 V. A 120 A burst sags each cell by about 0.3 to 0.4 V</td></tr>
+    <tr><th>Low cell</th><td>3.0 V under load</td><td>2.5 V for 3 s</td><td>Datasheet floor is 2.5 V. A 120 A burst sags each cell by about 0.2 to 0.3 V</td></tr>
     <tr><th>High cell</th><td>Braking current fades from 4.10 V to nothing at 4.18 V</td><td>4.22 V</td><td>The cell maker wants protection to act below 4.25 V</td></tr>
     <tr><th>Braking current</th><td>45 A. A brake resistor in the robot takes the rest, and all of it when the battery is full</td><td>70 A for 3 s, as a backstop</td><td>Cells are rated to charge at 15 A each. If the BMS refuses braking current with no resistor, the robot’s voltage spikes</td></tr>
     <tr><th>Cell heat, riding</th><td>Slows from 60 °C. No braking into the battery above 60 °C or below 0 °C</td><td>70 °C at either sensor</td><td>The cell’s surface limit is 80 °C, so this leaves 10 °C of margin</td></tr>
@@ -155,11 +155,11 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
 
   <h2>What the build must include</h2>
   <div class="scroll"><table class="full">
-    <tr><th>Plus-end rings</th><td>An insulating ring on all 36 plus ends, under the copper. The rim around each plus end is the cell’s minus</td></tr>
+    <tr><th>Plus-end rings</th><td>An insulating ring on all 48 plus ends, under the copper. The rim around each plus end is the cell’s minus</td></tr>
     <tr><th>Cells held firmly</th><td>Cells bonded into the holders, so vibration never loads the welds</td></tr>
-    <tr><th>Covered copper</th><td>Both terminal tabs sleeved, an insulating cap on the edge of the aluminium plate, and heat-shrink over every joint. With no main fuse nothing protects the plus lead, so it must be sleeved, held in its brackets, and kept off every edge</td></tr>
+    <tr><th>Covered copper</th><td>Both terminal tabs sleeved, an insulating cap on the edge of the BMS plate, and heat-shrink over every joint. With no main fuse nothing protects the plus lead, so it must be sleeved, kept short, and kept off every edge</td></tr>
     <tr><th>Soft start</th><td>In the robot. Its new power board, designed but not built yet, charges the motor controllers slowly before it switches on. Until then the robot’s hand-operated precharge box does the same. With either one, the battery needs no soft start and no high-current switch. Never plug it straight into the motor controllers</td></tr>
-    <tr><th>Small fuses</th><td>One at each of the 13 sense taps, and 15 A in the charge lead. Not drawn yet</td></tr>
+    <tr><th>Small fuses</th><td>One at each of the 13 sense taps, and 10 A in the charge lead for a 7.5 A charger. Not drawn yet</td></tr>
     <tr><th>Power button</th><td>Only puts the BMS to sleep for storage and shipping. It must not cut power while the robot draws current</td></tr>
     <tr><th>Gas path</th><td>Openings through the fish paper and copper at both ends of the block, and a blow-out path from the sealed box. The breather vent alone is too small for this</td></tr>
     <tr><th>Temperature sensors</th><td>The BMS takes two: one on an inner cell, one at the back of the discharge port, which is the first plastic to get hot in a long pull. Print the box and the port’s backing ring in flame-retardant polycarbonate, not PETG. The ring touches the port, so expect it to get nearly as hot</td></tr>
@@ -171,9 +171,10 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
       <h2>Parts</h2>
       <table>
         <tr><th>Cell</th><td><a href="https://www.nkon.nl/en/tenpower-inr21700-50xg-5000mah-40a.html">Tenpower INR21700-50XG</a>. 5 Ah, 40 A continuous, 140 A for 3 s, 21.5 × 70.5 mm at most. The Molicel P50B is also a 21700 cell and could replace it</td></tr>
-        <tr><th>BMS</th><td><a href="https://enepaq.com/product/tinybms-s516/">Enepaq TinyBMS v2.2 High Power</a>, 113 × 65 × 13.8 mm. Not v2.1, which is rated 50 A continuous. A Daly K-series board, listed at 123 × 65 × 14 mm, would fit the same space on a wider sled</td></tr>
-        <tr><th>Heat spreader</th><td>2 mm aluminium plate behind the BMS. Enepaq asks for a cool metal surface, so check its temperature at 120 A</td></tr>
-        <tr><th>Button and gauge</th><td>The ones fitted now. Confirm that the button suits the BMS’s on/off input</td></tr>
+        <tr><th>BMS</th><td><a href="https://enepaq.com/product/tinybms-s516/">Enepaq TinyBMS v2.2 High Power</a>, 113 × 65 × 13.8 mm. Not v2.1, which is rated 50 A continuous. A Daly K-series board, listed at 123 × 65 × 14 mm, might fit with wider rails, but it is 10 mm longer and space is tight</td></tr>
+        <tr><th>BMS cooling</th><td>Only its own aluminium plate, against the plastic front wall. Enepaq asks for a cool metal surface. The simulation puts it at {d.heat.rows[2].bms} °C after 80 A to empty, so check its temperature first</td></tr>
+        <tr><th>Charge port</th><td>Weipu SF1215/S2 on the battery, SF1210/P2 on the charger lead. 13 A, wire up to 14 AWG</td></tr>
+        <tr><th>Button and gauge</th><td>Today’s gauge and a new 8 mm button. Confirm that the button suits the BMS’s on/off input</td></tr>
       </table>
     </section>
     <section>
@@ -193,7 +194,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
   <h2>Questions for the builder</h2>
   <ol class="q">
     <li>Our first draft had a 200 A main fuse and we removed it. How common is a main fuse in batteries like this, what is standard for e-bikes, and would you put one back?</li>
-    <li>Can you get genuine 50XG cells from one lot, or would you rather use the P50B?</li>
+    <li>Can you get 48 genuine 50XG cells per battery from one lot, or would you rather use the P50B?</li>
     <li>Would you use this BMS, or a Daly K-series 100 A? Would the Daly ride through 120 A for 5 seconds, and accept braking current?</li>
     <li>Would you use our printed holders at 22.25 mm spacing, or your own? If printed, which plastic do you trust next to cells?</li>
     <li>Can you weld copper this thick to these cells? If not, what do you use at 120 A?</li>
@@ -201,7 +202,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
     <li>How would you let gas out of a sealed box if a cell fails?</li>
     <li>How does your BMS treat braking current when a limit is reached?</li>
     <li>Would you build the whole battery, or only the insides?</li>
-    <li>Does a 648 Wh battery built this way need its own UN 38.3 shipping test?</li>
+    <li>Does an 864 Wh battery built this way need its own UN 38.3 shipping test?</li>
     <li>How would you test 120 A bursts, which are above a 100 A tester?</li>
   </ol>
   <p class="key">Design of 26 December 2026. Cell resistance: 7 mΩ, from a published test of two early samples; 10 mΩ assumed for aged or cold cells. Heat model: 3D, 1.5 mm grid, still 25 °C air around the box, with heat from cells, copper, leads, BMS and port. Assumed because no maker gives them: 1 mΩ in the BMS and 0.5 mΩ in the port.</p>
