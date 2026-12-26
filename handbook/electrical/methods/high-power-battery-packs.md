@@ -49,6 +49,9 @@ sources:
 
 - **A sealed box needs a way out for gas.** An IP67 breather evens out weather pressure; it cannot pass what a failing cell gives off. Design the blow-out path separately.
 - **Search the cell order for few tab shapes.** A first layout of 36 staggered cells needed 8 joint shapes for 11 joints; an exhaustive search over the same sites found one that needs 4, with one terminal plate for both ends. Limit the voltage between touching cells in the same search: the 3-shape answer put cells 43 V apart side by side.
+- **Draw a printed box as one even wall, not a double wall with pockets.** Ours went from 337 to 217 cm³: a 2.4 mm wall, a thin web behind each screw that also locates the cell block, and a sealing land on a 45° flare so it prints without support. Patching the old double-wall print had left filled blocks and wall stubs that did nothing.
+- **Wire size sets how long a hard pull lasts, not how high a burst goes.** In our simulation, going from 6 to 10 AWG on 5 to 15 cm leads barely changed a 5 s burst at 120 A (the port rose 5 °C), but the port then reached 70 °C after 2 minutes at 100 A instead of 5.
+- **Panel connectors come in two kinds.** With the flange level with the face, it mounts from outside. With the flange set back, the nose comes through the wall from inside, so the leads can be soldered first. Check which one the CAD shows.
 - **Cell holders:** molded ones are flame-retardant PC/ABS (UL94 V-0). The printable match is flame-retardant polycarbonate, which holds to about 108 °C under load. Avoid PLA; plain PETG softens near the BMS's 70 °C cut.
 - **No main fuse means the BMS transistors are the only short protection,** and transistors often fail stuck on.
 - **A fuse you can reach from outside still has one live stud.** It sits before the BMS, so the off switch does not kill it. Unplug first, and use an insulated socket.
