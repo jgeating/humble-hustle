@@ -34,7 +34,7 @@
    "id": "outside",
    "n": "The outside",
    "group": "Overview",
-   "say": "The power button and charge gauge now face the open side of the robot. Same box size and ports as today, with two hand knobs in place of the screwdriver.",
+   "say": "Same outside as today, only 2 mm deeper at the front. Gauge and button sit on the lid where the robot’s top plate is open, so nothing covers them.",
    "cam": {
     "from": [
      -0.75,
@@ -70,7 +70,7 @@
    "id": "box",
    "n": "The printed box",
    "group": "Overview",
-   "say": "One even wall. Thin webs inside hold the cell block, and a flat land at the top and bottom takes the sealant.",
+   "say": "Floor and walls are one print, so the only seam is under the lid. The cells fill it to the walls, with a soft liner between.",
    "only": [
     "Printed parts/Box*"
    ],
@@ -84,7 +84,6 @@
     "Insulation/*",
     "Switch and gauge/*",
     "Printed parts/Lid*",
-    "Printed parts/Base*",
     "Printed parts/Soft*",
     "Printed parts/Hand*",
     "Printed parts/M5*"
@@ -93,7 +92,7 @@
     "from": [
      0.35,
      -0.55,
-     0.85
+     1.0
     ],
     "fit": [
      "Printed parts/Box*"
@@ -104,7 +103,7 @@
    "id": "pulled-apart",
    "n": "Pulled apart",
    "group": "Overview",
-   "say": "Printed covers, fish paper and copper sit on both ends of the cells. The rest lives in the box.",
+   "say": "Printed covers, fish paper and copper sit on both ends of the cells. The BMS stands against the front wall, beside the plug.",
    "explode": 1,
    "cam": {
     "from": [
@@ -116,9 +115,9 @@
   },
   {
    "id": "cells",
-   "n": "Twelve groups of three",
+   "n": "Twelve groups of four",
    "group": "Cell block",
-   "say": "Blue groups stand plus end up and orange groups plus end down, so the copper joints zigzag from group 1 to group 12.",
+   "say": "Seven staggered rows. Blue groups stand plus end up and orange groups plus end down, so the copper joints zigzag from group 1 to group 12.",
    "only": [
     "Cell block/Cells/*",
     "Cell block/Holders/*base*"
@@ -129,7 +128,6 @@
    "hide": [
     "Printed parts/Lid*",
     "Printed parts/Soft*",
-    "Printed parts/Base*",
     "Cell block/Insulation/*",
     "Cell block/Covers/*",
     "Cell block/Wrap/*",
@@ -171,7 +169,7 @@
    "id": "sleeve",
    "n": "What protects the cells",
    "group": "Cell block",
-   "say": "Holders, fish paper, heat-shrink and a soft printed liner wrap the block. Thin webs in the box wall hold it in place.",
+   "say": "Holders, fish paper, heat-shrink and a soft printed liner wrap the block. The box walls hold it on every side.",
    "hide": [
     "Printed parts/Lid*",
     "Fasteners/Lid*"
@@ -198,19 +196,11 @@
    "pins": [
     {
      "at": [
+      3.0,
       95,
-      11.4,
       60
      ],
      "t": "soft liner"
-    },
-    {
-     "at": [
-      100,
-      6,
-      60
-     ],
-     "t": "thin web in the box wall"
     }
    ]
   },
@@ -273,9 +263,9 @@
   },
   {
    "id": "tabs",
-   "n": "Four joint shapes, one terminal plate",
+   "n": "Six joint shapes",
    "group": "Cell block",
-   "say": "Eleven joints use only four cut shapes, each turned or flipped to fit. Both end plates are the same part.",
+   "say": "Eleven joints use six cut shapes, each turned or flipped to fit. Touching cells are at most six groups apart, about 25 V.",
    "only": [
     "Cell block/Copper joints/*"
    ],
@@ -303,6 +293,8 @@
     "Cell block/Copper joints/Joint*shape B*": "#3f7f95",
     "Cell block/Copper joints/Joint*shape C*": "#7a5ea8",
     "Cell block/Copper joints/Joint*shape D*": "#5b8f3a",
+    "Cell block/Copper joints/Joint*shape E*": "#c25b78",
+    "Cell block/Copper joints/Joint*shape F*": "#5a6b7a",
     "Cell block/Copper joints/*terminal plate*": "#c9a227"
    },
    "cam": {
@@ -320,7 +312,7 @@
    "id": "current-path",
    "n": "Where the current goes",
    "group": "Current",
-   "say": "Plus runs straight from the cells to the discharge port. Minus passes through the BMS on the way. Everything else is faded.",
+   "say": "Plus leaves the last group right beside the discharge port. Minus passes through the BMS on the way. Everything else is faded.",
    "only": [
     "Cell block/Copper joints/*",
     "Wiring/Plus*",
@@ -335,9 +327,9 @@
    "ghostTo": 0.07,
    "cam": {
     "from": [
-     0.7,
-     1,
-     0.8
+     0.8,
+     0.35,
+     1.1
     ],
     "fit": [
      "Cell block/Copper joints/*",
@@ -350,7 +342,7 @@
    "id": "wires",
    "n": "Three power leads",
    "group": "Current",
-   "say": "All three are 10 AWG: one for plus, 15 cm, and two short ones for minus. The cell block, BMS and port go in from above.",
+   "say": "All three are 10 AWG and short: 6 cm for plus, 3 cm and 5 cm for minus. The cell block, BMS and ports go in from above.",
    "only": [
     "Wiring/*",
     "Electronics/*",
@@ -366,14 +358,13 @@
     "Seals/*",
     "Printed parts/Lid*",
     "Printed parts/Soft*",
-    "Printed parts/Base*",
     "Switch and gauge/*"
    ],
    "cam": {
     "from": [
-     0.25,
-     1,
-     0.7
+     0.35,
+     -1,
+     0.75
     ],
     "fit": [
      "Electronics/*",
@@ -385,7 +376,7 @@
    "id": "port",
    "n": "The discharge port goes in from inside",
    "group": "Service",
-   "say": "The flange sits behind the wall and the nose comes through it. Solder on the bench, lower everything in as one piece, then fit two screws from outside.",
+   "say": "Solder on the bench, lower everything in as one piece, then slide both ports to the wall. The push-pull charge port takes a nut from outside.",
    "only": [
     "Ports/*",
     "Wiring/*",
@@ -401,7 +392,6 @@
     "Seals/*",
     "Printed parts/Lid*",
     "Printed parts/Soft*",
-    "Printed parts/Base*",
     "Switch and gauge/*"
    ],
    "cam": {
@@ -419,9 +409,17 @@
      "at": [
       143,
       152,
-      38
+      30
      ],
      "t": "printed ring with inserts"
+    },
+    {
+     "at": [
+      156,
+      142.75,
+      57.2
+     ],
+     "t": "push-pull charge port"
     },
     {
      "at": [
@@ -435,30 +433,30 @@
   },
   {
    "id": "front",
-   "n": "Button and gauge on the front",
+   "n": "Gauge and button in the clear",
    "group": "Service",
-   "say": "Both sit in the wall that faces the open side of the robot, so the frame no longer covers them. The lid has no holes.",
+   "say": "The gauge fills the corner above the plugs. Both sit inside the opening in Penny’s top plate.",
    "cam": {
     "from": [
-     -0.2,
-     1,
-     0.12
+     0.3,
+     0.8,
+     1.5
     ]
    },
    "pins": [
     {
      "at": [
-      29,
-      170,
-      40
+      125,
+      138,
+      88
      ],
      "t": "sleep button"
     },
     {
      "at": [
-      80,
-      167,
-      40
+      163.4,
+      124,
+      87.4
      ],
      "t": "charge gauge"
     }
