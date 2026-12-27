@@ -116,7 +116,7 @@ def as_motors(direct, motors, key):
 
 
 BASE_SKIP = {"id", "name", "vendor", "category", "gear", "ratio", "sources", "field_src", "flags", "supersedes", "specs_extra", "drops", "notes",
-             "work_notes", "images", "derived", "motor_ref", "agree", "tier", "price_alt", "superseded", "filled_by", "clears", "clears_extra"}
+             "work_notes", "images", "derived", "motor_ref", "agree", "tier", "price_alt", "superseded", "filled_by", "clears", "clears_extra", "settled"}
 
 
 def fill_base(motors, drops):

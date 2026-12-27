@@ -98,4 +98,6 @@ def attach(r):
 
 def _snip(t, pat):
     m = pat.search(t)
-    return t[max(0, m.start() - 60):m.end() + 60].strip()
+    lo = max((t.rfind(x, 0, m.start()) + len(x) for x in (". ", "; ", "\n") if x in t[:m.start()]), default=0)   # the sentence it stands in
+    hi = min((i for i in (t.find(x, m.end()) for x in (". ", "; ", "\n")) if i >= 0), default=len(t))
+    return t[lo:hi].strip(" .") if hi - lo <= 200 else t[max(0, m.start() - 60):m.end() + 60].strip()

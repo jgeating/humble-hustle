@@ -199,15 +199,15 @@ def sentence(flag):
             q = p.search(f)
             if q:
                 return flag_text._cap(_tidy(fn(q)))
-    if not m and re.match(r"^(derived|from_drawing|read_from_image|read_in_search_result|doubt|check|price_\w+|image):", f):
+    if not m and re.match(r"^(derived|from_drawing|read_from_image|read_in_search_result|doubt|noted|check|price_\w+|image):", f):
         k, _, rest = f.partition(":")
         rest = rest.strip()
-        q = re.match(r"^([A-Za-z]\w*_\w+|Km|gear|ratio|speed|size)\s+(?=\S)", rest) if k == "doubt" else None
+        q = re.match(r"^([A-Za-z]\w*_\w+|Km|gear|ratio|speed|size|brake|name|repeatability)\s+(?=\S)", rest) if k in ("doubt", "noted") else None   # noted: said to the reader, but Km and inertia still stand (merit.py)
         if q:   # "doubt:price_usd the shop now asks 55 USD" -> "Price: the shop now asks 55 USD"
             joins = re.match(r"(and|or|of|is|was)\b", rest[q.end():])   # "resistance and inductance: ...", "bore is ..." already read on
             return flag_text._cap(_clip(_tidy(f"{LABEL.get(q[1]) or flag_text._f(q[1])}{'' if joins else ':'} {rest[q.end():]}")))
         lead = {"derived": "Worked out, not printed", "from_drawing": "Read from a drawing", "read_from_image": "Read from a picture of the sheet", "read_in_search_result": "Read in a search result", "doubt": "Doubtful" if " " not in rest else None, "check": "To check", "image": "Picture"}.get(k)
-        return flag_text._cap(_clip(_tidy((f"{lead}: " if lead else "" if k == "doubt" else k.replace("_", " ") + ": ") + rest)))
+        return flag_text._cap(_clip(_tidy((f"{lead}: " if lead else "" if k in ("doubt", "noted") else k.replace("_", " ") + ": ") + rest)))
     f = f[m.end():] if m else f.replace("_", " ") if " " not in f and not _WORDS.search(f) else f
     return flag_text._cap(_clip(_tidy(f)))
 

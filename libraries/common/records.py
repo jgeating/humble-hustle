@@ -70,7 +70,7 @@ def merge(base, new, num_fields, text_fields, commercial, agree_tol, basis_field
         stale = {f"doubt:{f}", "payload_is_maximum" if f == "payload_kg" else ""}   # said about the old value; the correction files its own
         base["flags"] = [x for x in base["flags"] if x not in stale]
         base["flags"] = [x for x in base["flags"] if not (x.startswith(f"conflict:{f}:") or x.split(":")[2:3] == [f])]
-    base["flags"] = [x for x in base["flags"] if not (sup and x in (new.get("clears") or []))]   # flags a correction settles by name
+    base["flags"] = [x for x in base["flags"] if not ((sup or new.get("settled")) and x in (new.get("clears") or []))]   # flags a correction, or a review that confirms the value, settles by name
     if sup and new.get("clears_extra"):   # extra figures the maker's sheet disproves, by key
         base["specs_extra"] = [e for e in base.get("specs_extra") or [] if not (isinstance(e, dict) and e.get("key") in new["clears_extra"])]
     # order-independent: when the correction was loaded first (base), the older value arriving now is the superseded one
@@ -106,7 +106,7 @@ def merge(base, new, num_fields, text_fields, commercial, agree_tol, basis_field
         if b not in (None, "", []) and (a in (None, "", []) or (a == "unknown" and f not in basis_fields)):   # "unknown" says nothing, so a stated value wins
             base[f] = new[f]
     # a field no list names (related, vendor_id, seller_role, a yes/no) is still kept when the row lacks it, whichever drop came first
-    own = {"id", "name", "vendor", "field_src", "field_src_null", "sources", "images", "flags", "drops", "supersedes", "superseded", "clears", "clears_extra",
+    own = {"id", "name", "vendor", "field_src", "field_src_null", "sources", "images", "flags", "drops", "supersedes", "superseded", "clears", "clears_extra", "settled",
            "specs_extra", "agree", "filled_by", "tier", "derived", "work_notes", *num_fields, *text_fields, *basis_fields, *done}
     for f, v in new.items():
         if f not in own and v not in (None, "", [], {}) and base.get(f) in (None, "", [], {}, "unknown"):
@@ -130,7 +130,11 @@ def merge(base, new, num_fields, text_fields, commercial, agree_tol, basis_field
             base.setdefault("specs_extra", []).append(e)
     base["sources"] += new["sources"]
     base["drops"] = sorted(set(base["drops"] + new["drops"]))
-    base["flags"] = sorted(set(base["flags"] + new.get("flags", [])))
+    done = {x for r, ok in ((base, bsup or base.get("settled")), (new, sup or new.get("settled"))) if ok for x in r.get("clears") or []}
+    base["flags"] = sorted(set(base["flags"] + new.get("flags", [])) - done)   # whichever came first, a settled flag stays settled
+    if done:
+        base["clears"] = sorted(done)
+        base["settled"] = base.get("settled") or new.get("settled") or True
 
 
 def _host(u):  # case kept as the actuator builder had it (merge's independence test)

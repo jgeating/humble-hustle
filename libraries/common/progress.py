@@ -159,6 +159,14 @@ def deep_actuator(r):
         miss = ["which current the torque constant is per"]   # an unstated resistance is read as line to line (owner 2026-12-26)
         return _step("deep", "Km", "none", "Torque constant and resistance are known, but the sheet doesn't say "
                      + " or ".join(miss) + "." + tail, "agent")
+    held = next((w for w, k in (("resistance", "R_"), ("torque constant", "Kt"), ("speed constant", "Kv"), ("motor constant", "Km"))
+                 if any(re.match(rf"^(doubt|conflict):\s*{k}", str(f)) for f in fl)), None)
+    if held and R and (kt or r.get("Kt_motor_NmA") or r.get("Kv_rpm_per_V")):
+        return _step("deep", "Km", "none", f"The published {held} is in doubt (see Doubts), so Km is held back." + tail, "agent")
+    if R and r.get("Kt_motor_NmA") and not r.get("ratio"):
+        return _step("deep", "Km", "none", "Torque constant and resistance of the motor are known, but not the gear ratio, so Km at the output can't be worked out." + tail, "agent")
+    if R and r.get("Kt_motor_NmA"):
+        return _step("deep", "Km", "none", "Torque constant and resistance are known, but the sheet doesn't say which current the torque constant is per." + tail, "agent")
     gap = ("Neither a torque constant nor a winding resistance is published" if not (kt or R or r.get("Kt_motor_NmA")) else
            "No winding resistance is published" if not R else "No output torque constant is published")
     if _rfq(r):

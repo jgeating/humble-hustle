@@ -65,6 +65,30 @@ def kv_at_motor(r):
     return kv if n == 1 or kt and 0.95 <= kt * kv / RPM <= 1.3 else None
 
 
+def kt_amp(r):
+    """'rms', 'peak' or None: which ampere the motor's torque constant is per, only where the record says so: the settled basis,
+    the unit or remark printed with the same figure, or a remark about it."""
+    kt = r.get("Kt_motor_NmA")
+    if not kt:
+        return None
+    said = set()
+    for e in r.get("specs_extra") or []:
+        key, v, text = str(e.get("key")), e.get("value"), f"{e.get('unit')} {e.get('basis')}"
+        if key == "motor_torque_constant_current_basis":
+            return {"RMS": "rms", "PEAK": "peak"}.get(str(v).upper())
+        if "torque_constant" in key and isinstance(v, (int, float)) and abs(v / kt - 1) < 0.005:
+            if re.search(r"/ ?A ?rms|per (A|ampere) rms", text, re.I):
+                said.add("rms")
+            elif re.search(r"/ ?A ?(pk|peak)|per (A|ampere) peak", text, re.I):
+                said.add("peak")
+    for f in r.get("flags") or []:
+        if re.match(r"^Kt_is_per_ampere_rms", str(f)):
+            said.add("rms")
+        elif re.match(r"^Kt_is_(FOC_amplitude_phase_peak|per_phase_peak_current)", str(f)):
+            said.add("peak")
+    return said.pop() if len(said) == 1 else None
+
+
 def kt_at_motor(r):
     """(torque constant at the motor, k) with Km = Kt / sqrt(k R_LL), only with a stated ampere; or (None, None)."""
     n, b = r.get("ratio") or 1, r.get("Kt_basis") or ""
@@ -73,8 +97,9 @@ def kt_at_motor(r):
         kt = out / n if out else r.get("Kt_motor_NmA") if n == 1 else None
         if kt:
             return kt, 1.5 if b == "out_Arms" else 0.75
-    if r.get("Kt_motor_NmA") and any(e.get("key") == "motor_torque_constant_current_basis" and str(e.get("value")).upper() == "RMS" for e in r.get("specs_extra") or []):
-        return r["Kt_motor_NmA"], 1.5
+    amp = kt_amp(r)
+    if amp:
+        return r["Kt_motor_NmA"], 1.5 if amp == "rms" else 0.75
     if out and field_weakening.brushed(r):   # a brushed motor has one kind of ampere
         return out / n, 1
     return None, None
@@ -103,9 +128,9 @@ def km_motor(r):
         return None, None
     R, kt = r_ll(r), r.get("Kt_motor_NmA")
     if R:
-        rms = any(e.get("key") == "motor_torque_constant_current_basis" and str(e.get("value")).upper() == "RMS" for e in r.get("specs_extra") or [])
-        if kt and rms:
-            return kt / math.sqrt(1.5 * R), "torque constant per A rms and resistance"
+        amp = kt_amp(r)
+        if amp:
+            return kt / math.sqrt((1.5 if amp == "rms" else 0.75) * R), f"torque constant per A {amp} and resistance"
         for e in _extra(r, "back_emf_line_line_20C", "line_line_back_emf_constant"):
             if "RMS" in str(e.get("unit")).upper():
                 return e["value"] * math.sqrt(2) / 1000 * RPM / math.sqrt(R), "line-to-line back-EMF and resistance"

@@ -22,7 +22,7 @@ SHARD = 64
 LATE = ("price_orig", "price_currency_orig", "Kt_basis", "R_basis", "R_basis_how", "I_basis", "km_ways", "ts_curve", "qty", "comm", "ip_rating")   # shown only in an open record, both lists
 DETAIL = LATE + ("specs_extra", "sources", "lineage", "links", "maker", "doubts", "notes", "price_breaks", "motor_ref", "integration",
           "class_basis", "efficiency_cond", "T_backdrive_cond", "backdrivable_cond", "progress", "photos", "fw")
-UNUSED = ("flags", "compared", "field_src", "filled_by", "drops", "agree", "images", "price_date", "price_alt", "work_notes", "vendor_id",
+UNUSED = ("flags", "compared", "clears", "clears_extra", "settled", "field_src", "filled_by", "drops", "agree", "images", "price_date", "price_alt", "work_notes", "vendor_id",
           "seller_role", "temp_ambient_min_C", "image_kind", "image_local", "from_actuators", "superseded", "supersedes")  # the viewer never reads these; in data/ only
 UNUSED_DERIVED = ("Trated_per_kg", "J_how", "Km_how", "FoM3")   # how Km was worked out is told in the progress chain
 # motors (owner 2026-12-18 via the site master): the motor page fetches meta.json + motors.json first and these

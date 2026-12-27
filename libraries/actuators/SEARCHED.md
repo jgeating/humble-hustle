@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-197 drops · 44 searchable spaces, 2 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+201 drops · 46 searchable spaces, 2 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -35,6 +35,8 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | Chieftek cpc | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
 | Magnetic Innovations | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
 | Hobbywing | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| old notes on two disagreeing sources, eight makers of robot joints | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-27 | 0 | 0 | 0 | no |
+| ? | searched | 43 | claude-subagent (claude-opus-5-6) | 2026-12-27 | 0 | 0 | 0 | no |
 | aliexpress-makers | searched | 3 | claude-subagent, claude-subagent (claude-opus-5-5) | 2026-12-16 | 61 | 32 | 57 | no |
 | motor constant and inertia of 1:1 motors | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 75 | 45 | 0 | no |
 | region-eu-us-other | searched | 17 | chatgpt, claude-subagent, gemini | 2026-12-12 | 435 | 259 | 552 | no |
@@ -197,6 +199,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | asage-robots.com | www.asage-robots.com: WebFetch DNS ENOTFOUND 2026-12-08; not retried | 2026-12-08 | 1 |
 | askul.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | assets.iqr-robot.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| assets.sumitomodrive.com | HTTP 403 on robots.txt the day before; not tried again | 2026-12-27 | 1 |
 | astralldynamics.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | atarrobot y14 and y32 | Atarrobot Y14 and Y32: the maker's Y series page now shows the HM joints, so the eight records could not be compared | 2026-12-26 | 1 |
 | atarrobot.com | atarrobot.com: not fetched (listed blocked in SEARCHED.md, 2026-12-04) | 2026-12-04, 2026-12-16 | 2 |
@@ -241,6 +244,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | ca800.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | cameradronex.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | captcha verification gate | CAPTCHA Verification gate | 2026-12-01 | 1 |
+| catalog.orientalmotor.com | robots.txt closes /printitems/. One page there was fetched once before its robots.txt had been read in full; the copy was deleted and nothin | 2026-12-27 | 1 |
 | catalog.synapticon.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | catfishconnection.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | cbgc.scol.com.cn | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
@@ -334,13 +338,15 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | docs.google.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02, 2026-12-05 | 3 |
 | docs.hebi.us | docs.hebi.us, harmonicdrive.de, cdn.robotshop.com, reachrobotics.com: curl DNS failure in this cloud session (only GitHub reachable); number | 2026-11-30 | 1 |
 | docs.kscale.dev | DNS resolution error (ERRNO 8) | 2026-11-27, 2026-11-28, 2026-12-02 | 4 |
+| docs.neuromeka.com | HTTP 403 on 2026-12-27, not retried | 2026-12-27 | 1 |
 | docs.odriverobotics.com | docs.odriverobotics.com older versions: robots.txt | 2026-12-26 | 1 |
 | docs.rob.co | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | docs.robotis.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04, 2026-12-13 | 2 |
 | docs.rs-online.com | docs.rs-online.com: access denied | 2026-12-22, 2026-12-25 | 2 |
+| docs.westwoodrobotics.io | robots.txt asks ClaudeBot to stay out. The page was fetched once before its robots.txt had been read; the copy was deleted and nothing from  | 2026-12-27 | 1 |
 | docsdev.hebi.us | www.docsdev.hebi.us (X-Series table): host no longer resolves | 2026-12-25 | 1 |
 | download.franka.de | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| download.s21i.co99.net | address not found, so the maker's selection table of August 2025 could not be read again | 2026-12-25, 2026-12-26 | 2 |
+| download.s21i.co99.net | no connection | 2026-12-25, 2026-12-26, 2026-12-27 | 3 |
 | drive.google.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-30, 2026-12-02 | 2 |
 | dspower.net | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | dsservo.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
@@ -375,7 +381,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | en.fdrobot.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | en.juxiedrive.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | en.zeroerr.cn | per-model spec tables load by JS; static HTML has no numbers (used maker list page + reseller copies) | 2026-11-26, 2026-12-02 | 2 |
-| encos.cn | refuses, so the newer ENCOS manual behind the rated torques on file could not be read | 2026-11-26, 2026-12-02, 2026-12-10, 2026-12-14, 2026-12-25, 2026-12-26 | 8 |
+| encos.cn | the site refuses automatic visits; not opened | 2026-11-26, 2026-12-02, 2026-12-10, 2026-12-14, 2026-12-25, 2026-12-26, 2026-12-27 | 9 |
 | enf.com.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | eriksen.co.th | eriksen.co.th: WebFetch DNS ENOTFOUND 2026-12-08; not retried | 2026-12-04, 2026-12-08 | 2 |
 | eriksenroboticparts.com | closed to robots, not opened | 2026-12-16, 2026-12-25 | 2 |
@@ -425,7 +431,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | gasgoo.com | Hosted reader returned no readable document. | 2026-12-07 | 1 |
 | gdtiantai.com | gdtiantai.com: connection timeout | 2026-12-14 | 1 |
 | generationrobots.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
-| genesisrobotics.com | www.genesisrobotics.com: connection timed out | 2026-12-13, 2026-12-22 | 2 |
+| genesisrobotics.com | no connection | 2026-12-13, 2026-12-22, 2026-12-27 | 3 |
 | genisomai.com | ENOTFOUND (host outside session network) | 2026-12-09 | 1 |
 | gitee.com | ENOTFOUND, 2026-12-03; not retried | 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03 | 4 |
 | github rest user/search endpoints outsid | GitHub REST user/search endpoints outside attached repos (users/tlibot-cn/repos): HTTP 403 session-bound; GraphQL 403 | 2026-12-13 | 1 |
@@ -504,7 +510,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | idsm.com.tw | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | igus.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | igus.co.il | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| igus.com | igus.com product page Technical data / Downloads sections load dynamically: no values retrievable | 2026-11-26 | 1 |
+| igus.com | HTTP 404 on 2026-12-27 | 2026-11-26, 2026-12-27 | 2 |
 | ihffty.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | image-ppubs.uspto.gov | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | imall.com | (AliExpress mirror): DNS ENOTFOUND, session network allow-list; not retried | 2026-12-01 | 1 |
@@ -789,7 +795,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | robotis-emanual.aidil.dev | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotis-shop-en.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotis.com | www.robotis.com inertia sheets: the download page hands back itself, not pursued | 2026-12-13, 2026-12-26 | 3 |
-| robotis.us | Previously rate-limited HTTP 429; left unretried | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-06, 2026-12-24 | 10 |
+| robotis.us | robotis.us product pages: 429 on 2026-12-27, no retry | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-06, 2026-12-24, 2026-12-27 | 11 |
 | robotisproshop.cart.fc2.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotkingdom.com.tw | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotonomous.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -842,7 +848,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | sgmechatronics.mycafe24.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-30, 2026-12-02 | 2 |
 | shenzhen weilai's damiao item pages time | Shenzhen Weilai's Damiao item pages timed out on direct retrieval. Indexed seller-page text supplied the CNY prices. These rows carry a snip | 2026-11-26 | 1 |
 | shop.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| shop.directdrive.com | shop.directdrive.com: 403 | 2026-12-25, 2026-12-26 | 2 |
+| shop.directdrive.com | HTTP 403 on robots.txt | 2026-12-25, 2026-12-26, 2026-12-27 | 3 |
 | shop.jw-tech.eu | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | shop.movella.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | shop.odriverobotics.com | HTTP 403 for robots.txt and four product pages asked for in the same run, not retried | 2026-12-22, 2026-12-26 | 5 |
@@ -885,7 +891,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | store.leadshine.com | store.leadshine.com: not reopened; its robots.txt sets identification rules for agents, so only pages saved 2026-12-22 were used | 2026-11-30, 2026-12-02, 2026-12-25 | 4 |
 | store.tmotor.com | store.tmotor.com, aifitlab.com, rcdrone.top: off limits or refused earlier, not opened | 2026-12-22, 2026-12-24, 2026-12-25, 2026-12-26 | 5 |
 | store.trossenrobotics.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| store.westwoodrobotics.io | and  robots.txt does not allow them, not opened | 2026-12-26 | 1 |
+| store.westwoodrobotics.io | robots.txt asks ClaudeBot to stay out; not opened | 2026-12-26, 2026-12-27 | 2 |
 | studica.com | www.studica.com and wiki.dfrobot.com: robots.txt names ClaudeBot, not opened | 2026-12-26 | 1 |
 | sumitomodrive.com | sumitomodrive.com: HTTP 403 | 2026-12-14 | 1 |
 | support.fftai.com | support.fftai.com: HTTP 404 on the GR-1, GR-2 and GR-3 pages | 2026-12-22 | 1 |
@@ -1071,7 +1077,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | en.bonsystems.com | en.bonsystems.com, drive.google.com (BonSystems motor datasheets): proxy 403 | 2026-12-12, 2026-12-14, 2026-12-26 | 3 |
 | en.delta-line.com | en.delta-line.com: proxy connect_rejected HTTP 403 | 2026-12-13 | 1 |
 | en.robotis.com | proxy 403 connect_rejected | 2026-12-13 | 1 |
-| encos.cn | 403 session network policy | 2026-11-26, 2026-12-02, 2026-12-10, 2026-12-14, 2026-12-25, 2026-12-26 | 8 |
+| encos.cn | 403 session network policy | 2026-11-26, 2026-12-02, 2026-12-10, 2026-12-14, 2026-12-25, 2026-12-26, 2026-12-27 | 9 |
 | engineering.com | WebFetch ENOTFOUND (session network policy) | 2026-12-08 | 1 |
 | ethercat.org | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
 | eyoumotor.com | proxy CONNECT 502 | 2026-12-15 | 1 |
@@ -1086,7 +1092,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | fullingmotor.com | www.fullingmotor.com: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13 | 2 |
 | fullingmotor.eu | www.fullingmotor.eu: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13 | 2 |
 | genesismotion.com | genesismotion.com: proxy connect_rejected HTTP 403 | 2026-12-13 | 1 |
-| genesisrobotics.com | genesisrobotics.com: proxy connect_rejected HTTP 403 | 2026-12-13, 2026-12-22 | 2 |
+| genesisrobotics.com | genesisrobotics.com: proxy connect_rejected HTTP 403 | 2026-12-13, 2026-12-22, 2026-12-27 | 3 |
 | gitee.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03 | 4 |
 | github.com | cloud network policy, not refused by site (github.com HTML 403 from proxy) | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30, 2026-12-02, 2026-12-07, 2026-12-12, 2026-12-13, 2026-12-15 | 12 |
 | gitlab.cba.mit.edu | no connection (session network policy) | 2026-12-05 | 1 |
@@ -1145,7 +1151,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | robotics.zhinno.com | proxy HTTP 403 connect_rejected (session network policy) | 2026-12-04, 2026-12-13 | 2 |
 | roboticscenter.ai | WebFetch ENOTFOUND (session network policy) | 2026-12-04, 2026-12-07 | 2 |
 | roboticstomorrow.com | host does not resolve in this sandbox; not retried | 2026-12-02 | 1 |
-| robotis.us | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-06, 2026-12-24 | 10 |
+| robotis.us | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-06, 2026-12-24, 2026-12-27 | 11 |
 | robotopian.cn | www.robotopian.cn: proxy 502 Bad Gateway (host unreachable) | 2026-12-14 | 1 |
 | robotshop.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-06, 2026-12-13, 2026-12-22, 2026-12-25 | 13 |
 | s.taobao.com | and item.taobao.com: not fetched; cloud session network policy blocks marketplace hosts (DNS failure / proxy 403, our policy, not the site); | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-12-02 | 8 |
@@ -1313,6 +1319,56 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 ### Hobbywing (searched)
 
 - **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### old notes on two disagreeing sources, eight makers of robot joints (searched)
+
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-a_20261227**: 0 pages, 0 new records, saturated no. 533 notes on 353 records read against the makers' documents.
+
+### ? (searched)
+
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-d_20261227**: 0 pages, 0 new records, saturated no. 520
 
 ### aliexpress-makers (searched)
 
