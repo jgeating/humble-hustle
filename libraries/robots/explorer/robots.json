@@ -1,6 +1,6 @@
 {
 "meta": {
-"built": "2026-12-25",
+"built": "2026-12-27",
 "n": 671,
 "n_vendors": 311,
 "by_category": {
@@ -51,46 +51,46 @@
 {
 "space": "legged-arms",
 "what": "quadrupeds and other legged robots sold with an arm",
-"nights": 3,
-"last": "2026-12-25",
+"nights": 4,
+"last": "2026-12-27",
 "records": 11,
-"fields": 2,
+"fields": 7,
 "status": "searched"
 },
 {
 "space": "open-designs",
 "what": "open designs and papers with a bill of materials (Mobile ALOHA, TidyBot++, XLeRobot and si",
-"nights": 3,
-"last": "2026-12-25",
+"nights": 4,
+"last": "2026-12-27",
 "records": 7,
-"fields": 20,
+"fields": 22,
 "status": "searched"
 },
 {
 "space": "humanoids-west",
 "what": "humanoids from makers in Europe, the Americas and Israel",
-"nights": 4,
-"last": "2026-12-25",
+"nights": 5,
+"last": "2026-12-27",
 "records": 139,
-"fields": 93,
+"fields": 104,
 "status": "searched"
 },
 {
 "space": "humanoids-asia",
 "what": "humanoids from makers in China, Japan, Korea, Taiwan and Singapore",
-"nights": 4,
-"last": "2026-12-25",
+"nights": 5,
+"last": "2026-12-27",
 "records": 381,
-"fields": 330,
+"fields": 342,
 "status": "searched"
 },
 {
 "space": "wheeled-arms",
 "what": "wheeled and tracked bases sold with one or more arms, research and industrial",
-"nights": 4,
-"last": "2026-12-25",
+"nights": 5,
+"last": "2026-12-27",
 "records": 140,
-"fields": 108,
+"fields": 178,
 "status": "searched"
 },
 {
@@ -1364,12 +1364,21 @@
 "why_not_ingested": "mobile arm listed in the menu, page not read"
 }
 ]
+},
+{
+"drop": "gemini_n_spare_20261227_0029",
+"path": "libraries/robots/drops/gemini/gemini_n_spare_20261227_0029.json",
+"n": 53,
+"author": "gemini (spare compute)",
+"date": "2026-12-27",
+"blocked": [],
+"leads": []
 }
 ],
 "levels": {
-"0": 383,
-"1": 220,
-"2": 68
+"0": 369,
+"1": 199,
+"2": 103
 },
 "checked": 545,
 "progress": {
@@ -1377,16 +1386,16 @@
 "done": 671
 },
 "datasheet": {
-"todo": 375,
-"part": 296
+"todo": 362,
+"part": 309
 },
 "specs": {
-"done": 288,
-"part": 383
+"done": 302,
+"part": 369
 },
 "deep": {
-"none": 584,
-"done": 87
+"none": 550,
+"done": 121
 },
 "checked": {
 "done": 545,
@@ -5910,6 +5919,11 @@
 "agree": [
 "dof"
 ],
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.0434,
 "avg_power_W": 360.0,
@@ -8122,6 +8136,10 @@
 "supersedes": {
 "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json"
 },
+"clears": [
+"aggregator_source:height_mm"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.16,
 "n_fields": 7
@@ -10698,6 +10716,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_round3-robots-b_20261222"
+},
+{
+"url": "https://www.dobot-robots.com/products/humanoid-robots/atom.html",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -10710,7 +10734,8 @@
 "reach_mm": 1,
 "payload_kg": 1,
 "speed_mps": 1,
-"price_usd": 1
+"price_usd": 1,
+"runtime_h": 2
 },
 "flags": [
 "derived:dof",
@@ -10725,7 +10750,8 @@
 "notes": "Size, weight, arm length and load are as printed by the reseller OpenELAB in Germany, whose regular price is for the research version without hands and includes 19 % tax; it was on sale at EUR 86,655.40 in December 2026. The weight is without hands.",
 "drops": [
 "claude_n_humanoids_20261222",
-"claude_round3-robots-b_20261222"
+"claude_round3-robots-b_20261222",
+"gemini_n_spare_20261227_0029"
 ],
 "superseded": [
 {
@@ -10738,6 +10764,12 @@
 "field": "notes",
 "was": "Maker states 41 DOF; less two 6-DOF hands = 29.",
 "by": "claude_round3-robots-b_20261222",
+"ref": "reviews/20261222c_robots-b_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Dobot Atom bipedal models run approximately 2 hours per charge with a swappable lithium battery pack.",
+"by": "claude_n_humanoids_20261222",
 "ref": "reviews/20261222c_robots-b_spotcheck_flags.json"
 }
 ],
@@ -10752,7 +10784,8 @@
 "reach_mm": "claude_round3-robots-b_20261222",
 "payload_kg": "claude_round3-robots-b_20261222",
 "speed_mps": "claude_round3-robots-b_20261222",
-"price_usd": "claude_round3-robots-b_20261222"
+"price_usd": "claude_round3-robots-b_20261222",
+"runtime_h": "gemini_n_spare_20261227_0029"
 },
 "mass_kg": 58.0,
 "reach_mm": 600.0,
@@ -10762,17 +10795,20 @@
 "price_date": "2026-12-22",
 "price_orig": 94963,
 "price_currency_orig": "EUR",
+"clears": [
+"dof_includes_hands"
+],
+"settled": true,
+"runtime_h": 2.0,
 "derived": {
 "payload_to_mass": 0.1207,
 "usd_per_dof": 3536.6,
-"n_fields": 10
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"runtime"
-],
+"level": 2,
+"missing": [],
 "checked": false,
 "photos": [
 {
@@ -10795,14 +10831,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -10813,8 +10848,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: runtime."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -13067,6 +13102,12 @@
 "speed_mps": "claude_n_zzz-verify_20261225b"
 },
 "speed_mps": 0.1,
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "n_fields": 6
 },
@@ -14804,6 +14845,13 @@
 "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
 "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
 },
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg",
+"doubt:dof may count the hands"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.1,
 "n_fields": 8
@@ -15520,6 +15568,12 @@
 "battery_Wh": 540.0,
 "runtime_h": 2.0,
 "compute": "8-core CPU",
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.1081,
 "avg_power_W": 270.0,
@@ -15893,6 +15947,11 @@
 "runtime_h": 2.0,
 "compute": "Jetson Orin NX",
 "sensors": "depth camera, lidar, touch screen",
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "n_fields": 8
 },
@@ -16037,6 +16096,12 @@
 },
 "speed_mps": 1.2,
 "runtime_h": 2.0,
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg",
+"aggregator_source:payload_total_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.5814,
 "n_fields": 7
@@ -16186,6 +16251,11 @@
 "speed_mps": 0.8,
 "battery_Wh": 700.0,
 "runtime_h": 2.0,
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.029,
 "avg_power_W": 350.0,
@@ -18181,6 +18251,12 @@
 "speed_mps": 1.8,
 "battery_Wh": 480.0,
 "runtime_h": 2.0,
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.1429,
 "avg_power_W": 240.0,
@@ -18960,6 +19036,11 @@
 "runtime_h",
 "speed_mps"
 ],
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.0571,
 "n_fields": 8
@@ -20520,6 +20601,10 @@
 "price_date": "reviews/20261222c_robots-b_spotcheck_flags.json",
 "notes": "reviews/20261222c_robots-b_spotcheck_flags.json"
 },
+"clears": [
+"doubt:price_usd"
+],
+"settled": true,
 "reach_mm": 578.0,
 "derived": {
 "payload_to_mass": 0.4,
@@ -21437,6 +21522,10 @@
 "supersedes": {
 "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json"
 },
+"clears": [
+"aggregator_source:height_mm"
+],
+"settled": true,
 "derived": {
 "n_fields": 3
 },
@@ -22259,6 +22348,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-pictures_20261225"
+},
+{
+"url": "https://www.limxdynamics.com/en/products/tron2/spec",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -22271,7 +22366,8 @@
 "battery_Wh": 2,
 "n_arms": 4,
 "dof": 5,
-"mass_kg": 6
+"mass_kg": 6,
+"height_mm": 8
 },
 "flags": [
 "derived:battery_Wh",
@@ -22286,14 +22382,16 @@
 "claude_n_round2-robots_20261222",
 "claude_n_zz-known_20261225",
 "claude_n_zz-pictures_20261225",
-"claude_round3-robots-a_20261222"
+"claude_round3-robots-a_20261222",
+"gemini_n_spare_20261227_0029"
 ],
 "reach_height_mm": 1500.0,
 "filled_by": {
 "reach_height_mm": "claude_n_round2-robots_20261222",
 "battery_Wh": "claude_n_round2-robots_20261222",
 "dof": "claude_round3-robots-a_20261222",
-"mass_kg": "claude_n_zz-known_20261225"
+"mass_kg": "claude_n_zz-known_20261225",
+"height_mm": "gemini_n_spare_20261227_0029"
 },
 "battery_Wh": 421.0,
 "superseded": [
@@ -22308,6 +22406,12 @@
 "was": "Modular robot, here with two arms on legs. Arm payload 3 kg rated, 5 kg fully extended. Reach 73 cm. Battery 46.8 V 9 Ah.",
 "by": "claude_round3-robots-a_20261222",
 "ref": "reviews/20261222c_robots-a_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Standing height 1015 mm in wheeled-leg configuration (987 mm in bipedal sole configuration).",
+"by": "claude_n_humanoids_20261222",
+"ref": "reviews/20261222c_robots-a_spotcheck_flags.json"
 }
 ],
 "supersedes": {
@@ -22316,15 +22420,15 @@
 },
 "dof": 17.0,
 "mass_kg": 40.0,
+"height_mm": 1015.0,
 "derived": {
 "payload_to_mass": 0.075,
-"n_fields": 10
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"height",
 "runtime"
 ],
 "checked": true,
@@ -22342,7 +22446,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 8 sources."
+"note": "Found on 9 sources."
 },
 {
 "k": "datasheet",
@@ -22360,7 +22464,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: height, runtime."
+"note": "Not published: runtime."
 },
 {
 "k": "checked",
@@ -22832,6 +22936,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-known_20261225"
+},
+{
+"url": "https://www.magiclab.top/en/x1",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -22841,23 +22951,34 @@
 "mass_kg": 0,
 "n_arms": 0,
 "arm_dof": 0,
-"dof": 0
+"dof": 0,
+"payload_kg": 2
 },
-"flags": [],
+"flags": [
+"payload_is_maximum"
+],
 "notes": "Hot-swappable dual battery.",
 "drops": [
 "claude_n_humanoids-2_20261222",
-"claude_n_zz-known_20261225"
+"claude_n_zz-known_20261225",
+"gemini_n_spare_20261227_0029"
 ],
 "sensors": "stereo camera, head and waist depth cameras, optional lidar",
+"payload_kg": 7.5,
+"filled_by": {
+"payload_kg": "gemini_n_spare_20261227_0029"
+},
 "derived": {
-"n_fields": 7
+"payload_to_mass": 0.2143,
+"n_fields": 8
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"payload"
+"reach",
+"speed",
+"runtime"
 ],
 "checked": true,
 "photos": [
@@ -22881,7 +23002,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -22893,8 +23014,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: payload."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -22909,7 +23030,9 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [],
+"doubts": [
+"Payload is the maker's maximum, which may need reduced reach or speed."
+],
 "work_notes": null,
 "fame": 28,
 "co": "MagicLab"
@@ -22968,6 +23091,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_humanoids_20261222"
+},
+{
+"url": "https://www.magiclab.top/en/z1",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -22980,7 +23109,8 @@
 "dof": 0,
 "reach_mm": 0,
 "payload_kg": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"speed_mps": 3
 },
 "flags": [
 "payload_is_maximum"
@@ -22988,18 +23118,21 @@
 "notes": "Standard version. Reach is the maker's 'arm span approximately 0.5 m'. 10000 mAh battery, voltage not stated.",
 "drops": [
 "claude_n_humanoids-2_20261222",
-"claude_n_humanoids_20261222"
+"claude_n_humanoids_20261222",
+"gemini_n_spare_20261227_0029"
 ],
+"speed_mps": 2.5,
+"filled_by": {
+"speed_mps": "gemini_n_spare_20261227_0029"
+},
 "derived": {
 "payload_to_mass": 0.1,
-"n_fields": 10
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"speed"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -23022,14 +23155,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -23040,8 +23172,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: speed."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -23107,6 +23239,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_humanoids_20261222"
+},
+{
+"url": "https://www.magiclab.top/en/z1",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -23119,7 +23257,8 @@
 "dof": 0,
 "reach_mm": 0,
 "payload_kg": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"speed_mps": 3
 },
 "flags": [
 "payload_is_maximum"
@@ -23127,18 +23266,21 @@
 "notes": "24-50 joints by options; optional 2 wrist DOF per arm.",
 "drops": [
 "claude_n_humanoids-2_20261222",
-"claude_n_humanoids_20261222"
+"claude_n_humanoids_20261222",
+"gemini_n_spare_20261227_0029"
 ],
+"speed_mps": 2.5,
+"filled_by": {
+"speed_mps": "gemini_n_spare_20261227_0029"
+},
 "derived": {
 "payload_to_mass": 0.15,
-"n_fields": 10
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"speed"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -23154,14 +23296,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -23172,8 +23313,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: speed."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -23814,6 +23955,11 @@
 "filled_by": {
 "payload_total_kg": "claude_n_zzz-verify_20261225b"
 },
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.6667,
 "n_fields": 5
@@ -24191,6 +24337,11 @@
 "supersedes": {
 "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
 },
+"clears": [
+"aggregator_source:mass_kg",
+"doubt:dof may count the hands"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.5,
 "n_fields": 7
@@ -25004,6 +25155,13 @@
 "runtime_h": "claude_n_zzz-verify_20261225b"
 },
 "runtime_h": 8.0,
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg",
+"doubt:dof may count the hands"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.5,
 "n_fields": 6
@@ -25653,6 +25811,12 @@
 "kind": "drawing",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-known_20261225"
+},
+{
+"url": "http://www.noetixrobotics.com/mobile/detail/N2",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -25667,7 +25831,8 @@
 "arm_dof": 3,
 "dof": 3,
 "price_usd": 2,
-"reach_mm": 4
+"reach_mm": 4,
+"speed_mps": 5
 },
 "flags": [
 "derived:battery_Wh",
@@ -25683,7 +25848,8 @@
 "claude_n_famous-robots_20261222",
 "claude_n_humanoids-2_20261222",
 "claude_n_zz-known_20261225",
-"claude_round3-robots-a_20261222"
+"claude_round3-robots-a_20261222",
+"gemini_n_spare_20261227_0029"
 ],
 "height_mm": 1180.0,
 "filled_by": {
@@ -25698,7 +25864,8 @@
 "arm_dof": "claude_round3-robots-a_20261222",
 "dof": "claude_round3-robots-a_20261222",
 "price_usd": "claude_round3-robots-a_20261222",
-"reach_mm": "claude_n_zz-known_20261225"
+"reach_mm": "claude_n_zz-known_20261225",
+"speed_mps": "gemini_n_spare_20261227_0029"
 },
 "mass_kg": 30.0,
 "n_arms": 2.0,
@@ -25721,6 +25888,12 @@
 "was": "rfq",
 "by": "claude_round3-robots-a_20261222",
 "ref": "reviews/20261222c_robots-a_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Top running speed rated at 3.2 to 3.5 m/s.",
+"by": "claude_n_famous-robots_20261222",
+"ref": "reviews/20261222c_robots-a_spotcheck_flags.json"
 }
 ],
 "supersedes": {
@@ -25736,18 +25909,17 @@
 "price_orig": 18000,
 "price_currency_orig": "USD",
 "reach_mm": 356.0,
+"speed_mps": 3.2,
 "derived": {
 "payload_to_mass": 0.1667,
 "avg_power_W": 360.0,
 "usd_per_dof": 1000.0,
-"n_fields": 12
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"speed"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -25763,14 +25935,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 5 sources."
+"note": "Found on 6 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -25781,8 +25952,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: speed."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -27050,6 +27221,13 @@
 "reach_mm",
 "width_mm"
 ],
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg",
+"doubt:dof may count the hands"
+],
+"settled": true,
 "derived": {
 "n_fields": 9
 },
@@ -27323,6 +27501,13 @@
 "width_mm"
 ],
 "speed_mps": 2.0,
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg",
+"doubt:dof may count the hands"
+],
+"settled": true,
 "derived": {
 "n_fields": 10
 },
@@ -27462,6 +27647,13 @@
 "filled_by": {
 "payload_total_kg": "claude_n_zzz-verify_20261225b"
 },
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg",
+"doubt:dof may count the hands"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.0976,
 "n_fields": 5
@@ -27611,6 +27803,12 @@
 "speed_mps": 1.5,
 "battery_Wh": 1188.0,
 "runtime_h": 4.0,
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "avg_power_W": 297.0,
 "n_fields": 8
@@ -27764,6 +27962,13 @@
 "runtime_h": 4.0,
 "compute": "NVIDIA Jetson Orin NX 16GB, Intel NUC 12",
 "sensors": "Intel RealSense D455 depth camera",
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg",
+"doubt:dof may count the hands"
+],
+"settled": true,
 "derived": {
 "avg_power_W": 297.0,
 "n_fields": 9
@@ -29188,6 +29393,13 @@
 "hand_dof": "claude_n_zzz-verify_20261225b"
 },
 "hand_dof": 12.0,
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"doubt:dof may count the hands",
+"doubt:speed_mps told by a robot directory as 12.9 km/h"
+],
+"settled": true,
 "derived": {
 "n_fields": 7
 },
@@ -29463,6 +29675,12 @@
 "battery_Wh": "claude_n_zzz-verify_20261225b"
 },
 "battery_Wh": 460.8,
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "n_fields": 6
 },
@@ -30821,6 +31039,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-known_20261225"
+},
+{
+"url": "https://toddlerbot.github.io/",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -30832,7 +31056,8 @@
 "dof": 1,
 "payload_total_kg": 1,
 "reach_mm": 2,
-"speed_mps": 3
+"speed_mps": 3,
+"runtime_h": 4
 },
 "flags": [
 "derived:reach_mm",
@@ -30844,7 +31069,8 @@
 "drops": [
 "claude_n_humanoids_20261222",
 "claude_n_round2-robots_20261222",
-"claude_n_zz-known_20261225"
+"claude_n_zz-known_20261225",
+"gemini_n_spare_20261227_0029"
 ],
 "arm_dof": 7.0,
 "filled_by": {
@@ -30852,7 +31078,8 @@
 "dof": "claude_n_round2-robots_20261222",
 "payload_total_kg": "claude_n_round2-robots_20261222",
 "reach_mm": "claude_n_zz-known_20261225",
-"speed_mps": "claude_n_zz-known_20261225"
+"speed_mps": "claude_n_zz-known_20261225",
+"runtime_h": "gemini_n_spare_20261227_0029"
 },
 "dof": 30.0,
 "payload_total_kg": 1.484,
@@ -30860,17 +31087,16 @@
 "speed_mps": 0.25,
 "compute": "Jetson Orin NX 16 GB",
 "sensors": "2 fisheye cameras, 2 microphones, IMU",
+"runtime_h": 2.0,
 "derived": {
 "payload_to_mass": 0.4365,
 "usd_per_dof": 200.0,
-"n_fields": 9
+"n_fields": 10
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"runtime"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -30886,14 +31112,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -30904,8 +31129,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: runtime."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -32246,6 +32471,11 @@
 "dof": 41.0,
 "payload_kg": 10.0,
 "battery_Wh": 1110.0,
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.4651,
 "n_fields": 7
@@ -32597,6 +32827,11 @@
 "filled_by": {
 "dof": "claude_n_zzz-verify_20261225b"
 },
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "n_fields": 4
 },
@@ -32728,6 +32963,11 @@
 "filled_by": {
 "payload_total_kg": "claude_n_zzz-verify_20261225b"
 },
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.1389,
 "n_fields": 5
@@ -33284,6 +33524,10 @@
 "supersedes": {
 "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json"
 },
+"clears": [
+"aggregator_source:height_mm"
+],
+"settled": true,
 "derived": {
 "n_fields": 3
 },
@@ -34981,6 +35225,10 @@
 "speed_mps": "reviews/20261225b_robots_verify_spotcheck_flags.json",
 "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
 },
+"clears": [
+"derived:dof"
+],
+"settled": true,
 "derived": {
 "n_fields": 7
 },
@@ -40247,6 +40495,12 @@
 "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
 "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
 },
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"doubt:dof may count the hands"
+],
+"settled": true,
 "derived": {
 "n_fields": 4
 },
@@ -42718,6 +42972,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-known_20261225"
+},
+{
+"url": "https://www.astribot.com/product",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -42729,7 +42989,8 @@
 "runtime_h": 0,
 "speed_mps": 2,
 "battery_Wh": 2,
-"price_usd": 1
+"price_usd": 1,
+"dof": 3
 },
 "flags": [
 "price_converted_eur"
@@ -42737,13 +42998,15 @@
 "notes": "Arm rated load 5 kg held level. Arm span 1940 mm. End-effector speed 10 m/s or more (not base speed).",
 "drops": [
 "claude_n_humanoids_20261222",
-"claude_n_zz-known_20261225"
+"claude_n_zz-known_20261225",
+"gemini_n_spare_20261227_0029"
 ],
 "speed_mps": 1.67,
 "filled_by": {
 "speed_mps": "claude_n_zz-known_20261225",
 "battery_Wh": "claude_n_zz-known_20261225",
-"price_usd": "claude_n_zz-known_20261225"
+"price_usd": "claude_n_zz-known_20261225",
+"dof": "gemini_n_spare_20261227_0029"
 },
 "battery_Wh": 1000.0,
 "price_usd": 96309.0,
@@ -42751,16 +43014,17 @@
 "price_date": "2026-12-25",
 "price_orig": 89175,
 "price_currency_orig": "EUR",
+"dof": 20.0,
 "derived": {
 "payload_to_mass": 0.125,
 "avg_power_W": 250.0,
-"n_fields": 9
+"usd_per_dof": 4815.4,
+"n_fields": 10
 },
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"degrees of freedom",
 "reach"
 ],
 "checked": true,
@@ -42785,7 +43049,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -42803,7 +43067,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: degrees of freedom, reach."
+"note": "Not published: reach."
 },
 {
 "k": "checked",
@@ -44725,6 +44989,12 @@
 "kind": "drawing",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-known_20261225"
+},
+{
+"url": "https://www.dexmate.com/product/vega-1-pro",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -44738,7 +45008,8 @@
 "reach_height_mm": 0,
 "runtime_h": 0,
 "price_usd": 1,
-"reach_mm": 2
+"reach_mm": 2,
+"speed_mps": 3
 },
 "flags": [
 "converted_units",
@@ -44749,28 +45020,30 @@
 "drops": [
 "claude_n_humanoids_20261222",
 "claude_n_round2-robots_20261222",
-"claude_n_zz-known_20261225"
+"claude_n_zz-known_20261225",
+"gemini_n_spare_20261227_0029"
 ],
 "price_usd": 75000.0,
 "filled_by": {
 "price_usd": "claude_n_round2-robots_20261222",
-"reach_mm": "claude_n_zz-known_20261225"
+"reach_mm": "claude_n_zz-known_20261225",
+"speed_mps": "gemini_n_spare_20261227_0029"
 },
 "price_date": "2026-12-22",
 "price_orig": 75000,
 "price_currency_orig": "USD",
 "reach_mm": 641.0,
+"speed_mps": 1.11,
 "derived": {
 "payload_to_mass": 0.0741,
 "usd_per_dof": 3750.0,
-"n_fields": 11
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"height",
-"speed"
+"height"
 ],
 "checked": true,
 "photos": [
@@ -44794,7 +45067,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -44813,7 +45086,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: height, speed."
+"note": "Not published: height."
 },
 {
 "k": "checked",
@@ -45050,6 +45323,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-known_20261225"
+},
+{
+"url": "https://www.dlr.de/en/rm/research/robotic-systems/humanoids/rollin-justin",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -45066,7 +45345,8 @@
 "payload_total_kg": 1,
 "reach_height_mm": 1,
 "payload_kg": 2,
-"battery_Wh": 3
+"battery_Wh": 3,
+"reach_mm": 4
 },
 "flags": [
 "derived:battery_Wh",
@@ -45079,12 +45359,19 @@
 "drops": [
 "chatgpt_n_robots-fill_20261223",
 "claude_n_famous-robots_20261222",
-"claude_n_zz-known_20261225"
+"claude_n_zz-known_20261225",
+"gemini_n_spare_20261227_0029"
 ],
 "superseded": [
 {
 "field": "notes",
 "was": "Research robot of the German space agency, known for making coffee, catching balls and being steered from the space station. It carries 20 kg. It is built from the light arms that later became the KUKA iiwa.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Uses two DLR Light Weight Robot III (LWR-III) arms, each with 936 mm reach.",
 "by": "chatgpt_n_robots-fill_20261223",
 "ref": "reviews/20261223c_robots_spotcheck_flags.json"
 }
@@ -45095,20 +45382,20 @@
 "payload_kg": 7.0,
 "filled_by": {
 "payload_kg": "chatgpt_n_robots-fill_20261223",
-"battery_Wh": "claude_n_zz-known_20261225"
+"battery_Wh": "claude_n_zz-known_20261225",
+"reach_mm": "gemini_n_spare_20261227_0029"
 },
 "battery_Wh": 1920.0,
+"reach_mm": 936.0,
 "derived": {
 "payload_to_mass": 0.1,
 "avg_power_W": 1280.0,
-"n_fields": 14
+"n_fields": 15
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"reach"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -45131,7 +45418,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -45148,8 +45435,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: reach."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -45213,6 +45500,12 @@
 "kind": "store",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-known_20261225"
+},
+{
+"url": "https://a.storyblok.com/f/298593/x/b9055ba087/rbtx_dobot_atom-w_technical_datasheet_en.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -45227,7 +45520,8 @@
 "payload_kg": 0,
 "speed_mps": 0,
 "price_usd": 1,
-"mass_kg": 3
+"mass_kg": 3,
+"runtime_h": 4
 },
 "flags": [
 "doubt:mass_kg dealer figure; the maker prints no weight",
@@ -45238,7 +45532,8 @@
 "drops": [
 "claude_n_famous-robots_20261222",
 "claude_n_round2-robots_20261222",
-"claude_n_zz-known_20261225"
+"claude_n_zz-known_20261225",
+"gemini_n_spare_20261227_0029"
 ],
 "agree": [
 "length_mm",
@@ -45247,7 +45542,8 @@
 "price_usd": 77405.65,
 "filled_by": {
 "price_usd": "claude_n_round2-robots_20261222",
-"mass_kg": "claude_n_zz-known_20261225"
+"mass_kg": "claude_n_zz-known_20261225",
+"runtime_h": "gemini_n_spare_20261227_0029"
 },
 "price_date": "2026-12-22",
 "price_orig": 71671.9,
@@ -45265,16 +45561,15 @@
 }
 ],
 "mass_kg": 60.0,
+"runtime_h": 10.0,
 "derived": {
 "payload_to_mass": 0.1167,
 "usd_per_dof": 3870.3,
-"n_fields": 12
+"n_fields": 13
 },
 "tier": "T5",
-"level": 1,
-"missing": [
-"runtime"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -45297,7 +45592,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -45314,8 +45609,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: runtime."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -46559,6 +46854,12 @@
 },
 "payload_kg": 5.0,
 "payload_total_kg": 10.0,
+"clears": [
+"aggregator_source:arm_dof",
+"aggregator_source:dof",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.1266,
 "n_fields": 8
@@ -47447,7 +47748,6 @@
 },
 "flags": [
 "aggregator_source:mass_kg",
-"doubt:dof may count the hands",
 "doubt:height_mm raised on two wheels; 1370 mm on four",
 "spotcheck:unsupported:mass_kg"
 ],
@@ -47474,6 +47774,12 @@
 "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
 "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
 },
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"doubt:dof may count the hands"
+],
+"settled": true,
 "derived": {
 "n_fields": 4
 },
@@ -47528,7 +47834,6 @@
 ],
 "doubts": [
 "Values come from a third-party listing, not the maker.",
-"Number of driven joints is doubtful: may count the hands.",
 "Height mm raised on two wheels; 1370 mm on four is doubtful.",
 "A spot check could not find mass on the cited page."
 ],
@@ -47804,6 +48109,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_humanoids_20261222"
+},
+{
+"url": "https://userguide-galaxea.github.io/Product_User_Guide/Introducing_Galaxea_Robot/product_info/R1/",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -47817,26 +48128,33 @@
 "reach_mm": 0,
 "payload_kg": 0,
 "reach_height_mm": 0,
-"battery_Wh": 0
+"battery_Wh": 0,
+"speed_mps": 2,
+"runtime_h": 2
 },
 "flags": [
 "derived:dof"
 ],
 "notes": "Arm payload rated 2.5 kg at 0.5 m, 5 kg max. Reach 700 mm per arm, 860 mm with gripper.",
 "drops": [
-"claude_n_humanoids_20261222"
+"claude_n_humanoids_20261222",
+"gemini_n_spare_20261227_0029"
 ],
+"speed_mps": 1.5,
+"filled_by": {
+"speed_mps": "gemini_n_spare_20261227_0029",
+"runtime_h": "gemini_n_spare_20261227_0029"
+},
+"runtime_h": 3.0,
 "derived": {
 "payload_to_mass": 0.0521,
-"n_fields": 11
+"avg_power_W": 560.0,
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"speed",
-"runtime"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -47852,7 +48170,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -47869,8 +48187,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: speed, runtime."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -47957,6 +48275,12 @@
 "kind": "store",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.roboticscenter.ai/store/product/galaxea-r1-lite",
+"kind": "store",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -47971,7 +48295,8 @@
 "reach_mm": 0,
 "payload_kg": 0,
 "battery_Wh": 0,
-"runtime_h": 3
+"runtime_h": 3,
+"speed_mps": 4
 },
 "flags": [
 "derived:dof",
@@ -47982,7 +48307,8 @@
 "work_notes": "23 joints less 2 grippers and 6 in the base = 15. Height is the maximum. The arm model computes to about the same reach.",
 "drops": [
 "claude_n_zz-known_20261225",
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_n_spare_20261227_0029"
 ],
 "agree": [
 "arm_dof",
@@ -47999,18 +48325,18 @@
 ],
 "runtime_h": 6.0,
 "filled_by": {
-"runtime_h": "claude_n_zz-new_20261225"
+"runtime_h": "claude_n_zz-new_20261225",
+"speed_mps": "gemini_n_spare_20261227_0029"
 },
+"speed_mps": 1.5,
 "derived": {
 "payload_to_mass": 0.0625,
 "avg_power_W": 120.0,
-"n_fields": 12
+"n_fields": 13
 },
 "tier": "T4",
-"level": 1,
-"missing": [
-"speed"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -48033,14 +48359,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -48051,8 +48376,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: speed."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -49420,9 +49745,7 @@
 "mass_kg": 1,
 "dof": 1
 },
-"flags": [
-"doubt:dof may count the hands"
-],
+"flags": [],
 "notes": "Household robot from the Chinese appliance maker Haier, shown folding laundry and using kitchen machines.",
 "drops": [
 "claude_n_zz-new_20261225",
@@ -49453,6 +49776,13 @@
 "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
 "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
 },
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg",
+"doubt:dof may count the hands"
+],
+"settled": true,
 "derived": {
 "n_fields": 4
 },
@@ -49505,9 +49835,7 @@
 "note": "Confirmed by a second source or a reviewer."
 }
 ],
-"doubts": [
-"Number of driven joints is doubtful: may count the hands."
-],
+"doubts": [],
 "work_notes": null,
 "fame": 0
 },
@@ -49942,6 +50270,11 @@
 "payload_total_kg": 10.0,
 "speed_mps": 1.2,
 "runtime_h": 6.0,
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.05,
 "n_fields": 12
@@ -50182,6 +50515,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.igus.eu/product/22702",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -50193,7 +50532,9 @@
 "mass_kg": 2,
 "arm_dof": 2,
 "reach_mm": 2,
-"payload_kg": 2
+"payload_kg": 2,
+"dof": 3,
+"speed_mps": 3
 },
 "flags": [
 "payload_is_maximum",
@@ -50204,14 +50545,17 @@
 "price_usd": 55826.68,
 "drops": [
 "claude_n_zz-known_20261225",
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_n_spare_20261227_0029"
 ],
 "mass_kg": 101.0,
 "filled_by": {
 "mass_kg": "claude_n_zz-new_20261225",
 "arm_dof": "claude_n_zz-new_20261225",
 "reach_mm": "claude_n_zz-new_20261225",
-"payload_kg": "claude_n_zz-new_20261225"
+"payload_kg": "claude_n_zz-new_20261225",
+"dof": "gemini_n_spare_20261227_0029",
+"speed_mps": "gemini_n_spare_20261227_0029"
 },
 "agree": [
 "n_arms",
@@ -50230,16 +50574,16 @@
 "source": "https://www.igus.eu/product/22702"
 }
 ],
+"dof": 16.0,
+"speed_mps": 2.0,
 "derived": {
 "payload_to_mass": 0.0396,
-"n_fields": 8
+"usd_per_dof": 3489.2,
+"n_fields": 10
 },
 "tier": "T5",
-"level": 1,
-"missing": [
-"degrees of freedom",
-"speed"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -50262,14 +50606,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -50280,8 +50623,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: degrees of freedom, speed."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -50740,6 +51083,15 @@
 "length_mm": "claude_n_zzz-verify_20261225b"
 },
 "length_mm": 841.0,
+"clears": [
+"aggregator_source:arm_dof",
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg",
+"aggregator_source:payload_kg",
+"doubt:mass_kg the same directory also says about 200 kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.04,
 "n_fields": 8
@@ -51426,6 +51778,11 @@
 "dof": 16.0,
 "hand_dof": 6.0,
 "speed_mps": 1.2,
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.01,
 "avg_power_W": 180.0,
@@ -52846,6 +53203,10 @@
 "reach_height_mm": 2000.0,
 "speed_mps": 1.2,
 "runtime_h": 2.0,
+"clears": [
+"aggregator_source:height_mm"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.0267,
 "n_fields": 11
@@ -55252,6 +55613,12 @@
 "filled_by": {
 "payload_total_kg": "claude_n_zzz-verify_20261225b"
 },
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.2286,
 "n_fields": 5
@@ -55866,13 +56233,23 @@
 "kind": "aggregator",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://pal-robotics.com/robot/ari/",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
 "height_mm": 0,
 "mass_kg": 0,
 "dof": 0,
-"n_arms": 0
+"n_arms": 0,
+"payload_kg": 1,
+"speed_mps": 1,
+"battery_Wh": 1,
+"runtime_h": 1
 },
 "flags": [
 "aggregator_source:dof",
@@ -55881,16 +56258,29 @@
 ],
 "notes": "Social robot from Barcelona with moving eyes and a touch screen on its chest, for guiding people and for research on how people and robots get along. Its arms gesture and carry almost nothing.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_n_spare_20261227_0029"
 ],
+"payload_kg": 0.5,
+"filled_by": {
+"payload_kg": "gemini_n_spare_20261227_0029",
+"speed_mps": "gemini_n_spare_20261227_0029",
+"battery_Wh": "gemini_n_spare_20261227_0029",
+"runtime_h": "gemini_n_spare_20261227_0029"
+},
+"speed_mps": 1.5,
+"battery_Wh": 960.0,
+"runtime_h": 8.0,
 "derived": {
-"n_fields": 4
+"payload_to_mass": 0.0167,
+"avg_power_W": 120.0,
+"n_fields": 8
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"payload"
+"reach"
 ],
 "checked": false,
 "photos": [
@@ -55907,7 +56297,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -55919,14 +56309,14 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: payload."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: reach, speed, runtime."
+"note": "Not published: reach."
 },
 {
 "k": "checked",
@@ -56605,6 +56995,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-verify_20261225b"
+},
+{
+"url": "https://perceptyne.com/product/omni",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -56617,31 +57013,34 @@
 "battery_Wh": 0,
 "runtime_h": 0,
 "reach_height_mm": 0,
-"height_mm": 1
+"height_mm": 1,
+"dof": 2
 },
 "flags": [
-"converted_units"
+"converted_units",
+"dof_includes_hands"
 ],
 "notes": "Two-armed factory robot from an Indian start-up. A vertical lift gives it a working height of up to 2 m, and the batteries can be swapped.",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-verify_20261225b"
+"claude_n_zzz-verify_20261225b",
+"gemini_n_spare_20261227_0029"
 ],
 "height_mm": 1575.0,
 "filled_by": {
-"height_mm": "claude_n_zzz-verify_20261225b"
+"height_mm": "claude_n_zzz-verify_20261225b",
+"dof": "gemini_n_spare_20261227_0029"
 },
+"dof": 30.0,
 "derived": {
 "payload_to_mass": 0.0833,
 "avg_power_W": 500.0,
-"n_fields": 10
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"degrees of freedom"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -56657,7 +57056,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -56674,8 +57073,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: degrees of freedom."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -56685,7 +57084,8 @@
 }
 ],
 "doubts": [
-"Converted from imperial units."
+"Converted from imperial units.",
+"Number of driven joints includes hands."
 ],
 "work_notes": null,
 "fame": 0
@@ -56982,6 +57382,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-known_20261225"
+},
+{
+"url": "https://docs.pollen-robotics.com/hardware-guide/specifications/general/",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -56994,7 +57400,9 @@
 "runtime_h": 6,
 "price_usd": 4,
 "width_mm": 7,
-"length_mm": 7
+"length_mm": 7,
+"dof": 9,
+"speed_mps": 9
 },
 "flags": [
 "derived:reach_mm",
@@ -57008,7 +57416,8 @@
 "claude_n_from-arms_20261222",
 "claude_n_humanoids_20261222",
 "claude_n_zz-known_20261225",
-"claude_round3-robots-b_20261222"
+"claude_round3-robots-b_20261222",
+"gemini_n_spare_20261227_0029"
 ],
 "height_mm": 1360.0,
 "filled_by": {
@@ -57020,7 +57429,9 @@
 "runtime_h": "claude_round3-robots-b_20261222",
 "price_usd": "claude_round3-robots-b_20261222",
 "width_mm": "claude_n_zz-known_20261225",
-"length_mm": "claude_n_zz-known_20261225"
+"length_mm": "claude_n_zz-known_20261225",
+"dof": "gemini_n_spare_20261227_0029",
+"speed_mps": "gemini_n_spare_20261227_0029"
 },
 "mass_kg": 50.0,
 "n_arms": 2.0,
@@ -57058,6 +57469,12 @@
 "was": 720.0,
 "by": "claude_round3-robots-b_20261222",
 "ref": "reviews/20261222c_robots-b_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Upper body has 17 joints (two 7-axis arms plus 3-axis Orbita3D neck, excluding grippers); omnidirectional mobile base max speed 2.5 m/s.",
+"by": "claude_n_from-arms_20261222",
+"ref": "reviews/20261222c_robots-b_spotcheck_flags.json"
 }
 ],
 "supersedes": {
@@ -57072,17 +57489,17 @@
 "width_mm": 500.0,
 "length_mm": 500.0,
 "compute": "SolidRun Bedrock V3000 industrial PC, no GPU",
+"dof": 17.0,
+"speed_mps": 2.5,
 "derived": {
 "payload_to_mass": 0.12,
-"n_fields": 10
+"usd_per_dof": 4117.6,
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"degrees of freedom",
-"speed"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -57105,7 +57522,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 9 sources."
+"note": "Found on 10 sources."
 },
 {
 "k": "datasheet",
@@ -57122,8 +57539,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: degrees of freedom, speed."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -59367,6 +59784,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-known_20261225"
+},
+{
+"url": "https://www.robotera.com/en/#/product/Q5",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -59381,7 +59804,8 @@
 "payload_total_kg": 0,
 "reach_height_mm": 0,
 "runtime_h": 0,
-"price_usd": 1
+"price_usd": 1,
+"speed_mps": 3
 },
 "flags": [
 "derived:dof",
@@ -59401,26 +59825,28 @@
 ],
 "drops": [
 "claude_n_famous-robots_20261222",
-"claude_n_zz-known_20261225"
+"claude_n_zz-known_20261225",
+"gemini_n_spare_20261227_0029"
 ],
 "price_usd": 74136.21,
 "filled_by": {
-"price_usd": "claude_n_zz-known_20261225"
+"price_usd": "claude_n_zz-known_20261225",
+"speed_mps": "gemini_n_spare_20261227_0029"
 },
 "price_date": "2026-12-25",
 "price_orig": 68644.64,
 "price_currency_orig": "EUR",
+"speed_mps": 1.67,
 "derived": {
 "payload_to_mass": 0.1429,
 "usd_per_dof": 3706.8,
-"n_fields": 12
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"reach",
-"speed"
+"reach"
 ],
 "checked": true,
 "photos": [
@@ -59458,7 +59884,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -59476,7 +59902,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: reach, speed."
+"note": "Not published: reach."
 },
 {
 "k": "checked",
@@ -62870,6 +63296,11 @@
 "reach_height_mm": 2470.0,
 "speed_mps": 1.5,
 "runtime_h": 4.0,
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.0667,
 "n_fields": 9
@@ -63021,6 +63452,11 @@
 "reach_height_mm": 2194.0,
 "speed_mps": 1.2,
 "runtime_h": 4.0,
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.1176,
 "n_fields": 9
@@ -63170,6 +63606,11 @@
 "reach_height_mm": 2194.0,
 "speed_mps": 1.2,
 "runtime_h": 8.0,
+"clears": [
+"aggregator_source:height_mm",
+"aggregator_source:mass_kg"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.1053,
 "n_fields": 9
@@ -63418,6 +63859,10 @@
 "supersedes": {
 "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
 },
+"clears": [
+"aggregator_source:dof"
+],
+"settled": true,
 "derived": {
 "n_fields": 4
 },
@@ -66458,6 +66903,12 @@
 "payload_total_kg": 20.0,
 "battery_Wh": 1200.0,
 "runtime_h": 6.0,
+"clears": [
+"aggregator_source:dof",
+"aggregator_source:mass_kg",
+"doubt:dof may count the hands"
+],
+"settled": true,
 "derived": {
 "payload_to_mass": 0.1852,
 "avg_power_W": 200.0,
@@ -68399,26 +68850,52 @@
 "kind": "press",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://arxiv.org/html/2405.07445v1",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
+},
+{
+"url": "https://duatic.com/dynaarm",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
 "n_arms": 0,
-"speed_mps": 0
+"speed_mps": 0,
+"mass_kg": 1,
+"reach_mm": 2,
+"payload_kg": 2
 },
 "flags": [],
 "notes": "The pilot steered it with his mouth. It was built at ETH Zurich from two products of its spin-offs.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_n_spare_20261227_0029"
 ],
+"mass_kg": 63.7,
+"filled_by": {
+"mass_kg": "gemini_n_spare_20261227_0029",
+"reach_mm": "gemini_n_spare_20261227_0029",
+"payload_kg": "gemini_n_spare_20261227_0029"
+},
+"reach_mm": 990.0,
+"payload_kg": 6.0,
 "derived": {
-"n_fields": 2
+"payload_to_mass": 0.0942,
+"n_fields": 5
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"mass",
-"payload"
+"height",
+"degrees of freedom",
+"runtime"
 ],
 "checked": true,
 "photos": [
@@ -68435,26 +68912,25 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: mass, payload."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: height, degrees of freedom, reach, runtime."
+"note": "Not published: height, degrees of freedom, runtime."
 },
 {
 "k": "checked",
@@ -68777,6 +69253,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.ghostrobotics.io/vision-60",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -68788,7 +69270,9 @@
 "arm_dof": 0,
 "payload_kg": 0,
 "speed_mps": 1,
-"runtime_h": 1
+"runtime_h": 1,
+"dof": 2,
+"reach_mm": 2
 },
 "flags": [
 "doubt:mass_kg without the arm",
@@ -68796,19 +69280,23 @@
 ],
 "notes": "The rugged four-legged robot of the US military with the maker's own 6-joint arm, which opens doors and survives a roll-over. Customers also use the arm as a camera boom. The robot can go 1 m under water. Size and weight are those of the robot without the arm.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_n_spare_20261227_0029"
 ],
+"dof": 18.0,
+"filled_by": {
+"dof": "gemini_n_spare_20261227_0029",
+"reach_mm": "gemini_n_spare_20261227_0029"
+},
+"reach_mm": 1000.0,
 "derived": {
 "payload_to_mass": 0.0735,
-"n_fields": 9
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"degrees of freedom",
-"reach"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -68831,14 +69319,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -68849,8 +69336,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: degrees of freedom, reach."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -70188,6 +70675,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-fill_20261225b"
+},
+{
+"url": "https://www.avinc.com/wp/wp-content/uploads/2026/03/2025_tEODorEVO_Datasheet_250717_v01.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -70201,25 +70694,29 @@
 "payload_kg": 0,
 "reach_height_mm": 0,
 "speed_mps": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"dof": 3
 },
 "flags": [],
 "notes": "Heavy bomb-disposal robot used by armies and police in many countries. It lifts 100 kg close to the body and 20 kg at 1.8 m. It changes its own tools and climbs stairs.",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-fill_20261225b"
+"claude_n_zzz-fill_20261225b",
+"gemini_n_spare_20261227_0029"
 ],
 "sensors": "four video feeds at once, turning zoom camera",
+"dof": 6.0,
+"filled_by": {
+"dof": "gemini_n_spare_20261227_0029"
+},
 "derived": {
 "payload_to_mass": 0.0522,
-"n_fields": 11
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"degrees of freedom"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -70242,7 +70739,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -70259,8 +70756,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: degrees of freedom."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -70890,6 +71387,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_mobile-manipulators_20261222"
+},
+{
+"url": "https://global.agilex.ai/products/limo-cobot-mobile-manipulation-ros2-platform",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -70903,26 +71406,30 @@
 "reach_mm": 0,
 "payload_kg": 0,
 "runtime_h": 0,
-"price_usd": 0
+"price_usd": 0,
+"speed_mps": 1
 },
 "flags": [
 "doubt:height_mm"
 ],
 "notes": "Size 322 x 220 x 251 mm is printed for the chassis, so the height probably excludes the arm.",
 "drops": [
-"claude_n_mobile-manipulators_20261222"
+"claude_n_mobile-manipulators_20261222",
+"gemini_n_spare_20261227_0029"
 ],
+"speed_mps": 1.0,
+"filled_by": {
+"speed_mps": "gemini_n_spare_20261227_0029"
+},
 "derived": {
 "payload_to_mass": 0.0446,
 "usd_per_dof": 733.3,
-"n_fields": 11
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"speed"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -70945,14 +71452,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "The maker's data sheet was read; it is not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -70963,8 +71469,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: speed."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -72383,29 +72889,56 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://brightpick.ai/autopicker/",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
 "n_arms": 0,
 "reach_height_mm": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"width_mm": 1,
+"length_mm": 1,
+"mass_kg": 1,
+"payload_kg": 1,
+"speed_mps": 1
 },
 "flags": [
-"doubt:reach_height_mm"
+"doubt:reach_height_mm",
+"payload_is_maximum"
 ],
 "notes": "Warehouse robot that drives to the shelf, pulls out a box and picks the item with its own arm, used by online grocers and pharmacies. Shelves can be up to 3 m high. The maker gives no arm figures on the page.",
 "drops": [
-"claude_n_famous-robots_20261222"
+"claude_n_famous-robots_20261222",
+"gemini_n_spare_20261227_0029"
 ],
+"width_mm": 740.0,
+"filled_by": {
+"width_mm": "gemini_n_spare_20261227_0029",
+"length_mm": "gemini_n_spare_20261227_0029",
+"mass_kg": "gemini_n_spare_20261227_0029",
+"payload_kg": "gemini_n_spare_20261227_0029",
+"speed_mps": "gemini_n_spare_20261227_0029"
+},
+"length_mm": 1210.0,
+"mass_kg": 194.0,
+"payload_kg": 2.5,
+"speed_mps": 2.0,
 "derived": {
-"n_fields": 3
+"payload_to_mass": 0.0129,
+"n_fields": 8
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"mass",
-"payload"
+"height",
+"degrees of freedom",
+"reach"
 ],
 "checked": true,
 "photos": [
@@ -72422,7 +72955,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -72434,14 +72967,14 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: mass, payload."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: height, degrees of freedom, reach, speed."
+"note": "Not published: height, degrees of freedom, reach."
 },
 {
 "k": "checked",
@@ -72451,7 +72984,8 @@
 }
 ],
 "doubts": [
-"Highest reach is doubtful."
+"Highest reach is doubtful.",
+"Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "work_notes": null,
 "fame": 0
@@ -73687,6 +74221,10 @@
 "payload_kg": 0.25,
 "speed_mps": 0.9,
 "runtime_h": 3.02,
+"clears": [
+"doubt:arm_dof"
+],
+"settled": true,
 "derived": {
 "n_fields": 7
 },
@@ -74846,6 +75384,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-verify_20261225b"
+},
+{
+"url": "https://flexiv.com/product/robot-system",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -74857,7 +75401,8 @@
 "reach_mm": 1,
 "payload_kg": 1,
 "payload_total_kg": 1,
-"runtime_h": 1
+"runtime_h": 1,
+"speed_mps": 2
 },
 "flags": [
 "aggregator_source:height_mm",
@@ -74866,7 +75411,8 @@
 "notes": "Two force-controlled 7-joint arms on a self-driving base with laser navigation. Flexiv is known for arms that feel their way through a task.",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-verify_20261225b"
+"claude_n_zzz-verify_20261225b",
+"gemini_n_spare_20261227_0029"
 ],
 "superseded": [
 {
@@ -74898,21 +75444,27 @@
 "reach_mm": "claude_n_zzz-verify_20261225b",
 "payload_kg": "claude_n_zzz-verify_20261225b",
 "payload_total_kg": "claude_n_zzz-verify_20261225b",
-"runtime_h": "claude_n_zzz-verify_20261225b"
+"runtime_h": "claude_n_zzz-verify_20261225b",
+"speed_mps": "gemini_n_spare_20261227_0029"
 },
 "payload_kg": 4.0,
 "payload_total_kg": 8.0,
 "runtime_h": 6.0,
+"clears": [
+"aggregator_source:arm_dof",
+"aggregator_source:dof",
+"aggregator_source:mass_kg"
+],
+"settled": true,
+"speed_mps": 1.11,
 "derived": {
 "payload_to_mass": 0.0285,
-"n_fields": 9
+"n_fields": 10
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"speed"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -74928,7 +75480,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -74945,8 +75497,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: speed."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -75032,6 +75584,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_round3-robots-b_20261222"
+},
+{
+"url": "https://franka.de/mobile-fr3-duo",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -75047,7 +75605,8 @@
 "height_mm": 2,
 "mass_kg": 2,
 "battery_Wh": 2,
-"price_usd": 3
+"price_usd": 3,
+"runtime_h": 4
 },
 "flags": [
 "derived:battery_Wh",
@@ -75059,7 +75618,8 @@
 "notes": "Early-access prototype: two seven-joint arms on a lift, on a base that drives in any direction. The size and weight are for the whole robot; the manual says the base can carry 125 kg and drive at 1.5 m/s, the product leaflet says 100 kg and 1.75 m/s. Price is a pre-order at the reseller OpenELAB in Germany and includes 19 % tax.",
 "drops": [
 "claude_n_mobile-manipulators_20261222",
-"claude_round3-robots-b_20261222"
+"claude_round3-robots-b_20261222",
+"gemini_n_spare_20261227_0029"
 ],
 "superseded": [
 {
@@ -75079,6 +75639,12 @@
 "was": "Prototype with early access. Two-pager gives base 800x580x294 mm and base mass 100 kg (whole-robot mass not given).",
 "by": "claude_round3-robots-b_20261222",
 "ref": "reviews/20261222c_robots-b_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Franka Robotics TMR mobile base is rated for approximately 8 hours of operating time at 460 W.",
+"by": "claude_n_mobile-manipulators_20261222",
+"ref": "reviews/20261222c_robots-b_spotcheck_flags.json"
 }
 ],
 "supersedes": {
@@ -75091,7 +75657,8 @@
 "height_mm": "claude_round3-robots-b_20261222",
 "mass_kg": "claude_round3-robots-b_20261222",
 "battery_Wh": "claude_round3-robots-b_20261222",
-"price_usd": "claude_round3-robots-b_20261222"
+"price_usd": "claude_round3-robots-b_20261222",
+"runtime_h": "gemini_n_spare_20261227_0029"
 },
 "mass_kg": 225.0,
 "battery_Wh": 2112.0,
@@ -75099,17 +75666,17 @@
 "price_date": "2026-12-22",
 "price_orig": 139230,
 "price_currency_orig": "EUR",
+"runtime_h": 8.0,
 "derived": {
 "payload_to_mass": 0.0267,
+"avg_power_W": 264.0,
 "usd_per_dof": 10024.6,
-"n_fields": 13
+"n_fields": 14
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"runtime"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -75132,7 +75699,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -75149,8 +75716,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: runtime."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -75714,6 +76281,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-known_20261225"
+},
+{
+"url": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -75729,7 +76302,8 @@
 "payload_kg": 3,
 "runtime_h": 3,
 "price_usd": 5,
-"battery_Wh": 6
+"battery_Wh": 6,
+"speed_mps": 7
 },
 "flags": [
 "derived:arm_dof",
@@ -75741,7 +76315,8 @@
 "drops": [
 "claude_n_from-arms_20261222",
 "claude_n_mobile-manipulators_20261222",
-"claude_n_zz-known_20261225"
+"claude_n_zz-known_20261225",
+"gemini_n_spare_20261227_0029"
 ],
 "height_mm": 1410.0,
 "filled_by": {
@@ -75756,7 +76331,8 @@
 "payload_kg": "claude_n_mobile-manipulators_20261222",
 "runtime_h": "claude_n_mobile-manipulators_20261222",
 "price_usd": "claude_n_mobile-manipulators_20261222",
-"battery_Wh": "claude_n_zz-known_20261225"
+"battery_Wh": "claude_n_zz-known_20261225",
+"speed_mps": "gemini_n_spare_20261227_0029"
 },
 "width_mm": 330.0,
 "length_mm": 340.0,
@@ -75791,18 +76367,17 @@
 }
 ],
 "battery_Wh": 216.0,
+"speed_mps": 0.3,
 "derived": {
 "payload_to_mass": 0.0816,
 "avg_power_W": 43.2,
 "usd_per_dof": 3564.3,
-"n_fields": 13
+"n_fields": 14
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"speed"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -75825,7 +76400,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 7 sources."
+"note": "Found on 8 sources."
 },
 {
 "k": "datasheet",
@@ -75842,8 +76417,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: speed."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -76180,6 +76755,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_round3-robots-b_20261222"
+},
+{
+"url": "https://www.hiwonder.com/products/armpi-pro",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -76192,7 +76773,9 @@
 "length_mm": 1,
 "mass_kg": 1,
 "battery_Wh": 1,
-"runtime_h": 1
+"runtime_h": 1,
+"dof": 2,
+"payload_kg": 2
 },
 "flags": [
 "derived:arm_dof",
@@ -76201,7 +76784,8 @@
 "notes": null,
 "drops": [
 "claude_n_mobile-manipulators_20261222",
-"claude_round3-robots-b_20261222"
+"claude_round3-robots-b_20261222",
+"gemini_n_spare_20261227_0029"
 ],
 "height_mm": 521.0,
 "filled_by": {
@@ -76210,22 +76794,29 @@
 "length_mm": "claude_round3-robots-b_20261222",
 "mass_kg": "claude_round3-robots-b_20261222",
 "battery_Wh": "claude_round3-robots-b_20261222",
-"runtime_h": "claude_round3-robots-b_20261222"
+"runtime_h": "claude_round3-robots-b_20261222",
+"dof": "gemini_n_spare_20261227_0029",
+"payload_kg": "gemini_n_spare_20261227_0029"
 },
 "width_mm": 256.0,
 "length_mm": 298.0,
 "mass_kg": 3.6,
 "battery_Wh": 44.4,
 "runtime_h": 1.5,
+"dof": 5.0,
+"payload_kg": 0.5,
 "derived": {
+"payload_to_mass": 0.1389,
 "avg_power_W": 29.6,
-"n_fields": 10
+"usd_per_dof": 86.0,
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"payload"
+"reach",
+"speed"
 ],
 "checked": true,
 "photos": [
@@ -76242,7 +76833,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -76254,14 +76845,14 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: payload."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: degrees of freedom, reach, speed."
+"note": "Not published: reach, speed."
 },
 {
 "k": "checked",
@@ -76321,6 +76912,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_round3-robots-b_20261222"
+},
+{
+"url": "https://www.hiwonder.com/products/jetauto-pro",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -76333,7 +76930,10 @@
 "hand_dof": 0,
 "battery_Wh": 0,
 "price_usd": 0,
-"runtime_h": 1
+"runtime_h": 1,
+"dof": 2,
+"reach_mm": 2,
+"payload_kg": 2
 },
 "flags": [
 "derived:arm_dof",
@@ -76342,21 +76942,30 @@
 "notes": "Battery 11.1 V 6000 mAh. Price is the standard kit without controller.",
 "drops": [
 "claude_n_mobile-manipulators_20261222",
-"claude_round3-robots-b_20261222"
+"claude_round3-robots-b_20261222",
+"gemini_n_spare_20261227_0029"
 ],
 "runtime_h": 1.0,
 "filled_by": {
-"runtime_h": "claude_round3-robots-b_20261222"
+"runtime_h": "claude_round3-robots-b_20261222",
+"dof": "gemini_n_spare_20261227_0029",
+"reach_mm": "gemini_n_spare_20261227_0029",
+"payload_kg": "gemini_n_spare_20261227_0029"
 },
+"dof": 5.0,
+"reach_mm": 410.0,
+"payload_kg": 0.5,
 "derived": {
+"payload_to_mass": 0.1042,
 "avg_power_W": 66.6,
-"n_fields": 10
+"usd_per_dof": 192.0,
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"payload"
+"speed"
 ],
 "checked": true,
 "photos": [
@@ -76373,7 +76982,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -76385,14 +76994,14 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: payload."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: degrees of freedom, reach, speed."
+"note": "Not published: speed."
 },
 {
 "k": "checked",
@@ -76580,6 +77189,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_round3-robots-b_20261222"
+},
+{
+"url": "https://www.hiwonder.com/products/landerpi",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -76591,7 +77206,10 @@
 "width_mm": 1,
 "length_mm": 1,
 "mass_kg": 1,
-"runtime_h": 1
+"runtime_h": 1,
+"dof": 2,
+"reach_mm": 2,
+"payload_kg": 2
 },
 "flags": [
 "derived:arm_dof"
@@ -76599,7 +77217,8 @@
 "notes": null,
 "drops": [
 "claude_n_mobile-manipulators_20261222",
-"claude_round3-robots-b_20261222"
+"claude_round3-robots-b_20261222",
+"gemini_n_spare_20261227_0029"
 ],
 "height_mm": 441.0,
 "filled_by": {
@@ -76607,20 +77226,28 @@
 "width_mm": "claude_round3-robots-b_20261222",
 "length_mm": "claude_round3-robots-b_20261222",
 "mass_kg": "claude_round3-robots-b_20261222",
-"runtime_h": "claude_round3-robots-b_20261222"
+"runtime_h": "claude_round3-robots-b_20261222",
+"dof": "gemini_n_spare_20261227_0029",
+"reach_mm": "gemini_n_spare_20261227_0029",
+"payload_kg": "gemini_n_spare_20261227_0029"
 },
 "width_mm": 174.0,
 "length_mm": 212.0,
 "mass_kg": 1.79,
 "runtime_h": 1.0,
+"dof": 5.0,
+"reach_mm": 410.0,
+"payload_kg": 0.1,
 "derived": {
-"n_fields": 9
+"payload_to_mass": 0.0559,
+"usd_per_dof": 86.0,
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"payload"
+"speed"
 ],
 "checked": true,
 "photos": [
@@ -76637,7 +77264,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -76649,14 +77276,14 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: payload."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: degrees of freedom, reach, speed."
+"note": "Not published: speed."
 },
 {
 "k": "checked",
@@ -77283,29 +77910,46 @@
 "kind": "aggregator",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://icortechnology.com/caliber-mk4/",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
 "n_arms": 0,
 "reach_mm": 0,
 "payload_kg": 0,
-"reach_height_mm": 0
+"reach_height_mm": 0,
+"mass_kg": 1
 },
 "flags": [
+"converted_units",
 "payload_is_maximum"
 ],
 "notes": "The largest robot of this Canadian maker. It lifts 90 kg with the arm pulled in and 45 kg with the arm stretched out and its side supports down.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_n_spare_20261227_0029"
 ],
+"mass_kg": 333.0,
+"filled_by": {
+"mass_kg": "gemini_n_spare_20261227_0029"
+},
 "derived": {
-"n_fields": 4
+"payload_to_mass": 0.1351,
+"n_fields": 5
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"mass"
+"height",
+"degrees of freedom",
+"speed",
+"runtime"
 ],
 "checked": false,
 "photos": [
@@ -77322,7 +77966,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -77334,8 +77978,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: mass."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -77352,6 +77996,7 @@
 }
 ],
 "doubts": [
+"Converted from imperial units.",
 "Payload is the maker's maximum, which may need reduced reach or speed."
 ],
 "work_notes": null,
@@ -77378,7 +78023,14 @@
 "n_arms": 0,
 "arm_dof": 0,
 "hand_dof": 0,
-"price_usd": 0
+"price_usd": 0,
+"mass_kg": 1,
+"dof": 1,
+"reach_mm": 1,
+"payload_kg": 1,
+"reach_height_mm": 1,
+"speed_mps": 1,
+"runtime_h": 1
 },
 "price_orig": 84520,
 "price_currency_orig": "USD",
@@ -77395,24 +78047,49 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-fill_20261225b"
+},
+{
+"url": "https://icortechnology.com/caliber-t5/",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "flags": [
+"converted_units",
 "doubt:price_usd from 2018"
 ],
 "notes": "Slim bomb-disposal robot for the aisles of buses, trains and planes. The list price is from an offer to the police of Sugar Land, Texas, in February 2018.",
 "drops": [
-"claude_n_zzz-fill_20261225b"
+"claude_n_zzz-fill_20261225b",
+"gemini_n_spare_20261227_0029"
 ],
+"mass_kg": 68.0,
+"filled_by": {
+"mass_kg": "gemini_n_spare_20261227_0029",
+"dof": "gemini_n_spare_20261227_0029",
+"reach_mm": "gemini_n_spare_20261227_0029",
+"payload_kg": "gemini_n_spare_20261227_0029",
+"reach_height_mm": "gemini_n_spare_20261227_0029",
+"speed_mps": "gemini_n_spare_20261227_0029",
+"runtime_h": "gemini_n_spare_20261227_0029"
+},
+"dof": 5.0,
+"reach_mm": 1190.0,
+"payload_kg": 8.0,
+"reach_height_mm": 1680.0,
+"speed_mps": 1.94,
+"runtime_h": 2.0,
 "derived": {
-"n_fields": 4
+"payload_to_mass": 0.1176,
+"usd_per_dof": 16904.0,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"mass",
-"payload"
+"height"
 ],
 "checked": true,
 "photos": [
@@ -77429,7 +78106,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -77440,14 +78117,14 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: mass, payload."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: height, degrees of freedom, reach, speed, runtime."
+"note": "Not published: height."
 },
 {
 "k": "checked",
@@ -77457,6 +78134,7 @@
 }
 ],
 "doubts": [
+"Converted from imperial units.",
 "Price is doubtful: from 2018."
 ],
 "work_notes": "A longer arm for overhead lockers reaches 2.67 m high.",
@@ -77493,7 +78171,13 @@
 "arm_dof": 0,
 "hand_dof": 0,
 "payload_kg": 1,
-"price_usd": 0
+"price_usd": 0,
+"dof": 2,
+"reach_mm": 2,
+"reach_height_mm": 2,
+"speed_mps": 2,
+"battery_Wh": 2,
+"runtime_h": 2
 },
 "price_orig": 44500,
 "price_currency_orig": "USD",
@@ -77516,29 +78200,48 @@
 "kind": "catalog",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-fill_20261225b"
+},
+{
+"url": "https://icortechnology.com/mini-caliber/",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "flags": [
+"converted_units",
 "doubt:price_usd from 2018",
 "payload_is_maximum"
 ],
 "notes": "Small bomb-disposal robot that one person carries, used by many American police teams to look into houses first. The list price is from an offer to the police of Sugar Land, Texas, in February 2018.",
 "drops": [
-"claude_n_zzz-fill_20261225b"
+"claude_n_zzz-fill_20261225b",
+"gemini_n_spare_20261227_0029"
 ],
+"dof": 5.0,
+"filled_by": {
+"dof": "gemini_n_spare_20261227_0029",
+"reach_mm": "gemini_n_spare_20261227_0029",
+"reach_height_mm": "gemini_n_spare_20261227_0029",
+"speed_mps": "gemini_n_spare_20261227_0029",
+"battery_Wh": "gemini_n_spare_20261227_0029",
+"runtime_h": "gemini_n_spare_20261227_0029"
+},
+"reach_mm": 1320.0,
+"reach_height_mm": 1680.0,
+"speed_mps": 0.89,
+"battery_Wh": 230.4,
+"runtime_h": 3.0,
 "derived": {
 "payload_to_mass": 0.2345,
-"n_fields": 9
+"avg_power_W": 76.8,
+"usd_per_dof": 8900.0,
+"n_fields": 15
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"degrees of freedom",
-"reach",
-"speed",
-"runtime"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -77554,7 +78257,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -77571,8 +78274,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: degrees of freedom, reach, speed, runtime."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -77582,6 +78285,7 @@
 }
 ],
 "doubts": [
+"Converted from imperial units.",
 "Price is doubtful: from 2018.",
 "Payload is the maker's maximum, which may need reduced reach or speed."
 ],
@@ -77724,7 +78428,11 @@
 "n_arms": 0,
 "arm_dof": 1,
 "reach_mm": 1,
-"payload_kg": 1
+"payload_kg": 1,
+"mass_kg": 2,
+"dof": 2,
+"battery_Wh": 2,
+"runtime_h": 2
 },
 "images": [
 {
@@ -77745,6 +78453,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-fill_20261225b"
+},
+{
+"url": "https://www.igus.eu/product/22546",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "flags": [
@@ -77753,16 +78467,29 @@
 ],
 "notes": "Small teaching robot: the plastic ReBeL arm of igus on a base that also drives sideways. Side boxes can be printed at home from free drawings. The 24 V battery is bought separately. Load and reach are those of the six-joint arm.",
 "drops": [
-"claude_n_zzz-fill_20261225b"
+"claude_n_zzz-fill_20261225b",
+"gemini_n_spare_20261227_0029"
 ],
+"mass_kg": 20.0,
+"filled_by": {
+"mass_kg": "gemini_n_spare_20261227_0029",
+"dof": "gemini_n_spare_20261227_0029",
+"battery_Wh": "gemini_n_spare_20261227_0029",
+"runtime_h": "gemini_n_spare_20261227_0029"
+},
+"dof": 6.0,
+"battery_Wh": 360.0,
+"runtime_h": 2.0,
 "derived": {
-"n_fields": 7
+"payload_to_mass": 0.1,
+"avg_power_W": 180.0,
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"mass"
+"speed"
 ],
 "checked": true,
 "photos": [
@@ -77779,7 +78506,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -77791,14 +78518,14 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: mass."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: degrees of freedom, speed, runtime."
+"note": "Not published: speed."
 },
 {
 "k": "checked",
@@ -78369,6 +79096,12 @@
 "kind": "press",
 "accessed": "2026-12-22",
 "drop": "claude_round3-robots-a_20261222"
+},
+{
+"url": "https://sheffield.ac.uk/sheffieldrobotics/sheffield-robotics-facilities/kuka-youbot",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -78382,7 +79115,9 @@
 "speed_mps": 0,
 "price_usd": 0,
 "battery_Wh": 2,
-"runtime_h": 2
+"runtime_h": 2,
+"height_mm": 3,
+"reach_mm": 3
 },
 "images": [
 {
@@ -78403,27 +79138,29 @@
 "notes": "Research and teaching robot, no longer sold. The price is from its 2010 launch (19,990 euros), when KUKA also sold the arm and the base apart. Mass is the 20 kg base plus the 6 kg arm. The arm stands 655 mm tall and the base carries 20 kg. The pictures show the prototype.",
 "drops": [
 "claude_n_owner-asks_20261222",
-"claude_round3-robots-a_20261222"
+"claude_round3-robots-a_20261222",
+"gemini_n_spare_20261227_0029"
 ],
 "battery_Wh": 120.0,
 "filled_by": {
 "battery_Wh": "claude_round3-robots-a_20261222",
-"runtime_h": "claude_round3-robots-a_20261222"
+"runtime_h": "claude_round3-robots-a_20261222",
+"height_mm": "gemini_n_spare_20261227_0029",
+"reach_mm": "gemini_n_spare_20261227_0029"
 },
 "runtime_h": 1.5,
+"height_mm": 795.0,
+"reach_mm": 655.0,
 "derived": {
 "payload_to_mass": 0.0192,
 "avg_power_W": 80.0,
 "usd_per_dof": 4840.0,
-"n_fields": 11
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"height",
-"reach"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -78446,14 +79183,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -78464,8 +79200,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: height, reach."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -78528,6 +79264,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-fill_20261225b"
+},
+{
+"url": "https://www.l3harris.com/sites/default/files/2025-09/t4-robotic-system-sell-sheet-l3harris-sas-ic.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -78540,7 +79282,9 @@
 "payload_kg": 0,
 "reach_height_mm": 0,
 "speed_mps": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"arm_dof": 3,
+"dof": 3
 },
 "flags": [
 "doubt:mass_kg base 70 kg plus arm 33 kg"
@@ -78548,19 +79292,24 @@
 "notes": "Medium-size sister of the T7 with the same feeling hand controller. The arm comes off quickly. It lifts 55 kg close to the body and 20 kg with the arm stretched out.",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-fill_20261225b"
+"claude_n_zzz-fill_20261225b",
+"gemini_n_spare_20261227_0029"
 ],
 "sensors": "front and rear cameras, 120x zoom camera on a mast, gripper camera with zoom",
+"arm_dof": 5.0,
+"filled_by": {
+"arm_dof": "gemini_n_spare_20261227_0029",
+"dof": "gemini_n_spare_20261227_0029"
+},
+"dof": 5.0,
 "derived": {
 "payload_to_mass": 0.1942,
-"n_fields": 10
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"degrees of freedom"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -78576,7 +79325,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -78593,8 +79342,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: degrees of freedom."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -78653,6 +79402,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-fill_20261225b"
+},
+{
+"url": "https://www.l3harris.com/sites/default/files/2025-09/t7-robotic-system-sell-sheet-l3harris-sas-ic.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -78665,25 +79420,32 @@
 "payload_kg": 0,
 "reach_height_mm": 0,
 "speed_mps": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"arm_dof": 3,
+"dof": 3
 },
 "flags": [],
 "notes": "Large bomb-disposal robot of the US, British and Australian forces. The operator feels in the hand controller what the arm touches. It lifts more than 113 kg close to the body and 27 kg with the arm stretched out.",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-fill_20261225b"
+"claude_n_zzz-fill_20261225b",
+"gemini_n_spare_20261227_0029"
 ],
 "sensors": "front and rear cameras, 30x zoom camera on a mast, 4 corner cameras, gripper camera with zoom",
+"arm_dof": 5.0,
+"filled_by": {
+"arm_dof": "gemini_n_spare_20261227_0029",
+"dof": "gemini_n_spare_20261227_0029"
+},
+"dof": 5.0,
 "derived": {
 "payload_to_mass": 0.0839,
-"n_fields": 10
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"degrees of freedom"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -78699,7 +79461,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -78716,8 +79478,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: degrees of freedom."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -78875,6 +79637,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://airhydropower.com/media/documents/mir/MiR-MC600-Datasheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -78887,27 +79655,33 @@
 "payload_kg": 0,
 "speed_mps": 0,
 "battery_Wh": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"height_mm": 2,
+"dof": 2
 },
 "flags": [
 "doubt:payload_kg the launch text says 20 kg"
 ],
 "notes": "A strong cobot arm on a self-driving factory base from the same Danish group, for stacking pallets and feeding machines. The base carries another 380 kg.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_n_spare_20261227_0029"
 ],
+"height_mm": 926.0,
+"filled_by": {
+"height_mm": "gemini_n_spare_20261227_0029",
+"dof": "gemini_n_spare_20261227_0029"
+},
+"dof": 6.0,
 "derived": {
 "payload_to_mass": 0.0543,
 "avg_power_W": 407.5,
-"n_fields": 10
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"height",
-"degrees of freedom"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -78930,7 +79704,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -78947,8 +79721,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: height, degrees of freedom."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -79012,6 +79786,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://airhydropower.com/media/documents/mir/MiR-MC600-Datasheet.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -79024,27 +79804,33 @@
 "payload_kg": 0,
 "speed_mps": 0,
 "battery_Wh": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"height_mm": 2,
+"dof": 2
 },
 "flags": [
 "doubt:payload_kg the launch text says 30 kg"
 ],
 "notes": "The MC600 with the shorter, stronger UR30 arm.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_n_spare_20261227_0029"
 ],
+"height_mm": 926.0,
+"filled_by": {
+"height_mm": "gemini_n_spare_20261227_0029",
+"dof": "gemini_n_spare_20261227_0029"
+},
+"dof": 6.0,
 "derived": {
 "payload_to_mass": 0.0761,
 "avg_power_W": 407.5,
-"n_fields": 10
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"height",
-"degrees of freedom"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -79060,7 +79846,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -79077,8 +79863,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: height, degrees of freedom."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -79362,6 +80148,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_round3-robots-a_20261222"
+},
+{
+"url": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-emrox/index.html",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -79371,7 +80163,8 @@
 "width_mm": 1,
 "length_mm": 1,
 "payload_kg": 1,
-"speed_mps": 1
+"speed_mps": 1,
+"height_mm": 2
 },
 "flags": [
 "doubt:arm_dof",
@@ -79380,13 +80173,20 @@
 "notes": "A cobot arm, from Universal Robots for example, on a ROX base that comes with four kinds of drive. The arm carries up to 25 kg depending on the model, and the base up to 200 kg. Width and length are the smallest base, which is 607 mm high.",
 "drops": [
 "claude_n_mobile-manipulators_20261222",
-"claude_round3-robots-a_20261222"
+"claude_round3-robots-a_20261222",
+"gemini_n_spare_20261227_0029"
 ],
 "superseded": [
 {
 "field": "notes",
 "was": "Configurable cobot on a ROX base; no numbers published on the page.",
 "by": "claude_round3-robots-a_20261222",
+"ref": "reviews/20261222c_robots-a_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Neobotix specifies minimum dimensions of 750 x 680 x 607 mm.",
+"by": "claude_n_mobile-manipulators_20261222",
 "ref": "reviews/20261222c_robots-a_spotcheck_flags.json"
 }
 ],
@@ -79398,13 +80198,15 @@
 "width_mm": "claude_round3-robots-a_20261222",
 "length_mm": "claude_round3-robots-a_20261222",
 "payload_kg": "claude_round3-robots-a_20261222",
-"speed_mps": "claude_round3-robots-a_20261222"
+"speed_mps": "claude_round3-robots-a_20261222",
+"height_mm": "gemini_n_spare_20261227_0029"
 },
 "length_mm": 750.0,
 "payload_kg": 25.0,
 "speed_mps": 2.0,
+"height_mm": 607.0,
 "derived": {
-"n_fields": 7
+"n_fields": 8
 },
 "tier": "T5",
 "agree": [],
@@ -79427,7 +80229,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -79446,7 +80248,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: height, reach, runtime."
+"note": "Not published: reach, runtime."
 },
 {
 "k": "checked",
@@ -79529,6 +80331,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_mobile-manipulators_20261222"
+},
+{
+"url": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-mmo-500/index.html",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -79541,7 +80349,8 @@
 "dof": 0,
 "payload_kg": 0,
 "speed_mps": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"reach_mm": 2
 },
 "flags": [
 "doubt:speed_mps",
@@ -79552,18 +80361,21 @@
 ],
 "notes": "Arm from Universal Robots or Elite Robots, so arm payload is \"up to 12 kg\" (base cargo is separate). Height is the top of the arm box, without the arm, from the drawing. Speed printed as below 0.8 m/s.",
 "drops": [
-"claude_n_mobile-manipulators_20261222"
+"claude_n_mobile-manipulators_20261222",
+"gemini_n_spare_20261227_0029"
 ],
+"reach_mm": 1300.0,
+"filled_by": {
+"reach_mm": "gemini_n_spare_20261227_0029"
+},
 "derived": {
 "payload_to_mass": 0.06,
-"n_fields": 10
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"reach"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -79586,7 +80398,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -79603,8 +80415,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: reach."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -79690,6 +80502,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_mobile-manipulators_20261222"
+},
+{
+"url": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-mmo-700/index.html",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -79702,7 +80520,8 @@
 "dof": 0,
 "payload_kg": 0,
 "speed_mps": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"reach_mm": 2
 },
 "flags": [
 "doubt:speed_mps",
@@ -79713,18 +80532,21 @@
 ],
 "notes": "Arm from Universal Robots or Elite Robots, so arm payload is \"up to 12 kg\" (base cargo is separate). Height is the top of the arm box, without the arm, from the drawing. Speed printed as below 0.9 m/s.",
 "drops": [
-"claude_n_mobile-manipulators_20261222"
+"claude_n_mobile-manipulators_20261222",
+"gemini_n_spare_20261227_0029"
 ],
+"reach_mm": 1300.0,
+"filled_by": {
+"reach_mm": "gemini_n_spare_20261227_0029"
+},
 "derived": {
 "payload_to_mass": 0.0558,
-"n_fields": 10
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"reach"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -79747,7 +80569,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -79764,8 +80586,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: reach."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -79990,6 +80812,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-23",
 "drop": "chatgpt_n_robots-fill_20261223"
+},
+{
+"url": "https://arxiv.org/html/2602.11150v1",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -80005,7 +80833,8 @@
 "price_usd": 2,
 "payload_kg": 2,
 "runtime_h": 2,
-"reach_mm": 3
+"reach_mm": 3,
+"height_mm": 4
 },
 "flags": [
 "converted_units",
@@ -80020,7 +80849,8 @@
 "drops": [
 "chatgpt_n_robots-fill_20261223",
 "claude_n_mobile-manipulators_20261222",
-"claude_round3-robots-b_20261222"
+"claude_round3-robots-b_20261222",
+"gemini_n_spare_20261227_0029"
 ],
 "superseded": [
 {
@@ -80040,6 +80870,12 @@
 "was": "Price is the total of the parts list in the paper, which leaves out the navigation computer and camera. It runs 4 to 5 h. The 27 kg is printed beside the base in the paper's first figure and may not include the arms. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah.",
 "by": "chatgpt_n_robots-fill_20261223",
 "ref": "reviews/20261223c_robots_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Paper reports vertical lift height range of 480 to 1240 mm.",
+"by": "chatgpt_n_robots-fill_20261223",
+"ref": "reviews/20261223c_robots_spotcheck_flags.json"
 }
 ],
 "supersedes": {
@@ -80050,22 +80886,22 @@
 "filled_by": {
 "payload_kg": "claude_round3-robots-b_20261222",
 "runtime_h": "claude_round3-robots-b_20261222",
-"reach_mm": "chatgpt_n_robots-fill_20261223"
+"reach_mm": "chatgpt_n_robots-fill_20261223",
+"height_mm": "gemini_n_spare_20261227_0029"
 },
 "runtime_h": 4.0,
 "reach_mm": 626.75,
+"height_mm": 1240.0,
 "derived": {
 "payload_to_mass": 0.1111,
 "avg_power_W": 120.0,
 "usd_per_dof": 708.3,
-"n_fields": 13
+"n_fields": 14
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"height"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -80081,7 +80917,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -80098,8 +80934,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: height."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -81111,6 +81947,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_n_mobile-manipulators_20261222"
+},
+{
+"url": "https://pal-robotics.com/robot/tiago/",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -81124,7 +81966,9 @@
 "reach_mm": 1,
 "payload_kg": 1,
 "speed_mps": 1,
-"battery_Wh": 1
+"battery_Wh": 1,
+"mass_kg": 3,
+"runtime_h": 3
 },
 "flags": [
 "derived:battery_Wh",
@@ -81132,17 +81976,24 @@
 ],
 "notes": "Two-arm TIAGo. The datasheet gives no separate mass for the two-arm version. Reach and payload without end effector.",
 "drops": [
-"claude_n_mobile-manipulators_20261222"
+"claude_n_mobile-manipulators_20261222",
+"gemini_n_spare_20261227_0029"
 ],
+"mass_kg": 72.0,
+"filled_by": {
+"mass_kg": "gemini_n_spare_20261227_0029",
+"runtime_h": "gemini_n_spare_20261227_0029"
+},
+"runtime_h": 4.0,
 "derived": {
-"n_fields": 11
+"payload_to_mass": 0.0833,
+"avg_power_W": 180.0,
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -81158,7 +82009,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -81169,14 +82020,14 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: mass."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: runtime."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -81434,25 +82285,57 @@
 "kind": "press",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.army-technology.com/contractors/mines/piap/",
+"kind": "catalog",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
 "n_arms": 0,
-"payload_kg": 0
+"payload_kg": 0,
+"height_mm": 1,
+"width_mm": 1,
+"length_mm": 1,
+"mass_kg": 1,
+"reach_mm": 1,
+"reach_height_mm": 1,
+"runtime_h": 1
 },
 "flags": [],
 "notes": "Heavy Polish bomb-disposal robot that can tow a parked car. It lifts 60 kg with the arm folded and 30 kg with the arm stretched out.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_n_spare_20261227_0029"
 ],
+"height_mm": 1140.0,
+"filled_by": {
+"height_mm": "gemini_n_spare_20261227_0029",
+"width_mm": "gemini_n_spare_20261227_0029",
+"length_mm": "gemini_n_spare_20261227_0029",
+"mass_kg": "gemini_n_spare_20261227_0029",
+"reach_mm": "gemini_n_spare_20261227_0029",
+"reach_height_mm": "gemini_n_spare_20261227_0029",
+"runtime_h": "gemini_n_spare_20261227_0029"
+},
+"width_mm": 670.0,
+"length_mm": 1710.0,
+"mass_kg": 550.0,
+"reach_mm": 2200.0,
+"reach_height_mm": 3300.0,
+"runtime_h": 4.0,
 "derived": {
-"n_fields": 2
+"payload_to_mass": 0.0545,
+"n_fields": 9
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"mass"
+"degrees of freedom",
+"speed"
 ],
 "checked": false,
 "photos": [
@@ -81469,26 +82352,25 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: mass."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: height, degrees of freedom, reach, speed, runtime."
+"note": "Not published: degrees of freedom, speed."
 },
 {
 "k": "checked",
@@ -81959,6 +82841,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-verify_20261225b"
+},
+{
+"url": "https://realman-robotics.com/en/products/single-arm-lift.html",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -81970,7 +82858,9 @@
 "payload_kg": 0,
 "speed_mps": 0,
 "runtime_h": 0,
-"height_mm": 1
+"height_mm": 1,
+"dof": 3,
+"reach_mm": 3
 },
 "flags": [
 "read_from_image"
@@ -81979,23 +82869,25 @@
 "drops": [
 "claude_n_zz-new_20261225",
 "claude_n_zzz-fill_20261225b",
-"claude_n_zzz-verify_20261225b"
+"claude_n_zzz-verify_20261225b",
+"gemini_n_spare_20261227_0029"
 ],
 "height_mm": 1605.0,
 "filled_by": {
-"height_mm": "claude_n_zzz-fill_20261225b"
+"height_mm": "claude_n_zzz-fill_20261225b",
+"dof": "gemini_n_spare_20261227_0029",
+"reach_mm": "gemini_n_spare_20261227_0029"
 },
+"dof": 7.0,
+"reach_mm": 610.0,
 "derived": {
 "payload_to_mass": 0.05,
-"n_fields": 9
+"n_fields": 11
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"degrees of freedom",
-"reach"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -82018,7 +82910,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -82035,8 +82927,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: degrees of freedom, reach."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -82088,6 +82980,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-verify_20261225b"
+},
+{
+"url": "https://www.militarysystems-tech.com/sites/militarysystems/files/supplier_docs/Andros%20F6.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -82100,7 +82998,9 @@
 "speed_mps": 0,
 "height_mm": 1,
 "width_mm": 1,
-"length_mm": 1
+"length_mm": 1,
+"dof": 2,
+"runtime_h": 2
 },
 "flags": [
 "doubt:height_mm with the arm stowed",
@@ -82110,27 +83010,29 @@
 "notes": "The bomb-squad robot of many American police forces, from a daughter company of Northrop Grumman. The front and rear tracks swing up so that it climbs stairs.",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-verify_20261225b"
+"claude_n_zzz-verify_20261225b",
+"gemini_n_spare_20261227_0029"
 ],
 "height_mm": 1486.0,
 "filled_by": {
 "height_mm": "claude_n_zzz-verify_20261225b",
 "width_mm": "claude_n_zzz-verify_20261225b",
-"length_mm": "claude_n_zzz-verify_20261225b"
+"length_mm": "claude_n_zzz-verify_20261225b",
+"dof": "gemini_n_spare_20261227_0029",
+"runtime_h": "gemini_n_spare_20261227_0029"
 },
 "width_mm": 445.0,
 "length_mm": 1320.0,
+"dof": 7.0,
+"runtime_h": 3.0,
 "derived": {
 "payload_to_mass": 0.1227,
-"n_fields": 10
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"degrees of freedom",
-"runtime"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -82146,7 +83048,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -82163,8 +83065,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: degrees of freedom, runtime."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -82682,6 +83584,12 @@
 "kind": "store",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://us.roborock.com/pages/roborock-saros-z70",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -82692,7 +83600,9 @@
 "arm_dof": 0,
 "payload_kg": 0,
 "price_usd": 1,
-"price_orig": 1
+"price_orig": 1,
+"mass_kg": 2,
+"dof": 2
 },
 "flags": [
 "implausible:height_mm",
@@ -82700,16 +83610,27 @@
 ],
 "notes": "The first robot vacuum sold in volume with an arm: it picks up socks, shoes and tissues of up to 300 g and puts them away. The list price is $2,599.99; it sells for $1,099.99.",
 "drops": [
-"claude_n_famous-robots_20261222"
+"claude_n_famous-robots_20261222",
+"gemini_n_spare_20261227_0029"
 ],
+"mass_kg": 4.9,
+"filled_by": {
+"mass_kg": "gemini_n_spare_20261227_0029",
+"dof": "gemini_n_spare_20261227_0029"
+},
+"dof": 5.0,
 "derived": {
-"n_fields": 7
+"payload_to_mass": 0.0612,
+"usd_per_dof": 220.0,
+"n_fields": 9
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"mass"
+"reach",
+"speed",
+"runtime"
 ],
 "checked": true,
 "photos": [
@@ -82733,7 +83654,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -82745,14 +83666,14 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: mass."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: degrees of freedom, reach, speed, runtime."
+"note": "Not published: reach, speed, runtime."
 },
 {
 "k": "checked",
@@ -83557,6 +84478,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zzz-verify_20261225b"
+},
+{
+"url": "https://robotnik.eu/products/mobile-robots/rb-summit/",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -83570,7 +84497,8 @@
 "payload_kg": 1,
 "speed_mps": 1,
 "runtime_h": 1,
-"reach_mm": 1
+"reach_mm": 1,
+"dof": 2
 },
 "flags": [
 "derived:battery_Wh",
@@ -83580,7 +84508,8 @@
 "notes": "Fast outdoor research robot from Valencia with a light Kinova arm, for taking samples and sorting.",
 "drops": [
 "claude_n_zz-new_20261225",
-"claude_n_zzz-verify_20261225b"
+"claude_n_zzz-verify_20261225b",
+"gemini_n_spare_20261227_0029"
 ],
 "superseded": [
 {
@@ -83609,21 +84538,21 @@
 },
 "reach_mm": 891.0,
 "filled_by": {
-"reach_mm": "claude_n_zzz-verify_20261225b"
+"reach_mm": "claude_n_zzz-verify_20261225b",
+"dof": "gemini_n_spare_20261227_0029"
 },
 "agree": [
 "battery_Wh"
 ],
+"dof": 6.0,
 "derived": {
 "payload_to_mass": 0.0576,
 "avg_power_W": 120.0,
-"n_fields": 11
+"n_fields": 12
 },
 "tier": "T5",
-"level": 1,
-"missing": [
-"degrees of freedom"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -83639,7 +84568,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -83656,8 +84585,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: degrees of freedom."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -83717,6 +84646,12 @@
 "kind": "drawing",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-known_20261225"
+},
+{
+"url": "https://robotnik.eu/products/mobile-robots/rb-vogui/",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -83730,7 +84665,8 @@
 "payload_kg": 0,
 "speed_mps": 0,
 "battery_Wh": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"mass_kg": 2
 },
 "flags": [
 "derived:battery_Wh",
@@ -83741,18 +84677,22 @@
 "notes": "Outdoor robot with large steered wheels and a Universal Robots arm on top. Longer arms with up to 1750 mm reach or 12.5 kg payload are options.",
 "work_notes": "Numbers are for the version with the UR7e arm, folded. 48 V x 45 Ah = 2160 Wh. Size from the maker's drawing, laser scanners included.",
 "drops": [
-"claude_n_zz-known_20261225"
+"claude_n_zz-known_20261225",
+"gemini_n_spare_20261227_0029"
 ],
+"mass_kg": 185.6,
+"filled_by": {
+"mass_kg": "gemini_n_spare_20261227_0029"
+},
 "derived": {
+"payload_to_mass": 0.0404,
 "avg_power_W": 270.0,
-"n_fields": 11
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
-"missing": [
-"mass"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -83768,7 +84708,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -83779,8 +84719,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: mass."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -85518,6 +86458,12 @@
 "kind": "product",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-new_20261225"
+},
+{
+"url": "https://www.taurob.com/pdf/Operator-folder_V2.pdf",
+"kind": "datasheet",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -85531,25 +86477,29 @@
 "payload_kg": 0,
 "reach_height_mm": 0,
 "speed_mps": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"dof": 2
 },
 "flags": [
 "payload_is_maximum"
 ],
 "notes": "Tracked robot for oil and gas plants that may drive where the air can explode. It turns valves, reads gauges and lifts up to 75 kg.",
 "drops": [
-"claude_n_zz-new_20261225"
+"claude_n_zz-new_20261225",
+"gemini_n_spare_20261227_0029"
 ],
+"dof": 5.0,
+"filled_by": {
+"dof": "gemini_n_spare_20261227_0029"
+},
 "derived": {
 "payload_to_mass": 0.5172,
-"n_fields": 11
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"degrees of freedom"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -85565,7 +86515,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -85582,8 +86532,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: degrees of freedom."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -85644,6 +86594,12 @@
 "kind": "product",
 "accessed": "2026-12-22",
 "drop": "claude_round3-robots-a_20261222"
+},
+{
+"url": "https://defense.flir.com/defense-products/kobra-725/",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -85655,7 +86611,8 @@
 "payload_kg": 0,
 "speed_mps": 0,
 "runtime_h": 0,
-"reach_height_mm": 1
+"reach_height_mm": 1,
+"reach_mm": 2
 },
 "flags": [
 "payload_is_maximum"
@@ -85663,7 +86620,8 @@
 "notes": "Heavy tracked robot for car bombs and rescue work. Its arm lifts up to 150 kg close in, and it carries 68 kg of extra equipment. It runs 4 to 10 hours. Height is with the arm folded; the raised arm reaches 3.5 m.",
 "drops": [
 "claude_n_famous-robots_20261222",
-"claude_round3-robots-a_20261222"
+"claude_round3-robots-a_20261222",
+"gemini_n_spare_20261227_0029"
 ],
 "superseded": [
 {
@@ -85677,22 +86635,31 @@
 "was": "Heavy tracked robot for car bombs and rescue work. Its arm lifts up to 150 kg close in, and it carries 68 kg of extra equipment. It runs 4 to 10 hours. Height is with the arm folded; the raised arm reaches 3 m.",
 "by": "claude_round3-robots-a_20261222",
 "ref": "reviews/20261222c_robots-a_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "Horizontal manipulator arm reach of 1890 mm (74.4 in); vertical reach 3500 mm (138 in).",
+"by": "claude_n_famous-robots_20261222",
+"ref": "reviews/20261222c_robots-a_spotcheck_flags.json"
 }
 ],
 "supersedes": {
 "reach_height_mm": "reviews/20261222c_robots-a_spotcheck_flags.json",
 "notes": "reviews/20261222c_robots-a_spotcheck_flags.json"
 },
+"reach_mm": 1890.0,
+"filled_by": {
+"reach_mm": "gemini_n_spare_20261227_0029"
+},
 "derived": {
 "payload_to_mass": 0.6614,
-"n_fields": 9
+"n_fields": 10
 },
 "tier": "T5",
 "agree": [],
 "level": 1,
 "missing": [
-"degrees of freedom",
-"reach"
+"degrees of freedom"
 ],
 "checked": true,
 "photos": [
@@ -85716,7 +86683,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -85735,7 +86702,7 @@
 "k": "deep",
 "label": "Full specs",
 "state": "none",
-"note": "Not published: degrees of freedom, reach."
+"note": "Not published: degrees of freedom."
 },
 {
 "k": "checked",
@@ -85794,6 +86761,12 @@
 "kind": "encyclopedia",
 "accessed": "2026-12-22",
 "drop": "claude_n_famous-robots_20261222"
+},
+{
+"url": "https://robotsguide.com/robots/packbot",
+"kind": "catalog",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -85808,7 +86781,8 @@
 "payload_kg": 0,
 "speed_mps": 0,
 "battery_Wh": 0,
-"runtime_h": 0
+"runtime_h": 0,
+"reach_mm": 1
 },
 "flags": [
 "derived:battery_Wh",
@@ -85818,19 +86792,22 @@
 "notes": "The bomb-disposal robot that iRobot made famous in Afghanistan and at Fukushima. It climbs stairs and lifts up to 20 kg close in. Height is with the arm folded.",
 "work_notes": "arm 4 + camera head 2 = 6; 11.1 V x 7.2 Ah one pack",
 "drops": [
-"claude_n_famous-robots_20261222"
+"claude_n_famous-robots_20261222",
+"gemini_n_spare_20261227_0029"
 ],
+"reach_mm": 2000.0,
+"filled_by": {
+"reach_mm": "gemini_n_spare_20261227_0029"
+},
 "derived": {
 "payload_to_mass": 0.8368,
 "avg_power_W": 20.0,
-"n_fields": 12
+"n_fields": 13
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"reach"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -85853,14 +86830,13 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
 "label": "Datasheet",
-"state": "todo",
-"note": "No datasheet searched for yet; only the product page is on file.",
-"who": "agent"
+"state": "part",
+"note": "Datasheet found and linked; not saved to the archive yet."
 },
 {
 "k": "specs",
@@ -85871,8 +86847,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: reach."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",
@@ -88431,6 +89407,12 @@
 "kind": "datasheet",
 "accessed": "2026-12-25",
 "drop": "claude_n_zz-known_20261225"
+},
+{
+"url": "https://www.waveshare.com/ugv-rover-m2.htm",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "gemini_n_spare_20261227_0029"
 }
 ],
 "field_src": {
@@ -88444,7 +89426,8 @@
 "payload_kg": 2,
 "runtime_h": 1,
 "width_mm": 3,
-"length_mm": 3
+"length_mm": 3,
+"reach_mm": 4
 },
 "flags": [
 "derived:payload_kg",
@@ -88454,7 +89437,8 @@
 "drops": [
 "claude_n_mobile-manipulators_20261222",
 "claude_n_zz-known_20261225",
-"claude_round3-robots-b_20261222"
+"claude_round3-robots-b_20261222",
+"gemini_n_spare_20261227_0029"
 ],
 "superseded": [
 {
@@ -88474,6 +89458,12 @@
 "was": "Price range USD 419.99 to 614.99 by kit (lowest filed). Batteries (3x 18650) not included.",
 "by": "claude_round3-robots-b_20261222",
 "ref": "reviews/20261222c_robots-b_spotcheck_flags.json"
+},
+{
+"field": "notes",
+"was": "RoArm-M2 arm is rated for 0.5 kg at 0.5 m working radius (1017 mm maximum horizontal workspace diameter).",
+"by": "claude_n_mobile-manipulators_20261222",
+"ref": "reviews/20261222c_robots-b_spotcheck_flags.json"
 }
 ],
 "supersedes": {
@@ -88488,7 +89478,8 @@
 "payload_kg": "claude_round3-robots-b_20261222",
 "runtime_h": "claude_round3-robots-b_20261222",
 "width_mm": "claude_n_zz-known_20261225",
-"length_mm": "claude_n_zz-known_20261225"
+"length_mm": "claude_n_zz-known_20261225",
+"reach_mm": "gemini_n_spare_20261227_0029"
 },
 "mass_kg": 3.1,
 "payload_kg": 0.5,
@@ -88496,17 +89487,16 @@
 "width_mm": 252.4,
 "length_mm": 230.4,
 "sensors": "wide-angle 5-megapixel camera on the gripper",
+"reach_mm": 500.0,
 "derived": {
 "payload_to_mass": 0.1613,
 "usd_per_dof": 140.0,
-"n_fields": 11
+"n_fields": 12
 },
 "tier": "T5",
 "agree": [],
-"level": 1,
-"missing": [
-"reach"
-],
+"level": 2,
+"missing": [],
 "checked": true,
 "photos": [
 {
@@ -88529,7 +89519,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 4 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -88546,8 +89536,8 @@
 {
 "k": "deep",
 "label": "Full specs",
-"state": "none",
-"note": "Not published: reach."
+"state": "done",
+"note": "Height, degrees of freedom, reach, speed and runtime all on file."
 },
 {
 "k": "checked",

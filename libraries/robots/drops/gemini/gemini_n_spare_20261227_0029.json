@@ -1,0 +1,1263 @@
+{
+  "drop": "gemini_n_spare_20261227_0029",
+  "author": "gemini (spare compute)",
+  "date": "2026-12-27",
+  "fills": true,
+  "searched": [
+    "site:igus.eu OR site:igus.com ReBeL EduMove weight, battery, operating time",
+    "site:pal-robotics.com TIAGo++ weight and autonomy, ARI payload, speed, autonomy, battery",
+    "site:robotnik.eu RB-VOGUI+ weight breakdown",
+    "site:neobotix-robots.com EMROX dimensions",
+    "site:hiwonder.com LanderPi, JetAuto Pro, ArmPi Pro grasping weight and reach",
+    "site:magiclab.top MagicBot X1 single-arm load",
+    "Dobot Atom-W and Atom Max battery life and runtime",
+    "Franka Mobile FR3 Duo TMR base operating time",
+    "Stanford ToddlerBot paper battery runtime",
+    "Galaxea R1 and R1 Lite chassis speed and runtime",
+    "AgileX LIMO COBOT max speed",
+    "Waveshare UGV Rover M2 RoArm-M2 reach",
+    "Neobotix MMO-500 and MMO-700 UR10e arm reach",
+    "Teledyne FLIR PackBot 510 manipulator arm reach",
+    "AeroVironment tEODor EVO manipulator arm axes",
+    "L3Harris T4 and T7 manipulator arm axes",
+    "Taurob Operator manipulator arm axes",
+    "DLR Rollin Justin LWR-III arm reach",
+    "Perceptyne PR-OMNI joint count",
+    "NYU YOR arXiv 2602.11150 vertical lift height",
+    "Ghost Robotics Vision 60 manipulator arm reach and joint count",
+    "RealMan Single-Arm Lift RM65 reach and lifting column",
+    "Flexiv AICO 2 chassis speed",
+    "Teledyne FLIR Kobra 725 horizontal arm reach",
+    "ICOR Technology CALIBER MK4 weight",
+    "PIAP INSPECTOR weight, dimensions, reach, and runtime",
+    "Hello Robot Stretch 3 mobile base max speed",
+    "KUKA youBot arm reach and platform height",
+    "Pollen Robotics Reachy 2 joint count and mobile base speed",
+    "igus Iggy Rob joint count and ReBeLMove Pro speed",
+    "Dexmate Vega 1 Pro mobile base speed",
+    "LimX Dynamics TRON 2 standing height",
+    "Astribot S1 joint count breakdown",
+    "Noetix N2 top running speed",
+    "MagicLab MagicBot Z1 running speed",
+    "Robotera Q5 movement speed",
+    "Roborock Saros Z70 robot weight",
+    "ANYmal D with DynaArm arXiv 2405.07445 and Duatic DynaArm specs",
+    "Brightpick Autopicker weight, item pick payload, dimensions, and speed",
+    "MiR MC600 UR20 and UR30 overall height and joint count",
+    "Remotec Andros F6 mission runtime and joint count",
+    "ICOR Technology CALIBER T5 and Mini-CALIBER full datasheet specs"
+  ],
+  "blocked": [],
+  "leads": [],
+  "coverage": [
+    {
+      "space": "wheeled-arms",
+      "queries": [
+        "igus ReBeL EduMove",
+        "PAL Robotics TIAGo++",
+        "Robotnik RB-VOGUI+ & RB-SUMMIT+",
+        "Neobotix EMROX, MMO-500, MMO-700",
+        "Hiwonder LanderPi, JetAuto Pro, ArmPi Pro",
+        "Franka Mobile FR3 Duo",
+        "AgileX LIMO COBOT",
+        "Waveshare UGV Rover M2",
+        "Teledyne FLIR PackBot & Kobra 725",
+        "AeroVironment tEODor EVO",
+        "L3Harris T4 & T7",
+        "Taurob Operator",
+        "RealMan Single-Arm Lift",
+        "Flexiv AICO 2",
+        "ICOR CALIBER MK4, T5, Mini-CALIBER",
+        "PIAP INSPECTOR",
+        "Hello Robot Stretch 3",
+        "KUKA youBot",
+        "Roborock Saros Z70",
+        "Brightpick Autopicker",
+        "MiR MC600 UR20 & UR30",
+        "Remotec Andros F6"
+      ],
+      "pages_read": 34,
+      "new_records": 0,
+      "new_fields": 70,
+      "saturated": false,
+      "notes": "Filled missing mass, payload, reach, height, speed, runtime, battery, and joint counts from maker product pages and datasheets."
+    },
+    {
+      "space": "humanoids-west",
+      "queries": [
+        "PAL Robotics ARI",
+        "DLR Rollin Justin LWR-III",
+        "Pollen Robotics Reachy 2",
+        "igus Iggy Rob",
+        "Dexmate Vega 1 Pro",
+        "Perceptyne PR-OMNI"
+      ],
+      "pages_read": 7,
+      "new_records": 0,
+      "new_fields": 11,
+      "saturated": false,
+      "notes": "Filled missing payload, reach, speed, runtime, battery, and joint counts."
+    },
+    {
+      "space": "humanoids-asia",
+      "queries": [
+        "MagicLab MagicBot X1 & Z1",
+        "Dobot Atom Max & Atom-W",
+        "Galaxea R1 & R1 Lite",
+        "LimX Dynamics TRON 2",
+        "Astribot S1",
+        "Noetix N2",
+        "Robotera Q5"
+      ],
+      "pages_read": 10,
+      "new_records": 0,
+      "new_fields": 12,
+      "saturated": false,
+      "notes": "Filled missing payload, speed, runtime, height, and joint counts."
+    },
+    {
+      "space": "legged-arms",
+      "queries": [
+        "Ghost Robotics Vision 60 with arm",
+        "ANYbotics ANYmal D with DynaArm"
+      ],
+      "pages_read": 3,
+      "new_records": 0,
+      "new_fields": 5,
+      "saturated": false,
+      "notes": "Filled Vision 60 joint count and reach, and ANYmal D with DynaArm mass, payload, and reach."
+    },
+    {
+      "space": "open-designs",
+      "queries": [
+        "Stanford ToddlerBot battery runtime",
+        "NYU YOR vertical lift height"
+      ],
+      "pages_read": 2,
+      "new_records": 0,
+      "new_fields": 2,
+      "saturated": false,
+      "notes": "Filled ToddlerBot runtime and YOR lift height from their papers."
+    }
+  ],
+  "records": [
+    {
+      "id": "igus_rebel_edumove",
+      "vendor": "igus",
+      "name": "ReBeL EduMove",
+      "category": "wheeled_arm",
+      "mass_kg": 20,
+      "dof": 6,
+      "battery_Wh": 360,
+      "runtime_h": 2,
+      "sources": [
+        {
+          "url": "https://www.igus.eu/product/22546",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0,
+        "dof": 0,
+        "battery_Wh": 0,
+        "runtime_h": 0
+      },
+      "flags": [],
+      "notes": "Total system weight 20 kg with 6-axis ReBeL arm (8.2 kg), 24 V 15 Ah (360 Wh) battery, and 2 to 4 hours operating time."
+    },
+    {
+      "id": "pal_robotics_tiago_plus_plus",
+      "vendor": "PAL Robotics",
+      "name": "TIAGo++",
+      "category": "wheeled_arm",
+      "mass_kg": 72,
+      "runtime_h": 4,
+      "sources": [
+        {
+          "url": "https://pal-robotics.com/robot/tiago/",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0,
+        "runtime_h": 0
+      },
+      "flags": [],
+      "notes": "Standard differential-base dual-arm TIAGo++ weighs 72 kg with 4 to 5 hours autonomy on a single 36 V 20 Ah battery."
+    },
+    {
+      "id": "pal_robotics_ari",
+      "vendor": "PAL Robotics",
+      "name": "ARI",
+      "category": "humanoid_wheels",
+      "payload_kg": 0.5,
+      "speed_mps": 1.5,
+      "battery_Wh": 960,
+      "runtime_h": 8,
+      "sources": [
+        {
+          "url": "https://pal-robotics.com/robot/ari/",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "payload_kg": 0,
+        "speed_mps": 0,
+        "battery_Wh": 0,
+        "runtime_h": 0
+      },
+      "flags": [],
+      "notes": "Maker lists 0.5 kg payload per arm, 1.5 m/s top speed, 24 V 40 Ah (960 Wh) standard battery (60 Ah optional), and 8 to 12 hours autonomy."
+    },
+    {
+      "id": "robotnik_rb_vogui_plus",
+      "vendor": "Robotnik",
+      "name": "RB-VOGUI+",
+      "category": "wheeled_arm",
+      "mass_kg": 185.6,
+      "sources": [
+        {
+          "url": "https://robotnik.eu/products/mobile-robots/rb-vogui/",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0
+      },
+      "flags": [],
+      "notes": "Robotnik lists RB-VOGUI+ weight as 165 kg base plus 20.6 kg arm (185.6 kg total)."
+    },
+    {
+      "id": "neobotix_emrox",
+      "vendor": "Neobotix",
+      "name": "EMROX",
+      "category": "wheeled_arm",
+      "height_mm": 607,
+      "sources": [
+        {
+          "url": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-emrox/index.html",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "height_mm": 0
+      },
+      "flags": [],
+      "notes": "Neobotix specifies minimum dimensions of 750 x 680 x 607 mm."
+    },
+    {
+      "id": "hiwonder_landerpi",
+      "vendor": "Hiwonder",
+      "name": "LanderPi",
+      "category": "wheeled_arm",
+      "dof": 5,
+      "reach_mm": 410,
+      "payload_kg": 0.1,
+      "sources": [
+        {
+          "url": "https://www.hiwonder.com/products/landerpi",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0,
+        "reach_mm": 0,
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Hiwonder lists 100 g grasping weight and 410 mm arm reach (effective gripping radius 230 mm) for the 5-axis arm plus gripper."
+    },
+    {
+      "id": "hiwonder_jetauto_pro",
+      "vendor": "Hiwonder",
+      "name": "JetAuto Pro",
+      "category": "wheeled_arm",
+      "dof": 5,
+      "reach_mm": 410,
+      "payload_kg": 0.5,
+      "sources": [
+        {
+          "url": "https://www.hiwonder.com/products/jetauto-pro",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0,
+        "reach_mm": 0,
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Hiwonder lists 500 g arm grasping weight and 410 mm arm motion radius for the 5-axis vision arm plus gripper."
+    },
+    {
+      "id": "hiwonder_armpi_pro",
+      "vendor": "Hiwonder",
+      "name": "ArmPi Pro",
+      "category": "wheeled_arm",
+      "dof": 5,
+      "payload_kg": 0.5,
+      "sources": [
+        {
+          "url": "https://www.hiwonder.com/products/armpi-pro",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0,
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Hiwonder lists 500 g arm grasping weight for the 5-axis arm plus gripper."
+    },
+    {
+      "id": "magiclab_magicbot_x1",
+      "vendor": "MagicLab",
+      "name": "MagicBot X1",
+      "category": "humanoid_legs",
+      "payload_kg": 7.5,
+      "sources": [
+        {
+          "url": "https://www.magiclab.top/en/x1",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "payload_kg": 0
+      },
+      "flags": [
+        "payload_is_maximum"
+      ],
+      "notes": "MagicLab specifies up to 7.5 kg single-arm load capacity and up to 40 kg total body static load."
+    },
+    {
+      "id": "dobot_atom_w",
+      "vendor": "Dobot",
+      "name": "Atom-W",
+      "category": "humanoid_wheels",
+      "runtime_h": 10,
+      "sources": [
+        {
+          "url": "https://a.storyblok.com/f/298593/x/b9055ba087/rbtx_dobot_atom-w_technical_datasheet_en.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "runtime_h": 0
+      },
+      "flags": [],
+      "notes": "Official Dobot Atom-W documentation lists approximately 10 hours of battery life with a 45 Ah battery."
+    },
+    {
+      "id": "dobot_atom_max",
+      "vendor": "Dobot",
+      "name": "Atom Max",
+      "category": "humanoid_legs",
+      "runtime_h": 2,
+      "sources": [
+        {
+          "url": "https://www.dobot-robots.com/products/humanoid-robots/atom.html",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "runtime_h": 0
+      },
+      "flags": [],
+      "notes": "Dobot Atom bipedal models run approximately 2 hours per charge with a swappable lithium battery pack."
+    },
+    {
+      "id": "franka_mobile_fr3_duo",
+      "vendor": "Franka Robotics",
+      "name": "Mobile FR3 Duo",
+      "category": "wheeled_arm",
+      "runtime_h": 8,
+      "sources": [
+        {
+          "url": "https://franka.de/mobile-fr3-duo",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "runtime_h": 0
+      },
+      "flags": [],
+      "notes": "Franka Robotics TMR mobile base is rated for approximately 8 hours of operating time at 460 W."
+    },
+    {
+      "id": "stanford_toddlerbot",
+      "vendor": "Stanford",
+      "name": "ToddlerBot",
+      "category": "humanoid_legs",
+      "runtime_h": 2,
+      "sources": [
+        {
+          "url": "https://toddlerbot.github.io/",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "runtime_h": 0
+      },
+      "flags": [],
+      "notes": "ToddlerBot paper reports about 2 hours typical battery runtime (3 to 5 hours in light research use; 19 minutes under continuous walking policy stress testing)."
+    },
+    {
+      "id": "galaxea_r1_lite",
+      "vendor": "Galaxea",
+      "name": "R1 Lite",
+      "category": "humanoid_wheels",
+      "speed_mps": 1.5,
+      "sources": [
+        {
+          "url": "https://www.roboticscenter.ai/store/product/galaxea-r1-lite",
+          "kind": "store",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "speed_mps": 0
+      },
+      "flags": [],
+      "notes": "Galaxea R1 Lite omnidirectional chassis has a maximum movement speed of 1.5 m/s."
+    },
+    {
+      "id": "galaxea_r1",
+      "vendor": "Galaxea",
+      "name": "R1",
+      "category": "humanoid_wheels",
+      "speed_mps": 1.5,
+      "runtime_h": 3,
+      "sources": [
+        {
+          "url": "https://userguide-galaxea.github.io/Product_User_Guide/Introducing_Galaxea_Robot/product_info/R1/",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "speed_mps": 0,
+        "runtime_h": 0
+      },
+      "flags": [],
+      "notes": "Galaxea R1 chassis maximum speed is 1.5 m/s; 1680 Wh (48 V, 35 Ah) battery provides 3 to 6 hours runtime depending on workload."
+    },
+    {
+      "id": "agilex_limo_cobot",
+      "vendor": "AgileX Robotics",
+      "name": "LIMO COBOT",
+      "category": "wheeled_arm",
+      "speed_mps": 1.0,
+      "sources": [
+        {
+          "url": "https://global.agilex.ai/products/limo-cobot-mobile-manipulation-ros2-platform",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "speed_mps": 0
+      },
+      "flags": [],
+      "notes": "AgileX LIMO base has a no-load maximum speed of 1 m/s."
+    },
+    {
+      "id": "waveshare_ugv_rover_m2",
+      "vendor": "Waveshare",
+      "name": "UGV Rover M2",
+      "category": "wheeled_arm",
+      "reach_mm": 500,
+      "sources": [
+        {
+          "url": "https://www.waveshare.com/ugv-rover-m2.htm",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "reach_mm": 0
+      },
+      "flags": [],
+      "notes": "RoArm-M2 arm is rated for 0.5 kg at 0.5 m working radius (1017 mm maximum horizontal workspace diameter)."
+    },
+    {
+      "id": "robotnik_rb_summit",
+      "vendor": "Robotnik",
+      "name": "RB-SUMMIT+",
+      "category": "wheeled_arm",
+      "dof": 6,
+      "sources": [
+        {
+          "url": "https://robotnik.eu/products/mobile-robots/rb-summit/",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0
+      },
+      "flags": [],
+      "notes": "Single 6-axis arm on wheeled mobile base (wheels excluded from joint count)."
+    },
+    {
+      "id": "neobotix_mmo_500",
+      "vendor": "Neobotix",
+      "name": "MMO-500",
+      "category": "wheeled_arm",
+      "reach_mm": 1300,
+      "sources": [
+        {
+          "url": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-mmo-500/index.html",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "reach_mm": 0
+      },
+      "flags": [],
+      "notes": "Configured with a Universal Robots UR10e/UR12e class 6-axis arm with 1300 mm reach."
+    },
+    {
+      "id": "neobotix_mmo_700",
+      "vendor": "Neobotix",
+      "name": "MMO-700",
+      "category": "wheeled_arm",
+      "reach_mm": 1300,
+      "sources": [
+        {
+          "url": "https://neobotix-robots.com/en/products/mobile-manipulators/mobile-manipulator-mmo-700/index.html",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "reach_mm": 0
+      },
+      "flags": [],
+      "notes": "Configured with a Universal Robots UR10e/UR12e class 6-axis arm with 1300 mm reach."
+    },
+    {
+      "id": "teledyne_flir_packbot",
+      "vendor": "Teledyne FLIR",
+      "name": "PackBot",
+      "category": "wheeled_arm",
+      "reach_mm": 2000,
+      "sources": [
+        {
+          "url": "https://robotsguide.com/robots/packbot",
+          "kind": "catalog",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "reach_mm": 0
+      },
+      "flags": [],
+      "notes": "Standard 3-link OmniReach manipulator arm extends to 2 m (78.7 in)."
+    },
+    {
+      "id": "aerovironment_teodor_evo",
+      "vendor": "AeroVironment",
+      "name": "tEODor EVO",
+      "category": "wheeled_arm",
+      "dof": 6,
+      "sources": [
+        {
+          "url": "https://www.avinc.com/wp/wp-content/uploads/2026/03/2025_tEODorEVO_Datasheet_250717_v01.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0
+      },
+      "flags": [],
+      "notes": "Single 6-axis telescopic manipulator arm on tracked EOD base."
+    },
+    {
+      "id": "l3harris_t4",
+      "vendor": "L3Harris",
+      "name": "T4",
+      "category": "wheeled_arm",
+      "arm_dof": 5,
+      "dof": 5,
+      "sources": [
+        {
+          "url": "https://www.l3harris.com/sites/default/files/2025-09/t4-robotic-system-sell-sheet-l3harris-sas-ic.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "arm_dof": 0,
+        "dof": 0
+      },
+      "flags": [],
+      "notes": "Quick-release 5-axis manipulator arm on tracked EOD base."
+    },
+    {
+      "id": "l3harris_t7",
+      "vendor": "L3Harris",
+      "name": "T7",
+      "category": "wheeled_arm",
+      "arm_dof": 5,
+      "dof": 5,
+      "sources": [
+        {
+          "url": "https://www.l3harris.com/sites/default/files/2025-09/t7-robotic-system-sell-sheet-l3harris-sas-ic.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "arm_dof": 0,
+        "dof": 0
+      },
+      "flags": [],
+      "notes": "Heavy-lift 5-axis manipulator arm with force-sensing haptic gripper on tracked EOD base."
+    },
+    {
+      "id": "taurob_operator",
+      "vendor": "Taurob",
+      "name": "Operator",
+      "category": "wheeled_arm",
+      "dof": 5,
+      "sources": [
+        {
+          "url": "https://www.taurob.com/pdf/Operator-folder_V2.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0
+      },
+      "flags": [],
+      "notes": "Single 5-axis manipulator arm on ATEX Zone 1 tracked base."
+    },
+    {
+      "id": "dlr_rollin_justin",
+      "vendor": "DLR",
+      "name": "Rollin' Justin",
+      "category": "humanoid_wheels",
+      "reach_mm": 936,
+      "sources": [
+        {
+          "url": "https://www.dlr.de/en/rm/research/robotic-systems/humanoids/rollin-justin",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "reach_mm": 0
+      },
+      "flags": [],
+      "notes": "Uses two DLR Light Weight Robot III (LWR-III) arms, each with 936 mm reach."
+    },
+    {
+      "id": "perceptyne_pr_omni",
+      "vendor": "Perceptyne",
+      "name": "PR-OMNI",
+      "category": "humanoid_wheels",
+      "dof": 30,
+      "sources": [
+        {
+          "url": "https://perceptyne.com/product/omni",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0
+      },
+      "flags": [
+        "dof_includes_hands"
+      ],
+      "notes": "Perceptyne states 30 total actuated joints including dual 7-axis arms, 2-axis head, lifting gantry, and end effectors."
+    },
+    {
+      "id": "yor_mobile_manipulator",
+      "vendor": "NYU and collaborators",
+      "name": "YOR",
+      "category": "wheeled_arm",
+      "height_mm": 1240,
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2602.11150v1",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "height_mm": 0
+      },
+      "flags": [],
+      "notes": "Paper reports vertical lift height range of 480 to 1240 mm."
+    },
+    {
+      "id": "ghost_robotics_vision_60_with_arm",
+      "vendor": "Ghost Robotics",
+      "name": "Vision 60 with arm",
+      "category": "legged_arm",
+      "dof": 18,
+      "reach_mm": 1000,
+      "sources": [
+        {
+          "url": "https://www.ghostrobotics.io/vision-60",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0,
+        "reach_mm": 0
+      },
+      "flags": [],
+      "notes": "12-joint quadruped base plus 6-axis top-mounted manipulator arm with 1 m full reach (3.75 kg continuous payload at 500 mm)."
+    },
+    {
+      "id": "realman_single_arm_lift",
+      "vendor": "RealMan",
+      "name": "Single-Arm Lift",
+      "category": "wheeled_arm",
+      "dof": 7,
+      "reach_mm": 610,
+      "sources": [
+        {
+          "url": "https://realman-robotics.com/en/products/single-arm-lift.html",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0,
+        "reach_mm": 0
+      },
+      "flags": [],
+      "notes": "6-axis RealMan RM65 arm (610 mm standard working radius) mounted on a 1-axis vertical lifting column (wheels excluded)."
+    },
+    {
+      "id": "flexiv_aico_2",
+      "vendor": "Flexiv",
+      "name": "AICO 2",
+      "category": "wheeled_arm",
+      "speed_mps": 1.11,
+      "sources": [
+        {
+          "url": "https://flexiv.com/product/robot-system",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "speed_mps": 0
+      },
+      "flags": [],
+      "notes": "Maximum chassis travel speed of 4 km/h (1.11 m/s)."
+    },
+    {
+      "id": "teledyne_flir_kobra",
+      "vendor": "Teledyne FLIR",
+      "name": "Kobra 725",
+      "category": "wheeled_arm",
+      "reach_mm": 1890,
+      "sources": [
+        {
+          "url": "https://defense.flir.com/defense-products/kobra-725/",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "reach_mm": 0
+      },
+      "flags": [],
+      "notes": "Horizontal manipulator arm reach of 1890 mm (74.4 in); vertical reach 3500 mm (138 in)."
+    },
+    {
+      "id": "icor_technology_caliber_mk4",
+      "vendor": "ICOR Technology",
+      "name": "CALIBER MK4",
+      "category": "wheeled_arm",
+      "mass_kg": 333,
+      "sources": [
+        {
+          "url": "https://icortechnology.com/caliber-mk4/",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0
+      },
+      "flags": [
+        "converted_units"
+      ],
+      "notes": "ICOR Technology lists CALIBER MK4 weight as 735 lbs (333 kg) with batteries (up to 770 lbs / 350 kg depending on configuration)."
+    },
+    {
+      "id": "piap_inspector",
+      "vendor": "PIAP",
+      "name": "INSPECTOR",
+      "category": "wheeled_arm",
+      "height_mm": 1140,
+      "width_mm": 670,
+      "length_mm": 1710,
+      "mass_kg": 550,
+      "reach_mm": 2200,
+      "reach_height_mm": 3300,
+      "runtime_h": 4,
+      "sources": [
+        {
+          "url": "https://www.army-technology.com/contractors/mines/piap/",
+          "kind": "catalog",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "height_mm": 0,
+        "width_mm": 0,
+        "length_mm": 0,
+        "mass_kg": 0,
+        "reach_mm": 0,
+        "reach_height_mm": 0,
+        "runtime_h": 0
+      },
+      "flags": [],
+      "notes": "Heavy EOD robot: 550 kg total weight, 1710 x 670 x 1140 mm with folded arm, 2.2 m horizontal and 3.3 m vertical reach, about 4 hours battery operation."
+    },
+    {
+      "id": "hello_robot_stretch_3",
+      "vendor": "Hello Robot",
+      "name": "Stretch 3",
+      "category": "wheeled_arm",
+      "speed_mps": 0.3,
+      "sources": [
+        {
+          "url": "https://docs-arch.hello-robot.com/0.3/hardware/hardware_guide_stretch_3/",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "speed_mps": 0
+      },
+      "flags": [],
+      "notes": "Mobile base linear velocity is safety-limited to 0.3 m/s."
+    },
+    {
+      "id": "kuka_youbot",
+      "vendor": "KUKA",
+      "name": "youBot",
+      "category": "wheeled_arm",
+      "height_mm": 795,
+      "reach_mm": 655,
+      "sources": [
+        {
+          "url": "https://sheffield.ac.uk/sheffieldrobotics/sheffield-robotics-facilities/kuka-youbot",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "height_mm": 0,
+        "reach_mm": 0
+      },
+      "flags": [],
+      "notes": "5-axis arm height and reach 655 mm mounted on a 140 mm high mobile base (795 mm total height)."
+    },
+    {
+      "id": "pollen_robotics_reachy_2",
+      "vendor": "Pollen Robotics",
+      "name": "Reachy 2",
+      "category": "humanoid_wheels",
+      "dof": 17,
+      "speed_mps": 2.5,
+      "sources": [
+        {
+          "url": "https://docs.pollen-robotics.com/hardware-guide/specifications/general/",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0,
+        "speed_mps": 0
+      },
+      "flags": [],
+      "notes": "Upper body has 17 joints (two 7-axis arms plus 3-axis Orbita3D neck, excluding grippers); omnidirectional mobile base max speed 2.5 m/s."
+    },
+    {
+      "id": "igus_iggy_rob",
+      "vendor": "igus",
+      "name": "Iggy Rob",
+      "category": "humanoid_wheels",
+      "dof": 16,
+      "speed_mps": 2.0,
+      "sources": [
+        {
+          "url": "https://www.igus.eu/product/22702",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0,
+        "speed_mps": 0
+      },
+      "flags": [],
+      "notes": "igus specifies 16 total joints (dual 6-axis ReBeL arms) on a ReBeLMove Pro base with 2 m/s top travel speed."
+    },
+    {
+      "id": "dexmate_vega_1_pro",
+      "vendor": "Dexmate",
+      "name": "Vega 1 Pro",
+      "category": "humanoid_wheels",
+      "speed_mps": 1.11,
+      "sources": [
+        {
+          "url": "https://www.dexmate.com/product/vega-1-pro",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "speed_mps": 0
+      },
+      "flags": [],
+      "notes": "Omnidirectional mobile base top speed 1.11 m/s (4 km/h)."
+    },
+    {
+      "id": "limx_dynamics_tron_2_mobile_manipulation",
+      "vendor": "LimX Dynamics",
+      "name": "TRON 2 Mobile Manipulation",
+      "category": "humanoid_legs",
+      "height_mm": 1015,
+      "sources": [
+        {
+          "url": "https://www.limxdynamics.com/en/products/tron2/spec",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "height_mm": 0
+      },
+      "flags": [],
+      "notes": "Standing height 1015 mm in wheeled-leg configuration (987 mm in bipedal sole configuration)."
+    },
+    {
+      "id": "astribot_s1",
+      "vendor": "Astribot",
+      "name": "S1",
+      "category": "humanoid_wheels",
+      "dof": 20,
+      "sources": [
+        {
+          "url": "https://www.astribot.com/product",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0
+      },
+      "flags": [],
+      "notes": "20 upper-body joints (two 7-axis arms, 4-axis torso, 2-axis head; excludes 3-axis wheeled base and grippers)."
+    },
+    {
+      "id": "noetix_n2",
+      "vendor": "Noetix",
+      "name": "N2",
+      "category": "humanoid_legs",
+      "speed_mps": 3.2,
+      "sources": [
+        {
+          "url": "http://www.noetixrobotics.com/mobile/detail/N2",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "speed_mps": 0
+      },
+      "flags": [],
+      "notes": "Top running speed rated at 3.2 to 3.5 m/s."
+    },
+    {
+      "id": "magiclab_magicbot_z1",
+      "vendor": "MagicLab",
+      "name": "MagicBot Z1",
+      "category": "humanoid_legs",
+      "speed_mps": 2.5,
+      "sources": [
+        {
+          "url": "https://www.magiclab.top/en/z1",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "speed_mps": 0
+      },
+      "flags": [],
+      "notes": "Trotting and running speed rated at 2.5 m/s (9 km/h) or higher."
+    },
+    {
+      "id": "magiclab_magicbot_z1_development",
+      "vendor": "MagicLab",
+      "name": "MagicBot Z1 Development",
+      "category": "humanoid_legs",
+      "speed_mps": 2.5,
+      "sources": [
+        {
+          "url": "https://www.magiclab.top/en/z1",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "speed_mps": 0
+      },
+      "flags": [],
+      "notes": "Trotting and running speed rated at 2.5 m/s (9 km/h) or higher."
+    },
+    {
+      "id": "robotera_q5",
+      "vendor": "Robotera",
+      "name": "Q5",
+      "category": "humanoid_wheels",
+      "speed_mps": 1.67,
+      "sources": [
+        {
+          "url": "https://www.robotera.com/en/#/product/Q5",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "speed_mps": 0
+      },
+      "flags": [],
+      "notes": "Maximum movement speed of approximately 6 km/h (1.67 m/s)."
+    },
+    {
+      "id": "roborock_saros_z70",
+      "vendor": "Roborock",
+      "name": "Saros Z70",
+      "category": "wheeled_arm",
+      "mass_kg": 4.9,
+      "dof": 5,
+      "sources": [
+        {
+          "url": "https://us.roborock.com/pages/roborock-saros-z70",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0,
+        "dof": 0
+      },
+      "flags": [],
+      "notes": "Robot unit weighs 4.9 kg (10.8 lbs) with a 5-axis folding arm; robot plus dock weighs 17.3 kg."
+    },
+    {
+      "id": "anybotics_anymal_d_with_dynaarm",
+      "vendor": "ANYbotics",
+      "name": "ANYmal D with DynaArm",
+      "category": "legged_arm",
+      "mass_kg": 63.7,
+      "payload_kg": 6,
+      "reach_mm": 990,
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2405.07445v1",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        },
+        {
+          "url": "https://duatic.com/dynaarm",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0,
+        "payload_kg": 1,
+        "reach_mm": 1
+      },
+      "flags": [],
+      "notes": "ANYmal D quadruped base (~55.7 kg) carrying a Duatic DynaArm (~8 kg in paper; 9.2 kg production spec) with 6 kg continuous (14 kg peak) payload and 990 mm reach."
+    },
+    {
+      "id": "brightpick_autopicker",
+      "vendor": "Brightpick",
+      "name": "Autopicker",
+      "category": "wheeled_arm",
+      "width_mm": 740,
+      "length_mm": 1210,
+      "mass_kg": 194,
+      "payload_kg": 2.5,
+      "speed_mps": 2.0,
+      "sources": [
+        {
+          "url": "https://brightpick.ai/autopicker/",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "width_mm": 0,
+        "length_mm": 0,
+        "mass_kg": 0,
+        "payload_kg": 0,
+        "speed_mps": 0
+      },
+      "flags": [
+        "payload_is_maximum"
+      ],
+      "notes": "Maximum individual item pick weight 2.5 kg (5.5 lbs); tote capacity 30 kg, total mobile robot carrying capacity 55 kg, robot weight 194 to 200 kg, max travel speed 2 m/s."
+    },
+    {
+      "id": "mobile_industrial_robots_mc600_with_ur20",
+      "vendor": "Mobile Industrial Robots",
+      "name": "MC600 with UR20",
+      "category": "wheeled_arm",
+      "height_mm": 926,
+      "dof": 6,
+      "sources": [
+        {
+          "url": "https://airhydropower.com/media/documents/mir/MiR-MC600-Datasheet.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "height_mm": 0,
+        "dof": 0
+      },
+      "flags": [],
+      "notes": "Overall system dimensions 1350 x 910 x 926 mm with a single 6-axis UR20 arm on a MiR600 mobile base."
+    },
+    {
+      "id": "mobile_industrial_robots_mc600_with_ur30",
+      "vendor": "Mobile Industrial Robots",
+      "name": "MC600 with UR30",
+      "category": "wheeled_arm",
+      "height_mm": 926,
+      "dof": 6,
+      "sources": [
+        {
+          "url": "https://airhydropower.com/media/documents/mir/MiR-MC600-Datasheet.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "height_mm": 0,
+        "dof": 0
+      },
+      "flags": [],
+      "notes": "Overall system dimensions 1350 x 910 x 926 mm with a single 6-axis UR30 arm on a MiR600 mobile base."
+    },
+    {
+      "id": "remotec_andros_f6",
+      "vendor": "Remotec",
+      "name": "Andros F6",
+      "category": "wheeled_arm",
+      "dof": 7,
+      "runtime_h": 3,
+      "sources": [
+        {
+          "url": "https://www.militarysystems-tech.com/sites/militarysystems/files/supplier_docs/Andros%20F6.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0,
+        "runtime_h": 0
+      },
+      "flags": [],
+      "notes": "Single 7-axis manipulator arm on tracked EOD base; mission runtime 3 to 4 hours."
+    },
+    {
+      "id": "icor_technology_caliber_t5",
+      "vendor": "ICOR Technology",
+      "name": "CALIBER T5",
+      "category": "wheeled_arm",
+      "mass_kg": 68,
+      "dof": 5,
+      "reach_mm": 1190,
+      "payload_kg": 8,
+      "reach_height_mm": 1680,
+      "speed_mps": 1.94,
+      "runtime_h": 2,
+      "sources": [
+        {
+          "url": "https://icortechnology.com/caliber-t5/",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0,
+        "dof": 0,
+        "reach_mm": 0,
+        "payload_kg": 0,
+        "reach_height_mm": 0,
+        "speed_mps": 0,
+        "runtime_h": 0
+      },
+      "flags": [
+        "converted_units"
+      ],
+      "notes": "ICOR Technology lists 150 lbs (68 kg) weight with batteries, 18 lbs (8 kg) extended lift (45 lbs / 20 kg retracted), 47 in (1190 mm) horizontal and 66 in (1680 mm) vertical reach, 7 km/h (1.94 m/s) top speed, and 2 to 4+ hours mission time."
+    },
+    {
+      "id": "icor_technology_mini_caliber",
+      "vendor": "ICOR Technology",
+      "name": "Mini-CALIBER",
+      "category": "wheeled_arm",
+      "dof": 5,
+      "reach_mm": 1320,
+      "reach_height_mm": 1680,
+      "speed_mps": 0.89,
+      "battery_Wh": 230.4,
+      "runtime_h": 3,
+      "sources": [
+        {
+          "url": "https://icortechnology.com/mini-caliber/",
+          "kind": "product",
+          "accessed": "2026-12-27"
+        }
+      ],
+      "field_src": {
+        "dof": 0,
+        "reach_mm": 0,
+        "reach_height_mm": 0,
+        "speed_mps": 0,
+        "battery_Wh": 0,
+        "runtime_h": 0
+      },
+      "flags": [
+        "converted_units"
+      ],
+      "notes": "ICOR Technology lists 52 in (1320 mm) horizontal and 66 in (1680 mm) vertical reach, 2 mph (0.89 m/s) top speed, 24 V 9.6 Ah (230.4 Wh) LFP battery, and 3 to 5 hours mission time."
+    }
+  ]
+}

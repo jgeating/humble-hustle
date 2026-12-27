@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-16 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+17 drops · 7 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -10,11 +10,11 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 |---|---|---|---|---|---|---|---|---|
 | shops | searched | 2 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5) | 2026-12-22 | 50 | 6 | 0 | no |
 | pictures | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 9 | 0 | 0 | no |
-| legged-arms | searched | 4 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-25 | 46 | 7 | 11 | no |
-| open-designs | searched | 5 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-25 | 56 | 11 | 7 | no |
-| humanoids-west | searched | 11 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-25 | 645 | 39 | 139 | no |
-| humanoids-asia | searched | 11 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-25 | 1576 | 38 | 381 | no |
-| wheeled-arms | searched | 9 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), library@chatgpt (GPT-6) | 2026-12-25 | 491 | 22 | 140 | no |
+| legged-arms | searched | 5 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), gemini (spare compute), library@chatgpt (GPT-6) | 2026-12-27 | 49 | 9 | 11 | no |
+| open-designs | searched | 6 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), gemini (spare compute), library@chatgpt (GPT-6) | 2026-12-27 | 58 | 13 | 7 | no |
+| humanoids-west | searched | 12 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), gemini (spare compute), library@chatgpt (GPT-6) | 2026-12-27 | 652 | 45 | 139 | no |
+| humanoids-asia | searched | 12 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), gemini (spare compute), library@chatgpt (GPT-6) | 2026-12-27 | 1586 | 45 | 381 | no |
+| wheeled-arms | searched | 10 | claude-subagent (claude-opus-5-6), claude-subagent (claude-sonnet-5-5), gemini (spare compute), library@chatgpt (GPT-6) | 2026-12-27 | 525 | 44 | 140 | no |
 | cn-taobao | unsearchable | 0 | – | – | 0 | 0 | 0 | – |
 
 ## Not searched yet
@@ -218,6 +218,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### legged-arms (searched)
 
+- **2026-12-27 · gemini (spare compute) · gemini_n_spare_20261227_0029**: 3 pages, 0 new records, saturated no. Filled Vision 60 joint count and reach, and ANYmal D with DynaArm mass, payload, and reach.
+  Queries (2): Ghost Robotics Vision 60 with arm · ANYbotics ANYmal D with DynaArm
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 12 pages, 5 new records, saturated no. 
   Queries (1): legged robots with an arm
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzz-fill_20261225b**: 12 pages, 2 new records, saturated no. 
@@ -229,6 +231,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### open-designs (searched)
 
+- **2026-12-27 · gemini (spare compute) · gemini_n_spare_20261227_0029**: 2 pages, 0 new records, saturated no. Filled ToddlerBot runtime and YOR lift height from their papers.
+  Queries (2): Stanford ToddlerBot battery runtime · NYU YOR vertical lift height
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-known_20261225**: 10 pages, 1 new records, saturated no. 
   Queries (1): Roboto Origin, ToddlerBot, Berkeley Humanoid Lite, K-Bot, X1
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 20 pages, 6 new records, saturated no. 
@@ -242,6 +246,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### humanoids-west (searched)
 
+- **2026-12-27 · gemini (spare compute) · gemini_n_spare_20261227_0029**: 7 pages, 0 new records, saturated no. Filled missing payload, reach, speed, runtime, battery, and joint counts.
+  Queries (6): PAL Robotics ARI · DLR Rollin Justin LWR-III · Pollen Robotics Reachy 2 · igus Iggy Rob · Dexmate Vega 1 Pro · Perceptyne PR-OMNI
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-known_20261225**: 75 pages, 2 new records, saturated no. Tesla, Apptronik, NEURA and Boston Dynamics still publish no arm reach or battery size.
   Queries (1): battery, reach, runtime of western humanoids and research robots; fact sheets, papers, robot models
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 170 pages, 57 new records, saturated no. 
@@ -267,6 +273,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### humanoids-asia (searched)
 
+- **2026-12-27 · gemini (spare compute) · gemini_n_spare_20261227_0029**: 10 pages, 0 new records, saturated no. Filled missing payload, speed, runtime, height, and joint counts.
+  Queries (7): MagicLab MagicBot X1 & Z1 · Dobot Atom Max & Atom-W · Galaxea R1 & R1 Lite · LimX Dynamics TRON 2 · Astribot S1 · Noetix N2 · Robotera Q5
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-known_20261225**: 140 pages, 11 new records, saturated no. Makers' GitHub repositories were the best source: robot models for reach, and full manuals for Leju and X-Humanoid. Robotics Center has 1999 product pages; only the robots were read.
   Queries (1): battery, reach, price, size of Chinese, Korean and Japanese humanoids; makers' robot models and manuals on GitHub; RBTX and Robotics Center dealer lists
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 300 pages, 162 new records, saturated no. Every robot page of the largest public directory was read. Where the maker prints nothing, size and weight come from that directory and are flagged.
@@ -292,6 +300,8 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ### wheeled-arms (searched)
 
+- **2026-12-27 · gemini (spare compute) · gemini_n_spare_20261227_0029**: 34 pages, 0 new records, saturated no. Filled missing mass, payload, reach, height, speed, runtime, battery, and joint counts from maker product pages and datasheets.
+  Queries (22): igus ReBeL EduMove · PAL Robotics TIAGo++ · Robotnik RB-VOGUI+ & RB-SUMMIT+ · Neobotix EMROX, MMO-500, MMO-700 · Hiwonder LanderPi, JetAuto Pro, ArmPi Pro · Franka Mobile FR3 Duo · AgileX LIMO COBOT · Waveshare UGV Rover M2 · Teledyne FLIR PackBot & Kobra 725 · AeroVironment tEODor EVO · L3Harris T4 & T7 · Taurob Operator · RealMan Single-Arm Lift · Flexiv AICO 2 · ICOR CALIBER MK4, T5, Mini-CALIBER · PIAP INSPECTOR · Hello Robot Stretch 3 · KUKA youBot · Roborock Saros Z70 · Brightpick Autopicker · MiR MC600 UR20 & UR30 · Remotec Andros F6
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-known_20261225**: 35 pages, 4 new records, saturated no. 
   Queries (1): AgileX, Trossen, Clearpath, Neobotix, RealMan, Galaxea R1 Lite, Hello Robot
 - **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zz-new_20261225**: 90 pages, 39 new records, saturated no. Bomb-disposal and plant inspection robots were new ground and still have makers to read.
