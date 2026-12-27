@@ -187,6 +187,9 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
   beside the model swung it out of view.) The clip planes come from `cam.C`/`cam.R`, the whole model's
   middle and radius set once in `build()`; never from the target or from the last fit. Sizing them from the last fit
   (one part isolated, then all shown) once cut through an actuator's rear cover and showed its insides as stray edges.
+- **Mirrored parts.** Parts share one mesh when they are the same shape. Box, volume and area do not settle that: a mirrored part has
+  the same three, and until 2026-12-26 it was drawn as its original (a motor's cable window on the wrong side). `collect()` now also
+  compares corners, edges and faces. A part's `h` still cannot tell the two apart, so *Changes* misses a part swapped for its mirror image.
 - **Cached bundles.** A refreshed page with a cached old `cadview.js` behind it misbehaves in odd ways (an old bundle
   read `sketchpad=1` as the pad's address and posted to the page's own site). `npm run build` stamps `index.html` and
   `examples/widget.html` with `cadview.js?v=<hash>`; a copy elsewhere stamps its page with `node scripts/stamp.mjs <page>`.

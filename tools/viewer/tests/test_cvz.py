@@ -41,6 +41,24 @@ def test_build123d_instances():
     assert meshes[0].edges is not None and len(meshes[0].edges) > 0     # the circles, not the seam
 
 
+def test_a_mirrored_part_is_not_drawn_as_its_original():
+    b3d = pytest.importorskip("build123d")
+    from cadview.tess import collect
+    make = lambda: b3d.Box(40, 30, 20) - b3d.Pos(12, 5, 10) * b3d.Cylinder(3, 8)            # the hole leaves box, volume and area alone when mirrored
+    a, m, again = make(), make().mirror(b3d.Plane.YZ), b3d.Pos(100, 0, 0) * make()
+    meshes, parts = collect([{"shape": x, "name": n} for x, n in ((a, "a"), (m, "m"), (again, "again"), (b3d.Pos(0, 80, 0) * m, "m2"))])
+    assert [p.mesh for p in parts] == [0, 1, 0, 1] and len(meshes) == 2                      # copies still share, built afresh or placed again
+    hole = lambda k: meshes[k].pos[np.abs(np.asarray(meshes[k].pos)[:, 2] - 6) < 0.01][:, 0].mean()                  # the hole's floor
+    assert hole(0) == pytest.approx(12, abs=.5) and hole(1) == pytest.approx(-12, abs=.5)
+
+
+def test_a_mirrored_screw_thread_keeps_its_hand():
+    b3d = pytest.importorskip("build123d")
+    from cadview.tess import _marks, _same_marks
+    coil = lambda left: b3d.sweep(b3d.Plane(origin=(5, 0, 0), z_dir=(0, 1, 0)) * b3d.Circle(0.6), b3d.Helix(3, 9, 5, lefthand=left))
+    r, l = _marks(coil(False)), _marks(coil(True)); assert _same_marks(r, _marks(coil(False))) and not _same_marks(r, l)
+
+
 def test_faces_and_edges():
     """Each CAD face is a run of triangles with its type; holes are flagged; edges carry line/circle data."""
     b3d = pytest.importorskip("build123d")
