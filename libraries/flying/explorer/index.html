@@ -61,7 +61,9 @@ window.CFG = {
   facet: { label: "Did it fly?", order: Object.values(FL), get: fl },
   colorBy: [{ label: "Size", get: (r) => SIZE[r.category] }, { label: "Drive", get: (r) => NICE(DR[r.drive] || "other drive") }, { label: "Country", get: (r) => r.country || "unknown" }],
   noun: "machines",
-  buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor", diy: "bom" }[r.price_route] || (/^dealer/i.test(r.price_route || "") ? "distributor" : /^direct/i.test(r.price_route || "") ? "direct" : r.status === "for_sale" ? "none" : r.status === "open_design" ? "bom" : r.status === "discontinued" ? "discontinued" : "none"),
+  // no longer sold comes first: an old price remark must never look like a way to buy
+  buy: (r) => ({ price: r.price_usd, route: r.status === "discontinued" ? "discontinued" : { card: "card", rfq: "quote", distributor: "distributor", diy: "bom" }[r.price_route] || (/\((19|20)\d\d\)|new price in/i.test(r.price_route || "") ? "none"
+                   : /^dealer/i.test(r.price_route || "") ? "distributor" : /^direct|^maker price|^reservation|^factory-built|^kit;/i.test(r.price_route || "") ? "direct" : r.status === "open_design" ? "bom" : "none"),
                  url: ((r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),
   card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(kind(r))}</div>`}<b>${E(r.name)}</b><span>${E(j([r.vendor, r.year])) }</span><span>${j([span(r), mass(r)]) || (r.power_W != null ? n(r.power_W / 1000, "kW") : "no figures yet")}</span><span>${E(j([fl(r), r.price_usd != null && "$" + n(r.price_usd)]))}</span>`,
   gallery: { first: false, noun: "machines", famNoun: "families", wait: () => TH, none: "No picture yet",
