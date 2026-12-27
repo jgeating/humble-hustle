@@ -9,7 +9,7 @@
   const RL = { uses: "Uses", used_in: "Used in", includes: "Includes", part_of: "Part of", pairs_with: "Pairs with" };
   const LIB = { actuators: "actuator", motors: "motor", arms: "robot arm", robots: "robot system", grippers: "gripper", encoders: "encoder", collectors: "data collection device",
     fans: "fan", extrusions: "extrusion", gearboxes: "gearbox", linear_transmissions: "linear transmission",
-    hub_motors: "hub motor", controllers: "motor controller", tires: "tire", flying: "flying machine", printers: "3D printer" };
+    hub_motors: "hub motor", controllers: "motor controller", tires: "tire", flying: "flying machine", gears: "gear", printers: "3D printer" };
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const of = (id) => (id && REL[id]) || [];
   const href = (x) => `${x.page}#id=${encodeURIComponent(x.id)}`;

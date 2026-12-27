@@ -59,7 +59,7 @@
       "pictured": 1088
      },
      "spare": {
-      "share_pct": 2.2,
+      "share_pct": 2.0,
       "pinned": false,
       "why": "maturity 71 %; most missing: pictured (45.3 %), machine list (71.6 %)",
       "spent_points_30d": 0,
@@ -202,7 +202,7 @@
     }
    ],
    "spare": {
-    "share_pct": 3.7,
+    "share_pct": 3.5,
     "spent_points_30d": 0
    }
   },
@@ -286,7 +286,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 4.5,
+      "share_pct": 4.1,
       "pinned": false,
       "why": "maturity 60 %; most missing: payload, reach, mass; focus library",
       "spent_points_30d": 0.0,
@@ -384,7 +384,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 2.4,
+      "share_pct": 2.2,
       "pinned": false,
       "why": "maturity 79 %; most missing: image, repeatability, mass; focus library",
       "spent_points_30d": 0,
@@ -548,7 +548,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 3.7,
+      "share_pct": 3.4,
       "pinned": false,
       "why": "maturity 66 %; most missing: degrees of freedom, mass, rate; focus library",
       "spent_points_30d": 0.0,
@@ -680,7 +680,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 2.0,
+      "share_pct": 1.9,
       "pinned": false,
       "why": "maturity 73 %; most missing: image, ratio, diameter",
       "spent_points_30d": 0,
@@ -758,7 +758,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 2.4,
+      "share_pct": 2.2,
       "pinned": false,
       "why": "maturity 78 %; most missing: materials, speed, weight; focus library",
       "spent_points_30d": 0,
@@ -824,7 +824,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 4.1,
+      "share_pct": 3.8,
       "pinned": false,
       "why": "maturity 45 %; most missing: time in the air, speed, size",
       "spent_points_30d": 0,
@@ -833,14 +833,14 @@
     }
    ],
    "spare": {
-    "share_pct": 49.1,
+    "share_pct": 47.6,
     "spent_points_30d": 0
    }
   },
   {
    "id": "components",
    "title": "Component libraries",
-   "records": 34269,
+   "records": 37774,
    "libs": [
     {
      "id": "motors",
@@ -1145,7 +1145,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 3.5,
+      "share_pct": 3.2,
       "pinned": false,
       "why": "maturity 69 %; most missing: load, weight, tubeless or tubed; focus library",
       "spent_points_30d": 0.0,
@@ -1223,7 +1223,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 2.7,
+      "share_pct": 2.5,
       "pinned": false,
       "why": "maturity 76 %; most missing: image, encoder inputs, weight; focus library",
       "spent_points_30d": 0,
@@ -1305,7 +1305,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 3.2,
+      "share_pct": 3.0,
       "pinned": false,
       "why": "maturity 71 %; most missing: accuracy, resolution, image; focus library",
       "spent_points_30d": 0,
@@ -1403,7 +1403,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 4.1,
+      "share_pct": 3.8,
       "pinned": false,
       "why": "maturity 63 %; most missing: P-Q curve, noise, frame size; focus library",
       "spent_points_30d": 1.0,
@@ -1493,7 +1493,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 5.0,
+      "share_pct": 4.6,
       "pinned": false,
       "why": "maturity 56 %; most missing: vector section, outer size, section image; focus library",
       "spent_points_30d": 1.0,
@@ -1583,7 +1583,7 @@
       ]
      ],
      "spare": {
-      "share_pct": 3.7,
+      "share_pct": 3.4,
       "pinned": false,
       "why": "maturity 67 %; most missing: peak torque, efficiency, length; focus library",
       "spent_points_30d": 0.0,
@@ -1673,16 +1673,82 @@
       ]
      ],
      "spare": {
-      "share_pct": 3.6,
+      "share_pct": 3.3,
       "pinned": false,
       "why": "maturity 68 %; most missing: efficiency, nut mass, nut length; focus library",
       "spent_points_30d": 0.0,
       "runs_30d": 1
      }
+    },
+    {
+     "id": "gears",
+     "title": "Gears",
+     "page": "gears/explorer/",
+     "records": 3505,
+     "makers": 31,
+     "growth": [
+      [
+       "2026-12-26",
+       0
+      ],
+      [
+       "2026-12-27",
+       3505
+      ]
+     ],
+     "added_7d": 3505,
+     "last_built": "2026-12-27",
+     "drops_7d": 3505,
+     "drop_runs_7d": 4,
+     "maturity_pct": 62,
+     "blocker": "Few makers print a torque for a bare gear, and those that do use different speeds and lifetimes.",
+     "steps": {
+      "key specs": 54.0,
+      "full set": 34.0,
+      "checked": 100.0,
+      "priced": 87.2,
+      "pictured": 65.1
+     },
+     "counts": {
+      "key specs": 1894,
+      "full set": 1193,
+      "checked": 3505,
+      "priced": 3056,
+      "pictured": 2282
+     },
+     "missing": [
+      [
+       "image",
+       1223
+      ],
+      [
+       "published torque",
+       602
+      ],
+      [
+       "module",
+       518
+      ],
+      [
+       "teeth",
+       340
+      ],
+      [
+       "weight",
+       313
+      ]
+     ],
+     "spare": {
+      "share_pct": 3.8,
+      "pinned": false,
+      "why": "maturity 62 %; most missing: image, published torque, module; focus library",
+      "spent_points_30d": 0,
+      "runs_30d": 0
+     }
     }
    ],
    "spare": {
-    "share_pct": 47.3,
+    "share_pct": 49.1,
     "spent_points_30d": 3.0
    }
   }

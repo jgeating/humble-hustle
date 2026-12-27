@@ -213,7 +213,8 @@ async function boot() {
 // Sources tab: who the records come from. How the search was run stays in COVERAGE.md and SEARCHED.md, not on the page.
 function makers() {
   const by = new Map(), name = CFG.maker || ((r) => r.vendor || r.supplier || "Not stated");
-  S.rows.forEach((r) => { const k = name(r), m = by.get(k) || by.set(k, { n: 0, c: 0, co: "", f: 0, x: null }).get(k); m.n++; m.f = Math.max(m.f, fame(r)); m.x = m.x || CO(r); m.c += r.checked === true; m.co = m.co || r.country || ""; });
+  S.rows.forEach((r) => { const k = name(r), m = by.get(k) || by.set(k, { n: 0, c: 0, co: "", f: 0, x: null, xs: new Set() }).get(k); m.n++; m.f = Math.max(m.f, fame(r)); m.x = m.x || CO(r); m.xs.add(r.co || ""); m.c += r.checked === true; m.co = m.co || r.country || ""; });
+  for (const m of by.values()) if (m.xs.size > 1) m.x = null; // a shop with several brands is none of them
   const co = [...by.values()].some((m) => m.co), cf = [...by.values()].some((m) => m.x);
   return `<h3>Makers and sellers</h3><p>Open a record to see each value with a link to the page it came from.</p>
     <table><tr><th>Name</th>${co ? "<th>Country</th>" : ""}<th>Records</th><th>Checked</th>${cf ? "<th>Company</th>" : ""}</tr>${[...by].sort((a, b) => b[1].f - a[1].f || b[1].n - a[1].n || a[0].localeCompare(b[0]))
