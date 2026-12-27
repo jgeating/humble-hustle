@@ -17,7 +17,7 @@
 window.ROLE = window.ROLE || { now: "explore", label: "Best known first", what: "best known", score: (r) => r.fame || 0, order: (a, b) => (b.fame || 0) - (a.fame || 0), mix: (rows, then = () => 0) => rows.slice().sort((a, b) => (b.fame || 0) - (a.fame || 0) || then(a, b)) };
 const S = { rows: [], meta: {}, p: 0, x: null, y: null, lx: false, ly: false, off: null, q: "", sel: null, hov: null, pts: [], td: null, touch: false, g: 0, rt: null, fam: null, sm: "each", strow: [], stsel: null, ck: "", stn: 120, st0: 0, foff: new Set(), lim: [], aoff: (window.CFG && CFG.also || []).map(() => new Set()) };
 const PAL = ["#3b7be0", "#14a596", "#8b5cf6", "#ea7f1c", "#db3f86", "#c08a0c", "#5b8a3c", "#d0453a", "#2aa3c9"];
-const ROUTES = { card: ["Card checkout", "#23955a"], distributor: ["Distributor", "#3b7be0"], quote: ["Quote only", "#c08a0c"],
+const ROUTES = { card: ["Card checkout", "#23955a"], distributor: ["Distributor", "#3b7be0"], direct: ["Order from the maker", "#0e8fa3"], quote: ["Quote only", "#c08a0c"],
   bom: ["DIY parts list", "#8b5cf6"], forum: ["Forum price", "#6b7672"], discontinued: ["Discontinued", "#d0453a"], none: ["No route found", "#9aa4a0"] };
 const RT = (r) => ROUTES[((CFG.buy && CFG.buy(r)) || {}).route] || ROUTES.none;
 const BUYG = { label: "How to buy", get: (r) => RT(r)[0], colors: Object.fromEntries(Object.values(ROUTES)) };
@@ -38,7 +38,7 @@ function buyHTML(r) { // price, route and shop, first-order on every view
 const fame = (r) => r.fame || 0, CO = (r) => (r.co && S.meta.companies && S.meta.companies[r.co]) || null;
 const byFame = (a, b) => ROLE.order(a, b); // best known first, or the order of the reader's role (role.js)
 ROLE.buy = (r) => { if (CFG.canBuy && !CFG.canBuy(r)) return 0; const b = CFG.buy && CFG.buy(r); // 9 = card checkout with a price ... 0 = nobody can order it
-  return !b ? 0 : ({ card: 8, distributor: 6, bom: 4, quote: 2, forum: 1 }[b.route] || 0) + (b.price != null ? 1 : 0); };
+  return !b ? 0 : ({ card: 8, distributor: 6, direct: 5, bom: 4, quote: 2, forum: 1 }[b.route] || 0) + (b.price != null ? 1 : 0); };
 ROLE.facts = CO;
 ROLE.changed = () => { S.pk = null; S.st0 = 0; S.sx = ""; route(); if (location.hash !== "#table" && location.hash !== "#sources") { const s = document.querySelector("#strip .sl"); if (s) s.scrollLeft = 0; } };
 const _big = (v) => { const [k, u] = v >= 999.5e9 ? [1e12, " trillion"] : v >= 999.5e6 ? [1e9, " billion"] : [1e6, " million"]; return "$" + +(v / k).toPrecision(v / k >= 100 ? 3 : 2) + u; };
