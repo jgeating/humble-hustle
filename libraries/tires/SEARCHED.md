@@ -2,7 +2,7 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-9 drops · 9 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+10 drops · 9 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
@@ -79,6 +79,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | emmo.ca | 429 | 2026-12-23 | 1 |
 | escooterhut.co.uk | 429 | 2026-12-25 | 1 |
 | escootervision.eu | 429 (all Shopify stores answered 429 to this address; stopped) | 2026-12-23 | 1 |
+| escootnow.com.au | escootnow.com.au /products/tyre-80/65-6 and tyre-90/55-6.5: photo may show other brands' tires, not attached | 2026-12-27 | 1 |
 | ewheels.com | 429 | 2026-12-23 | 1 |
 | exwayboard.com | 429 (Venator semi-slick board tires) | 2026-12-25 | 1 |
 | ezeryders.com | 429 | 2026-12-24 | 1 |
@@ -105,6 +106,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | mondokart.com | 403 | 2026-12-23 | 1 |
 | monsieurtrottinettes.be | no answer | 2026-12-25 | 1 |
 | monsterscooterparts.com | 429 | 2026-12-23 | 1 |
+| mototecusa.com | mototecusa.com: HTTP 403 for every page (Green Line, CST NIU KQi Air, CST Razor, Kenda 200x50) | 2026-12-27 | 1 |
 | mtbiker.shop | 403 (Rubena Jumbo V20 200x50) | 2026-12-25 | 1 |
 | nhlocation.com | robots.txt keeps automated readers out | 2026-12-25 | 1 |
 | nordicx.com | 401 | 2026-12-25 | 1 |

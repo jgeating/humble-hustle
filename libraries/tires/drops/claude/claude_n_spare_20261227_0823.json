@@ -1,0 +1,22 @@
+{"drop": "claude_n_spare_20261227_0823", "author": "claude (spare compute)", "date": "2026-12-27", "fills": true,
+ "searched": ["escootnow.com.au product pages", "xmi.ee product pages"],
+ "blocked": ["mototecusa.com: HTTP 403 for every page (Green Line, CST NIU KQi Air, CST Razor, Kenda 200x50)", "escootnow.com.au /products/tyre-80/65-6 and tyre-90/55-6.5: photo may show other brands' tires, not attached"],
+ "leads": [{"name": "Green Line / Mototec tires", "url": "https://mototecusa.com/", "why_not_ingested": "HTTP 403 to automated fetch; needs a browser-style fetch"}],
+ "coverage": [], "makers": [],
+ "records": [
+  {"id": "hota_a_3051a_8_5x3", "vendor": "HOTA", "name": "A-3051A 8.5x3", "category": "tubed", "pressure_max_bar": 3.1,
+   "images": [{"url": "https://d2j6dbq0eux0bg.cloudfront.net/images/60508924/products/507481169/4839614252.jpg", "page": "https://escootnow.com.au/products/tyre-8.5x3", "kind": "product"}],
+   "sources": [{"url": "https://escootnow.com.au/products/tyre-8.5x3", "kind": "store", "accessed": "2026-12-27"}],
+   "field_src": {"category": 0, "pressure_max_bar": 0}, "flags": ["converted_units", "image_not_fetch_verified"],
+   "notes": "Shop page says tube type and 45 PSI on the nameplate (45 psi = 3.10 bar). Photo URL read from page text; the page covers two tires (Tuovt TD-8008 and this HOTA), so the photo may show either."},
+  {"id": "naiputun_wide_xiaomi_tire_8_5x3_0", "vendor": "Naiputun", "name": "wide Xiaomi tire 8.5x3.0", "category": "tubeless", "mass_g": 480, "OD_mm": 210,
+   "images": [{"url": "https://cdn.xmi.ee/4306-superlarge_default/tubeless-tir-85x30-m365-for-xiaomi-pro-1s.jpg", "page": "https://xmi.ee/en/tubeless/1147-tubeless-tir-85x30-m365-for-xiaomi-pro-1s.html", "kind": "product"}],
+   "sources": [{"url": "https://xmi.ee/en/tubeless/1147-tubeless-tir-85x30-m365-for-xiaomi-pro-1s.html", "kind": "store", "accessed": "2026-12-27"}],
+   "field_src": {"category": 0, "mass_g": 0, "OD_mm": 0}, "flags": ["image_not_fetch_verified"],
+   "notes": "Shop states tire type tubeless, about 480 g, tire diameter 21 cm (stated as measured by the shop)."},
+  {"id": "yuanxing_xiaomi_mi4_pro_tire_60_70_7", "vendor": "YuanXing", "name": "Xiaomi Mi4 Pro tire 60/70-7", "category": "tubeless", "OD_mm": 250, "width_mm": 60,
+   "images": [{"url": "https://cdn.xmi.ee/4253-superlarge_default/tubeless-tire-60-70-70-for-xiaomi-mi4-pro.jpg", "page": "https://xmi.ee/en/tubeless/1136-tubeless-tire-60-70-70-for-xiaomi-mi4-pro.html", "kind": "product"}],
+   "sources": [{"url": "https://xmi.ee/en/tubeless/1136-tubeless-tire-60-70-70-for-xiaomi-mi4-pro.html", "kind": "store", "accessed": "2026-12-27"}],
+   "field_src": {"category": 0, "OD_mm": 0, "width_mm": 0}, "flags": ["image_not_fetch_verified"],
+   "notes": "Shop states tubeless, tire diameter 25 cm, width 6 cm."}
+ ]}

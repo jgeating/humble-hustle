@@ -1,6 +1,6 @@
 {
 "meta": {
-"built": "2026-12-25",
+"built": "2026-12-27",
 "n": 664,
 "n_vendors": 81,
 "by_use": {
@@ -628,6 +628,24 @@
 ]
 },
 {
+"drop": "claude_n_spare_20261227_0823",
+"path": "libraries/tires/drops/claude/claude_n_spare_20261227_0823.json",
+"n": 3,
+"author": "claude (spare compute)",
+"date": "2026-12-27",
+"blocked": [
+"mototecusa.com: HTTP 403 for every page (Green Line, CST NIU KQi Air, CST Razor, Kenda 200x50)",
+"escootnow.com.au /products/tyre-80/65-6 and tyre-90/55-6.5: photo may show other brands' tires, not attached"
+],
+"leads": [
+{
+"name": "Green Line / Mototec tires",
+"url": "https://mototecusa.com/",
+"why_not_ingested": "HTTP 403 to automated fetch; needs a browser-style fetch"
+}
+]
+},
+{
 "drop": "claude_n_zz-deep_20261225",
 "path": "libraries/tires/drops/claude/claude_n_zz-deep_20261225.json",
 "n": 157,
@@ -894,8 +912,8 @@
 }
 ],
 "levels": {
-"0": 212,
-"1": 290,
+"0": 209,
+"1": 293,
 "2": 162
 },
 "checked": 590,
@@ -908,8 +926,8 @@
 "part": 276
 },
 "specs": {
-"part": 212,
-"done": 452
+"part": 209,
+"done": 455
 },
 "deep": {
 "none": 463,
@@ -40505,13 +40523,25 @@
 "price_route": "card",
 "price_date": "2026-12-23",
 "seller_role": "maker",
-"images": [],
+"images": [
+{
+"url": "https://d2j6dbq0eux0bg.cloudfront.net/images/60508924/products/507481169/4839614252.jpg",
+"page": "https://escootnow.com.au/products/tyre-8.5x3",
+"kind": "product"
+}
+],
 "sources": [
 {
 "url": "https://escootnow.com.au/products/tyre-8.5x3",
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://escootnow.com.au/products/tyre-8.5x3",
+"kind": "store",
+"accessed": "2026-12-27",
+"drop": "claude_n_spare_20261227_0823"
 }
 ],
 "field_src": {
@@ -40523,12 +40553,14 @@
 "flags": [
 "converted_units",
 "derived:price_orig",
+"image_not_fetch_verified",
 "price_converted_aud",
 "price_ex_tax"
 ],
 "notes": "Heavier revision of the Hota tire that VSETT and Zero used before 2021. Used with a tube, on a 134 mm rim. Maximum pressure is published as 45 psi.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"claude_n_spare_20261227_0823"
 ],
 "derived": {
 "usd_per_kg": 30.9,
@@ -40537,9 +40569,10 @@
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"measured size",
+"load"
 ],
 "checked": true,
 "progress": [
@@ -40547,7 +40580,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -40559,8 +40592,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -40578,6 +40611,7 @@
 "doubts": [
 "Converted from imperial units.",
 "Price worked out from other published figures.",
+"Image not fetch verified.",
 "Price converted from another currency.",
 "The price leaves out sales tax."
 ],
@@ -57255,13 +57289,25 @@
 "price_route": "card",
 "price_date": "2026-12-23",
 "seller_role": "maker",
-"images": [],
+"images": [
+{
+"url": "https://cdn.xmi.ee/4306-superlarge_default/tubeless-tir-85x30-m365-for-xiaomi-pro-1s.jpg",
+"page": "https://xmi.ee/en/tubeless/1147-tubeless-tir-85x30-m365-for-xiaomi-pro-1s.html",
+"kind": "product"
+}
+],
 "sources": [
 {
 "url": "https://xmi.ee/en/tubeless/1147-tubeless-tir-85x30-m365-for-xiaomi-pro-1s.html",
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "claude_n_sizes_20261223"
+},
+{
+"url": "https://xmi.ee/en/tubeless/1147-tubeless-tir-85x30-m365-for-xiaomi-pro-1s.html",
+"kind": "store",
+"accessed": "2026-12-27",
+"drop": "claude_n_spare_20261227_0823"
 }
 ],
 "field_src": {
@@ -57273,11 +57319,13 @@
 },
 "flags": [
 "doubt:fits",
+"image_not_fetch_verified",
 "price_converted_eur"
 ],
 "notes": "Wider tubeless upgrade for Xiaomi scooters. The shop measured 21 cm across and 6.8 cm wide.",
 "drops": [
-"claude_n_sizes_20261223"
+"claude_n_sizes_20261223",
+"claude_n_spare_20261227_0823"
 ],
 "derived": {
 "usd_per_kg": 63.0,
@@ -57287,9 +57335,10 @@
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"load",
+"pressure"
 ],
 "checked": true,
 "progress": [
@@ -57297,7 +57346,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -57309,8 +57358,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -57327,6 +57376,7 @@
 ],
 "doubts": [
 "The list of scooters it fits is doubtful.",
+"Image not fetch verified.",
 "Price converted from another currency."
 ],
 "work_notes": null,
@@ -87314,7 +87364,13 @@
 "price_route": "card",
 "price_date": "2026-12-23",
 "seller_role": "maker",
-"images": [],
+"images": [
+{
+"url": "https://cdn.xmi.ee/4253-superlarge_default/tubeless-tire-60-70-70-for-xiaomi-mi4-pro.jpg",
+"page": "https://xmi.ee/en/tubeless/1136-tubeless-tire-60-70-70-for-xiaomi-mi4-pro.html",
+"kind": "product"
+}
+],
 "sources": [
 {
 "url": "https://xmi.ee/en/tubeless/1136-tubeless-tire-60-70-70-for-xiaomi-mi4-pro.html",
@@ -87327,6 +87383,12 @@
 "kind": "store",
 "accessed": "2026-12-23",
 "drop": "gemini_n_tubeless-fill_20261223"
+},
+{
+"url": "https://xmi.ee/en/tubeless/1136-tubeless-tire-60-70-70-for-xiaomi-mi4-pro.html",
+"kind": "store",
+"accessed": "2026-12-27",
+"drop": "claude_n_spare_20261227_0823"
 }
 ],
 "field_src": {
@@ -87339,11 +87401,13 @@
 },
 "flags": [
 "converted_units",
+"image_not_fetch_verified",
 "price_converted_eur"
 ],
 "notes": "Tubeless tire for the 7 inch rim of the Xiaomi 4 Pro. The shop measured 25 cm across and 6 cm wide.",
 "drops": [
 "claude_n_sizes_20261223",
+"claude_n_spare_20261227_0823",
 "gemini_n_tubeless-fill_20261223"
 ],
 "filled_by": {
@@ -87356,9 +87420,10 @@
 "rank": 0,
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"weight",
+"load"
 ],
 "checked": true,
 "progress": [
@@ -87366,7 +87431,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 2 sources."
+"note": "Found on 3 sources."
 },
 {
 "k": "datasheet",
@@ -87378,8 +87443,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -87396,6 +87461,7 @@
 ],
 "doubts": [
 "Converted from imperial units.",
+"Image not fetch verified.",
 "Price converted from another currency."
 ],
 "work_notes": null,
