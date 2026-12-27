@@ -25,7 +25,8 @@ const nav: Nav = {
       ? [{ href: url('blog/'), title: 'All posts', on: section === 'blog' && page === '' },
          ...recent.map((p) => ({ href: url(`blog/${p.id}/`), title: p.data.title, on: page === p.id }))]
       : s.pages.map((p) => { const gh = groupHref(p.group); return { href: pageUrl(s.slug, p.slug), title: p.title, group: p.group, on: section === s.slug && page === p.slug,
-          ...(gh ? { groupHref: url(gh), groupOn: section === s.slug && page === gh.split('/')[2] } : {}) }; }),
+          ...(gh ? { groupHref: url(gh), groupOn: section === s.slug && page === gh.split('/')[2] } : {}) }; })
+        .concat(s.slug === 'libraries' ? [{ href: url('data/'), title: 'Use our data', group: 'Raw data', on: page === 'data' } as any] : []), // the raw files (owner, 2026-12-27)
   })),
 };
 ---
