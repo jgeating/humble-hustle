@@ -37,3 +37,14 @@
 
 - **The context is a snapshot.** It does not follow later changes to the other parts: right-click it › Update context, once those changes are settled.
 - **One direction only.** If B is edited to fit A, never edit A to fit B: that is a circular reference.
+
+## Nesting, hiding and swapping in a large assembly (2026-12-26 and 27, Penny V4)
+
+- **Right-click a selection › Move to new subassembly** keeps positions and costs no calls. The old Group then turns red: delete it, group the new children, and group inside each new subassembly too.
+- **Imported parts carry no mates.** Until they are grouped, every one can float.
+- **Visibility belongs to each assembly tab.** Hiding a sketch in a subassembly does nothing for the assembly above it. Hide it at every level that shows it. Type part of the name in the filter box to get all nested copies at once.
+- **Hiding a sketch hides the connectors it owns.**
+- **`:errors` in the filter box lists every faulty part** in the whole tree.
+- **An import fault is cured by a clean copy, not by healing settings.** Rebuild the small part, then Replace instance: position and Group survive. Zero-thickness spots (two grooves that just touch) caused one of ours.
+- **Saved section views survive** the loss of the connector they were cut with.
+- **Clicking a second row adds to the selection.** Clear it by clicking empty space.

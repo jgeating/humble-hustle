@@ -27,3 +27,9 @@
 - **Sketch circular pattern leaves its centre point free.** The pattern guesses the sketch origin as its centre but adds no constraint, so the copies stay blue and the sketch reads "not fully defined". Click the point at the origin (that picks the pattern centre), shift-click Origin in the feature list, press `i` (coincident); everything turns black. Small entities are hard to pick: make the seed big for the pattern, then dimension it back (2026-12-15).
 - **Accepting a sketch pattern:** set the count by double-clicking the `3x` label, typing, Return, then click empty canvas to accept. Escape drops the whole pattern (2026-12-15).
 - **Check "fully defined" from the feature list:** hover the sketch; its tooltip says "is not fully defined" when it is not, and the icon carries a small badge (2026-12-15).
+
+## Many repeated clicks, tabs and recording (2026-12-26 and 27)
+
+- **A page script can do the repetitive part:** click rows by name, open the context menu, pick an item by its text. 46 groups and 60 renames ran that way with no calls. Long lists only hold the rows in view, so scroll `.ns-tree-root` while collecting names.
+- **Tabs:** select several, right-click › Add selection to folder makes "New folder" beside them. On a folder the same menu wraps that folder in a new one. Dragging a tab onto a folder in the tab manager works; to change the order, drag in the bottom bar.
+- **Recording one browser window needs a window the owner is not using.** Ours paused when he switched tabs in it, and the video was lost. Check the file is still growing after the first minute.

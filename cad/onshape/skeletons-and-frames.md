@@ -91,3 +91,17 @@ Traps on the way:
 - **To turn a pattern seed from 0° to another angle:** add a construction line from the centre to the PCD, delete the seed ray's horizontal, dimension seed ray then construction line (pause between), type the angle, then make the construction line vertical (`v`). The angle applies to whichever line is free, so constrain the reference last.
 - **Dragging in the canvas makes a box selection** in this setup; it never moves geometry. Move geometry by dimensions only.
 - **Mouse-wheel zoom is very slow** (about 5 % per 10 ticks); use Zoom to fit or Zoom to selection.
+
+## Native sketches and connectors through the API (2026-12-26 and 27, Penny V4; 72 calls in all)
+
+What a skeleton should hold is in [skeletons](../../handbook/cad/methods/skeletons.md). This is how it was made.
+
+- **One call per feature, and it can be right the first time.** 45 calls made two Part Studios, 12 sketches, 7 planes and 18 connectors (6 of those calls were remakes after a wrong sketch plane). No call failed. A trimmed version took 20 more.
+- **Check the sketch at home first.** A small script holds the points, lines and constraints, checks that the drawing satisfies them, and takes the rank of the Jacobian: fully defined and nothing redundant. Every sketch that passed came back OK. Code: the robot's `sk.py`.
+- **Pin a sketch point to the origin** with COINCIDENT, `externalFirst` = `qCreatedBy(makeId("Origin"), EntityType.VERTEX)`. Hang everything else off that point.
+- **Mirrored line ends also make the line level.** Adding HORIZONTAL as well is one constraint too many.
+- **Connector on a sketch point:** `originType` ON_ENTITY, `entityInferenceType` POINT, origin = `sketchEntityQuery(makeId(sketch), EntityType.VERTEX, id)`, owner = the same query with EntityType.BODY and a line of that sketch. It comes in with z up; turn it with `transform` and `rotationType`.
+- **The origin and the owner may be in different sketches.** That puts both sides of a joint on one point with two owners.
+- **Editing a feature keeps what hangs on it** as long as the entity ids stay. Reuse the ids when you redraw.
+- **Sketch-owned connectors do reach the assembly if the sketch itself is inserted** (Insert, the sketch filter). Their names come along. This corrects the older note above, which only tried parts.
+- **Derived with Placement "Base origin" and several Locations** puts one skeleton at four mounts in one feature. Onshape warns that instances belong in an assembly; for sketches it is what you want.

@@ -1,0 +1,54 @@
+---
+owner: cad-architect
+status: draft
+last_reviewed: 2026-12-27
+sources: [owner feedback 2026-12-26 and 2026-12-27, a four-wheel swerve robot in Fusion and Onshape, cad/METHOD.md]
+---
+
+# Skeletons: what goes in, and how a robot is laid out
+
+Worked example: a swerve robot with four identical wheel modules, ported from Fusion to Onshape. The rules behind it are in [METHOD §1-5](../../../cad/METHOD.md); the Onshape clicks and traps are in [skeletons and frames](../../../cad/onshape/skeletons-and-frames.md).
+
+## What belongs in a skeleton
+
+**Only interfaces: geometry two or more parts share.** Bolt patterns, mating faces, bearing seats, joint axes, plate spacing, turning clearance.
+
+The first version copied the Fusion layout: plate outlines, envelopes, motor and tyre sections, handle, covers. The owner's answer: "I think you made the sketches too much. Can you remove everything that's not essential for interfaces?" It went from 12 sketches to 9, and every remaining circle is a real hole.
+
+Test each line: **if I change it, do two parts have to change?** If only one does, it belongs in that part.
+
+- Check each hole against the real plates before drawing it (a script that lists the cylinder axes does this in seconds). It also finds what the old sketch forgot.
+- Draw a symmetric product once, on one side. Parts mirror what they take.
+- Draw a hole as a circle at its real size. A bolt circle alone does not say where the holes are.
+
+## Two levels
+
+| Skeleton | Origin | Holds |
+|---|---|---|
+| Robot | Ground, robot centre | Heights, module positions, mounts on each plate, battery bolts |
+| Module (used four times) | Wheel centre | One bolt pattern per rigid body, one section with the mating faces |
+
+**The higher level takes the lower one in; it never redraws it.** The robot skeleton holds a Derived of the module skeleton's plate pattern at its four module mounts. Move a hole in the module and all four corners follow. The reverse direction would be a loop.
+
+## Order of features
+
+1. Heights first, as one front-view sketch with the chain of dimensions (ground, axle, plate, gap, plate, load plate).
+2. A plane through each height that matters.
+3. Each plan sketch on the plane of the plate it belongs to. Sketches drawn on the ground put their frames at the wrong height.
+4. Frames (mate connectors), then the Derived lower skeleton.
+
+## Frames
+
+- **Each rigid body owns its own side of a joint.** Both sides sit on the same sketch point, so the joint starts at zero.
+- **Name every frame** for what mounts there: "Module FR mount", "Wheel axis (steering side)". The owner's first complaint about the old one was that none were named.
+- One sketch per rigid body carries that body's frames into the assembly.
+
+## Assembly tree
+
+- Nest it the way a person hides things: wheel, steering, fixed part, then fan, lids, bracket inside each. A flat list of 75 parts is no use.
+- Lock each group of parts that never moves. After moving parts into a new subassembly, make the lock again.
+- **Finish with sketches and frames hidden** in every assembly. Leave them on only in the skeletons (owner, 2026-12-27).
+
+## Prove it
+
+Change one main dimension (wheelbase 450 to 480 mm), look at the assembly, change it back. Then turn every joint. Say plainly what does not follow: imported solids stay put until they are rebuilt from the skeleton.
