@@ -225,6 +225,8 @@ def doubts(flags, r=None):
         s = sentence(f)
         if s in ABSENT and r and any(r.get(k) is not None for k in ABSENT[s]):
             s = re.sub(r"^The maker publishes no|^The maker's sheet gives no", "One of the documents read gives no", s) if s.startswith("The maker") else None   # another source filled it
+        if r and r.get("T_peak_Nm") is None and r.get("T_max_Nm") is None and s == "The maker doesn't say how long the peak torque can be held.":
+            s = None   # no peak torque is shown
         if r and r.get("I_peak_A") is None and s:   # nothing is shown as peak on this record
             if s.startswith("The current shown as peak is"):
                 s = "The maker gives a maximum continuous current and no peak."

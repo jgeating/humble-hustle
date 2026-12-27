@@ -71,7 +71,7 @@ const AF = {
   T_motor_side_Nm: F_("Motor-side peak torque", "N·m", der("T_motor_side_Nm"), "T ÷ N"), backlash_arcmin: F_("Backlash", "arcmin", own("backlash_arcmin")),
   speed_noload_rpm: F_("No-load speed", "rpm", own("speed_noload_rpm"), "Speed"), n_fields: F_("Numbers published", "count", der("n_fields"), "Specs"),
 };
-extra(AF, [["width_mm", "Width", "mm"], ["height_mm", "Height", "mm"], ["bore_mm", "Bore", "mm"], ["T_peak_duration_s", "Peak duration", "s"], ["T_stall_Nm", "Stall torque", "N·m"],
+extra(AF, [["width_mm", "Width", "mm"], ["height_mm", "Height", "mm"], ["bore_mm", "Bore", "mm"], ["T_peak_duration_s", "Peak duration", "s"], ["T_max_Nm", "Momentary maximum torque", "N·m"], ["T_stall_Nm", "Stall torque", "N·m"],
   ["T_backdrive_Nm", "Backdrive torque", "N·m"], ["speed_rated_rpm", "Rated speed", "rpm"], ["speed_max_rpm", "Max speed", "rpm"], ["efficiency_pct", "Efficiency", "%"],
   ["stiffness_Nm_per_arcmin", "Torsional stiffness", "N·m/arcmin"], ["J_out_kgm2", "Output inertia", "kg·m²"], ["J_rotor_kgm2", "Rotor inertia", "kg·m²"],
   ["load_axial_N", "Axial load", "N"], ["load_radial_N", "Radial load", "N"], ["load_moment_Nm", "Moment load", "N·m"], ["voltage_V", "Voltage", "V"],

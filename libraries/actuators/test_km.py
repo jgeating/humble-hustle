@@ -45,7 +45,7 @@ def stall_points(r):
         elif "current" in key and unit in AMPS:
             A.setdefault(volts, v * AMPS[unit])
     if r.get("T_stall_Nm") and v0:
-        T.setdefault(v0, r["T_stall_Nm"])
+        T[v0] = r["T_stall_Nm"]   # the figure the page shows wins over an extra kept from another sheet
     if r.get("I_basis") == "dc" and r.get("I_peak_A") and v0 and r.get("T_stall_Nm"):
         A.setdefault(v0, r["I_peak_A"])
     return [(v, T[v], A[v]) for v in sorted(x for x in T if x) if A.get(v, 0) > .02]
@@ -60,6 +60,8 @@ def stall_km(r):
     if not k or k[-1] / k[0] > SPREAD:
         return None
     v, t, a = p[-1]
+    if r.get("mass_g") and v * a > 10 * r["mass_g"]:
+        return None   # over 10 W per gram: the current is printed in the wrong unit (800 A on a 13 g servo)
     if field_weakening.brushed(r) and r.get("speed_noload_rpm") and t * r["speed_noload_rpm"] * math.pi / 30 > 1.1 * v * a:
         return None   # a brushed motor's stall torque x no-load speed cannot exceed the stall power: one of the numbers is wrong (10 servos)
     return k[len(k) // 2], (f"stall test: {t:.3g} N·m from {v:g} V × {a:.3g} A, all heat; gear and driver loss included, so it reads low")

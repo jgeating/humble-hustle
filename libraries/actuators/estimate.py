@@ -62,6 +62,13 @@ def kv_motor(r):
         return kv, "Kv motor side (matches no-load speed)"
     if side == "out":
         return kv * N, "Kv printed at the output (matches output no-load speed); × ratio"
+    kt = r.get("Kt_motor_NmA") or (r["Kt_out_NmA"] / N if r.get("Kt_out_NmA") else None)
+    if kt and N > 1.5:   # the record's own torque constant says it before the maker's habit does: Kt x Kv is 1.0 to 1.2 on one side
+        on = [(k, t) for k, t in ((kv, "motor side"), (kv * N, "output side; × ratio")) if 0.5 <= kt * k * math.pi / 30 <= 2]
+        if len(on) == 1:
+            return on[0][0], f"Kv is {on[0][1]} (fits the torque constant)"
+        if not on:
+            return None, None
     vs = VENDOR_SIDE.get(r["vendor"])
     if vs == "out":
         return kv * N, f"Kv taken as output side like this maker's other rows; × ratio"

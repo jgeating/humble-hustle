@@ -71,6 +71,8 @@ def merge(base, new, num_fields, text_fields, commercial, agree_tol, basis_field
         base["flags"] = [x for x in base["flags"] if x not in stale]
         base["flags"] = [x for x in base["flags"] if not (x.startswith(f"conflict:{f}:") or x.split(":")[2:3] == [f])]
     base["flags"] = [x for x in base["flags"] if not (sup and x in (new.get("clears") or []))]   # flags a correction settles by name
+    if sup and new.get("clears_extra"):   # extra figures the maker's sheet disproves, by key
+        base["specs_extra"] = [e for e in base.get("specs_extra") or [] if not (isinstance(e, dict) and e.get("key") in new["clears_extra"])]
     # order-independent: when the correction was loaded first (base), the older value arriving now is the superseded one
     bsup = {f: ref for f, ref in (base.get("supersedes") or {}).items() if isinstance(ref, str) and ref.startswith("reviews/")}
     for f, ref in bsup.items():
@@ -104,7 +106,7 @@ def merge(base, new, num_fields, text_fields, commercial, agree_tol, basis_field
         if b not in (None, "", []) and (a in (None, "", []) or (a == "unknown" and f not in basis_fields)):   # "unknown" says nothing, so a stated value wins
             base[f] = new[f]
     # a field no list names (related, vendor_id, seller_role, a yes/no) is still kept when the row lacks it, whichever drop came first
-    own = {"id", "name", "vendor", "field_src", "field_src_null", "sources", "images", "flags", "drops", "supersedes", "superseded", "clears",
+    own = {"id", "name", "vendor", "field_src", "field_src_null", "sources", "images", "flags", "drops", "supersedes", "superseded", "clears", "clears_extra",
            "specs_extra", "agree", "filled_by", "tier", "derived", "work_notes", *num_fields, *text_fields, *basis_fields, *done}
     for f, v in new.items():
         if f not in own and v not in (None, "", [], {}) and base.get(f) in (None, "", [], {}, "unknown"):

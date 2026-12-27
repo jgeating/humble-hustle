@@ -252,7 +252,7 @@ def step_specs(lib, r):
 def step_checked(r):
     if r.get("compared"):
         return _step("checked", "Checked", "done", "Compared with the maker's own data sheet or page.")
-    if r.get("checked") or (r.get("tier") in ("T3", "T4")) or len(r.get("agree") or []) > 0:
+    if r.get("checked") or (r.get("tier") in ("T3", "T4")) or set(r.get("agree") or []) - {"ratio"}:   # the ratio stands in the model code: agreeing on it proves nothing
         return _step("checked", "Checked", "done", "Confirmed by a second source or a reviewer.")
     return _step("checked", "Checked", "todo", "Not yet confirmed by a second source.", "agent")
 

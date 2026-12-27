@@ -63,6 +63,25 @@ def own_motor(r, k):
     return r.get("Km") if k == "Km" else (r.get("derived") or {}).get(k)
 
 
+PER_MAKER = ("co", "fame", "country", "made_in", "vendor_local")
+
+
+def share_makers(slim):
+    """What every record of a maker repeats, once per maker: {vendor: {field: value}}, taken out of the records.
+    The page puts it back on load (explorer/app.js withMakers). A field that differs within a maker stays on the records."""
+    by, out = {}, {}
+    for r in slim:
+        by.setdefault(r["vendor"], []).append(r)
+    for v, rows in by.items():
+        for k in PER_MAKER:
+            x = rows[0].get(k)
+            if x is not None and all(r.get(k) == x for r in rows):
+                out.setdefault(v, {})[k] = x
+                for r in rows:
+                    del r[k]
+    return out
+
+
 def write(explorer, meta, acts):
     os.makedirs(explorer, exist_ok=True)
     twins = {}
@@ -73,7 +92,7 @@ def write(explorer, meta, acts):
              for k, v in r.items() if k not in DETAIL and k not in UNUSED and v not in (None, "", [], {})} for r in ({**a, "est": needed_est(a, own_actuator)} for a in acts)]
     m = {k: v for k, v in meta.items() if k not in META_LAZY}
     m["detail"] = {"dir": "actuators_detail", "shard": SHARD, "n": (len(acts) + SHARD - 1) // SHARD}
-    _dump({"meta": m, "actuators": slim}, os.path.join(explorer, "actuators.json"))
+    _dump({"meta": m, "makers": share_makers(slim), "actuators": slim}, os.path.join(explorer, "actuators.json"))
     _dump(m, os.path.join(explorer, "meta.json"))  # the same meta, alone: pages that do not need the actuators read this
     d = os.path.join(explorer, "actuators_detail")
     shutil.rmtree(d, ignore_errors=True)

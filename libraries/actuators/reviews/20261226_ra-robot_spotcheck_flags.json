@@ -1,0 +1,1258 @@
+{
+ "note": "Robot joints compared field by field with the maker's own pages and datasheets on 2026-12-26. An id is under checked when torque, size and weight were compared as far as the maker prints them and agree, or agree after the correction named under flags.",
+ "flags": {
+  "unitree_a1_joint_motor": [
+   "spotcheck:differs:encoder_out_bits"
+  ],
+  "unitree_b1_16": [
+   "spotcheck:differs:encoder_out_bits"
+  ],
+  "unitree_go_m8010_6": [
+   "spotcheck:differs:encoder_out_bits"
+  ],
+  "cubemars_ak60_6_v3_0_kv80": [
+   "spotcheck:differs:power_rated_W"
+  ],
+  "cubemars_akh70_48_v1_0_kv41": [
+   "spotcheck:differs:load_radial_N"
+  ],
+  "damiao_j6006_2ec": [
+   "spotcheck:differs:power_rated_W"
+  ],
+  "damiao_j4310_2ec_v11": [
+   "spotcheck:differs:power_rated_W"
+  ],
+  "damiao_dm_2325": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "myactuator_rmd_x2_p28_7_c": [
+   "spotcheck:differs:load_radial_N"
+  ],
+  "myactuator_rmd_x4_p12_10_e": [
+   "spotcheck:differs:pole_pairs"
+  ],
+  "myactuator_mt_xv4_55_13_24": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_rmd_x4_p12_10_e_l": [
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "myactuator_rmd_x4_p36_36": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:pole_pairs"
+  ],
+  "myactuator_rmd_x4_p36_36_e": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH"
+  ],
+  "myactuator_rmd_x5_p25_50_e": [
+   "spotcheck:differs:encoder_out_bits"
+  ],
+  "myactuator_rmd_x6_p30_80_e": [
+   "spotcheck:differs:encoder_out_bits"
+  ],
+  "myactuator_rmd_x6_p20_60": [
+   "spotcheck:differs:load_axial_N",
+   "spotcheck:differs:encoder_out_bits"
+  ],
+  "myactuator_rmd_x6_p20_60_c": [
+   "spotcheck:differs:load_axial_N",
+   "spotcheck:differs:encoder_out_bits"
+  ],
+  "myactuator_mt_xv4_69_9_24": [
+   "spotcheck:differs:OD_mm",
+   "spotcheck:differs:encoder_out_bits"
+  ],
+  "myactuator_rmd_x8_p20_120_e": [
+   "spotcheck:differs:encoder_out_bits"
+  ],
+  "myactuator_rmd_x8_p20_150_e": [
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "myactuator_rmd_x15_p20_450": [
+   "spotcheck:differs:encoder_out_bits"
+  ],
+  "myactuator_rmd_x15_p20_450_e": [
+   "spotcheck:differs:L_mH"
+  ],
+  "myactuator_mt_xv3_60_8_48": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_xv3_80_6_48": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_xv3_80_36_48": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_xv3_100_7_48": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_xv3_100_35_48": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_xv2_40_6_24": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_xv2_60_6_48": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_xv2_60_36_48": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_xv2_80_9_48": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_eps_cem_30_c_b": [
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "myactuator_rh_14_100_e_n_d": [
+   "spotcheck:differs:ip_rating"
+  ],
+  "myactuator_rh_17_100_e_n_d": [
+   "spotcheck:differs:ip_rating"
+  ],
+  "myactuator_rh_20_100_e_n_d": [
+   "spotcheck:differs:ip_rating"
+  ],
+  "myactuator_mt_rh_97_100_48": [
+   "spotcheck:differs:OD_mm",
+   "spotcheck:differs:bore_mm"
+  ],
+  "myactuator_rh_25_100_e_n_d": [
+   "spotcheck:differs:ip_rating"
+  ],
+  "myactuator_rh_32_100_e_n_d": [
+   "spotcheck:differs:ip_rating"
+  ],
+  "myactuator_mt_rh_125_100_48": [
+   "spotcheck:differs:OD_mm",
+   "spotcheck:differs:bore_mm"
+  ],
+  "myactuator_eps_hm_50_80_e_n_d": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_cem_15": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_mt_cem_53_30_48": [
+   "spotcheck:differs:OD_mm",
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_mt_cem_82_30_48": [
+   "spotcheck:differs:OD_mm",
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "myactuator_mt_cem_87_30_48": [
+   "spotcheck:differs:OD_mm",
+   "spotcheck:differs:power_rated_W"
+  ],
+  "robstride_rs10p": [
+   "spotcheck:differs:speed_rated_rpm",
+   "spotcheck:differs:T_stall_Nm"
+  ],
+  "eyou_pp11_36": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "eyou_rp90l": [
+   "spotcheck:differs:backlash_arcmin"
+  ],
+  "realman_whj03": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "realman_whj10_b": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "realman_whj10_n": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "realman_whj30": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "realman_whj60": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "realman_whj10_torque": [
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:power_rated_W"
+  ],
+  "realman_whj30_torque": [
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:power_rated_W"
+  ],
+  "realman_whj60_torque": [
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:power_rated_W"
+  ],
+  "lkmtech_mg6012_i36_v3": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "lkmtech_mg6012_i36_v3_24_v": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "lkmtech_mg5010e_i36_v3": [
+   "spotcheck:differs:speed_max_rpm"
+  ],
+  "lkmtech_mg10015e_i36_v3": [
+   "spotcheck:differs:speed_max_rpm"
+  ],
+  "lkmtech_mg8008e_i9_v3": [
+   "spotcheck:differs:Kt_out_NmA"
+  ],
+  "steadywin_gim4315_8_24_v_gdz468": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:speed_rated_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:power_rated_W",
+   "spotcheck:differs:speed_max_rpm"
+  ],
+  "steadywin_gim6010_8": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "steadywin_gim6010_8_gds68_24_v_dual_encoder": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "steadywin_gim6010_36": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "steadywin_gim6010_48": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "steadywin_gim8108_8": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "steadywin_gim8108_8_gds68_driver": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "steadywin_gim8108_8_24_v_gdz468": [
+   "spotcheck:differs:L_mH"
+  ],
+  "steadywin_gim8115_9_24_v_sdc103": [
+   "spotcheck:differs:voltage_min_V"
+  ],
+  "steadywin_gim8115_9_24_v_sdc303": [
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:voltage_min_V"
+  ],
+  "steadywin_gim8115_9_48_v_sdc103": [
+   "spotcheck:differs:voltage_min_V"
+  ],
+  "steadywin_gim8115_9_48_v_sdc303": [
+   "spotcheck:differs:voltage_min_V"
+  ],
+  "westwood_gummy_bear_gb01": [
+   "spotcheck:differs:width_mm",
+   "spotcheck:differs:height_mm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:notes"
+  ],
+  "westwood_robotics_gummy_bear_gb01": [
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "westwood_gummy_bear_x_gb01x": [
+   "spotcheck:differs:width_mm",
+   "spotcheck:differs:height_mm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:notes"
+  ],
+  "westwood_robotics_gummy_bear_x_gb01x": [
+   "spotcheck:differs:width_mm",
+   "spotcheck:differs:height_mm",
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "westwood_koala_bear_kb02": [
+   "spotcheck:differs:width_mm",
+   "spotcheck:differs:height_mm",
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:Kv_rpm_per_V",
+   "spotcheck:differs:notes"
+  ],
+  "westwood_robotics_koala_bear_kb02": [
+   "spotcheck:differs:width_mm",
+   "spotcheck:differs:height_mm",
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "westwood_koala_bear_muscle_kbmb02": [
+   "spotcheck:differs:width_mm",
+   "spotcheck:differs:height_mm",
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:Kv_rpm_per_V",
+   "spotcheck:differs:notes"
+  ],
+  "westwood_robotics_koala_bear_muscle_build_kbmb02": [
+   "spotcheck:differs:width_mm",
+   "spotcheck:differs:height_mm",
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "westwood_kodiak_bear_cb01": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:Kv_rpm_per_V",
+   "spotcheck:differs:notes"
+  ],
+  "westwood_robotics_kodiak_bear_cb01": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "westwood_mountain_bear_tb01": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:notes"
+  ],
+  "westwood_robotics_mountain_bear_tb01": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm"
+  ],
+  "westwood_panda_bear_pb02": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "westwood_robotics_panda_bear_pb02": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "westwood_panda_bear_plus_pb02p": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:Kv_rpm_per_V",
+   "spotcheck:differs:notes"
+  ],
+  "westwood_robotics_panda_bear_plus_pb02p": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "zeroerr_erob110i_100": [
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:I_peak_A"
+  ],
+  "zeroerr_erob70f": [
+   "spotcheck:differs:speed_noload_rpm"
+  ],
+  "zeroerr_erob110h50_braked_manual_3_10": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "zeroerr_erob110h80_braked_manual_3_10": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "zeroerr_erob110h120_braked_manual_3_10": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "hightorque_robotics_htdw_3532_02_dne": [
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:power_rated_W",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:notes"
+  ],
+  "hightorque_htdw_4438_30_ne": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:speed_max_rpm"
+  ],
+  "hightorque_robotics_gq_htdw_44_30_24_c": [
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:speed_max_rpm"
+  ],
+  "hightorque_htdw_5022_02_dne": [
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:notes"
+  ],
+  "hightorque_htdw_5036_02_dne": [
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:speed_max_rpm"
+  ],
+  "hightorque_robotics_gq_htdw_50_36_24_c": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:speed_max_rpm",
+   "spotcheck:differs:notes"
+  ],
+  "hightorque_htdw_6036_02_dne": [
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:speed_max_rpm"
+  ],
+  "hightorque_htdw_6036_02_cne": [
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:speed_max_rpm"
+  ],
+  "hightorque_robotics_htpw_7507_02_dne": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:speed_max_rpm"
+  ],
+  "hightorque_htdw_7535_02_cne": [
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:speed_rated_rpm",
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:speed_max_rpm"
+  ],
+  "hightorque_htcp_4531_06_cyc": [
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:notes"
+  ],
+  "hightorque_htcp_5031_06_cyc": [
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "hightorque_htcw_120023_06_cyc": [
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "hightorque_htpu_6035_04_cne": [
+   "spotcheck:differs:width_mm",
+   "spotcheck:differs:height_mm",
+   "spotcheck:differs:OD_mm",
+   "spotcheck:differs:notes",
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "hightorque_htpu_7033_04_cne": [
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:width_mm",
+   "spotcheck:differs:height_mm",
+   "spotcheck:differs:OD_mm",
+   "spotcheck:differs:notes"
+  ],
+  "hightorque_robotics_htdw_5047_36_ne": [
+   "spotcheck:differs:L_mm"
+  ],
+  "motorevo_pa100_20_10": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "motorevo_motorevo_pa100_20_18": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "motorevo_motorevo_pa105_27_18": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "motorevo_pa43_10_25": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "motorevo_pa43_10_40": [
+   "spotcheck:differs:OD_mm",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "motorevo_pa43_15_36": [
+   "spotcheck:differs:OD_mm",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "motorevo_motorevo_pa60_10_16_zhk": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "motorevo_pa60_10_39": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "motorevo_pa60_13_36": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "motorevo_pa72_10_36": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "motorevo_motorevo_pa76_15_25_zhk": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "motorevo_pa81_12_18_33": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "motorevo_pa85_17_18": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "techsoft_mjb17": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:power_rated_W"
+  ],
+  "techsoft_tk_mjb_90_120_48": [
+   "spotcheck:differs:load_moment_Nm"
+  ],
+  "techsoft_tk_mjb_110_120_48": [
+   "spotcheck:differs:load_moment_Nm"
+  ],
+  "genisom_ai_champ_p55": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:temp_ambient_max_C",
+   "spotcheck:differs:T_peak_duration_s",
+   "spotcheck:differs:notes"
+  ],
+  "genisom_ai_champ_p65": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:temp_ambient_max_C",
+   "spotcheck:differs:T_peak_duration_s",
+   "spotcheck:differs:notes"
+  ],
+  "genisom_ai_champ_p65max_s": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:temp_ambient_max_C",
+   "spotcheck:differs:T_peak_duration_s",
+   "spotcheck:differs:notes"
+  ],
+  "genisom_ai_champ_p85max_s": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:temp_ambient_max_C",
+   "spotcheck:differs:T_peak_duration_s",
+   "spotcheck:differs:notes"
+  ],
+  "genisom_champ_w190_s": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:T_peak_duration_s",
+   "spotcheck:differs:notes"
+  ],
+  "zbdynamix_zha_r52_100_fbt_ec_i": [
+   "spotcheck:differs:control_rate_kHz"
+  ],
+  "zbdynamix_zha_r60_100_fbt_ec_i": [
+   "spotcheck:differs:control_rate_kHz"
+  ],
+  "zbdynamix_zha_r70_100_fbt_ec_i": [
+   "spotcheck:differs:control_rate_kHz"
+  ],
+  "zbdynamix_zha_r72_100_fbt_ec_i": [
+   "spotcheck:differs:control_rate_kHz"
+  ],
+  "zbdynamix_zha_r82_120_fbt_ec_i": [
+   "spotcheck:differs:control_rate_kHz"
+  ],
+  "zbdynamix_zha_r110_100_fbt_ec_i": [
+   "spotcheck:differs:control_rate_kHz"
+  ],
+  "zbdynamix_zha_r142_120_fbt_ec_i": [
+   "spotcheck:differs:control_rate_kHz"
+  ],
+  "motorevo_qzb_ha_70_80_24": [
+   "spotcheck:differs:I_rated_A"
+  ],
+  "motorevo_qzb_ha_70_100_24": [
+   "spotcheck:differs:I_rated_A"
+  ],
+  "steadywin_gim8108_9_driver": [
+   "spotcheck:differs:mass_g"
+  ]
+ },
+ "checked": [
+  "robotis_dynamixel_2xl430_w250_t",
+  "robotis_dynamixel_ax_12a",
+  "robotis_dynamixel_ax_12w",
+  "robotis_dynamixel_ax_18a",
+  "robotis_dynamixel_mx_28",
+  "robotis_dynamixel_mx_64",
+  "robotis_pm54_060_s250_r",
+  "robotis_dynamixel_xc330_m181_t",
+  "robotis_dynamixel_xc330_m288_t",
+  "robotis_dynamixel_xc330_t288_t",
+  "robotis_dynamixel_xc430_t150bb_t",
+  "robotis_dynamixel_xc430_t240bb_t",
+  "robotis_dynamixel_xh540_w270_r",
+  "robotis_dynamixel_xl330_m077_t",
+  "robotis_dynamixel_xl330_m288_t",
+  "robotis_dynamixel_xl430_w250_t",
+  "robotis_dynamixel_xm430_w210_t",
+  "robotis_dynamixel_xm430_w350_t",
+  "robotis_dynamixel_xw430_t200_r",
+  "robotis_dynamixel_y_ym070_210_a051_rh",
+  "robotis_dynamixel_y_ym070_210_a099_rh",
+  "robotis_ym070_210_r051_rh",
+  "robotis_ym070_210_r099_rh",
+  "robotis_dynamixel_y_ym080_230_a051_rh",
+  "robotis_dynamixel_y_ym080_230_a099_rh",
+  "robotis_ym080_230_r051_rh",
+  "robotis_ym080_230_r099_rh",
+  "unitree_a1_joint_motor",
+  "unitree_b1_16",
+  "unitree_go_m8010_6",
+  "unitree_z1_arm_joint_motor",
+  "unitree_ys_342026_s288",
+  "unitree_im6014_n6014b_12_6",
+  "unitree_m107_15",
+  "unitree_m107_24",
+  "unitree_go2hv",
+  "unitree_n7520_14p3",
+  "unitree_n7520_22p5",
+  "unitree_n5010_16",
+  "unitree_n5020_16",
+  "unitree_w4010_25",
+  "unitree_m107",
+  "dji_robomaster_m2006_p36",
+  "dji_robomaster_m3508_p19",
+  "xiaomi_cybergear",
+  "cubemars_ak10_9_v2_0_kv60",
+  "cubemars_ak45_10_kv75",
+  "cubemars_ak60_6_v3_0_kv80",
+  "cubemars_ak80_6_kv100",
+  "cubemars_ake90_8_kv35",
+  "cubemars_akh70_48_v1_0_kv41",
+  "ubtech_walker_tienkung_joint_124nm",
+  "ubtech_walker_tienkung_joint_15nm",
+  "ubtech_walker_tienkung_joint_30nm",
+  "ubtech_walker_tienkung_joint_300nm",
+  "ubtech_walker_tienkung_joint_36nm",
+  "ubtech_walker_tienkung_joint_60nm",
+  "ubtech_walker_tienkung_joint_9nm",
+  "ubtech_walker_tienkung_joint_91nm",
+  "agility_robotics_cassie_foot",
+  "agility_robotics_cassie_hip_pitch_knee",
+  "agility_robotics_cassie_hip_roll_yaw",
+  "agility_robotics_digit_v3_50_toe",
+  "agility_robotics_digit_v3_50_yaw",
+  "agility_robotics_digit_v3_80",
+  "deeprobotics_j100_116p",
+  "deeprobotics_j100_64p",
+  "deeprobotics_j60_10",
+  "deeprobotics_j60_6",
+  "deeprobotics_j80_27p",
+  "damiao_dm_2325",
+  "damiao_j10010_2ec",
+  "damiao_j10010l_2ec",
+  "damiao_j10422p_2ec",
+  "damiao_j3507_2ec",
+  "damiao_j4310_2ec_v11",
+  "damiao_j4310m_2ec",
+  "damiao_j4310p_2ec",
+  "damiao_j4340_2ec",
+  "damiao_j4340p_2ec",
+  "damiao_dm_j4340p_2ec_48_v",
+  "damiao_j6006_2ec",
+  "damiao_j6216l_2ec",
+  "damiao_j6216p_2ec",
+  "damiao_j6248p_2ec",
+  "damiao_j8006_2ec_v11",
+  "damiao_j8009_2ec",
+  "damiao_j8009p_2ec",
+  "damiao_dm_j8009p_2ec_v1_1",
+  "damiao_j8520p_2ec",
+  "damiao_jh11_101_2ec",
+  "damiao_dm_jh11_51_2ec",
+  "damiao_jh14_101_2ec",
+  "damiao_jh14_51_2ec",
+  "damiao_jh17_101_2ec",
+  "damiao_dm_jh17_51_2ec",
+  "damiao_jh20_101_2ec",
+  "damiao_jh20_51_2ec",
+  "hebi_robotics_h25_140_b",
+  "hebi_robotics_h25_45_b",
+  "hebi_robotics_h25_90_b",
+  "hebi_robotics_r8_16",
+  "hebi_robotics_r8_3",
+  "hebi_robotics_r8_9",
+  "hebi_robotics_x5_1",
+  "hebi_robotics_x5_4",
+  "hebi_robotics_x5_9",
+  "hebi_robotics_x8_16",
+  "hebi_robotics_x8_3",
+  "hebi_robotics_x8_9",
+  "myactuator_rmd_x2_p28_7",
+  "myactuator_rmd_x2_p28_7_c",
+  "myactuator_mt_xv4_55_13_24",
+  "myactuator_rmd_x4_p12_10_c",
+  "myactuator_rmd_x4_p12_10_e",
+  "myactuator_rmd_x4_p12_5_10",
+  "myactuator_rmd_x4_p12_10_e_l",
+  "myactuator_rmd_x4_p36_36",
+  "myactuator_rmd_x4_p36_36_e",
+  "myactuator_rmd_x4_p36_36_e_l",
+  "myactuator_rmd_x5_p25_50_e",
+  "myactuator_rmd_x6_p30_80_e",
+  "myactuator_rmd_x6_p8_8_c",
+  "myactuator_rmd_x6_p20_60",
+  "myactuator_rmd_x6_p20_60_c",
+  "myactuator_rmd_x6_p20_60_e",
+  "myactuator_mt_xv4_69_9_24",
+  "myactuator_rmd_x8_p9_32_c",
+  "myactuator_rmd_x8_p9_32_r",
+  "myactuator_rmd_x8_p20_120",
+  "myactuator_rmd_x8_p20_120_e",
+  "myactuator_rmd_x8_p20_150_e",
+  "myactuator_rmd_x8_p20_150_e_03",
+  "myactuator_rmd_x10_p20_200_e",
+  "myactuator_rmd_x12_p20_320",
+  "myactuator_rmd_x12_p20_320_e",
+  "myactuator_rmd_x15_p20_450",
+  "myactuator_rmd_x15_p20_450_e",
+  "myactuator_mt_xv3_60_8_48",
+  "myactuator_rmd_x6_p8_8_c_n",
+  "myactuator_rmd_x6_p8_8_r_n",
+  "myactuator_mt_xv3_80_6_48",
+  "myactuator_mt_xv3_80_36_48",
+  "myactuator_mt_xv3_100_7_48",
+  "myactuator_rmd_x10_p7_40_c_n",
+  "myactuator_rmd_x10_p7_40_r_n",
+  "myactuator_x10_40",
+  "myactuator_mt_xv3_100_35_48",
+  "myactuator_rmd_x10_p35_100_c_n",
+  "myactuator_rmd_x10_p35_100_r_n",
+  "myactuator_mt_xv2_40_6_24",
+  "myactuator_rmd_x4_p6_3_c_n",
+  "myactuator_mt_xv2_60_6_48",
+  "myactuator_rmd_x6_p6_7_c_n",
+  "myactuator_rmd_x6_p6_7_r_n",
+  "myactuator_mt_xv2_60_36_48",
+  "myactuator_rmd_x6_p36_40_c_n",
+  "myactuator_rmd_x6_p36_40_r_n",
+  "myactuator_mt_xv2_80_9_48",
+  "myactuator_rmd_x8_p9_25_c_n",
+  "myactuator_rmd_x8_p9_25_r_n",
+  "myactuator_rmd_x8_25_v2_9_1_without_driver",
+  "myactuator_rmd_x8_p18_90_c_n",
+  "myactuator_eps_cem_30_c_b",
+  "myactuator_mt_rh_73_80_24",
+  "myactuator_rh_11_80_c_n_d",
+  "myactuator_rh_14_100_e_n_d",
+  "myactuator_mt_rh_85_100_24",
+  "myactuator_rh_17_lite_100_c_n_d",
+  "myactuator_rh_17_100_e_n_d",
+  "myactuator_rh_20_100_e_n_d",
+  "myactuator_mt_rh_97_100_48",
+  "myactuator_rh_20_100_e_b_d",
+  "myactuator_rh_25_100_e_n_d",
+  "myactuator_rh_32_100_e_n_d",
+  "myactuator_mt_rh_125_100_48",
+  "myactuator_eps_hm_40_100_c_n_d",
+  "myactuator_eps_hm_50_80_e_n_d",
+  "myactuator_eps_hm_60_100_e_n_d",
+  "myactuator_eps_hm_70_100_e_n_d",
+  "myactuator_cem_15",
+  "myactuator_mt_cem_53_30_48",
+  "myactuator_cem_25",
+  "myactuator_mt_cem_82_30_48",
+  "myactuator_cem_45",
+  "myactuator_mt_cem_87_30_48",
+  "odri_brushless_actuator_module_core_v1",
+  "odri_actuator_module_core_v1",
+  "robstride_rs02_ip67",
+  "robstride_00",
+  "robstride_01",
+  "robstride_02",
+  "robstride_03",
+  "robstride_04",
+  "robstride_05",
+  "robstride_06",
+  "robstride_rs10p",
+  "mjbots_qdd100_beta_3",
+  "direct_drive_tech_hmd045044_p",
+  "direct_drive_tech_hmd061061_p",
+  "direct_drive_tech_hmd085066_p",
+  "direct_drive_tech_hmd100057_p",
+  "direct_drive_tech_hmd108090_p",
+  "direct_drive_tech_p1010a",
+  "eyou_pha08l_101_c",
+  "eyou_pha11h_101_c",
+  "eyou_pha14h_101_c",
+  "eyou_pha17h_101_c",
+  "eyou_phu17h_80_r51",
+  "eyou_phu25h_110_f_100_1_with_brake",
+  "eyou_phu25h_110_f_120_1_no_brake",
+  "eyou_phu25h_110_f_120_1_with_brake",
+  "eyou_phu25h_110_f_80_1_no_brake",
+  "eyou_phu25h_110_f_80_1_with_brake",
+  "eyou_pp05",
+  "eyou_pp11_36",
+  "eyou_pp11d_36",
+  "eyou_pp11l_36",
+  "eyou_rhu14l_52_100_1_no_brake",
+  "eyou_rhu14l_52_n_f_100_1_no_brake",
+  "eyou_rhu17l_60_100_1_no_brake",
+  "eyou_rhu32h_120_120_1_no_brake",
+  "eyou_rhu40h_130_120_1_no_brake",
+  "eyou_rp40c",
+  "eyou_rp40s",
+  "eyou_rp70h",
+  "eyou_rp90l",
+  "eyou_rp90s",
+  "lingyi_itech_lra100p_24",
+  "lingyi_itech_lra125p_16",
+  "lingyi_itech_lra125p_20",
+  "lingyi_itech_lra150p_16",
+  "lingyi_itech_lra40h_101",
+  "lingyi_itech_lra55h_100",
+  "lingyi_itech_lra55h_50",
+  "lingyi_itech_lra55p_35",
+  "lingyi_itech_lra60h_100",
+  "lingyi_itech_lra60h_50",
+  "lingyi_itech_lra70h_100",
+  "lingyi_itech_lra70h_50",
+  "lingyi_itech_lra80h_101",
+  "lingyi_itech_lra80h_51",
+  "lingyi_itech_lra90h_121",
+  "realman_whg1410",
+  "realman_whg1730",
+  "realman_whg2060",
+  "realman_whg25120",
+  "realman_whg32240",
+  "realman_whg32360",
+  "realman_whj03",
+  "realman_whj10_torque",
+  "realman_whj10_b",
+  "realman_whj10_n",
+  "realman_whj120_s_d88_100_e",
+  "realman_whj30",
+  "realman_whj30_torque",
+  "realman_whj60",
+  "realman_whj60_torque",
+  "agibot_a2_ultra_knee_joint",
+  "agibot_powerflow_r52",
+  "agibot_powerflow_r86_2",
+  "agibot_powerflow_r86_3",
+  "rainbow_robotics_rb_y1_joint_204_n_m_class",
+  "rainbow_robotics_rb_y1_joint_433_n_m_class",
+  "fourier_fsa130_14e",
+  "fourier_fsa130_9e",
+  "fourier_fsa80_29e",
+  "fourier_fsa36b_14_80",
+  "fourier_fsa60_17_50z",
+  "fourier_fsa60_17_80z",
+  "fourier_fsa45_30e",
+  "fourier_fsa60_43e",
+  "fourier_gr_2_strongest_joint_fsa_2_0",
+  "lkmtech_mg10015e_i10_v2",
+  "lkmtech_mg10015e_i36_v3",
+  "lkmtech_mg4005_i10",
+  "lkmtech_mg4005e_i10_v3",
+  "lkmtech_mg4010e_i10_v3",
+  "lkmtech_mg4010e_i10b",
+  "lkmtech_mg5010e_i10_v3",
+  "lkmtech_mg5010e_i36_v3",
+  "lkmtech_mg6010e_i6",
+  "lkmtech_mg6012_i36_v3",
+  "lkmtech_mg6012_i36_v3_24_v",
+  "lkmtech_mg6012_i36_v3_48_v",
+  "lkmtech_mg6012e_i8_v2",
+  "lkmtech_mg6012e_i8b",
+  "lkmtech_mg8008e_i9_v3",
+  "lkmtech_mg8010_i36v2",
+  "lkmtech_mg8010e_i36",
+  "lkmtech_mg8015e_i9_v3",
+  "lkmtech_mg8016e_i24b",
+  "lkmtech_mg8016e_i6_v2",
+  "lkmtech_mg8016e_i6b",
+  "mab_robotics_ak60_6_v1_1_cubemars_with_md80",
+  "mab_robotics_ak80_9_cubemars_with_md80",
+  "mab_robotics_ma_h_14_100",
+  "mab_robotics_ma_h_14_50",
+  "mab_robotics_ma_h_17_100",
+  "mab_robotics_ma_h_17_50",
+  "mab_robotics_ma_h_20_100",
+  "mab_robotics_ma_h_20_50",
+  "mab_robotics_ma_h_20_80",
+  "mab_robotics_ma_h_25_100",
+  "mab_robotics_ma_h_25_50",
+  "mab_robotics_ma_h_32_100",
+  "mab_robotics_ma_h_32_50",
+  "mab_robotics_ma_hs_h_ip66",
+  "mab_robotics_ma_p_100_30",
+  "mab_robotics_ma_p_100_30_48_v_limit",
+  "mab_robotics_ma_p_100_30_60_v_limit",
+  "mab_robotics_ma_p_100_ip66",
+  "mab_robotics_ma_p_100_ip66_revision_1_0_winding_100_rpm_per_v_48_v_limit",
+  "mab_robotics_ma_p_100_ip66_revision_1_0_winding_100_rpm_per_v_60_v_limit",
+  "mab_robotics_ma_p_100_ip66_revision_1_0_winding_60_rpm_per_v_48_v_limit",
+  "mab_robotics_ma_p_100_ip66_revision_1_0_winding_60_rpm_per_v_60_v_limit",
+  "mab_robotics_ma_p_100_ip66_revision_2_0_winding_100_rpm_per_v_48_v_limit",
+  "mab_robotics_ma_p_100_ip66_revision_2_0_winding_100_rpm_per_v_60_v_limit",
+  "mab_robotics_ma_p_100_ip66_revision_2_0_winding_60_rpm_per_v_48_v_limit",
+  "mab_robotics_ma_p_100_ip66_revision_2_0_winding_60_rpm_per_v_60_v_limit",
+  "mab_robotics_ma_p_100_ip66_v2_0_kv100_9_1",
+  "mab_robotics_ma_p_100_ip66_v2_0_kv60_9_1",
+  "mab_robotics_ma_p_105_18",
+  "mab_robotics_ma_p_110_ip66",
+  "mab_robotics_ma_p_40_10",
+  "mab_robotics_ma_p_45_10",
+  "mab_robotics_ma_p_45_36",
+  "mab_robotics_ma_p_60_ip66",
+  "mab_robotics_ma_p_80_ip66_6_1",
+  "mab_robotics_ma_p_80_ip66_6_1_48_v_limit",
+  "mab_robotics_ma_p_80_ip66_6_1_60_v_limit",
+  "mab_robotics_ma_p_80_ip66_9_1",
+  "mab_robotics_ma_p_80_ip66_9_1_48_v_limit",
+  "mab_robotics_ma_p_80_ip66_9_1_60_v_limit",
+  "steadywin_gim3505_8_24_v_gds34",
+  "steadywin_gim4305_10_gds34_driver",
+  "steadywin_gim4310_10_24_v_gds34",
+  "steadywin_gim4310_36_24_v_gds34",
+  "steadywin_gim4310_40",
+  "steadywin_gim4310_40_gdz4_40_driver",
+  "steadywin_gim4315_8_24_v_gdz468",
+  "steadywin_gim6010_6",
+  "steadywin_gim6010_8",
+  "steadywin_gim6010_8_gds68_24_v_dual_encoder",
+  "steadywin_gim6010_36",
+  "steadywin_gim6010_48",
+  "steadywin_gim8108_36",
+  "steadywin_gim8108_8",
+  "steadywin_gim8108_8_gds68_driver",
+  "steadywin_gim8108_8_24_v_gdz468",
+  "steadywin_gim8108_9",
+  "steadywin_gim8108_9_driver",
+  "steadywin_gim8115_36",
+  "steadywin_gim8115_6_48_v_gds810",
+  "steadywin_gim8115_9",
+  "steadywin_gim8115_9_24_v_sdc103",
+  "steadywin_gim8115_9_24_v_sdc303",
+  "steadywin_gim8115_9_48_v_sdc103",
+  "steadywin_gim8115_9_48_v_sdc303",
+  "steadywin_gim10015_9",
+  "steadywin_wgg4310_36",
+  "steadywin_wgg6008_9",
+  "steadywin_wgg6010_8",
+  "steadywin_wgg6010_9_25",
+  "steadywin_wgg6013_9",
+  "steadywin_wgg6013_9_v1_0",
+  "steadywin_wgg6015_8",
+  "steadywin_wgg7010_8",
+  "steadywin_wgg7015_8",
+  "steadywin_wgg7210_12_5",
+  "steadywin_wgg8108_8",
+  "steadywin_gim10015_9_48_v_gdz810",
+  "westwood_gummy_bear_gb01",
+  "westwood_robotics_gummy_bear_gb01",
+  "westwood_gummy_bear_x_gb01x",
+  "westwood_robotics_gummy_bear_x_gb01x",
+  "westwood_koala_bear_kb02",
+  "westwood_robotics_koala_bear_kb02",
+  "westwood_koala_bear_muscle_kbmb02",
+  "westwood_robotics_koala_bear_muscle_build_kbmb02",
+  "westwood_kodiak_bear_cb01",
+  "westwood_robotics_kodiak_bear_cb01",
+  "westwood_mountain_bear_tb01",
+  "westwood_robotics_mountain_bear_tb01",
+  "westwood_panda_bear_pb02",
+  "westwood_robotics_panda_bear_pb02",
+  "westwood_panda_bear_plus_pb02p",
+  "westwood_robotics_panda_bear_plus_pb02p",
+  "zeroerr_erob110i_100",
+  "zeroerr_erob_70_t_50_1_canopen_torque_sensor_without_multi_turn_memory",
+  "zeroerr_erob70f",
+  "zeroerr_erob70i_100",
+  "zeroerr_erob80i_100",
+  "zeroerr_erob90i_100",
+  "zeroerr_erob110h120_braked_manual_3_10",
+  "zeroerr_erob110h50_braked_manual_3_10",
+  "zeroerr_erob110h80_braked_manual_3_10",
+  "zeroerr_erob170h100_braked_manual_3_10",
+  "zeroerr_erob170h120_braked_manual_3_10",
+  "zeroerr_erob170h50_braked_manual_3_10",
+  "zeroerr_erob170h80_braked_manual_3_10",
+  "zeroerr_erob70f100i_bm_18en",
+  "zeroerr_erob90h120_braked_manual_3_10",
+  "bonsystems_bcsa_070_019_i",
+  "bonsystems_bcsa_070_029_i",
+  "bonsystems_bcsa_070_039_i",
+  "bonsystems_bcsa_070_049_i",
+  "bonsystems_bcsa_087_019_i",
+  "bonsystems_bcsa_087_029_i",
+  "bonsystems_bcsa_087_039_i",
+  "bonsystems_bcsa_087_049_i",
+  "bonsystems_bcsa_096_019_i",
+  "bonsystems_bcsa_096_029_i",
+  "bonsystems_bcsa_096_039_i",
+  "bonsystems_bcsa_096_049_i",
+  "bonsystems_bcsa_107_011_o",
+  "bonsystems_bcsa_107_015_o",
+  "bonsystems_bcsa_107_019_o",
+  "bonsystems_bcsa_107_029_o",
+  "bonsystems_bcsa_107_039_o",
+  "bonsystems_bcsa_107_049_o",
+  "bonsystems_bcsa_127_011_o",
+  "bonsystems_bcsa_127_015_o",
+  "bonsystems_bcsa_127_019_o",
+  "bonsystems_bcsa_127_029_o",
+  "bonsystems_bcsa_127_039_o",
+  "bonsystems_bcsa_127_049_o",
+  "hightorque_robotics_htdw_3532_02_dne",
+  "hightorque_htdw_4438_30_ne",
+  "hightorque_robotics_gq_htdw_44_30_24_c",
+  "hightorque_htdw_5022_02_dne",
+  "hightorque_htdw_5036_02_dne",
+  "hightorque_robotics_gq_htdw_50_36_24_c",
+  "hightorque_htdw_6036_02_dne",
+  "hightorque_htdw_6036_02_cne",
+  "hightorque_robotics_htpw_7507_02_dne",
+  "hightorque_htdw_7535_02_cne",
+  "hightorque_htcp_4531_06_cyc",
+  "hightorque_htcp_5031_06_cyc",
+  "hightorque_htcw_120023_06_cyc",
+  "hightorque_htpu_6035_04_cne",
+  "hightorque_htpu_7033_04_cne",
+  "hightorque_robotics_htdw_3536_32_ne",
+  "hightorque_robotics_htpw_5047_9_ne",
+  "hightorque_robotics_htpw_5047_20_ne",
+  "hightorque_robotics_htdw_5047_36_ne",
+  "hightorque_robotics_htdw_6056_36_ne",
+  "hightorque_robotics_htdw_7256_30_ne",
+  "hightorque_robotics_htdw_5046_20_ne",
+  "hightorque_robotics_htcp_5077_45_nc",
+  "hightorque_robotics_htcp_6077_43_yc",
+  "hightorque_robotics_htcp_7285_45_yc",
+  "hightorque_robotics_htcw_5048_35_nc",
+  "mosrac_h08_40_101_1_without_brake",
+  "mosrac_h08_40_51_1_without_brake",
+  "mosrac_h11_52_101_1_with_brake",
+  "mosrac_h11_52_101_1_without_brake",
+  "mosrac_h11_52_51_1_with_brake",
+  "mosrac_h11_52_51_1_without_brake",
+  "mosrac_h14_70_101_1_with_brake",
+  "mosrac_h14_70_101_1_without_brake",
+  "mosrac_h14_70_51_1_with_brake",
+  "mosrac_h14_70_51_1_without_brake",
+  "mosrac_h17_80_101_1_with_brake",
+  "mosrac_h17_80_101_1_without_brake",
+  "mosrac_h17_80_51_1_with_brake",
+  "mosrac_h17_80_51_1_without_brake",
+  "mosrac_h20_90_121_1_with_brake",
+  "mosrac_h20_90_121_1_without_brake",
+  "mosrac_h20_90_81_1_with_brake",
+  "mosrac_h20_90_81_1_without_brake",
+  "mosrac_h25_110_121_1_with_brake",
+  "mosrac_h25_110_121_1_without_brake",
+  "mosrac_h25_110_81_1_with_brake",
+  "mosrac_h25_110_81_1_without_brake",
+  "mosrac_p05_32",
+  "mosrac_p08_40",
+  "mosrac_p08d_40",
+  "mosrac_p11_52",
+  "mosrac_p11d_52",
+  "mosrac_p11l_52",
+  "pndbotics_pnd_130_92_7_p",
+  "pndbotics_pnd_130a_7f_7_p",
+  "pndbotics_pnd_20_08_50_s",
+  "pndbotics_pnd_20_14a_50_s",
+  "pndbotics_pnd_30_14a_50_s",
+  "pndbotics_pnd_50_14_50_s",
+  "pndbotics_pnd_50_14a_50_s",
+  "pndbotics_pnd_50_52_30_p",
+  "pndbotics_pnd_60_17_50_s",
+  "pndbotics_pnd_60_20_30_s",
+  "pndbotics_pnd_60_20_50_s",
+  "pndbotics_pnd_80_20_30_s",
+  "pndbotics_pnd_80_20_50_s",
+  "pndbotics_pnd_80_25_50_s",
+  "techsoft_mja_h11",
+  "techsoft_mja_h17s",
+  "techsoft_mja_h17t",
+  "techsoft_mja_h17z",
+  "techsoft_mja17_100",
+  "techsoft_mja17_120",
+  "techsoft_mjb17",
+  "techsoft_mjb17_100",
+  "techsoft_mjb17_120",
+  "techsoft_tk_mjb_90_120_48",
+  "techsoft_tk_mjb_110_120_48",
+  "techsoft_rjsii_25_101",
+  "techsoft_rjsii_25_121",
+  "techsoft_robots_mja14_100_1_48_v",
+  "techsoft_robots_mja17_100_1_48_v",
+  "techsoft_robots_mja17_120_1_48_v",
+  "techsoft_robots_mjb14_100_1_48_v",
+  "techsoft_robots_mjb14b",
+  "techsoft_robots_mjb14t",
+  "techsoft_robots_mjb17_100_1_48_v",
+  "techsoft_robots_mjb17_120_1_48_v",
+  "techsoft_robots_mjb17b",
+  "techsoft_robots_mjb17t",
+  "techsoft_robots_mjb20b",
+  "techsoft_robots_mjb20t",
+  "techsoft_robots_mjb25b",
+  "techsoft_robots_mjb25t",
+  "techsoft_robots_rjsii14_101_1_standard",
+  "techsoft_robots_rjsii14s_100_1_standard",
+  "techsoft_robots_rjsii17_101_1_standard",
+  "techsoft_robots_rjsii20_101_1_standard",
+  "techsoft_robots_rjsii25_101_1_standard",
+  "techsoft_robots_rjsii25_121_1",
+  "techsoft_robots_rjsii32_121_1_standard",
+  "techsoft_robots_rjsii40_121_1_standard",
+  "techsoft_robots_rjsiiz14_101_1_standard",
+  "techsoft_robots_rjsiiz14s_100_1_standard",
+  "techsoft_robots_rjsiiz17_101_1_standard",
+  "techsoft_robots_rjsiiz20_101_1_standard",
+  "techsoft_robots_rjsiiz25_101_1_standard",
+  "techsoft_robots_rjsiiz32_121_1_standard",
+  "techsoft_robots_rjsiiz40_121_1_standard",
+  "booster_robotics_b4522_35",
+  "booster_robotics_b6025_24",
+  "booster_robotics_b6030_24",
+  "booster_robotics_b7629_22",
+  "booster_robotics_e6416",
+  "booster_robotics_t1_ankle_joint",
+  "booster_robotics_t1_arm_joint",
+  "booster_robotics_t1_head_joint",
+  "booster_robotics_t1_hip_joint_ar",
+  "booster_robotics_t1_hip_joint_b",
+  "booster_robotics_t1_knee_joint",
+  "genisom_ai_champ_p55",
+  "genisom_ai_champ_p65",
+  "genisom_ai_champ_p65max_s",
+  "genisom_ai_champ_p85max_s",
+  "genisom_champ_w190_s",
+  "tsl_motor_tsl_bx6215_15",
+  "tsl_motor_tsl_bx6215_25",
+  "tsl_motor_tsl_bx6215_35",
+  "tsl_motor_tsl_cra_ri30_40_101_1_can_dual_encoder_braked",
+  "tsl_motor_tsl_cra_ri30_40_101_1_can_dual_encoder_unbraked",
+  "tsl_motor_tsl_cra_ri30_40_101_1_can_single_encoder_braked",
+  "tsl_motor_tsl_cra_ri30_40_101_1_can_single_encoder_unbraked",
+  "tsl_motor_tsl_cra_ri30_40_101_1_ethercat_dual_encoder_braked",
+  "tsl_motor_tsl_cra_ri30_40_101_1_ethercat_dual_encoder_unbraked",
+  "tsl_motor_tsl_cra_ri30_40_51_1_can_dual_encoder_braked",
+  "tsl_motor_tsl_cra_ri30_40_51_1_can_dual_encoder_unbraked",
+  "tsl_motor_tsl_cra_ri30_40_51_1_can_single_encoder_braked",
+  "tsl_motor_tsl_cra_ri30_40_51_1_can_single_encoder_unbraked",
+  "tsl_motor_tsl_cra_ri30_40_51_1_ethercat_dual_encoder_braked",
+  "tsl_motor_tsl_cra_ri30_40_51_1_ethercat_dual_encoder_unbraked",
+  "tsl_motor_tsl_cra_ta40_100_1",
+  "tsl_motor_tsl_cra_ta40_50_1",
+  "tsl_motor_tsl_gim10015_9_gdz810_driver",
+  "tsl_motor_tsl_gim10015_9_without_driver",
+  "tsl_motor_tsl_gim3505_36_without_driver",
+  "tsl_motor_tsl_gim3505_36_gdz3_dual_encoder",
+  "tsl_motor_tsl_gim3505_8_without_driver",
+  "tsl_motor_tsl_gim3505_8_gdz34",
+  "tsl_motor_tsl_gim4315_40_without_driver",
+  "tsl_motor_tsl_gim4315_40_gdz4_40_secondary_encoder",
+  "tsl_motor_tsl_gim6010_8_gds68",
+  "tsl_motor_tsl_gim6010_8_gdz468h",
+  "zbdynamix_zha_lite_r48_101_dnn_i",
+  "zbdynamix_zha_lite_r58_101_dnn_i",
+  "zbdynamix_zha_lite_r68_101_dnn_i",
+  "zbdynamix_zha_r102_161_dbn_i",
+  "zbdynamix_zha_r102_161_fbn_i",
+  "zbdynamix_zha_r102_161_fbt_i",
+  "zbdynamix_zha_r110_100_fbt_ec_i",
+  "zbdynamix_zha_r120_161_fbn_i",
+  "zbdynamix_zha_r120_161_max_fbn",
+  "zbdynamix_zha_r142_120_fbt_ec_i",
+  "zbdynamix_zha_r48_101_dnn_co_i",
+  "zbdynamix_zha_r52_100_fbt_ec_i",
+  "zbdynamix_zha_r58_101_dnn_co_i",
+  "zbdynamix_zha_r58_101_fnt_i",
+  "zbdynamix_zha_r60_100_fbt_ec_i",
+  "zbdynamix_zha_r68_101_dnn_co_i",
+  "zbdynamix_zha_r68_101_fbt_i",
+  "zbdynamix_zha_r70_100_fbt_ec_i",
+  "zbdynamix_zha_r72_100_fbt_ec_i",
+  "zbdynamix_zha_r82_120_fbt_ec_i",
+  "zbdynamix_zha_r83_101_dnn_co_i",
+  "zbdynamix_zha_r83_101_fbt_i",
+  "zbdynamix_zma_pgb_19_2_10_42_1",
+  "zbdynamix_zma_pgb_32_49_12_47_1",
+  "zbdynamix_zma_pwgb_568_16_40",
+  "zbdynamix_zpa_lite_35_10_8_d",
+  "zbdynamix_zpa_lite_43_10_20_d",
+  "zbdynamix_zpa_lite_43_15_36_d",
+  "zbdynamix_zpa100_20_10_d",
+  "zbdynamix_zpa100_20_18_d",
+  "zbdynamix_zpa105_27_18_d",
+  "zbdynamix_zpa43_10_25_f_co",
+  "zbdynamix_zpa43_10_40_d_co",
+  "zbdynamix_zpa43_15_36_d_co",
+  "zbdynamix_zpa60_10_39_d",
+  "zbdynamix_zpa60_13_36_d",
+  "zbdynamix_zpa72_10_36_d",
+  "zbdynamix_zpa76_15_25_d",
+  "zbdynamix_zpa81_12_18_d",
+  "zbdynamix_zpax_r100_22_2_dnn",
+  "zbdynamix_zpax_r122_25_1_dnn",
+  "zbdynamix_zpax_r50_25_dnn",
+  "zbdynamix_zpax_r65_22_7_dnn",
+  "zbdynamix_zpax_r84_21_6_dnn",
+  "zhr_motor_zhr_h14_100_1",
+  "zhr_motor_zhr_h14_30_1",
+  "zhr_motor_zhr_h14_50_1",
+  "zhr_motor_zhr_h14_80_1",
+  "zhr_motor_zhr_h17_100_1",
+  "zhr_motor_zhr_h17_30_1",
+  "zhr_motor_zhr_h17_50_1",
+  "zhr_motor_zhr_h17_80_1",
+  "zhr_motor_zhr_h20_100_1",
+  "zhr_motor_zhr_h20_30_1",
+  "zhr_motor_zhr_h20_50_1",
+  "zhr_motor_zhr_h20_80_1",
+  "zhr_motor_zhr_h25_100_1",
+  "zhr_motor_zhr_h25_30_1",
+  "zhr_motor_zhr_h25_50_1",
+  "zhr_motor_zhr_h25_80_1",
+  "zhr_motor_zhr_p05",
+  "zhr_motor_zhr_p120",
+  "zhr_motor_zhr_p14",
+  "zhr_motor_zhr_p17_36_v_single_encoder",
+  "zhr_motor_zhr_p17_48_v_dual_encoder",
+  "zhr_motor_zhr_p36",
+  "zhr_motor_zhr_p60"
+ ]
+}

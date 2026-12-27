@@ -22,6 +22,8 @@ async function fetchJSON(url, onBytes) {
 function loadingHTML(pct, txt) {
   return `<div class="card chart loading" id="loading" role="status" aria-live="polite"><div class="ld"><b>${txt}</b><div class="ldbar"><i style="width:${pct == null ? 100 : pct}%"${pct == null ? ' class="ind"' : ""}></i></div><span id="ldn">${pct == null ? "" : pct + " %"}</span></div></div>`;
 }
+// company fields come once per maker (actuators/explorer_data.py share_makers); every record gets its own back
+function withMakers(j) { const by = j.makers || {}; j.actuators.forEach((r) => { const m = by[r.vendor]; if (m) Object.assign(r, m); }); return j.actuators; }
 function indexActs() {
   S.A.forEach((r, i) => { if (!S.byId.has(r.id)) S.byId.set(r.id, r); S.idx.set(r, i); }); // first wins, as S.A.find did (a few ids repeat)
   if (!S.meta.detail) { S.A.forEach((r) => S.full.add(r)); S.more = { drops: S.meta.drops || [] }; } // an old single-file build: everything is here
@@ -29,7 +31,7 @@ function indexActs() {
 // the motor page fetches the actuator list only when it needs it: the ÷ ratio rings, or a link that opens an actuator
 function ensureActs() {
   if (!S.mlazy || S.actsDone) return Promise.resolve();
-  return (S.actsP = S.actsP || fetch("actuators.json").then((x) => x.json()).then((j) => { S.A = j.actuators; indexActs(); S.actsDone = true; }).catch((e) => { S.actsP = null; throw e; }));
+  return (S.actsP = S.actsP || fetch("actuators.json").then((x) => x.json()).then((j) => { S.A = withMakers(j); indexActs(); S.actsDone = true; }).catch((e) => { S.actsP = null; throw e; }));
 }
 async function load() {
   const what = SHOWN[0] === "motors" ? "motors" : "actuators", got = {}, tot = {};
@@ -46,7 +48,7 @@ async function load() {
   } else {
     // the slim motor list here too (motors.json, 0.9 MB; was motors_compact.json, 2.9 MB): a motor's detail comes from its shard
     const [aa, m, meta] = await Promise.all([fetchJSON("actuators.json", prog("a")), fetchJSON("motors.json", prog("m")), fetchJSON("meta.json", () => {})]);
-    a = aa; S.A = a.actuators; S.meta = { ...a.meta, detail_motors: meta.detail_motors }; S.M = m; indexActs();
+    a = aa; S.A = withMakers(a); S.meta = { ...a.meta, detail_motors: meta.detail_motors }; S.M = m; indexActs();
   }
   S.M.forEach((r, i) => S.midx.set(r, i)); S.mshard = true; // motors come slim on both pages; loadMotorDetail fills one in
   performance.mark("x:data"); ROLE.menu && ROLE.menu(SHOWN[0] === "motors" ? S.M : S.A);
