@@ -52,3 +52,13 @@ Test each line: **if I change it, do two parts have to change?** If only one doe
 ## Prove it
 
 Change one main dimension (wheelbase 450 to 480 mm), look at the assembly, change it back. Then turn every joint. Say plainly what does not follow: imported solids stay put until they are rebuilt from the skeleton.
+
+## Rebuilding an imported part on the skeleton
+
+Worked example: the chassis top plate, 190 holes and 41 cutouts, rebuilt as one quarter plus two mirrors. It matches the original's volume to 0.03 mm³ in 183,108 and every hole.
+
+- **Holes come from the skeleton's own circles.** Cut them straight from the derived sketches; do not redraw them.
+- **Dimension an edge from the nearest hole on the same cutout,** not from whichever axis is handy. Edges tied to the wheel beside holes tied to the robot centre tore the cutouts apart in the first stretch test.
+- **Tie each package to what it sits between.** The control board sits between the rear wheels, so its mount hangs off the rear axle. Tied to the robot centre, a longer wheelbase pushed one pocket into another.
+- **Fully defined is not the same as flexible.** Stretch the sketch and look at the thinnest web. Here it holds 8 mm at 466 mm wheelbase; about 9 mm per wheel is the limit before two hole pads meet.
+- **The imported part is the master.** Compare volume, box and every hole before swapping, and every part position after. Tell the owner before a stretch test on the live model: he opened it mid-test and saw wheels out of line.

@@ -105,3 +105,11 @@ What a skeleton should hold is in [skeletons](../../handbook/cad/methods/skeleto
 - **Editing a feature keeps what hangs on it** as long as the entity ids stay. Reuse the ids when you redraw.
 - **Sketch-owned connectors do reach the assembly if the sketch itself is inserted** (Insert, the sketch filter). Their names come along. This corrects the older note above, which only tried parts.
 - **Derived with Placement "Base origin" and several Locations** puts one skeleton at four mounts in one feature. Onshape warns that instances belong in an assembly; for sketches it is what you want.
+
+## Sketches through the API: read them back (2026-12-27)
+
+- **"OK" does not mean the points are where you drew them.** The reply repeats what was sent; the solver may have picked another solution. Evaluate the solved curves with one `featurescript` call per Part Studio and compare.
+- Angle dimensions need `aligned: true` and the right `clockwise`; without `aligned` Onshape takes the supplement.
+- Points can be held on derived geometry with `externalFirst` and `deterministicIds` from one `evalFeatureScript` call. **Those ids change when an earlier sketch is edited:** look them up again and resend, or the sketch turns red (status WARNING).
+- In an assembly the origin cannot be picked from the list for a mate. Put a named mate connector on it and mate to that.
+- A Part Studio with a Derived can show the old picture after the source changes. Check the source or read the geometry back before believing it.
