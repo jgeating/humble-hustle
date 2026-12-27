@@ -2,13 +2,14 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-13 drops · 5 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+14 drops · 6 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
 | space | status | drops | by | last | pages read | queries | new records | saturated last time |
 |---|---|---|---|---|---|---|---|---|
 | marketplaces | searched | 1 | gemini | 2026-12-17 | 4 | 4 | 0 | no |
+| planetary | searched | 1 | claude (spare compute) | 2026-12-27 | 6 | 1 | 0 | no |
 | robotics-shops | searched | 3 | claude-subagent (claude-opus-5-6), gemini | 2026-12-25 | 101 | 8 | 195 | no |
 | harmonic-makers | searched | 5 | claude-subagent (claude-opus-5-6), gemini, gemini (antigravity) | 2026-12-25 | 291 | 17 | 2299 | no |
 | planetary-makers | searched | 5 | claude-subagent (claude-opus-5-6), gemini, gemini (antigravity) | 2026-12-25 | 318 | 17 | 4833 | no |
@@ -79,6 +80,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | schaeffler.com | TPI 280 (PSC planetary, former Melior Motion): the PDF is an empty 'not available' page | 2026-12-22 | 1 |
 | servo.com.sg | certificate does not match the host | 2026-12-22 | 1 |
 | sew-eurodrive.com | HTTP 403 | 2026-12-22 | 1 |
+| spinea.com | HTTP 500 | 2026-12-27 | 1 |
 | thomsonlinear.com | HTTP 403 | 2026-12-22 | 1 |
 | us.misumi-ec.com | HTTP 403 automated request block | 2026-12-17 | 1 |
 | us.sumitomodrive.com | HTTP 403 | 2026-12-22 | 1 |
@@ -97,6 +99,11 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 - **2026-12-17 · gemini · gemini_n_marketplaces_20261217**: 4 pages, 0 new records, saturated no. Probed all four major marketplaces; all four return WAF/403 or login walls to headless/HTTP fetches.
   Queries (4): AliExpress harmonic gearbox · Amazon planetary NEMA23 · eBay harmonic drive · Misumi gearheads
+
+### planetary (searched)
+
+- **2026-12-27 · claude (spare compute) · claude_n_spare_20261227_0705**: 6 pages, 0 new records, saturated no. Photos only, for 134 Spinea TwinSpin records, from the series pages of Cone Drive. Series E and H pictures are 300 px; the rest 1500 px.
+  Queries (1): conedrive.com TwinSpin series pages
 
 ### robotics-shops (searched)
 
