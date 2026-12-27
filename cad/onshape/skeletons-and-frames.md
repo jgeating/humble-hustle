@@ -113,3 +113,4 @@ What a skeleton should hold is in [skeletons](../../handbook/cad/methods/skeleto
 - Points can be held on derived geometry with `externalFirst` and `deterministicIds` from one `evalFeatureScript` call. **Those ids change when an earlier sketch is edited:** look them up again and resend, or the sketch turns red (status WARNING).
 - In an assembly the origin cannot be picked from the list for a mate. Put a named mate connector on it and mate to that.
 - A Part Studio with a Derived can show the old picture after the source changes. Check the source or read the geometry back before believing it.
+- **Stretch test on a branch: 7 calls** (version, branch, one edit per dimension, read the assembly, measure, delete). Right after an edit the assembly readout had re-solved the subassembly's mates but not the top level's; judge those on screen or after opening the tab.

@@ -61,4 +61,6 @@ Worked example: the chassis top plate, 190 holes and 41 cutouts, rebuilt as one 
 - **Dimension an edge from the nearest hole on the same cutout,** not from whichever axis is handy. Edges tied to the wheel beside holes tied to the robot centre tore the cutouts apart in the first stretch test.
 - **Tie each package to what it sits between.** The control board sits between the rear wheels, so its mount hangs off the rear axle. Tied to the robot centre, a longer wheelbase pushed one pocket into another.
 - **Fully defined is not the same as flexible.** Stretch the sketch and look at the thinnest web. Here it holds 8 mm at 466 mm wheelbase; about 9 mm per wheel is the limit before two hole pads meet.
-- **The imported part is the master.** Compare volume, box and every hole before swapping, and every part position after. Tell the owner before a stretch test on the live model: he opened it mid-test and saw wheels out of line.
+- **The imported part is the master.** Compare volume, box and every hole before swapping, and every part position after. Run a stretch test on a branch, never on the live model: the owner opened it mid-test and saw wheels out of line.
+- **Before rebuilding the second part, compare it with the first.** The bottom plate matched the top one at all 1,580 corner points, so it became a second copy of the same part, not a second drawing. Its height comes from a seat in the skeleton.
+- **A part whose place comes from a skeleton mate stays out of the rigid group.** Group the skeleton sketch instead, or a height change fights the group.
