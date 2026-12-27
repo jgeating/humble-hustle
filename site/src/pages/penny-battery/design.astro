@@ -43,7 +43,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
         <tr><th>A. Whole battery</th><td>The builder makes everything and tests it as one unit. Josh sends the printed parts, or the files to print them</td></tr>
         <tr><th>B. Insides only</th><td>The builder delivers the wrapped cell block and the wired BMS on its plate, tested. Josh assembles and seals the box</td></tr>
         <tr><th>The cell block</th><td>48 cells in staggered holders, nickel-copper joints, fish paper, heat-shrink, two power leads and one sense plug. {d.checks[0]} × {d.checks[1]} × {d.checks[2]} mm. The same in A and B</td></tr>
-        <tr><th>Printed parts</th><td>Box, lid, cell holders, block covers with the cell map, soft liner and pads, hand knobs, port backing ring. The floor and the 2.4 mm walls are one print; floor and lid are ribbed inside. <a href={url('penny-battery/') + '#preset=box'}>See the box</a></td></tr>
+        <tr><th>Printed parts</th><td>Box, lid, cell holders, block covers with the cell map, soft liner and pads, hand knobs. The floor and the 2.4 mm walls are one print; floor and lid are ribbed inside. <a href={url('penny-battery/') + '#preset=box'}>See the box</a></td></tr>
         <tr><th>Kept from today</th><td>Charge gauge (moved on the lid), XT90 discharge port, mounting threads in the robot. New: a push-pull charge port and a smaller button</td></tr>
       </table>
       <p><a class="btn" href={url('penny-battery/')}>Open in 3D</a> <a class="btn" href={url('penny-battery/') + '#module=packheat'}>See the heat in 3D</a> <a class="btn" href="/projects/battery/Penny_12S4P_battery_STEP.zip" download>Download STEP ({stepMB} MB zip)</a></p>
@@ -120,7 +120,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
       <h2>Sealed box, aimed at IP67</h2>
       <table>
         <tr><th>Lid</th><td>The only seam. Floor and walls are one print, and RTV silicone bonds the lid to the top of the wall, at least 3 mm wide. Ten screws clamp it where there is room; the cells leave none along the back wall and most of the front and left, so there the silicone does the work. A tongue under the lid lines it up. The box is meant to stay shut</td></tr>
-        <tr><th>Discharge port</th><td>An inside-mount XT90: the flange sits behind the wall and the nose comes through, as on today’s battery. RTV goes between flange and wall and under the heads of its two screws. No maker’s drawing was found, so its nose and screw spacing are scaled from a photo and need checking against the real part. It needs a cap when unplugged</td></tr>
+        <tr><th>Discharge port</th><td>Amass XT90NE-F, the inside-mount kind: the flange sits behind the wall and the nose comes through, as on today’s battery. RTV goes between flange and wall and under the heads of its two screws. It is drawn to a seller’s copy of the maker’s drawing, not measured on the part. It needs a cap when unplugged</td></tr>
         <tr><th>Charge port and button</th><td>Their own seals, with RTV under the flanges. Weipu rates the charge port IP67 when it is plugged in, so cap it when it is not</td></tr>
         <tr><th>Gauge</th><td>RTV around the edge and a clear film over the face</td></tr>
         <tr><th>Vent</th><td>M12 breather vent, sunk into the side wall. It lets pressure even out. A larger blow-out path for a failing cell is still to be designed</td></tr>
@@ -135,7 +135,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
         <tr><th>Button and gauge</th><td>On the lid, inside the opening in the robot’s top plate. On today’s lid the frame half covers them. The gauge is today’s; the button is an 8 mm sealed one. <a href={url('penny-battery/') + '#preset=front'}>See it in 3D</a></td></tr>
         <tr><th>Charge port</th><td>Weipu SF1215, 2-pin, 13 A: it pushes on and pulls off, with nothing to thread. The charger’s lead needs the matching SF1210 plug. It mounts from inside with its nut outside. The battery side has the sockets, so no live pin is exposed</td></tr>
         <tr><th>Leads</th><td>Three, all 10 AWG: plus from the cells to the port ({d.wires['Plus: block to port, 10 AWG'].mm} mm), and minus from the cells to the BMS ({d.wires['Minus 1: block to BMS, 10 AWG'].mm} mm) and from the BMS to the port ({d.wires['Minus 2: BMS to port, 10 AWG'].mm} mm), measured in the model. Every lug gets a heat-shrink boot. <a href={url('penny-battery/') + '#preset=wires'}>See the wires</a></td></tr>
-        <tr><th>Assembly</th><td>Solder and join every power lead on the bench, with the printed backing ring already on the discharge port. Lower the cell block, BMS and both ports into the box as one piece, with both ports held about 16 mm inboard. Then slide each to the wall. The discharge port takes two M3 screws from outside, into brass inserts in the ring; the charge port takes its nut from outside. The gauge and button sit in the lid, so their wires need small plugs, joined before the lid closes (not drawn yet). Then close the lid; its posts hold the BMS down. <a href={url('penny-battery/') + '#preset=port'}>See it in 3D</a></td></tr>
+        <tr><th>Assembly</th><td>Solder and join every power lead on the bench, including both ports. Lower the cell block, BMS and both ports into the box as one piece, holding the discharge port about 6 mm inboard and the charge port about 16 mm. Then slide each to the wall. The discharge port takes two M2.5 screws from outside, into the nuts in its own flange; the charge port takes its nut from outside. The gauge and button sit in the lid, so their wires need small plugs, joined before the lid closes (not drawn yet). Then close the lid; its posts hold the BMS down. <a href={url('penny-battery/') + '#preset=port'}>See it in 3D</a></td></tr>
       </table>
     </section>
   </div>
@@ -162,7 +162,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
     <tr><th>Small fuses</th><td>One at each of the 13 sense taps, and 10 A in the charge lead for a 7.5 A charger. Not drawn yet</td></tr>
     <tr><th>Power button</th><td>Only puts the BMS to sleep for storage and shipping. It must not cut power while the robot draws current</td></tr>
     <tr><th>Gas path</th><td>Openings through the fish paper and copper at both ends of the block, and a blow-out path from the sealed box. The breather vent alone is too small for this</td></tr>
-    <tr><th>Temperature sensors</th><td>The BMS takes two: one on an inner cell, one at the back of the discharge port, which is the first plastic to get hot in a long pull. Print the box and the port’s backing ring in flame-retardant polycarbonate, not PETG. The ring touches the port, so expect it to get nearly as hot</td></tr>
+    <tr><th>Temperature sensors</th><td>The BMS takes two: one on an inner cell, one at the back of the discharge port, which is the first plastic to get hot in a long pull. Print the box in flame-retardant polycarbonate, not PETG. The wall behind the port gets nearly as hot as the port</td></tr>
     <tr><th>Charge port label</th><td>“50.4 V only”. A 54.6 V charger from a 13S battery would overcharge these cells</td></tr>
   </table></div>
 
@@ -173,6 +173,7 @@ const shades = { 40: .38, 60: .55, 80: .7, 100: .85, 120: 1 };
         <tr><th>Cell</th><td><a href="https://www.nkon.nl/en/tenpower-inr21700-50xg-5000mah-40a.html">Tenpower INR21700-50XG</a>. 5 Ah, 40 A continuous, 140 A for 3 s, 21.5 × 70.5 mm at most. The Molicel P50B is also a 21700 cell and could replace it</td></tr>
         <tr><th>BMS</th><td><a href="https://enepaq.com/product/tinybms-s516/">Enepaq TinyBMS v2.2 High Power</a>, 113 × 65 × 13.8 mm. Not v2.1, which is rated 50 A continuous. A Daly K-series board, listed at 123 × 65 × 14 mm, might fit with wider rails, but it is 10 mm longer and space is tight</td></tr>
         <tr><th>BMS cooling</th><td>Only its own aluminium plate, against the plastic front wall. Enepaq asks for a cool metal surface. The simulation puts it at {d.heat.rows[2].bms} °C after 80 A to empty, so check its temperature first</td></tr>
+        <tr><th>Discharge port</th><td>Amass XT90NE-F, the inside-mount version with M2.5 nuts in its flange. The common XT90E-F mounts from outside and does not fit</td></tr>
         <tr><th>Charge port</th><td>Weipu SF1215/S2 on the battery, SF1210/P2 on the charger lead. 13 A, wire up to 14 AWG</td></tr>
         <tr><th>Button and gauge</th><td>Today’s gauge and a new 8 mm button. Confirm that the button suits the BMS’s on/off input</td></tr>
       </table>
