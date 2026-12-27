@@ -9,6 +9,7 @@ sources: [owner feedback 2026-11-26 to 2026-12-10]
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-27 **The flying machines library is public** (owner), after five days as a private one → moved into `libraries/flying/` with the shared builder; its pictures were made smaller to stay under the 350 MB for all libraries (335 now), so the next library needs room first.
 - 2026-12-27 **Outside agents get the libraries as files** (owner) → `common/open_data.py` writes one index, a JSON and a CSV per library, `llms.txt` and `robots.txt` at every site build; nothing of it is committed. Limits are asked for and said openly, because plain files on a free host cannot be throttled. New working-note words go into its `SKIP` and `INSIDE`.
 - 2026-12-27 **1,082 records were compared but not shown as checked, because an old note said two sources disagree** → each note was settled against the maker's document: over half were a reseller, an old edition or swapped sides; a third are the maker contradicting itself, now said in one sentence with both figures. In a drop, `settled` (the review file) with `clears` (the notes, word for word) does it without changing a value. A disagreement that matters for Km or inertia is a `doubt:` and withholds them; one that does not (values within 15 %, a plain misprint) is `noted:`.
 - 2026-12-27 **The first pass settled 69 notes too easily: the maker's own page still printed the other figure** → "older edition" needs a date on the document; without one it is the maker disagreeing with itself.

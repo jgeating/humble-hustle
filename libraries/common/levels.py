@@ -99,6 +99,11 @@ LEVELS = {
         "L1": [("continuous current", _f("I_cont_A")), ("voltage", _f("V_max")), ("image", _image)],
         "L2": [("peak current", _f("I_peak_A")), ("size", _f("size_x_mm")), ("weight", _f("mass_g")), ("data bus", _f("bus")), ("encoder inputs", lambda r, th: _has(r.get("encoder_inputs")) or _has(r.get("encoder_onboard")))],
         "price": "price_usd"},
+    "flying": {    # public since 2026-12-27
+        "L1": [("kind", _f("kind")), ("size", lambda r, th: _has(r.get("span_mm")) or _has(r.get("length_mm")) or _has(r.get("wing_area_m2"))), ("image", _image)],
+        "L2": [("mass", lambda r, th: _has(r.get("empty_mass_kg")) or _has(r.get("mass_kg"))), ("speed", lambda r, th: _has(r.get("speed_mps")) or _has(r.get("speed_max_mps"))),
+               ("time in the air", _f("endurance_s"))],
+        "price": "price_usd"},
     "tires": {    # started 2026-12-23
         "L1": [("size", _f("size")), ("tubeless or tubed", lambda r, th: r.get("category") not in (None, "unknown")), ("image", _image)],
         "L2": [("measured size", lambda r, th: _has(r.get("OD_mm")) and _has(r.get("width_mm"))), ("weight", _f("mass_g")), ("load", _f("load_kg")),

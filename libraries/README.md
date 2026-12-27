@@ -17,6 +17,7 @@ Kept by the **library agent** ([`AGENT.md`](AGENT.md), session start: [`skills/l
 | `printers/` | 3D printers: filament, resin, powder, metal (started 2026-12-23) | `python3 libraries/printers/build_printers.py` |
 | `hub_motors/` | hub motors with tires up to 10 inch (started 2026-12-23) | `python3 libraries/hub_motors/build_hub_motors.py` |
 | `controllers/` | motor controllers for robots (started 2026-12-23) | `python3 libraries/controllers/build_controllers.py` |
+| `flying/` | flying machines: light ones that carry one person, and ornithopters (public since 2026-12-27) | `python3 libraries/flying/build_flying.py` |
 | `tires/` | scooter tires up to 10 inch, tubeless first, solid last (started 2026-12-23) | `python3 libraries/tires/build_tires.py` |
 | `encoders/` | position sensors: chips, bearingless kits, housed and linear encoders (started 2026-12-22) | `python3 libraries/encoders/build_encoders.py` |
 | `linear_transmissions/` | ballscrews, planetary roller screws and >60% leadscrews (started 2026-12-17) | `python3 libraries/linear_transmissions/build_linear_transmissions.py` |

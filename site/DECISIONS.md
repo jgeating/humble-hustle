@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-27 **Flying machines join the public libraries** (owner, in chat): one-person aircraft and ornithopters, under Product libraries.
 - 2026-12-27 **The part libraries are open as raw files** at /data/ ("Use our data", under Libraries), with llms.txt for agents. We ask for limits openly; the host cannot enforce them. The reuse line on the page and in the files (`REUSE` in `libraries/common/open_data.py`) is the owner's own yes: change it only with another.
 - 2026-12-26 **Torque-speed curves in the opened product** (owner, in chat): peak limit, continuous limit and measured lines on one chart, read out under the pointer, each with the page it was read from. Published curves only.
 - 2026-12-26 **A resistance with no stated basis is read as line to line** (owner, through another chat): that is the custom in robot motors and joints. The page says when it is assumed. A maker that says one phase is taken at its word.

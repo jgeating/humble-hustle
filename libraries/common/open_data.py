@@ -36,6 +36,8 @@ NOT_CALC = {"n_fields", "in_focus", "sourceability", "Km_how", "J_how", "class",
 # the numbers we work out: what each one is and its unit, as the pages say it (<library>:<name> where libraries differ)
 KM, TD = "N·m/√W", "N·m/kg"
 CALC = {
+    "aspect_ratio": ("Wingspan squared over wing area", ""), "wing_loading_Nm2": ("Weight over wing area", "N/m²"), "power_per_kg": ("Power over flying mass", "W/kg"),
+    "disk_loading_Nm2": ("Weight over the area the rotors sweep", "N/m²"), "strouhal": ("Flapping rate times stroke height, over flight speed", ""),
     "airflow_per_area": ("Airflow over the fan's area", "m/s"), "m3h_per_W": ("Airflow per watt", "m³/h per W"), "usd_per_m3h": ("Price per airflow", "USD per m³/h"),
     "payload_to_mass": ("Payload over own mass", "kg/kg"), "reach_x_payload_kgm": ("Reach times payload", "kg·m"), "moment_per_kg_m": ("Reach times payload, over own mass", "m"),
     "usd_per_payload_kg": ("Price per kg of payload", "USD/kg"), "usd_per_kgm": ("Price per reach times payload", "USD/(kg·m)"), "joint_speed_max_dps": ("Fastest joint", "°/s"),
