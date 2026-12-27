@@ -1,12 +1,12 @@
 {
 "meta": {
-"built": "2026-12-25",
-"n": 463,
+"built": "2026-12-27",
+"n": 462,
 "n_vendors": 208,
 "by_category": {
 "camera_rig": 68,
 "exoskeleton": 52,
-"glove": 70,
+"glove": 69,
 "handheld_gripper": 78,
 "leader_arm": 79,
 "mocap": 76,
@@ -24,6 +24,15 @@
 },
 "coverage": {
 "spaces": [
+{
+"space": "pictures and rate for records with none",
+"what": "(new space)",
+"nights": 1,
+"last": "2026-12-27",
+"records": 0,
+"fields": 6,
+"status": "searched"
+},
 {
 "space": "pictures",
 "what": "(new space)",
@@ -106,7 +115,7 @@
 "status": "unsearchable"
 }
 ],
-"n_spaces": 8,
+"n_spaces": 9,
 "n_exhausted": 0,
 "n_unsearchable": 1,
 "rule": "stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md)"
@@ -277,6 +286,36 @@
 "name": "Unitree teleoperation kit prices",
 "url": "https://www.roboticscenter.ai/blog/unitree-price-list-2026",
 "why_not_ingested": "US reseller asks 2,400 USD for a PICO kit and 15,000 USD for a full kit; seen in a search summary only and not clear which kit on Unitree's page they match"
+}
+]
+},
+{
+"drop": "claude_n_spare_20261227_0552",
+"path": "libraries/collectors/drops/claude/claude_n_spare_20261227_0552.json",
+"n": 5,
+"author": "claude (spare compute)",
+"date": "2026-12-27",
+"blocked": [
+"global.agilex.ai: 429",
+"shop.wowrobo.com product detail pages: 429",
+"openelab.com product page: 429",
+"shop.phospho.ai: does not resolve (shop is robots.phospho.ai)"
+],
+"leads": [
+{
+"name": "MANUS Prime 3 Mocap",
+"url": "https://www.manus-meta.com/products/metagloves-pro-specs",
+"why_not_ingested": "the maker now sells Metagloves Pro here: 167 g glove, 25 DOF, 120 Hz; apply to the Metagloves Pro record, whose id was not read in this run"
+},
+{
+"name": "AgileX PiPER Teach Pendant and PiKA",
+"url": "https://global.agilex.ai/products/piper",
+"why_not_ingested": "maker site rate-limited (429)"
+},
+{
+"name": "StretchSense shop",
+"url": "https://86e1h4-a1.myshopify.com/products/stretchsense-gaming-gloves",
+"why_not_ingested": "not fetched; may hold product photos"
 }
 ]
 },
@@ -637,30 +676,30 @@
 }
 ],
 "levels": {
-"0": 181,
-"1": 193,
-"2": 89
+"0": 179,
+"1": 195,
+"2": 88
 },
-"checked": 413,
+"checked": 412,
 "progress": {
 "found": {
-"done": 463
+"done": 462
 },
 "datasheet": {
 "todo": 282,
-"part": 181
+"part": 180
 },
 "specs": {
-"done": 281,
-"part": 182
+"done": 283,
+"part": 179
 },
 "deep": {
 "none": 322,
-"done": 141
+"done": 140
 },
 "checked": {
-"done": 413,
-"todo": 50
+"done": 414,
+"todo": 48
 }
 },
 "companies": {
@@ -15386,28 +15425,42 @@
 "co": "CyberGlove Systems"
 },
 {
-"id": "cyberglove_iii_18",
+"id": "cyberglove_iii_22",
 "vendor": "CyberGlove Systems",
-"maker": null,
-"seller_role": "maker",
-"name": "CyberGlove III (18-Sensor)",
-"family": "CyberGlove III",
-"country": "US",
+"name": "CyberGlove III (22-Sensor)",
 "category": "glove",
-"dof_captured": 18.0,
-"n_cameras": 0.0,
-"camera": null,
+"dof_captured": 22.0,
 "rate_hz": 120.0,
-"latency_ms": null,
-"tracking": "18 proprietary resistive foil bend sensors (2 bend/finger + 4 abduction + thumb/wrist)",
-"sensors": "18 resistive joint-angle bend sensors",
-"mass_kg": null,
-"output": "VirtualHand SDK / USB & Wi-Fi raw joint-angle stream + onboard SD logging",
-"robots": "Benchmark dexterous hand teleoperation and human grasp dataset collection",
-"open_source": false,
-"price_usd": null,
-"price_route": "rfq",
+"images": [
+{
+"url": "https://images.squarespace-cdn.com/content/v1/559c381ee4b0ff7423b6b6a4/1439183004678-3A5W986QOVV9TE9CPZEG/cg-iii.jpg",
+"page": "https://www.cyberglovesystems.com/cyberglove-iii",
+"kind": "product"
+},
+{
+"url": "https://images.squarespace-cdn.com/content/v1/559c381ee4b0ff7423b6b6a4/1439183022551-YWDK0TAWD0USB1H623BT/cg3p.png",
+"page": "https://www.cyberglovesystems.com/cyberglove-iii",
+"kind": "product"
+},
+{
+"url": "https://images.squarespace-cdn.com/content/v1/559c381ee4b0ff7423b6b6a4/1439183005344-UR1BMMLIKDRVBAPYO7ZJ/cyberglove-iii-2.jpg",
+"page": "https://www.cyberglovesystems.com/cyberglove-iii",
+"kind": "product"
+}
+],
 "sources": [
+{
+"url": "https://www.cyberglovesystems.com/cyberglove-iii",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "claude_n_spare_20261227_0552"
+},
+{
+"url": "https://www.cyberglovesystems.com/cyberglove-iii",
+"kind": "product",
+"accessed": "2026-12-18",
+"drop": "gemini_n_wearables_20261218"
+},
 {
 "url": "https://www.cyberglovesystems.com/cyberglove-iii",
 "kind": "product",
@@ -15427,33 +15480,38 @@
 "drop": "claude_n_zzz-more_20261225b"
 }
 ],
-"images": [
-{
-"url": "https://images.squarespace-cdn.com/content/v1/559c381ee4b0ff7423b6b6a4/1439183022551-YWDK0TAWD0USB1H623BT/cg3p.png",
-"page": "https://www.cyberglovesystems.com/cyberglove-iii",
-"kind": "product"
-},
-{
-"url": "https://images.squarespace-cdn.com/content/v1/559c381ee4b0ff7423b6b6a4/1439183005344-UR1BMMLIKDRVBAPYO7ZJ/cyberglove-iii-2.jpg",
-"page": "https://www.cyberglovesystems.com/cyberglove-iii",
-"kind": "product"
-}
-],
-"flags": [
-"image_is_family"
-],
-"notes": "Institutional quote via CyberGlove Systems. 70 g (2.4 oz) bare glove body (~470 g with Wi-Fi battery/interface pack); 120 Hz USB/Wi-Fi, 100 Hz SD card.",
-"related": [],
 "field_src": {
 "dof_captured": 0,
-"n_cameras": 0,
-"rate_hz": 0
+"rate_hz": 0,
+"n_cameras": 1
 },
+"flags": [
+"conflict:dof_captured:22.0 vs 18.0 (gemini_n_wearables_20261218)",
+"image_is_family"
+],
+"work_notes": "Rate: up to 120 records/s over USB and Wi-Fi, 100 over SD card, per the maker page. Picture shows the glove family.",
 "drops": [
+"claude_n_spare_20261227_0552",
 "claude_n_zz-pictures_20261225",
 "claude_n_zzz-more_20261225b",
 "gemini_n_wearables_20261218"
 ],
+"n_cameras": 0.0,
+"filled_by": {
+"n_cameras": "gemini_n_wearables_20261218",
+"mass_kg": "gemini_n_wearables_20261218"
+},
+"mass_kg": null,
+"family": "CyberGlove III",
+"country": "US",
+"tracking": "18 proprietary resistive foil bend sensors (2 bend/finger + 4 abduction + thumb/wrist)",
+"sensors": "18 resistive joint-angle bend sensors",
+"output": "VirtualHand SDK / USB & Wi-Fi raw joint-angle stream + onboard SD logging",
+"robots": "Benchmark dexterous hand teleoperation and human grasp dataset collection",
+"open_source": false,
+"price_route": "rfq",
+"notes": "Institutional quote via CyberGlove Systems. 70 g (2.4 oz) bare glove body (~470 g with Wi-Fi battery/interface pack); 120 Hz USB/Wi-Fi, 100 Hz SD card.",
+"seller_role": "maker",
 "superseded": [
 {
 "field": "mass_kg",
@@ -15474,7 +15532,7 @@
 "missing": [
 "mass"
 ],
-"checked": true,
+"checked": false,
 "photos": [
 {
 "page": "https://www.cyberglovesystems.com/cyberglove-iii",
@@ -15496,7 +15554,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 5 sources."
 },
 {
 "k": "datasheet",
@@ -15520,123 +15578,15 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "done",
-"note": "Confirmed by a second source or a reviewer."
-}
-],
-"doubts": [
-"The picture is shared by the whole series, so this version may look a little different."
-],
-"work_notes": null,
-"fame": 56,
-"co": "CyberGlove Systems"
-},
-{
-"id": "cyberglove_iii_22",
-"vendor": "CyberGlove Systems",
-"maker": null,
-"seller_role": "maker",
-"name": "CyberGlove III (22-Sensor)",
-"family": "CyberGlove III",
-"country": "US",
-"category": "glove",
-"dof_captured": 22.0,
-"n_cameras": 0.0,
-"camera": null,
-"rate_hz": 120.0,
-"latency_ms": null,
-"tracking": "22 proprietary resistive bend sensors (adds distal IP joint flexion on all 4 fingers)",
-"sensors": "22 resistive joint-angle bend sensors",
-"mass_kg": 0.07,
-"output": "VirtualHand SDK / USB & Wi-Fi joint-angle stream",
-"robots": "Full-DIP dexterous robotic hand retargeting (Shadow Dexterous Hand, Allegro, LEAP)",
-"open_source": false,
-"price_usd": null,
-"price_route": "rfq",
-"sources": [
-{
-"url": "https://www.cyberglovesystems.com/cyberglove-iii",
-"kind": "product",
-"accessed": "2026-12-18",
-"drop": "gemini_n_wearables_20261218"
-}
-],
-"images": [],
-"flags": [
-"spotcheck:unsupported:mass_kg"
-],
-"notes": "Institutional quote via CyberGlove Systems. 22-sensor full finger + DIP + palm-arch model; 70 g glove body.",
-"related": [],
-"field_src": {
-"dof_captured": 0,
-"n_cameras": 0,
-"rate_hz": 0,
-"mass_kg": 0
-},
-"drops": [
-"gemini_n_wearables_20261218"
-],
-"derived": {
-"n_fields": 4
-},
-"tier": "T5",
-"agree": [],
-"level": 2,
-"missing": [],
-"checked": false,
-"photos": [
-{
-"page": "https://www.cyberglovesystems.com/cyberglove-iii",
-"w": 877,
-"h": 622,
-"src": "photos/5c54f53fe9912061.webp",
-"credit": "cyberglovesystems.com product page"
-},
-{
-"page": "https://www.cyberglovesystems.com/cyberglove-iii",
-"w": 1000,
-"h": 800,
-"src": "photos/eff98adbdf180686.webp",
-"credit": "cyberglovesystems.com product page"
-}
-],
-"progress": [
-{
-"k": "found",
-"label": "Listed",
-"state": "done",
-"note": "Found on 1 source."
-},
-{
-"k": "datasheet",
-"label": "Datasheet",
-"state": "part",
-"note": "The maker's data sheet was read; it is not saved to the archive yet."
-},
-{
-"k": "specs",
-"label": "Key specs",
-"state": "part",
-"note": "Missing: image."
-},
-{
-"k": "deep",
-"label": "Full specs",
-"state": "done",
-"note": "Rate, mass and tracking all on file."
-},
-{
-"k": "checked",
-"label": "Checked",
 "state": "todo",
 "note": "Not yet confirmed by a second source.",
 "who": "agent"
 }
 ],
 "doubts": [
-"A spot check could not find mass on the cited page."
+"Sources disagree on number of joints recorded (22.0 vs 18.0).",
+"The picture is shared by the whole series, so this version may look a little different."
 ],
-"work_notes": null,
 "fame": 56,
 "co": "CyberGlove Systems"
 },
@@ -20315,27 +20265,16 @@
 {
 "id": "stretchsense_xr_reality_glove_pair",
 "vendor": "StretchSense",
-"maker": null,
-"seller_role": "maker",
 "name": "XR Reality Glove (Pair)",
-"family": "Reality Glove",
-"country": "NZ",
 "category": "glove",
-"dof_captured": 26.0,
-"n_cameras": 0.0,
-"camera": null,
 "rate_hz": 120.0,
-"latency_ms": 10.0,
-"tracking": "32 soft capacitive stretch sensors (flexion + splay ML hand solver)",
-"sensors": "32 embedded capacitive elastomer stretch sensors",
-"mass_kg": null,
-"output": "StretchSense Hand Engine / OpenXR / Python / ROS",
-"robots": "Occlusion-free manipulation demonstration capture and VR teleoperation",
-"open_source": false,
-"price_usd": 495.0,
-"price_date": "2026-12-18",
-"price_route": "card",
 "sources": [
+{
+"url": "https://stretchsense.com/hardware",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "claude_n_spare_20261227_0552"
+},
 {
 "url": "https://shop.stretchsense.com/products/stretchsense-xr-reality-glove-pair",
 "kind": "store",
@@ -20343,26 +20282,48 @@
 "drop": "gemini_n_wearables_20261218"
 }
 ],
-"images": [],
-"flags": [],
-"notes": "Direct card checkout at shop.stretchsense.com ($495/pair; $895/pair with integrated 6-DOF spatial wrist tracking). Machine-washable textile glove.",
-"related": [],
 "field_src": {
-"dof_captured": 0,
-"n_cameras": 0,
 "rate_hz": 0,
-"latency_ms": 0,
-"price_usd": 0
+"dof_captured": 1,
+"n_cameras": 1,
+"latency_ms": 1,
+"price_usd": 1
 },
+"flags": [],
+"work_notes": "Maker states 120 Hz sample rate and under 10 ms latency, 32 sensors per glove.",
 "drops": [
+"claude_n_spare_20261227_0552",
 "gemini_n_wearables_20261218"
 ],
+"dof_captured": 26.0,
+"filled_by": {
+"dof_captured": "gemini_n_wearables_20261218",
+"n_cameras": "gemini_n_wearables_20261218",
+"latency_ms": "gemini_n_wearables_20261218",
+"price_usd": "gemini_n_wearables_20261218"
+},
+"n_cameras": 0.0,
+"agree": [
+"rate_hz"
+],
+"latency_ms": 10.0,
+"price_usd": 495.0,
+"family": "Reality Glove",
+"country": "NZ",
+"tracking": "32 soft capacitive stretch sensors (flexion + splay ML hand solver)",
+"sensors": "32 embedded capacitive elastomer stretch sensors",
+"output": "StretchSense Hand Engine / OpenXR / Python / ROS",
+"robots": "Occlusion-free manipulation demonstration capture and VR teleoperation",
+"open_source": false,
+"price_route": "card",
+"price_date": "2026-12-18",
+"notes": "Direct card checkout at shop.stretchsense.com ($495/pair; $895/pair with integrated 6-DOF spatial wrist tracking). Machine-washable textile glove.",
+"seller_role": "maker",
 "derived": {
 "usd_per_dof": 19.0,
 "n_fields": 5
 },
 "tier": "T5",
-"agree": [],
 "level": 0,
 "missing": [
 "image"
@@ -20373,7 +20334,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -20397,40 +20358,27 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [],
-"work_notes": null,
 "fame": 42,
 "co": "StretchSense"
 },
 {
 "id": "stretchsense_xr_reality_glove_spatial",
 "vendor": "StretchSense",
-"maker": null,
-"seller_role": "maker",
 "name": "XR Reality Glove with Spatial Tracking (Pair)",
-"family": "Reality Glove",
-"country": "NZ",
 "category": "glove",
-"dof_captured": 32.0,
-"n_cameras": 0.0,
-"camera": null,
 "rate_hz": 120.0,
-"latency_ms": 10.0,
-"tracking": "32 capacitive stretch sensors + integrated 6-DOF spatial wrist tracking",
-"sensors": "32 capacitive stretch sensors + spatial tracker",
-"mass_kg": null,
-"output": "StretchSense Hand Engine / OpenXR / Python",
-"robots": "6-DOF wrist + full-hand robot teleoperation and demonstration capture",
-"open_source": false,
-"price_usd": 895.0,
-"price_date": "2026-12-18",
-"price_route": "card",
 "sources": [
+{
+"url": "https://stretchsense.com/hardware",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "claude_n_spare_20261227_0552"
+},
 {
 "url": "https://shop.stretchsense.com/products/stretchsense-xr-reality-glove-pair-with-spatial-tracking-pre-order",
 "kind": "store",
@@ -20438,26 +20386,48 @@
 "drop": "gemini_n_wearables_20261218"
 }
 ],
-"images": [],
-"flags": [],
-"notes": "Direct card checkout at shop.stretchsense.com ($895/pair).",
-"related": [],
 "field_src": {
-"dof_captured": 0,
-"n_cameras": 0,
 "rate_hz": 0,
-"latency_ms": 0,
-"price_usd": 0
+"dof_captured": 1,
+"n_cameras": 1,
+"latency_ms": 1,
+"price_usd": 1
 },
+"flags": [],
+"work_notes": "Maker states 120 Hz sample rate, under 10 ms latency, 6 DOF native spatial tracking per hand.",
 "drops": [
+"claude_n_spare_20261227_0552",
 "gemini_n_wearables_20261218"
 ],
+"dof_captured": 32.0,
+"filled_by": {
+"dof_captured": "gemini_n_wearables_20261218",
+"n_cameras": "gemini_n_wearables_20261218",
+"latency_ms": "gemini_n_wearables_20261218",
+"price_usd": "gemini_n_wearables_20261218"
+},
+"n_cameras": 0.0,
+"agree": [
+"rate_hz"
+],
+"latency_ms": 10.0,
+"price_usd": 895.0,
+"family": "Reality Glove",
+"country": "NZ",
+"tracking": "32 capacitive stretch sensors + integrated 6-DOF spatial wrist tracking",
+"sensors": "32 capacitive stretch sensors + spatial tracker",
+"output": "StretchSense Hand Engine / OpenXR / Python",
+"robots": "6-DOF wrist + full-hand robot teleoperation and demonstration capture",
+"open_source": false,
+"price_route": "card",
+"price_date": "2026-12-18",
+"notes": "Direct card checkout at shop.stretchsense.com ($895/pair).",
+"seller_role": "maker",
 "derived": {
 "usd_per_dof": 28.0,
 "n_fields": 5
 },
 "tier": "T5",
-"agree": [],
 "level": 0,
 "missing": [
 "image"
@@ -20468,7 +20438,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -20492,13 +20462,11 @@
 {
 "k": "checked",
 "label": "Checked",
-"state": "todo",
-"note": "Not yet confirmed by a second source.",
-"who": "agent"
+"state": "done",
+"note": "Confirmed by a second source or a reviewer."
 }
 ],
 "doubts": [],
-"work_notes": null,
 "fame": 42,
 "co": "StretchSense"
 },
@@ -21548,6 +21516,10 @@
 "supersedes": {
 "dof_captured": "reviews/20261225_collectors_checked_spotcheck_flags.json"
 },
+"clears": [
+"derived:dof_captured"
+],
+"settled": true,
 "derived": {
 "usd_per_kg": 8229.41,
 "usd_per_dof": 66.6,
@@ -39410,6 +39382,10 @@
 "supersedes": {
 "rate_hz": "reviews/20261225b_collectors_more_spotcheck_flags.json"
 },
+"clears": [
+"doubt:rate_hz not on the maker's page"
+],
+"settled": true,
 "derived": {
 "usd_per_dof": 1626.6,
 "n_fields": 3
@@ -40530,27 +40506,22 @@
 {
 "id": "wowrobo_so_arm101_kit",
 "vendor": "WowRobo",
-"maker": "TheRobotStudio",
-"seller_role": "reseller",
 "name": "SO-ARM101 DIY Leader-Follower Kit",
-"family": "SO-ARM101",
-"country": "CN",
 "category": "leader_arm",
-"dof_captured": 6.0,
-"n_cameras": 0.0,
-"camera": null,
-"rate_hz": 60.0,
-"latency_ms": null,
-"tracking": "6x Feetech STS3215 12-bit magnetic joint encoders",
-"sensors": "12-bit magnetic absolute encoders",
-"mass_kg": null,
-"output": "Hugging Face LeRobot dataset",
-"robots": "SO-ARM101 Follower Arm",
-"open_source": true,
-"price_usd": 199.0,
-"price_date": "2026-12-18",
-"price_route": "card",
+"images": [
+{
+"url": "https://shop.wowrobo.com/cdn/shop/files/101main-01.jpg?v=1745937954",
+"page": "https://shop.wowrobo.com/",
+"kind": "product"
+}
+],
 "sources": [
+{
+"url": "https://shop.wowrobo.com/",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "claude_n_spare_20261227_0552"
+},
 {
 "url": "https://shop.wowrobo.com/products/so-arm101-diy-ikit-assembled-version",
 "kind": "store",
@@ -40558,9 +40529,39 @@
 "drop": "gemini_n_shops_20261218"
 }
 ],
-"images": [],
+"field_src": {
+"dof_captured": 1,
+"n_cameras": 1,
+"rate_hz": 1,
+"price_usd": 1
+},
 "flags": [],
+"drops": [
+"claude_n_spare_20261227_0552",
+"gemini_n_shops_20261218"
+],
+"dof_captured": 6.0,
+"filled_by": {
+"dof_captured": "gemini_n_shops_20261218",
+"n_cameras": "gemini_n_shops_20261218",
+"rate_hz": "gemini_n_shops_20261218",
+"price_usd": "gemini_n_shops_20261218"
+},
+"n_cameras": 0.0,
+"rate_hz": 60.0,
+"price_usd": 199.0,
+"family": "SO-ARM101",
+"country": "CN",
+"tracking": "6x Feetech STS3215 12-bit magnetic joint encoders",
+"sensors": "12-bit magnetic absolute encoders",
+"output": "Hugging Face LeRobot dataset",
+"robots": "SO-ARM101 Follower Arm",
+"open_source": true,
+"price_route": "card",
+"price_date": "2026-12-18",
 "notes": "Direct card checkout at shop.wowrobo.com (starts at $199 DIY kit; pre-assembled option available).",
+"maker": "TheRobotStudio",
+"seller_role": "reseller",
 "related": [
 {
 "lib": "arms",
@@ -40570,24 +40571,15 @@
 "source": "https://shop.wowrobo.com/products/so-arm101-diy-ikit-assembled-version"
 }
 ],
-"field_src": {
-"dof_captured": 0,
-"n_cameras": 0,
-"rate_hz": 0,
-"price_usd": 0
-},
-"drops": [
-"gemini_n_shops_20261218"
-],
 "derived": {
 "usd_per_dof": 33.2,
 "n_fields": 4
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"mass"
 ],
 "checked": false,
 "progress": [
@@ -40595,7 +40587,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 1 source."
+"note": "Found on 2 sources."
 },
 {
 "k": "datasheet",
@@ -40607,8 +40599,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -40632,27 +40624,22 @@
 {
 "id": "wowrobo_twinarm_koch_kit",
 "vendor": "WowRobo",
-"maker": "Alexander Koch",
-"seller_role": "reseller",
 "name": "TwinArm Robotic Arm Set (Koch v1.1 Leader + Follower)",
-"family": "Koch v1.1",
-"country": "CN",
 "category": "leader_arm",
-"dof_captured": 6.0,
-"n_cameras": 0.0,
-"camera": null,
-"rate_hz": null,
-"latency_ms": null,
-"tracking": "6x DYNAMIXEL XL330-M077-T 12-bit contactless magnetic encoders",
-"sensors": "12-bit contactless magnetic encoders",
-"mass_kg": null,
-"output": "Hugging Face LeRobot dataset",
-"robots": "Koch v1.1 Follower Arm (included)",
-"open_source": true,
-"price_usd": 580.0,
-"price_date": "2026-12-18",
-"price_route": "card",
+"images": [
+{
+"url": "https://openelab.com/cdn/shop/files/0ae2404cd0d1be0498e43dc73f7f9320_0bc40822-f6f0-4806-b92d-0e584cff0e3c_1.jpg?v=1770109768",
+"page": "https://openelab.com/products/wowrobo-robotics-twinarm-robotic-arm",
+"kind": "product"
+}
+],
 "sources": [
+{
+"url": "https://openelab.com/products/wowrobo-robotics-twinarm-robotic-arm",
+"kind": "product",
+"accessed": "2026-12-27",
+"drop": "claude_n_spare_20261227_0552"
+},
 {
 "url": "https://huggingface.co/docs/lerobot/koch",
 "kind": "catalog",
@@ -40672,9 +40659,40 @@
 "drop": "claude_n_zzz-more_20261225b"
 }
 ],
-"images": [],
+"field_src": {
+"dof_captured": 1,
+"n_cameras": 1,
+"price_usd": 2
+},
 "flags": [],
+"work_notes": "Small picture (about 46 KB); a larger one was not found.",
+"drops": [
+"claude_n_spare_20261227_0552",
+"claude_n_zzz-more_20261225b",
+"gemini_n_shops_20261218"
+],
+"dof_captured": 6.0,
+"filled_by": {
+"dof_captured": "gemini_n_shops_20261218",
+"n_cameras": "gemini_n_shops_20261218",
+"rate_hz": "gemini_n_shops_20261218",
+"price_usd": "gemini_n_shops_20261218"
+},
+"n_cameras": 0.0,
+"rate_hz": null,
+"price_usd": 580.0,
+"family": "Koch v1.1",
+"country": "CN",
+"tracking": "6x DYNAMIXEL XL330-M077-T 12-bit contactless magnetic encoders",
+"sensors": "12-bit contactless magnetic encoders",
+"output": "Hugging Face LeRobot dataset",
+"robots": "Koch v1.1 Follower Arm (included)",
+"open_source": true,
+"price_route": "card",
+"price_date": "2026-12-18",
 "notes": "Direct card checkout on WowRobo ($580 twin-arm leader + follower set using 6x XL330-M077-T leader servos and XL430/XL330 follower servos).",
+"maker": "Alexander Koch",
+"seller_role": "reseller",
 "related": [
 {
 "lib": "arms",
@@ -40690,15 +40708,6 @@
 "note": "Koch v1.1 leader uses 6 DYNAMIXEL XL330-M077-T backdrivable servos.",
 "source": "https://huggingface.co/docs/lerobot/koch"
 }
-],
-"field_src": {
-"dof_captured": 0,
-"n_cameras": 0,
-"price_usd": 1
-},
-"drops": [
-"claude_n_zzz-more_20261225b",
-"gemini_n_shops_20261218"
 ],
 "superseded": [
 {
@@ -40717,9 +40726,10 @@
 },
 "tier": "T5",
 "agree": [],
-"level": 0,
+"level": 1,
 "missing": [
-"image"
+"rate",
+"mass"
 ],
 "checked": true,
 "progress": [
@@ -40727,7 +40737,7 @@
 "k": "found",
 "label": "Listed",
 "state": "done",
-"note": "Found on 3 sources."
+"note": "Found on 4 sources."
 },
 {
 "k": "datasheet",
@@ -40738,8 +40748,8 @@
 {
 "k": "specs",
 "label": "Key specs",
-"state": "part",
-"note": "Missing: image."
+"state": "done",
+"note": "Every number needed to plot it is on file."
 },
 {
 "k": "deep",
@@ -40755,7 +40765,6 @@
 }
 ],
 "doubts": [],
-"work_notes": null,
 "fame": 42,
 "co": "Alexander Koch / Jess Moss"
 },
@@ -49615,6 +49624,10 @@
 "price_date": "reviews/20261225_collectors_checked_spotcheck_flags.json"
 },
 "latency_ms": 32.0,
+"clears": [
+"price_converted_eur"
+],
+"settled": true,
 "derived": {
 "usd_per_kg": 4000.0,
 "usd_per_dof": 33.6,

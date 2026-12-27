@@ -2,12 +2,13 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-13 drops · 8 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+14 drops · 9 searchable spaces, 0 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
 | space | status | drops | by | last | pages read | queries | new records | saturated last time |
 |---|---|---|---|---|---|---|---|---|
+| pictures and rate for records with none | searched | 1 | claude (spare compute) | 2026-12-27 | 12 | 0 | 0 | no |
 | pictures | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-25 | 8 | 0 | 0 | no |
 | shops | searched | 2 | claude-subagent (claude-opus-5-6), gemini | 2026-12-25 | 87 | 4 | 23 | no |
 | makers-asia | searched | 4 | claude-subagent (claude-opus-5-6), gemini, library@chatgpt (GPT-6) | 2026-12-25 | 72 | 11 | 24 | no |
@@ -77,6 +78,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | en.nokov.com | 403 | 2026-12-22 | 1 |
 | export.arxiv.org | 429 | 2026-12-25 | 1 |
 | fastumi.com | no connection for the checker, arXiv copy used | 2026-12-23 | 1 |
+| global.agilex.ai | global.agilex.ai: 429 | 2026-12-27 | 1 |
 | globenewswire.com | 403 | 2026-12-25 | 1 |
 | haptx.com | HTTP/2 protocol error on every request | 2026-12-22 | 1 |
 | hiwonder.com | 429 | 2026-12-25 | 1 |
@@ -89,6 +91,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | meta.com | 400 to the reader | 2026-12-22 | 1 |
 | newegg.com | 403 or 429 | 2026-12-22 | 1 |
 | noitom.com | 404, page gone | 2026-12-25 | 1 |
+| openelab.com | openelab.com product page: 429 | 2026-12-27 | 1 |
 | openelab.de | 429 | 2026-12-25 | 1 |
 | optitrack.com | 429 on every specs page | 2026-12-22 | 1 |
 | partabot.com | 429 | 2026-12-25 | 1 |
@@ -105,8 +108,9 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | shi.com | 403 or 429 | 2026-12-22 | 1 |
 | shop-us.vive.com | 429 | 2026-12-22 | 1 |
 | shop.elephantrobotics.com | 429 | 2026-12-25 | 1 |
+| shop.phospho.ai | shop.phospho.ai: does not resolve (shop is robots.phospho.ai) | 2026-12-27 | 1 |
 | shop.stretchsense.com | 429 local_rate_limited | 2026-12-22 | 1 |
-| shop.wowrobo.com | 429 | 2026-12-22 | 1 |
+| shop.wowrobo.com | shop.wowrobo.com product detail pages: 429 | 2026-12-22, 2026-12-27 | 2 |
 | sony.co.uk | 403 | 2026-12-22 | 1 |
 | staples.ca | www.staples.ca: 403 | 2026-12-25 | 1 |
 | store.agibot.com | 429 | 2026-12-25 | 1 |
@@ -130,6 +134,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | – | | | |
 
 ## How far each space went
+
+### pictures and rate for records with none (searched)
+
+- **2026-12-27 · claude (spare compute) · claude_n_spare_20261227_0552**: 12 pages, 0 new records, saturated no. Few records filled: maker sites rate-limited.
 
 ### pictures (searched)
 
