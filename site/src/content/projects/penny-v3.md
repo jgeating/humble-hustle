@@ -59,7 +59,7 @@ v2 stood tall on three corners. v3 set four wheels into cutouts in a flat box, s
 
 ## Steering with your feet
 
-Each foot stood on its own pad with four sensors under it. Lean forward to go forward, put weight on one foot to go sideways, twist your feet to turn. A motion sensor helped keep it steady. v4 still works this way.
+Each foot stood on its own pad with four sensors under it. Lean forward to go forward, put weight on one foot to go sideways, twist your feet to turn. An IMU, a chip that senses turning and acceleration, helped keep it steady. v4 still works this way.
 
 </div>
 <div>

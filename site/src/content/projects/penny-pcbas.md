@@ -4,9 +4,28 @@ title: "Penny electronics"
 
 <link rel="stylesheet" href="/projects/penny.css">
 
-Penny's circuit boards, from the one running the robot today back to the first. The current control board reads the rider's feet, the radio and a motion sensor, and commands all eight motors.
+Penny's circuit boards, from the one running the robot today back to the first. The current control board reads the rider's feet, the radio and an IMU (a chip that senses turning and acceleration), and commands all eight motors.
 
 ## The control board (running on the robot)
+
+**It has been a total success.** The board, called RCB3, is running Penny, and everything on it has worked flawlessly.
+
+<div class="pn-split">
+<div>
+
+<img src="/projects/img/penny-v4-control-board-bare.webp" alt="The finished control board in its black printed tray on a wooden floor: load-cell plugs along the back edge, a large processor in the middle, a purple fuse and a yellow battery plug at the right." width="1653" height="1240">
+
+*The finished board in its printed tray.*
+
+</div>
+<div>
+
+<img src="/projects/img/penny-v4-control-board-photo.webp" alt="The control board bolted inside Penny under its black printed lid, with eight load-cell plugs along the bottom edge and the radio receiver to the right." width="1800" height="1350">
+
+*In place, with its lid on. The eight plugs along the bottom come from the load cells under the rider's feet. The box on the right is the radio receiver.*
+
+</div>
+</div>
 
 Point at or tap a highlighted block to see what it does.
 
@@ -42,7 +61,7 @@ Point at or tap a highlighted block to see what it does.
     <button type="button" data-id="lc">Foot sensor plugs</button>
     <button type="button" data-id="can">Motor data lines</button>
     <button type="button" data-id="esp">Wi-Fi</button>
-    <button type="button" data-id="imu">Motion sensor</button>
+    <button type="button" data-id="imu">IMU</button>
     <button type="button" data-id="batt">Battery and fuse</button>
     <button type="button" data-id="pwr">Power supplies</button>
     <button type="button" data-id="sbus">Radio receiver</button>
@@ -86,7 +105,7 @@ Point at or tap a highlighted block to see what it does.
     lc:    { t: "8× Footpad Load-Cell Ports (LC0–LC7)", r: "J410–J480 · 5-pin JST-GH", d: "One plug for each sensor under the foot pads, four per foot. Each carries power, ground, a cable shield and the two signal wires." },
     can:   { t: "3× CAN-FD Motor Buses", r: "U310–U330 · TCAN1044AV · 1 Mbps", d: "The data lines to the motor controllers. Four motors share the front line and four the back, because one line can't carry all eight fast enough. The third is a spare for the power board." },
     esp:   { t: "ESP32-C6-MINI-1 Telemetry Radio", r: "U621 · Wi-Fi 6 · USART1", d: "Sends live readings to the dashboard over Wi-Fi: foot forces, motor torque and temperature, battery voltage. New firmware can be loaded through it too." },
-    imu:   { t: "LSM6DSV16X 6-Axis IMU", r: "U661 · SPI4", d: "The motion sensor. It measures turning and acceleration, so Penny can hold a direction in remote-control mode. Doing the same while riding is built but switched off." },
+    imu:   { t: "LSM6DSV16X 6-Axis IMU", r: "U661 · SPI4", d: "It measures turning and acceleration, so Penny can hold a direction in remote-control mode. Doing the same while riding is built but switched off." },
     batt:  { t: "Battery Power Input & Fuse", r: "J101 XT30 · F101 3 A / 58 V", d: "Takes 36 to 50.4 V straight from the battery through a replaceable car-type fuse. A diode guards against plugging the battery in backward." },
     pwr:   { t: "Multi-Rail Power Tree", r: "U101 LM5013 · U102 AP63203 · U104 LP5907", d: "Turns battery voltage into 5 V for the radio receiver, 3.3 V for the processor and Wi-Fi, and an extra-quiet 2.5 V for measuring the foot sensors." },
     sbus:  { t: "SBUS RC Receiver Port", r: "J701 · 100 kbaud Inverted UART", d: "Listens to the rider's handheld transmitter: the hold-to-ride switch, the stop switch, the ride mode, and the stick and knobs that set the feel." },
@@ -148,7 +167,7 @@ Today the battery reaches the motors through a hand-wired switch box. This board
 |---|---|---|
 | **1** · 2017–2023 | [v2](/projects/penny/v2/), [v3](/projects/penny/v3/) | An Arduino Due with add-on boards stacked on top. The hand-made wiring kept shaking loose. |
 | **2** · 2024–2025 | early [v4](/projects/penny/hardware/) | One board built around a Teensy 4.1, plus a small board in each corner. It needed a second Teensy to reach all eight motors. |
-| **3** · 2026 | [v4](/projects/penny/hardware/) today | One board does everything: the control board above. |
+| **3** · 2026 | [v4](/projects/penny/hardware/) today | One board does everything: the control board above. It has worked flawlessly. |
 | **4** · in design | v4 next | The power board above. |
 
 ### Generation 1: stacked add-on boards
@@ -158,7 +177,7 @@ v2 and v3 used an Arduino Due with a custom board on top, plus store-bought ampl
 <div class="hh-grid-2">
   <div class="hh-card">
     <img src="/projects/img/pcba-gen1-due-shield.jpg" alt="Routing layout of the Gen 1 Arduino Due Shield V1" loading="lazy" />
-    <p>The custom board's wiring. It held the motion sensor and the motor controller plugs.</p>
+    <p>The custom board's wiring. It held the IMU and the motor controller plugs.</p>
   </div>
   <div class="hh-card">
     <img src="/projects/img/pcba-gen1-loadcell-shield.jpg" alt="Photo of the RobotShop 2-channel load cell amplifier shield with hand-soldered blue wires" loading="lazy" />
