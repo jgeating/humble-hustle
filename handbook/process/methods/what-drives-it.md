@@ -37,8 +37,8 @@ sources:
 | Structures | Movement at the hand, in each direction | Every link, joint, clamp and motor | Ours or bought, and the arm pose and load |
 | Thermal | Temperature rise at the hottest spot | Each step from the winding to the room | Watts, and which step the fan changes |
 | Electrical | Volts lost from supply to the last motor | Each wire run (out and back), plug, motor lead and the path through each motor | The operating point, and each run's own current, which falls joint by joint |
-| Motors | Watts lost at one operating point | Copper, iron, magnets, bearings, drive | Torque and speed |
-| Gears | Lost motion and wind-up at the output | Teeth, bearings, shafts, housing | The load, and play kept apart from flex |
+| Motors | Watts lost at one operating point | Copper, iron, magnets, extra loss in thin strands; bearings, windage and drive listed apart | Torque, speed and winding temperature; anything not worked out is named, never shown as zero |
+| Gears | Lost motion and wind-up at the output | Per stage: tooth play, tooth bending, pins and bearings, carrier, shafts, housing | As an angle at the output; play (there at no load) apart from wind-up (at a stated torque) |
 | Aero | Power to fly at one condition | Lift, body and wing drag, flapping, drive losses | Speed and weight |
 | CAD | Mass | Every part, screws included | Ours or bought |
 
