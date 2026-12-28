@@ -62,11 +62,11 @@ export function chain(h, X) {
   }
   const moved = (s, p) => add(s.t, cross(s.r, add(p, s.o, -1)));
 
-  // The whole answer for one case. on(bar): counted or not. -> the tool's shift and turn, and every bar's part of it.
+  // The whole answer for one case. on(bar): counted or not, or how much of it: 0.5 is a part made twice as stiff, 0 one made rigid. -> the tool's shift and turn, and every bar's part of it.
   function solve(c, { on = () => true, est = 'likely' } = {}) {
     const s = loads(c), tip = s.O[nb - 1], bars = {}; let t = [0, 0, 0], r = [0, 0, 0];
-    for (const b of h.bars) { if (b.joint === undefined && !X[b.id]) continue; const st = step(b, s, est), u = moved(st, tip); bars[b.id] = { ...st, tip: u }; if (on(b)) { t = add(t, u); r = add(r, st.r); } }
-    const v = c.read === 'turn' ? r : t, d = c.about && c.read === 'turn' ? unit(c.about) : unit(v), of = (b) => dot(c.read === 'turn' ? bars[b.id].r : bars[b.id].tip, d);
+    for (const b of h.bars) { if (b.joint === undefined && !X[b.id]) continue; const st = step(b, s, est), u = moved(st, tip); bars[b.id] = { ...st, tip: u }; const k = +on(b); if (k) { t = add(t, u, k); r = add(r, st.r, k); } }
+    const v = c.read === 'turn' ? r : t, d = c.about && c.read === 'turn' ? unit(c.about) : unit(v), of = (b) => dot(c.read === 'turn' ? bars[b.id].r : bars[b.id].tip, d) * (+on(b) || 1);
     return { ...s, bars, t, r, dir: d, total: c.about && c.read === 'turn' ? Math.abs(dot(v, d)) : norm(v), share: Object.fromEntries(h.bars.filter((b) => bars[b.id]).map((b) => [b.id, of(b)])) };
   }
 
@@ -81,7 +81,7 @@ export function chain(h, X) {
   // Everything that moves body i as one piece: the bars before it, seen from the room. -> { t, r } about the origin
   function carried(res, i, on) {
     let t = [0, 0, 0], r = [0, 0, 0];
-    for (const b of h.bars) { const st = res.bars[b.id]; if (!st || !on(b) || st.after >= i) continue; t = add(t, add(st.t, cross(st.r, st.o), -1)); r = add(r, st.r); }
+    for (const b of h.bars) { const st = res.bars[b.id]; const k = st && +on(b); if (!k || st.after >= i) continue; t = add(t, add(st.t, cross(st.r, st.o), -1), k); r = add(r, st.r, k); }
     return { t, r };
   }
   return { pose, loads, solve, play, carried, local, at };

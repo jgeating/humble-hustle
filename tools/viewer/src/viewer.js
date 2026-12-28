@@ -446,10 +446,12 @@ export function createViewer(host, opts = {}) {
     basis(new V3().crossVectors(up, back), up, back); place();
   }
   // fit everything shown, or only some parts (numbers or patterns)
-  function fitBox(only) {
+  // and: a box in model coordinates that has to be in the picture too (where something will be a moment later)
+  const boxOf = (only) => { const some = new Set(match(only)), b = new THREE.Box3(); root.updateMatrixWorld(true); for (const it of items) if (some.has(it.k)) b.expandByObject(it.mesh); return b; };
+  function fitBox(only, and) {
     const some = only ? new Set(match(only)) : null; root.updateMatrixWorld(true);
     box.makeEmpty(); for (const it of items) if (it.holder.visible && (some ? some.has(it.k) : !it.out)) box.expandByObject(it.mesh);
-    if (box.isEmpty()) box.setFromObject(root);
+    if (and && !and.isEmpty()) box.union(and); if (box.isEmpty()) box.setFromObject(root);
     if (box.isEmpty()) box.set(new V3(-50, -50, -50), new V3(50, 50, 50));
     cam.target.copy(box.getCenter(new V3()));     // cam.C and cam.R stay the whole model's: they set the clip planes
     // the box's corners as seen from this direction: fit their spread across and up the screen, with a margin
@@ -561,7 +563,7 @@ export function createViewer(host, opts = {}) {
     }
   }
   const posed = () => bodies.some((b) => b.joint && b.q !== (b.joint.home ?? 0));
-  const nudged = () => bodies.some((b) => b.N);
+  const nudged = () => bodies.some((b) => b.N) || items.some((it) => it.N);
   function setJoint(name, q) {
     const b = typeof name === 'number' ? bodies.filter((x) => x.joint)[name] : bodies.find((x) => x.n === name || x.joint?.n === name);
     if (!b?.joint) return false;
@@ -611,6 +613,12 @@ export function createViewer(host, opts = {}) {
     for (const it of items) { it.vc = now.get(it.k) || ''; it.noLine = !!(it.vc && bare.has(it.k)); if (it.vc && !it.vcM) it.vcM = std({ color: it.vc, metalness: 0.05, roughness: 0.6 }); }
     tint(); apply();
   }
+  // {part number: Matrix4}: single parts moved a little, in model coordinates at the pose of the file, along with their body.
+  // Replaces what was set; null: none. For showing how a few parts go together (modules/works.js)
+  function setPartNudge(map) {
+    const far = nudged(), was = moving; for (const it of items) it.N = map?.[it.k] || null;
+    moving = true; try { apply(); if (far !== nudged()) place(); else emit('change'); } finally { moving = was; }
+  }
   // {body name: Matrix4 or 16 numbers row by row}: moved a little more, in model coordinates at the pose of the file, after the
   // joint and before the bodies that hang from it (they come along). Replaces what was set; null: none.
   function setBodyNudge(map) {
@@ -631,12 +639,12 @@ export function createViewer(host, opts = {}) {
   }
   function clearLayers() { for (const o of [...layers.keys()]) { const { body, holder } = layers.get(o); holder.remove(o); if (body) layerRoot.remove(holder); layers.delete(o); } dirty = true; }
   // back to the model's own look: no colours, movements or layers of a module
-  function clearModuleLook(draw = true) { clearLayers(); reach = 0; if (!draw) return; for (const b of bodies) b.N = null; for (const it of items) it.vc = ''; tint(); poseBodies(); apply(); place(); }
+  function clearModuleLook(draw = true) { clearLayers(); reach = 0; if (!draw) return; for (const b of bodies) b.N = null; for (const it of items) { it.vc = ''; it.N = null; } tint(); poseBodies(); apply(); place(); }
   // draw something without a module's colours, movements and layers, then put them back (the pictures in menus)
   function plainly(fn) {
-    const c = items.map((it) => it.vc), n = bodies.map((b) => b.N), vis = [...layers.keys()].map((o) => [o, o.visible]);
-    for (const it of items) it.vc = ''; for (const b of bodies) b.N = null; for (const [o] of vis) o.visible = false; tint(); poseBodies();
-    try { return fn(); } finally { items.forEach((it, i) => { it.vc = c[i]; }); bodies.forEach((b, i) => { b.N = n[i]; }); for (const [o, x] of vis) o.visible = x; tint(); poseBodies(); apply(); }
+    const c = items.map((it) => it.vc), n = bodies.map((b) => b.N), own = items.map((it) => it.N), vis = [...layers.keys()].map((o) => [o, o.visible]);
+    for (const it of items) { it.vc = ''; it.N = null; } for (const b of bodies) b.N = null; for (const [o] of vis) o.visible = false; tint(); poseBodies();
+    try { return fn(); } finally { items.forEach((it, i) => { it.vc = c[i]; it.N = own[i]; }); bodies.forEach((b, i) => { b.N = n[i]; }); for (const [o, x] of vis) o.visible = x; tint(); poseBodies(); apply(); }
   }
   // fn(seconds since the last one) on every frame of the screen; the view is drawn again when it returns true
   const ticks = new Set(); let tickAt = 0, tickRaf = 0;
@@ -704,7 +712,7 @@ export function createViewer(host, opts = {}) {
     const cutting = S.axis !== 'off';
     if (S.under && items.every((it) => it.on)) { S.under = false; emit('side', 'empty'); }      // nothing hidden is left to look at
     for (const it of items) {
-      explodeOffset(it, S.explode, it.off); it.holder.matrix.makeTranslation(it.off.x, it.off.y, it.off.z); if (it.body) it.holder.matrix.premultiply(it.body.M);
+      explodeOffset(it, S.explode, it.off); it.holder.matrix.makeTranslation(it.off.x, it.off.y, it.off.z); if (it.N) it.holder.matrix.premultiply(it.N); if (it.body) it.holder.matrix.premultiply(it.body.M);
       it.holder.matrixWorldNeedsUpdate = true; it.holder.visible = shown(it);
       const G = it.gh && !it.vg ? glass(it.gh) : null;
       it.mesh.material = it.vg ? ghostMat(it) : G ? G.face : it.see ? seeMat(it) : it.vc ? it.vcM : resultOn(it) ? resMat(limitOf(it)) : it.mat;
@@ -1108,7 +1116,7 @@ export function createViewer(host, opts = {}) {
     THREE, renderer, scene, canvas, host, get camera() { return camera; }, get model() { return model; }, get items() { return items; },
     state: S, cam, clip, cutLines, cutFaint, get cutRange() { return cutRange; }, edgeMat,
     load(m, o = {}) { build(m, !!o.keepView); },
-    view, fit: fitBox, snap, turn, restPivot, roll, pan, zoom, faceCut, section, preset, place, tint,
+    view, fit: fitBox, boxOf, snap, turn, restPivot, roll, pan, zoom, faceCut, section, preset, place, tint,
     get beforeCut() { return beforeCut; }, set beforeCut(b) { beforeCut = b; },
     setExplode(f) { S.explode = +f || 0; apply(); place(); },
     setEdges(on) { S.edges = !!on; apply(); },
@@ -1125,7 +1133,7 @@ export function createViewer(host, opts = {}) {
     get hovered() { return hov; },
     get bodies() { return bodies; },
     get joints() { return bodies.filter((b) => b.joint).map((b) => ({ n: b.joint.n || b.n, body: b.n, q: b.q, lo: b.joint.lo ?? -180, hi: b.joint.hi ?? 180, home: b.joint.home ?? 0, type: b.joint.type || 'turn' })); },
-    match, pathOf, focus, ghost, unghost, setPartColor, setBodyNudge, addLayer, clearModuleLook, plainly, onFrame, setInset, setReach, get inset() { return { ...inset }; }, get layers() { return [...layers.keys()]; }, standard: std, lookFrom, freeSize, spanNow, frameAt,
+    match, pathOf, focus, ghost, unghost, setPartColor, setBodyNudge, setPartNudge, addLayer, clearModuleLook, plainly, onFrame, setInset, setReach, get inset() { return { ...inset }; }, get layers() { return [...layers.keys()]; }, standard: std, lookFrom, freeSize, spanNow, frameAt,
     setPose, setMoment, get moving() { return moving; },
     setJoint, resetPose() { for (const b of bodies) if (b.joint) b.q = b.joint.home ?? 0; poseBodies(); apply(); place(); emit('pose', null); },
     zoomBox(on = true) { boxArmed = !!on; host.classList.toggle('cv-boxing', boxArmed); },

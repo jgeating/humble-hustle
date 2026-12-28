@@ -31,7 +31,7 @@ CARE = ("Figures come from makers' data sheets and shops and can be wrong or out
 SKIP = {"flags", "drops", "field_src", "field_src_null", "work_notes", "filled_by", "superseded", "supersedes", "clears", "clears_extra", "settled", "corrects", "agree", "missing", "level",
         "progress", "images", "photos", "image", "image_url", "image_local", "image_kind", "tier", "lineage", "lineage_group", "links", "co", "fame", "ids", "price_alt", "est", "km_ways", "km_check", "fw", "maker",
         "vendor_id", "seller_role", "price_breaks", "motor_ref", "tq_ref", "compared", "related", "class_basis", "calc", "section", "rank", "buy_quote", "drawing", "drawings", "thumb", "watch", "cc",
-        "phone", "email", "contact", "contacts", "people", "R_basis_how", "sources", "doubts", "notes", "derived", "specs_extra", "ts_curve", "pq_curve", "checked", "from_actuators"}
+        "phone", "email", "contact", "contacts", "people", "R_basis_how", "sources", "doubts", "notes", "derived", "specs_extra", "ts_curve", "pq_curve", "checked", "from_actuators", "risk_why", "made_cc"}
 NOT_CALC = {"T_est", "T_cmp", "T_per_usd", "T_per_kg", "n_fields", "in_focus", "sourceability", "Km_how", "J_how", "class", "stages_by", "enc2", "driver", "hollow", "bore_any_mm", "km_agree", "km_off", "n_curves", "Km_test_how", "Km_from", "J_bad", "fw"}
 # the numbers we work out: what each one is and its unit, as the pages say it (<library>:<name> where libraries differ)
 KM, TD = "N·m/√W", "N·m/kg"
@@ -47,7 +47,8 @@ CALC = {
     "nut_compactness": ("Nut diameter over screw diameter", ""), "ca_per_nut_kg": ("Dynamic load per kg of nut", "kN/kg"), "c0a_per_nut_kg": ("Static load per kg of nut", "kN/kg"), "usd_per_kN_Ca": ("Price per dynamic load", "USD/kN"),
     "Tpk_per_kg": ("Peak torque per kg", TD), "Trated_per_kg": ("Rated torque per kg", TD), "T_motor_side_Nm": ("Peak torque at the motor, before the gear", "N·m"), "stages": ("Gear stages", ""),
     "J_motor": ("Inertia at the motor", "kg·m²"), "J_at_out": ("Inertia at the output", "kg·m²"), "Km_motor_side": ("Motor constant of the motor", KM), "Km_out": ("Motor constant at the output", KM), "W_at_rated": ("Copper loss at rated torque", "W"),
-    "Km_per_kg": ("Motor constant per kg", KM + "/kg"), "KmJ": ("Motor constant squared over inertia: how fast it can accelerate for its heat", "1/s"),
+    "Km_per_kg": ("Motor constant per kg", KM + "/kg"), "risk": ("Supply chain risk for a US buyer, 0 to 100, our judgement", ""),
+    "KmJ": ("Motor constant squared over inertia: how fast it can accelerate for its heat", "1/s"),
     "FoM1": ("Thermal score: motor constant / (radius × √mass)", ""), "FoM2": ("Dynamic score: motor constant / inertia, at the output", ""), "FoM3": ("Both scores multiplied", ""),
     "volume_L": ("Build volume", "L"), "longest_mm": ("Longest part side", "mm"), "volume_to_machine": ("Build volume over machine volume", ""), "usd_per_L": ("Price per litre of build volume", "USD/L"), "volume_per_kg": ("Build volume per kg of machine", "L/kg"),
     "Nm_per_kg": ("Peak torque per kg", TD), "Km": ("Motor constant at the wheel", KM), "heat_10Nm_W": ("Heat to hold 10 N·m", "W"), "push_N": ("Peak push at the ground", "N"), "Km_test": ("Torque per √watt lost, from a test", KM),

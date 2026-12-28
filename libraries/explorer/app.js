@@ -121,7 +121,7 @@ const TRI = { yes: true, no: false, unk: null };
 const ROWS = new Map();
 function rows(skip) {
   const v = V[S.tab], { xk, yk } = axes(), h = HIDE[S.tab];
-  const key = [S.tab, skip, v.q, [...v.types].join("|"), v.minSrc, v.focus, v.hasKm, v.drv, v.fw, v.hol, v.enc, v.cad, S.useEst, xk, yk, JSON.stringify(v.rng), JSON.stringify(v.lim),
+  const key = [S.tab, skip, v.q, [...v.types].join("|"), v.minSrc, v.focus, v.hasKm, v.drv, v.fw, v.risk, v.hol, v.enc, v.cad, S.useEst, xk, yk, JSON.stringify(v.rng), JSON.stringify(v.lim),
     Object.entries(h).map(([k, s]) => k + ":" + [...s].join("|")).join("/"), T().data().length].join("¦");
   let out = ROWS.get(key);
   if (!out) { if (ROWS.size > 40) ROWS.clear(); ROWS.set(key, (out = rowsNow(skip))); }
@@ -131,15 +131,18 @@ function rowsNow(skip) {
   const v = V[S.tab], t = T(), F = t.F, q = v.q.trim().toLowerCase(), { xk, yk } = axes();
   const ranged = (r) => [xk, yk].every((k) => !v.rng[k] || inRange(F[k][2](r), v.rng[k]));
   return t.data().filter((r) => { const d = r.derived, ty = t.type.key(r);
-    return !hiddenOut(r, skip) && ranged(r) && (!LIM || LIM.pass(v.lim, r, (o, k) => F[k][2](o))) && (!q || `${r.vendor} ${r.name} ${r.vendor_local || ""} ${r.series || ""}`.toLowerCase().includes(q))
+    return !hiddenOut(r, skip) && ranged(r) && (!LIM || LIM.pass(v.lim, r, (o, k) => F[k][2](o), (o, k) => CATF[k][1](o))) && (!q || `${r.vendor} ${r.name} ${r.vendor_local || ""} ${r.series || ""}`.toLowerCase().includes(q))
       && (v.types.has(ty) || !t.type.all.includes(ty)) && d.sourceability >= v.minSrc && (!v.focus || d.in_focus)
       && (!v.hasKm || F[t.kmKey][2](r) != null)
-      && (v.drv === "any" || TRI[v.drv] === (d.driver ?? null)) && (v.fw === "any" || !isAct(r) || (v.fw === "unk" ? d.driver === true && d.fw == null : TRI[v.fw] === (d.fw ?? null))) && (v.hol === "any" || TRI[v.hol] === (d.hollow ?? null)) && (v.cad === "any" || (v.cad === "file" ? d.cad === "open" || d.cad === "ask" : v.cad === "some" ? !!d.cad : d.cad === v.cad))
+      && (v.drv === "any" || TRI[v.drv] === (d.driver ?? null)) && (v.fw === "any" || !isAct(r) || (v.fw === "unk" ? d.driver === true && d.fw == null : TRI[v.fw] === (d.fw ?? null))) && (v.risk === "any" || !isAct(r) || (riskOf(r) || [])[0] === v.risk || (v.risk === "lowmed" && d.risk != null && riskOf(r)[0] !== "high")) && (v.hol === "any" || TRI[v.hol] === (d.hollow ?? null)) && (v.cad === "any" || (v.cad === "file" ? d.cad === "open" || d.cad === "ask" : v.cad === "some" ? !!d.cad : d.cad === v.cad))
       && (!isAct(r) || v.enc === "any" || TRI[v.enc] === (d.enc2 ?? null)); });
 }
 
 // ---------- colour ----------
 const PAL = ["--c-qdd", "--c-cyc", "--c-sw", "--c-high", "--c-dd", "--bad", "--good", "--warn", "--accent"], palMap = {};
+// the commonest countries take the palette's colours first, so two big ones never share a colour
+function madePal(r) { if (!palMap._made) { palMap._made = 1; const n = {}; T().data().forEach((x) => x.made_in && (n[madeKey(x)] = (n[madeKey(x)] || 0) + 1)); let i = 0;
+  Object.keys(n).sort((a, b) => n[b] - n[a]).forEach((k) => (palMap["m:" + k] = PAL[i++ % PAL.length])); } return pal("m:" + madeKey(r)); }
 function pal(k) { k = k || "?"; if (!(k in palMap)) palMap[k] = PAL[Object.keys(palMap).length % PAL.length]; return cssv(palMap[k]); }
 function catOf(r) { // [legend label, colour], same categories on both tabs where they exist
   const c = V[S.tab].color, t = TAB[tabOf(r)], d = r.derived;
@@ -150,10 +153,11 @@ function catOf(r) { // [legend label, colour], same categories on both tabs wher
   if (c === "enc") { const x = encOf(r); return [x[0], cssv(x[1] ? "--" + x[1] : "--none")]; }
   if (c === "drv") { const x = drvOf(r); return [x[0], cssv(x[1] ? "--" + x[1] : "--none")]; }
   if (c === "fw") { const x = fwOf(r); return [x[0], cssv(x[1] ? "--" + x[1] : d.driver ? "--none" : "--line")]; }
+  if (c === "risk") { const x = riskOf(r); return x ? [x[1] + " risk", cssv("--" + x[2])] : ["Not scored", cssv("--none")]; }
   if (c === "tier") { const [l, col] = t.evidence(r); return [l, cssv(col)]; }
-  if (c === "made") return r.made_in ? [madeKey(r), pal("m:" + madeKey(r))] : ["Unknown", cssv("--none")];
+  if (c === "made") return r.made_in ? [madeKey(r), madePal(r)] : ["Not stated", cssv("--none")];
   if (c === "clone") { const g = t.clone(r); return g ? [g[0], pal(g[1])] : [S.tab === "motors" ? "?" : "No known twin", cssv("--line")]; }
-  return [r.country || "?", pal(r.country)];
+  return brandCC(r) ? [ccName(brandCC(r)), pal(brandCC(r))] : ["Not stated", cssv("--none")];
 }
 const colorOf = (r) => { const c = V[S.tab].color; return c.startsWith("n:") ? csColor(S.cs, FT()[c.slice(2)][2](r)) || cssv("--none") : catOf(r)[1]; };
 function legendHTML(rs) {
@@ -323,6 +327,7 @@ function cellHTML(r, k) {
   if (k === "drv") { const x = drvOf(r); return `<td title="${x[2]}"><span class="pill ${x[1]}">${x[0] === "Driver" ? "✓" : x[0] === "No driver" ? "—" : "?"}</span></td>`; }
   if (k === "fw") { const x = fwOf(r); return `<td title="${esc(x[2])}">${r.derived.driver ? `<span class="pill ${x[1]}">${r.derived.fw ? "✓" : r.derived.fw === false ? "—" : "?"}</span>` : ""}</td>`; }
   if (k === "src") { const s = r.derived.sourceability; return `<td title="${BUY_TIP[s]}"><span class="pill ${BUY_CLS[s]}">${BUY[s]}</span></td>`; }
+  if (k === "risk") { const x = riskOf(r); return `<td class="n" title="Supply chain risk, 0 to 100: open the record for what it adds up">${x ? `<span class="pill ${x[2]}">${r.derived.risk}</span>` : "—"}</td>`; }
   const v = colVal(r, k);
   if (isNumCol(k)) { const e = isEst(r, k); return `<td class="n${e ? " est" : ""}"${e ? ` title="${esc(r.est[k].how)}"` : ""}>${v == null ? "—" : (e ? "≈" : "") + fmt(v)}</td>`; }
   return `<td>${esc(v ?? "—")}</td>`;
@@ -351,7 +356,7 @@ function table(rs) {
   fitTable(tb, pane, { drop: TDROP.map((k) => cols.indexOf(k)).filter((i) => i >= 0), keep: (i) => S.sort && S.sort[0] === cols[i] });
 }
 // least useful first when the pane is too narrow for all of them
-const TDROP = ["n_fields", "made", "hol", "enc", "drv", "KmJ", "FoM1", "usd_per_Nm", "Km_per_kg", "Tpk_per_kg", "L_mm", "T_rated_Nm", "src", "Km_out", "OD_mm", "ratio", "type", "T_peak_Nm", "Km", "img", "mass_g"];
+const TDROP = ["n_fields", "made", "risk", "hol", "enc", "drv", "KmJ", "FoM1", "usd_per_Nm", "Km_per_kg", "Tpk_per_kg", "L_mm", "T_rated_Nm", "src", "Km_out", "OD_mm", "ratio", "type", "T_peak_Nm", "Km", "img", "mass_g"];
 const rowsHTML = (a, b) => S.tbl.data.slice(a, b).map((r) => `<tr data-id="${esc(r.id)}"${S.sel && S.sel.id === r.id ? ' class="sel"' : ""}>${S.tbl.cols.map((k) => cellHTML(r, k)).join("")}</tr>`).join("");
 function moreRows() { // append the next chunk while the last rendered row is within a screen of the bottom
   const pane = $("tablepane"), t = S.tbl; if (!t || !pane) return;

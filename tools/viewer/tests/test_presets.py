@@ -80,3 +80,13 @@ def test_a_page_carries_the_files_a_study_names(tmp_path):
         (tmp_path / b).write_bytes((ex / a).read_bytes())
     make(tmp_path / "out", [tmp_path / "arm.cvz"], "Arm")
     assert {"arm-stress-mesh.cvs", "arm-heat-cells-m.cvs", "arm-heat-cells-cut.cvs"} <= {f.name for f in (tmp_path / "out").iterdir()}
+
+
+def test_mechanisms_are_checked():
+    step = {"say": "It goes on.", "parts": ["Cable clamps/*"], "move": {"by": [1, 0, 0]}}
+    head = presets.decode(DEMO.read_bytes())["head"]
+    assert presets.check_mechanisms([{"id": "a", "n": "A", "steps": [step]}], head) == []
+    assert "matches nothing" in presets.check_mechanisms([{"id": "a", "n": "A", "steps": [{**step, "parts": "Nope/*"}]}], head)[0]
+    for bad in ({"parts": []}, {"move": {}}, {"move": {"turn": [0, 0, 1, 90]}}, {"press": {"by": [0, 0]}}):
+        with pytest.raises(ValueError):
+            presets.check_mechanisms([{"id": "a", "n": "A", "steps": [{**step, **bad}]}], head)

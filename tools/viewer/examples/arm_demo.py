@@ -213,7 +213,9 @@ def demo_stress():
     from cadview.cvs import Study
     m = Study("structures-mesh", title="Example arm", solved=s["solved"]); m["meshes"] = [{"n": "tube", "P": m.put(np.asarray(tube["P"], "f4"), "f4"), "E": m.put(np.unique(np.sort(np.concatenate([tube["T"][:, :2], tube["T"][:, 1:]]), 1), axis=0), "u4")}, {"n": "plate", "P": m.put(np.asarray(P, "f4"), "f4"), "E": m.put(e, "u4")}]; m.save(HERE / "arm-stress-mesh.cvs"); s["meshFile"] = "arm-stress-mesh.cvs"
     beam["meshIs"] = "solver"; tube["meshSay"] = "1,000 elements, 2 to 9 mm."
-    s["cases"].append({"id": "bone", "n": "Twist about the arm", "say": "5 N·m along the arm turns the tool", "tip": [0, 0, 0, 5000, 0, 0], "read": "turn", "about": [1, 0, 0], "look": [0.8, -1, 0.35]}); s["need"] = {"down": 0.5}
+    s["sections"] = [{"id": "foot", "n": "Base"}, {"id": "arm", "n": "Upper arm"}, {"id": "elbow", "n": "Elbow"}, {"id": "fore", "n": "Forearm"}]
+    for b in s["bars"]: b["section"] = ["foot", "elbow"][b["joint"]] if "joint" in b else ["foot", "arm", "fore"][b["body"]]
+    s["cases"].append({"id": "bone", "n": "Twist about the arm", "say": "5 N·m along the arm turns the tool", "tip": [0, 0, 0, 5000, 0, 0], "read": "turn", "about": [1, 0, 0], "look": [0.8, -1, 0.35]})
     stop = lambda i, n, j, at, on, d, F, parts, st, **k: dict(id=i, n=n, joint=j, at=at, on=on, dir=d, force_N=F, torque_Nmm=F * 40, parts=parts, stress=st, **{"from": "three times the motor's peak"}, **k)
     s["stops"] = [stop("sh-a", "Shoulder stop, one end", 0, [40, 0, 80], "Base", [0, 1, 0], 2000, ["Structure/Base/*"], [dict(part="Foot", mpa=20, limit=32, version="example"), dict(part="Foot", mpa=12, limit=32, version="next")]),
                   stop("sh-b", "Shoulder stop, other end", 0, [-40, 0, 80], "Base", [0, -1, 0], 2000, ["Structure/Base/*"], [dict(part="Foot", mpa=20, limit=32, version="example")]),
@@ -222,9 +224,16 @@ def demo_stress():
     return add_skins(s, [tube, beam, plate], open_on="down", margin=1.25)
 
 
+# how two small things go together (MODULES.md, "How it works")
+mechanisms = [{"id": "grip", "n": "Cable grip", "kind": "clamp", "at": "Upper arm", "say": "A block slides along the arm onto the cable and stays there.", "from": [0.5, -1, 0.6], "with": ["Cables/Upper arm/*: cable"], "glass": ["Structure/Upper arm/*"], "cut": {"normal": [0, 1, 0], "at": 0}, 
+    "steps": [{"n": "first grip", "say": "The first grip slides on.", "parts": ["Cable clamps/Upper arm/* <1>"], "move": {"by": [30, 0, 0]}},
+    {"n": "second grip", "say": "The second goes on from the far side, with a quarter turn.", "parts": ["Cable clamps/Upper arm/* <2>"], "move": {"by": [-30, 0, 0], "turn": [1, 0, 0, 90], "about": [225, 0, 125]}},
+    {"n": "first grip", "say": "Push the first one to check that it holds.", "parts": ["Cable clamps/Upper arm/* <1>"], "press": {"by": [4, 0, 0]}}]}, {"id": "plug", "n": "Motor plug", "kind": "connector", "with": ["Cables/Upper arm/*: motor power"], 
+    "steps": [{"n": "plug", "say": "The plug goes in.", "parts": ["Cables/Upper arm/*: plug power"], "move": {"by": [0, 20, 0]}}]}]
+
 if __name__ == "__main__":
     cadview.save(items, HERE / "arm-demo.cvz", title="Example arm", detail="coarse", bodies=bodies, motions=motions, faces=True)
-    write(HERE / "arm-demo.presets.json", presets, HERE / "arm-demo.cvz", wiring={"runs": [{"n": "Arm cable", "parts": ["Cables/*: cable"]}, {"n": "Power to the motors", "parts": ["Cables/*power*"]}]})
+    write(HERE / "arm-demo.presets.json", presets, HERE / "arm-demo.cvz", wiring={"runs": [{"n": "Arm cable", "parts": ["Cables/*: cable"]}, {"n": "Power to the motors", "parts": ["Cables/*power*"]}]}, mechanisms=mechanisms)
     demo_structures().save(HERE / "arm-demo.structures.cvs"); demo_stress().save(HERE / "arm-demo.stress.cvs")
     (HERE / "arm-stress.json").write_text(json.dumps({"models": [{"id": "arm", "title": "Example arm", "versions": [{"v": 1, "file": "arm-demo.cvz", "studies": {"structures": "arm-demo.stress.cvs"}}]}]}, indent=1) + "\n")
     thermal_example().save(HERE / "arm-demo.thermals.cvs"); demo_heat().save(HERE / "arm-heat.thermals.cvs")

@@ -50,7 +50,7 @@ Pick a view, then point at or tap a number.
 </div>
 <div class="pn-stage" data-stage="top" hidden><img src="/projects/img/penny-v4-render-top.webp" alt="Penny from above with its foot pads and tower covers off, rendered from the CAD model" loading="lazy">
 <button type="button" class="pn-pin" style="left:50%;top:17%" data-t="Battery" data-img="/projects/img/part-battery.jpg" data-d="24 lithium-ion cells, 10 Ah: 50.4 V full, 36 V empty. It sits in a printed box under this plate, at the front. Penny’s own pack is wrapped in green and shown further down. Photo: Bicycle Motor Works.">1</button>
-<button type="button" class="pn-pin" style="left:50%;top:84%" data-t="Control board" data-img="/projects/img/part-control-board.jpg" data-d="Reads your feet, the radio and the motion sensor, and commands all eight motors. The Electronics tab takes it apart.">2</button>
+<button type="button" class="pn-pin" style="left:50%;top:84%" data-t="Control board" data-img="/projects/img/part-control-board.jpg" data-d="Reads your feet, the radio and the IMU (a chip that senses turning and acceleration), and commands all eight motors. The Electronics tab takes it apart.">2</button>
 <button type="button" class="pn-pin" style="left:17.5%;top:17.5%" data-t="Wheel module" data-img="/projects/img/part-wheel-module.jpg" data-d="One of four, 450 mm apart. All four are the same design.">3</button>
 <button type="button" class="pn-pin" style="left:18%;top:41.5%" data-t="Aluminum frame" data-img="/projects/img/part-frame.jpg" data-d="625 mm (24.6 in) square. Material is cut away between the corners to save weight.">4</button>
 <button type="button" class="pn-pin" style="left:50%;top:54%" data-t="Emergency stop and power board" data-img="/projects/img/part-power-board.jpg" data-d="Designed, not built yet. The red stop button will sit on top of a new power board, which feeds all eight motors and soaks up braking energy. Today a hand-wired switch box does that switching.">5</button>
@@ -123,7 +123,7 @@ These come from the CAD model, which is a step ahead of the robot. It shows the 
   <source src="/projects/vid/penny-v4-apart-control_board.mp4" type="video/mp4" />
 </video>
 
-**Control board** Reads the eight load cells, the radio and the motion sensor, and commands all eight motors, 500 times a second.
+**Control board** Reads the eight load cells, the radio and the IMU (a chip that senses turning and acceleration), and commands all eight motors, 500 times a second. It has worked flawlessly.
 
 </div>
 <div class="pn-card">
@@ -156,6 +156,13 @@ These come from the CAD model, which is a step ahead of the robot. It shows the 
 </div>
 
 <div class="pn-cards pn-shots">
+<div class="pn-card">
+
+![The control board bolted inside Penny under its black printed lid, wired to the load cells and the radio receiver.](/projects/img/penny-v4-control-board-card.webp)
+
+**Control board, in place** A photo of the real one, under its printed lid. [More about it](/projects/penny/pcbas/).
+
+</div>
 <div class="pn-card">
 
 ![Penny with its plywood foot pads and handles on.](/projects/img/penny-v4-render-hero.jpg)

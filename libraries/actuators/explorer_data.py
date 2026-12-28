@@ -21,7 +21,7 @@ import reader
 SHARD = 64
 LATE = ("price_orig", "price_currency_orig", "Kt_basis", "R_basis", "R_basis_how", "I_basis", "km_ways", "ts_curve", "qty", "comm", "ip_rating")   # shown only in an open record, both lists
 DETAIL = LATE + ("specs_extra", "sources", "lineage", "links", "maker", "doubts", "notes", "price_breaks", "motor_ref", "integration",
-          "class_basis", "efficiency_cond", "T_backdrive_cond", "backdrivable_cond", "progress", "photos", "fw")
+          "class_basis", "efficiency_cond", "T_backdrive_cond", "backdrivable_cond", "progress", "photos", "fw", "risk_why")
 UNUSED = ("flags", "compared", "clears", "clears_extra", "settled", "field_src", "filled_by", "drops", "agree", "images", "price_date", "price_alt", "work_notes", "vendor_id",
           "seller_role", "temp_ambient_min_C", "image_kind", "image_local", "from_actuators", "superseded", "supersedes")  # the viewer never reads these; in data/ only
 UNUSED_DERIVED = ("Trated_per_kg", "J_how", "Km_how", "FoM3")   # how Km was worked out is told in the progress chain
@@ -63,7 +63,7 @@ def own_motor(r, k):
     return r.get("Km") if k == "Km" else (r.get("derived") or {}).get(k)
 
 
-PER_MAKER = ("co", "fame", "country", "made_in", "vendor_local")
+PER_MAKER = ("co", "fame", "country", "made_in", "made_cc", "vendor_local")
 
 
 def share_makers(slim):

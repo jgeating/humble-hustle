@@ -47,10 +47,13 @@ export function mountModules({ v, view, host, el, btn, source, sync, quietly, sa
   }
   const of = (study) => study?.header.of && source().files.record;
   const dark = () => getComputedStyle(host).colorScheme === 'dark';
+  // What a mode changes later on, on a click, is its own too: it stays out of the address, or a reload would take it for the reader's
+  const LOOK = ['hide', 'see', 'gh', 'pose', 's', 'x'];
+  function byMode(fn) { const a = v.getState(); try { return quietly(fn); } finally { const b = v.getState(); mine = [...new Set([...mine, ...LOOK.filter((k) => JSON.stringify(a[k] || null) !== JSON.stringify(b[k] || null))])]; } }
   function context(m) {
     const keep = (off) => { const out = () => { offs.delete(out); off(); }; offs.add(out); return out; };
     return {
-      v, el, btn, panel: body, config: source().config[m.id] || null, configOf: (id) => source().config[id] || null, study: getStudy, quietly, say, sync,
+      v, el, btn, panel: body, config: source().config[m.id] || null, configOf: (id) => source().config[id] || null, study: getStudy, quietly: byMode, say, sync,
       theme: () => (dark() ? 'dark' : 'light'), onTheme: (fn) => keep(v.on('theme', fn)), on: (ev, fn) => keep(v.on(ev, fn)),
       // the same as v's, taken out by themselves when the module closes
       addLayer: (o, opt) => keep(v.addLayer(o, opt)), onFrame: (fn) => keep(v.onFrame(fn)),
@@ -68,8 +71,8 @@ export function mountModules({ v, view, host, el, btn, source, sync, quietly, sa
   function provenance(h) {
     foot.textContent = ''; if (!h) return; const s = h.solved || {}, all = changedParts(h), same = s.same && all?.some((k) => fits(s.same.parts, k)) ? s.same : null, moved = same ? all.filter((k) => !fits(s.same.parts, k)) : all, n = moved?.length, short = (k) => k.split('/').pop(), other = n ? `Solved on an earlier shape: ${n === 1 ? `${short(moved[0])} has` : `${n} of its ${Object.keys(s.parts).length} parts have`} changed since.` : '';
     if (other) foot.append(el('p', { class: 'cvm-warn', text: other }));
-    if (same) foot.append(el('small', { class: 'cvm-same', text: same.say }));          // drawn again since, but not in a way the numbers depend on
-    const facts = [KNOWN[h.known] || h.known, s.date].filter(Boolean).join(' · '), more = [s.shape && `Shape: ${s.shape}`, s.run && `Run: ${s.run}`, n > 1 && `Changed: ${moved.slice(0, 6).map(short).join(', ')}${n > 6 ? ', …' : ''}`, moved === null && 'Whether its parts have changed since is not known: the study does not say which they were', ...(h.caveats || [])].filter(Boolean);
+    if (same && !other) foot.append(el('small', { class: 'cvm-same', text: same.say }));          // drawn again since, but not in a way the numbers depend on; with a warning above, it waits in the fold
+    const facts = [KNOWN[h.known] || h.known, s.date].filter(Boolean).join(' · '), more = [same && other && same.say, s.shape && `Shape: ${s.shape}`, s.run && `Run: ${s.run}`, n > 1 && `Changed: ${moved.slice(0, 6).map(short).join(', ')}${n > 6 ? ', …' : ''}`, moved === null && 'Whether its parts have changed since is not known: the study does not say which they were', ...(h.caveats || [])].filter(Boolean);
     foot.append(more.length ? el('details', {}, el('summary', { text: facts || 'About these numbers' }), el('ul', {}, ...more.map((t) => el('li', { text: t })))) : el('small', { text: facts }));
   }
 
@@ -100,7 +103,7 @@ export function mountModules({ v, view, host, el, btn, source, sync, quietly, sa
       if (look?.closeOn && !state?.stage && !keep && (!stood || still)) { if (look.from) v.lookFrom(look.from); v.fit(look.closeOn); near = eye(); } else if (still && !state?.stage && !keep) v.fit();
       if (stage.on) { if (m.tick) stage.onTime((t, f) => m.tick(t, f)); if (state?.stage) stage.restore(state.stage); stage.show(); }
     } catch (e) { if (my !== seq) return false; console.error(e); failed = e.message; body.textContent = ''; body.append(el('p', { class: 'cvm-warn', text: `${m.name} could not be opened: ${e.message}` })); }
-    const a = v.getState(), b = views.numbered(before); mine = ['hide', 'see', 'gh', 'pose', 's', 'x'].filter((k) => JSON.stringify(a[k] || null) !== JSON.stringify(b[k] || null) && !(Array.isArray(b[k]) && !b[k].length && !a[k]));          // what this mode changed about the look: its own, not the reader's
+    const a = v.getState(), b = views.numbered(before); mine = LOOK.filter((k) => JSON.stringify(a[k] || null) !== JSON.stringify(b[k] || null) && !(Array.isArray(b[k]) && !b[k].length && !a[k]));          // what this mode changed about the look: its own, not the reader's
     quietly(sync); onChange(); return !failed;
   }
   // Loading another version: the open module lets go of the old parts and puts them back (the camera stays, as it does between

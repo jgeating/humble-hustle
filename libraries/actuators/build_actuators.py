@@ -31,6 +31,7 @@ import gear_class  # noqa: E402
 import direct  # noqa: E402  (1:1 -> motors, owner 2026-12-18)
 import motor_dims  # noqa: E402  (frameless dimensions, drawings, CAD)
 import drive_meta  # noqa: E402
+import supply_risk  # noqa: E402  (country of manufacture, supply chain risk, owner 2026-12-28)
 import field_weakening  # noqa: E402  (can the built-in driver do it, owner 2026-12-25)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -355,6 +356,7 @@ def build(check=False):
                 r[k] = codes(r[k])
         if (r.get("maker") or {}).get("hq"):
             r["maker"]["hq"] = codes(r["maker"]["hq"])
+    risk = supply_risk.attach(acts, motors)   # country of manufacture as codes, and the supply chain risk (owner 2026-12-28)
     cands = lineage.candidates(acts)
     json.dump(cands, open(os.path.join(OUT, "clone_candidates.json"), "w"), indent=1)
     searchlog.write(HERE, drops, coverage.COVERAGE_MD, "actuators")
@@ -362,7 +364,7 @@ def build(check=False):
             "n_vendors": len({r["vendor"] for r in acts}), "n_motors": len(motors),
             "split": {"rule": "motor = gear ratio 1:1; actuator = gear ratio > 1 (owner 2026-12-18)", "moved_to_motors": len(moved),
                       "already_in_motor_base": dup, "thumbs_moved": n_thumb},
-            "lineage": lin, "clone_candidates": cands, "estimates": est, "motor_estimates": motor_est, "motor_dims": dims,
+            "risk": risk, "lineage": lin, "clone_candidates": cands, "estimates": est, "motor_estimates": motor_est, "motor_dims": dims,
             "km_methods": km_methods.summary(acts, lambda r: r["derived"].get("Km_out")), "km_methods_motors": km_methods.summary(motors, lambda m: m.get("Km")), "coverage": coverage.summarize(drops),
             "drops": [{"drop": d.get("drop"), "kind": d.get("kind", "records"), "path": d["path"],
                        "n": len(d.get("records", [])) or len(d.get("links", [])) + len(d.get("vendors", [])),

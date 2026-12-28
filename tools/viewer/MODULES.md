@@ -146,10 +146,12 @@ v.match(patterns)                     // part numbers; `group/name`, *, capitals
 v.ghost(patterns, 0.08, except)       // faint glass, one coat however many parts; replaces the last ghosting. v.unghost()
 v.setPartColor({ 'Motors/*': '#c33', 12: '#36c' })     // by pattern or part number, replaces the last; null: their own
                                       // a second argument { bare: patterns }: those without dark edges (thin wires)
+v.setPartNudge({ 12: matrix })                        // single parts, Matrix4, same coordinates; replaces the last; null: none
 v.setBodyNudge({ 'Upper arm': matrix })                // Matrix4 or 16 numbers row by row; replaces the last; null: none
 v.addLayer(object3d, { on: partNumber | 'body' })      // -> remove(), which frees it ({ keep: true }: not)
 v.onFrame((dt) => true)               // -> remove(); dt in seconds; return true to draw the view again
 v.fit(patterns)                       // the camera on some parts, in the space the panel leaves
+v.fit(patterns, box)                  // and a Box3 with them, such as v.boxOf(patterns) where they will be a moment later
 v.setPose({ body: degrees }), v.section({ normal, at, face: false }), v.getState(), v.setState(s)
 v.items[k] // { p: { n, g, c }, body, g: { geom }, center, holder }   v.bodies, v.joints, v.clip, v.THREE
 ```
@@ -189,6 +191,31 @@ cable clamp, strain relief, grommet; saddles and ties inside a wiring group coun
 
 A run is what a click follows from end to end. Without `runs`, wires with the same name in different places are one run.
 State: `run`, `place`, `show`, `faint`.
+
+### How it works (`mechanisms`)
+
+A clamp, a plug or any small mechanism, pulled apart and put together again one step at a time, from the model's own parts. It is
+the second page of Wiring, or a mode of its own (`mechanisms`) for a model without wires. A list in the presets file, the index
+entry or the header; `src/modules/works.js` only plays it:
+
+```json
+"mechanisms": [{ "id": "grip", "n": "Cable grip", "kind": "clamp", "at": "Behind each motor", "say": "what it does, one line",
+  "with": ["parts that stay put"], "glass": ["what stands round it"], "colors": { "pattern": "#aab4bc" }, "from": [0.7, -1, 0.4], "up": [0, 0, 1], "fit": ["what the picture is about, if not all of it"],
+  "steps": [{ "n": "saddle", "say": "The saddle goes on over the fork.", "parts": ["Clamps/*: saddle"], "color": "#23a39a", "s": 2.2,
+              "move": { "by": [0, 26, 0], "turn": [0, 1, 0, 90], "about": [0, 0, 120] } }],
+  "cut": { "normal": [0, 0, 1], "at": 219.5 }, "also": "where else it is used", "draft": "what is not final", "source": "..." }]
+```
+
+- **Steps are in the order it is put together.** The model file is the finished state. `move.by` is the way the part travels INTO its place
+  (model directions, model units), so it starts at minus that. `turn` is `[axis, degrees]` about a line through `about`. A part may be in
+  several steps; its later moves are taken back first.
+- `press`, same shape: goes there and comes back within the step (a latch, a lever). A step with neither only says something.
+- Give later parts on the same side longer moves, so that pulled apart they stand in a row in the order they go on.
+- `kind`: `clamp`, `connector` or `other`. `n` of a step is the label on the part; `s` its seconds.
+- **Check the directions on the shapes**, not by eye: move each part along its way in and see that it passes through nothing already there.
+  Rubber and cable give; say so. A step whose parts this model does not have is left out, and the console says which.
+- State: `page: "works"`, `one`, `at` (0 apart, the number of steps when together), `where`, `cut`. With less motion preferred, nothing plays by itself.
+- For your own mode: `v.setPartNudge({ partNumber: Matrix4 })` moves single parts in model coordinates; `null` puts them back.
 
 ## Structures (`structures`)
 
@@ -233,11 +260,18 @@ says what each field is, and refuses an open or inside-out surface, a missing li
 
 State of this page: `case`, `part`, `whole`, `run`, `bend`, `loose` (bolts left out), `scale` (`fine`, the start: spread over the ordinary stress, or a single hot spot would leave the rest one blue; `load`, `limit`), `pose`; `page: "moves"` for the other.
 
-Rules the chart keeps: a bar's size is its movement along the tool's total movement, so the bars add up to the sentence. Orange is a motor
-estimate, blue is solved metal; whiskers run from the stiff to the soft estimate. Free play is a range beside the chart, never a
-bar. Moving a joint by hand works out that pose. The factor is on the model.
+Rules the chart keeps: a bar's size is its movement along the tool's total movement, so the bars add up to the sentence. Whiskers run from
+the stiff to the soft estimate. Free play is a range beside the chart, never a bar. Moving a joint by hand works out that pose. The factor is on the model.
 
-State: `case`, `est`, `off`, `play`, `bar` (a bar's or kind's id), `open`, `still`, `real`, `pose`.
+**Where it comes from** (`src/modules/breakdown.js`, the same look in every domain). One row a part, biggest first; a column a section. Colour says
+bought or ours; stripes say estimated, which is another fact: a bought housing can be simulated. No limit, no target, no grade: what is enough
+is judged by looking. In the header `sections: [{ id, n }]`, in order along the machine; on a bar `section`, `by: "bought" | "ours"` (gears and
+bearings are bought, the rest ours unless it says so) and `motor: <joint>` on metal inside a bought motor, which then counts as that motor. A study without `sections`
+does not say who makes what, so its key reads metal, and the motors' gears and bearings.
+*What if* makes a part, a motor or a section twice as stiff or rigid and solves the chain again, with every load held as it was: a stiffer
+part's own weight does not change. Other domains get it only where their amounts really add.
+
+State: `case`, `est`, `off`, `play`, `bar` (a bar's or kind's id, or `section:<id>`), `what` ({ bar id: 0 or 0.5 }), `open`, `still`, `real`, `pose`.
 
 To grow it: a load is an entry in `cases`; a new kind of give is a bar with its own `X`; anything not linear (contact opening, large
 movement) does not fit these sums and needs its own case solved whole. Ideas asked for or likely next: measured motor stiffness in
@@ -342,9 +376,8 @@ Asked for on 2026-12-25: one viewer that goes into every domain of a machine, ea
 
 - **Read-out.** A mode with `readout(x, y)` returns the words for the point under the pointer (screen px), shown at once: value, unit, part. Give a mode one whenever it draws a number per point.
 - **What drives the design** heads the Stress page: the worst of every load and part against its limit, in a hit and in use, and the largest movement at the end.
-  Worked out from `skins`, `cases` and `whole`; nothing to write. `need: { "<case id>": mm }` in the study's header gives a load's movement its limit; the load nearest its own limit leads.
-  `nextDrivers: { n, rows }`: what sizes parts that are drawn but not in this model, folded under it. `motorKinds: [kinds]`: which bars are
-  whole motors (gears, bearings, housings), so the card can say how much of the movement is theirs and how much of that is an estimate.
+  Worked out from `skins`, `cases` and `whole`; nothing to write. Stress has limits, as metal yields. Movement has none: the card says how far and from what, and never grades it.
+  `nextDrivers: { n, rows }`: what sizes parts that are drawn but not in this model, folded under it.
 - **Show the mesh.** `meshIs: "solver"` on a skin whose triangles are the solver's own; for the rest `meshFile` in the header names a study with `meshes: [{ n: skin, P, E }]` (surface edges),
   fetched on the first click. Without either the page says the triangles are coarser than the ones solved. `meshSay`: how fine it is, in words.
 - **Hard stops.** `stops: [{ id, n, joint, at, on, dir, force_N, torque_Nmm, from, parts, stress: [{ part, mpa, limit, version, sure }], skin, whole, hit }]` makes a third page in Structures. A `version`

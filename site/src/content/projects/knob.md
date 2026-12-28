@@ -16,7 +16,7 @@ A dimmer knob meant to turn like the focus ring on an old camera lens: smooth, s
 <div><b>0.8 mm</b><span>between a magnet and the chip that reads the angle; they never touch</span></div>
 </div>
 
-*The knob's circuit board has been made. The lamp is designed and ready to print, but not built.*
+*The knob's circuit board is made and has worked flawlessly. The lamp is designed and ready to print, but not built.*
 
 </div>
 <div>
@@ -59,6 +59,10 @@ Cheap dimmers feel scratchy, and the switch goes loose just after it clicks. Thi
 ## The circuit board
 
 A round board sits right behind the knob, dims a 12 V bulb and watches its own temperature. Press one button three times to teach it off, dimmest and brightest. At off it goes to sleep and checks the knob 20 times a second.
+
+This is the real one:
+
+<img src="/projects/img/knob-board-photo.webp" alt="The finished round circuit board, black with two white plugs, sitting in a black printed holder on a wooden floor." width="1443" height="895" loading="lazy">
 
 [How the board was designed and reviewed](/workflows/ecad/#board-knob)
 
@@ -106,11 +110,11 @@ What came out of it is three printed parts, about 9 hours of printing, with no s
 
 ## Where it stands
 
-*December 22, 2026*
+*December 28, 2026*
 
 | | |
 |---|---|
-| **Circuit board** | Made and shipped. |
+| **Circuit board** | Made, and it has worked flawlessly. |
 | **Board software** | Running on two boards since December 10. Not yet tried in a finished lamp. |
 | **Knob** | Designed, with files ready to print. How it feels in the hand isn't proven yet. |
 | **Lamp** | Designed and ready to print. Not built. |

@@ -68,10 +68,10 @@ export function bentModel({ v, addLayer, chain, study, sets, skins = [] }) {
     for (const g of groups) {
       const i = g.bar.body, { R, c } = res.P[i], L = res.L[i], C = cr[i], Q = pr[i], o = i < study.header.joints.length ? study.header.joints[i].o : study.header.tip.o;
       let lt = [0, 0, 0], lr = [0, 0, 0];              // the other bars of this body move this one as a rigid piece
-      for (const b of study.header.bars) if (b.body === i && b.id !== g.bar.id && on(b) && b.carry?.[g.bar.id]) { const m = chain.local(study.array(b.carry[g.bar.id]), L); lt = vec.add(lt, m.slice(0, 3)); lr = vec.add(lr, m.slice(3)); }
-      const self = on(g.bar);
+      for (const b of study.header.bars) if (b.body === i && b.id !== g.bar.id && on(b) && b.carry?.[g.bar.id]) { const m = chain.local(study.array(b.carry[g.bar.id]), L), q = +on(b); lt = vec.add(lt, m.slice(0, 3), q); lr = vec.add(lr, m.slice(3), q); }
+      const self = +on(g.bar);
       const place = (src, from, to, bend, pos, nrm, out, off, outP) => {
-        const n = bend.k ? bend.n : 0, E = bend.k ? powers(n) : [], k = bend.k && study.array(bend.k), A = new Float64Array(E.length * 3); for (let e = 0; e < E.length; e++) for (let d = 0; d < 3; d++) { let s = 0; for (let l = 0; l < 9; l++) s += k[(3 * e + d) * 9 + l] * L[l]; A[3 * e + d] = s; }
+        const n = bend.k ? bend.n : 0, E = bend.k ? powers(n) : [], k = bend.k && study.array(bend.k), A = new Float64Array(E.length * 3); for (let e = 0; e < E.length; e++) for (let d = 0; d < 3; d++) { let s = 0; for (let l = 0; l < 9; l++) s += k[(3 * e + d) * 9 + l] * L[l]; A[3 * e + d] = s * self; }
         const px = new Float64Array(n + 1).fill(1), py = px.slice(), pz = px.slice();
         for (let q = from; q < to; q++) {
           const x = src[3 * q], y = src[3 * q + 1], z = src[3 * q + 2]; let ux = lt[0] + lr[1] * (z - o[2]) - lr[2] * (y - o[1]), uy = lt[1] + lr[2] * (x - o[0]) - lr[0] * (z - o[2]), uz = lt[2] + lr[0] * (y - o[1]) - lr[1] * (x - o[0]);

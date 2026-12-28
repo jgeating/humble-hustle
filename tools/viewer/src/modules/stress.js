@@ -4,7 +4,7 @@
 // A part with no skin is never coloured: it is faint, and called not solved. Nothing here names a project.
 import { chain, vec } from './chain.js';
 import { bentModel } from './bent.js';
-import { arrows, wave, pageTabs } from './loads.js';
+import { arrows, wave, pageTabs, low, byPart } from './loads.js';
 import { creased, mises, sum } from './skins.js';
 import { RAMP, OVER } from '../viewer.js';
 
@@ -67,14 +67,14 @@ export function readout(x, y) {
   return `${mpa(x0)} MPa, ${share(x0 / q.lim(p[0]))} of its limit${mv === null ? '' : ` · moves ${mv >= 0.0995 ? mv.toFixed(2) : mv >= 0.00095 ? mv.toFixed(3) : 'under 0.001'} mm`}${un ? ' · not to be trusted here' : ''} · ${name}`;
 }
 // What drives the design: the worst of every load and every part at once, against its limit. Loads on a part by itself count too.
-// Movement: the load nearest its own limit; with no limits set, the largest.
+// Movement has no limit: the load that moves the end most leads.
 function drivers() {
   if (s.drive) return s.drive; const out = []; const { v } = s.ctx;
   for (const c of s.h.cases) { const res = s.C.solve({ ...c, pose: { ...Object.fromEntries(v.joints.map((j) => [j.body, j.home])), ...c.pose } }, { est: 'likely' });
     for (const q of s.skins) if (q.S) { const S = sum(q.S, q.kS, res.L[q.bar.body]), b = q.pre; let use = -1, x = 0, i = 0; for (let p = 0; p < S.length / 6; p++) { if (q.un?.[p]) continue; const a = (k) => S[6 * p + k] + (b ? b[6 * p + k] * q.kp[k] / 32767 : 0), m = mises(a(0), a(1), a(2), a(3), a(4), a(5)), f = m / q.lim(p); if (f > use) { use = f; x = m; i = p; } } out.push({ q, c, use, x, lim: q.lim(i), at: [...q.P0.subarray(3 * i, 3 * i + 3)] }); }
     out.push({ move: c.read === 'turn' ? null : vec.norm(res.t), c }); }
   for (const q of s.skins) for (const w of q.whole || []) if (w.peak !== undefined) out.push({ q, w, use: w.peak * (s.h.margin || 1) / (w.limit ?? q.limit), x: w.peak, lim: (w.limit ?? q.limit) / (s.h.margin || 1), at: w.at });
-  const st = out.filter((o) => o.q).sort((a, b) => b.use - a.use), N = s.h.need || {}, lim = (o) => N[o.c.id], some = out.some((o) => o.move && lim(o)), mv = out.filter((o) => o.move && (!some || lim(o))).sort((a, b) => (some ? b.move / lim(b) - a.move / lim(a) : b.move - a.move)); return (s.drive = { hit: st.find((o) => o.w), use: st.find((o) => o.c), all: st, move: mv[0] });
+  const st = out.filter((o) => o.q).sort((a, b) => b.use - a.use), mv = out.filter((o) => o.move).sort((a, b) => b.move - a.move); return (s.drive = { hit: st.find((o) => o.w), use: st.find((o) => o.c), all: st, move: mv[0] });
 }
 const colored = (q) => !!(s.whole ? q === s.part : q.S);
 function pose(own) { const { v } = s.ctx, q = own || s.case.pose || {}; s.own = !!own; s.posing = true; v.setPose(Object.fromEntries(v.joints.map((j) => [j.body, q[j.body] ?? j.home]))); s.posing = false; }
@@ -199,7 +199,13 @@ function meshNote() {
 function driveCard() {
   const { el, btn } = s.ctx, box = s.driveBox; box.hidden = !!s.part; if (s.part) return; const d = drivers(), row = (o, head) => { if (!o) return null; const bad = o.use > 1, name = o.q.label || o.q.n;
     const b = btn('', 'Show it on the part', { class: 'cvt-dr' + (bad ? ' bad' : ''), onclick: () => { if (o.w) { s.part = o.q; s.whole = o.w; } else { s.case = o.c; s.whole = null; s.part = o.q; pose(); } s.read = null; look(); again(); frame(); } }); b.append(el('small', { text: head }), el('b', { text: name }), el('span', { text: `${o.w ? o.w.short || o.w.n : o.c.n}: ${mpa(o.x)} of ${Math.round(o.lim)} MPa` }), el('i', {}, el('u', { style: `width:${Math.min(100, 100 * o.use)}%` })), el('em', { text: bad ? `${Math.round(100 * (o.use - 1))} % over its limit` : `${share(o.use)} of its limit` })); return b; };
-  const m = d.move, need = s.h.need?.[m?.c.id] ?? s.h.need?.move, mb = m && btn('', 'See which parts it comes from', { class: 'cvt-dr' + (need && m.move > need ? ' bad' : ''), onclick: () => s.ctx.again({ page: 'moves', case: m.c.id }) }); if (mb) { const r = s.C.solve(m.c, { est: 'likely' }), known = s.h.bars.filter((b) => r.share[b.id] !== undefined), part = (f) => Math.round(100 * known.filter(f).reduce((a, b) => a + r.share[b.id], 0) / r.total), guess = part((b) => b.known !== 'simulated'), whole = s.h.motorKinds ? part((b) => s.h.motorKinds.includes(b.kind)) : 0; mb.append(el('small', { text: 'Stiffness' }), el('b', { text: `${m.move.toFixed(2)} mm at the tool` }), el('span', { text: `${m.c.n}; ${whole > guess ? `the motors are ${whole} % of it, and ${guess} % is their gears and bearings, estimated` : `${guess} % of it from the motors’ gears and bearings, estimated`}` }), el('em', { text: need ? `${need} mm is allowed` : 'No limit set yet' })); }
+  // how far the end moves and what makes it move, with no limit and no grade: what is enough is judged by looking (owner, 2026-12-28)
+  const m = d.move, mb = m && btn('', 'See which parts it comes from', { class: 'cvt-dr', onclick: () => s.ctx.again({ page: 'moves', case: m.c.id }) });
+  if (mb) {
+    const r = s.C.solve(m.c, { est: 'likely' }), K = byPart(s.h), B = K.bars.filter((b) => r.share[b.id] !== undefined), part = (f) => Math.round(100 * B.filter(f).reduce((a, b) => a + r.share[b.id], 0) / r.total), guess = part((b) => b.known !== 'simulated');
+    const top = K.kinds.map((k) => ({ n: k.n, x: part((b) => b.kind === k.id) })).sort((a, b) => b.x - a.x).slice(0, 3).filter((x) => x.x > 0);
+    mb.append(el('small', { text: 'Stiffness' }), el('b', { text: `${m.move.toFixed(2)} mm at the tool` }), el('span', { text: `${m.c.n}. Most of it: ${top.map((x, k) => `${k ? low(x.n) : x.n} ${x.x} %`).join(', ')}.${guess ? ` ${guess} % is estimated.` : ''}` }));
+  }
   box.replaceChildren(el('h4', { class: 'cvm-head2', text: 'What drives the design' }), ...[row(d.hit, 'Strength, worst hit'), row(d.use, 'Strength, in use'), mb].filter(Boolean), s.h.nextDrivers ? el('details', { class: 'cvt-next' }, el('summary', { text: s.h.nextDrivers.n || 'In the redrawn parts, not in this model' }), el('ol', {}, ...s.h.nextDrivers.rows.map((x) => el('li', { text: x })))) : '');
 }
 function label() {
