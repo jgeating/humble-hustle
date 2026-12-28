@@ -100,6 +100,23 @@ def thermal_example():
     return t
 
 
+def demo_heat():
+    """The thermals study with the rest a solved airflow can give, all invented: warm metal, a level cut, pressure, resistance, and the
+    faces of a solver's cells in two files of their own."""
+    t = thermal_example(); a, h = np.meshgrid(np.linspace(0, 2 * np.pi, 33), np.linspace(12, 72, 13)); v = np.stack([38.5 * np.cos(a), 38.5 * np.sin(a), h], -1).reshape(-1, 3)
+    q = lambda i, j: i * 33 + j; quads = np.array([(q(i, j), q(i, j + 1), q(i + 1, j + 1), q(i + 1, j)) for i in range(12) for j in range(32)]); temp = 40 + 25 * (v[:, 2] - 12) / 60
+    th.add_skin(t, [dict(id="m", joint="shoulder", kind="motor", w=30, v=v, f=np.concatenate([quads[:, :3], quads[:, [0, 2, 3]]]), temp=temp, flux=np.full(len(v), 500.0))], say="The motor's skin gives its heat away.", temps=[25, 75], fluxes=[0, 1500])
+    y, x = np.mgrid[-60:61:4.0, -60:341:4.0]; metal = (x - 170) ** 2 / 14000 + y**2 / 420 < 1; p = np.where(metal, np.nan, 10 - x / 40)
+    th.add_cut(t, np.where(metal, np.nan, 25 + x / 20), np.where(metal, np.nan, 1.0), dict(z=130, x0=-60, y0=-60, step=4)); s = np.linspace(0, 100, 11)
+    th.add_pressure(t, p, [0, 12], {"a": dict(path=dict(s=s.tolist(), p=(10 - s / 12).tolist(), lo=(9 - s / 12).tolist(), hi=(11 - s / 12).tolist()), curve=[[0, 16], [8, 11], [14, 6]], system=[[0, 0], [8, 11], [10, 17]], at=[8, 11])}, "Invented.", sure="Pressures are less certain.")
+    step = lambda n, of, lo, k, hi, known: dict(n=n, of=of, lo=lo, likely=k, hi=hi, known=known)
+    th.add_resistance(t, {"shoulder": dict(total=[1.2, 1.5, 1.9], steps=[step("Inside the motor", "inside", .3, .4, .6, "guess"), step("Motor to clamp", "contact", .1, .1, .2, "estimated"), step("Clamp to air", "out", .8, 1.0, 1.1, "simulated")])})
+    solved = {"shape": "example", "run": "invented numbers"}; mid = v[quads].mean(1); th.cells(v, np.arange(0, 4 * len(quads) + 1, 4), quads.ravel(), solved=solved, temp=(40 + 25 * (mid[:, 2] - 12) / 60, 25, 90), h=(np.where(mid[:, 0] > 30, -1.5, 20.0), -2, 62)).save(HERE / "arm-heat-cells-m.cvs")
+    g = np.mgrid[0:31, 0:41].reshape(2, -1).T * [4.0, 10.0] + [-60, -60]; c = np.array([(i * 41 + j, i * 41 + j + 1, (i + 1) * 41 + j + 1, (i + 1) * 41 + j) for i in range(30) for j in range(40)]); m = g[c].mean(1)
+    th.cells(g[:, ::-1], np.arange(0, 4 * len(c) + 1, 4), c[:, ::-1].ravel(), solved=solved, temp=(25 + m[:, 1] / 20, 25, 75), pressure=(10 - m[:, 1] / 40, -1, 12), speed=(np.ones(len(c)), 0, 2.5), air=(np.ones(len(c)), 0, 1)).save(HERE / "arm-heat-cells-cut.cvs")
+    th.add_cells(t, {"m": "arm-heat-cells-m.cvs"}, "arm-heat-cells-cut.cvs", count=2_500_000, sure="Solved on one mesh.", href={"m": 27}); return t
+
+
 def beam(path, ei, kg, n=80):
     """A body as a bent rod along `path`, held at its start: how its end, and any point near it, moves per unit load at the end
     (3 forces, 3 moments) and per g of its own weight along x, y, z. Good enough for an example; a real study solves the part."""
@@ -192,6 +209,16 @@ def demo_stress():
                         "peak": 52.0, "at": [499, 16, 130], "peakNote": "From a finer mesh"}]}
     for q in (tube, beam):                  # the sum against the formula itself: whole numbers must not have cost anything
         L = np.array([0, 0, -9.81, 0, 0, 0, 0, 0, 0]); have = mises(np.einsum("nlc,l->nc", q["S"] / 32767 * q["k"], L)).max(); q["checks"] = [{"case": "down", "sure": [float(have), float(have)]}]
+    P, T = plate["P"], plate["T"]; e = np.unique(np.sort(np.concatenate([T[:, :2], T[:, 1:], T[:, [2, 0]]]), 1), axis=0)          # the solver's own mesh for one part, in a file of its own
+    from cadview.cvs import Study
+    m = Study("structures-mesh", title="Example arm", solved=s["solved"]); m["meshes"] = [{"n": "tube", "P": m.put(np.asarray(tube["P"], "f4"), "f4"), "E": m.put(np.unique(np.sort(np.concatenate([tube["T"][:, :2], tube["T"][:, 1:]]), 1), axis=0), "u4")}, {"n": "plate", "P": m.put(np.asarray(P, "f4"), "f4"), "E": m.put(e, "u4")}]; m.save(HERE / "arm-stress-mesh.cvs"); s["meshFile"] = "arm-stress-mesh.cvs"
+    beam["meshIs"] = "solver"; tube["meshSay"] = "1,000 elements, 2 to 9 mm."
+    s["cases"].append({"id": "bone", "n": "Twist about the arm", "say": "5 N·m along the arm turns the tool", "tip": [0, 0, 0, 5000, 0, 0], "read": "turn", "about": [1, 0, 0], "look": [0.8, -1, 0.35]}); s["need"] = {"down": 0.5}
+    stop = lambda i, n, j, at, on, d, F, parts, st, **k: dict(id=i, n=n, joint=j, at=at, on=on, dir=d, force_N=F, torque_Nmm=F * 40, parts=parts, stress=st, **{"from": "three times the motor's peak"}, **k)
+    s["stops"] = [stop("sh-a", "Shoulder stop, one end", 0, [40, 0, 80], "Base", [0, 1, 0], 2000, ["Structure/Base/*"], [dict(part="Foot", mpa=20, limit=32, version="example"), dict(part="Foot", mpa=12, limit=32, version="next")]),
+                  stop("sh-b", "Shoulder stop, other end", 0, [-40, 0, 80], "Base", [0, -1, 0], 2000, ["Structure/Base/*"], [dict(part="Foot", mpa=20, limit=32, version="example")]),
+                  stop("el-a", "Elbow stop", 1, [300, 10, 150], "Upper arm", [1, 0, 0], 900, ["Structure/Forearm/*"], [dict(part="Tool plate", mpa=52, limit=32, version="example")], skin="plate", whole="push")]
+    s["nextDrivers"] = {"n": "In the redrawn parts", "rows": ["The foot, in a stop hit."]}
     return add_skins(s, [tube, beam, plate], open_on="down", margin=1.25)
 
 
@@ -200,7 +227,8 @@ if __name__ == "__main__":
     write(HERE / "arm-demo.presets.json", presets, HERE / "arm-demo.cvz", wiring={"runs": [{"n": "Arm cable", "parts": ["Cables/*: cable"]}, {"n": "Power to the motors", "parts": ["Cables/*power*"]}]})
     demo_structures().save(HERE / "arm-demo.structures.cvs"); demo_stress().save(HERE / "arm-demo.stress.cvs")
     (HERE / "arm-stress.json").write_text(json.dumps({"models": [{"id": "arm", "title": "Example arm", "versions": [{"v": 1, "file": "arm-demo.cvz", "studies": {"structures": "arm-demo.stress.cvs"}}]}]}, indent=1) + "\n")
-    thermal_example().save(HERE / "arm-demo.thermals.cvs")
+    thermal_example().save(HERE / "arm-demo.thermals.cvs"); demo_heat().save(HERE / "arm-heat.thermals.cvs")
+    (HERE / "arm-heat.json").write_text(json.dumps({"models": [{"id": "arm", "title": "Example arm", "versions": [{"v": 1, "file": "arm-demo.cvz", "studies": {"thermals": "arm-heat.thermals.cvs"}}]}]}, indent=1) + "\n")
     (HERE / "arm-demo.json").write_text(json.dumps({"models": [{"id": "arm", "title": "Example arm", "versions": [
         {"v": 1, "file": "arm-demo.cvz", "name": "Example", "presets": "arm-demo.presets.json",
          "studies": {"structures": "arm-demo.structures.cvs", "thermals": "arm-demo.thermals.cvs"}}]}]}, indent=1) + "\n")

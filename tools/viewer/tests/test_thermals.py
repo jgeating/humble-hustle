@@ -56,3 +56,16 @@ def test_round_trip_and_air_checks(tmp_path):
     assert r.array(r["cut"]["air"]).tolist() == [[1, 0], [1, 1]] and len(r["check"]) == 3
     with pytest.raises(ValueError, match="grow"):
         th.add_air(s, p[::-1], [0, 2, 4], [0, 0], [0, 0], [])
+
+
+def test_solver_faces_pressure_and_resistance_keep_their_numbers_and_refuse_what_would_mislead(tmp_path):
+    P = [[0, 0, 0], [2, 0, 0], [2, 1, 0], [0, 1, 0], [1, 2, 0]]
+    c = th.cells(P, [0, 4, 7], [0, 1, 2, 3, 3, 2, 4], h=([-1.0, np.nan], -2, 62)); q = c["values"]["h"]; got = c.array(q["q"])
+    assert -2 + (got[0] - 1) / 254 * 64 == pytest.approx(-1, abs=.13) and got[1] == 0 and list(c.array(c["sides"])) == [4, 3]
+    with pytest.raises(ValueError, match="corners"): th.cells(P, [0, 2], [0, 1])
+    with pytest.raises(ValueError, match="per polygon"): th.cells(P, [0, 4], [0, 1, 2, 3], h=([1, 2], 0, 9))
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "examples")); from arm_demo import thermal_example
+    t = thermal_example(); one = lambda k, known="guess": {"shoulder": {"total": [1, 2, 3], "steps": [{"n": "a", "lo": k, "likely": k, "hi": k, "known": known}]}}
+    th.add_resistance(t, one(2))
+    with pytest.raises(ValueError, match="add up"): th.add_resistance(t, one(1.5))
+    with pytest.raises(ValueError, match="how it is known"): th.add_resistance(t, one(2, ""))

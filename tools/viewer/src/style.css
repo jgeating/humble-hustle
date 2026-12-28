@@ -50,6 +50,8 @@
   animation: cv-slide .16s ease-out; padding-bottom: 6px; }
 /* a scroll bar that stays visible (macOS hides overlay bars until you scroll); Chrome/Safari use the ::-webkit
    rules, Firefox the standard ones (Chrome ignores ::-webkit-scrollbar when scrollbar-color is set, so keep them apart) */
+.cv-tabs.cv-past { position: absolute; left: 10px; top: max(var(--cv-top, 0px), var(--cv-under, 0px)); z-index: 9; padding: 5px 8px; background: var(--cv-panel); border: 1px solid var(--cv-line); border-radius: 10px; pointer-events: auto; } .cv-tabs.cv-past[hidden] { display: none; }
+.cv-pastopen .cv-verfly { margin-top: 48px; }
 .cv-verfly::-webkit-scrollbar { height: 9px; }
 .cv-verfly::-webkit-scrollbar-track { background: var(--cv-soft); border-radius: 5px; margin: 0 12px; }
 .cv-verfly::-webkit-scrollbar-thumb { background: var(--cv-muted); border-radius: 5px; border: 2px solid var(--cv-soft); }

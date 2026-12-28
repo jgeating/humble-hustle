@@ -66,8 +66,8 @@ export function chain(h, X) {
   function solve(c, { on = () => true, est = 'likely' } = {}) {
     const s = loads(c), tip = s.O[nb - 1], bars = {}; let t = [0, 0, 0], r = [0, 0, 0];
     for (const b of h.bars) { if (b.joint === undefined && !X[b.id]) continue; const st = step(b, s, est), u = moved(st, tip); bars[b.id] = { ...st, tip: u }; if (on(b)) { t = add(t, u); r = add(r, st.r); } }
-    const v = c.read === 'turn' ? r : t, d = unit(v), of = (b) => dot(c.read === 'turn' ? bars[b.id].r : bars[b.id].tip, d);
-    return { ...s, bars, t, r, dir: d, total: norm(v), share: Object.fromEntries(h.bars.filter((b) => bars[b.id]).map((b) => [b.id, of(b)])) };
+    const v = c.read === 'turn' ? r : t, d = c.about && c.read === 'turn' ? unit(c.about) : unit(v), of = (b) => dot(c.read === 'turn' ? bars[b.id].r : bars[b.id].tip, d);
+    return { ...s, bars, t, r, dir: d, total: c.about && c.read === 'turn' ? Math.abs(dot(v, d)) : norm(v), share: Object.fromEntries(h.bars.filter((b) => bars[b.id]).map((b) => [b.id, of(b)])) };
   }
 
   // Free play: each joint rattles half its play to either side about its own axis. The most the tool can move along `dir`

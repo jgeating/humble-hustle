@@ -38,6 +38,8 @@ export function mountModules({ v, view, host, el, btn, source, sync, quietly, sa
     const url = extra[id] || source().files[id]; if (!url) return Promise.reject(new Error('this model has no study for it'));
     if (!studies.has(url)) { const p = readStudy(url); p.catch(() => studies.delete(url)); studies.set(url, p); } return studies.get(url);
   };
+  // a file that lies beside a mode's study and is only fetched when somebody asks for it
+  const beside = (id, name) => { const url = new URL(name, new URL(extra[id] || source().files[id], location.href)).href; if (!studies.has(url)) { const p = readStudy(url); p.catch(() => studies.delete(url)); studies.set(url, p); } return studies.get(url); };
   const all = () => [...MODULES, ...(source().more || [])];                // the viewer's own, then what this model's index adds (brief.js)
   function available() {
     const s = source(); if (!s.doc) return [];
@@ -48,11 +50,11 @@ export function mountModules({ v, view, host, el, btn, source, sync, quietly, sa
   function context(m) {
     const keep = (off) => { const out = () => { offs.delete(out); off(); }; offs.add(out); return out; };
     return {
-      v, el, btn, panel: body, config: source().config[m.id] || null, study: getStudy, quietly, say, sync,
+      v, el, btn, panel: body, config: source().config[m.id] || null, configOf: (id) => source().config[id] || null, study: getStudy, quietly, say, sync,
       theme: () => (dark() ? 'dark' : 'light'), onTheme: (fn) => keep(v.on('theme', fn)), on: (ev, fn) => keep(v.on(ev, fn)),
       // the same as v's, taken out by themselves when the module closes
       addLayer: (o, opt) => keep(v.addLayer(o, opt)), onFrame: (fn) => keep(v.onFrame(fn)),
-      pins: (list) => pins.set(list), changedParts: (study) => changedParts(study.header), changed: () => onChange(), again: (state) => open(m.id, state, true), about: provenance, stage, kit: () => kit(context(m)), Arrows, Turn, heat, HEAT, fmt, LINES, icon, view, ground: (o) => ground(v.THREE, o),
+      pins: (list) => pins.set(list), changedParts: (study) => changedParts(study.header), changed: () => onChange(), again: (state) => open(m.id, state, true), go: (id, state) => open(id, state || {}), about: provenance, beside: (name) => beside(m.id, name), stage, kit: () => kit(context(m)), Arrows, Turn, heat, HEAT, fmt, LINES, icon, view, ground: (o) => ground(v.THREE, o),
     };
   }
   // The parts a study was solved on that are no longer the same in this model, by the fingerprint of their shape (`h`, FORMAT.md):
@@ -62,9 +64,11 @@ export function mountModules({ v, view, host, el, btn, source, sync, quietly, sa
     return Object.keys(was).filter((k) => now.get(k) !== was[k]);
   }
   // how sure the numbers are, for which shape, and what to be careful about: under every panel that has a study
+  const fits = (pats, k) => pats.some((p) => new RegExp('^' + p.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$').test(k));
   function provenance(h) {
-    foot.textContent = ''; if (!h) return; const s = h.solved || {}, moved = changedParts(h), n = moved?.length, short = (k) => k.split('/').pop(), other = n ? `Solved on an earlier shape: ${n === 1 ? `${short(moved[0])} has` : `${n} of its ${Object.keys(s.parts).length} parts have`} changed since.` : '';
+    foot.textContent = ''; if (!h) return; const s = h.solved || {}, all = changedParts(h), same = s.same && all?.some((k) => fits(s.same.parts, k)) ? s.same : null, moved = same ? all.filter((k) => !fits(s.same.parts, k)) : all, n = moved?.length, short = (k) => k.split('/').pop(), other = n ? `Solved on an earlier shape: ${n === 1 ? `${short(moved[0])} has` : `${n} of its ${Object.keys(s.parts).length} parts have`} changed since.` : '';
     if (other) foot.append(el('p', { class: 'cvm-warn', text: other }));
+    if (same) foot.append(el('small', { class: 'cvm-same', text: same.say }));          // drawn again since, but not in a way the numbers depend on
     const facts = [KNOWN[h.known] || h.known, s.date].filter(Boolean).join(' · '), more = [s.shape && `Shape: ${s.shape}`, s.run && `Run: ${s.run}`, n > 1 && `Changed: ${moved.slice(0, 6).map(short).join(', ')}${n > 6 ? ', …' : ''}`, moved === null && 'Whether its parts have changed since is not known: the study does not say which they were', ...(h.caveats || [])].filter(Boolean);
     foot.append(more.length ? el('details', {}, el('summary', { text: facts || 'About these numbers' }), el('ul', {}, ...more.map((t) => el('li', { text: t })))) : el('small', { text: facts }));
   }

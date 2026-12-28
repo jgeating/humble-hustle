@@ -12,7 +12,7 @@ Lengths mm, forces N, moments N mm, weights kg. Everything is in the drawing's a
           and either "joint": number and "part": "gear" | "bearing", or "body": number and "X": (6, 9) how the next joint's centre moves
           per unit load. "bends": [{"parts", "at", "size", "k": (terms, 3, 9)}] the shape (bend() makes one), "carry": {other bar's
           id: (6, 9)} how it moves the rest of its body, about the next joint's centre.
-  cases   {"id", "n", "say": "2 kg straight out sinks the tool", "pose": {body: degrees}, "tip": [6], "weight": bool, "spin": None, "read": "move" | "turn"}
+  cases   {"id", "n", "say": "2 kg straight out sinks the tool", "pose": {body: degrees}, "tip": [6], "weight": bool, "spin": None, "read": "move" | "turn", "about": the room axis a turn is read about}
   checks  the same load solved with the whole assembly at once: {"case": {...}, "shift": [x, y, z]}; the sum must agree within `within`
 """
 from __future__ import annotations

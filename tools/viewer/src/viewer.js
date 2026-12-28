@@ -404,12 +404,12 @@ export function createViewer(host, opts = {}) {
     root.updateMatrixWorld(true); const b = new THREE.Box3(), one = new THREE.Box3(), c = new V3(), near = new V3(), dir = new V3(0, 0, 1).applyQuaternion(cam.q);
     const r = canvas.getBoundingClientRect(), [w, h] = freeSize(), mx = r.left + inset.l + w / 2, my = r.top + inset.t + h / 2, depth = (p) => tq3.subVectors(camera.position, p).dot(dir);
     const off = (p) => { if (depth(p) <= 0) return Infinity; tq3.copy(p).project(camera); return Math.max(Math.abs(r.left + (tq3.x + 1) / 2 * r.width - mx) / (w / 2), Math.abs(r.top + (1 - tq3.y) / 2 * r.height - my) / (h / 2)); };      // 0 in the middle, 1 at the edge
-    let best = 1; for (const it of items) if (solid(it)) { one.setFromObject(it.mesh); if (one.isEmpty()) continue; b.union(one); one.getCenter(c); const o = off(c); if (o < best) { best = o; near.copy(c); } }
+    let best = 1; for (const it of items) if (shown(it)) { one.setFromObject(it.mesh); if (one.isEmpty()) continue; b.union(one); one.getCenter(c); const o = off(c); if (o < best) { best = o; near.copy(c); } }
     let p = null;
     if (!b.isEmpty()) {
       b.getCenter(c); const half = (S.ortho ? cam.dist : depth(c)) * Math.tan(FOV / 2) * h / (host.clientHeight || 1);
       if (off(c) < 1 && half > 0.35 * b.getSize(tq3).length() / 2) p = c.clone();                       // most of it is in view
-      else p = pointOn(mx, my) || (best < 1 ? near.clone() : cam.target.clone().addScaledVector(dir, depth(cam.target) - Math.max(depth(c), 0.02 * cam.R)));
+      else p = sceneAt(mx, my) || (best < 1 ? near.clone() : cam.target.clone().addScaledVector(dir, depth(cam.target) - Math.max(depth(c), 0.02 * cam.R)));
     }
     rest = { p: p || cam.target.clone(), t: performance.now() }; anchor(rest.p); return rest.p;
   }
@@ -789,9 +789,9 @@ export function createViewer(host, opts = {}) {
 
   // ---- picking and measuring
   const ray = new THREE.Raycaster();
+  const aim = (x, y) => { const r = canvas.getBoundingClientRect(); ray.setFromCamera({ x: (x - r.left) / r.width * 2 - 1, y: -(y - r.top) / r.height * 2 + 1 }, camera); };
   function hitAt(x, y, ghosts = false, clear = 1) {        // ghosts: also the parts Alt + wheel made faint; clear: the least opacity that counts as in front
-    const r = canvas.getBoundingClientRect();
-    ray.setFromCamera({ x: (x - r.left) / r.width * 2 - 1, y: -(y - r.top) / r.height * 2 + 1 }, camera);
+    aim(x, y);
     const vis = items.filter((it) => solid(it) || (ghosts && it.vg)), hits = ray.intersectObjects(vis.map((it) => it.mesh), false).filter((h) => clip.distanceToPoint(h.point) >= -1e-6);
     const of = (h) => vis.find((it) => it.mesh === h.object), h = hits.find((q) => of(q).p.a >= clear) || hits[0];
     return h ? { h, it: of(h) } : null;
@@ -974,8 +974,16 @@ export function createViewer(host, opts = {}) {
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   // The model point under the cursor, if any.
   const pointOn = (x, y) => { const h = big() ? null : hitAt(x, y); return h ? h.h.point.clone() : null; };
+  // What is seen at a place on the screen, whatever draws it: a part, a mode's own surface (coloured metal), or, behind neither, a part a mode turned to glass
+  function sceneAt(x, y) {
+    if (big()) return null; const h = hitAt(x, y, false, 0.2), own = []; layerRoot.traverseVisible((o) => { if (o.isMesh && !o.isLineSegments2 && !o.isInstancedMesh && o.geometry?.index !== undefined && o.material?.depthTest !== false) own.push(o); });
+    for (const it of items) if (it.inner) for (const o of it.inner.children) if (layers.has(o) && o.isMesh && !o.isLineSegments2 && o.visible) own.push(o);
+    const first = (list) => ray.intersectObjects(list, false).find((q) => clip.distanceToPoint(q.point) >= -1e-6); if (!h) aim(x, y);
+    const l = own.length ? first(own) : null; if (l && (!h || l.distance < h.h.distance)) return l.point.clone(); if (h) return h.h.point.clone();
+    return first(items.filter((it) => shown(it)).map((it) => it.mesh))?.point.clone() || null;
+  }
   // The point a drag turns about: the surface under the cursor, a clear one too (a sail, not the frame behind it).
-  const turnPoint = (x, y) => { const h = big() ? null : hitAt(x, y, false, 0.2); if (!h) return restPivot(); const p = h.h.point.clone(); anchor(p); return p; };
+  const turnPoint = (x, y) => { const p = sceneAt(x, y); if (!p) return restPivot(); anchor(p); return p; };
   let pivot = null, wheelAt = null;
   // Zoom box (Onshape's W): the next left-drag draws a box, and the view zooms so the box fills it.
   let boxArmed = false, box0 = null, boxEl = null;

@@ -95,7 +95,11 @@ def make(out: Path, files: list[Path], title: str, names: list[str] | None = Non
             if name_.endswith(".presets.json"):
                 ver["presets"] = name_
             elif name_.endswith(".cvs"):
-                ver.setdefault("studies", {})[read(src).header["module"]] = name_
+                h = read(src).header; ver.setdefault("studies", {})[h["module"]] = name_
+                cells = h.get("cells") or {}                       # files a study names and the page fetches only when asked: the solver's own mesh
+                for side in {x for x in (h.get("meshFile"), cells.get("cut"), *(cells.get("skins") or {}).values()) if x}:
+                    if Path(side).name != side: raise ValueError(f"{src.name}: {side!r} must lie beside the study")
+                    shutil.copyfile(src.parent / side, out / side)
         if f.suffix.lower() == ".cvz":
             ver = {**hub(f, out), **ver}
         models.append({"id": mid, "title": name, "versions": [ver]})

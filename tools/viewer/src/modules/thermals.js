@@ -2,7 +2,7 @@
 // against its limit, at any load, pose and moment), the air, and the cooling. The model is thermalmodel.js, what is drawn
 // in the scene thermalair.js; every name and number comes from the study (cadview/thermals.py writes it).
 import { all, at, near, mins, forGood, torqueOf } from './thermalmodel.js';
-import { streams, slice, skin, fly, ramp, css, gradient } from './thermalair.js';
+import { streams, slice, skin, fly, ramp, css, gradient, cellMesh, valueOf } from './thermalair.js';
 
 const icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.2 9.4V3.2a1.8 1.8 0 0 1 3.6 0v6.2a3.2 3.2 0 1 1-3.6 0z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="12" r="1.5" fill="currentColor"/><path d="M8 6v5" stroke="currentColor" stroke-width="1.4"/></svg>';
 const PAGES = [['limit', 'What stops it'], ['air', 'Airflow'], ['cool', 'Cooling']], R = Math.round, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -32,17 +32,25 @@ export default {
 
   open(ctx, study, state) {
     const { el, btn, panel, v } = ctx, H = study.header, load = H.load;
-    s = { ctx, study, H, page: 'limit', load: clamp(state.load ?? load.at, 0, load.max), pose: H.poses.some((p) => p.id === state.pose) ? state.pose : H.poses[0].id, t: state.t ?? null, colour: state.colour === 'speed' ? 'speed' : 'temp', fan: state.fan ?? null, back: !!state.back, cut: !!state.cut, by: state.by === 'temp' ? 'temp' : 'flux',
+    s = { ctx, study, H, page: 'limit', load: clamp(state.load ?? load.at, 0, load.max), pose: H.poses.some((p) => p.id === state.pose) ? state.pose : H.poses[0].id, t: state.t ?? null, colour: state.colour === 'speed' || (state.colour === 'pressure' && H.pressures) ? state.colour : 'temp', mesh: !!state.mesh && !!H.cells, fan: state.fan ?? null, back: !!state.back, cut: !!state.cut, by: state.by === 'temp' || (state.by === 'h' && H.cells) ? state.by : 'flux',
       follow: state.t === undefined, joint: null, playing: false, run: true, layer: [], still: matchMedia('(prefers-reduced-motion: reduce)').matches };
     s.pages = PAGES.filter(([k]) => k === 'limit' || (k === 'air' ? H.air : H.skin || H.help));
     if (s.pages.some(([k]) => k === state.page)) s.page = state.page;
     s.motors = [...new Set(H.joints.flatMap((j) => v.match(j.parts || [])))];
     if (s.pages.length > 1) panel.append(s.nav = el('div', { class: 'cvt-seg', role: 'group', 'aria-label': 'Page' }, ...s.pages.map(([k, n]) => btn(n, null, { 'data-k': k, onclick: () => { s.page = k; page(); } }))));
-    panel.append(s.box = el('div', { class: 'cvt' })); (v.canvas.parentNode || v.host).append(s.cap = el('div', { class: 'cvt-cap' }));      // on the view itself, so a screenshot carries it if (s.still) s.run = false;
+    panel.append(s.box = el('div', { class: 'cvt' })); (v.canvas.parentNode || v.host).append(s.cap = el('div', { class: 'cvt-cap' }));      // on the view itself, so a screenshot carries it
+    if (s.still) s.run = false;
     ctx.onTheme(() => { if (s) page(true); }); ctx.onFrame(frame); s.dark = () => ctx.theme() === 'dark'; solve(); page('open');
   },
   close() { s?.cap.remove(); s = null; },
-  state() { if (!s) return {}; const o = { page: s.page, load: s.load, pose: s.pose }; if (s.page === 'limit' && s.t !== null) o.t = R(s.t); if (s.page === 'air') Object.assign(o, { colour: s.colour, back: s.back, cut: s.cut }, s.fan !== null ? { fan: s.fan } : {}); if (s.page === 'cool') o.by = s.by; return o; },
+  state() { if (!s) return {}; const o = { page: s.page, load: s.load, pose: s.pose }; if (s.page === 'limit' && s.t !== null) o.t = R(s.t); if (s.page === 'air') Object.assign(o, { colour: s.colour, back: s.back, cut: s.cut }, s.fan !== null ? { fan: s.fan } : {}); if (s.page === 'cool') o.by = s.by; if (s.mesh) o.mesh = 1; return o; },
+  // the metal under the pointer: how hot, and how much heat it gives the air there
+  readout(x, y) {
+    if (s?.cellG) return cellAt(x, y); if (s?.page === 'air' && s.cut) return cutAt(x, y);
+    if (!s?.skinG) return ''; const { v } = s.ctx, T = v.THREE, r = v.canvas.getBoundingClientRect(), ray = new T.Raycaster(); ray.setFromCamera(new T.Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2), v.camera); const h = ray.intersectObjects(s.skinG.children, false).find((q) => v.clip.distanceToPoint(q.point) >= 0); if (!h) return '';
+    const g = h.object, P = g.geometry.getAttribute('position'), c = [h.face.a, h.face.b, h.face.c], q = c.map((i) => new T.Vector3().fromBufferAttribute(P, i)), w = new T.Vector3(); T.Triangle.getBarycoord(h.point, ...q, w); const at = (a) => a[c[0]] * w.x + a[c[1]] * w.y + a[c[2]] * w.z, j = s.H.joints.find((k) => k.id === g.userData.joint);
+    return `${at(g.userData.temp).toFixed(0)} °C · gives the air ${Math.round(at(g.userData.flux))} W/m²${j ? ` · ${j.n}` : ''}`;
+  },
   tap(ref) { if (!s || !ref) return false; const j = s.H.joints.find((x) => s.ctx.v.match(x.parts || []).includes(ref.k)); if (j) go(j); return !!j; },
   hint(ref) { const j = s && s.H.joints.find((x) => s.ctx.v.match(x.parts || []).includes(ref.k)); return j ? `${j.n} motor · click to look closer` : ''; },
 };
@@ -62,7 +70,7 @@ function solve() {
 }
 const now = (row, kase = 'likely') => { const r = row[kase], cap = r.min === null ? Infinity : r.min * 60, t = Math.min(s.t, s.stop, cap); const x = at(r, t); return cap <= Math.min(s.t, s.stop) + 1 ? { ...x, winding: r.end.winding, housing: r.end.housing } : x; };
 const blue = () => (s.dark() ? '#4a96f0' : '#2a78d6');
-const wipe = () => { for (const off of s.layer.splice(0)) off(); };
+const wipe = () => { s.skinG = s.cellG = null; s.asked = (s.asked || 0) + 1; for (const off of s.layer.splice(0)) off(); };
 function page(keep = false) {
   const { ctx, H } = s, { v } = ctx; for (const b of s.nav?.children || []) b.setAttribute('aria-pressed', String(b.dataset.k === s.page)); wipe(); s.joint = null; s.playing = false; s.box.textContent = '';
   if (s.page !== 'limit') { s.pose = (H.poses.find((p) => p.id === (H.air?.pose || H.poses[0].id)) || H.poses[0]).id; solve(); }      // the air was solved in one pose only
@@ -169,15 +177,15 @@ const scale = (name, [a, b], unit, tip) => { const { el } = s.ctx; return el('di
 const seg = (label, list, get, set) => { const { el, btn } = s.ctx; const d = el('div', { class: 'cvt-seg', role: 'group', 'aria-label': label }, ...list.map(([k, n, tip]) => btn(n, tip, { 'aria-pressed': String(get() === k), onclick: () => { set(k); page(true); } }))); return d; };
 function airPage() {
   const { el, btn, v, addLayer } = s.ctx, { H, study } = s, A = H.air, dark = s.dark(), at0 = (c) => 6 + (c - H.room) / 27 * 176;
-  s.air = null; if (s.cut && H.cut) s.layer.push(addLayer(slice(v, study, { colour: s.colour, dark })));
+  s.air = null; if (s.colour === 'pressure') { s.cut = true; s.back = false; } if (s.cut && H.cut && s.mesh && H.cells?.cut) cutCells(); else if (s.cut && H.cut) s.layer.push(addLayer(slice(v, study, { colour: s.colour, dark })));
   else { s.air = streams(v, study, { colour: s.colour, fan: s.fan, back: s.back, dark }); if (s.air) { s.layer.push(addLayer(s.air.object)); if (!s.run) s.air.clock = 0.37; } }
   const breathe = s.back ? 'intake' : s.cut ? 'cut' : 'fans';
   s.box.append(el('p', { class: 'cvm-say', text: A.say }),
-    seg('Show', [['fans', 'From the fans'], ...(study.array(A.back).some((x) => x) ? [['intake', 'What it breathes', 'Traced back from the warmest fan\'s intake']] : []), ...(H.cut ? [['cut', 'Level cut', 'A flat slice through the middle, seen from above']] : [])], () => breathe, (k) => { s.back = k === 'intake'; s.cut = k === 'cut'; s.fan = null; }),
-    seg('Colour', [['temp', 'Temperature'], ['speed', 'Speed']], () => s.colour, (k) => { s.colour = k; }), s.colour === 'temp' ? scale('temp', A.scale, '°C') : scale('speed', A.speeds, 'm/s'),
+    seg('Show', [['fans', 'From the fans'], ...(study.array(A.back).some((x) => x) ? [['intake', 'What it breathes', 'Traced back from the warmest fan\'s intake']] : []), ...(H.cut ? [['cut', 'Level cut', 'A flat slice through the middle, seen from above']] : [])], () => breathe, (k) => { s.back = k === 'intake'; s.cut = k === 'cut'; s.fan = null; if (!s.cut && s.colour === 'pressure') s.colour = 'temp'; }),
+    seg('Colour', [['temp', 'Temperature'], ['speed', 'Speed'], ...(H.pressures ? [['pressure', 'Pressure', 'On the level cut']] : [])], () => s.colour, (k) => { s.colour = k; }), s.colour === 'temp' ? scale('temp', A.scale, '°C') : s.colour === 'speed' ? scale('speed', A.speeds, 'm/s') : scale('speed', H.pressures, 'Pa', 'Above the room’s own pressure'), s.colour === 'pressure' && H.fanwork?.sure ? el('small', { class: 'cvt-sure', text: H.fanwork.sure }) : '', s.cut && H.cells?.cut ? meshBox() : '',
     el('h4', { text: 'Air into each fan, and out again' }),
-    el('div', {}, ...A.fans.map((f, i) => { const x = at0(f.c), y = at0(f.out); return btn('', `Show only this fan's air`, { class: 'cvt-line', label: f.n, 'aria-pressed': String(s.fan === i), onclick: () => { s.fan = s.fan === i ? null : i; s.cut = s.back = false; page(true); } }); })),
-    ...(A.notes || []).map((t) => el('small', { text: t })), el('small', { text: `Room ${H.room} °C. In: simulated, averaged. Out: by hand, from the heat it picks up.` }));
+    el('div', {}, ...A.fans.map((f, i) => { const x = at0(f.c), y = at0(f.out); return btn('', `Show only this fan's air`, { class: 'cvt-line', label: f.n, 'aria-pressed': String(s.fan === i), onclick: () => { s.fan = s.fan === i ? null : i; s.cut = s.back = false; if (s.colour === 'pressure') s.colour = 'temp'; page(true); } }); })),
+    s.fan !== null && H.fanwork?.fans[A.fans[s.fan].id] ? fanWork(A.fans[s.fan]) : '', ...(A.notes || []).map((t) => el('small', { text: t })), el('small', { text: `Room ${H.room} °C. In: simulated, averaged. Out: by hand, from the heat it picks up.` }));
   s.box.querySelectorAll('.cvt-line').forEach((b, i) => { const f = A.fans[i], x = at0(f.c), y = at0(f.out), tone = (c) => airC((c - A.scale[0]) / (A.scale[1] - A.scale[0]));
     b.append(el('span', {}, el('b', { text: f.n }), el('br'), el('small', { text: `${num(f.m3h, 1)} m³/h, ${num(f.speed, 1)} m/s`, 'data-tip': f.note })), svg('svg', { viewBox: '0 0 206 34' }, svg('line', { x1: at0(H.room), x2: at0(H.room), y1: 12, y2: 32, stroke: 'var(--cv-muted)', 'stroke-dasharray': '2 2' }), svg('line', { x1: x, x2: y, y1: 24, y2: 24, stroke: tone((f.c + f.out) / 2), 'stroke-width': 3, opacity: 0.55 }), svg('circle', { cx: x, cy: 24, r: 5, fill: tone(f.c) }), svg('circle', { cx: y, cy: 24, r: 5, fill: tone(f.out) }), svg('text', { x, y: 13, 'text-anchor': 'middle' }, `${num(f.c)}°`), svg('text', { x: y, y: 13, 'text-anchor': 'middle' }, `${f.out}°`))); });
   if (!s.cut) s.box.append(el('div', { class: 'cvt-set' }, btn('', 'Stop or start the air', { label: s.run ? 'Pause the air' : 'Move the air', onclick: (e) => { s.run = !s.run; e.currentTarget.innerHTML = s.run ? PAUSE : PLAY; } }), el('small', { text: `The dashes move with the solved air, slowed ${A.slow} times.` }))), s.box.lastChild.firstChild.innerHTML = s.run ? PAUSE : PLAY;
@@ -188,7 +196,8 @@ function airPage() {
 // ---- page 3: the cooling
 function coolPage() {
   const { el, v, addLayer } = s.ctx, { H, study } = s, K = H.skin, js = H.joints.filter((j) => j.heat && j.cases), dark = s.dark();
-  if (K) { s.layer.push(addLayer(skin(v, study, { by: s.by, dark }))); s.box.append(el('p', { class: 'cvm-say', text: K.say }), seg('Colour', [['flux', 'Heat into the air'], ['temp', 'Surface temperature']], () => s.by, (k) => { s.by = k; }), s.by === 'flux' ? scale('heat', K.fluxes, 'W/m²', K.tip) : scale('heat', K.temps, '°C')); if (K.note) s.box.append(el('small', { text: K.note })); }
+  if (K) { if (s.by === 'h' || (s.mesh && H.cells)) skinCells(); else { s.skinG = skin(v, study, { by: s.by, dark }); s.layer.push(addLayer(s.skinG)); } s.box.append(el('p', { class: 'cvm-say', text: K.say }), seg('Colour', [['flux', 'Heat into the air'], ['temp', H.cells ? 'Temperature' : 'Surface temperature'], ...(H.cells ? [['h', 'Cooling, W/m²K', 'The cooling coefficient: heat given to the air for each degree the metal is above the air its fan breathes in']] : [])], () => s.by, (k) => { s.by = k; }), H.cells ? meshBox() : '', s.by === 'h' ? el('div', {}, scale('heat', [0, 60], 'W/m²K'), el('small', { text: 'Grey: the air there is hotter than the metal.' })) : s.by === 'flux' ? scale('heat', K.fluxes, 'W/m²', K.tip) : scale('heat', K.temps, '°C')); if (K.note) s.box.append(el('small', { text: K.note })); }
+  if (H.resistance) s.box.append(chainBox());
   // watts taken away per degree above the room, at the heat of the airflow run. Where that heat was only assumed there is nothing to compare.
   const known = js.filter((j) => j.run_w && j.compare !== false && !('fixed' in j.heat)), rest = js.filter((j) => !known.includes(j)), top = Math.max(...known.map((j) => j.cases.best[0]));
   if (known.length) s.box.append(el('h4', { text: 'Watts the air takes per degree above the room' }), el('div', {}, ...known.map((j) => { const [lo, c, hi] = ['worst', 'likely', 'best'].map((k) => j.cases[k][0]), w = 84 / top;
@@ -199,4 +208,43 @@ function coolPage() {
     s.box.append(el('h4', { text: `What would help the ${j.n.toLowerCase()} hold ${h.load} ${H.load.unit} longer than ${R(h.base)} minutes (${span(h.lo, h.hi)})` }), el('div', {}, ...draw('change')), ...(h.rows.some((x) => x.kind === 'ask') ? [el('h4', { text: 'Or ask less of it' }), el('div', {}, ...draw('ask'))] : []), el('h4', { text: 'What we don\'t know yet' }), el('div', {}, ...draw('unknown')), el('small', { text: 'Estimated by hand, one change at a time. Hover a line for how.' })); }
   if (H.shape_note) s.box.append(el('small', { text: H.shape_note })); s.box.append(about());
   s.ctx.pins(K ? js.map((j) => { const p = K.pieces.filter((x) => x.joint === j.id), m = p.find((x) => x.kind === 'clamp'), sum = p.reduce((q, x) => q + x.w, 0); return m && sum >= 10 && (roomy() || j.id === H.help?.joint) ? { ...spot(j), t: tight(`${j.n}: about ${R(m.w / sum * 10) * 10} % through the clamp`) } : null; }).filter(Boolean) : []);
+}
+
+// ---- the solver's own faces (cells), fetched when asked for
+function meshBox() { const { el } = s.ctx, C = s.H.cells; return el('div', {}, el('label', { class: 'cvm-check', 'data-tip': C.say || 'The faces of the cells the solver worked with, none left out' }, el('input', { type: 'checkbox', checked: s.mesh, onchange: (e) => { s.mesh = e.target.checked; page(true); } }), el('span', { text: `Show the solver's mesh${C.count ? ` (${num(C.count / 1e6, 1)} million cells in all)` : ''}` })), s.mesh && C.sure ? el('small', { class: 'cvt-sure', text: C.sure }) : ''); }
+const wait = (n, of) => { s.loadSay ||= s.ctx.el('small'); s.loadSay.textContent = n < of ? `Fetching the solver's faces: ${n} of ${of}` : ''; if (n < of && !s.loadSay.parentNode) s.box.prepend(s.loadSay); if (n >= of) s.loadSay.remove(); };
+async function skinCells() {
+  const my = s.asked, { v, addLayer, beside } = s.ctx, T = v.THREE, C = s.H.cells, L = Object.entries(C.skins), G = new T.Group(), dark = s.dark(), by = s.by, K = s.H.skin; s.cellG = G; s.layer.push(addLayer(G)); let n = 0; wait(0, L.length);
+  await Promise.all(L.map(async ([id, file]) => { let c; try { c = await beside(file); } catch (e) { if (s?.asked === my) { s.loadSay.textContent = `The solver's faces could not be loaded: ${e.message}`; } return; } if (!s || s.asked !== my) return; const h = valueOf(c, 'h'), t = valueOf(c, 'temp'), ref = C.href[id];
+    const get = by === 'temp' ? (f) => { const x = t(f); return x === null ? null : (x - K.temps[0]) / (K.temps[1] - K.temps[0]); } : by === 'h' ? (f) => { const x = h(f); return x === null || x < -0.05 ? null : x / 60; } : (f) => { const x = h(f), y = t(f); return x === null || y === null || x < -0.05 ? null : Math.sqrt(Math.max(0, x * (y - ref) / K.fluxes[1])); };
+    const m = cellMesh(v, c, { get, name: 'heat', dark, lines: s.mesh }); m.userData.id = id; m.userData.h = h; m.userData.t = t; G.add(m); wait(++n, L.length); v.redraw(); }));
+}
+async function cutCells() {
+  const my = s.asked, { v, addLayer, beside } = s.ctx, H = s.H, A = H.air, k = s.colour, lim = k === 'speed' ? A.speeds : k === 'pressure' ? H.pressures : A.scale; wait(0, 1); const G = new v.THREE.Group(); s.cellG = G; s.layer.push(addLayer(G)); let c; try { c = await beside(H.cells.cut); } catch (e) { if (s?.asked === my) s.loadSay.textContent = `The solver's faces could not be loaded: ${e.message}`; return; } if (!s || s.asked !== my) return;
+  const x = valueOf(c, k), air = valueOf(c, 'air'), m = cellMesh(v, c, { get: (f) => (!air(f) ? null : x(f) === null ? null : (x(f) - lim[0]) / (lim[1] - lim[0])), name: k === 'temp' ? 'temp' : 'speed', dark: s.dark(), lines: s.mesh, z: H.cut.z - 0.4 }); Object.assign(m.userData, { cut: true, air, t: valueOf(c, 'temp'), p: valueOf(c, 'pressure'), u: valueOf(c, 'speed') }); G.add(m); wait(1, 1); v.redraw();
+}
+const rayAt = (x, y) => { const { v } = s.ctx, r = v.canvas.getBoundingClientRect(), q = new v.THREE.Raycaster(); q.setFromCamera(new v.THREE.Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2), v.camera); return q; };
+const airSay = (t, u, p) => [t !== null && `air ${t.toFixed(0)} °C`, u !== null && `${u.toFixed(2)} m/s`, p !== null && p !== undefined && `${p.toFixed(1)} Pa`].filter(Boolean).join(' · ');
+function cellAt(x, y) {
+  const h = rayAt(x, y).intersectObjects(s.cellG.children, false).find((q) => s.ctx.v.clip.distanceToPoint(q.point) >= -1); if (!h) return ''; const u = h.object.userData, f = u.cell(h.faceIndex);
+  if (u.cut) return u.air(f) ? airSay(u.t(f), u.u(f), u.p(f)) : `metal ${u.t(f)?.toFixed(0)} °C`; const c = u.h(f), t = u.t(f), p = s.H.skin.pieces.find((q) => q.id === u.id), j = s.H.joints.find((k) => k.id === p?.joint);
+  return `${t.toFixed(0)} °C · ${c === null ? '' : c < -0.05 ? 'the air here is hotter than the metal' : `cooling ${c.toFixed(c < 10 ? 1 : 0)} W/m²K`}${j ? ` · ${j.n}` : ''}`;
+}
+function cutAt(x, y) {
+  const C = s.H.cut, { v } = s.ctx, q = rayAt(x, y).ray, p = q.intersectPlane(new v.THREE.Plane(new v.THREE.Vector3(0, 0, 1), -C.z), new v.THREE.Vector3()); if (!p) return ''; const air = s.study.array(C.air), T = s.study.array(C.temp), U = s.study.array(C.speed), P = C.p && s.study.array(C.p), [ny, nx] = T.shape, i = R((p.x - C.x0) / C.step), j = R((p.y - C.y0) / C.step); if (i < 0 || j < 0 || i >= nx || j >= ny || !air[j * nx + i]) return ''; const k = j * nx + i; return airSay(T[k], U[k], P ? P[k] : null);
+}
+// where a fan works on its own curve, and how its pressure is used up on the way
+function fanWork(f) {
+  const { el } = s.ctx, W = s.H.fanwork.fans[f.id], w = 350, top = 1.12 * Math.max(...(W.curve || []).map((q) => q[1]), ...(W.path?.hi || [0]), W.at?.[1] || 0), line = (P, X, Y) => 'M' + P.map((q) => `${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join('L'), box = el('div', {}, el('h4', { text: `${f.n} fan: how its push is used` })), Y = (p) => 96 - clamp(p, 0, top) / top * 84, blue2 = blue();
+  const ax = (label, max, X, u) => [svg('path', { d: 'M42 10V96H344', fill: 'none', stroke: 'var(--cv-line)' }), svg('text', { x: 38, y: 18, 'text-anchor': 'end' }, `${num(top)} Pa`), svg('text', { x: 38, y: 99, 'text-anchor': 'end' }, '0'), svg('text', { x: 344, y: 112, 'text-anchor': 'end' }, `${num(max)} ${u}`), svg('text', { x: 42, y: 112 }, label)];
+  if (W.path) { const p = W.path, max = p.s.at(-1), X = (x) => 42 + x / max * 302, band = [...p.s.map((x, i) => [x, p.hi[i]]), ...p.s.map((x, i) => [x, p.lo[i]]).reverse()]; box.append(svg('svg', { class: 'cvt-chart', viewBox: `0 0 ${w} 118`, role: 'img', 'aria-label': 'Pressure along the way from the fan', style: 'cursor:default' }, ...ax('pressure, from the fan outwards', max, X, 'mm'), svg('path', { d: line(band, X, Y) + 'Z', fill: blue2, opacity: 0.18 }), svg('path', { d: line(p.s.map((x, i) => [x, p.p[i]]), X, Y), fill: 'none', stroke: blue2, 'stroke-width': 2.4 }))); }
+  if (W.curve) { const max = Math.max(...W.curve.map((q) => q[0])), X = (x) => 42 + x / max * 302; box.append(svg('svg', { class: 'cvt-chart', viewBox: `0 0 ${w} 118`, role: 'img', 'aria-label': 'Where the fan works on its curve', style: 'cursor:default' }, ...ax('what the fan can do, and what the path takes', max, X, 'm³/h'), svg('path', { d: line(W.curve, X, Y), fill: 'none', stroke: 'var(--cv-ink)', 'stroke-width': 1.8 }), W.system ? svg('path', { d: line(W.system.filter((q) => q[0] <= max && q[1] <= top), X, Y), fill: 'none', stroke: 'var(--cv-muted)', 'stroke-width': 1.6, 'stroke-dasharray': '5 4' }) : null, W.at ? svg('circle', { cx: X(W.at[0]), cy: Y(W.at[1]), r: 5, fill: heat(0.85) }) : null, W.at ? svg('text', { class: 'strong', x: X(W.at[0]) + 4, y: Y(W.at[1]) + 30 }, `${num(W.at[0], 1)} m³/h at ${num(W.at[1], 1)} Pa`) : null)); }
+  box.append(el('small', { text: [W.say, s.H.fanwork.say, s.H.fanwork.sure].filter(Boolean).join(' ') })); return box;
+}
+// what holds the heat back, step by step from the copper to the room
+function chainBox() {
+  const { el } = s.ctx, Q = s.H.resistance, L = s.H.joints.filter((j) => Q.joints[j.id]), box = el('div', {}, el('h4', { text: 'What holds the heat back, degrees for each watt' })), tone = { inside: 'var(--cv-muted)', contact: '#8877b8', fix: '#b8add6', air: '#c9b48a', out: blue() }, names = new Map();
+  for (const j of L) { const r = Q.joints[j.id], sum = r.steps.reduce((a, x) => a + x.likely, 0); let x = 0; const bars = r.steps.map((q) => { names.set(q.of, q.n); const w = q.likely / sum * 200, g = svg('rect', { x, y: 3, width: Math.max(0.5, w - 1), height: 12, rx: 2, fill: tone[q.of] || 'var(--cv-muted)', ...(q.known === 'guess' ? { 'fill-opacity': 0.55 } : {}) }, svg('title', {}, `${q.n}: ${num(q.likely, 2)} °C/W${q.lo !== q.hi ? ` (${num(q.lo, 2)} to ${num(q.hi, 2)})` : ''}, ${q.known}`)); x += w; return g; }); const big = r.steps.reduce((a, q) => (q.likely > a.likely ? q : a));
+    box.append(el('div', { class: 'cvt-line' }, el('span', {}, el('b', { text: j.n }), el('br'), el('small', { text: `${num(r.total[1], 1)} °C/W (${num(r.total[0], 1)} to ${num(r.total[2], 1)})` })), el('div', {}, svg('svg', { viewBox: '0 0 206 18' }, ...bars), el('small', { text: `mostly ${big.n.toLowerCase()}, ${R(100 * big.likely / sum)} %` })))); }
+  box.append(el('div', { class: 'cvt-key' }, ...[...names].map(([k, n]) => el('span', {}, el('i', { style: `background:${tone[k] || 'var(--cv-muted)'}` }), n.toLowerCase()))), Q.say ? el('small', { text: Q.say }) : ''); return box;
 }

@@ -78,6 +78,7 @@ arm.presets.json`. Then **look at each one**: the point has to be clear with the
 Same container as `.cvz`: `CVS1`, header length, JSON header, binary arrays addressed `[offset, bytes, dtype, shape]`.
 Common header: `{ "format": "cvs", "module": "structures", "version": 1, "title", "say", "solved": { "shape", "date", "run" },
 "known": "simulated", "caveats": ["..."], ... }`. The rest belongs to the module and is written down in its section below.
+`solved.same: { parts: [patterns], say }`: parts drawn again since the solve in a way the numbers do not depend on (more detail inside, the same outside). They are not counted as changed; `say` tells the reader.
 
 **Writing and reading one**: `cadview/cvs.py` (`Study`, `put`, `save`, `read`); in the browser `src/study.js`. References to
 arrays are `[offset, bytes, dtype, shape]`, dtype one of `f4 f8 i1 u1 i2 u2 i4 u4`; `put(a, quantize=16)` keeps decimals as
@@ -273,6 +274,15 @@ s.save("arm.thermals.cvs")
 (`updated`, `shape`), `after`, `model` and `shape_note` (one line each), `check`. A joint with `compare: false` had its heat assumed and is
 left out of the cooling comparison.
 
+**A solved airflow in full** (all optional; `examples/arm_demo.py`, `demo_heat`; check: `npm run check -- --only heat`)
+
+- `add_pressure(s, cut_p, scale, fans)`: pressure on the level cut, and per fan how it falls along the way and where the fan works on its own curve.
+- `add_resistance(s, joints)`: the steps from copper to room in degrees per watt, each with its range and how it is known; they must add up. `of: "air"` is
+  warmth the air already had, named so that it never reads as poor cooling.
+- `cells(points, offsets, index, name=(values, lo, hi))` writes the solver's own faces, none left out, to a file of their own; `add_cells` names the files. They are
+  fetched when the mesh or the cooling coefficient is asked for. One flat colour a face, as solved: thinned triangles smear a number that changes fast.
+- The coefficient is grey, not zero, where the air is hotter than the metal.
+
 **What keeps it honest**
 
 - The view itself carries a caption, "Calculated, not measured" and the conditions, so a screenshot cannot lose it.
@@ -317,7 +327,7 @@ Asked for on 2026-12-25: one viewer that goes into every domain of a machine, ea
 
 | Mode | id | Needs | What it shows |
 |---|---|---|---|
-| Morphology | `morphology` | nothing: `kg` on the parts, and a `morphology` block in the index (say, facts, sizes, balance, beside, groups, poses) | sizes, a person beside it, what weighs what, moving it by hand |
+| Morphology | `morphology` | nothing: `kg` on the parts, and a `morphology` block in the index (say, facts, sizes, balance, beside, groups, poses, tour) | sizes, a person beside it, what weighs what, moving it by hand |
 | Actuation | `actuation` | `.actuation.cvs`: `kinds` (peak, rated, curve [rpm, N m]), `drives` (parts, joint, channels) | each drive on its maker's chart, torque arrows at the joints, motors coloured by effort |
 | Dynamics | `dynamics` | `.record.cvs` | force arrows, weight, speed, charts of any channel group |
 | Thermals | `heat` | `.heat.cvs`: motors with `km, C1, R1, C2, R2, lim` | winding and case temperature, the run repeated until something is too hot; `air: { paths: [[[x, y, z], …], …], on, say }` draws how the air is meant to go |
@@ -327,6 +337,30 @@ Asked for on 2026-12-25: one viewer that goes into every domain of a machine, ea
 `structures` is for a chain under a steady load, `thermals` for motors holding a pose, `heat` for motors over a run. How parts bend along a run is the project's own: a mode of your own.
 
 `"notice": "Work in progress. Don't make parts from this."` in the index entry stays in sight beside the modes, whatever is open.
+
+### Widgets every project gets (2026-12-28)
+
+- **Read-out.** A mode with `readout(x, y)` returns the words for the point under the pointer (screen px), shown at once: value, unit, part. Give a mode one whenever it draws a number per point.
+- **What drives the design** heads the Stress page: the worst of every load and part against its limit, in a hit and in use, and the largest movement at the end.
+  Worked out from `skins`, `cases` and `whole`; nothing to write. `need: { "<case id>": mm }` in the study's header gives a load's movement its limit; the load nearest its own limit leads.
+  `nextDrivers: { n, rows }`: what sizes parts that are drawn but not in this model, folded under it. `motorKinds: [kinds]`: which bars are
+  whole motors (gears, bearings, housings), so the card can say how much of the movement is theirs and how much of that is an estimate.
+- **Show the mesh.** `meshIs: "solver"` on a skin whose triangles are the solver's own; for the rest `meshFile` in the header names a study with `meshes: [{ n: skin, P, E }]` (surface edges),
+  fetched on the first click. Without either the page says the triangles are coarser than the ones solved. `meshSay`: how fine it is, in words.
+- **Hard stops.** `stops: [{ id, n, joint, at, on, dir, force_N, torque_Nmm, from, parts, stress: [{ part, mpa, limit, version, sure }], skin, whole, hit }]` makes a third page in Structures. A `version`
+  that names the shape solved is shown as this model's; any other as redrawn. `n` ends in "one end" / "other end" when a joint has two.
+- **Open issues.** `issues` in a brief's file, or `"issues": "x.json"` on its entry: `[{ id, n, say, rank, kind: blocks | risk | open, known, img, cap, closes, spot: { at, on, parts }, go: { mode, state } }]`. The five
+  worst show, each with its picture, its place on the machine, or the page with its numbers.
+- **Making.** A brief with `"with": "making", "plans": "making.json"`: every part to make, and one by itself beside its plan, turned the way it sits in the machine. The file is a list
+  `[{ parts, n, qty, material, stock, finished, process, status: not ready | ready | made, stops, setups: [{ n, up, hold, say, ops: [{ n, tool, say, tol, min }] }], risks, missing, source, known }]`. Equal plans
+  with one name become one row. What a plan leaves out reads "not recorded". `"plansFirst": false` puts the team's words above it.
+- **A turn about one axis.** `about: [x, y, z]` on a case with `read: "turn"`: only the turn about that room axis counts, and the parts add up to it.
+- **What moves** has one row a part and one a motor, never sums by type: write one bar per physical part.
+- **Moves by itself.** `morphology.tour`: `{ poses: [{ pose }], move, hold, say }`, a straight line of joint angles from one pose to the next. Check for touching parts along the way too, and
+  say in `say` whether that was done. It stops when the reader moves a joint, and waits when they prefer less motion.
+  An overview (a brief) with `"with": "morphology"` holds all of it: the machine moves as the page opens, and sizes, weights and joints wait in a fold. Leave `morphology` out of `modes` then.
+- **History.** Three or more entries with the same `of` are one design's rounds: they wait behind the version button. The parts list starts closed.
+- **Turning** counts whatever is seen: parts, a mode's own surfaces, and, behind neither, parts turned to glass.
 
 ### Areas: one part of the design by itself
 

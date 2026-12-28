@@ -202,10 +202,12 @@ export function mountApp(host, o = {}) {
   }
   attachTips(host); tip = host._tip;
   // in the view: when the pointer rests on the model, what is under it
-  let viewTipAt = null;
+  let viewTipAt = null, history1 = false;
   v.canvas.addEventListener('pointermove', (e) => {
     if (e.buttons || !tipsOn || !interactive || e.pointerType !== 'mouse') return; viewTipAt = [e.clientX, e.clientY]; clearTimeout(tipTimer); if (!tipFor) tip.hidden = true;
-    tipTimer = setTimeout(() => { const h = v.pickAt(...viewTipAt); if (h && !tipFor) showTip(hoverText(h), '', ...viewTipAt); }, 650);
+    // a mode that has a number for every point (stress, movement, temperature) reads it out at once; else the part's name, after a rest
+    const read = modules?.module?.readout; tipTimer = setTimeout(() => { if (tipFor) return; const t = read?.(...viewTipAt); if (t) { showTip(t, '', ...viewTipAt); return; }
+      const slow = () => { const h = v.pickAt(...viewTipAt); if (h && !tipFor) showTip(hoverText(h), '', ...viewTipAt); }; if (read) tipTimer = setTimeout(slow, 580); else slow(); }, read ? 70 : 650);
   });
   v.canvas.addEventListener('pointerleave', () => { if (!tipFor) hideTip(); });
   function hoverText(ref) {
@@ -932,6 +934,8 @@ export function mountApp(host, o = {}) {
   function failed(t) { if (v.model) { loadBar.hidden = true; flash(t); } else fail(t); }
   function drawTabs() {
     if (!tabs) return; tabs.textContent = ''; tabs.hidden = index.models.length < 2;
+    // entries that share a design ("of") are its history, not other models: they wait in the version strip instead of standing in the title bar
+    const same = index.models.filter((m) => m.of && m.of === index.models[0].of).length; history1 = same > 2; if (history1) { verFly.before(tabs); tabs.classList.add('cv-past'); tabs.hidden = verFly.hidden; } else if (tabs.classList.contains('cv-past')) { h1.after(tabs); tabs.classList.remove('cv-past'); }
     for (const m of index.models) tabs.append(btn(m.title || m.id, 'Open ' + (m.title || m.id), { 'data-id': m.id, 'aria-pressed': 'false', onclick: () => show(m.id) }));
   }
   async function show(id, vNum) {
@@ -947,15 +951,15 @@ export function mountApp(host, o = {}) {
       if (keep.length) v.setSelection(keep.filter((r) => v.items[r.k]?.p.n === r.n).map(({ n: _, ...r }) => r));      // the same part keeps its selection
       if (ver) drawVersions(vs, e.v);
       if (tabs) for (const b of tabs.children) press(b, b.dataset.id === m.id);
-      if (tabs && h1) { h1.hidden = !tabs.hidden && title === (m.title || m.id); for (const b of tabs.children) b.dataset.tip = b.dataset.id === m.id ? h1.dataset.tip : 'Open ' + b.textContent; }          // the pressed tab already says it
+      if (tabs && h1) { h1.hidden = !tabs.hidden && !history1 && title === (m.title || m.id); for (const b of tabs.children) b.dataset.tip = b.dataset.id === m.id ? h1.dataset.tip : 'Open ' + b.textContent; }          // the pressed tab already says it
       if (o.hash && index.models.length > 1 && hashModel() !== m.id) { const p = new URLSearchParams(location.hash.slice(1)); p.set('m', m.id); for (const k of ['view', 'module', 'ms', 'preset']) p.delete(k);      /* the old model's: what is open carries itself over */ try { history.replaceState(history.state, '', '#' + p.toString()); } catch (e) { /* sandboxed frame */ }          /* in place: Back leaves the page, it does not walk through the models */ }
     } catch (x) { if (seq === loadSeq) failed('This model could not be loaded: ' + x.message); }
   }
   function drawVersions(vs, cur) {
     const sel = vs.find((x) => x.v === cur), newest = vs.length > 1 && cur === vs[vs.length - 1].v;
-    ver.textContent = `v${cur}${sel?.name ? ' · ' + sel.name : ''}${newest ? ' (newest)' : ''} ▾`;
+    ver.textContent = history1 ? `v${cur} ▾` : `v${cur}${sel?.name ? ' · ' + sel.name : ''}${newest ? ' (newest)' : ''} ▾`;
     ver.dataset.tip = (sel?.note ? sel.note + ' · ' : '') + (sel?.time ? sel.time + ' · ' : '') + 'all versions, as pictures; pick one to load it';
-    verBox.hidden = vs.length < 2; chg.hidden = vs.length < 2; if (cChg) cChg.hidden = vs.length < 2;
+    verBox.hidden = vs.length < 2 && !history1; chg.hidden = vs.length < 2 || (history1 && verFly.hidden && !changes); if (cChg) cChg.hidden = vs.length < 2;
     if (!verFly.hidden) fillVersions();
   }
   // the strip: newest first, a card per version (thumbnail, name, note), drawn when opened so no picture loads before
@@ -973,7 +977,7 @@ export function mountApp(host, o = {}) {
     }
   }
   function toggleVersions(on = verFly.hidden) {
-    verFly.hidden = !on; ver?.setAttribute('aria-expanded', String(on)); press(ver, on);
+    verFly.hidden = !on; if (history1) { tabs.hidden = !on; chg.hidden = (entry?.versions?.length || 0) < 2 || (!on && !changes); view.classList.toggle('cv-pastopen', on); } ver?.setAttribute('aria-expanded', String(on)); press(ver, on);
     if (on) fillVersions().then(() => verFly.querySelector('[aria-selected="true"]')?.scrollIntoView({ inline: 'center', block: 'nearest' }));
   }
   const stepVersion = (k) => { if (!entry?.versions) return; const vs = entry.versions, i = vs.findIndex((e) => e.v === doc.v) + k; if (i >= 0 && i < vs.length) show(entry.id, vs[i].v); };
@@ -1020,14 +1024,14 @@ export function mountApp(host, o = {}) {
     verFly.addEventListener('wheel', (e) => {             // a plain mouse wheel scrolls the strip sideways
       if (Math.abs(e.deltaY) > Math.abs(e.deltaX) && verFly.scrollWidth > verFly.clientWidth) { verFly.scrollLeft += e.deltaY; e.preventDefault(); }
     }, { passive: false });
-    document.addEventListener('pointerdown', (e) => { if (!verFly.hidden && !verFly.contains(e.target) && !ver.contains(e.target)) toggleVersions(false); }, true);
+    document.addEventListener('pointerdown', (e) => { if (!verFly.hidden && !verFly.contains(e.target) && !ver.contains(e.target) && !tabs.contains(e.target)) toggleVersions(false); }, true);
     B.showAll.onclick = showAll;
     B.expand.onclick = () => { const open = !allOpen(); for (const n of listed()) setOpen(n, open); drawExpand(); };
     search.oninput = () => filterTree(search.value);
-// closed until asked for, then as this browser left it (never open by itself on a narrow page: it would cover the model)
-    const drawer = (on, keep) => { side.classList.toggle('closed', !on); press(B.parts, on); B.parts.setAttribute('aria-expanded', String(on)); if (keep) try { localStorage.setItem('cadview.parts', on ? '1' : '0'); } catch (e) { /* private mode */ } };
-    B.parts.onclick = () => drawer(side.classList.contains('closed'), true);
-    let was = false; try { was = localStorage.getItem('cadview.parts') === '1'; } catch (e) { /* private mode */ } drawer(was && host.clientWidth > 760);
+// closed whenever a page opens (owner, 2026-12-28), whatever it was last time
+    const drawer = (on) => { side.classList.toggle('closed', !on); press(B.parts, on); B.parts.setAttribute('aria-expanded', String(on));};
+    B.parts.onclick = () => drawer(side.classList.contains('closed'));
+    drawer(false);
   }
   function setAxis(a) { if (a === 'off') return v.section(null); if (a === v.state.axis) { v.flipCut(); v.faceCut(); } else v.section({ axis: a }); }
 

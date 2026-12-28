@@ -48,8 +48,8 @@ export function streams(v, study, { colour, fan, back, dark }) {
 
 // One flat slice of the air, as a picture lying in the model. Metal and plastic are left clear.
 export function slice(v, study, { colour, dark }) {
-  const T = v.THREE, C = study.header.cut, A = study.header.air || {}, val = study.array(colour === 'speed' ? C.speed : C.temp), air = study.array(C.air), [ny, nx] = val.shape, lim = (colour === 'speed' ? A.speeds : A.scale) || [25, 45], px = new Uint8Array(nx * ny * 4);
-  for (let i = 0; i < nx * ny; i++) { const c = ramp(colour, dark, norm(val[i], lim)); px.set([c[0] * 255, c[1] * 255, c[2] * 255, air[i] ? 235 : 0], i * 4); }
+  const T = v.THREE, C = study.header.cut, A = study.header.air || {}, val = study.array(colour === 'speed' ? C.speed : colour === 'pressure' ? C.p : C.temp), air = study.array(C.air), [ny, nx] = val.shape, lim = (colour === 'speed' ? A.speeds : colour === 'pressure' ? study.header.pressures : A.scale) || [25, 45], px = new Uint8Array(nx * ny * 4);
+  for (let i = 0; i < nx * ny; i++) { const c = ramp(colour === 'pressure' ? 'speed' : colour, dark, norm(val[i], lim)); px.set([c[0] * 255, c[1] * 255, c[2] * 255, air[i] ? 235 : 0], i * 4); }
   const tex = new T.DataTexture(px, nx, ny); tex.magFilter = tex.minFilter = 1006; tex.needsUpdate = true;       // 1006: linear
   const w = nx * C.step, h = ny * C.step, m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tex, transparent: true, side: T.DoubleSide, depthWrite: false }));
   m.position.set(C.x0 + w / 2 - C.step / 2, C.y0 + h / 2 - C.step / 2, C.z - 0.4); m.renderOrder = 5; return m;
@@ -62,7 +62,7 @@ export function skin(v, study, { by, dark, joint }) {
     const [x, y, z] = p.v.map((r) => study.array(r)), n = x.length, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), val = study.array(p[by === 'flux' ? 'flux' : 'temp']), dim = !!joint && p.joint !== joint;
     for (let i = 0; i < n; i++) { pos.set([x[i], y[i], z[i]], i * 3); let t = norm(val[i], lim); if (by === 'flux') t = Math.sqrt(Math.max(0, t)); col.set(ramp('heat', dark, t), i * 3); }
     const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('color', new T.BufferAttribute(col, 3)); g.setIndex(new T.BufferAttribute(study.array(p.f), 1)); g.computeVertexNormals();
-    const m = new T.Mesh(g, v.standard({ color: '#ffffff', vertexColors: true, metalness: 0, roughness: 0.85, flatShading: false, transparent: dim, opacity: dim ? 0.25 : 1 })); m.renderOrder = 3; G.add(m);
+    const m = new T.Mesh(g, v.standard({ color: '#ffffff', vertexColors: true, metalness: 0, roughness: 0.85, flatShading: false, transparent: dim, opacity: dim ? 0.25 : 1 })); m.renderOrder = 3; m.userData = { temp: study.array(p.temp), flux: study.array(p.flux), joint: p.joint, u: S.unit }; G.add(m);
   }
   return G;
 }
@@ -74,3 +74,29 @@ export function fly(v, aim, still) {
   put(0); const off = v.onFrame((dt) => { if (last !== c.target.x + c.dist + c.q.x) { off(); return true; }        // someone else moved it: theirs wins
     s = Math.min(1, s + dt / 0.55); put(s * s * (3 - 2 * s)); if (s === 1) off(); return true; }); return off;
 }
+
+// ---- the solver's own faces: any polygon, one flat colour each. The last corner of a triangle gives a flat colour, so each polygon
+// is fanned about a corner that no other polygon uses for that (there are about as many corners as faces; a few are doubled).
+export function faces(sides, index, np) {
+  const nf = sides.length, taken = new Uint8Array(np), extra = [], tri = [], at = [], of = new Int32Array(np).fill(-1); let i = 0;
+  for (let f = 0; f < nf; f++) {
+    const n = sides[f]; let k = 0; while (k < n && taken[index[i + k]]) k++; let p; if (k < n) { p = index[i + k]; taken[p] = 1; of[p] = f; } else { k = 0; p = np + extra.length; extra.push(index[i]); at.push(f); }
+    for (let t = 1; t < n - 1; t++) tri.push(index[i + (k + t) % n], index[i + (k + t + 1) % n], p); i += n;
+  }
+  return { tri: Uint32Array.from(tri), extra: Uint32Array.from(extra), of: Int32Array.from([...of, ...at]) };
+}
+export function cellMesh(v, C, { get, name, dark, lines, z = null }) {
+  const T = v.THREE, h = C.header, pts = h.points.map((r) => C.array(r)), np = pts[0].length, sides = C.array(h.sides), index = C.array(h.index), F = (C.faces ||= faces(sides, index, np)), n = np + F.extra.length, P = new Float32Array(3 * n), col = new Uint8Array(4 * n), g = new T.BufferGeometry();
+  for (let i = 0; i < n; i++) { const j = i < np ? i : F.extra[i - np]; P[3 * i] = pts[0][j]; P[3 * i + 1] = pts[1][j]; P[3 * i + 2] = z === null ? pts[2][j] : z; const f = F.of[i], t = f < 0 ? null : get(f); if (t === null) col.set([158, 158, 158, 255], 4 * i); else { const c = ramp(name, dark, norm(t, [0, 1])); col.set([c[0] * 255, c[1] * 255, c[2] * 255, 255], 4 * i); } }
+  g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('aCol', new T.BufferAttribute(col, 4, true)); g.setIndex(new T.BufferAttribute(F.tri, 1)); if (z === null) g.computeVertexNormals();
+  const m = z === null ? v.standard({ color: '#ffffff', metalness: 0, roughness: 0.85 }) : new T.MeshBasicMaterial({ color: '#ffffff', side: T.DoubleSide, clippingPlanes: [v.clip] }), base = m.onBeforeCompile; m.customProgramCacheKey = () => 'cvt-cells' + (z === null);
+  m.onBeforeCompile = (sh, r) => { base?.(sh, r); sh.vertexShader = 'attribute vec4 aCol; flat varying vec3 vCell;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vCell = aCol.rgb;'); sh.fragmentShader = 'flat varying vec3 vCell;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb = vCell;'); };
+  const mesh = new T.Mesh(g, m); mesh.renderOrder = z === null ? 3 : 5; const count = []; let t = 0; for (let f = 0; f < sides.length; f++) { t += sides[f] - 2; count.push(t); }
+  mesh.userData.cell = (face) => { let a = 0, b = count.length - 1; while (a < b) { const c = (a + b) >> 1; if (count[c] > face) b = c; else a = c + 1; } return a; };
+  if (lines) {
+    if (!C.edges) { const seen = new Set(), e = []; let i = 0; for (let f = 0; f < sides.length; f++) { const k = sides[f]; for (let q = 0; q < k; q++) { const a = index[i + q], b = index[i + (q + 1) % k], key = a < b ? a * 67108864 + b : b * 67108864 + a; if (!seen.has(key)) { seen.add(key); e.push(a, b); } } i += k; } C.edges = Uint32Array.from(e); }
+    const lg = new T.BufferGeometry(); lg.setAttribute('position', g.getAttribute('position')); lg.setIndex(new T.BufferAttribute(C.edges, 1)); const l = new T.LineSegments(lg, new T.LineBasicMaterial({ color: dark ? '#e8eeeb' : '#111827', transparent: true, opacity: 0.38, depthWrite: false, clippingPlanes: [v.clip] })); l.renderOrder = 6; l.raycast = () => {}; m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = 1; mesh.add(l);
+  }
+  return mesh;
+}
+export const valueOf = (C, k) => { const x = C.header.values[k]; if (!x) return () => null; const q = C.array(x.q); return (f) => (q[f] ? x.lo + (q[f] - 1) / 254 * (x.hi - x.lo) : null); };

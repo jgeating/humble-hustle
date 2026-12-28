@@ -32,3 +32,8 @@ test('a joint nobody has worked out never sets the limit', () => {
   const s = { ...H, joints: [{ ...J.elbow, id: 'x', heat: { fixed: 500 }, torque: {} }, { id: 'y', n: 'no data' }, J.shoulder] }, r = all(s, 'out', 1); assert.equal(r.lead.j.id, 'shoulder'); assert.equal(torqueOf(s.joints[0], 'out', 1), null); assert.equal(r.rows[1].likely, undefined);
 });
 test('minutes keep no more digits than the model is worth', () => assert.deepEqual([11.34, 3.4, null].map(mins), ['11', '3.5', 'for good']));
+
+test('every face of a solver mesh keeps its own flat colour, whatever its number of sides', async () => {
+  const { faces } = await import('../src/modules/thermalair.js'), sides = Uint8Array.from([4, 4, 5, 3]), index = Uint32Array.from([0, 1, 4, 3, 1, 2, 5, 4, 3, 4, 5, 7, 6, 0, 3, 6]), F = faces(sides, index, 8), of = []; let at = 0;
+  sides.forEach((n, f) => { for (let t = 0; t < n - 2; t++) { const [a, b, p] = F.tri.slice(3 * at, 3 * at + 3), src = (i) => (i < 8 ? i : F.extra[i - 8]), mine = [...index].slice([0, 4, 8, 13][f], [4, 8, 13, 16][f]); assert.ok([a, b, p].every((i) => mine.includes(src(i)))); assert.equal(F.of[p], f); of.push(f); at++; } }); assert.equal(at, 8); assert.equal(3 * at, F.tri.length);
+});

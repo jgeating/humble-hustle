@@ -71,3 +71,12 @@ def test_study_round_trip(tmp_path):
     for wrong in (lambda: cvs.Study("x", known="sure"), lambda: s.put(i, "u2"), lambda: s.put([np.nan]), lambda: cvs.read(b"nope")):
         with pytest.raises(ValueError):
             wrong()
+
+
+def test_a_page_carries_the_files_a_study_names(tmp_path):
+    from cadview.page import make
+    ex = Path(DEMO).parent
+    for a, b in (("arm-demo.cvz", "arm.cvz"), ("arm-demo.stress.cvs", "arm.structures.cvs"), ("arm-stress-mesh.cvs",) * 2, ("arm-heat.thermals.cvs", "arm.thermals.cvs"), ("arm-heat-cells-m.cvs",) * 2, ("arm-heat-cells-cut.cvs",) * 2):
+        (tmp_path / b).write_bytes((ex / a).read_bytes())
+    make(tmp_path / "out", [tmp_path / "arm.cvz"], "Arm")
+    assert {"arm-stress-mesh.cvs", "arm-heat-cells-m.cvs", "arm-heat-cells-cut.cvs"} <= {f.name for f in (tmp_path / "out").iterdir()}

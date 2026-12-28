@@ -98,5 +98,16 @@ export function bentModel({ v, addLayer, chain, study, sets, skins = [] }) {
     }
     return best;
   }
-  return { set, hit, groups, color(of) { for (const g of groups) { const c = of(g.bar); g.mat.color.set(c.color); g.line.visible = true; g.mat.emissive?.set(c.glow || '#000000'); } v.redraw(); }, scale(b, p) { u.bend.value = b; u.play.value = p; } };
+  // the triangle under the pointer and how near each of its corners is; the unbent shape unless it is drawn bent
+  function face(x, y) {
+    const r = v.canvas.getBoundingClientRect(), ray = new T.Raycaster(), a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), w = new T.Vector3(); ray.setFromCamera(new T.Vector2((x - r.left) / r.width * 2 - 1, 1 - (y - r.top) / r.height * 2), v.camera); let best = null;
+    for (const g of groups) {
+      if (!g.mesh.visible) continue; const p = g.pos.array, bent = u.bend.value !== 0, keep = bent && p.slice(); if (bent) for (let i = 0; i < p.length; i++) p[i] += u.bend.value * g.bend.array[i]; g.geom.boundingSphere = g.geom.boundingBox = null;
+      const h = ray.intersectObject(g.mesh, false).find((q) => v.clip.distanceToPoint(q.point) >= 0); if (h && (!best || h.distance < best.d)) { const f = h.face; [a, b, c].forEach((t, i) => t.fromArray(p, 3 * [f.a, f.b, f.c][i])); T.Triangle.getBarycoord(h.point, a, b, c, w); best = { d: h.distance, g, i: [f.a, f.b, f.c], w: [w.x, w.y, w.z], k: g.runs.find((q) => h.faceIndex * 3 < q.i0 + q.n).k }; }
+      if (bent) p.set(keep);
+    }
+    return best;
+  }
+  const moved = (h) => { const o = [0, 0, 0]; h.i.forEach((i, n) => { for (let k = 0; k < 3; k++) o[k] += h.w[n] * h.g.bend.array[3 * i + k]; }); return Math.hypot(...o); };       // mm, true size
+  return { set, hit, face, moved, groups, color(of) { for (const g of groups) { const c = of(g.bar); g.mat.color.set(c.color); g.line.visible = true; g.mat.emissive?.set(c.glow || '#000000'); } v.redraw(); }, scale(b, p) { u.bend.value = b; u.play.value = p; }, u: u.bend };
 }

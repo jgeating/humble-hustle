@@ -151,6 +151,53 @@ def add_skin(s, pieces: list[dict], **more):
     s["skin"] = {"pieces": out, **more}
 
 
+def cells(points, offsets, index, *, title="", solved=None, **values):
+    """The solver's own faces, unthinned, for the mesh switch and for a number that thinned triangles would smear. A file of its own:
+    the page fetches it when it is asked for. points (n, 2 or 3) mm, polygons as an offsets list; values: name=(one per polygon, lowest,
+    highest), kept as whole numbers between the two. NaN where a value means nothing. Name the file in add_cells()."""
+    p, off, ix = np.asarray(points, float), np.asarray(offsets, int), np.asarray(index, int); n = np.diff(off)
+    if n.min() < 3 or n.max() > 255 or off[-1] != len(ix) or ix.min() < 0 or ix.max() >= len(p):
+        raise ValueError("polygons need 3 to 255 corners, all of them points that are there")
+    from .cvs import Study
+    s = Study("thermals-cells", title=title, solved=solved)
+    s["points"], s["sides"], s["index"] = [s.put(p[:, k], quantize=16) for k in range(p.shape[1])], s.put(n, "u1"), s.put(ix, "u4")
+    s["values"] = {}
+    for k, (v, lo, hi) in values.items():
+        v = np.asarray(v, float)
+        if len(v) != len(n): raise ValueError(f"{k}: one value per polygon")
+        q = np.where(np.isfinite(v), 1 + np.rint(np.clip((v - lo) / (hi - lo), 0, 1) * 254), 0)          # 0: no value
+        s["values"][k] = {"q": s.put(q.astype("u1"), "u1"), "lo": lo, "hi": hi}
+    return s
+
+
+def add_cells(s, skins: dict | None = None, cut: str | None = None, *, count: int | None = None, say: str = "", sure: str = "", href: dict | None = None):
+    """Which files hold the solver's faces: skins {piece id: file}, cut a file. count: cells in the whole run. href: {piece id: the air
+    temperature its h was worked out from, C}. sure: is the mesh fine enough, and how that is known; shown while the mesh is."""
+    s["cells"] = {"skins": skins or {}, "cut": cut, "count": count, "say": say, "sure": sure, "href": href or {}}
+
+
+def add_pressure(s, cut_p, scale, fans: dict | None = None, say: str = "", sure: str = ""):
+    """Air pressure above the room, Pa: on the level cut's own grid, and per fan (its id) {"path": {"s": mm, "p", "lo", "hi"}, "curve":
+    [[m3/h, Pa]], "system": [[m3/h, Pa]], "at": [m3/h, Pa], "say"}. sure: how far the pressure can be trusted, shown beside every picture of it."""
+    p = np.asarray(cut_p, float); air = s.array(s["cut"]["air"]).astype(bool)
+    if p.shape != air.shape: raise ValueError("the pressure must be on the cut's own grid")
+    ok = np.isfinite(p)
+    if (air & ~ok).mean() > 0.001: raise ValueError("air without a pressure")
+    s["cut"]["p"] = s.put(np.clip(np.where(ok, p, 0), *scale), quantize=8); s["pressures"] = list(map(float, scale)); s["fanwork"] = {"fans": fans or {}, "say": say, "sure": sure}
+
+
+def add_resistance(s, joints: dict, say: str = ""):
+    """What holds the heat back, K/W, per joint id: {"total": [lo, likely, hi], "steps": [{"n", "lo", "likely", "hi", "known", "of"}]} in order from
+    the copper to the room. The likely steps must add up to the likely total. "of": "air" is warmth the air already had: not poor cooling."""
+    for j, r in joints.items():
+        if j not in {x["id"] for x in s["joints"]}: raise ValueError(f"resistance: no joint {j!r}")
+        got = sum(x["likely"] for x in r["steps"])
+        if abs(got - r["total"][1]) > 0.01 * r["total"][1]: raise ValueError(f"{j}: the steps add up to {got:.3f}, the total says {r['total'][1]:.3f} K/W")
+        for x in r["steps"]:
+            if x.get("known") not in ("measured", "simulated", "estimated", "guess"): raise ValueError(f"{j}, {x['n']}: say how it is known")
+    s["resistance"] = {"joints": joints, "say": say}
+
+
 def add_cut(s, temp, speed, at: dict):
     """One flat slice of the air, a grid of temperatures and speeds, NaN where there is no air. at: normal axis, its value, x0, y0, step."""
     t, u = np.asarray(temp, float), np.asarray(speed, float)

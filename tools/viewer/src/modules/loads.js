@@ -1,8 +1,8 @@
 // What both pages of Structures use: the switch between them, how a load comes and goes, and the load drawn as arrows.
 import { vec } from './chain.js';
 
-// two pages when the study has solved surfaces: the stress on them, which opens first, and what the movement comes from
-export const pageTabs = (ctx, now) => ctx.el('div', { class: 'cv-seg cvm-pages', role: 'group', 'aria-label': 'Page' }, ...[['stress', 'Stress'], ['moves', 'What moves']].map(([id, n]) => ctx.btn(n, null, { 'data-page': id, 'aria-pressed': String(id === now), onclick: () => { if (id !== now) ctx.again({ page: id }); } })));
+// the pages a study has data for: the stress on solved surfaces, which opens first, what the movement comes from, and the hard stops
+export const pageTabs = (ctx, now, h) => ctx.el('div', { class: 'cv-seg cvm-pages', role: 'group', 'aria-label': 'Page' }, ...[...(h.skins?.length ? [['stress', 'Stress']] : []), ['moves', 'What moves'], ...(h.stops?.length ? [['stops', 'Hard stops']] : [])].map(([id, n]) => ctx.btn(n, null, { 'data-page': id, 'aria-pressed': String(id === now), onclick: () => { if (id !== now) ctx.again({ page: id }); } })));
 export const wave = (t) => { const p = (t / 3.2) % 1; return p < 0.4 ? 0.5 - 0.5 * Math.cos(p / 0.4 * Math.PI) : p < 0.6 ? 1 : p < 0.95 ? 0.5 + 0.5 * Math.cos((p - 0.6) / 0.35 * Math.PI) : 0; };       // on, held, off, rest
 
 // the load, as an arrow at the tool (a bent one for a twist); the arm's own weight as small ones at each body

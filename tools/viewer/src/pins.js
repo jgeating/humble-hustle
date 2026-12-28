@@ -34,7 +34,7 @@ export function pinLayer(v, view, el) {
       const [x, y] = v.toScreen(q), out = x < l || y < t || x > W || y > H; d.hidden = out; if (out) return;
       const s = d.lastChild; on.push({ d, s, x, y, w: s.offsetWidth, h: s.offsetHeight, want: p.lean = leans(p.lean, x, l, W), up: p.down ? 1 : -1, was: p.spot, p });
     });
-    const spots = (o) => SPOTS.map(([same, far, dy], n) => { const id = `${same ? o.want : !o.want} ${far} ${dy}`;
+    const spots = (o) => SPOTS.map(([same, f0, d0], n) => { const far = f0 * (o.p.away || 1), dy = d0 * (o.p.away || 1), id = `${same ? o.want : !o.want} ${far} ${dy}`;
       const right = same ? o.want : !o.want, x = right ? o.x + far : o.x - far - o.w, y = o.y + o.up * dy - o.h / 2;
       const tx = Math.max(l + 6, Math.min(x, W - o.w - 6)), ty = Math.max(t + 8, Math.min(y, H - o.h - 8));
       return { id, x: tx, y: ty, ex: right ? tx : tx + o.w, ey: ty + o.h / 2, cost: n + 0.6 * (Math.abs(tx - x) + Math.abs(ty - y)) - (o.was === id ? 6 : 0) };
