@@ -4,7 +4,7 @@ status: draft
 last_reviewed: 2026-12-28
 sources:
   - owner, 2026-12-23: add the rule "decide what passes before you simulate"
-  - owner, 2026-12-28: performance is watched, not given a limit first. Sorting numbers into physical limits and performance is our reading of that, not his words
+  - owner, 2026-12-28: performance is watched, not given a limit first. Sorting numbers into physical limits and performance is our reading of that, not their words
   - Claude's 3D Builds guides (Anthropic, read 2026-12-22), which set the pass marks before solving and never count "unknown" as a pass; reworded here
 ---
 
@@ -22,7 +22,7 @@ sources:
 | Before the solve | Write the limit and its source | Write only where and how it is read |
 | After the solve | Pass, fail or unknown | The number, what it is made of, what moved ([what drives it](../../process/methods/what-drives-it.md)) |
 
-Performance becomes a physical limit when it causes one: movement that makes two parts touch is judged as a gap. Once the owner makes a call on a performance number, it goes in the limits table with his date. **Never ask him for one so the table looks complete.**
+Performance becomes a physical limit when it causes one: movement that makes two parts touch is judged as a gap. Once the owner makes a call on a performance number, it goes in the limits table with its date. **Never ask for one so the table looks complete.**
 
 ## Steps
 

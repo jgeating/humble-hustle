@@ -18,7 +18,7 @@ sources: [owner feedback 2026-11-21, 2026-11-26, 2026-12-28]
 | **Exploration** | A number tried or made up for now; free to change. | Anyone |
 | *Not classified* | The owner hasn't said. Never guess. | |
 
-**Requirements come out of the design; they are not a step before it** (owner, 2026-12-28). Start with what the owner has said, leave the rest out, and add a line when he makes a call from what the design can do ([the loop](what-drives-it.md)).
+**Requirements come out of the design; they are not a step before it** (owner, 2026-12-28). Start with what the owner has said, leave the rest out, and add a line when they make a call from what the design can do ([the loop](what-drives-it.md)).
 
 ## Rules
 
