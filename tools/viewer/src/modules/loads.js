@@ -18,3 +18,10 @@ export function arrows(c, q) {
   if (c.weight) q.h.bodies.forEach((b, i) => { if (i) { const l = R * 0.09 * Math.sqrt(b.kg / Math.max(...q.h.bodies.slice(1).map((x) => x.kg))), a = one(g, [0, 0, -1], l, R * 0.0035); a.position.set(...vec.add(q.C.at(q.res.P[i], b.com), [0, 0, -R * 0.13 - l])); } });
   g.traverse((x) => { x.renderOrder = 50; }); tip.position.set(...q.tip); q.arrow = tip; q.arrowOff = addLayer(g);
 }
+// a name in the middle of a sentence
+export const low = (n) => (/^[A-Z][a-z]/.test(n) ? n[0].toLowerCase() + n.slice(1) : n);
+// one group a part (owner, 2026-12-28): each piece of metal by itself, and each motor as the one thing that is bought: its gears and
+// bearing, and the metal bars that say `motor: <joint>` (its housing, its output)
+export function byPart(h) {
+  const kinds = [], bars = h.bars.map((b) => { const m = b.joint ?? b.motor, id = m === undefined ? `part-${b.id}` : `motor-${m}`, n = m === undefined ? b.n : h.joints[m].n.replace(/( motor)?$/i, ' motor'); if (!kinds.some((k) => k.id === id)) kinds.push({ id, n }); return { ...b, kind: id, by: b.by || (m === undefined ? 'ours' : 'bought') }; }); return { ...h, bars, kinds };
+}

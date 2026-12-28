@@ -213,7 +213,9 @@ def demo_stress():
     from cadview.cvs import Study
     m = Study("structures-mesh", title="Example arm", solved=s["solved"]); m["meshes"] = [{"n": "tube", "P": m.put(np.asarray(tube["P"], "f4"), "f4"), "E": m.put(np.unique(np.sort(np.concatenate([tube["T"][:, :2], tube["T"][:, 1:]]), 1), axis=0), "u4")}, {"n": "plate", "P": m.put(np.asarray(P, "f4"), "f4"), "E": m.put(e, "u4")}]; m.save(HERE / "arm-stress-mesh.cvs"); s["meshFile"] = "arm-stress-mesh.cvs"
     beam["meshIs"] = "solver"; tube["meshSay"] = "1,000 elements, 2 to 9 mm."
-    s["cases"].append({"id": "bone", "n": "Twist about the arm", "say": "5 N·m along the arm turns the tool", "tip": [0, 0, 0, 5000, 0, 0], "read": "turn", "about": [1, 0, 0], "look": [0.8, -1, 0.35]}); s["need"] = {"down": 0.5}
+    s["sections"] = [{"id": "foot", "n": "Base"}, {"id": "arm", "n": "Upper arm"}, {"id": "elbow", "n": "Elbow"}, {"id": "fore", "n": "Forearm"}]
+    for b in s["bars"]: b["section"] = ["foot", "elbow"][b["joint"]] if "joint" in b else ["foot", "arm", "fore"][b["body"]]
+    s["cases"].append({"id": "bone", "n": "Twist about the arm", "say": "5 N·m along the arm turns the tool", "tip": [0, 0, 0, 5000, 0, 0], "read": "turn", "about": [1, 0, 0], "look": [0.8, -1, 0.35]})
     stop = lambda i, n, j, at, on, d, F, parts, st, **k: dict(id=i, n=n, joint=j, at=at, on=on, dir=d, force_N=F, torque_Nmm=F * 40, parts=parts, stress=st, **{"from": "three times the motor's peak"}, **k)
     s["stops"] = [stop("sh-a", "Shoulder stop, one end", 0, [40, 0, 80], "Base", [0, 1, 0], 2000, ["Structure/Base/*"], [dict(part="Foot", mpa=20, limit=32, version="example"), dict(part="Foot", mpa=12, limit=32, version="next")]),
                   stop("sh-b", "Shoulder stop, other end", 0, [-40, 0, 80], "Base", [0, -1, 0], 2000, ["Structure/Base/*"], [dict(part="Foot", mpa=20, limit=32, version="example")]),

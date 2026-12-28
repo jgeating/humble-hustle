@@ -24,6 +24,10 @@ test('two rods in a row bend like one twice as long, and the parts add up', () =
 test('the rods’ own weight, evenly spread', () => {
   const q = KG * G / L, r = chain(study(1e30), X).solve({ weight: true }, { on: (b) => b.id !== 'r' }); near(-r.t[2], q * (2 * L) ** 4 / 8 / E / I, 1e-9);
 });
+test('a part made twice as stiff, or rigid: the whole is solved again', () => {
+  const C = chain(study(), X), a = C.solve({ tip: down }), half = C.solve({ tip: down }, { on: (b) => (b.id === 'a' ? 0.5 : 1) }), none = C.solve({ tip: down }, { on: (b) => (b.id === 'a' ? 0 : 1) });
+  near(half.total, a.total - a.share.a / 2, 1e-6); near(half.share.a, a.share.a / 2); near(none.total, a.total - a.share.a, 1e-6); const m = C.carried(half, 1, (b) => (b.id === 'a' ? 0.5 : 1)), w = C.carried(a, 1, (b) => b.id === 'a'), g = C.carried(a, 1, (b) => b.id !== 'a'); near(m.t[2], w.t[2] / 2 + g.t[2]);
+});
 test('softer gears, or none, change only the gears’ share', () => {
   const C = chain(study(), X), a = C.solve({ tip: down }), b = C.solve({ tip: down }, { est: 'soft' }), c = C.solve({ tip: down }, { on: (x) => x.part !== 'gear' });
   near(b.share.g, 2 * a.share.g); near(b.share.a, a.share.a); near(c.total, a.total - a.share.g, 1e-6);

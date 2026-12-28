@@ -233,11 +233,18 @@ says what each field is, and refuses an open or inside-out surface, a missing li
 
 State of this page: `case`, `part`, `whole`, `run`, `bend`, `loose` (bolts left out), `scale` (`fine`, the start: spread over the ordinary stress, or a single hot spot would leave the rest one blue; `load`, `limit`), `pose`; `page: "moves"` for the other.
 
-Rules the chart keeps: a bar's size is its movement along the tool's total movement, so the bars add up to the sentence. Orange is a motor
-estimate, blue is solved metal; whiskers run from the stiff to the soft estimate. Free play is a range beside the chart, never a
-bar. Moving a joint by hand works out that pose. The factor is on the model.
+Rules the chart keeps: a bar's size is its movement along the tool's total movement, so the bars add up to the sentence. Whiskers run from
+the stiff to the soft estimate. Free play is a range beside the chart, never a bar. Moving a joint by hand works out that pose. The factor is on the model.
 
-State: `case`, `est`, `off`, `play`, `bar` (a bar's or kind's id), `open`, `still`, `real`, `pose`.
+**Where it comes from** (`src/modules/breakdown.js`, the same look in every domain). One row a part, biggest first; a column a section. Colour says
+bought or ours; stripes say estimated, which is another fact: a bought housing can be simulated. No limit, no target, no grade: what is enough
+is judged by looking. In the header `sections: [{ id, n }]`, in order along the machine; on a bar `section`, `by: "bought" | "ours"` (gears and
+bearings are bought, the rest ours unless it says so) and `motor: <joint>` on metal inside a bought motor, which then counts as that motor. A study without `sections`
+does not say who makes what, so its key reads metal, and the motors' gears and bearings.
+*What if* makes a part, a motor or a section twice as stiff or rigid and solves the chain again, with every load held as it was: a stiffer
+part's own weight does not change. Other domains get it only where their amounts really add.
+
+State: `case`, `est`, `off`, `play`, `bar` (a bar's or kind's id, or `section:<id>`), `what` ({ bar id: 0 or 0.5 }), `open`, `still`, `real`, `pose`.
 
 To grow it: a load is an entry in `cases`; a new kind of give is a bar with its own `X`; anything not linear (contact opening, large
 movement) does not fit these sums and needs its own case solved whole. Ideas asked for or likely next: measured motor stiffness in
@@ -342,9 +349,8 @@ Asked for on 2026-12-25: one viewer that goes into every domain of a machine, ea
 
 - **Read-out.** A mode with `readout(x, y)` returns the words for the point under the pointer (screen px), shown at once: value, unit, part. Give a mode one whenever it draws a number per point.
 - **What drives the design** heads the Stress page: the worst of every load and part against its limit, in a hit and in use, and the largest movement at the end.
-  Worked out from `skins`, `cases` and `whole`; nothing to write. `need: { "<case id>": mm }` in the study's header gives a load's movement its limit; the load nearest its own limit leads.
-  `nextDrivers: { n, rows }`: what sizes parts that are drawn but not in this model, folded under it. `motorKinds: [kinds]`: which bars are
-  whole motors (gears, bearings, housings), so the card can say how much of the movement is theirs and how much of that is an estimate.
+  Worked out from `skins`, `cases` and `whole`; nothing to write. Stress has limits, as metal yields. Movement has none: the card says how far and from what, and never grades it.
+  `nextDrivers: { n, rows }`: what sizes parts that are drawn but not in this model, folded under it.
 - **Show the mesh.** `meshIs: "solver"` on a skin whose triangles are the solver's own; for the rest `meshFile` in the header names a study with `meshes: [{ n: skin, P, E }]` (surface edges),
   fetched on the first click. Without either the page says the triangles are coarser than the ones solved. `meshSay`: how fine it is, in words.
 - **Hard stops.** `stops: [{ id, n, joint, at, on, dir, force_N, torque_Nmm, from, parts, stress: [{ part, mpa, limit, version, sure }], skin, whole, hit }]` makes a third page in Structures. A `version`
