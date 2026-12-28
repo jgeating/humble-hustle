@@ -130,9 +130,39 @@ def check(presets: list, model=None) -> list[str]:
     return out
 
 
+def check_mechanisms(mechs: list, head=None) -> list[str]:
+    """`mechanisms` ("How it works", MODULES.md): errors raise, patterns that match nothing come back as warnings."""
+    out, ids = [], set()
+    for m in mechs or []:
+        who = f"mechanism {m.get('id') or m.get('n')!r}"
+        if not m.get("id") or not m.get("n") or m["id"] in ids:
+            raise ValueError(f"{who}: needs `n` and an `id` of its own")
+        ids.add(m["id"])
+        if not m.get("steps"):
+            raise ValueError(f"{who}: needs `steps`")
+        for i, s in enumerate(m["steps"], 1):
+            if not s.get("say") or not s.get("parts"):
+                raise ValueError(f"{who}: step {i} needs `say` and `parts`")
+            for k in ("move", "press"):
+                v = s.get(k)
+                if v is None:
+                    continue
+                if not (v.get("by") or v.get("turn")):
+                    raise ValueError(f"{who}: step {i}: {k} needs `by` (mm) or `turn`")
+                if v.get("by"):
+                    _vec(v["by"], f"{who}: step {i}: {k}.by")
+                if v.get("turn") and (len(v["turn"]) != 4 or len(v.get("about") or []) != 3):
+                    raise ValueError(f"{who}: step {i}: a turn is [x, y, z, degrees] with `about`, a point on its axis")
+        if head is not None:
+            pats = [x for s in m["steps"] for x in ([s["parts"]] if isinstance(s["parts"], str) else s["parts"])] + list(m.get("with") or []) + list(m.get("glass") or []) + list(m.get("colors") or {})
+            out += [f"{who}: {x!r} matches nothing" for x in pats if not match(head, x)]
+    return out
+
+
 def write(path, presets: list, model=None, **more) -> list[str]:
     """Check, warn and write. more: settings of modules that travel with the presets, such as wiring={...}."""
-    found = check(presets, model)
+    head = model if model is None or isinstance(model, dict) else decode(model if isinstance(model, bytes) else Path(model).read_bytes())["head"]
+    found = check(presets, head) + check_mechanisms(more.get("mechanisms"), head)
     for w in found:
         warnings.warn("cadview: " + w, stacklevel=2)
     Path(path).write_text(json.dumps({**more, "presets": presets} if more else presets, indent=1, ensure_ascii=False) + "\n")
@@ -149,6 +179,7 @@ def main(model: Path, file: Path) -> int:
         print(f"  {p['id']:<28} {p.get('group', ''):<14} " + ", ".join(f"{k} {n(k)}" for k in ("only", "ghost", "hide") if p.get(k)))
     for r in (j.get("wiring") or {}).get("runs", []) if isinstance(j, dict) else []:
         found += [f"wiring run {r['n']!r}: {x!r} matches nothing" for x in r["parts"] if not match(head, x)]
+    found += check_mechanisms(j.get("mechanisms") if isinstance(j, dict) else None, head)
     for w in found:
         print("  ! " + w)
     print(f"cadview: {len(presets)} presets on {len(head['parts'])} parts, {len(found)} warnings")

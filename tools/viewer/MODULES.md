@@ -146,10 +146,12 @@ v.match(patterns)                     // part numbers; `group/name`, *, capitals
 v.ghost(patterns, 0.08, except)       // faint glass, one coat however many parts; replaces the last ghosting. v.unghost()
 v.setPartColor({ 'Motors/*': '#c33', 12: '#36c' })     // by pattern or part number, replaces the last; null: their own
                                       // a second argument { bare: patterns }: those without dark edges (thin wires)
+v.setPartNudge({ 12: matrix })                        // single parts, Matrix4, same coordinates; replaces the last; null: none
 v.setBodyNudge({ 'Upper arm': matrix })                // Matrix4 or 16 numbers row by row; replaces the last; null: none
 v.addLayer(object3d, { on: partNumber | 'body' })      // -> remove(), which frees it ({ keep: true }: not)
 v.onFrame((dt) => true)               // -> remove(); dt in seconds; return true to draw the view again
 v.fit(patterns)                       // the camera on some parts, in the space the panel leaves
+v.fit(patterns, box)                  // and a Box3 with them, such as v.boxOf(patterns) where they will be a moment later
 v.setPose({ body: degrees }), v.section({ normal, at, face: false }), v.getState(), v.setState(s)
 v.items[k] // { p: { n, g, c }, body, g: { geom }, center, holder }   v.bodies, v.joints, v.clip, v.THREE
 ```
@@ -189,6 +191,31 @@ cable clamp, strain relief, grommet; saddles and ties inside a wiring group coun
 
 A run is what a click follows from end to end. Without `runs`, wires with the same name in different places are one run.
 State: `run`, `place`, `show`, `faint`.
+
+### How it works (`mechanisms`)
+
+A clamp, a plug or any small mechanism, pulled apart and put together again one step at a time, from the model's own parts. It is
+the second page of Wiring, or a mode of its own (`mechanisms`) for a model without wires. A list in the presets file, the index
+entry or the header; `src/modules/works.js` only plays it:
+
+```json
+"mechanisms": [{ "id": "grip", "n": "Cable grip", "kind": "clamp", "at": "Behind each motor", "say": "what it does, one line",
+  "with": ["parts that stay put"], "glass": ["what stands round it"], "colors": { "pattern": "#aab4bc" }, "from": [0.7, -1, 0.4], "up": [0, 0, 1], "fit": ["what the picture is about, if not all of it"],
+  "steps": [{ "n": "saddle", "say": "The saddle goes on over the fork.", "parts": ["Clamps/*: saddle"], "color": "#23a39a", "s": 2.2,
+              "move": { "by": [0, 26, 0], "turn": [0, 1, 0, 90], "about": [0, 0, 120] } }],
+  "cut": { "normal": [0, 0, 1], "at": 219.5 }, "also": "where else it is used", "draft": "what is not final", "source": "..." }]
+```
+
+- **Steps are in the order it is put together.** The model file is the finished state. `move.by` is the way the part travels INTO its place
+  (model directions, model units), so it starts at minus that. `turn` is `[axis, degrees]` about a line through `about`. A part may be in
+  several steps; its later moves are taken back first.
+- `press`, same shape: goes there and comes back within the step (a latch, a lever). A step with neither only says something.
+- Give later parts on the same side longer moves, so that pulled apart they stand in a row in the order they go on.
+- `kind`: `clamp`, `connector` or `other`. `n` of a step is the label on the part; `s` its seconds.
+- **Check the directions on the shapes**, not by eye: move each part along its way in and see that it passes through nothing already there.
+  Rubber and cable give; say so. A step whose parts this model does not have is left out, and the console says which.
+- State: `page: "works"`, `one`, `at` (0 apart, the number of steps when together), `where`, `cut`. With less motion preferred, nothing plays by itself.
+- For your own mode: `v.setPartNudge({ partNumber: Matrix4 })` moves single parts in model coordinates; `null` puts them back.
 
 ## Structures (`structures`)
 

@@ -4,6 +4,7 @@
 //               "runs": [{ "n": "Power to the motors", "parts": ["Cables/*power*"] }] }
 // Every field is optional; what is left out is worked out here. A run is what a click follows from end to end.
 import { onPart } from '../pins.js';
+import * as how from './works.js';
 const icon = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 12.5c4 0 3.2-9 6.5-9s2.5 9 6.5 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="1.9" cy="12.5" r="1.5" fill="currentColor"/><circle cx="14.1" cy="12.5" r="1.5" fill="currentColor"/></svg>';
 const CLAMP = /\b(cable|wire|wiring|cord|harness)[ -]*(clamp|clip|grip|tie|saddle|anchor|holder|guide)s?\b|\bstrain[ -]*relief|\bgrommets?\b|\bcable glands?\b/i;
 const TIE = /\b(saddles?|clips?|clamps?|ties?|grips?|anchors?)\b/i, WIRE = /\b(cables?|cabling|wires?|wiring|harness(es)?|looms?|connectors?|leads)\b/i, PLUG = /\b(plugs?|connectors?|sockets?|headers?|receptacles?|terminals?|mate)\b/i;
@@ -26,7 +27,10 @@ const plain = (n) => { const s = words(n).replace(/^[^:]*:\s*/, '').replace(/[\s
 const tidy = (n) => { const s = n.replace(/_+/g, ' ').trim(); return s ? s[0].toUpperCase() + s.slice(1) : n; };
 const placeOf = (it) => (it.p.g || '').split('/').filter(Boolean).slice(1).pop() || it.listedWith?.n || '';
 
-let s = null;
+let s = null, page = 'wires';
+// the same, as a mode of its own, for a model that has mechanisms and no wires
+export const works = { id: 'mechanisms', name: 'How it works', tip: 'See small parts come together, step by step', needsStudy: false, icon: '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5.5h12M2 10.5h12M5 3v5M11 8v5"/></svg>',
+  available: ({ v, config }) => !!config?.length && !sort(v).wires.size && how.known(v, config).length > 0, open: (ctx, _, state) => how.open(ctx, ctx.config, state), close: how.close, state: how.state, tap: how.tap, hint: how.hint };
 export default {
   id: 'wiring', name: 'Wiring', icon, tip: 'See through everything but the cables, and follow one wire at a time', needsStudy: false,
   available({ v, config }) { return sort(v, config).wires.size > 0; },
@@ -35,7 +39,10 @@ export default {
     .cv .cvm-key button[aria-pressed="true"] { background: var(--cv-soft); color: var(--cv-ink); border-color: var(--cv-muted); } .cv .cvm-key button[aria-pressed="false"] { opacity: .5; }`,
 
   open(ctx, _, state) {
-    const { v, el, btn, panel, config } = ctx, sets = sort(v, config), all = [...sets.wires, ...sets.plugs, ...sets.clamps], every = new Set(all);
+    const { v, el, btn, panel, config } = ctx, list = how.known(v, ctx.configOf('mechanisms')); page = list.length && state.page === 'works' ? 'works' : 'wires';
+    if (list.length) panel.append(el('div', { class: 'cv-seg cvm-pages', role: 'group', 'aria-label': 'Page' }, ...[['wires', 'Wires'], ['works', 'How it works']].map(([id, n]) => btn(n, null, { 'data-page': id, 'aria-pressed': String(id === page), onclick: () => { if (id === page) return; const back = page === 'works'; ctx.again({ page: id }).then(() => { if (back && page === 'wires') { v.lookFrom([0.6, -1, 0.5], [0, 0, 1]); v.fit(); } }); } }))));
+    if (page === 'works') return how.open(ctx, ctx.configOf('mechanisms'), state);
+    const sets = sort(v, config), all = [...sets.wires, ...sets.plugs, ...sets.clamps], every = new Set(all);
     const kindOf = new Map(); for (const [k] of KINDS) for (const p of sets[k]) kindOf.set(p, k);
     // runs: the author's list, then what is left by name; only wires and plugs, longest first
     const runs = [], taken = new Set();
@@ -54,11 +61,11 @@ export default {
     ctx.onTheme(() => draw()); ctx.on('hover', (ref) => { if (!ref) glow(null); else if (every.has(ref.k)) glow(runs.find((r) => r.ks.includes(ref.k)) || null); });
     if (state.place) go(state.place); else draw();
   },
-  close() { s = null; },
-  state() { if (!s) return {}; const o = {}; if (s.on.size < KINDS.length) o.show = [...s.on]; if (s.run) o.run = s.run.n; if (s.place) o.place = s.place; if (s.faint !== 0.07) o.faint = s.faint; return o; },
+  close() { s = null; how.close(); },
+  state() { if (page === 'works') return { page, ...how.state() }; if (!s) return {}; const o = {}; if (s.on.size < KINDS.length) o.show = [...s.on]; if (s.run) o.run = s.run.n; if (s.place) o.place = s.place; if (s.faint !== 0.07) o.faint = s.faint; return o; },
   // a click on a wire follows it, on anything else lets go; faces are not measured here
-  tap(ref) { if (!s) return false; const r = ref && s.runs.find((x) => x.ks.includes(ref.k)); if (ref && !r) { label(ref.k); return true; } follow(r && r !== s.run ? r : null, ref?.k); return true; },
-  hint(ref) { if (!s) return ''; const it = s.ctx.v.items[ref.k], r = s.runs.find((x) => x.ks.includes(ref.k)); return r ? `${r.n} · click to follow it` : it.label || it.p.n; },
+  tap(ref) { if (page === 'works') return how.tap(ref); if (!s) return false; const r = ref && s.runs.find((x) => x.ks.includes(ref.k)); if (ref && !r) { label(ref.k); return true; } follow(r && r !== s.run ? r : null, ref?.k); return true; },
+  hint(ref) { if (page === 'works') return how.hint(ref); if (!s) return ''; const it = s.ctx.v.items[ref.k], r = s.runs.find((x) => x.ks.includes(ref.k)); return r ? `${r.n} · click to follow it` : it.label || it.p.n; },
 };
 
 const inPlace = (k) => !s.place || placeOf(s.ctx.v.items[k]) === s.place;

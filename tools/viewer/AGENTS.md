@@ -78,6 +78,7 @@ a page that lacks one was built wrong or its file lost data (`python -m cadview 
 | notes on the model (internal) | `src/notes.js` `mountNotes`; kept and sent by `cadview/notes.py` through `cadview/sketches.py`; check `notes`, `tests/test_sketches.py` |
 | Explain menu, which presets and studies a model has, the space panels leave | `src/ui.js` `explainSource`, `loadExplain`, `drawExplain`, `pad` |
 | modules: opening, closing, panel, `ctx` | `src/modules/shell.js`; one file each beside it, listed in `src/modules/index.js`; the agreement is `MODULES.md` |
+| how a clamp or plug goes together, step by step | `src/modules/works.js` (`placeAt`: where a part stands at a moment), `mechanisms` in [MODULES.md](MODULES.md); the second page of Wiring |
 | the wiring view | `src/modules/wiring.js` `sort` (what is a wire, plug, clamp), `draw`, `rims` |
 | presets: what one shows, stepping, arrows, a preset from the view | `src/presets.js` `stateOf`, `look`, `describe`; written and checked by `cadview/presets.py`; patterns `src/match.js` |
 | study files | `cadview/cvs.py`, `src/study.js` |
