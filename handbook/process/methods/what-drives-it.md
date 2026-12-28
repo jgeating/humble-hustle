@@ -35,7 +35,7 @@ sources:
 | Domain | The number | What it is made of | Always says |
 |---|---|---|---|
 | Structures | Movement at the hand, in each direction | Every link, joint, clamp and motor | Ours or bought, and the arm pose and load |
-| Thermal | Temperature rise at the hottest spot | Each step from the winding to the room | Watts, and which step the fan changes |
+| Thermal | Temperature rise above the room, at the part closest to its limit | Winding to housing, housing across the joint to our part, our part to the air, the air's own warming | Watts, room temperature, fan on or off, steady or after how many minutes; which step the fan changes |
 | Electrical | Volts lost from supply to the last motor | Each wire run (out and back), plug, motor lead and the path through each motor | The operating point, and each run's own current, which falls joint by joint |
 | Motors | Watts lost at one operating point | Copper, iron, magnets, extra loss in thin strands; bearings, windage and drive listed apart | Torque, speed and winding temperature; anything not worked out is named, never shown as zero |
 | Gears | Lost motion and wind-up at the output | Per stage: tooth play, tooth bending, pins and bearings, carrier, shafts, housing | As an angle at the output; play (there at no load) apart from wind-up (at a stated torque) |
@@ -52,4 +52,5 @@ An agent asked the owner five times for a limit on hand movement, because a page
 
 - Movement adds up only along the direction the hand really moves, because parts push in different directions. Subtracting a part's share is close, not exact; to know what removing it buys, solve again.
 - Contributions to a peak don't always add up: stress and temperature at a spot can come from several causes at once. Then show what the number becomes with each cause taken away, and say that's what you did.
+- Temperature steps add up only once steady; during a timed hold much of the heat is still warming the metal. Where heat splits, some to the air and some along the structure, show the split in watts, not as extra steps.
 - A breakdown is only as good as its least certain line. Mark that line.
