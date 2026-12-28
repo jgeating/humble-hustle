@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-28 **Actuators filter by country of manufacture, company and supply chain risk** (owner, in chat): the first two are lists under "Add filter" (also on the motor page), the third is a section of its own, a number to plot or limit, a colour and a table column. The risk runs 0 to 100 for a buyer in the US, from five causes that an opened record spells out with their sources. A brand's home country never counts as the place of manufacture.
 - 2026-12-27 **Flying machines join the public libraries** (owner, in chat): one-person aircraft and ornithopters, under Product libraries.
 - 2026-12-27 **Gears join the component libraries** (owner, in chat): bare gears and gear sets without a housing, high torque for a fair price first.
 - 2026-12-27 **The part libraries are open as raw files** at /data/ ("Use our data", under Libraries), with llms.txt for agents. We ask for limits openly; the host cannot enforce them. The reuse line on the page and in the files (`REUSE` in `libraries/common/open_data.py`) is the owner's own yes: change it only with another.

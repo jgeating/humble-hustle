@@ -53,7 +53,7 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
   const all = Object.entries(F).filter(([k]) => k !== "n_fields" && k !== "km_agree" && k !== "km_off" && k !== "n_curves").map(([k, f]) => [f[0], f[2](r), f[1], isEst(r, k) ? r.est[k] : null]).filter((x) => x[1] != null)
     .map(([l, v, u, e]) => `<dt>${l}</dt><dd${e ? ` class="est" title="estimated ±${e.err_pct}%: ${esc(e.how)}"` : ""}>${e ? "≈ " : ""}${fmt(v, 4)} ${u}</dd>`).join("");
   el.innerHTML = `${detailBar(r)}${(window.photosHTML && photosHTML(r, "../actuators/")) || `<div class="hero">${imgOf(r) ? `<img src="${imgOf(r)}" alt="">` : `<div class="none">no picture</div>`}</div>`}
-   <div><h2>${esc(r.name)}</h2><div class="sub">${esc(r.vendor)}${r.vendor_local ? " · " + esc(r.vendor_local) : ""}${r.made_in ? " · made in " + esc(madeKey(r)) : r.country ? " · " + esc(r.country) : ""}</div></div>
+   <div><h2>${esc(r.name)}</h2><div class="sub">${esc(r.vendor)}${r.vendor_local ? " · " + esc(r.vendor_local) : ""}${r.made_in ? " · made in " + esc(madeKey(r)) : r.country ? " · company from " + esc(brandCC(r) ? ccName(brandCC(r)) : r.country) : ""}</div></div>
    <div class="pills"><span class="pill"${r.class_basis ? ` title="${esc(r.class_basis)}"` : ""}><span class="dot" style="background:var(${t.type.col(ty)})"></span>${esc(t.type.txt(ty))}${r.ratio ? " " + fmt(r.ratio) + ":1" : ""}</span>
      <span class="pill ${BUY_CLS[d.sourceability]}" title="${BUY_TIP[d.sourceability]}">${BUY[d.sourceability]}</span>
      <span class="pill ${drvOf(r)[1]}" title="${drvOf(r)[2]}">${drvOf(r)[0]}</span>${isAct(r) && d.driver ? `<span class="pill ${fwOf(r)[1]}" title="${esc((r.fw && r.fw.note) || fwOf(r)[2])}">${fwOf(r)[0]}</span>` : ""}<span class="pill ${holOf(r)[1]}" title="${holOf(r)[2]}">${holOf(r)[0]}</span>${isAct(r) ? `<span class="pill ${encOf(r)[1]}" title="${encOf(r)[2]}">${encOf(r)[0]}</span>` : ""}
@@ -62,7 +62,7 @@ function detail(r) { // one detail view for actuators and motors; per-tab parts 
      ${rel.length ? `<span class="pill" title="clone / white-label / shared parts">${rel.length} related</span>` : ""}</div>
    <div class="tiles">${t.tiles.map(([k, big]) => etile(r, k, big)).join("")}</div>${estHTML(r, F)}
    ${part ? `<p class="hint" id="dLoad">Loading links, sources and specs…</p>` : ""}${goBtn(L.product, PK[L.product_kind] || "Product page")}
-   ${curveHTML(r)}${isMotor(r) ? dimsHTML(r) : ""}${buyHTML(r)}${window.linkedHTML ? linkedHTML(r.id) : ""}${window.progressHTML ? progressHTML(r) : ""}${coHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
+   ${curveHTML(r)}${isMotor(r) ? dimsHTML(r) : ""}${buyHTML(r)}${window.linkedHTML ? linkedHTML(r.id) : ""}${window.progressHTML ? progressHTML(r) : ""}${riskHTML(r)}${coHTML(r)}${makerHTML(r)}${isMotor(r) ? tqHTML(r) : relHTML(r, rel)}
    <details><summary>All specs <span class="muted">${d.n_fields}</span></summary><div><dl class="kv">${all}${fwRow(r)}${kmRow(r)}${textSpecs(r, F)}</dl>${r.notes ? `<p class="muted">${esc(r.notes)}</p>` : ""}</div></details>
    ${doubts.length ? `<details><summary>Doubts <span class="pill ${doubts.some((x) => BAD_DOUBT.test(x)) ? "bad" : "warn"}">${doubts.length}</span></summary><ul class="doubts">${doubts.map((x) => `<li${BAD_DOUBT.test(x) ? ' class="bad"' : ""}>${esc(x)}</li>`).join("")}</ul></details>` : ""}
    <details><summary>Datasheets and sources <span class="muted">${srcList(r).length}</span></summary><div>${srcList(r).map((s) => `<div class="shop">${link(s.url, s.title || s.url.replace(/^https?:\/\/(www\.)?/, "").split("/")[0])}<span class="muted">${esc(s.kind || "")}</span></div>`).join("")}</div></details>
@@ -98,10 +98,14 @@ function coHTML(r) { // the company's size and money (common/renown.py), as on t
   const f = [c.units && `${c.units.toLocaleString("en-US")} ${c.units_what || "units"} shipped`, c.listed && "listed company", c.employees && `${c.employees.toLocaleString("en-US")} people`, ...(c.money || []).map(([l, v]) => `${_big(v)} ${l}`), c.founded && `founded ${c.founded}`].filter(Boolean).join(" · ");
   return `<details><summary>${esc(r.co)}, the company</summary><div>${c.why ? esc(c.why.replace(/\.?$/, ".")) + " " : ""}${f ? esc(f[0].toUpperCase() + f.slice(1)) + "." : ""}${c.url ? " " + link(c.url, "Source ↗") : ""}</div></details>`;
 }
+function riskHTML(r) { // what the supply chain risk adds up (actuators/supply_risk.py), largest cause first
+  const x = isAct(r) && riskOf(r), w = r.risk_why; if (!x) return "";
+  return `<details open><summary>Supply chain risk <span class="pill ${x[2]}">${r.derived.risk} of 100, ${x[1].toLowerCase()}</span></summary><div>${w ? `<dl class="kv">${w.map(([l, p, max, why, url]) => `<dt>${esc(l)}</dt><dd>${p} of ${max}</dd><dd style="grid-column:1/-1;text-align:left;font-weight:400"><small class="muted">${esc(why)}</small>${url ? " " + link(url, "Source ↗") : ""}</dd>`).join("")}</dl>` : ""}<p class="muted">${esc((S.meta.risk || {}).what || "")}</p></div></details>`;
+}
 function makerHTML(r) {
   const m = r.maker;
   if (!m) return "";
-  return `<details><summary>Who makes it ${m.confidence ? `<span class="pill ${CONF_CLS[m.confidence] || ""}">${esc(m.confidence)}</span>` : ""}</summary><div><dl class="kv"><dt>Company</dt><dd>${esc(m.legal_entity_local || m.legal_entity || "—")}</dd><dt>HQ</dt><dd>${esc(m.hq || "—")}</dd><dt>Made in</dt><dd>${esc(r.made_in || "unknown")}</dd>${m.role ? `<dt>Role</dt><dd>${esc(m.role.replace(/_/g, " "))}</dd>` : ""}${r.price_route ? `<dt>Route</dt><dd>${esc(r.price_route)}</dd>` : ""}</dl></div></details>`;
+  return `<details><summary>Who makes it ${m.confidence ? `<span class="pill ${CONF_CLS[m.confidence] || ""}">${esc(m.confidence)}</span>` : ""}</summary><div><dl class="kv"><dt>Company</dt><dd>${esc(m.legal_entity_local || m.legal_entity || "—")}</dd><dt>HQ</dt><dd>${esc(m.hq || "—")}</dd><dt>Made in</dt><dd>${esc(r.made_in || "not stated")}</dd>${m.role ? `<dt>Role</dt><dd>${esc(m.role.replace(/_/g, " "))}</dd>` : ""}${r.price_route ? `<dt>Route</dt><dd>${esc(r.price_route)}</dd>` : ""}</dl></div></details>`;
 }
 function relHTML(r, rel) {
   const twins = S.twins[r.id] || (S.meta.clone_candidates || []).filter((p) => p.a === r.id || p.b === r.id);
