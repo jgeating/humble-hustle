@@ -167,7 +167,7 @@ Today the battery reaches the motors through a hand-wired switch box. This board
 |---|---|---|
 | **1** · 2017–2023 | [v2](/projects/penny/v2/), [v3](/projects/penny/v3/) | An Arduino Due with add-on boards stacked on top. The hand-made wiring kept shaking loose. |
 | **2** · 2024–2025 | early [v4](/projects/penny/hardware/) | One board built around a Teensy 4.1, plus a small board in each corner. It needed a second Teensy to reach all eight motors. |
-| **3** · 2026 | [v4](/projects/penny/hardware/) today | One board does everything: the control board above. It has worked flawlessly. |
+| **3** · 2026 | [v4](/projects/penny/hardware/) today | One board does everything: the control board above. |
 | **4** · in design | v4 next | The power board above. |
 
 ### Generation 1: stacked add-on boards

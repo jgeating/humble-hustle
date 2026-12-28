@@ -60,7 +60,7 @@ Cheap dimmers feel scratchy, and the switch goes loose just after it clicks. Thi
 
 A round board sits right behind the knob, dims a 12 V bulb and watches its own temperature. Press one button three times to teach it off, dimmest and brightest. At off it goes to sleep and checks the knob 20 times a second.
 
-**It has worked flawlessly.** This is the real one:
+This is the real one:
 
 <img src="/projects/img/knob-board-photo.webp" alt="The finished round circuit board, black with two white plugs, sitting in a black printed holder on a wooden floor." width="1443" height="895" loading="lazy">
 
