@@ -1,8 +1,8 @@
 ---
 owner: program-manager
 status: working
-last_reviewed: 2026-12-16
-sources: [owner feedback 2026-11-21, 2026-11-26]
+last_reviewed: 2026-12-28
+sources: [owner feedback 2026-11-21, 2026-11-26, 2026-12-28]
 ---
 
 # Value levels: requirement, locked, baseline, exploration
@@ -18,6 +18,8 @@ sources: [owner feedback 2026-11-21, 2026-11-26]
 | **Exploration** | A number tried or made up for now; free to change. | Anyone |
 | *Not classified* | The owner hasn't said. Never guess. | |
 
+**Requirements come out of the design; they are not a step before it** (owner, 2026-12-28). Start with what the owner has said, leave the rest out, and add a line when he makes a call from what the design can do ([the loop](what-drives-it.md)).
+
 ## Rules
 
 1. Say "baseline", not "need" or "must", for anything that isn't a stated requirement.
@@ -25,7 +27,9 @@ sources: [owner feedback 2026-11-21, 2026-11-26]
 3. Never push toward locking: no "sign this stage", no new truth version for exploration values, no "decided" wording because a question was answered. Wait for the owner to offer.
 4. Offer trades that move baselines, always shown against the baseline.
 5. Missing a baseline is not a failure; missing a requirement is.
-6. Show the level on every picture and line, except in explore mode (see [lockstep-and-autonomous-blocks](lockstep-and-autonomous-blocks.md)).
+6. Never ask the owner for a requirement, or to fill a blank in a table. An empty line is removed, not chased.
+7. A requirement carries the date of the call and may change with the design.
+8. Show the level on every picture and line, except in explore mode (see [lockstep-and-autonomous-blocks](lockstep-and-autonomous-blocks.md)).
 
 ## Why
 

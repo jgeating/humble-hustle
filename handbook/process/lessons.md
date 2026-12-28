@@ -24,6 +24,7 @@ Newest first. One line each: date, what happened, the fix, source link.
 - 2026-11-21 **Hub pictures from different days and modules disagreed ("complete process failure")** → one versioned truth; regenerate or drop every picture; cross-picture consistency pass ([single-truth](methods/single-truth.md)).
 - 2026-11-21 **A skill named "lockstep" was about document sync, not pace** → lockstep = one step, then check in; document sync is single-truth ([lockstep-and-autonomous-blocks](methods/lockstep-and-autonomous-blocks.md)).
 - 2026-11-21 **A night plan ended with "check in with the owner"** → autonomous blocks run to the end with a decision log.
+- 2026-12-28 **An agent asked the owner five times for a performance limit because a page had a blank for one** → requirements come out of the design; show what drives the number instead ([what-drives-it](methods/what-drives-it.md)).
 - 2026-11-21 **Everything was called a requirement, closing trades** → every value is requirement or baseline (later: + locked, exploration) ([value-levels](methods/value-levels.md)).
 - 2026-11-10 **A sequential plan hid coupled choices** → explore 2-4 whole concepts side by side, screen the whole family ([explore-laterally](methods/explore-laterally.md)).
 - 2026-11-10 **Blind-review and recusal rules stalled design work** → do the work and label it.

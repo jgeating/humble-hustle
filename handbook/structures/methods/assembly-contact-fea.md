@@ -26,7 +26,7 @@ stiffness come out of the model instead of being assumed:
 
 ## Steps
 
-First write the limits: [decide what passes before you simulate](limits-before-solving.md).
+First write the [physical limits](limits-before-solving.md).
 
 1. Export the assembly from the single geometry truth; skip defeaturing on any part where the OCC defeature hangs (keep a per-part opt-out flag).
 2. Contact set-up:

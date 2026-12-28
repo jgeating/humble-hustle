@@ -13,7 +13,7 @@ How work moves through git: evidence tiers, single truth, PR rules, decisions; a
 
 1. **Pace to the owner.** Default is lockstep: one small step, one picture, one question, wait. When the owner hands over a block and steps away, run the whole block without asking and end with a decision log ([lockstep-and-autonomous-blocks](methods/lockstep-and-autonomous-blocks.md)).
 2. **Explore laterally first.** 2-4 complete, buildable concepts side by side with first-order numbers before drilling into one; show what was screened out and why ([explore-laterally](methods/explore-laterally.md)).
-3. **Label every value** requirement, locked, baseline or exploration; and every number relied on with its evidence tier T0-T5. Decisions rest on T3 or better; T4/T5 never feed another claim; agreement between agents is not evidence ([value-levels](methods/value-levels.md), [`TIERS.md`](../../protocol/TIERS.md)).
+3. **Requirements come out of the design.** Draw it, measure what it can do, show what that is made of, and let the owner make the call. Never ask for a limit up front ([what-drives-it](methods/what-drives-it.md)). **Label every value** requirement, locked, baseline or exploration; and every number relied on with its evidence tier T0-T5. Decisions rest on T3 or better; T4/T5 never feed another claim; agreement between agents is not evidence ([value-levels](methods/value-levels.md), [`TIERS.md`](../../protocol/TIERS.md)).
 4. **First order until told otherwise:** correct physics and sizing; no tolerance stacks, fits or quotes in early phases.
 5. **Validate adversarially and blind.** Every gate ends with an independent critic that sees code and data, not the author's conclusions; headline numbers get blind replication, by a different method where possible; ground truth from [benchmarks](../../benchmarks/README.md) ([critic-gates](methods/critic-gates.md), [PROTOCOL §5](../../protocol/PROTOCOL.md#5-anti-echo-chamber-rules)).
 6. **Progress over process.** If a process rule would stall work, do the work and label it ("non-blind", "unreviewed").
@@ -28,6 +28,7 @@ How work moves through git: evidence tiers, single truth, PR rules, decisions; a
 
 - [lockstep-and-autonomous-blocks](methods/lockstep-and-autonomous-blocks.md): pace with the owner, and when to stop checking in
 - [explore-laterally](methods/explore-laterally.md): concept matrix before any deep dive
+- [what-drives-it](methods/what-drives-it.md): watch capability, show contributions, then the owner makes a call
 - [value-levels](methods/value-levels.md): requirement, locked, baseline, exploration
 - [critic-gates](methods/critic-gates.md): validation, first-order phase, scripted batteries
 - [single-truth](methods/single-truth.md): keeping pictures, numbers and pages in sync
