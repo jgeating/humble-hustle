@@ -123,7 +123,7 @@ These come from the CAD model, which is a step ahead of the robot. It shows the 
   <source src="/projects/vid/penny-v4-apart-control_board.mp4" type="video/mp4" />
 </video>
 
-**Control board** Reads the eight load cells, the radio and the IMU, and commands all eight motors, 500 times a second. It has worked flawlessly.
+**Control board** Reads the eight load cells, the radio and the IMU (a chip that senses turning and acceleration), and commands all eight motors, 500 times a second. It has worked flawlessly.
 
 </div>
 <div class="pn-card">
@@ -158,7 +158,7 @@ These come from the CAD model, which is a step ahead of the robot. It shows the 
 <div class="pn-cards pn-shots">
 <div class="pn-card">
 
-![The control board bolted inside Penny under its black printed lid, wired to the load cells and the radio receiver.](/projects/img/penny-v4-control-board-photo.webp)
+![The control board bolted inside Penny under its black printed lid, wired to the load cells and the radio receiver.](/projects/img/penny-v4-control-board-card.webp)
 
 **Control board, in place** A photo of the real one, under its printed lid. [More about it](/projects/penny/pcbas/).
 

@@ -127,7 +127,7 @@ Between v3 and v4 there was also a [twisted-belt design](/projects/penny/v4-twis
 - **[Electronics](/projects/penny/pcbas/):** the circuit boards, part by part.
 - **Earlier versions:** [v1](/projects/penny/v1/), [v2](/projects/penny/v2/), [v3](/projects/penny/v3/) and the [twisted belt](/projects/penny/v4-twisted-belt/), with what broke and what came next.
 
-<img src="/projects/img/penny-v4-control-board-bare.webp" alt="The finished control board in its black printed tray on a wooden floor: load-cell plugs along the back edge, a large processor in the middle, a purple fuse and a yellow battery plug at the right." width="1653" height="1240" loading="lazy">
+<img src="/projects/img/penny-v4-control-board-bare.webp" alt="The finished control board in its black printed tray on a wooden floor: load-cell plugs along the back edge, a large processor in the middle, a purple fuse and a yellow battery plug at the right." width="1300" height="975" loading="lazy">
 
 *The finished control board.*
 

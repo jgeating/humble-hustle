@@ -13,14 +13,14 @@ Penny's circuit boards, from the one running the robot today back to the first. 
 <div class="pn-split">
 <div>
 
-<img src="/projects/img/penny-v4-control-board-bare.webp" alt="The finished control board in its black printed tray on a wooden floor: load-cell plugs along the back edge, a large processor in the middle, a purple fuse and a yellow battery plug at the right." width="1653" height="1240">
+<img src="/projects/img/penny-v4-control-board-bare.webp" alt="The finished control board in its black printed tray on a wooden floor: load-cell plugs along the back edge, a large processor in the middle, a purple fuse and a yellow battery plug at the right." width="1300" height="975">
 
 *The finished board in its printed tray.*
 
 </div>
 <div>
 
-<img src="/projects/img/penny-v4-control-board-photo.webp" alt="The control board bolted inside Penny under its black printed lid, with eight load-cell plugs along the bottom edge and the radio receiver to the right." width="1800" height="1350">
+<img src="/projects/img/penny-v4-control-board-photo.webp" alt="The control board bolted inside Penny under its black printed lid, with eight load-cell plugs along the bottom edge and the radio receiver to the right." width="1300" height="975">
 
 *In place, with its lid on. The eight plugs along the bottom come from the load cells under the rider's feet. The box on the right is the radio receiver.*
 
@@ -31,7 +31,7 @@ Point at or tap a highlighted block to see what it does.
 
 <div class="hh-inter" id="rcb3-explorer">
   <div class="hh-board-stage">
-    <img src="/projects/img/pcba-gen3-rcb3-map.jpg" alt="Top-down render of the Penny v4 RCB3-CR control board" loading="eager" />
+    <img src="/projects/img/pcba-gen3-rcb3-map.webp" alt="Top-down render of the Penny v4 RCB3-CR control board" loading="eager" />
     <div class="hh-hotspots" aria-label="RCB3-CR board components">
       <button type="button" class="hh-spot active" style="left:38%;top:26%;width:20%;height:20%" data-id="mcu" aria-label="STM32H723ZGT6 MCU"></button>
       <button type="button" class="hh-spot" style="left:6%;top:66%;width:82%;height:14%" data-id="ina" aria-label="8x TI INA122P Load-Cell Amplifiers"></button>
