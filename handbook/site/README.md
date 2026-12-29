@@ -27,6 +27,7 @@ humblehustle.dev and the lab: build, release, rollback, upkeep.
 ## Methods
 
 - [Types of public pages](methods/page-types.md): what each type of page is for, what goes on it and in what order, and the checks before it is public. Read before writing or refreshing any page.
+- [The 3D viewer](methods/3d-viewer.md): order of work for a change, what passes, the owner's choices, and what broke. Read before touching `tools/viewer`.
 - [The top bar](methods/top-bar.md): the site owns the far-left corner, each app owns the rest of the row; what an app writes, what it must never put there, and the gate rule that checks it.
 
 Also: [lessons](lessons.md): what went wrong and the fix. [Gotchas](gotchas.md): traps with DNS, Cloudflare, GitHub's checks and phones; read before moving files to a new address.

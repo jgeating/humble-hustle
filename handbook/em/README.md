@@ -1,7 +1,7 @@
 ---
 owner: structures
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-29
 sources:
   - skills/magnetic-fea/SKILL.md
   - benchmarks/briefs/B-001_axial_slotless_pm_field.md
@@ -21,12 +21,15 @@ Magnetic FEA, motors and PCB stators, torque cross-checks.
 4. **Reuse tested models** from [`knowledge/em/`](../../knowledge/em/) (winding, sheet constriction) instead of re-deriving them; a new lesson lands there with a test.
 5. **Coarse first, on the workstation:** first runs take minutes and the owner sees them; 3-D sweeps go through `sim submit`, with a hi-fi twin on the idle lane ([compute](../compute/README.md)).
 6. **Gate the pictures:** 2-D flux-line PNGs, then 3-D headless slice PNGs, each audited by an independent critic before any viewer ([`EXTENDED_ENGINEERING_WORKFLOWS.md`](../../docs/EXTENDED_ENGINEERING_WORKFLOWS.md) §3).
-7. **Report every operating point with** torque, **watts dissipated** (copper, plus iron/eddy when known), and **average air-gap shear stress** (kPa) over the active annulus ([method](methods/operating-point-report.md)). List the watts by where they are lost, biggest first ([what drives it](../process/methods/what-drives-it.md)).
+7. **Report every operating point with** torque, **watts dissipated** (copper, plus iron, gear and bearing drag when known; name what is missing), and **average air-gap shear stress** (kPa) over the active annulus ([method](methods/operating-point-report.md)). List the watts by where they are lost, biggest first ([what drives it](../process/methods/what-drives-it.md)).
 8. **Compare with the nearest commercial frameless motor**, every stack length offered in that frame, on the same figures of merit ([method](methods/operating-point-report.md)).
 9. **Pictures from real solver output:** export the whole solved mesh (VTU), render stills and frame-sequence sliders headless with ParaView (`pvpython`); interactive ParaView only when images cannot answer the question. No home-made field viewers.
 
+10. **Buying instead of designing?** Score every motor and its drive against the load over time, not peak against peak ([method](methods/pick-a-bought-actuator.md)).
+
 ## Methods
 
+- [Pick a bought motor or actuator](methods/pick-a-bought-actuator.md)
 - [Operating-point report](methods/operating-point-report.md)
 - [Nonlinear magnetostatics (Newton with energy line search)](methods/nonlinear-magnetostatics.md)
 
