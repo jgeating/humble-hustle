@@ -1,13 +1,43 @@
 ---
 owner: electrical
 status: working
-last_reviewed: 2026-12-17
-sources: [owner feedback 2026-11-14, 2026-11-26, 2026-12-16; vendor capability pages read 2026-11-26/27; JLCPCB order form 2026-11-15]
+last_reviewed: 2026-12-29
+sources: [owner feedback 2026-11-14, 2026-11-26, 2026-12-16; vendor capability pages read 2026-11-26/27; JLCPCB order form 2026-11-15; JLCPCB orders and emails 2026-12-22 to 2026-12-25; power board reviews 2026-12-21 to 2026-12-28]
 ---
 
 # Circuit boards: gotchas
 
 Traps and their workaround. Delete an entry once the trap is gone.
+
+## Diodes turned round in the placement file
+
+**Symptom:** the placement file passes its own checks, yet some diodes and LEDs would be fitted backwards.
+**Cause:** KiCad numbers the cathode 1; the fab's library footprint for some parts numbers the anode 1. Four parts on one board (2026-12-28), one of which would have shorted the supply. Fixed rotation-correction tables are no cure: one was wrong for 7 of 15 polarised parts on another board.
+**Workaround:** fetch the fab's footprint for each ordered part number, fit it to your pads, and fail if a cathode pad lands on the fab's anode. Check pin names, not only numbers. Still look at every diode in the fab's placement preview before confirming.
+
+## Parts missing from the placement file
+
+**Symptom:** the assembly order leaves out large surface-mount parts.
+**Cause:** a KiCad export limited to SMD parts skips any footprint without the SMD attribute. Six power transistors, two shunts and a buzzer were lost this way (2026-12-23).
+**Workaround:** compare the placement list with the BOM, part by part, in the export script; stop on any difference.
+
+## The order form sells a via filling the fab then refuses
+
+**Symptom:** epoxy-filled and capped vias are quoted and paid for, then the engineer says they are not offered.
+**Cause:** on a 4-layer board JLCPCB's form offered it on 2026-12-22; two days later their email said 2- and 4-layer boards get ink plugging only. Ink may not plug a hole whose edge is within 0.35 mm of a pad.
+**Workaround:** on 2 and 4 layers design for plugged or mask-covered vias: none in pads, and hole edges at least 0.35 mm from pads.
+
+## A 3-D model proves nothing about the part
+
+**Symptom:** parts seem to touch in 3-D, or a cover that cleared the model hits the real part.
+**Cause:** DRC never reads 3-D models. A library model was turned 90°; a stock capacitor model was 12.5 mm tall for a 20 mm part; two parts had no model at all (2026-12-22 and 2026-12-28).
+**Workaround:** check by script that every pad has model metal over it and the model stays inside its courtyard. Before any enclosure work, compare the height of each tall part with its datasheet.
+
+## Removing a part leaves an input floating
+
+**Symptom:** after a feature is deleted, an unrelated function is dead with every check clean.
+**Cause:** the removed part was what held a chip's input. A gate driver holds its output low while its inverting input floats, so a brake would never have fired (2026-12-21, caught before order).
+**Workaround:** after any removal, list each pin that lost its last driver and read what the datasheet says the open pin does.
 
 ## "Cosmetic" DRC warnings
 
