@@ -1,9 +1,9 @@
 ---
 owner: firmware
-status: draft
-last_reviewed: 2026-12-22
+status: working
+last_reviewed: 2026-12-29
 sources:
-  - control-loop, link and logging work on a ride-on robot, 2026-12-09 to 2026-12-22
+  - control-loop, link and logging work on a ride-on robot, 2026-12-09 to 2026-12-29
   - bus protocol for a set of sensor nodes, 2026-12-22 (designed, not yet run on hardware)
 ---
 
@@ -37,11 +37,14 @@ sources:
 
 13. Create the log file at full size at start-up, then write only raw sectors through a ring buffer; never wait on the card inside the loop, and count what a full ring drops. With the file system untouched while the machine runs, a power cut cannot corrupt it.
 
+14. **Replay needs more than the sensors.** Log settings, calibration, build hash and reset cause at boot and at every change.
+15. **Mark a partial download as partial.** A tool that fetched only the driving stretches first reported the rest as lost.
+
 ## CAN
 
-14. **Pick a data rate every node's clock divides to exactly.** A 25 MHz clock cannot make 2 Mbit/s; it makes 2.5 (signal quality at 2.5 is simulated, not yet measured on hardware).
-15. **Many sensor nodes on one bus** (designed, not yet run on hardware): one master sends a tick, all nodes sample on it together, and each sends in its own time slot. Without the master a node keeps sampling on its own clock and says so in its status.
-16. **Strain-relieve adapter cables** that move with the machine ([moteus notes](../../electrical/methods/moteus-notes.md)).
+16. **Pick a data rate every node's clock divides to exactly.** A 25 MHz clock cannot make 2 Mbit/s; it makes 2.5 (signal quality at 2.5 is simulated, not yet measured on hardware).
+17. **Many sensor nodes on one bus** (designed, not yet run on hardware): one master sends a tick, all nodes sample on it together, and each sends in its own time slot. Without the master a node keeps sampling on its own clock and says so in its status.
+18. **Strain-relieve adapter cables** that move with the machine ([moteus notes](../../electrical/methods/moteus-notes.md)).
 
 ## Check it worked
 

@@ -1,9 +1,9 @@
 ---
 owner: firmware
-status: draft
-last_reviewed: 2026-12-22
+status: working
+last_reviewed: 2026-12-29
 sources:
-  - control-board firmware log on a ride-on robot, 2026-12-09 to 2026-12-22
+  - control-board firmware log on a ride-on robot, 2026-12-09 to 2026-12-29
   - ST community thread "STM32G474RB - can't debug program over 64 kB" and RM0440, read 2026-12-22 (not yet seen on our own hardware)
 ---
 
@@ -40,6 +40,24 @@ Traps and their workaround. Delete an entry once the trap is gone.
 **Symptom:** a "time since" test fails in bursts; only some passes of a loop are logged.
 **Cause:** one stamp was 1 ms ahead of the other, so the unsigned difference wrapped to a huge number.
 **Workaround:** use a signed difference, or make sure the later stamp really is later.
+
+## A microsecond clock rolls over every 71.6 minutes
+
+**Symptom:** with the radio off, the link reads as good for 0.1 s about once an hour.
+**Cause:** the 32-bit microsecond counter wraps, so a very old frame looks fresh.
+**Workaround:** remember the loss and clear it only on a new good frame. Test with hours of simulated silence. Count the link as lost at power-up too.
+
+## Printing a decimal number can crash the board
+
+**Symptom:** the board hangs the first time a message with a decimal number is built.
+**Cause:** the small C library (newlib-nano) is linked without floating-point `printf`. `%.1f` prints nothing and the returned length is garbage; code that writes at that length then overruns (2026-12-27).
+**Workaround:** print scaled whole numbers, check every returned length, and add a test that refuses a decimal `printf` in the source.
+
+## A Wi-Fi access point disturbs analog readings
+
+**Symptom:** small dips in the load cells, exactly 102.4 ms apart.
+**Cause:** that is the period of an access point's beacon. Dips of 2 to 12.5 N per cell, against 0.2 N at other periods (measured 2026-12-23). Supply current or radio field: not known.
+**Workaround:** look for that period first. Switch the board's own access point off while it is on a known network (built, not yet run on hardware).
 
 ## A release action behind a short-circuit never runs
 

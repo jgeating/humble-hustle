@@ -1,9 +1,9 @@
 ---
 owner: firmware
-status: draft
-last_reviewed: 2026-12-22
+status: working
+last_reviewed: 2026-12-29
 sources:
-  - move of a ride-on robot's control from two linked MCUs to one, and its simulation, 2026-11-27 to 2026-12-22
+  - move of a ride-on robot's control from two linked MCUs to one, and its simulation, 2026-11-27 to 2026-12-29
 ---
 
 # Structure and tests
@@ -19,11 +19,13 @@ sources:
 4. **Simulate with the real code.** Compile the unmodified control code against a simulated board and step it in lockstep with the physics.
 5. **Give simulated drives their real gains,** read from the drives. Assumed gains behaved differently.
 6. **Say where each result was verified:** on the machine, in simulation, or by reading the code.
-7. **A safety fix goes back to a fresh critic** with the code and no conclusions; the author's own tests passed a stop decoder that a 2 µs spike could trip.
+7. **An estimator gets a test for what its sensors cannot see.** A wheel measures speed only along itself; speed across it came from the accelerometer alone, and an error there never cleared. The controller waited for a slide that was not real and ignored full stick for up to 2 s (on blocks, 2026-12-29; once on the ground, 0.7 s). In 23 minutes of recorded driving the false slide was there for 35 s. A second, weak measurement cleared it in replay; the fix has not been driven yet.
+8. **A test on blocks and a test on the ground find different bugs.** On blocks the wheels move and the accelerometer says nothing moved. Run the estimator's cases both ways.
+9. **A safety fix goes back to a fresh critic** with the code and no conclusions; the author's own tests passed a stop decoder that a 2 µs spike could trip.
 
 ## Check it worked
 
-- The host replay of a recorded run reproduces the recorded outputs.
+- The host replay of a recorded run reproduces the recorded outputs, bit for bit. This is reachable: 551,575 driving passes of one test day matched exactly (2026-12-27). It needs the build hash, every setting and every planner input in the log, and a new record on each change of settings.
 - The same source files build for the board and for the simulation with no edits.
 
 ## Known limits

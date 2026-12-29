@@ -1,9 +1,9 @@
 ---
 owner: firmware
-status: draft
-last_reviewed: 2026-12-22
+status: working
+last_reviewed: 2026-12-29
 sources:
-  - wireless flash failures and their fix on a control board, 2026-12-10 to 2026-12-17
+  - wireless flash failures and their fix on a control board, 2026-12-10 to 2026-12-29
   - debug probe trials, 2026-12-06
 ---
 
@@ -22,9 +22,10 @@ sources:
    - leave a way to retry: drive BOOT0 and NRST itself, or be shown to leave the target recoverable by a power cycle.
 4. **Which path first.** USB DFU always recovers. A bridge that meets step 3, and has flashed and read back cleanly on this board, may go first where the USB port is behind a panel; if it fails, power-cycle and try once more before opening the machine. A bridge that does not meet step 3 is never used.
 5. **A boot request passed through a reset in RAM:** flush the data cache before the reset, or the request is lost.
-6. **Identify the build by image hash and git commit,** read back from the running firmware ([why not a compile time](../gotchas.md#a-compile-time-stamp-goes-stale)).
-7. **Unattended flashing uses the command-line loader** ([gotcha](../gotchas.md#a-gui-loader-waits-for-a-click)).
-8. **Debug probe:** put an STDC14 header (2×7, 1.27 mm) on small STM32 boards so a genuine ST probe cable plugs straight in. A clone probe never connected.
+6. **Flash only a recorded release:** built twice from a clean, pushed commit with the same bytes both times, listed by its hash, and with the previous image kept beside it as the way back. The flash script refuses anything else.
+7. **Identify the build by image hash and git commit,** read back from the running firmware ([why not a compile time](../gotchas.md#a-compile-time-stamp-goes-stale)).
+8. **Unattended flashing uses the command-line loader** ([gotcha](../gotchas.md#a-gui-loader-waits-for-a-click)).
+9. **Debug probe:** put an STDC14 header (2×7, 1.27 mm) on small STM32 boards so a genuine ST probe cable plugs straight in. A clone probe never connected.
 
 ## Check it worked
 
@@ -35,7 +36,8 @@ sources:
 
 - 2026-12-10: a Wi-Fi bridge that erased first and could not reset the MCU stalled twice and left it blank; recovery needed the buttons and a USB cable.
 - 2026-12-17: the same bridge, changed to receive the image first and to empty the link before the boot request, flashed and read back cleanly. A failure just before that fix erased nothing and needed only a power cycle.
+- 2026-12-22 to 2026-12-29: at least 15 releases went on this way, each read back. The USB port, behind a panel, was not needed.
 
 ## Known limits
 
-- One board family so far. The wireless path still has no control of the boot lines, so a failure can need a power cycle.
+- One board family so far. Its bridge now drives BOOT0 and NRST, so it can also restart a target that a failed flash left blank. That recovery path is read in the code; no real failed erase has tested it yet.
