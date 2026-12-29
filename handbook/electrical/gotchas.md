@@ -22,7 +22,7 @@ Traps and their workaround. Delete an entry once the trap is gone.
 
 **Symptom:** a "fault" code ≥ 96 during a move.
 **Cause:** in moteus those codes are limit flags, not faults.
-**Workaround:** read them as "the drive is limiting"; act on the limit, don't reset the drive.
+**Workaround:** read them as "the drive is limiting"; act on the limit, don't reset the drive. Two exceptions, 104 and 101, are in the [moteus notes](methods/moteus-notes.md).
 
 ## A holding drive heats fast
 
