@@ -36,5 +36,5 @@ python3 tools/ship_library.py <lib> --dry-run              # everything but the 
 - **Photos live at https://photos.humblehustle.dev/<lib>/** (owner, 2026-12-29), on the free Cloudflare plan. After adding or removing photos:
   `python3 libraries/common/tools/photos_host.py <lib>`, then commit `<lib>/photos_hosted.txt` with them. The build leaves listed photos
   out of the site and writes their full address into the pages' data; a photo not on the list still ships with the site, so a forgotten
-  upload costs room, never a broken picture. Keep `photos/` in the repository: it is the master copy.
+  upload costs room, never a broken picture. An upload takes nothing down; `--prune` does, once the release without those photos is live. Keep `photos/` in the repository: it is the master copy.
 - In a page, build a photo's address with `photoURL(base, src)` (`common/explorer/mobile.js`): `src` can be a full address.
