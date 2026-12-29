@@ -84,6 +84,8 @@ It sits behind the table, so the work area stays almost clear.
 
 <img src="/projects/mill/probe.webp" alt="A touch probe in an orange holder under the spindle." width="1500" height="1400" loading="lazy">
 
+*The probe in its printed holder. Computer rendering.*
+
 </div>
 <div>
 
