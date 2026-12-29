@@ -1,5 +1,5 @@
 ---
-owner: structures
+owner: cad-architect
 status: draft
 last_reviewed: 2026-12-28
 sources:
