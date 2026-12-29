@@ -1,0 +1,136 @@
+{
+ "models": [
+  {
+   "id": "mr1",
+   "title": "MR-1 upgrade",
+   "versions": [
+    {
+     "v": 1,
+     "file": "mr1.cvz",
+     "presets": "mr1.presets.json",
+     "note": "The design, December 2026. Nothing is built. The tool changer’s size is an estimate.",
+     "whole": "Whole mill",
+     "start": "overview",
+     "areas": [
+      {
+       "id": "changer",
+       "n": "Tool changer",
+       "parts": [
+        "Tool changer/*"
+       ],
+       "from": [
+        0.35,
+        -1,
+        0.6
+       ]
+      },
+      {
+       "id": "cabinet",
+       "n": "Cabinet",
+       "parts": [
+        "Cabinet/*",
+        "Cabinet wiring/*",
+        "Cabinet door, closed/*"
+       ],
+       "from": [
+        1,
+        -0.5,
+        0.3
+       ]
+      }
+     ],
+     "modes": [
+      {
+       "id": "overview",
+       "n": "Overview",
+       "icon": "overview",
+       "file": "overview.json",
+       "tip": "The upgrade in a few numbers"
+      },
+      {
+       "id": "morphology",
+       "n": "Shape",
+       "tip": "Sizes, and how it moves"
+      }
+     ],
+     "morphology": {
+      "say": "With the cabinet on its right side, it needs about 1.4 m of width, plus room for the door.",
+      "facts": [
+       [
+        "Width with cabinet",
+        "1430",
+        "mm"
+       ],
+       [
+        "Depth",
+        "1330",
+        "mm"
+       ],
+       [
+        "Height",
+        "1870",
+        "mm"
+       ],
+       [
+        "Table",
+        "515 × 508",
+        "mm"
+       ],
+       [
+        "Spindle reach",
+        "580 × 550",
+        "mm"
+       ]
+      ],
+      "sizes": [
+       {
+        "a": [
+         -53,
+         -124,
+         1190
+        ],
+        "b": [
+         1379,
+         -124,
+         1190
+        ],
+        "t": "1430 mm"
+       },
+       {
+        "a": [
+         -120,
+         -1267,
+         -730
+        ],
+        "b": [
+         -120,
+         -1267,
+         1139
+        ],
+        "t": "1870 mm"
+       }
+      ],
+      "beside": [
+       {
+        "n": "Person, 1.75 m",
+        "kind": "person",
+        "height": 1750,
+        "at": [
+         -1800,
+         -700,
+         -730
+        ],
+        "top": 1800
+       }
+      ],
+      "look": [
+       0.8,
+       -1.2,
+       0.6
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

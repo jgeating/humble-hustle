@@ -194,6 +194,10 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 - **Cached bundles.** A refreshed page with a cached old `cadview.js` behind it misbehaves in odd ways (an old bundle
   read `sketchpad=1` as the pad's address and posted to the page's own site). `npm run build` stamps `index.html` and
   `examples/widget.html` with `cadview.js?v=<hash>`; a copy elsewhere stamps its page with `node scripts/stamp.mjs <page>`.
+- **Back and an edited address (2026-12-28).** `hashchange` opened a preset or another mode, but never the camera, the parts or
+  a plain view: the caption changed and the camera stayed behind. It now goes through `arrive`, the same path as a fresh page,
+  and nothing is written to the address until it is there. A preset's glide also ends by a timer, for a screen that draws few
+  frames. Anything new kept in the address must be read in `askedByAddress`. Check: `addressGoes`.
 - **Frames keep no view in the address.** A browser hands a frame its last address back on a refresh, so a framed
   viewer that read `#view=` reopened wherever it was last zoomed. Only a page of its own keeps the view there
   (`hash=1` turns it on in a frame).

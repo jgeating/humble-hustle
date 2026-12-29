@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path[:0] = [ROOT, os.path.join(ROOT, "actuators")]
 from common import dashboard, flag_text  # noqa: E402
+import explorer_data  # noqa: E402  (actuators/)
 
 LIMITS = {"requests_per_second": 1, "downloads_at_once": 1, "full_refresh": "at most once a day",
           "how": "Fetch index.json first and download a file only when its 'updated' date changed. Take whole files instead of crawling the pages: "
@@ -31,7 +32,7 @@ CARE = ("Figures come from makers' data sheets and shops and can be wrong or out
 SKIP = {"flags", "drops", "field_src", "field_src_null", "work_notes", "filled_by", "superseded", "supersedes", "clears", "clears_extra", "settled", "corrects", "agree", "missing", "level",
         "progress", "images", "photos", "image", "image_url", "image_local", "image_kind", "tier", "lineage", "lineage_group", "links", "co", "fame", "ids", "price_alt", "est", "km_ways", "km_check", "fw", "maker",
         "vendor_id", "seller_role", "price_breaks", "motor_ref", "tq_ref", "compared", "related", "class_basis", "calc", "section", "rank", "buy_quote", "drawing", "drawings", "thumb", "watch", "cc",
-        "phone", "email", "contact", "contacts", "people", "R_basis_how", "sources", "doubts", "notes", "derived", "specs_extra", "ts_curve", "pq_curve", "checked", "from_actuators", "risk_why", "made_cc"}
+        "phone", "email", "contact", "contacts", "people", "R_basis_how", "sources", "doubts", "notes", "derived", "specs_extra", "ts_curve", "prop_test", "pq_curve", "checked", "from_actuators", "risk_why", "made_cc"}
 NOT_CALC = {"T_est", "T_cmp", "T_per_usd", "T_per_kg", "n_fields", "in_focus", "sourceability", "Km_how", "J_how", "class", "stages_by", "enc2", "driver", "hollow", "bore_any_mm", "km_agree", "km_off", "n_curves", "Km_test_how", "Km_from", "J_bad", "fw"}
 # the numbers we work out: what each one is and its unit, as the pages say it (<library>:<name> where libraries differ)
 KM, TD = "N·m/√W", "N·m/kg"
@@ -100,7 +101,7 @@ def unit(k):
 
 def rows_of(cfg):
     if cfg["id"] == "motors":
-        d = json.load(open(os.path.join(ROOT, "explorer/motors.json"), encoding="utf-8"))
+        d = explorer_data.with_words(json.load(open(os.path.join(ROOT, "explorer/motors.json"), encoding="utf-8")))
         n = json.load(open(os.path.join(ROOT, "explorer/meta.json"), encoding="utf-8"))["detail_motors"]["n"]
         det = [x for i in range(n) for x in json.load(open(os.path.join(ROOT, f"explorer/motors_detail/{i:03d}.json"), encoding="utf-8"))["recs"]]
         return [{**a, **b} for a, b in zip(d, det)]

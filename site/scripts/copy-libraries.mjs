@@ -43,7 +43,7 @@ const unpack = (dir) => {
   for (const f of readdirSync(dir)) {
     const p = join(dir, f);
     if (statSync(p).isDirectory()) { unpack(p); continue; }
-    if (f !== 'thumbs.json') continue;
+    if (f !== 'thumbs.json' && f !== 'thumbs_motors.json') continue; // the motor page has a list of its own
     const t = JSON.parse(readFileSync(p, 'utf8'));
     if (!t.img) continue;
     for (const [h, v] of Object.entries(t.img)) {

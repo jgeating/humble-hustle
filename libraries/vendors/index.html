@@ -130,6 +130,7 @@ svg.map text{font-size:4.2px;fill:var(--ink);pointer-events:none;text-anchor:mid
 </div>
 
 <script src="role.js"></script>
+<script src="share.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -518,6 +519,10 @@ fetch('data/vendors.json').then(r=>r.json()).then(d=>{
   const h=location.hash.slice(1);if(h.startsWith('v-')&&V.some(v=>v.id===h.slice(2))){sel=h.slice(2);pane='vendor';fold(false)}
   if(innerWidth<=1020){$('#main').classList.add('nofilt');$('#ftog').setAttribute('aria-expanded',false)}
   update();
+  if(window.SHARE){SHARE.use({get built(){return D.meta.built||''},
+    get(){const a=F0(),o={...SHARE.role.put()},f={};for(const k in a)if(JSON.stringify(F[k])!==JSON.stringify(a[k]))f[k]=F[k];if(Object.keys(f).length)o.f=f;if(sort.k!=='role')o.s=[sort.k,sort.d];if(sel)o.i=sel;if(pane!=='num')o.p=pane;if(!$('#main').classList.contains('noside'))o.u=1;return o},
+    set(o){SHARE.role.get(o);const a=F0(),f=o.f||{};for(const k in a){const x=f[k];if(Array.isArray(a[k]))a[k]=SHARE.list(x);else if(typeof a[k]==='number')a[k]=SHARE.num(x)??a[k];else a[k]=SHARE.str(x)}if(!SHARE.has(GEO,a.geo))a.geo='';a.cats=a.cats.filter(c=>SHARE.has(CAT,c));a.subs=a.subs.filter(c=>SHARE.has(SUBN,c));if(a.type&&!D.meta.types.some(t=>t.id===a.type))a.type='';F=a;
+      sort=Array.isArray(o.s)&&SHARE.has(COL,o.s[0])?{k:o.s[0],d:o.s[1]===1?1:-1}:{k:'role',d:-1};shown=PAGE;sel=V.some(v=>v.id===o.i)?o.i:'';pane=o.p&&document.querySelector(`.tabs [data-p="${CSS.escape(SHARE.str(o.p))}"]`)&&(o.p!=='vendor'||sel)?o.p:'num';fold(!(o.u||sel));update()}});SHARE.go()}
 }).catch(e=>{$('#pane').textContent='Could not load data/vendors.json: '+e.message});
 
 fetch('data/countries.json').then(r=>r.json()).then(l=>{LAND=l.countries;if(D&&pane==='geo')right()}).catch(()=>{});

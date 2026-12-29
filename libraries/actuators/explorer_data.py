@@ -28,7 +28,7 @@ UNUSED_DERIVED = ("Trated_per_kg", "J_how", "Km_how", "FoM3")   # how Km was wor
 # motors (owner 2026-12-18 via the site master): the motor page fetches meta.json + motors.json first and these
 # detail shards when a record opens, so it no longer parses the actuator file up front
 MOTOR_DETAIL = LATE + ("sources", "links", "maker", "doubts", "notes", "specs_extra", "progress", "photos", "tq_ref", "class_basis",
-                "dims", "buy_note", "topology_full", "status", "lead_time")
+                "dims", "prop_test", "url", "buy_note", "topology_full", "status", "lead_time")
 META_LAZY = ("clone_candidates", "drops")  # twins go to the shards, drops to actuators_more.json
 
 
@@ -121,13 +121,44 @@ def split_thumbs(explorer):
     return len(by)
 
 
+WORDS = ("category", "form_factor", "topology", "price_route", "vendor", "co", "country", "made_in")   # said by many motors in the same words
+
+
+def by_number(rows):
+    """{"words": {field: [each wording once]}, "rows": rows with the wording's number in its place}: the page puts the words back
+    (explorer/app.js withWords). Page budget: 8 MB of data to read before the actuator page is usable."""
+    words = {}
+    for k in WORDS:
+        seen = {}
+        for r in rows:
+            if isinstance(r.get(k), str):
+                r[k] = seen.setdefault(r[k], len(seen))
+        words[k] = list(seen)
+    return {"words": words, "rows": rows}
+
+
+def with_words(j):
+    """The rows of by_number with their words back; a plain list passes through."""
+    if isinstance(j, list):
+        return j
+    for r in j["rows"]:
+        r["kind"] = "motor"
+        for k, w in j["words"].items():
+            if isinstance(r.get(k), int):
+                r[k] = w[r[k]]
+    return j["rows"]
+
+
 def write_motors(explorer, meta_path, motors):
-    """explorer/motors.json (chart and card fields, a list) + explorer/motors_detail/NNN.json (MOTOR_DETAIL keys of SHARD
+    """explorer/motors.json (chart and card fields, {words, rows} of by_number) + explorer/motors_detail/NNN.json (MOTOR_DETAIL keys of SHARD
     records each, by position, {"recs": [...]}); meta.json gains "detail_motors": {dir, shard, n}."""
     slim = [{k: ({dk: dv for dk, dv in v.items() if dk not in UNUSED_DERIVED and dv is not None} if k == "derived" else v)
-             for k, v in r.items() if k not in MOTOR_DETAIL and k not in UNUSED and v not in (None, "", [], {}) and not (k == "km_check" and not v.get("status"))}
+             for k, v in r.items() if k not in MOTOR_DETAIL and k not in UNUSED and v not in (None, "", [], {}) and k != "kind" and not (k == "km_check" and not v.get("status"))}
             for r in ({**m, "est": needed_est(m, own_motor)} for m in motors)]
-    _dump(slim, os.path.join(explorer, "motors.json"))
+    for r in slim:
+        if r.get("km_check"):   # the page says its status; the working is in data/motors_compact.json
+            r["km_check"] = {k: r["km_check"][k] for k in ("status", "cls") if r["km_check"].get(k)}
+    _dump(by_number(slim), os.path.join(explorer, "motors.json"))
     d = os.path.join(explorer, "motors_detail")
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d)

@@ -408,7 +408,7 @@ export function mountApp(host, o = {}) {
   async function openMode(id) { const was = areas?.current; if (modules.current === id) return leave(); if (presets.active) presets.close(); await modules.open(id); if (modules.current === id && areas && areas.current !== was) areas.look(); }
   function drawModes() {
     drawDetails(); if (!modeBar || !modules) return; modeBar.querySelector('.cv-notice')?.remove(); const has = modules.available(), list = modeList().map((x) => has.find((m) => m.id === x.id)).filter(Boolean); modeBar.hidden = !list.length; if (!list.length) return;
-    modeBar.querySelector('.cv-two')?.remove(); const row = modeBar.firstChild; row.replaceChildren(...list.map((m) => { const b = btn('', m.tip, { class: 'cv-mode', label: modeName(m), 'data-mode': m.id, 'aria-pressed': String(modules.current === m.id), onclick: () => { closeMenus(); openMode(m.id); } }); b.innerHTML = m.icon; b.append(el('span', { text: modeName(m) })); return b; }));
+    modeBar.querySelector('.cv-two')?.remove(); const row = modeBar.firstChild; row.replaceChildren(...list.map((m) => { const b = btn('', modeList().find((x) => x.id === m.id)?.tip || m.tip, { class: 'cv-mode', label: modeName(m), 'data-mode': m.id, 'aria-pressed': String(modules.current === m.id), onclick: () => { closeMenus(); openMode(m.id); } }); b.innerHTML = m.icon; b.append(el('span', { text: modeName(m) })); return b; }));
     const on = row.querySelector('[aria-pressed="true"]'); if (on && row.scrollWidth > row.clientWidth) row.scrollLeft = on.offsetLeft - row.offsetLeft - (row.clientWidth - on.offsetWidth) / 2;          // a narrow screen: the open mode is in sight
     const say = verEntry()?.notice || entry?.notice; if (say) modeBar.append(el('span', { class: 'cv-notice', role: 'note', tabindex: '0', text: say, 'data-tip': say }));
     if (!pageOnly(modules.current) && detailsOf(modules.current)) modeBar.append(el('div', { class: 'cv-two', role: 'group', 'aria-label': 'What to show' }, ...[['3D', false, 'The model'], ['Details', true, 'Numbers, reasons and sources, without the 3D']].map(([t, x, tip]) => btn(t, tip, { 'aria-pressed': String(wantDet === x), onclick: () => { wantDet = x; drawModes(); saveHash(); } }))));
@@ -426,15 +426,41 @@ export function mountApp(host, o = {}) {
     if (B.explain) B.explain.hidden = !presets.list.length && !modules.available().length && !(o.mode === 'internal');
     drawModes();
     if (areaAsked !== undefined && !asked?.module) { areas?.restore(areaAsked); areaAsked = undefined; }
-    if (asked) { const a = asked; asked = null; if (a.preset) await presets.open(a.preset, { quick: true }); else if (a.module) { const seen = o.hash ? readHash() : null; await modules?.open(a.module, a.state);
-        // a reload or a copied link: seen from where the camera was, also in a mode that sets its own on opening (not one that follows a run by itself)
-        if (seen?.q && modules?.current === a.module && !['ground', 'path', 'chase'].includes(a.state?.stage?.c)) { const { q, t, d, o: par } = seen; quietly(() => v.setState({ ...v.getState(), q, t, d, o: par })); } if (areaAsked !== undefined) { areas?.restore(areaAsked); areaAsked = undefined; } } }
+    if (asked) { const a = asked; asked = null; areaAsked = undefined; await arrive(a, !a.go); }
+    else if (plainAsked) plainAsked = false;
     else if (modeBar && !modeBar.hidden && !modules.current && !presets.active && (verEntry()?.start || entry?.start)) await modules.open(verEntry()?.start || entry.start);
     post({ event: 'explain-ready', presets: presets.list.map(({ id, n, group, say }) => ({ id, n, group, say })), modules: modules?.available().map((m) => m.id) || [] });
   }
-  const askedByAddress = () => { const p = new URLSearchParams(o.hash ? location.hash.slice(1) : ''), id = p.get('preset') || o.preset, m = p.get('module') || o.module; let state = null; try { state = p.get('ms') ? JSON.parse(decodeURIComponent(escape(atob(p.get('ms'))))) : null; } catch (e) { /* a cut-off link */ } return id ? { preset: id } : m ? { module: m, state } : null; };
-  asked = askedByAddress();
-  if (o.hash) window.addEventListener('hashchange', () => { const w = index && hashModel(); if (w && entry && w !== entry.id && index.models.some((x) => x.id === w)) { show(w); return; } const a = askedByAddress(); if (a?.preset && a.preset !== presets?.active) presets?.open(a.preset); else if (a?.module && a.module !== modules?.current) modules?.open(a.module, a.state); });
+  // What an address asks for, on screen: a preset; a mode, seen from where the camera was (not one that follows a run by itself);
+  // or the reader's own view. While it opens, nothing is written to the address: half-way is not a place to come back to.
+  let arriving = 0, arrival = 0;
+  async function arrive(a, first = false) {
+    const my = ++arrival, still = () => my === arrival; arriving++;
+    try {
+      if (a.preset) {          // the area it was opened in goes first: the preset frames what is on screen
+        if (!first && areas && (areas.state() || null) !== (a.area || null)) { leave(); areas.restore(a.area || null); }
+        return void await presets.open(a.preset, { quick: first });
+      }
+      if (!first) { leave(); motion?.stop(); if (v.under) v.setUnder(false); if (a.seen) settled(() => v.setState(a.seen)); areas?.restore((!a.module && a.area) || null); sync(); drawResults(); }
+      if (!a.module) return;
+      await modules?.open(a.module, a.state); if (!still()) return;
+      if (a.seen?.q && modules?.current === a.module && !['ground', 'path', 'chase'].includes(a.state?.stage?.c)) { const { q, t, d, o: par } = a.seen; quietly(() => v.setState({ ...v.getState(), q, t, d, o: par })); }
+      if (a.area) areas?.restore(a.area);
+    } finally { arriving--; if (still()) saveHash(); }
+  }
+  // `own`: only what the address itself says, without what the page opens by default
+  const askedByAddress = (own = false) => {
+    const p = new URLSearchParams(o.hash ? location.hash.slice(1) : ''), seen = o.hash ? readHash() : null, plain = own && seen, id = p.get('preset') || (!plain && !p.get('module') && o.preset), m = p.get('module') || (!plain && o.module), area = p.get('area') || undefined; let state = null;
+    try { state = p.get('ms') ? JSON.parse(decodeURIComponent(escape(atob(p.get('ms'))))) : null; } catch (e) { /* a cut-off link */ }
+    return id ? { preset: id, area } : m ? { module: m, state, seen, area } : plain ? { seen, area } : null;
+  };
+  asked = askedByAddress(); let plainAsked = !asked && !!askedByAddress(true);          // a link to the model with no mode open: the one the page starts in stays closed
+  // Back, Forward, a link on the page, or the address edited by hand: the same as opening the page at that address
+  if (o.hash) window.addEventListener('hashchange', async () => {
+    if (!presets || !v.model) return; clearTimeout(hashTimer); const w = index && hashModel(), a = askedByAddress(true); wantDet = !!new URLSearchParams(location.hash.slice(1)).get('details');
+    if (w && entry && w !== entry.id && index.models.some((x) => x.id === w)) { if (a) { leave(); asked = { ...a, go: true }; } await show(w); if (entry.id !== w) asked = null; return; }
+    if (a) arrive(a);
+  });
   let exRun = 0;
   function drawExplain() {
     if (!exBox || !v.model) return; exBox.textContent = ''; const own = modeList().map((x) => x.id), mods = modules.available().filter((m) => !own.length || own.includes(m.id)), run = ++exRun, look = getComputedStyle(view).backgroundColor;
@@ -836,7 +862,7 @@ export function mountApp(host, o = {}) {
   // ---- view links: the view goes in the address bar (#view=...), so a link opens the same view
   let hashTimer = 0, restoring = false;
   function saveHash() {
-    if (!o.hash || restoring || !v.model || asked) return; clearTimeout(hashTimer);        // no model yet, or a link not opened yet: nothing of the reader's to keep
+    if (!o.hash || restoring || arriving || !v.model || asked) return; clearTimeout(hashTimer);        // no model yet, or a link not opened yet: nothing of the reader's to keep
     hashTimer = setTimeout(() => {
       // what an open mode hid, ghosted, cut or posed is the mode's, not the reader's: the link keeps the reader's own
       let s = v.getState(); if (modules?.current && modules.before) { const b = saved.numbered(modules.before); s = { ...s }; for (const k of modules.mine) s[k] = b[k]; } const p = new URLSearchParams(location.hash.slice(1));

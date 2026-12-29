@@ -13,7 +13,7 @@ SHOP_HINT = re.compile(r"taobao|tmall|1688|jd\.com|aliexpress|amazon|ebay|shop|s
                        r"seeedstudio|aifitlab|rcdrone|roboticscenter|openelab|ozrobotics|4gltemall|jlcfa|torquemicro|"
                        r"yun88|ichome|rbtx|hooos", re.I)
 # cited for a fact, never a place to buy: exchange rates, code, search engines, encyclopedias, price archives, a university's own stores
-NO_SHOP = re.compile(r"(^|\.)(ecb\.europa\.eu|bancaditalia\.it|github\.com|github\.io|baidu\.com|accio\.com|pricearchive\.org|wikipedia\.org|youtube\.com|globy\.com|(hit|buaa)\.edu\.cn)$|^forum\.", re.I)
+NO_SHOP = re.compile(r"(^|\.)(ecb\.europa\.eu|bancaditalia\.it|github\.com|github\.io|baidu\.com|accio\.com|pricearchive\.org|wikipedia\.org|youtube\.com|globy\.com|cdn\.shopify\.com|(hit|buaa)\.edu\.cn)$|^forum\.", re.I)
 BANK = re.compile(r"(^|\.)(ecb\.europa\.eu|bancaditalia\.it)$", re.I)
 DOC = re.compile(r"\.(pdf|xlsx?|zip|step|stp)([?#]|$)", re.I)
 STOP = {"robotics", "robot", "motor", "motors", "technology", "tech", "group", "drive", "shenzhen", "co", "ltd", "inc", "gmbh"}

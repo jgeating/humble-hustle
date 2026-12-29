@@ -80,7 +80,7 @@ const AF = {
   mass_g: F_("Mass", "g", own("mass_g")), OD_mm: F_("Outer diameter", "mm", own("OD_mm"), "Ø"), L_mm: F_("Length", "mm", own("L_mm")),
   price_usd: F_("Price", "USD", own("price_usd")), usd_per_Nm: F_("Cost per peak N·m", "$/N·m", der("usd_per_Nm"), "$/N·m"),
   Tpk_per_kg: F_("Torque density", "N·m/kg", der("Tpk_per_kg"), "Density"), ratio: F_("Gear ratio", ":1", own("ratio"), "Ratio"),
-  Km_out: F_("Output Km", "N·m/√W", (r) => withEst(r, "Km_out", r.derived.Km_out), "Km out"), W_at_rated: F_("Copper loss at rated", "W", (r) => withEst(r, "W_at_rated", r.derived.W_at_rated), "Loss"),
+  Km_out: F_("Output Km", "N·m/√W", (r) => withEst(r, "Km_out", r.derived.Km_out), "Km out"), W_at_rated: F_("Copper loss at rated", "W", (r) => withEst(r, "W_at_rated", r.derived.W_at_rated), "Copper loss"),
   Km_motor: F_("Motor Km", "N·m/√W", (r) => withEst(r, "Km_motor", r.derived.Km_motor_side), "Km motor"),
   Km_per_kg: F_("Output Km per kg", "N·m/√W/kg", der("Km_per_kg"), "Km/kg"), J_at_out: F_("Inertia at the output", "kg·m²", der("J_at_out"), "J out"), J_motor: F_("Inertia at the motor", "kg·m²", der("J_motor"), "J motor"),
   FoM1: F_("Thermal FOM Km/(radius·√mass)", "", der("FoM1"), "Thermal"), FoM2: F_("Dynamics FOM Km/J at the output", "", der("FoM2"), "FoM2"), FoM3: F_("Combined FOM (thermal × dynamics)", "", (r) => r.derived.FoM1 && r.derived.FoM2 ? r.derived.FoM1 * r.derived.FoM2 : null, "FoM3"),
@@ -102,9 +102,9 @@ extra(AF, [["width_mm", "Width", "mm"], ["height_mm", "Height", "mm"], ["bore_mm
 const MF = {
   Km: F_("Km", "N·m/√W", (r) => withEst(r, "Km", r.Km)), Km_per_kg: F_("Km per kg", "N·m/√W/kg", der("Km_per_kg"), "Km/kg"),
   T_peak_Nm: AF.T_peak_Nm, T_rated_Nm: AF.T_rated_Nm, mass_g: AF.mass_g, OD_mm: AF.OD_mm, L_mm: AF.L_mm, price_usd: AF.price_usd,
-  usd_per_Nm: AF.usd_per_Nm, Tpk_per_kg: AF.Tpk_per_kg, W_at_rated: F_("Copper loss at rated", "W", (r) => withEst(r, "W_at_rated", r.derived.W_at_rated), "Loss"),
+  usd_per_Nm: AF.usd_per_Nm, Tpk_per_kg: AF.Tpk_per_kg, W_at_rated: F_("Copper loss at rated", "W", (r) => withEst(r, "W_at_rated", r.derived.W_at_rated), "Copper loss"),
   FoM1: F_("Thermal FOM Km/(radius·√mass)", "", own("FoM1"), "Thermal"), FoM2: F_("Dynamics FOM Km/J", "", own("FoM2"), "FoM2"), FoM3: F_("Combined FOM (thermal × dynamics)", "", own("FoM3"), "FoM3"),
-  KmJ: AF.KmJ, n_curves: AF.n_curves, km_agree: AF.km_agree, km_off: AF.km_off,
+  KmJ: AF.KmJ, Km_test: F_("Tested: torque per √watt lost", "N·m/√W", der("Km_test"), "Tested"), n_curves: AF.n_curves, km_agree: AF.km_agree, km_off: AF.km_off,
   n_fields: AF.n_fields,
 };
 extra(MF, [["bore_mm", "Bore (ID)", "mm"], ["L_stack_mm", "Stack length", "mm"], ["rotor_ID_mm", "Rotor inner diameter", "mm"], ["stator_ID_mm", "Stator inner diameter", "mm"], ["mag_gap_mm", "Rotor to stator gap", "mm"], ["Kt_motor_NmA", "Kt", "N·m/A"], ["Kt_catalog_NmA", "Kt (catalog)", "N·m/A"],

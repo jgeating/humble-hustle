@@ -795,7 +795,7 @@ async function worksPage() {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(); await page.goto(`http://127.0.0.1:${PORT}/${DEMO}public`); await page.waitForFunction(() => window.cadview?.presets?.list.length); await page.evaluate(() => window.cadview.modules.open('wiring', { page: 'works' })); await page.click('[data-one="plug"]'); await page.waitForTimeout(500); const a = await page.evaluate(() => window.cadview.modules.state().at); await page.waitForFunction(() => document.querySelector('[data-act="play"]').textContent === 'Again' && window.cadview.modules.state().at === 1, null, { timeout: 15000 }).catch(() => {}); const t = await page.locator('[data-act="play"]').innerText();
   check(a === 0 && t === 'Again', `how it works: apart for a moment, then it goes together by itself (${a}, ${t})`); await ctx.close();
 }
-const explainChecks = () => [worksPage(), stressPage(), widgets(), heatViews(), modulesOpenAndClose(), thermalsPage(), presetViews(), presetMenu(), wiringView(), explainFramed(), explainPhone(), slowStart(), leavingRestores(), darkAndCut(), wrongPattern(), otherTab(), otherVersion(), solvedShape(), onePanel(), looksAndFrames(), structuresAddsUp()];
+const explainChecks = () => [addressGoes(), worksPage(), stressPage(), widgets(), heatViews(), modulesOpenAndClose(), thermalsPage(), presetViews(), presetMenu(), wiringView(), explainFramed(), explainPhone(), slowStart(), leavingRestores(), darkAndCut(), wrongPattern(), otherTab(), otherVersion(), solvedShape(), onePanel(), looksAndFrames(), structuresAddsUp()];
 async function modulesOpenAndClose() {
   await demo('modules', async (page) => {
     const S = () => page.evaluate(() => JSON.stringify(window.cadview.viewer.getState())), was = await S();
@@ -931,6 +931,27 @@ async function darkAndCut() {
     }
     check(!bad.length, `dark and cut: every module works there (${bad.join('; ') || 'all'})`);
   }, { dark: true });
+}
+// Back, and the address edited with the page open, end where the address says: between two views, two modes, a preset and a
+// plain view; also when the screen draws no frames (2026-12-28: the caption changed and the camera stayed behind).
+async function addressGoes() {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } }), page = await ctx.newPage(), errs = [], bad = []; page.on('pageerror', (e) => errs.push(e.message));
+  await page.goto(`http://127.0.0.1:${PORT}/${DEMO}public`); await page.waitForFunction(() => window.cadview?.presets?.list.length); await page.waitForTimeout(700);
+  const S = () => page.evaluate(() => { const a = window.cadview, c = a.viewer.cam; return { hash: location.hash, on: a.modules.current + '/' + a.presets.active + '/' + (document.querySelector('.cv-area').value || 'whole'), eye: [...c.q.toArray(), ...c.target.toArray(), c.dist], off: a.viewer.items.filter((i) => !i.on).map((i) => i.k).join() }; });
+  const stops = [], keep = async (n, f) => { await page.evaluate(f); await page.waitForTimeout(1500); stops.push({ n, ...await S() }); };
+  await keep('plain', () => {}); await keep('turned', () => { const v = window.cadview.viewer; v.turn(0.9, 0.3); v.items[2].on = false; v.refresh(); });
+  await keep('mode', () => window.cadview.modules.open('wiring')); await keep('mode turned', () => window.cadview.viewer.turn(0.8, 0.2)); await keep('other mode', () => window.cadview.modules.open('thermals')); await page.evaluate(() => window.cadview.modules.close());
+  await keep('preset', () => window.cadview.presets.open('folded')); await keep('other preset', () => window.cadview.presets.open('elbow-clamps')); await page.evaluate(() => window.cadview.presets.close());
+  const area = await page.evaluate(() => [...document.querySelector('.cv-area').options].map((o) => o.value).filter(Boolean).pop()); await page.selectOption('.cv-area', area); await keep('area', () => {}); await keep('preset in an area', () => window.cadview.presets.open('folded'));
+  const at = async (w, how) => { await page.waitForTimeout(1500); const x = await S(); if (x.on !== w.on) bad.push(`${how} ${w.n}: ${x.on}`); if (x.off !== w.off) bad.push(`${how} ${w.n}: other parts hidden`); if (x.eye.some((k, i) => Math.abs(k - w.eye[i]) > 2e-3 * (1 + Math.abs(w.eye[i])))) bad.push(`${how} ${w.n}: the camera is elsewhere`); };
+  const path = [0, 1, 0, 2, 3, 4, 5, 6, 1, 5, 3, 6, 0, 8, 0, 8, 5, 8, 2, 7, 6, 7, 0].map((i) => stops[i]);
+  for (const w of path) { await page.evaluate((h) => { location.hash = h; }, w.hash); await at(w, 'edited to'); }
+  for (const w of path.slice(0, -1).reverse()) { await page.goBack(); await at(w, 'back to'); }
+  await page.evaluate(() => { window.requestAnimationFrame = () => 0; }); await page.evaluate((h) => { location.hash = h; }, stops[5].hash); await at(stops[5], 'without frames, to');
+  check(!bad.length && !errs.length, `address: edited, and Back, the camera, mode and parts are the ones it names (${[...bad, ...errs].join('; ') || path.length * 2 + ' moves'})`);
+  // a link to the model with no mode open stays so on a page that starts in one
+  await page.goto(`http://127.0.0.1:${PORT}/${ROVER}public`); await page.waitForFunction(() => window.cadview?.modules?.current === 'morphology'); await page.evaluate(() => window.cadview.modules.close()); await page.waitForTimeout(700); const plain = page.url();
+  const p2 = await ctx.newPage(); await p2.goto(plain); await p2.waitForFunction(() => window.cadview?.viewer?.model); await p2.waitForTimeout(1200); const cur = await p2.evaluate(() => window.cadview.modules.current); check(/view=/.test(plain) && cur === null, `address: a link with no mode open opens none (${cur})`); await ctx.close();
 }
 // a pattern that matches nothing is said on screen, and the rest of the preset still shows
 async function wrongPattern() {

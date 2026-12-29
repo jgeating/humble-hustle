@@ -13,6 +13,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 OFFICIAL = {  # vendor -> the maker's own domains (subdomains match)
+    "MAD Components": ["mad-motor.com", "madcomponents.co", "madmotor.co", "ueeshop.ly200-cdn.com"],   # the last holds its data sheets
+    "Scorpion": ["scorpionsystem.com"], "Plettenberg": ["plettenbergmotors.com", "plettenberg-motoren.com", "plettenberg-motoren.net"], "AXI Model Motors": ["modelmotors.cz"], "MGM Compro": ["mgm-compro.com", "mgm-compro.cz"],
+    "KDE Direct": ["kdedirect.com"], "Hacker Motor": ["hacker-motor.com", "hacker-motor-shop.com"], "SunnySky": ["rcsunnysky.com", "sunnyskyusa.com"],
     "CubeMars": ["cubemars.com"], "DAMIAO": ["damiaokeji.com"], "DEEP Robotics": ["deeprobotics.cn"],
     "Direct Drive Tech": ["directdrive.com"], "DJI": ["robomaster.com", "dji.com"], "ENCOS": ["encos.cn"],
     "Feetech": ["feetechrc.com"], "Harmonic Drive LLC": ["harmonicdrive.net"], "HEBI Robotics": ["hebi.us", "shophebi.com"],

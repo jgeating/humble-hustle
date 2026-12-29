@@ -1460,7 +1460,7 @@
     "conflict": 293,
     "implausible": 244
    },
-   "drops": 201,
+   "drops": 210,
    "by_agent": {
     "chatgpt": {
      "drops": 21,
@@ -1471,8 +1471,8 @@
      "only": 331
     },
     "claude": {
-     "drops": 143,
-     "filed": 18304,
+     "drops": 152,
+     "filed": 19126,
      "records": 5556,
      "l1": 4524,
      "checked": 5025,
@@ -1487,7 +1487,7 @@
      "only": 467
     }
    },
-   "open_leads": 2042,
+   "open_leads": 2079,
    "timeline": {
     "2026-11-26": {
      "claude": 1077,
@@ -1575,7 +1575,7 @@
      "claude": 353
     },
     "2026-12-22": {
-     "claude": 1928
+     "claude": 1926
     },
     "2026-12-23": {
      "claude": 292
@@ -1591,6 +1591,9 @@
     },
     "2026-12-27": {
      "claude": 1040
+    },
+    "2026-12-28": {
+     "claude": 824
     }
    },
    "drop_dates_all": [
@@ -1794,9 +1797,25 @@
     "2026-12-27",
     "2026-12-27",
     "2026-12-27",
-    "2026-12-27"
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-28",
+    "2026-12-28",
+    "2026-12-28",
+    "2026-12-28",
+    "2026-12-28",
+    "2026-12-28",
+    "2026-12-28",
+    "2026-12-28"
    ],
    "spaces": [
+    {
+     "space": "light-aircraft and paramotor motors",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-28",
+     "records": 93
+    },
     {
      "space": "over 200 N*m output torque",
      "status": "searched",
@@ -2071,13 +2090,6 @@
      "records": 46
     },
     {
-     "space": "distributors",
-     "status": "searched",
-     "nights": 12,
-     "last": "2026-12-08",
-     "records": 418
-    },
-    {
      "space": "trade-shows",
      "status": "searched",
      "nights": 12,
@@ -2097,6 +2109,13 @@
      "nights": 12,
      "last": "2026-12-13",
      "records": 609
+    },
+    {
+     "space": "distributors",
+     "status": "searched",
+     "nights": 13,
+     "last": "2026-12-28",
+     "records": 988
     },
     {
      "space": "completeness",
@@ -2141,7 +2160,7 @@
      "records": 16
     }
    ],
-   "searchable": 46,
+   "searchable": 47,
    "exhausted": 2,
    "links": null,
    "reviews": {
@@ -2156,24 +2175,24 @@
    "page": "motors/explorer/",
    "focus": false,
    "built": "2026-12-28",
-   "records": 1983,
-   "makers": 104,
+   "records": 2698,
+   "makers": 120,
    "levels": [
-    132,
-    488,
-    1363
+    328,
+    596,
+    1774
    ],
-   "plottable": 1851,
-   "checked": 1915,
-   "checked_pct": 96.6,
+   "plottable": 2370,
+   "checked": 2627,
+   "checked_pct": 97.4,
    "l1_fields": [
     {
      "label": "diameter",
-     "pct": 97.5
+     "pct": 97.6
     },
     {
      "label": "torque",
-     "pct": 96.6
+     "pct": 90.8
     },
     {
      "label": "mass",
@@ -2183,7 +2202,7 @@
    "l2_fields": [
     {
      "label": "Km",
-     "pct": 83.7
+     "pct": 83.5
     },
     {
      "label": "length",
@@ -2191,58 +2210,58 @@
     },
     {
      "label": "image",
-     "pct": 86.5
+     "pct": 85.9
     }
    ],
-   "priced": 520,
-   "price_pct": 26.2,
+   "priced": 979,
+   "price_pct": 36.3,
    "missing": [
     [
      "image",
-     268
+     381
     ],
     [
      "Km",
-     246
+     294
     ],
     [
      "torque",
-     67
-    ],
-    [
-     "length",
-     52
+     248
     ],
     [
      "diameter",
-     49
+     64
     ],
     [
      "mass",
-     43
+     59
+    ],
+    [
+     "length",
+     56
     ]
    ],
-   "pictured": 1715,
+   "pictured": 2317,
    "metrics": [
     [
      "basic specs",
-     1851
+     2370
     ],
     [
      "picture",
-     1715
+     2317
     ],
     [
      "Km",
-     1659
+     2254
     ],
     [
      "Km and inertia",
-     1452
+     1464
     ],
     [
      "price, and where to buy",
-     520
+     979
     ],
     [
      "torque-speed curve",
@@ -2250,43 +2269,43 @@
     ],
     [
      "datasheet",
-     1858
+     2502
     ],
     [
      "checked",
-     1915
+     2627
     ]
    ],
    "km_methods": {
-    "with_km": 1659,
-    "r_assumed_LL": 3,
-    "km_on_assumed_LL": 1,
-    "agree_2_or_more": 639,
+    "with_km": 2254,
+    "r_assumed_LL": 528,
+    "km_on_assumed_LL": 500,
+    "agree_2_or_more": 646,
     "agree_3_or_more": 66,
-    "independent_2_or_more": 250,
-    "one_way_only": 698,
+    "independent_2_or_more": 257,
+    "one_way_only": 1281,
     "not_counted": 252,
-    "disagree": 70,
-    "disagree_and_none_agree": 70,
+    "disagree": 75,
+    "disagree_and_none_agree": 75,
     "off_by_way": {
-     "kv": 17,
-     "kt": 64,
+     "kv": 22,
+     "kt": 69,
      "emf": 8,
      "noload": 3,
      "maker": 48
     },
     "load_high": 15
    },
-   "flagged": 266,
+   "flagged": 301,
    "flags": {
     "conflict": 15,
-    "implausible": 251
+    "implausible": 286
    },
    "drops": 1,
    "by_agent": {
     "other": {
      "drops": 1,
-     "filed": 1983,
+     "filed": 2698,
      "records": 0,
      "l1": 0,
      "checked": 0,
@@ -5146,10 +5165,10 @@
      "checked": 5587
     },
     "motors": {
-     "records": 1983,
-     "plottable": 1851,
-     "l2": 1363,
-     "checked": 1915
+     "records": 2698,
+     "plottable": 2370,
+     "l2": 1774,
+     "checked": 2627
     },
     "printers": {
      "records": 503,

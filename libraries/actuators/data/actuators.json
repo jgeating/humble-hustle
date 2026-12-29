@@ -3,10 +3,10 @@
 "built": "2026-12-28",
 "n_actuators": 6557,
 "n_vendors": 291,
-"n_motors": 1983,
+"n_motors": 2698,
 "split": {
 "rule": "motor = gear ratio 1:1; actuator = gear ratio > 1 (owner 2026-12-18)",
-"moved_to_motors": 1511,
+"moved_to_motors": 2226,
 "already_in_motor_base": [
 "dji_robomaster_gm6020",
 "cubemars_gl60_kv25",
@@ -65,9 +65,8 @@
 "tq_ilm_85_23",
 "tq_ilm_85_26",
 "tq_ilm_115_25",
+"mad_m6c12_kv170",
 "myactuator_rmd_fl_70_16_360",
-"cubemars_gl80_60kv",
-"cubemars_gl60_55kv",
 "halodi_revo1_rev01_5",
 "halodi_revo1_rev01_15",
 "halodi_revo1_rev01_30",
@@ -322,6 +321,7 @@
 "leadshine_fm2_06008ktn506",
 "leadshine_fm2_05014ktn346",
 "leadshine_fm2_05008ktn556",
+"kde_4215xf_465",
 "steadywin_wk3510_bare",
 "steadywin_wk5515_bare",
 "steadywin_wk6010_bare",
@@ -448,7 +448,6 @@
 "kontronik_pyro_700_52",
 "tarot_4008_tl2955",
 "flipsky_80100_kv130",
-"kde_4215xf_465",
 "orbray_cms16_2309",
 "sinbad_xbd_1625_24v",
 "topband_cbge1028n",
@@ -214202,7 +214201,7 @@
 }
 },
 "motor_estimates": {
-"n_est": 283,
+"n_est": 387,
 "fits": {
 "Radial Frameless Inrunner": {
 "a": -11.981530548159073,
@@ -214233,18 +214232,18 @@
 "n": 205
 },
 "Radial Housed DDR Torque": {
-"a": -12.679775478257074,
-"b": 1.8386206909073837,
-"c": 0.8657811292298802,
-"rms_pct": 58,
-"n": 270
+"a": -12.673079046627546,
+"b": 1.8530380981865922,
+"c": 0.8373188762211554,
+"rms_pct": 57,
+"n": 306
 },
 "Radial Housed Outrunner": {
-"a": -13.459903835947543,
-"b": 2.0509425434461206,
-"c": 0.8517863467884521,
+"a": -12.48892702153156,
+"b": 1.9413393315844885,
+"c": 0.7218378627522185,
 "rms_pct": 25,
-"n": 172
+"n": 718
 },
 "Radial Slotless Housed": {
 "a": -14.627686174797365,
@@ -214283,19 +214282,19 @@
 "load_high": 43
 },
 "km_methods_motors": {
-"with_km": 1659,
-"r_assumed_LL": 3,
-"km_on_assumed_LL": 1,
-"agree_2_or_more": 639,
+"with_km": 2254,
+"r_assumed_LL": 528,
+"km_on_assumed_LL": 500,
+"agree_2_or_more": 646,
 "agree_3_or_more": 66,
-"independent_2_or_more": 250,
-"one_way_only": 698,
+"independent_2_or_more": 257,
+"one_way_only": 1281,
 "not_counted": 252,
-"disagree": 70,
-"disagree_and_none_agree": 70,
+"disagree": 75,
+"disagree_and_none_agree": 75,
 "off_by_way": {
-"kv": 17,
-"kt": 64,
+"kv": 22,
+"kt": 69,
 "emf": 8,
 "noload": 3,
 "maker": 48
@@ -214304,6 +214303,15 @@
 },
 "coverage": {
 "spaces": [
+{
+"space": "light-aircraft and paramotor motors",
+"what": "(new space)",
+"nights": 1,
+"last": "2026-12-28",
+"records": 93,
+"fields": 0,
+"status": "searched"
+},
 {
 "space": "over 200 N*m output torque",
 "what": "(new space)",
@@ -214656,15 +214664,6 @@
 "status": "searched"
 },
 {
-"space": "distributors",
-"what": "aifitlab, rcdrone, roboticscenter, seeedstudio, robotshop, openelab, torquemicro, embopart",
-"nights": 12,
-"last": "2026-12-08",
-"records": 418,
-"fields": 5284,
-"status": "searched"
-},
-{
 "space": "trade-shows",
 "what": "exhibitor lists: World Robot Conference Beijing, CIIF Shanghai, WAIC, Automatica, Hannover",
 "nights": 12,
@@ -214689,6 +214688,15 @@
 "last": "2026-12-13",
 "records": 609,
 "fields": 3990,
+"status": "searched"
+},
+{
+"space": "distributors",
+"what": "aifitlab, rcdrone, roboticscenter, seeedstudio, robotshop, openelab, torquemicro, embopart",
+"nights": 13,
+"last": "2026-12-28",
+"records": 988,
+"fields": 5284,
 "status": "searched"
 },
 {
@@ -214746,7 +214754,7 @@
 "status": "unsearchable"
 }
 ],
-"n_spaces": 46,
+"n_spaces": 47,
 "n_exhausted": 2,
 "n_unsearchable": 3,
 "rule": "stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md)"
@@ -224090,6 +224098,106 @@
 ]
 },
 {
+"drop": "claude_n_drone-aircraft_20261228",
+"kind": "records",
+"path": "libraries/actuators/drops/claude/claude_n_drone-aircraft_20261228.json",
+"n": 93,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-28",
+"blocked": [
+"https://www.freerchobby.cc: HTTP 429 on the first product page; one more page already queued in the same run was answered (MP10850), then the host was left alone",
+"https://hobbyking.com/robots.txt: HTTP 403 (Turnigy RotoMax)",
+"https://www.hacker-motor-shop.com/robots.txt: HTTP 403 (Hacker Q150)",
+"https://alienpowersystem.com/robots.txt: HTTP 403",
+"https://mgm-compro.com: full data sheets sit behind a form; only the open tables were used",
+"http://www.jobymotors.com: no answer",
+"https://www.robotshop.com/robots.txt: HTTP 403 (T-Motor U15XXL price)"
+],
+"leads": [
+"Freerchobby MP12070 to MP240150, 13 to 100 kW: pages list them, not read after the 429",
+"Plettenberg NOVA 15-50-B4 P30 WK iMST 80-240: same motor with a built-in controller, 3.8 kg",
+"Plettenberg ADVANCE 1 and ADVANCE 5: not read here",
+"EMRAX announces new 2026/2027 models, no numbers yet",
+"YASA 750 older data sheet (790/400 N·m, 33 kg) at electronicspecifier.com is not the 750R on file, so not merged",
+"Beta Technologies H500A, H500B and V600A: 70 to 75 kg with inverters, power and torque printed at https://beta.team/motor",
+"magniX magni350 (128 kg) and magni650 (206 kg): press figures only"
+]
+},
+{
+"drop": "claude_n_drone-drone-others_20261228",
+"kind": "records",
+"path": "libraries/actuators/drops/claude/claude_n_drone-drone-others_20261228.json",
+"n": 169,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-28",
+"blocked": [
+"www.kdedirect.com: 429 on the second page",
+"sunnyskyusa.com: 429",
+"www.buddyrc.com: 429",
+"www.rcsunnysky.com: robots.txt shuts out all",
+"shop.xoarintl.com: 429; www.xoarintl.com: 520",
+"www.foxtechfpv.com: 403",
+"www.hacker-motor-shop.com: robots.txt 403",
+"hoelleinshop.com: 429",
+"www.getfpv.com: 403",
+"www.lumenier.com: catalogue is on a shop platform, not read",
+"www.flyingtech.co.uk: 403",
+"buzzfpv.com.au: 429",
+"maytech.cn collection page: 429",
+"www.unmannedsystemstechnology.com: 403",
+"cdn.prod.website-files.com: 403 (Vector Technics logs and datasheets)",
+"www.maxongroup.com: 403 on the drone brochure",
+"www.arrow.com, www.tarotrc.com, www.neutronics.com: no answer",
+"www.gartt.com: not read",
+"emaxmodel.com: 404 on the catalogue feed"
+],
+"leads": [
+"KDE Direct: mass, resistance, torque constant and price are on kdedirect.com product pages; the KDE7208XF and KDE4213XF drawings are public but their test tables were not found",
+"Xoar Titan Air TA110, TA8020, TA8220 and TA8225: shop.xoarintl.com prints mass, resistance and power",
+"SunnySky X8016S, X8030S, X6215S, X5320, X5330 and V5210: buddyrc.com and sunnyskyusa.com print resistance",
+"Vector Technics 10020 PRO, 10025 PRO and 14015 PRO: described on unmannedsystemstechnology.com, not on the maker site",
+"Vector Technics 8015 VTOL 150KV: torque log is a CSV on a host that refused",
+"Dualsky GA2000R MKII: specification PDF is saved but its first page could not be rendered",
+"BrotherHobby Max 10012, 7210 and 6210: sold by card, but no mass, size or resistance printed",
+"Freefly Alta X uses Hobbywing X9 motors, so it has no motor of its own to file",
+"AXI 53 3D Extreme versions not filed"
+]
+},
+{
+"drop": "claude_n_drone-tmotor-hobbywing_20261228",
+"kind": "records",
+"path": "libraries/actuators/drops/claude/claude_n_drone-tmotor-hobbywing_20261228.json",
+"n": 118,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-28",
+"blocked": [
+"https://store.tmotor.com: off limits, not opened",
+"https://www.robotshop.com/robots.txt: HTTP 403, not opened further",
+"https://www.ebay.com/robots.txt shuts out ClaudeBot, not opened",
+"https://irlock.com/products.json pages 1 and 3: HTTP 429, not retried",
+"https://www.hobbywingdirect.com/products.json: HTTP 429, not retried",
+"https://www.3dxr.co.uk product page: HTTP 429, not retried",
+"https://www.hobbywing.com/en/buy: robots.txt disallows, not opened"
+],
+"leads": [
+{
+"name": "Hobbywing prices",
+"url": "https://www.hobbywingdirect.com",
+"why_not_ingested": "shop refused with HTTP 429"
+},
+{
+"name": "T-Motor U8 II Lite 85KV",
+"url": "https://ozrobotics.com/shop/bldc-multirotor-uav-drone-motor-net-version-u8ii-lite-kv100-and-kv85/",
+"why_not_ingested": "sold in shops but the maker page lists only 100KV; no resistance found"
+},
+{
+"name": "T-Motor A6 to A16 and M, Hobbywing X and H and P propulsion sets",
+"url": "https://uav-en.tmotor.com/Multirotor/PropulsionSystem/a_series/",
+"why_not_ingested": "motor, controller and propeller sold as one unit; motor data are not given on their own"
+}
+]
+},
+{
 "drop": "claude_n_famous-actuators_20261222",
 "kind": "records",
 "path": "libraries/actuators/drops/claude/claude_n_famous-actuators_20261222.json",
@@ -224247,7 +224355,7 @@
 "drop": "claude_n_famous-motors_20261222",
 "kind": "records",
 "path": "libraries/actuators/drops/claude/claude_n_famous-motors_20261222.json",
-"n": 715,
+"n": 713,
 "author": "claude-subagent (claude-opus-5-6)",
 "date": "2026-12-22",
 "blocked": [
@@ -224295,6 +224403,124 @@
 "name": "maxon product pages (prices, lengths, bores, pictures)",
 "url": "https://online.flippingbook.com/view/1042987/",
 "why_not_ingested": "maxongroup.com is on the blocked list; needs a decision"
+}
+]
+},
+{
+"drop": "claude_n_mad-heavy_20261228",
+"kind": "records",
+"path": "libraries/actuators/drops/claude/claude_n_mad-heavy_20261228.json",
+"n": 67,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-28",
+"blocked": [
+"madcomponents.co: the site answers with a database error"
+],
+"leads": [
+{
+"name": "mad_m10_ipe_kv100",
+"why_not_ingested": "same motor as mad_m10_ipe_v1_0_100kv"
+},
+{
+"name": "mad_components_8112_ipe_100kv",
+"why_not_ingested": "same motor as mad_8112_ipe_100kv"
+},
+{
+"name": "MAD M30 IPE PRO 80KV",
+"url": "https://mad-motor.com/products/mad-m30-ipe-pro-drone-motor-for-heavy-lift-industrial-delivery-uav-aircraft-personal-aerial-vehicle-pav",
+"why_not_ingested": "sold on the page, but the maker publishes no data sheet for this winding"
+},
+{
+"name": "MAD 8118 IPE 80KV",
+"url": "https://mad-motor.com/products/8118-ipe-motor",
+"why_not_ingested": "sold on the page, but the maker publishes no data sheet for this winding"
+},
+{
+"name": "MAD M20 Mini IPE 100KV",
+"url": "https://mad-motor.com/products/mad-components-m20-mini-ipe-for-heavy-hexacopter-fireflighting-drone-motor",
+"why_not_ingested": "sold on the page, but the maker publishes no data sheet for this winding"
+},
+{
+"name": "MAD M40C30 PRO IPE V3.0 35KV",
+"url": "https://mad-motor.com/products/mad-components-m40c30-pro-ipe",
+"why_not_ingested": "sold on the page, but the maker publishes no data sheet for this winding"
+},
+{
+"name": "MAD AM75 8KV",
+"url": "https://mad-motor.com/products/am75-drone-motor",
+"why_not_ingested": "sold on the page, but the maker publishes no data sheet for this winding"
+}
+]
+},
+{
+"drop": "claude_n_mad-multirotor_20261228",
+"kind": "records",
+"path": "libraries/actuators/drops/claude/claude_n_mad-multirotor_20261228.json",
+"n": 68,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-28",
+"blocked": [
+"madcomponents.co answered with a database error on every page tried"
+],
+"leads": [
+{
+"name": "mad_m6c12_kv170",
+"why_not_ingested": "same motor as mad_m6c12_eee_170kv"
+},
+{
+"name": "mad_components_7005_eee_115kv",
+"why_not_ingested": "same motor as mad_7005_eee_115kv"
+}
+]
+},
+{
+"drop": "claude_n_mad-small_20261228",
+"kind": "records",
+"path": "libraries/actuators/drops/claude/claude_n_mad-small_20261228.json",
+"n": 91,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-28",
+"blocked": [],
+"leads": [
+{
+"name": "BLC 3120 / BLC HE01K 1000KV (https://mad-motor.com/products/blc-3120-hight-effective-class-fpv-drone-motor)",
+"why_not_ingested": "same resistance, no-load current, maximum current and power as mad_bsc3120_1000kv; sold at 73.00 USD with ceramic bearings; no size or mass printed"
+},
+{
+"name": "MAD POLAR XC3000 650/920/1200KV (https://mad-motor.com/products/mad-components-polarxc3000-4pcs-box)",
+"why_not_ingested": "same motor as mad_xc3000_650kv, mad_xc3000_920kv and mad_xc3000_1200kv with a white bell"
+},
+{
+"name": "6 mm brushed planetary gearmotor, 5.14 to 699.55 to 1 (https://mad-motor.com/products/brushed-mic-motor-6mm-19lwith-plastic-shaft)",
+"why_not_ingested": "a brushed 6 mm toy gearmotor sold in packs of eight, not a racing or car motor; no resistance or speed constant printed"
+}
+]
+},
+{
+"drop": "claude_n_mad-vtol_20261228",
+"kind": "records",
+"path": "libraries/actuators/drops/claude/claude_n_mad-vtol_20261228.json",
+"n": 137,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-28",
+"blocked": [
+"madcomponents.co (its https certificate does not match the site name, so it was not read)"
+],
+"leads": [
+{
+"name": "MAD 5010 EEE 110KV",
+"url": "https://mad-motor.com/products/mad-components-5010-eee",
+"why_not_ingested": "offered as an option on the product page, but the page has no data sheet for this winding"
+},
+{
+"name": "MAD X7224 IPE 160KV",
+"url": "https://mad-motor.com/products/mad-components-brushless-motor-x7224",
+"why_not_ingested": "offered as an option on the product page, but the page has no data sheet for this winding"
+},
+{
+"name": "MAD V128 IPE 45KV",
+"url": "https://mad-motor.com/products/mad-components-v128-vtol",
+"why_not_ingested": "offered as an option on the product page, but the page has no data sheet for this winding"
 }
 ]
 },
@@ -231460,6 +231686,50 @@
 "leads": []
 },
 {
+"drop": "claude_n_zdrone-drone-others-fills_20261228",
+"kind": "records",
+"path": "libraries/actuators/drops/claude/claude_n_zdrone-drone-others-fills_20261228.json",
+"n": 1,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-28",
+"blocked": [],
+"leads": []
+},
+{
+"drop": "claude_n_zdrone-tmotor-hobbywing-fills_20261228",
+"kind": "records",
+"path": "libraries/actuators/drops/claude/claude_n_zdrone-tmotor-hobbywing-fills_20261228.json",
+"n": 80,
+"author": "claude-subagent (claude-opus-5-6)",
+"date": "2026-12-28",
+"blocked": [
+"https://store.tmotor.com: off limits, not opened",
+"https://www.robotshop.com/robots.txt: HTTP 403, not opened further",
+"https://www.ebay.com/robots.txt shuts out ClaudeBot, not opened",
+"https://irlock.com/products.json pages 1 and 3: HTTP 429, not retried",
+"https://www.hobbywingdirect.com/products.json: HTTP 429, not retried",
+"https://www.3dxr.co.uk product page: HTTP 429, not retried",
+"https://www.hobbywing.com/en/buy: robots.txt disallows, not opened"
+],
+"leads": [
+{
+"name": "Hobbywing prices",
+"url": "https://www.hobbywingdirect.com",
+"why_not_ingested": "shop refused with HTTP 429"
+},
+{
+"name": "T-Motor U8 II Lite 85KV",
+"url": "https://ozrobotics.com/shop/bldc-multirotor-uav-drone-motor-net-version-u8ii-lite-kv100-and-kv85/",
+"why_not_ingested": "sold in shops but the maker page lists only 100KV; no resistance found"
+},
+{
+"name": "T-Motor A6 to A16 and M, Hobbywing X and H and P propulsion sets",
+"url": "https://uav-en.tmotor.com/Multirotor/PropulsionSystem/a_series/",
+"why_not_ingested": "motor, controller and propeller sold as one unit; motor data are not given on their own"
+}
+]
+},
+{
 "drop": "claude_n_zzzz-km-act-china_20261225",
 "kind": "records",
 "path": "libraries/actuators/drops/claude/claude_n_zzzz-km-act-china_20261225.json",
@@ -233496,33 +233766,33 @@
 },
 "progress_motors": {
 "found": {
-"done": 1983
+"done": 2698
 },
 "datasheet": {
 "done": 1028,
-"part": 830,
-"todo": 125
+"part": 1474,
+"todo": 196
 },
 "specs": {
-"done": 1851,
-"part": 132
+"done": 2370,
+"part": 328
 },
 "deep": {
-"done": 1659,
-"human": 142,
-"none": 152,
-"todo": 30
+"done": 2254,
+"human": 196,
+"none": 186,
+"todo": 62
 },
 "cad": {
 "done": 324,
 "none": 432,
-"todo": 809,
+"todo": 1524,
 "human": 390,
 "part": 28
 },
 "checked": {
-"done": 1915,
-"todo": 68
+"done": 2627,
+"todo": 71
 }
 },
 "reference": null,
@@ -236300,6 +236570,13 @@
 ],
 "url": "https://www.humanoidsdaily.com/companies/1x-technologies"
 },
+"AXI Model Motors": {
+"s": 42,
+"country": "CZ",
+"why": "Long-standing Czech maker of model and drone aircraft motors",
+"as_of": "2026-12",
+"money": []
+},
 "Aerotech": {
 "s": 56,
 "country": "US",
@@ -236478,6 +236755,13 @@
 ],
 "url": "https://finance.ifeng.com/c/8wVGANByADR"
 },
+"Dualsky": {
+"s": 28,
+"country": "CN",
+"why": "Chinese maker of model aircraft motors and speed controllers",
+"as_of": "2026-12",
+"money": []
+},
 "ECM PCB Stator Tech": {
 "s": 42,
 "country": "US",
@@ -236497,6 +236781,13 @@
 "country": "CH",
 "parent": "Heidenhain",
 "why": "Swiss maker of torque and linear motors, part of the Heidenhain group",
+"as_of": "2026-12",
+"money": []
+},
+"Evolito": {
+"s": 42,
+"country": "GB",
+"why": "British maker of light axial-flux motors for aircraft, split off from YASA",
 "as_of": "2026-12",
 "money": []
 },
@@ -236522,10 +236813,24 @@
 "as_of": "2026-12",
 "money": []
 },
+"Freerchobby": {
+"s": 14,
+"country": "CN",
+"why": "Small Chinese maker of large hobby motors",
+"as_of": "2026-12",
+"money": []
+},
 "Fulling Motor": {
 "s": 28,
 "country": "CN",
 "why": "Chinese maker of stepper and brushless motors",
+"as_of": "2026-12",
+"money": []
+},
+"Geiger Engineering": {
+"s": 42,
+"country": "DE",
+"why": "German maker of electric motors for paramotors and ultralights",
 "as_of": "2026-12",
 "money": []
 },
@@ -236575,6 +236880,13 @@
 ]
 ],
 "url": "https://finance.yahoo.com/quote/688320.SS/"
+},
+"Hacker Motor": {
+"s": 42,
+"country": "DE",
+"why": "German maker of model and drone aircraft motors",
+"as_of": "2026-12",
+"money": []
 },
 "Han's Motor": {
 "s": 28,
@@ -236733,6 +237045,13 @@
 "as_of": "2026-12",
 "money": []
 },
+"LZ Design": {
+"s": 28,
+"country": "SI",
+"why": "Slovenian maker of the front electric sustainer for gliders",
+"as_of": "2026-12",
+"money": []
+},
 "Leaderdrive": {
 "s": 52,
 "country": "CN",
@@ -236773,6 +237092,13 @@
 ],
 "url": "https://finance.yahoo.com/quote/002979.SZ/"
 },
+"Leomotion": {
+"s": 28,
+"country": "CH",
+"why": "Swiss seller of motors and drives for model and light aircraft",
+"as_of": "2026-12",
+"money": []
+},
 "Lin Engineering": {
 "s": 42,
 "country": "US",
@@ -236809,6 +237135,13 @@
 "MARHE": {
 "s": 14,
 "why": "Little-known brand of electric motors",
+"as_of": "2026-12",
+"money": []
+},
+"MGM Compro": {
+"s": 42,
+"country": "CZ",
+"why": "Czech maker of electric aircraft motors and controllers",
 "as_of": "2026-12",
 "money": []
 },
@@ -236975,6 +237308,11 @@
 "as_of": "2026-12",
 "money": []
 },
+"OpenPPG": {
+"s": 28,
+"why": "Known name among makers of light flying machines",
+"money": []
+},
 "Orbray": {
 "s": 28,
 "country": "JP",
@@ -237001,6 +237339,20 @@
 ],
 "url": "https://finance.yahoo.com/quote/PH/"
 },
+"Pipistrel": {
+"s": 56,
+"country": "SI",
+"why": "Slovenian aircraft maker owned by Textron; its electric engine was the first to be type certified",
+"as_of": "2026-12",
+"money": []
+},
+"Plettenberg": {
+"s": 42,
+"country": "DE",
+"why": "German maker of high-power motors for drones and vehicles",
+"as_of": "2026-12",
+"money": []
+},
 "Portescap": {
 "s": 56,
 "country": "US",
@@ -237009,6 +237361,13 @@
 "as_of": "2026-12",
 "money": [],
 "url": "https://finance.yahoo.com/quote/RRX/"
+},
+"RCTimer": {
+"s": 14,
+"country": "CN",
+"why": "Chinese hobby shop with its own drone motors",
+"as_of": "2026-12",
+"money": []
 },
 "ROBOTIS": {
 "s": 63,
@@ -237034,6 +237393,13 @@
 "s": 28,
 "country": "CN",
 "why": "Shanghai web shop for 3D printer and robot parts, some under its own name",
+"as_of": "2026-12",
+"money": []
+},
+"Rotex Electric": {
+"s": 28,
+"country": "CZ",
+"why": "Czech maker of motors for paramotors and light aircraft",
 "as_of": "2026-12",
 "money": []
 },
@@ -237063,6 +237429,20 @@
 "s": 28,
 "country": "CN",
 "why": "Chinese maker of axial-flux and joint motors",
+"as_of": "2026-12",
+"money": []
+},
+"Safran": {
+"s": 70,
+"country": "FR",
+"why": "Listed French aircraft engine maker",
+"as_of": "2026-12",
+"money": []
+},
+"Scorpion": {
+"s": 42,
+"country": "HK",
+"why": "Maker of helicopter and drone motors well known among model pilots",
 "as_of": "2026-12",
 "money": []
 },
@@ -237241,6 +237621,13 @@
 ]
 ],
 "url": "https://finance.yahoo.com/quote/688698.SS/"
+},
+"Vector Technics": {
+"s": 14,
+"country": "IN",
+"why": "Indian maker of drone motors",
+"as_of": "2026-12",
+"money": []
 },
 "Vertiq": {
 "s": 42,
