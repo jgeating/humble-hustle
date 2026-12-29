@@ -33,12 +33,14 @@ SKIP = {"flags", "drops", "field_src", "field_src_null", "work_notes", "filled_b
         "progress", "images", "photos", "image", "image_url", "image_local", "image_kind", "tier", "lineage", "lineage_group", "links", "co", "fame", "ids", "price_alt", "est", "km_ways", "km_check", "fw", "maker",
         "vendor_id", "seller_role", "price_breaks", "motor_ref", "tq_ref", "compared", "related", "class_basis", "calc", "section", "rank", "buy_quote", "drawing", "drawings", "thumb", "watch", "cc",
         "phone", "email", "contact", "contacts", "people", "R_basis_how", "sources", "doubts", "notes", "derived", "specs_extra", "ts_curve", "prop_test", "pq_curve", "checked", "from_actuators", "risk_why", "made_cc"}
-NOT_CALC = {"T_est", "T_cmp", "T_per_usd", "T_per_kg", "n_fields", "in_focus", "sourceability", "Km_how", "J_how", "class", "stages_by", "enc2", "driver", "hollow", "bore_any_mm", "km_agree", "km_off", "n_curves", "Km_test_how", "Km_from", "J_bad", "fw"}
+NOT_CALC = {"M0_how", "T_est", "T_cmp", "T_per_usd", "T_per_kg", "n_fields", "in_focus", "sourceability", "Km_how", "J_how", "class", "stages_by", "enc2", "driver", "hollow", "bore_any_mm", "km_agree", "km_off", "n_curves", "Km_test_how", "Km_from", "J_bad", "fw"}
 # the numbers we work out: what each one is and its unit, as the pages say it (<library>:<name> where libraries differ)
 KM, TD = "N·m/√W", "N·m/kg"
 CALC = {
     "aspect_ratio": ("Wingspan squared over wing area", ""), "wing_loading_Nm2": ("Weight over wing area", "N/m²"), "power_per_kg": ("Power over flying mass", "W/kg"),
     "disk_loading_Nm2": ("Weight over the area the rotors sweep", "N/m²"), "strouhal": ("Flapping rate times stroke height, over flight speed", ""),
+    "M0_cmp": ("Static moment rating: the maker's, or for crossed roller bearings static load times roller circle over two", "N·m"), "section_mm": ("Ring section: half of outer diameter minus bore", "mm"),
+    "C0_per_kg": ("Static radial load per kg", "kN/kg"), "M0_per_kg": ("Static moment per kg", "N·m/kg"), "usd_per_kN": ("Price per kN of static radial load", "USD/kN"), "n_same": ("Makers on file that sell the same outside size", ""),
     "T_pub": ("Lowest torque the maker prints for the gear (bending, surface or rated)", "N·m"),
     "airflow_per_area": ("Airflow over the fan's area", "m/s"), "m3h_per_W": ("Airflow per watt", "m³/h per W"), "usd_per_m3h": ("Price per airflow", "USD per m³/h"),
     "payload_to_mass": ("Payload over own mass", "kg/kg"), "reach_x_payload_kgm": ("Reach times payload", "kg·m"), "moment_per_kg_m": ("Reach times payload, over own mass", "m"),

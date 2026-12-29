@@ -41,7 +41,7 @@ DATA = {"actuators": ("actuators/data/actuators.json", "actuators"), "arms": ("a
         "fans": ("fans/data/fans.json", "fans"), "extrusions": ("extrusions/data/extrusions.json", "profiles"),
         "gearboxes": ("gearboxes/data/gearboxes.json", "gearboxes"),
         "linear_transmissions": ("linear_transmissions/data/linear_transmissions.json", "linear_transmissions"),
-        "robots": ("robots/data/robots.json", "robots"), "encoders": ("encoders/data/encoders.json", "encoders"), "flying": ("flying/data/flying.json", "flying"), "gears": ("gears/data/gears.json", "gears"), "hub_motors": ("hub_motors/data/hub_motors.json", "hub_motors"), "controllers": ("controllers/data/controllers.json", "controllers"), "tires": ("tires/data/tires.json", "tires"), "printers": ("printers/data/printers.json", "printers"),
+        "robots": ("robots/data/robots.json", "robots"), "encoders": ("encoders/data/encoders.json", "encoders"), "flying": ("flying/data/flying.json", "flying"), "gears": ("gears/data/gears.json", "gears"), "bearings": ("bearings/data/bearings.json", "bearings"), "hub_motors": ("hub_motors/data/hub_motors.json", "hub_motors"), "controllers": ("controllers/data/controllers.json", "controllers"), "tires": ("tires/data/tires.json", "tires"), "printers": ("printers/data/printers.json", "printers"),
         "grippers": ("grippers/data/grippers.json", "grippers"), "collectors": ("collectors/data/collectors.json", "collectors")}
 PAGE_KINDS = {"store", "official", "manufacturer", "maker_page", "storefront", "product", "catalog", None, ""}
 LDJSON = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.I | re.S)
@@ -50,7 +50,7 @@ SRCSET = re.compile(r'srcset=["\']([^"\']+)["\']', re.I)
 IMGEXT = re.compile(r"\.(jpe?g|png|webp)(\?|$)", re.I)
 WORKERS = int(os.environ.get("PHOTO_WORKERS", "1"))  # hosts fetched at once while saving photos
 MIN_LONG, MAX_N, LONG, Q = 500, 8, 1000, 75   # site budget (site manager 2026-12-23): all photos under PHOTO_MB in common/pipeline.py
-KEEP = {"arms": 3, "actuators": 2, "motors": 2, "fans": 2, "extrusions": 2, "gearboxes": 2, "linear_transmissions": 2, "robots": 4, "grippers": 3, "collectors": 3, "encoders": 2, "flying": 2, "gears": 1, "tires": 3, "hub_motors": 3, "controllers": 1, "printers": 3}
+KEEP = {"arms": 3, "actuators": 2, "motors": 2, "fans": 2, "extrusions": 2, "gearboxes": 2, "linear_transmissions": 2, "robots": 4, "grippers": 3, "collectors": 3, "encoders": 2, "flying": 2, "gears": 1, "bearings": 1, "tires": 3, "hub_motors": 3, "controllers": 1, "printers": 3}
 
 
 def pages(r):

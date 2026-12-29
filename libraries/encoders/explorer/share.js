@@ -10,7 +10,7 @@
 window.SHARE = (() => {
   const PAGE = { shops: "manufacturing", vendors: "components", printers: "3d-printers", flying: "flying-machines", hub_motors: "hub-motors", gearboxes: "rotary-transmissions",
     linear_transmissions: "linear-transmissions", controllers: "motor-controllers", robots: "robots", arms: "arms", grippers: "grippers", collectors: "collectors", actuators: "actuators",
-    motors: "motors", tires: "tires", encoders: "encoders", fans: "fans", extrusions: "extrusions", gears: "gears" };
+    motors: "motors", tires: "tires", encoders: "encoders", fans: "fans", extrusions: "extrusions", gears: "gears", bearings: "bearings" };
   const seg = location.pathname.replace(/[^/]*$/, "").split("/").filter(Boolean), own = seg.at(-1) === "explorer" ? seg.at(-2) : seg.at(-1), LIB = Object.hasOwn(PAGE, own || "") ? own : "actuators"; // libraries/explorer/ is the actuator page
   const MAX = 12000; let A = null;
   // ---------- text <-> state ----------

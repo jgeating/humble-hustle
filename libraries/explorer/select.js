@@ -11,12 +11,14 @@
 //                is picked, and SEL.rank puts a match in the name before a match elsewhere. Any page may also give: sub(r) the small line
 //                under a name (default: the company), skip(r) true for a record that search leaves out though it can be picked, hint the words
 //                shown before anything is typed, good {key: 1 | -1} and tips {key: words} where varpick.js is not loaded.
+//                est(r, key)? true for a number we estimated (marked ≈, never best), estTip the words shown on it.
 //   SEL.on       search mode is on           SEL.free     no filter applies now (search mode, "Keep my filters" not ticked)
 //   SEL.hit(r)   matches the search          SEL.has(r)   is selected           SEL.pass(r)  false when "Show only these" hides it
 //   SEL.dim(r)   to be drawn faint           SEL.rank(r)  0 matching, 1 the rest: matches first in lists
 //   SEL.busy     search or "Show only these" is on (the picture view shows every point then)        SEL.sig  changes when any of it does
 //   SEL.lit(n, why)  the chart says how many matches it could draw, and what the others lack      SEL.refresh()  pictures have arrived: draw Compare again
 //   SEL.shift(r, e, "i" | "f" | "c")  call first in every click on a product: true when Shift was down and it was added or taken off
+//   SEL.add(rs)  selects these records and opens Compare (a page's own button)
 //   SEL.tabs(), SEL.pane(), SEL.bind(root)  the pane's markup and handlers      SEL.paint()  the bar; call at the end of every draw
 //   SEL.put() / SEL.take(o)            for a shared view (share.js)
 // Loaded after share.js and varpick.js; copied beside every page by sync.py.
@@ -127,7 +129,7 @@ window.SEL = (() => {
     L = L.filter((l) => (!q || `${H.fields[l.k][0]} ${H.fields[l.k][3] || ""} ${window.VARPICK ? VARPICK.info(l.k).also : ""}`.toLowerCase().includes(q)) && (!diff || cols.length < 2 || l.n < cols.length || new Set(l.c.map((x) => x && show(x.m, l.k))).size > 1));
     const best = (l) => { const g = good(l.k), v = l.c.filter((x) => x && !x.e).map((x) => x.m); if /* an estimate never wins */ (!g || v.length < 2 || Math.min(...v) === Math.max(...v)) return null; return g > 0 ? Math.max(...v) : Math.min(...v); };
     const cell = (l, x, b) => { if (!x) return `<td class="no">–</td>`; const top = Math.max(...l.c.filter(Boolean).map((y) => y.m)), low = Math.min(...l.c.filter(Boolean).map((y) => y.m)), w = low >= 0 && top > 0 ? Math.max(2, Math.round((100 * x.m) / top)) : 0;
-      return `<td class="${b != null && !x.e && x.m === b ? "best" : ""}"${x.e ? ' title="Estimated from similar products, not published"' : ""}><b>${x.e ? "≈ " : ""}${E(show(x.m, l.k))}</b>${x.n > 1 && x.lo !== x.hi ? `<small>${E(show(x.lo, l.k))} to ${E(show(x.hi, l.k))}</small>` : ""}${x.of > 1 && x.n < x.of ? `<small>from ${N(x.n)} of ${N(x.of)}</small>` : ""}${w && cols.length > 1 ? `<i style="width:${w}%"></i>` : ""}</td>`; };
+      return `<td class="${b != null && !x.e && x.m === b ? "best" : ""}"${x.e ? ` title="${E(H.estTip || "Our own estimate, not published by the maker")}"` : ""}><b>${x.e ? "≈ " : ""}${E(show(x.m, l.k))}</b>${x.n > 1 && x.lo !== x.hi ? `<small>${E(show(x.lo, l.k))} to ${E(show(x.hi, l.k))}</small>` : ""}${x.of > 1 && x.n < x.of ? `<small>from ${N(x.n)} of ${N(x.of)}</small>` : ""}${w && cols.length > 1 ? `<i style="width:${w}%"></i>` : ""}</td>`; };
     const wordRows = words.map(([l, v]) => `<tr class="w"><th>${E(l)}</th>${v.map((x) => `<td>${E(x)}</td>`).join("")}</tr>`).join(""), numRows = L.map((l) => { const b = best(l), f = H.fields[l.k]; return `<tr><th data-var="${E(l.k)}" data-by-k="${E(l.k)}" tabindex="0" aria-sort="${sort && sort.k === l.k ? (sort.d > 0 ? "ascending" : "descending") : "none"}"${H.tips && H.tips[l.k] ? ` title="${E(H.tips[l.k])}"` : ""}>${E(f[0])}${f[1] ? ` <small>${E(f[1])}</small>` : ""}${sort && sort.k === l.k ? (sort.d > 0 ? " ↑" : " ↓") : ""}</th>${l.c.map((x) => cell(l, x, b)).join("")}</tr>`; }).join(""); // companies side by side: the numbers first, their words can be long
     dlg.innerHTML = `<div class="sl-dh"><h2>Compare ${N(D.total)} ${E(D.mode === "each" ? H.noun[D.total === 1 ? 0 : 1] : D.cols.every((c) => !c.one) ? (D.total === 1 ? "group" : "groups") : "columns")}</h2>${D.wide ? `<span class="sl-seg"><button type="button" data-by="group" class="${D.mode === "group" ? "on" : ""}" aria-pressed="${D.mode === "group"}">By company and family</button><button type="button" data-by="each" class="${D.mode === "each" ? "on" : ""}" aria-pressed="${D.mode === "each"}">Each ${E(H.noun[0])}</button></span>` : ""}
       <input type="search" id="slf" placeholder="Find a variable" aria-label="Find a variable" value="${E(find)}"><label><input type="checkbox" id="sldiff"${diff ? " checked" : ""}> Only what differs</label><button type="button" data-copy>Copy table</button><button type="button" class="sl-x" data-shut aria-label="Close">✕</button></div>
@@ -179,6 +181,7 @@ window.SEL = (() => {
     lit(n, why) { const h = found().size, t = n == null || !h || n >= h ? "" : n ? `${N(n)} of them ${n === 1 ? "is" : "are"} on this chart; the rest state no ${why}.` : `None of them is on this chart: they state no ${why}.`; if (t === lit) return; lit = t; const e = document.getElementById("sllit"); if (e) e.textContent = t; },
     refresh() { if (dlg.open) redraw(); }, // pictures that came in after the table was drawn
     hit, has, pass: (r) => !st.only || has(r), dim: (r) => on() && terms().length > 0 && !hit(r) && !has(r), rank, cls: (r) => (!H ? "" : has(r) ? " sl-pick" : on() && terms().length ? (hit(r) ? " sl-hit" : " sl-dim") : ""),
+    add: (rs) => { idx(); touch(); rs.forEach((r) => flip("i", at(r).id, false)); say("pick"); compare(); }, // a page's own "compare these" button
     shift, tabs, pane, bind, paint, compare, clear, put, take, mode: setMode, refill: () => bind.fill && document.getElementById("sllist") && bind.fill(), quiet: () => { st.mode = "filter"; st.only = false; touch(); qv++; },
   };
 })();

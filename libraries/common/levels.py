@@ -104,6 +104,10 @@ LEVELS = {
         "L2": [("mass", lambda r, th: _has(r.get("empty_mass_kg")) or _has(r.get("mass_kg"))), ("speed", lambda r, th: _has(r.get("speed_mps")) or _has(r.get("speed_max_mps"))),
                ("time in the air", _f("endurance_s"))],
         "price": "price_usd"},
+    "bearings": {    # started 2026-12-29
+        "L1": [("outer diameter", _f("OD_mm")), ("width", _f("width_mm")), ("image", _image)],
+        "L2": [("bore", _f("bore_mm")), ("dynamic load", _f("C_dyn_kN")), ("static load", _f("C0_stat_kN")), ("weight", _f("mass_g"))],
+        "price": "price_usd"},
     "gears": {    # started 2026-12-27
         "L1": [("teeth", _f("teeth")), ("module", _f("module_mm")), ("image", _image)],
         "L2": [("material", lambda r, th: r.get("material_class") not in (None, "unknown")), ("face width", _f("face_mm")), ("size", _f("OD_mm")), ("weight", _f("mass_g")),

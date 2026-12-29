@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-28",
+ "generated": "2026-12-29",
  "agents": [
   "claude",
   "gemini",
@@ -3020,6 +3020,166 @@
    }
   },
   {
+   "id": "bearings",
+   "title": "Bearings",
+   "what": "bearings for robot joints: crossed roller, thin section, four-point, matched sets",
+   "page": "bearings/explorer/",
+   "focus": true,
+   "built": "2026-12-29",
+   "records": 4755,
+   "makers": 40,
+   "levels": [
+    1340,
+    842,
+    2573
+   ],
+   "plottable": 3415,
+   "checked": 4554,
+   "checked_pct": 95.8,
+   "l1_fields": [
+    {
+     "label": "outer diameter",
+     "pct": 100.0
+    },
+    {
+     "label": "width",
+     "pct": 99.9
+    },
+    {
+     "label": "image",
+     "pct": 72.0
+    }
+   ],
+   "l2_fields": [
+    {
+     "label": "bore",
+     "pct": 100.0
+    },
+    {
+     "label": "dynamic load",
+     "pct": 87.0
+    },
+    {
+     "label": "static load",
+     "pct": 85.0
+    },
+    {
+     "label": "weight",
+     "pct": 81.1
+    }
+   ],
+   "priced": 1764,
+   "price_pct": 37.1,
+   "missing": [
+    [
+     "image",
+     1333
+    ],
+    [
+     "weight",
+     698
+    ],
+    [
+     "static load",
+     457
+    ],
+    [
+     "dynamic load",
+     374
+    ],
+    [
+     "width",
+     5
+    ],
+    [
+     "outer diameter",
+     2
+    ]
+   ],
+   "pictured": 3422,
+   "metrics": null,
+   "km_methods": null,
+   "flagged": 19,
+   "flags": {
+    "conflict": 19
+   },
+   "drops": 5,
+   "by_agent": {
+    "claude": {
+     "drops": 5,
+     "filed": 5476,
+     "records": 4755,
+     "l1": 3415,
+     "checked": 4554,
+     "only": 4755
+    }
+   },
+   "open_leads": 38,
+   "timeline": {
+    "2026-12-29": {
+     "claude": 5476
+    }
+   },
+   "drop_dates_all": [
+    "2026-12-29",
+    "2026-12-29",
+    "2026-12-29",
+    "2026-12-29",
+    "2026-12-29"
+   ],
+   "spaces": [
+    {
+     "space": "bearings-cross",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-29",
+     "records": 493
+    },
+    {
+     "space": "bearings-cross2",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-29",
+     "records": 1252
+    },
+    {
+     "space": "bearings-thin",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-29",
+     "records": 1252
+    },
+    {
+     "space": "bearings-angular",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-29",
+     "records": 1272
+    },
+    {
+     "space": "bearings-slim",
+     "status": "searched",
+     "nights": 1,
+     "last": "2026-12-29",
+     "records": 1207
+    },
+    {
+     "space": "cn-taobao",
+     "status": "unsearchable",
+     "nights": 0,
+     "last": null,
+     "records": 0
+    }
+   ],
+   "searchable": 5,
+   "exhausted": 0,
+   "links": null,
+   "reviews": {
+    "n": 0,
+    "last": null
+   }
+  },
+  {
    "id": "gears",
    "title": "Gears",
    "what": "bare gears and gearsets: miter, bevel, differential, planetary, spur",
@@ -4366,6 +4526,14 @@
    "leads": 0,
    "status": {}
   },
+  "bearings": {
+   "n": 0,
+   "makers": 0,
+   "resellers": 0,
+   "role_unknown": 0,
+   "leads": 0,
+   "status": {}
+  },
   "gears": {
    "n": 0,
    "makers": 0,
@@ -5193,6 +5361,125 @@
      "plottable": 370,
      "l2": 36,
      "checked": 0
+    },
+    "gears": {
+     "records": 3505,
+     "plottable": 1894,
+     "l2": 1193,
+     "checked": 3505
+    },
+    "tires": {
+     "records": 664,
+     "plottable": 455,
+     "l2": 162,
+     "checked": 590
+    },
+    "encoders": {
+     "records": 1235,
+     "plottable": 768,
+     "l2": 592,
+     "checked": 1045
+    },
+    "robots": {
+     "records": 671,
+     "plottable": 302,
+     "l2": 103,
+     "checked": 545
+    },
+    "grippers": {
+     "records": 978,
+     "plottable": 571,
+     "l2": 190,
+     "checked": 935
+    },
+    "collectors": {
+     "records": 462,
+     "plottable": 283,
+     "l2": 88,
+     "checked": 412
+    },
+    "vendors": {
+     "records": 2913
+    },
+    "shops": {
+     "records": 2402
+    }
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "libs": {
+    "extrusions": {
+     "records": 1380,
+     "plottable": 1284,
+     "l2": 248,
+     "checked": 424
+    },
+    "fans": {
+     "records": 16278,
+     "plottable": 15780,
+     "l2": 8706,
+     "checked": 1361
+    },
+    "arms": {
+     "records": 2924,
+     "plottable": 2383,
+     "l2": 2229,
+     "checked": 2185
+    },
+    "gearboxes": {
+     "records": 7838,
+     "plottable": 6264,
+     "l2": 3983,
+     "checked": 6185
+    },
+    "linear_transmissions": {
+     "records": 3183,
+     "plottable": 3122,
+     "l2": 324,
+     "checked": 2368
+    },
+    "actuators": {
+     "records": 6557,
+     "plottable": 5137,
+     "l2": 3222,
+     "checked": 5587
+    },
+    "motors": {
+     "records": 2698,
+     "plottable": 2370,
+     "l2": 1774,
+     "checked": 2627
+    },
+    "printers": {
+     "records": 503,
+     "plottable": 458,
+     "l2": 115,
+     "checked": 477
+    },
+    "hub_motors": {
+     "records": 503,
+     "plottable": 323,
+     "l2": 11,
+     "checked": 482
+    },
+    "controllers": {
+     "records": 1205,
+     "plottable": 948,
+     "l2": 480,
+     "checked": 1201
+    },
+    "flying": {
+     "records": 626,
+     "plottable": 370,
+     "l2": 36,
+     "checked": 0
+    },
+    "bearings": {
+     "records": 4755,
+     "plottable": 3415,
+     "l2": 2573,
+     "checked": 4554
     },
     "gears": {
      "records": 3505,

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humble Hustle Bearing Library</title>
+<meta name="claude:search" content="An interactive explorer of bearings for robot joints: crossed roller, thin section, four-point and angular contact bearings and matched sets, by size, load, moment, weight and price, with every maker that sells the same size.">
+<link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="mobile.css">
+<style>
+table.same{width:100%} table.same th,table.same td{padding-right:9px} .oth button{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline} .oth button:focus-visible{outline:2px solid var(--accent)} table.same th{text-align:left;font-weight:600} table.same button{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline} table.same button:focus-visible{outline:2px solid var(--accent)} table.same tr.now button{color:inherit;text-decoration:none;font-weight:700;cursor:default}
+.cmpsame{font:inherit;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+.xs{display:block;width:100%;height:100%;max-height:150px} .xs .rg{fill:#fff;stroke:#33403c;stroke-width:1.2}
+#side h2:focus{outline:none}
+</style>
+<!-- Made from common/template. Only the CFG below is this library's own: fields, presets, colours, card, detail. -->
+<div class="app">
+<header><h1>Bearing <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Plot</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
+<div class="card" id="side"><h2>Click a point</h2><p class="legend">Every value cites its source.</p></div></main>
+<div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
+</div><div id="tip" hidden></div>
+<script>
+"use strict";
+const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NICE = (k) => { const t = String(k ?? "unknown").replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+const n = (v, u = "") => v == null ? "–" : (Math.abs(v) >= 1000 ? Math.round(v) : +(+v).toPrecision(3)).toLocaleString("en-US", { maximumFractionDigits: 12 }) + (u ? " " + u : "");
+const D = (k) => (r) => r.derived && r.derived[k];
+// pictures: local thumbnails (thumbs.json {by_id, img, src}); full-size photos in each record (r.photos)
+let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
+const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
+// short names: they must fit the filter pane
+const KIND = { crossed_roller: "Crossed roller", four_point: "Four-point contact", thin_radial: "Thin, radial contact", thin_angular: "Thin, angular contact", angular: "Angular contact, single", angular_set: "Angular contact, matched set", angular_double: "Angular contact, double row", axial_radial: "Rotary table", unknown: "Not stated" };
+const KC = { crossed_roller: "#3b7be0", four_point: "#e08a3b", thin_radial: "#14a596", thin_angular: "#db3f86", angular: "#c9a227", angular_set: "#8b5cf6", angular_double: "#5b8a3c", axial_radial: "#a0522d", unknown: "#9aa4a0" };
+const ARR = { DB: "back to back", DF: "face to face", DT: "tandem", TBT: "three, two of them tandem", TFT: "three, two of them tandem", universal: "pairs any way round" };
+const MOUNT = { plain: "Plain rings", holes: "Bolt holes in the rings", flange: "Flanged ring" };
+const kind = (r) => KIND[r.category] || "Not stated", j = (a) => a.filter(Boolean).join(" · "), cap = (t) => t && t[0].toUpperCase() + t.slice(1);
+const both = (v, m) => m.toLowerCase().startsWith(v.toLowerCase()) ? m : v + " " + m, who = (r) => both(r.vendor, r.name);
+const mm = (v) => v == null ? "?" : String(+(+v).toFixed(2)), size = (r) => r.OD_mm == null ? null : `${mm(r.bore_mm)} × ${mm(r.OD_mm)} × ${mm(r.width_mm)} mm`;
+const M0 = D("M0_cmp"), calc = (r) => D("M0_how")(r) === "worked out", odd = (r, k) => (r.odd || []).includes({ M0_cmp: "M0_Nm" }[k] || k), mom = (r) => M0(r) == null ? null : (calc(r) ? "≈ " : "") + n(M0(r), "N·m");
+const each = (r) => r.price_usd == null ? null : "$" + n(r.price_usd) + ({ pair: " a pair", set: " a set" }[r.price_unit] || "");
+const makersN = (r) => { const k = D("n_same")(r); return k == null ? "Size not complete" : k === 1 ? "One maker so far" : k <= 3 ? "2 or 3 makers" : "4 makers or more"; };
+const thin = (r) => { const s = D("section_mm")(r); return s == null || !r.bore_mm ? "Not stated" : s <= r.bore_mm / 6 ? "Thin (at most 1/6 of the bore)" : "Normal"; };
+// no photo: a cross-section drawn from the record's own bore, outer diameter and width, every bearing to the scale of its own size
+const drawn = (r) => { const s = D("section_mm")(r), w = r.width_mm; if (!s || !w || r.category === "unknown") return "";
+  const k = Math.min(76 / w, 58 / s), W = w * k, H = s * k, x = 50 - W / 2, y = 36 - H / 2, c = KC[r.category], N = Math.max(1, Math.min(4, r.n_in_set > 1 ? r.n_in_set : r.n_rows || 1)), cw = W / N, R = Math.min(cw, H) * 0.29;
+  const cell = (i) => { const cx = x + cw * (i + 0.5), cy = 36, a = r.category === "crossed_roller" || r.category === "axial_radial" ? `<rect x="${cx - R}" y="${cy - R}" width="${2 * R}" height="${2 * R}" transform="rotate(45 ${cx} ${cy})" fill="${c}"/>` : `<circle cx="${cx}" cy="${cy}" r="${R}" fill="${c}"/>`; const t = H * 0.3;
+    return `<rect x="${x + cw * i + 0.6}" y="${y}" width="${cw - 1.2}" height="${t}" class="rg"/><rect x="${x + cw * i + 0.6}" y="${y + H - t}" width="${cw - 1.2}" height="${t}" class="rg"/>${a}`; };
+  return `<svg class="xs" viewBox="0 0 100 72" role="img" aria-label="Cross-section drawn from its sizes, no photo yet">${Array.from({ length: N }, (_, i) => cell(i)).join("")}</svg>`; };
+let SAME = null; // interchange group -> its records, best known maker first
+const sameAs = (r) => { if (r.same == null) return [r]; if (!SAME) { SAME = new Map(); S.rows.forEach((x) => x.same != null && (SAME.get(x.same) || SAME.set(x.same, []).get(x.same)).push(x)); SAME.forEach((a) => a.sort((p, q) => (q.fame || 0) - (p.fame || 0) || p.name.localeCompare(q.name))); } return SAME.get(r.same); };
+let ENV = null; // outer diameter and width -> its records of every type and bore
+const otherTypes = (r) => { if (r.env == null) return ""; if (!ENV) { ENV = new Map(); S.rows.forEach((x) => x.env != null && (ENV.get(x.env) || ENV.set(x.env, []).get(x.env)).push(x)); }
+  const by = new Map(); ENV.get(r.env).filter((x) => x.same !== r.same).sort((p, q) => (q.fame || 0) - (p.fame || 0)).forEach((x) => { const k = `${kind(x)}, bore ${mm(x.bore_mm)} mm`; (by.get(k) || by.set(k, []).get(k)).push(x); }); if (!by.size) return "";
+  return `<details class="oth"><summary>Other types and bores with this outer diameter and width (${[...by.values()].reduce((n, a) => n + a.length, 0)})</summary>${[...by].map(([k, a]) => `<p><b>${E(k)}</b><br>${a.map((x) => `<button type="button" data-same="${x._i}">${E(who(x))}</button>`).join(", ")}</p>`).join("")}</details>`; };
+const sameHTML = (r) => { const a = sameAs(r); if (a.length < 2) return otherTypes(r); const cell = (v) => v == null ? "–" : n(v);
+  const ang = r.category.startsWith("angular"), sub = (x) => ang ? j([x.contact_angle_deg != null && n(x.contact_angle_deg) + "°", ARR[x.arrangement]]) : "", b = [r, ...a.filter((x) => x !== r)];
+  const head = `<tr><th>Bearing</th><th>Static load, kN</th><th>Weight, g</th><th>Price</th></tr>`, row = (x) => `<tr${x === r ? ' class="now"' : ""}><td><button type="button" data-same="${x._i}"${x === r ? " disabled" : ""}>${E(who(x))}</button>${sub(x) ? `<br><small>${E(sub(x))}</small>` : ""}</td><td>${cell(x.C0_stat_kN)}</td><td>${cell(x.mass_g)}</td><td>${each(x) || "–"}</td></tr>`;
+  const check = [r.mount && r.mount !== "plain" && "bolt circle, number of holes and whether they are tapped, through or counterbored", "corner radius", ang && "exact contact angle", (r.n_in_set || 1) > 1 && "arrangement and preload", "precision", "clearance", r.category === "crossed_roller" && "which ring is split"].filter(Boolean);
+  return `<h3>Same type and size: ${a.length} bearings</h3><table class="same">${head}${b.slice(0, 8).map(row).join("")}</table>${b.length > 8 ? `<details class="oth"><summary>${b.length - 8} more</summary><table class="same">${head}${b.slice(8).map(row).join("")}</table></details>` : ""}
+    <p><button type="button" class="cmpsame" data-samecmp="${r._i}">Compare all ${a.length}</button></p><p class="legend">Before swapping one for another, check: ${check.join("; ")}.</p>${otherTypes(r)}`; };
+window.CFG = {
+  data: "bearings.json", rows: "bearings",
+  stamp: (m) => `${m.n.toLocaleString("en-US")} bearings, ${m.n_sizes.toLocaleString("en-US")} types and sizes · ${m.n_vendors} makers · built ${m.built}`,
+  fields: { OD_mm: ["Outer diameter", "mm", (r) => r.OD_mm], width_mm: ["Width", "mm", (r) => r.width_mm], bore_mm: ["Bore", "mm", (r) => r.bore_mm], section_mm: ["Ring section", "mm", D("section_mm")], mass_g: ["Weight", "g", (r) => r.mass_g],
+            C0_stat_kN: ["Radial load, static", "kN", (r) => r.C0_stat_kN], C_dyn_kN: ["Radial load, dynamic", "kN", (r) => r.C_dyn_kN], M0_cmp: ["Moment capacity, static", "N·m", M0],
+            C0_stat_ax_kN: ["Axial load, static", "kN", (r) => r.C0_stat_ax_kN], C_dyn_ax_kN: ["Axial load, dynamic", "kN", (r) => r.C_dyn_ax_kN],
+            price_usd: ["Price", "USD", (r) => r.price_usd], usd_per_kN: ["Price per static load", "USD/kN", D("usd_per_kN")], C0_per_kg: ["Static load per kg", "kN/kg", D("C0_per_kg")], M0_per_kg: ["Moment per kg", "N·m/kg", D("M0_per_kg")],
+            moment_stiff_Nm_mrad: ["Tilting stiffness", "N·m/mrad", (r) => r.moment_stiff_Nm_mrad], friction_Nm: ["Turning torque", "N·m", (r) => r.friction_Nm], speed_grease_rpm: ["Top speed, grease", "rpm", (r) => r.speed_grease_rpm], speed_oil_rpm: ["Top speed, oil", "rpm", (r) => r.speed_oil_rpm],
+            contact_angle_deg: ["Contact angle", "°", (r) => r.contact_angle_deg], corner_r_mm: ["Corner radius", "mm", (r) => r.corner_r_mm], n_in_set: ["Bearings in the set", "", (r) => r.n_in_set], n_same: ["Makers of this size", "", D("n_same")], n_fields: ["Numbers on file", "", D("n_fields")] },
+  presets: [["Width vs diameter", "OD_mm", "width_mm", false, false], ["Radial load vs weight", "mass_g", "C0_stat_kN", true, true], ["Radial load vs diameter", "OD_mm", "C0_stat_kN", true, true], ["Moment vs weight", "mass_g", "M0_cmp", true, true], ["Moment vs diameter", "OD_mm", "M0_cmp", true, true], ["Price vs radial load", "C0_stat_kN", "price_usd", true, true]],
+  same: { key: "Several bearings share these two numbers, such as one size from many makers. Open it to see them side by side. Several colours: they differ in what the colour shows; such dots are always round." },
+  lead: (r) => sameHTML(r),
+  group: { top: true, label: "Type", order: Object.values(KIND), get: kind, colors: Object.fromEntries(Object.entries(KC).map(([k, c]) => [KIND[k], c])) },
+  facet: { label: "Same size from", order: ["4 makers or more", "2 or 3 makers", "One maker so far", "Size not complete"], get: makersN },
+  also: [{ label: "Thin or normal", order: ["Thin (at most 1/6 of the bore)", "Normal", "Not stated"], get: thin }, { label: "Mounting", order: Object.values(MOUNT), get: (r) => MOUNT[r.mount] || "Plain rings" }],
+  colorBy: [{ label: "Same size from", get: makersN }, { label: "Maker", get: (r) => r.co || r.vendor }, { label: "Country", get: (r) => r.country || "unknown" }],
+  noun: "bearings",
+  buy: (r) => ({ price: r.price_usd, unit: { pair: " a pair", set: " a set" }[r.price_unit], route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
+                 url: r.price_usd == null ? null : ((r.sources || [])[(r.field_src || {}).price_usd] || {}).url, note: j([(r.offers || []).length > 1 && `lowest of ${r.offers.length} offers`, r.price_for && "for " + r.price_for, r.price_date]) }),
+  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : (drawn(r) || `<div class="ph">${E(kind(r))}</div>`)}<b>${E(who(r))}</b><span>${E(j([kind(r), size(r)]))}</span>`,
+  gallery: { first: false, noun: "bearings", famNoun: "bearing series", wait: () => TH, none: "No picture yet",
+             pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : drawn(r) ? { html: drawn(r), k: "drawn from its sizes, no photo yet" } : null,
+             title: (r) => E(who(r)),
+             lines: (r) => [E(kind(r)), E(size(r) || ""), each(r) || "no price"],
+             famLines: (g) => [`${g.length} size${g.length > 1 ? "s" : ""}`, E([...new Set(g.map(kind))].join(", "))],
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${kind(r)} ${r.arrangement || ""} ${ARR[r.arrangement] || ""} ${mm(r.bore_mm)}x${mm(r.OD_mm)}x${mm(r.width_mm)}`,
+             sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.OD_mm || 0) - (b.OD_mm || 0) },
+  family: (r) => both(r.vendor, r.family || r.name.split(/[\s-]/)[0]),
+  hasPic: (r) => !!TIMG(r),
+  estTip: "Worked out from this bearing's static load, not published by the maker",
+  est: (r, k) => calc(r) && (k === "M0_cmp" || k === "M0_per_kg"),
+  hollow: (r) => (calc(r) && [S.x, S.y].includes("M0_cmp")) || odd(r, S.x) || odd(r, S.y),
+  legend: "Hollow means take care: the printed number looks odd (open it to read why), or the moment is worked out from the static load, for crossed roller bearings whose maker prints none. Static ratings are the limit at a safety factor of 1; makers ask for 2 to 7. The dynamic rating is about life while turning.",
+  tip: (r) => `<b>${E(who(r))}</b><br>${E(j([kind(r), size(r)]))}<br>${E(j([r.C0_stat_kN != null && n(r.C0_stat_kN, "kN static"), mom(r), r.mass_g != null && n(r.mass_g, "g")]))}`,
+  detail: (r) => {
+    const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).filter(([k]) => r[k] != null).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${typeof r[k] === "number" ? n(r[k], (CFG.fields[k] || [])[1]) : E(typeof r[k] === "boolean" ? (r[k] ? "yes" : "no") : String(r[k]))}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    const N = (k, u) => r[k] != null && n(r[k], u), set = (r.n_in_set || 1) > 1;
+    const text = [["Bore × outside × width", size(r)], ["Set", set && j([`${r.n_in_set} bearings`, ARR[r.arrangement] || r.arrangement, r.width_each_mm != null && `each ${n(r.width_each_mm, "mm")} wide`])],
+      ["Radial load, static", N("C0_stat_kN", "kN")], ["Radial load, dynamic", N("C_dyn_kN", "kN")], ["Axial load, static", N("C0_stat_ax_kN", "kN")], ["Axial load, dynamic", N("C_dyn_ax_kN", "kN")],
+      ["Moment capacity, static", mom(r) && mom(r) + (calc(r) ? `, worked out: static load × roller circle ÷ 2, with no other load on it${r.pitch_d_mm == null ? ". The maker prints no roller circle, so it is taken from the same size elsewhere or the middle of bore and outer diameter" : ""}` : "")], ["Moment, dynamic", N("M_dyn_Nm", "N·m")], ["Ratings hold for", r.load_basis], ["Tilting stiffness", N("moment_stiff_Nm_mrad", "N·m/mrad")], ["Axial stiffness", N("stiff_ax_N_um", "N/µm")],
+      ["Weight", N("mass_g", "g") && N("mass_g", "g") + (set ? " for the set" : "")], ["Contact angle", N("contact_angle_deg", "°")], ["Rows", r.n_rows > 1 && n(r.n_rows)], ["Ball or roller circle", N("pitch_d_mm", "mm")], ["Corner radius", N("corner_r_mm", "mm")], ["Mounting", MOUNT[r.mount]], ["Split ring", { outer: "outer", inner: "inner", none: "neither" }[r.ring_split]],
+      ["Turning torque", N("friction_Nm", "N·m")], ["Top speed", j([r.speed_grease_rpm != null && n(r.speed_grease_rpm, "rpm with grease"), r.speed_oil_rpm != null && n(r.speed_oil_rpm, "rpm with oil")])], ["Runout", N("runout_um", "µm")], ["Precision", r.precision], ["Clearance", r.clearance], ["Preload", N("preload_N", "N")],
+      ["Seal", cap(r.seal)], ["Other versions", r.variants], ["Material", r.material], ["Lubrication", r.lubrication], ["Hottest", N("temp_max_C", "°C")], ["Price", each(r)], ["Stock", r.stock], ["The maker says it replaces", r.equivalents],
+      ...(r.offers || []).filter((o) => o && o.price_usd).map((o) => [`At ${o.seller}`, j(["$" + n(o.price_usd), o.version || o.part_number || o.part || o.item, o.stock, o.date])]),
+      ...(r.specs_extra || []).map((e) => [NICE(e.key), `${typeof e.value === "number" ? n(e.value) : e.value} ${e.unit || ""}${e.basis ? " (" + e.basis + ")" : ""}`])].filter(([, v]) => v).map(([k, v]) => `<tr><td>${E(k)}</td><td>${E(v)}</td></tr>`).join("");
+    return `<h2>${E(who(r))}</h2><p>${E(j([kind(r), r.family && r.family !== r.name && "series " + r.family, r.country]))}</p>${text ? `<table>${text}</table>` : ""}
+      ${/^https?:/.test(r.cad_url || "") ? `<p><a href="${E(r.cad_url)}" target="_blank" rel="noopener">CAD or drawing ↗</a></p>` : ""}${r.notes ? `<p>${E(r.notes)}</p>` : ""}
+      <details><summary>Each value and its source</summary><table>${basis}</table></details>
+      ${doubtsHTML(r)}`;
+  },
+  table: ["bore_mm", "OD_mm", "width_mm", "C0_stat_kN", "C_dyn_kN", "M0_cmp", "mass_g", "n_same", "price_usd"],
+};
+document.addEventListener("click", (e) => { // the list of same-size bearings: open one, or compare them all
+  const o = e.target.closest("[data-same]"), c = e.target.closest("[data-samecmp]");
+  if (o && !e.target.closest("dialog")) { S.sel = S.rows[+o.dataset.same]; S.stsel = null; _open(S.sel); draw(); const at = () => { const h = document.querySelector("#side h2"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.scrollIntoView({ block: "nearest" }); } }; at(); _full(S.sel).then(() => setTimeout(at)).catch(() => {}); }
+  if (c && window.SEL) SEL.add(sameAs(S.rows[+c.dataset.samecmp]));
+});
+</script>
+<script src="linked.js"></script>
+<script src="role.js"></script>
+<script src="share.js"></script>
+<script src="glossary.js"></script>
+<script src="varpick.js"></script>
+<script src="select.js"></script>
+<script src="limits.js"></script>
+<script src="scatter.js"></script>
+<script src="gallery.js"></script>
+<script src="mobile.js"></script>
