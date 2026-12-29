@@ -13,7 +13,7 @@ Heat in machines and how to move it: lumped models, quiet forced-air cooling, fa
 
 ## Best current method
 
-1. **In first-order sizing, thermal is tracked, not a gate.** A part at or past its rating gets its number in one line and a "thermal check queued" item; the design keeps moving. Once a design choice is made, keep tracking the few numbers the owner asked for (e.g. how long a load can be held, what can be held forever) and report how much they moved, not pass/fail.
+1. **In first-order sizing, thermal is tracked, not a gate.** A part at or past its rating gets its number in one line and a "thermal check queued" item; the design keeps moving. Once a design choice is made, keep tracking the few numbers the owner asked for (e.g. how long a load can be held, what can be held forever) and report how much they moved, not pass/fail. Show the temperature rise step by step from the winding to the room, biggest step first ([what drives it](../process/methods/what-drives-it.md)).
 2. **Heat map first:** every source with watts, the part it is bolted to, and whether the air reaches it. Sustained worst case and the real duty cycle (mean torque squared). Separate winding and housing temperatures; check whether a quoted resistance is per phase or line-to-line (a factor of two in heat).
 3. **No air at all:** natural convection + radiation, bare and covered, against the housing limit and the touch limit; include conduction to neighbours (low and high). Sources that need no air get no fan.
 4. **Area before air:** fins on the part that already touches the heat; in narrow laminar passages more area beats more speed.

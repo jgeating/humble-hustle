@@ -24,7 +24,7 @@ sources:
 ## Check it worked
 
 - The axisymmetric and 3-D field at each track agree within a few percent.
-- Exit-lane offset below your error budget ([error budget](encoder-error-budget.md)).
+- Exit-lane offset small beside the largest term in your error stack-up ([how](encoder-error-budget.md)).
 - Self-net DRC clean.
 
 ## Known limits

@@ -20,7 +20,7 @@ sources:
 
 ## Before you say done
 
-1. **A table, one line per requirement:** what was asked, what you measured on the finished solid, pass, fail or not checked. Numbers come from the geometry, never from a picture and never from the script's own input. Not checked is never a pass.
+1. **A table, one line per thing asked for:** what was asked, what you measured on the finished solid, pass, fail or not checked. Numbers come from the geometry, never from a picture and never from the script's own input. Not checked is never a pass.
 2. **Rebuild at the extremes.** Set each main dimension to the smallest and largest it may become. The part must rebuild with the same number of bodies and no lost holes.
 3. **Is the metal there?** At each mate point, check there really is a bore, a flat or a shaft of the right size. A connector can float in air and the assembly still looks right.
 4. **Hang features on planes and axes of the skeleton, not on faces.** Faces get renumbered by the next edit.
