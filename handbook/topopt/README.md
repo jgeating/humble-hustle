@@ -18,7 +18,7 @@ Letting a solver decide where the metal goes. **The result is a concept.** It is
 2. **Sweep the loads over every pose.** Reach, sideways push at the tool, each joint stalled against an obstacle, payload on and off. Keep the few worst per part.
 3. **List every interface** of the part: neighbour, where its load comes from, the cases (normal, misuse, one bolt missing), and what you left out. A guess is written as a guess.
 4. **Hold it as it is really held.** Elastic neighbours, bearings and separate bolts, with faces that can open. Glued or rigid grips are for a quick first look only.
-5. **Show the owner the set-up picture** (loads, supports, kept metal, no-go space) and get his yes. Automatic checks find a missing support. They don't find the wrong one.
+5. **Look at the set-up picture before you run** (loads, supports, kept metal, no-go space), and show it with the result. Automatic checks find a missing support. They don't find the wrong one. The CAD lead may run without asking (owner, 2026-12-19).
 6. **Build the rival first:** a plain closed box in the same space, wall thickness tuned to the same mass or the same stiffness. The optimised shape must beat it, or the box wins.
 7. **Run with the shop in the loop:** metal reachable from two opposite sides, walls thick enough for the voxel size (at least 3 across).
 8. **Check the raw result on a second, finer mesh** before anyone redraws it, with its own pass or fail.
