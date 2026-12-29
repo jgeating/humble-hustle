@@ -11,6 +11,8 @@ sources:
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-29 **A formula "matched" lab data because its scale had been fitted to that same data;** on new data with nothing fitted it missed by 37 to 70 % (measured, 10 runs) → freeze the prediction before opening the measurement, and read the lab's own error before choosing the case.
+- 2026-12-29 **A check compared a solver with itself and read exactly 0.0** → plant a known error on purpose, and trust a check only once it has caught it.
 - 2026-12-29 **A half-day run died at the mesh because one motor was "missing":** filling its hollow housing left two faces lying exactly on each other, which tore the closed surface, and two marker points sat 0.5 mm under a face → make overlapping fills differ slightly in size and angle, put markers several mm deep measured to the surface itself, and stop the job right after meshing if two parts share a region. One case. ([method](methods/cfd-air-and-metal.md))
 - 2026-12-28 **A rough rehearsal of the whole chain (about half the cells, a few steps a stage, under 2 hours) exposed a restart fault** that would have spoiled the long run: stages restart from the last moment written, not the last one solved → rehearse end to end first, and make every step count a multiple of the write interval. One case.
 - 2026-12-24 **A heat run counted twice the real contact between clamp and motor**: the mesher joined every face closer than about 0.4 mm, and a relieved waist stood 0.3 mm off. The motor read 3 to 6 °C too cool in every run → compare the contact area in the solver with the area that touches in CAD before reading a temperature. ([method](methods/joint-heat-to-capability.md#the-contact-area-mistake))
