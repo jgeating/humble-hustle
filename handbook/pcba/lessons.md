@@ -1,14 +1,25 @@
 ---
 owner: electrical
 status: working
-last_reviewed: 2026-12-17
-sources: [owner feedback 2026-11-14 to 2026-12-16, vendor quote tools read 2026-11-26/27, JLCPCB order form 2026-11-15]
+last_reviewed: 2026-12-29
+sources: [owner feedback 2026-11-14 to 2026-12-16, vendor quote tools read 2026-11-26/27, JLCPCB order form 2026-11-15, power board reviews and sensor board order 2026-12-21 to 2026-12-28]
 ---
 
 # Circuit boards: lessons
 
 Newest first. One line each: date, what happened, the fix, source link.
+"Reviewed" below means found on paper by a review or check; none of the December power-board faults was seen on hardware.
 
+- 2026-12-28 **The fault that would have shorted the board stood in a reviewer's "not checked" list, not among the findings: a diode reversed in the order files** → close every "not checked" line before ordering ([gotchas](gotchas.md)). Reviewed, one case.
+- 2026-12-28 **Three brake paths passed the copper check one by one (+35, +32, +2 K); together they reached +42 K against a limit of 40** → also run paths that share copper at the same time, and at the load's real steady current, which here gave +17 K ([current check](methods/current-path-check.md)). Simulated.
+- 2026-12-24 **A reviewer who caught 4 of 5 planted layout faults missed a connector hole cut too small and said the fit could not be verified** → measure the real connector's pins before ordering; no review of files settles a fit. One case.
+- 2026-12-23 **The first review of the layout itself found 7 blockers on a board with DRC 0, every planted fault caught and an earlier blind review done: that reviewer had only the connection table** → review the layout too, and gate on [current per path](methods/current-path-check.md). Reviewed.
+- 2026-12-23 **A copper simulation called the board good because it tied five parallel transistors together and left out the brake path** → a model that assumes the joint cannot check the joint. Reviewed.
+- 2026-12-22 **The main switch could not turn on: a resistor's voltage drop had been computed as supply minus I×R. The check and its planted fault used the same wrong formula, so both passed** → a planted fault proves the check runs, not that its formula is right; confirm drive levels with a simulation or hand sum that shares nothing with the check. Reviewed.
+- 2026-12-22 **A home-drawn power-transistor footprint left 21 % of the drain metal with no pad; DRC, review and renders all missed it until the owner asked about the 3-D view** → check drawn footprints against the package drawing by script (ours needs 93 % of the metal on a pad). Reviewed.
+- 2026-12-22 **More copper at a hot neck changed nothing until vias could feed it, and a dense via block was worse because its clearance holes cut the ground below** → add vias in rows along the current, then copper; solve again after each. Simulated.
+- 2026-12-21 **Owner's rule: on one board, plugs with different functions have different pin counts,** so the wrong cable cannot go in. Standard three-pin receiver leads keep their usual order.
+- 2026-12-21 **Owner's rule: one CAN pin order on every board of a system,** ahead of matching an outside standard, so any cable is straight through.
 - 2026-12-16 **A board page on the public site showed the old board's top, with connectors since replaced, under a caption about its bottom; the owner caught it** → before publishing, open every picture beside its caption and check it against the current design; take renders from the hub that is rebuilt on each change, not from older copies ([PCBA page](../../pcba/index.html)).
 - 2026-12-15 **The public page described an encoder knob as motorized** → write each board's one-line summary from its brief, never from a guess, and have the owner read the summaries before publishing.
 - 2026-12-15 **One board went by two names and the public page showed it twice, which confused readers** → one name per board on anything public; give any other name once, in brackets, on that board's page.
