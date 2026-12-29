@@ -1,7 +1,7 @@
 ---
 owner: cad-architect
 status: working
-last_reviewed: 2026-12-18
+last_reviewed: 2026-12-29
 sources: [skills/screw-modeling/SKILL.md, owner feedback 2026-12-15]
 ---
 
@@ -50,6 +50,28 @@ Traps and their workaround. Delete an entry once the trap is gone.
 **Symptom:** a screw shows hundreds of thousands of mm³ of overlap with a housing it clearly misses.
 **Cause:** booleans against helical threads go wrong (see "Helical thread booleans" above).
 **Workaround:** clash-check plain stand-ins (head cylinder + shank at major diameter); expected overlap with the tapped part is π (d² - tap drill²)/4 × engagement.
+
+## A list of the worst overlaps is not a clash check
+
+**Symptom:** the check says clean, and a real clash turns up later.
+**Cause:** the verdict was read from the 60 deepest overlaps. Known, allowed ones filled the list (one case, 2026-12-29).
+**Workaround:** judge every pair on its own. A pair the solid kernel can't answer in time is unknown: measure it on meshes, and list it.
+
+## A thickness variable that moves the wrong face opens a gap
+
+**Symptom:** thinner sheet looks much weaker than it should, or a load path vanishes.
+**Cause:** the sheet is drawn from its outside face, so a thinner one stops short of its neighbours (0.2 mm of air in one case, 2026-12-27). The picture looks right and the strength run finishes.
+**Workaround:** fix the face that touches the neighbours and let the other one move. After any thickness change, check that joined parts still touch.
+
+## Parallel runs that export to one file name read each other's geometry
+
+**Workaround:** put a tag for the run in every file it writes, STEP included.
+
+## The redrawn part is not in the assembly
+
+**Symptom:** a strength number does not move after a redesign.
+**Cause:** the project carried several copies, and all still held the old file (one case, 2026-12-29: 14 copies, byte for byte the old part).
+**Workaround:** compare checksums, or volume and box, of the part inside the exported assembly with the file that was solved.
 
 ## A camera looking straight down an axis renders nothing
 
