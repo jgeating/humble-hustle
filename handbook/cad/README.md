@@ -1,7 +1,7 @@
 ---
 owner: cad-architect
 status: working
-last_reviewed: 2026-12-18
+last_reviewed: 2026-12-29
 sources: [owner feedback 2026-11-27 to 2026-12-16, cad/METHOD.md, cad/METHOD_TRADE.md, cad/AGENT.md, cad/dfm/RULES.md, tools/cad/, skills/screw-modeling/, cad/agents/cad-*.md]
 ---
 
@@ -21,6 +21,7 @@ Agentic CAD: Fusion, Onshape and FeatureScript, build123d; skeleton method, fast
 | Script Fusion | [`cad/FUSION_GOTCHAS.md`](../../cad/FUSION_GOTCHAS.md): headings first, then the sections you touch |
 | Write script geometry (build123d) | [gotchas](gotchas.md); [`sketch-geometry`](../../skills/sketch-geometry/SKILL.md) for any 2-D outline |
 | Add a screw, insert, pin or hole | [`screw-modeling`](../../skills/screw-modeling/SKILL.md) |
+| Upgrade a mill, or plan a first job on one | [upgrading a mill](methods/upgrading-a-mill.md) |
 | Design a bracket, clamp or link that carries load | [`structural-brackets`](../../skills/structural-brackets/SKILL.md) |
 | Set or check clearances in an assembly, or fit a bought part | [clearance limits](methods/clearance-claims.md) |
 | Edit a part, or call one done | [check each change](methods/check-each-change.md) |
@@ -42,7 +43,7 @@ What went wrong before, and what we do now: [lessons](lessons.md).
 2. **Every part has one owner** (`agent-python`, `agent-fusion`, `human`), recorded on the part. Agents make every part by default, production included; the owner overrides one when they want it by hand. Nobody builds on someone else's part ([METHOD §6](../../cad/METHOD.md#6-ownership)).
 3. **Agent parts regenerate, never patch.** After a skeleton edit: fresh Derive plus the part's recipe, then each assembly re-inserted bottom up, then extents, interference and a picture. Owner parts update with Get Latest in the UI ([METHOD §5](../../cad/METHOD.md#5-update-workflow)).
 4. **Pick the build route by the trade, and spend zero API calls.** In Onshape the lead is a hybrid: native skeleton and assembly, raw parts from one pasted FeatureScript that reads the skeleton; build123d for local geometry and clearance checks ([`METHOD_TRADE.md`](../../cad/METHOD_TRADE.md), exploration). Drive Onshape through the browser; REST/MCP calls come from a small yearly pool, default zero, spend only with the owner's go and a ledger line.
-5. **Model real parts.** Bought parts from the maker's STEP or drawing, outside exact; every screw, insert and hole as made. Metric, and socket head cap screws in structural joints, unless a reason is written down ([screw-modeling](../../skills/screw-modeling/SKILL.md)).
+5. **Model real parts.** Bought parts from the maker's STEP or drawing, outside exact, every mating face compared with the drawing ([why](lessons.md)); every screw, insert and hole as made. Metric, and socket head cap screws in structural joints, unless a reason is written down ([screw-modeling](../../skills/screw-modeling/SKILL.md)).
 6. **Design for the shop while modelling.** Run the [one-minute checklist](../../cad/dfm/CHECKLIST.md) and `draw_check.py`; the limits are in [`cad/dfm/RULES.md`](../../cad/dfm/RULES.md).
 7. **One owner per interface.** Geometry another stream owns is never set or derived here: send measured facts and a proposal, model what comes back ([interface changes](methods/interface-change.md)).
 8. **Blind critics, two lenses, on every new part before it is called done.** A DFM reviewer and a clearance critic, each a fresh context, report facts with severity and a re-runnable check; only the architect edits and triages. Clash-clean is not makeable ([DFM](../../cad/agents/cad-dfm-review.md), [clearance](../../cad/agents/cad-clearance-critic.md)).

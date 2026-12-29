@@ -1,7 +1,7 @@
 ---
 owner: electrical
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-29
 sources: [owner feedback 2026-11-14 to 2026-12-15, pcba/PROCESS.md, pcba/starter/, tools/pcba/, knowledge/pcba/]
 ---
 
@@ -17,17 +17,19 @@ The whole process, phase by phase with its gates (intent → concept → detaile
 2. **The owner steers from one hub page per board,** regenerated from the design files on every change, from day one.
 3. **Every checker is proven by planted faults it must catch** ([starter `seed_faults.py`](../../pcba/starter/README.md)).
 4. **The fab decides the board.** Thickness, layer count and copper weight come from what JLCPCB builds as a standard stackup (quote tool, "Specify Stackup: Yes"); equal options, the thinner wins ([stackup choice](methods/stackup-choice.md)).
-5. **Clean DRC means zero warnings.** Every warning is a finding: fix it or put it to the owner. Clean ERC/DRC still isn't "correct".
+5. **Clean DRC means zero warnings.** Every warning is a finding: fix it or put it to the owner. Clean ERC/DRC still isn't "correct": it never looks at current, 3-D models or the fab's part numbering, so run the [current check](methods/current-path-check.md), a model-on-pads check and a placement-file check beside it.
 6. **Human-readable drawings.** Schematics with real wires per function, labels only for rails and links between blocks ([schematic redraw](methods/schematic-redraw.md)); silkscreen complete and legible from the top; layer pictures toggle through every layer with vias labelled ([layer views](methods/layer-views.md)).
-7. **Blind, calibrated review.** Package A is real, package B carries 5-7 planted faults; reviewers see only the connection table, value-free notes and datasheets; below 80 % on B a clean bill doesn't count. Every finding ends FIXED, REJECTED (with datasheet page) or OWNER ([methodology](../../tools/pcba/DESIGN_AND_REVIEW_METHODOLOGY.md) §2).
+7. **Blind, calibrated review.** Package A is real, package B carries 5-7 planted faults; reviewers see only the connection table, value-free notes and datasheets; below 80 % on B a clean bill doesn't count. Review the layout as well as the circuit, and treat the reviewer's "not checked" list as open findings. Every finding ends FIXED, REJECTED (with datasheet page) or OWNER ([methodology](../../tools/pcba/DESIGN_AND_REVIEW_METHODOLOGY.md) §2).
 8. **The owner looks first.** Schematic, Gerber and 3-D views go to the owner before any outside review.
-9. **Order day:** the export refuses unless every check passes; `bom_lint.py` on BOM and CPL; pin-1 pictures against the fab's footprint; release hashed and tagged; the quote tool is the truth on cost; "Do not confirm automatically"; then record what the fab said ([JLCPCB facts](../../tools/pcba/JLCPCB_MANUFACTURABILITY.md)).
+9. **Order day:** the export refuses unless every check passes; `bom_lint.py` on BOM and CPL; pin-1 pictures and every diode against the fab's own footprint; release hashed and tagged; the quote tool is the truth on cost; "Do not confirm automatically"; then record what the fab said ([JLCPCB facts](../../tools/pcba/JLCPCB_MANUFACTURABILITY.md)).
 
 ## Methods
 
 - [Stackup choice](methods/stackup-choice.md): picking thickness, layers and copper from what the fab builds.
 - [Schematic redraw](methods/schematic-redraw.md): readable schematics with a review gate that catches drawing faults.
 - [Layer views](methods/layer-views.md): one picture holding every layer, vias labelled.
+- [Current check](methods/current-path-check.md): every power path solved on the real copper.
+- [Changing a routed board](methods/changing-a-routed-board.md): new connections in, good copper untouched.
 
 Also: [lessons](lessons.md), [gotchas](gotchas.md).
 

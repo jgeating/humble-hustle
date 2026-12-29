@@ -1,7 +1,7 @@
 ---
-owner: structures
+owner: cad-architect
 status: working
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-29
 sources:
   - whole-actuator contact FEA campaign, 2026-12-02 to 2026-12-07
   - known-answer tube, 2026-12-25 (ngsolve 6.2.2608)
@@ -28,6 +28,18 @@ Traps and their workaround. Delete an entry once the trap is gone.
 **Symptom:** `sim submit` is slow and the run folder is huge.
 **Cause:** VTUs written inside the case directory are part of the case sync.
 **Workaround:** write VTUs to a sibling folder outside the case.
+
+## Curved faces press on each other with no load
+
+**Symptom:** contact stress at zero load, or a joint that resists turning though nothing holds it.
+**Cause:** two curved faces meshed separately cut into each other by the flatness of their facets. Points near a hole's rim also find the opposite wall of the hole.
+**Workaround:** start each contact point from the designed gap, never less, and drop contact pairs that lie off to the side. Check that the preload-only step shows no load where the drawing has a gap.
+
+## Drilled holes leave an empty shell inside the solid
+
+**Symptom:** more bodies than parts, or a drilled plate that will not mesh.
+**Cause:** subtracting a blind hole and its cone tip can leave a tiny closed void.
+**Workaround:** keep the outer shell only, then compare the volume with the CAD.
 
 ## Pressure in a 2-D hole pushes the wrong way
 

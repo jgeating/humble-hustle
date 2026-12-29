@@ -1,9 +1,9 @@
 ---
-owner: program-manager
+owner: communications
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-29
 sources:
-  - owner feedback on review pages and hubs, 2026-11-08 to 2026-11-27
+  - owner feedback on review pages and hubs, 2026-11-08 to 2026-12-28
 ---
 
 # Reporting: gotchas
@@ -45,3 +45,15 @@ Traps and their workaround. Delete an entry once the trap is gone.
 **Symptom:** scrubbing or animation stutters.
 **Cause:** full redraws, layout or style reads inside the draw loop.
 **Workaround:** redraw only what changed; no layout reads in the loop; target about 30 fps; interpolated frames for motion only, snap to a real solve at rest.
+
+## Air paths that pass through walls
+
+**Symptom:** streamlines from a flow solution cross a solid lid or fin.
+**Cause:** the tracer interpolates across a thin wall between two air cells, or takes too long a step.
+**Workaround:** resample to an even grid with a mask of what is air, stop a path at the first step outside it, then check a section through the wall. (One case, 2026-12-27.)
+
+## Old term survives a rename
+
+**Symptom:** a page is corrected, but its viewer or tooltip still shows the old name.
+**Cause:** the words also live in the page's script and in data files, not only its text.
+**Workaround:** search the whole project folder for the old term, scripts included, and hover each label in a browser. (2026-12-28.)

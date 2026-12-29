@@ -1,7 +1,7 @@
 ---
 owner: cad-architect
 status: working
-last_reviewed: 2026-12-18
+last_reviewed: 2026-12-29
 sources: [owner feedback 2026-11-27 to 2026-12-16, project decisions 2026-11-29 and 2026-12-15]
 ---
 
@@ -9,6 +9,13 @@ sources: [owner feedback 2026-11-27 to 2026-12-16, project decisions 2026-11-29 
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-29 **A bought motor's 3-D file and its drawing disagreed at the faces we clamp.** Our model of it was 0.20 mm short at a rear seat, so the motor hung in air; the maker's file drew a plate full size that the drawing makes 0.1 to 0.3 mm smaller, so about 10 of 56 cm² of "contact" was not there (from the CAD and the drawing, not measured) → compare every mating face with the drawing, and count contact area face by face.
+- 2026-12-29 **A plug broke the finger-gap rule only at full wrist travel** (23.4 mm against 25), in a pose the check never visited → measure safety gaps at the ends of travel of every joint, with cables and plugs drawn.
+- 2026-12-28 **A lip that locates a clamp cannot be made to drawing tolerance.** Touching, it cut sideways turning at normal load to a third; 0.015 mm clear it gave 9 %, and 0.02 mm tight the joint opened at half the load (simulated, one clamp, coarse mesh) → cut it in steps against the real part, or do without it.
+- 2026-12-27 **Stiffeners and lightening holes landed on rivet lines** → draw the fastener lines first, place holes and stiffeners from them, then clash-check with every fastener in.
+- 2026-12-27 **A closed box was finished before anyone asked how to reach what is inside** → draw the access opening with the box.
+- 2026-12-27 **No bearing directly on a carbon tube, and no tube straight into another** (owner: the fits are too sloppy) → turned inserts with a long overlap; he accepts the weight.
+- 2026-12-27 **Thin 67-series bearings before 68-series** where the size exists (owner) → if a 68 stays, say in one line why.
 - 2026-12-25 **Outside made by cutting a block with four profiles kept its creases through several rounds of fillets** → rebuild the outside from two pure shapes and one wide blend, then fit it to the part ([surfacing](methods/surfacing-a-machined-part.md)).
 - 2026-12-18 **Five bracket candidates were all rejected: each was cut along the bore, not the bolt direction** → fix the tool directions before drawing any candidate; 2-op along the bolt axis is the default.
 - 2026-12-18 **A clash-clean part had 20 DFM findings** (0.02 mm walls round a clamp bolt, a key slot 48 mm below the face, sharp corners 54 mm down a pocket) → a blind DFM pass on every new part; a slot deep in a bore becomes a window from the outside.

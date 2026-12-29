@@ -1,7 +1,7 @@
 ---
-owner: structures
+owner: cad-architect
 status: working
-last_reviewed: 2026-12-21
+last_reviewed: 2026-12-29
 sources:
   - owner feedback 2026-12-02 and 2026-12-04 ("not sustainable to iterate at this slow of a rate")
   - whole-actuator contact FEA campaign, 2026-12-02 to 2026-12-07
@@ -36,7 +36,7 @@ First write the [physical limits](limits-before-solving.md).
    - Bonded countersunk screw heads bond on the cone, not on a flat.
    - Joints that only carry friction stay friction-only (no bonded shortcut).
 3. Bolts: preload as the first load step; bolts get their own finer size and order 2 if bolt bending is the question.
-4. Fast lane: global `maxh` coarse (a few mm), local refinement factor ~1.2, order 1; load steps preload → rated → peak. Submit with `sim submit`, results under the case's `results/MANIFEST.json`.
+4. Fast lane: global `maxh` coarse (a few mm), local refinement factor ~1.2, order 1 for solid bodies and order 2 for thin walls; load steps preload → rated → peak. Submit with `sim submit`, results under the case's `results/MANIFEST.json`.
 5. Write VTUs to a folder **outside** the case directory, or the next `sim submit` uploads them.
 6. Post-process: slice the VTU to `.npz`, render section PNGs, then build the report from the npz.
 7. Send it to a critic in a fresh context with the brief and the data paths only.
@@ -51,3 +51,7 @@ First write the [physical limits](limits-before-solving.md).
 
 - Fast-lane stresses at bolt heads and tooth roots are not converged; claim them only after a mesh study with GCI.
 - Fine mesh is for the final run only.
+
+## Fits decide the answer
+
+Where a clamp, lip or key locates a part, solve it at the loosest, likely and tightest fit, not only as drawn. On one motor clamp, 0.015 mm of clearance lost most of what the lip gave when touching (sideways turning 0.41 against 0.15 mrad), and 0.02 mm of interference made the joint start to open at 107 N·m instead of 202 (simulated, elastic, one coarse mesh, 2026-12-26 and 2026-12-28). Report the fit beside the stiffness.

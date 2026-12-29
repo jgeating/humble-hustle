@@ -1,7 +1,7 @@
 ---
 owner: thermals
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-29
 sources:
   - quiet-cooling skill and OpenFOAM ladder, 2026-12-16
 ---
@@ -63,3 +63,21 @@ Traps and their workaround. Delete an entry once the trap is gone.
 **Symptom:** every solid temperature is within a few per cent and every check on the metal passes, but the airflow is nonsense.
 **Cause:** one wrong pressure or boundary setting on the air side (reported by the authors of an OpenFOAM electronics-cooling skill; not yet seen by us).
 **Workaround:** a separate heat balance on the air alone: the watts it picks up must leave through the open boundaries, averaged over the last fifth of the run. Report three verdicts, not one: it finished, it balances, it matches a known answer. A balance still misses a contact area that is twice too big ([the contact-area mistake](methods/joint-heat-to-capability.md#the-contact-area-mistake)).
+
+## A search-and-replace on `writeInterval` stops OpenFOAM
+
+**Symptom:** the solver refuses to start after a script edits `controlDict`.
+**Cause:** `writeInterval` appears twice, once for fields and once for forces, and the script changed both. (One case, 2026-12.)
+**Workaround:** edit the block by name, not the word.
+
+## Averages that ignore the step size
+
+**Symptom:** a mean load reads a few per cent off when the time step varies.
+**Cause:** the average was taken per step, so short steps count too much. Ours read 1.90 instead of 1.83.
+**Workaround:** average by time.
+
+## Undefined force at the first step
+
+**Symptom:** a force or gradient is not a number, exactly where a repeating motion starts over.
+**Cause:** automatic differentiation of `mod` at the wrap.
+**Workaround:** use `q - floor(q)`. Refuse the run; do not just drop the row.
