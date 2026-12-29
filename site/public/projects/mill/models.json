@@ -1,0 +1,75 @@
+{
+ "models": [
+  {
+   "id": "mr1",
+   "title": "MR-1 upgrade",
+   "versions": [
+    {
+     "v": 1,
+     "file": "mr1.cvz",
+     "presets": "mr1.presets.json",
+     "note": "The design, December 2026. Nothing is built. The tool changer’s size is an estimate.",
+     "whole": "Whole mill",
+     "start": "overview",
+     "areas": [
+      {
+       "id": "changer",
+       "n": "Tool changer",
+       "parts": [
+        "Tool changer (guess)/*"
+       ],
+       "from": [
+        0.35,
+        -1,
+        0.6
+       ]
+      },
+      {
+       "id": "servos",
+       "n": "Servos",
+       "parts": [
+        "Servos/*"
+       ],
+       "from": [
+        -1,
+        0.9,
+        0.7
+       ]
+      },
+      {
+       "id": "cabinet",
+       "n": "Cabinet",
+       "parts": [
+        "Cabinet/*",
+        "Cabinet wiring/*",
+        "Cabinet door, closed/*"
+       ],
+       "from": [
+        1,
+        -0.5,
+        0.3
+       ]
+      }
+     ],
+     "modes": [
+      {
+       "id": "overview",
+       "n": "Overview",
+       "icon": "overview",
+       "file": "overview.json",
+       "tip": "The upgrade in a few numbers"
+      },
+      {
+       "id": "changer",
+       "n": "Tool changer",
+       "icon": "make",
+       "file": "changer.json",
+       "area": "changer",
+       "tip": "Twelve tools behind the table"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

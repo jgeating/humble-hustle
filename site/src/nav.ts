@@ -73,6 +73,9 @@ const ALL: Section[] = [
         { slug: '', title: 'Overview', md: 'mocap' } ] },
       { slug: 'knob', title: 'Knob', blurb: 'A lamp dimmer meant to turn like the focus ring on an old camera lens.', tabs: [
         { slug: '', title: 'Overview', md: 'knob' } ] },
+      { slug: 'mr1', title: 'MR-1 upgrade', blurb: 'A Langmuir MR-1 desktop mill gets servos, a new controller and a tool changer.', tabs: [
+        { slug: '', title: 'Overview', md: 'mr1' },
+        { slug: '3d', title: '3D', tool: '/projects/mill/models.json' } ] },
       { slug: 'robot-arm', title: 'Robot arm', blurb: 'A seven-joint arm, designed by Josh with a team of AI agents: the story so far.', tabs: [
         { slug: '', title: 'Story', doc: 'projects/robot-arm/STORY.md' },
         { slug: '3d', title: '3D', tool: '/projects/arm/models.json' },
@@ -95,7 +98,8 @@ const ALL: Section[] = [
 // are rendered or copied. Release a page by adding "section/page" here, only on the owner's word.
 // 2026-12-17: the owner released the robot arm's picture story under Projects.
 // 2026-12-22: the owner released the mocap suit as a project of its own.
-export const RELEASED = new Set(['libraries/*', 'workflows/ecad', 'projects/penny', 'projects/mocap', 'projects/knob', 'projects/robot-arm']);
+// 2026-12-28: the owner released the MR-1 mill upgrade ("Make it public").
+export const RELEASED = new Set(['libraries/*', 'workflows/ecad', 'projects/penny', 'projects/mocap', 'projects/knob', 'projects/robot-arm', 'projects/mr1']);
 const released = (s: string, p: string) => RELEASED.has(`${s}/*`) || RELEASED.has(`${s}/${p}`);
 const SOON: Tab[] = [{ slug: '', title: 'Overview', soon: true }];
 
