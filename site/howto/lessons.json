@@ -633,6 +633,50 @@
        ]
       ]
      }
+    },
+    {
+     "id": "same-size",
+     "title": "Find who else makes the same bearing",
+     "text": [
+      "In the bearing library, one dot can hold several bearings of the same outside size. The bigger the dot, the more there are. Two colours mean two types share that size.",
+      "Click it to list the same bearing from other makers with load, weight and price, then <b>Compare all</b>. On a load or weight chart they part, so you see who is stronger or lighter."
+     ],
+     "page": "bearings",
+     "state": {
+      "i": "thk_rb5013"
+     },
+     "expect": [
+      "Same type and size",
+      "Compare all"
+     ],
+     "alt": "One crossed roller bearing opened, with a list of the same size from other makers, their loads, weights and prices",
+     "shot": {
+      "of": [
+       "#center, .plot",
+       "#side"
+      ],
+      "max": [
+       900,
+       660
+      ],
+      "mark": [
+       [
+        "#side table.same",
+        "",
+        4
+       ]
+      ]
+     },
+     "phone": {
+      "of": [
+       "#side"
+      ],
+      "max": [
+       340,
+       560
+      ],
+      "mark": []
+     }
     }
    ]
   },

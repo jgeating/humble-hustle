@@ -66,7 +66,7 @@
 
   function drawGrid() {
     compute(); grid.innerHTML = ""; G.shown = 0; el.scrollTop = 0; fill();
-    const n = G.items.length, withPic = G.items.filter((g) => C.pic(g[0])).length;
+    const n = G.items.length, withPic = G.items.filter((g) => (CFG.hasPic ? CFG.hasPic(g[0]) : C.pic(g[0]))).length;
     id("gcount").innerHTML = `<b>${n.toLocaleString("en-US")} ${h(G.fams ? C.famNoun : C.noun)}</b> <span>${withPic.toLocaleString("en-US")} with a picture${FD() && FD().asked ? `. ${G.rows.filter((r) => FD().hit(r)).length.toLocaleString("en-US")} ${h(C.noun)} match, shown first` : ""}</span>`;
     if (!n) grid.innerHTML = '<p class="gnone">Nothing matches.</p>';
   }

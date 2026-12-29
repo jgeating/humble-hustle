@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-29 **Bearings join the component libraries** (owner, in chat): for robot joints, so crossed roller, thin section and four-point first, matched sets included, heavy industrial ones left out. Opens on width against outer diameter, coloured by type; further views show radial load and moment against weight and diameter. Bearings of one outside size from several makers are grouped, not merged.
 - 2026-12-28 **A how-to-use page for the libraries** (owner, in chat): /libraries/how-to-use/ shows every feature, old and new, with a real picture and a link that opens that view. The question mark right after "Libraries" in the menu leads there, and so does the overview page. Its lessons are in `site/howto/`; a new feature comes with its lesson.
 - 2026-12-28 **The filter pane has a second mode, Search** (owner, in chat): it hides nothing. Matches light up on the chart and come first in the gallery and the table, and the results are listed as companies, families and products to tick, in any mix.
 - 2026-12-28 **Pick several products and compare them** (owner, in chat): Shift-click adds a product anywhere, on every library page and both supplier lists. One bar on the right compares the selection side by side, shows only it, or clears it. The same shared code everywhere.

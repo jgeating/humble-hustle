@@ -56,6 +56,8 @@ window.CFG = {
              search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${kind(r)} ${mat(r)} ${r.material || ""} ${r.tooth || ""} m${r.module_mm || ""} ${r.teeth || ""}`,
              sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.module_mm || 0) - (b.module_mm || 0) || (a.teeth || 0) - (b.teeth || 0) },
   family: (r) => both(r.vendor, r.family || r.name.split(/[\s-]/)[0]),
+  estTip: "Our estimate from this gear's size and material, not published by the maker",
+  est: (r, k) => k === "T_cmp" || k === "T_per_usd" || k === "T_per_kg", // our own strength estimate
   hollow: (r) => r.tier !== "T4",
   legend: "Each gear has one source so far. Strength is our own estimate, the same method for every maker: the lower of tooth breakage and tooth wear on that gear, for long life. It is not a rating. Makers rate gears by different rules: some count tooth breakage only, or a shorter life, so their number can be several times ours.",
   tip: (r) => `<b>${E(who(r))}</b><br>${E(j([kind(r), mat(r) === "Not stated" ? null : mat(r).toLowerCase(), mod(r), teeth(r)]))}<br>${E(j([D("T_cmp")(r) != null && "≈ " + n(D("T_cmp")(r), "N·m"), r.mass_g != null && n(r.mass_g, "g"), each(r)]))}`,

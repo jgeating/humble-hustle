@@ -41,6 +41,7 @@ SOURCES = {
     "hub_motors": ("hub_motors/data/hub_motors.json", "hub_motors", "hub_motors/explorer", "/libraries/hub-motors/"),
     "controllers": ("controllers/data/controllers.json", "controllers", "controllers/explorer", "/libraries/motor-controllers/"),
     "flying": ("flying/data/flying.json", "flying", "flying/explorer", "/libraries/flying-machines/"),
+    "bearings": ("bearings/data/bearings.json", "bearings", "bearings/explorer", "/libraries/bearings/"),
     "gears": ("gears/data/gears.json", "gears", "gears/explorer", "/libraries/gears/"),
     "tires": ("tires/data/tires.json", "tires", "tires/explorer", "/libraries/tires/"),
     "encoders": ("encoders/data/encoders.json", "encoders", "encoders/explorer", "/libraries/encoders/"),
