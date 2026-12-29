@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const dist = resolve(here, '../dist');
+const dist = resolve(process.argv.find((a) => a.startsWith('--dist='))?.slice(7) || join(here, '../dist')); // --dist=<folder>: check another build
 const SHOTS = process.argv.includes('--shots'), UPDATE = process.argv.includes('--update-baseline');
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
 
@@ -25,6 +25,11 @@ const TEXT = /json|javascript|css|html|svg|xml|text\//; // what GitHub Pages gzi
 // desktop first, the phone is a bonus the gate does not check (owner, 2026-12-22): a laptop and a large monitor
 const VIEWS = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'wide', width: 2560, height: 1440 }];
 
+// The gate runs twice: here, then on GitHub's Linux machines before the deploy. There letters are wider and Chrome fetches lazy pictures
+// from further down the page, so a page could pass here and fail there: six failed runs, each an email to the owner (2026-12-28).
+// Off Linux the gate therefore also measures both ways itself.
+const LIKE_GITHUB = process.platform !== 'linux', LAZY_PX = 3000, WIDE_LETTERS = '*:not(code):not(pre) { font-family: Verdana, "DejaVu Sans", sans-serif !important; }';
+
 if (!existsSync(join(dist, 'index.html'))) { console.error('qa: no dist/. Run `npm run build` first.'); process.exit(2); }
 
 // ── a static server for dist/ ───────────────────────────────────────────────
@@ -32,6 +37,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.xml': 'application/xml', '.md': 'text/plain; charset=utf-8', '.csv': 'text/csv' };
 const weigh = new Map(); // file → { raw kB, kB as the host sends it }
 const sizeOf = (url) => { let p = join(dist, decodeURIComponent(new URL(url).pathname)); if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html'); return weigh.get(p) || { raw: 0, kb: 0 }; };
+const kbOf = (url) => { const p = join(dist, decodeURIComponent(new URL(url).pathname)); return existsSync(p) && statSync(p).isFile() ? statSync(p).size / 1024 : 0; }; // a picture nobody asked for yet
 const server = createServer((req, res) => {
   let p = join(dist, decodeURIComponent(new URL(req.url, 'http://x').pathname));
   if (!p.startsWith(dist)) { res.writeHead(403).end(); return; }
@@ -94,7 +100,11 @@ for (const path of pages) {
       if (r.status >= 400) flag(path, view.name, 'requests', `${r.status} ${r.url.replace(origin, '')}`);
       if (r.host !== new URL(origin).host && !ALLOWED_HOSTS.includes(r.host)) flag(path, view.name, 'outside', `loads from ${r.host}`);
     }
-    const first = reqs.filter((r) => !r.late).reduce((s, r) => s + r.kb, 0);
+    let first = reqs.filter((r) => !r.late).reduce((s, r) => s + r.kb, 0);
+    if (LIKE_GITHUB) for (const f of [pg, frame].filter(Boolean)) {
+      const soon = await f.evaluate((px) => [...document.querySelectorAll('img[loading=lazy]')].filter((i) => !i.complete && i.checkVisibility() && i.getClientRects().length && i.getBoundingClientRect().left < innerWidth + px && i.getBoundingClientRect().top < innerHeight + px).map((i) => i.currentSrc || i.src), LAZY_PX);
+      for (const u of new Set(soon)) if (u.startsWith(origin) && !reqs.some((r) => r.url === u)) first += kbOf(u);
+    }
         const big = reqs.slice().sort((a, b) => b.kb - a.kb)[0];
     if (view.name === 'desktop') sizes.push({ page: path, first_kb: Math.round(first), top: reqs.filter((r) => !r.late).sort((a, b) => b.kb - a.kb).slice(0, 4).map((r) => `${r.url.replace(origin, '').split('/').slice(-2).join('/')} ${Math.round(r.kb)}`).join(', '), biggest: big ? `${big.url.replace(origin, '')} ${Math.round(big.kb)} kB` : '' });
     const data = reqs.filter((r) => !r.late && /\.json(\?|$)/.test(r.url)).reduce((n, r) => n + r.raw, 0);
@@ -207,6 +217,17 @@ for (const path of pages) {
       await pg.evaluate(() => { localStorage.setItem('theme', 'light'); }); await pg.reload({ waitUntil: 'load' }); await pg.waitForTimeout(400);
       await pg.screenshot({ path: join(here, 'out', `${path.replace(/\W+/g, '_') || 'home'}_light.png`) });
       await pg.evaluate(() => { localStorage.setItem('theme', 'dark'); });
+    }
+    // R-overflow once more, with letters as wide as on GitHub's machines
+    if (LIKE_GITHUB && !found.some((x) => x.page === path && x.view === view.name && x.rule === 'overflow')) {
+      const fe = await pg.$('iframe.embed'), fr = fe ? await fe.contentFrame() : null;
+      for (const f of [pg, fr].filter(Boolean)) await f.addStyleTag({ content: WIDE_LETTERS }).catch(() => {});
+      await pg.waitForTimeout(250);
+      for (const f of [pg, fr].filter(Boolean)) {
+        const w = await f.evaluate(() => { const over = document.documentElement.scrollWidth - innerWidth; if (over <= 1) return null;
+          const e = [...document.querySelectorAll('body *')].filter((x) => x.getBoundingClientRect().right > innerWidth + 1).pop(); return [over, e ? `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : ''} "${e.textContent.trim().slice(0, 40)}"` : '']; });
+        if (w) flag(path, view.name, 'overflow', `${f === pg ? 'page' : 'framed page'} is ${w[0]}px too wide with the wider letters of GitHub's machines: ${w[1]}`);
+      }
     }
     await ctx.close();
   }
