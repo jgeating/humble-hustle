@@ -28,7 +28,7 @@ sources:
 2. Calibrate the encoder; apply compensation and cogging tables before tuning.
 3. Start gains low with a free output; a low-inertia rotor tolerates far less kp/kd than a loaded one.
 4. Strain-relieve the CAN-USB adapter cable.
-5. Follow [bench motion safety](bench-motion-safety.md).
+5. Follow [bench motion safety](../../firmware/methods/bench-motion-safety.md).
 
 ## Known limits
 
