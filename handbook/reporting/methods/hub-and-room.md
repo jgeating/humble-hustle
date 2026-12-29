@@ -1,7 +1,7 @@
 ---
-owner: program-manager
+owner: communications
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-29
 sources:
   - owner feedback 2026-11-08, 2026-11-10, 2026-11-21, 2026-11-22, 2026-12-02, 2026-12-16
 ---
@@ -14,7 +14,7 @@ sources:
 ## Steps: the hub
 
 1. **One front door per project.** Every new result goes into the hub, never a new side page. A second page needs a one-line reason and the owner's yes. The hub links to no stray pages.
-2. **Delete before you add.** For the tab you touch, list what the new result supersedes (numbers, verdicts, figures, answered questions, older estimates once a measured or 3-D value exists) and remove it, data keys and unused figures included. Rebuild the tab from current data. History lives in the repo, not on the hub.
+2. **Delete before you add.** For the tab you touch, list what the new result supersedes (numbers, verdicts, figures, answered questions, older estimates once a measured or 3-D value exists) and remove it, data keys and unused figures included. Rebuild the tab from current data. History lives in the repo or a [running log](running-log.md), not on the hub.
 3. **Two tiers of tabs,** each sub-tab one picture, a few numbers, one takeaway, built in the order a person reasons (package → layout → simulation → limits). Add groups or tabs, never long scrolling panels.
 4. **Version-stamp every block** (vN · date; hover = what changed), and record the sources it was built from.
 5. **Publish a self-contained snapshot** (images inlined, size checked), load it in a browser first, require zero broken images and zero console errors.

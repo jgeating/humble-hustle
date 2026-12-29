@@ -1,9 +1,9 @@
 ---
-owner: program-manager
+owner: communications
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-29
 sources:
-  - owner feedback on review pages, hubs and reports, 2026-11-08 to 2026-12-16
+  - owner feedback on review pages, hubs and reports, 2026-11-08 to 2026-12-28
   - agents/AGENTS.md (reporting rules), tools/viewer/README.md
 ---
 
@@ -31,6 +31,10 @@ Owner-facing output: visuals first, plots, hub cards, room posts, owner review.
 - [`methods/hub-and-room.md`](methods/hub-and-room.md): keeping a project hub fresh (snapshot, version stamps, freshness check) and posting to a shared room.
 - [`methods/room-posting.md`](methods/room-posting.md): posting etiquette for the shared room: hard rules, headline, picture or animation, report link, talking to agents.
 - [`methods/teaching-story.md`](methods/teaching-story.md): teaching a new subject as one serial, picture-led story.
+- [`methods/running-log.md`](methods/running-log.md): a dated design journal that never needs updating.
+- [`methods/project-photos.md`](methods/project-photos.md): which picture for which job, and what to check before a photo is public.
+- [`methods/build-film.md`](methods/build-film.md): a film of a machine assembling itself: storyboard first, then render.
+- [Types of public pages](../site/methods/page-types.md): what goes on each kind of page, in what order (kept under site).
 
 Also: [lessons](lessons.md), [gotchas](gotchas.md).
 
