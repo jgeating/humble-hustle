@@ -46,9 +46,10 @@ export function mountPresets({ v, view, host, el, btn, ibtn, modules, motion, vi
   function travel(from) {
     glide?.(); const to = { q: v.cam.q.clone(), t: v.cam.target.clone(), d: v.cam.dist };
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let u = 0; const stop = () => { off(); glide = null; for (const e of ['pointerdown', 'wheel']) v.canvas.removeEventListener(e, stop, true); };
+    let u = 0; const stop = () => { off(); clearTimeout(late); glide = null; for (const e of ['pointerdown', 'wheel']) v.canvas.removeEventListener(e, stop, true); };
     const at = (k) => { v.cam.q.slerpQuaternions(from.q, to.q, k); v.cam.target.lerpVectors(from.t, to.t, k); v.cam.dist = Math.exp(Math.log(from.d) * (1 - k) + Math.log(to.d) * k); v.place(); };
-    const off = v.onFrame((dt) => { u = Math.min(1, u + dt / 0.55); if (u >= 1) { v.cam.q.copy(to.q); v.cam.target.copy(to.t); v.cam.dist = to.d; v.place(); return stop(); } at(u * u * (3 - 2 * u)); });
+    const off = v.onFrame((dt) => { u = Math.min(1, u + dt / 0.55); if (u >= 1) return there(); at(u * u * (3 - 2 * u)); });
+    const there = () => { v.cam.q.copy(to.q); v.cam.target.copy(to.t); v.cam.dist = to.d; v.place(); stop(); }, late = setTimeout(there, 800);          // few or no frames (a slow computer, a tab behind another): it still arrives
     at(0); glide = stop; for (const e of ['pointerdown', 'wheel']) v.canvas.addEventListener(e, stop, true);
   }
   async function open(id, { quick = false } = {}) {
