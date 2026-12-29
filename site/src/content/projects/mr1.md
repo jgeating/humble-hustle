@@ -13,7 +13,7 @@ The Langmuir MR-1 is a small metal-cutting mill sold as a kit. This upgrade give
 <div><b>4 servos</b><span>in place of the stock stepper motors</span></div>
 <div><b>12 tools</b><span>in a turret behind the table</span></div>
 <div><b>LinuxCNC</b><span>free, open control software, on a Mesa card</span></div>
-<div><b>About $4,650</b><span>in parts, before shipping and tax</span></div>
+<div><b>About $4,400</b><span>in parts, before shipping and tax</span></div>
 </div>
 
 *Designed, not built. Only the riser blocks have been bought: they lift the gantry and the tool setter.*
@@ -101,7 +101,7 @@ A touch probe finds the edges and top of the metal before a cut. This one snaps 
 | **Tool changer** | $1,780 |
 | **Controller, cabinet and wiring** | $1,691 |
 | **Servos, cables and mounts** | $755 |
-| **Rail covers and a square** | $282 |
+| **Rail covers** | $38 |
 | **Probe** | $140 |
 
 *December 2026 prices, before shipping, tax and duty. The riser blocks were bought earlier and are not in it. The plate under the turret isn’t priced yet.*
