@@ -134,10 +134,10 @@ function summary() {
 // ---------- Build one (motor + gearbox -> predicted actuator) ----------
 // a picture clicked in the table, the detail or a related row: that record's full-size photos (mobile.js opens them)
 window.picsFor = (img) => {
-  const gi = img.closest("[data-gi]"); if (gi && S.gal) { const r = S.gal.rs[+gi.dataset.gi]; return r ? loadDetail(r).then((x) => (Array.isArray(x.photos) ? x.photos.map((p) => ({ ...p, url: "../actuators/" + p.src })) : null)) : null; }
+  const gi = img.closest("[data-gi]"); if (gi && S.gal) { const r = S.gal.rs[+gi.dataset.gi]; return r ? loadDetail(r).then((x) => (Array.isArray(x.photos) ? x.photos.map((p) => ({ ...p, url: photoURL("../actuators/", p.src) })) : null)) : null; }
   const row = img.closest("tr[data-id], [data-rid]"), rel = img.closest("[data-mid]");
   const rid = row && (row.dataset.id || row.dataset.rid), r = row ? byId(rid) || S.M.find((m) => m.id === rid) : rel && rel.dataset.mid ? S.M.find((m) => m.id === rel.dataset.mid) : img.closest(".hero") ? S.sel : null;
-  return r ? loadDetail(r).then((x) => (Array.isArray(x.photos) ? x.photos.map((p) => ({ ...p, url: "../actuators/" + p.src })) : null)) : null;
+  return r ? loadDetail(r).then((x) => (Array.isArray(x.photos) ? x.photos.map((p) => ({ ...p, url: photoURL("../actuators/", p.src) })) : null)) : null;
 };
 const motorsForBuild = () => S.M.filter((m) => MF.Km[2](m) || m.T_peak_Nm).sort((a, b) => (a.vendor + a.name).localeCompare(b.vendor + b.name));
 function linkHTML() {

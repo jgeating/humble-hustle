@@ -168,7 +168,7 @@ def copy_viewer(explorer_dir, files=VIEWER):
 
 
 SHARD = 128
-PHOTO_MB = 350   # all <lib>/photos together (site manager 2026-12-23: GitHub Pages caps the whole site at 1 GB)
+PHOTO_MB = 350   # all <lib>/photos still on the site, not at photos.humblehustle.dev (site manager 2026-12-23: GitHub Pages caps the whole site at 1 GB)
 TABLE_FLAGS = ("implausible", "conflict", "basis", "check")  # the flags the explorer table shows; the rest wait in the shards
 
 
@@ -211,10 +211,14 @@ def split_detail(expl, name, rows, detail):
 def attach_photos(lib_dir, *row_lists):
     """data/photos.json (common/tools/photos.py): every product picture the record's own pages declare, full size."""
     libs = os.path.dirname(os.path.abspath(lib_dir))
-    fs = [os.path.join(dp, f) for dp in glob.glob(os.path.join(libs, "*", "photos")) for f in os.listdir(dp)]
+    fs = []
+    for dp in glob.glob(os.path.join(libs, "*", "photos")):   # photos at photos.humblehustle.dev take no room on the site
+        lst = os.path.join(os.path.dirname(dp), "photos_hosted.txt")
+        away = set(open(lst).read().split()) if os.path.exists(lst) else set()
+        fs += [os.path.join(dp, f) for f in os.listdir(dp) if f not in away]
     mb = sum(os.path.getsize(f) for f in fs) / 1e6
-    print(f"photos: {len(fs)} files, {mb:.0f} MB across the libraries (budget {PHOTO_MB} MB)")
-    assert mb <= PHOTO_MB, "photos over the site budget: keep fewer per record (common/tools/photos.py KEEP)"
+    print(f"photos: {len(fs)} files, {mb:.0f} MB on the site itself (budget {PHOTO_MB} MB)")
+    assert mb <= PHOTO_MB, "photos over the site budget: move them off the site (common/tools/photos_host.py <lib>)"
     p = os.path.join(lib_dir, "data", "photos.json")
     nf = os.path.join(lib_dir, "photo_notes.json")   # {"<record id> <file>": "the model printed on it"}: a sibling's picture says so
     notes = json.load(open(nf, encoding="utf-8")) if os.path.exists(nf) else {}

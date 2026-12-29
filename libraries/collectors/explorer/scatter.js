@@ -189,7 +189,7 @@ function _open(r) {
 // a picture clicked anywhere (strip card, gallery card, detail): its record's full-size photos if it has any (mobile.js opens them)
 window.picsFor = (img) => {
   const h = img.closest("[data-r]"), r = h ? S.rows[+h.dataset.r] : img.closest("#side, #sidec") ? S.sel : img.closest("#gdlg") ? $("gdlg")._r : null;
-  return r ? _full(r).then((x) => (Array.isArray(x.photos) ? x.photos.map((p) => ({ ...p, url: "../" + p.src })) : null)) : null;
+  return r ? _full(r).then((x) => (Array.isArray(x.photos) ? x.photos.map((p) => ({ ...p, url: photoURL("../", p.src) })) : null)) : null;
 };
 
 // what select.js needs to know about this page

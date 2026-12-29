@@ -114,11 +114,12 @@ window.progressHTML = (r) => {
 // ---------- a record's photos: r.photos = [{src, w, h, credit, page}], best first (owner 2026-12-16) ----------
 // photosHTML(r, base): the first photo large, the others small beside it; any of them opens a large view over the
 // page (arrows or swipe for the next, Esc or a click outside to close). base: the library folder seen from the page.
+window.photoURL = (base, src) => (/^https:/.test(src) ? src : base + src); // most photos live at photos.humblehustle.dev: the site build writes their full address
 window.photosHTML = (r, base) => {
   const P = r && r.photos; if (!Array.isArray(P) || !P.length) return "";
   const e = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  window._phs = window._phs || {}; const key = String(r.id ?? r._i); window._phs[key] = P.map((p) => ({ ...p, url: base + p.src }));
-  const one = (p, i) => `<button type="button" class="phb${i ? " phs" : ""}" data-ph="${e(key)}" data-n="${i}" title="Open the photo large"><img src="${e(base + p.src)}" alt="" loading="lazy"${p.w && p.h ? ` width="${p.w}" height="${p.h}"` : ""}></button>`;
+  window._phs = window._phs || {}; const key = String(r.id ?? r._i); window._phs[key] = P.map((p) => ({ ...p, url: photoURL(base, p.src) }));
+  const one = (p, i) => `<button type="button" class="phb${i ? " phs" : ""}" data-ph="${e(key)}" data-n="${i}" title="Open the photo large"><img src="${e(photoURL(base, p.src))}" alt="" loading="lazy"${p.w && p.h ? ` width="${p.w}" height="${p.h}"` : ""}></button>`;
   return `<div class="photos">${one(P[0], 0)}${P.length > 1 ? `<div class="phrow">${P.slice(1).map((p, i) => one(p, i + 1)).join("")}</div>` : ""}</div>`;
 };
 (() => {
