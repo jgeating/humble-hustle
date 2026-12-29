@@ -73,7 +73,7 @@ const ALL: Section[] = [
         { slug: '', title: 'Overview', md: 'mocap' } ] },
       { slug: 'knob', title: 'Knob', blurb: 'A lamp dimmer meant to turn like the focus ring on an old camera lens.', tabs: [
         { slug: '', title: 'Overview', md: 'knob' } ] },
-      { slug: 'mr1', title: 'MR-1 upgrade', blurb: 'A Langmuir MR-1 desktop mill gets servos, a new controller and a tool changer.', tabs: [
+      { slug: 'mr1', title: 'MR-1 upgrade', blurb: 'A Langmuir MR-1 metal-cutting mill gets servos, a new controller and a tool changer.', tabs: [
         { slug: '', title: 'Overview', md: 'mr1' },
         { slug: '3d', title: '3D', tool: '/projects/mill/models.json' } ] },
       { slug: 'robot-arm', title: 'Robot arm', blurb: 'A seven-joint arm, designed by Josh with a team of AI agents: the story so far.', tabs: [

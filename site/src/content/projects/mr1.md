@@ -39,7 +39,7 @@ A RapidChange turret holds twelve tools on a disc. The spindle always goes to th
 
 It sits behind the table, so the work area stays almost clear.
 
-<img src="/projects/mill/turret-top.webp" alt="Top view of the mill: the turret sits behind the table, with one pocket inside the area the spindle can reach." width="1300" height="920" loading="lazy">
+<img src="/projects/mill/turret-top.webp" alt="Top view of the mill: the turret sits behind the table and hangs 41 mm over its back edge. An arrow marks the pick-up pocket at its front." width="1300" height="920" loading="lazy">
 
 *From above, to scale. The turret’s size is estimated.*
 
@@ -65,7 +65,7 @@ It sits behind the table, so the work area stays almost clear.
 
 <img src="/projects/mill/cabinet-open.webp" alt="The open cabinet: four servo drives in a row, power parts on the right, and wires running in slotted ducts." width="1600" height="1500" loading="lazy">
 
-*Four servo drives on top, the controller below, and every wire in a duct. Computer rendering.*
+*Four servo drives on top, the controller below, power parts on the right, and most wires in ducts. Computer rendering.*
 
 </div>
 <div>
