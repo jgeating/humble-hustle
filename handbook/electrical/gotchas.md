@@ -1,10 +1,11 @@
 ---
 owner: electrical
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-29
 sources:
   - project lessons 2026-11-28 to 2026-12-10
   - moteus public firmware source, read 2026-11-28
+  - python-can 4.6.1 source, read 2026-12-16
 ---
 
 # Electrical: gotchas
@@ -44,3 +45,9 @@ Traps and their workaround. Delete an entry once the trap is gone.
 **Symptom:** a velocity-ripple or current test looks clean at 300 / 3000 / 6000 rpm and noisy elsewhere.
 **Cause:** at those speeds a whole number of PWM periods fits one electrical period, so the sampled duty repeats.
 **Workaround:** test at off-round speeds (for example 2870 rpm).
+
+## A CAN FD adapter that only does classic CAN from Python
+
+**Symptom:** a USB adapter is sold as CAN FD, but FD frames cannot be sent from python-can.
+**Cause:** python-can's `gs_usb` backend (candleLight firmware) is classic CAN only, on every operating system (read in the 4.6.1 source; not tried on hardware).
+**Workaround:** on a Mac, use an adapter with slcan FD firmware, which gives 2 or 5 Mbit/s data and is fine for bring-up. Run the full-rate loop on Linux through SocketCAN. Check the drive maker's own setup tool too: ours lists only classic adapters.
