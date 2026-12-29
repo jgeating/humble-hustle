@@ -1,7 +1,7 @@
 ---
-owner: structures
+owner: cad-architect
 status: draft
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-29
 sources:
   - owner, 2026-12-24: topology optimisation is its own area; 2026-12-25: a part that looks bad is not done
   - our own shoulder-bracket runs, 2026-12-18 to 2026-12-21
@@ -41,6 +41,10 @@ Letting a solver decide where the metal goes. **The result is a concept.** It is
 ## Traps
 
 - **Struts can be a mesh artefact.** The stiffest shapes are thin closed walls. Struts appear when the voxels are too coarse to form a wall. If it draws struts, try a closed wall in the same space. Thin walls buckle sooner, so check that too.
+- **Big flat sheets: try plain thinner sheet with stiffeners first.** The optimiser does not see buckling. On one panel its struts buckled at 0.8 to 1.5 times the load, while 1.0 mm sheet with riveted stiffeners was 18 % lighter than the 1.6 mm it replaced and held 1.65 times (simulated, one case, 2026-12-27; the mesh had not settled).
+- **Folded sheet: one density map per wall, constant through the thickness,** and nothing within about 10 mm of a bend. One bracket lost 12 % of its mass; its second load's safety factor fell from 3.6 to 3.2 (simulated, 2026-12-27).
+- **Adding up raw energy lets the biggest load win.** Peak cases carried 58 times the energy of the everyday case, so the everyday one was ignored (2026-12-19). Divide each case by its own reference first, then test every result on all the cases.
+- **Blocks that share corners are welded.** Unbolted faces then pull on each other, and a screw thinner than a block falls apart. Leave a gap outside each bolt's clamp cone; draw the screw at least 1.15 blocks in radius and lower its modulus to keep its real stiffness.
 - **A mass target of the wrong size** gives a tidy shape that answers nothing. Run three or four masses and plot stiffness against mass.
 - **Checking the redrawn part only on the optimiser's own blocks** hides its errors.
 - **Cutter radius, holder and vise** are not in our optimiser. Run [`draw_check.py`](../../cad/dfm/tools/draw_check.py) on the redrawn part.
