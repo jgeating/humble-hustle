@@ -16,7 +16,7 @@ body{background:var(--bg);color:var(--ink);font:13px/1.45 system-ui,-apple-syste
 a{color:var(--accent)}
 button,input,select,textarea{font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--rule);border-radius:7px}
 button{cursor:pointer;padding:4px 9px;min-height:30px}
-button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);color:light-dark(#fff,#0f1a18);border-color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:10px 14px}
 header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
@@ -34,12 +34,12 @@ main.noside{grid-template-columns:var(--wf) 10px minmax(280px,1fr) 10px 46px}mai
 .navl{color:var(--mute);font-size:12px;margin-right:-8px}
 .card{background:var(--panel);border-radius:14px;box-shadow:var(--shadow);min-height:0;overflow:auto}
 #filt{padding:10px 12px;display:flex;flex-direction:column;gap:6px}#filt>*{flex:none}
-#filt details{border-top:1px solid var(--rule);padding:2px 0}#filt summary{cursor:pointer;font-weight:600;padding:6px 0;list-style:none;display:flex;align-items:center;gap:6px}#filt summary::-webkit-details-marker{display:none}#filt summary::before{content:'›';color:var(--mute);display:inline-block;width:10px;transition:transform .12s}#filt details[open]>summary::before{transform:rotate(90deg)}#filt summary em{font-style:normal;font-size:11px;font-weight:600;color:#fff;background:var(--accent);border-radius:9px;padding:0 7px;margin-left:auto}#filt summary em:empty{display:none}#filt details>div,#filt details>select,#filt details>label{margin-bottom:6px}
+#filt details{border-top:1px solid var(--rule);padding:2px 0}#filt summary{cursor:pointer;font-weight:600;padding:6px 0;list-style:none;display:flex;align-items:center;gap:6px}#filt summary::-webkit-details-marker{display:none}#filt summary::before{content:'›';color:var(--mute);display:inline-block;width:10px;transition:transform .12s}#filt details[open]>summary::before{transform:rotate(90deg)}#filt summary em{font-style:normal;font-size:11px;font-weight:600;color:light-dark(#fff,#0f1a18);background:var(--accent);border-radius:9px;padding:0 7px;margin-left:auto}#filt summary em:empty{display:none}#filt details>div,#filt details>select,#filt details>label{margin-bottom:6px}
 #filt details.tn{border:0;padding:0}#filt details.tn>summary{font-weight:400;padding:2px 0;display:grid;grid-template-columns:10px 16px 1fr auto;gap:5px}#filt details.tn>summary span:last-child,.tl span:last-child{color:var(--mute);font-size:12px}#filt details.tn>.tk{margin:0 0 0 15px}.tl{display:grid;grid-template-columns:16px 1fr auto;gap:5px;align-items:center;padding:2px 0 2px 15px}#cats>details.tn>summary span:nth-of-type(1){font-weight:600}
 #filt input[type=search],#filt select{width:100%;padding:6px;min-height:32px;font-size:14px}
 .pre{display:flex;flex-direction:column;gap:3px}.pre button{text-align:left;display:flex;justify-content:space-between;gap:8px}.pre button span:last-child{opacity:.7;font-size:12px}
 .blurb{font-size:14px;line-height:1.45;margin:6px 0 8px!important}
-.tg.t-robot_shop{background:#e8a33d;color:#121816}.tg.t-maker{background:var(--accent);color:#fff}.tg.t-marketplace{background:var(--ink);color:var(--panel)}.tg.t-supplier{background:light-dark(#2e6f8e,#6fb3d2);color:#fff}
+.tg.t-robot_shop{background:#e8a33d;color:#121816}.tg.t-maker{background:var(--accent);color:light-dark(#fff,#0f1a18)}.tg.t-marketplace{background:var(--ink);color:var(--panel)}.tg.t-supplier{background:light-dark(#2e6f8e,#6fb3d2);color:light-dark(#fff,#0f1a18)}
 .b2{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;border:1px solid var(--rule)}.b2-B2C{color:light-dark(#0e7c74,#3cc2b4);border-color:currentColor}.b2-B2B{color:light-dark(#7a4bb5,#b493e6);border-color:currentColor}.b2-both{color:var(--ink);border-color:var(--mute)}
 #ctx{position:fixed;z-index:20;min-width:200px;max-height:80vh;overflow:auto;background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow),0 10px 30px rgb(0 0 0/.18);padding:5px;display:flex;flex-direction:column}#ctx b{font-size:11px;text-transform:uppercase;color:var(--mute);padding:5px 8px 3px}#ctx button,#ctx a{border:0;background:none;text-align:left;padding:5px 8px;min-height:28px;border-radius:6px;color:var(--ink);text-decoration:none;font:inherit}#ctx button:hover,#ctx a:hover{background:var(--soft)}#ctx button:disabled{opacity:.4}#ctx hr{border:0;border-top:1px solid var(--rule);margin:4px 0;width:100%}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
@@ -56,7 +56,7 @@ td{padding:4px 6px;border-bottom:1px solid var(--rule);vertical-align:top;white-
 tr.row{cursor:pointer}tr.row:hover td{background:var(--soft)}tr.sel td{background:var(--soft);box-shadow:inset 0 0 0 0 transparent}tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 td.n{text-align:right;font-weight:600}
 .tg{display:inline-block;font-size:11px;font-weight:600;border-radius:5px;padding:0 5px;margin-right:3px;background:var(--soft);color:var(--mute)}
-.tg.mk{background:var(--accent);color:#fff}.tg.rr{background:#e8a33d;color:#121816}.tg.mp{background:var(--ink);color:var(--panel)}
+.tg.mk{background:var(--accent);color:light-dark(#fff,#0f1a18)}.tg.rr{background:#e8a33d;color:#121816}.tg.mp{background:var(--ink);color:var(--panel)}
 .fl{color:var(--warn);font-size:11px;font-weight:600}
 .star{border:0;background:none;min-height:0;padding:0 2px;color:var(--mute);font-size:14px}.star[aria-pressed=true]{background:none;color:var(--accent)}
 #more{margin:6px 10px}
@@ -83,7 +83,7 @@ svg.map{cursor:grab;touch-action:none;user-select:none}svg.map path{fill:var(--p
 svg.map text{font-size:4.2px;fill:var(--ink);pointer-events:none;text-anchor:middle}
 @media(max-width:1020px){html,body{height:auto}.app{height:auto}main,main.nofilt,main.noside,main.nofilt.noside{grid-template-columns:minmax(0,1fr);gap:10px}.hz{display:none}main.nofilt #filt{padding:8px 12px}main.nofilt #q{display:block}#mid{max-height:70vh}.card{overflow:visible}#mid.card,.tw{overflow:auto}}
 
-.tg.k-job_shop{background:var(--accent);color:#fff}.tg.k-network{background:#e8a33d;color:#121816}.tg.k-network_partner{background:light-dark(#f3d9a8,#5a4520);color:var(--ink)}.tg.k-finisher{background:light-dark(#2e6f8e,#6fb3d2);color:#fff}.tg.k-lead,.tg.k-captive_proto,.tg.k-closed,.tg.k-not_shop{background:var(--soft);color:var(--mute)}
+.tg.k-job_shop{background:var(--accent);color:light-dark(#fff,#0f1a18)}.tg.k-network{background:#e8a33d;color:#121816}.tg.k-network_partner{background:light-dark(#f3d9a8,#5a4520);color:var(--ink)}.tg.k-finisher{background:light-dark(#2e6f8e,#6fb3d2);color:light-dark(#fff,#0f1a18)}.tg.k-lead,.tg.k-captive_proto,.tg.k-closed,.tg.k-not_shop{background:var(--soft);color:var(--mute)}
 .fitin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}.fitin input{width:100%;padding:5px;min-height:32px;font-size:14px}
 .mt{width:100%;font-size:12px}.mt td,.mt th{position:static;white-space:normal;max-width:none;padding:3px 4px;cursor:default}.mt th{font-size:10px}
 svg.map path.st{fill:var(--panel);stroke:var(--mute);stroke-width:1.1px;cursor:default}svg.map path.st.o{fill:var(--soft)}svg.map path.tw{fill:none;stroke:var(--rule);stroke-width:.5px;cursor:default}
@@ -95,23 +95,28 @@ svg.map text.tn{fill:var(--mute);font-weight:600}
 .why{display:grid;grid-template-columns:34px 1fr;gap:1px 6px;font-size:12px}.why b{text-align:right}
 .ptag{display:inline-block;font-size:11px;border-radius:5px;padding:0 5px;margin:0 3px 3px 0;background:var(--soft)}
 @media(max-width:760px){td{max-width:150px}#views{order:1;flex-basis:100%}#views a{flex:1;text-align:center}.mm td.wide{white-space:normal;max-width:none;min-width:140px}.mm th{white-space:normal}.mm td.pr{white-space:nowrap;max-width:none}}.mt{table-layout:auto}.mt td{overflow-wrap:anywhere}.mt td:last-child{white-space:nowrap}nav a.on{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}body:not(.mm) .mo,.mm .so{display:none}.gh{font-size:11px;font-weight:600;color:var(--mute);margin:7px 0 2px}.scr{max-height:260px;overflow:auto}.big{font-size:19px;font-weight:700}.big .tg{vertical-align:3px}
-.tg.q-good{background:var(--accent);color:#fff}.tg.q-fair{background:light-dark(#d5ebe7,#1f4a44);color:var(--ink)}td.wide{max-width:215px}td.tight{max-width:145px}.mm .fitting td.wide{max-width:215px!important;white-space:nowrap}.pane button[data-shop]{margin:0 2px 4px 0}
+.tg.q-good{background:var(--accent);color:light-dark(#fff,#0f1a18)}.tg.q-fair{background:light-dark(#d5ebe7,#1f4a44);color:var(--ink)}td.wide{max-width:215px}td.tight{max-width:145px}.mm .fitting td.wide{max-width:215px!important;white-space:nowrap}.pane button[data-shop]{margin:0 2px 4px 0}
 .fq{width:100%;padding:6px;min-height:32px;font-size:14px;margin-bottom:4px}.mphoto{display:block;max-width:100%;max-height:200px;object-fit:contain;background:#fff;border-radius:8px;margin:6px 0}.mthumb{width:44px;height:34px;object-fit:contain;background:#fff;border-radius:4px;vertical-align:middle;margin-right:6px}td.ph{width:52px;padding:2px 4px}.tg.k-digital_factory{background:#6a3fa8;color:#fff}
 .chip{flex-shrink:0;min-height:26px;padding:2px 9px;border-radius:13px;background:color-mix(in srgb,var(--accent) 18%,var(--panel));border-color:var(--accent);font-size:12px;white-space:nowrap}
 #filt input[type=checkbox]{width:14px;height:14px;margin:0}#procs details.tn>summary{grid-template-columns:16px minmax(0,1fr) auto 10px;gap:5px;justify-items:start}#procs details.tn>summary::before{order:9}#procs details.tn>summary>span:first-of-type{font-weight:600}#procs details.tn>.tk{margin:0}#procs details.tn>.tk label.ck>span:first-of-type{padding-left:14px}td.ph .mthumb{width:30px;height:22px;margin:0}td.ph{padding-top:1px;padding-bottom:1px}
+/* search mode, picking and comparing (select.js): the switch sits beside the fold button, the search box or the results below it */
+.ftop{flex-wrap:wrap}#slm{flex:1 1 0}.ftop #q{flex:1 1 100%}main.nofilt #slm{display:none}#filt.srch>*:not(.ftop):not(#slbox),#filt.srch #q{display:none}#slbox{display:flex;flex-direction:column;gap:6px}
+#right:has(>.sl-bar:not([hidden])){grid-template-rows:auto auto minmax(0,1fr)}#right>.sl-bar{margin:8px 10px 0}.sl-w th{font-size:13px;user-select:auto}@media(max-width:1020px){main.nofilt #slm{display:block}}
+svg.map circle.dm{opacity:.22}svg.map circle.pk{stroke:var(--ink);stroke-width:2.5px;fill-opacity:1}body.mm #slm{display:none}
 </style>
 </head>
 <body>
 <div class="app">
 <header>
-<h1>Manufacturing <span>Vendors</span></h1>
+<h1>Manufacturing</h1>
 <nav id="views" aria-label="Views"><a href="#shops" data-view="shops">Shops</a><a href="#machines" data-view="machines">Machines</a></nav>
 <span class="navl">Leave for:</span><nav aria-label="Other pages (opens them, does not filter this table)"><a href="https://humblehustle.dev/libraries/components/">Component vendors ↗</a></nav>
 <span id="stamp"></span>
 </header>
 <main id="main">
 <aside class="card" id="filt">
-<div class="ftop"><button id="ftog" aria-expanded="true" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button><input id="q" type="search" placeholder="Search name, town, machine make or model" aria-label="Search"></div>
+<div class="ftop"><button id="ftog" aria-expanded="true" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button><div id="slm"></div><input id="q" type="search" placeholder="Search name, town, machine make or model" aria-label="Search"></div>
+<div id="slbox" hidden></div>
 <details class="mo"><summary>Machine type <em id="b-mt"></em></summary><label class="ck"><input type="checkbox" id="ax5"><span>5 axes only</span><span id="n5"></span></label><div id="mtypes"></div></details>
 <details class="mo"><summary>Maker <em id="b-mk"></em></summary><input type="search" id="mkq" class="fq" placeholder="Find a maker" aria-label="Find a maker"><div id="makers" class="scr"></div></details>
 <details class="mo"><summary>Price estimate <em id="b-pr"></em></summary><label class="ck" style="grid-template-columns:auto 1fr auto"><span>Up to</span><input id="pmax" type="range" min="0" max="10" step="1" value="10" aria-label="Highest price estimate"><span id="pmv">any</span></label></details>
@@ -143,6 +148,8 @@ svg.map text.tn{fill:var(--mute);font-weight:600}
 <div id="ctx" role="menu" hidden></div>
 </div>
 <script src="role.js"></script>
+<script src="share.js"></script>
+<script src="select.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -153,13 +160,14 @@ const KINDS=[['job_shop','Job shops'],['digital_factory','Digital factories (own
 const KN=Object.fromEntries(KINDS),TAG={job_shop:'Job shop',digital_factory:'Digital factory',network:'Online network',network_partner:'Network partner',finisher:'Finisher',captive_proto:'Prototype lab',lead:'Lead',closed:'Closed',not_shop:'Not a shop'};
 const MLS=[['full','Full list published'],['partial','Some machines'],['none_public','None public'],['not_checked','Not checked']];
 const F0=()=>({q:'',kind:'',from:'',maxkm:150,part:[0,0,0],procs:[],inds:[],mls:[],certs:[],mt:[],mk:[],ax5:false,pmax:10});
+const FIND=window.SEL||null,find=()=>!!FIND&&FIND.on&&mode==='shops',free=()=>find()&&FIND.free; // search is for the shops; the machines view keeps its filters
 let D,S=[],V=[],B=null,F=F0(),sort={k:'role',d:1},shown=PAGE,sel='',pane='num',ui={},keep={},PN={},IN={},TOWN={};
 try{ui=JSON.parse(localStorage.getItem(UK)||'{}')}catch(e){}
 try{keep=JSON.parse(localStorage.getItem(KEEP)||'{}')}catch(e){}
 const saveUi=()=>{try{localStorage.setItem(UK,JSON.stringify(ui))}catch(e){}};
 if(ui.F)F=Object.assign(F0(),ui.F);if(ui.sort&&(ui.byrole||ui.sort.k!=='fit'))sort=ui.sort;if(ui.pane)pane=ui.pane;
 const km=(a,b)=>{const r=Math.PI/180,h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 2*6371*Math.asin(Math.sqrt(h))};
-const origin=()=>TOWN[F.from]||[D.meta.home.lat,D.meta.home.lon];
+const origin=()=>(Object.hasOwn(TOWN,F.from)&&TOWN[F.from])||[D.meta.home.lat,D.meta.home.lon];
 const dist=s=>s.lat==null?null:Math.round(km(origin(),[s.lat,s.lon]));
 const kmf=s=>s.kind==='network'?null:dist(s);
 const fits=s=>{const p=F.part.filter(x=>x>0).sort((a,b)=>b-a);if(!p.length)return true;while(p.length<3)p.push(0);return s.machines.some(m=>m.travel_mm&&m.travel_mm.length===3&&['cnc_mill_3ax','cnc_mill_4ax','cnc_mill_5ax','cnc_router','mill_turn'].includes(m.type)&&(t=>t[0]>=p[0]&&t[1]>=p[1]&&t[2]>=p[2])([...m.travel_mm].sort((a,b)=>b-a)))};
@@ -170,10 +178,11 @@ let mode='shops',M=null,MV=[],SI={},TN={},msel=null,msort={k:'price',d:-1};
 const PSTEP=[0,10e3,25e3,50e3,100e3,150e3,250e3,400e3,600e3,1e6,Infinity];
 const usd=v=>v>=1e6?'$'+(Math.round(v/1e5)/10).toFixed(v<1e7?1:0).replace(/\.0$/,'')+'M':v>=1000?'$'+Math.round(v/1000)+'k':'$'+Math.round(v);
 const rng=m=>m.price_low_usd==null?'':usd(m.price_low_usd)===usd(m.price_high_usd)?usd(m.price_low_usd):usd(m.price_low_usd)+'–'+usd(m.price_high_usd);
-// two kinds of price: the maker's published list price for that model, else the normal range for the machine's type
+// the maker's published list price for that model, else what dealers asked for used ones of it, else an estimate for it,
+// else the normal range for the machine's type
 let TP={}; // kind -> {low, high, state, src}: only kinds with a source, so every price on the page can be checked
-const est=(basis,kind,lo,hi)=>basis==='list price'?{lo,hi,b:'list'}:basis==='model estimate'?{lo,hi,b:'model'}:basis==='none'?null:TP[kind]?{lo:TP[kind].low,hi:TP[kind].high,b:TP[kind].state==='used'?'used':'type',src:TP[kind].src}:null;
-const BASIS={list:'From list price',model:'Estimate for this model, new',type:'Typical for its type, new',used:'Typical for its type, used'};
+const est=(basis,kind,lo,hi)=>basis==='list price'?{lo,hi,b:'list'}:basis==='model estimate'?{lo,hi,b:'model'}:basis==='used, this model'?{lo,hi,b:'mused'}:basis==='new, this model'?{lo,hi,b:'mnew'}:basis==='none'?null:TP[kind]?{lo:TP[kind].low,hi:TP[kind].high,b:TP[kind].state==='used'?'used':'type',src:TP[kind].src}:null;
+const BASIS={list:'From list price',mnew:'A dealer\'s price for this model, new',model:'Estimate for this model, new',mused:'Asked for this model, used',type:'Typical for its type, new',used:'Typical for its type, used'};
 const mid=m=>((m.price_low_usd||0)+(m.price_high_usd||0))/2,mname=m=>m.model?[m.maker,m.model].filter(Boolean).join(' '):m.maker?m.maker+' '+TN[m.type].toLowerCase():TN[m.type];
 const MCOL={
  photo:['Photo',m=>TH[mkey(m)]?0:1,m=>pic(m,'mthumb',''),'ph'],
@@ -181,11 +190,11 @@ const MCOL={
  price:['Price est., each',m=>mid(m),m=>rng(m)?`<b>${esc(rng(m))}</b>`:'<span class="mute">not known</span>','pr'],
  type:['Type',m=>TN[m.type]||m.type,m=>esc(TN[m.type]||m.type),'tight'],
  shop:['Shop',m=>SI[m.shop_id].name.toLowerCase(),m=>esc(SI[m.shop_id].name),'tight'],
- km:['km',m=>kmf(SI[m.shop_id])??1e9,m=>kmf(SI[m.shop_id])??'','n'],
+ km:['km',m=>kmf(SI[m.shop_id])??1e9,m=>kmf(SI[m.shop_id])?.toLocaleString('en-US')??'','n'],
  n:['Qty',m=>-(m.count||1),m=>m.count||'1+','n'],
  axes:['Axes',m=>-(m.axes||0),m=>m.axes||'','n'],
  travel:['Travel mm',m=>-((m.x_mm||0)*(m.y_mm||1)*(m.z_mm||1)),m=>esc([m.x_mm,m.y_mm,m.z_mm].filter(x=>x!=null).map(Math.round).join('×')),'mute'],
- basis:['Based on',m=>Object.keys(BASIS).indexOf(m.price_basis),m=>rng(m)?`<span class="tg q-${m.price_basis==='list'?'good':m.price_basis==='model'?'fair':'rough'}">${esc(BASIS[m.price_basis]||'')}</span>`:'','']};
+ basis:['Based on',m=>Object.keys(BASIS).indexOf(m.price_basis),m=>rng(m)?`<span class="tg q-${m.price_basis==='list'||m.price_basis==='mnew'?'good':m.price_basis==='model'?'fair':'rough'}">${esc(BASIS[m.price_basis]||'')}</span>`:'','']};
 const holds=(m,p)=>{if(!p.length)return true;const t=[m.x_mm,m.y_mm,m.z_mm];if(t.some(x=>x==null))return false;t.sort((a,b)=>b-a);return p.every((x,i)=>t[i]>=x)};
 function mpass(m,skip){
  if(F.q){const t=(mname(m)+' '+m.also+' '+TN[m.type]+' '+SI[m.shop_id].name).toLowerCase();if(!F.q.toLowerCase().split(/\s+/).every(w=>t.includes(w)))return false}
@@ -214,33 +223,33 @@ let fitW=0;new ResizeObserver(([e])=>{const x=Math.round(e.contentRect.width);if
 function mtable(){
  const cols=ui.mcols.filter(c=>c[1]).map(c=>[c[0],MCOL[c[0]]]);cmenu();
  $('#head').innerHTML=cols.map(([k,c])=>`<th data-s="${k}" draggable="true" class="${msort.k===k?'on':''}">${esc(c[0])}${msort.k===k?(msort.d>0?' ▾':' ▴'):''}</th>`).join('');
- $('#tb').innerHTML=MV.slice(0,shown).map(m=>`<tr class="row ${m===msel?'sel':''}" data-m="${m._i}">${cols.map(([,c])=>`<td class="${c[3]}">${c[2](m)}</td>`).join('')}</tr>`).join('')||'<tr><td>No machine matches.</td></tr>';
+ $('#tb').innerHTML=MV.slice(0,shown).map(m=>`<tr class="row ${m===msel?'sel':''}${FIND&&FIND.has(SI[m.shop_id])?' sl-pick':''}" data-m="${m._i}">${cols.map(([,c])=>`<td class="${c[3]}">${c[2](m)}</td>`).join('')}</tr>`).join('')||'<tr><td>No machine matches.</td></tr>';
  $('#more').hidden=MV.length<=shown;const n=MV.reduce((a,m)=>a+(m.count||1),0);
- $('#count').textContent=`${n.toLocaleString('en-US')} machines, ${new Set(MV.map(m=>m.shop_id)).size} shops`;$('#vname').textContent='Machines';chip();
+ $('#count').textContent=`${n.toLocaleString('en-US')} machines, ${new Set(MV.map(m=>m.shop_id)).size.toLocaleString('en-US')} shops`;$('#vname').textContent='Machines';chip();
  fitDrop=['travel','axes','photo','n','basis','km','type','shop'];fitKeep=k=>k===msort.k||ui.mcols.some(c=>c[0]===k&&c[1]===2);fitCols()}
 function machinePane(){
  const m=msel;if(!m)return'<p class="mute">Pick a machine in the table.</p>';
- const s=SI[m.shop_id],u=m.price_basis==='list'?(M.meta.price_srcs||{})[m.price_rule]:m.psrc,others=M.machines.filter(x=>x!==m&&x.model&&x.model===m.model&&x.maker===m.maker).slice(0,12);
+ const s=SI[m.shop_id],u=m.price_basis==='list'||m.price_basis==='mused'||m.price_basis==='mnew'?(M.meta.price_srcs||{})[m.price_rule]:m.psrc,others=M.machines.filter(x=>x!==m&&x.model&&x.model===m.model&&x.maker===m.maker).slice(0,12);
  const ph=pic(m,'mphoto',mname(m)),c=MOD[mkey(m)]||{},tr=[m.x_mm,m.y_mm,m.z_mm].some(x=>x!=null)?[m.x_mm,m.y_mm,m.z_mm]:c.travel_mm||[];
  return `<h2>${esc(mname(m))}</h2><p><span class="tg">${esc(TN[m.type]||m.type)}</span>${m.count>1?` <span class="mute">${m.count} of them</span>`:''}</p>
- ${ph?ph+'<p class="mute" style="font-size:12px">Photo: the maker\'s own product picture of this model or its series.</p>':''}
- <dl class="kv">${[['Axes',m.axes||c.axes],['Travel',tr.filter(x=>x!=null).map(Math.round).join(' × ')+(tr.some(x=>x!=null)?' mm':'')],['Spindle',[c.spindle_rpm?c.spindle_rpm.toLocaleString('en-US')+' rpm':'',c.spindle_kw?c.spindle_kw+' kW':'',c.taper||''].filter(Boolean).join(', ')],['Tools',c.tools],['Table',c.table_mm&&c.table_mm[0]?c.table_mm.map(Math.round).join(' × ')+' mm':''],['Bar',c.bar_mm?c.bar_mm+' mm':''],['Swing',c.swing_mm?c.swing_mm+' mm':''],['Turning length',c.turn_len_mm?c.turn_len_mm+' mm':''],['Laser',c.laser_kw?c.laser_kw+' kW':''],['Sheet',c.sheet_mm&&c.sheet_mm[0]?c.sheet_mm.map(Math.round).join(' × ')+' mm':''],['Force',c.tonnage_t?c.tonnage_t+' t':''],['Control',c.control],['Made',c.status==='discontinued'?'discontinued'+(c.years?', '+c.years:''):c.years||''],['Year',m.year]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
+ ${ph?ph+'<p class="mute" style="font-size:12px">Photo: '+(c.photo_from==='dealer'?'a used one, from a dealer\'s listing.':c.photo_from==='index'?'this model or its series, from MachineToolIndex.':'the maker\'s own product picture of this model or its series.')+'</p>':''}
+ <dl class="kv">${[['Axes',m.axes||c.axes],['Travel',tr.filter(x=>x!=null).map(Math.round).join(' × ')+(tr.some(x=>x!=null)?' mm':'')],['Spindle',[c.spindle_rpm?c.spindle_rpm.toLocaleString('en-US')+' rpm':'',c.spindle_kw?c.spindle_kw+' kW':'',c.taper||''].filter(Boolean).join(', ')],['Tools',c.tools],['Table',c.table_mm&&c.table_mm[0]?c.table_mm.filter(Boolean).map(Math.round).join(' × ')+' mm':''],['Bar',c.bar_mm?c.bar_mm+' mm':''],['Swing',c.swing_mm?c.swing_mm+' mm':''],['Turning length',c.turn_len_mm?c.turn_len_mm+' mm':''],['Laser',c.laser_kw?c.laser_kw+' kW':''],['Sheet',c.sheet_mm&&c.sheet_mm[0]?c.sheet_mm.map(Math.round).join(' × ')+' mm':''],['Force',c.tonnage_t?c.tonnage_t+' t':''],['Control',c.control],['Made',c.status==='discontinued'?'discontinued'+(c.years?', '+c.years:''):c.years||''],['Year',m.year]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join('')}</dl>
  ${safe(c.model_page)||safe(c.spec_page)?`<p>${safe(c.model_page)?`<a href="${esc(c.model_page)}" target="_blank" rel="noopener">maker's page ↗</a>`:''} ${safe(c.spec_page)&&c.spec_page!==c.model_page?`<a href="${esc(c.spec_page)}" target="_blank" rel="noopener">specs ↗</a>`:''}</p>`:''}
- <h3>Estimated price, each</h3>${rng(m)?`<p class="big">${esc(rng(m))} <span class="tg q-${m.price_basis==='list'?'good':m.price_basis==='model'?'fair':'rough'}">${esc(BASIS[m.price_basis])}</span></p><p>${m.price_basis==='list'?esc(m.price_why):m.price_basis==='model'?'MachineToolIndex, a site that lists machine tools, puts a new one in this range. An older one is worth less.':m.price_basis==='used'?(TP[m.type].note||'What used machines of this type sell for.')+' This model was not priced on its own.':(TP[m.type].n?`Half of the ${TP[m.type].n} machines of this type that MachineToolIndex puts a price on fall in this range.`:TP[m.type].note||'What a new machine of this type costs.')+' This model was not priced on its own; an older one is worth less.'}${safe(u)?` <a href="${esc(u)}" target="_blank" rel="noopener">${m.price_basis==='type'||m.price_basis==='used'?'prices this rests on':'price source'} ↗</a>`:''}</p>`:'<p class="mute">No published price found.</p>'}
- <h3>At</h3><p><button data-shop="${esc(s.id)}">${esc(s.name)}</button> <span class="mute">${esc([s.city,s.region].filter(Boolean).join(', '))}${kmf(s)!=null?` · ${kmf(s)} km`:''}</span>${safe(m.source_url)?`<br><a href="${esc(m.source_url)}" target="_blank" rel="noopener">their machine list ↗</a>`:''}</p>
+ <h3>Estimated price, each</h3>${rng(m)?`<p class="big">${esc(rng(m))} <span class="tg q-${m.price_basis==='list'||m.price_basis==='mnew'?'good':m.price_basis==='model'?'fair':'rough'}">${esc(BASIS[m.price_basis])}</span></p><p>${m.price_basis==='list'?esc(m.price_why):m.price_basis==='mnew'?esc(m.price_why)+' An older one is worth less.':m.price_basis==='mused'?esc((m.price_why||'').replace(/\$([\d,]+)-\$\1(?![\d,])/,'$$$1')).replace(/(\$[\d,]+)-(\$)/,'$1–$2')+(/one machine/.test(m.price_why)?' That is one listing, so take it as rough.':''):m.price_basis==='model'?'MachineToolIndex, a site that lists machine tools, puts a new one in this range. An older one is worth less.':m.price_basis==='used'?(TP[m.type].note||'What used machines of this type sell for.')+' This model was not priced on its own.':(TP[m.type].n?`Half of the ${TP[m.type].n} machines of this type that MachineToolIndex puts a price on fall in this range.`:TP[m.type].note||'What a new machine of this type costs.')+' This model was not priced on its own; an older one is worth less.'}${safe(u)?` <a href="${esc(u)}" target="_blank" rel="noopener">${m.price_basis==='type'||m.price_basis==='used'?'prices this rests on':'price source'} ↗</a>`:''}</p>`:'<p class="mute">No published price found.</p>'}
+ <h3>At</h3><p><button data-shop="${esc(s.id)}">${esc(s.name)}</button> <span class="mute">${esc([s.city,s.region].filter(Boolean).join(', '))}${kmf(s)!=null?` · ${kmf(s).toLocaleString('en-US')} km`:''}</span>${safe(m.source_url)?`<br><a href="${esc(m.source_url)}" target="_blank" rel="noopener">their machine list ↗</a>`:''}</p>
  ${others.length?`<h3>Also at</h3><p>${others.map(x=>`<button data-shop="${esc(x.shop_id)}">${esc(SI[x.shop_id].name)}</button>`).join(' ')}</p>`:''}`}
 function machineNum(){
- const t={},k={};let lo=0,hi=0;for(const m of MV){const n=m.count||1;t[m.type]=(t[m.type]||0)+n;if(m.maker)k[m.maker]=(k[m.maker]||0)+n;lo+=n*(m.price_low_usd||0);hi+=n*(m.price_high_usd||0)}
+ const t={},k={};let lo=0,hi=0,nk=0;for(const m of MV){const n=m.count||1;t[m.type]=(t[m.type]||0)+n;if(m.maker)k[m.maker]=(k[m.maker]||0)+n;else nk+=n;lo+=n*(m.price_low_usd||0);hi+=n*(m.price_high_usd||0)}
  const top=(o,f,l)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,l).map(([a,b])=>[f(a),b]);
- return `<div class="kpis"><div><b>${MV.reduce((a,m)=>a+(m.count||1),0).toLocaleString('en-US')}</b><span>machines</span></div><div><b>${V.length}</b><span>shops</span></div><div><b>${usd(lo)}–${usd(hi)}</b><span>to buy those with a price</span></div></div><h3>Machine type</h3>${bars(top(t,x=>TN[x]||x,16))}<h3>Maker</h3>${bars(top(k,x=>x,16))}`}
+ return `<div class="kpis"><div><b>${MV.reduce((a,m)=>a+(m.count||1),0).toLocaleString('en-US')}</b><span>machines</span></div><div><b>${V.length.toLocaleString('en-US')}</b><span>shops</span></div><div><b>${usd(lo)}–${usd(hi)}</b><span>to buy those with a price</span></div></div><h3>Machine type</h3>${bars(top(t,x=>TN[x]||x,16))}<h3>Maker</h3>${bars([...top(k,x=>x,16),...(nk?[['Not stated',nk]]:[])])}`}
 // once both files are here: rows of known shops only, each with one of the two kinds of price
 function priced(){M.machines=M.machines.filter(m=>SI[m.shop_id]);for(const m of M.machines){const e=est(m.price_basis,m.type,m.price_low_usd,m.price_high_usd);m.price_low_usd=e?e.lo:null;m.price_high_usd=e?e.hi:null;m.price_basis=e?e.b:null;m.psrc=e&&(e.src||m.price_src)}const k=m=>m.maker+'|'+m.model,O={};for(const m of M.machines)if(m.model_stated)(O[k(m)]=O[k(m)]||new Set()).add(m.model_stated);for(const m of M.machines)m.also=m.model&&O[k(m)]?[...O[k(m)]].join(' '):''}
 function setMode(){
  mode=location.hash==='#machines'?'machines':'shops';const on=mode==='machines';document.body.classList.toggle('mm',on);
- for(const a of $$('#views a'))a.classList.toggle('on',a.dataset.view===mode);
+ for(const a of $$('#views a'))a.classList.toggle('on',a.dataset.view===mode);findUI();
  $('#tab1').textContent=on?'Machine':'Shop';$('#q').placeholder=on?'Search maker, model or type':'Search name, town or machine';
  if(on&&!M){$('#tb').innerHTML='<tr><td>Loading machines…</td></tr>';$('#head').innerHTML='';
-  fetch('data/machines.json').then(r=>r.json()).then(d=>{M=d;for(const t of d.meta.types)TN[t[0]]=t[1];d.machines.forEach((m,i)=>{m._i=i;if(/^not stated$/i.test(m.model||''))m.model=null});if(D){priced();update()}}).catch(()=>{$('#tb').innerHTML='<tr><td>Could not load the machine list.</td></tr>'});return}
+  fetch('data/machines.json').then(r=>r.json()).then(d=>{M=d;for(const t of d.meta.types)TN[t[0]]=t[1];d.machines.forEach((m,i)=>{m._i=i;m.price_why=d.meta.whys[m.price_why];if(/^not stated$/i.test(m.model||''))m.model=null});if(D){priced();update()}}).catch(()=>{$('#tb').innerHTML='<tr><td>Could not load the machine list.</td></tr>'});return}
  if(D)update()}
 addEventListener('hashchange',setMode);
 const mm=t=>t?t.map(x=>Math.round(x)).join('×'):'';
@@ -248,7 +257,7 @@ const COL={
  keep:['★',s=>keep[s.id]?0:1,s=>`<button class="star" data-k="${esc(s.id)}" aria-pressed="${!!keep[s.id]}" aria-label="Keep">★</button>`,'',1],
  name:['Shop',s=>s.name.toLowerCase(),s=>`<b>${esc(s.name)}</b>`,'',1],
  town:['Town',s=>(s.city||'').toLowerCase(),s=>esc([s.city,s.region].filter(Boolean).join(', ')),'',1],
- km:['km',s=>kmf(s)??1e9,s=>kmf(s)??'','n',1],
+ km:['km',s=>kmf(s)??1e9,s=>kmf(s)?.toLocaleString('en-US')??'','n',1],
  kind:['Kind',s=>s.kind,s=>`<span class="tg k-${esc(s.kind)}">${esc(TAG[s.kind]||s.kind)}</span>`,'',1],
  mach:['Machines',s=>-(s.n_machines||0),s=>s.n_machines||(s.machine_list_status==='none_public'?'–':''),'n',1],
  ax5:['5-ax',s=>-(s.n_5ax||0),s=>s.n_5ax||'','n',1],
@@ -269,7 +278,7 @@ const clist=()=>mode==='machines'?ui.mcols:ui.cols,cdef=()=>mode==='machines'?MC
 function cmenu(){const C=cdef();$('#cmenu').innerHTML=clist().map(([k,on],i)=>`<div><input type="checkbox" data-col="${k}" ${on?'checked':''} aria-label="Show ${esc(C[k][0])}"><span>${esc(C[k][0])}</span><button data-mv="${i}" data-dir="-1" aria-label="Move up">↑</button><button data-mv="${i}" data-dir="1" aria-label="Move down">↓</button></div>`).join('')+'<p>Drag a column header to move it. The table shows the columns that fit; tick one to bring it in.</p>'}
 
 function pass(s,skip){
- if(F.q&&mode==='shops'){const q=F.q.toLowerCase();if(![s.name,s.city,s.region,s.blurb,s.notes,s.industries_stated,(s.aka||[]).join(' '),...s.machines.map(m=>m.make+' '+m.model+' '+(m.model_stated||''))].join(' ').toLowerCase().includes(q))return false}
+ if(F.q&&mode==='shops'){const q=F.q.toLowerCase();if(![s.name,s.city,s.region,s.blurb,s.notes,s.industries_stated,(s.aka||[]).join(' '),...s.machines.map(m=>(m.make||'')+' '+(m.model||'')+' '+(m.model_stated||''))].join(' ').toLowerCase().includes(q))return false}
  if(skip!=='kind'&&F.kind&&s.kind!==F.kind)return false;
  if(skip!=='kind'&&!F.kind&&(s.kind==='closed'||s.kind==='not_shop'))return false;
  if(skip!=='dist'&&F.maxkm<150&&s.kind!=='network'){const d=dist(s);if(d==null||d>F.maxkm)return false}
@@ -311,10 +320,10 @@ const TIP={fit:'Fit (0-100): how well a shop suits robot parts for you. CNC mill
 function table(){
  const cols=ui.cols.filter(c=>c[1]).map(c=>c[0]);
  $('#head').innerHTML=cols.map(k=>`<th data-s="${k}" draggable="true" class="${sk()===k&&!byRole()?'on':''}"${TIP[k]?` title="${esc(TIP[k])}"`:''}>${esc(COL[k][0])}${sk()===k&&!byRole()?(sort.d>0?' ▾':' ▴'):''}</th>`).join('');
- $('#tb').innerHTML=V.slice(0,shown).map(s=>`<tr class="row ${s.id===sel?'sel':''}" data-id="${esc(s.id)}">${cols.map(k=>`<td class="${COL[k][3]}">${COL[k][2](s)}</td>`).join('')}</tr>`).join('');
+ $('#tb').innerHTML=V.slice(0,shown).map(s=>`<tr class="row ${s.id===sel?'sel':''}${FIND?FIND.cls(s):''}" data-id="${esc(s.id)}">${cols.map(k=>`<td class="${COL[k][3]}">${COL[k][2](s)}</td>`).join('')}</tr>`).join('');
  $('#more').hidden=V.length<=shown;
- $('#count').textContent=`${V.length} of ${NS()}${byRole()?' · '+ROLE.label.toLowerCase():''}`;chip();
- $('#vname').textContent=F.kind?KN[F.kind]:'All shops';
+ $('#count').textContent=`${n0(FIND&&FIND.only?V.length:found(V).length)} of ${n0(NS())}${FIND&&FIND.asked&&!FIND.only?' shops match':''}${byRole()?' · '+ROLE.label.toLowerCase():''}`;chip();
+ $('#vname').textContent=F.kind&&!free()?KN[F.kind]:'All shops';
  cmenu();
  fitDrop=['certs','inds','makes','big','town','ax5','value','fit','mach','km','kind'];fitKeep=k=>k===sk()||ui.cols.some(c=>c[0]===k&&(c[1]===2||!COL[k][4]));fitCols();
 }
@@ -322,22 +331,51 @@ function table(){
 // closed shops and non-shops are kept under their own kinds, outside All and outside the counts
 const NS=()=>S.filter(s=>s.kind!=='closed'&&s.kind!=='not_shop').length;
 const active=()=>{const a=F0();return Object.keys(a).some(k=>k!=='from'&&JSON.stringify(F[k])!==JSON.stringify(a[k]))};
-const chip=()=>{const b=$('#clr');if(b){const on=active();b.hidden=!on;if(on)b.textContent=F.q?`“${F.q.slice(0,18)}” ✕`:'Clear filters ✕'}};
+const chip=()=>{const b=$('#clr');if(b){const on=active()&&!free();b.hidden=!on;if(on)b.textContent=F.q?`“${F.q.slice(0,18)}” ✕`:'Clear filters ✕'}};
 function update(keepShown){
  ui.F=F;ui.sort=sort;ui.byrole=1;saveUi();
- if(mode==='machines'){if(!M)return;const ok=new Set(S.filter(s=>pass(s)).map(s=>s.id)),f=MCOL[msort.k][1];
+ if(mode==='machines'){if(!M)return;const ok=new Set(S.filter(s=>pass(s)&&(!FIND||FIND.pass(s))).map(s=>s.id)),f=MCOL[msort.k][1];
   MV=M.machines.filter(m=>ok.has(m.shop_id)&&mpass(m)).sort((a,b)=>{const x=f(a),y=f(b);return (x<y?-1:x>y?1:0)*msort.d||mid(b)-mid(a)});
   const have=new Set(MV.map(m=>m.shop_id));V=S.filter(s=>have.has(s.id));if(!keepShown)shown=PAGE;filters();mfilters(m=>ok.has(m.shop_id));mtable();right();return}
- V=S.filter(s=>pass(s));const f=COL[sk()][1],rk=byRole()?ROLEKEY[ROLE.now]:()=>0;
- V.sort((a,b)=>{const p=rk(b)-rk(a);if(p)return p;const x=f(a),y=f(b);return (x<y?-1:x>y?1:0)*sort.d||b.fit-a.fit});
+ V=S.filter(s=>(!FIND||FIND.pass(s))&&(free()?!skip(s)||FIND.has(s):pass(s)));const f=COL[sk()][1],rk=byRole()?ROLEKEY[ROLE.now]:()=>0;
+ V.sort((a,b)=>{const p=rk(b)-rk(a);if(p)return p;const x=f(a),y=f(b);return (x<y?-1:x>y?1:0)*sort.d||b.fit-a.fit});findFirst(V);
  if(!keepShown)shown=PAGE;filters();table();right();
 }
-function bars(rows,max,cls){max=max||Math.max(1,...rows.map(r=>r[1]));return rows.map(([l,n,attr])=>`<button class="hb" ${attr||''}><span title="${esc(l)}">${esc(l)}</span><i style="width:${(100*n/max).toFixed(1)}%"></i><span>${n}</span></button>`).join('')}
+// Filter | Search, picked rows and the compare table (select.js). Filter mode is this page as it was; search hides nothing and puts matches first.
+let unfolded=false;
+function findUI(){if(!FIND)return;const on=find();$('#slm').innerHTML=FIND.tabs();$('#slbox').innerHTML=on?FIND.pane():'';$('#slbox').hidden=!on;$('#filt').classList.toggle('srch',on);
+ const m=$('#main'),off=m.classList.contains('nofilt');if(on&&off){unfolded=true;m.classList.remove('nofilt')}else if(!on&&unfolded){unfolded=false;m.classList.add('nofilt')}$('#ftog').setAttribute('aria-expanded',!m.classList.contains('nofilt'));FIND.bind($('#filt'))}
+// matches first (a match in the name before one elsewhere while the reader's role sets the order), the rest after them, each in the usual order
+const findFirst=L=>{if(!FIND||!FIND.asked)return L;const k=new Map(L.map(v=>{const x=FIND.rank(v);return[v,byRole()||x===1?x:0]}));return L.sort((a,b)=>k.get(a)-k.get(b))};
+const found=L=>FIND&&FIND.asked?L.filter(v=>FIND.hit(v)):L; // what the charts, the map and the counts are about
+const n0=x=>x.toLocaleString('en-US');
+// The records are shops in both views. In the machines view the switch is off and a Shift-clicked machine picks its shop: Compare sets the shops
+// side by side, and "Show only these" lists only their machines.
+const skip=s=>(s.kind==='closed'||s.kind==='not_shop')&&s.kind!==F.kind; // search leaves them out, as All does
+const txt=(L,f=x=>x,n=99)=>{const a=(L||[]).map(f);return a.length?a.slice(0,n).join(', ')+(a.length>n?` +${a.length-n}`:''):null};
+const HOST={rows:()=>S,id:s=>s.id,name:s=>s.name,sub:s=>[[s.city,s.region].filter(Boolean).join(', '),TAG[s.kind]||s.kind].filter(Boolean).join(' · '),skip,noun:['shop','shops'],
+ text:s=>[s.name,...s.aka,s.city,s.region,s.website,s.blurb,s.notes,s.industries_stated,TAG[s.kind],...s.processes.map(p=>PN[p]||p),...s.industries.map(p=>IN[p]||p),...s.certs,...new Set(s.machines.map(m=>`${m.make||''} ${m.model||''} ${m.model_stated||''}`))].filter(Boolean).join(' '),
+ hint:'Type a name, a town, a process or a machine. Nothing is hidden: matches light up and come first. Tick what you want to compare.',
+ order:(a,b)=>{const k=window.ROLE?ROLEKEY[ROLE.now]:()=>0;return k(b)-k(a)||b.fit-a.fit},first:['fit','value','km','mach','ax5','big'],good:{fit:1,value:1,km:-1},tips:{fit:TIP.fit,value:TIP.value},fmt:n0,
+ get fields(){return{fit:['Fit','of 100',s=>s.fit],value:['Value','of 100',s=>s.value],km:[`Distance from ${F.from||'Boston'}`,'km',kmf],mach:['Machines listed','',s=>s.n_machines||null],ax5:['5-axis machines','',s=>s.n_5ax||null],big:['Largest mill, longest travel','mm',s=>s.max_mill_mm?Math.round(Math.max(...s.max_mill_mm)):null],
+  procs:['Number of processes','',s=>s.processes.length||null],emp:['Staff','',s=>s.employees==null||s.employees===''?null:+s.employees]}},
+ facts:[['Kind',s=>TAG[s.kind]||s.kind],['Town',s=>[s.city,s.region].filter(Boolean).join(', ')||null],['Quoting',s=>({instant_online:'Instant, online',rfq_form:'Request form',email_phone:'Email or phone'}[s.quoting]||(s.quoting||'').replace(/_/g,' ')||null)],['Machine list',s=>(MLS.find(x=>x[0]===s.machine_list_status)||[])[1]],
+  ['Largest mill, mm',s=>mm(s.max_mill_mm)||null],['Makes',s=>txt(s.makes,x=>x,6)],['Processes',s=>txt(s.processes,p=>PN[p]||p,10)],['Industries',s=>txt(s.industries,p=>IN[p]||p,8)],['Certificates',s=>txt(s.certs)],['Kept by you',s=>keep[s.id]?'Yes':null],['Website',s=>(s.website||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/$/,'')||null],['About',s=>s.blurb]],
+ filters:()=>{const a=F0();return Object.keys(a).filter(k=>!['mt','mk','ax5','pmax'].includes(k)&&k!=='from'&&JSON.stringify(F[k])!==JSON.stringify(a[k])).length},
+ cur:()=>pane==='shop'&&(mode==='machines'?msel&&SI[msel.shop_id]:SI[sel])||null,side:()=>innerWidth>1020?$('#right'):null,before:()=>$('#pane'),open:s=>select(s.id,true),
+ changed(what){if(what==='mode')findUI();else if(what==='pick')FIND.refill();if(what!=='pick')$('.tw').scrollTop=0;update(what==='pick')}};
+// a filter chosen in the right pane while searching: back to Filter mode, where it applies
+const toFilter=()=>{if(free())FIND.mode('filter');else if(find())findUI()};
+function bars(rows,max,cls){max=max||Math.max(1,...rows.map(r=>r[1]));return rows.map(([l,n,attr])=>`<button class="hb" ${attr||''}><span title="${esc(l)}">${esc(l)}</span><i style="width:${(100*n/max).toFixed(1)}%"></i><span>${n.toLocaleString('en-US')}</span></button>`).join('')}
+// a shop's address, sources, machine prices and points come with its shard, fetched when it is first opened
+const SH={};
+function shard(s){if(SH[s.d])return;SH[s.d]=fetch(`data/shops_detail/${String(s.d).padStart(3,'0')}.json`).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(o=>{for(const id in o)if(SI[id])Object.assign(SI[id],{sources:[],flags:[],fit_why:[]},o[id],{full:1})}).catch(()=>{delete SH[s.d];const x=SI[sel];if(x&&x.d===s.d)x.bad=1}).then(()=>{const x=SI[sel];if(x&&x.d===s.d)right()})}
 function shopPane(){
  const s=S.find(x=>x.id===sel);if(!s)return'<p class="mute">Pick a shop in the table, or a dot on the map.</p>';
+ if(!s.full){if(s.bad){s.bad=0;return`<h2>${esc(s.name)}</h2><p class="fl">Could not load this shop. Click it again.</p>`}shard(s);return`<h2>${esc(s.name)}</h2>${s.blurb?`<p class="blurb">${esc(s.blurb)}</p>`:''}<p class="mute">Loading…</p>`}
  const d=kmf(s),src=s.sources.filter(x=>safe(x.url));
  const ep=m=>est(m.price_basis,m.kind,m.price_usd_low,m.price_usd_high),pr=s.machines.map(m=>[ep(m),m.count||1]).filter(x=>x[0]),cap=[0,1].map(i=>pr.reduce((a,[e,n])=>a+n*(i?e.hi:e.lo),0)),trav=s.machines.some(m=>m.travel_mm||m.bar_mm),ms=s.machines.length?`<table class="mt"><thead><tr><th>Machine</th><th>Type</th><th>#</th>${trav?'<th>Travel mm</th>':''}<th>Price est.</th></tr></thead><tbody>${s.machines.map(m=>`<tr><td>${(c=>c&&safe(c.model_page)?`<a href="${esc(c.model_page)}" target="_blank" rel="noopener">${esc([m.make,m.model].filter(Boolean).join(' '))}</a>`:esc([m.make,m.model].filter(Boolean).join(' ')))(MOD[mkey(m)])}</td><td>${esc(TN[m.kind]||PN[m.type]||'')}</td><td style="white-space:nowrap">${m.count??''}</td>${trav?`<td>${esc(mm(m.travel_mm)||(m.bar_mm?'bar ⌀'+m.bar_mm:'')||'')}</td>`:''}<td>${(e=>e?esc(rng({price_low_usd:e.lo,price_high_usd:e.hi})):'')(ep(m))}</td></tr>`).join('')}</tbody></table>`:`<p class="mute">${s.machine_list_status==='none_public'?'No machine list on their site.':'Machine list not checked yet.'}</p>`;
- return `<h2>${esc(s.name)}</h2><p><span class="tg k-${esc(s.kind)}">${esc(TAG[s.kind]||s.kind)}</span>${s.network?`<span class="tg">${esc(s.network)}</span>`:''} ${d!=null?`<span class="mute">${d} km from ${esc(F.from||'Boston')}</span>`:''}</p>
+ return `<h2>${esc(s.name)}</h2><p><span class="tg k-${esc(s.kind)}">${esc(TAG[s.kind]||s.kind)}</span>${s.network?`<span class="tg">${esc(s.network)}</span>`:''} ${d!=null?`<span class="mute">${d.toLocaleString('en-US')} km from ${esc(F.from||'Boston')}</span>`:''}</p>
  ${s.blurb?`<p class="blurb">${esc(s.blurb)}</p>`:''}
  <dl class="kv">${[['Address',esc(s.address||[s.city,s.region,s.country].filter(Boolean).join(', '))],['Website',safe(s.website)?`<a href="${esc(s.website)}" target="_blank" rel="noopener">${esc(s.website)}</a>`:''],['Staff',esc(s.employees??'')],['Founded',esc(s.founded??'')],['Certs',esc((s.certs||[]).join(', '))],['Quoting',esc({instant_online:'instant, online',rfq_form:'request form',email_phone:'email or phone'}[s.quoting]||(s.quoting||'').replace(/_/g,' '))],['Tolerance',s.tolerance_mm!=null?'±'+esc(s.tolerance_mm)+' mm':''],['Min order',esc(s.min_order??'')],['Lead time',esc(s.lead_time??'')],['Materials',esc((s.materials||[]).join(', '))]].filter(r=>r[1]).map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
  <h3>Machines ${s.n_machines?`(${s.n_machines})`:''} ${safe(s.machine_list_url)?`<a href="${esc(s.machine_list_url)}" target="_blank" rel="noopener" style="text-transform:none">their list ↗</a>`:''}</h3>${pr.length>2?`<p>Buying the machines with a price below would cost roughly <b>${usd(cap[0])}–${usd(cap[1])}</b>, mostly going by what their type costs new.</p>`:''}${ms}
@@ -356,7 +394,7 @@ const BIG=['Boston','Worcester','Providence','Lowell','Nashua','Manchester','Cam
 function mapPane(){
  if(!B)return'<p class="mute">Loading map…</p>';
  if(!vb){VB0=B.view.slice();vb=ui.vb||[-75,-60,150,120]}
- const loc=V.filter(s=>s.lat!=null&&s.kind!=='network'),net=V.filter(s=>s.kind==='network').length,o=origin(),[ox,oy]=P(o[0],o[1]);
+ const top=s=>!FIND?0:FIND.has(s)?2:find()&&FIND.hit(s)?1:0,loc=V.filter(s=>s.lat!=null&&s.kind!=='network').sort((a,b)=>top(a)-top(b)),net=V.filter(s=>s.kind==='network').length,o=origin(),[ox,oy]=P(o[0],o[1]);
  const labels=B.towns.filter(t=>BIG.includes(t.n)&&!(t.n==='Salem'&&t.s==='NH'&&0)).map(t=>`<text class="tn" x="${t.x}" y="${t.y}">${esc(t.n)}</text>`).join('');
  return `<div class="lg"><span><i style="background:var(--accent)"></i>job shop</span><span><i style="background:light-dark(#2e6f8e,#6fb3d2)"></i>finisher</span><span><i style="background:#e8a33d"></i>network or partner</span><span><i style="background:var(--ink)"></i>${esc(F.from||'Boston')}</span>${F.maxkm<150?`<span>ring: ${F.maxkm} km</span>`:''}</div>
  <div class="mapw"><svg class="map" id="map" viewBox="${vb.join(' ')}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of ${loc.length} shops around Boston">
@@ -364,7 +402,7 @@ function mapPane(){
  <path class="tw" d="${B.towns.map(t=>t.d).join('')}"/>
  ${F.maxkm<150?`<circle class="ring" cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" r="${F.maxkm}" data-r="${F.maxkm}" data-fix="1"/>`:''}
  ${labels}
- ${loc.map(s=>{const[x,y]=P(s.lat,s.lon);return`<circle class="k-${esc(s.kind)} ${s.id===sel?'on':''}" data-id="${esc(s.id)}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" data-r="${s.id===sel?2.6:1.6}" r="1.6"><title>${esc(s.name)}${s.city?' · '+esc(s.city):''}</title></circle>`}).join('')}
+ ${loc.map(s=>{const[x,y]=P(s.lat,s.lon);return`<circle class="k-${esc(s.kind)} ${s.id===sel?'on':''}${FIND&&FIND.has(s)?' pk':find()&&FIND.dim(s)?' dm':''}" data-id="${esc(s.id)}" cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" data-r="${s.id===sel?2.6:FIND&&FIND.has(s)?2.2:1.6}" r="1.6"><title>${esc(s.name)}${s.city?' · '+esc(s.city):''}</title></circle>`}).join('')}
  <circle class="home" cx="${ox.toFixed(1)}" cy="${oy.toFixed(1)}" data-r="2" r="2"/>
  </svg><div class="zb"><button data-z="0.67" aria-label="Zoom in">+</button><button data-z="1.5" aria-label="Zoom out">−</button><button data-z="0" aria-label="Reset view">⟲</button></div></div>
  <p class="mute">${loc.length} shops on the map${net?`; ${net} online networks are not mapped (no local shop)`:''}. Scroll or pinch to zoom, drag to pan, click a dot to open the shop.</p>`;
@@ -376,24 +414,26 @@ function setVb(x,y,w){w=Math.max(4,Math.min(VB0[2]*1.2,w));const h=w*VB0[3]/VB0[
 function zoomBy(f,cx,cy){cx=cx??vb[0]+vb[2]/2;cy=cy??vb[1]+vb[3]/2;const w=vb[2]*f;setVb(cx-(cx-vb[0])*f,cy-(cy-vb[1])*f*(1),w)}
 function mapPt(e){const svg=$('#map'),r=svg.getBoundingClientRect(),s=Math.max(vb[2]/r.width,vb[3]/r.height),ox=(r.width*s-vb[2])/2,oy=(r.height*s-vb[3])/2;return[vb[0]-ox+(e.clientX-r.left)*s,vb[1]-oy+(e.clientY-r.top)*s]}
 function numPane(){
- const loc=V.filter(s=>s.kind!=='network'),ml=V.filter(s=>s.machines.length),mc={},tc={},ic={},kc={};
- for(const s of V){kc[s.kind]=(kc[s.kind]||0)+1;for(const i of s.industries)ic[i]=(ic[i]||0)+1;for(const m of s.machines){if(m.make)mc[m.make]=(mc[m.make]||0)+(m.count||1);if(m.type)tc[m.kind||m.type]=(tc[m.kind||m.type]||0)+(m.count||1)}}
+ const V=numRows();
+ const loc=V.filter(s=>s.kind!=='network'),ml=V.filter(s=>s.machines.length),mc={},tc={},ic={},kc={};let nm=0,nk=0; // nm: every machine listed, nk: those whose make the shop does not say
+ for(const s of V){kc[s.kind]=(kc[s.kind]||0)+1;for(const i of s.industries)ic[i]=(ic[i]||0)+1;for(const m of s.machines){if(m.kind==='accessory')continue;nm+=m.count||1;if(m.make)mc[m.make]=(mc[m.make]||0)+(m.count||1);else nk+=m.count||1;if(m.type)tc[m.kind||m.type]=(tc[m.kind||m.type]||0)+(m.count||1)}}
  const top=(o,n,lab,f)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,n).map(([k,v])=>[lab?lab(k):k,v,f?f(k):'']);
- const nm=Object.values(mc).reduce((a,b)=>a+b,0),d=loc.map(dist).filter(x=>x!=null),hb=[0,0,0,0,0,0];for(const x of d)hb[Math.min(5,Math.floor(x/25))]++;const hm=Math.max(1,...hb);
- return `<div class="kpis"><div><b>${V.length}</b><span>shops in view</span></div><div><b>${ml.length}</b><span>with a machine list</span></div><div><b>${nm}</b><span>machines listed</span></div><div><b>${V.filter(s=>s.n_5ax).length}</b><span>with 5-axis</span></div></div>
+ const d=loc.map(dist).filter(x=>x!=null),hb=[0,0,0,0,0,0];for(const x of d)hb[Math.min(5,Math.floor(x/25))]++;const hm=Math.max(1,...hb);
+ return `<div class="kpis"><div><b>${V.length.toLocaleString('en-US')}</b><span>shops in view</span></div><div><b>${ml.length.toLocaleString('en-US')}</b><span>with a machine list</span></div><div><b>${nm.toLocaleString('en-US')}</b><span>machines listed</span></div><div><b>${V.filter(s=>s.n_5ax).length}</b><span>with 5-axis</span></div></div>
  <h3>Kind</h3>${bars(KINDS.filter(([k])=>kc[k]).map(([k,l])=>[l,kc[k],`data-kind="${k}"`]))}
  <h3>Industries they market to</h3>${bars(top(ic,14,k=>IN[k]||k,k=>`data-ind="${esc(k)}"`))}
- <h3>Machine makes (machines in view)</h3>${bars(top(mc,14))}
+ <h3>Machine makes (machines in view)</h3>${bars([...top(mc,14),...(nk?[['Make not stated',nk]]:[])])}
  <h3>Machine types</h3>${bars(top(tc,12,k=>TN[k]||PN[k]||k))}
  <h3>Distance from ${esc(F.from||'Boston')}</h3><div class="hist">${hb.map(n=>`<i style="height:${(100*n/hm).toFixed(0)}%" title="${n}"></i>`).join('')}</div><div class="hx"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span><span>125+ km</span></div>`;
 }
+const numRows=()=>mode==='shops'?found(V):V;
 function right(){
  for(const b of $$('.tabs button'))b.setAttribute('aria-selected',b.dataset.p===pane);
  $('#pane').innerHTML=mode==='machines'&&pane!=='map'?(pane==='shop'?machinePane():machineNum()):pane==='shop'?shopPane():pane==='map'?mapPane():numPane();
- if(pane==='map')applyVb();
+ if(pane==='map')applyVb();FIND&&FIND.paint();
 }
 // the right pane starts folded (owner 2026-12-15) and opens with a record or one of its tabs
-const fold=x=>{$('#main').classList.toggle('noside',x);$('#rtog').setAttribute('aria-expanded',!x)};
+const fold=x=>{$('#main').classList.toggle('noside',x);$('#rtog').setAttribute('aria-expanded',!x);FIND&&FIND.paint()};
 function select(id,go){if(mode==='machines'){sel=id;location.hash='shops';setMode()}sel=id;if(go){pane='shop';fold(false)}ui.pane=pane;saveUi();table();right();if(go&&innerWidth<=1020)$('#right').scrollIntoView({block:'start'})}
 // events
 $('#ftog').addEventListener('click',()=>{const m=$('#main').classList.toggle('nofilt');$('#ftog').setAttribute('aria-expanded',!m);ui.nofilt=m;saveUi()});
@@ -415,7 +455,7 @@ $('#filt').addEventListener('change',e=>{const t=e.target;
  if(t.dataset.f){const a=F[t.dataset.f],i=a.indexOf(t.value);i<0?a.push(t.value):a.splice(i,1);update()}});
 $('#head').addEventListener('click',e=>{const th=e.target.closest('th');if(!th)return;const k=th.dataset.s;if(mode==='machines'){msort=msort.k===k?{k,d:-msort.d}:{k,d:k==='price'?-1:1};update(true);return}sort=sort.k===k?{k,d:-sort.d}:{k,d:1};update(true)});
 $('#tb').addEventListener('click',e=>{const st=e.target.closest('[data-k]');if(st){const id=st.dataset.k;keep[id]?delete keep[id]:keep[id]=Date.now();try{localStorage.setItem(KEEP,JSON.stringify(keep))}catch(x){}table();return}
- if(e.target.closest('a'))return;const tm=e.target.closest('tr[data-m]');if(tm){msel=M.machines.find(m=>m._i===+tm.dataset.m);pane='shop';fold(false);mtable();right();if(innerWidth<=1020)$('#right').scrollIntoView({block:'start'});return}const tr=e.target.closest('tr.row');if(tr)select(tr.dataset.id,true)});
+ if(e.target.closest('a'))return;const tm=e.target.closest('tr[data-m]');if(tm){const mc=M.machines.find(m=>m._i===+tm.dataset.m);if(FIND&&FIND.shift(SI[mc.shop_id],e))return;msel=mc;pane='shop';fold(false);mtable();right();if(innerWidth<=1020)$('#right').scrollIntoView({block:'start'});return}const tr=e.target.closest('tr.row');if(tr&&FIND&&FIND.shift(SI[tr.dataset.id],e))return;if(tr)select(tr.dataset.id,true)});
 $('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.id==='rtog'){const x=!$('#main').classList.contains('noside');fold(x);ui.noside=x;saveUi();return}if(b){fold(false);pane=b.dataset.p;ui.pane=pane;saveUi();right()}});
 $('#cbtn').addEventListener('click',()=>{const m=$('#cmenu');m.hidden=!m.hidden;$('#cbtn').setAttribute('aria-expanded',!m.hidden)});
 document.addEventListener('click',e=>{const m=$('#cmenu'),p=e.composedPath();if(!m.hidden&&!p.includes(m)&&!p.includes($('#cbtn'))){m.hidden=true;$('#cbtn').setAttribute('aria-expanded',false)}});
@@ -425,21 +465,28 @@ let dragK='';
 $('#head').addEventListener('dragstart',e=>{const th=e.target.closest('th');if(th){dragK=th.dataset.s;try{e.dataTransfer.setData('text/plain',dragK)}catch(x){}}});
 $('#head').addEventListener('dragover',e=>{const th=e.target.closest('th');if(th&&dragK){e.preventDefault();for(const o of $$('th'))o.classList.toggle('dragover',o===th)}});
 $('#head').addEventListener('drop',e=>{const th=e.target.closest('th');if(!th||!dragK)return;e.preventDefault();const to=th.dataset.s;if(to!==dragK){const L=clist(),i=L.findIndex(c=>c[0]===dragK),c=L.splice(i,1)[0];L.splice(L.findIndex(c=>c[0]===to),0,c)}dragK='';redraw()});
-$('#pane').addEventListener('click',e=>{const sh=e.target.closest('[data-shop]');if(sh){select(sh.dataset.shop,true);return}const k=e.target.closest('[data-kind]');if(k){F.kind=k.dataset.kind;update();return}const i=e.target.closest('[data-ind]');if(i){F.inds=[i.dataset.ind];update();return}
+$('#pane').addEventListener('click',e=>{const sh=e.target.closest('[data-shop]');if(sh){select(sh.dataset.shop,true);return}const k=e.target.closest('[data-kind]');if(k){F.kind=k.dataset.kind;toFilter();update();return}const i=e.target.closest('[data-ind]');if(i){F.inds=[i.dataset.ind];toFilter();update();return}
  const z=e.target.closest('[data-z]');if(z){const f=+z.dataset.z;f?zoomBy(f):(vb=[-75,-60,150,120],applyVb());saveUi()}});
 $('#pane').addEventListener('wheel',e=>{if(!e.target.closest('#map'))return;e.preventDefault();const[x,y]=mapPt(e);const dy=e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*400:e.deltaY;zoomBy(Math.exp(Math.max(-60,Math.min(60,dy))*(e.ctrlKey?.012:.0025)),x,y)},{passive:false});
 let pan=null;
 $('#pane').addEventListener('pointerdown',e=>{if(!e.target.closest('#map'))return;pan={x:e.clientX,y:e.clientY,vb:vb.slice(),moved:false,t:e.target}});
 addEventListener('pointermove',e=>{if(!pan)return;const svg=$('#map');if(!svg){pan=null;return}const r=svg.getBoundingClientRect(),s=Math.max(pan.vb[2]/r.width,pan.vb[3]/r.height),dx=e.clientX-pan.x,dy=e.clientY-pan.y;if(Math.abs(dx)+Math.abs(dy)>4)pan.moved=true;if(pan.moved)setVb(pan.vb[0]-dx*s,pan.vb[1]-dy*s,pan.vb[2])});
-addEventListener('pointerup',()=>{if(!pan)return;const p=pan;pan=null;saveUi();if(!p.moved){const c=p.t.closest&&p.t.closest('circle[data-id]');if(c)select(c.dataset.id,true)}});
+addEventListener('pointerup',e=>{if(!pan)return;const p=pan;pan=null;saveUi();if(!p.moved){const c=p.t.closest&&p.t.closest('circle[data-id]');if(c&&!(FIND&&FIND.shift(SI[c.dataset.id],e)))select(c.dataset.id,true)}});
 function sizes(){const m=$('#main');if(ui.wf)m.style.setProperty('--wf',ui.wf+'px');if(ui.wr)m.style.setProperty('--wr',ui.wr+'px');if(ui.nofilt??innerWidth<=1020){m.classList.add('nofilt');$('#ftog').setAttribute('aria-expanded','false')}}
 function drag(h,key,sign){h.addEventListener('pointerdown',e=>{e.preventDefault();h.setPointerCapture(e.pointerId);h.classList.add('on');const x0=e.clientX,w0=(key==='wf'?$('#filt'):$('#right')).getBoundingClientRect().width;
  const mv=ev=>{ui[key]=Math.round(Math.max(160,Math.min(innerWidth*.6,w0+sign*(ev.clientX-x0))));sizes()};const up=()=>{h.classList.remove('on');h.removeEventListener('pointermove',mv);h.removeEventListener('pointerup',up);saveUi()};
  h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up)})}
 drag($('#hz1'),'wf',1);drag($('#hz2'),'wr',-1);sizes();fold(ui.noside!==false);
-fetch('data/shops.json').then(r=>r.json()).then(d=>{D=d;S=d.shops;
+fetch('data/shops_list.json').then(r=>r.json()).then(d=>{D=d;S=d.shops;
+ for(const s of S)for(const k of['processes','industries','certs','makes','aka'])s[k]=s[k]||[];
  for(const[,items]of d.meta.taxonomy.processes)for(const[k,l]of items)PN[k]=l;IN=Object.fromEntries(d.meta.taxonomy.industries);for(const[,items]of d.meta.taxonomy.machine_kinds||[])for(const[k,l]of items)TN[k]=l;
- TP=d.meta.type_prices||{};for(const s of S)SI[s.id]=s;if(M)priced();$('#stamp').textContent=`${NS()} shops · built ${d.meta.built}`;setMode()}).catch(e=>{$('#pane').innerHTML='<p class="fl">Could not load data/shops.json.</p>'});
+ TP=d.meta.type_prices||{};for(const s of S)SI[s.id]=s;if(M)priced();$('#stamp').textContent=`${NS().toLocaleString('en-US')} shops · built ${d.meta.built}`;if(FIND)FIND.use(HOST);setMode();
+ if(window.SHARE){SHARE.use({get built(){return D.meta.built||''},
+   get(){const a=F0(),o={...SHARE.role.put(),...(FIND?FIND.put():{})},f={};for(const k in a)if(JSON.stringify(F[k])!==JSON.stringify(a[k]))f[k]=F[k];if(Object.keys(f).length)o.f=f;if(mode==='machines'){o.t='machines';o.s=[msort.k,msort.d]}else{if(sort.k!=='role')o.s=[sort.k,sort.d];if(sel)o.i=sel}if(pane!=='num')o.p=pane;if(!$('#main').classList.contains('noside'))o.u=1;return o},
+   set(o){SHARE.role.get(o);const a=F0(),f=o.f||{};for(const k in a){const x=f[k];if(k==='part')a[k]=[0,1,2].map(i=>Math.max(0,SHARE.num((Array.isArray(x)?x:[])[i])||0));else if(Array.isArray(a[k]))a[k]=SHARE.list(x);else if(typeof a[k]==='boolean')a[k]=!!x;else if(typeof a[k]==='number')a[k]=SHARE.num(x)??a[k];else a[k]=SHARE.str(x)}
+     a.pmax=Math.round(Math.min(10,Math.max(0,a.pmax)));if(!SHARE.has(KN,a.kind))a.kind='';F=a;if(FIND)FIND.take(o);const s=Array.isArray(o.s)?o.s:[],mach=o.t==='machines';sort=!mach&&SHARE.has(COL,s[0])?{k:s[0],d:s[1]===-1?-1:1}:{k:'role',d:1};if(mach&&SHARE.has(MCOL,s[0]))msort={k:s[0],d:s[1]===1?1:-1};
+     shown=PAGE;sel=SHARE.has(SI,o.i)?o.i:'';pane=o.p&&document.querySelector(`.tabs [data-p="${CSS.escape(SHARE.str(o.p))}"]`)&&(o.p!=='shop'||sel||mach)?o.p:'num';fold(!(o.u||sel));history.replaceState(null,'',mach?'#machines':location.pathname+location.search);setMode()}});SHARE.go()}
+}).catch(e=>{$('#pane').innerHTML='<p class="fl">Could not load data/shops_list.json.</p>'});
 fetch('data/thumbs.json').then(r=>r.json()).then(d=>{TH=d.by_key||{};if(D)update(true)}).catch(()=>{});
 fetch('data/models.json').then(r=>r.json()).then(d=>{for(const m of d.models)MOD[m.key]=m;if(D)update(true)}).catch(()=>{});
 fetch('data/basemap.json').then(r=>r.json()).then(b=>{B=b;const ts=b.towns.slice().sort((a,c)=>a.n.localeCompare(c.n));

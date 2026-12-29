@@ -3,7 +3,7 @@
    or a drawer on phones (html[data-drawer]). */
 :root {
   --bg: #f3f5f4; --panel: #ffffff; --soft: #eef1f0; --ink: #121816; --muted: #67726e; --line: #e2e7e5;
-  --accent: #0e7c74; --accent-soft: #e2f1ef; --code-bg: #eef1f0;
+  --accent: #0e7c74; --on-accent: #fff; --accent-soft: #e2f1ef; --code-bg: #eef1f0;
   --private: #c23a2f; --private-soft: #fbe9e5; /* the one colour of everything only the owner sees */
   --shadow: 0 1px 2px rgb(16 24 22 / .05), 0 6px 24px rgb(16 24 22 / .06);
   --nav-w: 244px; --rail-w: 53px; --top-h: 52px; --corner: 52px; --prose: 46rem;
@@ -13,11 +13,11 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #0a0e0d; --panel: #121816; --soft: #1a2220; --ink: #e8eeeb; --muted: #8d9894; --line: #222b28;
-  --accent: #3cc2b4; --accent-soft: #15302d; --code-bg: #1a2220; --private: #ff8a73; --private-soft: #3a1a14;
+  --accent: #3cc2b4; --on-accent: #0f1a18; --accent-soft: #15302d; --code-bg: #1a2220; --private: #ff8a73; --private-soft: #3a1a14;
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 24px rgb(0 0 0 / .25); color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #0a0e0d; --panel: #121816; --soft: #1a2220; --ink: #e8eeeb; --muted: #8d9894; --line: #222b28;
-  --accent: #3cc2b4; --accent-soft: #15302d; --code-bg: #1a2220; --private: #ff8a73; --private-soft: #3a1a14;
+  --accent: #3cc2b4; --on-accent: #0f1a18; --accent-soft: #15302d; --code-bg: #1a2220; --private: #ff8a73; --private-soft: #3a1a14;
   --shadow: 0 1px 2px rgb(0 0 0 / .3), 0 6px 24px rgb(0 0 0 / .25); color-scheme: dark }
 
 * { box-sizing: border-box; }
@@ -49,6 +49,9 @@ button { font: inherit; color: inherit; }
 .sec-link:hover { text-decoration: none; }
 .sec-row.on .sec-link, .sec-row.on .sec-link .icon { color: var(--accent); }
 .sec-link .icon { color: var(--muted); flex: none; }
+/* a question mark right after the section's name: how to use it */
+.sec-row:has(.sec-help) .sec-link { flex: 0 1 auto; padding-right: 4px; } .sec-help { display: grid; place-items: center; width: 30px; height: 30px; margin-right: auto; border-radius: 8px; color: var(--muted); }
+.sec-help:hover { color: var(--ink); background: var(--panel); } .sec-help.on { color: var(--accent); }
 .chev { display: grid; place-items: center; width: 30px; height: 30px; margin-right: 3px; border: 0; border-radius: 7px; background: none; color: var(--muted); cursor: pointer; }
 .chev:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
 .chev .icon { transition: transform .15s; }
@@ -92,7 +95,7 @@ button { font: inherit; color: inherit; }
   :root[data-rail] .sidebar { width: var(--rail-w); transition: width .16s ease; }
   :root[data-rail][data-peek] .sidebar { width: var(--nav-w); box-shadow: 0 0 40px rgb(0 0 0 / .22); }
   :root[data-rail][data-peek] .sidebar > * { width: calc(var(--nav-w) - 1px); flex-shrink: 0; } :root[data-rail][data-peek] .sidebar > .about-row { width: calc(var(--nav-w) - 17px); } :root[data-rail][data-peek] .sb-nav { flex-shrink: 1; }
-  :root[data-rail]:not([data-peek]) .sidebar :is(.label, .chev, .kids, .heart), :root[data-rail]:not([data-peek]) .sb-foot > :not([data-theme-toggle], [data-as-public]) { display: none; }
+  :root[data-rail]:not([data-peek]) .sidebar :is(.label, .chev, .kids, .heart, .sec-help), :root[data-rail]:not([data-peek]) .sb-foot > :not([data-theme-toggle], [data-as-public]) { display: none; }
   :root[data-rail]:not([data-peek]) .sb-foot { flex-direction: column; gap: 6px; }
   :root[data-rail]:not([data-peek]) .sb-foot { padding-left: 9px; padding-right: 9px; }
   :root[data-rail]:not([data-peek]) .rail-btn { display: none; }
@@ -173,6 +176,8 @@ html { scroll-padding-top: calc(var(--top-h) + 16px); } /* a link to a heading l
 
 /* ── content blocks ────────────────────────────────── */
 .prose { max-width: var(--prose); }
+/* every tab of a project (not its 3D) sits in one 1500 px frame in the middle of a large monitor, so tabs share a left edge */
+@media (min-width: 861px) { .main:has(.framed) .content { padding-inline: max(32px, calc((100% - 1500px) / 2)); } }
 .prose h1 { font-size: 26px; margin: 0 0 12px; line-height: 1.2; }
 .prose h2 { font-size: 20px; margin: 32px 0 8px; line-height: 1.3; }
 .prose h3 { font-size: 16.5px; margin: 24px 0 6px; }

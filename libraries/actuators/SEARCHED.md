@@ -2,15 +2,44 @@
 
 Built by the library's builder from every drop's `coverage`, `blocked` and `leads`; do not edit by hand. Read this before any new search: pick a space marked *not searched* or *searched* with few pages, and do not repeat a query listed below. Strategy, spaces and the stop rule: [COVERAGE.md](COVERAGE.md).
 
-165 drops · 18 searchable spaces, 2 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
+210 drops · 47 searchable spaces, 2 exhausted · stop rule: stop when every searchable space is exhausted (2 saturated zero-yield nights), no new record for 3 nights, no open lead (COVERAGE.md).
 
 ## Spaces
 
 | space | status | drops | by | last | pages read | queries | new records | saturated last time |
 |---|---|---|---|---|---|---|---|---|
+| light-aircraft and paramotor motors | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-28 | 0 | 21 | 93 | no |
 | over 200 N*m output torque | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-22 | 55 | 29 | 145 | no |
 | round2-actuators | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-22 | 76 | 1 | 22 | no |
+| actuators-checked | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-24 | 228 | 1 | 6 | no |
+| motor constant and inertia of geared joints of established makers | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 190 | 14 | 0 | no |
+| motor constant and inertia of joints for legged robots, humanoids and arms | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 11 | 0 | no |
+| field-by-field check of Ti5 Robot, Honpine, Avatar, Tailei and TINSMITH joints | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| frameless and outrunner motors of nine makers, field by field against the maker | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | yes |
+| Siemens | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Yaskawa | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Mitsubishi Electric | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| HIWIN | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| EMRAX | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Nidec | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| YASA | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| CubeMars | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| MyActuator | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| MOONS' | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| SCHUNK | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Synapticon | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| ODrive Robotics | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Aerotech | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Portescap | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| DJI RoboMaster | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Akribis Systems | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Chieftek cpc | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Magnetic Innovations | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| Hobbywing | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 0 | 0 | 0 | no |
+| old notes on two disagreeing sources, eight makers of robot joints | searched | 1 | claude-subagent (claude-opus-5-6) | 2026-12-27 | 0 | 0 | 0 | no |
+| ? | searched | 43 | claude-subagent (claude-opus-5-6) | 2026-12-27 | 0 | 0 | 0 | no |
 | aliexpress-makers | searched | 3 | claude-subagent, claude-subagent (claude-opus-5-5) | 2026-12-16 | 61 | 32 | 57 | no |
+| motor constant and inertia of 1:1 motors | searched | 2 | claude-subagent (claude-opus-5-6) | 2026-12-26 | 75 | 45 | 0 | no |
 | region-eu-us-other | searched | 17 | chatgpt, claude-subagent, gemini | 2026-12-12 | 435 | 259 | 552 | no |
 | alibaba-mic | searched | 16 | chatgpt, claude-subagent, gemini | 2026-12-13 | 454 | 110 | 1063 | no |
 | registries | searched | 18 | chatgpt, claude-subagent, gemini | 2026-12-14 | 199 | 347 | 73 | no |
@@ -19,11 +48,11 @@ Built by the library's builder from every drop's `coverage`, `blocked` and `lead
 | region-jp-kr-tw | searched | 17 | chatgpt, claude-subagent, gemini | 2026-12-12 | 460 | 249 | 319 | no |
 | cn-makers | searched | 15 | chatgpt, claude-subagent, gemini | 2026-12-14 | 836 | 415 | 915 | no |
 | aliexpress | searched | 14 | claude-subagent, claude-subagent (claude-opus-5-5), gemini | 2026-12-14 | 242 | 253 | 46 | no |
-| distributors | searched | 22 | chatgpt, claude-subagent, gemini | 2026-12-08 | 1286 | 454 | 418 | no |
 | trade-shows | searched | 21 | chatgpt, claude-subagent, claude-subagent (claude-opus-5-5), gemini | 2026-12-15 | 757 | 230 | 492 | no |
 | open-boms | searched | 21 | chatgpt, claude-subagent, gemini | 2026-12-13 | 712 | 267 | 492 | no |
 | servo-class | searched | 25 | chatgpt, claude-subagent, gemini | 2026-12-13 | 885 | 194 | 609 | no |
-| completeness | searched | 53 | chatgpt, claude, claude-subagent, claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), gemini | 2026-12-22 | 4220 | 2070 | 1252 | no |
+| distributors | searched | 29 | chatgpt, claude-subagent, claude-subagent (claude-opus-5-6), gemini | 2026-12-28 | 1286 | 527 | 988 | no |
+| completeness | searched | 71 | chatgpt, claude, claude-subagent, claude-subagent (claude-opus-5-5), claude-subagent (claude-opus-5-6), gemini | 2026-12-26 | 5419 | 2137 | 1515 | no |
 | cn-b2b-portals | exhausted | 17 | chatgpt, claude-subagent, gemini | 2026-12-09 | 442 | 326 | 28 | yes |
 | public-procurement | exhausted | 15 | chatgpt, claude-subagent, gemini | 2026-12-08 | 301 | 310 | 14 | yes |
 | cn-taobao | unsearchable | 6 | claude-subagent, gemini | 2026-12-02 | 36 | 43 | 0 | no |
@@ -127,23 +156,29 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | 1688 searches did not yield a verifiable | 1688 searches did not yield a verifiable one-piece offer for an identified joint. A RealMan forum link that appeared relevant led to a CAN c | 2026-11-26 | 1 |
 | 1688.com | Taobao/1688 login wall | 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30, 2026-12-02, 2026-12-03 | 8 |
 | 36kr.com | 36kr.com   Volcengine verification gate on 36kr.com/p/4085007142038147 & 4093269591884289 (eu.36kr.com accessible). | 2026-11-27, 2026-12-02, 2026-12-09 | 3 |
+| 3dxr.co.uk | product page: HTTP 429, not retried | 2026-12-28 | 2 |
 | 3g.made-in-china.com | 3g.made-in-china.com: WebFetch DNS ENOTFOUND; not retried | 2026-12-01 | 1 |
 | 4gltemall.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| a copy of the same kollmorgen manual on | a copy of the same Kollmorgen manual on manualmachine.com was not opened: the permission check refused the request | 2026-12-25 | 1 |
 | abass.com.cn | Hosted reader returned no readable document. | 2026-12-07 | 1 |
 | abassmotion.com | Hosted reader returned no readable document. | 2026-12-04, 2026-12-07 | 2 |
 | accessgudid.nlm.nih.gov | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| acim.nidec.com | acim.nidec.com: 403 (D series data sheet not read) | 2026-12-25, 2026-12-26 | 2 |
+| acomee.com.mx | acomee.com.mx: robots.txt shuts out ClaudeBot | 2026-12-26 | 1 |
 | after two hosts failed, no further webfe | after two hosts failed, no further WebFetch attempts per tool guidance: aifitlab.com, ozrobotics.com, d.veichi.com, joy-motion.com, axfluxte | 2026-12-11 | 1 |
+| agf-rc.com | HTTP 403 on robots.txt, not opened | 2026-12-26 | 1 |
 | agibot.com | HTTP 404 to fetcher | 2026-11-26, 2026-12-02 | 2 |
 | agibot.com.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | agronews.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | aibangbots.com | HTTPS read timeout / SSL handshake failure | 2026-11-27, 2026-11-28, 2026-12-02 | 4 |
-| aifitlab.com | HTTP Error 429: Too Many Requests | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-03, 2026-12-06, 2026-12-12, 2026-12-13, 2026-12-14 | 18 |
+| aifitlab.com | and  refused earlier, not asked | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-03, 2026-12-06, 2026-12-12, 2026-12-13, 2026-12-14, 2026-12-25, 2026-12-26 | 23 |
 | aifitlab.com / hiwonder.com (.json shopify) | aifitlab.com / hiwonder.com (.json Shopify)   Returned 'local_rate_limited' on fast API curl requests during batch sweep. | 2026-12-08 | 1 |
 | aiqicha.baidu.com | aiqicha.baidu.com / qcc.com / tianyancha.com / qixin.com: no entity page indexed by WebSearch with readable content; not fetched (login/capt | 2026-11-27, 2026-12-02, 2026-12-04 | 3 |
 | airbot-systems.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | alamy.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | alibaba.com | captcha gate on search/product pages | 2026-11-29, 2026-11-30, 2026-12-02, 2026-12-07, 2026-12-08, 2026-12-13, 2026-12-16 | 8 |
 | alibaba.com (avatarrobotmotor / yuanzbot / 1600993940577) | alibaba.com (avatarrobotmotor / yuanzbot / 1600993940577)   Serves baxia / CAPTCHA punish page; not bypassed per policy. Resolved 'P17' via  | 2026-12-09 | 1 |
+| alienpowersystem.com | HTTP 403 | 2026-12-28 | 1 |
 | aliexpress.com | www.aliexpress.com   Mobile/store SEO landing accessible (Sito Drive Store 1103943325), item pricing requires live JS session; not bypassed. | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-06, 2026-12-08, 2026-12-11 | 11 |
 | aliexpress.us | Individual /item/*.html direct HTTP fetches return empty shell; search pages work | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02, 2026-12-09, 2026-12-13, 2026-12-14, 2026-12-16 | 13 |
 | all lead urls (tindie, openelab, aifitla | all lead URLs (tindie, openelab, aifitlab, ozrobotics, made-in-china, alibaba, ebay, robotdigg, cn media): not fetched in this sweep; discov | 2026-11-27 | 1 |
@@ -159,13 +194,18 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | api.ciif-expo.com | api.ciif-expo.com webExhibitDataDownload without POST body: 9999 error (directory endpoint worked) | 2026-12-15 | 1 |
 | api.github.com | HTTP 404 Not Found | 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30, 2026-12-02, 2026-12-07, 2026-12-08, 2026-12-10, 2026-12-12, 2026-12-15 | 17 |
 | app17.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| apps.dtic.mil | apps.dtic.mil: HTTP 403 | 2026-12-25 | 1 |
 | architectcommerce.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | archived tender link template-access-den | Archived tender link template-access-denied | 2026-12-01 | 1 |
+| arcsecdrive.com | robots.txt answers HTTP 403, so nothing was opened; none of the 34 ArcSec Drive joints was compared | 2026-12-26 | 1 |
 | arcsecdrive.com/download.html | www.arcsecdrive.com/download.html   Verification-code CAPTCHA protects catalog PDF downloads; not bypassed per policy. HTML product pages re | 2026-12-09 | 1 |
+| arrow.com | www.arrow.com, www.tarotrc.com, www.neutronics.com: no answer | 2026-12-28 | 1 |
 | asage-robots.com | www.asage-robots.com: WebFetch DNS ENOTFOUND 2026-12-08; not retried | 2026-12-08 | 1 |
 | askul.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | assets.iqr-robot.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| assets.sumitomodrive.com | HTTP 403 on robots.txt the day before; not tried again | 2026-12-27 | 1 |
 | astralldynamics.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| atarrobot y14 and y32 | Atarrobot Y14 and Y32: the maker's Y series page now shows the HM joints, so the eight records could not be compared | 2026-12-26 | 1 |
 | atarrobot.com | atarrobot.com: not fetched (listed blocked in SEARCHED.md, 2026-12-04) | 2026-12-04, 2026-12-16 | 2 |
 | atbautomation.eu | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | atlas-electronics.eu | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -173,13 +213,17 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | aubo-robotics.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | autobox.com.au | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | automate.org | HTTP 403; not retried | 2026-12-13, 2026-12-14 | 2 |
+| automation.lubielectronics.com | timed out, stopped | 2026-12-25, 2026-12-26 | 2 |
 | automationwareusa.com | WebFetch DNS failure (host outside session network allowlist); third failed host, fetching stopped per brief, rest of the run on WebSearch o | 2026-12-06 | 1 |
-| avatarroboticparts.com | avatarroboticparts.com: not fetched (listed blocked in SEARCHED.md, 2026-12-04) | 2026-12-04, 2026-12-16 | 2 |
+| avatarroboticparts.com | the old P and M series addresses no longer exist; the current tables are on | 2026-12-04, 2026-12-16, 2026-12-25, 2026-12-26 | 5 |
+| avigan.com.ua | www.avigan.com.ua: HTTP 410 on the 1FW6 catalogue | 2026-12-25, 2026-12-26 | 2 |
+| avitmarine.com | and  robots.txt shuts out ClaudeBot, not opened | 2026-12-25 | 1 |
 | avsar.app | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | axel.as-1.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | axfluxtech.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | b2b.baidu.com | 百度安全验证 CAPTCHA on Tiantai 157W detail page | 2026-11-28, 2026-11-29, 2026-12-01, 2026-12-02, 2026-12-05, 2026-12-09 | 9 |
 | bangtian.jdzj.com | bangtian.jdzj.com: WebFetch refused 2026-12-07, domain safety check rate-limited; not retried | 2026-12-07 | 1 |
+| baoanjsc.com.vn | baoanjsc.com.vn: robots.txt shuts out ClaudeBot | 2026-12-26 | 1 |
 | bbs.21ic.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
 | bbs.eeworld.com.cn | Remote end closed connection without response | 2026-11-28, 2026-12-02 | 2 |
 | bbs.robomaster.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
@@ -194,22 +238,29 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | blog.daara.co.kr | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-04 | 4 |
 | bonsystems live korean product page pres | BonSystems live Korean product page presented a browser challenge. Used the previously retrieved indexed manufacturer table. | 2026-12-12 | 1 |
 | book.hightorque.cn | book.hightorque.cn/Module: HighTorque online joint-module product manual is password-protected (PDF viewer asks for a password); not attempt | 2026-12-14 | 1 |
+| boreasa | Boreasa: the data sheets sit in a folder its robots.txt closes, so neither motor was opened | 2026-12-26 | 1 |
 | bossgoo.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | botli.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | broost.ai | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
+| buddyrc.com | www.buddyrc.com: 429 | 2026-12-28 | 1 |
+| buzzfpv.com.au | buzzfpv.com.au: 429 | 2026-12-28 | 1 |
 | bxirobotics.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | bxirobotics.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | bytevia.de | www.bytevia.de (WooCommerce store API): HTTP 520 | 2026-12-14 | 1 |
 | ca800.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | cameradronex.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | captcha verification gate | CAPTCHA Verification gate | 2026-12-01 | 1 |
+| catalog.orientalmotor.com | robots.txt closes /printitems/. One page there was fetched once before its robots.txt had been read in full; the copy was deleted and nothin | 2026-12-27 | 1 |
 | catalog.synapticon.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | catfishconnection.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | cbgc.scol.com.cn | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
 | ccgp.gov.cn | search blocked | 2026-11-30, 2026-12-02 | 2 |
 | cdck-file-uploads-europe1.s3.dualstack.eu-west-1.amazonaws.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| cdn-hz.robomaster.com | no answer within the time limit, so the two DJI manuals were not read again | 2026-12-26 | 1 |
 | cdn.automationdirect.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| cdn.robotshop.com | 403 / HTML, RMD protocol text not read directly | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02 | 5 |
+| cdn.prod.website-files.com | cdn.prod.website-files.com: 403 (Vector Technics logs and datasheets) | 2026-12-28 | 1 |
+| cdn.robotshop.com | cdn.robotshop.com: off limits (MyActuator X series V4 manual) | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-25, 2026-12-26 | 7 |
+| cdn.sanity.io | robots.txt does not allow it, not opened | 2026-12-25, 2026-12-26 | 2 |
 | cdn.shopify.com | cdn.shopify.com, gitee.com, bilibili, zhihu, made-in-china, alibaba, aliexpress, eriksen.co.th, robotshop, directindustry, b2b.baidu.com, gy | 2026-11-27, 2026-12-02, 2026-12-03, 2026-12-07, 2026-12-10, 2026-12-13 | 7 |
 | cdn.zeroerr.com | cdn.zeroerr.com: HTTP 403 on | 2026-12-22 | 1 |
 | cf-store.widencdn.net | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
@@ -245,8 +296,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | cqld.com | cqld.com spec images (omo-oss-image1.thefastimg.com): HTTP 403 hotlink check | 2026-12-05 | 1 |
 | crust.dev.net-craft.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | csdn.net | HTTP 521 (2026 rotary module top-10 brands article); not retried | 2026-11-27, 2026-12-02, 2026-12-14 | 3 |
+| ctech-alpha.com | ctech-alpha.com, www.tlibot.com, en.dynamicwintec.com, m.robotdigg.com: no connection | 2026-12-26 | 1 |
 | czzx.fudan.edu.cn | (WebFetch): getaddrinfo ENOTFOUND; not retried. No further hosts were fetched after the tool reported the network limit. | 2026-12-08 | 1 |
 | d.veichi.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| d17lvj5xn8sco6.cloudfront.net | (picture files behind the maxon catalogue): HTTP 403; the catalogue pages themselves open and were read instead | 2026-12-25 | 1 |
 | damodev.csdn.net | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
 | daonautomation.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | dataseoul.s3.ap-northeast-2.amazonaws.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
@@ -259,6 +312,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | deeprobotics.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | delta-line.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | deltaelektronik.dk | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| dephy | Dephy: no maker data sheet can be opened; the copy on scribd needs a login | 2026-12-26 | 1 |
 | detail.1688.com | Login wall / anti-bot slider on automated bulk HTML fetch; direct OEM catalogs harvested instead | 2026-11-27, 2026-12-02 | 2 |
 | detail.tmall.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-02 | 1 |
 | device.report | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -270,7 +324,9 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | digikey.com | HTTP Error 403: Forbidden | 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-13 | 5 |
 | digikey.com.br | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
 | dimension drawings in rs/el sheets are i | Dimension drawings in RS/EL sheets are images; only OD/height from the RS comparison table (p38) used | 2026-11-26 | 1 |
+| dings' motion | DINGS' Motion: the drawings on dingsmotion.com could not be opened: that site's security certificate fails | 2026-12-26 | 1 |
 | dingsmotionusa.com | Hosted retrieval could not read this sales card. Technical pages have no selected unit price. | 2026-12-04, 2026-12-06 | 2 |
+| direct drive tech | Direct Drive Tech: M1502D-133: no maker page or manual found for this version, only resellers | 2026-12-26 | 1 |
 | direct item pages return login/bot shell | Direct item pages return login/bot shell without authenticated session; search listing cards paginated to 2+ zero-hit pages instead. | 2026-12-03 | 1 |
 | direct pdp shells render empty footer wi | Direct PDP shells render empty footer without login session | 2026-12-04 | 1 |
 | direct-drive-technology.tenereteam.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -280,6 +336,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | disc.static.szse.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | discourse.odriverobotics.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
 | dkps.co.kr | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
+| dl.zeroerr.cn | eRob manuals V3.47 and V3.42: HTTP 404 | 2026-12-25 | 1 |
 | dmkmotor.com | dmkmotor.com: connection timeout | 2026-12-14 | 1 |
 | dns err_name_not_resolved (dead domains) | DNS ERR_NAME_NOT_RESOLVED (dead domains); bypassed via aifitlab.com and github.com/RobStride/Product_Information PDFs. | 2026-12-03 | 1 |
 | dns err_name_not_resolved when following | DNS ERR_NAME_NOT_RESOLVED when following kbot model BOM links; bypassed using kbot-models/kbot/metadata.json on GitHub. | 2026-12-03 | 1 |
@@ -288,45 +345,54 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | docs.google.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02, 2026-12-05 | 3 |
 | docs.hebi.us | docs.hebi.us, harmonicdrive.de, cdn.robotshop.com, reachrobotics.com: curl DNS failure in this cloud session (only GitHub reachable); number | 2026-11-30 | 1 |
 | docs.kscale.dev | DNS resolution error (ERRNO 8) | 2026-11-27, 2026-11-28, 2026-12-02 | 4 |
+| docs.neuromeka.com | HTTP 403 on 2026-12-27, not retried | 2026-12-27 | 1 |
+| docs.odriverobotics.com | docs.odriverobotics.com older versions: robots.txt | 2026-12-26 | 1 |
 | docs.rob.co | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | docs.robotis.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04, 2026-12-13 | 2 |
-| docs.rs-online.com | HTTP 403 (Portescap data sheet) | 2026-12-22 | 1 |
+| docs.rs-online.com | docs.rs-online.com: access denied | 2026-12-22, 2026-12-25 | 2 |
+| docs.westwoodrobotics.io | robots.txt asks ClaudeBot to stay out. The page was fetched once before its robots.txt had been read; the copy was deleted and nothing from  | 2026-12-27 | 1 |
+| docsdev.hebi.us | www.docsdev.hebi.us (X-Series table): host no longer resolves | 2026-12-25 | 1 |
 | download.franka.de | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| download.s21i.co99.net | no connection | 2026-12-25, 2026-12-26, 2026-12-27 | 3 |
 | drive.google.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-30, 2026-12-02 | 2 |
 | dspower.net | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | dsservo.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
 | dygongkong.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | dzsc.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| e-mechatronics.com | www.e-mechatronics.com: HTTP 403 | 2026-12-25 | 1 |
 | e-shop.robotis.co.jp | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
 | e-shop.robotis.co.kr | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
 | ebay.at | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| ebay.com | HTTP 403 / challenge on automated fetch | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02 | 5 |
+| ebay.com | shuts out ClaudeBot, not opened | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02, 2026-12-28 | 7 |
 | ebay.com.sg | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | ebay.ie | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | ecer.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| ecm pcb stator | ECM PCB Stator: the site no longer describes the 0.5 hp evaluation motor | 2026-12-26 | 1 |
 | edge.realman-robotics.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | eet-china.com | www.eet-china.com   Timed out on mp/a405968.html & mp/a497186.html. | 2026-12-09 | 1 |
 | eimagevideo.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | elecena.pl | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | elecfans.com | HTTP 403 on root fetch | 2026-11-27, 2026-12-02, 2026-12-15 | 3 |
 | elecrow.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| electromate.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04, 2026-12-13 | 2 |
+| electromate.com | HTTP 403 on robots.txt, stopped; its copy of the Harmonic Drive general catalogue and data sheets was not opened | 2026-12-04, 2026-12-13, 2026-12-26 | 3 |
 | elephantrobotics.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | eliminator-rc.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | emanual.robotis.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02, 2026-12-13 | 3 |
+| emaxmodel.com | emaxmodel.com: 404 on the catalogue feed | 2026-12-28 | 1 |
 | embed-rech-01.dialog.cm | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | embodiedindex.ai | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | emboparts.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| emeia.sumitomodrive.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| en.bonsystems.com | en.bonsystems.com: HTTP 520 | 2026-12-12, 2026-12-14 | 2 |
+| emeia.sumitomodrive.com | emeia.sumitomodrive.com: HTTP 403 on the page, stopped | 2026-12-04, 2026-12-25, 2026-12-26 | 3 |
+| en-kpower.oss-us-west-1.aliyuncs.com | en-kpower.oss-us-west-1.aliyuncs.com (KPower data sheets): access denied by the bucket, not retried | 2026-12-26 | 1 |
+| en.bonsystems.com | en.bonsystems.com: server error on robots.txt, not read | 2026-12-12, 2026-12-14, 2026-12-26 | 3 |
 | en.directdrive.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | en.fdrobot.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | en.juxiedrive.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | en.zeroerr.cn | per-model spec tables load by JS; static HTML has no numbers (used maker list page + reseller copies) | 2026-11-26, 2026-12-02 | 2 |
-| encos.cn | www.encos.cn: HTTP 429 on first request 2026-12-14 (already on the blocked list; touched once by mistake, not retried) | 2026-11-26, 2026-12-02, 2026-12-10, 2026-12-14 | 6 |
+| encos.cn | the site refuses automatic visits; not opened | 2026-11-26, 2026-12-02, 2026-12-10, 2026-12-14, 2026-12-25, 2026-12-26, 2026-12-27 | 9 |
 | enf.com.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | eriksen.co.th | eriksen.co.th: WebFetch DNS ENOTFOUND 2026-12-08; not retried | 2026-12-04, 2026-12-08 | 2 |
-| eriksenroboticparts.com | eriksenroboticparts.com/harmonic-robot/td-series-robot-joint-module/27.html: HTTP 404 (old numeric URL; the td-<size>.html pages work) | 2026-12-16 | 1 |
+| eriksenroboticparts.com | closed to robots, not opened | 2026-12-16, 2026-12-25 | 2 |
 | etel.ch | 3D models on request only | 2026-12-23 | 1 |
 | ethercat.org | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
 | eubosingapore.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -342,24 +408,30 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | faradaydynamics.com | www.faradaydynamics.com   Serves cupid.js AES cookie gate (fd_1.html..fd_3.html); not bypassed per policy. | 2026-12-08 | 1 |
 | fashionstar.com.hk | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
 | fatec.co.kr | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| feetech.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| feetechrc.com | HTTP read timeout | 2026-11-28, 2026-12-01, 2026-12-02 | 3 |
+| fatec.tw | HTTP 403 on robots.txt, stopped | 2026-12-26 | 1 |
+| feetech.cn | and  very slow, about one page in five timed out; stopped after 32 pages | 2026-12-04, 2026-12-25 | 2 |
+| feetechrc.com | www.feetechrc.com: about 80 seconds a file, then stalled; 26 of 161 data sheets read | 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-26 | 4 |
 | fftai.cn | (Fourier): returns HTML instead of the PDF | 2026-11-26, 2026-12-02 | 2 |
 | fftai.com | fftai.com brochure PDF address returns an HTML page, not the PDF | 2026-12-04, 2026-12-22 | 2 |
 | fftai.github.io | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 5 |
 | file.finance.sina.com.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| files.seeedstudio.com | DNS not in session allowlist (ENOTFOUND); not retried; three hosts failed so all further work used WebSearch result text only | 2026-12-06 | 1 |
+| filecenter.deltaww.com | asks the reader to accept a licence before the file opens, left | 2026-12-25 | 1 |
+| files.seeedstudio.com | robots.txt answers with access denied. One HighTorque data sheet was fetched in the same command before that was seen; it holds no motor fig | 2026-12-06, 2026-12-26 | 2 |
 | finance.eastmoney.com | finance.eastmoney.com: WebFetch DNS ENOTFOUND (outside session allowlist); one probe, not retried | 2026-11-27, 2026-12-02, 2026-12-09 | 3 |
 | finance.sina.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | flexiv.com | www.flexiv.com: HTTP 404 on the Rizon 10 page and data sheet | 2026-12-22 | 1 |
 | flowntro.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| flyingtech.co.uk | www.flyingtech.co.uk: 403 | 2026-12-28 | 1 |
 | forum.robosavvy.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | forums.raspberrypi.com | Hosted reader returned HTTP 403. No alternate retrieval. | 2026-12-02 | 1 |
+| foxtechfpv.com | www.foxtechfpv.com: 403 | 2026-12-28 | 1 |
 | foxtechrobot.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | foxtechrobotics.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | fr.ihffty.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | frd.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| freerchobby.cc | HTTP 429 on the first product page; one more page already queued in the same run was answered (MP10850), then the host was left alone | 2026-12-28 | 1 |
 | fruugo.ie | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| fs-ep-eu-p-industry-pim.wd.pisceu.panasonic.eu | (MINAS A6 additional technical information) and  robots.txt answers 403, not opened | 2026-12-26 | 1 |
 | fullingmotor.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04, 2026-12-13 | 2 |
 | fullingmotor.eu | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04, 2026-12-13 | 2 |
 | fullingrobot.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -367,11 +439,13 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | futaba.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | futabairc.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | g1lab.ru | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| gartt.com | www.gartt.com: not read | 2026-12-28 | 1 |
 | gasgoo.com | Hosted reader returned no readable document. | 2026-12-07 | 1 |
 | gdtiantai.com | gdtiantai.com: connection timeout | 2026-12-14 | 1 |
 | generationrobots.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
-| genesisrobotics.com | www.genesisrobotics.com: connection timed out | 2026-12-13, 2026-12-22 | 2 |
+| genesisrobotics.com | no connection | 2026-12-13, 2026-12-22, 2026-12-27 | 3 |
 | genisomai.com | ENOTFOUND (host outside session network) | 2026-12-09 | 1 |
+| getfpv.com | www.getfpv.com: 403 | 2026-12-28 | 1 |
 | gitee.com | ENOTFOUND, 2026-12-03; not retried | 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03 | 4 |
 | github rest user/search endpoints outsid | GitHub REST user/search endpoints outside attached repos (users/tlibot-cn/repos): HTTP 403 session-bound; GraphQL 403 | 2026-12-13 | 1 |
 | github.com | (git clone)   clone timed out (repo size); raw file read instead | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30, 2026-12-02, 2026-12-07, 2026-12-12, 2026-12-13, 2026-12-15 | 12 |
@@ -386,29 +460,35 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | google.com | Hosted reader returned no readable document. | 2026-12-07 | 1 |
 | goveda.com | goveda.com/patent/CN-122026664-A & CN-122008170-A: HTTP 429 Vercel Security Checkpoint | 2026-12-05 | 1 |
 | groups.google.com | groups.google.com: ENOTFOUND (rssc-list QDD survey thread, hbrobotics threads) | 2026-12-12 | 1 |
-| gsreducer.com | www.gsreducer.com/uploads/42537/files/Robot-Joint-Module-Sample-Book.pdf: connection timed out twice (source of the Ti5 NH and gen-1 PRO row | 2026-12-15 | 1 |
+| gsreducer.com | refuses robots, not opened. It holds the only known copy of the Ti5 sample book with the first-generation PRO, PRO-S and NH joints | 2026-12-15, 2026-12-25, 2026-12-26 | 4 |
 | guangtao.taobao.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
+| guenhael.frama.io | no connection | 2026-12-26 | 1 |
 | guohuaintel.com | guohuaintel.com: connection timeout | 2026-12-14 | 1 |
 | hackaday.io | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02 | 4 |
-| hacker-motor-shop.com | HTTP 403 | 2026-12-22 | 1 |
+| hacker-motor-shop.com | HTTP 403 | 2026-12-22, 2026-12-28 | 3 |
 | hackster.io | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
 | haitezhineng.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| halodi / 1x | Halodi / 1X: the maker's site no longer answers; only a trade directory describes the three REV01 motors | 2026-12-26 | 1 |
+| han's motor | Han's Motor: hansmotor.net answers with a server error | 2026-12-26 | 1 |
 | hannovermesse.de | www.hannovermesse.de/de/product/... detail page: HTTP 500 (search pages work, HM 2026 lists no longer online, 2027 list partial) | 2026-12-03, 2026-12-15 | 2 |
 | haozhihs.com | haozhihs.com/show.php?id=814: HTTP 403 to urllib/curl (direct spec PNG fetched cleanly) | 2026-11-29, 2026-12-02 | 2 |
 | haozhihs.net | T-housing drawing did not render. A–J, P and Q table symbols remain undimensioned by axis. | 2026-12-03 | 1 |
-| harmonicdrive.de | not refused by the site; exceeds the 10 MB WebFetch limit | 2026-12-04, 2026-12-13, 2026-12-14 | 3 |
-| harmonicdrive.net | 25s timeout; resolved via fha-c-miniature-spec-sheet-24v_0909.pdf | 2026-11-26, 2026-11-30, 2026-12-02, 2026-12-13, 2026-12-22 | 6 |
+| harmonicdrive.de | ED_IHD and ED_FPA manuals: HTTP 404 | 2026-12-04, 2026-12-13, 2026-12-14, 2026-12-24, 2026-12-26 | 6 |
+| harmonicdrive.net | refuses automated readers, not asked; archived copies of its pages were not used either | 2026-11-26, 2026-11-30, 2026-12-02, 2026-12-13, 2026-12-22, 2026-12-24, 2026-12-25, 2026-12-26 | 12 |
 | harmonicdrive.partcommunity.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| harmony-motor.com | Hosted reader returned no readable document. | 2026-12-07 | 1 |
+| harmony-motor.com | only an error page; the maker's two catalogue files (HQ V1.6 and HQP V2.0 on faiusr.com) answer 404. None of the 44 Harmony-Motor joints was | 2026-12-07, 2026-12-26 | 2 |
 | hc360.com | hc360.com: curl DNS error (rc=6) | 2026-11-30, 2026-12-02, 2026-12-05 | 3 |
-| hds.co.jp | HTTP 404 Not Found (Harmonic Drive Systems JP) | 2026-11-28, 2026-12-02 | 2 |
+| hcfa | HCFA: the site's frameless motor page prints no models or figures | 2026-12-26 | 1 |
+| hds.co.jp | the page says that downloading or printing its catalogue files needs a membership; the files were not taken | 2026-11-28, 2026-12-02, 2026-12-24, 2026-12-25, 2026-12-26 | 7 |
+| hebirobotics.com | www.hebirobotics.com: robots.txt shuts out ClaudeBot, not opened (docs.hebi.us used instead) | 2026-12-25 | 1 |
 | hexfellow.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | higenrnm.com | Direct JS/SPA catalog endpoint partially unscrapable without headless click-through; 18 models recovered from inline script object | 2026-11-27, 2026-12-02, 2026-12-13 | 3 |
 | hightorque.cn | www.hightorque.cn/download: HTTP 404 | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02 | 4 |
 | hirobotmap.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| hiteccs.com | Product page inaccessible through hosted reader. | 2026-12-07 | 1 |
-| hitecrcd.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
-| hiwin.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04, 2026-12-12 | 2 |
+| hiteccs.com | and  they ask robots to stay out, not opened; data sheets saved earlier were used | 2026-12-07, 2026-12-26 | 3 |
+| hitecrcd.co.jp | HTTP 403 on robots.txt, not opened | 2026-12-26 | 1 |
+| hitecrcd.com | robots.txt shuts out ClaudeBot, not opened | 2026-12-01, 2026-12-02, 2026-12-25 | 3 |
+| hiwin.co.jp | www.hiwin.co.jp: DATORKER DM-J catalogue 404 | 2026-12-04, 2026-12-12, 2026-12-24, 2026-12-26 | 4 |
 | hiwin.tw | HTTP Error 403: Forbidden | 2026-11-27, 2026-12-02 | 2 |
 | hiwinvnno1.blogspot.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | hiwonder.com | HTTP Error 429: Too Many Requests | 2026-11-27, 2026-12-01, 2026-12-02 | 3 |
@@ -416,10 +496,16 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | hnjyb.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | hobberdrive.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | hobbydirekt.de | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| hobbyking.com | HTTP 403 | 2026-12-22 | 1 |
+| hobbyking.com | HTTP 403 | 2026-12-22, 2026-12-28 | 2 |
+| hobbywing.com | robots.txt disallows, not opened | 2026-12-28 | 2 |
+| hobbywingdirect.com | HTTP 429, not retried | 2026-12-28 | 2 |
+| hoelleinshop.com | hoelleinshop.com: 429 | 2026-12-28 | 1 |
 | holocraft.dev | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | homwing.en.made-in-china.com | Hosted reader returned no readable public body. Excluded from page count. | 2026-12-04, 2026-12-07 | 2 |
+| honneybadger | Honneybadger: honneybadger.com no longer answers | 2026-12-26 | 1 |
+| honpine | Honpine: no maker page for the TDB-040-038 found; only a shop describes it | 2026-12-26 | 1 |
 | honpine.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| hovis.co.kr | expired or invalid certificate, not opened | 2026-12-26 | 1 |
 | htcp-5031-06-cyc.zip | HTCP-5031-06-CYC.zip on hightorque.cn (CAD archive): not downloaded | 2026-11-26 | 1 |
 | htktjd.com | SSL certificate hostname mismatch | 2026-11-27, 2026-12-02 | 2 |
 | http 403 / request not satisfied | HTTP 403 / request not satisfied | 2026-12-01 | 1 |
@@ -432,7 +518,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | hydc.niushi.cc | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | hz-rm-bbs-web-prod.oss-cn-hangzhou.aliyuncs.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | i.ifeng.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| i2rt.com | i2rt.com: HTTP 403 | 2026-12-14 | 1 |
+| i2rt.com | i2rt.com and robotdoo.com: HTTP 429, stopped; I2RT compared on doc.i2rt.com instead | 2026-12-14, 2026-12-26 | 2 |
 | iai-robot.co.th | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | ic-components.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
 | ichome.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -440,7 +526,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | idsm.com.tw | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | igus.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | igus.co.il | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| igus.com | igus.com product page Technical data / Downloads sections load dynamically: no values retrievable | 2026-11-26 | 1 |
+| igus.com | HTTP 404 on 2026-12-27 | 2026-11-26, 2026-12-27 | 2 |
 | ihffty.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | image-ppubs.uspto.gov | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | imall.com | (AliExpress mirror): DNS ENOTFOUND, session network allow-list; not retried | 2026-12-01 | 1 |
@@ -457,6 +543,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | iqmotion.readthedocs.io | iqmotion.readthedocs.io: WebFetch DNS failure | 2026-12-12 | 1 |
 | irex.nikkan.co.jp | irex.nikkan.co.jp   Exhibitor/report paths return 403 Forbidden. | 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-06, 2026-12-07 | 5 |
 | iris.santannapisa.it | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
+| irlock.com | pages 1 and 3: HTTP 429, not retried | 2026-12-24, 2026-12-28 | 3 |
 | irrobotweb.cafe24.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | it.servotecnica.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | item.taobao.com | (official Taobao links from lkmotor.cn): login wall, CNY prices not read | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02 | 4 |
@@ -467,6 +554,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | jd.com | risk_handler anti-bot redirect | 2026-11-27, 2026-11-29, 2026-11-30, 2026-12-02 | 4 |
 | jdzj.com | www.jdzj.com   Shopfront szjmdz.jdzj.com (200 OK) serves prices & links, but individual  item URLs drop TCP connection on curl | 2026-12-05, 2026-12-07, 2026-12-09 | 3 |
 | jeffliulab.github.io | HTTP 404 (dead link, not a refusal) | 2026-12-16 | 1 |
+| jeo (yinci) | JEO (Yinci): the product list prints no figures for the 50H14 | 2026-12-26 | 1 |
 | jeomotor.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | jiaozuo.zfcg.henan.gov.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | jiecang.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -474,11 +562,12 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | jingan.maimaib2b.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | jiqirenwangguo.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | jixin.tech | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| jobymotors.com | no answer | 2026-12-28 | 1 |
 | johnsonelectric.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | joint.chuanggongpin.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | joint.dongmao-drive.com | Hosted reader returned no readable document. | 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-07 | 4 |
 | jointdex.ai | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| joy-motion.com | joy-motion.com   TCP connection refused on  joy-motion.com.cn works but inquiry-only (biaod.php). | 2026-12-03, 2026-12-08 | 2 |
+| joy-motion.com | joy-motion.com 2026-07 PDF: HTTP 404 | 2026-12-03, 2026-12-08, 2026-12-25 | 3 |
 | jp.honpine.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | jp.misumi-ec.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | jp.nikon.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -486,13 +575,15 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | js_challenge=1 anti-bot page in chrome | js_challenge=1 anti-bot page in Chrome | 2026-12-01 | 1 |
 | juanliu.ltd | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | jushenji.com | Hosted reader returned no readable document. | 2026-12-04, 2026-12-07 | 2 |
+| juxie ce-hm-r120max | JUXIE CE-HM-R120Max: no page of its own on the maker sites (404); CE-RB-R58 and R68 Lite with CANopen: no maker page (404) | 2026-12-26 | 1 |
 | jx-servo.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
 | k-knowledge.kr | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | k-robot.co.kr | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| kdedirect.com | refused in round one (429); its data sheets on cdn.shopify.com were not opened because that host is on the blocked list | 2026-12-22 | 2 |
-| keyaservo.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| kaiserdrive.com | www.kaiserdrive.com downloads: robots.txt disallows the download path, so the KGU joint manual was not opened | 2026-12-25 | 1 |
+| kdedirect.com | refused in round one (429); its data sheets on cdn.shopify.com were not opened because that host is on the blocked list | 2026-12-22, 2026-12-28 | 3 |
+| keyaservo.com | www.keyaservo.com: captcha, stopped | 2026-12-04, 2026-12-26 | 2 |
 | kinco.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| kincorobotics.com | kincorobotics.com: HTTP 429 Too Many Requests | 2026-12-14 | 1 |
+| kincorobotics.com | kincorobotics.com, wiki.lynxmotion.com, assets.sumitomodrive.com, www.mdrobot.co.kr, omo-oss-file110.thefastfile.com: HTTP 403 on robots.txt | 2026-12-14, 2026-12-26 | 2 |
 | kinghead2013.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | kingkong.tech | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | kinovarobotics.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -500,7 +591,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | kmotiontech.co.kr | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
 | koeed.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | kofon.com.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| kollmorgen.com | HTTP 403; used distributor copies of its catalogues (tsisolutions, Actronic Solutions) | 2026-11-27, 2026-12-02, 2026-12-13, 2026-12-22 | 5 |
+| kollmorgen.com | www.kollmorgen.com: robots.txt answers 403, not opened | 2026-11-27, 2026-12-02, 2026-12-13, 2026-12-22, 2026-12-25, 2026-12-26 | 11 |
 | komorobot.com | www.komorobot.com: WebFetch DNS ENOTFOUND; not retried | 2026-12-03, 2026-12-04 | 2 |
 | kondo-robot.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-11, 2026-12-13 | 6 |
 | korthosrobotics.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -515,15 +606,18 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | laikezn.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | latinsatelital.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | leading-robotics.com | HTTP 430 refused; skipped without retries | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02 | 4 |
+| leadshine | Leadshine: store.leadshine.com refuses automated reading; compared instead with the maker's 2026 robot catalogue on its main site. That cata | 2026-12-26 | 1 |
 | leadshine.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-30, 2026-12-02, 2026-12-12 | 3 |
 | leiphone.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | leisai2.roboind.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | lg.com | www.lg.com: WebFetch DNS ENOTFOUND; not retried | 2026-12-08 | 1 |
 | ligpower.com | HTTP 403 | 2026-12-22 | 1 |
 | lingshuzhike.com | lingshuzhike.com ProId=35 (60 planetary joint): spec tab empty in HTML | 2026-11-26 | 1 |
-| lkmotor.cn | www.lkmotor.cn: robots.txt disallows all | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-12, 2026-12-22 | 7 |
+| lkmotor.cn | robots.txt shuts out bots; the maker's catalogue was read from a public copy instead of the site, a copy already cited in the library | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-12, 2026-12-22, 2026-12-25 | 8 |
+| lkmtech | LKMTECH: lkmotor.cn refuses automated reading, so the pages of the V3 versions were not opened; compared with the maker's November 2024 manu | 2026-12-26 | 1 |
 | lkmtech.com | lkmtech.com: 'Website Temporarily Unavailable' page 2026-12-14 | 2026-12-14 | 1 |
 | login redirect wall | Login redirect wall | 2026-12-01 | 1 |
+| lumenier.com | www.lumenier.com: catalogue is on a shop platform, not read | 2026-12-28 | 1 |
 | lxrcmodel.com | Hosted reader returned HTTP 403. No alternate retrieval. | 2026-12-02 | 1 |
 | lxrcmodel.com.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | lynxmotion.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
@@ -539,59 +633,71 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | m.tech.china.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
 | maairobot.store | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | mabrobotics.pl | mabrobotics.pl/motion-control/ma-h-harmonic: HTTP 404 | 2026-12-10, 2026-12-14 | 2 |
+| mad components | MAD Components: madcomponents.co answers with a server error and mad-motor.com's robots.txt closes its product pages | 2026-12-26 | 1 |
 | mad-motor.com | HTTP 429 after about 25 pages, stopped | 2026-12-22 | 1 |
+| madcomponents.co | madcomponents.co (its https certificate does not match the site name, so it was not read) | 2026-12-28 | 3 |
 | made-in-china.com | made-in-china.com / cn.made-in-china.com: HTTP 403 Forbidden | 2026-11-29, 2026-12-01, 2026-12-04, 2026-12-07, 2026-12-08, 2026-12-13 | 6 |
+| magnax / traxial | Magnax / Traxial: the site no longer lists the AXF185 | 2026-12-26 | 1 |
 | maker hosts (all non-github) | maker hosts (all non-GitHub): DNS fails in this cloud session, WebFetch/curl not used; work from WebSearch snippets only | 2026-11-29 | 1 |
-| makerselectronics.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| makerselectronics.com | robots.txt answers 403, not fetched | 2026-12-04, 2026-12-25 | 2 |
 | makiina.com | Connect timeout in headless morning session; requires interactive Hub browser window | 2026-12-01, 2026-12-02 | 3 |
 | mall.icw.buaa.edu.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | mall.industry.siemens.com | refused in round one, not opened again; nothing is cited to it | 2026-12-22 | 2 |
 | mandarobot.en.made-in-china.com | Public listing returned no readable body. No page credit. | 2026-12-04, 2026-12-06 | 2 |
 | mantech.co.za | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| manuals.plus | HTTP 403; not retried | 2026-11-26, 2026-12-02, 2026-12-11, 2026-12-14 | 6 |
+| manuals.online | manuals.online: 403 (third-party copy of the Siemens 1FW6 water-cooled manual) | 2026-12-26 | 1 |
+| manuals.plus | manuals.plus: 403 | 2026-11-26, 2026-12-02, 2026-12-11, 2026-12-14, 2026-12-26 | 7 |
+| manualsarea.com | manualsarea.com: HTTP 403 | 2026-12-25 | 1 |
 | manualshelf.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| manualslib.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-13 | 5 |
-| manualzilla.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| manualslib.com | www.manualslib.com: robots.txt shuts out ClaudeBot, not opened | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-13, 2026-12-25 | 6 |
+| manualslib.mx | robots.txt shuts out ClaudeBot. One page (Kollmorgen Cartridge DDR manual, page 97) was fetched before the rule was seen; the copy was delet | 2026-12-25 | 1 |
+| manualzilla.com | manualzilla.com: HTTP 403 | 2026-12-04, 2026-12-25 | 2 |
 | manualzz.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | manuzoid.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | map.finhot.fun | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| marutsu.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| maxongroup.com | HTTP 403 Forbidden (Maxon HEJ PDFs recovered directly via zj-motor mirror) | 2026-11-28, 2026-12-02, 2026-12-22 | 3 |
+| marutsu.co.jp | HTTP 403 on robots.txt and on the first page, stopped | 2026-12-04, 2026-12-25 | 2 |
+| maxongroup.com | HTTP 403 on robots.txt, stopped | 2026-11-28, 2026-12-02, 2026-12-22, 2026-12-24, 2026-12-26, 2026-12-28 | 7 |
+| maytech.cn | maytech.cn collection page: 429 | 2026-12-28 | 1 |
 | me.buaa.edu.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | mechacube.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | med.hqu.edu.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | mekasys.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | merivusco.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | meshitech.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| metonec.com | metonec.com/product/mini-Robot-Joint-Module/td-robot-joint.html and /product/td-Robot-Joint-Module/: HTTP 404 (dead page, not a refusal) | 2026-12-16 | 1 |
+| metonec.com | closed to robots, not opened | 2026-12-16, 2026-12-25 | 2 |
+| mgm-compro.com | full data sheets sit behind a form; only the open tables were used | 2026-12-28 | 1 |
 | mgsl.in | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | mgsuperlabs.co.in | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | mi.com | page renders without price or specs | 2026-11-26, 2026-12-02 | 2 |
 | micro-semiconductor.sg | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | microduck-robot.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | micronixmotor.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| mikrocontroller.net | a browser check instead of the PDF, left | 2026-12-24 | 1 |
 | minishop.gmarket.co.kr | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | miraipick.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| mjbots.com | HTTP Error 429: Too Many Requests | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-22 | 8 |
+| mjbots.com | mjbots.com: 429 | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-22, 2026-12-26 | 9 |
 | mjbots.github.io | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
 | moflon.com | DNS/connect timeout in headless morning session; requires interactive Hub browser window | 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-16 | 4 |
 | moflon.com.cn | connection failed (curl 000), not retried | 2026-12-16 | 1 |
 | molinkrobot.com | Hosted reader returned no readable document. | 2026-12-07 | 1 |
 | monotaro.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-04 | 4 |
+| moonsindustries.com | www.moonsindustries.com: robots.txt keeps the PDF data sheets closed | 2026-12-26 | 1 |
 | mosrac.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | motioncontrol.or.kr | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | motioncontrolproducts.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
+| motioncontrolsystems.hiwin.com | no connection | 2026-12-26 | 1 |
 | motomcn.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| motor dr | Motor Dr: no maker site found; all eight come from one shop (its page still matches our figures, including a torque constant of 0.04 for the | 2026-12-26 | 1 |
 | motor.salma-robot.com | motor.salma-robot.com detail?id=29 and id=39: no response (timeout) | 2026-12-14 | 1 |
 | motorevo.cn | www.motorevo.cn /api product endpoints: not fetched (this session's own policy refused the probe; not a site refusal, not retried) | 2026-12-04, 2026-12-15 | 2 |
 | mp.ofweek.com | mp.ofweek.com   Returned HTTP 403 on all 4 OFweek leads (a556714453657, a656714222697, a756714887677, a856714437667). | 2026-12-09 | 1 |
 | multiplex-rc.de | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-30, 2026-12-02, 2026-12-11 | 3 |
 | mwdmotor.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | my.misumi-ec.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| myactuator.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| myactuator.cn | no connection | 2026-12-04, 2026-12-25 | 2 |
 | myactuator.cn/rmdxv3xilie/* | www.myactuator.cn/RMDXV3xilie/*   Curl returned HTTP 000 on mainland myactuator.cn pages; myactuator.us and cdn.sanity.io Spec PDF V1.0 (202 | 2026-12-06 | 1 |
 | myactuator.com | myactuator.com and myactuator.cn: not fetched, already on the SEARCHED.md blocked list | 2026-12-04, 2026-12-14, 2026-12-22 | 3 |
-| myactuator.us | myactuator.us 2D-drawing PDFs (cdn.sanity.io): fetched but no PDF text/raster tool available here (no pdftotext/pdftoppm), so MyActuator ODs | 2026-11-26, 2026-12-02 | 2 |
+| myactuator.us | off limits, not opened | 2026-11-26, 2026-12-02, 2026-12-25 | 4 |
 | mybotshop.de | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | nczoboe.com | www.nczoboe.com: connection timeout | 2026-12-14 | 2 |
 | neobotix-robots.com | (AutomationWare AW-J datasheet PDF): WebFetch DNS failure (host outside session network allowlist) | 2026-12-06 | 1 |
@@ -603,6 +709,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | nimotion.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | niryo.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | nitt.edu | (WebFetch): getaddrinfo ENOTFOUND, host outside this session's allowed network; not retried another way. | 2026-12-08 | 1 |
+| note | note: for www.ti5robot.com, www.mabrobotics.pl and eyoubot.com robots.txt was read in the same command as the first page, not before it; non | 2026-12-25, 2026-12-26 | 3 |
 | notice-facile.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | notice.10jqka.com.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | npat.com.tw | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04, 2026-12-13 | 2 |
@@ -611,10 +718,13 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | ntsaler.en.made-in-china.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | oa.upm.es | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
 | oddityrc.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| odri.discourse.group | odri.discourse.group: did not resolve | 2026-12-25 | 1 |
+| odriverobotics.com | HTTP 429, not retried | 2026-12-24 | 1 |
 | offthegridsun.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | oldwp.robu.in | oldwp.robu.in: WebFetch DNS failure (outside session allowlist) | 2026-12-12 | 1 |
 | omnicstech.github.io | omnicstech.github.io: WebFetch DNS failure | 2026-12-12 | 1 |
-| omo-oss-file110.thefastfile.com | omo-oss-file110.thefastfile.com/.../伺服行星关节模组20250914(1).pdf: HTTP 403 Forbidden Access | 2026-11-29 | 1 |
+| omo-oss-file110.thefastfile.com | omo-oss-file110.thefastfile.com (CX Robotics catalogue): 403 | 2026-11-29, 2026-12-26 | 2 |
+| omo-oss-image.thefastimg.com | omo-oss-image.thefastimg.com: HTTP 567 on every picture; 21 picture addresses were asked for in one run before the script was corrected to s | 2026-12-26 | 1 |
 | openelab.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
 | openelab.de | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
 | openelab.io | openelab.io   eco10 and eco30 returned 200 OK (EUR 121.75 DE, EUR 195.25 DE / 213.84 US), plus ecome-eco-series-manual-en-cn.pdf 200 OK on c | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-05, 2026-12-06, 2026-12-07, 2026-12-13 | 14 |
@@ -635,7 +745,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | paused behind login walls per ans-0248 ( | Paused behind login walls per ANS-0248 (not attempted) | 2026-12-04 | 1 |
 | pcbshop.org | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | pdf.dfcfw.com | pdf.dfcfw.com H3_AP202210131579130149: attachment not authorised (code 403) | 2026-12-04, 2026-12-22 | 2 |
-| pdf.directindustry.com | 403 (search snippet says this Honpine catalog covers phase resistance, inductance and back-EMF; not verified) | 2026-12-12, 2026-12-14, 2026-12-15 | 3 |
+| pdf.directindustry.com | HTTP 403, not retried | 2026-12-12, 2026-12-14, 2026-12-15, 2026-12-25 | 5 |
 | permit.mee.gov.cn | Hosted reader returned no readable document. | 2026-12-07 | 1 |
 | petezahgames.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | ph.parker.com | and  and  HTTP 403 | 2026-12-22 | 1 |
@@ -649,8 +759,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | pololu.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
 | poolrobots.store | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | portal.sina.com.hk | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| portescap.com | HTTP 403 | 2026-12-22 | 1 |
+| portescap.com | HTTP 403 for robots.txt and one product page, not retried | 2026-12-22, 2026-12-26 | 3 |
+| powertransmission.com | HTTP 406 on the Schaeffler report; left | 2026-12-25 | 1 |
 | precision.nabtesco.com | Login wall (/en/member/menu/login) | 2026-11-27, 2026-12-02, 2026-12-04 | 3 |
+| preprints.org | www.preprints.org: access denied on robots.txt, not opened | 2026-12-25 | 2 |
 | preview.whxysn.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | primary actuator product endpoints unrea | Primary actuator product endpoints unreachable / bare harmonic reducers + brakes only. | 2026-12-03 | 1 |
 | probiztrade.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -659,16 +771,18 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | product-en.koganei.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | psznh.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | publicnow.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
+| purelogic.ru | HIWIN catalogue: HTTP 404, read as a web.archive.org snapshot | 2026-12-26 | 1 |
 | qcc.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
 | qianlima.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | qianxiaohao.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | radwell.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | rainbowrobotics.github.io | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-30, 2026-12-02 | 2 |
-| raw.githubusercontent.com | our fetch tool's 10 MB limit (tool limit, not the site); not retried | 2026-11-28, 2026-12-04, 2026-12-14 | 3 |
+| raw.githubusercontent.com | specification of 2026-10-09: HTTP 404, the maker has taken it down | 2026-11-28, 2026-12-04, 2026-12-14, 2026-12-26 | 4 |
 | rcbank.co.kr | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | rcce.cce.upc.edu.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| rcdrone.top | HTTP Error 429: Too Many Requests | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-03, 2026-12-06, 2026-12-10, 2026-12-13, 2026-12-14 | 16 |
+| rcdrone.top | refused on earlier days (429), not asked; values already on file from them keep their earlier access date | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-03, 2026-12-06, 2026-12-10, 2026-12-13, 2026-12-14, 2026-12-25, 2026-12-26 | 20 |
 | rchobby-models.co.uk | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| rcsunnysky.com | www.rcsunnysky.com: robots.txt shuts out all | 2026-12-28 | 1 |
 | reach.dog | HTTP 410 Gone | 2026-11-26, 2026-12-02 | 2 |
 | reachrobotics.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | reddit.com | reddit.com, hackaday.io, discourse.odriverobotics.com, mjbots.com, community.simplefoc.com, groups.google.com, github.com, openelab.io, kinc | 2026-11-27, 2026-11-30, 2026-12-02, 2026-12-05, 2026-12-16 | 5 |
@@ -691,7 +805,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | robot.arcsecondrobo.net | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
 | robotbay.global | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotcourt.co.kr | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| robotdoo.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04, 2026-12-13 | 2 |
+| robotdoo.com | HTTP 429 on the first page, not retried | 2026-12-04, 2026-12-13, 2026-12-25 | 3 |
 | robotera.com | www.robotera.com: page needs JavaScript, no text served | 2026-12-22 | 1 |
 | roboticgizmos.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotics.com.hk | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -699,10 +813,11 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | robotics.hellobike.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotics.zhinno.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04, 2026-12-13 | 2 |
 | roboticscenter.ai | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04, 2026-12-07 | 2 |
+| roboticscv.com | certificate could not be verified, not opened | 2026-12-26 | 1 |
 | robotis-emanual.aidil.dev | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotis-shop-en.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| robotis.com | (XM430/XH430 Moment of Inertia.pdf), no=718 (XM540/XH540), no=2005 (DYNAMIXEL-PH Moment of Inertia.pdf), no=2006 (DYNAMIXEL-PM): www.robotis | 2026-12-13 | 1 |
-| robotis.us | Previously rate-limited HTTP 429; left unretried | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-06 | 9 |
+| robotis.com | www.robotis.com inertia sheets: the download page hands back itself, not pursued | 2026-12-13, 2026-12-26 | 3 |
+| robotis.us | robotis.us product pages: 429 on 2026-12-27, no retry | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-06, 2026-12-24, 2026-12-27 | 11 |
 | robotisproshop.cart.fc2.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotkingdom.com.tw | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotonomous.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -711,7 +826,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | robotparts.dev | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotparts.wellingmotor.com | robotparts.wellingmotor.com & b2b.baidu.com: client-rendered JS shells without static HTML tables | 2026-12-05 | 1 |
 | robots-blog.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| robotshop.com | HTTP 403 Forbidden | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-06, 2026-12-13, 2026-12-22 | 11 |
+| robotshop.com | HTTP 403, not opened further | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-06, 2026-12-13, 2026-12-22, 2026-12-25, 2026-12-28 | 16 |
 | robotsinternational.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotssingapore.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | robotuo.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -719,7 +834,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | roboxdb.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
 | roboxera.com | Direct reopen failed across tested URLs. Indexed seller catalogues identify order codes and intention deposits, with reduced source confiden | 2026-12-03 | 1 |
 | robstride.com | JavaScript shell, no product content | 2026-11-26, 2026-12-02 | 3 |
-| rokae.com | rokae.com: connection timeout | 2026-12-14 | 1 |
+| rokae.com | www.rokae.com product pages, www.asbis.com, www.codroid.ai web pages and the pictures of www.j-edge.com: closed by robots.txt, not opened | 2026-12-14, 2026-12-26 | 2 |
 | roscon.ros.org | roscon.ros.org   Protected by Anubis proof-of-work challenge; left unbypassed per policy. | 2026-12-07 | 2 |
 | rotorcamera.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | royalrobot.wiki | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -732,9 +847,9 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | s.taobao.com | Login gate (亲，请登录) on search | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-12-02 | 8 |
 | s3.ap-northeast-2.amazonaws.com | TLS connection reset by peer | 2026-11-26, 2026-12-02 | 2 |
 | savox.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
-| sbb.co.kr | SSL certificate verification failed (self-signed chain) | 2026-11-27, 2026-12-02 | 2 |
+| sbb.co.kr | www.sbb.co.kr, quote.reachrobotics.com and the picture host of www.gdtiantai.com: certificate errors, stopped | 2026-11-27, 2026-12-02, 2026-12-26 | 3 |
 | schaeffler-engineering.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| schaeffler.com | WebFetch DNS failure (host outside session network allowlist) | 2026-12-04, 2026-12-06 | 2 |
+| schaeffler.com | HTTP 403 on robots.txt, stopped | 2026-12-04, 2026-12-06, 2026-12-24, 2026-12-25, 2026-12-26 | 6 |
 | schunk.com | HTTP 404 Not Found | 2026-11-28, 2026-12-02 | 2 |
 | sciengine.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
 | scribd.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-30, 2026-12-02, 2026-12-13 | 3 |
@@ -744,8 +859,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | search.jd.com | Redirected to passport.jd.com login gate | 2026-12-02 | 1 |
 | seeedstudio.com | HTTP 404 Not Found | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02, 2026-12-22 | 7 |
 | select.kofon-motion.com | select.kofon-motion.com: ERR_BLOCKED_BY_CLIENT | 2026-11-29 | 1 |
-| semotor.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| semotor.cn | certificate could not be verified, not opened | 2026-12-04, 2026-12-26 | 2 |
 | semotoren.com | 403 (not retried) | 2026-12-04, 2026-12-11, 2026-12-15 | 3 |
+| sensata.com | HTTP 403, not retried | 2026-12-25 | 1 |
+| sensodrive.de | HTTP 403 on robots.txt, stopped; the maker's two brochures were used | 2026-12-26 | 1 |
 | servocity.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
 | servodatabase.com | HTTP 404 Not Found | 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-07, 2026-12-13 | 5 |
 | setem.fr | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -753,11 +870,13 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | sgmechatronics.mycafe24.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-30, 2026-12-02 | 2 |
 | shenzhen weilai's damiao item pages time | Shenzhen Weilai's Damiao item pages timed out on direct retrieval. Indexed seller-page text supplied the CNY prices. These rows carry a snip | 2026-11-26 | 1 |
 | shop.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| shop.directdrive.com | HTTP 403 on robots.txt | 2026-12-25, 2026-12-26, 2026-12-27 | 3 |
 | shop.jw-tech.eu | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | shop.movella.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| shop.odriverobotics.com | HTTP 429, stopped | 2026-12-22 | 1 |
-| shop.unitree.com | HTTP Error 429: Too Many Requests | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02 | 6 |
+| shop.odriverobotics.com | HTTP 403 for robots.txt and four product pages asked for in the same run, not retried | 2026-12-22, 2026-12-26 | 5 |
+| shop.unitree.com | HTTP Error 429: Too Many Requests | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02, 2026-12-24 | 7 |
 | shop.vaxor-motor.cn | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
+| shop.xoarintl.com | shop.xoarintl.com: 429; www.xoarintl.com: 520 | 2026-12-28 | 1 |
 | shopactuators.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | shophebi.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | shopsaas.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -767,6 +886,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | sinofaraday.com | Public endpoint returned no table HTML. Readable manufacturer pages collapse merged cells and cannot establish which B- or FC-series rows sh | 2026-12-03, 2026-12-11 | 2 |
 | sip-gears.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | sipi-awards.ru | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| sitodrive.com | HTTP 503 on every product page | 2026-12-13, 2026-12-26 | 2 |
 | sitodrive.com/en/product/ea-40-c | www.sitodrive.com/en/product/EA-40-C   Path 404s; live EA-40-C product page is /en/product_detail?productid=1346 (200 OK). | 2026-12-07 | 1 |
 | smc-powers.com | smc-powers.com    ERR_BLOCKED_BY_CLIENT | 2026-11-29 | 1 |
 | so.szlcsc.com | so.szlcsc.com: WebFetch DNS ENOTFOUND (LCSC search for 关节模组); not retried. b2b.baidu.com, b2b168, 51sole, gongchang, 11467, jdzj, gkzhan, hc | 2026-12-02 | 1 |
@@ -784,25 +904,29 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | static.wixstatic.com | static.wixstatic.com: HTTP 403 on the 11th picture (MyActuator); stopped, 8 product pages of pictures not opened | 2026-12-04, 2026-12-14, 2026-12-22 | 4 |
 | stcn.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
 | stdaily.com | www.stdaily.com: WebFetch DNS ENOTFOUND (outside session allowlist); not retried | 2026-12-08 | 1 |
-| steadywin-motor.com | steadywin-motor.com (429) | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02 | 4 |
-| steadywin.cn | WAF 可疑请求拦截通知 on /en/h-pd-72.html | 2026-12-01, 2026-12-02, 2026-12-15 | 4 |
+| steadywin-motor.com | steadywin-motor.com: 429 | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-25, 2026-12-26 | 6 |
+| steadywin.cn | HTTP 206 with a 3 kB stub, not retried | 2026-12-01, 2026-12-02, 2026-12-15, 2026-12-25 | 5 |
 | stock.10jqka.com.cn | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
 | stock.pstatic.net | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | store.dji.com | HTTP 406 Not Acceptable (M3508 specs verified instead on robomaster.com & RM User Guide) | 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02 | 5 |
 | store.foxtech.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | store.hightorque.cn | HTTP 429 rate-limited; resolved via official hightorque.cn/product?id=2938 and spec PNG | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02 | 6 |
-| store.leadshine.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-30, 2026-12-02 | 2 |
-| store.tmotor.com | HTTP 403; used the maker drone site uav-en.tmotor.com | 2026-12-22 | 1 |
+| store.leadshine.com | store.leadshine.com: not reopened; its robots.txt sets identification rules for agents, so only pages saved 2026-12-22 were used | 2026-11-30, 2026-12-02, 2026-12-25 | 4 |
+| store.tmotor.com | store.tmotor.com, aifitlab.com, rcdrone.top: off limits or refused earlier, not opened | 2026-12-22, 2026-12-24, 2026-12-25, 2026-12-26, 2026-12-28 | 7 |
 | store.trossenrobotics.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| store.westwoodrobotics.io | robots.txt asks ClaudeBot to stay out; not opened | 2026-12-26, 2026-12-27 | 2 |
+| studica.com | www.studica.com and wiki.dfrobot.com: robots.txt names ClaudeBot, not opened | 2026-12-26 | 1 |
 | sumitomodrive.com | sumitomodrive.com: HTTP 403 | 2026-12-14 | 1 |
+| sunnyskyusa.com | sunnyskyusa.com: 429 | 2026-12-28 | 1 |
 | support.fftai.com | support.fftai.com: HTTP 404 on the GR-1, GR-2 and GR-3 pages | 2026-12-22 | 1 |
-| support.industry.siemens.com | HTTP 403 | 2026-12-22 | 1 |
+| support.industry.siemens.com | support.industry.siemens.com: access denied | 2026-12-22, 2026-12-25 | 2 |
+| support.unitree.com | support.unitree.com: HTTP 567 (page refused) | 2026-12-24 | 1 |
 | sv.seamotioncontrol.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| switch-science.com | HTTP 429 | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-04, 2026-12-13 | 6 |
+| switch-science.com | HTTP 429 on the first request, stopped | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-04, 2026-12-13, 2026-12-25 | 7 |
 | synapticon.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | szmryy.net | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | szrobotics.cn | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| taileisz.com | taileisz.com: HTTP 429 rate limit | 2026-11-29, 2026-12-04 | 2 |
+| taileisz.com | HTTP 429 on robots.txt; one product page was asked in the same step and also answered 429, then stopped. The 52 Tailei joints were not compa | 2026-11-29, 2026-12-04, 2026-12-25, 2026-12-26 | 4 |
 | taiwancontext.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | tao.hooos.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | taobao and tmall direct item pages did n | Taobao and Tmall direct item pages did not consistently expose the selected variant, stock or one-piece checkout price. Evidence includes li | 2026-11-26 | 1 |
@@ -815,7 +939,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | technode.global | technode.global: HTTP 403 on | 2026-12-22 | 1 |
 | technologia.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | techsoft-robots.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| tecnotion.com | CAD files need a form | 2026-12-23 | 1 |
+| tecnotion.com | tecnotion.com torque manual and QMT manual: download only through a contact form | 2026-12-23, 2026-12-26 | 2 |
 | teco.com.tw | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-30, 2026-12-02 | 2 |
 | teika-machine.co.jp | HTTP 503; not retried | 2026-12-04, 2026-12-14 | 2 |
 | telestar-automation.it | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -833,6 +957,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | tmall.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 4 |
 | tmng-al.uspto.gov | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | tolerancelabs.ai | Indexed tariff-inclusive configuration table, direct product fetch unavailable. No unverified offer added. | 2026-12-03 | 2 |
+| tonghe intelligence | Tonghe Intelligence: the record is a family entry without figures, so there is nothing to compare; the page prints ranges per size | 2026-12-26 | 1 |
 | top.qcc.com | Automated challenge returned; search snippet used only for discovery. | 2026-11-28, 2026-12-02, 2026-12-07 | 3 |
 | torquemicro.com | HTTP Error 429: Too Many Requests | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-04 | 6 |
 | toyorobotics.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -849,14 +974,18 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | ueeshop.ly200-cdn.com | Second product detail image inaccessible. | 2026-12-06 | 1 |
 | ultimatehobbies.com.au | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | unitree.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02 | 2 |
+| unmannedsystemstechnology.com | www.unmannedsystemstechnology.com: 403 | 2026-12-03, 2026-12-28 | 2 |
+| upload.gongkong.com | one of the release pictures did not load within the time limit, not needed | 2026-12-26 | 1 |
 | usaimages.oss-us-west-1.aliyuncs.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | vantageprecision.com.au | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
+| veichi | Veichi: the 2024 catalogue with the FT1-075 is gone from the site and the April 2026 one no longer lists it | 2026-12-26 | 1 |
 | veichi.cn | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-02 | 2 |
 | veichi.gongyimro.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
+| vertiq | Vertiq: the 150Kv version has no data sheet on the maker's site that we could find; only shops describe it. The 85Kv sheet was read from the | 2026-12-26 | 1 |
 | volza.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | vstone.co.jp | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-04 | 4 |
 | wanxtech.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
-| waveshare.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-28, 2026-12-01, 2026-12-02 | 3 |
+| waveshare.com | HTTP 403 on the first product page, and waveshare.com: HTTP 429 on robots.txt; stopped, no Waveshare servo compared | 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-25, 2026-12-26 | 5 |
 | web.archive.org | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
 | webfetch on me.buaa.edu.cn and cgzx. | WebFetch on www.me.buaa.edu.cn and cgzx.ahu.edu.cn: getaddrinfo ENOTFOUND (host outside this cloud session's allowed network); per tool guid | 2026-12-02 | 1 |
 | webfetch/curl (all non-github hosts incl | WebFetch/curl (all non-GitHub hosts incl. ccgp.gov.cn, zfcg.*.gov.cn, zbcg.buaa.edu.cn, www7.zzu.edu.cn, sam.gov, ted.europa.eu): DNS fails  | 2026-11-29 | 1 |
@@ -867,15 +996,15 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | whatro.bot | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | wiki.1688.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-02 | 1 |
 | wiki.hiwonder.com | HTTP 500 Internal Server Error | 2026-11-28, 2026-12-02 | 2 |
-| wiki.lynxmotion.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
+| wiki.lynxmotion.com | wiki.lynxmotion.com: robots.txt answers 403, not opened | 2026-12-01, 2026-12-02, 2026-12-26 | 3 |
 | wiki.seeedstudio.com | ENOTFOUND, 2026-12-03; not retried | 2026-12-03 | 1 |
 | windouble.com.cn | Hosted reader returned no readable document. | 2026-12-07, 2026-12-12 | 2 |
 | wittenstein-group.com | HTTP 404 Not Found | 2026-11-28, 2026-12-02, 2026-12-12 | 3 |
-| wittenstein.de | www.wittenstein.de: HTTP 403 (the maker's wittenstein-group.com site served normally) | 2026-12-22 | 1 |
+| wittenstein.de | and wittenstein.de (SAGM data sheets): off limits, not opened | 2026-12-22, 2026-12-25, 2026-12-26 | 3 |
 | wokangtr.com | www.wokangtr.com   HTTPS cert only covers wokangtr.com without www (http:// fallback worked on 08:11 run) | 2026-12-05, 2026-12-13 | 2 |
 | world.taobao.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-02 | 1 |
 | world.taobao.com/taobao.com/list/product/* | world.taobao.com/taobao.com/list/product/*    tmg-wormhole rate-limit redirect after initial shop/taglist extractions | 2026-11-29 | 1 |
-| worldrobotconference.com | www.worldrobotconference.com, wrc.cie.org.cn, stdaily.com, aiqicha/qcc/tianyancha/qixin: blocked on earlier nights; not fetched | 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02, 2026-12-03, 2026-12-08, 2026-12-09, 2026-12-13 | 11 |
+| worldrobotconference.com | www.worldrobotconference.com 20260722134901A809.pdf: HTTP 404 | 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02, 2026-12-03, 2026-12-08, 2026-12-09, 2026-12-13, 2026-12-26 | 12 |
 | wrc a633 / a635 | WRC A633 / A635   PDF filenames carry unguessable hash suffixes not indexed via search; remains unread. | 2026-12-09 | 1 |
 | wrc.cie.org.cn | wrc.cie.org.cn (WRC 2026 exhibitor PDFs, mirror of worldrobotconference.com): WebFetch DNS ENOTFOUND; not retried | 2026-12-04, 2026-12-12 | 2 |
 | wugoutech.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -895,7 +1024,10 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | xynova.com.cn | HTTP 404 Not Found | 2026-11-28, 2026-12-02 | 2 |
 | xynova.tech | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | yahboom.net | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-12-01, 2026-12-02 | 2 |
-| yaskawa.com | HTTP 403 | 2026-12-22 | 1 |
+| yasa.com | P400R data sheet only on request through a form, not asked for | 2026-12-26 | 1 |
+| yaskawa.com | www.yaskawa.com: browser check | 2026-12-22, 2026-12-25 | 2 |
+| yaskawa.eu.com | www.yaskawa.eu.com peripheral device manual SIEP S800001 32K: HTTP 404 | 2026-12-26 | 1 |
+| yaskawavn.com | yaskawavn.com Σ-V catalogue: HTTP 404 | 2026-12-26 | 1 |
 | yic-electronics.nl | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | yifandrive.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | yijiaang.en.made-in-china.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -914,6 +1046,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | zhihu.com | Restriction inherited from the earlier source ledger. Excluded from automated retrieval and coverage credit. | 2026-11-27, 2026-12-02, 2026-12-03, 2026-12-05, 2026-12-07, 2026-12-10 | 6 |
 | zhuanlan.zhihu.com | zhuanlan.zhihu.com   p/2032476412377084219, p/2027425723590145328, p/2070907104521720258, p/696534728 all returned HTTP 403 zse_ck JS challe | 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-05, 2026-12-06, 2026-12-15 | 6 |
 | zkh.com | www.zkh.com: WebFetch DNS ENOTFOUND (震坤行 MRO search); not retried. ehsy/vipmro/jd assumed same policy, snippet only | 2026-12-03 | 1 |
+| zlingkj.com | www.zlingkj.com: security certificate expired, not opened | 2026-12-26 | 1 |
 | zlmeasure.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | zomachine.com | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
 | zwembadrobots.store | Hosted reader could not return public page text. See the individual unavailable URLs in the source receipts. | 2026-12-04 | 1 |
@@ -927,7 +1060,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | 1688.com | not fetched; cloud session network policy blocks marketplace hosts (DNS failure / proxy 403, our policy, not the site); per caller no fetch  | 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30, 2026-12-02, 2026-12-03 | 8 |
 | 18842080.s21i.faiusr.com | 18842080.s21i.faiusr.com (Honpine 产品手册 PDF): session network policy (proxy 403) | 2026-12-10 | 1 |
 | 36kr.com | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-12-02, 2026-12-09 | 3 |
-| aifitlab.com | aifitlab.com: proxy HTTP 403 (seen in session proxy log); HAITAI numbers taken from WebSearch snippets only | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-03, 2026-12-06, 2026-12-12, 2026-12-13, 2026-12-14 | 18 |
+| aifitlab.com | aifitlab.com: proxy HTTP 403 (seen in session proxy log); HAITAI numbers taken from WebSearch snippets only | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-03, 2026-12-06, 2026-12-12, 2026-12-13, 2026-12-14, 2026-12-25, 2026-12-26 | 23 |
 | aiqicha.baidu.com | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-12-02, 2026-12-04 | 3 |
 | alibaba.com | www.alibaba.com: curl via agent proxy connect_rejected HTTP 403 (session network allowlist) 2026-12-13; snippets only, not retried | 2026-11-29, 2026-11-30, 2026-12-02, 2026-12-07, 2026-12-08, 2026-12-13, 2026-12-16 | 8 |
 | aliexpress.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-06, 2026-12-08, 2026-12-11 | 11 |
@@ -964,19 +1097,19 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | dsservo.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
 | e-shop.robotis.co.kr | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
 | elecfans.com | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-12-02, 2026-12-15 | 3 |
-| electromate.com | www.electromate.com: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13 | 2 |
+| electromate.com | www.electromate.com: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13, 2026-12-26 | 3 |
 | emanual.robotis.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02, 2026-12-13 | 3 |
-| en.bonsystems.com | en.bonsystems.com, drive.google.com (BonSystems motor datasheets): proxy 403 | 2026-12-12, 2026-12-14 | 2 |
+| en.bonsystems.com | en.bonsystems.com, drive.google.com (BonSystems motor datasheets): proxy 403 | 2026-12-12, 2026-12-14, 2026-12-26 | 3 |
 | en.delta-line.com | en.delta-line.com: proxy connect_rejected HTTP 403 | 2026-12-13 | 1 |
 | en.robotis.com | proxy 403 connect_rejected | 2026-12-13 | 1 |
-| encos.cn | 403 session network policy | 2026-11-26, 2026-12-02, 2026-12-10, 2026-12-14 | 6 |
+| encos.cn | 403 session network policy | 2026-11-26, 2026-12-02, 2026-12-10, 2026-12-14, 2026-12-25, 2026-12-26, 2026-12-27 | 9 |
 | engineering.com | WebFetch ENOTFOUND (session network policy) | 2026-12-08 | 1 |
 | ethercat.org | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-11-28, 2026-12-02 | 3 |
 | eyoumotor.com | proxy CONNECT 502 | 2026-12-15 | 1 |
 | fabfi.cba.mit.edu | WebFetch ENOTFOUND (session network policy, not refused by site) | 2026-12-05, 2026-12-12 | 2 |
 | fashionstar.com.hk | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
 | fdrobot.com | (TLIBOT second domain; download_detail/3.html = 产品样册 4.9 MB, 2025-12-30): proxy HTTP 403 | 2026-12-13 | 1 |
-| feetechrc.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-28, 2026-12-01, 2026-12-02 | 3 |
+| feetechrc.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-26 | 4 |
 | fftai.github.io | cloud network policy, not refused by site (no connection) | 2026-11-27, 2026-11-28, 2026-12-02 | 5 |
 | finance.eastmoney.com | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-12-02, 2026-12-09 | 3 |
 | financialcontent.com | (Kpower microduck press release): WebFetch ENOTFOUND (session network policy) | 2026-12-07 | 1 |
@@ -984,7 +1117,7 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | fullingmotor.com | www.fullingmotor.com: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13 | 2 |
 | fullingmotor.eu | www.fullingmotor.eu: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13 | 2 |
 | genesismotion.com | genesismotion.com: proxy connect_rejected HTTP 403 | 2026-12-13 | 1 |
-| genesisrobotics.com | genesisrobotics.com: proxy connect_rejected HTTP 403 | 2026-12-13, 2026-12-22 | 2 |
+| genesisrobotics.com | genesisrobotics.com: proxy connect_rejected HTTP 403 | 2026-12-13, 2026-12-22, 2026-12-27 | 3 |
 | gitee.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-03 | 4 |
 | github.com | cloud network policy, not refused by site (github.com HTML 403 from proxy) | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-11-30, 2026-12-02, 2026-12-07, 2026-12-12, 2026-12-13, 2026-12-15 | 12 |
 | gitlab.cba.mit.edu | no connection (session network policy) | 2026-12-05 | 1 |
@@ -992,18 +1125,18 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | gobilda.com | curl no connection (session network policy), one try each | 2026-12-01, 2026-12-02, 2026-12-08, 2026-12-11 | 4 |
 | goofish.com | not fetched; cloud session network policy blocks marketplace hosts (DNS failure / proxy 403, our policy, not the site); per caller no fetch  | 2026-11-27, 2026-11-28, 2026-11-29, 2026-12-02 | 5 |
 | hackaday.io | cloud network policy: DNS does not resolve in this session (WebFetch) | 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02 | 4 |
-| harmonicdrive.de | harmonicdrive.de: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13, 2026-12-14 | 3 |
-| harmonicdrive.net | www.harmonicdrive.net (RSF Mini.pdf, RSF-Bmini_manual.pdf, RSA-8_RSF-5-IDT_Brochure.pdf): proxy connect_rejected HTTP 403 | 2026-11-26, 2026-11-30, 2026-12-02, 2026-12-13, 2026-12-22 | 6 |
+| harmonicdrive.de | harmonicdrive.de: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13, 2026-12-14, 2026-12-24, 2026-12-26 | 6 |
+| harmonicdrive.net | www.harmonicdrive.net (RSF Mini.pdf, RSF-Bmini_manual.pdf, RSA-8_RSF-5-IDT_Brochure.pdf): proxy connect_rejected HTTP 403 | 2026-11-26, 2026-11-30, 2026-12-02, 2026-12-13, 2026-12-22, 2026-12-24, 2026-12-25, 2026-12-26 | 12 |
 | hcfa.cn | proxy HTTP 403 | 2026-12-13 | 1 |
 | higenrnm.com | (2026.04 'Smart Actuator for Humanoid' brochure listed in snippets): proxy HTTP 403 | 2026-11-27, 2026-12-02, 2026-12-13 | 3 |
-| hitecrcd.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
-| hiwin.co.jp | www.hiwin.co.jp, www.hiwin.tw, www.hiwin.com, www.hiwin.it (DRA_HIWIN 2022.pdf): proxy 403 / ENOTFOUND (session network policy) | 2026-12-04, 2026-12-12 | 2 |
+| hitecrcd.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02, 2026-12-25 | 3 |
+| hiwin.co.jp | www.hiwin.co.jp, www.hiwin.tw, www.hiwin.com, www.hiwin.it (DRA_HIWIN 2022.pdf): proxy 403 / ENOTFOUND (session network policy) | 2026-12-04, 2026-12-12, 2026-12-24, 2026-12-26 | 4 |
 | hiwonder.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-27, 2026-12-01, 2026-12-02 | 3 |
 | hlaboratories.com | WebFetch ENOTFOUND (session network policy, not refused by site) | 2026-12-07 | 1 |
 | huxiu.com | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-12-02, 2026-12-05 | 3 |
 | jd.com | not fetched; cloud session network policy blocks marketplace hosts (DNS failure / proxy 403, our policy, not the site); per caller no fetch  | 2026-11-27, 2026-11-29, 2026-11-30, 2026-12-02 | 4 |
 | jx-servo.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
-| kollmorgen.com | www.kollmorgen.com (LiveDrive LDD 1840 user manual): proxy connect_rejected HTTP 403 | 2026-11-27, 2026-12-02, 2026-12-13, 2026-12-22 | 5 |
+| kollmorgen.com | www.kollmorgen.com (LiveDrive LDD 1840 user manual): proxy connect_rejected HTTP 403 | 2026-11-27, 2026-12-02, 2026-12-13, 2026-12-22, 2026-12-25, 2026-12-26 | 11 |
 | kondo-robot.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-11, 2026-12-13 | 6 |
 | kpower.com | WebFetch ENOTFOUND (session network policy); specs read from search summaries | 2026-12-04, 2026-12-07 | 2 |
 | kreier.github.io | cloud network policy: DNS (read the same content from the GitHub repo instead) | 2026-11-30, 2026-12-02 | 2 |
@@ -1011,14 +1144,14 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | leadshine.com | cloud network policy: no connection | 2026-11-30, 2026-12-02, 2026-12-12 | 3 |
 | legacy.harmonicdrive.net | legacy.harmonicdrive.net: proxy connect_rejected HTTP 403 | 2026-12-13 | 1 |
 | lingyiitech.com | proxy HTTP 403 | 2026-12-13 | 1 |
-| lkmotor.cn | www.lkmotor.cn (http): DNS not resolvable in this session; official catalogue cited by URL only, content read from the GitHub mirror | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-12, 2026-12-22 | 7 |
+| lkmotor.cn | www.lkmotor.cn (http): DNS not resolvable in this session; official catalogue cited by URL only, content read from the GitHub mirror | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-12, 2026-12-22, 2026-12-25 | 8 |
 | lotax.se | lotax.se (Delta Line catalogue): proxy connect_rejected HTTP 403 | 2026-12-13 | 1 |
 | lynxmotion.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
 | m.tech.china.com | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-12-02 | 2 |
 | mabrobotics.pl | www.mabrobotics.pl, files.seeedstudio.com, myactuator.com, hightorque.cn, damiao sites: not reachable from this session (network policy), no | 2026-12-10, 2026-12-14 | 2 |
-| manuals.plus | manuals.plus (SteadyWin GIM8108-6 user-manual copy): host not resolvable in this cloud session (network policy); not retried another way | 2026-11-26, 2026-12-02, 2026-12-11, 2026-12-14 | 6 |
-| manualslib.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-13 | 5 |
-| mjbots.com | cloud network policy, not refused by site (egress proxy 403 on CONNECT) | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-22 | 8 |
+| manuals.plus | manuals.plus (SteadyWin GIM8108-6 user-manual copy): host not resolvable in this cloud session (network policy); not retried another way | 2026-11-26, 2026-12-02, 2026-12-11, 2026-12-14, 2026-12-26 | 7 |
+| manualslib.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-13, 2026-12-25 | 6 |
+| mjbots.com | cloud network policy, not refused by site (egress proxy 403 on CONNECT) | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-22, 2026-12-26 | 9 |
 | mjbots.github.io | cloud network policy, not refused by site (no connection) | 2026-11-27, 2026-12-02 | 2 |
 | moflon.com | DNS not resolvable in this cloud session (network policy), 2026-11-30 | 2026-11-30, 2026-12-01, 2026-12-02, 2026-12-16 | 4 |
 | money2.daishin.com | (HIGEN RNM broker reports),  proxy HTTP 403 | 2026-12-13 | 1 |
@@ -1029,23 +1162,23 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | npat.com.tw | npat.com.tw: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13 | 2 |
 | nsk.com | DNS ENOTFOUND (sandbox egress) | 2026-11-30, 2026-12-02 | 2 |
 | openelab.io | openelab.io: proxy connect_rejected HTTP 403 | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-05, 2026-12-06, 2026-12-07, 2026-12-13 | 14 |
-| pdf.directindustry.com | pdf.directindustry.com: proxy 403 (incidental) | 2026-12-12, 2026-12-14, 2026-12-15 | 3 |
+| pdf.directindustry.com | pdf.directindustry.com: proxy 403 (incidental) | 2026-12-12, 2026-12-14, 2026-12-15, 2026-12-25 | 5 |
 | plantautomation-technology.com | www.plantautomation-technology.com: proxy 403 (Revo1 distributor page) | 2026-12-12 | 1 |
 | pololu.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
 | pub-mediabox-storage.rxweb-prd.com | pub-mediabox-storage.rxweb-prd.com (Genesis 105922-A PDF): proxy connect_rejected HTTP 403 | 2026-12-13 | 1 |
 | qcc.com | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-12-02 | 2 |
 | rainbowrobotics.github.io | DNS ENOTFOUND (sandbox egress) | 2026-11-30, 2026-12-02 | 2 |
-| rcdrone.top | rcdrone.top: proxy connect_rejected HTTP 403 | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-03, 2026-12-06, 2026-12-10, 2026-12-13, 2026-12-14 | 16 |
+| rcdrone.top | rcdrone.top: proxy connect_rejected HTTP 403 | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-03, 2026-12-06, 2026-12-10, 2026-12-13, 2026-12-14, 2026-12-25, 2026-12-26 | 20 |
 | reddit.com | curl no connection (session network policy, not refused by site); only raw.githubusercontent.com / api.github.com reachable | 2026-11-27, 2026-11-30, 2026-12-02, 2026-12-05, 2026-12-16 | 5 |
 | robomaster.com | DNS not resolvable in this cloud session (network policy), 2026-11-30 | 2026-11-30, 2026-12-02 | 2 |
 | robostore.com | robostore.com: proxy 403 (Unitree Z1 replacement motor listing) | 2026-12-12 | 1 |
-| robotdoo.com | robotdoo.com: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13 | 2 |
+| robotdoo.com | robotdoo.com: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13, 2026-12-25 | 3 |
 | robotics.zhinno.com | proxy HTTP 403 connect_rejected (session network policy) | 2026-12-04, 2026-12-13 | 2 |
 | roboticscenter.ai | WebFetch ENOTFOUND (session network policy) | 2026-12-04, 2026-12-07 | 2 |
 | roboticstomorrow.com | host does not resolve in this sandbox; not retried | 2026-12-02 | 1 |
-| robotis.us | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-06 | 9 |
+| robotis.us | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-04, 2026-12-06, 2026-12-24, 2026-12-27 | 11 |
 | robotopian.cn | www.robotopian.cn: proxy 502 Bad Gateway (host unreachable) | 2026-12-14 | 1 |
-| robotshop.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-06, 2026-12-13, 2026-12-22 | 11 |
+| robotshop.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-27, 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-06, 2026-12-13, 2026-12-22, 2026-12-25, 2026-12-28 | 16 |
 | s.taobao.com | and item.taobao.com: not fetched; cloud session network policy blocks marketplace hosts (DNS failure / proxy 403, our policy, not the site); | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-29, 2026-12-02 | 8 |
 | savox.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
 | scribd.com | cloud network policy: DNS | 2026-11-30, 2026-12-02, 2026-12-13 | 3 |
@@ -1054,17 +1187,17 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | servocity.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
 | servodatabase.com | WebFetch ENOTFOUND (session network policy) | 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-07, 2026-12-13 | 5 |
 | sgmechatronics.mycafe24.com | DNS ENOTFOUND (sandbox egress) | 2026-11-30, 2026-12-02 | 2 |
-| shop.unitree.com | cloud network policy: no connection | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02 | 6 |
+| shop.unitree.com | cloud network policy: no connection | 2026-11-26, 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02, 2026-12-24 | 7 |
 | simplexitypd.com | host does not resolve in this sandbox; not retried. Per the tool hint, no further web hosts were fetched; every other number below came from | 2026-11-30, 2026-12-02 | 3 |
 | sinofaraday.com | sinofaraday.com: WebFetch DNS refusal (host outside this session's allowed network domains; cloud proxy policy) | 2026-12-03, 2026-12-11 | 2 |
-| sitodrive.com | sitodrive.com / www.sitodrive.com: proxy connect_rejected HTTP 403 | 2026-12-13 | 1 |
+| sitodrive.com | sitodrive.com / www.sitodrive.com: proxy connect_rejected HTTP 403 | 2026-12-13, 2026-12-26 | 2 |
 | slideshare.net | www.slideshare.net: proxy connect_rejected HTTP 403 | 2026-12-13 | 1 |
 | sohu.com | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-12-02, 2026-12-15 | 3 |
 | stcn.com | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-12-02 | 2 |
 | stock.10jqka.com.cn | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-12-02 | 2 |
 | store.dji.com | DNS not resolvable in this cloud session (network policy), 2026-11-30 | 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02 | 5 |
-| store.leadshine.com | and    cloud network policy: no connection | 2026-11-30, 2026-12-02 | 2 |
-| switch-science.com | proxy 403 connect_rejected | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-04, 2026-12-13 | 6 |
+| store.leadshine.com | and    cloud network policy: no connection | 2026-11-30, 2026-12-02, 2026-12-25 | 4 |
+| switch-science.com | proxy 403 connect_rejected | 2026-11-26, 2026-11-27, 2026-11-28, 2026-12-02, 2026-12-04, 2026-12-13, 2026-12-25 | 7 |
 | tech.ifeng.com | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-12-02, 2026-12-03 | 3 |
 | teco.com.tw | DNS ENOTFOUND (sandbox egress) | 2026-11-30, 2026-12-02 | 2 |
 | therobotreport.com | therobotreport.com: proxy connect_rejected HTTP 403 | 2026-12-04, 2026-12-13, 2026-12-15 | 3 |
@@ -1076,17 +1209,17 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 | tribotix.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
 | ubtrobot.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
 | unitree.com | cloud network policy, not refused by site (HTTPS probe 2026-11-27 returned no connection via agent proxy) | 2026-11-27, 2026-12-02 | 2 |
-| unmannedsystemstechnology.com | (Vertiq datasheets): ENOTFOUND (session network policy) | 2026-12-03 | 1 |
+| unmannedsystemstechnology.com | (Vertiq datasheets): ENOTFOUND (session network policy) | 2026-12-03, 2026-12-28 | 2 |
 | uwaterloo.atlassian.net | (UWRT actuator research wiki): WebFetch ENOTFOUND (session network policy) | 2026-12-08 | 1 |
 | vaxor-motor.com | www.vaxor-motor.com: proxy 403 | 2026-12-12 | 1 |
-| waveshare.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-28, 2026-12-01, 2026-12-02 | 3 |
+| waveshare.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-11-28, 2026-12-01, 2026-12-02, 2026-12-25, 2026-12-26 | 5 |
 | web.archive.org | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
 | websearch | WebSearch: shared per-turn budget (200 calls, all agents) exhausted after 37 queries of this sweep; 3 planned queries not run | 2026-11-27, 2026-11-30, 2026-12-03, 2026-12-05, 2026-12-08 | 16 |
 | websearch (all hosts) | WebSearch (all hosts): the per-turn search budget (200 calls shared by every agent in the turn) ran out after 56 calls tonight; 2 planned qu | 2026-12-05, 2026-12-08 | 2 |
-| wiki.lynxmotion.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
+| wiki.lynxmotion.com | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02, 2026-12-26 | 3 |
 | windouble.com.cn | www.windouble.com.cn: proxy 403 | 2026-12-07, 2026-12-12 | 2 |
 | wokangtr.com | connection refused by session proxy (no response); not retried | 2026-12-05, 2026-12-13 | 2 |
-| worldrobotconference.com | unreachable from cloud (network policy, DNS ENOTFOUND); exhibitor PDFs read only through search snippets | 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02, 2026-12-03, 2026-12-08, 2026-12-09, 2026-12-13 | 11 |
+| worldrobotconference.com | unreachable from cloud (network policy, DNS ENOTFOUND); exhibitor PDFs read only through search snippets | 2026-11-27, 2026-11-28, 2026-11-30, 2026-12-02, 2026-12-03, 2026-12-08, 2026-12-09, 2026-12-13, 2026-12-26 | 12 |
 | wrc.cie.org.cn | wrc.cie.org.cn and www.worldrobotconference.com: proxy 403 (WRC 2026 exhibitor PDFs A271, A042) | 2026-12-04, 2026-12-12 | 2 |
 | yahboom.net | cloud session network policy (DNS not resolved / egress proxy 403 on CONNECT), not refused by the site | 2026-12-01, 2026-12-02 | 2 |
 | youtube.com | WebFetch ENOTFOUND (session network policy); YouTube read from search snippets only | 2026-12-05 | 1 |
@@ -1099,6 +1232,11 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 
 ## How far each space went
 
+### light-aircraft and paramotor motors (searched)
+
+- **2026-12-28 · claude-subagent (claude-opus-5-6) · claude_n_drone-aircraft_20261228**: 0 pages, 93 new records, saturated no. Few makers print resistance: Geiger, Plettenberg and part of MGM Compro do; Rotex prints speed constant only
+  Queries (21): 
+
 ### over 200 N*m output torque (searched)
 
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_over-200nm_20261222**: 55 pages, 145 new records, saturated no. Geared actuators over 200 N*m from well-known makers. New: the full Harmonic Drive SHA series, WITTENSTEIN TPM+ and premo, and joints of robots whose maker publishes a torque. Spinea DriveSpin rows already on file had their acceleration torque only in specs_extra, so T_peak_Nm is filled for the sizes over 200 N*m, from the torque-speed graph where the motor cannot reach the gear limit. DS 155-063 is left empty. Servo geared motors (STOBER, SEW and similar) were left out: they are a very large family and need a scope decision.
@@ -1109,6 +1247,159 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_round2-actuators_20261222**: 76 pages, 22 new records, saturated no. Second pass over the checker's list of missing famous names. EYOU, Hitec, Leaderdrive, Waveshare, Synapticon, Xiaomi and DAMIAO already have pictures on nearly every row; no new figures were sought for them.
   Queries (1): see searched
 
+### actuators-checked (searched)
+
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-actuators-checked_20261224**: 228 pages, 6 new records, saturated no. Mostly a check of records on file against the makers own pages. Not reached: Harmonic Drive LLC and Systems SHA, FHA-C and integrated-driver rows (maker sites refuse or need a membership), Beckhoff (publishes only the ratio), Schaeffler (refused), and the EYOU PH series (no longer on the maker site). 205 records carry a correction after the second check.
+  Queries (1): see searched
+
+### motor constant and inertia of geared joints of established makers (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzz-ki-joints-known_20261226**: 190 pages, 0 new records, saturated no. Fills only. WITTENSTEIN TPM+ and premo (189), Laifual (64), Sumitomo (6) and 124 of 130 Spinea joints already show both figures in the build of 2026-12-26, so nothing was filed for them. Not found: SENSODRIVE, KaiserDrive KGU, Kollmorgen RGM, Schaeffler, RSF-17A to 32A, WITTENSTEIN SAGM and Galaxie, Spinea 24 V windings.
+  Queries (14): ROBOTIS e-Manual source on GitHub and all 105 model pages of docs.robotis.com: resistance, inertia, torque constant · Harmonic Drive RSF-17A to 32A manual · HIWIN DATORKER DRA motor data; HIWIN FRLS, FRMS and EM1 motor tables (3 searches) · SENSODRIVE SensoJoint datasheet, manual and identified models (2 searches) · DYNAMIXEL-P and PRO rotor inertia, identified parameters (2 searches) · DYNAMIXEL X servos identified in MuJoCo papers · Harmonic Drive SHA-M and LPA manuals · maxon HEJ gear ratio and motor constants · KaiserDrive KGU datasheet · WITTENSTEIN SAGM and Galaxie · Panasonic MINAS A5 and A6 motor constants (3 searches) · HEBI X-Series motor table · Kollmorgen RGM gear ratio, resistance and inertia · Read again from the saved sheets: ZeroErr manual 3.10, HIWIN DRA, Kollmorgen RGM manual, maxon HEJ sheets, SENSODRIVE brochures, Nabtesco AF, Harmonic Drive catalogue
+
+### motor constant and inertia of joints for legged robots, humanoids and arms (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzz-ki-joints-robot_20261226**: 0 pages, 0 new records, saturated no. fills only; no new products
+  Queries (11): 
+
+### field-by-field check of Ti5 Robot, Honpine, Avatar, Tailei and TINSMITH joints (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-ra-ti5_20261226**: 0 pages, 0 new records, saturated no. Ti5 Robot: every PRO-2, PRO-3, PRO-5, Lite-1 and Core-1 row compared, first-generation PRO, PRO-S and NH rows not (CRA-RI110-170-PRO was compared, because its figures are those of the PRO-2 table). Honpine: all rows compared except four planetary joints the maker does not list. Avatar: all TD and P rows and nine of twelve M rows compared. TINSMITH: all TD and M rows compared, not the four eRob rows. Tailei: not reached.
+
+### frameless and outrunner motors of nine makers, field by field against the maker (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-frameless_20261226**: 0 pages, 0 new records, saturated yes. 288 of 288 compared; one is a family row and is not marked checked
+
+### Siemens (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Yaskawa (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Mitsubishi Electric (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### HIWIN (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### EMRAX (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Nidec (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### YASA (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### CubeMars (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### MyActuator (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### MOONS' (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### SCHUNK (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Synapticon (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### ODrive Robotics (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Aerotech (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Portescap (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### DJI RoboMaster (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Akribis Systems (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Chieftek cpc (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Magnetic Innovations (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### Hobbywing (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzz-rc-known_20261226**: 0 pages, 0 new records, saturated no. 
+
+### old notes on two disagreeing sources, eight makers of robot joints (searched)
+
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-a_20261227**: 0 pages, 0 new records, saturated no. 533 notes on 353 records read against the makers' documents.
+
+### ? (searched)
+
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-c_20261227**: 0 pages, 0 new records, saturated no. 
+- **2026-12-27 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzzzz-sd-d_20261227**: 0 pages, 0 new records, saturated no. 520
+
 ### aliexpress-makers (searched)
 
 - **2026-12-16 · claude-subagent · claude_n_aliexpress-makers_20261216**: 34 pages, 11 new records, saturated no. Faradyi's own catalogue is now read end to end (robot-joint category pages 1-4 and every in-scope product page): 11 new rows (142HXXI 160:1, 142T x5, 170I x5, all >130 mm OD, out of focus) and completeness for 142HXXI x4 (rated/momentary torque, OD, length, mass, bore, voltage nominal/min/max, IP), 70I x3 (currents), 70F x2 (current). Pages 3-4 past the last find held only frameless motors and SteadyWin GIM resale pages (lead). Every other maker behind AliExpress listings (Wingxine, HANPOSE, Jiuying, Happymodel/Hobby Porter, JxPneumatic, Shop1105202795, two anonymous Alibaba joint listings) has no own site indexed; Foxtech's PYTCHER line resolves to Ti5 and ENCOS models already in the registry. AliExpress result snippets in EN/JA/KO surfaced only known brands. Not saturated: alibaba.com, made-in-china.com, 1688 and store.foxtech.com stay blocked, so stage 2's main targets were never readable.
@@ -1117,6 +1408,13 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
   Queries (9): JxPneumatic Store E20-H08 / E30-H11 maker search (3 phrasings) · WXS harmonic maker search (3 phrasings) + eriksen.co.th WXS14 page · Jiuying MINIFZ14 maker search (2 phrasings) · Shop1105202795 Store RD53-RR10 maker search (2 phrasings) · Happymodel / Hobby Porter SUPER300 (2 phrasings) · Sito JA08 / JA11 / TA11 (3 phrasings) · Faradyi own site faradyi.com: categories + 17 product pages · Faradyi price search · TS-TRH TA-series harmonic 500 N*m maker search
 - **2026-12-14 · claude-subagent (claude-opus-5-5) · claude_n_photos-prices_20261214**: 1 pages, 0 new records, saturated no. HANPOSE sells steppers/AC servos, no joint actuators; NCZOBOE site timed out
   Queries (2): HANPOSE own site · NCZOBOE own site
+
+### motor constant and inertia of 1:1 motors (searched)
+
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzz-ki-motors_20261226**: 0 pages, 0 new records, saturated no. fills only. Rotor inertia of the T-Motor, Hobbywing, Scorpion and ODrive outrunners is not published by the makers, and no measured value of an exact model on file was found
+  Queries (30): 
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzzz-km-motors-joint_20261225**: 75 pages, 0 new records, saturated no. fills only; no new products
+  Queries (15): 
 
 ### region-eu-us-other (searched)
 
@@ -1390,53 +1688,6 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-11-27 · gemini · 20261127_gemini_focus_spaces_expansion**: 17 pages, 0 new records, saturated no. 558 unique search listings harvested from wholesale HTML (_init_data_); 6 clean single-unit price updates ingested (CubeMars x4, SteadyWin x2). Individual /item/ pages hit 302 login loop and 7 queries hit anti-bot punish (logged in blocked, not retried).
   Queries (12): robot-joint-motor · quasi-direct-drive-actuator · harmonic-drive-joint-module · cycloidal-actuator-motor · bus-servo-robot · planetary-joint-motor-robot · humanoid-robot-actuator · dynamixel-servo · hiwonder-bus-servo · robstride-motor · damiao-motor · cubemars-ak
 
-### distributors (searched)
-
-- **2026-12-08 · gemini · 20261208_gemini_ans7008_leads_inertia_spaces**: 6 pages, 1 new records, saturated no. NOT saturated: added missing DM-J6248-2EC ($295 In stock) and cheaper DM-S2325-1EC ($103 In stock) from Robotics Center.
-  Queries (1): https://www.roboticscenter.ai DAMIAO & MyActuator & RobStride catalog pages
-- **2026-12-07 · gemini · 20261207_gemini_completeness_tradeshows_b2b_procurement**: 11 pages, 15 new records, saturated no. NOT saturated: captured live USD prices and inventory (89-100 units) for 14 sitodrive.com 51:1/101:1 SKUs plus Sito TA-52 100:1 and aifitlab stock updates.
-  Queries (1): direct json/html fetch: aifitlab.com Sito TA-40/52/70/80 product JSON + sitodrive.com TA-40-EC, EA-40/52/70-C, TA-40/52/70-C store SKUs
-- **2026-12-06 · chatgpt · chatgpt_actuator_sources_20261206**: 184 pages, 20 new records, saturated no. Pages are distinct public documents inspected. Field yield counts empty standard numeric fields on existing registry keys only. Reclassified historical fields, supplementary observations and new-row specifications receive no field credit.
-  Queries (43): "ECO-30" 关节电机 关节模组 额定力矩 10.5 电机 · "ECO-30" "ECO-50" CAN 机器人关节 module ECOME -openelab -manuals.plus · "ECOME" robot actuator joint motor factory Chinese trademark robot motor encoder manufacturer 关节模组 ECOME · 机器人关节电机 "10.5" "83" "34" 36 谐波 行星 360g 24V 关节电机 ECO · "ECOME" "joint actuator" robot store Canada China Shenzhen ECOME-30 seller GitHub BOM -openelab · "ECO-03" robotic actuator CAN motor manual gear Japan Korea 台湾 一体機 価格 -openelab · "ECO-100" "ECO-50" joint actuator CAN motor 机器人 ECO 100 50 行星电机 编码器 批发 -openelab · ECOME joint actuator Shenzhen "ECOME" trademark servo robot Ecome robotics RC motor manufacturer 关节品牌 深圳 · "19.61" "153" 机器人 关节电机 峰值 50 最大扭矩 20 Nm 48 V · "19.61" "127" "43" motor joint actuator 19.61 43.8 A rated 17.6 A robot joint 1.33kg · "ECO-30" actuator USD "229" CAN OpenELAB Hong Kong shop currency robots · "ECOME" robot actuator 支持 CAN FD 19.61 减速比 关节电机 153 额定 torque joint buy site:shop.app OR site:github.com OR site:ebay.com · MyActuator official RMD-X4-P36-36-E 10.5 83 360 g RMD-X4-P12-10-E rated 4 238 rpm datasheet pdf planetary gear · MyActuator integrated servo RMD-X6-P20-60 780g 153rpm 50 Nm 20Nm joint RMD-X8-P20-120 17.6 43.8 A 127 RPM datasheet weight · "444" "0.9" "3" "48V" 9:1 joint actuator 240g MyActuator RMD X2 or joint motor 444rpm motor · "ECOME" "MYACTUATOR" robot actuator ECO-30 RMD-X4 rebrand ECO 30 Planetary 关节 电机 铭牌 Ecome and MyActuator · site:openelab.io/products/ecome-eco-30-joint-actuator "ECO-30" ECOME · site:openelab.io "ECO-100" OR "ECO-50" ECOME rotary joint actuator series · OpenELAB "ECO-10" "ECO-30" ECOME ECO03 robot actual product handle 机器人 关节 actuator manufacturer shop · "RMD-X2" "444" 240g 9:1 rated 0.9 Nm output compact robot actuator driver MyActuator RMD X3 P9 3 · site:openelab.io "All prices" "USD" currency OpenELAB payments USD prices on our website "dollars" Hong Kong · "OpenELAB" "prices" "USD" currency "US dollars" openelab.io item listed ECOME original currency · OpenELAB.io payment currency FAQ prices in US dollars multi currency shop USD HKD product store default currency displayed · "ECOME" joint motor robot ECO-30 robot Ecome brand Hong Kong trademark authorized OpenELAB ECO actuators official China OEM 脉塔 科迈 一体化关节 · RMD-L-9025-200-C L-9025 35T 価格 最大瞬時トルク テイカ · Dings Motion USA RMD-L-9025 series torque "L-9025" performance 35T actuator in stock price · "DS-R009F" "USD" servo joint single 350g DSpower purchase · "DS-R026" DSPower servo "USD" link 95.5 gram price · FEETECH SCS125 "USD" STS3046 shop FEETECH original USD official price · ZennixTek currency all prices shown charged in USD AIFITLAB payment currency USD TorqueMicro · TS8006-8 TS9012-6 MUWEIDU planetary joint 430g 763g factory Zhejiang Zhengke Ts technical PDF named actuator · "DS5160" "SSG" DSSERVO DS5160 SSG 60kg manufacturer "DS5160 SSG" compared DS5160 · "DS5160" "DS5160 SSG" model steel gear DSservo official DS5160 rebrand website · "SM8524BL-C001" Feetech datasheet 215g RS485 Robotopian purchase selected "USD" · "STS3046" FEETECH robot servo Japan スイッチサイエンス "SCS125" 価格 税込 official 価格 store FEETECH · DS-R009F DS-R026 site:robotopian.com 150kg servo DS-R026 G DSPOWER angular robot · site:aifitlab.com ("All prices" OR "currency") USD US Dollars USD order prices payment AIFITLAB · site:torquemicro.com currency USD USD price policy all prices are in US dollars TorqueMicro · site:robotopian.com FEETECH SM8524BL-C001 modbus motor $203 ROBOTOPIAN DS-R009F DS-R026 · Exact FEETECH source drawings, quantity-one Japanese offers, North American stock and historical FX · Bare M1502D_133 and tire-wheel M1502D_233 option, price, currency and availability · AIFITLAB robot motor collection and its 51 linked brand departments · ZennixTek robot hardware catalog, pages 1–8
-- **2026-12-06 · claude-subagent · claude_n_aliexpress_20261206**: 0 pages, 6 new records, saturated no. Incidental find while chasing the AliExpress TS-TRH TA-series lead. Sito Drive TA-40, TA-70 and TA-80 (each at 50:1 and 100:1) are on aifitlab.com and rcdrone.top but missing from the registry, which had only Sito TA-52 with a price. All values come from search-result text (preview_only), because both hosts are DNS-blocked. The registry row Sito TA-52 also gets size, mass, bore, voltage range and comm, with per-ratio torques kept in specs_extra because that row's ratio is unknown. No search for a TA-60 or TA-90 found anything.
-  Queries (5): Sito Drive TA-70 rotary actuator rated torque peak torque weight price · Sito Drive TA-52 OR TA-60 OR TA-80 OR TA-90 rotary actuator harmonic CAN · "TA-80" Sito Drive rotary actuator peak torque instantaneous weight hollow price · Sito Drive TA-40 rotary actuator rated torque weight price · Sito Drive TA-52 rotary actuator rated torque peak start stop torque weight kg
-- **2026-12-05 · gemini · 20261205_gemini_ans1006_portals_procurement_welling**: 3 pages, 0 new records, saturated no. Resolved carried HEBI R8-3 / R8-9 / R8-16 pricing via direct fetch of MYBOTSHOP variant pages (EUR 5,944.95 incl. 19% VAT = EUR 4,995.76 net = USD 5,423.40).
-  Queries (1): direct fetch: https://www.mybotshop.de/HEBI-Robotics-R-Series_3?a=4892 / 4893 / 4894
-- **2026-12-04 · chatgpt · codex_actuator_sources_20261204**: 122 pages, 13 new records, saturated no. Foxtech pages 1–3 yielded 17, 20 and 11 distinct product-page visits and 12, 6 and 3 model-linked price observations. Page 3 was the last page and still yielded evidence. Bipedal's one-page listing yielded six individual Booster positions. MYBOTSHOP pages 1 and 2 covered items 1–40 of 53. Page 3 was unavailable. Each of the 80 visible manufacturer names received a separate catalog search. Marutsu lists all 20 MYACTUATOR cards on one page, including separate EtherCAT and brake options.
-  Queries (11): robot joint actuator distributor catalog robot actuator joint GIM high torque price robot parts roboticscenter emboparts OzRobotics Foxtech · robot joint actuators CAN warehouse shop all products joint modules distributors actuator page 2 robot motor MyActuator United States · robotics store UK Germany joint module brushless servo QDD actuator robotics motor CubeMars RobStride orders india Polska · 智能机器人关节电机 驱动一体 准直驱 关节模组 商城 销售 现货 价格 · site:marutsu.co.jp "RMD-X4-P6-3-C-N" ￥ 税別 一体型遊星ギヤモータ 価格 · "1023300040-01" MYACTUATOR RMD-X10 actuator part 1:7 12 Nm X10 V2 exact · 古高ネットセル 双葉電子 BLA21 サーボ MOQ 1個 最小発注数量 まとめ購入 価格 MOQ 数量 ご利用ガイド · site:monotaro.com "BLA21シリーズ" Aタイプ 06U-AB2 12U-A02 28U-AB2 · site:bipedal.de Booster Robotics T1 Armgelenk Kniegelenk Fussgelenk Hersteller Artikelnummer einzeln Preis 11007 11008 11009 · site:store.foxtech.com "USD" currency payment dollars terms order pricing · Futaba RS405CB 重量 受注生産 RS405CB ロボット用サーボ RS405CB 質量 価格 日本メーカー 双葉電子
-- **2026-12-03 · chatgpt · 20261203_codex_market_routes**: 24 pages, 20 new records, saturated no. Manufacturer names and package options transcribed from the retailer. Access and shipping are distinct from stock.
-  Queries (3): aifitlab HAITAI gearmotor HT8108 J6 · site:aifitlab.com/collections/haitai-motor page 2 page 3 · HT4310-J10 motor HAITAI site:aifitlab.com
-- **2026-12-03 · chatgpt · 20261203_codex_retail_checks**: 10 pages, 1 new records, saturated no. Six ROKAE backorders checked against maker torque sensor/actuator tables. LKMTECH seller explicitly identifies 24 V in the quote.
-  Queries (2): ROKAE HSA-11 HSA-14 HSA-17 HSA-20 HSA-25 HSA-32 complete stage Robotopian model price shop · LKMTECH MG6012-i36-V3 24 V/48 V store specific encoder CAN price
-- **2026-12-03 · chatgpt · 20261203_configured_joint_offers**: 39 pages, 20 new records, saturated no. Direct product, source, catalogue and seller terms URLs are deduplicated in coverage_pages. Public seller tables available only through the index and failed retrievals are excluded from pages_read. Counts credit only prior-empty standard numeric fields on existing keys, after the mass_queue drop.
-  Queries (4): Honpine TCHL 11 14 17 20 25 32 torque brake Tolerance Labs tariff option quantity one · HPJM RE RIS RI PRO harmonic 51 81 101 121 161 Tolerance Labs buy quantity 100 tariff · RealMan WHJ10-80-S WHJ30-80-S WHJ60-100-S USA EU WHJ WHG store three torque signal · Tianlian TLIBOT TSJA14 TSJA17 TSJA20 TSJA25 TSJA32 selected physical backorder AIFITLAB RCDrone Robotopian
-- **2026-12-03 · chatgpt · 20261203_leads_catalogs**: 19 pages, 0 new records, saturated no. Distinct source documents, with PDF fragments deduplicated. New fields count previously vacant canonical numeric fields on pre-existing registry keys. Individual product rows also contain conditioned specifications.
-  Queries (3): EmboParts DAMIAO DM-J4310 comparison · EmboParts Motorevo PA35 PA43 PA100 PA105 · EmboParts Ti5 CRA-RI30-40-PRO TCHL-32
-- **2026-12-03 · chatgpt · codex_mass_queue_20261203**: 31 pages, 27 new records, saturated no. Fourteen individual Honpine seller pages and option-specific mass tables checked against the Chinese manual and the maker comparison. Count new store configurations only when the actual selected combination is explicit. The RE40-52 selector/table ratio conflict prevents a 50/51 substitution.
-  Queries (8): HONPINE HPJM RE30-40 RE40-52 RE60-80 PRO mass with without brake 51 81 101 121 161 · HONPINE HPJM-RE110-170-PRO single encoder CAN brake price · 鸿磐 HPJM-RE60-70-PRO 重量 制动器 产品手册 · AIFITLAB HPJM-RE30-40-PRO variant 101 without brake · Tolerance Labs Honpine HPJM 51 101 single encoder with brake price · KaiserDrive KGU-08 11 14 17 20 25 32 40, RoboX order-code intention deposits versus finished unit; 2024/2025 catalogue · Unitree Go2 body thigh calf/shank joint motor single unit USD individual spare · Honpine HAT-11/14/17/20/25/32/40/50/58 and HAS-11 RobotShop vs Oz Robotics; maker SKU and ratio scope
-- **2026-12-03 · chatgpt · 20261203_named_cn_market**: 23 pages, 9 new records, saturated no. Reviewed document URLs are listed in coverage_pages. Each model is credited once to its discovery route, including technical catalogues reached from a supplier listing. New fields count previously empty standard numeric columns on existing keys in private replay, excluding new models and supplemental terms. Open sourceability leads remain.
-  Queries (4): Tiantai TTBot HJ14 HJ17 HJ20 HJ25 HJ32 关节模组 价格 在库 CANopen · RobotDigg HM5710G36 HM5710G10 HM9816G9 thermal-equilibrium price · Laifual rotary actuator variants L70I L80I L90I L110I L142I L170I harmonic 51 single encoder no brake card · Ti5 CRA-RI30-40-PRO-51 dual single encoder USD AIFITLAB ZennixTek clearvalues
-- **2026-12-03 · gemini · 20261203_gemini_browser_saturation**: 48 pages, 0 new records, saturated yes. AIFitLab full catalog 100% saturated (2,448 unique handles across pages 1-10). Extracted prices & technical specification tables for 20+ CN makers.
-  Queries (4): aifitlab.com/products.json?limit=250&page=1..10 (2,448 unique products, page 10 = 198 < 250) · aifitlab.com /products/<handle>.json untruncated body_html table extraction · robotshop.com (blocked: Cloudflare) · seeedstudio.com (blocked: Cloudflare; cached RS00 $138.99 via marvin_bom/search)
-- **2026-12-02 · chatgpt · 20261202_codex_registry_and_catalogs**: 107 pages, 2 new records, saturated no. Only pages with a matching model and a product-level quoted price count. Delivery windows and destination-specific freight use separate fields. Multivariant offers without a matched selection remain open. Index has 81 distinct model links. Brand, model and failed-access dispositions are recorded in distributor_directory. Failed fetches receive zero coverage credit. 7 of ten rows passed the model/ratio comparison. The three inconsistent rows are preserved as leads. Individual selector links returned a generic shell; the ten-row listing is the price source. MYBOTSHOP MAB listing checked for the order configuration and lead time. Exact model title and technical table found on the linked catalogue item at fioparts.com, ozrobotics.com, roboticscenter.ai.
-  Queries (5): Read individual SKU and quantity-one price at official outlets and distributors. Check choice, local currency, tax, freight and lead-time text against the product heading. · EmboParts joint module selection index: visit every linked brand directory and every distinct model link, including RFQ-only offers. Compare abbreviated broker names to complete manufacturer codes. · Nabtesco AF Japanese shopping selector: ten exact codes, one-unit minimum, net/gross standard price and normal dispatch date. Cross-check each row ratio with manufacturer before assigning a price. · Lagerwerk Harmonic Drive brand directory and both exact stock items, original German prices with and without VAT, packing contents, used condition, stock and guarantee. · EYOU RP40S versus RP40C and RP90S versus RP90L distributor designation and drawings; Thailand PP11D maximum 60 W or rated shaft power.
-- **2026-12-02 · gemini · 20261202_gemini_marketplaces_boms_completeness**: 5 pages, 7 new records, saturated no. Classified TorqueMicro ChangingTek CTMS-* and LinkDynamics L10/L16 (linear) vs ZG11/ZG12 (micro rotary).
-  Queries (1): torquemicro.com/products.json (250 items)
-- **2026-12-01 · claude-subagent · claude_n_aliexpress_20261201**: 0 pages, 2 new records, saturated no. Incidental: two HighTorque HTCP cycloid models (6577-51-YC, 4470-43-YC) missing from the registry, from a maker video snippet and the avitmarine third-party page.
-  Queries (1): HTCP-4470-43-YC HTCP-6577-51-YC cycloidal actuator HighTorque specs
-- **2026-11-30 · gemini · 20261130_gemini_wrc2026_makers_completeness**: 15 pages, 7 new records, saturated no. Added 546 TorqueMicro/AIFITLAB USD prices/alt-prices across Ti5, EYOU, Laifual, Honpine/Hobber, DAMIAO, JUXIE, ZeroErr, Motorevo, HighTorque, MagicLab, Feetech.
-  Queries (4): torquemicro.com/products.json (861 items) · aifitlab.com (Feetech STS3250) · metonec.com TINSMITH PDF · taileisz.com
-- **2026-11-29 · gemini · 20261129_gemini_cn_marketplaces_completeness**: 6 pages, 2 new records, saturated yes. Exhausted complete public product catalogs across Robotopian, OpenELAB, Aifitlab, RCDrone, HighTorque store, and mjbots store; remaining unpriced Ti5 PRO-2/PRO-3/NH & MyActuator RMD-L distributor gaps reflect SKUs not stocked there.
-  Queries (6): robotopian.cn products.json · openelab.io products.json · aifitlab.com products.json · rcdrone.top products.json · store.hightorque.cn products.json · mjbots.com products.json
-- **2026-11-28 · chatgpt · codex_joint_sources_20261128**: 248 pages, 24 new records, saturated no. Only dated variant-specific offers enter the price fields. Model selectors, backorders and tax basis are recorded separately.
-  Queries (249): "70FXD19" 关节 模组 采购成交 15 谐波 雷赛 价格 经销商 控制器 HRV2 price 雷赛执行器 询价 · "ANYdrive" actuator standalone purchase joint EtherCAT ANYdrive Discontinued hardware product ANYbotics actuator independently "available" EtherCAT ANYdrive actuator distributor buy canada europe · "CMA090" 星汉动力 参数 关节 额定 扭矩 传动比 采购 关节模组 · "FSA" Fourier Smart Actuator model product FSA- joint actuator Fourier gear actuator FSA vendor hardware FSA36 FSA90 specification motor Shanghai · "Go2" "calf motor" body thigh motor price foot actuator single Unitree USD € replacement single motor official dealer not full leg · "HRV2" "RV" "Leadshine" buy quote order robot joint module Leadshine sales distributor samples actuator HRV2 · "HRV2-70FXD19" 价格 OR "USD" OR "$" OR 报价 OR Purchase OR "单价" OR 欧元 · "HT8108" "J6" integrated driver actuator price HT8108-J6 product unit single buy · "KCEHM-R58" integrated joint actuator price 1 unit quotation vendor · "PHA08L-101-C" buy retail USD single unit in stock EYOU PHA08L price US distributor -aifitlab -rcdrone -openelab -torquemicro · "PHA08L-101-C" harmonic actuator order price distributor EYOU -aifitlab -rcdrone -robotparts -roboatlas · "PHA08L-101-C" price Harmonic PHA08L 101 C Elite Robots shipping checkout · "RD05T" KPower micro serial servo stall 6kg price purchase 发货 舵机双轴 RD05T · "RMD-X4-P36-36" "USD" MyActuator USA authorized US Actuator RMD-X website shop price California production shop · "SA17" 酷卓 关节模组 单价 报价 中标 数量 采购 · "SA20" "酷卓" 关节 采购 成交 单价 关节模组 · "Tribotix" "$AUD" OR "AUD" robot price order motor Newcastle Australia robot DYNAMIXEL cost · "Tribotix" worldwide "credit card" shipping Australia USA international orders Australia New Zealand American Express paypal DYNAMIXEL store tribotix.com freight overseas · "XD540-T150-R" price Australia Tribotix servo price "XW430-T200" Dynamixel store · "XW430-T200-R" "€" Génération Robots MYBOTSHOP Dynamixel Prix servo France robot actuators XW430-T200-R price · "ZennixTek" credit cards Visa Mastercard PayPal Zennixtek payment methods policy card payment servo motors China global · "microduck-robot.com" "PayPal" OR "Mastercard" OR "Visa" OR "Stripe" Microduck shop actuators business cards single · 27 November 2026 EUR USD JPY KRW euro foreign exchange reference rates 27 November European Central Bank 27/11/2026 usdollar yen won · ASPINA "CBA-50FFF-T49" アクチュエータ 販売価格 在庫 1個 · AUBO "RP14FN" 关节模组 单台 未税 含税 价格 现货 采购 · BXI Robotics "BXI5014-19" 关节模组 单台 未税 含税 价格 现货 采购 · BXI Robotics "BXI5018-19" 关节模组 单台 未税 含税 价格 现货 采购 · CoDroid "PA40" 关节模组 单台 未税 含税 价格 现货 采购 · CoDroid "SA14" joint module price price SA14S order shop 埃斯顿 酷卓 单价 成交 · CubeMars AK10-9 V2.0 KV60 rotary actuator motor price 1 piece specification datasheet · CubeMars AK45-10 KV75 rotary actuator motor price 1 piece specification datasheet · CubeMars AK45-10 V3.0 KV75 rotary actuator motor price 1 piece specification datasheet · CubeMars AK60-6 V1.1 KV140 rotary actuator motor price 1 piece specification datasheet · CubeMars AK70-10 KV100 rotary actuator motor price 1 piece specification datasheet · CubeMars AK80-6 KV100 rotary actuator motor price 1 piece specification datasheet · CubeMars AK80-8 KV60 rotary actuator motor price 1 piece specification datasheet · CubeMars AKA10-9 KV60 rotary actuator motor price 1 piece specification datasheet · CubeMars AKH70-16 V1.0 KV41 rotary actuator motor price 1 piece specification datasheet · CubeMars AKH70-48 V1.0 KV41 rotary actuator motor price 1 piece specification datasheet · DAMIAO 48V catalogue variants robot joint actuator manufacturer manual orderable model · DAMIAO DM-J10010-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J10422P-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J4310-2EC V1.1 (48 V) rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J4340-2EC V1.1 rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J4340P-2EC V1.1 rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J6006-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J6248-2EC (non-P), DM-D5730, DM-S3519-1EC robot actuator datasheet single unit order torque · DAMIAO DM-J6248-2EC robot joint actuator manufacturer manual orderable model · DAMIAO DM-J6248P-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J8006-2EC V1.1 rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J8009-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J8009P-2EC V1.1 rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J8009P-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-JH11-101-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-JH11-51-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-JH20-51-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-S2325-1EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-S3519 / H3510 / H6215 / G6220 robot actuator datasheet single unit order torque · DJI "M3508" 关节模组 单台 未税 含税 价格 现货 采购 · DYNAMIXEL XH430-W210-T XM540-W270-T smart actuator add to cart model in stock price Génération Robots MYBOTSHOP US Trossen Robot Marketplace single servo · Damiao DM-J4310-2EC, DM-J4340, DM-J6006, DM-J6248, DM-J8009P, DM-J10010 robot joint actuator manufacturer manual orderable model · Direct Drive Tech "P1010A" 关节模组 单台 未税 含税 价格 现货 采购 · ENCOS "EC-A10020-P2-24" 关节模组 单台 未税 含税 价格 现货 采购 · ENCOS EC-A10020-P1-12 rotary actuator motor price 1 piece specification datasheet · ENCOS EC-A10020-P2-24 rotary actuator motor price 1 piece specification datasheet · ENCOS EC-A13715-P1-12.67 rotary actuator motor price 1 piece specification datasheet · ENCOS EC-A9016/9020/9025, A10820/10825, A13715/13720, harmonic A3814/A5013/A6013 robot actuator datasheet single unit order torque · ENCOS EC-A9016/9020/9025, A10820/10825, A13715/13720, harmonic A3814/A5013/A6013 robot joint actuator manufacturer manual orderable model · EYOU "PHA08L-101-C" 关节模组 单台 未税 含税 价格 现货 采购 · Elephant Robotics "MC17" 关节模组 单台 未税 含税 价格 现货 采购 · FEETECH "SM120BL" actuator torque constant phase resistance output inertia motor datasheet · Feetech HL-3950-C001 (12 V) rotary actuator motor price 1 piece specification datasheet · Feetech SM-series brushless and FT-series high-torque servos (SM-120BL, FT1000 ...) robot actuator datasheet single unit order torque · HAITAI "HT-N3" actuator torque constant phase resistance output inertia motor datasheet · HAITAI "HT-N3" peak torque duty overload duration seconds temperature conditions · HAITAI HT-N3 (MIT driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT-N3 (without driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT8108 J6 QDD authorized distributor buy sample qty 1 lead time robot motor price · HAITAI HT8108-J6 (CAN driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT8108-J6 (without driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT8115-J6 (CAN driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT8115-J6 (without driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT8115-J9 (CAN driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT8115-J9 (without driver) rotary actuator motor price 1 piece specification datasheet · HT8108-J6 robotic actuator USD checkout price motor with CAN driver · HT8108-J6 モーター 価格 購入 · Harmonic Drive LLC "FHA-8C-50" actuator buy one list price in stock dealer · Harmonic Drive Systems "RSF-14B-50" アクチュエータ 販売価格 在庫 1個 · HighTorque Robotics HTDW-6036-02-CNE (cross-roller) rotary actuator motor price 1 piece specification datasheet · Honpine "HAS11" 关节模组 单台 未税 含税 价格 现货 采购 · Honpine "HAS14" 关节模组 单台 未税 含税 价格 现货 采购 · Honpine HAT-11 rotary actuator motor price 1 piece specification datasheet · Honpine HAT11 (101:1) rotary actuator motor price 1 piece specification datasheet · Honpine HAT11 (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE100-142-PRO-XX (101:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE100-142-PRO-XX (121:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE100-142-PRO-XX (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE100-142-PRO-XX (81:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE100-142-PRO-XX rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE110-170-PRO-XX (121:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE110-170-PRO-XX (161:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE110-170-PRO-XX (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE110-170-PRO-XX rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE30-40-PRO-BL-1 rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE40-52-PRO-BL rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE50-60-PRO-XX (101:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE50-60-PRO-XX (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE50-60-PRO-XX (81:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE50-60-PRO-XX rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE70-90-PRO-XX (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE70-90-PRO-XX (81:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-110-PRO-XX (101:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-110-PRO-XX (121:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-110-PRO-XX (161:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-110-PRO-XX (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-110-PRO-XX (81:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-110-PRO-XX rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-97-PRO-XX (101:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-97-PRO-XX (121:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-97-PRO-XX (161:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-97-PRO-XX (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-97-PRO-XX (81:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-97-PRO-XX rotary actuator motor price 1 piece specification datasheet · Honpine JRM-C12583 rotary actuator motor price 1 piece specification datasheet · Honpine JRM-C9579 rotary actuator motor price 1 piece specification datasheet · KPower "DHV840-W" 关节模组 单台 未税 含税 价格 现货 采购 · KaiserDrive "KGU-08" 关节模组 单台 未税 含税 价格 现货 采购 · KaiserDrive "KGU-11" 关节模组 单台 未税 含税 价格 现货 采购 · Kikobot "KH-14" actuator buy one list price in stock dealer · Kinova "5812" actuator "58" torque flange Kinova Gen3 KA datasheet module AP · Kinova "AP-5812-0001" actuator KA-58 K-58 joint torque product number · Kinova K-58 retail cross-reference robot actuator datasheet single unit order torque · LKMTECH "MS3008" 关节模组 单台 未税 含税 价格 现货 采购 · LKMTECH "MS3008" 峰值扭矩 持续时间 温升 占空比 过载 秒 · LKMTECH MF4015 20T rotary actuator motor price 1 piece specification datasheet · LKMTECH MF5010 10T rotary actuator motor price 1 piece specification datasheet · LKMTECH MF5010 35T rotary actuator motor price 1 piece specification datasheet · LKMTECH MF6010 25T rotary actuator motor price 1 piece specification datasheet · LKMTECH MF6010 rotary actuator motor price 1 piece specification datasheet · LKMTECH MG4005E-i10-V3 rotary actuator motor price 1 piece specification datasheet · LKMTECH MG4010E-i10-V3 rotary actuator motor price 1 piece specification datasheet · LKMTECH MG4010E-i10B rotary actuator motor price 1 piece specification datasheet · LKMTECH MG4010E-i36B rotary actuator motor price 1 piece specification datasheet · LKMTECH MG6012-i36-V3 (24 V) rotary actuator motor price 1 piece specification datasheet · LKMTECH MG6012-i36-V3 rotary actuator motor price 1 piece specification datasheet · LKMTECH MG8010-i36v2 rotary actuator motor price 1 piece specification datasheet · LKMTECH MG8016E-i24B rotary actuator motor price 1 piece specification datasheet · LKMTECH MG8016E-i6B rotary actuator motor price 1 piece specification datasheet · LKMTECH MHF6015-V3 rotary actuator motor price 1 piece specification datasheet · LKMTECH MHF9025-V3 rotary actuator motor price 1 piece specification datasheet · LKMTECH MS12025 rotary actuator motor price 1 piece specification datasheet · LKMTECH MS3008 rotary actuator motor price 1 piece specification datasheet · LKMTECH MS3506 rotary actuator motor price 1 piece specification datasheet · LKMTECH MS5005 rotary actuator motor price 1 piece specification datasheet · Laifual Drive "L40I" 关节模组 单台 未税 含税 价格 现货 采购 · Lead-Tron "AFJ-100" 关节模组 单台 未税 含税 价格 现货 采购 · MAB Robotics store ships USA credit card price of MA-p-40-10 sales MAB robotics MYBOTSHOP MAB MA-p-40-10 1 pc invoice · MOSRAC "H08-40" 关节模组 单台 未税 含税 价格 现货 采购 · MagicLab "H70" 关节模组 单台 未税 含税 价格 现货 采购 · MagicLab MagicLab P60N30 rotary actuator motor price 1 piece specification datasheet · MagicLab P60N30, P90N20, P110, H60, H70, T28 (魔法原子) robot actuator datasheet single unit order torque · MagicLab P60N30, P90N20, P110, H60, H70, T28 robot joint actuator manufacturer manual orderable model · Motorevo "PA100-20-18" 关节模组 单台 未税 含税 价格 现货 采购 · NMotion "NA-CHD-17-100" actuator buy one list price in stock dealer · Neuromeka "CORE100" 로봇 관절 액추에이터 판매가 재고 1개 · RealMan "WHJ03" 关节模组 单台 未税 含税 价格 现货 采购 · RealMan "WHJ10-B" 关节模组 单台 未税 含税 价格 现货 采购 · RobStride02 robot actuator 17 N.m 6Nm official RobStride brand independent store price unit USD robstride.com products · RobotDoo SP4310-36 rotary actuator motor price 1 piece specification datasheet · RobotDoo SP6010-36 rotary actuator motor price 1 piece specification datasheet · RobotDoo SP8108-8 rotary actuator motor price 1 piece specification datasheet · RobotDoo SP8115-36 rotary actuator motor price 1 piece specification datasheet · RobotDoo SP8115-9 rotary actuator motor price 1 piece specification datasheet · SCHUNK "000000000001436904" ERT 12-40-N-N-H-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001436907" ERT 50-40-B-N-H-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001461463" ERT 12-54-N-N-H-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001461464" ERT 12-54-B-N-H-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001461466" ERT 12-54-B-N-D-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001461501" ERT 50-54-B-N-D-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001482031" ERT 12-40-B-N-D-2 buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001529420" ERT 100-40-N-N-D-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306870" PRH 050-050-PB-54 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306871" PRH 050-050-CN-54 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306872" PRH 050-030-PB-54 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306873" PRH 050-030-CN-54 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306875" PRH 050-100-PB-54 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306876" PRH 050-100-CN-54 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306880" PRH 060-050-PB-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306881" PRH 060-050-CN-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306882" PRH 060-030-PB-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306883" PRH 060-030-CN-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306885" PRH 060-100-PB-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306886" PRH 060-100-CN-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306890" PRH 075-050-PB-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306891" PRH 075-050-CN-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306892" PRH 075-030-PB-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306893" PRH 075-030-CN-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306895" PRH 075-100-PB-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306896" PRH 075-100-CN-65 buy price 1 piece in stock Preis Drehmodul · SEA MOTION "JYH-D110" actuator buy one list price in stock dealer · SEmotor "SETZ70-1CA" 关节模组 单台 未税 含税 价格 现货 采购 · SEmotor SETZ70 actuator authorized distributor buy sample qty 1 lead time robot motor price · SteadyWin "GIM3505-9" 关节模组 单台 未税 含税 价格 现货 采购 · SteadyWin GIM3505-8 24 V GDS34 rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM3505-8 rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM3510-64 rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM4305-10 + GDS34 driver rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM4305-10 rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM6010-6 rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM6010-8 GDS68 24 V dual encoder rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM6010-8 on AliExpress robot joint actuator manufacturer manual orderable model · SteadyWin GIM6010-8 rotary actuator motor price 1 piece specification datasheet · TSL Motor "TSL-CRA-RI30-40" 关节模组 单台 未税 含税 价格 现货 采购 · TSL Motor TSL-GIM3505-8 GDZ34 rotary actuator motor price 1 piece specification datasheet · Techsoft Robots "MJA14" 关节模组 单台 未税 含税 价格 现货 采购 · Techsoft Robots "MJA17" 关节模组 单台 未税 含税 价格 现货 采购 · Ti5 CRA-RI PRO integrated robot module authorized distributor buy sample qty 1 lead time robot motor price · Ti5 Robot "CRA-RI50-60-PRO-S" 关节模组 电机力矩常数 相间电阻 转动惯量 规格书 手册 · Ti5 Robot "CRA-RI50-60-PRO-S" 峰值扭矩 持续时间 温升 占空比 过载 秒 · Ti5 Robot "CRA-RI60-70-PRO-S" 关节模组 单台 未税 含税 价格 现货 采购 · Ti5 Robot CRA-RI50-60-PRO-S (101:1) rotary actuator motor price 1 piece specification datasheet · Ti5 Robot CRA-RI80-110-PRO (101:1) rotary actuator motor price 1 piece specification datasheet · Unitree "GO-M8010-6" 关节模组 电机力矩常数 相间电阻 转动惯量 规格书 手册 · Unitree B1 motor / IM6014 robot actuator datasheet single unit order torque · Unitree B1 motor / IM6014 robot joint actuator manufacturer manual orderable model · Unitree Go2 joint actuator spare replacement motor leg gear Go2 Robot dog motor geared assembly part spare P/N Go2 EDU replacement price 96 mm not GO-M8010 · Unitree IM6014 (N6014B-12.6) rotary actuator motor price 1 piece specification datasheet · Unitree M107 IM6014 joint motor authorized distributor buy sample qty 1 lead time robot motor price · Unitree YS-342026-S288 YS-342026-J288 actuator servo motor $29 price add to cart distributor motor S288 J288 · Xynova "PR19-57-25-HS" 关节模组 单台 未税 含税 价格 现货 采购 · ZeroErr "80F" 关节模组 单台 未税 含税 价格 现货 采购 · Zhejiang Zhengke Motor TS8025-36B rotary actuator motor price 1 piece specification datasheet · Zhejiang Zhengke Motor TS9010-9 rotary actuator motor price 1 piece specification datasheet · mjbots qdd100 beta 3 authorized distributor buy sample qty 1 lead time robot motor price · site:dingsmotionusa.com RMD X8-120 backlash backdrive torque 1.5Nm 3.2 Nm X8-120 model 2025 · site:generationrobots.com "XW430-T200-R" Robotis servomoteur prix TTC · site:microduck-robot.com "credit" "shipping" VISA United States orders checkout PayPal payment policy Microduck robot store worldwide · site:microduck-robot.com/shop/ "RobStride" motor joint RS05 RS06 RS00 RS04 shipping taxes unit actuator · site:micronixmotor.com payment visa mastercard "United States" TSL MOTOR USA tariffs express US checkout credit card · site:roboplux.com shop currency USD shipping Last Chance tax returns United States · site:robotopian.com shipping policy US UNITED STATES backorders payment cards custom orders backorder Robotopian delivery Canada robotics VISA · site:store.trossenrobotics.com/collections DYNAMIXEL Smart Servos XH430-W210-T Robot Actuator shop collection all page · site:tribotix.com "Australian Dollars" prices terms conditions AUD payment overseas · site:tribotix.com DYNAMIXEL XW430-T200-R price servo Robotis $ AUD · site:zennixtek.com shipping policy United States payment method credit card Visa MasterCard actuator motors sale backorder USA · 宇树 Go2 关节电机 原装维修配件 外壳 关节总成 货号 Go2 EDU 电机 价格 单个 · 宇树科技 GO-M8010-6 关节电机 自费 实测 测试 选型 峰值 扭矩 电流 实物 · 海泰 HT8108 J6 关节电机 企业 工商 融资 生产基地 产品 小批量 机器人 · 海泰 HT8108 关节电机 自费 实测 测试 选型 峰值 扭矩 电流 实物
-- **2026-11-28 · gemini · 20261128_gemini_multi_space_expansion**: 34 pages, 6 new records, saturated no. Verified maker store pricing (Westwood, Kinco, Waveshare) + AliExpress secondary pricing for RobStride, CubeMars, DAMIAO, SteadyWin, MyActuator.
-  Queries (5): store.westwoodrobotics.io · kincorobotics.com/product · waveshare.com · dfrobot.com · aliexpress actuator listings
-- **2026-11-27 · chatgpt · codex_joint_catalogs_20261127**: 266 pages, 157 new records, saturated no. Product-specific seller pages, at least two Hiwonder collection pages and both Eriksen TS catalog pages; prices require a mapped unit configuration.
-  Queries (88): "HTCP-5031-06-CYC" price USD manufacturer sample minimum cycle joint HighTorque cycloidal for sale actuator · "DM-H6215" "DM-G6220" price manufacturer DAMIAO shop 24v direct-drive gimbal PAN axis N.m · AUBO RP20FN robot "price" motor gear sensor joint servo for motors sample MOQ actuator purchasable single distributor · 独立站 机器人关节模组 一件代发 样品 单价 现货 支付宝 电机 驱动器 一体化 深圳 供应商 机器人商城 · 国产 关节模组 机器人 商城 单个 减速电机 CAN 灵足 达妙 源码 型号 价格 人民币 店铺 · 机器人关节模组 商城 自研 内置驱动 准直驱 谐波 关节 单价 关节电机 购买 · "Daran PDA-09" OR "Daran PDA-24" motor price specifications inertia rated torque local stock sale · "关节模组" "含税" "元" 型号 购买 准直驱 机器人 电机 独立商城 · "关节电机" "加入购物车" 中国商城 人民币 现货 48V 型号 机器人 关节电机 · "关节电机" "￥" SKU "库存" 准直驱 机器人 伺服 电机 达妙 国内 商城 价格 · "关节电机" 加入购物车 库存 立创商城 嘉立创 一体化 减速电机 机器人关节 · robot joint actuator one piece sample price backdrivable planetary 48V domestic China 膝关节 电机 购买 送料 sample parts · site:roboticscenter.eu robot actuators brands joint shop in stock model price incl VAT Harmonic joints robot actuators · site:mybotshop.de Roboter Aktuator Gelenkmotor Gelenkmodul Hersteller Preis Verfügbarkeit Robot joints planetary · site:ozrobotics.com robot joint actuator harmonic robot arm joint gear CAN price Actuator Verfügbarkeit Buy · DFRobot payment method credit card Visa shipping United States DHL site:dfrobot.com payment methods shipping notice · site:foxtechfpv.com CRA-RI50-70 robot joint price actuator robot module · site:shop.smc-powers.com robot actuator planetary SMC joint motors price · site:robotshop.com actuator Damiao servo motor RS price peak actuator planetary · 达妙科技 关节电机 DM-J4310-2EC 价格 单个 商城 官方 采购 编码器 人民币 J4310P 关节电机 一件 · "EC-A2806-P2-36" store price buy ENCOS USD quantity manufacturer Xian Ruixin · "EC-A6416-P2-30.25H" price unit motor actuator buy one unit USA ENCOS · "EC-A13720-P1-11.4" unit actuator price [USD] powered robot · robot arm Whj06 realman WHJ30 WHJ60 integrated joint module 2026 official specs 48 V Nm unit price single joint actuator RealMan joint model control · Kinova Kortex Gen3 actuator big small SKU Kactuator-02 exact spare part price robot joint Robolink igus RL-D 20 or 30 joint 1 unit USD · Lynxmotion LSS HT1 ST1 HS1 USD price HST1 USA official retailer LSS-HT1 compatible smart servo 12V price manufacturer Lynx LSS HT1 89.99 -robotshop · French Lynxmotion Smart Servo LSS-HT1 LSS-ST1 LSS-HS1 unit price European shop 2026 robot servos € quantity individual -robotshop · Harmonic Drive LPA / RSA-8A IDT / FHA-Mini Integrated Drive / SHA with servo drive 机器人 关节 官方 规格表 额定 单价 catalog actuator · HEBI R-Series (R8, R25) IP67 机器人 关节 官方 规格表 额定 单价 catalog actuator · HEBI H25-140 OEM technical manual motor price actuator order one piece · ZeroErr eRob T-series (with torque sensor) and 142I/170I 机器人 关节 官方 规格表 额定 单价 catalog actuator · Kinova Gen2/Gen3 KA-75+, KA-58 actuators OEM technical manual motor price actuator order one piece · Synapticon ACTILINK-JP 25/32, JD 12 DUO 机器人 关节 官方 规格表 额定 单价 catalog actuator · HIWIN DATORKER DRA rotary actuator (strain wave + AC servo) 机器人 关节 官方 规格表 额定 单价 catalog actuator · Sensodrive SensoJoint (Series 3000-7000) OEM technical manual motor price actuator order one piece · Leaderdrive 绿的谐波 integrated joint modules 机器人 关节 官方 规格表 额定 单价 catalog actuator · igus robolink RL-D-20-A0202 / RL-D-50-A0204 rotary axes with motor (worm gear) OEM technical manual motor price actuator order one piece · igus RL-S-17/20 strain-wave joint with NEMA stepper 机器人 关节 官方 规格表 额定 单价 catalog actuator · Spinea DriveSpin DSF (flat) 050/070/095 OEM technical manual motor price actuator order one piece · Nidec drive-for-robot joints, Kollmorgen, Nabtesco integrated, Rokae/Rotero joint modules 机器人 关节 官方 规格表 额定 单价 catalog actuator · Feetech SM-series brushless and FT-series high-torque servos (SM-120BL, FT1000 ...) OEM technical manual motor price actuator order one piece · Lynxmotion smart servos 机器人 关节 官方 规格表 额定 单价 catalog actuator · "RS406CB" price Futaba robot servo USD add to cart BLS172SV United States · Lynxmotion LSS-ST1 HT1 HS1 smart servo price USD Lynxmotion official Canada reseller United States quantity · site:hiteccs.com credit card online actuator transaction purchasing shipping cards "Visa" FAQ · "Hitec Commercial Solutions" "credit card" payment actuator shop credit card United States · Leadshine HJ2-52H101D24 "Visa" "PayPal" US authorized distributor HJ2-52 price credit card quantity 1 · site:jlcfa.com MG4005E-i10 MG5010E-i10 1+ 嘉立创 关节电机 含税价格 单价 · "CE-RB-R83-101-DNN-CO-I" "Motor" price 83 R83 joint $840 USD store CRABNOVA R83 Robotopian · "CE-RB-R58-101-DNN-CO-I" OR "CE-RB-R83-101-DNN-CO-I" robot joint module price $ USD module single R58 R83 Robotopian RobotDoo · "CE-RB-R102-161-DBN-I" OR "CE-RB-R120-161-MAX-FBN-I" actuator price USD buy single China robot sale · JUXIE intelligent CE-RB-R102 R83 R68 巨蟹智能 R68 官网上市 购买 目录 价格 模组 PDF 下载 图纸 · 日本 加茂精工 ボール減速機 サーボアクチュエータ MRB モータ一体型 ダイレクト 相場 価格 1個 型番 歯車 ロボット関節 · "Laifual" "joint module" price L40I L60I MOQ 1 strain wave joint module sample price Alibaba 浙江来福谐波 关节模组 · "PhyArc 47" "PhyArc 68" cycloidal actuators price in stock buy 1900 · "PhyArc 78" "PhyArc 95" price motor phybot 244 actuator distributor · "Leadshine" "PayPal" "store.leadshine.com" "payment" credit card purchasing official payment methods checkout Visa · site:store.leadshine.com shipping policy payments Visa US domestic warehouse Free shipping · "Leadshine Store" payment methods PayPal Visa United States site:store.leadshine.com · site:store.leadshine.com orders "United States" payment Shopify credit card Leadshine · site:dyaibot.com/pd.jsp GIM 关节电机 价格 GIM6010 GIM8108 减速器 深圳 电机 · 机器人 关节电机 DAMIAO 深圳 威徕 现货 钱 单价 价格 关节电机 官方 商店 机器狗 · site:micronixmotor.com payment visa PayPal credit card sample orders USD bank transfer shipping United States TSL Motor order FAQ · MYACTUATOR "EPS-HM-70-26-100-C" price backdrive official shop harmonic harmonic actuator 26Nm · site:mybotshop.de "N Robotics" "Actuator" 55 Drehmoment 55mm Preis € MBS-NROB-02 In den Warenkorb · site:nrobotics.com "Actuator 55" motor order model Berlin robotic actuator 55 gear · site:ozrobotics.com payment accepted United States US Dollars USD credit card Visa Mastercard worldwide shipping terms currency · site:ozrobotics.com "USD" all prices shipping United States payment methods Visa credit card Oz Robotics New York · Oz Robotics accepted credit cards ships to United States Stripe Mastercard American Express site:ozrobotics.com payments Visa · aktuator robotyczny moduł przegubowy cena sztuka dostępność z VAT silnik CubeMars Damiao RobStride sklep robotyka Polska · MyActuator "RMD-H-60-15-200-C" OR "RMD-H-80-10-200-C" USD buy price one H series actuator hollow direct drive MyActuator store · site:robotopian.com "USD" "currency" all prices USD payment terms Robotopian US dollar worldwide · site:robotopian.com "RMD-X8-25" "$450" "USD" MyActuator Feetech HL-3950 US dollars payment policy · site:robotdoo.com/pages/ "Payment" pay checkout common payment RobotDoo FAQ accepted payment questions credit card · site:robotdoo.com RobotDoo "shipping policy" "United States" paid PayPal credit card Payment method Visa MasterCard US shipping payment policy · site:robotopian.com "USD" "prices" currency USD terms payment prices listed US dollars Robotopian policy checkout · 零零后 RobStride "¥598" "598" RS00 机器人关节电机 多少钱 购买 商城 数量 国内 独立网站 · RobStride RS00 598 元 单个 报价 电机 一体化 机器人 不含税 · актуатор сустав робота мотор редуктор цена в наличии суставной модуль RobStride Дамиао купить розница · Singapore actuator robot joint module Singapore dollar harmonic motor standalone robotics shop Taiwan Aik Robotics SG price geared joint SGD · Singapore robotic joint actuator stock MYACTUATOR RobStride joint motor price singapore dollar Roboticist Hiwonder shop 1 motor · robot joint actuator distributor in stock cycloidal Japan US RobotShop robot joint Planetary gearbox $ listed open robotics supplier · RobotDoo HT-N3 HT4310-J36 motor actuator technical data mass voltage price pounds · Buy joint motor HY series rotary joint actuator elephant robotics QDD joint model online store unit price · robot joint actuator Foxtech joints store product catalogs alternative rotary integral joint actuator motor Chinese seller · RobotShop Japan Robot Joint motor manufacturer list brushless QDD Cytron robot joint servomotor one unit buy price SKU · Korea robot store joint actuator integrated robot joint motor actuator global online shop paid order FOB Dynamixel alternative · Japan actuator unit EC-A8170 Damiao discount retailer China robot joint torque motor international shipping card stock Japan
-- **2026-11-27 · gemini · 20261127_gemini_global_multi_space_expansion**: 85 pages, 79 new records, saturated no. Global Shopify distributors: 150+ MUWEIDU, JUXIE, ChangingTek, DAMIAO, CubeMars, MyActuator, SteadyWin, LKMTECH, Xiaomi SKUs; 70 HTTP-429 endpoints logged in blocked (refused; not retried per REQ-0159 rule 4)
-  Queries (5): OpenELAB joint actuators · TorqueMicro ChangingTek JUXIE DAMIAO DSSERVO · RCDrone MUWEIDU · AifitLab Xiaomi · Eriksen ENCOS
-
 ### trade-shows (searched)
 
 - **2026-12-15 · claude-subagent (claude-opus-5-5) · claude_n_trade-shows_20261215**: 470 pages, 3 new records, saturated no. WRC 2026 is now read exhibitor by exhibitor (all 314 pages, every brochure of a motion-related exhibitor); only 2 new vendors-with-numbers left there (YESENSE, plus KingKong's WRC model names), and 6 vendors with no per-model data (leads). Not saturated: Robotics Summit 2026 directory (mapyourshow 403), Automatica 2025 directory (403), WAIC 2026 list is the AI-heavy hall list (302 names, all actuator makers already known), CES 2027 hits not all chased to own sites, CIIF IAS 2026 names (9) unchased beyond one search each. ROSCon and iREX not retried (blocked before). Nanchang Sitaiwei (CES 2027) = SteadyWin (江西伺泰威), Wuxi Crabnova = JUXIE; both known.
@@ -1580,8 +1831,90 @@ Stage 1 reads AliExpress search results and lists the maker behind each listing;
 - **2026-11-27 · gemini · 20261127_gemini_global_multi_space_expansion**: 42 pages, 72 new records, saturated no. Smart/bus & HV industrial servos: FashionStar (UART/RS485/CAN + USD), Kpower (11 servos incl 420 kg.cm HB400T), DSSERVO (6 SKUs); Hiwonder/Dynamixel follow-up open
   Queries (3): FashionStar 2026 Catalog PDF + HK Storefront · Kpower smart/waterproof/HV servos · DSSERVO TorqueMicro RBLS DES
 
+### distributors (searched)
+
+- **2026-12-28 · claude-subagent (claude-opus-5-6) · claude_n_drone-drone-others_20261228**: 0 pages, 9 new records, saturated no. Hacker and SunnySky motors read from shops; several other shops refused automated reading
+  Queries (21): 
+- **2026-12-28 · claude-subagent (claude-opus-5-6) · claude_n_drone-tmotor-hobbywing_20261228**: 0 pages, 118 new records, saturated no. T-Motor and Hobbywing maker sites read listing by listing; shop prices only partly covered
+  Queries (26): 
+- **2026-12-28 · claude-subagent (claude-opus-5-6) · claude_n_mad-heavy_20261228**: 0 pages, 67 new records, saturated yes. All 42 heavy-lift MAD product pages read; 67 windings filed, silver finishes merged; 5 windings sold without a data sheet are in leads.
+- **2026-12-28 · claude-subagent (claude-opus-5-6) · claude_n_mad-multirotor_20261228**: 0 pages, 68 new records, saturated yes. 32 product pages of the maker's own store, one record per winding; three windings have no published data sheet (4006 EEE 380KV, 4008 EEE 600KV, 4014 EEE 400KV)
+- **2026-12-28 · claude-subagent (claude-opus-5-6) · claude_n_mad-small_20261228**: 0 pages, 91 new records, saturated yes. 47 product pages of mad-motor.com, racing drone and model car motors: 44 filed, 1 merged as the same motor, 2 listed in leads. None of the four MAD motors already on file is in this list.
+- **2026-12-28 · claude-subagent (claude-opus-5-6) · claude_n_mad-vtol_20261228**: 0 pages, 137 new records, saturated yes. 61 saved product pages of the maker's own shop, 137 windings with a data sheet, 3 offered windings without one
+- **2026-12-28 · claude-subagent (claude-opus-5-6) · claude_n_zdrone-tmotor-hobbywing-fills_20261228**: 0 pages, 80 new records, saturated no. T-Motor and Hobbywing maker sites read listing by listing; shop prices only partly covered
+  Queries (26): 
+- **2026-12-08 · gemini · 20261208_gemini_ans7008_leads_inertia_spaces**: 6 pages, 1 new records, saturated no. NOT saturated: added missing DM-J6248-2EC ($295 In stock) and cheaper DM-S2325-1EC ($103 In stock) from Robotics Center.
+  Queries (1): https://www.roboticscenter.ai DAMIAO & MyActuator & RobStride catalog pages
+- **2026-12-07 · gemini · 20261207_gemini_completeness_tradeshows_b2b_procurement**: 11 pages, 15 new records, saturated no. NOT saturated: captured live USD prices and inventory (89-100 units) for 14 sitodrive.com 51:1/101:1 SKUs plus Sito TA-52 100:1 and aifitlab stock updates.
+  Queries (1): direct json/html fetch: aifitlab.com Sito TA-40/52/70/80 product JSON + sitodrive.com TA-40-EC, EA-40/52/70-C, TA-40/52/70-C store SKUs
+- **2026-12-06 · chatgpt · chatgpt_actuator_sources_20261206**: 184 pages, 20 new records, saturated no. Pages are distinct public documents inspected. Field yield counts empty standard numeric fields on existing registry keys only. Reclassified historical fields, supplementary observations and new-row specifications receive no field credit.
+  Queries (43): "ECO-30" 关节电机 关节模组 额定力矩 10.5 电机 · "ECO-30" "ECO-50" CAN 机器人关节 module ECOME -openelab -manuals.plus · "ECOME" robot actuator joint motor factory Chinese trademark robot motor encoder manufacturer 关节模组 ECOME · 机器人关节电机 "10.5" "83" "34" 36 谐波 行星 360g 24V 关节电机 ECO · "ECOME" "joint actuator" robot store Canada China Shenzhen ECOME-30 seller GitHub BOM -openelab · "ECO-03" robotic actuator CAN motor manual gear Japan Korea 台湾 一体機 価格 -openelab · "ECO-100" "ECO-50" joint actuator CAN motor 机器人 ECO 100 50 行星电机 编码器 批发 -openelab · ECOME joint actuator Shenzhen "ECOME" trademark servo robot Ecome robotics RC motor manufacturer 关节品牌 深圳 · "19.61" "153" 机器人 关节电机 峰值 50 最大扭矩 20 Nm 48 V · "19.61" "127" "43" motor joint actuator 19.61 43.8 A rated 17.6 A robot joint 1.33kg · "ECO-30" actuator USD "229" CAN OpenELAB Hong Kong shop currency robots · "ECOME" robot actuator 支持 CAN FD 19.61 减速比 关节电机 153 额定 torque joint buy site:shop.app OR site:github.com OR site:ebay.com · MyActuator official RMD-X4-P36-36-E 10.5 83 360 g RMD-X4-P12-10-E rated 4 238 rpm datasheet pdf planetary gear · MyActuator integrated servo RMD-X6-P20-60 780g 153rpm 50 Nm 20Nm joint RMD-X8-P20-120 17.6 43.8 A 127 RPM datasheet weight · "444" "0.9" "3" "48V" 9:1 joint actuator 240g MyActuator RMD X2 or joint motor 444rpm motor · "ECOME" "MYACTUATOR" robot actuator ECO-30 RMD-X4 rebrand ECO 30 Planetary 关节 电机 铭牌 Ecome and MyActuator · site:openelab.io/products/ecome-eco-30-joint-actuator "ECO-30" ECOME · site:openelab.io "ECO-100" OR "ECO-50" ECOME rotary joint actuator series · OpenELAB "ECO-10" "ECO-30" ECOME ECO03 robot actual product handle 机器人 关节 actuator manufacturer shop · "RMD-X2" "444" 240g 9:1 rated 0.9 Nm output compact robot actuator driver MyActuator RMD X3 P9 3 · site:openelab.io "All prices" "USD" currency OpenELAB payments USD prices on our website "dollars" Hong Kong · "OpenELAB" "prices" "USD" currency "US dollars" openelab.io item listed ECOME original currency · OpenELAB.io payment currency FAQ prices in US dollars multi currency shop USD HKD product store default currency displayed · "ECOME" joint motor robot ECO-30 robot Ecome brand Hong Kong trademark authorized OpenELAB ECO actuators official China OEM 脉塔 科迈 一体化关节 · RMD-L-9025-200-C L-9025 35T 価格 最大瞬時トルク テイカ · Dings Motion USA RMD-L-9025 series torque "L-9025" performance 35T actuator in stock price · "DS-R009F" "USD" servo joint single 350g DSpower purchase · "DS-R026" DSPower servo "USD" link 95.5 gram price · FEETECH SCS125 "USD" STS3046 shop FEETECH original USD official price · ZennixTek currency all prices shown charged in USD AIFITLAB payment currency USD TorqueMicro · TS8006-8 TS9012-6 MUWEIDU planetary joint 430g 763g factory Zhejiang Zhengke Ts technical PDF named actuator · "DS5160" "SSG" DSSERVO DS5160 SSG 60kg manufacturer "DS5160 SSG" compared DS5160 · "DS5160" "DS5160 SSG" model steel gear DSservo official DS5160 rebrand website · "SM8524BL-C001" Feetech datasheet 215g RS485 Robotopian purchase selected "USD" · "STS3046" FEETECH robot servo Japan スイッチサイエンス "SCS125" 価格 税込 official 価格 store FEETECH · DS-R009F DS-R026 site:robotopian.com 150kg servo DS-R026 G DSPOWER angular robot · site:aifitlab.com ("All prices" OR "currency") USD US Dollars USD order prices payment AIFITLAB · site:torquemicro.com currency USD USD price policy all prices are in US dollars TorqueMicro · site:robotopian.com FEETECH SM8524BL-C001 modbus motor $203 ROBOTOPIAN DS-R009F DS-R026 · Exact FEETECH source drawings, quantity-one Japanese offers, North American stock and historical FX · Bare M1502D_133 and tire-wheel M1502D_233 option, price, currency and availability · AIFITLAB robot motor collection and its 51 linked brand departments · ZennixTek robot hardware catalog, pages 1–8
+- **2026-12-06 · claude-subagent · claude_n_aliexpress_20261206**: 0 pages, 6 new records, saturated no. Incidental find while chasing the AliExpress TS-TRH TA-series lead. Sito Drive TA-40, TA-70 and TA-80 (each at 50:1 and 100:1) are on aifitlab.com and rcdrone.top but missing from the registry, which had only Sito TA-52 with a price. All values come from search-result text (preview_only), because both hosts are DNS-blocked. The registry row Sito TA-52 also gets size, mass, bore, voltage range and comm, with per-ratio torques kept in specs_extra because that row's ratio is unknown. No search for a TA-60 or TA-90 found anything.
+  Queries (5): Sito Drive TA-70 rotary actuator rated torque peak torque weight price · Sito Drive TA-52 OR TA-60 OR TA-80 OR TA-90 rotary actuator harmonic CAN · "TA-80" Sito Drive rotary actuator peak torque instantaneous weight hollow price · Sito Drive TA-40 rotary actuator rated torque weight price · Sito Drive TA-52 rotary actuator rated torque peak start stop torque weight kg
+- **2026-12-05 · gemini · 20261205_gemini_ans1006_portals_procurement_welling**: 3 pages, 0 new records, saturated no. Resolved carried HEBI R8-3 / R8-9 / R8-16 pricing via direct fetch of MYBOTSHOP variant pages (EUR 5,944.95 incl. 19% VAT = EUR 4,995.76 net = USD 5,423.40).
+  Queries (1): direct fetch: https://www.mybotshop.de/HEBI-Robotics-R-Series_3?a=4892 / 4893 / 4894
+- **2026-12-04 · chatgpt · codex_actuator_sources_20261204**: 122 pages, 13 new records, saturated no. Foxtech pages 1–3 yielded 17, 20 and 11 distinct product-page visits and 12, 6 and 3 model-linked price observations. Page 3 was the last page and still yielded evidence. Bipedal's one-page listing yielded six individual Booster positions. MYBOTSHOP pages 1 and 2 covered items 1–40 of 53. Page 3 was unavailable. Each of the 80 visible manufacturer names received a separate catalog search. Marutsu lists all 20 MYACTUATOR cards on one page, including separate EtherCAT and brake options.
+  Queries (11): robot joint actuator distributor catalog robot actuator joint GIM high torque price robot parts roboticscenter emboparts OzRobotics Foxtech · robot joint actuators CAN warehouse shop all products joint modules distributors actuator page 2 robot motor MyActuator United States · robotics store UK Germany joint module brushless servo QDD actuator robotics motor CubeMars RobStride orders india Polska · 智能机器人关节电机 驱动一体 准直驱 关节模组 商城 销售 现货 价格 · site:marutsu.co.jp "RMD-X4-P6-3-C-N" ￥ 税別 一体型遊星ギヤモータ 価格 · "1023300040-01" MYACTUATOR RMD-X10 actuator part 1:7 12 Nm X10 V2 exact · 古高ネットセル 双葉電子 BLA21 サーボ MOQ 1個 最小発注数量 まとめ購入 価格 MOQ 数量 ご利用ガイド · site:monotaro.com "BLA21シリーズ" Aタイプ 06U-AB2 12U-A02 28U-AB2 · site:bipedal.de Booster Robotics T1 Armgelenk Kniegelenk Fussgelenk Hersteller Artikelnummer einzeln Preis 11007 11008 11009 · site:store.foxtech.com "USD" currency payment dollars terms order pricing · Futaba RS405CB 重量 受注生産 RS405CB ロボット用サーボ RS405CB 質量 価格 日本メーカー 双葉電子
+- **2026-12-03 · chatgpt · 20261203_codex_market_routes**: 24 pages, 20 new records, saturated no. Manufacturer names and package options transcribed from the retailer. Access and shipping are distinct from stock.
+  Queries (3): aifitlab HAITAI gearmotor HT8108 J6 · site:aifitlab.com/collections/haitai-motor page 2 page 3 · HT4310-J10 motor HAITAI site:aifitlab.com
+- **2026-12-03 · chatgpt · 20261203_codex_retail_checks**: 10 pages, 1 new records, saturated no. Six ROKAE backorders checked against maker torque sensor/actuator tables. LKMTECH seller explicitly identifies 24 V in the quote.
+  Queries (2): ROKAE HSA-11 HSA-14 HSA-17 HSA-20 HSA-25 HSA-32 complete stage Robotopian model price shop · LKMTECH MG6012-i36-V3 24 V/48 V store specific encoder CAN price
+- **2026-12-03 · chatgpt · 20261203_configured_joint_offers**: 39 pages, 20 new records, saturated no. Direct product, source, catalogue and seller terms URLs are deduplicated in coverage_pages. Public seller tables available only through the index and failed retrievals are excluded from pages_read. Counts credit only prior-empty standard numeric fields on existing keys, after the mass_queue drop.
+  Queries (4): Honpine TCHL 11 14 17 20 25 32 torque brake Tolerance Labs tariff option quantity one · HPJM RE RIS RI PRO harmonic 51 81 101 121 161 Tolerance Labs buy quantity 100 tariff · RealMan WHJ10-80-S WHJ30-80-S WHJ60-100-S USA EU WHJ WHG store three torque signal · Tianlian TLIBOT TSJA14 TSJA17 TSJA20 TSJA25 TSJA32 selected physical backorder AIFITLAB RCDrone Robotopian
+- **2026-12-03 · chatgpt · 20261203_leads_catalogs**: 19 pages, 0 new records, saturated no. Distinct source documents, with PDF fragments deduplicated. New fields count previously vacant canonical numeric fields on pre-existing registry keys. Individual product rows also contain conditioned specifications.
+  Queries (3): EmboParts DAMIAO DM-J4310 comparison · EmboParts Motorevo PA35 PA43 PA100 PA105 · EmboParts Ti5 CRA-RI30-40-PRO TCHL-32
+- **2026-12-03 · chatgpt · codex_mass_queue_20261203**: 31 pages, 27 new records, saturated no. Fourteen individual Honpine seller pages and option-specific mass tables checked against the Chinese manual and the maker comparison. Count new store configurations only when the actual selected combination is explicit. The RE40-52 selector/table ratio conflict prevents a 50/51 substitution.
+  Queries (8): HONPINE HPJM RE30-40 RE40-52 RE60-80 PRO mass with without brake 51 81 101 121 161 · HONPINE HPJM-RE110-170-PRO single encoder CAN brake price · 鸿磐 HPJM-RE60-70-PRO 重量 制动器 产品手册 · AIFITLAB HPJM-RE30-40-PRO variant 101 without brake · Tolerance Labs Honpine HPJM 51 101 single encoder with brake price · KaiserDrive KGU-08 11 14 17 20 25 32 40, RoboX order-code intention deposits versus finished unit; 2024/2025 catalogue · Unitree Go2 body thigh calf/shank joint motor single unit USD individual spare · Honpine HAT-11/14/17/20/25/32/40/50/58 and HAS-11 RobotShop vs Oz Robotics; maker SKU and ratio scope
+- **2026-12-03 · chatgpt · 20261203_named_cn_market**: 23 pages, 9 new records, saturated no. Reviewed document URLs are listed in coverage_pages. Each model is credited once to its discovery route, including technical catalogues reached from a supplier listing. New fields count previously empty standard numeric columns on existing keys in private replay, excluding new models and supplemental terms. Open sourceability leads remain.
+  Queries (4): Tiantai TTBot HJ14 HJ17 HJ20 HJ25 HJ32 关节模组 价格 在库 CANopen · RobotDigg HM5710G36 HM5710G10 HM9816G9 thermal-equilibrium price · Laifual rotary actuator variants L70I L80I L90I L110I L142I L170I harmonic 51 single encoder no brake card · Ti5 CRA-RI30-40-PRO-51 dual single encoder USD AIFITLAB ZennixTek clearvalues
+- **2026-12-03 · gemini · 20261203_gemini_browser_saturation**: 48 pages, 0 new records, saturated yes. AIFitLab full catalog 100% saturated (2,448 unique handles across pages 1-10). Extracted prices & technical specification tables for 20+ CN makers.
+  Queries (4): aifitlab.com/products.json?limit=250&page=1..10 (2,448 unique products, page 10 = 198 < 250) · aifitlab.com /products/<handle>.json untruncated body_html table extraction · robotshop.com (blocked: Cloudflare) · seeedstudio.com (blocked: Cloudflare; cached RS00 $138.99 via marvin_bom/search)
+- **2026-12-02 · chatgpt · 20261202_codex_registry_and_catalogs**: 107 pages, 2 new records, saturated no. Only pages with a matching model and a product-level quoted price count. Delivery windows and destination-specific freight use separate fields. Multivariant offers without a matched selection remain open. Index has 81 distinct model links. Brand, model and failed-access dispositions are recorded in distributor_directory. Failed fetches receive zero coverage credit. 7 of ten rows passed the model/ratio comparison. The three inconsistent rows are preserved as leads. Individual selector links returned a generic shell; the ten-row listing is the price source. MYBOTSHOP MAB listing checked for the order configuration and lead time. Exact model title and technical table found on the linked catalogue item at fioparts.com, ozrobotics.com, roboticscenter.ai.
+  Queries (5): Read individual SKU and quantity-one price at official outlets and distributors. Check choice, local currency, tax, freight and lead-time text against the product heading. · EmboParts joint module selection index: visit every linked brand directory and every distinct model link, including RFQ-only offers. Compare abbreviated broker names to complete manufacturer codes. · Nabtesco AF Japanese shopping selector: ten exact codes, one-unit minimum, net/gross standard price and normal dispatch date. Cross-check each row ratio with manufacturer before assigning a price. · Lagerwerk Harmonic Drive brand directory and both exact stock items, original German prices with and without VAT, packing contents, used condition, stock and guarantee. · EYOU RP40S versus RP40C and RP90S versus RP90L distributor designation and drawings; Thailand PP11D maximum 60 W or rated shaft power.
+- **2026-12-02 · gemini · 20261202_gemini_marketplaces_boms_completeness**: 5 pages, 7 new records, saturated no. Classified TorqueMicro ChangingTek CTMS-* and LinkDynamics L10/L16 (linear) vs ZG11/ZG12 (micro rotary).
+  Queries (1): torquemicro.com/products.json (250 items)
+- **2026-12-01 · claude-subagent · claude_n_aliexpress_20261201**: 0 pages, 2 new records, saturated no. Incidental: two HighTorque HTCP cycloid models (6577-51-YC, 4470-43-YC) missing from the registry, from a maker video snippet and the avitmarine third-party page.
+  Queries (1): HTCP-4470-43-YC HTCP-6577-51-YC cycloidal actuator HighTorque specs
+- **2026-11-30 · gemini · 20261130_gemini_wrc2026_makers_completeness**: 15 pages, 7 new records, saturated no. Added 546 TorqueMicro/AIFITLAB USD prices/alt-prices across Ti5, EYOU, Laifual, Honpine/Hobber, DAMIAO, JUXIE, ZeroErr, Motorevo, HighTorque, MagicLab, Feetech.
+  Queries (4): torquemicro.com/products.json (861 items) · aifitlab.com (Feetech STS3250) · metonec.com TINSMITH PDF · taileisz.com
+- **2026-11-29 · gemini · 20261129_gemini_cn_marketplaces_completeness**: 6 pages, 2 new records, saturated yes. Exhausted complete public product catalogs across Robotopian, OpenELAB, Aifitlab, RCDrone, HighTorque store, and mjbots store; remaining unpriced Ti5 PRO-2/PRO-3/NH & MyActuator RMD-L distributor gaps reflect SKUs not stocked there.
+  Queries (6): robotopian.cn products.json · openelab.io products.json · aifitlab.com products.json · rcdrone.top products.json · store.hightorque.cn products.json · mjbots.com products.json
+- **2026-11-28 · chatgpt · codex_joint_sources_20261128**: 248 pages, 24 new records, saturated no. Only dated variant-specific offers enter the price fields. Model selectors, backorders and tax basis are recorded separately.
+  Queries (249): "70FXD19" 关节 模组 采购成交 15 谐波 雷赛 价格 经销商 控制器 HRV2 price 雷赛执行器 询价 · "ANYdrive" actuator standalone purchase joint EtherCAT ANYdrive Discontinued hardware product ANYbotics actuator independently "available" EtherCAT ANYdrive actuator distributor buy canada europe · "CMA090" 星汉动力 参数 关节 额定 扭矩 传动比 采购 关节模组 · "FSA" Fourier Smart Actuator model product FSA- joint actuator Fourier gear actuator FSA vendor hardware FSA36 FSA90 specification motor Shanghai · "Go2" "calf motor" body thigh motor price foot actuator single Unitree USD € replacement single motor official dealer not full leg · "HRV2" "RV" "Leadshine" buy quote order robot joint module Leadshine sales distributor samples actuator HRV2 · "HRV2-70FXD19" 价格 OR "USD" OR "$" OR 报价 OR Purchase OR "单价" OR 欧元 · "HT8108" "J6" integrated driver actuator price HT8108-J6 product unit single buy · "KCEHM-R58" integrated joint actuator price 1 unit quotation vendor · "PHA08L-101-C" buy retail USD single unit in stock EYOU PHA08L price US distributor -aifitlab -rcdrone -openelab -torquemicro · "PHA08L-101-C" harmonic actuator order price distributor EYOU -aifitlab -rcdrone -robotparts -roboatlas · "PHA08L-101-C" price Harmonic PHA08L 101 C Elite Robots shipping checkout · "RD05T" KPower micro serial servo stall 6kg price purchase 发货 舵机双轴 RD05T · "RMD-X4-P36-36" "USD" MyActuator USA authorized US Actuator RMD-X website shop price California production shop · "SA17" 酷卓 关节模组 单价 报价 中标 数量 采购 · "SA20" "酷卓" 关节 采购 成交 单价 关节模组 · "Tribotix" "$AUD" OR "AUD" robot price order motor Newcastle Australia robot DYNAMIXEL cost · "Tribotix" worldwide "credit card" shipping Australia USA international orders Australia New Zealand American Express paypal DYNAMIXEL store tribotix.com freight overseas · "XD540-T150-R" price Australia Tribotix servo price "XW430-T200" Dynamixel store · "XW430-T200-R" "€" Génération Robots MYBOTSHOP Dynamixel Prix servo France robot actuators XW430-T200-R price · "ZennixTek" credit cards Visa Mastercard PayPal Zennixtek payment methods policy card payment servo motors China global · "microduck-robot.com" "PayPal" OR "Mastercard" OR "Visa" OR "Stripe" Microduck shop actuators business cards single · 27 November 2026 EUR USD JPY KRW euro foreign exchange reference rates 27 November European Central Bank 27/11/2026 usdollar yen won · ASPINA "CBA-50FFF-T49" アクチュエータ 販売価格 在庫 1個 · AUBO "RP14FN" 关节模组 单台 未税 含税 价格 现货 采购 · BXI Robotics "BXI5014-19" 关节模组 单台 未税 含税 价格 现货 采购 · BXI Robotics "BXI5018-19" 关节模组 单台 未税 含税 价格 现货 采购 · CoDroid "PA40" 关节模组 单台 未税 含税 价格 现货 采购 · CoDroid "SA14" joint module price price SA14S order shop 埃斯顿 酷卓 单价 成交 · CubeMars AK10-9 V2.0 KV60 rotary actuator motor price 1 piece specification datasheet · CubeMars AK45-10 KV75 rotary actuator motor price 1 piece specification datasheet · CubeMars AK45-10 V3.0 KV75 rotary actuator motor price 1 piece specification datasheet · CubeMars AK60-6 V1.1 KV140 rotary actuator motor price 1 piece specification datasheet · CubeMars AK70-10 KV100 rotary actuator motor price 1 piece specification datasheet · CubeMars AK80-6 KV100 rotary actuator motor price 1 piece specification datasheet · CubeMars AK80-8 KV60 rotary actuator motor price 1 piece specification datasheet · CubeMars AKA10-9 KV60 rotary actuator motor price 1 piece specification datasheet · CubeMars AKH70-16 V1.0 KV41 rotary actuator motor price 1 piece specification datasheet · CubeMars AKH70-48 V1.0 KV41 rotary actuator motor price 1 piece specification datasheet · DAMIAO 48V catalogue variants robot joint actuator manufacturer manual orderable model · DAMIAO DM-J10010-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J10422P-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J4310-2EC V1.1 (48 V) rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J4340-2EC V1.1 rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J4340P-2EC V1.1 rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J6006-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J6248-2EC (non-P), DM-D5730, DM-S3519-1EC robot actuator datasheet single unit order torque · DAMIAO DM-J6248-2EC robot joint actuator manufacturer manual orderable model · DAMIAO DM-J6248P-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J8006-2EC V1.1 rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J8009-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J8009P-2EC V1.1 rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-J8009P-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-JH11-101-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-JH11-51-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-JH20-51-2EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-S2325-1EC rotary actuator motor price 1 piece specification datasheet · DAMIAO DM-S3519 / H3510 / H6215 / G6220 robot actuator datasheet single unit order torque · DJI "M3508" 关节模组 单台 未税 含税 价格 现货 采购 · DYNAMIXEL XH430-W210-T XM540-W270-T smart actuator add to cart model in stock price Génération Robots MYBOTSHOP US Trossen Robot Marketplace single servo · Damiao DM-J4310-2EC, DM-J4340, DM-J6006, DM-J6248, DM-J8009P, DM-J10010 robot joint actuator manufacturer manual orderable model · Direct Drive Tech "P1010A" 关节模组 单台 未税 含税 价格 现货 采购 · ENCOS "EC-A10020-P2-24" 关节模组 单台 未税 含税 价格 现货 采购 · ENCOS EC-A10020-P1-12 rotary actuator motor price 1 piece specification datasheet · ENCOS EC-A10020-P2-24 rotary actuator motor price 1 piece specification datasheet · ENCOS EC-A13715-P1-12.67 rotary actuator motor price 1 piece specification datasheet · ENCOS EC-A9016/9020/9025, A10820/10825, A13715/13720, harmonic A3814/A5013/A6013 robot actuator datasheet single unit order torque · ENCOS EC-A9016/9020/9025, A10820/10825, A13715/13720, harmonic A3814/A5013/A6013 robot joint actuator manufacturer manual orderable model · EYOU "PHA08L-101-C" 关节模组 单台 未税 含税 价格 现货 采购 · Elephant Robotics "MC17" 关节模组 单台 未税 含税 价格 现货 采购 · FEETECH "SM120BL" actuator torque constant phase resistance output inertia motor datasheet · Feetech HL-3950-C001 (12 V) rotary actuator motor price 1 piece specification datasheet · Feetech SM-series brushless and FT-series high-torque servos (SM-120BL, FT1000 ...) robot actuator datasheet single unit order torque · HAITAI "HT-N3" actuator torque constant phase resistance output inertia motor datasheet · HAITAI "HT-N3" peak torque duty overload duration seconds temperature conditions · HAITAI HT-N3 (MIT driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT-N3 (without driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT8108 J6 QDD authorized distributor buy sample qty 1 lead time robot motor price · HAITAI HT8108-J6 (CAN driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT8108-J6 (without driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT8115-J6 (CAN driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT8115-J6 (without driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT8115-J9 (CAN driver) rotary actuator motor price 1 piece specification datasheet · HAITAI HT8115-J9 (without driver) rotary actuator motor price 1 piece specification datasheet · HT8108-J6 robotic actuator USD checkout price motor with CAN driver · HT8108-J6 モーター 価格 購入 · Harmonic Drive LLC "FHA-8C-50" actuator buy one list price in stock dealer · Harmonic Drive Systems "RSF-14B-50" アクチュエータ 販売価格 在庫 1個 · HighTorque Robotics HTDW-6036-02-CNE (cross-roller) rotary actuator motor price 1 piece specification datasheet · Honpine "HAS11" 关节模组 单台 未税 含税 价格 现货 采购 · Honpine "HAS14" 关节模组 单台 未税 含税 价格 现货 采购 · Honpine HAT-11 rotary actuator motor price 1 piece specification datasheet · Honpine HAT11 (101:1) rotary actuator motor price 1 piece specification datasheet · Honpine HAT11 (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE100-142-PRO-XX (101:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE100-142-PRO-XX (121:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE100-142-PRO-XX (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE100-142-PRO-XX (81:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE100-142-PRO-XX rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE110-170-PRO-XX (121:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE110-170-PRO-XX (161:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE110-170-PRO-XX (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE110-170-PRO-XX rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE30-40-PRO-BL-1 rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE40-52-PRO-BL rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE50-60-PRO-XX (101:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE50-60-PRO-XX (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE50-60-PRO-XX (81:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE50-60-PRO-XX rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE70-90-PRO-XX (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE70-90-PRO-XX (81:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-110-PRO-XX (101:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-110-PRO-XX (121:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-110-PRO-XX (161:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-110-PRO-XX (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-110-PRO-XX (81:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-110-PRO-XX rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-97-PRO-XX (101:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-97-PRO-XX (121:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-97-PRO-XX (161:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-97-PRO-XX (51:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-97-PRO-XX (81:1) rotary actuator motor price 1 piece specification datasheet · Honpine HPJM-RE80-97-PRO-XX rotary actuator motor price 1 piece specification datasheet · Honpine JRM-C12583 rotary actuator motor price 1 piece specification datasheet · Honpine JRM-C9579 rotary actuator motor price 1 piece specification datasheet · KPower "DHV840-W" 关节模组 单台 未税 含税 价格 现货 采购 · KaiserDrive "KGU-08" 关节模组 单台 未税 含税 价格 现货 采购 · KaiserDrive "KGU-11" 关节模组 单台 未税 含税 价格 现货 采购 · Kikobot "KH-14" actuator buy one list price in stock dealer · Kinova "5812" actuator "58" torque flange Kinova Gen3 KA datasheet module AP · Kinova "AP-5812-0001" actuator KA-58 K-58 joint torque product number · Kinova K-58 retail cross-reference robot actuator datasheet single unit order torque · LKMTECH "MS3008" 关节模组 单台 未税 含税 价格 现货 采购 · LKMTECH "MS3008" 峰值扭矩 持续时间 温升 占空比 过载 秒 · LKMTECH MF4015 20T rotary actuator motor price 1 piece specification datasheet · LKMTECH MF5010 10T rotary actuator motor price 1 piece specification datasheet · LKMTECH MF5010 35T rotary actuator motor price 1 piece specification datasheet · LKMTECH MF6010 25T rotary actuator motor price 1 piece specification datasheet · LKMTECH MF6010 rotary actuator motor price 1 piece specification datasheet · LKMTECH MG4005E-i10-V3 rotary actuator motor price 1 piece specification datasheet · LKMTECH MG4010E-i10-V3 rotary actuator motor price 1 piece specification datasheet · LKMTECH MG4010E-i10B rotary actuator motor price 1 piece specification datasheet · LKMTECH MG4010E-i36B rotary actuator motor price 1 piece specification datasheet · LKMTECH MG6012-i36-V3 (24 V) rotary actuator motor price 1 piece specification datasheet · LKMTECH MG6012-i36-V3 rotary actuator motor price 1 piece specification datasheet · LKMTECH MG8010-i36v2 rotary actuator motor price 1 piece specification datasheet · LKMTECH MG8016E-i24B rotary actuator motor price 1 piece specification datasheet · LKMTECH MG8016E-i6B rotary actuator motor price 1 piece specification datasheet · LKMTECH MHF6015-V3 rotary actuator motor price 1 piece specification datasheet · LKMTECH MHF9025-V3 rotary actuator motor price 1 piece specification datasheet · LKMTECH MS12025 rotary actuator motor price 1 piece specification datasheet · LKMTECH MS3008 rotary actuator motor price 1 piece specification datasheet · LKMTECH MS3506 rotary actuator motor price 1 piece specification datasheet · LKMTECH MS5005 rotary actuator motor price 1 piece specification datasheet · Laifual Drive "L40I" 关节模组 单台 未税 含税 价格 现货 采购 · Lead-Tron "AFJ-100" 关节模组 单台 未税 含税 价格 现货 采购 · MAB Robotics store ships USA credit card price of MA-p-40-10 sales MAB robotics MYBOTSHOP MAB MA-p-40-10 1 pc invoice · MOSRAC "H08-40" 关节模组 单台 未税 含税 价格 现货 采购 · MagicLab "H70" 关节模组 单台 未税 含税 价格 现货 采购 · MagicLab MagicLab P60N30 rotary actuator motor price 1 piece specification datasheet · MagicLab P60N30, P90N20, P110, H60, H70, T28 (魔法原子) robot actuator datasheet single unit order torque · MagicLab P60N30, P90N20, P110, H60, H70, T28 robot joint actuator manufacturer manual orderable model · Motorevo "PA100-20-18" 关节模组 单台 未税 含税 价格 现货 采购 · NMotion "NA-CHD-17-100" actuator buy one list price in stock dealer · Neuromeka "CORE100" 로봇 관절 액추에이터 판매가 재고 1개 · RealMan "WHJ03" 关节模组 单台 未税 含税 价格 现货 采购 · RealMan "WHJ10-B" 关节模组 单台 未税 含税 价格 现货 采购 · RobStride02 robot actuator 17 N.m 6Nm official RobStride brand independent store price unit USD robstride.com products · RobotDoo SP4310-36 rotary actuator motor price 1 piece specification datasheet · RobotDoo SP6010-36 rotary actuator motor price 1 piece specification datasheet · RobotDoo SP8108-8 rotary actuator motor price 1 piece specification datasheet · RobotDoo SP8115-36 rotary actuator motor price 1 piece specification datasheet · RobotDoo SP8115-9 rotary actuator motor price 1 piece specification datasheet · SCHUNK "000000000001436904" ERT 12-40-N-N-H-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001436907" ERT 50-40-B-N-H-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001461463" ERT 12-54-N-N-H-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001461464" ERT 12-54-B-N-H-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001461466" ERT 12-54-B-N-D-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001461501" ERT 50-54-B-N-D-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001482031" ERT 12-40-B-N-D-2 buy price 1 piece in stock Preis Drehmodul · SCHUNK "000000000001529420" ERT 100-40-N-N-D-N buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306870" PRH 050-050-PB-54 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306871" PRH 050-050-CN-54 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306872" PRH 050-030-PB-54 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306873" PRH 050-030-CN-54 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306875" PRH 050-100-PB-54 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306876" PRH 050-100-CN-54 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306880" PRH 060-050-PB-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306881" PRH 060-050-CN-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306882" PRH 060-030-PB-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306883" PRH 060-030-CN-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306885" PRH 060-100-PB-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306886" PRH 060-100-CN-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306890" PRH 075-050-PB-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306891" PRH 075-050-CN-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306892" PRH 075-030-PB-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306893" PRH 075-030-CN-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306895" PRH 075-100-PB-65 buy price 1 piece in stock Preis Drehmodul · SCHUNK "0306896" PRH 075-100-CN-65 buy price 1 piece in stock Preis Drehmodul · SEA MOTION "JYH-D110" actuator buy one list price in stock dealer · SEmotor "SETZ70-1CA" 关节模组 单台 未税 含税 价格 现货 采购 · SEmotor SETZ70 actuator authorized distributor buy sample qty 1 lead time robot motor price · SteadyWin "GIM3505-9" 关节模组 单台 未税 含税 价格 现货 采购 · SteadyWin GIM3505-8 24 V GDS34 rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM3505-8 rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM3510-64 rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM4305-10 + GDS34 driver rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM4305-10 rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM6010-6 rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM6010-8 GDS68 24 V dual encoder rotary actuator motor price 1 piece specification datasheet · SteadyWin GIM6010-8 on AliExpress robot joint actuator manufacturer manual orderable model · SteadyWin GIM6010-8 rotary actuator motor price 1 piece specification datasheet · TSL Motor "TSL-CRA-RI30-40" 关节模组 单台 未税 含税 价格 现货 采购 · TSL Motor TSL-GIM3505-8 GDZ34 rotary actuator motor price 1 piece specification datasheet · Techsoft Robots "MJA14" 关节模组 单台 未税 含税 价格 现货 采购 · Techsoft Robots "MJA17" 关节模组 单台 未税 含税 价格 现货 采购 · Ti5 CRA-RI PRO integrated robot module authorized distributor buy sample qty 1 lead time robot motor price · Ti5 Robot "CRA-RI50-60-PRO-S" 关节模组 电机力矩常数 相间电阻 转动惯量 规格书 手册 · Ti5 Robot "CRA-RI50-60-PRO-S" 峰值扭矩 持续时间 温升 占空比 过载 秒 · Ti5 Robot "CRA-RI60-70-PRO-S" 关节模组 单台 未税 含税 价格 现货 采购 · Ti5 Robot CRA-RI50-60-PRO-S (101:1) rotary actuator motor price 1 piece specification datasheet · Ti5 Robot CRA-RI80-110-PRO (101:1) rotary actuator motor price 1 piece specification datasheet · Unitree "GO-M8010-6" 关节模组 电机力矩常数 相间电阻 转动惯量 规格书 手册 · Unitree B1 motor / IM6014 robot actuator datasheet single unit order torque · Unitree B1 motor / IM6014 robot joint actuator manufacturer manual orderable model · Unitree Go2 joint actuator spare replacement motor leg gear Go2 Robot dog motor geared assembly part spare P/N Go2 EDU replacement price 96 mm not GO-M8010 · Unitree IM6014 (N6014B-12.6) rotary actuator motor price 1 piece specification datasheet · Unitree M107 IM6014 joint motor authorized distributor buy sample qty 1 lead time robot motor price · Unitree YS-342026-S288 YS-342026-J288 actuator servo motor $29 price add to cart distributor motor S288 J288 · Xynova "PR19-57-25-HS" 关节模组 单台 未税 含税 价格 现货 采购 · ZeroErr "80F" 关节模组 单台 未税 含税 价格 现货 采购 · Zhejiang Zhengke Motor TS8025-36B rotary actuator motor price 1 piece specification datasheet · Zhejiang Zhengke Motor TS9010-9 rotary actuator motor price 1 piece specification datasheet · mjbots qdd100 beta 3 authorized distributor buy sample qty 1 lead time robot motor price · site:dingsmotionusa.com RMD X8-120 backlash backdrive torque 1.5Nm 3.2 Nm X8-120 model 2025 · site:generationrobots.com "XW430-T200-R" Robotis servomoteur prix TTC · site:microduck-robot.com "credit" "shipping" VISA United States orders checkout PayPal payment policy Microduck robot store worldwide · site:microduck-robot.com/shop/ "RobStride" motor joint RS05 RS06 RS00 RS04 shipping taxes unit actuator · site:micronixmotor.com payment visa mastercard "United States" TSL MOTOR USA tariffs express US checkout credit card · site:roboplux.com shop currency USD shipping Last Chance tax returns United States · site:robotopian.com shipping policy US UNITED STATES backorders payment cards custom orders backorder Robotopian delivery Canada robotics VISA · site:store.trossenrobotics.com/collections DYNAMIXEL Smart Servos XH430-W210-T Robot Actuator shop collection all page · site:tribotix.com "Australian Dollars" prices terms conditions AUD payment overseas · site:tribotix.com DYNAMIXEL XW430-T200-R price servo Robotis $ AUD · site:zennixtek.com shipping policy United States payment method credit card Visa MasterCard actuator motors sale backorder USA · 宇树 Go2 关节电机 原装维修配件 外壳 关节总成 货号 Go2 EDU 电机 价格 单个 · 宇树科技 GO-M8010-6 关节电机 自费 实测 测试 选型 峰值 扭矩 电流 实物 · 海泰 HT8108 J6 关节电机 企业 工商 融资 生产基地 产品 小批量 机器人 · 海泰 HT8108 关节电机 自费 实测 测试 选型 峰值 扭矩 电流 实物
+- **2026-11-28 · gemini · 20261128_gemini_multi_space_expansion**: 34 pages, 6 new records, saturated no. Verified maker store pricing (Westwood, Kinco, Waveshare) + AliExpress secondary pricing for RobStride, CubeMars, DAMIAO, SteadyWin, MyActuator.
+  Queries (5): store.westwoodrobotics.io · kincorobotics.com/product · waveshare.com · dfrobot.com · aliexpress actuator listings
+- **2026-11-27 · chatgpt · codex_joint_catalogs_20261127**: 266 pages, 157 new records, saturated no. Product-specific seller pages, at least two Hiwonder collection pages and both Eriksen TS catalog pages; prices require a mapped unit configuration.
+  Queries (88): "HTCP-5031-06-CYC" price USD manufacturer sample minimum cycle joint HighTorque cycloidal for sale actuator · "DM-H6215" "DM-G6220" price manufacturer DAMIAO shop 24v direct-drive gimbal PAN axis N.m · AUBO RP20FN robot "price" motor gear sensor joint servo for motors sample MOQ actuator purchasable single distributor · 独立站 机器人关节模组 一件代发 样品 单价 现货 支付宝 电机 驱动器 一体化 深圳 供应商 机器人商城 · 国产 关节模组 机器人 商城 单个 减速电机 CAN 灵足 达妙 源码 型号 价格 人民币 店铺 · 机器人关节模组 商城 自研 内置驱动 准直驱 谐波 关节 单价 关节电机 购买 · "Daran PDA-09" OR "Daran PDA-24" motor price specifications inertia rated torque local stock sale · "关节模组" "含税" "元" 型号 购买 准直驱 机器人 电机 独立商城 · "关节电机" "加入购物车" 中国商城 人民币 现货 48V 型号 机器人 关节电机 · "关节电机" "￥" SKU "库存" 准直驱 机器人 伺服 电机 达妙 国内 商城 价格 · "关节电机" 加入购物车 库存 立创商城 嘉立创 一体化 减速电机 机器人关节 · robot joint actuator one piece sample price backdrivable planetary 48V domestic China 膝关节 电机 购买 送料 sample parts · site:roboticscenter.eu robot actuators brands joint shop in stock model price incl VAT Harmonic joints robot actuators · site:mybotshop.de Roboter Aktuator Gelenkmotor Gelenkmodul Hersteller Preis Verfügbarkeit Robot joints planetary · site:ozrobotics.com robot joint actuator harmonic robot arm joint gear CAN price Actuator Verfügbarkeit Buy · DFRobot payment method credit card Visa shipping United States DHL site:dfrobot.com payment methods shipping notice · site:foxtechfpv.com CRA-RI50-70 robot joint price actuator robot module · site:shop.smc-powers.com robot actuator planetary SMC joint motors price · site:robotshop.com actuator Damiao servo motor RS price peak actuator planetary · 达妙科技 关节电机 DM-J4310-2EC 价格 单个 商城 官方 采购 编码器 人民币 J4310P 关节电机 一件 · "EC-A2806-P2-36" store price buy ENCOS USD quantity manufacturer Xian Ruixin · "EC-A6416-P2-30.25H" price unit motor actuator buy one unit USA ENCOS · "EC-A13720-P1-11.4" unit actuator price [USD] powered robot · robot arm Whj06 realman WHJ30 WHJ60 integrated joint module 2026 official specs 48 V Nm unit price single joint actuator RealMan joint model control · Kinova Kortex Gen3 actuator big small SKU Kactuator-02 exact spare part price robot joint Robolink igus RL-D 20 or 30 joint 1 unit USD · Lynxmotion LSS HT1 ST1 HS1 USD price HST1 USA official retailer LSS-HT1 compatible smart servo 12V price manufacturer Lynx LSS HT1 89.99 -robotshop · French Lynxmotion Smart Servo LSS-HT1 LSS-ST1 LSS-HS1 unit price European shop 2026 robot servos € quantity individual -robotshop · Harmonic Drive LPA / RSA-8A IDT / FHA-Mini Integrated Drive / SHA with servo drive 机器人 关节 官方 规格表 额定 单价 catalog actuator · HEBI R-Series (R8, R25) IP67 机器人 关节 官方 规格表 额定 单价 catalog actuator · HEBI H25-140 OEM technical manual motor price actuator order one piece · ZeroErr eRob T-series (with torque sensor) and 142I/170I 机器人 关节 官方 规格表 额定 单价 catalog actuator · Kinova Gen2/Gen3 KA-75+, KA-58 actuators OEM technical manual motor price actuator order one piece · Synapticon ACTILINK-JP 25/32, JD 12 DUO 机器人 关节 官方 规格表 额定 单价 catalog actuator · HIWIN DATORKER DRA rotary actuator (strain wave + AC servo) 机器人 关节 官方 规格表 额定 单价 catalog actuator · Sensodrive SensoJoint (Series 3000-7000) OEM technical manual motor price actuator order one piece · Leaderdrive 绿的谐波 integrated joint modules 机器人 关节 官方 规格表 额定 单价 catalog actuator · igus robolink RL-D-20-A0202 / RL-D-50-A0204 rotary axes with motor (worm gear) OEM technical manual motor price actuator order one piece · igus RL-S-17/20 strain-wave joint with NEMA stepper 机器人 关节 官方 规格表 额定 单价 catalog actuator · Spinea DriveSpin DSF (flat) 050/070/095 OEM technical manual motor price actuator order one piece · Nidec drive-for-robot joints, Kollmorgen, Nabtesco integrated, Rokae/Rotero joint modules 机器人 关节 官方 规格表 额定 单价 catalog actuator · Feetech SM-series brushless and FT-series high-torque servos (SM-120BL, FT1000 ...) OEM technical manual motor price actuator order one piece · Lynxmotion smart servos 机器人 关节 官方 规格表 额定 单价 catalog actuator · "RS406CB" price Futaba robot servo USD add to cart BLS172SV United States · Lynxmotion LSS-ST1 HT1 HS1 smart servo price USD Lynxmotion official Canada reseller United States quantity · site:hiteccs.com credit card online actuator transaction purchasing shipping cards "Visa" FAQ · "Hitec Commercial Solutions" "credit card" payment actuator shop credit card United States · Leadshine HJ2-52H101D24 "Visa" "PayPal" US authorized distributor HJ2-52 price credit card quantity 1 · site:jlcfa.com MG4005E-i10 MG5010E-i10 1+ 嘉立创 关节电机 含税价格 单价 · "CE-RB-R83-101-DNN-CO-I" "Motor" price 83 R83 joint $840 USD store CRABNOVA R83 Robotopian · "CE-RB-R58-101-DNN-CO-I" OR "CE-RB-R83-101-DNN-CO-I" robot joint module price $ USD module single R58 R83 Robotopian RobotDoo · "CE-RB-R102-161-DBN-I" OR "CE-RB-R120-161-MAX-FBN-I" actuator price USD buy single China robot sale · JUXIE intelligent CE-RB-R102 R83 R68 巨蟹智能 R68 官网上市 购买 目录 价格 模组 PDF 下载 图纸 · 日本 加茂精工 ボール減速機 サーボアクチュエータ MRB モータ一体型 ダイレクト 相場 価格 1個 型番 歯車 ロボット関節 · "Laifual" "joint module" price L40I L60I MOQ 1 strain wave joint module sample price Alibaba 浙江来福谐波 关节模组 · "PhyArc 47" "PhyArc 68" cycloidal actuators price in stock buy 1900 · "PhyArc 78" "PhyArc 95" price motor phybot 244 actuator distributor · "Leadshine" "PayPal" "store.leadshine.com" "payment" credit card purchasing official payment methods checkout Visa · site:store.leadshine.com shipping policy payments Visa US domestic warehouse Free shipping · "Leadshine Store" payment methods PayPal Visa United States site:store.leadshine.com · site:store.leadshine.com orders "United States" payment Shopify credit card Leadshine · site:dyaibot.com/pd.jsp GIM 关节电机 价格 GIM6010 GIM8108 减速器 深圳 电机 · 机器人 关节电机 DAMIAO 深圳 威徕 现货 钱 单价 价格 关节电机 官方 商店 机器狗 · site:micronixmotor.com payment visa PayPal credit card sample orders USD bank transfer shipping United States TSL Motor order FAQ · MYACTUATOR "EPS-HM-70-26-100-C" price backdrive official shop harmonic harmonic actuator 26Nm · site:mybotshop.de "N Robotics" "Actuator" 55 Drehmoment 55mm Preis € MBS-NROB-02 In den Warenkorb · site:nrobotics.com "Actuator 55" motor order model Berlin robotic actuator 55 gear · site:ozrobotics.com payment accepted United States US Dollars USD credit card Visa Mastercard worldwide shipping terms currency · site:ozrobotics.com "USD" all prices shipping United States payment methods Visa credit card Oz Robotics New York · Oz Robotics accepted credit cards ships to United States Stripe Mastercard American Express site:ozrobotics.com payments Visa · aktuator robotyczny moduł przegubowy cena sztuka dostępność z VAT silnik CubeMars Damiao RobStride sklep robotyka Polska · MyActuator "RMD-H-60-15-200-C" OR "RMD-H-80-10-200-C" USD buy price one H series actuator hollow direct drive MyActuator store · site:robotopian.com "USD" "currency" all prices USD payment terms Robotopian US dollar worldwide · site:robotopian.com "RMD-X8-25" "$450" "USD" MyActuator Feetech HL-3950 US dollars payment policy · site:robotdoo.com/pages/ "Payment" pay checkout common payment RobotDoo FAQ accepted payment questions credit card · site:robotdoo.com RobotDoo "shipping policy" "United States" paid PayPal credit card Payment method Visa MasterCard US shipping payment policy · site:robotopian.com "USD" "prices" currency USD terms payment prices listed US dollars Robotopian policy checkout · 零零后 RobStride "¥598" "598" RS00 机器人关节电机 多少钱 购买 商城 数量 国内 独立网站 · RobStride RS00 598 元 单个 报价 电机 一体化 机器人 不含税 · актуатор сустав робота мотор редуктор цена в наличии суставной модуль RobStride Дамиао купить розница · Singapore actuator robot joint module Singapore dollar harmonic motor standalone robotics shop Taiwan Aik Robotics SG price geared joint SGD · Singapore robotic joint actuator stock MYACTUATOR RobStride joint motor price singapore dollar Roboticist Hiwonder shop 1 motor · robot joint actuator distributor in stock cycloidal Japan US RobotShop robot joint Planetary gearbox $ listed open robotics supplier · RobotDoo HT-N3 HT4310-J36 motor actuator technical data mass voltage price pounds · Buy joint motor HY series rotary joint actuator elephant robotics QDD joint model online store unit price · robot joint actuator Foxtech joints store product catalogs alternative rotary integral joint actuator motor Chinese seller · RobotShop Japan Robot Joint motor manufacturer list brushless QDD Cytron robot joint servomotor one unit buy price SKU · Korea robot store joint actuator integrated robot joint motor actuator global online shop paid order FOB Dynamixel alternative · Japan actuator unit EC-A8170 Damiao discount retailer China robot joint torque motor international shipping card stock Japan
+- **2026-11-27 · gemini · 20261127_gemini_global_multi_space_expansion**: 85 pages, 79 new records, saturated no. Global Shopify distributors: 150+ MUWEIDU, JUXIE, ChangingTek, DAMIAO, CubeMars, MyActuator, SteadyWin, LKMTECH, Xiaomi SKUs; 70 HTTP-429 endpoints logged in blocked (refused; not retried per REQ-0159 rule 4)
+  Queries (5): OpenELAB joint actuators · TorqueMicro ChangingTek JUXIE DAMIAO DSSERVO · RCDrone MUWEIDU · AifitLab Xiaomi · Eriksen ENCOS
+
 ### completeness (searched)
 
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzz-km-ways_20261226**: 0 pages, 0 new records, saturated no. 
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzz-ts-damiao_20261226**: 0 pages, 0 new records, saturated no. 
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzz-ts-direct-drive_20261226**: 0 pages, 0 new records, saturated no. 
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzz-ts-frameless-west_20261226**: 0 pages, 0 new records, saturated no. 
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzz-ts-robot-joints_20261226**: 0 pages, 0 new records, saturated no. 
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzz-ts-servos-hubs_20261226**: 0 pages, 0 new records, saturated no. 
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzz-ts-strain-wave_20261226**: 0 pages, 0 new records, saturated no. 
+- **2026-12-26 · claude-subagent (claude-opus-5-6) · claude_n_zzzzzzz-ki-servos_20261226**: 0 pages, 0 new records, saturated no. Hobby and robot servos print no rotor inertia: none was found on any page or sheet read.
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzz-actuators-a_20261225**: 75 pages, 129 new records, saturated no. Mainly a check of products on file: 448 compared with the maker's catalogue, manual or page, 94 with at least one value corrected. The new records are sizes and ratios from catalogue tables that were only partly on file.
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzz-actuators-b_20261225**: 258 pages, 74 new records, saturated no. Pictures, missing figures and field-by-field checks for robot joints on file, maker by maker, plus new joints of Ti5 Robot, Atarrobot, Joy-Motion and FashionStar. No picture source could be opened for ENCOS, DAMIAO, MyActuator, SteadyWin or the Leadshine HJ2T joints.
+  Queries (2): maker product pages, see searched · 8 web searches, see searched
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzz-motors-a_20261225**: 370 pages, 0 new records, saturated no. A check of motors on file, not a search for new ones: 367 compared with the maker, 8 of them corrected.
+  Queries (13): T-Motor MN3508 KV380 navigator specifications internal resistance weight motor dimensions torque test report · MOONS' MSIFL frameless motor MSIFL012 MSIFL020 weight rotor inertia datasheet · Kollmorgen KBM, TBM, TBM2G and Cartridge DDR catalogues hosted by TSI Solutions, Actronic Solutions and Motion Tech · Parker K Series 2025 catalogue (s3.amazonaws.com/www.motionusa.com) · TQ-RoboDrive ILM and ILM-E data sheets (tq-group.com) · maxon Product Range 2026/27, pages 194 to 259 (online.flippingbook.com) · maxon EC frameless DT installation manual 2025-03 · T-Motor product pages and their specification pictures (uav-en.tmotor.com) · FAULHABER data sheets (eshop.faulhaber.com) · ETEL TMB+, TMC, TMM, TML and TMKi data sheets and interface drawings (etel.ch) · CubeMars G and GL product pages and G series drawings (cubemars.com) · Novanta Omni frameless motor tables (novanta.com) · MOONS' release on gongkong.com
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzz-motors-b_20261225**: 290 pages, 48 new records, saturated no. 445 motors on file compared with the maker's own sheet or page, 63 of them corrected; 48 new motors from Akribis and HIWIN.
+  Queries (13): SIMOTICS T-1FW6 built-in torque motors configuration manual data sheet motor constant phase resistance · Siemens 1FW6 torque motors Configuration Manual torque constant motor constant phase resistance of winding · Yaskawa SGM7D SGM7F SGM7E motor constant winding resistance · HIWIN torque motor TMRW catalogue motor constant line to line resistance · Schaeffler IDAM torque motors RI RIB RDDS technical data motor constant · Sensata BEI Kimco frameless brushless DC motor DIT datasheet motor constant · Akribis direct drive rotary motor ACD AXD datasheet · Akribis ADR-P ADR-T frameless torque motor datasheet · Inovance frameless torque motor robot joint 汇川 无框力矩电机 · Nidec, Johnson Electric, Harmonic Drive frameless motor kit robot joint motor constant · Infranor, Phase Motion Control, Motor Power Company frameless torque motor datasheet · Portescap frameless BLDC motor kit datasheet · Schaeffler UPRS RI11-3P frameless torque motor technical data
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzzz-km-act-china_20261225**: 45 pages, 12 new records, saturated no. Settled: Ti5, Tailei, Atarrobot TD, Avatar TD and Leadshine HJ2/HJ2T joints share one motor family; torque constant per A rms, resistance line to line, inertia at the motor shaft. Spinea prints N·m/Arms and L-L outright. ZeroErr eRob constants are per A rms by back-EMF. No resistance, torque constant or back-EMF is printed in any document read for EYOU, TC Drive TCHL, JUXIE, SEmotor, Sinofaraday, VEICHI, MOFLON or Joy-Motion. HighTorque sheets on file print a torque constant but no resistance; not searched further.
+  Queries (7): CRA-RI joint motor parameters phase or line resistance, torque constant 0.089 (Chinese) · ZeroErr eRob user manual motor parameters table back EMF torque constant line resistance · Ti5 download centre, all five pages: Lite-1 manual, PRO-2 manual, M series motor handbook, Core-1 and Lite-1 handbooks · Leadshine HJ2 2026-01 and HJ2T 2025-07 catalogues · Spinea DS, DSH, DSM, DSF catalogue sections · Avatar TD catalogue and AVATAR TD product pages 30-40, 80-110, 100-120 · EYOU PHU/RHU manual 1.27 and spec sheets, TC Drive 2025-09 and 2026-10 catalogues, JUXIE 2026 catalogue, SEmotor and Sinofaraday sheets, VEICHI RB200 manual and catalogue, MOFLON KCEHM, Joy-Motion JRM sheet: searched for resistance, torque constant, back-EMF and inertia
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzzz-km-act-direct_20261225**: 0 pages, 0 new records, saturated no. Km and inertia of low-ratio planetary joints, mostly from makers' sheets already cited in the library
+  Queries (8): Unitree GO-M8010-6 motor phase resistance torque constant rotor inertia Kt 0.63895 measured · Xiaomi CyberGear micromotor rotor inertia kg·m² phase resistance torque constant N.m/Arms manual · mjbots qdd100 mj5208 rotor inertia kg m^2 phase resistance motor constant specifications · 高擎机电 HighTorque HTDW-5047 关节模组 相电阻 相电感 转动惯量 扭矩常数 参数 · Haozhi robot joint module planetary actuator datasheet phase resistance back EMF constant rotor inertia torque constant 昊志机电 行星关节模组 · Techsoft Robots planetary joint actuator datasheet line resistance torque constant rotor inertia Nm/Arms · Westwood Robotics BEAR actuator user manual Koala BEAR phase resistance torque constant speed constant reflected inertia · AxFlux SETZ humanoid robot joint axial flux motor datasheet line resistance back EMF rotor inertia torque constant
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzzz-km-act-strain_20261225**: 0 pages, 0 new records, saturated no. 
+  Queries (11): Harmonic Drive SHA-25A LPA-20A IDT integrated servo drive phase resistance torque constant EMF constant 48VDC · Harmonic Drive FHA-C mini series manual FHA-8C FHA-11C FHA-14C US200 E200 phase resistance torque constant 200V · ZeroErr eRob70 eRob80 eRob90 eRob110 motor torque constant phase resistance inductance pole pairs · 零差云控 eRob 关节模组 电机参数 转矩常数 相电阻 线电阻 反电动势常数 极对数 · WITTENSTEIN alpha TPM+ dynamic power operating manual motor data torque constant winding resistance · WITTENSTEIN premo servo actuator SP TP Line operating manual torque constant resistance back EMF constant · HIWIN DATORKER DM-J rotary actuator torque constant resistance inertia · Kollmorgen RGM RGM14 RGM17 RGM20 RGM25 torque constant resistance rotor inertia datasheet · maxon HEJ 50 70 90 data sheet torque constant terminal resistance moment of inertia · HONPINE HPJM-RE70 HPJM-RE80 PRO phase resistance torque constant Arms · Leaderdrive KaiserDrive KMF frameless torque motor torque constant line resistance rotor inertia
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzzz-km-motors-other_20261225**: 76 pages, 0 new records, saturated no. 194 records on file filled: 193 gain a motor constant, 62 gain an inertia. Rotor inertia of the outrunners is not printed by any of these makers; one was found.
+  Queries (13): SIMOTICS T-1FW6 configuration manual motor constant phase resistance (6 searches) · Yaskawa SGM7D SGMCS winding resistance; Peripheral Device Selection Manual winding loss · Mitsubishi TM-RFM torque constant, phase resistance (2 searches) · T-Motor U8, U10, U12, MN rotor inertia in papers and theses (4 searches) · MAD M6C12, M10, SunnySky X8318S, V4006 rotor inertia · Hobbywing and T-Motor rotor inertia measured · Open Dynamic Robot Initiative MN4004 rotor inertia (2 searches) · Nidec D Series Kt (Nm/Arms) · KaiserDrive KMF catalogue · HARIBIT 无框力矩电机 转矩常数 线电阻 · Aerotech S-Series motor constant and rotor inertia · SCHUNK ERT torque constant and winding resistance · Scorpion HK5 internal resistance
+- **2026-12-25 · claude-subagent (claude-opus-5-6) · claude_n_zzzz-km-open-models_20261225**: 0 pages, 0 new records, saturated no. 
+- **2026-12-24 · claude-subagent (claude-opus-5-6) · claude_n_zz-motors-checked_20261224**: 85 pages, 0 new records, saturated no. A check of motors on file, not a search for new ones: 189 compared with the maker, 65 of them corrected.
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-actuators_20261222**: 560 pages, 223 new records, saturated no. Famous makers first: pictures and missing numbers for rows already on file, then missing series. CubeMars, RobStride, DAMIAO, HighTorque and Feetech ranges were compared with the makers' own current lists and hold no missing model. Westwood Robotics is on file twice for most models (ids westwood_* and westwood_robotics_*); they should be merged. The maker shown for Harmonic Drive SE rows is a Nanjing company taken from a lineage drop about Harmony-Motor; that link looks wrong.
   Queries (40): Schaeffler humanoid robot planetary gear actuator datasheet · Tesla Optimus rotary actuator specifications (2 searches EN, 1 CN) · Hyundai Mobis Boston Dynamics Atlas actuator specifications · Universal Robots joint size maximum torque · Genesis LiveDrive / Allient / Celera / Mobis humanoid actuator 2026 · Schaeffler quasi-direct drive actuator Hermes Award · LG AXIUM actuator CES 2026 · UBTECH servo joint actuator Walker torque · 1X Revo motor actuator torque density · Bosch Rexroth / Parker / Moog / Allient humanoid joint module · FAULHABER 9317 BXI G (faulhaber.com) · Fourier FSA 2.0 specifications · RomoDynamics ROMOMO RMM series · Nidec / Minebea / Denso / ebm-papst humanoid joint module · Unitree G1 joint motor N7520 N5020 W4010 M107 · Pollen Robotics Orbita specifications · myactuator.com sitemap, product and download pages; 2026 catalogue and V2, V4, QDD, RH, HM manuals · robotis.com product pages (Q, Y, P, XD, XH, XL, XC, XM, XW, MX, AX) · harmonicdrive.de product pages, Mechatronics catalogue, FHA-C, CHA, PMA, BDA engineering data · hds.co.jp rotary list and web viewer (FHA-C mini LW, FPA) · docs.hebi.us, hebirobotics.com · global.maxongroup.com · sensodrive.de · zeroerr.com · cubemars.com (all 25 geared product pages) · robstride.com and RobStride/Product_Information (2026-12-08 sheet) · ftservo.github.io wiki (170 models) · hightorquerobotics.com · damiaokeji.com model lists · unitree.com, unitreerobotics/unitree_rl_lab · Roboparty/ROMOMO and ROMOMO-edu · docs.ubtrobot.com · docs.pollen-robotics.com · lg.com robot actuator page · nsk.com, nskeurope.com · universal-robots.com joint torque articles · agibot.com X1 · igus.com · westwoodrobotics.io · faulhaber.com
 - **2026-12-22 · claude-subagent (claude-opus-5-6) · claude_n_famous-motors_20261222**: 600 pages, 0 new records, saturated no. Seed list worked maker by maker; Siemens, Parker, Yaskawa, KDE, ABB, Nidec, Portescap, Johnson Electric, Hacker and Turnigy still empty or as before.

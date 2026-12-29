@@ -1,5 +1,6 @@
 /* Penny project pages: shared pieces (tiles, cards, picture explorer, pad demo, signal path, 3-D box). */
-.prose { max-width: 1760px; }
+.prose { max-width: none; } /* text pairs, cards and boxes fill the frame every project tab has (.framed in shell.css) */
+.prose > video[width="1280"] { width: min(100%, max(1280px, 135vh)); }
 .prose > :is(p, ul, ol, h2, h3, table), .pn-split > div > :is(p, ul, ol) { max-width: var(--prose); }
 .pn-wide { margin: 20px 0; max-width: 1500px; }
 /* two halves side by side on a desktop: words beside the picture or demo they belong to */
@@ -19,6 +20,10 @@ a.pn-card:hover { border-color: var(--accent); text-decoration: none; }
 .pn-card p { margin: 0; padding: 10px 12px 12px; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
 .pn-card p:has(img) { padding: 0; }
 .pn-card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0; }
+.pn-card video { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #eef0f2; }
+.pn-apart { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1000px) { .pn-apart { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pn-split video { max-width: 100%; max-height: 620px; width: auto; height: auto; border-radius: 8px; background: #eef0f2; }
 .pn-card strong { display: block; color: var(--ink); font-size: 14.5px; }
 .pn-box { border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 14px; }
 .pn-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 12px; }
@@ -43,7 +48,7 @@ a.pn-card:hover { border-color: var(--accent); text-decoration: none; }
 .pn-pin { position: absolute; transform: translate(-50%, -50%); width: 28px; height: 28px; border-radius: 50%; border: 2px solid #fff; background: #0e7c74; color: #fff; font: 700 12px/1 var(--f); cursor: pointer; padding: 0; box-shadow: 0 2px 8px rgb(0 0 0 / .35); }
 .pn-pin:hover, .pn-pin[aria-pressed=true] { background: #c2501a; }
 .pn-side { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
-.pn-side img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-bottom: 10px; }
+.pn-side img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; border-radius: 6px; margin-bottom: 10px; }
 .pn-side strong { display: block; font-size: 15px; }
 .pn-side p { margin: 4px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
 /* signal path */

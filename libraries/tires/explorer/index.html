@@ -18,16 +18,16 @@
 "use strict";
 const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const NICE = (k) => { const t = String(k ?? "unknown").replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
-const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US") + (u ? " " + u : "");
+const n = (v, u = "") => v == null ? "–" : (Math.abs(v) >= 1000 ? Math.round(v) : +(+v).toPrecision(3)).toLocaleString("en-US", { maximumFractionDigits: 12 }) + (u ? " " + u : "");
 const D = (k) => (r) => r.derived && r.derived[k];
 // pictures: local thumbnails (thumbs.json {by_id, img, src}); full-size photos in each record (r.photos)
 let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
 const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
 // short names: they must fit the filter pane
-const KIND = { tubeless: "Tubeless", either: "With or without tube", tubed: "Needs a tube", unknown: "Not stated" };
-const KC = { tubeless: "#14a596", either: "#3b7be0", tubed: "#e08a3b", unknown: "#9aa4a0" };
-const USE = { racing: "Racing", kart: "Kart, 5 inch rim", street_performance: "Fast street", commuter: "Commuter", off_road: "Off road", winter: "Winter", unknown: "Not stated" };
-const UC = { Racing: "#db3f86", "Kart, 5 inch rim": "#e08a3b", "Fast street": "#a35bd6", Commuter: "#3b7be0", "Off road": "#8d6e4a", Winter: "#14a596", "Not stated": "#9aa4a0" };
+const KIND = { tubeless: "Tubeless", either: "With or without tube", tubed: "Needs a tube", solid: "Solid, no air", unknown: "Not stated" };
+const KC = { tubeless: "#14a596", either: "#3b7be0", tubed: "#e08a3b", solid: "#8d6e4a", unknown: "#9aa4a0" };
+const USE = { racing: "Racing", kart: "Kart", street_performance: "Fast street", commuter: "Commuter", off_road: "Off road", winter: "Winter", unknown: "Not stated" };
+const UC = { Racing: "#db3f86", Kart: "#e08a3b", "Fast street": "#a35bd6", Commuter: "#3b7be0", "Off road": "#8d6e4a", Winter: "#14a596", "Not stated": "#9aa4a0" };
 const TREAD = { slick: "Slick", semi_slick: "Semi-slick", street: "Street", knobby: "Knobby", studded: "Studded", unknown: null };
 const kind = (r) => KIND[r.category] || "Not stated", use = (r) => USE[r.use] || "Not stated", tread = (r) => TREAD[r.tread] || null, j = (a) => a.filter(Boolean).join(" · ");
 const both = (v, m) => m.toLowerCase().startsWith(v.toLowerCase()) ? m : v + " " + m, who = (r) => both(r.vendor, r.name);
@@ -35,6 +35,7 @@ const inch = (r) => r.nominal_in != null ? n(r.nominal_in) + '"' : null, sz = (r
 const psi = (b) => `${n(b, "bar")} (${Math.round(b * 14.504)} psi)`;
 const band = (r) => r.nominal_in == null ? "Not stated" : r.nominal_in >= 9.75 ? '10"' : r.nominal_in >= 9 ? '9 to 9.5"' : r.nominal_in >= 8 ? '8 to 8.5"' : 'Under 8"';
 window.CFG = {
+  sister: { label: "See the hub motors for these tires", href: "/libraries/hub-motors/" },
   data: "tires.json", rows: "tires",
   stamp: (m) => `${m.n.toLocaleString("en-US")} tires · ${m.n_vendors} brands · built ${m.built}`,
   fields: { price_usd: ["Price, one tire", "USD", (r) => r.price_usd], mass_g: ["Weight", "g", (r) => r.mass_g], width_mm: ["Width", "mm", (r) => r.width_mm], OD_mm: ["Outer diameter", "mm", (r) => r.OD_mm],
@@ -55,7 +56,7 @@ window.CFG = {
              pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
              title: (r) => E(who(r)),
              lines: (r) => { const b = CFG.buy(r); return [E(j([kind(r), use(r) === "Not stated" ? null : use(r).toLowerCase()])), E(j([sz(r), r.mass_g != null && n(r.mass_g, "g")])), b.price != null ? "$" + n(b.price) : "no price"]; },
-             famLines: (g) => [`${g.length} size${g.length > 1 ? "s" : ""}`, E(kind(g[0]))],
+             famLines: (g) => [`${g.length} size${g.length > 1 ? "s" : ""}`, E([...new Set(g.map(kind))].join(", "))],
              search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${r.size || ""} ${r.size_alt || ""} ${kind(r)} ${use(r)} ${r.fits || ""}`,
              sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.nominal_in || 0) - (b.nominal_in || 0) },
   family: (r) => both(r.vendor, r.family || r.name.split(/[\s-]/)[0]),
@@ -79,6 +80,11 @@ window.CFG = {
 </script>
 <script src="linked.js"></script>
 <script src="role.js"></script>
+<script src="share.js"></script>
+<script src="glossary.js"></script>
+<script src="varpick.js"></script>
+<script src="select.js"></script>
+<script src="limits.js"></script>
 <script src="scatter.js"></script>
 <script src="gallery.js"></script>
 <script src="mobile.js"></script>

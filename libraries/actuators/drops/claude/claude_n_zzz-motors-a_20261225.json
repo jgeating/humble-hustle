@@ -1,0 +1,2299 @@
+{
+ "drop": "claude_n_zzz-motors-a_20261225",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-25",
+ "searched": [
+  "T-Motor MN3508 KV380 navigator specifications internal resistance weight motor dimensions torque test report",
+  "MOONS' MSIFL frameless motor MSIFL012 MSIFL020 weight rotor inertia datasheet",
+  "Kollmorgen KBM, TBM, TBM2G and Cartridge DDR catalogues hosted by TSI Solutions, Actronic Solutions and Motion Tech",
+  "Parker K Series 2025 catalogue (s3.amazonaws.com/www.motionusa.com)",
+  "TQ-RoboDrive ILM and ILM-E data sheets (tq-group.com)",
+  "maxon Product Range 2026/27, pages 194 to 259 (online.flippingbook.com)",
+  "maxon EC frameless DT installation manual 2025-03",
+  "T-Motor product pages and their specification pictures (uav-en.tmotor.com)",
+  "FAULHABER data sheets (eshop.faulhaber.com)",
+  "ETEL TMB+, TMC, TMM, TML and TMKi data sheets and interface drawings (etel.ch)",
+  "CubeMars G and GL product pages and G series drawings (cubemars.com)",
+  "Novanta Omni frameless motor tables (novanta.com)",
+  "MOONS' release on gongkong.com"
+ ],
+ "blocked": [
+  "https://d17lvj5xn8sco6.cloudfront.net (picture files behind the maxon catalogue): HTTP 403; the catalogue pages themselves open and were read instead",
+  "kollmorgen.com, parker.com, maxongroup.com, store.tmotor.com: refused in earlier rounds, not asked"
+ ],
+ "leads": [
+  {
+   "name": "Novanta Omni series, 16 more UTH, UTO and ULT sizes",
+   "url": "https://novanta.com/robotics-automation/product/omni-series-frameless-motor/",
+   "why_not_ingested": "each size opens its own table through the size selector; this round only checked motors on file"
+  },
+  {
+   "name": "T-Motor MN3508 KV580 and KV700",
+   "url": "https://www.ligpower.com/product/mn3508-motor-navigator-type.html",
+   "why_not_ingested": "two more windings with full tables on the same page; this round only checked motors on file"
+  },
+  {
+   "name": "maxon catalogue pages 214, 215, 217, 221 and 234",
+   "url": "https://online.flippingbook.com/view/1042987/214/",
+   "why_not_ingested": "ECX FLAT 22 S High Torque and ventilated, 22 L ventilated, 32 L High Torque and EC 90 flat 360 W, not on file"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "queries": [
+    "T-Motor MN3508 KV380 navigator specifications internal resistance weight motor dimensions torque test report",
+    "MOONS' MSIFL frameless motor MSIFL012 MSIFL020 weight rotor inertia datasheet",
+    "Kollmorgen KBM, TBM, TBM2G and Cartridge DDR catalogues hosted by TSI Solutions, Actronic Solutions and Motion Tech",
+    "Parker K Series 2025 catalogue (s3.amazonaws.com/www.motionusa.com)",
+    "TQ-RoboDrive ILM and ILM-E data sheets (tq-group.com)",
+    "maxon Product Range 2026/27, pages 194 to 259 (online.flippingbook.com)",
+    "maxon EC frameless DT installation manual 2025-03",
+    "T-Motor product pages and their specification pictures (uav-en.tmotor.com)",
+    "FAULHABER data sheets (eshop.faulhaber.com)",
+    "ETEL TMB+, TMC, TMM, TML and TMKi data sheets and interface drawings (etel.ch)",
+    "CubeMars G and GL product pages and G series drawings (cubemars.com)",
+    "Novanta Omni frameless motor tables (novanta.com)",
+    "MOONS' release on gongkong.com"
+   ],
+   "pages_read": 370,
+   "new_records": 0,
+   "new_fields": 158,
+   "saturated": false,
+   "notes": "A check of motors on file, not a search for new ones: 367 compared with the maker, 8 of them corrected."
+  }
+ ],
+ "work_notes": "Nearly every value filed for these makers on 2026-12-22 agrees with the maker. Corrections: the CubeMars G series carried the weight of the smaller GL motors, one maxon weight was rounded, one T-Motor torque was not the highest of the maker's tests. Not under checked although compared: the four MOONS' MSIFL motors (all printed values agree, the maker prints no weight), CubeMars G60 (two windings) and GL40 II (the page contradicts itself on weight). Kollmorgen TBM2G lengths differ by up to about 4 % (under 1 mm) between the 2022 brochure and the 2023 installation guide; both are printed by the maker. maxon and FAULHABER torque constants are per ampere DC with block commutation, a basis the build does not turn into a motor constant; the speed/torque gradient is filed so it can be.",
+ "records": [
+  {
+   "id": "faulhaber_2214s024bxth",
+   "vendor": "Faulhaber",
+   "name": "Faulhaber 2214S024BXTH",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "T_stall_Nm": 0.0296,
+   "sources": [
+    {
+     "url": "https://eshop.faulhaber.com/media/03/e2/da/1775629954/EN_2214_BXTH_DFF.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0
+   },
+   "flags": [
+    "T_stall_Nm is the starting torque worked out by the maker for the rated voltage"
+   ]
+  },
+  {
+   "id": "faulhaber_3216w024bxth",
+   "vendor": "Faulhaber",
+   "name": "Faulhaber 3216W024BXTH",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "T_stall_Nm": 0.263,
+   "sources": [
+    {
+     "url": "https://eshop.faulhaber.com/media/67/ba/75/1775629957/EN_3216_BXTH_DFF.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0
+   },
+   "flags": [
+    "T_stall_Nm is the starting torque worked out by the maker for the rated voltage"
+   ]
+  },
+  {
+   "id": "faulhaber_4221g024bxth",
+   "vendor": "Faulhaber",
+   "name": "Faulhaber 4221G024BXTH",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "T_stall_Nm": 1.22,
+   "sources": [
+    {
+     "url": "https://eshop.faulhaber.com/media/63/e9/bf/1755627549/EN_4221_BXTH_DFF.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0
+   },
+   "flags": [
+    "T_stall_Nm is the starting torque worked out by the maker for the rated voltage"
+   ]
+  },
+  {
+   "id": "faulhaber_4221g024bxtr",
+   "vendor": "Faulhaber",
+   "name": "Faulhaber 4221G024BXTR",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "T_stall_Nm": 1.22,
+   "sources": [
+    {
+     "url": "https://eshop.faulhaber.com/media/1b/da/d0/1775629963/EN_4221_BXTR_DFF.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "T_stall_Nm": 0
+   },
+   "flags": [
+    "T_stall_Nm is the starting torque worked out by the maker for the rated voltage"
+   ]
+  },
+  {
+   "id": "etel_tmb_0140_070",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TMB+0140-070 (TA)",
+   "category": "Industrial Direct-Drive Torque Motor",
+   "gear": "direct",
+   "ratio": 1,
+   "speed_rated_rpm": 909,
+   "L_mH": 35.4,
+   "speed_max_rpm": 1140,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TMB-data-sheets-1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "speed_rated_rpm": 0,
+    "L_mH": 0,
+    "speed_max_rpm": 0
+   },
+   "flags": [
+    "speed_max_rpm is without flux weakening",
+    "L_mH is Lq; Ld is higher"
+   ],
+   "specs_extra": [
+    {
+     "key": "maximum_speed_with_flux_weakening",
+     "value": 2050,
+     "unit": "rpm",
+     "basis": "as published, winding TA",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0210_030",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0210-030",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 255,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0210_050",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0210-050",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 255,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0210_070",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0210-070",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 255,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0210_100",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0210-100",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 255,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0210_150",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0210-150",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 255,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0291_030",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0291-030",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 335,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0291_050",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0291-050",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 335,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0291_070",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0291-070",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 335,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0291_100",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0291-100",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 335,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0291_150",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0291-150",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 335,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0360_030",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0360-030",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 411,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0360_050",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0360-050",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 411,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0360_070",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0360-070",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 411,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0360_100",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0360-100",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 411,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "etel_tml0360_150",
+   "vendor": "ETEL S.A.",
+   "name": "ETEL TML0360-150",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.etel.ch/wp-content/uploads/TML-Interface-drawings.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "OD_mm is the stator without its mounting lugs"
+   ],
+   "specs_extra": [
+    {
+     "key": "outer_diameter_over_mounting_lugs",
+     "value": 411,
+     "unit": "mm",
+     "basis": "maximum, version with lugs, read off the interface drawing",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "cubemars_g100_10kv",
+   "vendor": "CubeMars",
+   "name": "CubeMars G100 10KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "mass_g": 954,
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/g100-kv10-gimbal-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202602/g100-gimbal-motor-no-driver-2d-drawing.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0
+   },
+   "flags": [
+    "mass_g is the motor weight in the summary at the top of the page; the table below it prints the weight of the smaller, unhoused GL100"
+   ],
+   "supersedes": {
+    "mass_g": "reviews/20261225_motors-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "cubemars_g35_100kv",
+   "vendor": "CubeMars",
+   "name": "CubeMars G35 100KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "mass_g": 159,
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/g35-kv100-gimbal-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202602/g35-gimbal-motor-no-driver-2d-drawing.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0
+   },
+   "flags": [
+    "mass_g is the motor weight in the summary at the top of the page; the table below it prints the weight of the smaller, unhoused GL35"
+   ],
+   "supersedes": {
+    "mass_g": "reviews/20261225_motors-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "cubemars_g40_70kv",
+   "vendor": "CubeMars",
+   "name": "CubeMars G40 70KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "mass_g": 163,
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/g40-kv70-kv210-gimbal-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202602/g40-gimbal-motor-no-driver-2d-drawing.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0
+   },
+   "flags": [
+    "mass_g is the motor weight in the summary at the top of the page; the table below it prints the weight of the smaller, unhoused GL40"
+   ],
+   "supersedes": {
+    "mass_g": "reviews/20261225_motors-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "cubemars_g40_210kv",
+   "vendor": "CubeMars",
+   "name": "CubeMars G40 210KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "mass_g": 163,
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/g40-kv70-kv210-gimbal-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202602/g40-gimbal-motor-no-driver-2d-drawing.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0
+   },
+   "flags": [
+    "mass_g is the motor weight in the summary at the top of the page; the table below it prints the weight of the smaller, unhoused GL40"
+   ],
+   "supersedes": {
+    "mass_g": "reviews/20261225_motors-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "cubemars_g80_30kv",
+   "vendor": "CubeMars",
+   "name": "CubeMars G80 30KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "mass_g": 472,
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/g80-kv30-kv60-gimbal-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202602/g80-gimbal-motor-no-driver-2d-drawing.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0
+   },
+   "flags": [
+    "mass_g is the motor weight in the summary at the top of the page; the table below it prints the weight of the smaller, unhoused GL80"
+   ],
+   "supersedes": {
+    "mass_g": "reviews/20261225_motors-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "cubemars_g80_60kv",
+   "vendor": "CubeMars",
+   "name": "CubeMars G80 60KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "mass_g": 472,
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/g80-kv30-kv60-gimbal-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202602/g80-gimbal-motor-no-driver-2d-drawing.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_g": 0
+   },
+   "flags": [
+    "mass_g is the motor weight in the summary at the top of the page; the table below it prints the weight of the smaller, unhoused GL80"
+   ],
+   "supersedes": {
+    "mass_g": "reviews/20261225_motors-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "cubemars_g60_25kv",
+   "vendor": "CubeMars",
+   "name": "CubeMars G60 25KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/g60-kv25-kv55-gimbal-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202602/g60-gimbal-motor-no-driver-2d-drawing.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "doubt:mass_g the table prints the weight of the unhoused GL60, and the 472 g at the top of the page is also printed for the bigger G80"
+   ]
+  },
+  {
+   "id": "cubemars_g60_55kv",
+   "vendor": "CubeMars",
+   "name": "CubeMars G60 55KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/g60-kv25-kv55-gimbal-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.cubemars.com/data/cms/202602/g60-gimbal-motor-no-driver-2d-drawing.pdf",
+     "kind": "drawing",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "doubt:mass_g the table prints the weight of the unhoused GL60, and the 472 g at the top of the page is also printed for the bigger G80"
+   ]
+  },
+  {
+   "id": "cubemars_gl40_ii_82_5kv",
+   "vendor": "CubeMars",
+   "name": "CubeMars GL40 II 82.5KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://www.cubemars.com/product/gl40-II-kv82-5-gimbal-motor.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "doubt:mass_g the top of the page says 112 g, the table 125 g"
+   ]
+  },
+  {
+   "id": "t_motor_p80_iii_100kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor P80 III 100KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "T_peak_Nm": 5.98,
+   "sources": [
+    {
+     "url": "https://uav-en.tmotor.com/2019/p_0129/209.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "read_from_image:T_peak_Nm",
+    "T_peak_Nm is the highest torque in the maker’s full-throttle propeller tests (G32*11 propeller, 58.5 A), not a rated limit"
+   ],
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261225_motors-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "t_motor_p80_iii_120kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor P80 III 120KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "sources": [
+    {
+     "url": "https://uav-en.tmotor.com/2019/p_0129/209.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "read_from_image:T_peak_Nm",
+    "T_peak_Nm is the highest torque in the maker’s propeller tests within the 70 A it allows for 180 s (67.2 A), not a rated limit"
+   ],
+   "specs_extra": [
+    {
+     "key": "torque_at_full_throttle_above_rated_peak_current",
+     "value": 6.54,
+     "unit": "N·m",
+     "basis": "propeller test at 77.8 A, above the 70 A the maker allows for 180 s",
+     "src": 0
+    }
+   ],
+   "T_peak_Nm": 5.98,
+   "supersedes": {
+    "T_peak_Nm": "reviews/20261225_motors-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "t_motor_u7_v2_280kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U7 V2 280KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "T_peak_Nm": 1.209,
+   "sources": [
+    {
+     "url": "https://uav-en.tmotor.com/2018/u_0330/5.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "T_peak_Nm": 0
+   },
+   "flags": [
+    "read_from_image:T_peak_Nm",
+    "T_peak_Nm is the torque in the maker’s full-throttle propeller test (22*6.6 propeller, 35.1 A), not a rated limit"
+   ]
+  },
+  {
+   "id": "t_motor_u15_ii_100kv",
+   "vendor": "T-Motor",
+   "name": "T-Motor U15 II 100KV",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "I_peak_A": 171,
+   "I_basis": "dc",
+   "sources": [
+    {
+     "url": "https://uav-en.tmotor.com/2018/u_0330/8.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "I_peak_A": 0
+   },
+   "flags": [
+    "read_from_image:I_peak_A",
+    "I_peak_A is the current in the maker’s full-throttle propeller test at 50 V"
+   ]
+  },
+  {
+   "id": "tmotor_mn2806_evo_kv650",
+   "vendor": "T-Motor",
+   "name": "T-Motor Antigravity MN2806 EVO KV650",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "gear": "direct",
+   "ratio": 1,
+   "R_ohm": 0.201,
+   "sources": [
+    {
+     "url": "https://uav-en.tmotor.com/2025/Antigravity_0108/1268.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0
+   },
+   "flags": [
+    "doubt:R_basis (maker prints one internal resistance)"
+   ]
+  },
+  {
+   "id": "maxon_ecx_torque_22_l_40_w_12_v",
+   "vendor": "Maxon Group",
+   "name": "maxon ECX TORQUE 22 L 40 W 12 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 3.06e-07,
+   "L_mm": 58.5,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/194/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 17.9,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ecx_torque_22_xl_45_w_24_v",
+   "vendor": "Maxon Group",
+   "name": "maxon ECX TORQUE 22 XL 45 W 24 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 4.97e-07,
+   "L_mm": 82,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/195/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 8.33,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_i_30_30_w_24_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC-i 30 30 W 24 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 7.3e-07,
+   "L_mm": 42,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/197/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 25.9,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_i_30_high_torque_45_w_24_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC-i 30 High Torque 45 W 24 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 8.1e-07,
+   "L_mm": 42,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/198/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 10.6,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_i_30_50_w_12_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC-i 30 50 W 12 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 1.38e-06,
+   "L_mm": 64,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/199/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 15.1,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_i_30_high_torque_75_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC-i 30 High Torque 75 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 1.55e-06,
+   "L_mm": 64,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/200/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 4.26,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_i_40_50_w_12_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC-i 40 50 W 12 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 1.55e-06,
+   "L_mm": 26,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/201/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 26.7,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_i_40_high_torque_50_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC-i 40 High Torque 50 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 1.28e-06,
+   "L_mm": 26,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/202/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 6.96,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_i_40_70_w_18_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC-i 40 70 W 18 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 2.42e-06,
+   "L_mm": 36,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/203/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 11.6,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_i_40_high_torque_70_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC-i 40 High Torque 70 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 2.3e-06,
+   "L_mm": 36,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/204/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 2.52,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_i_40_high_torque_100_w_36_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC-i 40 High Torque 100 W 36 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 4.4e-06,
+   "L_mm": 56,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/205/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 1.41,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_i_40_high_torque_130_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC-i 40 High Torque 130 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 7.8e-06,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/206/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.862,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_i_52_high_torque_180_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC-i 52 High Torque 180 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 1.7e-05,
+   "L_mm": 80,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/207/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.321,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_i_52_high_torque_200_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC-i 52 High Torque 200 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 2.64e-05,
+   "L_mm": 110,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/208/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.172,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ecx_flat_22_s_4_5_w_9_v",
+   "vendor": "Maxon Group",
+   "name": "maxon ECX FLAT 22 S 4.5 W 9 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 6.7e-07,
+   "L_mm": 14,
+   "mass_g": 28.2,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/213/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0,
+    "mass_g": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 454,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ],
+   "supersedes": {
+    "mass_g": "reviews/20261225_motors-a_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "maxon_ecx_flat_22_l_high_torque_37_w_18_v",
+   "vendor": "Maxon Group",
+   "name": "maxon ECX FLAT 22 L High Torque 37 W 18 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 6.82e-07,
+   "L_mm": 17,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/216/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 68.3,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ecx_flat_32_s_35_w_12_v",
+   "vendor": "Maxon Group",
+   "name": "maxon ECX FLAT 32 S 35 W 12 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 3.26e-06,
+   "mass_g": 65.5,
+   "pole_pairs": 6,
+   "L_mm": 16.2,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/218/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "mass_g": 0,
+    "pole_pairs": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 45.2,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ecx_flat_42_s_40_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon ECX FLAT 42 S 40 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 8.75e-06,
+   "L_mm": 17.8,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/223/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 12.6,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ecx_flat_42_s_high_torque_100_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon ECX FLAT 42 S High Torque 100 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 6.53e-06,
+   "L_mm": 17.8,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/224/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 5,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ecx_flat_42_s_ventilated_100_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon ECX FLAT 42 S ventilated 100 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 6.53e-06,
+   "L_mm": 21.8,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/225/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 5,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ecx_flat_42_m_high_torque_150_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon ECX FLAT 42 M High Torque 150 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 8.62e-06,
+   "L_mm": 21.2,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/226/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 2.47,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ecx_flat_42_m_ventilated_150_w_24_v",
+   "vendor": "Maxon Group",
+   "name": "maxon ECX FLAT 42 M ventilated 150 W 24 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 8.62e-06,
+   "L_mm": 25.2,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/227/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)",
+    "L_mm includes the fan; 21.2 mm without it"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 2.81,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_60_flat_open_rotor_150_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC 60 flat open rotor 150 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 8.1e-05,
+   "L_mm": 38,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/230/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.823,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_60_flat_ventilated_200_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC 60 flat ventilated 200 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 8.32e-05,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/231/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.823,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_90_flat_160_w_24_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC 90 flat 160 W 24 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 0.000317,
+   "L_mm": 27.4,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/232/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.401,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_90_flat_open_rotor_220_w_24_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC 90 flat open rotor 220 W 24 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 0.0002875,
+   "L_mm": 27.4,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/233/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.401,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_90_flat_open_rotor_400_w_60_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC 90 flat open rotor 400 W 60 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 0.0004765,
+   "L_mm": 39.9,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/236/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm (maximum body length without the shaft)"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.148,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_90_flat_ventilated_600_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC 90 flat ventilated 600 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 0.00051,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/237/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0
+   },
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.148,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_frameless_dt_38_m_240_w_24_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC frameless DT 38 M 240 W 24 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 2.03e-06,
+   "pole_pairs": 7,
+   "L_mm": 25,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/244/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 2.74,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_frameless_dt_50_s_bare_230_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC frameless DT 50 S 230 W 48 V (bare, 50 mm)",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 7e-06,
+   "pole_pairs": 10,
+   "L_mm": 17.9,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/245/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 1.2,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_frameless_dt_50_m_bare_220_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC frameless DT 50 M 220 W 48 V (bare, 50 mm)",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 9.88e-06,
+   "pole_pairs": 10,
+   "L_mm": 22.9,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/247/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.644,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_frameless_dt_50_m_210_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC frameless DT 50 M 210 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 9.88e-06,
+   "L_mm": 27,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/248/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.644,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_frameless_dt_65_s_290_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC frameless DT 65 S 290 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 1.7e-05,
+   "pole_pairs": 10,
+   "L_mm": 25,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/249/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.319,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_frameless_dt_65_m_375_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC frameless DT 65 M 375 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 2.75e-05,
+   "pole_pairs": 10,
+   "L_mm": 33,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/250/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.143,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_frameless_dt_85_l_680_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC frameless DT 85 L 680 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 0.000103,
+   "pole_pairs": 10,
+   "L_mm": 43,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/252/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "pole_pairs": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.037,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_frameless_ht_60_m_270_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC frameless HT 60 M 270 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 1.77e-05,
+   "L_mm": 24.96,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/256/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.492,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_frameless_ht_76_s_340_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC frameless HT 76 S 340 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 3e-05,
+   "L_mm": 21.16,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/257/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.261,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "maxon_ec_frameless_ht_90_s_550_w_48_v",
+   "vendor": "Maxon Group",
+   "name": "maxon EC frameless HT 90 S 550 W 48 V",
+   "category": "Direct-drive (found by the actuator sweeps)",
+   "gear": "direct",
+   "ratio": 1,
+   "J_rotor_kgm2": 8.23e-05,
+   "L_mm": 26.36,
+   "sources": [
+    {
+     "url": "https://online.flippingbook.com/view/1042987/259/",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "J_rotor_kgm2": 0,
+    "L_mm": 0
+   },
+   "flags": [
+    "from_drawing:L_mm"
+   ],
+   "specs_extra": [
+    {
+     "key": "speed_torque_gradient",
+     "value": 0.077,
+     "unit": "rpm/mN·m",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "tmotor_mn3508_kv380",
+   "vendor": "T-Motor",
+   "name": "T-Motor Navigator MN3508 KV380",
+   "category": "Incomplete-Spec Watchlist (Credit-Card Buyable)",
+   "gear": "direct",
+   "ratio": 1,
+   "R_ohm": 0.205,
+   "I_peak_A": 14,
+   "power_peak_W": 310,
+   "I_basis": "dc",
+   "sources": [
+    {
+     "url": "https://www.ligpower.com/product/mn3508-motor-navigator-type.html",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "R_ohm": 0,
+    "I_peak_A": 0,
+    "power_peak_W": 0
+   },
+   "flags": [
+    "doubt:R_basis (maker prints one internal resistance)",
+    "I_peak_A is the maker’s 180 second maximum",
+    "mass_g is without the cables; 103 g with them"
+   ],
+   "specs_extra": [
+    {
+     "key": "mass_with_cables",
+     "value": 103,
+     "unit": "g",
+     "basis": "as published",
+     "src": 0
+    }
+   ]
+  }
+ ],
+ "corrections": [
+  {
+   "id": "t_motor_p80_iii_120kv",
+   "change": "added correction: T_peak_Nm 5.42 -> 5.98",
+   "why": "the maker's test with the MF3016 propeller reaches 5.98 N·m at 67.2 A, inside its 70 A limit; same rule as for the 100KV"
+  }
+ ]
+}

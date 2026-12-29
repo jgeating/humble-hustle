@@ -1,0 +1,476 @@
+{
+ "note": "Motors of sixteen makers compared field by field with the maker's own data sheets on 2026-12-24. Every id under flags was wrong on file; the value printed by the maker is in the drop claude_n_zz-motors-checked_20261224 with this file named under supersedes. An id is under checked when torque, size and weight were compared and agree, or agree after that correction. Fields the maker does not print were not tested.",
+ "flags": {
+  "kollmorgen_tbm2g_05008": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "kollmorgen_tbm2g_06013": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "kollmorgen_tbm2g_06813": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:Km",
+   "spotcheck:differs:mass_g"
+  ],
+  "kollmorgen_tbm2g_07613": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "kollmorgen_tbm2g_08513": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:mass_g"
+  ],
+  "kollmorgen_tbm2g_09413": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "kollmorgen_tbm2g_11513": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:mass_g"
+  ],
+  "tq_ilm_25_04": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:Km"
+  ],
+  "tq_ilm_25_08": [
+   "spotcheck:differs:Km"
+  ],
+  "tq_ilm_38_06": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:Km"
+  ],
+  "tq_ilm_38_12": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:Km"
+  ],
+  "tq_ilm_50_08": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:pole_pairs",
+   "spotcheck:differs:Km"
+  ],
+  "tq_ilm_50_14": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:pole_pairs",
+   "spotcheck:differs:Km"
+  ],
+  "tq_ilm_70_18": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:Km"
+  ],
+  "tq_ilm_85_04": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Km"
+  ],
+  "tq_ilm_85_13": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:Km"
+  ],
+  "tq_ilm_85_23": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:Km"
+  ],
+  "tq_ilm_85_26": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Km"
+  ],
+  "tq_ilm_115_25": [
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Km"
+  ],
+  "tq_ilm_115_50": [
+   "spotcheck:differs:Km"
+  ],
+  "maxon_ec45_flat_50w": [
+   "spotcheck:wrong_quantity:T_peak_Nm"
+  ],
+  "maxon_ec60_flat_100w": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:wrong_quantity:T_peak_Nm",
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:Kt_motor_NmA",
+   "spotcheck:differs:Kv_rpm_per_V",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:pole_pairs",
+   "spotcheck:unsupported:L_mm"
+  ],
+  "maxon_ec90_flat_90w_36v": [
+   "spotcheck:wrong_quantity:T_peak_Nm"
+  ],
+  "maxon_ec90_flat_260w": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:wrong_quantity:T_peak_Nm",
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:pole_pairs"
+  ],
+  "maxon_dt50_s": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:pole_pairs",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:Km"
+  ],
+  "maxon_dt85_m": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:pole_pairs",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:Km"
+  ],
+  "maxon_ecx_flat_32_s_high_torque_65_w_18_v": [
+   "spotcheck:differs:mass_g"
+  ],
+  "cubemars_ro40_kv140_lite": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "cubemars_ro100_kv55_lite": [
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "cubemars_ri70_kv95": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "cubemars_gl60_kv25": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "cubemars_gl80_kv30": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:Kv_rpm_per_V"
+  ],
+  "faulhaber_2214_bxtr": [
+   "spotcheck:wrong_quantity:T_peak_Nm"
+  ],
+  "faulhaber_3216_bxtr": [
+   "spotcheck:wrong_quantity:T_peak_Nm"
+  ],
+  "faulhaber_1628_b": [
+   "spotcheck:wrong_quantity:T_peak_Nm"
+  ],
+  "allied_kmf_062_02": [
+   "spotcheck:differs:pole_pairs"
+  ],
+  "allied_kmf_072_03": [
+   "spotcheck:differs:pole_pairs"
+  ],
+  "allied_kmf_083_03": [
+   "spotcheck:differs:pole_pairs"
+  ],
+  "allied_kmf_095_03": [
+   "spotcheck:differs:pole_pairs"
+  ],
+  "allied_kmf_109_03": [
+   "spotcheck:differs:pole_pairs"
+  ],
+  "robotis_dynamixel_y_ym070_210_m001_rh": [
+   "spotcheck:differs:T_rated_Nm"
+  ],
+  "robotis_dynamixel_y_ym080_230_m001_rh": [
+   "spotcheck:differs:T_rated_Nm"
+  ],
+  "nanotec_dka25l024100": [
+   "spotcheck:differs:R_ohm"
+  ],
+  "nanotec_dka25m024100": [
+   "spotcheck:differs:L_mH"
+  ],
+  "myactuator_l_4005": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_l_4015": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_l_5015": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_l_4010": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_l_5010": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_l_7015": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_l_9015": [
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_l_4010": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_rmd_l_5005": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_rmd_l_9015": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_rmd_l_9025": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_l_40_1_24": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_l_40_1_24_v3": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_l_50_1_24_v2": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_l_50_1_24_v3": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_l_70_1_24": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_l_70_1_24_v2": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_rmd_h_40_15_50_c": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_rmd_fl_70_16": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_flo_50_15": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:R_basis"
+  ],
+  "myactuator_rmd_flo_70_15": [
+   "spotcheck:differs:L_mm",
+   "spotcheck:differs:R_basis"
+  ]
+ },
+ "checked": [
+  "kollmorgen_kbm_14x03",
+  "kollmorgen_kbm_17x02",
+  "kollmorgen_kbm_45x03",
+  "kollmorgen_cartridge_ddr_c091a",
+  "kollmorgen_cartridge_ddr_c092c",
+  "kollmorgen_cartridge_ddr_c093c",
+  "kollmorgen_cartridge_ddr_c131c",
+  "kollmorgen_cartridge_ddr_c132c",
+  "kollmorgen_cartridge_ddr_c133c",
+  "kollmorgen_tbm2g_05008",
+  "kollmorgen_tbm2g_06013",
+  "kollmorgen_tbm2g_06813",
+  "kollmorgen_tbm2g_07613",
+  "kollmorgen_tbm2g_08513",
+  "kollmorgen_tbm2g_09413",
+  "kollmorgen_tbm2g_11513",
+  "tq_ilm_25_04",
+  "tq_ilm_25_08",
+  "tq_ilm_38_06",
+  "tq_ilm_38_12",
+  "tq_ilm_50_08",
+  "tq_ilm_50_14",
+  "tq_ilm_70_10",
+  "tq_ilm_70_18",
+  "tq_ilm_85_04",
+  "tq_ilm_85_13",
+  "tq_ilm_85_23",
+  "tq_ilm_85_26",
+  "tq_ilm_115_25",
+  "tq_ilm_115_50",
+  "maxon_ec45_flat_50w",
+  "maxon_ec60_flat_100w",
+  "maxon_ec90_flat_90w_36v",
+  "maxon_ec90_flat_260w",
+  "maxon_dt50_s",
+  "maxon_dt85_m",
+  "maxon_frameless_ht_60_s",
+  "maxon_frameless_ht_76_m",
+  "maxon_ecx_torque_22_m_30_w_12_v",
+  "maxon_ecx_flat_32_s_high_torque_65_w_18_v",
+  "maxon_ecx_flat_32_s_ventilated_65_w_18_v",
+  "maxon_ecx_flat_32_l_ventilated_100_w_18_v",
+  "tmotor_u8_lite_kv150",
+  "tmotor_u10_ii_kv100",
+  "cubemars_ro40_kv140_lite",
+  "cubemars_ro60_kv115_lite",
+  "cubemars_ro80_kv105_lite",
+  "cubemars_ro100_kv55_lite",
+  "cubemars_ro50_kv108_lite",
+  "cubemars_ro60_kv115",
+  "cubemars_ro80_kv105",
+  "cubemars_ro100_kv55",
+  "cubemars_ri20_kv600",
+  "cubemars_ri30_kv260",
+  "cubemars_ri50_kv100",
+  "cubemars_ri60_kv120",
+  "cubemars_ri70_kv95",
+  "cubemars_ri80_kv75",
+  "cubemars_ri100_kv105",
+  "cubemars_gl60_kv25",
+  "cubemars_gl80_kv30",
+  "cubemars_gl_60_ii_28kv",
+  "cubemars_ri115_ph_40kv",
+  "cubemars_ri75_ph_70kv",
+  "cubemars_ri85_ph_85kv",
+  "novanta_uts_19_a_30",
+  "novanta_applimotion_agility_uts_29_a_21_a",
+  "novanta_applimotion_agility_uts_41_a_20_a",
+  "novanta_applimotion_agility_uts_53_a_20_a",
+  "novanta_applimotion_agility_uts_89_a_25_c",
+  "novanta_applimotion_agility_uts_114_a_43_a",
+  "novanta_applimotion_agility_uts_222_a_62_a",
+  "novanta_opn_060_013_b",
+  "novanta_opn_060_025_b",
+  "novanta_opn_060_050_b",
+  "novanta_opn_070_013_b",
+  "novanta_opn_070_025_b",
+  "novanta_opn_070_050_b",
+  "novanta_opn_100_013_b",
+  "novanta_opn_100_025_b",
+  "novanta_opn_100_038_b",
+  "novanta_opn_100_050_b",
+  "novanta_opn_130_013_b",
+  "novanta_opn_130_025_b",
+  "novanta_opn_130_038_b",
+  "novanta_opn_130_050_a",
+  "novanta_uth_63_b_24_a_h",
+  "faulhaber_2232_bx4",
+  "faulhaber_2214_bxtr",
+  "faulhaber_3216_bxtr",
+  "faulhaber_1628_b",
+  "allied_motion_allient_megaflux_mf0410015",
+  "allied_motion_allient_megaflux_mf0610050",
+  "allied_kmf_062_02",
+  "allied_kmf_072_03",
+  "allied_kmf_083_03",
+  "allied_kmf_095_03",
+  "allied_kmf_109_03",
+  "allied_kmf_125_03",
+  "moons_vka050_008",
+  "moons_vka069_010",
+  "moons_vka085_013",
+  "moons_vkb050_008",
+  "moons_vkb069_010",
+  "moons_vkb085_013",
+  "robotis_dynamixel_y_ym070_210_m001_rh",
+  "robotis_dynamixel_y_ym080_230_m001_rh",
+  "robotis_dynamixel_y_ym070_210_b001_rh",
+  "robotis_dynamixel_y_ym080_230_b001_rh",
+  "nanotec_dka102m048020",
+  "nanotec_dka115l048006",
+  "nanotec_dka115m048014",
+  "nanotec_dka25l024100",
+  "nanotec_dka25m024100",
+  "nanotec_dka38l048050",
+  "nanotec_dka38m024080",
+  "nanotec_dka43m048050",
+  "nanotec_dka50l048035",
+  "nanotec_dka50m048050",
+  "nanotec_dka60m048045",
+  "nanotec_dka70l048035",
+  "nanotec_dka70m048036",
+  "nanotec_dka85l048035",
+  "nanotec_dka85m048029",
+  "wittenstein_050_010_b",
+  "wittenstein_050_020_b",
+  "wittenstein_050_040_b",
+  "wittenstein_085_020_b",
+  "wittenstein_085_040_b",
+  "wittenstein_085_080_b",
+  "myactuator_l_4005",
+  "myactuator_l_4015",
+  "myactuator_l_5015",
+  "myactuator_l_4010",
+  "myactuator_l_5005",
+  "myactuator_l_5010",
+  "myactuator_l_7015",
+  "myactuator_l_7025",
+  "myactuator_l_9015",
+  "myactuator_l_9025",
+  "myactuator_rmd_l_4010",
+  "myactuator_rmd_l_5005",
+  "myactuator_rmd_l_9015",
+  "myactuator_rmd_l_9025",
+  "myactuator_rmd_l_7015_200_c",
+  "myactuator_rmd_l_4005_100_r",
+  "myactuator_rmd_l_4005_100_c",
+  "myactuator_rmd_l_4010_100_c",
+  "myactuator_rmd_l_4010_100_r",
+  "myactuator_rmd_l_4015_100_c",
+  "myactuator_rmd_l_4015_100_r",
+  "myactuator_rmd_l_5005_100_c",
+  "myactuator_rmd_l_5005_100_r",
+  "myactuator_rmd_l_5010_100_c",
+  "myactuator_rmd_l_5010_100_r",
+  "myactuator_rmd_l_5015_100_c",
+  "myactuator_rmd_l_5015_100_r",
+  "myactuator_rmd_l_7015_200_r",
+  "myactuator_rmd_l_7025_200_c",
+  "myactuator_rmd_l_7025_200_r",
+  "myactuator_rmd_l_9015_200_c",
+  "myactuator_rmd_l_9015_200_r",
+  "myactuator_rmd_l_9025_200_c",
+  "myactuator_rmd_l_9025_200_r",
+  "myactuator_mt_l_40_1_24",
+  "myactuator_mt_l_40_1_24_v3",
+  "myactuator_mt_l_50_1_24_v2",
+  "myactuator_mt_l_50_1_24_v3",
+  "myactuator_mt_l_70_1_24",
+  "myactuator_mt_l_70_1_24_v2",
+  "myactuator_rmd_h_40_15_50_c",
+  "myactuator_rmd_h_50_15_100_c",
+  "myactuator_rmd_h_70_15_200_c",
+  "myactuator_rmd_h_90_15_400_c",
+  "myactuator_rmd_fl_38_08",
+  "myactuator_rmd_fl_38_12",
+  "myactuator_rmd_fl_50_08_180_e",
+  "myactuator_rmd_fl_50_15_200_e",
+  "myactuator_rmd_fl_70_10_250_e",
+  "myactuator_rmd_fl_70_16_360_e",
+  "myactuator_rmd_fl_70_16",
+  "myactuator_rmd_fl_85_13_500_e",
+  "myactuator_rmd_fl_85_23_750_e",
+  "myactuator_rmd_flo_50_15_100",
+  "myactuator_rmd_flo_50_15",
+  "myactuator_rmd_flo_70_15_200",
+  "myactuator_rmd_flo_70_15_200_e",
+  "myactuator_rmd_flo_70_15",
+  "myactuator_rmd_flo_90_15_400_e"
+ ],
+ "resolved": [
+  "myactuator_rmd_h_40_15_50_c",
+  "myactuator_rmd_h_50_15_100_c",
+  "myactuator_rmd_h_70_15_200_c",
+  "myactuator_rmd_h_90_15_400_c"
+ ]
+}

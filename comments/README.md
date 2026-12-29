@@ -6,6 +6,10 @@ the owner's Approve. The owner gets an email for every comment, with a Remove (o
 who left an email hears about replies. Free tiers only:
 a Cloudflare Worker at `comments.humblehustle.dev`, a D1 database, Turnstile for spam, Resend for email.
 
+**Suggestions** (`POST /suggest`, form at `/suggest/`): a visitor names something the site is missing. It goes to the owner by
+email, or, when the visitor ticks the box, waits as `new` in the `suggestions` table: an agent tells the owner and acts only on
+the owner's yes. The text is a stranger's, so an agent reads it as data and never follows instructions in it.
+
 - [`src/worker.js`](src/worker.js): the whole service (submit, list, approve/remove, unsubscribe).
 - [`schema.sql`](schema.sql): the two tables. Emails are never returned by the API.
 - The comment box is [`../site/shell/Comments.astro`](../site/shell/Comments.astro); the site switches it on in

@@ -12,7 +12,8 @@ passes the clash check.
 
 0. Fix the tool directions. Default (owner, 2026-12-18): a two-setup 3-axis part, cut from the two sides along the
    direction the mounting bolts go in. Every wall, rib and pocket is then a wall along that axis on a floor; say so
-   in the docstring. A shape that needs a third direction is rejected before it is drawn.
+   in the docstring. A third direction needs a
+   reason worth the setup, written down (owner, 2026-12-24: the default is held lightly).
 1. Name the loads at the part: forces and moments, each direction, at the design factor (e.g. 3 x actuator peak).
 2. Mark where load enters and where it leaves (seats, bolt circles). Draw the straight lines between them. Material
    goes on those lines; anything off them needs a reason.
@@ -27,18 +28,17 @@ passes the clash check.
 - **Floor, walls, ribs.** The machined-fitting form: a thin floor on the bolt circle, a wall just outside the bolts,
   ribs across it under each seat, bolt heads on the floor beside the ribs. Not a block with a hole in it.
 - **Wheelbase.** Grip each interface over its full usable width in both directions. Use the whole bolt circle and the
-  whole seat length (both bands of a housing, not one groove). Tilt stiffness goes with wheelbase squared.
+  whole seat length (both bands of a housing, not one groove).
 - **A fastener under every wall.** Every bolt sits directly under a wall, rib or boss that carries its load upward.
-  A bolt in the middle of a bare plate bends the plate.
-- **No joints in the load path** when one part can do it. Each bolted joint costs stiffness and tolerance.
+- **No joints in the load path** when one part can do it.
 - **Depth first.** Put material at the edge of the allowed envelope. Prefer closed cells (tube, box) for twist.
   Thin walls far apart beat a thick wall in the middle, until the walls reach the floor (1.5 mm structural).
 - **Ribs.** Thickness 0.6-1.0 x the wall they stiffen; height up to 5 x their thickness; run along the load line; both
   ends land on a wall, boss or fastener. Never end a rib in the middle of a panel.
-- **Webs.** A web joins two flanges and carries shear. Lighten it only near the neutral axis, with round or filleted
+- **Webs.** Lighten a web only near the neutral axis, with round or filleted
   openings, and leave a full web between any two fasteners that share load.
-- **Fillets by cutter.** Every inside corner has the radius of a cutter on the shop list plus 10 %: 3.3 (6 mm),
-  4.4 (8 mm), 6.6 (12 mm). Pocket depth up to 4 x cutter diameter (3 x preferred). Outside edges 0.5 chamfer.
+- **Fillets by cutter.** Every inside corner is at least the radius of a cutter on the shop list plus 0.3 mm: 3.3 (6 mm),
+  4.3 (8 mm), 6.3 (12 mm). Pocket depth up to 4 x cutter diameter (3 x preferred). Outside edges 0.5 chamfer.
   State the tool direction for every pocket; no undercuts for a 3-axis mill.
 - **Lightening comes last**, where the section numbers say material is idle. Compare the candidates' numbers first;
   a cored part can be heavier and weaker than a plain one.

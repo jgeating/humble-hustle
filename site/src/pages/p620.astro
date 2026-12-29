@@ -1,0 +1,73 @@
+---
+// Unlisted: friends the owner invites to his workstation (owner, 2026-12-23). In no menu, search engine or sitemap.
+// It holds nothing secret: the one-time code is in the message he texts, and never leaves the browser.
+import Shell from '../layouts/Page.astro';
+---
+<Shell title="Join the P620" section="p620" heading="Join the P620" description="Set-up page for invited friends." robots="noindex, nofollow">
+  <p>A workstation you can run jobs on: 30 cores, 107 GB of memory and an RTX 3090. All you need is the code you were sent.</p>
+  <div class="join">
+    <section>
+      <h2><b>1</b> Enter your code</h2>
+      <input id="invite" spellcheck="false" autocomplete="off" autocapitalize="none" aria-label="Your code" placeholder="name-xxxx-xxxx-xxxx-xxxx" />
+      <p class="note" id="state" role="status"></p>
+    </section>
+    <section>
+      <h2><b>2</b> Paste this into your AI assistant</h2>
+      <p class="note">Use one that can run commands on your computer, such as Claude Code, Codex or Gemini CLI. It does the rest.</p>
+      <div class="row"><button type="button" id="copy" disabled>Copy the prompt</button><span class="note" id="done" role="status"></span></div>
+      <details><summary>See the prompt</summary><pre id="prompt" tabindex="0"></pre></details>
+    </section>
+    <details class="box">
+      <summary>No AI assistant? Do it by hand</summary>
+      <ol>
+        <li>Install <a href="https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/">cloudflared</a>, a small free program that makes the connection. No account needed.</li>
+        <li>In a terminal (on Windows, use Git Bash), run this. It makes a key on your computer and sends only the public half:
+          <pre id="hand"></pre></li>
+        <li>Add the lines from the reply to the two files it names. Then <code>ssh p620</code>, and read <code>README.md</code> there.</li>
+      </ol>
+    </details>
+  </div>
+  <p class="note">Code already used or expired? Ask for a new one. <a href="https://github.com/jgeating/humble-hustle/blob/main/handbook/compute/methods/shared-workstation.md">More detail</a></p>
+</Shell>
+<style>
+  .join { display: grid; gap: 14px; max-width: 760px; margin: 18px 0; }
+  .join section, .join .box { padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  h2 { font-size: 16px; margin: 0 0 10px; } h2 b { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 6px; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-size: 13px; }
+  input { font: 16px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+  pre { margin: 8px 0 0; padding: 12px; max-height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; }
+  .note { font-size: 13px; color: var(--muted); margin: 8px 0 0; } .note:global(.ok) { color: var(--accent); font-weight: 600; } .note:global(.err) { color: #d0453a; }
+  .join section > p:last-child { margin-bottom: 0; } .row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+  button { font: inherit; font-weight: 600; padding: 9px 20px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); cursor: pointer; } button[disabled] { opacity: .5; cursor: default; }
+  summary { cursor: pointer; } .box > summary { font-weight: 600; } section details { margin-top: 12px; font-size: 14px; } ol { margin: 10px 0 0; padding-left: 20px; } li { margin: 6px 0; }
+</style>
+<script is:inline>
+  (() => {
+    const $ = (id) => document.getElementById(id); if (!$('invite') || $('invite').dataset.ready) return; $('invite').dataset.ready = '1';
+    const DOOR = 'p620.humblehustle.dev';
+    const join = (code) => `mkdir -p ~/.ssh; [ -f ~/.ssh/p620 ] || ssh-keygen -q -t ed25519 -N "" -f ~/.ssh/p620\nprintf '%s\\n%s\\n' '${code}' "$(cat ~/.ssh/p620.pub)" | curl -sS -m 90 --data-binary @- https://${DOOR}/join`;
+    const text = (code) => `Get me into a friend's Linux workstation, the P620, and run a first test job. The owner invited me and gave me this one-time code: ${code}
+Do all of it yourself without checking in with me, unless something fails or your own rules need my OK. If you can't run commands on my computer, give me one command at a time to paste.
+
+1. Install cloudflared if it is missing: Homebrew on a Mac, winget (Cloudflare.cloudflared) on Windows, or Cloudflare's own download on Linux. It carries the SSH connection. No account or sign-in is needed.
+2. Make an SSH key for this machine only, and join with the code. This sends only the public half. Never show or send ~/.ssh/p620 itself.
+${join(code).replace(/^/gm, '   ')}
+   On Windows, use Git Bash, or do the same in PowerShell. If the reply says the code was used or expired, stop and tell me to ask for a new one.
+3. Add the lines in the reply to ~/.ssh/config and ~/.ssh/known_hosts, and keep what is already there. If ssh can't find cloudflared, write its full path in the ProxyCommand line. Check: ssh p620 hostname
+4. Read the rules for using the machine and follow them from now on: ssh p620 cat README.md
+5. Send the test job: ssh p620 'cd ~/examples && sbatch hello.sbatch'
+   If the machine is busy it waits in the queue. That is fine: don't wait more than a minute for it.
+6. Tell me in a few lines that I'm in, how to log in (ssh p620), how to see the dashboard, what is already installed (ssh p620 sim-env list; ssh p620 sim-exec --list), and where the test job stands. Then ask what I want to run.`;
+    const draw = () => {
+      const v = $('invite').value.toLowerCase(), i = v.match(/(?:^|[^a-z0-9-])([a-z][a-z0-9-]{1,30}?(?:-[a-z2-7]{4}){4})(?![a-z0-9-])/), s = $('state');
+      $('prompt').textContent = text(i ? i[1] : '(your code)'); $('hand').textContent = join(i ? i[1] : 'YOUR-CODE');
+      $('copy').disabled = !i; $('done').textContent = '';
+      s.className = 'note' + (i ? ' ok' : v.trim() ? ' err' : '');
+      s.textContent = i ? `Hi ${i[1].replace(/(-[a-z2-7]{4}){4}$/, '')}, your prompt is ready.` : v.trim() ? "That doesn't look complete. It is your name and four groups of four." : 'It stays in your browser.';
+    };
+    $('invite').addEventListener('input', draw); draw();
+    $('copy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($('prompt').textContent); $('done').textContent = 'Copied. Paste it into your AI assistant.'; }
+      catch { $('prompt').parentElement.open = true; getSelection().selectAllChildren($('prompt')); $('done').textContent = 'Selected. Press Ctrl+C or Cmd+C.'; }
+    });
+  })();
+</script>

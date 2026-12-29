@@ -14,7 +14,7 @@ sources: [owner feedback 2026-11-27, 2026-11-28]
 
 1. Find the owner of the geometry (team roles or the project's stream index). Never set or derive that geometry yourself.
 2. Measure the conflict on the real solids: the clash, the missing clearance, the tool access that fails.
-3. Message the owning session with the facts and one concrete proposal (e.g. "fillet the inside corners of the screw cut-outs R 1.5 so the pocket mills with a 3 mm cutter at L/D ≤ 4; the board outline gives way by 0.3 mm").
+3. Message the owning session with the facts and one concrete proposal (e.g. "fillet the inside corners of the screw cut-outs R 1.8 so the pocket mills with a 3 mm cutter at L/D ≤ 4; the board outline gives way by 0.3 mm").
 4. Model what it sends back. Check any re-exported file before building on it.
 5. Do not ask the owner to choose between the other stream's options; he hears the outcome.
 6. **Renovations are the exception:** when the owner puts the CAD session in charge of a renovation, it sets the interface (bores, seats, envelope) and directs the other sessions at milestones; they keep their internals. Ask the owner whether that lasts beyond the renovation.

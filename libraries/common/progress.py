@@ -23,7 +23,7 @@ CAD_RX = re.compile(r"\.(step|stp|igs|iges|dxf|dwg|sldprt|x_t)(\?|$)|/cad[/-]|3d
 RFQ_RX = re.compile(r"\bRFQ\b", re.I)
 DOUBTED_KM = re.compile(r"doubt(?:ful)?:(?:R_ohm|Kt(?:_motor|_out)?(?:_NmA)?)\b(?! of winding)")   # as actuators/direct.py
 DEEP = {"motors": "Km", "actuators": "Km", "fans": "Fan curve", "extrusions": "Exact section", "arms": "Full specs",
-        "robots": "Full specs", "grippers": "Full specs", "collectors": "Full specs", "encoders": "Full specs", "tires": "Full specs", "printers": "Full specs",
+        "robots": "Full specs", "grippers": "Full specs", "collectors": "Full specs", "encoders": "Full specs", "tires": "Full specs", "flying": "Full specs", "gears": "Full specs", "hub_motors": "Full specs", "controllers": "Full specs", "printers": "Full specs",
         "gearboxes": "Full specs & backdrive", "linear_transmissions": "Efficiency & stiffness"}
 CAD = {"motors": "CAD model", "actuators": "CAD model", "arms": "CAD model", "extrusions": "DXF"}
 SPECS_MOTOR = [("outer diameter", "OD_mm"), ("mass", "mass_g"), ("torque", ("T_rated_Nm", "T_peak_Nm"))]
@@ -82,7 +82,7 @@ def step_datasheet(r, ledger):
         return _step("datasheet", "Datasheet", "done", f"Datasheet found and saved {e.get('date')}.")
     if e and e["status"] != "none":   # a link that died or refuses scripts says so, before "linked"
         return _step("datasheet", "Datasheet", *_gate(e, "datasheet"))
-    linked = any((s.get("kind") or "") in DS_KINDS or re.search(r"\.pdf(\?|$)", s.get("url") or "", re.I)
+    linked = any((s.get("kind") or "") in DS_KINDS or re.search(r"\.pdf([?#]|$)", s.get("url") or "", re.I)
                  for s in r.get("sources") or [] if isinstance(s, dict))
     if linked:
         return _step("datasheet", "Datasheet", "part", "Datasheet found and linked; not saved to the archive yet.", "agent")
@@ -124,7 +124,7 @@ def _rfq(r):
 
 def deep_motor(r):
     if r.get("Km"):
-        return _step("deep", "Km", "done", "Km worked out from the published figures.")
+        return _step("deep", "Km", "done", f"Km from the {how}." if (how := (r.get("derived") or {}).get("Km_how")) else "Km worked out from the published figures.")
     kt = r.get("Kt_motor_NmA") or r.get("Kt_catalog_NmA") or r.get("Kv_rpm_per_V")
     R = r.get("R_ohm") or r.get("R_phase_ohm")
     est = (r.get("est") or {}).get("Km")
@@ -144,7 +144,7 @@ def deep_motor(r):
 def deep_actuator(r):
     d = r.get("derived") or {}
     if d.get("Km_out"):
-        return _step("deep", "Km", "done", "Km worked out from the maker's torque constant and resistance.")
+        return _step("deep", "Km", "done", f"Km from the {d.get('Km_how') or 'torque constant and resistance'}.")
     fl = r.get("flags") or []
     kt, R = r.get("Kt_out_NmA"), r.get("R_ohm")
     est = (r.get("est") or {}).get("Km")
@@ -156,11 +156,17 @@ def deep_actuator(r):
         return _step("deep", "Km", "none", "The stated torque constant looks like the motor side, not the output, "
                      "so Km is held back." + tail, "agent")
     if kt and R:
-        miss = [w for w, ok in (("how the resistance is measured", r.get("R_basis") in ("LL", "phase")),
-                                ("which current the torque constant is per", (r.get("Kt_basis") or "").startswith("out_A")))
-                if not ok]
+        miss = ["which current the torque constant is per"]   # an unstated resistance is read as line to line (owner 2026-12-26)
         return _step("deep", "Km", "none", "Torque constant and resistance are known, but the sheet doesn't say "
                      + " or ".join(miss) + "." + tail, "agent")
+    held = next((w for w, k in (("resistance", "R_"), ("torque constant", "Kt"), ("speed constant", "Kv"), ("motor constant", "Km"))
+                 if any(re.match(rf"^(doubt|conflict):\s*{k}", str(f)) for f in fl)), None)
+    if held and R and (kt or r.get("Kt_motor_NmA") or r.get("Kv_rpm_per_V")):
+        return _step("deep", "Km", "none", f"The published {held} is in doubt (see Doubts), so Km is held back." + tail, "agent")
+    if R and r.get("Kt_motor_NmA") and not r.get("ratio"):
+        return _step("deep", "Km", "none", "Torque constant and resistance of the motor are known, but not the gear ratio, so Km at the output can't be worked out." + tail, "agent")
+    if R and r.get("Kt_motor_NmA"):
+        return _step("deep", "Km", "none", "Torque constant and resistance are known, but the sheet doesn't say which current the torque constant is per." + tail, "agent")
     gap = ("Neither a torque constant nor a winding resistance is published" if not (kt or R or r.get("Kt_motor_NmA")) else
            "No winding resistance is published" if not R else "No output torque constant is published")
     if _rfq(r):
@@ -252,7 +258,9 @@ def step_specs(lib, r):
 
 
 def step_checked(r):
-    if r.get("checked") or (r.get("tier") in ("T3", "T4")) or len(r.get("agree") or []) > 0:
+    if r.get("compared"):
+        return _step("checked", "Checked", "done", "Compared with the maker's own data sheet or page.")
+    if r.get("checked") or (r.get("tier") in ("T3", "T4")) or set(r.get("agree") or []) - {"ratio"}:   # the ratio stands in the model code: agreeing on it proves nothing
         return _step("checked", "Checked", "done", "Confirmed by a second source or a reviewer.")
     return _step("checked", "Checked", "todo", "Not yet confirmed by a second source.", "agent")
 

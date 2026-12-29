@@ -1,0 +1,2459 @@
+{
+ "drop": "claude_n_zzz-verify_20261225b",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-25",
+ "fills": true,
+ "searched": [
+  "every maker, dealer and press page already cited by the 270 unchecked robots, opened again and compared",
+  "the maker links given on 115 humanoid.guide product pages",
+  "JavaScript-only maker sites opened in a browser or read from the page's data files: PHYBOT, JAKA, YMBot, AiMOGA, PNDbotics, Pink Robotics, PrimeBOT, Robotera, Westlake, Futuring, GigaAI, Genisom",
+  "2025 and 2026 World Robot Conference catalogues: Robotera, PNDbotics, TLIBOT, Jingchu, Zhejiang Humanoid, Spider Robot, Unitree",
+  "Booster T2 speed; AgiBot X2 battery and speed; Kuavo 5 and 5-W weight and joints; AgiBot G2 Max",
+  "ROBOTIS AI Sapiens K1, DARwIn-OP, OP3, THORMANG3",
+  "XPeng IRON 2024, UBTECH U1 Pro, Unitree Superman, Robotera STAR1, BYD Xiao Di, Honda Avatar Robot",
+  "Dobot Atom Max and LUMO, PHYBOT M1 and C1, Zeroth Jupiter, Elite Centaur-G1, Westwood BRUCE and THEMIS",
+  "Honor A1, LG KAPEX, Siasun Songxing, Topstar Star and Xiao Tuo, Noetix Dora, GAC GoMate and GoMate Mini, Haier HIVA Haiwa, GigaAI H01, Westlake Titan o1",
+  "LimX CL-1, Zerith Z1, Deep Robotics DR01, Galaxea Kengo, Sharpa North and D01, Sanctuary Phoenix 8, Foundation Phantom MK1, Addverb Elixis and Elixis-W, AlphaBot 2",
+  "Toyota Partner Robot, AILA, wakamaru, COMAN, MAHRU, KOBIAN, Guardian GT"
+ ],
+ "blocked": [
+  "https://sharpa.com/pages/d01: 403, not retried",
+  "https://www.army-technology.com/contractors/mines/piap/: 403, not retried",
+  "https://addverb.ai/humanoid-robot-elixis: 403, not retried",
+  "https://www.switch-bot.com/pages/switchbot-onero-h1: 403, not retried",
+  "https://www.anybotics.com/robotics/anymal/: 403, not retried",
+  "https://phys.org/news/2013-04-coman-fully-limbed-passive-compliant-robot.pdf: 403, not retried",
+  "https://www.limxdynamics.com/en: site firewall page, not retried",
+  "https://www.s-robots.com: certificate expired, not opened",
+  "https://www.bluewormrobotics.com: certificate expired, not opened",
+  "https://www.pxing.com, https://en.noetixrobotics.com: address does not resolve",
+  "https://www.yqbionics.com, https://www.zerith.ai, https://www.cyb-org.cn: no answer, not a refusal",
+  "https://www.zj-humanoid.com: stopped answering after five pages, not a refusal"
+ ],
+ "leads": [
+  {
+   "name": "Honda Avatar Robot",
+   "url": "https://global.honda/jp/tech/Avatar_robot/",
+   "why_not_ingested": "a search index shows Honda's own Japanese page with 1700 mm, 110 kg and 1.0 m/s, where 1550 mm and 101 kg are on file from a directory; Honda's site is listed as closed to us, so the page was not opened"
+  },
+  {
+   "name": "Flexiv MICO",
+   "url": "https://flexiv.com/product/robot-system",
+   "why_not_ingested": "the maker's table has no driving base for it: decide whether it moves to the arms library"
+  },
+  {
+   "name": "Futuring F2",
+   "url": "https://futuringrobot.com/",
+   "why_not_ingested": "the maker prints two sets of figures without naming the second robot: 21 joints, 3 kg, 2100 mm reach height; and 22 joints, 5 kg, 2350 mm; 26 joints are on file"
+  },
+  {
+   "name": "Zerith Z1",
+   "url": "https://rbtx.de/en-GB/components/humanoid/zerith-z1-humanoid-robot-21-dof",
+   "why_not_ingested": "a search index shows the dealer with 145 x 50 x 22 cm, 33 kg, 21 joints and 1.5 kg per arm; 27 joints are on file; the shop had begun to challenge automatic visits"
+  },
+  {
+   "name": "IIT COMAN",
+   "url": "https://spectrum.ieee.org/iit-coman-humanoid-robot",
+   "why_not_ingested": "press of 2013 gives 945 mm, 31.2 kg and 25 joints with 4-joint arms; the 33 kg, 31 joints and 7-joint arms on file may be a later version"
+  },
+  {
+   "name": "Addverb Elixis-W",
+   "url": "https://addverb.ai/humanoid-robot-elixis",
+   "why_not_ingested": "the maker's site refused; one report in a search index gives 210 kg where 75 kg is on file"
+  },
+  {
+   "name": "Dobot LUMO",
+   "url": "https://www.dobot-robots.com/insights/case-studies/1283.html",
+   "why_not_ingested": "the maker prints no figures; the launch text says nearly 1.3 m"
+  },
+  {
+   "name": "Dobot Atom Max",
+   "url": "https://www.dobot-robots.com/products/humanoid-robots/atom.html",
+   "why_not_ingested": "the maker prints only the joints and hands; size, weight and load still rest on a dealer"
+  },
+  {
+   "name": "TLIBOT T1 Pro",
+   "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722091140000144_20260722091140A092.pdf",
+   "why_not_ingested": "the T1 with 15-joint hands: 71 joints, 43 kg, 8 kg per arm (16 kg at most), 8 km/h, 1110 Wh; a version of the T1 on file"
+  },
+  {
+   "name": "TLIBOT Y1 and Y2, 2026 catalogue",
+   "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722091140000144_20260722091140A092.pdf",
+   "why_not_ingested": "newer versions: Y1 684 x 670 x 1210 mm folded, at most 120 kg, 22 joints; Y2 665 x 660 x 1410 mm, at most 95 kg, 20 joints; the web pages with the older figures are still up"
+  },
+  {
+   "name": "Flexiv AICO 2-10 and MICO Core, Ultra",
+   "url": "https://flexiv.com/product/robot-system",
+   "why_not_ingested": "sister versions in the same table: 395 kg, 10 kg per arm, 845 mm; 53 kg; 10 kg per arm"
+  },
+  {
+   "name": "Codroid C05-U",
+   "url": "https://a.storyblok.com/f/298593/x/1c75154559/2025-10-embodied-ai-robot.pdf",
+   "why_not_ingested": "two arms on a pushed stand on castors: arms library"
+  },
+  {
+   "name": "World Robot Conference exhibitor list",
+   "url": "https://www.worldrobotconference.com/expo/",
+   "why_not_ingested": "about 1,500 product texts and hundreds of catalogues written by the makers; only the ones above were read for robots"
+  },
+  {
+   "name": "JAKA S3",
+   "url": "https://www.jaka.com/zh/productDetails/JAKA_%CF%80",
+   "why_not_ingested": "mobile arm listed in the menu, page not read"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "humanoids-asia",
+   "queries": [
+    "maker pages, manuals and trade-fair catalogues of the unchecked Chinese, Korean and Japanese robots"
+   ],
+   "pages_read": 175,
+   "new_records": 8,
+   "new_fields": 136,
+   "saturated": false,
+   "notes": "Many Chinese maker sites print their tables only through JavaScript; a browser or the page's data file shows them. World Robot Conference catalogues are written by the makers and were the best new source."
+  },
+  {
+   "space": "humanoids-west",
+   "queries": [
+    "maker pages of the unchecked western humanoids and research robots"
+   ],
+   "pages_read": 60,
+   "new_records": 0,
+   "new_fields": 14,
+   "saturated": false,
+   "notes": "Most start-ups print no size or weight at all."
+  },
+  {
+   "space": "wheeled-arms",
+   "queries": [
+    "data sheets of bomb-disposal, plant, laboratory and factory robots already on file"
+   ],
+   "pages_read": 45,
+   "new_records": 2,
+   "new_fields": 19,
+   "saturated": false,
+   "notes": "Nearly every figure on file agreed with the maker."
+  }
+ ],
+ "records": [
+  {
+   "id": "lumos_robotics_nix_s3",
+   "vendor": "Lumos Robotics",
+   "name": "NIX S3",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://lumosbot.tech/products/luxiaoming",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "arm_dof": 0
+   },
+   "flags": [],
+   "arm_dof": 4
+  },
+  {
+   "id": "robotis_op3",
+   "vendor": "ROBOTIS",
+   "name": "OP3",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://emanual.robotis.com/docs/en/platform/op3/introduction/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh"
+   ],
+   "dof": 20,
+   "battery_Wh": 36.6,
+   "work_notes": "Battery: 11.1 V x 3300 mAh."
+  },
+  {
+   "id": "robotis_thormang3",
+   "vendor": "ROBOTIS",
+   "name": "THORMANG3",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://emanual.robotis.com/docs/en/platform/thormang3/introduction/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh"
+   ],
+   "dof": 29,
+   "battery_Wh": 687.5,
+   "work_notes": "Battery: 22 V x 22 Ah plus 18.5 V x 11 Ah."
+  },
+  {
+   "id": "neodradynamics_neo1",
+   "vendor": "NeodraDynamics",
+   "name": "Neo1",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://neodradynamics.com/neo1_home.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0
+   },
+   "flags": [
+    "doubt:mass_kg printed as about 1.2 t"
+   ],
+   "mass_kg": 1200,
+   "supersedes": {
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:mass_kg",
+    "doubt:dof may count the hands"
+   ],
+   "work_notes": "Dimensions printed: 4 m tall, outside the height range of the page. 41 joints is the printed whole-body count; 7 per arm and 15 per hand are listed apart."
+  },
+  {
+   "id": "borg_robotics_borg_01",
+   "vendor": "Borg Robotics",
+   "name": "Borg 01",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://borgrobotic.com/humanoid",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0
+   },
+   "flags": [
+    "doubt:height_mm printed as 1.7 m, and as 5 ft 9 in (1753 mm)"
+   ],
+   "height_mm": 1700,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm"
+   ],
+   "work_notes": "The page prints 1.7 m and 5 ft 9 in."
+  },
+  {
+   "id": "genisom_ai_ne01",
+   "vendor": "Genisom AI",
+   "name": "NE01",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.genisomai.com/product-robot/ne01",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "doubt:height_mm the maker gives the size lying down, 1328 x 403 x 185 mm"
+   ],
+   "height_mm": 1328,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "width_mm": 403,
+   "length_mm": 185,
+   "mass_kg": 37,
+   "dof": 24,
+   "arm_dof": 5,
+   "payload_kg": 2,
+   "speed_mps": 2.5,
+   "battery_Wh": 540,
+   "runtime_h": 2,
+   "compute": "8-core CPU",
+   "work_notes": "The page holds one table for each of the three versions; the 28 joints on file belong to the Ultra."
+  },
+  {
+   "id": "faraday_future_ff_nova",
+   "vendor": "Faraday Future",
+   "name": "FF Nova",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://robotics.ff.com/us/nova/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "speed_mps": 0
+   },
+   "flags": [
+    "derived:arm_dof"
+   ],
+   "height_mm": 497,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "mass_kg": 2.8,
+   "dof": 20,
+   "arm_dof": 3,
+   "speed_mps": 0.1,
+   "work_notes": "20 joints: head 2, both arms 6, legs 12. Speed is walking; 0.8 m/s on the detachable wheels."
+  },
+  {
+   "id": "jaka_pi",
+   "vendor": "JAKA",
+   "name": "Pi",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.jaka.com/zh/productDetails/JAKA_%CF%80",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "speed_mps": 0,
+    "payload_kg": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "doubt:payload_kg the page does not say if it is for one arm or both"
+   ],
+   "height_mm": 1220,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "mass_kg": 42,
+   "dof": 27,
+   "arm_dof": 6,
+   "speed_mps": 1.8,
+   "payload_kg": 3,
+   "battery_Wh": 480,
+   "runtime_h": 2,
+   "work_notes": "Battery: 48 V x 10 Ah."
+  },
+  {
+   "id": "jaka_kargo10",
+   "vendor": "JAKA",
+   "name": "Kargo10",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.jaka.com/zh/productDetails/JAKA_Kargo10",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "payload_kg": 0
+   },
+   "flags": [
+    "doubt:dof the maker does not say if the wheels are counted"
+   ],
+   "height_mm": 1750,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "arm_dof": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "payload_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:arm_dof",
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg",
+    "aggregator_source:payload_kg",
+    "doubt:mass_kg the same directory also says about 200 kg"
+   ],
+   "width_mm": 641,
+   "length_mm": 841,
+   "mass_kg": 250,
+   "dof": 22,
+   "arm_dof": 7,
+   "payload_kg": 5,
+   "base_type": "differential drive",
+   "work_notes": "Maker table: 841 x 641 x 1750 mm, 250 kg net, 22 joints in all, body lift 0 to 780 mm. The directory had 1565 mm, 180 kg and 21 joints."
+  },
+  {
+   "id": "mirrorme_bolt",
+   "vendor": "MirrorMe",
+   "name": "Bolt",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.mirrormetech.com/en/product_5.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "payload_total_kg": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "doubt:payload_total_kg printed as load capacity of the whole robot, not of the arms"
+   ],
+   "height_mm": 1750,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "mass_kg": 75,
+   "payload_total_kg": 50
+  },
+  {
+   "id": "nineray_raynex_g3",
+   "vendor": "NineRay",
+   "name": "RayNex G3",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.nineraygroup.com/en/humanoid.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "payload_total_kg": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:payload_total_kg working with both hands; 60 kg held between the arms"
+   ],
+   "height_mm": 1730,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg",
+    "doubt:dof may count the hands"
+   ],
+   "mass_kg": 60,
+   "dof": 32,
+   "payload_total_kg": 30,
+   "runtime_h": 8
+  },
+  {
+   "id": "youibot_lever",
+   "vendor": "Youibot",
+   "name": "LEVER",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://en.youibot.com/news/global-debut-lever-the-future-of-embodied-ai-robotics-is-here.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "height_mm": 1660,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "doubt:dof may count the hands"
+   ],
+   "dof": 33
+  },
+  {
+   "id": "flexiv_mico",
+   "vendor": "Flexiv",
+   "name": "MICO",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://flexiv.com/product/robot-system",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "payload_total_kg": 0,
+    "reach_mm": 0
+   },
+   "flags": [
+    "doubt:mass_kg the Plus version; the Core version weighs 53 kg"
+   ],
+   "mass_kg": 79,
+   "supersedes": {
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "arm_dof": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:arm_dof",
+    "aggregator_source:dof",
+    "aggregator_source:mass_kg"
+   ],
+   "arm_dof": 7,
+   "dof": 14,
+   "payload_kg": 5,
+   "payload_total_kg": 10,
+   "reach_mm": 752,
+   "work_notes": "Read from the MICO Plus column; the Ultra carries 10 kg per arm at the same weight. The table names no driving base for MICO, only for AICO."
+  },
+  {
+   "id": "flexiv_aico_2",
+   "vendor": "Flexiv",
+   "name": "AICO 2",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://flexiv.com/product/robot-system",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "payload_total_kg": 0,
+    "reach_mm": 0,
+    "runtime_h": 0
+   },
+   "flags": [],
+   "mass_kg": 281,
+   "supersedes": {
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "arm_dof": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:arm_dof",
+    "aggregator_source:dof",
+    "aggregator_source:mass_kg"
+   ],
+   "arm_dof": 7,
+   "dof": 14,
+   "payload_kg": 4,
+   "payload_total_kg": 8,
+   "reach_mm": 780,
+   "runtime_h": 6,
+   "work_notes": "Read from the AICO 2-4 column. The AICO 2-10 weighs 395 kg, carries 10 kg per arm, reaches 845 mm and runs 4 hours."
+  },
+  {
+   "id": "huashu_robot_hsr_er_hr705",
+   "vendor": "Huashu Robot",
+   "name": "HSR-ER-HR705",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.hsrobotics.cn/products_xq/119.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "length_mm": 0,
+    "width_mm": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof"
+   ],
+   "height_mm": 1700,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "mass_kg": 200,
+   "length_mm": 745,
+   "width_mm": 620,
+   "dof": 20,
+   "arm_dof": 7,
+   "reach_mm": 738,
+   "payload_kg": 5,
+   "payload_total_kg": 10,
+   "speed_mps": 1.2,
+   "runtime_h": 6,
+   "base_type": "omnidirectional wheels",
+   "work_notes": "The maker prints 23 joints: arms 14, head 2, waist 1, legs 3 and the base 3; the base is left out here. Length and width are those of the base."
+  },
+  {
+   "id": "pink_robotics_p0",
+   "vendor": "Pink Robotics",
+   "name": "P0",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.pink-robotics.com/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "payload_total_kg": 0
+   },
+   "flags": [
+    "doubt:payload_total_kg the page does not say if it is for one arm or both"
+   ],
+   "height_mm": 1750,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg",
+    "doubt:dof may count the hands"
+   ],
+   "mass_kg": 82,
+   "dof": 32,
+   "payload_total_kg": 8
+  },
+  {
+   "id": "glroad_laborer_m1",
+   "vendor": "Glroad",
+   "name": "Laborer M1",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.glroad.com/ListIntroduction/info.aspx?itemid=548",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "payload_total_kg": 0,
+    "dof": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:speed_mps printed as above 1.2 m/s"
+   ],
+   "height_mm": 1870,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "payload_total_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg",
+    "aggregator_source:payload_total_kg"
+   ],
+   "mass_kg": 86,
+   "payload_total_kg": 50,
+   "dof": 27,
+   "speed_mps": 1.2,
+   "runtime_h": 2
+  },
+  {
+   "id": "glroad_laborer_c1",
+   "vendor": "Glroad",
+   "name": "Laborer C1",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.glroad.com/ListIntroduction/info.aspx?itemid=549",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:speed_mps printed as above 2 m/s",
+    "doubt:reach_mm printed as arm length"
+   ],
+   "height_mm": 1371,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "mass_kg": 38,
+   "arm_dof": 4,
+   "dof": 21,
+   "reach_mm": 579,
+   "speed_mps": 2,
+   "runtime_h": 2,
+   "compute": "Jetson Orin NX",
+   "sensors": "depth camera, lidar, touch screen"
+  },
+  {
+   "id": "guanggu_dongzhi_lumen_h1",
+   "vendor": "Guanggu Dongzhi",
+   "name": "Lumen H1",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.hecbot.cn/product.html?category=bipedal",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "dof": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:dof",
+    "payload_is_maximum"
+   ],
+   "height_mm": 1690,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "mass_kg": 69,
+   "arm_dof": 7,
+   "hand_dof": 6,
+   "dof": 28,
+   "payload_total_kg": 2,
+   "speed_mps": 0.8,
+   "runtime_h": 2,
+   "work_notes": "The maker counts 40 joints with two 6-joint hands; 0.8 m/s is the speed when it finds its own way.",
+   "battery_Wh": 700
+  },
+  {
+   "id": "jingchu_humanoid_robot_jingchu_no_1",
+   "vendor": "Jingchu Humanoid Robot",
+   "name": "Jingchu No. 1",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.jingchurobot.cn/product_detail/1.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "hand_dof": 0
+   },
+   "flags": [],
+   "hand_dof": 6
+  },
+  {
+   "id": "jiangsu_yunmu_ymbot_e3",
+   "vendor": "Jiangsu Yunmu",
+   "name": "YMBot E3",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.ymbot.com/product/detail/6",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:speed_mps printed as at least 1.2 m/s",
+    "doubt:payload_total_kg the page does not say if it is for one arm or both"
+   ],
+   "height_mm": 1400,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "mass_kg": 35,
+   "dof": 27,
+   "arm_dof": 6,
+   "payload_total_kg": 2,
+   "speed_mps": 1.2,
+   "runtime_h": 2
+  },
+  {
+   "id": "jiangsu_yunmu_ymbot_h",
+   "vendor": "Jiangsu Yunmu",
+   "name": "YMBot H",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.ymbot.com/product/detail/2",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "length_mm": 0,
+    "width_mm": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof",
+    "derived:battery_Wh",
+    "doubt:mass_kg printed as at most 100 kg",
+    "payload_is_maximum",
+    "doubt:dof without the 22 joints of the face"
+   ],
+   "height_mm": 1700,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "mass_kg": 100,
+   "length_mm": 500,
+   "width_mm": 410,
+   "dof": 16,
+   "arm_dof": 6,
+   "hand_dof": 6,
+   "payload_kg": 0.5,
+   "speed_mps": 1.2,
+   "battery_Wh": 1080,
+   "runtime_h": 6,
+   "work_notes": "The page counts 50 joints with 22 in the face and 12 in the hands. Battery: 24 V x 45 Ah."
+  },
+  {
+   "id": "tlibot_t1",
+   "vendor": "Tlibot",
+   "name": "T1",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.tlibot.com/product_detail/36.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722091140000144_20260722091140A092.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "battery_Wh": 0,
+    "payload_kg": 0,
+    "height_mm": 1
+   },
+   "flags": [
+    "payload_is_maximum",
+    "doubt:mass_kg with the battery, without the outer skin",
+    "doubt:height_mm the maker prints it for the T1 Pro, the same body with hands"
+   ],
+   "mass_kg": 43,
+   "supersedes": {
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "dof": 41,
+   "arm_dof": 9,
+   "battery_Wh": 1110,
+   "payload_kg": 10,
+   "height_mm": 1600
+  },
+  {
+   "id": "tlibot_tianzhen_z1",
+   "vendor": "Tlibot",
+   "name": "Tianzhen Z1",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/expo/product/739.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "flags": [
+    "doubt:dof up to 40, without hands"
+   ],
+   "height_mm": 1670,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "mass_kg": 45,
+   "dof": 40,
+   "work_notes": "Text supplied by the maker for the 2026 World Robot Conference."
+  },
+  {
+   "id": "tlibot_y1",
+   "vendor": "Tlibot",
+   "name": "Y1",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.tlibot.com/product_detail/39.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "length_mm": 0,
+    "width_mm": 0,
+    "payload_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0,
+    "runtime_h": 0,
+    "height_mm": 0
+   },
+   "flags": [
+    "doubt:mass_kg printed as at most 150 kg; a 2026 catalogue lists a newer Y1 of at most 120 kg",
+    "doubt:reach_height_mm printed as working range",
+    "doubt:runtime_h 4 to 6 hours published",
+    "derived:height_mm"
+   ],
+   "mass_kg": 150,
+   "supersedes": {
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "length_mm": 625,
+   "width_mm": 750,
+   "payload_kg": 5,
+   "reach_height_mm": 2470,
+   "speed_mps": 1.5,
+   "runtime_h": 4,
+   "work_notes": "Folded height 1450 mm plus 500 mm lift gives the 1950 mm on file.",
+   "height_mm": 1950
+  },
+  {
+   "id": "tlibot_y2_b",
+   "vendor": "Tlibot",
+   "name": "Y2-B",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.tlibot.com/product_detail/48.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "length_mm": 0,
+    "width_mm": 0,
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:mass_kg printed as at most 85 kg",
+    "doubt:height_mm with the arms folded in",
+    "doubt:reach_height_mm printed as working range"
+   ],
+   "height_mm": 1341,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "length_mm": 745,
+   "width_mm": 525,
+   "mass_kg": 85,
+   "payload_kg": 5,
+   "reach_height_mm": 2194,
+   "speed_mps": 1.2,
+   "runtime_h": 4
+  },
+  {
+   "id": "tlibot_y2_p",
+   "vendor": "Tlibot",
+   "name": "Y2-P",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.tlibot.com/product_detail/40.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "length_mm": 0,
+    "width_mm": 0,
+    "mass_kg": 0,
+    "payload_kg": 0,
+    "reach_height_mm": 0,
+    "speed_mps": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "doubt:mass_kg printed as at most 95 kg",
+    "doubt:height_mm folded; the lift adds 700 mm",
+    "doubt:reach_height_mm printed as working range"
+   ],
+   "height_mm": 1565,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "length_mm": 660,
+   "width_mm": 660,
+   "mass_kg": 95,
+   "payload_kg": 5,
+   "reach_height_mm": 2194,
+   "speed_mps": 1.2,
+   "runtime_h": 8
+  },
+  {
+   "id": "pndbotics_adam_lite",
+   "vendor": "PNDbotics",
+   "name": "Adam Lite",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/26/宣传手册_20250626145500A209.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0
+   },
+   "flags": [
+    "doubt:runtime_h at 0.5 m/s"
+   ],
+   "height_mm": 1670,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "speed_mps": 1.5,
+   "battery_Wh": 1188,
+   "runtime_h": 4,
+   "mass_kg": 60,
+   "dof": 25,
+   "arm_dof": 5,
+   "work_notes": "The maker's 2025 brochure; the directory had 1600 mm."
+  },
+  {
+   "id": "pndbotics_adam_sp",
+   "vendor": "PNDbotics",
+   "name": "Adam SP",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/26/宣传手册_20250626145500A209.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "hand_dof": 0
+   },
+   "flags": [
+    "doubt:runtime_h at 0.5 m/s",
+    "derived:dof"
+   ],
+   "height_mm": 1670,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg",
+    "doubt:dof may count the hands"
+   ],
+   "speed_mps": 1.5,
+   "battery_Wh": 1188,
+   "runtime_h": 4,
+   "mass_kg": 62,
+   "dof": 29,
+   "arm_dof": 7,
+   "hand_dof": 6,
+   "compute": "NVIDIA Jetson Orin NX 16GB, Intel NUC 12",
+   "sensors": "Intel RealSense D455 depth camera",
+   "work_notes": "41 joints printed with two 6-joint hands."
+  },
+  {
+   "id": "phybot_m1",
+   "vendor": "PHYBOT",
+   "name": "M1",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.phybot.tech/assets/BigRobotDetail-kJS9mC63.js",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "reach_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "doubt:mass_kg printed as at most 67 kg",
+    "doubt:reach_mm printed as arm length",
+    "doubt:speed_mps printed as at least 2 m/s"
+   ],
+   "height_mm": 1760,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg",
+    "doubt:dof may count the hands"
+   ],
+   "width_mm": 516,
+   "length_mm": 228,
+   "mass_kg": 67,
+   "dof": 32,
+   "arm_dof": 7,
+   "reach_mm": 575,
+   "speed_mps": 2,
+   "battery_Wh": 1296,
+   "work_notes": "Specification table of https://www.phybot.tech, held in the page's own data file. Battery: 72 V x 2 x 9 Ah. The directory had 1720 mm and 60 kg."
+  },
+  {
+   "id": "phybot_c1",
+   "vendor": "PHYBOT",
+   "name": "C1",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.phybot.tech/assets/SmallRobotDetail-BtZ9DB02.js",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "reach_mm": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "doubt:mass_kg printed as at most 28 kg",
+    "doubt:reach_mm printed as arm length"
+   ],
+   "height_mm": 1280,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg",
+    "doubt:dof may count the hands"
+   ],
+   "width_mm": 410,
+   "length_mm": 170,
+   "mass_kg": 28,
+   "dof": 25,
+   "arm_dof": 5,
+   "reach_mm": 480,
+   "battery_Wh": 432,
+   "work_notes": "Specification table of https://www.phybot.tech, held in the page's own data file. Battery: 72 V x 6 Ah. The directory had 1250 mm, 25 kg and 28 joints."
+  },
+  {
+   "id": "robotera_star1",
+   "vendor": "Robotera",
+   "name": "STAR1",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/07/09/星宇纪元公司介绍_电子版_20250709212505A043.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "speed_mps": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "dof": 0
+   },
+   "flags": [
+    "derived:dof",
+    "read_from_image:height_mm"
+   ],
+   "height_mm": 1710,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "speed_mps": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "doubt:dof may count the hands",
+    "doubt:speed_mps told by a robot directory as 12.9 km/h"
+   ],
+   "speed_mps": 3.6,
+   "arm_dof": 7,
+   "hand_dof": 12,
+   "dof": 31,
+   "work_notes": "55 joints printed with two 12-joint hands."
+  },
+  {
+   "id": "aimoga_mornine",
+   "vendor": "AiMOGA",
+   "name": "Mornine",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.aimoga-robot.com/global/en/mornine/",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "height_mm": 1680,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "mass_kg": 69.2,
+   "dof": 40,
+   "work_notes": "69.2 kg with the battery, 64.8 kg without."
+  },
+  {
+   "id": "o_id_modular",
+   "vendor": "O-ID",
+   "name": "Modular",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://o-id.net/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "payload_total_kg": 0
+   },
+   "flags": [
+    "doubt:payload_total_kg the page does not say if it is for one arm or both",
+    "doubt:mass_kg the maker calls its figures indicative"
+   ],
+   "height_mm": 1720,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "mass_kg": 70,
+   "dof": 30,
+   "payload_total_kg": 16
+  },
+  {
+   "id": "workfar_syntro",
+   "vendor": "WorkFar",
+   "name": "Syntro",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://workfar.com/product/syntro/",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "payload_total_kg": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:dof",
+    "doubt:payload_total_kg the page does not say if it is for one arm or both",
+    "doubt:runtime_h 6 to 10 hours published"
+   ],
+   "height_mm": 1700,
+   "width_mm": 640,
+   "mass_kg": 108,
+   "supersedes": {
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:mass_kg",
+    "doubt:dof may count the hands"
+   ],
+   "dof": 18,
+   "arm_dof": 7,
+   "hand_dof": 12,
+   "payload_total_kg": 20,
+   "battery_Wh": 1200,
+   "runtime_h": 6,
+   "work_notes": "The page lists head 2, arms 4 x 2, wrists 3 x 2, waist 2, hands 12 x 2 and wheels 3; 45 in all."
+  },
+  {
+   "id": "muks_robotics_spaceo_pro",
+   "vendor": "Muks Robotics",
+   "name": "Spaceo Pro",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://moox.bot/spaceo-pro",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "doubt:height_mm the low end of a range, 1625 to 2100 mm",
+    "doubt:reach_mm printed as forearm plus upper arm"
+   ],
+   "height_mm": 1625,
+   "width_mm": 450,
+   "length_mm": 450,
+   "mass_kg": 60,
+   "dof": 20,
+   "arm_dof": 6,
+   "reach_mm": 650,
+   "payload_kg": 5,
+   "speed_mps": 1.5,
+   "battery_Wh": 1152,
+   "runtime_h": 4,
+   "work_notes": "Battery: 25.6 V x 45 Ah."
+  },
+  {
+   "id": "zhejiang_humanoid_naviai_i3",
+   "vendor": "Zhejiang Humanoid",
+   "name": "NAVIAI I3",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://zj-humanoid.com/zujian/2",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "speed_mps": 0
+   },
+   "flags": [],
+   "speed_mps": 2.5
+  },
+  {
+   "id": "perceptyne_pr_omni",
+   "vendor": "Perceptyne",
+   "name": "PR-OMNI",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://perceptyne.com/product/omni",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0
+   },
+   "flags": [
+    "converted_units"
+   ],
+   "height_mm": 1575,
+   "work_notes": "Height printed as 5 ft 2 in."
+  },
+  {
+   "id": "realman_single_arm_lift",
+   "vendor": "RealMan",
+   "name": "Single-Arm Lift",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.realman-robotics.com/en/products/single-arm-lift.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0
+   },
+   "flags": [],
+   "height_mm": 1605
+  },
+  {
+   "id": "qinetiq_talon_v",
+   "vendor": "QinetiQ",
+   "name": "TALON V",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.qinetiq.com/-/media/7873546ea9d54d058079305567ff8530.ashx",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "length_mm": 0,
+    "width_mm": 0,
+    "height_mm": 0
+   },
+   "flags": [
+    "doubt:height_mm with the arm stowed"
+   ],
+   "length_mm": 914,
+   "width_mm": 571,
+   "height_mm": 533
+  },
+  {
+   "id": "remotec_andros_f6",
+   "vendor": "Remotec",
+   "name": "Andros F6",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.militarysystems-tech.com/sites/militarysystems/files/supplier_docs/Andros%20F6.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "length_mm": 0,
+    "width_mm": 0,
+    "height_mm": 0
+   },
+   "flags": [
+    "doubt:height_mm with the arm stowed"
+   ],
+   "length_mm": 1320,
+   "width_mm": 445,
+   "height_mm": 1486
+  },
+  {
+   "id": "piap_gryf",
+   "vendor": "PIAP",
+   "name": "GRYF",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://army-guide.com/eng/product5000.html",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "length_mm": 0,
+    "width_mm": 0,
+    "height_mm": 0,
+    "mass_kg": 0,
+    "speed_mps": 0
+   },
+   "flags": [],
+   "length_mm": 690,
+   "width_mm": 580,
+   "height_mm": 400,
+   "mass_kg": 38,
+   "speed_mps": 1.11,
+   "work_notes": "An army equipment directory, not the maker."
+  },
+  {
+   "id": "robo_robo_t",
+   "vendor": "Robo",
+   "name": "ROBO-T",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://robo.inc/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "arm_dof": 0
+   },
+   "flags": [],
+   "arm_dof": 6
+  },
+  {
+   "id": "ubtech_u1_pro",
+   "vendor": "UBTECH",
+   "name": "U1 Pro",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.ubtrobot.com/en/humanoid/products/u1-pro",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0
+   },
+   "flags": [
+    "doubt:height_mm the male version; the female one is 1680 mm"
+   ],
+   "height_mm": 1830,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm"
+   ]
+  },
+  {
+   "id": "lanxin_robotics_versabot_vb_1",
+   "vendor": "Lanxin Robotics",
+   "name": "VersaBot VB-1",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.lanxinrobotics.com/humanoid-robots/vb1/",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "length_mm": 0,
+    "width_mm": 0,
+    "arm_dof": 0,
+    "payload_total_kg": 0,
+    "speed_mps": 0,
+    "runtime_h": 0,
+    "reach_height_mm": 0
+   },
+   "flags": [
+    "doubt:payload_total_kg printed as gripping load, not said if one arm or both",
+    "doubt:runtime_h 2 to 3 hours published"
+   ],
+   "height_mm": 1650,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm"
+   ],
+   "length_mm": 700,
+   "width_mm": 610,
+   "arm_dof": 6,
+   "payload_total_kg": 2,
+   "speed_mps": 1.2,
+   "runtime_h": 2,
+   "reach_height_mm": 2000
+  },
+  {
+   "id": "robotis_ai_sapiens_k1",
+   "vendor": "ROBOTIS",
+   "name": "AI Sapiens K1",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://docs.robotis.com/docs/systems/aisapiens/specifications/hardware/",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://docs.robotis.com/docs/systems/aisapiens/specifications/electrical_system/",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0,
+    "arm_dof": 0,
+    "battery_Wh": 1
+   },
+   "flags": [],
+   "height_mm": 1355,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "mass_kg": 35,
+   "dof": 23,
+   "arm_dof": 5,
+   "battery_Wh": 460.8
+  },
+  {
+   "id": "dfki_aila",
+   "vendor": "DFKI",
+   "name": "AILA",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://robotik.dfki-bremen.de/en/research/robot-systems/aila",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "length_mm": 0,
+    "width_mm": 0,
+    "arm_dof": 0,
+    "dof": 0
+   },
+   "flags": [
+    "derived:dof"
+   ],
+   "height_mm": 1700,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "length_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "width_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "arm_dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "length_mm": 1150,
+   "width_mm": 750,
+   "arm_dof": 7,
+   "dof": 20,
+   "work_notes": "The institute prints 32 joints with 12 in the wheels; the wheels are left out."
+  },
+  {
+   "id": "ucla_romela_charli_2",
+   "vendor": "UCLA RoMeLa",
+   "name": "CHARLI-2",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://romela.org/charli-cognitive-humanoid-autonomous-robot-with-learning-intelligence/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "speed_mps": 0,
+    "dof": 0
+   },
+   "flags": [
+    "doubt:dof may count the grippers"
+   ],
+   "height_mm": 1410,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "speed_mps": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "mass_kg": 12.1,
+   "speed_mps": 0.39,
+   "dof": 25,
+   "clears": [
+    "derived:dof"
+   ],
+   "work_notes": "The laboratory prints 25 joints for CHARLI-2."
+  },
+  {
+   "id": "robotnik_rb_summit",
+   "vendor": "Robotnik",
+   "name": "RB-SUMMIT+",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://robotnik.eu/products/mobile-robots/rb-summit/",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0,
+    "speed_mps": 0,
+    "runtime_h": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:battery_Wh",
+    "doubt:payload_kg with the 6-joint Kinova Gen3; the light arm carries 0.5 kg"
+   ],
+   "payload_kg": 4,
+   "supersedes": {
+    "payload_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "speed_mps": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "runtime_h": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "reach_mm": 891,
+   "speed_mps": 2.5,
+   "runtime_h": 6,
+   "battery_Wh": 720,
+   "work_notes": "The maker now sells it with the Kinova Gen3 arms; size and weight on file belong to the older version with the Gen2 arm."
+  },
+  {
+   "id": "nasa_jpl_curiosity",
+   "vendor": "NASA JPL",
+   "name": "Curiosity",
+   "category": "wheeled_arm",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://science.nasa.gov/mission/msl-curiosity/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [],
+   "reach_mm": 2200,
+   "work_notes": "The page prints 10 x 9 x 7 feet and 899 kg, which agrees with the size and weight on file."
+  },
+  {
+   "id": "topstar_star",
+   "vendor": "Topstar",
+   "name": "Star",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://news.10jqka.com.cn/20261108/c681583443.shtml",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "payload_total_kg": 0
+   },
+   "flags": [],
+   "height_mm": 1720,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg"
+   ],
+   "mass_kg": 72,
+   "payload_total_kg": 10,
+   "work_notes": "Figures given by the head of the maker's robot business at the launch."
+  },
+  {
+   "id": "topstar_xiao_tuo",
+   "vendor": "Topstar",
+   "name": "Xiao Tuo",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://finance.ifeng.com/c/8rbby17tTOy",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "dof": 0
+   },
+   "flags": [
+    "doubt:dof may count the wheels; without hands"
+   ],
+   "dof": 21,
+   "supersedes": {
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof"
+   ],
+   "work_notes": "Figure given by the maker's chairman; the directory had 30."
+  },
+  {
+   "id": "lg_kapex",
+   "vendor": "LG",
+   "name": "KAPEX",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.hankyung.com/article/2025111324581",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0
+   },
+   "flags": [
+    "doubt:height_mm as shown by KIST in November 2025; a robot directory gives 1750 mm"
+   ],
+   "height_mm": 1700,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:height_mm"
+   ],
+   "work_notes": "KIST gave 170 cm and a weight in the sixties of kilograms, a 20 kg load."
+  },
+  {
+   "id": "gac_group_gomate",
+   "vendor": "GAC Group",
+   "name": "GoMate",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.heise.de/en/news/Humanoid-robot-GoMate-to-work-in-Chinese-automotive-company-10224291.html",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "dof": 0
+   },
+   "flags": [
+    "doubt:height_mm raised on two wheels; 1370 mm on four",
+    "doubt:dof may count the hands"
+   ],
+   "height_mm": 1740,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "doubt:dof may count the hands"
+   ],
+   "dof": 38
+  },
+  {
+   "id": "haier_hiva_haiwa",
+   "vendor": "Haier",
+   "name": "HIVA Haiwa",
+   "category": "humanoid_wheels",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.ithome.com/0/870/969.htm",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "flags": [
+    "doubt:dof may count the hands"
+   ],
+   "height_mm": 1650,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg",
+    "doubt:dof may count the hands"
+   ],
+   "mass_kg": 70,
+   "dof": 44,
+   "work_notes": "Report on Haier's own announcement."
+  },
+  {
+   "id": "genisom_ai_ne01_ultra",
+   "vendor": "Genisom AI",
+   "name": "NE01 Ultra",
+   "family": "NE01",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "base_type": "biped",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "height_mm": 1328,
+   "width_mm": 403,
+   "length_mm": 185,
+   "mass_kg": 38,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 28,
+   "payload_kg": 3,
+   "speed_mps": 2.5,
+   "battery_Wh": 540,
+   "runtime_h": 2,
+   "compute": "8-core CPU plus Jetson Orin NX",
+   "sensors": "stereo camera, microphone",
+   "interfaces": "secondary development supported",
+   "price_route": "rfq",
+   "images": [
+    {
+     "url": "https://qiniu.mfdemo.cn/zhishen/2026/08/17/5k5fyNizL77mu.webp",
+     "page": "https://www.genisomai.com/product-robot/ne01",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.genisomai.com/product-robot/ne01",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0,
+    "payload_kg": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0
+   },
+   "flags": [
+    "payload_is_maximum",
+    "doubt:height_mm the maker gives the size lying down, 1328 x 403 x 185 mm",
+    "doubt:availability the maker's English page still says coming soon"
+   ],
+   "notes": "Top version of the NE01, a small walking humanoid from a maker of robot dogs. Its arms have seven joints instead of five and carry 3 kg instead of 2, and it has a stronger computer for programming it yourself."
+  },
+  {
+   "id": "pndbotics_adam_standard",
+   "vendor": "PNDbotics",
+   "name": "Adam Standard",
+   "family": "Adam",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "base_type": "biped",
+   "availability": "for_sale",
+   "seller_role": "maker",
+   "price_route": "rfq",
+   "hand": "none, round hand end",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2025/06/26/宣传手册_20250626145500A209.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "height_mm": 1670,
+   "speed_mps": 1.5,
+   "battery_Wh": 1188,
+   "runtime_h": 4,
+   "mass_kg": 60,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "dof": 29,
+   "field_src": {
+    "height_mm": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0,
+    "runtime_h": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "dof": 0
+   },
+   "flags": [
+    "doubt:runtime_h at 0.5 m/s",
+    "doubt:availability from a 2025 brochure"
+   ],
+   "compute": "NVIDIA Jetson Orin NX 16GB, Intel NUC 12",
+   "sensors": "Intel RealSense D455 depth camera",
+   "notes": "The middle version of the Adam walking humanoid: 7-joint arms and an AI computer like the SP, but no hands."
+  },
+  {
+   "id": "jaka_kargo50",
+   "vendor": "JAKA",
+   "name": "Kargo50",
+   "category": "humanoid_wheels",
+   "seller_role": "maker",
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2026/10/30/20261030163616A019.jpg",
+     "page": "https://www.jaka.com/zh/productDetails/JAKA_Kargo50",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.jaka.com/profile/upload/2026/10/30/20261030163554A018.jpg",
+     "page": "https://www.jaka.com/zh/productDetails/JAKA_Kargo50",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.jaka.com/zh/productDetails/JAKA_Kargo50",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "n_arms": 0,
+    "arm_dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "payload_total_kg": 0,
+    "mass_kg": 0
+   },
+   "flags": [],
+   "n_arms": 2,
+   "arm_dof": 7,
+   "reach_mm": 850,
+   "payload_kg": 25,
+   "payload_total_kg": 50,
+   "mass_kg": 320,
+   "family": "Kargo",
+   "country": "CN",
+   "base_type": "wheeled base with a lift",
+   "availability": "for_sale",
+   "price_route": "rfq",
+   "compute": "Intel Core Ultra 7 255H, 96 TOPS",
+   "sensors": "3D cameras, 2 lidars",
+   "interfaces": "EtherCAT, USB, Ethernet",
+   "notes": "Heavy sister of the Kargo10: two 7-joint arms that carry 25 kg each, on a column that lifts them by 780 mm and bends forward to the floor. JAKA showed it in October 2026 for sorting, carrying and loading machines."
+  },
+  {
+   "id": "jaka_lumi",
+   "vendor": "JAKA",
+   "name": "Lumi",
+   "category": "wheeled_arm",
+   "seller_role": "maker",
+   "images": [
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/08/15/20250815162740A002.jpg",
+     "page": "https://www.jaka.com/zh/productDetails/JAKA_Lumi",
+     "kind": "product"
+    },
+    {
+     "url": "https://www.jaka.com/profile/upload/2025/08/15/20250815160951A009.jpg",
+     "page": "https://www.jaka.com/zh/productDetails/JAKA_Lumi",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.jaka.com/zh/productDetails/JAKA_Lumi",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "width_mm": 0,
+    "length_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "payload_kg": 0,
+    "dof": 0
+   },
+   "flags": [
+    "doubt:height_mm the top of an adjustable range, 1460 to 1860 mm",
+    "doubt:dof the maker does not say if the wheels are counted"
+   ],
+   "height_mm": 1860,
+   "width_mm": 510,
+   "length_mm": 510,
+   "mass_kg": 95.6,
+   "n_arms": 1,
+   "arm_dof": 6,
+   "payload_kg": 2,
+   "dof": 12,
+   "family": "Lumi",
+   "country": "CN",
+   "base_type": "wheeled base with a lift",
+   "availability": "for_sale",
+   "price_route": "rfq",
+   "sensors": "2 cameras, lidar, voice",
+   "interfaces": "SDK, TCP/IP, USB",
+   "notes": "One small 6-joint arm on a lifting body with a camera on top, for shops, inspection rounds and teaching. It is meant for training robot software: simulators and programming interfaces come with it."
+  },
+  {
+   "id": "gigaai_maker_l01",
+   "vendor": "GigaAI",
+   "name": "Maker L01",
+   "category": "humanoid_legs",
+   "seller_role": "maker",
+   "images": [
+    {
+     "url": "https://x0.ifengimg.com/ucms/2026_34/A23C325F1CC3EE32979FA3C8B94727D30EDD51CF_size46_w804_h452.jpg",
+     "page": "https://tech.ifeng.com/c/8vibPjkGvej",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://tech.ifeng.com/c/8vibPjkGvej",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "mass_kg": 0,
+    "n_arms": 0,
+    "dof": 0,
+    "speed_mps": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "doubt:dof 31 joint motors printed; not said if hands are counted"
+   ],
+   "mass_kg": 42,
+   "n_arms": 2,
+   "dof": 31,
+   "speed_mps": 4,
+   "battery_Wh": 518,
+   "family": "Maker",
+   "country": "CN",
+   "base_type": "biped",
+   "availability": "announced",
+   "interfaces": "open development platform",
+   "notes": "Walking humanoid launched in August 2026 that runs, jumps and does somersaults; the maker showed it playing table tennis. The battery can be swapped while it stays switched on. Its height has not been published."
+  },
+  {
+   "id": "galaxea_kengo",
+   "vendor": "Galaxea",
+   "name": "Kengo",
+   "category": "humanoid_legs",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://www.worldrobotconference.com/profile/robot/download/2026/07/22/20260722190137000070_20260722190137A135.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "dof": 0
+   },
+   "flags": [
+    "read_from_image:height_mm",
+    "read_from_image:mass_kg",
+    "read_from_image:dof",
+    "doubt:dof printed as 23 or more",
+    "doubt:mass_kg printed as about 40 kg, battery included"
+   ],
+   "height_mm": 1396,
+   "mass_kg": 40,
+   "dof": 23,
+   "supersedes": {
+    "height_mm": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "mass_kg": "reviews/20261225b_robots_verify_spotcheck_flags.json",
+    "dof": "reviews/20261225b_robots_verify_spotcheck_flags.json"
+   },
+   "clears": [
+    "aggregator_source:dof",
+    "aggregator_source:height_mm",
+    "aggregator_source:mass_kg",
+    "doubt:dof may count the hands"
+   ],
+   "work_notes": "Maker's brochure of 2026, page 5. A robot directory had 1700 mm, 65 kg and 32 joints."
+  }
+ ],
+ "corrections": [
+  "jiangsu_yunmu_ymbot_c: removed. The page it cited is headed YMBot C2, a sister model; its 1750 mm and 55 kg would have replaced the figures of the YMBot C (1740 mm, 75 kg). The C2 is filed as its own product in the fill drop.",
+  "tlibot_y3: removed. Same robot as TianYi Y3 in the fill drop.",
+  "tlibot_tiandun_d1: removed. Same robot and same figures as in the fill drop.",
+  "spider_robot_industrial_humanoid: removed. Same robot, same brochure as the Ningbo Future Era Robotics industrial humanoid in the fill drop, which has pictures.",
+  "spider_robot_heavy_duty_humanoid: removed. Same robot, same brochure as the Ningbo Future Era Robotics heavy-duty humanoid in the fill drop.",
+  "spider_robot_general_humanoid: removed. Same robot, same brochure as the Ningbo Future Era Robotics folding-waist humanoid in the fill drop.",
+  "borg_robotics_borg_01: height_mm 1753 -> 1700. The page prints 1.7 m and 5 ft 9 in; the metric figure is copied as printed.",
+  "guanggu_dongzhi_lumen_h1: battery_Wh (empty) -> 700. Printed on the same page.",
+  "aimoga_mornine: doubt about the 40 joints taken out. The maker's 2026 brochure says 40 without the hands.",
+  "genisom_ai_ne01_ultra: doubt added on availability; the English page says coming soon.",
+  "jiangsu_yunmu_ymbot_h: doubt added, the 16 joints leave out the 22 in the face.",
+  "galaxea_kengo: added. The maker's 2026 brochure prints 1396 mm, about 40 kg and 23 or more joints; the 1700 mm, 65 kg and 32 joints on file come from a directory."
+ ]
+}

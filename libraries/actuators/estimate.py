@@ -8,10 +8,13 @@ record's own fields. One convention throughout (sinusoidal, star, copper loss on
 conventions (CubeMars: Kt/sqrt(R)), so they are not mixed in.
 Route K: published Kv and R. Route S: no Kv/R, but the part number gives stator size D x L (e.g. GIM8108
 = 81 x 8 mm); Km from a log fit Km = c D^a L^b over route-K rows with a stator code; err = fit RMS.
+Route T: stall or efficiency tests of the whole product (test_km.py); reads low, preferred to route S.
 Output side: Km_out = Km_motor * N (ideal gear, no friction), W_rated = (T_rated / Km_out)^2.
 """
 import math
 import re
+
+import test_km
 
 STATOR = [  # vendor -> regex on the name giving (D, L) in mm
     ("SteadyWin", r"GIM(\d{2})(\d{2})"), ("LKMTECH", r"M[GSF](\d{2,3})(\d{2})"),
@@ -59,6 +62,13 @@ def kv_motor(r):
         return kv, "Kv motor side (matches no-load speed)"
     if side == "out":
         return kv * N, "Kv printed at the output (matches output no-load speed); × ratio"
+    kt = r.get("Kt_motor_NmA") or (r["Kt_out_NmA"] / N if r.get("Kt_out_NmA") else None)
+    if kt and N > 1.5:   # the record's own torque constant says it before the maker's habit does: Kt x Kv is 1.0 to 1.2 on one side
+        on = [(k, t) for k, t in ((kv, "motor side"), (kv * N, "output side; × ratio")) if 0.5 <= kt * k * math.pi / 30 <= 2]
+        if len(on) == 1:
+            return on[0][0], f"Kv is {on[0][1]} (fits the torque constant)"
+        if not on:
+            return None, None
     vs = VENDOR_SIDE.get(r["vendor"])
     if vs == "out":
         return kv * N, f"Kv taken as output side like this maker's other rows; × ratio"
@@ -74,8 +84,9 @@ def km_route_k(r):
     R_ll = 2 * R if rb == "phase" else R
     km = 60 / (2 * math.pi * kv) / math.sqrt(R_ll)
     # validated 2026-11-26 against CubeMars' own Km (26 rows): median ratio 1.00, range 0.42-1.05
-    err = 25 if rb in ("LL", "phase") else 35  # unknown R basis: LL assumed, phase would be 29 % lower
-    how = f"from Kv {kv:.4g} rpm/V and R {R:.4g} Ω ({'line-line' if rb == 'LL' else 'phase ×2' if rb == 'phase' else 'basis unstated, taken as line-line'}); {kvnote}; Km = 9.55 / (Kv √R_LL)"
+    said = r.get("R_basis_how") != "assumed"
+    err = 25 if said else 35  # unknown R basis: LL assumed, phase would be 29 % lower
+    how = f"from Kv {kv:.4g} rpm/V and R {R:.4g} Ω ({'phase ×2' if rb == 'phase' else 'line-line' if said else 'basis unstated, taken as line-line'}); {kvnote}; Km = 9.55 / (Kv √R_LL)"
     return km, how, err
 
 
@@ -119,7 +130,15 @@ def attach(acts):
     for r in acts:
         e = r["est"].get("Km_motor")
         N = r.get("ratio")
-        if e and N:
+        t = test_km.whole_product(r) if not (e and e["route"] == "K" and N) else None
+        if t:   # measured on the product itself: better than a fit to other motors
+            r["est"].pop("Km_motor", None)
+            if N:
+                r["est"]["Km_motor"] = {"v": round(t[0] / N, 5), "how": f"Km at the output over the ratio {N:g}; a test of the whole product, losses included", "err_pct": 40, "route": "T"}
+            r["est"]["Km_out"] = {"v": round(t[0], 4), "how": t[1], "err_pct": 40, "route": "T"}
+            if r.get("T_rated_Nm"):
+                r["est"]["W_at_rated"] = {"v": round((r["T_rated_Nm"] / t[0]) ** 2, 1), "err_pct": 80, "route": "T", "how": f"(T_rated {r['T_rated_Nm']:g} N·m / Km_out {t[0]:.3g})², all losses at stall"}
+        elif e and N:
             kmo = e["v"] * N
             r["est"]["Km_out"] = {"v": round(kmo, 4), "err_pct": e["err_pct"], "route": e["route"],
                                   "how": f"Km_motor {e['v']:.3g} × ratio {N:g} (ideal gear). Km_motor {e['how']}"}
@@ -127,4 +146,5 @@ def attach(acts):
                 r["est"]["W_at_rated"] = {"v": round((r["T_rated_Nm"] / kmo) ** 2, 1), "err_pct": 2 * e["err_pct"], "route": e["route"],
                                           "how": f"(T_rated {r['T_rated_Nm']:g} N·m / Km_out {kmo:.3g})², copper only, cold"}
     return {"n_route_k": sum(1 for r in acts if r["est"].get("Km_motor", {}).get("route") == "K"),
+            "n_route_t": sum(1 for r in acts if r["est"].get("Km_out", {}).get("route") == "T"),
             "n_route_s": sum(1 for r in acts if r["est"].get("Km_motor", {}).get("route") == "S"), "stator_fit": model}

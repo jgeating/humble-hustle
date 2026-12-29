@@ -17,6 +17,7 @@ Every change has to keep all of them working. Check each one that your change ca
 | Posing an assembly | `bodies` in the file (the CAD agent's BOM and joints) | Type and Kinematics trees from the same file; actuators split housing / output; the output moves with the next body but is listed with the housing's (`listedWith`, matched by `g`) |
 | Sketching over a view (owner, with a pen) | Sketch (Shift+S), Snapshot panel Enter, `/?sketch=SET/VIEW` on the sketches server | pen only, nothing drawn on ever lost, exact scale in the request, offered on 127.0.0.1 pages and pages with `sketchpad=1` (owner-only hub, framed twice inside the lab over https); works with the sketches server out of reach |
 | Two modes | `mode=internal|public` (`src/main.js` `modeOf`) | internal (the owner: sketch mode, Send to agent) on this computer's pages and pages that ask (`mode=internal`, `sketchpad=1`); public (the viewer alone) everywhere else, always for `<cad-view>` unless the tag says otherwise. A new owner-only tool goes behind internal |
+| A page for someone to look at designs (claude.ai artifact, bake-off) | `python -m cadview page` (`cadview/page.py`, `examples/artifact.html`) | the whole interface, always. Never a hand-made toolbar on `createViewer()`: twice (2026-12-23 and 24) that shipped a page without the parts list, show / hide and sections, and the owner called it a total failure. `createViewer` warns in the console unless `bare: true`; check `readyMadePage` |
 | Scripts and frames | `mountApp()`, `createViewer()`, postMessage | the API at the end of `src/viewer.js`, the message list in `src/ui.js` |
 
 Behaviour follows Onshape wherever Onshape has a habit (mouse, selection, the measure panel bottom right), and so do
@@ -26,6 +27,24 @@ give it a third element `1` in `KEYS` (src/ui.js); keys without it show a `*` (t
 on `COMMON`, the dozen keys used every few minutes; keep it that short. Otherwise pick a key Onshape
 leaves free in its 3D view; never reuse an Onshape key for something else, even one whose Onshape meaning (planes,
 mate connectors, sketch tools) the viewer lacks.
+
+## What the owner has asked for
+
+Check any page that shows a viewer against this, and any change to the viewer. Everything below works in `ui="full"`;
+a page that lacks one was built wrong or its file lost data (`python -m cadview page` prints what a file lacks).
+
+- **Look:** shaded with sharp edges, tangent edges off; edges on section cuts; no see-through lines, artifacts or
+  coarse facets; light, dark; pale parts not burnt out. Needs `faces`, `edges` and `soft` in the file.
+- **Select and measure:** a click highlights the part and, a little differently, the face; area, diameter; two faces give
+  their distance, two circles the least, centre and greatest; Space deselects; Onshape's mouse and keys first.
+- **Camera:** opens showing the whole model; turns about the point under the pointer; view cube; nothing clipped.
+- **Parts:** a tree that opens by level, show / hide, undo of it, "upside down"; by type and by rigid body (one flat group
+  each); an actuator's output listed with its housing and moving with the next link.
+- **Pose:** every joint by itself (the Pose button, named), several together as a motion.
+- **Models:** a button per model; versions as small pictures; loaded in the background, view kept, cached; big ones allowed.
+- **Tidy:** few buttons, menus that fit, hover tips that switch off, a short shortcut list with the rest behind a click,
+  fills the window.
+- **Owner's own (internal mode):** sketch over the view with every pen tool, kept for good; notes on faces, sent to an agent.
 
 ## Where things are
 
@@ -48,17 +67,30 @@ mate connectors, sketch tools) the viewer lacks.
 | version list and stepping (index files and live servers alike) | `src/ui.js` `show`, `drawVersions`, `fillVersions`, `toggleVersions`, `stepVersion`, `live` |
 | version thumbnails | `cadview/thumbs.py` (`make`, `for_index`); server `Hub.thumbs_soon`, `/thumbs/N.png` |
 | kinematic bodies, joints, posing | `src/viewer.js` `poseBodies`, `setJoint`, `joints`; parts placed by `holder.matrix` in `apply` (pose × explode); the section outline is cut in each part's own frame (`outline`) |
+| motions: joints played together, the play bar | `src/motion.js` `valueAt`, `motionBar`; `src/viewer.js` `setPose` (`moving` is true during it: skip what only a settled view needs); `cadview/cvz.py` `check_motions`; checks `motions`, `tests/motion.test.mjs` |
 | Type / Kinematics tree, Pose menu | `src/ui.js` `pathOf`, `setTreeMode`, `drawPose` |
 | light / dark switch | `src/ui.js` (`B.theme`, `cadview.theme` in localStorage); `src/style.css` `.cv-light` / `.cv-dark` |
 | the picture for a sketch | `src/ui.js` `shotRequest` (the picture and what it shows); the camera frame from `src/snapshot.js` (`shot.frame`) |
 | sketch mode: pen, strokes, sheets, the Sketches list (by model and version) | `src/sketch.js` `openSketch`; the lasso's geometry `src/sketchlasso.js`; opened by `src/ui.js` `sketchMode` |
 | where sketches are kept: the sketches server, or this browser until it can be reached (then moved over) | `src/sketchstore.js` `pickStore`, `serverStore`, `browserStore` (`syncTo`) |
 | view cube (top right) | `src/viewcube.js` `viewCube` |
+| simulation results | file `cadview/results.py`, `src/format.js`; colours `src/viewer.js` `resMat`, `setResult`, `valueAt`; panel `src/ui.js` `drawResults`; check `results` |
+| notes on the model (internal) | `src/notes.js` `mountNotes`; kept and sent by `cadview/notes.py` through `cadview/sketches.py`; check `notes`, `tests/test_sketches.py` |
+| Explain menu, which presets and studies a model has, the space panels leave | `src/ui.js` `explainSource`, `loadExplain`, `drawExplain`, `pad` |
+| modules: opening, closing, panel, `ctx` | `src/modules/shell.js`; one file each beside it, listed in `src/modules/index.js`; the agreement is `MODULES.md` |
+| how a clamp or plug goes together, step by step | `src/modules/works.js` (`placeAt`: where a part stands at a moment), `mechanisms` in [MODULES.md](MODULES.md); the second page of Wiring |
+| the wiring view | `src/modules/wiring.js` `sort` (what is a wire, plug, clamp), `draw`, `rims` |
+| presets: what one shows, stepping, arrows, a preset from the view | `src/presets.js` `stateOf`, `look`, `describe`; written and checked by `cadview/presets.py`; patterns `src/match.js` |
+| study files | `cadview/cvs.py`, `src/study.js` |
+| ghosts (faint glass), colours by value, nudges, layers, frames | `src/viewer.js` `glass`, `ghost`, `setPartColor`, `setBodyNudge`, `addLayer`, `onFrame`, `plainly` (pictures without a module's look) |
+| labels on the model (results, presets, modules) | `src/pins.js` `pinLayer` |
+| saved views (View menu) | `src/savedviews.js` `savedViews`; drawn by `src/ui.js` `drawSaved` |
 | upside down (the hidden parts; bottom right), ghosting (Alt + wheel) | `src/viewer.js` `shown`, `setUnder`, `ghostStep`; `src/ui.js` `turnOver`. `it.on` is the real state: to ask what is drawn use `v.shown(it)` |
 | undo / redo of show, hide and see-through | `src/ui.js` `noteVis`, `undoVis` (Ctrl+Z, Ctrl+Y, the arrows above the tree) |
 | the UI check (real Chrome, framed, big screen, server out of reach) | `tests/ui.check.mjs`, `npm run check` |
 | the sketches server: sets, sheets, history, read-back, mail | `cadview/sketches.py` (`Store`, `SheetSet`, `import_shot`), `cadview/strokes.py`; tests `tests/test_sketches.py` |
 | colours, layout | `src/style.css` (the site's palette; `--cv-*` variables) |
+| Thermals module | `src/modules/thermals.js` (panel), `thermalmodel.js` (hold times), `thermalair.js` (streams, slice, metal); writer `cadview/thermals.py`; [MODULES.md](MODULES.md#thermals-thermals); checks `thermalsPage`, `tests/thermals.test.mjs`, `tests/test_thermals.py` |
 
 New measurements go in `measure.js` with a test. New shortcuts go in `KEYS` (the shortcuts panel is built from it)
 and in `onKey`. New buttons get a `data-tip` (and `data-key` if there is a key), never a `title`: the tips switch
@@ -89,6 +121,30 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 
 ## Traps already found
 
+- **See-through on a whole machine (2026-12-25).** Hundreds of nested parts at 15 % each add up to mud. `glass()` draws all ghosts as
+  one coat: depth first (`it.gp`), then the nearest surface, then edges, each pixel once by a stencil bit (0x40 faces, 0x80 edges;
+  the section caps use the low bits and clear them before). The depth pass and the face pass must be the same shader, or their
+  depths differ and the coat breaks up. Solid parts are drawn before all of it, so a new see-through material needs `renderOrder` above 22.
+- **A slow model opened in the top view (2026-12-25).** The empty viewer's camera went into the address after 0.4 s, and a model that
+  took longer then opened on it. `saveHash` waits for a model and for the link's preset or module; check `slowStart`.
+- **What presets and modules hide got into the undo list, and part numbers changed under them (2026-12-25).** They show and hide through
+  `settled` (ui.js), and keep the reader's view by part name (`saved.now`), since another version numbers its parts differently.
+  `setModel` calls `hold` on both before the parts are replaced and `resume` after. Checks: `leavingRestores`, `otherVersion`.
+- **Stencil marks from a part without a cap** filled the next part's cut. `it.sb`, `it.sf` and `it.cap` are shown together or not at all.
+- **Panels move the middle of the view.** `v.setInset` (through `pad` in ui.js) shifts the camera's projection, so the middle of
+  the canvas is not the middle of what you see: fit and zoom use `freeSize()` and `inset`, never `clientWidth / 2`.
+- **A thin wire is mostly outline.** At a metre across, dark edges turn a 5 mm cable brown: `setPartColor(..., { bare })` and a rim
+  in its own colour (`rims`) keep it a line of colour.
+- **`append()` prints `false` (2026-12-23, twice).** `box.append(cond && node)` writes the word. Use `el(...)` children, which drop
+  it, or `put` (notes.js); the checks look for the word on every new panel.
+- **A holder's `matrixWorld` is a frame late.** `apply()` sets `it.holder.matrix`; the world matrix follows at the next draw. What is
+  placed on 'change' (pins, labels) uses `it.holder.matrix`.
+- **Layout and hover menus (2026-12-23).** The owner asked for a layout as clean as Claude's 3D Builds: no header rows,
+  the parts list closed until asked for, one strip of icons. A new control goes in a menu, not on the strip. Menus go
+  through `menu()` (hover, pin, `placeMenu`); what hangs below the strip uses `--cv-top`. Everything in `.cv-main` floats,
+  so it needs its own `height: 100%`: without it the viewer was 0 px high where a page sets `display: block` on the tag.
+  `picture()` (savedviews.js) changes the view, draws and puts it back in one go: always inside `quietly()`, or the undo
+  list and the address see it. `LIGHT` adds up to just under white: brighter burnt pale covers out. Check: `layoutAndViews`.
 - **Menus ran past the viewer's edge and under the view cube (2026-12-22).** Their height followed the window, not the
   view, and the toolbar's layer was below the cube's. `placeMenu` now fits an open menu inside the view (left, up or
   scrolling) and `cv-open` lifts the toolbar over the cube. `menus` in the UI check opens every menu at seven sizes;
@@ -127,12 +183,21 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
 - **Widget sizing.** `<cad-view>` is `display: block`; its view is absolutely positioned to fill it. Sized by flow,
   the canvas and the view fed each other's height and the widget grew.
 - **Camera.** Turning, zooming and panning act about the model point under the pointer (Onshape's way), so
-  `cam.target` is often far from the model's middle. The clip planes come from `cam.C`/`cam.R`, the whole model's
+  `cam.target` is often far from the model's middle, so it is never a pivot: off the model, and for the view cube and
+  the arrow keys, a turn is about `restPivot()`. (Until 2026-12-26 it was: after a few turns about a far tip, a drag
+  beside the model swung it out of view.) The clip planes come from `cam.C`/`cam.R`, the whole model's
   middle and radius set once in `build()`; never from the target or from the last fit. Sizing them from the last fit
   (one part isolated, then all shown) once cut through an actuator's rear cover and showed its insides as stray edges.
+- **Mirrored parts.** Parts share one mesh when they are the same shape. Box, volume and area do not settle that: a mirrored part has
+  the same three, and until 2026-12-26 it was drawn as its original (a motor's cable window on the wrong side). `collect()` now also
+  compares corners, edges and faces. A part's `h` still cannot tell the two apart, so *Changes* misses a part swapped for its mirror image.
 - **Cached bundles.** A refreshed page with a cached old `cadview.js` behind it misbehaves in odd ways (an old bundle
   read `sketchpad=1` as the pad's address and posted to the page's own site). `npm run build` stamps `index.html` and
   `examples/widget.html` with `cadview.js?v=<hash>`; a copy elsewhere stamps its page with `node scripts/stamp.mjs <page>`.
+- **Back and an edited address (2026-12-28).** `hashchange` opened a preset or another mode, but never the camera, the parts or
+  a plain view: the caption changed and the camera stayed behind. It now goes through `arrive`, the same path as a fresh page,
+  and nothing is written to the address until it is there. A preset's glide also ends by a timer, for a screen that draws few
+  frames. Anything new kept in the address must be read in `askedByAddress`. Check: `addressGoes`.
 - **Frames keep no view in the address.** A browser hands a frame its last address back on a refresh, so a framed
   viewer that read `#view=` reopened wherever it was last zoomed. Only a page of its own keeps the view there
   (`hash=1` turns it on in a frame).
@@ -141,6 +206,9 @@ Checked: a front view at 26.1 px/mm read back to the model's bounding box within
   an environment map washed dark parts out. Photo mode has its own studio.
 - **Line bias.** Edges are pulled toward the eye by about three pixels at their own depth (`lineK`), capped at
   `0.004 R`. A bias in model units shows edges of parts just behind a face on big assemblies.
+- **Part colours.** `it.sm` and `it.capMat` take their colour from `tint()`, which lifts near-black on a dark background.
+  After changing `scene.background`, call `v.tint()`; do not set those colours elsewhere.
+- **Camera before a section** (`beforeCut`) is not in `getState`. Code that goes to a view and back must keep it (`picture`).
 - **Section views** fit after switching to parallel projection (`faceCut(true)`), not before.
 - **Picking cost.** `pickAt` raycasts only the parts the ray reaches and tests the hit part's edges in screen space.
   Hover runs it once per frame at most and stops above 10 M triangles.
@@ -158,6 +226,7 @@ the site goes through the site manager and the owner's release (`../../AGENTS.md
 
 ```bash
 cd tools/viewer && npm run build && npm test
+npm run check -- --only explain  # modules, presets, wiring alone, about 10 s
 npm run check                     # the UI in real Chrome: framed, big screen, sketch with no server (needs Google Chrome)
 python -m pytest tests            # or any Python with build123d
 ```

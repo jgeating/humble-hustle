@@ -24,6 +24,7 @@ import io
 import json
 import os
 import re
+import subprocess
 import sys
 import time
 from urllib.parse import urljoin, urlparse
@@ -40,7 +41,7 @@ DATA = {"actuators": ("actuators/data/actuators.json", "actuators"), "arms": ("a
         "fans": ("fans/data/fans.json", "fans"), "extrusions": ("extrusions/data/extrusions.json", "profiles"),
         "gearboxes": ("gearboxes/data/gearboxes.json", "gearboxes"),
         "linear_transmissions": ("linear_transmissions/data/linear_transmissions.json", "linear_transmissions"),
-        "robots": ("robots/data/robots.json", "robots"), "encoders": ("encoders/data/encoders.json", "encoders"), "tires": ("tires/data/tires.json", "tires"), "printers": ("printers/data/printers.json", "printers"),
+        "robots": ("robots/data/robots.json", "robots"), "encoders": ("encoders/data/encoders.json", "encoders"), "flying": ("flying/data/flying.json", "flying"), "gears": ("gears/data/gears.json", "gears"), "hub_motors": ("hub_motors/data/hub_motors.json", "hub_motors"), "controllers": ("controllers/data/controllers.json", "controllers"), "tires": ("tires/data/tires.json", "tires"), "printers": ("printers/data/printers.json", "printers"),
         "grippers": ("grippers/data/grippers.json", "grippers"), "collectors": ("collectors/data/collectors.json", "collectors")}
 PAGE_KINDS = {"store", "official", "manufacturer", "maker_page", "storefront", "product", "catalog", None, ""}
 LDJSON = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.I | re.S)
@@ -48,8 +49,8 @@ ZOOM = re.compile(r'data-(?:large_image|zoom-image|zoom|full|large|original)=["\
 SRCSET = re.compile(r'srcset=["\']([^"\']+)["\']', re.I)
 IMGEXT = re.compile(r"\.(jpe?g|png|webp)(\?|$)", re.I)
 WORKERS = int(os.environ.get("PHOTO_WORKERS", "1"))  # hosts fetched at once while saving photos
-MIN_LONG, MAX_N, LONG, Q = 500, 8, 1000, 75   # site budget (site manager 2026-12-16): all photos under 250 MB
-KEEP = {"arms": 3, "actuators": 2, "motors": 2, "fans": 2, "extrusions": 2, "gearboxes": 2, "linear_transmissions": 2, "robots": 4, "grippers": 3, "collectors": 3, "encoders": 2, "tires": 3, "printers": 3}
+MIN_LONG, MAX_N, LONG, Q = 500, 8, 1000, 75   # site budget (site manager 2026-12-23): all photos under PHOTO_MB in common/pipeline.py
+KEEP = {"arms": 3, "actuators": 2, "motors": 2, "fans": 2, "extrusions": 2, "gearboxes": 2, "linear_transmissions": 2, "robots": 4, "grippers": 3, "collectors": 3, "encoders": 2, "flying": 2, "gears": 1, "tires": 3, "hub_motors": 3, "controllers": 1, "printers": 3}
 
 
 def pages(r):
@@ -160,6 +161,16 @@ def credit(page):
     return f"{host} product page" if host else None
 
 
+def fetch(url):
+    """The file's bytes. A site that leaves a certificate out of its chain (elmomc.cn) fails in requests; curl still checks the
+    certificate, with the system's own list."""
+    try:
+        return requests.get(url, headers=UA, timeout=30).content
+    except requests.exceptions.SSLError:
+        return subprocess.run(["curl", "-sSfL", "-m", "30", "-A", UA["User-Agent"], "--proto", "=https", "--", url],
+                              capture_output=True, check=True).stdout
+
+
 def localize(lib, by_id):
     """Each record's best KEEP[lib] photos as <lib>/photos/<sha16>.webp, LONG px on the long side, webp quality Q
     (site manager, 2026-12-16: readers never fetch from maker sites). Entries get src, w, h, credit, page, orig."""
@@ -180,8 +191,7 @@ def localize(lib, by_id):
             if i:
                 time.sleep(0.5)
             try:
-                r = requests.get(phs[0]["url"], headers=UA, timeout=30)
-                im = Image.open(io.BytesIO(r.content))
+                im = Image.open(io.BytesIO(fetch(phs[0]["url"])))
                 im.load()
             except Exception:  # noqa: BLE001  a failed picture is skipped
                 continue
@@ -210,7 +220,8 @@ def localize(lib, by_id):
 
 
 def rejects(lib):
-    """Image URLs checked by eye and rejected (site banners, logos): <lib>/image_rejects.txt, one per line."""
+    """Image URLs checked by eye and rejected (site banners, logos): <lib>/image_rejects.txt, one per line.
+    "<record id> <url>" refuses it for that record only (a seller's picture of another model)."""
     f = os.path.join(LIBS, lib, "image_rejects.txt")
     return {l.strip() for l in open(f, encoding="utf-8") if l.strip() and not l.startswith("#")} if os.path.exists(f) else set()
 
@@ -219,7 +230,7 @@ def purge(by_id, rej):
     """Drop rejected photos already saved; a record left with none loses its entry. Returns how many went."""
     n = 0
     for rid in list(by_id):
-        keep = [p for p in by_id[rid] if (p.get("orig") or p.get("url")) not in rej]
+        keep = [p for p in by_id[rid] if not {u := p.get("orig") or p.get("url"), f"{rid} {u}"} & rej]
         n += len(by_id[rid]) - len(keep)
         if keep:
             by_id[rid] = keep
@@ -249,7 +260,7 @@ def main():
     if a.from_images:  # the sweeps already read the maker's product image off its page (grippers, collectors)
         for r in rows:
             ims = [i for i in r.get("images") or [] if isinstance(i, dict) and i.get("url", "").startswith("http")
-                   and i["url"] not in rej]
+                   and not {i["url"], f"{r['id']} {i['url']}"} & rej]
             if r["id"] not in old and ims:
                 old[r["id"]] = [{"url": i["url"], "page": i.get("page"), "w": None, "h": None, "via": 0} for i in ims[:MAX_N]]
         a.localize = True

@@ -1,0 +1,1337 @@
+{
+ "drop": "claude_n_zzzzzzz-ki-hub_20261226",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-26",
+ "fills": true,
+ "searched": [
+  "UU Motor: text of all 235 pages in the sitemap, 9 manuals and test sheets (drawings shown as pictures were not all read): one wheel with winding values, not in the library; the driver manuals have the fields but no motor values",
+  "ZLTECH English site robotmotor.com: 20 hub and gear wheel pages; inertia printed on three",
+  "Nanotec WD42 and WD modular wheel drive sheets, DFA90, APBA60 and PD4-EB59 motor sheets",
+  "MTA 2026-10 wheel drive catalogue (5 PDFs), Sumitomo smartris catalogue, gearmotor manual DM1801E and drive manual DM1802E, VEICHI RB100 catalogue, Nidec AGV catalogue and SU sheet, Allied WheelMax sheet, STXI MOT-HM manual, Pelonis XR15-W sheet: no missing constant or inertia",
+  "AMPS: three catalogues and a made-in-china page: no resistance, back-EMF or inertia",
+  "OZO: 12 attachments and 7 product pages",
+  "Fulling, 3X Motion, Lin Engineering, Mabuchi, JKongMotor, Hansen, ASPINA, TZBOT, JYX and Genisom pages for wheels on file",
+  "Damiao 2025 and 2026 selection guides",
+  "Scooter_Knowledge repository: review notes and chat slices searched for resistance, flux linkage and speed constant",
+  "SmartESC (M365 and G30P projects), MESC motor defaults, ODrive forum threads 441, 1012 and 7435, two public motor spreadsheets",
+  "WebSearch: hub servo inertia and back-EMF in English and Chinese; Nanotec PD4-EB59; hoverboard, M365, G30, Onewheel, PHUB-188 measurements; Direct Drive Tech M15 and M06; Honpine SM motors; Kinco iWMC; ez-Wheel SWD; MTA; smartris; AMPS"
+ ],
+ "blocked": [
+  "www.zlingkj.com: security certificate expired, site not opened",
+  "www.moonsindustries.com: robots.txt answers 403",
+  "pev.dev: robots.txt shuts out ClaudeBot",
+  "openelab.io: robots.txt shuts out ClaudeBot",
+  "www.ketterer.de and www.ketterer-drives.com: 403",
+  "anaheimautomation.com: 403",
+  "motioncontrolproducts.com PDFs: 403",
+  "emeia.sumitomodrive.com: 429 on two brochures after the first",
+  "core.ac.uk: 403",
+  "www.bibusfrance.fr PDFs: 403",
+  "www.idec.com, www.lafert.com, peiscooter.com: robots.txt 403",
+  "www.dfrobot.com: 401",
+  "theses.cz: no answer",
+  "www.digikey.com: browser check"
+ ],
+ "leads": [
+  {
+   "name": "UU Motor P185T 4 (400 N·m, 4:1, 12.1 kg)",
+   "url": "https://www.uumotor.com/strong-high-torque-low-speed-geared-in-wheel-hub-motor.html",
+   "why_not_ingested": "not in the library: 59.95 mohm, Lq 144.4 and Ld 107.6 uH, 21.364 mWb, 20 pole pairs, a controller reading (likely per phase)"
+  },
+  {
+   "name": "Ketterer i-Wheel 3213 rotor inertia",
+   "url": "https://www.ketterer-drives.com/media/bldc-wheel-hub-motors-automated-guides-vehicles-brochure.pdf",
+   "why_not_ingested": "the site refuses us; a search summary gives 2,900 kg·mm² for the small wheel and 14,500 kg·mm² for the 2XXX. A person should open the brochure"
+  },
+  {
+   "name": "ZLTECH ZLLG80ASM250 V1.0 and V3.0",
+   "url": "https://www.robotmotor.com/zltech-8inch-36v-48v-250w-4n-m-100kg-single-shaft-double-hub-motor-for-delivery-robot-product/",
+   "why_not_ingested": "resistance and inductance are those of the ZLLG65ASM250 (0.057 V/rpm), the catalogue prints 0.57 V/rpm; still no page with a corrected back-EMF"
+  },
+  {
+   "name": "ZLTECH ZLLG55, 65, 80 and 10 inch inertia",
+   "url": "https://www.robotmotor.com/",
+   "why_not_ingested": "the maker prints inertia only on its 4, 4.5 and 5 inch pages"
+  },
+  {
+   "name": "Damiao DM-H65 and DM-H55 hub motors",
+   "url": "https://raw.githubusercontent.com/dmBots/dmBot/HEAD/2026-Damiao%20Technology-%20Selection%20Guide-2026-10-28.pdf",
+   "why_not_ingested": "not in the library: 0.42 and 0.281 ohm between phases, 0.024964 and 0.018163 Wb, inertia 1.68e-3 and 2.07e-3 kg·m², 6 and 3.5 N·m rated"
+  },
+  {
+   "name": "SmartESC motor file for the Xiaomi M365",
+   "url": "https://github.com/Koxx3/SmartESC_STM32_v2/blob/master/m365.stmcx",
+   "why_not_ingested": "0.17 ohm, 40 V rms per 1000 rpm and 15 pole pairs, but the file names the motor Hoverboard and the G30P project carries the same numbers: a starting value, not a measurement of either scooter"
+  },
+  {
+   "name": "Onewheel, Fungineers, Floatwheel inertia",
+   "url": "https://pev.dev",
+   "why_not_ingested": "nobody was found to have published one; the community site shuts out ClaudeBot"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "completeness",
+   "queries": [
+    "hub servo motor rotor inertia, back-EMF, resistance, torque constant"
+   ],
+   "notes": "Km and inertia of hub motors. Drive wheels with the motor beside the wheel carry the inertia at the motor shaft (say so in each basis): multiply by the ratio squared before comparing with the Km at the wheel."
+  }
+ ],
+ "records": [
+  {
+   "id": "zltech_zllg40asm100_v1_0_single",
+   "vendor": "ZLTECH",
+   "name": "ZLLG40ASM100 V1.0 (single shaft)",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.robotmotor.com/zltech-4inch-24v-100w-50kg-encoder-wheel-hub-motor-for-robot-product/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.001,
+     "unit": "kg·m²",
+     "basis": "printed as 'Rotor Inertia(kg·m²)' on the maker's English site; outer rotor at the wheel, the page does not say whether the tire is included",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "zltech_zllg40asm100_v1_0_dual",
+   "vendor": "ZLTECH",
+   "name": "ZLLG40ASM100 V1.0 dual shaft",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.robotmotor.com/zltech-4inch-24v-100w-50kg-encoder-wheel-hub-motor-for-robot-product/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.001,
+     "unit": "kg·m²",
+     "basis": "printed as 'Rotor Inertia(kg·m²)' on the maker's English site; outer rotor at the wheel, the page does not say whether the tire is included",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "zltech_zllg45asm200_v1_0_dual",
+   "vendor": "ZLTECH",
+   "name": "ZLLG45ASM200 V1.0 (dual shaft)",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.robotmotor.com/zltech-4-5inch-24v-48v-150kg-rubber-wheel-hub-motor-for-agv-product/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.0027,
+     "unit": "kg·m²",
+     "basis": "printed as 'Rotor Inertia(kg·m²)' on the maker's English site; outer rotor at the wheel, the page does not say whether the tire is included",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "zltech_zllg50asm200_v1_0_dual",
+   "vendor": "ZLTECH",
+   "name": "ZLLG50ASM200 V1.0 dual shaft",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.robotmotor.com/zltech-5inch-24v-bldc-hub-motor-with-encoder-for-wheelchair-product/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.0023,
+     "unit": "kg·m²",
+     "basis": "printed as 'Rotor Inertia(kg·m²)' on the maker's English site; outer rotor at the wheel, the page does not say whether the tire is included",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "zltech_zllg50asm200_v1_0_single",
+   "vendor": "ZLTECH",
+   "name": "ZLLG50ASM200 V1.0 single shaft",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.robotmotor.com/zltech-5inch-24v-bldc-hub-motor-with-encoder-for-wheelchair-product/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.0023,
+     "unit": "kg·m²",
+     "basis": "printed as 'Rotor Inertia(kg·m²)' on the maker's English site; outer rotor at the wheel, the page does not say whether the tire is included",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "zltech_zllg50asm200_v2_0_single",
+   "vendor": "ZLTECH",
+   "name": "ZLLG50ASM200 V2.0 (single shaft)",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.robotmotor.com/zltech-5inch-24v-bldc-hub-motor-with-encoder-for-wheelchair-product/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.0023,
+     "unit": "kg·m²",
+     "basis": "printed as 'Rotor Inertia(kg·m²)' on the maker's English site; outer rotor at the wheel, the page does not say whether the tire is included",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd07530_4212_50",
+   "vendor": "Nanotec",
+   "name": "WD07530-4212-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD07530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.43e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 24.3 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd07530_4215_50",
+   "vendor": "Nanotec",
+   "name": "WD07530-4215-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD07530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.36e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 23.6 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd07530_4221_50",
+   "vendor": "Nanotec",
+   "name": "WD07530-4221-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD07530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.3e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 23.0 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd07530_4226_50",
+   "vendor": "Nanotec",
+   "name": "WD07530-4226-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD07530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.28e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 22.8 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd10030_4212_50",
+   "vendor": "Nanotec",
+   "name": "WD10030-4212-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD10030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.65e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 26.5 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd10030_4215_50",
+   "vendor": "Nanotec",
+   "name": "WD10030-4215-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD10030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.49e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 24.9 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd10030_4221_50",
+   "vendor": "Nanotec",
+   "name": "WD10030-4221-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD10030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.38e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 23.8 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd10030_4226_50",
+   "vendor": "Nanotec",
+   "name": "WD10030-4226-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD10030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.33e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 23.3 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd12530_4212_50",
+   "vendor": "Nanotec",
+   "name": "WD12530-4212-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD12530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 3.04e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 30.4 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd12530_4215_50",
+   "vendor": "Nanotec",
+   "name": "WD12530-4215-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD12530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.71e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 27.1 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd12530_4221_50",
+   "vendor": "Nanotec",
+   "name": "WD12530-4221-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD12530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.5e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 25.0 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd12530_4226_50",
+   "vendor": "Nanotec",
+   "name": "WD12530-4226-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD12530-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.41e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 24.1 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd14030_4212_50",
+   "vendor": "Nanotec",
+   "name": "WD14030-4212-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD14030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 3.41e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 34.1 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd14030_4215_50",
+   "vendor": "Nanotec",
+   "name": "WD14030-4215-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD14030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.93e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 29.3 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd14030_4221_50",
+   "vendor": "Nanotec",
+   "name": "WD14030-4221-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD14030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.62e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 26.2 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd14030_4226_50",
+   "vendor": "Nanotec",
+   "name": "WD14030-4226-50",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/wd42/WD14030-42xx-50-E4.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.49e-05,
+     "unit": "kg·m²",
+     "basis": "whole drive seen at the motor shaft, wheel and tire included: printed as 'Inertia (on motor shaft)' 24.9 x 10^-6 kg m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "nanotec_wd20050_5611_90g",
+   "vendor": "Nanotec",
+   "name": "WD20050-5611-90G with DFA90L048017-E",
+   "category": "solid",
+   "KV": 3.844,
+   "Kt_Nm_A": 2.493,
+   "Kt_basis": "dc",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/BLDC/DFA90/DFA90L048017-E.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/WD20050/WD20050-56xx-95G.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "KV": 0,
+    "Kt_Nm_A": 0,
+    "Kt_basis": 0
+   },
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.0005,
+     "unit": "kg·m²",
+     "basis": "motor rotor only, at the motor shaft before the gear, no wheel or tire",
+     "src": 0
+    },
+    {
+     "key": "wheel_and_gear_inertia_motor_side",
+     "value": 0.000106,
+     "unit": "kg·m²",
+     "basis": "wheel with tire and gear, seen at the gear input: printed as 'Inertia' in the wheel drive table; sheet of the 95G version, the present flange of the same 200 mm wheel",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "derived:KV",
+    "kt_at_wheel_from_ratio",
+    "kv_at_wheel_from_ratio"
+   ],
+   "work_notes": "Motor alone: 0.230 N·m/A, 2000 rpm without load at 48 V, times or divided by the 10.84:1 gear, losses ignored. 0.230 x (2000/48) / 9.549 = 1.00, so the constant is per DC (six-step) amp."
+  },
+  {
+   "id": "nanotec_wd20050_5616_90g",
+   "vendor": "Nanotec",
+   "name": "WD20050-5616-90G with DFA90L048017-E",
+   "category": "solid",
+   "KV": 2.686,
+   "Kt_Nm_A": 3.567,
+   "Kt_basis": "dc",
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/BLDC/DFA90/DFA90L048017-E.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/WD20050/WD20050-56xx-95G.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "KV": 0,
+    "Kt_Nm_A": 0,
+    "Kt_basis": 0
+   },
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.0005,
+     "unit": "kg·m²",
+     "basis": "motor rotor only, at the motor shaft before the gear, no wheel or tire",
+     "src": 0
+    },
+    {
+     "key": "wheel_and_gear_inertia_motor_side",
+     "value": 5.6e-05,
+     "unit": "kg·m²",
+     "basis": "wheel with tire and gear, seen at the gear input: printed as 'Inertia' in the wheel drive table; sheet of the 95G version, the present flange of the same 200 mm wheel",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "derived:KV",
+    "kt_at_wheel_from_ratio",
+    "kv_at_wheel_from_ratio"
+   ],
+   "work_notes": "Motor alone: 0.230 N·m/A, 2000 rpm without load at 48 V, times or divided by the 15.51:1 gear, losses ignored. 0.230 x (2000/48) / 9.549 = 1.00, so the constant is per DC (six-step) amp."
+  },
+  {
+   "id": "nanotec_wd14050_5611_60c",
+   "vendor": "Nanotec",
+   "name": "WD14050-5611-60C with APBA60L048030-E",
+   "category": "solid",
+   "KV": 9.417,
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/BLDC_IP/APBA60/APBA60L048030-E.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/WD14050/WD14050-56xx-60C.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   },
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 4.3e-05,
+     "unit": "kg·m²",
+     "basis": "motor rotor only, at the motor shaft before the gear, no wheel or tire",
+     "src": 0
+    },
+    {
+     "key": "wheel_and_gear_inertia_motor_side",
+     "value": 5.8e-05,
+     "unit": "kg·m²",
+     "basis": "wheel with tire and gear, seen at the gear input: printed as 'Inertia' in the wheel drive table",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "derived:KV",
+    "kv_at_wheel_from_ratio"
+   ],
+   "work_notes": "KV: 4900 rpm without load at 48 V on the motor sheet, over the 10.84:1 gear. The printed 0.107 N·m/A times that speed constant gives 1.14, between the DC (1.00) and rms (1.22) reading, so its amp stays open and the torque constant is not used."
+  },
+  {
+   "id": "nanotec_wd16050_5620_23e",
+   "vendor": "Nanotec",
+   "name": "WD16050-5620-23E with PD4-EB59CD-E-65",
+   "category": "solid",
+   "KV": 4.68,
+   "sources": [
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/Plug_Drive/PD4-EB59/PD4-EB59CD-E-65-1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    },
+    {
+     "url": "https://www.nanotec.com/fileadmin/files/Datenblaetter/robotics/wheel-drives/WD16050/WD16050-56xx-23E.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   },
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 1.73e-05,
+     "unit": "kg·m²",
+     "basis": "motor rotor only, at the motor shaft before the gear, no wheel or tire",
+     "src": 0
+    },
+    {
+     "key": "wheel_and_gear_inertia_motor_side",
+     "value": 2.2e-05,
+     "unit": "kg·m²",
+     "basis": "wheel with tire and gear, seen at the gear input: printed as 'Inertia' in the wheel drive table",
+     "src": 1
+    },
+    {
+     "key": "motor_torque_constant",
+     "value": 0.1,
+     "unit": "N·m/A",
+     "basis": "at the motor, before the gear; kind of amp not stated",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "derived:KV",
+    "kv_at_wheel_from_ratio"
+   ],
+   "work_notes": "KV: 4500 rpm without load at 48 V, over the 20.03:1 gear. No winding resistance is printed for this motor with built-in drive."
+  },
+  {
+   "id": "fulling_fl60sv40",
+   "vendor": "Fulling Motor",
+   "name": "FL60SV40 wheel-side servo drive",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/82_321",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 3.9e-05,
+     "unit": "kg·m²",
+     "basis": "rotor only, at the motor shaft before the gear, no wheel or tire: printed as 0.39 kg.cm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "fulling_fl60sv20",
+   "vendor": "Fulling Motor",
+   "name": "FL60SV20 wheel-side servo drive",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/82_321",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 2.9e-05,
+     "unit": "kg·m²",
+     "basis": "rotor only, at the motor shaft before the gear, no wheel or tire: printed as 0.29 kg.cm²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "fulling_fl80sv75_20",
+   "vendor": "Fulling Motor",
+   "name": "FL80SV75 20:1 wheel-side servo drive",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/82_322",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.000156,
+     "unit": "kg·m²",
+     "basis": "rotor only, at the motor shaft before the gear, no wheel or tire: printed as 1.56 kg.cm² (1.685 with brake)",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "fulling_fl80sv75_28",
+   "vendor": "Fulling Motor",
+   "name": "FL80SV75 28:1 wheel-side servo drive",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/82_322",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.000156,
+     "unit": "kg·m²",
+     "basis": "rotor only, at the motor shaft before the gear, no wheel or tire: printed as 1.56 kg.cm² (1.685 with brake)",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "fulling_isvd110rc_500",
+   "vendor": "Fulling Motor",
+   "name": "iSVD110RC-500 (FL110SV) wheel-side servo drive",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/82_323",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.000197,
+     "unit": "kg·m²",
+     "basis": "rotor only, at the motor shaft before the gear, no wheel or tire: printed as 1.97x10^-4 kg.m²",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "fulling_isvd110rc_1000",
+   "vendor": "Fulling Motor",
+   "name": "iSVD110RC-1000 (FL110SV) wheel-side servo drive",
+   "category": "solid",
+   "Kt_Nm_A": 1.86,
+   "Kt_basis": "rms",
+   "sources": [
+    {
+     "url": "https://www.fullingmotor.com/product/82_323",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_Nm_A": 0,
+    "Kt_basis": 0
+   },
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.000334,
+     "unit": "kg·m²",
+     "basis": "rotor only, at the motor shaft before the gear, no wheel or tire: printed as 3.34x10^-4 kg.m²",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "kt_at_wheel_from_ratio"
+   ],
+   "work_notes": "0.124 N·m per A rms at the motor times the 15:1 gear, losses ignored. It agrees with the 7.5 V rms per 1000 rpm on the same table (7.5 x 1.732 x 60 / 6283 = 0.124)."
+  },
+  {
+   "id": "electrocraft_mpw140h_24v",
+   "vendor": "ElectroCraft",
+   "name": "MPW140H-900V24 hub motor",
+   "category": "solid",
+   "Kt_basis": "dc",
+   "sources": [
+    {
+     "url": "https://electrocraft.com/products/wheel-drives/mpw140-h/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0,
+    "mass_kg": 0
+   },
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.00615,
+     "unit": "kg·m²",
+     "basis": "printed as 61500 g-cm² (336 oz-in²); gearless wheel, the page does not say whether the tire is included",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 107,
+     "unit": "V per 1000 rpm",
+     "basis": "as printed; in SI units it equals the printed torque constant",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.26,
+     "unit": "N·m/√W",
+     "basis": "as printed",
+     "src": 0
+    },
+    {
+     "key": "mechanical_time_constant",
+     "value": 3.9,
+     "unit": "ms",
+     "basis": "as printed; equals inertia over the square of the printed motor constant",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "page_opened_2026-12-26: Kt, resistance and voltage on file match the maker's page",
+    "the maker's drive table heads the stall currents 'ARMS'; the torque constant is still read per DC amp, because it equals the printed voltage constant and gives the printed motor constant"
+   ],
+   "work_notes": "Basis: the printed voltage constant in V per rad/s equals the printed torque constant, and the printed motor constant is Kt over the root of the printed resistance, which is the DC (six-step) reading between two terminals.",
+   "mass_kg": 4.5
+  },
+  {
+   "id": "electrocraft_mpw140h_48v",
+   "vendor": "ElectroCraft",
+   "name": "MPW140H-900V48 hub motor",
+   "category": "solid",
+   "Kt_basis": "dc",
+   "sources": [
+    {
+     "url": "https://electrocraft.com/products/wheel-drives/mpw140-h/",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "Kt_basis": 0,
+    "mass_kg": 0
+   },
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.00615,
+     "unit": "kg·m²",
+     "basis": "printed as 61500 g-cm² (336 oz-in²); gearless wheel, the page does not say whether the tire is included",
+     "src": 0
+    },
+    {
+     "key": "back_emf_constant",
+     "value": 213,
+     "unit": "V per 1000 rpm",
+     "basis": "as printed; in SI units it equals the printed torque constant",
+     "src": 0
+    },
+    {
+     "key": "motor_constant_Km",
+     "value": 1.3,
+     "unit": "N·m/√W",
+     "basis": "as printed",
+     "src": 0
+    },
+    {
+     "key": "mechanical_time_constant",
+     "value": 3.9,
+     "unit": "ms",
+     "basis": "as printed; equals inertia over the square of the printed motor constant",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "page_opened_2026-12-26: Kt, resistance and voltage on file match the maker's page",
+    "the maker's drive table heads the stall currents 'ARMS'; the torque constant is still read per DC amp, because it equals the printed voltage constant and gives the printed motor constant"
+   ],
+   "work_notes": "Basis: the printed voltage constant in V per rad/s equals the printed torque constant, and the printed motor constant is Kt over the root of the printed resistance, which is the DC (six-step) reading between two terminals.",
+   "mass_kg": 4.5
+  },
+  {
+   "id": "3x_motion_4_7in_3nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 4.7 inch 3 N·m",
+   "category": "solid",
+   "KV": 22.81,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=898",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   },
+   "flags": [
+    "derived:KV",
+    "back_emf_basis_by_elimination"
+   ],
+   "work_notes": "KV worked out from the published 31 V per 1000 rpm (+-10 %) read as V rms between two phases: 1000 / (constant x 1.414). The page does not say so, but it is the reading that fits all nine wheels best: as peak volts between phases the printed torque per amp would be 1 to 25 % above what the back-EMF allows even per rms amp, and as peak volts per phase five wheels would need more than 24 V for their printed no-load speed, by up to 34 % (read as rms: two wheels, by 10 %, the printed tolerance)."
+  },
+  {
+   "id": "3x_motion_5in_6nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 5 inch 6 N·m",
+   "category": "solid",
+   "KV": 20.5,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=902",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   },
+   "flags": [
+    "derived:KV",
+    "back_emf_basis_by_elimination"
+   ],
+   "work_notes": "KV worked out from the published 34.5 V per 1000 rpm (+-10 %) read as V rms between two phases: 1000 / (constant x 1.414). The page does not say so, but it is the reading that fits all nine wheels best: as peak volts between phases the printed torque per amp would be 1 to 25 % above what the back-EMF allows even per rms amp, and as peak volts per phase five wheels would need more than 24 V for their printed no-load speed, by up to 34 % (read as rms: two wheels, by 10 %, the printed tolerance)."
+  },
+  {
+   "id": "3x_motion_5_5in_3nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 5.5 inch 3 N·m",
+   "category": "solid",
+   "KV": 22.81,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=899",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   },
+   "flags": [
+    "derived:KV",
+    "back_emf_basis_by_elimination"
+   ],
+   "work_notes": "KV worked out from the published 31 V per 1000 rpm (+-10 %) read as V rms between two phases: 1000 / (constant x 1.414). The page does not say so, but it is the reading that fits all nine wheels best: as peak volts between phases the printed torque per amp would be 1 to 25 % above what the back-EMF allows even per rms amp, and as peak volts per phase five wheels would need more than 24 V for their printed no-load speed, by up to 34 % (read as rms: two wheels, by 10 %, the printed tolerance)."
+  },
+  {
+   "id": "3x_motion_5_5in_4_5nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 5.5 inch 4.5 N·m",
+   "category": "solid",
+   "KV": 20.5,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=900",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   },
+   "flags": [
+    "derived:KV",
+    "back_emf_basis_by_elimination"
+   ],
+   "work_notes": "KV worked out from the published 34.5 V per 1000 rpm (+-10 %) read as V rms between two phases: 1000 / (constant x 1.414). The page does not say so, but it is the reading that fits all nine wheels best: as peak volts between phases the printed torque per amp would be 1 to 25 % above what the back-EMF allows even per rms amp, and as peak volts per phase five wheels would need more than 24 V for their printed no-load speed, by up to 34 % (read as rms: two wheels, by 10 %, the printed tolerance)."
+  },
+  {
+   "id": "3x_motion_5_5in_8nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 5.5 inch 8 N·m",
+   "category": "solid",
+   "KV": 14.58,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=901",
+     "kind": "product",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   },
+   "flags": [
+    "derived:KV",
+    "back_emf_basis_by_elimination"
+   ],
+   "work_notes": "KV worked out from the published 48.5 V per 1000 rpm (+-10 %) read as V rms between two phases: 1000 / (constant x 1.414). The page does not say so, but it is the reading that fits all nine wheels best: as peak volts between phases the printed torque per amp would be 1 to 25 % above what the back-EMF allows even per rms amp, and as peak volts per phase five wheels would need more than 24 V for their printed no-load speed, by up to 34 % (read as rms: two wheels, by 10 %, the printed tolerance)."
+  },
+  {
+   "id": "3x_motion_6_5in_11nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 6.5 inch 11 N·m",
+   "category": "solid",
+   "KV": 10.71,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=905",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   },
+   "flags": [
+    "derived:KV",
+    "back_emf_basis_by_elimination"
+   ],
+   "work_notes": "KV worked out from the published 66 V per 1000 rpm (+-10 %) read as V rms between two phases: 1000 / (constant x 1.414). The page does not say so, but it is the reading that fits all nine wheels best: as peak volts between phases the printed torque per amp would be 1 to 25 % above what the back-EMF allows even per rms amp, and as peak volts per phase five wheels would need more than 24 V for their printed no-load speed, by up to 34 % (read as rms: two wheels, by 10 %, the printed tolerance)."
+  },
+  {
+   "id": "3x_motion_6_5in_5nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 6.5 inch 5 N·m",
+   "category": "solid",
+   "KV": 12.41,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=903",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   },
+   "flags": [
+    "derived:KV",
+    "back_emf_basis_by_elimination"
+   ],
+   "work_notes": "KV worked out from the published 57 V per 1000 rpm (+-10 %) read as V rms between two phases: 1000 / (constant x 1.414). The page does not say so, but it is the reading that fits all nine wheels best: as peak volts between phases the printed torque per amp would be 1 to 25 % above what the back-EMF allows even per rms amp, and as peak volts per phase five wheels would need more than 24 V for their printed no-load speed, by up to 34 % (read as rms: two wheels, by 10 %, the printed tolerance)."
+  },
+  {
+   "id": "3x_motion_6_5in_8nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 6.5 inch 8 N·m",
+   "category": "solid",
+   "KV": 12.41,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=904",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   },
+   "flags": [
+    "derived:KV",
+    "back_emf_basis_by_elimination"
+   ],
+   "work_notes": "KV worked out from the published 57 V per 1000 rpm (+-10 %) read as V rms between two phases: 1000 / (constant x 1.414). The page does not say so, but it is the reading that fits all nine wheels best: as peak volts between phases the printed torque per amp would be 1 to 25 % above what the back-EMF allows even per rms amp, and as peak volts per phase five wheels would need more than 24 V for their printed no-load speed, by up to 34 % (read as rms: two wheels, by 10 %, the printed tolerance)."
+  },
+  {
+   "id": "3x_motion_8in_25nm",
+   "vendor": "3X Motion",
+   "name": "Servo Hub Motor 8 inch 25 N·m",
+   "category": "solid",
+   "KV": 8.62,
+   "sources": [
+    {
+     "url": "https://3xmotion.com/product/showproduct.php?lang=en&id=906",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   },
+   "flags": [
+    "derived:KV",
+    "back_emf_basis_by_elimination"
+   ],
+   "work_notes": "KV worked out from the published 82 V per 1000 rpm (+-10 %) read as V rms between two phases: 1000 / (constant x 1.414). The page does not say so, but it is the reading that fits all nine wheels best: as peak volts between phases the printed torque per amp would be 1 to 25 % above what the back-EMF allows even per rms amp, and as peak volts per phase five wheels would need more than 24 V for their printed no-load speed, by up to 34 % (read as rms: two wheels, by 10 %, the printed tolerance)."
+  },
+  {
+   "id": "damiao_dm_h6215",
+   "vendor": "Damiao",
+   "name": "DM-H6215",
+   "category": "unknown",
+   "KV": 17.9,
+   "Kt_Nm_A": 0.462,
+   "Kt_basis": "peak",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/dmBots/dmBot/HEAD/2026-Damiao%20Technology-%20Selection%20Guide-2026-10-28.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {
+    "KV": 0,
+    "Kt_Nm_A": 0,
+    "Kt_basis": 0
+   },
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.00018,
+     "unit": "kg·m²",
+     "basis": "printed as 'Rotor Inertia' 1.80E-04 kg·m²; the motor is sold without a wheel or tire",
+     "src": 0
+    },
+    {
+     "key": "flux_linkage",
+     "value": 0.022,
+     "unit": "Wb",
+     "basis": "as printed, 14 pole pairs",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "kt_basis_from_flux: 1.5 x 14 pole pairs x 0.022 Wb = 0.462, so the constant is per A peak"
+   ],
+   "work_notes": "Printed speed constant 17.90; the 320 rpm no-load speed on the same table is lower than it allows at 24 V (430 rpm), so 320 is a drive limit."
+  },
+  {
+   "id": "ketterer_i_wheel_3213_1xxx",
+   "vendor": "Ketterer",
+   "name": "i-Wheel 3213.00-1XXX",
+   "category": "solid",
+   "KV": 20.31,
+   "sources": [
+    {
+     "url": "https://www.ketterer.de/media/bldc-radnabenmotoren-fahrerlose-transportfahrzeuge-broschuere.pdf",
+     "kind": "catalog",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "KV": 0
+   },
+   "flags": [
+    "derived:KV"
+   ],
+   "work_notes": "975 rpm without load at 48 V, both already on file from this brochure (the site refused us on 2026-12-26). The two larger wheels of the series print exactly no-load speed over 48 V as their speed constant. 0.6 N·m/A times 20.3 over 9.549 is 1.28, close to the rms reading (1.22). The printed 11 rpm/V fits neither."
+  },
+  {
+   "id": "hoverboard_6_5in_odrive_test",
+   "vendor": "Generic hoverboard",
+   "name": "6.5 inch wheel motor (ODrive teardown)",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://discourse.odriverobotics.com/t/project-hoverarm/441",
+     "kind": "review",
+     "accessed": "2026-12-26"
+    }
+   ],
+   "field_src": {},
+   "specs_extra": [
+    {
+     "key": "rotor_inertia",
+     "value": 0.00701,
+     "unit": "kg·m²",
+     "basis": "ODrive's teardown: 1516 g rotor weighed with its cover, rim and tire, times the square of the 68 mm mean radius the tester marked on a drawing; worked out, not measured by spinning",
+     "src": 0
+    }
+   ]
+  },
+  {
+   "id": "ozo_160mm_kv75",
+   "vendor": "OZO",
+   "name": "Industrial wheel motor 160 mm",
+   "category": "solid",
+   "sources": [
+    {
+     "url": "https://ozo-electric.com/en/brushless-electric-motors/440864-electric-industrial-motor-wheel-160mm-for-trolley-pusher-puller-medical-bed.html",
+     "kind": "product",
+     "accessed": "2026-12-24"
+    }
+   ],
+   "field_src": {},
+   "flags": [
+    "doubt:R_ll_mohm",
+    "winding_mismatch: the 2 ohm on the product page belongs to the slower 4.17 rpm/V winding, the speed constant to the faster one of the test, so no motor constant is worked out"
+   ]
+  }
+ ],
+ "corrections": [
+  "ElectroCraft MPW140H (2): mass 4.5 kg added from the maker's page; the flag that said a mass was already on file was wrong. Note added that the drive table heads its currents ARMS"
+ ]
+}

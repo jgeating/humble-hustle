@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flying Machine Library</title>
+<link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="mobile.css">
+<!-- Made from common/template. Only the CFG below is this library's own: fields, presets, colours, card, detail. -->
+<div class="app">
+<header><h1>Flying Machine <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Plot</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
+<div class="card" id="side"><h2>Tap or click a point</h2><p class="legend">Every value cites its source.</p></div></main>
+<div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
+</div><div id="tip" hidden></div>
+<script>
+"use strict";
+const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NICE = (k) => { const t = String(k ?? "unknown").replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+const n = (v, u = "") => v == null ? "–" : (+(+v).toPrecision(3)).toLocaleString("en-US", { maximumSignificantDigits: 6 }) + (u ? " " + u : "");
+const D = (k) => (r) => r.derived && r.derived[k];
+let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
+const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
+// short names: they must fit the filter pane
+const KIND = { multirotor: "Multirotor", jet_suit: "Jet suit", hang_glider: "Hang glider", powered_hang_glider: "Powered hang glider", paraglider: "Paraglider", paramotor: "Paramotor", ultralight: "Ultralight",
+  gyroplane: "Gyroplane", human_powered: "Human powered", ornithopter: "Ornithopter, piloted", orni_uav: "Ornithopter, no pilot", other: "Other" };
+const KC = { multirotor: "#3b7be0", jet_suit: "#d0453a", hang_glider: "#14a596", powered_hang_glider: "#0e7c74", paraglider: "#c9a227", paramotor: "#e08a3b", ultralight: "#a35bd6",
+  gyroplane: "#8d6e4a", human_powered: "#5b8a3c", ornithopter: "#db3f86", orni_uav: "#e59bbf", other: "#9aa4a0" };
+const SIZE = { manned: "Carries a person", large_uav: "2 m and larger", bird: "0.5 to 2 m", small: "0.1 to 0.5 m", insect: "Under 0.1 m" };
+const FL = { sustained: "Flew", assisted: "Flew with help", hop: "Short hops", claimed: "Claimed only", not_flown: "Did not fly", unknown: "Not known" };
+const DR = { none: "no engine", jet: "jet", human: "human power", engine: "engine", electric: "electric", rubber: "rubber band", pneumatic: "compressed air", other: "other drive" };
+const ST = { one_off: "One of a kind", for_sale: "For sale", open_design: "Build it yourself", discontinued: "No longer sold", research: "Research machine", in_development: "Being built", unknown: "" };
+const kind = (r) => KIND[r.kind === "ornithopter" && r.category !== "manned" ? "orni_uav" : r.kind] || KIND.other, allUp = (r) => r.mass_kg ?? r.max_takeoff_kg, fl = (r) => FL[r.flight] || FL.unknown;
+const span = (r) => r.span_mm == null ? null : r.span_mm >= 1000 ? n(r.span_mm / 1000, "m") + (WIDE.has(r.kind) ? " wide" : " span") : n(r.span_mm, "mm") + (WIDE.has(r.kind) ? " wide" : " span");
+const mass = (r) => { const m = allUp(r); return m == null ? (r.empty_mass_kg != null ? n(r.empty_mass_kg, "kg") + " empty" : null) : kg(m); };
+const kg = (m) => m == null ? null : m >= 1 ? n(m, "kg") : m >= 0.001 ? n(m * 1000, "g") : n(m * 1e6, "mg");
+const dist = (m) => m == null ? null : m >= 1000 ? n(m / 1000, "km") : n(m, "m");
+const WIDE = new Set(["multirotor", "jet_suit"]);
+const time = (s) => s == null ? null : s >= 5400 ? n(s / 3600, "h") : s >= 120 ? n(s / 60, "min") : n(s, "s");
+const j = (a) => a.filter(Boolean).join(" · ");
+window.CFG = {
+  data: "flying.json", rows: "flying",
+  stamp: (m) => `${m.n} machines · ${m.n_vendors} builders · built ${m.built}`,
+  fields: {
+    span_mm: ["Wingspan or width", "m", (r) => r.span_mm == null ? null : r.span_mm / 1000], mass_kg: ["Flying mass", "kg", allUp], flap_hz: ["Flapping rate", "Hz", (r) => r.flap_hz],
+    power_W: ["Power", "W", (r) => r.power_W], speed_mps: ["Cruise speed", "m/s", (r) => r.speed_mps], speed_max_mps: ["Top speed", "m/s", (r) => r.speed_max_mps], stall_mps: ["Stall speed", "m/s", (r) => r.stall_mps],
+    glide_ratio: ["Glide ratio", "", (r) => r.glide_ratio], sink_mps: ["Sink rate", "m/s", (r) => r.sink_mps], range_m: ["Range", "km", (r) => r.range_m == null ? null : r.range_m / 1000], thrust_N: ["Thrust", "N", (r) => r.thrust_N],
+    battery_Wh: ["Battery", "Wh", (r) => r.battery_Wh], n_rotors: ["Rotors", "", (r) => r.n_rotors], disk_loading_Nm2: ["Rotor disk loading", "N/m²", D("disk_loading_Nm2")], endurance_s: ["Time in the air", "min", (r) => r.endurance_s == null ? null : r.endurance_s / 60],
+    distance_m: ["Longest flight", "km", (r) => r.distance_m == null ? null : r.distance_m / 1000], wing_area_m2: ["Wing area", "m²", (r) => r.wing_area_m2], flap_angle_deg: ["Flapping angle", "°", (r) => r.flap_angle_deg],
+    length_mm: ["Length", "mm", (r) => r.length_mm], n_wings: ["Wings", "", (r) => r.n_wings], empty_mass_kg: ["Empty mass", "kg", (r) => r.empty_mass_kg], payload_kg: ["Heaviest pilot or payload", "kg", (r) => r.payload_kg],
+    max_takeoff_kg: ["Heaviest take-off mass", "kg", (r) => r.max_takeoff_kg], height_mm: ["Height", "mm", (r) => r.height_mm], rotor_diameter_mm: ["Rotor diameter", "mm", (r) => r.rotor_diameter_mm], fuel_l: ["Fuel", "L", (r) => r.fuel_l],
+    year: ["Year", "", (r) => r.year, "plain"], price_usd: ["Price", "USD", (r) => r.price_usd],
+    wing_loading_Nm2: ["Wing loading", "N/m²", D("wing_loading_Nm2")], aspect_ratio: ["Aspect ratio", "", D("aspect_ratio")], power_per_kg: ["Power / mass", "W/kg", D("power_per_kg")],
+    strouhal: ["Strouhal number", "", D("strouhal")], n_fields: ["Numbers on file", "", D("n_fields")] },
+  presets: [["Empty mass vs width", "span_mm", "empty_mass_kg", true, true], ["Price vs empty mass", "empty_mass_kg", "price_usd", true, true], ["Top speed vs empty mass", "empty_mass_kg", "speed_max_mps", true, true], ["Time in the air vs power", "power_W", "endurance_s", true, true],
+            ["Flying mass vs width", "span_mm", "mass_kg", true, true], ["Flapping rate vs span", "span_mm", "flap_hz", true, true], ["Power vs mass", "mass_kg", "power_W", true, true],
+            ["Speed vs mass", "mass_kg", "speed_mps", true, true], ["Wingspan by year", "year", "span_mm", false, true]],
+  picks: true,
+  // ornithopters without a pilot stay in the data, hidden until ticked (owner, 2026-12-22)
+  group: { label: "Kind", off: [KIND.orni_uav], order: Object.values(KIND), get: kind, colors: Object.fromEntries(Object.entries(KC).map(([k, c]) => [KIND[k], c])) },
+  facet: { label: "Did it fly?", order: Object.values(FL), get: fl },
+  colorBy: [{ label: "Size", get: (r) => SIZE[r.category] }, { label: "Drive", get: (r) => NICE(DR[r.drive] || "other drive") }, { label: "Country", get: (r) => r.country || "unknown" }],
+  noun: "machines",
+  // no longer sold comes first: an old price remark must never look like a way to buy
+  buy: (r) => ({ price: r.price_usd, route: r.status === "discontinued" ? "discontinued" : { card: "card", rfq: "quote", distributor: "distributor", diy: "bom" }[r.price_route] || (/\((19|20)\d\d\)|new price in/i.test(r.price_route || "") ? "none"
+                   : /^dealer/i.test(r.price_route || "") ? "distributor" : /^direct|^maker price|^reservation|^factory-built|^kit;/i.test(r.price_route || "") ? "direct" : r.status === "open_design" ? "bom" : "none"),
+                 url: ((r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),
+  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(kind(r))}</div>`}<b>${E(r.name)}</b><span>${E(j([r.vendor, r.year])) }</span><span>${j([span(r), mass(r)]) || (r.power_W != null ? n(r.power_W / 1000, "kW") : "no figures yet")}</span><span>${E(j([fl(r), r.price_usd != null && "$" + n(r.price_usd)]))}</span>`,
+  gallery: { first: false, noun: "machines", famNoun: "families", wait: () => TH, none: "No picture yet",
+             pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
+             title: (r) => E(r.name),
+             lines: (r) => [E(j([r.vendor, r.year])), j([span(r), mass(r)]), E(j([fl(r), DR[r.drive]])), r.price_usd != null ? "$" + n(r.price_usd) : ""].filter(Boolean),
+             famLines: (g) => [`${g.length} model${g.length > 1 ? "s" : ""}`],
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${kind(r)} ${DR[r.drive] || ""} ${r.year || ""}`,
+             sort: (a, b) => (b.span_mm || 0) - (a.span_mm || 0) },
+  family: (r) => `${r.vendor} ${r.family || r.name}`,
+  hollow: (r) => r.tier !== "T4",
+  legend: "Filled = two websites agree · hollow = one source.",
+  tip: (r) => `<b>${E(r.name)}</b><br>${E(j([r.vendor, r.year]))}<br>${j([span(r), mass(r), r.flap_hz != null && n(r.flap_hz, "Hz"), E(fl(r))])}`,
+  detail: (r) => {
+    const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).filter(([k]) => r[k] != null).map(([k, i]) => `<tr><td>${E(k === "price_orig" ? "Price as printed" : (CFG.fields[k] || [])[0] || NICE(k))}</td><td>${k === "year" ? r[k] : k === "price_orig" ? E(n(r[k], r.price_currency_orig || "")) : /^(empty_)?mass_kg$/.test(k) ? kg(r[k]) : k === "endurance_s" ? time(r[k]) : k === "distance_m" || k === "range_m" ? dist(r[k]) : typeof r[k] === "number" ? n(CFG.fields[k] ? CFG.fields[k][2](r) : r[k], (CFG.fields[k] || [])[1]) : E(String(r[k]))}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    const x = r.derived || {}, text = [["Price", r.price_usd != null && "$" + n(r.price_usd) + (r.price_date ? " (" + r.price_date + ")" : "")], ["About the price", r.price_usd != null && !["card", "rfq", "distributor", "diy"].includes(r.price_route) && r.price_route], ["Heaviest pilot", r.payload_kg != null && n(r.payload_kg, "kg")], ["Licence", r.licence], ["Launch", r.launch], ["Time in the air", time(r.endurance_s)], ["Drive", NICE(DR[r.drive])], ["Mechanism", r.mechanism], ["Wing", r.wing], ["Control", r.control],
+      ["Wing loading", x.wing_loading_Nm2 != null && n(x.wing_loading_Nm2, "N/m²")], ["Power / mass", x.power_per_kg != null && n(x.power_per_kg, "W/kg")], ["Strouhal number", x.strouhal != null && n(x.strouhal) + " (birds cruise at about 0.2 to 0.4)"]].filter(([, v]) => v)
+      .map(([k, v]) => `<tr><td>${k}</td><td>${E(v)}</td></tr>`).join("");
+    const vids = [].concat(r.videos || []).filter((v) => /^https?:/.test(v)).map((v, i, a) => `<a href="${E(v)}" target="_blank">Watch it fly${a.length > 1 ? " " + (i + 1) : ""}</a>`).join(" · ");
+    return `<h2>${E(r.name)}</h2><p>${E(j([r.vendor, r.country, r.year]))}<br>${E(j([kind(r), fl(r), ST[r.status]]))}</p>${vids ? `<p>${vids}</p>` : ""}
+      ${r.notes ? `<p>${E(r.notes)}</p>` : ""}
+      ${text ? `<table>${text}</table>` : ""}
+      <details open><summary>Each value and its source</summary><table>${basis}</table></details>
+      ${doubtsHTML(r)}`;
+  },
+  table: ["year", "span_mm", "empty_mass_kg", "mass_kg", "power_W", "speed_max_mps", "endurance_s", "glide_ratio", "price_usd"],
+};
+</script>
+<script src="linked.js"></script>
+<script src="role.js"></script>
+<script src="share.js"></script>
+<script src="glossary.js"></script>
+<script src="varpick.js"></script>
+<script src="select.js"></script>
+<script src="limits.js"></script>
+<script src="scatter.js"></script>
+<script src="gallery.js"></script>
+<script src="mobile.js"></script>

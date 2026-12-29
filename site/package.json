@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/copy-libraries.mjs",
+    "build": "python3 ../libraries/common/open_data.py --out public/data --root public && astro build && node scripts/copy-libraries.mjs",
     "preview": "astro preview",
     "new": "node scripts/new-post.mjs",
     "qa": "node qa/gate.mjs",

@@ -24,7 +24,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from common import levels, spare, groups  # noqa: E402
+from common import levels, metrics, spare, groups  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]          # libraries/
 OUT = ROOT / "dashboard"
@@ -56,7 +56,19 @@ LIBS = [
     {"id": "printers", "title": "3D printers", "what": "filament, resin, powder and metal machines, the best known first", "focus": True,
      "data": "printers/data/printers.json", "rows": "printers", "maker": "vendor",
      "page": "printers/explorer/", "explorer": "printers/explorer", "vendor_cats": []},
-    {"id": "tires", "title": "Scooter tires", "what": "tubeless and tubed air tires up to 10 inch, the fast ones first", "focus": True,
+    {"id": "hub_motors", "title": "Hub motors", "what": "motors inside the wheel, air tires up to 10 inch first", "focus": True,
+     "data": "hub_motors/data/hub_motors.json", "rows": "hub_motors", "maker": "vendor",
+     "page": "hub_motors/explorer/", "explorer": "hub_motors/explorer", "vendor_cats": []},
+    {"id": "controllers", "title": "Motor controllers", "what": "drives for robot joints, wheels and hands", "focus": True,
+     "data": "controllers/data/controllers.json", "rows": "controllers", "maker": "vendor",
+     "page": "controllers/explorer/", "explorer": "controllers/explorer", "vendor_cats": []},
+    {"id": "flying", "title": "Flying machines", "what": "light machines that carry one person, and ornithopters of all sizes", "focus": False,
+     "data": "flying/data/flying.json", "rows": "flying", "maker": "vendor",
+     "page": "flying/explorer/", "explorer": "flying/explorer", "vendor_cats": []},
+    {"id": "gears", "title": "Gears", "what": "bare gears and gearsets: miter, bevel, differential, planetary, spur", "focus": True,
+     "data": "gears/data/gears.json", "rows": "gears", "maker": "vendor",
+     "page": "gears/explorer/", "explorer": "gears/explorer", "vendor_cats": []},
+    {"id": "tires", "title": "Scooter tires", "what": "tires up to 10 inch: tubeless and tubed first, solid last", "focus": True,
      "data": "tires/data/tires.json", "rows": "tires", "maker": "vendor",
      "page": "tires/explorer/", "explorer": "tires/explorer", "vendor_cats": []},
     {"id": "encoders", "title": "Encoders", "what": "position sensors for motors, joints and linear axes", "focus": True,
@@ -130,12 +142,15 @@ def library(cfg: dict) -> dict:
         rows, meta = d, {"built": am.get("built"), "drops": [{"drop": "motor base", "path": "actuators/drops/motors.json",
                                                               "n": am.get("n_motors"), "date": None}]}
     else:
-        rows, meta = d[cfg["rows"]], d.get("meta", {})
+        rows, meta, am = d[cfg["rows"]], d.get("meta", {}), {}
     n = len(rows)
     th = levels.thumbs_of(str(ROOT / cfg["explorer"]))
     rev = levels.reviewed_ids(str(lib_dir / "reviews"))
     lv = [levels.level(lib, r, th) for r in rows]
     chk = [levels.checked(r, rev) for r in rows]
+    if cfg["rows"] is None:   # motors: the page's own "Checked" step, written by the actuator build
+        det = [r for f in sorted((ROOT / "explorer/motors_detail").glob("*.json")) for r in json.loads(f.read_text())["recs"]]
+        chk = [any(s["k"] == "checked" and s["state"] == "done" for s in r.get("progress") or []) for r in det]
     L = levels.LEVELS[lib]
     pct = lambda k: round(100 * k / n, 1) if n else 0.0  # noqa: E731
 
@@ -172,6 +187,9 @@ def library(cfg: dict) -> dict:
                "records": s.get("records", 0)} for s in meta.get("coverage", {}).get("spaces", [])]
     searchable = [s for s in spaces if s["status"] != "unsearchable"]
     missing = collections.Counter(m for r, l in zip(rows, lv) if l < 2 for m in levels.missing(lib, r, th))
+    pictured = sum(r.get("id") in th for r in rows)  # the index can hold other ids (motors, merged records)
+    if "image" in missing:  # say the same as the pictured count: every record the page shows without a picture
+        missing["image"] = n - pictured
 
     return {
         "id": lib, "title": cfg["title"], "what": cfg["what"], "page": cfg["page"], "focus": cfg["focus"],
@@ -179,8 +197,10 @@ def library(cfg: dict) -> dict:
         "levels": [lv.count(0), lv.count(1), lv.count(2)], "plottable": n - lv.count(0),
         "checked": sum(chk), "checked_pct": pct(sum(chk)),
         "l1_fields": fill(L["L1"]), "l2_fields": fill(L["L2"]),
+        "priced": sum(bool(levels.has_price(lib, r)) for r in rows),
         "price_pct": pct(sum(levels.has_price(lib, r) for r in rows)),
-        "missing": missing.most_common(6),
+        "missing": missing.most_common(6), "pictured": pictured,
+        "metrics": (m := metrics.metrics(lib, rows, th)) and m + [["checked", sum(chk)]], "km_methods": meta.get("km_methods") if lib == "actuators" else am.get("km_methods_motors") if lib == "motors" else None,
         "flagged": flagged, "flags": dict(flags),
         "drops": len(meta.get("drops", [])), "by_agent": dict(by_agent), "open_leads": open_leads,
         "timeline": {k: dict(v) for k, v in sorted(timeline.items())},

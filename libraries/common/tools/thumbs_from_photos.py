@@ -40,7 +40,7 @@ THUMBS = {"actuators": "explorer/thumbs.json", "arms": "arms/explorer/thumbs.jso
           "gearboxes": "gearboxes/explorer/thumbs.json",
           "linear_transmissions": "linear_transmissions/explorer/thumbs.json",
           "robots": "robots/explorer/thumbs.json", "grippers": "grippers/explorer/thumbs.json", "collectors": "collectors/explorer/thumbs.json",
-          "encoders": "encoders/explorer/thumbs.json", "tires": "tires/explorer/thumbs.json", "printers": "printers/explorer/thumbs.json"}
+          "encoders": "encoders/explorer/thumbs.json", "hub_motors": "hub_motors/explorer/thumbs.json", "controllers": "controllers/explorer/thumbs.json", "tires": "tires/explorer/thumbs.json", "flying": "flying/explorer/thumbs.json", "gears": "gears/explorer/thumbs.json", "printers": "printers/explorer/thumbs.json"}
 
 
 def main():
@@ -51,6 +51,19 @@ def main():
     tp = os.path.join(LIBS, THUMBS[a.lib])
     t = json.load(open(tp, encoding="utf-8")) if os.path.exists(tp) else {"by_id": {}, "img": {}, "src": {}}
     before, n = os.path.getsize(tp) if os.path.exists(tp) else 0, 0
+    rf = os.path.join(LIBS, a.lib, "image_rejects.txt")
+    if os.path.exists(rf):   # a picture refused by eye leaves the cards too (2026-12-25)
+        bad = {x.strip() for x in open(rf, encoding="utf-8") if x.strip() and not x.startswith("#")}
+        gone = {k for k, u in (t.get("src") or {}).items() if u in bad}
+        src = t.get("src") or {}
+        t["by_id"] = {i: k for i, k in t["by_id"].items() if k not in gone and f"{i} {src.get(k)}" not in bad}
+        left = set(t["by_id"].values())      # a picture no card uses any more goes too
+        gone |= {k for k in src if k not in left and any(b.endswith(" " + src[k]) for b in bad)}
+        for k in gone:
+            (t.get("img") or {}).pop(k, None)
+            t["src"].pop(k, None)
+        if gone:
+            print(f"{a.lib}: {len(gone)} refused thumbnails taken out")
     for rid, lst in sorted(ph.items()):
         first = next((p for p in lst if p.get("src")), None)
         if rid in t["by_id"] or not first:

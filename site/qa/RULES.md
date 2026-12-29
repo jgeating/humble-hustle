@@ -5,7 +5,7 @@ reader sees: the frame, navigation, names, colours, type and the parts pages are
 agent** (a library, PCBA or CAD session) owns what is true: the data, its sources, and which views a
 page needs. Page agents do not ship their own navigation, palette or typeface.
 
-`npm run build && npm run qa` opens every page in a real browser and checks the rules below. A release
+`npm run build && npm run qa` opens every page, and every tab of a project, in a real browser and checks the rules below. A release
 and the deploy both run it: a new violation stops them and the live site stays as it was.
 
 | Rule | What the gate checks |
@@ -15,15 +15,15 @@ and the deploy both run it: a new violation stops them and the live site stays a
 | **title** | An embedded page shows one name, exactly the `heading` given in `site/src/nav.ts` (its `<h1>`, or the element marked `data-hb-title` on a page with article headings). |
 | **style** | Same background as the site in light and dark, same typeface (the system font stack). |
 | **theme** | The page follows the site's light/dark switch (`<html data-theme>`). |
-| **outside** | Nothing loads from another host: no font or script CDNs. The site's own services may receive data (comments, and `traffic.js` counting views at traffic.humblehustle.dev, which runs only on humblehustle.dev); nothing else is sent anywhere. |
+| **outside** | Nothing loads from another host: no font or script CDNs. The one exception is our own photo address, photos.humblehustle.dev. The site's own services may receive data (comments, and `traffic.js` counting views at traffic.humblehustle.dev, which runs only on humblehustle.dev); nothing else is sent anywhere. |
 | **private-link** | No links to claude.ai, the lab, localhost or a path on someone's computer. |
-| **budget** | Before the page is usable: at most 1,500 kB downloaded (text counted compressed, as the host sends it) and at most 8,000 kB of JSON to parse. The list file carries only what the chart, table and filters use; sources, notes, lineage and other per-record detail go in shards fetched when a record is opened. Pictures are never packed into the main data: `thumbs.json` is unpacked into image files by the site build. |
+| **budget** | Before the page is usable: at most 1,500 kB downloaded (text counted compressed, as the host sends it), lazy pictures within 3,000 px below the screen included, as GitHub's Chrome fetches them, and at most 8,000 kB of JSON to parse. The list file carries only what the chart, table and filters use; sources, notes, lineage and other per-record detail go in shards fetched when a record is opened. Pictures are never packed into the main data: `thumbs.json` is unpacked into image files by the site build. The whole site stays under 900 MB (GitHub Pages stops at 1 GB); the build measures it and stops above that. |
 | **load** | The "Loading…" veil clears within 15 s. |
 | **errors / requests** | No script errors, no failed requests. |
 | **links** | A `#hash` in the address bar opens that part of an embedded page, moving inside the page updates the address bar, and Back steps through the views. The shell does this for any page that routes on `location.hash`. |
 | **reset** | Every embedded page shows one small "Reset view" button in its `<header>`, which returns filters, sort, tab and layout to how the page first opened. The site adds it; do not build one. Keep remembered view settings under a storage key containing `-ui`, and nothing else there: stars and checklists must survive a reset. |
 | **sidebar** | Folded to icons, the sidebar opens over the page while the pointer is on it, without moving the page. |
-| **overflow** | Nothing wider than the screen, at 1280 and 2560 px. Desktop first: phones are a bonus view and do not hold a release (owner, 2026-12-22). |
+| **overflow** | Nothing wider than the screen, at 1280 and 2560 px. Desktop first: phones are a bonus view and do not hold a release (owner, 2026-12-22). Checked a second time with wider letters, because GitHub's machines draw text wider than a Mac. |
 | **a11y** | `lang` on `<html>`, alt text on images, a name on every button. |
 
 `baseline.json` lists violations that existed when a rule was added. They are reported, not failing,

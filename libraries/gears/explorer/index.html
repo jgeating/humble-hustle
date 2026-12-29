@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humble Hustle Gear Library</title>
+<meta name="claude:search" content="An interactive explorer of 3,505 bare gears and gear sets without a housing: miter, bevel, differential, planetary, spur, helical and internal gears by strength, size, weight and price, with a gallery, a table and the source of every value.">
+<link rel="stylesheet" href="scatter.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="mobile.css">
+<!-- Made from common/template. Only the CFG below is this library's own: fields, presets, colours, card, detail. -->
+<div class="app">
+<header><h1>Gear <span>Library</span></h1><nav id="tabs"><a href="#chart" data-t="chart">Plot</a><a href="#table" data-t="table">Table</a><a href="#sources" data-t="sources">Sources</a></nav><span id="stamp"></span></header>
+<main id="v-chart"><div class="card" id="rail"></div><div class="card plot"><div><canvas id="cv"></canvas></div><span id="count"></span></div>
+<div class="card" id="side"><h2>Click a point</h2><p class="legend">Every value cites its source.</p></div></main>
+<div class="card" id="v-table" hidden></div><div class="card" id="v-sources" hidden></div>
+</div><div id="tip" hidden></div>
+<script>
+"use strict";
+const E = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const NICE = (k) => { const t = String(k ?? "unknown").replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+const n = (v, u = "") => v == null ? "–" : (Math.abs(v) >= 1000 ? Math.round(v) : +(+v).toPrecision(3)).toLocaleString("en-US", { maximumFractionDigits: 12 }) + (u ? " " + u : "");
+const D = (k) => (r) => r.derived && r.derived[k];
+// pictures: local thumbnails (thumbs.json {by_id, img, src}); full-size photos in each record (r.photos)
+let TH = null; fetch("thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => (TH = t)).catch(() => {});
+const TIMG = (r) => (TH && TH.by_id[r.id] != null ? TH.img[TH.by_id[r.id]] : null);
+// short names: they must fit the filter pane
+const KIND = { miter: "Miter, 1:1", bevel: "Bevel", differential: "Differential kit", planetary: "Planetary set", spur: "Spur", helical: "Helical", internal: "Ring gear", unknown: "Not stated" };
+const KC = { miter: "#14a596", bevel: "#3b7be0", differential: "#db3f86", planetary: "#a35bd6", spur: "#e08a3b", helical: "#c9a227", internal: "#8d6e4a", unknown: "#9aa4a0" };
+const MAT = { case_hardened: "Case hardened", alloy_tempered: "Tempered alloy", teeth_hardened: "Hardened teeth", soft_steel: "Soft steel", stainless: "Stainless", sintered: "Sintered", cast_iron: "Cast iron", brass: "Brass", aluminium: "Aluminium", plastic: "Plastic", unknown: "Not stated" };
+const kind = (r) => KIND[r.category] || "Not stated", mat = (r) => MAT[r.material_class] || "Not stated", j = (a) => a.filter(Boolean).join(" · ");
+const both = (v, m) => m.toLowerCase().startsWith(v.toLowerCase()) ? m : v + " " + m, who = (r) => both(r.vendor, r.name);
+const teeth = (r) => r.teeth == null ? null : r.teeth2 != null ? `${r.teeth} and ${r.teeth2} teeth` : `${r.teeth} teeth`, mod = (r) => r.module_mm == null ? null : "module " + n(r.module_mm);
+const each = (r) => r.price_usd == null ? null : "$" + n(r.price_usd) + ({ pair: " a pair", set: " a set" }[r.price_unit] || "");
+window.CFG = {
+  data: "gears.json", rows: "gears",
+  stamp: (m) => `${m.n.toLocaleString("en-US")} gears and sets · ${m.n_vendors} makers and shops · built ${m.built}`,
+  fields: { T_cmp: ["Tooth strength, our estimate", "N·m", D("T_cmp")], price_usd: ["Price", "USD", (r) => r.price_usd], mass_g: ["Weight", "g", (r) => r.mass_g], T_pub: ["Lowest published torque", "N·m", D("T_pub")],
+            T_per_usd: ["Strength per dollar", "N·m/USD", D("T_per_usd")], T_per_kg: ["Strength per kg", "N·m/kg", D("T_per_kg")], module_mm: ["Module", "mm", (r) => r.module_mm], teeth: ["Teeth", "", (r) => r.teeth], ratio: ["Ratio", ":1", (r) => r.ratio],
+            OD_mm: ["Outer diameter", "mm", (r) => r.OD_mm], bore_mm: ["Bore", "mm", (r) => r.bore_mm], face_mm: ["Face width", "mm", (r) => r.face_mm], L_mm: ["Length", "mm", (r) => r.L_mm], mount_dist_mm: ["Mounting distance", "mm", (r) => r.mount_dist_mm],
+            T_bend_Nm: ["Allowable, tooth bending", "N·m", (r) => r.T_bend_Nm], T_surface_Nm: ["Allowable, tooth surface", "N·m", (r) => r.T_surface_Nm], T_rated_Nm: ["Rated torque", "N·m", (r) => r.T_rated_Nm], backlash_mm: ["Backlash", "mm", (r) => r.backlash_mm],
+            n_fields: ["Numbers on file", "", D("n_fields")] },
+  presets: [["Strength vs price", "price_usd", "T_cmp", true, true], ["Strength vs weight", "mass_g", "T_cmp", true, true], ["Strength vs size", "OD_mm", "T_cmp", true, true], ["Published torque vs price", "price_usd", "T_pub", true, true], ["Published torque vs weight", "mass_g", "T_pub", true, true], ["Price vs size", "OD_mm", "price_usd", true, true]],
+  picks: true,
+  group: { label: "Kind", order: Object.values(KIND), get: kind, colors: Object.fromEntries(Object.entries(KC).map(([k, c]) => [KIND[k], c])) },
+  facet: { label: "Material", order: Object.values(MAT), get: mat },
+  colorBy: [{ label: "Material", get: mat }, { label: "Teeth cut", get: (r) => r.tooth ? NICE(r.tooth) : "Not stated" }, { label: "Country", get: (r) => r.country || "unknown" }],
+  noun: "gears",
+  buy: (r) => ({ price: r.price_usd, route: { card: "card", rfq: "quote", distributor: "distributor" }[r.price_route] || "none",
+                 url: ((r.sources || [])[(r.field_src || {}).price_usd] || (r.sources || [])[0] || {}).url, note: r.price_date ? "price " + r.price_date : "" }),
+  card: (r) => `${TIMG(r) ? `<img loading="lazy" alt="" src="${TIMG(r)}">` : `<div class="ph">${E(kind(r))}</div>`}<b>${E(who(r))}</b><span>${E(j([kind(r), mod(r), teeth(r), D("T_cmp")(r) != null && "≈ " + n(D("T_cmp")(r), "N·m")])) || "no figures yet"}</span>`,
+  gallery: { first: false, noun: "gears", famNoun: "gear series", wait: () => TH, none: "No picture yet",
+             pic: (r) => TIMG(r) ? { html: `<img loading="lazy" decoding="async" src="${TIMG(r)}" alt="">` } : null,
+             title: (r) => E(who(r)),
+             lines: (r) => [E(j([kind(r), mat(r) === "Not stated" ? null : mat(r).toLowerCase()])), E(j([mod(r), teeth(r)])), each(r) || "no price"],
+             famLines: (g) => [`${g.length} size${g.length > 1 ? "s" : ""}`, E([...new Set(g.map(kind))].join(", "))],
+             search: (r) => `${r.vendor} ${r.name} ${r.family || ""} ${kind(r)} ${mat(r)} ${r.material || ""} ${r.tooth || ""} m${r.module_mm || ""} ${r.teeth || ""}`,
+             sort: (a, b) => CFG.family(a).localeCompare(CFG.family(b)) || (a.module_mm || 0) - (b.module_mm || 0) || (a.teeth || 0) - (b.teeth || 0) },
+  family: (r) => both(r.vendor, r.family || r.name.split(/[\s-]/)[0]),
+  hollow: (r) => r.tier !== "T4",
+  legend: "Each gear has one source so far. Strength is our own estimate, the same method for every maker: the lower of tooth breakage and tooth wear on that gear, for long life. It is not a rating. Makers rate gears by different rules: some count tooth breakage only, or a shorter life, so their number can be several times ours.",
+  tip: (r) => `<b>${E(who(r))}</b><br>${E(j([kind(r), mat(r) === "Not stated" ? null : mat(r).toLowerCase(), mod(r), teeth(r)]))}<br>${E(j([D("T_cmp")(r) != null && "≈ " + n(D("T_cmp")(r), "N·m"), r.mass_g != null && n(r.mass_g, "g"), each(r)]))}`,
+  detail: (r) => {
+    const srcs = r.sources || [], basis = Object.entries(r.field_src || {}).filter(([k]) => r[k] != null).map(([k, i]) => `<tr><td>${E(fieldName(k))}</td><td>${typeof r[k] === "number" ? n(r[k], (CFG.fields[k] || [])[1]) : E(typeof r[k] === "boolean" ? (r[k] ? "yes" : "no") : String(r[k]))}</td><td>${srcs[i] ? `<a href="${E(srcs[i].url)}" target="_blank">${E((srcs[i].url || "").replace(/^https?:\/\/(www\.)?/, "").slice(0, 34))}</a>` : "?"}</td></tr>`).join("");
+    const N = (k, u) => r[k] != null && n(r[k], u);
+    const text = [["Teeth", j([teeth(r), mod(r), r.tooth && r.tooth])], ["Planets", r.n_planets != null && `${n(r.n_planets)}${r.teeth_planet != null ? ` with ${n(r.teeth_planet)} teeth` : ""}`], ["Ratio", r.ratio != null && n(r.ratio) + ":1"], ["Shaft angle", N("shaft_angle_deg", "°")],
+      ["Allowable, tooth bending", N("T_bend_Nm", "N·m")], ["Allowable, tooth surface", N("T_surface_Nm", "N·m")], ["Rated torque", N("T_rated_Nm", "N·m")], ["Highest torque printed", N("T_max_Nm", "N·m")], ["Torque holds for", r.T_basis],
+      ["Tooth strength, our estimate", D("T_est")(r) != null && `≈ ${n(D("T_est")(r), "N·m")} on ${r.teeth2 ? "the small gear" : "this gear"}: the lower of tooth breakage and tooth wear for long life, against ${r.category === "bevel" ? "the other gear of its pair" : "a gear of the same size"}. Fitted to the ratings one large maker (KHK) prints.${D("T_pub")(r) && (D("T_est")(r) / D("T_pub")(r) > 1.6 || D("T_est")(r) / D("T_pub")(r) < 0.6) ? " It is far from this maker's own number: makers rate gears by different rules. Some count tooth breakage only, or a shorter life." : ""}`],
+      ["Material", j([r.material, r.hardness, r.finish])], ["Grade", r.grade], ["Outer diameter", N("OD_mm", "mm")], ["Pitch diameter", N("pitch_d_mm", "mm")], ["Face width", N("face_mm", "mm")], ["Bore", j([N("bore_mm", "mm"), r.bore_kind, r.bores])], ["Hub", N("hub_d_mm", "mm")], ["Length", N("L_mm", "mm")],
+      ["Mounting distance", N("mount_dist_mm", "mm")], ["Backlash", N("backlash_mm", "mm")], ["Weight", N("mass_g", "g")], ["Runs with", r.mates_with], ["Top speed", N("speed_max_rpm", "rpm")], ["Price", each(r)], ["Stock", r.stock],
+      ...(r.specs_extra || []).map((e) => [NICE(e.key), `${typeof e.value === "number" ? n(e.value) : e.value} ${e.unit || ""}${e.basis ? " (" + e.basis + ")" : ""}`])].filter(([, v]) => v).map(([k, v]) => `<tr><td>${E(k)}</td><td>${E(v)}</td></tr>`).join("");
+    return `<h2>${E(who(r))}</h2><p>${E(j([kind(r), mat(r) === "Not stated" ? null : mat(r), r.country]))}</p>${text ? `<table>${text}</table>` : ""}
+      ${/^https?:/.test(r.cad_url || "") ? `<p><a href="${E(r.cad_url)}" target="_blank" rel="noopener">CAD or drawing ↗</a></p>` : ""}${r.notes ? `<p>${E(r.notes)}</p>` : ""}
+      <details><summary>Each value and its source</summary><table>${basis}</table></details>
+      ${doubtsHTML(r)}`;
+  },
+  table: ["module_mm", "teeth", "ratio", "T_cmp", "T_pub", "OD_mm", "bore_mm", "mass_g", "price_usd", "T_per_usd", "T_per_kg"],
+};
+</script>
+<script src="linked.js"></script>
+<script src="role.js"></script>
+<script src="share.js"></script>
+<script src="glossary.js"></script>
+<script src="varpick.js"></script>
+<script src="select.js"></script>
+<script src="limits.js"></script>
+<script src="scatter.js"></script>
+<script src="gallery.js"></script>
+<script src="mobile.js"></script>

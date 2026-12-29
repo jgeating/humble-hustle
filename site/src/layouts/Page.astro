@@ -16,16 +16,18 @@ const recent = (await posts()).slice(0, 3);
 const nav: Nav = {
   brand: { title: SITE_TITLE, href: url('/'), mark: url('mark.svg') },
   themeJs: url('theme.js') + '?v=' + THEME_V,
-  footer: LAB ? [{ href: REPO, title: 'GitHub' }] : [{ href: 'https://lab.humblehustle.dev', title: 'Lab (private)', icon: 'lock' }, { href: REPO, title: 'GitHub' }, { href: url('rss.xml'), title: 'RSS' }],
+  footer: LAB ? [{ href: REPO, title: 'GitHub' }] : [{ href: 'https://lab.humblehustle.dev', title: 'Lab (private)', icon: 'lock' }, { href: url('suggest/'), title: 'Suggest something', icon: 'suggest' }, { href: REPO, title: 'GitHub' }, { href: url('rss.xml'), title: 'RSS' }],
   ...(LAB ? { extra: LAB, asPublic: 'https://humblehustle.dev' + Astro.url.pathname } : {}),
   about: { href: url('about/'), on: section === 'about', support: { title: 'Donations: coming soon' } },
   sections: SECTIONS.map((s) => ({
     slug: s.slug, title: s.title, icon: s.icon, href: url(s.slug + '/'), on: s.slug === section,
+    ...(s.help ? { help: { href: url(s.help.path), title: s.help.title, on: section === s.slug && page === s.help.path.split('/')[1] } } : {}),
     kids: s.slug === 'blog'
       ? [{ href: url('blog/'), title: 'All posts', on: section === 'blog' && page === '' },
          ...recent.map((p) => ({ href: url(`blog/${p.id}/`), title: p.data.title, on: page === p.id }))]
       : s.pages.map((p) => { const gh = groupHref(p.group); return { href: pageUrl(s.slug, p.slug), title: p.title, group: p.group, on: section === s.slug && page === p.slug,
-          ...(gh ? { groupHref: url(gh), groupOn: section === s.slug && page === gh.split('/')[2] } : {}) }; }),
+          ...(gh ? { groupHref: url(gh), groupOn: section === s.slug && page === gh.split('/')[2] } : {}) }; })
+        .concat(s.slug === 'libraries' ? [{ href: url('data/'), title: 'Use our data', group: 'Raw data', on: page === 'data' } as any] : []), // the raw files (owner, 2026-12-27)
   })),
 };
 ---

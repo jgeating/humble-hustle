@@ -1,6 +1,6 @@
 // cadview: one file (dist/cadview.js) that is the whole viewer.
 //
-// As a page:     index.html?src=model.cvz[&ui=min|none][&view=iso|front|top|right|section-x|preset-1][&title=...][&max-mb=15][&mode=internal|public][&sketchpad=URL][&sketch=SET/VIEW]
+// As a page:     index.html?src=model.cvz[&ui=min|none][&view=iso|front|top|right|section-x|preset-1][&title=...][&max-mb=15][&mode=internal|public][&sketchpad=URL][&sketch=SET/VIEW][&preset=ID][&module=ID][&presets=URL][&studies=MODULE:URL,…]
 // Two modes (owner, 2026-12-19). internal: the owner's own tools on top of the viewer, sketch mode and sending a
 // sketch to an agent; the default on this computer's pages and on pages that ask (mode=internal, or sketchpad=1 as
 // the owner-only hub always has). public: the viewer alone, for the site's readers; always for <cad-view> widgets
@@ -9,11 +9,19 @@
 //                <cad-view src="model.cvz" ui="min" view="iso" max-mb="15" style="height: 420px"></cad-view>
 // From code:     import { mountApp, createViewer, snapshot, parse } from './cadview.js';
 import css from './style.css';
-import { mountApp } from './ui.js';
-import { createViewer } from './viewer.js';
+import { mountApp as mount } from './ui.js';
+import { createViewer as engine } from './viewer.js';
 import { snapshot } from './snapshot.js';
 import { parse, bytesOf } from './format.js';
 
+// mountApp(host, options): the whole viewer. createViewer(host, { bare: true }): the engine alone, a picture you can turn
+// with NO parts list, sections, show / hide, measuring or toolbar. A page that wants a viewer wants mountApp or
+// <cad-view ui="full">: the owner has twice been sent a page built on the bare engine, with everything he uses gone.
+const mountApp = (host, o) => { addStyle(); return mount(host, o); };
+function createViewer(host, o = {}) {
+  if (!o.bare) console.warn('cadview: createViewer() is the engine alone: no parts list, sections, show/hide or measuring. For a page people use: <cad-view ui="full">, mountApp(), or `python -m cadview page`. Pass { bare: true } if the engine alone is what you want.');
+  return engine(host, o);
+}
 export { mountApp, createViewer, snapshot, parse, bytesOf };
 
 function addStyle() {
@@ -31,6 +39,8 @@ function options(get) {
     mode: get('mode') || undefined,
     // 1 or on: the sketches server at its usual address (and internal mode), for a page not on this computer (the hub)
     sketchpad: /^(1|on|true)$/.test(get('sketchpad') || '') ? PAD : get('sketchpad') || undefined,
+    preset: get('preset') || undefined, module: get('module') || undefined, presets: get('presets') || undefined,          // MODULES.md: open on a preset or a module; a presets file for a model without an index
+    studies: get('studies') ? Object.fromEntries(get('studies').split(',').map((x) => x.split(':', 1).concat(x.slice(x.indexOf(':') + 1)))) : undefined,      // structures:a.cvs,thermals:b.cvs
     sketch: get('sketch') || undefined,              // SET/VIEW: open that kept picture to draw on
   };
 }
@@ -54,7 +64,7 @@ if (typeof customElements !== 'undefined' && !customElements.get('cad-view')) {
       const o = options((k) => this.getAttribute(k));
       if (o.src) o.src = new URL(o.src, document.baseURI).href;
       // in an article the wheel scrolls (Ctrl or pinch zooms), and a model over 15 MB waits for a click before it downloads
-      this.app = mountApp(this, { ...modeOf(o, false), ui: o.ui || 'min', wheel: o.wheel || 'ctrl', maxMB: o.maxMB ?? 15 });
+      this.app = mountApp(this, { ...modeOf(o, false), hash: flag(this.getAttribute('hash')), ui: o.ui || 'min', wheel: o.wheel || 'ctrl', maxMB: o.maxMB ?? 15 });
     }
   });
 }

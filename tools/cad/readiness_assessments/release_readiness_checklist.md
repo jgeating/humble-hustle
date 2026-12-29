@@ -20,7 +20,7 @@ Before approving an Onshape Release Candidate or issuing purchase orders to manu
 ### Category 3: Assembly & BOM
 - [ ] **Interference Check**: Cleared zero unexpected interferences across full kinematic range.
 - [ ] **BOM Table Populated**: Bill of Materials tab inspected; all items have Part Number, Quantity, and Description. No empty rows.
-- [ ] **Standard Hardware Inserted**: Fasteners inserted from Onshape Standard Content library.
+- [ ] **Real Fasteners Modelled**: Screws, inserts and their holes modelled as the real parts, not taken from Onshape Standard Content ([`screw-modeling`](../../../skills/screw-modeling/SKILL.md)).
 
 ### Category 4: 2D Drawings & Production Documentation
 - [ ] **Drawing Template Compliant**: Uses authorized company `.dwt` template with up-to-date border and title block.

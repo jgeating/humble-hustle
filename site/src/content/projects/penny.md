@@ -22,20 +22,30 @@ Penny is an electric platform you stand on and steer by shifting your weight. Al
 </div>
 </div>
 
-<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/vid/penny-v4-ride-poster.jpg" aria-label="Josh riding Penny v4 on a running track: fast passes, hard leans and a spin on the spot" width="1280" height="720">
-  <source src="/projects/vid/penny-v4-ride.mp4" type="video/mp4" />
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/vid/penny-v4-fast-lap-poster.jpg" aria-label="Josh riding Penny v4 on a running track, accelerating from a stop and carving a fast lap around the cones" width="1280" height="720">
+  <source src="/projects/vid/penny-v4-fast-lap.mp4" type="video/mp4" />
 </video>
 
-*Josh riding the current version, v4, December 2026. No sound.*
+*Josh riding Penny v4, December 2026. Watch the full lap from above at 0:15.*
+
+## How v4 goes together
+
+<video controls playsinline preload="none" poster="/projects/vid/penny-v4-build-poster.jpg" aria-label="Animation: one wheel module of Penny v4 is built part by part, four of them drop into the frame, the battery, power board and control board open up, the foot pads go on, a cut shows the spring under a pad, and the wheels are seen driving from below" width="1280" height="720">
+  <source src="/projects/vid/penny-v4-build.mp4" type="video/mp4" />
+</video>
+
+*One corner built part by part, then the whole robot, in three minutes. Rendered from the CAD, no sound. It includes parts still to be fitted: a new fan and side covers, the new power board and a lower emergency stop.*
 
 <div class="pn-split">
 <div>
 
-## Try it: stand on the pads
+## Seen from underneath
 
-Drag the green dots, or use the sliders, to move the pressure under each foot. The orange arrows show the motion you’re asking for, and the wheels turn to make it.
+<video class="pn-auto" controls loop muted playsinline preload="none" poster="/projects/vid/penny-v3-underneath-poster.jpg" aria-label="Penny v3 standing on its edge with the underside facing the camera: all four wheels turn together to point in a new direction" width="720" height="800">
+  <source src="/projects/vid/penny-v3-underneath.mp4" type="video/mp4" />
+</video>
 
-<div class="pn-box"><div class="pn-pads"></div><p class="pn-note">Uses the robot’s own formulas for reading your feet. Arrow lengths are only a guide.</p></div>
+*The previous version, v3, stood on its edge in 2023. All four wheels steer together. v3 turned them with belts; on v4 the motors do it directly.*
 
 </div>
 <div>
@@ -95,12 +105,12 @@ Between v3 and v4 there was also a [twisted-belt design](/projects/penny/v4-twis
 
 ## Where it stands
 
-*December 22, 2026*
+*December 28, 2026*
 
 | | |
 |---|---|
 | **Riding** | Working. Standing rides outdoors, in every direction, since December 18. |
-| **Control board** | Working. Built for Penny and running the robot. |
+| **Control board** | A total success. Built for Penny, it runs the whole robot, and everything on it has worked flawlessly. |
 | **Power board** | Designed, not ordered yet. It will replace a hand-wired switch box, soak up braking energy and give the kill lever on the radio a second way to cut the motors. |
 | **Heat** | Being worked on. On long, hard rides the motor controllers reach 65 °C and hold back power to protect themselves. |
 | **Wobble** | Being worked on. On the two livelier settings, rider and board can rock together about twice a second. |
@@ -112,10 +122,14 @@ Between v3 and v4 there was also a [twisted-belt design](/projects/penny/v4-twis
 
 ## Go deeper
 
-- **[Hardware](/projects/penny/hardware/):** the frame, a cutaway of one wheel module, and the full 3-D model to turn around.
+- **[Hardware](/projects/penny/hardware/):** the frame, a cutaway of one wheel module, and the full 3D model to turn around.
 - **[Controls](/projects/penny/controls/):** how a lean becomes motion, what makes it stop, and the live dashboard.
 - **[Electronics](/projects/penny/pcbas/):** the circuit boards, part by part.
 - **Earlier versions:** [v1](/projects/penny/v1/), [v2](/projects/penny/v2/), [v3](/projects/penny/v3/) and the [twisted belt](/projects/penny/v4-twisted-belt/), with what broke and what came next.
+
+<img src="/projects/img/penny-v4-control-board-bare.webp" alt="The finished control board in its black printed tray on a wooden floor: load-cell plugs along the back edge, a large processor in the middle, a purple fuse and a yellow battery plug at the right." width="1300" height="975" loading="lazy">
+
+*The finished control board.*
 
 *Josh designs, builds and rides Penny. AI agents help with the code, the circuit boards and the simulations.*
 

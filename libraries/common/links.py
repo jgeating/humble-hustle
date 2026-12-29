@@ -12,7 +12,10 @@ from .records import host
 SHOP_HINT = re.compile(r"taobao|tmall|1688|jd\.com|aliexpress|amazon|ebay|shop|store|mall|digikey|mouser|robotshop|"
                        r"seeedstudio|aifitlab|rcdrone|roboticscenter|openelab|ozrobotics|4gltemall|jlcfa|torquemicro|"
                        r"yun88|ichome|rbtx|hooos", re.I)
-DOC = re.compile(r"\.(pdf|xlsx?|zip|step|stp)(\?|$)", re.I)
+# cited for a fact, never a place to buy: exchange rates, code, search engines, encyclopedias, price archives, a university's own stores
+NO_SHOP = re.compile(r"(^|\.)(ecb\.europa\.eu|bancaditalia\.it|github\.com|github\.io|baidu\.com|accio\.com|pricearchive\.org|wikipedia\.org|youtube\.com|globy\.com|cdn\.shopify\.com|(hit|buaa)\.edu\.cn)$|^forum\.", re.I)
+BANK = re.compile(r"(^|\.)(ecb\.europa\.eu|bancaditalia\.it)$", re.I)
+DOC = re.compile(r"\.(pdf|xlsx?|zip|step|stp)([?#]|$)", re.I)
 STOP = {"robotics", "robot", "motor", "motors", "technology", "tech", "group", "drive", "shenzhen", "co", "ltd", "inc", "gmbh"}
 
 
@@ -45,6 +48,8 @@ def attach_links(r, official, vendor_key="vendor", price_key="price_usd"):
             product = u
         if is_doc or kind in ("manual", "datasheet") and not (kind == "store" or SHOP_HINT.search(h)):
             docs.append(item)
+        elif NO_SHOP.search(h) and not own:
+            docs.append(item)
         elif own:
             maker_buy.append(item) if kind == "store" else docs.append(item)
         elif kind == "store" or SHOP_HINT.search(h):
@@ -55,11 +60,12 @@ def attach_links(r, official, vendor_key="vendor", price_key="price_usd"):
     if product is None and maker_buy:
         product, pkind = maker_buy[0]["url"], "maker"
     if product is None:  # fall back: the maker's own document, then a distributor listing
-        own_doc = next((d["url"] for d in docs if is_official(vendor, d["host"], official)), None)
+        chart = {(c.get("url") or "") for c in r.get("ts_curve") or []}   # a page read for its chart alone does not outrank a shop's product page
+        own_doc = next((d["url"] for d in docs if is_official(vendor, d["host"], official) and not (dist and d["url"] in chart)), None)
         if own_doc:
             product, pkind = own_doc, "maker_doc"
         elif dist:
             product, pkind = dist[0]["url"], "distributor"
-        elif docs:
-            product, pkind = docs[0]["url"], "doc"
+        elif [d for d in docs if not BANK.search(d["host"])]:
+            product, pkind = next(d["url"] for d in docs if not BANK.search(d["host"])), "doc"
     r["links"] = {"product": product, "product_kind": pkind, "maker_buy": maker_buy, "distributors": dist, "docs": docs}

@@ -1,0 +1,86 @@
+{
+ "drop": "claude_n_spare_20261227_0552",
+ "author": "claude (spare compute)",
+ "date": "2026-12-27",
+ "searched": [
+  "robots.phospho.ai, shop.wowrobo.com, openelab.com (WowRobo listing), stretchsense.com/hardware, cyberglovesystems.com/cyberglove-iii, manus-meta.com Metagloves Pro pages, arclab-mit.github.io/beavr-landing, github.com/agilexrobotics/piper_sdk"
+ ],
+ "blocked": [
+  "global.agilex.ai: 429",
+  "shop.wowrobo.com product detail pages: 429",
+  "openelab.com product page: 429",
+  "shop.phospho.ai: does not resolve (shop is robots.phospho.ai)"
+ ],
+ "leads": [
+  {"name": "MANUS Prime 3 Mocap", "url": "https://www.manus-meta.com/products/metagloves-pro-specs", "why_not_ingested": "the maker now sells Metagloves Pro here: 167 g glove, 25 DOF, 120 Hz; apply to the Metagloves Pro record, whose id was not read in this run"},
+  {"name": "AgileX PiPER Teach Pendant and PiKA", "url": "https://global.agilex.ai/products/piper", "why_not_ingested": "maker site rate-limited (429)"},
+  {"name": "StretchSense shop", "url": "https://86e1h4-a1.myshopify.com/products/stretchsense-gaming-gloves", "why_not_ingested": "not fetched; may hold product photos"}
+ ],
+ "coverage": [
+  {"space": "pictures and rate for records with none", "queries": [], "pages_read": 12, "new_records": 0, "new_fields": 6, "saturated": false, "notes": "Few records filled: maker sites rate-limited."}
+ ],
+ "records": [
+  {
+   "id": "cyberglove_iii_22",
+   "vendor": "CyberGlove Systems",
+   "name": "CyberGlove III (22-Sensor)",
+   "category": "glove",
+   "dof_captured": 22,
+   "rate_hz": 120,
+   "images": [
+    {"url": "https://images.squarespace-cdn.com/content/v1/559c381ee4b0ff7423b6b6a4/1439183004678-3A5W986QOVV9TE9CPZEG/cg-iii.jpg", "page": "https://www.cyberglovesystems.com/cyberglove-iii", "kind": "product"}
+   ],
+   "sources": [{"url": "https://www.cyberglovesystems.com/cyberglove-iii", "kind": "product", "accessed": "2026-12-27"}],
+   "field_src": {"dof_captured": 0, "rate_hz": 0},
+   "flags": ["image_is_family"],
+   "work_notes": "Rate: up to 120 records/s over USB and Wi-Fi, 100 over SD card, per the maker page. Picture shows the glove family."
+  },
+  {
+   "id": "wowrobo_so_arm101_kit",
+   "vendor": "WowRobo",
+   "name": "SO-ARM101 DIY Leader-Follower Kit",
+   "category": "leader_arm",
+   "images": [
+    {"url": "https://shop.wowrobo.com/cdn/shop/files/101main-01.jpg?v=1745937954", "page": "https://shop.wowrobo.com/", "kind": "product"}
+   ],
+   "sources": [{"url": "https://shop.wowrobo.com/", "kind": "product", "accessed": "2026-12-27"}],
+   "field_src": {},
+   "flags": []
+  },
+  {
+   "id": "wowrobo_twinarm_koch_kit",
+   "vendor": "WowRobo",
+   "name": "TwinArm Robotic Arm Set (Koch v1.1 Leader + Follower)",
+   "category": "leader_arm",
+   "images": [
+    {"url": "https://openelab.com/cdn/shop/files/0ae2404cd0d1be0498e43dc73f7f9320_0bc40822-f6f0-4806-b92d-0e584cff0e3c_1.jpg?v=1770109768", "page": "https://openelab.com/products/wowrobo-robotics-twinarm-robotic-arm", "kind": "product"}
+   ],
+   "sources": [{"url": "https://openelab.com/products/wowrobo-robotics-twinarm-robotic-arm", "kind": "product", "accessed": "2026-12-27"}],
+   "field_src": {},
+   "flags": [],
+   "work_notes": "Small picture (about 46 KB); a larger one was not found."
+  },
+  {
+   "id": "stretchsense_xr_reality_glove_pair",
+   "vendor": "StretchSense",
+   "name": "XR Reality Glove (Pair)",
+   "category": "glove",
+   "rate_hz": 120,
+   "sources": [{"url": "https://stretchsense.com/hardware", "kind": "product", "accessed": "2026-12-27"}],
+   "field_src": {"rate_hz": 0},
+   "flags": [],
+   "work_notes": "Maker states 120 Hz sample rate and under 10 ms latency, 32 sensors per glove."
+  },
+  {
+   "id": "stretchsense_xr_reality_glove_spatial",
+   "vendor": "StretchSense",
+   "name": "XR Reality Glove with Spatial Tracking (Pair)",
+   "category": "glove",
+   "rate_hz": 120,
+   "sources": [{"url": "https://stretchsense.com/hardware", "kind": "product", "accessed": "2026-12-27"}],
+   "field_src": {"rate_hz": 0},
+   "flags": [],
+   "work_notes": "Maker states 120 Hz sample rate, under 10 ms latency, 6 DOF native spatial tracking per hand."
+  }
+ ]
+}

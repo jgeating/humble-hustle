@@ -7,23 +7,28 @@
 // shrink: fix one, delete its line. A violation not in the baseline fails the gate.
 import { chromium } from 'playwright';
 import { createServer } from 'node:http';
-import { readFileSync, existsSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync, statSync, mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, dirname, join, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const dist = resolve(here, '../dist');
+const dist = resolve(process.argv.find((a) => a.startsWith('--dist='))?.slice(7) || join(here, '../dist')); // --dist=<folder>: check another build
 const SHOTS = process.argv.includes('--shots'), UPDATE = process.argv.includes('--update-baseline');
 const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
 
 // what a page may load from outside the site, and where a public page may never link
-const ALLOWED_HOSTS = ['challenges.cloudflare.com', 'comments.humblehustle.dev'];
+const ALLOWED_HOSTS = ['challenges.cloudflare.com', 'comments.humblehustle.dev', 'photos.humblehustle.dev'];
 const PRIVATE_LINK = /claude\.ai\/|lab\.humblehustle\.dev|localhost|127\.0\.0\.1|^file:|\/Users\//i;
 const BUDGET_KB = { first: 1500, parse: 8000 }; // downloaded before the page is usable, as the host sends it (text compressed)
 const TEXT = /json|javascript|css|html|svg|xml|text\//; // what GitHub Pages gzips
 // desktop first, the phone is a bonus the gate does not check (owner, 2026-12-22): a laptop and a large monitor
 const VIEWS = [{ name: 'desktop', width: 1280, height: 800 }, { name: 'wide', width: 2560, height: 1440 }];
+
+// The gate runs twice: here, then on GitHub's Linux machines before the deploy. There letters are wider and Chrome fetches lazy pictures
+// from further down the page, so a page could pass here and fail there: six failed runs, each an email to the owner (2026-12-28).
+// Off Linux the gate therefore also measures both ways itself.
+const LIKE_GITHUB = process.platform !== 'linux', LAZY_PX = 3000, WIDE_LETTERS = '*:not(code):not(pre) { font-family: Verdana, "DejaVu Sans", sans-serif !important; }';
 
 if (!existsSync(join(dist, 'index.html'))) { console.error('qa: no dist/. Run `npm run build` first.'); process.exit(2); }
 
@@ -32,6 +37,7 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.
   '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.xml': 'application/xml', '.md': 'text/plain; charset=utf-8', '.csv': 'text/csv' };
 const weigh = new Map(); // file → { raw kB, kB as the host sends it }
 const sizeOf = (url) => { let p = join(dist, decodeURIComponent(new URL(url).pathname)); if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html'); return weigh.get(p) || { raw: 0, kb: 0 }; };
+const kbOf = (url) => { const p = join(dist, decodeURIComponent(new URL(url).pathname)); return existsSync(p) && statSync(p).isFile() ? statSync(p).size / 1024 : 0; }; // a picture nobody asked for yet
 const server = createServer((req, res) => {
   let p = join(dist, decodeURIComponent(new URL(req.url, 'http://x').pathname));
   if (!p.startsWith(dist)) { res.writeHead(403).end(); return; }
@@ -57,6 +63,10 @@ await p0.goto(origin + '/');
 let pages = await p0.$$eval('#sidebar a[href]', (as) => [...new Set(as.map((a) => new URL(a.href)).filter((u) => u.origin === location.origin).map((u) => u.pathname))]);
 await ctx0.close();
 pages = ['/', ...pages.filter((p) => p !== '/' && !p.endsWith('.xml'))];
+// and every 3-D tab: the sidebar links a page, not its tabs, and an empty viewer looks like a finished page to a script (2026-12-25)
+const TOOLS = [], TABS = []; // TABS: the other tabs of a project, for the same reason
+{ const walk = (d, at) => { for (const e of readdirSync(d, { withFileTypes: true })) if (e.isDirectory()) walk(join(d, e.name), `${at}${e.name}/`); else if (e.name === 'index.html') { const h = readFileSync(join(d, e.name), 'utf8'); if (h.includes('class="tool"')) TOOLS.push(at); else if (h.includes('id="sidebar"') && !at.endsWith('/comments/')) TABS.push(at); } /* comments talk to a live service that refuses a test copy */ }; walk(join(dist, 'projects'), '/projects/'); }
+pages.push(...[...TABS, ...TOOLS].filter((p) => !pages.includes(p)));
 if (only) pages = pages.filter((p) => p.includes(only));
 
 for (const path of pages) {
@@ -64,13 +74,13 @@ for (const path of pages) {
     const ctx = await browser.newContext({ viewport: { width: view.width, height: view.height }, colorScheme: 'dark' });
     const pg = await ctx.newPage();
     const reqs = [], errors = [];
-    let usableAt = null;
+    let usableAt = null, loaded = false; pg.once('load', () => { loaded = true; }); // a 3-D tab is up at its load event; its model comes after, behind its own bar
     pg.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     pg.on('pageerror', (e) => errors.push(e.message));
     pg.on('response', (r) => {
       const u = new URL(r.url());
       if (u.protocol === 'data:' || u.protocol === 'blob:') return;
-      reqs.push({ url: r.url(), host: u.host, status: r.status(), ...(u.origin === origin ? sizeOf(r.url()) : { raw: 0, kb: 0 }), late: usableAt !== null });
+      reqs.push({ url: r.url(), host: u.host, status: r.status(), ...(u.origin === origin ? sizeOf(r.url()) : { raw: 0, kb: 0 }), late: usableAt !== null || (loaded && TOOLS.includes(path)) });
     });
     await pg.goto(origin + path, { waitUntil: 'load' });
     const frameEl = await pg.$('iframe.embed');
@@ -90,12 +100,30 @@ for (const path of pages) {
       if (r.status >= 400) flag(path, view.name, 'requests', `${r.status} ${r.url.replace(origin, '')}`);
       if (r.host !== new URL(origin).host && !ALLOWED_HOSTS.includes(r.host)) flag(path, view.name, 'outside', `loads from ${r.host}`);
     }
-    const first = reqs.filter((r) => !r.late).reduce((s, r) => s + r.kb, 0);
+    let first = reqs.filter((r) => !r.late).reduce((s, r) => s + r.kb, 0);
+    if (LIKE_GITHUB) for (const f of [pg, frame].filter(Boolean)) {
+      const soon = await f.evaluate((px) => [...document.querySelectorAll('img[loading=lazy]')].filter((i) => !i.complete && i.checkVisibility() && i.getClientRects().length && i.getBoundingClientRect().left < innerWidth + px && i.getBoundingClientRect().top < innerHeight + px).map((i) => i.currentSrc || i.src), LAZY_PX);
+      for (const u of new Set(soon)) if (u.startsWith(origin) && !reqs.some((r) => r.url === u)) first += kbOf(u);
+    }
         const big = reqs.slice().sort((a, b) => b.kb - a.kb)[0];
     if (view.name === 'desktop') sizes.push({ page: path, first_kb: Math.round(first), top: reqs.filter((r) => !r.late).sort((a, b) => b.kb - a.kb).slice(0, 4).map((r) => `${r.url.replace(origin, '').split('/').slice(-2).join('/')} ${Math.round(r.kb)}`).join(', '), biggest: big ? `${big.url.replace(origin, '')} ${Math.round(big.kb)} kB` : '' });
     const data = reqs.filter((r) => !r.late && /\.json(\?|$)/.test(r.url)).reduce((n, r) => n + r.raw, 0);
     if (data > BUDGET_KB.parse) flag(path, view.name, 'budget', `${Math.round(data)} kB of JSON to parse before the page is usable (limit ${BUDGET_KB.parse})`);
     if (first > BUDGET_KB.first) flag(path, view.name, 'budget', `${Math.round(first)} kB before the page is usable (limit ${BUDGET_KB.first}); biggest ${big.url.replace(origin, '')} ${Math.round(big.kb)} kB`);
+
+    // R-tool: a 3-D tab shows its model, opens each of its modes, and its data names nothing private
+    if (TOOLS.includes(path)) {
+      const up = await pg.waitForFunction(() => document.querySelector('.tool cad-view')?.app?.viewer?.model && document.querySelector('.cv-mode'), null, { timeout: 30000 }).then(() => true, () => false);
+      if (!up) flag(path, view.name, 'tool', 'the 3-D model did not appear within 30 s');
+      else {
+        const bad = await pg.evaluate(async () => { const m = document.querySelector('.tool cad-view').app.modules, out = []; for (const b of [...document.querySelectorAll('.cv-mode')].map((x) => x.dataset.mode)) { await m.open(b); await new Promise((r) => setTimeout(r, 250)); if (m.failed || m.current !== b || /could not be/.test(document.querySelector('.cvm-body').innerText)) out.push(b); } return out; });
+        if (bad.length) flag(path, view.name, 'tool', `modes that did not open: ${bad.join(', ')}`);
+        for (const e of [...new Set(errors)].slice(0, 3)) flag(path, view.name, 'errors', e);
+        for (const r of reqs) if (r.status >= 400) flag(path, view.name, 'requests', `${r.status} ${r.url.replace(origin, '')}`); else if (r.host !== new URL(origin).host && !ALLOWED_HOSTS.includes(r.host)) flag(path, view.name, 'outside', `loads from ${r.host}`);
+        const dir = join(dist, dirname(await pg.$eval('.tool', (b) => b.dataset.src)));
+        for (const f of readdirSync(dir)) { const b = readFileSync(join(dir, f)), t = (b[0] === 0x1f && b[1] === 0x8b ? gunzipSync(b) : b).toString('latin1'); if (PRIVATE_LINK.test(t)) flag(path, view.name, 'private', `${f} names a private address`); }
+      }
+    }
 
     // R-shell: one sidebar; the site adds no tabs around a framed page
     const shell = await pg.evaluate(() => ({
@@ -189,6 +217,17 @@ for (const path of pages) {
       await pg.evaluate(() => { localStorage.setItem('theme', 'light'); }); await pg.reload({ waitUntil: 'load' }); await pg.waitForTimeout(400);
       await pg.screenshot({ path: join(here, 'out', `${path.replace(/\W+/g, '_') || 'home'}_light.png`) });
       await pg.evaluate(() => { localStorage.setItem('theme', 'dark'); });
+    }
+    // R-overflow once more, with letters as wide as on GitHub's machines
+    if (LIKE_GITHUB && !found.some((x) => x.page === path && x.view === view.name && x.rule === 'overflow')) {
+      const fe = await pg.$('iframe.embed'), fr = fe ? await fe.contentFrame() : null;
+      for (const f of [pg, fr].filter(Boolean)) await f.addStyleTag({ content: WIDE_LETTERS }).catch(() => {});
+      await pg.waitForTimeout(250);
+      for (const f of [pg, fr].filter(Boolean)) {
+        const w = await f.evaluate(() => { const over = document.documentElement.scrollWidth - innerWidth; if (over <= 1) return null;
+          const e = [...document.querySelectorAll('body *')].filter((x) => x.getBoundingClientRect().right > innerWidth + 1).pop(); return [over, e ? `${e.tagName.toLowerCase()}${e.id ? '#' + e.id : ''}${typeof e.className === 'string' && e.className ? '.' + e.className.trim().split(/\s+/)[0] : ''} "${e.textContent.trim().slice(0, 40)}"` : '']; });
+        if (w) flag(path, view.name, 'overflow', `${f === pg ? 'page' : 'framed page'} is ${w[0]}px too wide with the wider letters of GitHub's machines: ${w[1]}`);
+      }
     }
     await ctx.close();
   }

@@ -1,0 +1,79 @@
+---
+// The libraries as plain files, for people and for agents (owner, 2026-12-27). The files, the limits and the care text are written by
+// libraries/common/open_data.py at the start of every build, so this page and the files never say different things.
+import { existsSync, readFileSync } from 'node:fs';
+import Shell from '../layouts/Page.astro';
+import { SECTIONS, GROUPS, pageUrl, url } from '../nav';
+const F = 'public/data/index.json'; // builds run from site/
+const D: any = existsSync(F) ? JSON.parse(readFileSync(F, 'utf8')) : { libraries: [], please: {}, about: '' };
+const pages = SECTIONS.find((s) => s.slug === 'libraries')!.pages;
+const page = (l: any) => pages.find((p) => p.tabs[0]?.embed === (l.library === 'actuators' ? 'libraries/explorer/' : `libraries/${l.library}/explorer/`));
+const n = (v: number) => v.toLocaleString('en-US'), mb = (b: number) => `${(b / 1e6).toFixed(1)} MB`;
+const groups = GROUPS.map((g) => ({ g, libs: D.libraries.filter((l: any) => page(l)?.group === g.title).sort((a: any, b: any) => b.records - a.records) })).filter((x) => x.libs.length);
+const rest = D.libraries.filter((l: any) => !page(l)); if (rest.length) groups.push({ g: { id: 'rest', slug: '', title: 'Other' }, libs: rest });
+const total = D.libraries.reduce((a: number, l: any) => a + l.records, 0), checked = D.libraries.reduce((a: number, l: any) => a + l.checked, 0);
+const P = D.please, LINE = 'Read https://humblehustle.dev/llms.txt and use the data files it lists.';
+---
+<Shell title="Use our data" section="libraries" page="data" heading="Use our data" description="Every part library as one file, JSON or CSV, for people and for AI agents.">
+  <p class="lead">Every part library as one file, JSON or CSV. {n(total)} parts, each with links to its sources; {n(checked)} have been checked.</p>
+  <p class="reuse"><b>{D.reuse}</b></p>
+
+  <div class="ask">
+    <b>Working with an AI agent? Give it this line:</b>
+    <div class="cp"><code id="agent-line">{LINE}</code><button type="button" data-copy="agent-line">Copy</button></div>
+  </div>
+
+  <h2 class="h-label">Files</h2>
+  <div class="tw"><table class="files">
+    <thead><tr><th>Library</th><th class="r">Parts</th><th class="r">Checked</th><th>Updated</th><th class="r">JSON</th><th class="r">CSV</th></tr></thead>
+    {groups.map(({ g, libs }) => <tbody>
+      <tr class="gr"><th colspan="6" scope="rowgroup">{g.title}</th></tr>
+      {libs.map((l: any) => <tr>
+        <td>{page(l) ? <a href={pageUrl('libraries', page(l)!.slug)}>{page(l)!.title}</a> : l.title}</td>
+        <td class="r">{n(l.records)}</td><td class="r">{n(l.checked)}</td><td class="mut">{l.updated || '–'}</td>
+        {['json', 'csv'].map((x) => <td class="r"><a href={url(l.files[x].url)} download aria-label={`${l.title}, ${x.toUpperCase()}, ${mb(l.files[x].bytes)}`}>{mb(l.files[x].bytes)}</a></td>)}
+      </tr>)}
+    </tbody>)}
+  </table></div>
+  <p class="mut small">The list itself is a file too: <a href={url('data/index.json')}>index.json</a> gives each library's date, size, fields and units. For agents: <a href={url('llms.txt')}>llms.txt</a>.</p>
+
+  <div class="two">
+    <section>
+      <h2 class="h-label">Please keep it light</h2>
+      <ul>
+        <li>{P.requests_per_second === 1 ? 'One request' : `${P.requests_per_second} requests`} per second.</li>
+        <li>{P.downloads_at_once === 1 ? 'One download' : `${P.downloads_at_once} downloads`} at a time.</li>
+        <li>A full refresh {P.full_refresh}.</li>
+      </ul>
+      <p>{P.how}</p>
+      <p>{P.honestly}</p>
+    </section>
+    <section>
+      <h2 class="h-label">Before you rely on a number</h2>
+      <p>{D.about}</p>
+      <p>Fields that start with <code>calc_</code> are numbers we worked out from published ones; index.json says what each one is. <code>doubts</code> lists what we are not sure about, in plain sentences.</p>
+      <p>Found a mistake? <a href={url('suggest/')}>Tell us</a>.</p>
+    </section>
+  </div>
+</Shell>
+<style>
+  .lead { font-size: 17px; max-width: 62ch; }
+  .reuse { margin: 0; }
+  .ask { margin: 18px 0 26px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; max-width: 760px; box-sizing: border-box; }
+  .cp { display: flex; gap: 10px; align-items: center; margin-top: 8px; } .cp code { flex: 1; min-width: 0; overflow-wrap: anywhere; padding: 8px 10px; border-radius: 8px; font-size: 13.5px; }
+  .cp button { font: inherit; font-size: 14px; font-weight: 600; padding: 7px 16px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); cursor: pointer; }
+  .tw { overflow-x: auto; } .files { width: 100%; max-width: 900px; border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; display: table; }
+  .files th, .files td { padding: 6px 12px 6px 0; border: 0; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; background: none; } .files .r { text-align: right; }
+  .files td:nth-child(4), .files thead th:nth-child(4) { padding-left: 28px; }
+  .files thead th { font-size: 12.5px; color: var(--muted); font-weight: 600; } .files .gr th { padding-top: 16px; font-size: 12.5px; font-weight: 650; }
+  .mut { color: var(--muted); } .small { font-size: 13.5px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 44px; max-width: 1000px; margin-top: 18px; } @media (max-width: 860px) { .two { grid-template-columns: 1fr; } .files td, .files th { padding-right: 9px; font-size: 13px; } }
+  .two ul { padding-left: 18px; margin: 6px 0; }
+</style>
+<script is:inline>
+  document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const el = document.getElementById(b.dataset.copy);
+    try { await navigator.clipboard.writeText(el.textContent); b.textContent = 'Copied'; } catch { getSelection().selectAllChildren(el); b.textContent = 'Selected'; }
+    setTimeout(() => { b.textContent = 'Copy'; }, 1800);
+  }));
+</script>

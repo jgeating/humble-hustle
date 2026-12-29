@@ -47,7 +47,7 @@ show `checked: true`. The other 25 still carry `implausible:` flags that turned 
 4. **Provenance slips (values right).** San Ace 9WL1448L1001 notes cite chart p.409; the chart is on p.411.
    Pelonis D7025L24BPLP1b-7 cites a listing URL whose row is on `pagenum=2`. Pelonis listing voltages are decoded from
    the part number (documented in notes), but `field_src` points at a page that does not print them per row. Micronel
-   noise comes from distributor-hosted spec sheets (inelso.ru), because the maker's own copies need an account.
+   noise came from spec sheets at a distributor that asks automated readers to stay out; removed on 2026-12-25.
 5. **Maker inconsistencies seen (not filing errors).** ebm-papst 4314 M has 138 m3/h in Solr (cited) but 140 in the
    2016 datasheet. Wonsmart WS9250 gives "Size 85x70" and "D92" on one page. The Wonsmart page titled
    WS4235F-24-240-X200 tables an X300. Pelonis inH2O is rounded to 2 decimals while the mmAq beside it is exact, so filing

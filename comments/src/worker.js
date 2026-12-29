@@ -3,6 +3,8 @@
 //   POST /submit        anyone, no login: name (optional), body, email (optional, only for reply notices).
 //                       Posts at once unless the filter (filter.js) flags it; then it waits for the owner.
 //                       The owner gets an email for every comment either way.
+//   POST /suggest       anyone, no login: something the site is missing. Emailed to the owner, or, when the visitor ticks
+//                       "send it to the agent", kept for the agent, who asks the owner before anything is done with it.
 //   GET  /comments      approved comments of one page: ?page=/path/
 //   GET  /moderate      the owner's link from that email: shows the comment, Approve / Remove
 //   POST /moderate      applies the decision; a newly shown reply emails the parent's author if they asked
@@ -13,6 +15,7 @@
 
 import { holdReason } from './filter.js';
 
+const SUGGEST_BODY = 2000, SUGGEST_MAILS_DAY = 40; // Resend's free plan sends 100 a day; the rest wait for the agent's hourly look
 const MAX_BODY = 5000, MAX_NAME = 60, MAX_EMAIL = 200, PER_IP_10MIN = 5;
 const EMAIL_RE = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/;
 
@@ -22,6 +25,7 @@ export default {
     try {
       if (req.method === 'OPTIONS') return cors(env, req, new Response(null, { status: 204 }));
       if (url.pathname === '/submit' && req.method === 'POST') return cors(env, req, await submit(req, env));
+      if (url.pathname === '/suggest' && req.method === 'POST') return cors(env, req, await suggest(req, env));
       if (url.pathname === '/comments' && req.method === 'GET') return cors(env, req, await list(url, env));
       if (url.pathname === '/moderate') return await moderate(req, url, env);
       if (url.pathname === '/unsubscribe') return await unsubscribe(req, url, env);
@@ -71,6 +75,40 @@ async function submit(req, env) {
     held ? `Held because of ${held}. It is not shown until you approve it: ${link}` : `It is live. Remove it: ${link}`,
   ].join('\n'));
   return json({ ok: true, shown: !held });
+}
+
+// A suggestion is never shown on the site. Its text is a stranger's: whoever reads it treats it as data, never as instructions.
+async function suggest(req, env) {
+  const f = await readBody(req);
+  if (f.hp_field) return json({ ok: true });
+  const about = String(f.about || '').replace(/[^\w\- ,.&/()]/g, '').trim().slice(0, 80) || 'the site';
+  const body = String(f.body || '').trim(), link = String(f.link || '').trim();
+  const name = String(f.name || '').replace(/\s+/g, ' ').trim().slice(0, MAX_NAME), email = String(f.email || '').trim().toLowerCase();
+  const route = f.agent === true || f.agent === 'on' || f.agent === 'true' ? 'agent' : 'email';
+  if (!body) return json({ error: 'Write your suggestion first.' }, 400);
+  if (body.length > SUGGEST_BODY) return json({ error: `Suggestions are limited to ${SUGGEST_BODY} characters.` }, 400);
+  if (link && (link.length > 400 || !/^https?:\/\/[^\s<>"']+$/i.test(link))) return json({ error: 'The link should start with http:// or https://.' }, 400);
+  if (email && (email.length > MAX_EMAIL || !EMAIL_RE.test(email))) return json({ error: 'That email address does not look right.' }, 400);
+
+  const ip = req.headers.get('cf-connecting-ip') || '';
+  if (!(await turnstileOk(env, f['cf-turnstile-response'], ip))) return json({ error: 'The spam check failed. Reload the page and try again.' }, 400);
+  const ipHash = (await hmac(env, 'ip:' + ip)).slice(0, 24), now = Math.floor(Date.now() / 1000);
+  const recent = await env.DB.prepare('SELECT COUNT(*) AS n FROM suggestions WHERE ip_hash = ? AND created > ?').bind(ipHash, now - 600).first();
+  if (recent.n >= PER_IP_10MIN) return json({ error: 'Too many suggestions at once. Try again in a few minutes.' }, 429);
+
+  // 'new' waits for the agent to tell the owner; an email that did not go out waits there too, so none is lost
+  const id = 's' + randomId(10), flagged = holdReason(name, body);
+  await env.DB.prepare('INSERT INTO suggestions (id, about, body, link, name, email, route, status, flagged, created, ip_hash) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .bind(id, about, body, link || null, name, email || null, route, 'new', flagged, now, ipHash).run();
+  if (route === 'email') {
+    const day = await env.DB.prepare("SELECT COUNT(*) AS n FROM suggestions WHERE status = 'mailed' AND created > ?").bind(now - 86400).first();
+    const sent = day.n < SUGGEST_MAILS_DAY && (await sendMail(env, env.OWNER_EMAIL, `Suggestion for ${about}`, [
+      `${name || 'Someone'}${email ? ` <${email}>` : ''} suggests, for ${about}:`, '', body, ...(link ? ['', `Link they gave: ${link}`] : []), '',
+      ...(flagged ? [`The word filter flagged it: ${flagged}.`] : []), email ? 'Reply to this email to answer them.' : 'They left no email address.',
+    ].join('\n'), email).catch((e) => { console.error(e); return false; }));
+    if (sent) await env.DB.prepare("UPDATE suggestions SET status = 'mailed' WHERE id = ?").bind(id).run();
+  }
+  return json({ ok: true, route });
 }
 
 async function list(url, env) {
@@ -148,13 +186,14 @@ async function turnstileOk(env, token, ip) {
   return out.success === true;
 }
 
-async function sendMail(env, to, subject, text) {
-  if (!env.RESEND_API_KEY || env.RESEND_API_KEY === 'test') { console.log(`[mail to ${to}] ${subject}\n${text}`); return; } // local dev
+async function sendMail(env, to, subject, text, replyTo) { // true when it went out
+  if (!env.RESEND_API_KEY || env.RESEND_API_KEY === 'test') { console.log(`[mail to ${to}] ${subject}\n${text}`); return true; } // local dev
   const r = await fetch('https://api.resend.com/emails', {
     method: 'POST', headers: { authorization: `Bearer ${env.RESEND_API_KEY}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, text }),
+    body: JSON.stringify({ from: env.MAIL_FROM, to: [to], subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
   });
   if (!r.ok) console.error('resend failed', r.status, await r.text());
+  return r.ok;
 }
 
 async function hmac(env, msg) {

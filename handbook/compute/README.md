@@ -27,6 +27,7 @@ The set-up (laptop as brain, workstation as muscle over a private network, Slurm
 ## Methods
 
 - [Network watchdog](methods/network-watchdog.md)
+- [Using the shared workstation](methods/shared-workstation.md): for invited people, from first login to GPU jobs
 
 ## Reference docs
 

@@ -132,6 +132,10 @@ ROBOT_RANGE = {"actuator", "servo", "motor_driver", "robot_platform", "arm", "gr
                "force_torque", "encoder"}
 
 
+# makers of whole robots or joints under their own name that also resell a few parts: makers, not shops (2026-12-25)
+OWN_BRAND = {"dobot", "trossen-robotics", "wheeltec", "kunshan-jingyue", "zhengzhou-defy-mechanical-electrical", "sdcq"}
+
+
 def classify(r, verdict):
     """r["type"] (one of TYPES), r["sells"] (own / resale / both / None), r["b2_basis"]."""
     ro = set(r["roles"])
@@ -148,6 +152,8 @@ def classify(r, verdict):
         t = "maker"
     else:
         t = "unknown"
+    if t == "robot_shop" and r["id"] in OWN_BRAND:
+        t = "maker"
     r["type"] = verdict.get("type") or t
     r["b2_basis"] = "profile" if r.get("b2") else None
     if verdict.get("b2"):
@@ -575,6 +581,13 @@ def main():
             "audiences": dict(Counter(v["audience"] or "none" for v in out).most_common())}
     privacy.check(out, "vendors")   # no email or named person (public repo)
     (HERE / "data").mkdir(exist_ok=True)
+    logos = json.loads((HERE / "logos.json").read_text()) if (HERE / "logos.json").exists() else {}   # fetch_logos.py
+    for v in out:
+        lg = logos.get(v["id"]) or {}
+        if lg.get("file") and (HERE / lg["file"]).exists():
+            v["logo"] = lg["file"]
+            if lg.get("bg") == "dark":
+                v["logo_dark"] = True
     (HERE / "data" / "vendors.json").write_text(json.dumps({"meta": meta, "categories": CATS, "vendors": out},
                                                            indent=1, ensure_ascii=False) + "\n")
     with open(HERE / "data" / "vendors.csv", "w", newline="") as f:

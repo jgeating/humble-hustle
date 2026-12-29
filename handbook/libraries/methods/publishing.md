@@ -26,3 +26,15 @@ python3 tools/ship_library.py <lib> --dry-run              # everything but the 
 - **Undo:** `cd site && npm run release -- rollback`.
 - **Who runs it:** any session that can commit. Gemini, Codex and on-call stand-ins can't: they finish on disk and
   hand the library to the Liaison or the site manager, who ship it.
+
+## Room for photos (2026-12-23)
+
+- GitHub Pages stops at 1 GB for the whole site. The site build prints the total and fails above 900 MB.
+- `<lib>/photos` still on the site: at most `PHOTO_MB` in `libraries/common/pipeline.py` (350 MB). Photos moved off it do not count.
+- `<lib>/data/*.json` is not published: pages load the split copy in `explorer/`. Only `shops` and `vendors` load from `data/`. A new
+  page that reads `data/` needs its library added to `wholeData` in `site/scripts/copy-libraries.mjs`.
+- **Photos live at https://photos.humblehustle.dev/<lib>/** (owner, 2026-12-29), on the free Cloudflare plan. After adding or removing photos:
+  `python3 libraries/common/tools/photos_host.py <lib>`, then commit `<lib>/photos_hosted.txt` with them. The build leaves listed photos
+  out of the site and writes their full address into the pages' data; a photo not on the list still ships with the site, so a forgotten
+  upload costs room, never a broken picture. An upload takes nothing down; `--prune` does, once the release without those photos is live. Keep `photos/` in the repository: it is the master copy.
+- In a page, build a photo's address with `photoURL(base, src)` (`common/explorer/mobile.js`): `src` can be a full address.

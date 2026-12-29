@@ -219,7 +219,8 @@ def _alpha(color) -> float | None:
 
 
 def _fingerprint(shape) -> str:
-    """What the geometry is, not how it was meshed: box, volume and area, rounded."""
+    """What the geometry is, not how it was meshed: box, volume and area, rounded. It goes into each part's `h`, which files and
+    studies already written are compared by, so it stays as it is; a mirrored part can share it (collect() looks closer)."""
     bb = shape.bounding_box()
     v = [bb.min.X, bb.min.Y, bb.min.Z, bb.max.X, bb.max.Y, bb.max.Z]
     try:
@@ -227,6 +228,36 @@ def _fingerprint(shape) -> str:
     except Exception:
         pass
     return json.dumps([round(x, 3) for x in v])
+
+
+def _marks(shape) -> np.ndarray:
+    """Points that pin a shape down: its corners, three places along every edge, the middle of every face."""
+    p = [(v.X, v.Y, v.Z) for v in shape.vertices()]
+    for e in shape.edges():
+        try:
+            p += [tuple(e.position_at(t)) for t in (0.23, 0.5, 0.81)]
+        except Exception:                                       # an edge with no length
+            pass
+    for f in shape.faces():
+        p.append(tuple(f.center()))
+    return np.array(p, float).reshape(-1, 3)
+
+
+def _same_marks(a: np.ndarray, b: np.ndarray, eps: float = 0.01) -> bool:
+    """The same points in any order, within eps? Each point must share a grid cell with one of the other's, on one of eight grids."""
+    if len(a) != len(b):
+        return False
+    lo = np.minimum(a.min(0), b.min(0)) - 1 if len(a) else 0
+    for p, q in ((a, b), (b, a)):
+        left = np.ones(len(p), bool)
+        for shift in np.ndindex(2, 2, 2):
+            cell = [np.floor((x - lo) / (2 * eps) + np.array(shift) / 2).astype(np.int64) @ np.array([1, 2**21, 2**42], np.int64) for x in (p, q)]
+            left &= ~np.isin(cell[0], cell[1])
+            if not left.any():
+                break
+        if left.any():
+            return False
+    return True
 
 
 def _matrix(loc) -> list[float]:
@@ -262,7 +293,10 @@ def collect(items, tol: float = 0.02, ang: float = 0.25, edges: bool = True, ins
     def add(obj, spec: dict):
         k = len(parts)
         if isinstance(obj, tuple) and len(obj) == 2:                 # (points, triangles)
-            mi = add_mesh(Mesh(np.asarray(obj[0], np.float32), np.asarray(obj[1], np.int64)))
+            o = spec.get("outline")                                  # the CAD shape a solver's mesh was made from: its true edges
+            o = mesh_shape(o.wrapped, tol, ang) if o is not None else Mesh(None, None)
+            mi = add_mesh(Mesh(np.asarray(obj[0], np.float32), np.asarray(obj[1], np.int64), edges=o.edges, soft=o.soft, edge_info=o.edge_info, values=spec.get("values"),
+                               moves=spec.get("moves"), limit=spec.get("limit")))
             parts.append(Part(name=spec.get("name") or f"mesh {k + 1}", mesh=mi, color=spec.get("color") or PALETTE[k % len(PALETTE)],
                               alpha=spec.get("alpha", 1.0), group=spec.get("group", ""), explode=spec.get("explode"), mat=spec.get("mat", ""),
                               hidden=spec.get("hidden", False), body=spec.get("body", "")))
@@ -278,9 +312,20 @@ def collect(items, tol: float = 0.02, ang: float = 0.25, edges: bool = True, ins
             loc = getattr(shape, "global_location", None) or shape.location
             base = Shape.cast(shape.wrapped.Located(Location().wrapped))
             key = _fingerprint(base) if instance else f"_{len(parts)}"
-            if key not in cache:
-                cache[key] = add_mesh(mesh_shape(base.wrapped, spec.get("tol", tol), spec.get("ang", ang), edges, faces))
-            mi = cache[key]
+            # The fingerprint alone is not enough to share a mesh: a mirrored part has the same box, volume and area as its original.
+            alike, mi, marks = cache.setdefault(key, []), None, None
+            for one in alike:
+                if not base.wrapped.IsPartner(one["shape"].wrapped):        # not simply the same body placed again: look closer
+                    marks = _marks(base) if marks is None else marks
+                    if one["marks"] is None:
+                        one["marks"] = _marks(one["shape"])
+                    if not _same_marks(marks, one["marks"]):
+                        continue
+                mi = one["mesh"]
+                break
+            if mi is None:
+                mi = add_mesh(mesh_shape(base.wrapped, spec.get("tol", tol), spec.get("ang", ang), edges, faces))
+                alike.append({"shape": base, "marks": marks, "mesh": mi})
             matrix = _matrix(loc) if loc is not None else None
             if matrix and np.allclose(matrix, np.eye(4).reshape(-1)):
                 matrix = None

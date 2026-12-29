@@ -1,0 +1,982 @@
+{
+ "drop": "claude_n_zhub-measured_20261223",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-23",
+ "searched": [
+  "WebSearch, about 40 queries: VESC detection of Dualtron, Kaabo, Zero 10X, VSETT, Mantis, Nami, Ninebot G30, Xiaomi M365 in English, German and French; scooter hub theses and papers; off-road hoverboard wheels; ferrofluid tests; Grin 8 inch motor; 10 inch hub datasheets with resistance; replacement motor prices",
+  "vesc-project.com, forum.esk8.news, endless-sphere.com and discourse.odriverobotics.com threads",
+  "firebl0od/Scooter_Knowledge on GitHub: full text of a public scooter controller group archive, searched for resistance, KV, stator and temperature",
+  "SmartESC v2 and v3, MESC and a Ninebot G30 VESC guide on GitHub",
+  "MDPI, Semantic Scholar and PSE papers",
+  "joeybabcock.me wiki",
+  "lyhubmotor.com, 8.5, 9 and 10 inch pages",
+  "weebot, ebikescooter, wellbots, scooterworks, zeroelectricscooter store pages"
+ ],
+ "blocked": [
+  "https://rollerplausch.com: 403, browser check on three threads",
+  "https://www.wxjhmotor.com: 403 on the product page",
+  "https://core.ac.uk: 403 (scooter hub motor thesis)",
+  "https://theses.cz: no document returned",
+  "https://www.wheelyshop.se: VSETT 10+ motor page answers 404",
+  "https://pcvarge.com: listing answers 404",
+  "not asked, refused earlier today: ebikes.ca, spintend.com, monsterscooterparts.com"
+ ],
+ "leads": [
+  {
+   "name": "SXT Scooters MAX motor (36 V 350 W, 10 inch wheel)",
+   "url": "https://www.mdpi.com/2032-6653/16/9/529",
+   "why_not_ingested": "A paper lists 1.8 ohm and 2.05 mH per phase, 20 pole pairs, 0.67 N·m/A and 8 N·m at 418 rpm. These cannot all be true at 36 V (the back voltage plus resistance leaves far too little current for 8 N·m), the paper calls them predefined values, and the tire type is not stated."
+  },
+  {
+   "name": "48 V 350 W scooter hub (Machines 2023, 11, 663)",
+   "url": "https://pdfs.semanticscholar.org/f477/5b7aa87df6bc73894c8bcc56ca99ab2c6a21.pdf",
+   "why_not_ingested": "387.1 mohm, 0.865 mH, 17.1 V per 1000 rpm, 27 slots, but no maker, tire size or measuring method."
+  },
+  {
+   "name": "Wuxi JH motor, 10 inch hubs",
+   "url": "https://www.wxjhmotor.com/showroom/48v-1000w-10inch-fast-speed-scooter-drum-brake-hub-motor-with-solid-tire.html",
+   "why_not_ingested": "Site refused the page (403). A search result says its table gives torque constant, 0.78 to 0.19 ohm terminal resistance and inductance for a solid-tire 10 inch hub; worth a person reading, and looking for air-tire versions."
+  },
+  {
+   "name": "Dualtron Thunder 60 mm motor",
+   "url": "https://github.com/firebl0od/Scooter_Knowledge",
+   "why_not_ingested": "11 inch tire, out of scope. An owner expects 65 to 75 mohm between two wires with a four-wire meter."
+  },
+  {
+   "name": "Segway GT2 motor",
+   "url": "https://github.com/firebl0od/Scooter_Knowledge",
+   "why_not_ingested": "11 inch tire, out of scope. Controller detection 21 to 22 mohm per phase."
+  },
+  {
+   "name": "VSETT 9 / 9+ motor",
+   "url": "https://github.com/firebl0od/Scooter_Knowledge",
+   "why_not_ingested": "Teardown only: 92 mm stator, 40 mm magnets, 27 slots, 15 pole pairs, 9 strands x 7 turns; no resistance and its exact tire size not checked."
+  },
+  {
+   "name": "Monorim 500 W, Ninebot F40D and copy Xiaomi 350 W motors",
+   "url": "https://github.com/firebl0od/Scooter_Knowledge",
+   "why_not_ingested": "Only speed per volt found: 17.34, 19.38 and 22.20 rpm/V."
+  },
+  {
+   "name": "Ninebot Max G2 motor",
+   "url": "https://vesc-project.com/node/4963",
+   "why_not_ingested": "Controller detection about 67 mohm and 998 uH, flux about 1000 mWb: the detection failed, numbers unusable."
+  },
+  {
+   "name": "Unnamed scooter motor, 64.5 mohm, 159.57 uH, 13.09 mWb",
+   "url": "https://github.com/firebl0od/Scooter_Knowledge",
+   "why_not_ingested": "Full controller reading (about 90 C after 15 minutes of riding) but the owner never says which scooter."
+  },
+  {
+   "name": "Grin 8 inch scooter motor",
+   "url": "https://ebikes.ca/8-scooter-motor.html",
+   "why_not_ingested": "Site refused earlier. A search result gives 22 rpm/V and a rubber wheel with a built-in thermistor; no resistance seen."
+  },
+  {
+   "name": "Lunyee / LY hub catalogue (LY10-J01 to J06)",
+   "url": "https://www.scribd.com/document/690179492/Hub-Motor-Catalog",
+   "why_not_ingested": "Same company as Lunyee, already on file; adds rated maximum torque (20 to 35 N·m) for bare 10 inch models, but no resistance on any of its product pages."
+  },
+  {
+   "name": "Measured hub cooling curves",
+   "url": "https://endless-sphere.com/sphere/threads/definitive-tests-on-the-heating-and-cooling-of-hub-motors.48753/",
+   "why_not_ingested": "Best public test of ferrofluid against drilled covers (about 0.33 and 0.38 C/W at 10 km/h, 0.2 and 0.15 at 50 km/h as quoted in a search result), on a bicycle hub, so not a record here."
+  },
+  {
+   "name": "Research prototype, 350 W scooter hub",
+   "why": "not sold; a paper measured 0.29 ohm per phase and simulated 104 C at full load",
+   "url": "https://www.mdpi.com/2079-9292/15/7/1478"
+  }
+ ],
+ "coverage": [
+  {
+   "space": "measured scooter hubs",
+   "queries": [
+    "WebSearch, about 40 queries: VESC detection of Dualtron, Kaabo, Zero 10X, VSETT, Mantis, Nami, Ninebot G30, Xiaomi M365 in English, German and French; scooter hub theses and papers; off-road hoverboard wheels; ferrofluid tests; Grin 8 inch motor; 10 inch hub datasheets with resistance; replacement motor prices"
+   ],
+   "pages_read": 95,
+   "new_records": 12,
+   "new_fields": 0,
+   "saturated": false,
+   "notes": "5 records carry a resistance; four of them are on air-tire hubs (Zero 10X, Max G30 first generation, Xiaomi M365, Mantis 10 800 W), all from owners' controllers or word of mouth, none from a four-wire meter. Not found: Dualtron 10 inch models, Wolf Warrior, Nami, Weped, Laotie, any hoverboard air wheel, QS or MXUS 10 inch. Not searched for lack of budget: AKM, Tongxin, SilentMotion, Schaeffler, Elaphe, Parvalux, Gefeg, golf trolley and wheelchair hubs, CLUW, Heinzmann, Nidec, Uumotor."
+  }
+ ],
+ "records": [
+  {
+   "id": "zero_10x_motor_50h",
+   "vendor": "Zero",
+   "name": "Zero 10X motor (50 mm magnets)",
+   "family": "Zero 10X",
+   "country": null,
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10x3 air tire on a split rim (sold without the outer half rim)",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "OD_mm": 253,
+   "stator_width_mm": 50,
+   "KV": 25.6,
+   "R_ll_mohm": 68,
+   "pole_pairs": 15,
+   "sensor": "Hall",
+   "price_usd": null,
+   "price_orig": 431.9,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-23",
+   "moq": 1,
+   "images": [
+    {
+     "url": "https://www.wee-bot.com/cdn/shop/products/moteur_trottinette_zero_10_x_brushless_avant_arriere.jpg",
+     "page": "https://wee-bot.com/en/products/moteur-brushless-1200w-trottinette-zero-10x-60v",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://wee-bot.com/en/products/moteur-brushless-1200w-trottinette-zero-10x-60v",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "R_ll_mohm": 0,
+    "pole_pairs": 0,
+    "stator_width_mm": 0,
+    "OD_mm": 1,
+    "KV": 1,
+    "price_orig": 2
+   },
+   "specs_extra": [
+    {
+     "key": "vesc_phase_resistance",
+     "value": 34,
+     "unit": "mohm",
+     "basis": "VESC detection, per phase, first owner",
+     "src": 0
+    },
+    {
+     "key": "vesc_phase_resistance_range",
+     "value": "35-40",
+     "unit": "mohm",
+     "basis": "VESC detection, per phase, second owner",
+     "src": 1
+    },
+    {
+     "key": "winding",
+     "value": "16 strands x 4 turns",
+     "unit": "",
+     "basis": "owner's description",
+     "src": 1
+    },
+    {
+     "key": "free_wheel_speed",
+     "value": "100-105",
+     "unit": "km/h",
+     "basis": "84 V battery, 253 mm wheel, off the ground",
+     "src": 1
+    },
+    {
+     "key": "motor_temperature",
+     "value": 153,
+     "unit": "C",
+     "basis": "after 6 km at full throttle, about 10 kW through one motor",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "from_phase_value",
+    "derived:KV",
+    "doubt:KV",
+    "doubt:R_ll_mohm"
+   ],
+   "notes": "Two owners measured this motor with their controllers and got 34 and 35 to 40 milliohm per phase, so about 68 to 80 milliohm between two wires. The speed per volt is worked out from an owner's free-wheel speed of 100 to 105 km/h at 84 V. One owner reported 153 °C after 6 km flat out at about 10 kW through a single motor.",
+   "work_notes": "R: 34 mohm x 2 = 68; the 35-40 range gives 70-80. KV: 102.5 km/h on 253 mm = 2149 rpm / 84 V = 25.6 (range 25.0 to 26.2); unknown whether field weakening was on. Price and picture are the 60 V 1200 W part; owners did not say if theirs is the 52 V or 60 V version. Another owner in the same archive says the 60 V one has a slightly higher KV."
+  },
+  {
+   "id": "vsett_10_plus_60v_1400w",
+   "vendor": "VSETT",
+   "name": "VSETT 10+ motor 60V 1400W",
+   "family": "VSETT 10+",
+   "country": null,
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10x3 air tire on a split rim",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "stator_OD_mm": 105,
+   "stator_width_mm": 51.4,
+   "V_nom": 60,
+   "P_rated_W": 1400,
+   "KV": 26,
+   "pole_pairs": 15,
+   "slots": 27,
+   "sensor": "Hall",
+   "cooling": "Closed covers; owners add 6 ml of Statorade ferrofluid",
+   "heat_path": [],
+   "price_usd": 345.0,
+   "price_route": "card",
+   "price_date": "2026-12-23",
+   "moq": 1,
+   "images": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0157/4967/7104/products/pfs-image_37fbda5f-00d7-4d9a-a104-007a16304f10.png",
+     "page": "https://www.wellbots.com/products/universal-parts-60v-1400w-wheel-motor-for-vsett-10-183-64",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.wellbots.com/products/universal-parts-60v-1400w-wheel-motor-for-vsett-10-183-64",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "stator_OD_mm": 0,
+    "stator_width_mm": 0,
+    "pole_pairs": 0,
+    "slots": 0,
+    "KV": 1,
+    "V_nom": 3,
+    "P_rated_W": 3,
+    "price_usd": 3
+   },
+   "specs_extra": [
+    {
+     "key": "winding",
+     "value": "16 strands of 0.6 mm (with enamel) x 4 turns",
+     "unit": "",
+     "basis": "owner's teardown",
+     "src": 0
+    },
+    {
+     "key": "magnets",
+     "value": "30 pieces, 50 x 11.5 x 3",
+     "unit": "mm",
+     "basis": "owner's teardown",
+     "src": 0
+    },
+    {
+     "key": "air_gap",
+     "value": 0.3,
+     "unit": "mm",
+     "basis": "owner's teardown",
+     "src": 0
+    },
+    {
+     "key": "winding_temp_before_ferrofluid",
+     "value": 62.8,
+     "unit": "C",
+     "basis": "highest seen, sensor in the winding, 37 A battery and 120 A phase on the rear motor; published as 145 F",
+     "src": 2
+    },
+    {
+     "key": "winding_temp_after_ferrofluid",
+     "value": 40.0,
+     "unit": "C",
+     "basis": "same settings with 6 ml Statorade, 45 F (7 C) outside; published as 104 F",
+     "src": 2
+    },
+    {
+     "key": "winding_temp_hard_riding",
+     "value": 85,
+     "unit": "C",
+     "basis": "highest seen, 80 A battery and 225 A phase, ferrofluid and thicker phase wires",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "doubt:KV",
+    "converted_units"
+   ],
+   "notes": "One owner's teardown gives a 105 mm stator, 51.4 mm wide, and another put a temperature sensor in the winding. With 6 ml of ferrofluid added, the hottest reading fell from 63 °C to 40 °C at the same current settings; it was 7 °C outside for the second reading, and the first does not say, so part of the drop may be weather. No resistance measurement was found. Speed per volt is 26 in one list, while another owner says about 32.",
+   "work_notes": "Same winding (16x4) and magnet width as the Zero 10X motor, which measured 34 to 40 mohm per phase; not copied here because nobody measured this one. An owner in the archive mentions a '20 mohm' reading and another calls it wrong. Phase wire upgrade: 11 AWG. A Swedish store gave 4390 g in a search result but its page now answers 404, so mass is null. Price is the regular one; it was 327.99 on the day."
+  },
+  {
+   "id": "ninebot_max_g30_gen1",
+   "vendor": "Segway-Ninebot",
+   "name": "KickScooter Max G30 motor, first generation",
+   "family": "Max G30",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "60/70-6.5 tubeless (10 inch)",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "V_nom": null,
+   "P_rated_W": 350,
+   "KV": 16.62,
+   "R_ll_mohm": 180,
+   "pole_pairs": 15,
+   "sensor": "Hall",
+   "stator_width_mm": 30,
+   "images": [
+    {
+     "url": "https://joeybabcock.me/wiki/images/thumb/a/ab/NinebotMaxGen1RetailMotor.jpg/400px-NinebotMaxGen1RetailMotor.jpg",
+     "page": "https://joeybabcock.me/wiki/Ninebot_Max_G30_Motor_Generations",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.scribd.com/document/988791938/The-Ultimate-Electric-Scooter-Modification-Knowledge-Base",
+     "kind": "forum",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://joeybabcock.me/wiki/Ninebot_Max_G30_Motor_Generations",
+     "kind": "forum",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://vesc-project.com/node/1868",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://github.com/davidmolony/MESC_Firmware/blob/master/MESC_Common/Inc/MESC_MOTOR_DEFAULTS.h",
+     "kind": "forum",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "R_ll_mohm": 0,
+    "KV": 1,
+    "pole_pairs": 2,
+    "stator_width_mm": 2,
+    "P_rated_W": 4
+   },
+   "specs_extra": [
+    {
+     "key": "vesc_phase_resistance",
+     "value": 90,
+     "unit": "mohm",
+     "basis": "controller reading quoted by a second owner, per phase",
+     "src": 0
+    },
+    {
+     "key": "vesc_phase_resistance_other",
+     "value": 87,
+     "unit": "mohm",
+     "basis": "digest of the same community, marked uncertain there",
+     "src": 2
+    },
+    {
+     "key": "vesc_reading_2020",
+     "value": "752.8 mohm, 146.09 uH, 15.496 mWb",
+     "unit": "",
+     "basis": "older firmware, owner doubted it",
+     "src": 4
+    }
+   ],
+   "flags": [
+    "from_phase_value",
+    "doubt:R_ll_mohm",
+    "conflict_in_sources:R_ll_mohm"
+   ],
+   "notes": "The slower, stronger of the two common Max G30 windings. Owners' controllers read about 90 milliohm per phase, so about 180 milliohm between two wires. An older reading of 753 milliohm per phase was doubted when it was posted and is not used.",
+   "work_notes": "R: 90 x 2 = 180. The 90 was said in reply to a posted screenshot of a G30 gen 1 detection; the screenshot itself is not in the archive. V_nom left empty: no source read states it for this generation. MESC firmware has a G30 profile (0.021 ohm, 85/150 uH, 18.0 mWb) but marks its pole pairs as a guess, so it is not used. 2020 VESC flux 15.496 mWb with 15 pole pairs would give KV 23.7, against 16.62 in the list. Check: 32 km/h unloaded on stock firmware with a 254 mm wheel and 42 V gives 15.9 rpm/V, close to 16.62. Km 1.35 is high for a 30 mm stator, so the resistance may read low."
+  },
+  {
+   "id": "ninebot_max_g30_gen2",
+   "vendor": "Segway-Ninebot",
+   "name": "KickScooter Max G30 motor, second generation",
+   "family": "Max G30",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "60/70-6.5 tubeless (10 inch)",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "V_nom": 36,
+   "P_rated_W": 350,
+   "KV": 18.9,
+   "sensor": "Hall",
+   "mass_kg": 4.8,
+   "mass_with_tire": true,
+   "price_usd": 203.67,
+   "price_route": "card",
+   "price_date": "2026-12-23",
+   "moq": 1,
+   "images": [
+    {
+     "url": "https://ebikescooter.com/wp-content/uploads/2020/10/27024-644f0a.jpeg",
+     "page": "https://ebikescooter.com/?p=6082",
+     "kind": "product"
+    },
+    {
+     "url": "https://joeybabcock.me/wiki/images/thumb/e/e3/NinebotMaxGen2RetailMotor.jpg/400px-NinebotMaxGen2RetailMotor.jpg",
+     "page": "https://joeybabcock.me/wiki/Ninebot_Max_G30_Motor_Generations",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://ebikescooter.com/?p=6082",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://joeybabcock.me/wiki/Ninebot_Max_G30_Motor_Generations",
+     "kind": "forum",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "mass_kg": 0,
+    "price_usd": 0,
+    "KV": 1
+   },
+   "specs_extra": [
+    {
+     "key": "free_wheel_speed",
+     "value": 38,
+     "unit": "km/h",
+     "basis": "full battery, stock US firmware",
+     "src": 2
+    }
+   ],
+   "flags": [],
+   "notes": "The faster Max G30 winding: more speed per volt and less pull on hills than the first generation. No resistance measurement was found for it. The weight includes the air tire.",
+   "work_notes": "Store price excludes VAT. The same store page also lists 5.0 kg gross and 6 kg shipping."
+  },
+  {
+   "id": "xiaomi_m365_250w",
+   "vendor": "Xiaomi",
+   "name": "Mi Scooter M365 motor 36V 250W",
+   "family": "M365",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "8.5x2 air tire with tube (sold without it)",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 8.5,
+   "V_nom": 36,
+   "P_rated_W": 250,
+   "KV": 18.55,
+   "R_ll_mohm": 300,
+   "pole_pairs": 15,
+   "sensor": "Hall",
+   "mass_kg": 3,
+   "mass_with_tire": false,
+   "price_usd": null,
+   "price_orig": 116.9,
+   "price_currency_orig": "EUR",
+   "price_route": "card",
+   "price_date": "2026-12-23",
+   "moq": 1,
+   "images": [
+    {
+     "url": "https://www.wee-bot.com/cdn/shop/products/moteur_brushless_280w_trottinette_electrique_xiaomi_m365_pro_noir.jpg",
+     "page": "https://www.wee-bot.com/en/products/moteur-280w-pour-trottinette-electrique-xiaomi-m365-pro",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.wee-bot.com/en/products/moteur-280w-pour-trottinette-electrique-xiaomi-m365-pro",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "R_ll_mohm": 0,
+    "pole_pairs": 0,
+    "KV": 1,
+    "V_nom": 2,
+    "P_rated_W": 2,
+    "mass_kg": 2,
+    "price_orig": 2
+   },
+   "specs_extra": [
+    {
+     "key": "KV_rounded",
+     "value": 19,
+     "unit": "rpm/V",
+     "basis": "given together with the resistance",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "doubt:R_ll_mohm",
+    "basis_not_stated:R_ll_mohm"
+   ],
+   "notes": "An owner who rewound these motors gives 0.3 ohm and 19 rpm per volt for the stock winding, as numbers to type into an online motor simulator. The source does not say how the resistance was measured, or whether it is between two wires; it is filed that way because the simulator is understood to work with it so.",
+   "work_notes": "If 0.3 ohm were per phase the wire-to-wire value would be 600. KV list says M365 classic, M187, 1S and Lite share 18.55."
+  },
+  {
+   "id": "xiaomi_m365_pro_pro2",
+   "vendor": "Xiaomi",
+   "name": "Mi Scooter Pro / Pro 2 motor",
+   "family": "M365",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "pneumatic",
+   "tire": "8.5x2 air tire with tube",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 8.5,
+   "KV": 21.67,
+   "pole_pairs": 15,
+   "stator_width_mm": 30,
+   "sensor": "Hall",
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.scribd.com/document/988791938/The-Ultimate-Electric-Scooter-Modification-Knowledge-Base",
+     "kind": "forum",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "KV": 0,
+    "pole_pairs": 1,
+    "stator_width_mm": 1
+   },
+   "specs_extra": [
+    {
+     "key": "vesc_phase_resistance",
+     "value": 44.22,
+     "unit": "mohm",
+     "basis": "VESC-type controller detection, per phase, owner doubted the firmware",
+     "src": 2
+    },
+    {
+     "key": "vesc_phase_inductance",
+     "value": 99.6,
+     "unit": "uH",
+     "basis": "same detection, per phase",
+     "src": 2
+    },
+    {
+     "key": "magnet_width",
+     "value": 30,
+     "unit": "mm",
+     "basis": "community digest",
+     "src": 1
+    }
+   ],
+   "flags": [
+    "measured_value_not_filed:R_ll_mohm"
+   ],
+   "notes": "An owner's controller read 44 milliohm per phase on a Pro 2 motor, but he said the controller had the wrong firmware at the time. It would make this small motor better than much larger ones, so the resistance is left open here.",
+   "work_notes": "44.22 x 2 = 88 mohm line to line would give Km 1.48, above the Zero 10X motor with 50 mm magnets; M365 at 300 mohm gives 0.94. Someone should measure one with four wires."
+  },
+  {
+   "id": "kaabo_mantis_10_60v_1000w",
+   "vendor": "Kaabo",
+   "name": "Mantis 10 motor 60V 1000W",
+   "family": "Mantis",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10 inch air tire (Mantis 10)",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "V_nom": 60,
+   "P_rated_W": 1000,
+   "R_ll_mohm": null,
+   "stator_width_mm": 45,
+   "mass_kg": 4,
+   "mass_with_tire": false,
+   "sensor": "Hall",
+   "heat_path": [],
+   "cooling": null,
+   "price_usd": 309.41,
+   "price_route": "card",
+   "price_date": "2026-12-23",
+   "moq": 1,
+   "images": [
+    {
+     "url": "https://ebikescooter.com/wp-content/uploads/2022/10/42607-w1fljs.jpg",
+     "page": "https://ebikescooter.com/?p=9300",
+     "kind": "product"
+    },
+    {
+     "url": "https://ebikescooter.com/wp-content/uploads/2022/10/42607-vlqxbz.jpg",
+     "page": "https://ebikescooter.com/?p=9300",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://ebikescooter.com/?p=9300",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "stator_width_mm": 0,
+    "V_nom": 1,
+    "P_rated_W": 1,
+    "mass_kg": 1,
+    "price_usd": 1
+   },
+   "specs_extra": [
+    {
+     "key": "KV_range",
+     "value": "20-23",
+     "unit": "rpm/V",
+     "basis": "owner's figure for the 60 V 1000 W, 45 mm version",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "doubt:mass_kg"
+   ],
+   "notes": "No resistance was found for this 1000 W motor. A community member gives 45 mm magnets and 20 to 23 rpm per volt. The shop says 4 kg in the text and 4.5 kg in its table.",
+   "work_notes": "The 55 mohm per phase reading once filed here is from an owner who twice calls his motor the 800 W Mantis 10; it is now its own record. Price is the lowest of a 309.41 to 517.86 range across options, excluding VAT."
+  },
+  {
+   "id": "kaabo_mantis_10_800w",
+   "vendor": "Kaabo",
+   "name": "Mantis 10 motor 800W (older version)",
+   "family": "Mantis",
+   "country": "CN",
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10 inch air tire (Mantis 10)",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "V_nom": null,
+   "P_rated_W": 800,
+   "R_ll_mohm": 110,
+   "stator_width_mm": null,
+   "mass_kg": null,
+   "mass_with_tire": null,
+   "sensor": "Hall",
+   "heat_path": [],
+   "cooling": "Ferrofluid (Statorade) added by the owner who measured it",
+   "price_usd": null,
+   "price_route": null,
+   "price_date": null,
+   "moq": null,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "R_ll_mohm": 0,
+    "P_rated_W": 0
+   },
+   "specs_extra": [
+    {
+     "key": "vesc_phase_resistance",
+     "value": 55,
+     "unit": "mohm",
+     "basis": "VESC-type controller detection, per phase",
+     "src": 0
+    }
+   ],
+   "flags": [
+    "from_phase_value",
+    "doubt:R_ll_mohm"
+   ],
+   "notes": "An owner's controller read about 55 milliohm per phase on this older 800 W motor, so about 110 milliohm between two wires. Its speed per volt, size and weight were not found, so it cannot be compared for torque.",
+   "work_notes": "R: 55 x 2 = 110. The 55 is quoted by another member looking at the owner's screenshot, which is not in the archive. The owner says 800 W Mantis 10 on 2024-08-01 and 2024-10-08, and old Mantis motor on 2024-09-18."
+  },
+  {
+   "id": "inokim_ox_oxo_type_c",
+   "vendor": "Inokim",
+   "name": "OX / OXO motor type C (1200 W)",
+   "family": "OX / OXO",
+   "country": null,
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10 inch air tire",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "nominal_in": 10,
+   "P_rated_W": 1200,
+   "KV": 28.4,
+   "stator_width_mm": 55,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "P_rated_W": 0,
+    "KV": 0,
+    "stator_width_mm": 0
+   },
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "turns",
+     "value": 5,
+     "unit": "",
+     "basis": "owner's count",
+     "src": 0
+    }
+   ],
+   "notes": "An owner measured the speed per volt. The stator is 55 mm wide, wider than on most 10 inch scooter motors. He ran one with 5 ml of ferrofluid and home-made cooling; no resistance or temperature was given.",
+   "work_notes": "Turn counts look swapped against the KV values (more turns should give fewer rpm per volt), so do not lean on them. No product page with a price was found."
+  },
+  {
+   "id": "inokim_ox_oxo_type_a",
+   "vendor": "Inokim",
+   "name": "OX / OXO motor type A (800 W)",
+   "family": "OX / OXO",
+   "country": null,
+   "seller_role": "maker",
+   "category": "bare",
+   "tire": "10 inch air tire",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "nominal_in": 10,
+   "P_rated_W": 800,
+   "KV": 22.5,
+   "stator_width_mm": 55,
+   "images": [],
+   "sources": [
+    {
+     "url": "https://github.com/firebl0od/Scooter_Knowledge",
+     "kind": "review",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "P_rated_W": 0,
+    "KV": 0,
+    "stator_width_mm": 0
+   },
+   "flags": [],
+   "specs_extra": [
+    {
+     "key": "turns",
+     "value": 4,
+     "unit": "",
+     "basis": "owner's count",
+     "src": 0
+    }
+   ],
+   "notes": "An owner measured the speed per volt. The stator is 55 mm wide, wider than on most 10 inch scooter motors. His own later burned out and was rewound; no resistance was given.",
+   "work_notes": "Turn counts look swapped against the KV values (more turns should give fewer rpm per volt), so do not lean on them. No product page with a price was found."
+  },
+  {
+   "id": "falcon_pev_10in_high_speed_1600w",
+   "vendor": "Falcon PEV (Zero)",
+   "name": "10 inch High Speed Motor 60V 1600W",
+   "family": "High Speed Motor",
+   "country": null,
+   "seller_role": "reseller",
+   "category": "bare",
+   "tire": "10x2.5 or 10x3 air tire",
+   "drive": "direct",
+   "ratio": 1,
+   "made_for": "scooter",
+   "mount": "double_sided",
+   "nominal_in": 10,
+   "V_nom": 60,
+   "P_rated_W": 1600,
+   "P_peak_W": 3000,
+   "pole_pairs": 15,
+   "stator_width_mm": 50,
+   "mass_kg": 4.2,
+   "mass_with_tire": false,
+   "sensor": "Hall",
+   "price_usd": 299.0,
+   "price_route": "card",
+   "price_date": "2026-12-23",
+   "moq": 1,
+   "images": [
+    {
+     "url": "https://zeroelectricscooter.com/cdn/shop/products/IMG-2431_d1b54637-aeec-450c-af56-8b7bce982f44_1024x1024.jpg",
+     "page": "https://zeroelectricscooter.com/products/10-inch-high-speed-motor",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://zeroelectricscooter.com/products/10-inch-high-speed-motor",
+     "kind": "store",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "V_nom": 0,
+    "P_rated_W": 0,
+    "P_peak_W": 0,
+    "pole_pairs": 0,
+    "stator_width_mm": 0,
+    "mass_kg": 0,
+    "price_usd": 0
+   },
+   "specs_extra": [
+    {
+     "key": "max_rpm",
+     "value": 3600,
+     "unit": "rpm",
+     "basis": "voltage not stated, sold for 52, 60 and 72 V",
+     "src": 0
+    }
+   ],
+   "flags": [],
+   "notes": "Two sets of three motor wires, so two controllers can share the load. It is built for speed (up to 3600 rpm), not for pull. No torque or resistance is published.",
+   "work_notes": "A 60 V 3200 W option costs 350 USD."
+  }
+ ],
+ "corrections": [
+  {
+   "id": "kaabo_mantis_10_60v_1000w",
+   "field": "R_ll_mohm",
+   "old": 110,
+   "new": null,
+   "why": "Another motor's measurement: the owner calls his the old 800 W Mantis 10 (messages of 2024-08-01 and 2024-10-08). Moved to its own record."
+  },
+  {
+   "id": "kaabo_mantis_10_60v_1000w",
+   "field": "heat_path",
+   "old": [
+    "ferrofluid"
+   ],
+   "new": [],
+   "why": "The fluid was added by the owner of the 800 W motor."
+  },
+  {
+   "id": "kaabo_mantis_10_800w",
+   "field": "record",
+   "old": null,
+   "new": "added",
+   "why": "Split from the 1000 W record."
+  },
+  {
+   "id": "vsett_10_plus_60v_1400w",
+   "field": "heat_path",
+   "old": [
+    "ferrofluid"
+   ],
+   "new": [],
+   "why": "Added by owners, not in the motor as sold; still said under cooling."
+  },
+  {
+   "id": "vsett_10_plus_60v_1400w",
+   "field": "notes",
+   "old": "cold day",
+   "new": "outdoor temperature known only for the second reading",
+   "why": "The source gives no outdoor temperature for the first reading."
+  },
+  {
+   "id": "research_scooter_350w_optimised_2026",
+   "field": "T_rated_Nm",
+   "old": 5.69,
+   "new": 5.2,
+   "why": "5.69 is simulated; the bench test gives 5.2 N·m at the rated 350 W."
+  },
+  {
+   "id": "research_scooter_350w_optimised_2026",
+   "field": "flags",
+   "old": null,
+   "new": "doubt:KV",
+   "why": "Loaded test speed is above the no-load speed this KV allows at 48 V."
+  },
+  {
+   "id": "ninebot_max_g30_gen1",
+   "field": "work_notes",
+   "old": null,
+   "new": "speed check added",
+   "why": "KV agrees with the published free-wheel speed."
+  }
+ ]
+}

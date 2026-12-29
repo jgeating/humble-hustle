@@ -1,0 +1,1711 @@
+{
+ "start": {
+  "id": "start",
+  "title": "Find a part in one minute",
+  "steps": [
+   "<b>Pick a view.</b> It sets what the chart shows. Each picture on the chart is a product.",
+   "<b>Click a picture</b> that sits where you want to be.",
+   "<b>Read the details:</b> photos, price, numbers and where to buy it."
+  ],
+  "page": "actuators",
+  "state": {
+   "i": "cubemars_ak80_9_v3_0_kv100"
+  },
+  "expect": [
+   "AK80-9 V3.0 KV100"
+  ],
+  "alt": "The actuator library: a list of views on the left, a chart of product photos in the middle, and one opened product on the right",
+  "shot": {
+   "size": [
+    1180,
+    720
+   ],
+   "of": [
+    "#filters",
+    "#center",
+    "#side"
+   ],
+   "max": [
+    1180,
+    652
+   ],
+   "mark": [
+    [
+     "#filters details[data-k=view]",
+     "1",
+     6
+    ],
+    [
+     "#center .pk.sel",
+     "2",
+     5
+    ],
+    [
+     "#detail .photos",
+     "3",
+     4
+    ]
+   ]
+  },
+  "phone": {
+   "size": [
+    390,
+    844
+   ],
+   "of": [
+    "#center"
+   ],
+   "max": [
+    390,
+    560
+   ],
+   "mark": []
+  }
+ },
+ "groups": [
+  {
+   "id": "find",
+   "title": "Find something",
+   "lessons": [
+    {
+     "id": "search",
+     "title": "Search by name, without hiding anything",
+     "text": [
+      "Click <b>Search</b> at the top of the left side and type a company, a series or a model. What matches lights up on the chart and comes first in the gallery and the table. A match that lacks one of the two numbers on the chart cannot be drawn; the list says how many.",
+      "The results are listed as companies, families (products of one series) and single products. Tick any of them to compare them."
+     ],
+     "page": "actuators",
+     "state": {
+      "sl": {
+       "m": 1,
+       "q": "robstride"
+      }
+     },
+     "expect": [
+      "actuators found",
+      "RobStride RS"
+     ],
+     "alt": "Search mode with robstride typed in: ten actuators listed on the left and lit up on the chart, all others faint",
+     "shot": {
+      "of": [
+       "#filters",
+       "#center"
+      ],
+      "max": [
+       760,
+       660
+      ],
+      "mark": [
+       [
+        "#filters .sl-m",
+        "",
+        3
+       ]
+      ]
+     },
+     "phone": {
+      "of": [
+       "#filters"
+      ],
+      "max": [
+       290,
+       560
+      ],
+      "mark": [
+       [
+        "#filters .sl-m",
+        "",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "views",
+     "title": "See products as a chart, pictures or a table",
+     "text": [
+      "<b>Plot</b> is the chart, <b>Gallery</b> shows photos, <b>Table</b> shows the numbers in rows. Click a column name in the table to sort. Your filters stay on when you switch.",
+      "<b>Sources</b> lists where the numbers come from."
+     ],
+     "page": "motors",
+     "state": {
+      "w": "gallery"
+     },
+     "expect": [
+      "motors shown"
+     ],
+     "alt": "The motor library as a gallery of product photos, with the four buttons Plot, Gallery, Table and Sources outlined",
+     "shot": {
+      "size": [
+       1180,
+       760
+      ],
+      "of": [
+       "header h1",
+       "#center"
+      ],
+      "max": [
+       790,
+       600
+      ],
+      "pad": 14,
+      "mark": [
+       [
+        "header nav",
+        "",
+        3
+       ]
+      ]
+     },
+     "phone": {
+      "size": [
+       390,
+       844
+      ],
+      "of": [
+       "body"
+      ],
+      "pad": 0,
+      "mark": []
+     }
+    },
+    {
+     "id": "families",
+     "title": "See one card per family",
+     "text": [
+      "Under the chart, most libraries show a row of cards. <b>Families</b> puts all versions of a product on one card. <b>Each</b> goes back to one card per product."
+     ],
+     "page": "fans",
+     "state": {
+      "s": "fam"
+     },
+     "expect": [
+      "families"
+     ],
+     "alt": "The row of cards under the fan chart, switched to Families",
+     "shot": {
+      "of": [
+       "#strip"
+      ],
+      "max": [
+       470,
+       300
+      ],
+      "pad": 8,
+      "mark": [
+       [
+        "#strip .sh button:has-text('Families')",
+        "",
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "narrow",
+   "title": "Narrow it down",
+   "lessons": [
+    {
+     "id": "limits",
+     "title": "Set a limit on any number",
+     "text": [
+      "Under <b>Filters</b>, click <b>Add filter</b>, pick a number and type your limit. Add as many as you like. Here: at least 20 N·m of torque, at most 600 g.",
+      "A product that does not state the number is hidden too. The filter says how many."
+     ],
+     "page": "actuators",
+     "state": {
+      "w": "table",
+      "n": [
+       {
+        "k": "T_peak_Nm",
+        "op": "ge",
+        "a": 20,
+        "b": null
+       },
+       {
+        "k": "mass_g",
+        "op": "le",
+        "a": 600,
+        "b": null
+       }
+      ],
+      "j": "Filters"
+     },
+     "expect": [
+      "Peak torque",
+      "without this number are hidden"
+     ],
+     "alt": "Two filters on the left, peak torque at least 20 and mass at most 600 grams, and the table of actuators that pass",
+     "shot": {
+      "size": [
+       1420,
+       760
+      ],
+      "of": [
+       "#filters",
+       "#center"
+      ],
+      "max": [
+       880,
+       600
+      ],
+      "mark": [
+       [
+        "#filters details[data-k=lim]",
+        "",
+        6
+       ]
+      ]
+     },
+     "do": [
+      [
+       "top",
+       "#filters details[data-k=axes]"
+      ]
+     ],
+     "phone": {
+      "of": [
+       "#filters details[data-k=lim]"
+      ],
+      "max": [
+       290,
+       420
+      ],
+      "mark": []
+     }
+    },
+    {
+     "id": "lists",
+     "title": "Choose countries or companies",
+     "text": [
+      "<b>Add filter</b> also has lists to tick: the company, its home country, and the country of manufacture. The box on top finds a name in a long list.",
+      "If nobody says where a product is made, the list says <b>brand only</b> or <b>not stated</b>. It never guesses."
+     ],
+     "page": "actuators",
+     "state": {
+      "w": "table",
+      "n": [
+       {
+        "k": "c:made",
+        "op": "any",
+        "set": [
+         "DE",
+         "US"
+        ]
+       }
+      ],
+      "j": "Filters"
+     },
+     "expect": [
+      "Country of manufacture"
+     ],
+     "alt": "A filter on country of manufacture with Germany and the United States ticked",
+     "shot": {
+      "of": [
+       "#filters",
+       "#center"
+      ],
+      "max": [
+       760,
+       660
+      ],
+      "mark": [
+       [
+        "#filters details[data-k=lim]",
+        "",
+        6
+       ]
+      ]
+     },
+     "do": [
+      [
+       "top",
+       "#filters details[data-k=lim]"
+      ]
+     ],
+     "phone": {
+      "of": [
+       "#filters details[data-k=lim]"
+      ],
+      "max": [
+       290,
+       420
+      ],
+      "mark": []
+     }
+    },
+    {
+     "id": "features",
+     "title": "Ask for a feature",
+     "text": [
+      "The left side has buttons for what is built in; motors have the first two, actuators all of them. <b>Motor driver</b>: the electronics that run the motor. <b>Hollow bore</b>: a hole through the middle for cables. <b>Second encoder</b>: a sensor that reads the angle after the gear.",
+      "<b>Field weakening</b> means the driver can push the motor past its normal top speed. <b>Not stated</b> is a choice of its own."
+     ],
+     "page": "actuators",
+     "state": {
+      "f": {
+       "drv": "yes",
+       "hol": "yes",
+       "enc": "yes"
+      },
+      "j": "Motor driver"
+     },
+     "expect": [
+      "Hollow bore",
+      "Second encoder"
+     ],
+     "alt": "The buttons for motor driver, field weakening, hollow bore and second encoder in the left side",
+     "shot": {
+      "size": [
+       1100,
+       900
+      ],
+      "of": [
+       "#filters details[data-k=drv]",
+       "#filters details[data-k=enc]"
+      ],
+      "pad": 12
+     },
+     "do": [
+      [
+       "open",
+       "#filters details[data-k=drv]"
+      ],
+      [
+       "open",
+       "#filters details[data-k=fw]"
+      ],
+      [
+       "open",
+       "#filters details[data-k=hol]"
+      ],
+      [
+       "open",
+       "#filters details[data-k=enc]"
+      ],
+      [
+       "top",
+       "#filters details[data-k=drv]"
+      ]
+     ]
+    },
+    {
+     "id": "companies",
+     "title": "Hide or show companies",
+     "text": [
+      "While no product is open, the right side lists every company. Click one to hide it, click again to bring it back.",
+      "<b>Hide all</b>, then click two or three, to see only those. The buttons on top list gear types or countries instead."
+     ],
+     "page": "actuators",
+     "state": {},
+     "expect": [
+      "click to hide"
+     ],
+     "alt": "The list of companies on the right side with Show all and Hide all",
+     "shot": {
+      "of": [
+       "#side"
+      ],
+      "max": [
+       330,
+       440
+      ],
+      "mark": [
+       [
+        "#side button:has-text('Hide all')",
+        "",
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "compare",
+   "title": "Compare products",
+   "lessons": [
+    {
+     "id": "select",
+     "title": "Pick several products",
+     "text": [
+      "Hold <b>Shift</b> and click products on the chart, in the gallery or in the table. Each one joins your selection. Shift-click again to take it off.",
+      "A box shows what you picked: at the top right, or at the bottom of the page when the right side is closed or not there. When a product is open, it can also add that product, its family or its whole company."
+     ],
+     "page": "actuators",
+     "state": {
+      "e": 1,
+      "i": "cubemars_ak80_9_v3_0_kv100",
+      "sl": {
+       "i": [
+        "cubemars_ak80_9_v3_0_kv100",
+        "robstride_06",
+        "damiao_dm_j4340_2ec_v1_1"
+       ]
+      }
+     },
+     "expect": [
+      "3 selected",
+      "Show only these"
+     ],
+     "alt": "Three actuators selected, listed in the box at the top right with the buttons Compare, Show only these and Clear",
+     "shot": {
+      "of": [
+       "#center",
+       "#side"
+      ],
+      "max": [
+       790,
+       560
+      ],
+      "mark": [
+       [
+        "#side .sl-bar",
+        "",
+        3
+       ]
+      ]
+     },
+     "phone": {
+      "of": [
+       "#side .sl-bar"
+      ],
+      "pad": 12,
+      "mark": []
+     }
+    },
+    {
+     "id": "side-by-side",
+     "title": "Compare them side by side",
+     "text": [
+      "Click <b>Compare</b>. Green marks the best value in a row, where more or less is plainly better. The bars show how far apart the values are. ≈ marks an estimate, which never counts as the best.",
+      "Click a row name to sort by it. <b>Find a variable</b> jumps to one row, <b>Only what differs</b> hides rows that are all the same, and <b>Copy table</b> puts it in your spreadsheet."
+     ],
+     "page": "actuators",
+     "state": {
+      "sl": {
+       "i": [
+        "cubemars_ak80_9_v3_0_kv100",
+        "robstride_06",
+        "damiao_dm_j4340_2ec_v1_1"
+       ],
+       "d": 1
+      }
+     },
+     "expect": [
+      "Compare 3 actuators",
+      "Only what differs"
+     ],
+     "alt": "A comparison table of three actuators with photos, best values in green and small bars",
+     "shot": {
+      "of": [
+       "dialog[open] .sl-dh",
+       "dialog[open] table"
+      ],
+      "max": [
+       1060,
+       640
+      ],
+      "size": [
+       820,
+       720
+      ]
+     },
+     "do": [],
+     "phone": {
+      "size": [
+       640,
+       720
+      ],
+      "of": [
+       "dialog[open] table"
+      ],
+      "max": [
+       430,
+       560
+      ],
+      "pad": 0
+     }
+    },
+    {
+     "id": "groups",
+     "title": "Compare whole companies or families",
+     "text": [
+      "In <b>Search</b>, tick companies or families, then <b>Compare</b>. Each column is one group: the big number is the middle value, below it the lowest to the highest.",
+      "<b>Each actuator</b> switches to one column per product."
+     ],
+     "page": "actuators",
+     "state": {
+      "sl": {
+       "c": [
+        "RobStride",
+        "CubeMars",
+        "MyActuator"
+       ],
+       "d": 1
+      }
+     },
+     "expect": [
+      "Compare 3 groups",
+      "By company and family"
+     ],
+     "alt": "RobStride, CubeMars and MyActuator compared as groups, with the middle value and the range in each cell",
+     "shot": {
+      "size": [
+       1000,
+       720
+      ],
+      "of": [
+       "dialog[open] .sl-dh",
+       "dialog[open] table"
+      ],
+      "max": [
+       1000,
+       600
+      ]
+     },
+     "do": [],
+     "phone": {
+      "size": [
+       640,
+       720
+      ],
+      "of": [
+       "dialog[open] table"
+      ],
+      "max": [
+       430,
+       560
+      ],
+      "pad": 0
+     }
+    },
+    {
+     "id": "only-these",
+     "title": "Show only your selection",
+     "text": [
+      "<b>Show only these</b> hides everything else, so the chart zooms in on your picks. Click it again to bring the rest back. <b>Clear</b> empties the selection."
+     ],
+     "page": "actuators",
+     "state": {
+      "sl": {
+       "c": [
+        "RobStride",
+        "CubeMars"
+       ],
+       "o": 1
+      }
+     },
+     "expect": [
+      "selected",
+      "Show only these"
+     ],
+     "alt": "A chart with only the products of two companies on it, and the Show only these button switched on",
+     "shot": {
+      "of": [
+       "#center",
+       "#side"
+      ],
+      "max": [
+       790,
+       520
+      ],
+      "mark": [
+       [
+        "#side [data-sla=only]",
+        "",
+        3
+       ]
+      ]
+     },
+     "phone": {
+      "of": [
+       "#side .sl-bar"
+      ],
+      "pad": 12,
+      "mark": [
+       [
+        "#side [data-sla=only]",
+        "",
+        3
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "chart",
+   "title": "Read the chart",
+   "lessons": [
+    {
+     "id": "picks",
+     "title": "Picks and All",
+     "text": [
+      "The chart opens on <b>Picks</b>: a few dozen products at most, shown by photo, spread out so you can see them. <b>All</b> shows every product as a dot.",
+      "Setting a filter switches to All by itself."
+     ],
+     "page": "actuators",
+     "state": {
+      "e": 1
+     },
+     "expect": [
+      "Picks"
+     ],
+     "alt": "The chart with every actuator as a coloured dot, and the Picks and All buttons outlined",
+     "shot": {
+      "of": [
+       "#center"
+      ],
+      "max": [
+       490,
+       560
+      ],
+      "mark": [
+       [
+        "#center button:has-text('Picks')",
+        "",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "zoom",
+     "title": "Zoom in and move around",
+     "text": [
+      "Turn the mouse wheel to zoom. Hold the middle button and drag to move. <b>Reset zoom</b> brings everything back."
+     ],
+     "page": "actuators",
+     "state": {
+      "e": 1,
+      "z": [
+       [
+        0.0005,
+        0.05
+       ],
+       [
+        0.4,
+        6
+       ]
+      ]
+     },
+     "expect": [
+      "Reset zoom"
+     ],
+     "alt": "The chart zoomed in on a small area, with the Reset zoom button outlined",
+     "shot": {
+      "of": [
+       "#center"
+      ],
+      "max": [
+       490,
+       690
+      ],
+      "mark": [
+       [
+        "#zr",
+        "",
+        3
+       ]
+      ]
+     }
+    },
+    {
+     "id": "axes",
+     "title": "Change what the chart shows",
+     "text": [
+      "The <b>View</b> buttons are ready-made charts. To make your own, choose the up (Y) and across (X) variable under <b>Axes</b>, or click the name on the chart itself.",
+      "<b>log</b> spreads out small values: each step is ten times the last. Switch it off for an ordinary scale."
+     ],
+     "page": "actuators",
+     "state": {
+      "p": 1,
+      "x": "mass_g",
+      "y": "T_peak_Nm",
+      "l": 3,
+      "e": 1
+     },
+     "expect": [
+      "Peak torque",
+      "Mass"
+     ],
+     "alt": "The View and Axes sections on the left and a chart of torque against mass, with its axis names outlined",
+     "shot": {
+      "of": [
+       "#filters",
+       "#center"
+      ],
+      "max": [
+       760,
+       690
+      ],
+      "mark": [
+       [
+        "#filters details[data-k=axes]",
+        "1",
+        6
+       ],
+       [
+        "#center .axl[data-ax=yk]",
+        "2",
+        4
+       ],
+       [
+        "#center .axl[data-ax=xk]",
+        "2",
+        4
+       ]
+      ]
+     },
+     "phone": {
+      "of": [
+       "#filters"
+      ],
+      "max": [
+       290,
+       560
+      ],
+      "mark": [
+       [
+        "#filters details[data-k=axes]",
+        "",
+        6
+       ]
+      ]
+     }
+    },
+    {
+     "id": "variables",
+     "title": "Find a variable, and see what it means",
+     "text": [
+      "Every list of variables has a search box. Type <b>K</b> and you get Km, Kt and Kv. The text at the bottom says what the marked one means.",
+      "Point at any variable name on a page to get the same explanation."
+     ],
+     "page": "motors",
+     "state": {
+      "j": "list:y"
+     },
+     "expect": [
+      "Km"
+     ],
+     "alt": "The list of variables with K typed in the search box, showing Km, Kt and Kv, and an explanation of Km below",
+     "shot": {
+      "of": [
+       ".vp"
+      ],
+      "pad": 12
+     },
+     "do": [
+      [
+       "fill",
+       ".vp input",
+       "K"
+      ]
+     ]
+    },
+    {
+     "id": "colour",
+     "title": "Colour the dots",
+     "text": [
+      "Under <b>Colour</b>, pick what the colours mean: the type, how to buy, the country, or any number. Here the colour is the price."
+     ],
+     "page": "motors",
+     "state": {
+      "c": "n:price_usd",
+      "e": 1,
+      "j": "Colour"
+     },
+     "expect": [
+      "Price"
+     ],
+     "alt": "A chart of motors coloured by price, with the colour scale above it",
+     "shot": {
+      "of": [
+       "#filters",
+       "#center"
+      ],
+      "max": [
+       760,
+       660
+      ],
+      "mark": [
+       [
+        "#filters details[data-k=colour]",
+        "",
+        6
+       ]
+      ]
+     },
+     "do": [
+      [
+       "open",
+       "#filters details[data-k=colour]"
+      ],
+      [
+       "top",
+       "#filters details[data-k=axes]"
+      ]
+     ],
+     "phone": {
+      "of": [
+       "#center"
+      ],
+      "max": [
+       490,
+       560
+      ],
+      "mark": []
+     }
+    },
+    {
+     "id": "key",
+     "title": "What the markers mean",
+     "text": [
+      "Click <b>Key</b> on the chart. A dot has a photo, a diamond has none yet. Filled or hollow says how sure the numbers are.",
+      "The actuator and motor charts print their key above the chart: the stronger the colour, the easier it is to buy. A dashed dot is an estimate."
+     ],
+     "page": "arms",
+     "state": {
+      "j": "key"
+     },
+     "expect": [
+      "Price vs reach"
+     ],
+     "alt": "The key of the robot arm chart, explaining colours, dots, diamonds, hollow markers and rings",
+     "shot": {
+      "of": [
+       ".keyf"
+      ],
+      "pad": 4
+     }
+    }
+   ]
+  },
+  {
+   "id": "numbers",
+   "title": "Understand the numbers",
+   "lead": "You can point at any of these names on a page to see what it means.",
+   "lessons": [
+    {
+     "id": "km",
+     "title": "Km: torque for the heat",
+     "text": [
+      "Km, the motor constant, says how much torque you get for the heat the motor makes. High is good: at double the Km, the same torque makes a quarter of the heat.",
+      "The motor library opens with Km against mass. High and to the left is strong for its weight. For actuators we use the output Km, which counts the gear."
+     ],
+     "page": "motors",
+     "state": {
+      "e": 1
+     },
+     "expect": [
+      "Km"
+     ],
+     "alt": "The motor chart, Km against mass, with the explanation of Km showing beside the axis name",
+     "shot": {
+      "of": [
+       "#center"
+      ],
+      "max": [
+       490,
+       680
+      ]
+     },
+     "do": [
+      [
+       "hover",
+       "#center .axl[data-ax=yk]"
+      ]
+     ]
+    },
+    {
+     "id": "inertia",
+     "title": "Reflected inertia: how heavy it feels",
+     "text": [
+      "This is how hard the joint is to speed up or push back from the outside, with the motor and gear counted. Low is good: it reacts fast and is gentler when it hits something.",
+      "The actuator library opens with output Km against reflected inertia. High and to the left is strong, cool and light to move."
+     ],
+     "page": "actuators",
+     "state": {
+      "e": 1
+     },
+     "expect": [
+      "Reflected inertia"
+     ],
+     "alt": "The actuator chart, output Km against reflected inertia, with the explanation of reflected inertia showing",
+     "shot": {
+      "of": [
+       "#center",
+       ".vt"
+      ],
+      "max": [
+       640,
+       690
+      ]
+     },
+     "do": [
+      [
+       "hover",
+       "#center .axl[data-ax=xk]"
+      ]
+     ],
+     "phone": {
+      "of": [
+       ".vt",
+       "#center .axl[data-ax=xk]"
+      ],
+      "pad": 14
+     }
+    },
+    {
+     "id": "fom",
+     "title": "The three figures of merit",
+     "text": [
+      "A figure of merit (FOM) is one number that sums up how good a design is. High is good for all three. Open a product to see where it stands among all others."
+     ],
+     "page": "actuators",
+     "state": {
+      "i": "cubemars_ak80_9_v3_0_kv100",
+      "j": "Figures of merit"
+     },
+     "expect": [
+      "Thermal FOM",
+      "Dynamics FOM",
+      "Combined FOM",
+      "better than"
+     ],
+     "alt": "The figures of merit of one actuator, each with a bar and the share of products it beats",
+     "shot": {
+      "size": [
+       1500,
+       900
+      ],
+      "of": [
+       "#detail .foms"
+      ],
+      "pad": 10
+     },
+     "do": [
+      [
+       "top",
+       "#detail .foms"
+      ]
+     ],
+     "table": {
+      "head": [
+       "Name",
+       "How it is worked out",
+       "High means"
+      ],
+      "rows": [
+       [
+        "Thermal FOM",
+        "Km / (radius × √mass)",
+        "Much torque for little heat, for its size and weight"
+       ],
+       [
+        "Dynamics FOM",
+        "Km / inertia",
+        "Speeds up fast for the heat it makes"
+       ],
+       [
+        "Combined FOM",
+        "Thermal FOM × Dynamics FOM",
+        "Good at both at once"
+       ]
+      ]
+     },
+     "after": "Gears change the first two: more gearing raises the thermal one and lowers the dynamics one. So compare actuators with similar gear ratios, or use the combined one, where the ratio cancels out."
+    },
+    {
+     "id": "trust",
+     "title": "How sure is a number?",
+     "text": [
+      "Open <b>Doubts</b> in a product to read what we are not sure about, and <b>Datasheets and sources</b> for the pages the numbers came from. <b>All specs</b> lists every number.",
+      "<b>≈</b> marks an estimate, worked out from similar products. <b>Checked</b> means someone looked at the sources a second time."
+     ],
+     "page": "actuators",
+     "state": {
+      "i": "cubemars_ak80_9_v3_0_kv100",
+      "j": "Doubts"
+     },
+     "expect": [
+      "Doubts",
+      "Datasheets and sources"
+     ],
+     "alt": "The Doubts section of an actuator, opened, with a list of plain sentences about what is uncertain",
+     "shot": {
+      "size": [
+       1500,
+       700
+      ],
+      "of": [
+       "#side"
+      ],
+      "max": [
+       330,
+       520
+      ]
+     },
+     "do": [
+      [
+       "open",
+       "#detail details:has(summary:has-text('Datasheets'))"
+      ],
+      [
+       "open",
+       "#detail details:has(summary:has-text('Doubts'))"
+      ],
+      [
+       "top",
+       "#detail details:has(summary:has-text('Doubts'))"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "product",
+   "title": "Look at one product",
+   "lessons": [
+    {
+     "id": "open",
+     "title": "Open a product",
+     "text": [
+      "Click a product anywhere and it opens on the right. Click the photo to see it full size. Below it are the main numbers, and further down the shops that sell it."
+     ],
+     "page": "actuators",
+     "state": {
+      "i": "robstride_06"
+     },
+     "expect": [
+      "RobStride 06",
+      "Where to buy"
+     ],
+     "alt": "The opened product RobStride 06: photo, name, main numbers",
+     "shot": {
+      "size": [
+       1500,
+       1000
+      ],
+      "of": [
+       "#side"
+      ],
+      "max": [
+       330,
+       760
+      ]
+     },
+     "do": [
+      [
+       "top",
+       "#detail .photos"
+      ]
+     ]
+    },
+    {
+     "id": "curves",
+     "title": "Torque at each speed",
+     "text": [
+      "Many products have the maker's curve: how much torque is left at each speed. Point at the chart to read it. Each line links to the page it was read from."
+     ],
+     "page": "actuators",
+     "state": {
+      "i": "cubemars_ak60_6_v3_0_kv80",
+      "j": "Torque against speed"
+     },
+     "expect": [
+      "Torque against speed"
+     ],
+     "alt": "A chart of torque against speed for one actuator, with a link to its source",
+     "shot": {
+      "size": [
+       1500,
+       900
+      ],
+      "of": [
+       "#detail details:has(summary:has-text('Torque against speed'))"
+      ],
+      "pad": 10
+     },
+     "do": [
+      [
+       "open",
+       "#detail details:has(summary:has-text('Torque against speed'))"
+      ],
+      [
+       "top",
+       "#detail details:has(summary:has-text('Torque against speed'))"
+      ]
+     ]
+    },
+    {
+     "id": "propeller",
+     "title": "Propeller tests",
+     "text": [
+      "Drone motors often come with a test by the maker: a real propeller, run at several speeds. The table gives torque, speed, voltage, current and the heat at each step."
+     ],
+     "page": "motors",
+     "state": {
+      "i": "mad_m6c12_kv170",
+      "j": "Propeller test"
+     },
+     "expect": [
+      "Propeller test"
+     ],
+     "alt": "The propeller test of a drone motor: torque, speed, voltage, current and heat in rows",
+     "shot": {
+      "size": [
+       1500,
+       900
+      ],
+      "of": [
+       "#detail details:has(summary:has-text('Propeller test'))"
+      ],
+      "pad": 10
+     },
+     "do": [
+      [
+       "open",
+       "#detail details:has(summary:has-text('Propeller test'))"
+      ],
+      [
+       "top",
+       "#detail details:has(summary:has-text('Propeller test'))"
+      ]
+     ]
+    },
+    {
+     "id": "linked",
+     "title": "Follow the parts inside",
+     "text": [
+      "<b>Linked parts</b> connects the libraries. This robot arm lists the actuators in its joints. Click one to open it in the actuator library."
+     ],
+     "page": "arms",
+     "state": {
+      "i": "enactic_openarm",
+      "j": "Linked parts"
+     },
+     "expect": [
+      "Linked parts",
+      "DM-J8009P-2EC"
+     ],
+     "alt": "A robot arm with its linked parts: the actuators used in each joint",
+     "shot": {
+      "size": [
+       1500,
+       900
+      ],
+      "of": [
+       "#side details.linked"
+      ],
+      "max": [
+       360,
+       460
+      ],
+      "pad": 10
+     },
+     "do": [
+      [
+       "top",
+       "#side details.linked"
+      ]
+     ]
+    },
+    {
+     "id": "progress",
+     "title": "See what is still missing",
+     "text": [
+      "The <b>Progress</b> steps show what we have on file, such as a datasheet or a CAD model (a 3-D drawing). <b>Main blocker</b> says what holds up the next step."
+     ],
+     "page": "actuators",
+     "state": {
+      "i": "cubemars_ak80_9_v3_0_kv100",
+      "j": "Progress"
+     },
+     "expect": [
+      "Main blocker"
+     ],
+     "alt": "The progress steps of one actuator, with CAD model still open",
+     "shot": {
+      "size": [
+       1500,
+       900
+      ],
+      "of": [
+       "#detail .prog"
+      ],
+      "pad": 10
+     },
+     "do": [
+      [
+       "top",
+       "#detail .prog"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buy",
+   "title": "Buy or design",
+   "lessons": [
+    {
+     "id": "role",
+     "title": "Say what you are doing",
+     "text": [
+      "<b>Exploring</b> puts the best known makers first, <b>Buying</b> the products that are easiest to buy, <b>Designing</b> the ones with the most data.",
+      "<b>Sort</b> orders by company value, units shipped, price or name instead."
+     ],
+     "page": "actuators",
+     "state": {
+      "r": "buy",
+      "w": "gallery"
+     },
+     "expect": [
+      "easiest to buy"
+     ],
+     "alt": "The gallery in the order for buying, with the buttons Exploring, Buying and Designing outlined",
+     "shot": {
+      "size": [
+       1180,
+       700
+      ],
+      "of": [
+       "header h1",
+       "#center"
+      ],
+      "max": [
+       880,
+       540
+      ],
+      "pad": 12,
+      "mark": [
+       [
+        "header .role",
+        "",
+        4
+       ]
+      ]
+     },
+     "phone": {
+      "size": [
+       390,
+       844
+      ],
+      "of": [
+       "header .role",
+       "#center"
+      ],
+      "max": [
+       390,
+       620
+      ],
+      "mark": [
+       [
+        "header .role",
+        "",
+        0
+       ]
+      ]
+     }
+    },
+    {
+     "id": "how-to-buy",
+     "title": "Find what you can buy today",
+     "text": [
+      "<b>Card</b> means you can pay by card online. <b>Listed+</b> also takes products with a public price or shop page. <b>RFQ+</b> also takes those where you ask for a quote.",
+      "In an opened product, <b>Where to buy</b> lists the maker and the shops, with the price where there is one."
+     ],
+     "page": "actuators",
+     "state": {
+      "b": 3,
+      "p": 7,
+      "x": "T_peak_Nm",
+      "y": "price_usd",
+      "l": 3
+     },
+     "expect": [
+      "How to buy"
+     ],
+     "alt": "The How to buy buttons with Card chosen, beside a chart of price against torque",
+     "shot": {
+      "of": [
+       "#filters",
+       "#center"
+      ],
+      "max": [
+       760,
+       660
+      ],
+      "mark": [
+       [
+        "#filters details[data-k=buy]",
+        "",
+        6
+       ]
+      ]
+     },
+     "do": [
+      [
+       "top",
+       "#filters details[data-k=type]"
+      ]
+     ],
+     "phone": {
+      "of": [
+       "#filters details[data-k=buy]"
+      ],
+      "pad": 10,
+      "mark": []
+     }
+    },
+    {
+     "id": "risk",
+     "title": "Supply chain risk",
+     "text": [
+      "How likely a buyer in the US is to get stuck: the part gets dearer, late or unavailable, and nothing else fits. 0 is safest, 100 is worst. Under 40 is low, 60 and up is high.",
+      "Open a product to see the five causes and their sources. The weights are our own judgement."
+     ],
+     "page": "actuators",
+     "state": {
+      "i": "cubemars_ak80_9_v3_0_kv100",
+      "f": {
+       "risk": "low"
+      },
+      "j": "Supply chain risk"
+     },
+     "expect": [
+      "Supply chain risk",
+      "Who sells it"
+     ],
+     "alt": "The supply chain risk of one actuator: 37 of 100, with points for each of five causes",
+     "shot": {
+      "size": [
+       1500,
+       900
+      ],
+      "of": [
+       "#detail details:has(summary:has-text('Supply chain risk'))"
+      ],
+      "pad": 10,
+      "max": [
+       360,
+       520
+      ]
+     },
+     "do": [
+      [
+       "top",
+       "#detail details:has(summary:has-text('Supply chain risk'))"
+      ]
+     ]
+    },
+    {
+     "id": "build",
+     "title": "Put a gearbox on a motor",
+     "text": [
+      "In the motor library, open a motor and click <b>Build an actuator with this motor</b>. Type a gear ratio, and the weight and price of the gearbox.",
+      "You get the torque, weight and Km of the whole actuator. It is a calculation, not a tested product."
+     ],
+     "page": "motors",
+     "state": {
+      "i": "mad_m6c12_kv170",
+      "j": "Build an actuator"
+     },
+     "expect": [
+      "Build an actuator with this motor"
+     ],
+     "alt": "The calculator that turns a motor and a gearbox into an actuator, with torque, mass and Km worked out",
+     "shot": {
+      "size": [
+       1100,
+       760
+      ],
+      "of": [
+       "main"
+      ],
+      "max": [
+       1060,
+       340
+      ],
+      "pad": 0
+     },
+     "do": [
+      [
+       "click",
+       "#dBuild"
+      ]
+     ],
+     "phone": {
+      "size": [
+       390,
+       844
+      ],
+      "of": [
+       "main"
+      ],
+      "max": [
+       390,
+       640
+      ],
+      "pad": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "suppliers",
+   "title": "Find a supplier or a shop",
+   "lead": "Search, picking several and Compare work in these two lists as well.",
+   "lessons": [
+    {
+     "id": "components",
+     "title": "Who sells it",
+     "text": [
+      "<b>Components, Systems</b> lists makers and shops of robot parts. Tick a kind of part under <b>Parts</b>, here encoders (angle sensors). Click a row for what the company sells, where it is and how to reach it."
+     ],
+     "page": "vendors",
+     "state": {
+      "f": {
+       "cats": [
+        "encoder"
+       ]
+      }
+     },
+     "expect": [
+      "Encoders"
+     ],
+     "alt": "The list of companies that sell encoders, with logos, and the Parts filter on the left",
+     "shot": {
+      "size": [
+       1100,
+       720
+      ],
+      "of": [
+       "#main"
+      ],
+      "max": [
+       800,
+       660
+      ],
+      "pad": 0
+     },
+     "do": [
+      [
+       "open",
+       "#main details:has(> summary:has-text('Parts'))"
+      ],
+      [
+       "top",
+       "#main details:has(> summary:has-text('Parts'))"
+      ]
+     ],
+     "phone": {
+      "size": [
+       390,
+       844
+      ],
+      "of": [
+       "body"
+      ],
+      "pad": 0,
+      "max": [
+       390,
+       760
+      ],
+      "do": []
+     }
+    },
+    {
+     "id": "manufacturing",
+     "title": "Who can make it",
+     "text": [
+      "<b>Manufacturing</b> lists machine shops and online services. Filter by distance from Boston or a town near it, by process, or by the size of your part. Here: job shops within 50 km that do 5-axis milling.",
+      "<b>Machines</b> at the top lists the machines the shops own."
+     ],
+     "page": "shops",
+     "state": {
+      "f": {
+       "kind": "job_shop",
+       "maxkm": 50,
+       "procs": [
+        "cnc_mill_5ax"
+       ]
+      }
+     },
+     "expect": [
+      "50 km"
+     ],
+     "alt": "Job shops within 50 km of Boston that do 5-axis milling",
+     "shot": {
+      "size": [
+       1100,
+       720
+      ],
+      "of": [
+       "#main"
+      ],
+      "max": [
+       800,
+       660
+      ],
+      "pad": 0
+     },
+     "do": [
+      [
+       "open",
+       "#main details:has(> summary:has-text('Distance'))"
+      ],
+      [
+       "open",
+       "#main details:has(> summary:has-text('Processes'))"
+      ],
+      [
+       "top",
+       "#main details:has(> summary:has-text('Distance'))"
+      ]
+     ],
+     "phone": {
+      "size": [
+       390,
+       844
+      ],
+      "of": [
+       "body"
+      ],
+      "pad": 0,
+      "max": [
+       390,
+       760
+      ],
+      "do": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "share",
+   "title": "Share it, use it, improve it",
+   "lessons": [
+    {
+     "id": "share-view",
+     "title": "Send someone exactly what you see",
+     "text": [
+      "Click <b>Share</b> at the top right. The link opens the same filters, chart, selection and product for anyone, with no sign-in.",
+      "The code does the same: paste it in the last box of this panel."
+     ],
+     "page": "motors",
+     "state": {
+      "e": 1,
+      "n": [
+       {
+        "k": "mass_g",
+        "op": "le",
+        "a": 500,
+        "b": null
+       }
+      ],
+      "j": "share"
+     },
+     "expect": [
+      "Mass"
+     ],
+     "alt": "The Share panel with a link, a code and a box to paste one",
+     "shot": {
+      "size": [
+       1500,
+       900
+      ],
+      "of": [
+       ".sh-b",
+       ".sh-p"
+      ],
+      "pad": 12,
+      "public": true
+     }
+    },
+    {
+     "id": "data",
+     "title": "Take the data",
+     "text": [
+      "Every part library is one file, in JSON or CSV (CSV opens in a spreadsheet). The page also has a line to give your AI agent."
+     ],
+     "path": "/data/",
+     "tryText": "Open the data page",
+     "expect": [
+      "Use our data"
+     ],
+     "alt": "The page Use our data with a table of files to download",
+     "shot": {
+      "size": [
+       1100,
+       760
+      ],
+      "of": [
+       ".content"
+      ],
+      "max": [
+       960,
+       600
+      ]
+     },
+     "phone": {
+      "size": [
+       390,
+       844
+      ],
+      "of": [
+       ".content"
+      ],
+      "max": [
+       390,
+       620
+      ]
+     }
+    },
+    {
+     "id": "suggest",
+     "title": "Tell us what is wrong or missing",
+     "text": [
+      "Found a mistake, or a product we don't have? Send it on the suggest page."
+     ],
+     "path": "/suggest/",
+     "tryText": "Open the suggest page",
+     "expect": [
+      "Suggest"
+     ],
+     "alt": "The form for sending a suggestion",
+     "shot": {
+      "size": [
+       1000,
+       760
+      ],
+      "of": [
+       ".content form"
+      ],
+      "max": [
+       640,
+       560
+      ]
+     },
+     "phone": {
+      "size": [
+       390,
+       844
+      ],
+      "of": [
+       ".content"
+      ],
+      "max": [
+       390,
+       620
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

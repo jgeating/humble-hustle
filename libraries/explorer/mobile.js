@@ -100,7 +100,13 @@ window.progressHTML = (r) => {
   const e = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const W = { done: "done", part: "partly done", todo: "not tried yet", none: "searched, none published", blocked: "an agent cannot get it", human: "a person can unblock it" };
   const who = { agent: "an agent", owner: "the owner" }, open = P.filter((s) => s.state !== "done");
+  // the one step that holds the record back most: a data sheet only a person can fetch, then missing key specs, then the
+  // other steps that need a person, then what nobody publishes, then what was not tried yet
+  const person = (s) => s.state === "human" || s.state === "blocked";
+  const hold = (s) => (s.k === "datasheet" && person(s) ? 0 : s.k === "specs" ? 1 : person(s) ? 2 : s.state === "none" ? 3 : s.state === "todo" ? 4 : 5), KEY = { specs: 0, deep: 1, datasheet: 2, cad: 3 };
+  const top = [...open].sort((a, b) => hold(a) - hold(b) || (KEY[a.k] ?? 4) - (KEY[b.k] ?? 4))[0];
   return `<div class="prog"><h3>Progress</h3><ol class="pchain">${P.map((s) => `<li class="ps ps-${e(s.state)}" title="${e(s.label)}: ${e(W[s.state] || s.state)}. ${e(s.note)}"><span>${e(s.label)}</span></li>`).join("")}</ol>`
+    + (top && top.note ? `<p class="pblk"><b>Main blocker:</b> ${e(top.note)}</p>` : "")
     + (open.length ? `<details><summary>${open.length} step${open.length > 1 ? "s" : ""} still open</summary><ul class="popen">${open.map((s) => `<li><b class="ps-${e(s.state)}">${e(s.label)}</b> <span><i>${e(W[s.state] || s.state)}:</i> ${e(s.note)}${s.who ? ` <em>Next: ${who[s.who] || e(s.who)}.</em>` : ""}</span></li>`).join("")}</ul></details>` : `<p class="pdone">Every step is done.</p>`)
     + `</div>`;
 };
@@ -108,11 +114,12 @@ window.progressHTML = (r) => {
 // ---------- a record's photos: r.photos = [{src, w, h, credit, page}], best first (owner 2026-12-16) ----------
 // photosHTML(r, base): the first photo large, the others small beside it; any of them opens a large view over the
 // page (arrows or swipe for the next, Esc or a click outside to close). base: the library folder seen from the page.
+window.photoURL = (base, src) => (/^https:/.test(src) ? src : base + src); // most photos live at photos.humblehustle.dev: the site build writes their full address
 window.photosHTML = (r, base) => {
   const P = r && r.photos; if (!Array.isArray(P) || !P.length) return "";
   const e = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  window._phs = window._phs || {}; const key = String(r.id ?? r._i); window._phs[key] = P.map((p) => ({ ...p, url: base + p.src }));
-  const one = (p, i) => `<button type="button" class="phb${i ? " phs" : ""}" data-ph="${e(key)}" data-n="${i}" title="Open the photo large"><img src="${e(base + p.src)}" alt="" loading="lazy"${p.w && p.h ? ` width="${p.w}" height="${p.h}"` : ""}></button>`;
+  window._phs = window._phs || {}; const key = String(r.id ?? r._i); window._phs[key] = P.map((p) => ({ ...p, url: photoURL(base, p.src) }));
+  const one = (p, i) => `<button type="button" class="phb${i ? " phs" : ""}" data-ph="${e(key)}" data-n="${i}" title="Open the photo large"><img src="${e(photoURL(base, p.src))}" alt="" loading="lazy"${p.w && p.h ? ` width="${p.w}" height="${p.h}"` : ""}></button>`;
   return `<div class="photos">${one(P[0], 0)}${P.length > 1 ? `<div class="phrow">${P.slice(1).map((p, i) => one(p, i + 1)).join("")}</div>` : ""}</div>`;
 };
 (() => {
@@ -141,6 +148,7 @@ window.photosHTML = (r, base) => {
   // any other picture on the page: the page's window.picsFor(img) gives its record's photos (a promise of a list) or
   // null; else the picture itself, large. Pictures in links, buttons marked data-nopic and the viewer itself are left alone.
   document.addEventListener("click", (ev) => {
+    if (ev.shiftKey) return; // Shift-click picks the product (select.js)
     const img = ev.target.closest && ev.target.closest("img"); if (!img || img.closest("[data-ph], #phbox, a[href], [data-nopic]")) return;
     if (img.naturalWidth && img.naturalWidth < 24) return; // icons
     ev.preventDefault(); ev.stopPropagation();

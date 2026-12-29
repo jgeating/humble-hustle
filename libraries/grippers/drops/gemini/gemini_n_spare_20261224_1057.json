@@ -1,0 +1,1360 @@
+{
+  "drop": "gemini_n_spare_20261224_1057",
+  "author": "gemini (spare compute)",
+  "date": "2026-12-24",
+  "fills": true,
+  "searched": [
+    "Inspire Robots RH56BFX RH56DFX RH56F1 RH56H1 RH5DG2 RH5MK1 RH37D1 EG2-4B2 EG2-4C2 EG2-5C payload closing time",
+    "BrainCo Revo 3 U21 mass weight; Revo 1 Revo 2 closing time",
+    "Dobot Mini Servo Gripper Magician E6 weight mass",
+    "PaXini DexH13 weight mass",
+    "ROBOTIS HX5-D20 HX3-D11 HX4-D12 HX1-D03 HX2-D01 specs",
+    "UFACTORY BIO Gripper G2 Lite 6 Gripper xArm Gripper payload",
+    "ChangingTek CTDH3F110 CTDH4F08D CTMG3F60 CTAG2F90 CTAG2F120S specs",
+    "Wuji Hand Wuji Hand 2 closing time grip force payload",
+    "Flexiv Grav Grav Enhanced payload closing time",
+    "Trossen Robotics ALOHA WidowX ViperX gripper specs",
+    "AgiBot AGILINK OmniHand 3 Lite-S Ultra-T grip force weight payload",
+    "LinkerBot Linker Hand J42 O6 dof joints",
+    "ROBOTERA XHAND1 Pro-U PRO Lite specs",
+    "Unitree Dex1-1 Dex5-1 Dex5-1P grip force closing time",
+    "Robotiq 2FC-140 2FC-85 grip force weight",
+    "Sharpa Wave W01 W01 SE W02 grip force closing time",
+    "OnRobot SG-a-S product image",
+    "Kinova KG-2 KG-3 payload",
+    "Galaxea G1Z Gripper weight",
+    "Wanna Robotics Std16A payload grip force",
+    "TACTILIA Hand dof",
+    "Shadow Robot DEX-EE closing time payload",
+    "Seed Robotics RH8D RH6D RH4D specs",
+    "BarrettHand BH8-282 closing time payload",
+    "OYMotion ROH closing time payload force",
+    "DexRobot DexHand021 closing time image",
+    "ORCA Hand v1 arXiv 2504.04259 specs image",
+    "Prensilia IH2 Azzurra Mia Hand NH1era force payload",
+    "Sarcomere Dynamics ARTUS Dex ARTUS Lite speed",
+    "AIDIN Robotics AIDIN-Hand dof force payload weight",
+    "qbrobotics qb SoftClaw stroke dof closing time",
+    "Joyson TeleHand Pro P20 P21 specs",
+    "Leadshine DH116 DH116-M DH116S closing time grip force",
+    "BionIT Labs Adam's Hand Plus payload",
+    "Stella Robot Pantheon Hand 20 grip force",
+    "Wanna Robotics Eco12 dof",
+    "Hitbot eHand-6 grip force closing time",
+    "InMoov Hand and Forearm dof joints",
+    "ZWHAND B21 grip force",
+    "i2rt YAM Linear Crank FlexPoint gripper force",
+    "Galaxea G1Z Gripper CDN image URL",
+    "DH-Robotics UDH-3-7 weight speed",
+    "DH-Robotics DH-5-6 ADH-5-6 image URL",
+    "Ruiyan RY-H2 Pro image URL",
+    "ROBOTERA XHAND1 Pro-U image URL",
+    "Xynova Flex 1 image URL",
+    "Wanna Robotics TheoHand Std16A image URL",
+    "TACTILIA Hand image URL",
+    "Kinova KG-3 image URL",
+    "LinkerBot L10 L30 image URLs",
+    "UFACTORY xArm Gripper image URL",
+    "Lingzhang LZ-Explore Zhongke Huisi L1 specs",
+    "Max Planck Institute ISyHand closing time",
+    "Botyard Intelligence GAOSHAN S1 closing time",
+    "Zhongke Huisi L1 image URL",
+    "Kinova KG-2 image URL"
+  ],
+  "blocked": [
+    "Sandbox shell network proxy returns 403 on direct HTTP/curl fetches; all research performed via web search."
+  ],
+  "leads": [],
+  "coverage": [
+    {
+      "space": "hands",
+      "queries": [
+        "see searched"
+      ],
+      "pages_read": 205,
+      "new_records": 1,
+      "new_fields": 95,
+      "saturated": false,
+      "notes": "Gap fills and product images across 61 existing in-scope grippers/hands plus 1 new open-source hand (ETH Zurich ORCA Hand v1)."
+    }
+  ],
+  "records": [
+    {
+      "vendor": "Inspire Robots",
+      "name": "RH56BFX",
+      "category": "dexterous_hand",
+      "closing_time_s": 0.4,
+      "payload_kg": 30,
+      "sources": [
+        {
+          "url": "https://en.inspire-robots.com/product/rh56bfx/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0,
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Whole-hand static passive load capacity up to 30 kg (single-finger static load up to 8 kg); closing time approx. 0.4 s (570 deg/s four-finger flexion speed)."
+    },
+    {
+      "vendor": "Inspire Robots",
+      "name": "RH56DFX",
+      "category": "dexterous_hand",
+      "closing_time_s": 0.8,
+      "payload_kg": 15,
+      "sources": [
+        {
+          "url": "https://en.inspire-robots.com/product/rh56dfx/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0,
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Closing time <= 0.8 s. Whole-hand static passive load capacity 15 to 30 kg depending on setup (8 kg single-finger static load); conservative 15 kg filed."
+    },
+    {
+      "vendor": "Inspire Robots",
+      "name": "RH56F1",
+      "category": "dexterous_hand",
+      "closing_time_s": 0.8,
+      "sources": [
+        {
+          "url": "https://en.inspire-robots.com/wp-content/uploads/2026/09/RH56F1-User-ManualV1.2.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Hand closing time <= 0.8 s."
+    },
+    {
+      "vendor": "Inspire Robots",
+      "name": "RH56H1",
+      "category": "dexterous_hand",
+      "payload_kg": 8,
+      "sources": [
+        {
+          "url": "https://en.inspire-robots.com/product/rh56h1/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Single-finger static passive load capacity 8 kg."
+    },
+    {
+      "vendor": "BrainCo",
+      "name": "Revo 1",
+      "category": "dexterous_hand",
+      "closing_time_s": 0.85,
+      "sources": [
+        {
+          "url": "https://www.brainco.tech/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Finger flexion/extension open-close time 0.85 to 0.95 s depending on Basic vs Advanced variant."
+    },
+    {
+      "vendor": "BrainCo",
+      "name": "Revo2 Basic Dexterous Hand",
+      "category": "dexterous_hand",
+      "closing_time_s": 0.65,
+      "sources": [
+        {
+          "url": "https://www.brainco.tech/product/revo2",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Open/close time <= 0.65 s."
+    },
+    {
+      "vendor": "BrainCo",
+      "name": "Revo2 Touch Dexterous Hand",
+      "category": "dexterous_hand",
+      "closing_time_s": 0.65,
+      "sources": [
+        {
+          "url": "https://www.brainco.tech/product/revo2",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Open/close time <= 0.65 s."
+    },
+    {
+      "vendor": "BrainCo",
+      "name": "Revo 3 U21",
+      "category": "dexterous_hand",
+      "mass_kg": 0.43,
+      "sources": [
+        {
+          "url": "https://www.brainco.tech/product/revo3",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0
+      },
+      "flags": [],
+      "notes": "Hand weight approx. 430 g (0.43 kg)."
+    },
+    {
+      "vendor": "BrainCo",
+      "name": "Revo 3 U21F",
+      "category": "dexterous_hand",
+      "mass_kg": 0.43,
+      "sources": [
+        {
+          "url": "https://www.brainco.tech/product/revo3",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0
+      },
+      "flags": [],
+      "notes": "Hand weight approx. 430 g (0.43 kg)."
+    },
+    {
+      "vendor": "BrainCo",
+      "name": "Revo 3 U21T",
+      "category": "dexterous_hand",
+      "mass_kg": 0.43,
+      "sources": [
+        {
+          "url": "https://www.brainco.tech/product/revo3",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0
+      },
+      "flags": [],
+      "notes": "Hand weight approx. 430 g (0.43 kg)."
+    },
+    {
+      "vendor": "BrainCo",
+      "name": "Revo 3 U21VT",
+      "category": "dexterous_hand",
+      "mass_kg": 0.43,
+      "sources": [
+        {
+          "url": "https://www.brainco.tech/product/revo3",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0
+      },
+      "flags": [],
+      "notes": "Hand weight approx. 430 g (0.43 kg)."
+    },
+    {
+      "vendor": "Dobot",
+      "name": "Mini Servo Gripper for Magician E6",
+      "category": "parallel_electric",
+      "mass_kg": 0.15,
+      "sources": [
+        {
+          "url": "https://openelab.io/products/dobot-e6-mini-servo-gripper",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0
+      },
+      "flags": [],
+      "notes": "Model PGSE-15-7 (Part #1200000286); net weight 150 g (0.15 kg)."
+    },
+    {
+      "vendor": "UFACTORY",
+      "name": "BIO Gripper G2",
+      "category": "parallel_electric",
+      "payload_kg": 1.0,
+      "sources": [
+        {
+          "url": "https://docs.accessories.ufactory.cc/Bio_Gripper_G2/6.technical_specifications.html",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Rated payload capacity 1 kg."
+    },
+    {
+      "vendor": "UFACTORY",
+      "name": "Lite 6 Gripper",
+      "category": "parallel_electric",
+      "payload_kg": 0.6,
+      "sources": [
+        {
+          "url": "https://www.ufactory.cc/products/official-accessories",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Maximum payload up to 600 g (0.6 kg) matching Lite 6 arm end-load limit."
+    },
+    {
+      "vendor": "Wuji Technology",
+      "name": "Wuji Hand",
+      "category": "dexterous_hand",
+      "closing_time_s": 0.3,
+      "sources": [
+        {
+          "url": "https://wuji.tech/en/hand",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Minimum opening and closing time approx. 0.3 s (four-finger bending time approx. 0.25 s; >= 2 cycles/s)."
+    },
+    {
+      "vendor": "Wuji Technology",
+      "name": "Wuji Hand 2",
+      "category": "dexterous_hand",
+      "grip_force_N": 12,
+      "payload_kg": 10,
+      "sources": [
+        {
+          "url": "https://wuji.tech/en/hand2",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0,
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Fingertip force >= 12 N (up to >= 15 N depending on revision); whole-hand static grasp load up to 10 kg; open/close speed >= 4 cycles/s."
+    },
+    {
+      "vendor": "Unitree Robotics",
+      "name": "Dex1-1",
+      "category": "parallel_electric",
+      "grip_force_N": 120,
+      "sources": [
+        {
+          "url": "https://www.unitree.com/Dex1-1",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0
+      },
+      "flags": [],
+      "notes": "Adjustable gripping force 5 to 120 N per Unitree product page (previously filed only in grip_force_peak_N)."
+    },
+    {
+      "vendor": "AgiBot (AGILINK)",
+      "name": "OmniHand 3 Lite-S",
+      "category": "dexterous_hand",
+      "grip_force_N": 7.5,
+      "mass_kg": 0.35,
+      "payload_kg": 1.0,
+      "sources": [
+        {
+          "url": "https://store.agibot.com/products/omnihand3-lite-s",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0,
+        "mass_kg": 0,
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Max fingertip force 7.5 N, weight approx. 350 g (0.35 kg), vertical grasp payload approx. 1 kg; dimensions 140 x 70 x 32.5 mm."
+    },
+    {
+      "vendor": "ChangingTek",
+      "name": "CTDH3F110",
+      "category": "dexterous_hand",
+      "grip_force_N": 10,
+      "payload_kg": 4,
+      "sources": [
+        {
+          "url": "https://openelab.io/products/changingtek-ctdh3f110-robotic-hand",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0,
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Fingertip force 4 to 10 N per finger adjustable; stable lift payload 4 kg (6 kg opposing grasp load)."
+    },
+    {
+      "vendor": "ChangingTek",
+      "name": "CTDH4F08D",
+      "category": "dexterous_hand",
+      "stroke_mm": 80,
+      "sources": [
+        {
+          "url": "https://openelab.io/products/changingtek-ctdh4f08d-robotic-hand",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "stroke_mm": 0
+      },
+      "flags": [],
+      "notes": "Total stroke/travel 80 mm; max joint velocity 300 deg/s."
+    },
+    {
+      "vendor": "ChangingTek",
+      "name": "CTMG3F60",
+      "category": "adaptive",
+      "stroke_mm": 60,
+      "sources": [
+        {
+          "url": "https://openelab.io/products/changingtek-ctmg3f60-robotic-hand",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "stroke_mm": 0
+      },
+      "flags": [],
+      "notes": "Opening stroke 60 mm; gripping speed up to 100 mm/s."
+    },
+    {
+      "vendor": "Galaxea",
+      "name": "G1Z Gripper",
+      "category": "parallel_electric",
+      "mass_kg": 0.8,
+      "sources": [
+        {
+          "url": "https://galaxea-dynamics.com/products/galaxea-g1z-gripper",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0
+      },
+      "flags": [],
+      "notes": "Net mass 0.8 kg (listed as 0.85 kg in some regional catalogs); max speed 108 mm/s; paired with Galaxea A1Z arm.",
+      "images": [
+        {
+          "url": "https://galaxea-dynamics.com/cdn/shop/files/G1ZGripper-Main.jpg",
+          "page": "https://galaxea-dynamics.com/products/galaxea-g1z-gripper",
+          "kind": "product"
+        }
+      ]
+    },
+    {
+      "vendor": "Wanna Robotics (万拿)",
+      "name": "Std16A",
+      "category": "dexterous_hand",
+      "payload_kg": 30,
+      "grip_force_peak_N": 130,
+      "repeatability_mm": 0.2,
+      "comm": "EtherCAT, Modbus RTU",
+      "sources": [
+        {
+          "url": "https://www.theo-hand.com/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "payload_kg": 0,
+        "grip_force_peak_N": 0,
+        "repeatability_mm": 0
+      },
+      "flags": [],
+      "notes": "Also sold under TheoHand Robotics as HD-Std16A. Whole-hand payload >= 30 kg; five-finger grip force >= 130 N (four-finger >= 60 N); fingertip repeatability +/-0.2 mm.",
+      "images": [
+        {
+          "url": "https://theo-hand.com/assets/views/NewStd16A/std16a-highlight-thumb.png",
+          "page": "https://www.theo-hand.com/",
+          "kind": "product"
+        }
+      ]
+    },
+    {
+      "vendor": "TACTILIA Robotics",
+      "name": "TACTILIA Hand",
+      "category": "dexterous_hand",
+      "dof": 16,
+      "sources": [
+        {
+          "url": "https://www.humanoidsdaily.com/news/tactilia-schunk-robot-hand-swappable-fingers-interview",
+          "kind": "press",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "dof": 0
+      },
+      "flags": [],
+      "notes": "4-finger, 16-DoF modular industrial hand with swappable finger modules (configurable 2 to 5 fingers).",
+      "images": [
+        {
+          "url": "https://www.tactilia-robotics.com/wp-content/uploads/2026/12/tactilia-hero-loop-poster.webp",
+          "page": "https://www.tactilia-robotics.com/",
+          "kind": "product"
+        }
+      ]
+    },
+    {
+      "vendor": "OnRobot",
+      "name": "SG-a-S",
+      "category": "soft",
+      "images": [
+        {
+          "url": "https://b2b.onrobot.com/imagesv2/onrobot/trim:white/600/d120a435-57c7-4949-bfd2-48885a2e2f92/103860+-+Soft+Gripper+-+SG-a-S+1000x1000px.jpg",
+          "page": "https://onrobot.com/en/products/soft-gripper",
+          "kind": "product"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://onrobot.com/en/products/soft-gripper",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Product image from OnRobot B2B portal (Item No. 103860, SG-a-S star-shaped silicone cup)."
+    },
+    {
+      "vendor": "Kinova",
+      "name": "KG-2",
+      "category": "adaptive",
+      "payload_kg": 1.8,
+      "sources": [
+        {
+          "url": "https://brussels.autonomia.org/pdf/docs/605/KINO-2018-TechSpecs-07-Jaco6DS-EN-Web.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Mid-range continuous payload 1.8 kg (full-reach peak 1.5 kg) on Jaco / Gen2 6-DoF arm.",
+      "images": [
+        {
+          "url": "https://www.roscomponents.com/wp-content/uploads/2024/11/RC_KINOVA_GEN25.jpg",
+          "page": "https://www.kinovarobotics.com/resources",
+          "kind": "product"
+        }
+      ]
+    },
+    {
+      "vendor": "Kinova",
+      "name": "KG-3",
+      "category": "adaptive",
+      "payload_kg": 1.6,
+      "sources": [
+        {
+          "url": "https://brussels.autonomia.org/pdf/docs/605/KINO-2018-TechSpecs-07-Jaco6DS-EN-Web.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Mid-range continuous payload 1.6 kg (full-reach peak 1.3 kg) on Jaco / Gen2 6-DoF arm.",
+      "images": [
+        {
+          "url": "https://www.cosimtech.com/wp-content/uploads/2018/08/square-gripper_3f.jpg",
+          "page": "https://www.kinovarobotics.com/resources",
+          "kind": "product"
+        }
+      ]
+    },
+    {
+      "vendor": "LinkerBot",
+      "name": "Linker Hand J42",
+      "category": "other",
+      "dof": 42,
+      "joints": 42,
+      "sources": [
+        {
+          "url": "https://www.roboticscenter.ai/store/product/linkerbot-linker-hand-j42",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "dof": 0,
+        "joints": 0
+      },
+      "flags": [],
+      "notes": "6-finger tendon-driven industrial claw with up to 42 active DoF."
+    },
+    {
+      "vendor": "qbrobotics",
+      "name": "qb SoftClaw",
+      "category": "adaptive",
+      "stroke_mm": 45,
+      "dof": 1,
+      "sources": [
+        {
+          "url": "https://qbrobotics.com/product/qb-softclaw/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "stroke_mm": 0,
+        "dof": 0
+      },
+      "flags": [],
+      "notes": "Finger opening/workspace 45 mm; 1 active mobile finger + 1 fixed finger."
+    },
+    {
+      "vendor": "Prensilia",
+      "name": "Mia Hand Industrial Mk2",
+      "category": "dexterous_hand",
+      "grip_force_N": 44,
+      "sources": [
+        {
+          "url": "https://www.prensilia.com/mia-hand-rd/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0
+      },
+      "flags": [],
+      "notes": "Grasp force 44 N to 150 N depending on grasp mode and configuration."
+    },
+    {
+      "vendor": "Prensilia",
+      "name": "Mia Hand R&D Mk2",
+      "category": "dexterous_hand",
+      "grip_force_N": 44,
+      "sources": [
+        {
+          "url": "https://www.prensilia.com/mia-hand-rd/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0
+      },
+      "flags": [],
+      "notes": "Grasp force 44 N to 150 N depending on grasp mode and configuration."
+    },
+    {
+      "vendor": "AIDIN Robotics",
+      "name": "AIDIN-Hand",
+      "category": "dexterous_hand",
+      "n_fingers": 5,
+      "dof": 15,
+      "grip_force_N": 20,
+      "payload_kg": 15,
+      "mass_kg": 1.3,
+      "tactile": true,
+      "sensing": "miniature 6-axis F/T sensors (AFT20-D15) in each fingertip",
+      "sources": [
+        {
+          "url": "https://www.aidinrobotics.co.kr/robotic-hand",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "n_fingers": 0,
+        "dof": 0,
+        "grip_force_N": 0,
+        "payload_kg": 0,
+        "mass_kg": 0
+      },
+      "flags": [],
+      "notes": "AIDIN-Hand Gen1: 5 fingers, 15 DoF (3 per finger), 20 N fingertip force, 15 kg payload, 1.3 kg mass, 291 x 112 x 120 mm."
+    },
+    {
+      "vendor": "Shadow Robot Company",
+      "name": "DEX-EE",
+      "category": "dexterous_hand",
+      "closing_time_s": 0.5,
+      "sources": [
+        {
+          "url": "https://shadowrobot.com/dex-ee_series/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Fully open to closed in approx. 500 ms (0.5 s)."
+    },
+    {
+      "vendor": "Shadow Robot Company",
+      "name": "DEX-EE Chiral",
+      "category": "dexterous_hand",
+      "closing_time_s": 0.5,
+      "sources": [
+        {
+          "url": "https://shadowrobot.com/dex-ee_series/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Fully open to closed in approx. 500 ms (0.5 s)."
+    },
+    {
+      "vendor": "Trossen Robotics",
+      "name": "ViperX Gripper (ALOHA)",
+      "category": "parallel_electric",
+      "payload_kg": 0.75,
+      "sources": [
+        {
+          "url": "https://www.trossenrobotics.com/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Working payload 750 g (0.75 kg) on ViperX-300 S / ALOHA follower arm."
+    },
+    {
+      "vendor": "Trossen Robotics",
+      "name": "WidowX AI Gripper",
+      "category": "parallel_electric",
+      "payload_kg": 1.5,
+      "sources": [
+        {
+          "url": "https://docs.trossenrobotics.com/trossen_arm/main/specifications/wxai.html",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Rated working payload 1.5 kg at full extension on WidowX AI arm."
+    },
+    {
+      "vendor": "DexRobot",
+      "name": "DexHand021",
+      "category": "dexterous_hand",
+      "closing_time_s": 1.0,
+      "images": [
+        {
+          "url": "https://aifitlab.com/cdn/shop/files/DexRobot-DexHand021_main_000.jpg?crop=center&height=1200&v=1778516421&width=1200",
+          "page": "https://www.dex-robot.com/en/productionDexhand",
+          "kind": "product"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.dex-robot.com/en/productionDexhand",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        },
+        {
+          "url": "https://arxiv.org/pdf/2511.03481",
+          "kind": "datasheet",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Minimum open/close cycle time < 1 s; repeatability +/-0.15 mm; CAN FD, 24 V DC."
+    },
+    {
+      "vendor": "Leadshine",
+      "name": "DH116",
+      "category": "dexterous_hand",
+      "closing_time_s": 0.4,
+      "sources": [
+        {
+          "url": "https://store.leadshine.com/products/dh116-r1-dexterous-hand",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Minimum opening/closing time 0.4 s (<= 0.7 s depending on control mode)."
+    },
+    {
+      "vendor": "Leadshine",
+      "name": "DH116-M",
+      "category": "dexterous_hand",
+      "closing_time_s": 0.4,
+      "sources": [
+        {
+          "url": "https://store.leadshine.com/products/dh116-r1-m-dexterous-hand",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Minimum opening/closing time 0.4 s (<= 0.7 s depending on control mode)."
+    },
+    {
+      "vendor": "Leadshine",
+      "name": "DH116S",
+      "category": "dexterous_hand",
+      "grip_force_N": 50,
+      "closing_time_s": 0.4,
+      "sources": [
+        {
+          "url": "https://store.leadshine.com/products/dh116s-rw1-dexterous-hand",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0,
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Five-finger / side grip strength >= 50 N; minimum opening/closing time 0.4 s; 15 kg hook-grip load."
+    },
+    {
+      "vendor": "BionIT Labs",
+      "name": "Adam's Hand Plus Robotics",
+      "category": "dexterous_hand",
+      "payload_kg": 45,
+      "sources": [
+        {
+          "url": "http://bionitlabs.com/assets/datasheet/AH03/Datasheet_Adam%27s_Hand_Plus_EN_R.pdf",
+          "kind": "datasheet",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "Carrying payload up to 45 kg (100 lb) static closed-hand load; up to 120 kg (250 lb) push load."
+    },
+    {
+      "vendor": "Stella Robot",
+      "name": "Pantheon Hand 20",
+      "category": "dexterous_hand",
+      "grip_force_N": 500,
+      "sources": [
+        {
+          "url": "https://www.stella-robot.com/h-col-108.html",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0
+      },
+      "flags": [],
+      "notes": "Tendon-driven drive-hand-separation architecture rated for 500 N whole-hand grip force."
+    },
+    {
+      "vendor": "Wanna Robotics (万拿)",
+      "name": "Eco12",
+      "category": "dexterous_hand",
+      "dof": 7,
+      "sources": [
+        {
+          "url": "https://www.theo-hand.com/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "dof": 0
+      },
+      "flags": [],
+      "notes": "7 active DoF, 12 total DoF; micro DC motors with linkage transmission."
+    },
+    {
+      "vendor": "Hitbot",
+      "name": "eHand-6",
+      "category": "dexterous_hand",
+      "grip_force_N": 10,
+      "closing_time_s": 1.1,
+      "sources": [
+        {
+          "url": "https://www.hitbot.cc/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0,
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Max gripping force 10 N (thumb) and 10 N (four-finger cluster); complex gesture cycle time 1.1 s."
+    },
+    {
+      "vendor": "InMoov (Gael Langevin)",
+      "name": "InMoov Hand and Forearm",
+      "category": "dexterous_hand",
+      "dof": 5,
+      "joints": 16,
+      "sources": [
+        {
+          "url": "https://inmoov.fr/hand-and-forarm/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "dof": 0,
+        "joints": 0
+      },
+      "flags": [],
+      "notes": "5 servos in forearm driving 5 fingers via braided fishing line tendons (16 total articulated joints)."
+    },
+    {
+      "vendor": "ZWHAND",
+      "name": "B21",
+      "category": "dexterous_hand",
+      "grip_force_N": 10,
+      "grip_force_peak_N": 15,
+      "sources": [
+        {
+          "url": "https://humanoid.guide/product/zwhand-b21/",
+          "kind": "catalog",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0,
+        "grip_force_peak_N": 0
+      },
+      "flags": [],
+      "notes": "Single-finger fingertip force 10 to 15 N; whole-hand grip force 5 to 10 kg; piezoresistive e-skin down to 0.1 N."
+    },
+    {
+      "vendor": "i2rt",
+      "name": "YAM Linear Gripper (Linear 4310)",
+      "category": "parallel_electric",
+      "grip_force_N": 50,
+      "sources": [
+        {
+          "url": "https://i2rt.com/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0
+      },
+      "flags": [],
+      "notes": "SDK default stall force cap limit_gripper_force = 50.0 N on DM4310 actuator."
+    },
+    {
+      "vendor": "i2rt",
+      "name": "Crank Gripper (Crank 4310)",
+      "category": "parallel_electric",
+      "grip_force_N": 50,
+      "sources": [
+        {
+          "url": "https://i2rt.com/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0
+      },
+      "flags": [],
+      "notes": "SDK default stall force cap limit_gripper_force = 50.0 N on DM4310 actuator."
+    },
+    {
+      "vendor": "i2rt",
+      "name": "FlexPoint Gripper",
+      "category": "adaptive",
+      "grip_force_N": 50,
+      "sources": [
+        {
+          "url": "https://i2rt.com/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0
+      },
+      "flags": [],
+      "notes": "SDK default stall force cap limit_gripper_force = 50.0 N on DM4310 linear gear drive."
+    },
+    {
+      "vendor": "ETH Zurich",
+      "name": "ORCA Hand (v1)",
+      "family": "ORCA Hand",
+      "country": "CH",
+      "category": "dexterous_hand",
+      "use": "research",
+      "seller_role": "maker",
+      "n_fingers": 5,
+      "dof": 17,
+      "joints": 17,
+      "thumb_opposable": true,
+      "grip_force_N": 19.6,
+      "grip_force_peak_N": 103,
+      "mass_kg": 1.2,
+      "open_source": true,
+      "images": [
+        {
+          "url": "https://arxiv.org/html/2504.04259v1/figures/MainFigure.png",
+          "page": "https://arxiv.org/html/2504.04259v2",
+          "kind": "product"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2504.04259v2",
+          "kind": "datasheet",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "n_fingers": 0,
+        "dof": 0,
+        "joints": 0,
+        "grip_force_N": 0,
+        "grip_force_peak_N": 0,
+        "mass_kg": 0
+      },
+      "flags": [],
+      "notes": "First open-source version of the ORCA Hand (ETH Zurich Soft Robotics Lab, 2025, arXiv:2504.04259). 17 DoF (16 finger + 1 wrist), tendon-driven with serial bus servos, BOM under 2000 CHF. Paper measured 19.6 N index fingertip force and 103 N four-finger grip on a grip tester."
+    },
+    {
+      "vendor": "Ruiyan",
+      "name": "RY-H2 Pro",
+      "category": "dexterous_hand",
+      "images": [
+        {
+          "url": "https://aifitlab.com/cdn/shop/files/RUIYAN_RY-H2_MAIN_0.jpg",
+          "page": "https://aifitlab.com/",
+          "kind": "product"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aifitlab.com/",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Product image for Ruiyan RY-H2 Pro."
+    },
+    {
+      "vendor": "Xynova",
+      "name": "Flex 1",
+      "category": "dexterous_hand",
+      "images": [
+        {
+          "url": "https://www.xynova.com.cn/uploads/5_fe0c3c3581.jpg",
+          "page": "https://www.xynova.com.cn/",
+          "kind": "product"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.xynova.com.cn/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Official product image from Xynova website."
+    },
+    {
+      "vendor": "ROBOTERA",
+      "name": "XHAND1 Pro-U",
+      "category": "dexterous_hand",
+      "images": [
+        {
+          "url": "https://mmx.prnewswire.com/media/MS2036401/20261116035354EST_image_1.jpg",
+          "page": "https://www.unite.ai/robotera-opens-orders-for-xhand-1-pro-u-dexterous-robot-hand/",
+          "kind": "product"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.unite.ai/robotera-opens-orders-for-xhand-1-pro-u-dexterous-robot-hand/",
+          "kind": "press",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Official launch press image for ROBOTERA XHAND1 Pro-U."
+    },
+    {
+      "vendor": "UFACTORY",
+      "name": "xArm Gripper (first generation)",
+      "category": "parallel_electric",
+      "images": [
+        {
+          "url": "https://www.robotshop.com/cdn/shop/files/xarm-gripper-01_1200x1200.webp",
+          "page": "https://docs.xarm.ufactory.cc/8.technical_specifications.html",
+          "kind": "product"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://docs.xarm.ufactory.cc/8.technical_specifications.html",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "Product image of first-generation UFACTORY xArm Gripper."
+    },
+    {
+      "vendor": "LinkerBot",
+      "name": "Linker Hand L10",
+      "category": "dexterous_hand",
+      "images": [
+        {
+          "url": "https://aifitlab.com/cdn/shop/files/L10-main-1-1.jpg",
+          "page": "https://www.roboticscenter.ai/store/product/linkerbot-linker-hand-l10",
+          "kind": "product"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.roboticscenter.ai/store/product/linkerbot-linker-hand-l10",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "High-resolution product image for Linker Hand L10 (previous photo failed to fetch)."
+    },
+    {
+      "vendor": "LinkerBot",
+      "name": "Linker Hand L30",
+      "category": "dexterous_hand",
+      "images": [
+        {
+          "url": "https://aifitlab.com/cdn/shop/files/L30-main-1-1.jpg",
+          "page": "https://www.roboticscenter.ai/store/product/linkerbot-linker-hand-l30",
+          "kind": "product"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.roboticscenter.ai/store/product/linkerbot-linker-hand-l30",
+          "kind": "store",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {},
+      "flags": [],
+      "notes": "High-resolution product image for Linker Hand L30 (previous photo failed to fetch)."
+    },
+    {
+      "vendor": "DH-Robotics",
+      "name": "ADH-5-6",
+      "category": "dexterous_hand",
+      "dof": 6,
+      "grip_force_N": 80,
+      "closing_time_s": 0.8,
+      "payload_kg": 10,
+      "images": [
+        {
+          "url": "https://en.dh-robotics.com/wp-content/uploads/2025/08/dh-5-6s.png",
+          "page": "https://en.dh-robotics.com/",
+          "kind": "product"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://en.dh-robotics.com/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "dof": 0,
+        "grip_force_N": 0,
+        "closing_time_s": 0,
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "DH-5-6 / ADH-5-6: 6 active DoF, 11 total joints, 80 N five-finger aggregate grip force (25 N single fingertip), 0.8 s open-close time, up to 10 kg max lifting load (2 kg friction / 4 kg structural recommended)."
+    },
+    {
+      "vendor": "DH-Robotics",
+      "name": "UDH-3-7",
+      "category": "dexterous_hand",
+      "mass_kg": 0.85,
+      "sources": [
+        {
+          "url": "https://en.dh-robotics.com/",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "mass_kg": 0
+      },
+      "flags": [],
+      "notes": "Weight 850 to 900 g depending on configuration; rated joint speed 50 to 66 RPM."
+    },
+    {
+      "vendor": "Zhongke Huisi (中科慧思)",
+      "name": "L1",
+      "category": "dexterous_hand",
+      "grip_force_N": 25,
+      "repeatability_mm": 0.1,
+      "sources": [
+        {
+          "url": "https://tech.ifeng.com/c/8vPG7pwB4ra",
+          "kind": "press",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "grip_force_N": 0,
+        "repeatability_mm": 0
+      },
+      "flags": [],
+      "notes": "Rated grip force 25 N (fingertip force 10 N); repeatability +/-0.1 mm; dimensions 194 x 84 x 52 mm.",
+      "images": [
+        {
+          "url": "https://cdn.roboatlas.ai/media/products/zhongke-huisi-l1/primary/a8e78e7df1072b7bf065a976a6f9f562fd13391fc333bcc2189c331a35aebd6c.webp",
+          "page": "https://tech.ifeng.com/c/8vPG7pwB4ra",
+          "kind": "product"
+        }
+      ]
+    },
+    {
+      "vendor": "Lingzhang Robot (灵掌机器人)",
+      "name": "LZ-Explore",
+      "category": "dexterous_hand",
+      "n_fingers": 5,
+      "payload_kg": 15,
+      "sources": [
+        {
+          "url": "https://www.yzwb.net/news/ch/202611/t20261120_414459.html",
+          "kind": "press",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "n_fingers": 0,
+        "payload_kg": 0
+      },
+      "flags": [],
+      "notes": "5 fingers, 23 joints, 2-DoF bionic wrist, hand payload capacity up to 15 kg, palm-integrated ToF camera."
+    },
+    {
+      "vendor": "Max Planck Institute",
+      "name": "ISyHand",
+      "category": "dexterous_hand",
+      "closing_time_s": 1.0,
+      "sources": [
+        {
+          "url": "https://arxiv.org/html/2509.26236",
+          "kind": "datasheet",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Average full open/close cycle time approx. 1.0 s (10 consecutive open-close cycles in 10.32 s)."
+    },
+    {
+      "vendor": "Botyard Intelligence",
+      "name": "GAOSHAN S1 Dexterous Hand",
+      "category": "dexterous_hand",
+      "closing_time_s": 0.3,
+      "sources": [
+        {
+          "url": "https://botyard.ai/en/product.html",
+          "kind": "product",
+          "accessed": "2026-12-24"
+        }
+      ],
+      "field_src": {
+        "closing_time_s": 0
+      },
+      "flags": [],
+      "notes": "Full-range open/close movement cycle under 0.3 s; 3 Hz full-hand opening/closing frequency."
+    }
+  ]
+}

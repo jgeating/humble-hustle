@@ -1,0 +1,232 @@
+{
+ "wiring": {
+  "runs": [
+   {
+    "n": "Arm cable",
+    "parts": [
+     "Cables/*: cable"
+    ]
+   },
+   {
+    "n": "Power to the motors",
+    "parts": [
+     "Cables/*power*"
+    ]
+   }
+  ]
+ },
+ "mechanisms": [
+  {
+   "id": "grip",
+   "n": "Cable grip",
+   "kind": "clamp",
+   "at": "Upper arm",
+   "say": "A block slides along the arm onto the cable and stays there.",
+   "from": [
+    0.5,
+    -1,
+    0.6
+   ],
+   "with": [
+    "Cables/Upper arm/*: cable"
+   ],
+   "glass": [
+    "Structure/Upper arm/*"
+   ],
+   "steps": [
+    {
+     "n": "first grip",
+     "say": "The first grip slides on.",
+     "parts": [
+      "Cable clamps/Upper arm/* <1>"
+     ],
+     "move": {
+      "by": [
+       30,
+       0,
+       0
+      ]
+     }
+    },
+    {
+     "n": "second grip",
+     "say": "The second goes on from the far side, with a quarter turn.",
+     "parts": [
+      "Cable clamps/Upper arm/* <2>"
+     ],
+     "move": {
+      "by": [
+       -30,
+       0,
+       0
+      ],
+      "turn": [
+       1,
+       0,
+       0,
+       90
+      ],
+      "about": [
+       225,
+       0,
+       125
+      ]
+     }
+    },
+    {
+     "n": "first grip",
+     "say": "Push the first one to check that it holds.",
+     "parts": [
+      "Cable clamps/Upper arm/* <1>"
+     ],
+     "press": {
+      "by": [
+       4,
+       0,
+       0
+      ]
+     }
+    }
+   ],
+   "cut": {
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "at": 0
+   }
+  },
+  {
+   "id": "plug",
+   "n": "Motor plug",
+   "kind": "connector",
+   "steps": [
+    {
+     "n": "plug",
+     "say": "The plug goes in.",
+     "parts": [
+      "Cables/Upper arm/*: plug power"
+     ],
+     "move": {
+      "by": [
+       0,
+       20,
+       0
+      ]
+     }
+    }
+   ],
+   "with": [
+    "Cables/Upper arm/*: motor power"
+   ]
+  }
+ ],
+ "presets": [
+  {
+   "id": "wires",
+   "n": "The whole cable",
+   "group": "Wiring",
+   "say": "One cable runs from the foot to the tool plate, through the middle of both motors.",
+   "only": [
+    "Cables/*",
+    "Cable clamps/*"
+   ],
+   "ghost": [
+    "*"
+   ],
+   "cam": {
+    "from": [
+     0.5,
+     -1,
+     0.45
+    ],
+    "fit": [
+     "Cables/*"
+    ]
+   },
+   "module": "wiring"
+  },
+  {
+   "id": "elbow-clamps",
+   "n": "Held on both sides of the elbow",
+   "group": "Wiring",
+   "say": "A clamp grips the cable on each side of the joint, so only the free length between them twists.",
+   "only": [
+    "Cables/*",
+    "Cable clamps/*",
+    "Motors/Upper arm/*"
+   ],
+   "hide": [
+    "Covers/*"
+   ],
+   "ghost": [
+    "Structure/*",
+    "Motors/*"
+   ],
+   "cam": {
+    "from": [
+     0.6,
+     1,
+     0.5
+    ],
+    "fit": [
+     "Cable clamps/Forearm/*",
+     "Motors/Upper arm/*"
+    ]
+   },
+   "pins": [
+    {
+     "on": "Cable clamps/Upper arm/*<2>",
+     "t": "gripped here"
+    },
+    {
+     "on": "Cable clamps/Forearm/*<1>",
+     "t": "and here"
+    }
+   ]
+  },
+  {
+   "id": "folded",
+   "n": "Folded",
+   "group": "Pose",
+   "say": "The forearm folds down to 110 degrees with the cable inside the joint.",
+   "pose": {
+    "Forearm": 110,
+    "Upper arm": -40
+   },
+   "cam": {
+    "from": [
+     0.4,
+     -1,
+     0.35
+    ]
+   }
+  },
+  {
+   "id": "cut",
+   "n": "Through the shoulder motor",
+   "group": "Inside",
+   "say": "The cable goes up the middle of the motor and never rubs on what turns.",
+   "section": {
+    "normal": [
+     0,
+     1,
+     0
+    ],
+    "at": 0
+   },
+   "cam": {
+    "from": [
+     0.15,
+     -1,
+     0.2
+    ],
+    "fit": [
+     "*/Base/*",
+     "Structure/Upper arm/*hub"
+    ]
+   }
+  }
+ ]
+}

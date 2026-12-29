@@ -1,0 +1,466 @@
+{
+ "wiring": {
+  "runs": [
+   {
+    "n": "Plus, block to port",
+    "parts": [
+     "Wiring/Plus*"
+    ]
+   },
+   {
+    "n": "Minus, block to BMS to port",
+    "parts": [
+     "Wiring/Minus*"
+    ]
+   },
+   {
+    "n": "Charging",
+    "parts": [
+     "Wiring/Charge*"
+    ]
+   },
+   {
+    "n": "Sense and switch wires",
+    "parts": [
+     "Wiring/Sense*",
+     "Wiring/Switch*",
+     "Wiring/Gauge*"
+    ]
+   }
+  ]
+ },
+ "presets": [
+  {
+   "id": "outside",
+   "n": "The outside",
+   "group": "Overview",
+   "say": "Same outside as today, only 2 mm deeper at the front. Gauge and button sit on the lid where the robot’s top plate is open, so nothing covers them.",
+   "cam": {
+    "from": [
+     -0.75,
+     1,
+     0.6
+    ]
+   }
+  },
+  {
+   "id": "two-parts",
+   "n": "What the builder makes",
+   "group": "Overview",
+   "say": "One wrapped cell block with two leads and a sense plug. Everything else is the printed box around it.",
+   "only": [
+    "Cell block/*"
+   ],
+   "ghost": [
+    "*"
+   ],
+   "ghostTo": 0.06,
+   "cam": {
+    "from": [
+     0.8,
+     -1,
+     0.8
+    ],
+    "fit": [
+     "Cell block/*"
+    ]
+   }
+  },
+  {
+   "id": "box",
+   "n": "The printed box",
+   "group": "Overview",
+   "say": "Floor and walls are one print, so the only seam is under the lid. The cells fill it to the walls, with a soft liner between.",
+   "only": [
+    "Printed parts/Box*"
+   ],
+   "hide": [
+    "Cell block/*",
+    "Fasteners/*",
+    "Seals/*",
+    "Ports/*",
+    "Electronics/*",
+    "Wiring/*",
+    "Insulation/*",
+    "Switch and gauge/*",
+    "Printed parts/Lid*",
+    "Printed parts/Soft*",
+    "Printed parts/Hand*",
+    "Printed parts/M5*"
+   ],
+   "cam": {
+    "from": [
+     0.35,
+     -0.55,
+     1.0
+    ],
+    "fit": [
+     "Printed parts/Box*"
+    ]
+   }
+  },
+  {
+   "id": "pulled-apart",
+   "n": "Pulled apart",
+   "group": "Overview",
+   "say": "Printed covers, fish paper and copper sit on both ends of the cells. The BMS stands against the front wall, beside the plug.",
+   "explode": 1,
+   "cam": {
+    "from": [
+     -0.8,
+     1,
+     0.55
+    ]
+   }
+  },
+  {
+   "id": "cells",
+   "n": "Twelve groups of four",
+   "group": "Cell block",
+   "say": "Seven staggered rows. Blue groups stand plus end up and orange groups plus end down, so the copper joints zigzag from group 1 to group 12.",
+   "only": [
+    "Cell block/Cells/*",
+    "Cell block/Holders/*base*"
+   ],
+   "ghost": [
+    "Printed parts/Box*"
+   ],
+   "hide": [
+    "Printed parts/Lid*",
+    "Printed parts/Soft*",
+    "Cell block/Insulation/*",
+    "Cell block/Covers/*",
+    "Cell block/Wrap/*",
+    "Cell block/Copper joints/*",
+    "Cell block/Sense wires/*",
+    "Cell block/Holders/*top*",
+    "Fasteners/Lid*",
+    "Seals/*",
+    "Electronics/*",
+    "Wiring/*",
+    "Switch and gauge/*"
+   ],
+   "color": {
+    "Cell block/Cells/Group 01/Cell*": "#d9722b",
+    "Cell block/Cells/Group 02/Cell*": "#3f7f95",
+    "Cell block/Cells/Group 03/Cell*": "#d9722b",
+    "Cell block/Cells/Group 04/Cell*": "#3f7f95",
+    "Cell block/Cells/Group 05/Cell*": "#d9722b",
+    "Cell block/Cells/Group 06/Cell*": "#3f7f95",
+    "Cell block/Cells/Group 07/Cell*": "#d9722b",
+    "Cell block/Cells/Group 08/Cell*": "#3f7f95",
+    "Cell block/Cells/Group 09/Cell*": "#d9722b",
+    "Cell block/Cells/Group 10/Cell*": "#3f7f95",
+    "Cell block/Cells/Group 11/Cell*": "#d9722b",
+    "Cell block/Cells/Group 12/Cell*": "#3f7f95"
+   },
+   "cam": {
+    "from": [
+     0.25,
+     -0.55,
+     1
+    ],
+    "fit": [
+     "Cell block/Cells/*"
+    ]
+   }
+  },
+  {
+   "id": "sleeve",
+   "n": "What protects the cells",
+   "group": "Cell block",
+   "say": "Holders, fish paper, heat-shrink and a soft printed liner wrap the block. Walls hold it at the sides and back, and three ribs off the step beside the ports hold the front.",
+   "hide": [
+    "Printed parts/Lid*",
+    "Fasteners/Lid*"
+   ],
+   "section": {
+    "normal": [
+     0,
+     0,
+     1
+    ],
+    "at": 60,
+    "flip": true
+   },
+   "cam": {
+    "from": [
+     0.25,
+     -0.3,
+     1
+    ],
+    "fit": [
+     "Cell block/Cells/*"
+    ]
+   },
+   "pins": [
+    {
+     "at": [
+      3.0,
+      95,
+      60
+     ],
+     "t": "soft liner"
+    },
+    {
+     "at": [
+      161.1,
+      113,
+      60
+     ],
+     "t": "front stop ribs"
+    }
+   ]
+  },
+  {
+   "id": "map",
+   "n": "The cell map is printed on the cover",
+   "group": "Cell block",
+   "say": "Each cell position shows its group number and which end faces you, so the block is hard to build wrong.",
+   "hide": [
+    "Printed parts/Lid*",
+    "Fasteners/Lid*",
+    "Printed parts/Soft pad, top",
+    "Switch and gauge/*",
+    "Cell block/Wrap/*"
+   ],
+   "cam": {
+    "from": [
+     0.05,
+     -0.35,
+     1
+    ],
+    "fit": [
+     "Cell block/Covers/*"
+    ]
+   }
+  },
+  {
+   "id": "sense",
+   "n": "Sense wires and copper joints",
+   "group": "Cell block",
+   "say": "Thirteen thin wires, one from each step of the series string, run in a channel under the cover to one plug.",
+   "only": [
+    "Cell block/Sense wires/*",
+    "Cell block/Copper joints/*"
+   ],
+   "ghost": [
+    "Cell block/Cells/*",
+    "Printed parts/Box*"
+   ],
+   "ghostTo": 0.08,
+   "hide": [
+    "Printed parts/Lid*",
+    "Printed parts/Soft*",
+    "Fasteners/*",
+    "Cell block/Covers/*",
+    "Cell block/Insulation/*",
+    "Cell block/Wrap/*",
+    "Switch and gauge/*"
+   ],
+   "cam": {
+    "from": [
+     0.2,
+     -0.5,
+     1
+    ],
+    "fit": [
+     "Cell block/Copper joints/*"
+    ]
+   }
+  },
+  {
+   "id": "tabs",
+   "n": "Six joint shapes",
+   "group": "Cell block",
+   "say": "Eleven joints use six cut shapes, each turned or flipped to fit. Touching cells are at most six groups apart, about 25 V.",
+   "only": [
+    "Cell block/Copper joints/*"
+   ],
+   "ghost": [
+    "Cell block/Cells/*"
+   ],
+   "ghostTo": 0.07,
+   "hide": [
+    "Printed parts/*",
+    "Fasteners/*",
+    "Seals/*",
+    "Ports/*",
+    "Electronics/*",
+    "Wiring/*",
+    "Insulation/*",
+    "Cell block/Covers/*",
+    "Cell block/Insulation/*",
+    "Cell block/Wrap/*",
+    "Cell block/Holders/*",
+    "Cell block/Sense wires/*",
+    "Switch and gauge/*"
+   ],
+   "color": {
+    "Cell block/Copper joints/Joint*shape A*": "#d9722b",
+    "Cell block/Copper joints/Joint*shape B*": "#3f7f95",
+    "Cell block/Copper joints/Joint*shape C*": "#7a5ea8",
+    "Cell block/Copper joints/Joint*shape D*": "#5b8f3a",
+    "Cell block/Copper joints/Joint*shape E*": "#c25b78",
+    "Cell block/Copper joints/Joint*shape F*": "#5a6b7a",
+    "Cell block/Copper joints/*terminal plate*": "#c9a227"
+   },
+   "cam": {
+    "from": [
+     0.15,
+     -0.75,
+     1
+    ],
+    "fit": [
+     "Cell block/Copper joints/*"
+    ]
+   }
+  },
+  {
+   "id": "current-path",
+   "n": "Where the current goes",
+   "group": "Current",
+   "say": "Plus leaves the last group right beside the discharge port. Minus passes through the BMS on the way. Everything else is faded.",
+   "only": [
+    "Cell block/Copper joints/*",
+    "Wiring/Plus*",
+    "Wiring/Minus*",
+    "Electronics/*BMS*",
+    "Ports/Discharge*",
+    "Ports/Port pin"
+   ],
+   "ghost": [
+    "*"
+   ],
+   "ghostTo": 0.07,
+   "cam": {
+    "from": [
+     0.8,
+     0.35,
+     1.1
+    ],
+    "fit": [
+     "Cell block/Copper joints/*",
+     "Electronics/*",
+     "Ports/Discharge*"
+    ]
+   }
+  },
+  {
+   "id": "wires",
+   "n": "Three power leads",
+   "group": "Current",
+   "say": "All three are 10 AWG and short: 6 cm for plus, 3 cm and 5 cm for minus. The cell block, BMS and ports go in from above.",
+   "only": [
+    "Wiring/*",
+    "Electronics/*",
+    "Ports/*"
+   ],
+   "ghost": [
+    "Printed parts/Box*"
+   ],
+   "ghostTo": 0.1,
+   "hide": [
+    "Cell block/*",
+    "Fasteners/*",
+    "Seals/*",
+    "Printed parts/Lid*",
+    "Printed parts/Soft*",
+    "Switch and gauge/*"
+   ],
+   "cam": {
+    "from": [
+     0.35,
+     -1,
+     0.75
+    ],
+    "fit": [
+     "Electronics/*",
+     "Wiring/*"
+    ]
+   }
+  },
+  {
+   "id": "port",
+   "n": "The discharge port goes in from inside",
+   "group": "Service",
+   "say": "Solder on the bench, lower everything in as one piece, then slide both ports to the wall. The push-pull charge port takes a nut from outside.",
+   "only": [
+    "Ports/*",
+    "Wiring/*",
+    "Electronics/*"
+   ],
+   "ghost": [
+    "Printed parts/Box*"
+   ],
+   "ghostTo": 0.18,
+   "hide": [
+    "Cell block/*",
+    "Fasteners/*",
+    "Seals/*",
+    "Printed parts/Lid*",
+    "Printed parts/Soft*",
+    "Switch and gauge/*"
+   ],
+   "cam": {
+    "from": [
+     1,
+     0.75,
+     0.6
+    ],
+    "fit": [
+     "Ports/*"
+    ]
+   },
+   "pins": [
+    {
+     "at": [
+      156,
+      142.75,
+      57.2
+     ],
+     "t": "push-pull charge port"
+    },
+    {
+     "at": [
+      151.5,
+      142.75,
+      41.1
+     ],
+     "t": "two M2.5 screws, nuts in the flange"
+    }
+   ]
+  },
+  {
+   "id": "front",
+   "n": "Gauge and button in the clear",
+   "group": "Service",
+   "say": "The gauge fills the corner above the plugs. Both sit inside the opening in Penny’s top plate.",
+   "cam": {
+    "from": [
+     0.3,
+     0.8,
+     1.5
+    ]
+   },
+   "pins": [
+    {
+     "at": [
+      125,
+      138,
+      88
+     ],
+     "t": "sleep button"
+    },
+    {
+     "at": [
+      163.4,
+      124,
+      87.4
+     ],
+     "t": "charge gauge"
+    }
+   ]
+  }
+ ]
+}

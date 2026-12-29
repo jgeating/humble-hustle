@@ -4,6 +4,8 @@
   watch model.py           serve, run the script now and each time a .py next to it changes
   open model.cvz|.stl|.step  serve one file and reload it when it changes
   convert in.step out.cvz  a STEP or STL file as a .cvz (for the site, or to send)
+  page OUT a.cvz b.cvz     a page with the whole viewer and a button per model, ready for a claude.ai artifact
+  presets m.cvz m.presets.json   check the ready-made views that go with a model
   snap model.cvz out.png   a picture without a browser window (see --help of snap)
 """
 from __future__ import annotations
@@ -58,10 +60,17 @@ def main(argv=None):
     n.add_argument("--background", default="#ffffff"); n.add_argument("--explode", type=float, default=0)
     t = sub.add_parser("thumbs", help="python -m cadview thumbs VERSIONS_DIR|models.json [--force]: small isometric pictures for the Versions flyout")
     t.add_argument("index", type=Path); t.add_argument("--force", action="store_true")
+    g = sub.add_parser("page", help='python -m cadview page OUT a.cvz b.cvz --title "Two designs" --names "First,Second": a page with the whole viewer (cadview/page.py)')
+    g.add_argument("out", type=Path); g.add_argument("models", type=Path, nargs="+"); g.add_argument("--title", required=True)
+    g.add_argument("--names", default="", help="the models' buttons, comma-separated (default: file names)"); g.add_argument("--about", default="", help="two to four sentences for the page's search text")
+    r = sub.add_parser("presets", help="python -m cadview presets model.cvz model.presets.json: what each preset's patterns match (cadview/presets.py)")
+    r.add_argument("model", type=Path); r.add_argument("file", type=Path)
     p = sub.add_parser("pad", help="python -m cadview pad --root SKETCHES_DIR: keeps the sheets drawn in sketch mode (cadview/sketches.py)")
     p.add_argument("--root", type=Path, required=True, help="the sketches folder: sets.json, agents.json, mail/, shots/")
     p.add_argument("--port", type=int, default=8779)
     p.add_argument("--allow-origin", action="append", default=[], help="a site (besides this computer) whose viewer may save sketches")
+    q = sub.add_parser("notes", help="python -m cadview notes --root SKETCHES_DIR [ID [--reply TEXT] [--done]]: read and answer the notes written on models (cadview/notes.py)")
+    q.add_argument("id", nargs="?"); q.add_argument("--root", type=Path, required=True); q.add_argument("--reply"); q.add_argument("--done", action="store_true"); q.add_argument("--by", default="agent")
     k = sub.add_parser("strokes", help="python -m cadview strokes SHEET.png: read a sheet's ink back into mm")
     k.add_argument("rest", nargs=argparse.REMAINDER)
     a = ap.parse_args(argv)
@@ -82,9 +91,19 @@ def main(argv=None):
     elif a.cmd == "pad":
         from .sketches import serve
         serve(a.root, a.port, tuple(a.allow_origin))
+    elif a.cmd == "notes":
+        from .notes import main as notes
+        notes(a.root, a.id, a.reply, a.done, a.by)
+    elif a.cmd == "presets":
+        from .presets import main as presets
+        raise SystemExit(presets(a.model, a.file))
     elif a.cmd == "strokes":
         from .strokes import main as strokes
         strokes(a.rest)
+    elif a.cmd == "page":
+        from .page import make
+        out = make(a.out, a.models, a.title, a.names.split(",") if a.names else None, a.about)
+        print(f"cadview: {out}: " + ", ".join(sorted(f.name for f in out.iterdir() if f.is_file())))
     elif a.cmd == "thumbs":
         from .thumbs import for_index
         print(f"cadview: {for_index(a.index, force=a.force)} index entries got a thumbnail")

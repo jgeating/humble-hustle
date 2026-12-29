@@ -1,0 +1,3581 @@
+{
+ "note": "Can the driver built into a joint do field weakening? One rule per product family, each opened by a second agent on 2026-12-25. field_weakening.py applies them.",
+ "rules": [
+  {
+   "vendors": [
+    "J-Edge"
+   ],
+   "match": "^PJM-",
+   "value": "yes",
+   "how": "maker's page",
+   "note": "The maker says its PJM joints use deep field-weakening control to hold torque at high speed.",
+   "quote": "深度弱磁控制算法，高速区间持续输出大扭矩",
+   "url": "http://www.j-edge.com/?guanjiemozu/66.html",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "RobStride"
+   ],
+   "match": "EduLite 05$",
+   "value": "yes",
+   "how": "parameter table",
+   "note": "Built in but off by default: a maximum field-weakening current setting starts at zero.",
+   "quote": "I_FW_MAX ... Weak magnetic current value, default 0",
+   "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/EL05/EL05User%20Manual260713.pdf#page=22",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "RobStride"
+   ],
+   "match": "RS02-IP67$",
+   "value": "yes",
+   "how": "parameter table",
+   "note": "Built in but off by default: a maximum field-weakening current setting starts at zero.",
+   "quote": "I_FW_MAX ... Weak magnetic current value, default 0",
+   "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS02/RS02-IP67User%20Manual260713.pdf#page=22",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "RobStride"
+   ],
+   "match": "RobStride 00$",
+   "value": "yes",
+   "how": "parameter table",
+   "note": "Built in but off by default: a maximum field-weakening current setting starts at zero.",
+   "quote": "I_FW_MAX ... Weak magnetic current value, default 0",
+   "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS00/RS00User%20Manual260713.pdf#page=21",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "RobStride"
+   ],
+   "match": "RobStride 01$",
+   "value": "yes",
+   "how": "parameter table",
+   "note": "Built in but off by default: a maximum field-weakening current setting starts at zero.",
+   "quote": "I_FW_MAX ... Weak magnetic current value, default 0",
+   "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS01/RS01User%20Manual260713.pdf#page=23",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "RobStride"
+   ],
+   "match": "RobStride 02$",
+   "value": "yes",
+   "how": "parameter table",
+   "note": "Built in but off by default: a maximum field-weakening current setting starts at zero.",
+   "quote": "I_FW_MAX ... Weak magnetic current value, default 0",
+   "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS02/RS02User%20Manual260713.pdf#page=22",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "RobStride"
+   ],
+   "match": "RobStride 03$",
+   "value": "yes",
+   "how": "parameter table",
+   "note": "Built in but off by default: a maximum field-weakening current setting starts at zero.",
+   "quote": "I_FW_MAX ... Weak magnetic current value, default 0",
+   "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS03/RS03User%20Manual261013.pdf#page=23",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "RobStride"
+   ],
+   "match": "RobStride 04$",
+   "value": "yes",
+   "how": "parameter table",
+   "note": "Built in but off by default: a maximum field-weakening current setting starts at zero.",
+   "quote": "I_FW_MAX ... Weak magnetic current value, default 0",
+   "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS04/RS04User%20Manual261223.pdf#page=24",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "RobStride"
+   ],
+   "match": "RobStride 05$",
+   "value": "yes",
+   "how": "parameter table",
+   "note": "Built in but off by default: a maximum field-weakening current setting starts at zero.",
+   "quote": "I_FW_MAX ... Weak magnetic current value, default 0",
+   "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS05/RS05User%20Manual260713.pdf#page=23",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "RobStride"
+   ],
+   "match": "RobStride 06$",
+   "value": "yes",
+   "how": "parameter table",
+   "note": "Built in but off by default: a maximum field-weakening current setting starts at zero.",
+   "quote": "I_FW_MAX ... Weak magnetic current value, default 0",
+   "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/RS06/RS06User%20Manual260713.pdf#page=22",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "RobStride"
+   ],
+   "match": "RobStride 10P$",
+   "value": "yes",
+   "how": "parameter table",
+   "note": "Built in but off by default: a maximum field-weakening current setting starts at zero.",
+   "quote": "I_FW_MAX ... Weak magnetic current value, default 0",
+   "url": "https://github.com/RobStride/Product_Information/blob/main/Product%20Literature/CAN2.0/10P/RS10PUser%20Manual260907.pdf#page=21",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Synapticon"
+   ],
+   "match": "^ACTILINK-J[DP]",
+   "value": "yes",
+   "how": "manual",
+   "note": "The built-in Circulo drive has a field weakening switch and a strength setting; it must be enabled.",
+   "quote": "Field weakening enabled Enable or disable field weakening",
+   "url": "https://doc.synapticon.com/circulo/sw5.6/motion_control/advanced_control_options/field_weakening.html",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "VEICHI"
+   ],
+   "match": "^RB200-G(4008|5211|7014|8017|9020|11025|14232|17040)\\b",
+   "value": "yes",
+   "how": "parameter table",
+   "note": "Field weakening control is on by default (parameter Pn755); its maximum current is set in Pn75A.",
+   "quote": "Pn755 Field Weakening Control",
+   "url": "https://d.veichi.com/manual/rb200-joint-module-manual.pdf#page=94",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Xiaomi"
+   ],
+   "match": "CyberGear",
+   "value": "yes",
+   "how": "parameter table",
+   "note": "Off by default: the maximum field-weakening current starts at zero (English translation of Xiaomi's manual).",
+   "quote": "I_FW_MAX ... Field weakening current value, default 0",
+   "url": "https://github.com/belovictor/cybergear-docs/blob/main/instructionmanual/instructionmanual.md",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "AGFRC"
+   ],
+   "match": "^A06CLS V2",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless",
+   "url": "https://www.agfrc.com/index.php?id=2666",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "AGFRC"
+   ],
+   "match": "^A19DLM$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "DC motor, where the maker labels its brushless models as such: field weakening does not apply.",
+   "quote": "Motor Type DC",
+   "url": "https://www.agfrc.com/index.php?id=2742",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "AGFRC"
+   ],
+   "match": "^A20CLM$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless",
+   "url": "https://www.agfrc.com/index.php?id=2741",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Dongbu Robot"
+   ],
+   "match": "^DRS-0402$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor according to a servo database: field weakening does not apply.",
+   "quote": "Faulhaber coreless motor",
+   "url": "https://servodatabase.com/servo/herkulex/drs-0402",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Dongbu Robot"
+   ],
+   "match": "^DRS-0602$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor according to a servo database: field weakening does not apply.",
+   "quote": "Faulhaber coreless motor",
+   "url": "https://servodatabase.com/servo/herkulex/drs-0602",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Dongbu Robot"
+   ],
+   "match": "^HerkuleX DRS-0601$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor according to a servo database: field weakening does not apply.",
+   "quote": "Faulhaber coreless motor",
+   "url": "https://servodatabase.com/servo/herkulex/drs-0601",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "DSPower"
+   ],
+   "match": "^DS-R006$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "equipped with a coreless motor and an aluminum alloy case",
+   "url": "https://www.dspowerservo.com/ds-r006-60kg-steel-gear-coreless-digital-robot-servo-product/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "FashionStar"
+   ],
+   "match": "^[RH]A8-P25$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored",
+   "url": "https://fashionstar.com.hk/wp-content/uploads/2026/09/Fashion-Star-Servo-Product-Catalog-2026.pdf#page=32",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "FashionStar"
+   ],
+   "match": "^[RH]A8-P26$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored",
+   "url": "https://fashionstar.com.hk/wp-content/uploads/2026/09/Fashion-Star-Servo-Product-Catalog-2026.pdf#page=31",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "FashionStar"
+   ],
+   "match": "^[RH]A8-P35$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored",
+   "url": "https://fashionstar.com.hk/wp-content/uploads/2026/09/Fashion-Star-Servo-Product-Catalog-2026.pdf#page=30",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "FashionStar"
+   ],
+   "match": "^[RH]A8-P36$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored",
+   "url": "https://fashionstar.com.hk/wp-content/uploads/2026/09/Fashion-Star-Servo-Product-Catalog-2026.pdf#page=29",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "FashionStar"
+   ],
+   "match": "^[RH]A8-U25H?-M$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Brushed Core Motor",
+   "url": "https://fashionstar.com.hk/wp-content/uploads/2026/09/Fashion-Star-Servo-Product-Catalog-2026.pdf#page=7",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "FashionStar"
+   ],
+   "match": "^[RH]A8-U35H?-M$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Brushed Core Motor",
+   "url": "https://fashionstar.com.hk/wp-content/uploads/2026/09/Fashion-Star-Servo-Product-Catalog-2026.pdf#page=8",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "FashionStar"
+   ],
+   "match": "^[RH]P6-U15H-M$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Motor",
+   "url": "https://fashionstar.com.hk/wp-content/uploads/2026/09/Fashion-Star-Servo-Product-Catalog-2026.pdf#page=6",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "FashionStar"
+   ],
+   "match": "^[RH]P8-A45$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless",
+   "url": "https://fashionstar.com.hk/wp-content/uploads/2026/09/Fashion-Star-Servo-Product-Catalog-2026.pdf#page=28",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "FashionStar"
+   ],
+   "match": "^[RH]P8-A46$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless",
+   "url": "https://fashionstar.com.hk/wp-content/uploads/2026/09/Fashion-Star-Servo-Product-Catalog-2026.pdf#page=27",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FB-5116-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/fb-5116-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FB-5118-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/fb-5118-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FI-7622-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/fi-7622-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FI-7635-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/fi-7635-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FR-5311-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/fr-5311-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FR-5317-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/fr-5317-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FS-5109-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Iron-core motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/fs-5109-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FS-90MG-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Motor Metal brush motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/fs-90mg-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FS-90MR-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor 铁芯电机",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/fs-90mr-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FS-90MR-C002$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Iron-core motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/fs-90mr-c002/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-1017-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-1017-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-1017-C003$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Iron-core motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-1017-c003/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-1018-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-1018-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-1025-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-1025-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-1108-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-1108-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-1109-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-1109-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-1190-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-1190-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-15M0-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor 铁芯电机Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-15m0-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-2025-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-2025-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-2025-C004$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-2025-c004/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-2304-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-2304-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-2304-C015$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-2304-c015/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-2806-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-2806-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-2806-C007$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-2806-c007/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-2811-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-2811-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-2815-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-2815-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-3322-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-3322-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-3325-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-3325-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-3329-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-3329-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-3332-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-3332-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-5320-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-5320-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-5325-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-5325-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-5330-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-5330-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-5420-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-5420-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-5478-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-5478-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-5679-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-5679-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-5825-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-5825-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-5830-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-5830-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-5835-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-5835-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-5910-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-5910-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-5930-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-5930-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-6325-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-6325-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-6335-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-6335-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-6365-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-6365-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-7115-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-7115-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-7125-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-7125-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-7135-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-7135-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-7235-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-7235-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-7235-C018$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-7235-c018/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-8346-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-8346-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-850M-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-850m-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-9015-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-9015-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-9025-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-9025-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-9050-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-9050-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-90B0-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Motor Metal brush motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-90b0-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-90M0-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor 铁芯电机",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-90m0-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-90M0-C012$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor 铁芯电机",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-90m0-c012/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-90MR-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor coremotor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-90mr-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-985M-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-985m-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^FT-995M-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/ft-995m-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HD-1910-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hd-1910-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-2909-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Iron-core motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-2909-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-2915-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-2915-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3604-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3604-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3606-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3606-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3606-C002$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3606-c002/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3612-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3612-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3620-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3620-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3620-C002$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3620-c002/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3625-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3625-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3640-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3640-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3915-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3915-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3925-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3925-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3930-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3930-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3935-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3935-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3955-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3955-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^HL-3960-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/hl-3960-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-0002-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-0002-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-0005-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-0005-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-0017-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-0017-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-0018-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-0018-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-0037-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-0037-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-0043-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-0043-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-0090-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-0090-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-0090-C013$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-0090-c013/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-1025-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-1025-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-1250-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-1250-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-1500-C022$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-1500-c022/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-2150-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-2150-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-2304-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-2304-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-2332-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-2332-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-4000-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-4000-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-4000-C003$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-4000-c003/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-4600-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-4600-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SC-4600-C005$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sc-4600-c005/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SCS0009( |$)",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Iron-core DC motor in a seller's listing: field weakening does not apply.",
+   "quote": "ultra-compact smart servo, with plastic case, core motor",
+   "url": "https://raw.githubusercontent.com/duroey/ai-hardware-inspiration/main/catalog/raw/seeed/seeed_servos.json",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SCS15 6V$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Metal brush motor",
+   "url": "https://pages.switch-science.com/comparison/files/feetech/serial-scs/SCS15_datasheet.pdf#page=1",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SM-1000-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Motor Carbon-brush motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sm-1000-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SM-1500-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Motor Carbon-brush motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sm-1500-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SM-60CL-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sm-60cl-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^SM-85CL-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/sm-85cl-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^ST-2000-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Iron-core motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-2000-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^ST-3020-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor 铁芯电机Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-3020-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^ST-3032-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-3032-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^ST-3032-C036$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-3032-c036/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^ST-3035-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor 铁芯电机Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-3035-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^ST-3036-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-3036-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^ST-3036-C002$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-3036-c002/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^ST-3045-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-3045-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^ST-3046-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-3046-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^ST-3120-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-3120-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^ST-3235-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Core Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-3235-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^ST-5420-C001$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Brushed coreless motor.",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-5420-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^STS3215-C001 ",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "电机类型： 铁芯电机",
+   "url": "https://www.feetechrc.com/Data/feetechrc/upload/file/20240706/2024%E9%A3%9E%E7%89%B9%E5%AE%A3%E4%BC%A0%E5%86%8C.pdf#page=9",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^STS3215-C018 ",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "电机类型： 铁芯电机",
+   "url": "https://www.feetechrc.com/Data/feetechrc/upload/file/20240706/2024%E9%A3%9E%E7%89%B9%E5%AE%A3%E4%BC%A0%E5%86%8C.pdf#page=9",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^STS3215-C044( |$)",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Iron-core DC motor in a seller's listing: field weakening does not apply.",
+   "quote": "smart servo, with plastic case, core motor",
+   "url": "https://raw.githubusercontent.com/duroey/ai-hardware-inspiration/main/catalog/raw/seeed/seeed_servos.json",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^STS3215-C046( |$)",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Iron-core DC motor in a seller's listing: field weakening does not apply.",
+   "quote": "smart servo, with plastic case, core motor",
+   "url": "https://raw.githubusercontent.com/duroey/ai-hardware-inspiration/main/catalog/raw/seeed/seeed_servos.json",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^STS3215-C047( |$)",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Iron-core DC motor in a seller's listing: field weakening does not apply.",
+   "quote": "smart servo, with plastic case, core motor",
+   "url": "https://raw.githubusercontent.com/duroey/ai-hardware-inspiration/main/catalog/raw/seeed/seeed_servos.json",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^STS3250-C001 ",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless Motor",
+   "url": "https://ftservo.github.io/ftservo-wiki/en/products/models/st-3250-c001/main/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Feetech"
+   ],
+   "match": "^STS3250-C002 ",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor according to a seller: field weakening does not apply.",
+   "quote": "smart servo with a coreless motor",
+   "url": "https://fioparts.com/products/feetech-st-3250-c002-12v-50kg-ttl-servo",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Futaba"
+   ],
+   "match": "^RS303MR",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "コアレスモータ＆メタルギア採用",
+   "url": "https://www.futaba.co.jp/product/industrial_servo/command_type_servos/rs303mr",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Futaba"
+   ],
+   "match": "^RS305CR",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "コアレスモータ＆メタルギア採用",
+   "url": "https://www.futaba.co.jp/product/industrial_servo/command_type_servos/rs305cr",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "goBILDA"
+   ],
+   "match": "2002-0180-0002$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Motor Type Brushed DC",
+   "url": "https://www.gobilda.com/proton-servo-steel-gears-180-rotation-torque-ratio",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "goBILDA"
+   ],
+   "match": "2002-0180-0003$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Motor Type Brushed DC",
+   "url": "https://www.gobilda.com/proton-servo-steel-gears-180-rotation-speed-ratio",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D131MW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless",
+   "url": "https://www.hiteccs.com/actuators/product-details/D131MW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D141SH$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless",
+   "url": "https://www.hiteccs.com/actuators/product-details/D141SH",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D145SW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3 Pole Carbon Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D145SW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D485HW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D485HW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D625MW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3 Pole Cored",
+   "url": "https://www.hiteccs.com/actuators/product-details/D625MW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D645MW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3 Pole Cored",
+   "url": "https://www.hiteccs.com/actuators/product-details/D645MW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D646WP$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Carbon Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D646WP",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D71MH$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Carbon Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D71MH",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D840WP$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 5 Pole Cored Carbon Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D840WP",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D845WP$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 5 Pole Cored Carbon Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D845WP",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D85MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D85MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D89MW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D89MW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D941TW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D941TW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D950TW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D950TW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D951TW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D951TW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D954SW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D954SW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D955TW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D955TW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D956WP$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D956WP",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^D980TW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/D980TW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-125MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-125MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-225BB$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-225BB",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-225MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-225MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-311$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-311",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-318$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-318",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-322HD$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-322HD",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-40$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-40",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-422$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-422",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-425BB$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-425BB",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-430BH$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-430BH",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-485HB$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-485HB",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-5055MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-5055MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-5065MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush / Nd Magnet",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-5065MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-5070MH$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush / Nd Magnet",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-5070MH",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-5085MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-5085MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-5086WP$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-5086WP",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-5087MH$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-5087MH",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-5125MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-5125MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-5245MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-5245MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-53$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-53",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-5496MH$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-5496MH",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-55$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-55",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-5565MH$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-5565MH",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-5585MH$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-5585MH",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-5625MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-5625MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-5645MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-5645MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-625MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-625MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-628MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-628MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-645MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-645MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-646WP$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Carbon Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-646WP",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-648MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-648MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-65HB$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-65HB",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-65MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-65MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-70MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-70MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-7115TH$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-7115TH",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-7245MH$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-7245MH",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-755HB$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/public/uploads/data_sheet/HCS_HS-755HB_Specsheetv2.2_1-1729893339.pdf#page=1",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-75BB$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-75BB",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-77BB$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-77BB",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-785HB$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-785HB",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-7955TG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-7955TG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-7985MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-7985MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-805BB$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Carbon brush",
+   "url": "https://www.hiteccs.com/public/uploads/data_sheet/HCS_HS-805BB_Specsheetv2.2_1-1729894674.pdf#page=1",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-805MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Carbon Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-805MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-82MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-82MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-85BB$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-85BB",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HS-85MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Motor Type 3-Pole Ferrite Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-85MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HSI-1100WP$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type 5 Pole Cored Carbon Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HSI-1100WP",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HSR-1425CR$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HSR-1425CR",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HSR-2648CR$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Carbon Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/HS-2648CR",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HSR-5980SG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless",
+   "url": "https://shop.multiplex-rc.de/en/servo-hsr-5980sg-p6780/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^HSR-5990TG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless brushed motor according to a servo database: field weakening does not apply.",
+   "quote": "Motor Type Coreless Brushed",
+   "url": "https://servodatabase.com/servo/hitec/hsr-5990tg",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD1100WP$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type DC (Cored Cabon Brush)",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD1100WP",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD141SH$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD141SH",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD141SH-CAN$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD141SH-CAN",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD145SW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD145SW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD145SW-CAN$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD145SW-CAN",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD145SW-RS485$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Motor Type Carbon Brush",
+   "url": "https://hitecrcd.co.jp/industrial/images/products/pdf/MD145SW-RS485_Specification.pdf#page=1",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD245MW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD245MW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD245MW-CAN$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD245MW-CAN",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD245MW-RS485$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD245MW-RS485",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD250MW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type DC (Cored Carbon Brush)",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD250MW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD250MW-CAN$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type DC (Cored Cabon Brush)",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD250MW-CAN",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD250MW-RS485$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type DC (Cored Cabon Brush)",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD250MW-RS485",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD485HW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Carbon Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD485HW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD65MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD65MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD65MG-CAN$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD65MG-CAN",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD70MH$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD70MH",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD70MH-CAN$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD70MH-CAN",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD845WP$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Carbon Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD845WP",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD85MG$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD85MG",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD85MG-CAN$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD85MG-CAN",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD89MW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD89MW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD89MW-CAN$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD89MW-CAN",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD950TW-CAN$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD950TW-CAN",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD950TW-RS485$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type DC (Coreless Metal Brush)",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD950TW-RS485",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD980TW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless Metal Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD980TW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD980TW-RS485$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless",
+   "url": "https://shop.multiplex-rc.de/en/servo-md980tw-rs485-p8487/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MD981TW$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Type Coreless",
+   "url": "https://www.hiteccs.com/actuators/product-details/MD981TW",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Hitec"
+   ],
+   "match": "^MDR845WP$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Cored Carbon Brush",
+   "url": "https://www.hiteccs.com/actuators/product-details/MDR845WP",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Kondo Kagaku"
+   ],
+   "match": "^B3M-SC-1040-A$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "SBがブラシレス、SCはコアレスを表しています",
+   "url": "https://kondo-robot.com/product/03090",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Kondo Kagaku"
+   ],
+   "match": "^B3M-SC-1170-A$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "モーター：コアレスDCモーター",
+   "url": "https://kondo-robot.com/product/03092",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Kondo Kagaku"
+   ],
+   "match": "^KRS-2572R2HV ICS$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "新型のコアレスモータを採用し",
+   "url": "https://kondo-robot.com/product/03200",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Kondo Kagaku"
+   ],
+   "match": "^KRS-3204R2 ICS$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "コアレスモータを採用し",
+   "url": "https://kondo-robot.com/product/03211",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Kondo Kagaku"
+   ],
+   "match": "^PMX-SCR-5203HV$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "モータ種類：コアレスモータ",
+   "url": "https://kondo-robot.com/product/03221",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Kondo Kagaku"
+   ],
+   "match": "^PMX-SCR-5204HV$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "モータ種類：コアレスモータ",
+   "url": "https://kondo-robot.com/product/03223",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Kondo Kagaku"
+   ],
+   "match": "^PMX-SCR-9203HV$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "モータ種類：コアレスモータ",
+   "url": "https://kondo-robot.com/product/03217",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Kondo Kagaku"
+   ],
+   "match": "^PMX-SCR-9204HV$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "モータ種類：コアレスモータ",
+   "url": "https://kondo-robot.com/product/03219",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Lynxmotion"
+   ],
+   "match": "^LSS-HS1$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "DC Motor: Cored",
+   "url": "https://media.digikey.com/pdf/Data%20Sheets/RobotShop%20PDFs/RB-LYN-988-Datasheet.pdf#page=5",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Lynxmotion"
+   ],
+   "match": "^LSS-HT1$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "DC Motor: Coreless",
+   "url": "https://media.digikey.com/pdf/Data%20Sheets/RobotShop%20PDFs/RB-LYN-990-Datasheet.pdf#page=5",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Lynxmotion"
+   ],
+   "match": "^LSS-ST1$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "DC Motor: Cored",
+   "url": "https://media.digikey.com/pdf/Data%20Sheets/RobotShop%20PDFs/RB-LYN-989-Datasheet.pdf#page=5",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL 2XC430",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/2xc430-w250/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL 2XL430",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Cored",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/2xl430-w250/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL AX-12A$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Cored",
+   "url": "https://emanual.robotis.com/docs/en/dxl/ax/ax-12a/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL AX-12W$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Cored",
+   "url": "https://emanual.robotis.com/docs/en/dxl/ax/ax-12w/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL AX-18A$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless",
+   "url": "https://emanual.robotis.com/docs/en/dxl/ax/ax-18a/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL H42-20-S300-R$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless(Maxon)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/pro/h42-20-s300-r/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL H42-20-S300-RA$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless(Maxon)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/pro/h42-20-s300-ra/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL L42-10-S300-R$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless",
+   "url": "https://emanual.robotis.com/docs/en/dxl/pro/l42-10-s300-r/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL M42-10-S260-R$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless(Maxon)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/pro/m42-10-s260-r/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL M42-10-S260-RA$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless(Maxon)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/pro/m42-10-s260-ra/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL MX-106",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless(Maxon)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-106/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL MX-12W$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Cored",
+   "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-12w/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL MX-28",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless(Maxon)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-28/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL MX-64",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless(Maxon)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/mx/mx-64/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL PH42-020-S300-R$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless (Maxon)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/p/ph42-020-s300-r/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL PM42-010-S260-R$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Motor Coreless (Maxon)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/p/pm42-010-s260-r/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL RX-24F$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "Coreless Motor",
+   "url": "https://www.generationrobots.com/media/Whole-Dynamixel-Specification.pdf#page=1",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL RX-28$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Maxon RE-max motor, a brushed DC range: field weakening does not apply.",
+   "quote": "Motor Maxon RE-MAX",
+   "url": "https://www.generationrobots.com/media/Dynamixel-RX28-Manual.pdf#page=7",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL RX-64$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Maxon RE-max motor, a brushed DC range: field weakening does not apply.",
+   "quote": "Motor Maxon RE-MAX",
+   "url": "https://www.manualsdir.com/manuals/197627/robotis-dynamixel-rx-64.html?page=4",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL XC\\d",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "XC Series : Coreless",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL XD\\d",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "XD Series : Coreless (Maxon)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL XH\\d",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "XH Series : Coreless (Maxon)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL XL-320$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Cored",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/xl320/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL XL[34]30-",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "XL Series : Cored",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL XM\\d",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "XM Series : Coreless",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "ROBOTIS"
+   ],
+   "match": "^DYNAMIXEL XW\\d",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Coreless DC motor, not a brushless one: field weakening does not apply.",
+   "quote": "XW Series : Coreless (Maxon)",
+   "url": "https://emanual.robotis.com/docs/en/dxl/x/",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Waveshare"
+   ],
+   "match": "^SC09$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Motor Type Iron core motor",
+   "url": "https://www.waveshare.com/sc09-servo.htm",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Waveshare"
+   ],
+   "match": "^SC15$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed motor according to a servo database: field weakening does not apply.",
+   "quote": "Motor Type Brushed",
+   "url": "https://servodatabase.com/servo/waveshare/sc15",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Waveshare"
+   ],
+   "match": "^ST3020$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed iron-core DC motor: field weakening does not apply.",
+   "quote": "Aluminum alloy middle case + Iron-core Motor",
+   "url": "https://www.waveshare.com/st3020-servo.htm",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Waveshare"
+   ],
+   "match": "^ST3215$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed motor according to a servo database: field weakening does not apply.",
+   "quote": "Motor Type Brushed",
+   "url": "https://servodatabase.com/servo/waveshare/st3215",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Waveshare"
+   ],
+   "match": "^ST3215-HS$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed motor according to a servo database: field weakening does not apply.",
+   "quote": "Motor Type Brushed",
+   "url": "https://servodatabase.com/servo/waveshare/st3215-hs",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Waveshare"
+   ],
+   "match": "^ST3235$",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Brushed DC motor: field weakening does not apply.",
+   "quote": "Aluminum Alloy Case, Carbon Brush Motor",
+   "url": "https://www.waveshare.com/st3235-servo.htm",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "Yahboom"
+   ],
+   "match": "^YB-SD15M",
+   "value": "no",
+   "how": "brushed motor",
+   "note": "Cored DC motor according to a servo database: field weakening does not apply.",
+   "quote": "Motor Type Cored",
+   "url": "https://servodatabase.com/servo/yahboom/yb-sd15m",
+   "date": "2026-12-25"
+  },
+  {
+   "vendors": [
+    "YHorizon"
+   ],
+   "match": "^YHorizon-JM1$",
+   "value": "no",
+   "how": "firmware source",
+   "note": "The maker's published firmware holds the field current at zero in normal running.",
+   "quote": "Foc_CurrentStep(&s_cur, s_ia, s_ib, elec, 0.0f, iq_ref,",
+   "url": "https://github.com/YHorizon-Robot/YHorizon-JM/blob/979f03eef356c32906df602990af772c4437b144/firmware/App/servo.c#L464",
+   "date": "2026-12-25"
+  }
+ ]
+}

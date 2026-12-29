@@ -14,6 +14,7 @@ import os
 import re
 
 import estimate
+from common import curves
 from common.countries import codes  # one country style with the actuators: ISO codes
 
 PARAMS = {  # Gemini parameter key -> record field (actuator SCHEMA names where they mean the same)
@@ -113,6 +114,8 @@ def derive(r):
     if km and tr:
         d["W_at_rated"] = round((tr / km) ** 2, 2)
     d["n_fields"] = sum(r.get(f) is not None for f in NUM_FIELDS)
+    if curves.count(r):
+        d["n_curves"] = curves.count(r)
     d["sourceability"] = r.pop("_buy")
     ff = " ".join(str(r.get(k) or "") for k in ("form_factor", "topology_full", "name"))
     d["driver"] = True if DRIVER_YES.search(ff) else False if FRAMELESS.search(ff) else None

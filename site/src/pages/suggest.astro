@@ -1,0 +1,72 @@
+---
+// Visitors suggest something the site is missing (owner, 2026-12-23). It goes to the owner by email, or, when the box is
+// ticked, to an agent that asks the owner first. Service: ../comments (POST /suggest). ?about=<title> picks the subject.
+import Shell from '../layouts/Page.astro';
+import { COMMENTS } from '../comments';
+import { SECTIONS, GROUPS } from '../nav';
+const libs = SECTIONS.find((s) => s.slug === 'libraries')!.pages;
+---
+<Shell title="Suggest something" section="suggest" heading="Suggest something" description="Name a part, a maker or a fix the site is missing.">
+  <p>Missing a product, a maker, a shop or a number? Spotted something wrong? Say so here. No account needed.</p>
+  <form class="s-form" data-endpoint={COMMENTS.endpoint} data-sitekey={COMMENTS.sitekey} novalidate>
+    <label><span>What is it about?</span>
+      <select name="about">
+        <option>The site in general</option>
+        {GROUPS.map((g) => <optgroup label={g.title}><option value={g.title}>{g.title}: a new library or topic</option>{libs.filter((p) => p.group === g.title).map((p) => <option value={p.title}>{p.title}</option>)}</optgroup>)}
+      </select></label>
+    <label><span>Your suggestion</span><textarea name="body" rows="5" maxlength="2000" required placeholder="The product or maker, and why it belongs here"></textarea></label>
+    <label><span>Link <i>(optional)</i></span><input name="link" type="url" maxlength="400" placeholder="https://" /></label>
+    <div class="two">
+      <label><span>Name <i>(optional)</i></span><input name="name" maxlength="60" autocomplete="name" /></label>
+      <label><span>Email <i>(optional)</i></span><input name="email" type="email" maxlength="200" autocomplete="email" /></label>
+    </div>
+    <p class="hint">Your email is only used to answer you. Nothing you send is shown on the site.</p>
+    <label class="tick"><input type="checkbox" name="agent" /><span>Feed directly to an AI agent, pending approval<small>The site's agent picks it up once the owner approves. Without the tick, it goes to the owner by email.</small></span></label>
+    <label class="hp" aria-hidden="true">Leave this field empty<input name="hp_field" tabindex="-1" autocomplete="off" /></label>
+    <div class="s-turnstile"></div>
+    <div class="row"><button type="submit">Send</button><span class="msg" role="status"></span></div>
+  </form>
+</Shell>
+<style>
+  .s-form { display: grid; gap: 14px; max-width: 620px; margin: 18px 0 30px; padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .s-form label { display: grid; gap: 4px; font-size: 14px; font-weight: 560; } .s-form i { font-style: normal; font-weight: 400; color: var(--muted); }
+  .s-form input:not([type=checkbox]), .s-form textarea, .s-form select { font: inherit; font-weight: 400; width: 100%; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); }
+  .s-form textarea { resize: vertical; min-height: 110px; } .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; } @media (max-width: 600px) { .two { grid-template-columns: 1fr; } }
+  .hint { margin: -6px 0 0; font-size: 12.5px; color: var(--muted); }
+  .s-form .tick { grid-template-columns: 18px 1fr; gap: 8px; align-items: start; cursor: pointer; } .tick input { margin: 3px 0 0; } .tick small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 12px; } .row button { font: inherit; font-weight: 600; padding: 8px 18px; border-radius: 8px; border: 0; background: var(--accent); color: var(--on-accent); cursor: pointer; } .row button[disabled] { opacity: .6; cursor: default; }
+  .msg { font-size: 14px; color: var(--muted); } .msg:global(.err) { color: #d0453a; } .msg:global(.ok) { color: var(--accent); }
+</style>
+<script is:inline>
+  (() => {
+    const form = document.querySelector('.s-form'); if (!form || form.dataset.ready) return; form.dataset.ready = '1';
+    const { endpoint, sitekey } = form.dataset, msg = form.querySelector('.msg'), btn = form.querySelector('button[type=submit]'); let widget = null;
+    const say = (t, c = '') => { msg.className = 'msg ' + c; msg.textContent = t; };
+    const want = new URLSearchParams(location.search).get('about'), sel = form.elements.about;
+    if (want && [...sel.options].some((o) => o.value === want)) sel.value = want;
+    // the spam check loads when the visitor starts to write, so a page view alone sends nothing to anyone
+    let asked = false;
+    const load = () => { if (asked) return; asked = true;
+      window.hhSuggest = () => { widget = turnstile.render(form.querySelector('.s-turnstile'), { sitekey, size: 'flexible', theme: document.documentElement.dataset.theme || 'auto' }); };
+      const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=hhSuggest'; s.async = true; document.head.append(s); };
+    form.addEventListener('focusin', load);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); load();
+      const f = Object.fromEntries(new FormData(form)); f.agent = form.elements.agent.checked;
+      if (!f.body.trim()) { say('Write your suggestion first.', 'err'); return; }
+      const have = () => (widget != null && window.turnstile ? turnstile.getResponse(widget) : '');
+      btn.disabled = true; say('Sending…');
+      try {
+        for (let i = 0; i < 48 && !have(); i++) await new Promise((r) => setTimeout(r, 250)); // the check runs by itself; a slow one gets 12 s
+        const token = have(); if (!token) throw new Error('The spam check did not finish. Reload the page and try again.');
+        const r = await fetch(`${endpoint}/suggest`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ ...f, 'cf-turnstile-response': token }) });
+        const out = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(out.error || 'Could not send. Try again later.');
+        const about = sel.value; form.reset(); sel.value = about;
+        say(out.route === 'agent' ? 'Thank you. The agent will pick it up once it is approved.' : 'Thank you. It is on its way to the owner.', 'ok');
+      } catch (err) { say(err instanceof TypeError ? 'Could not reach the service. Try again later.' : err.message, 'err'); }
+      finally { btn.disabled = false; if (widget != null) turnstile.reset(widget); }
+    });
+  })();
+</script>

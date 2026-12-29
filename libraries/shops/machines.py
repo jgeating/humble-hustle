@@ -48,6 +48,7 @@ RULES = [
     (None, r'drill press|iron ?worker|^punch press', 'press'), ('CoastOne', r'', 'press_brake'), (None, r'(manual|mechanical).*press brake', 'press'), ('Di-Acro', r'brake', 'press'), ('Salvagnini', r'^p\d', 'other'),
     ('Milwaukee|Cincinnati', r'^(#\d )?horizontal', 'knee_mill'), ('DeVlieg', r'', 'other'), ('Soraluce', r'', 'large_mill'),
     ('Extrude Hone', r'', 'finishing'), ('GF AgieCharmilles', r'^drill', 'edm_drill'), ('Mitsubishi', r'^3015', 'laser_cutter'),
+    ('VulcanForms', r'', 'printer_metal'), ('Okuma', r'^osp\b', 'accessory'),   # OSP: Okuma's control, not a machine
     ('Baileigh', r'roller', 'other'), ('Herr-Voss|OR Laser', r'', 'other'), ('KOMA Precision', r'^rt-', 'accessory'),
     (None, r'^welding positioner|^oxygen', 'other'), ('Okuma', r'm460v-5ax', 'mill_5ax'), ('Hurco', r'\dui\b', 'mill_5ax'),
     ('TOS', r'^sn', 'manual_lathe'), ('Summit', r'flatbed', 'manual_lathe'), ('Birmingham', r'^dl-', 'manual_lathe'),
@@ -112,7 +113,7 @@ RULES = [
     ('Fanuc', r'', 'drill_tap'), ('Brother', r'u500|5 ?ax', 'mill_5ax'), ('Brother', r'm1[45]0|m200|m300', 'mill_turn'), ('Brother', r'', 'drill_tap'),
     ('Nakamura-Tome', r'wt|ntj|nty|\btw|ntrx|\bjx|\bmx|my|tmc|\bm\b|\d+m\b|live|\by\b|sub', 'mill_turn'), ('Nakamura-Tome', r'', 'lathe'),
     ('Miyano', r'bna|bne|bnx|abx|bnd|anx|sy|y\b', 'mill_turn'),
-    ('Hanwha', r'\bmill', 'vmc'), ('Tsugami', r'chucker|\bm\d+y|\bp\d', 'lathe'), ('Citizen|Star|Tsugami|Tornos|Hanwha|Nexturn', r'', 'swiss'),
+    ('Hanwha', r'\bmill', 'vmc'), ('Tsugami', r'chucker|\bm\d+y|\bp\d', 'lathe'), ('Hanwha', r'^sl-?\d', 'lathe'), ('Citizen|Star|Tsugami|Tornos|Hanwha|Nexturn', r'', 'swiss'),
     ('Hardinge', r'hsl|hlv|toolroom|tool room|manual|engine', 'manual_lathe'), ('Hardinge', r'hand screw|\bdsm|\bhc\b|chucker', 'screw_machine'),
     ('Hardinge', r'bridgeport|vmc|\bxr|\bv\d|vertical', 'vmc'),
     ('Fadal', r'trunnion|5 ?ax', 'mill_5ax'), ('Fadal', r'', 'vmc'),
@@ -123,8 +124,9 @@ RULES = [
     ('Doosan|Hyundai WIA', r'puma|lynx|skt|\bl-?\d|lathe|\bhd', 'lathe'), ('Doosan|Hyundai WIA', r'dbc|\bbm\b', 'large_mill'),
     ('Doosan|Hyundai WIA', r'\bhp|nhp|\bhc|\bkh|\bhs\d|horizontal', 'hmc'), ('Doosan|Hyundai WIA', r'dnm|mynx|\bkf|\bf\d|\bvc|\bxf|i-?cut', 'vmc'),
     ('Makino', r'^u\d|^up|duo|^sp\d|^eu|wire', 'edm_wire'), ('Makino', r'edaf|ednc|edbv|edge', 'edm_sinker'),
-    ('Makino', r'^d\d|da300|5', 'mill_5ax'), ('Makino', r'^a\d|nx|^mag|^j\d', 'hmc'), ('Makino', r'^ps|^f\d|^v\d|^s\d', 'vmc'),
+    ('Makino', r'^d\d|da300|5e\b|5 ?xr|5 ?ax', 'mill_5ax'), ('Makino', r'^a\d|nx|^mag|^j\d', 'hmc'), ('Makino', r'^ps|^f\d|^v\d|^s\d', 'vmc'),
     ('Sodick', r'^a[dgl]|^ag|^al', 'edm_sinker'), ('Sodick|GF AgieCharmilles|Mitsubishi', r'', 'edm_wire'),
+    ('Brown & Sharpe', r'\bo\.? ?d\.?\W.*grind|cylind', 'grinder_cyl'), ('Brown & Sharpe', r'grind', 'grinder_surface'),
     ('Brown & Sharpe', r'ultramatic|automatic|screw|#\d|\b0?0g|\bno\.? ?\d', 'screw_machine'),
     ('Brown & Sharpe', r'gage|mistral|\bval|global|xcel|cmm', 'cmm'),
     ('Vision Wide', r'', 'large_mill'), ('Haeger|PennEngineering', r'', 'press'), ('Virtek', r'', 'inspection_other'),
@@ -370,11 +372,26 @@ MODEL_PRICES = _load_models()
 NO_TYPE_PRICE = re.compile(r'bridge|gantry|^(SF|VB)\d', re.I)
 
 
+# rules that give what dealers asked for this one model ("Used Haas SL-10T: a dealer asked $17,000 for one machine built
+# 2004."); a rule that covers a family of models does not count
+OWN_USED = re.compile(r'^Used [^:;]+: (a dealer|dealers) asked \$[\d,]+(-\$[\d,]+)? for (one machine|\d+ machines)')
+
+# the same for a dealer's price for a new one ("New Miller Dynasty 400: $13,615 at store.cyberweld.com.")
+OWN_NEW = re.compile(r'^New [^:;]+: (\$[\d,]+ at |a dealer asked \$)')
+
+
 def set_price(m, k):
-    """The price the page shows: a list price, else the index's estimate for this very model, else the type's range
+    """The price the page shows: a list price, else what dealers asked for this very model, used or new, else the index's
+    estimate for this very model, else the type's range
     (basis 'none': no price at all, not even the type's). The other rules' prices stay in the data."""
     _rule_price(m, k)
     if m['price_basis'] == 'list price' or k in NOPRICE:
+        return m
+    if m['price_basis'] == 'used market' and m['price_tier'] == 'model' and OWN_USED.match(m['price_why'] or ''):
+        m.update(price_basis='used, this model')
+        return m
+    if m['price_basis'] == 'dealer' and m['price_tier'] == 'model' and OWN_NEW.match(m['price_why'] or '') and ' / ' not in str(m['model']):   # not for a line that lists several machines
+        m.update(price_basis='new, this model')
         return m
     x = MODEL_PRICES.get((m['maker'], m.get('model')))
     if x and x['low']:

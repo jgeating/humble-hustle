@@ -12,6 +12,15 @@ Code: `fasteners.py` beside this file (build123d). Import it with
 the caller's `__file__` (e.g. `Path(__file__).resolve().parents[n]`). Never run it in the same process as
 netgen/ngsolve (two Open CASCADE builds segfault).
 
+## Which screw to pick (owner, 2026-12-23)
+
+- **Metric**, for every joint.
+- **Structural joint** (it carries the machine's load): socket head cap screw, ISO 4762.
+- **Non-structural joint** (circuit boards, covers): other heads are fine. A Torx button head is the usual one; a flat
+  head is allowed.
+- **Anything else needs its reason written down**, beside the screw in the model or in the parts list. A good reason is
+  enough. A bought part's own screws stay as its maker made them.
+
 ## A screw
 
 1. Pick a real catalogue part and name it in the model: standard (ISO 7380-1/-2, ISO 10642, ISO 4762, DIN 7984,
@@ -38,6 +47,7 @@ netgen/ngsolve (two Open CASCADE builds segfault).
   (owner, 2026-11-30). Lock a set screw / plunger with a jam nut; where no wrench fits, a round socket nut
   (`SOCKET_NUT`, `socket_nut`) on the far end in a counterbore.
 - Clearance: ISO 273 medium (`CLEARANCE`); counterbore sized to the real head plus 0.2-0.4. Countersink: size it from the *theoretical* head diameter (cone to d: d + 2k for 90°, ISO 15065), plus 2 × the depth you want the head below the face. Sizing it from the actual (rounded-rim) dk leaves the head proud by about (theoretical − actual)/2 (RP50L 2026-12-08: Ø4.0 for an M2 ISO 7046 left it 0.2 proud; Ø4.6 sits 0.1 below).
+- Shoulder screws, O-rings and O-ring glands: tables in [`data/`](data/README.md).
 - Edge distance: at least 1 d of wall from a tapped hole's major diameter to any face; say where it is less.
 
 ## In assemblies

@@ -5,8 +5,7 @@
  "searched": [
   "https://www.micronel.com/robots.txt -> wp-sitemap.xml -> wp-sitemap-posts-productfinder-1.xml (101 product-finder pages, all read)",
   "https://www.micronel.com/downloads/ (brochures: Product Overview Rev 14 2025-10-17, Blowers for Industrial Applications 2026-04, Turbines for Medical Technology, D-Line flyer)",
-  "web search: Micronel <model> specification pdf (found distributor-hosted spec sheets on inelso.ru)",
-  "https://inelso.ru/upload/specs/<model>.pdf for every Micronel base article (14 found, rest 404)"
+  "inelso.ru: read in an earlier round although its robots.txt asks Claude's reader to stay out; everything that rested on it was re-sourced or removed on 2026-12-25"
  ],
  "blocked": [
   "https://www.micronel.com/productfinder/*/ spec sheets, operating manuals and CAD: 'These documents require a registered account' (login wall; not attempted)",
@@ -16,7 +15,7 @@
   {
    "name": "Micronel spec sheets for the U51/U65/U71/U97/U100HL/U100H4/U150/Y13x blowers and the F-Line flat fans (noise, P-Q)",
    "url": "https://www.micronel.com/productfinder/radial-blower-u51dl-024kk-4/",
-   "why_not_ingested": "maker's spec sheets are behind a registered account; no public mirror found (inelso.ru 404 for these names; Farnell hosts a few older Micronel sheets, e.g. https://www.farnell.com/datasheets/1632193.pdf, not checked against current articles). Noise is null on these 41 records."
+   "why_not_ingested": "maker's spec sheets are behind a registered account; no public copy that allows automated reading found (Farnell hosts a few older Micronel sheets, e.g. https://www.farnell.com/datasheets/1632193.pdf, not checked against current articles). Noise is null on these records."
   },
   {
    "name": "Micronel U65ML-024KS-5 spec sheet on TI E2E forum",
@@ -971,70 +970,33 @@
    "size_h_mm": 106.0,
    "depth_mm": null,
    "voltage_V": 24.0,
-   "voltage_min_V": 13.5,
-   "voltage_max_V": 26.4,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 161.0,
    "control": null,
    "connector": null,
-   "speed_rpm": 39000.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 51.9,
    "pressure_max_Pa": 11400.0,
-   "noise_dBA": 55.0,
-   "pq_curve": [
-    [
-     0.0,
-     11400.0
-    ],
-    [
-     8.65,
-     11294.9
-    ],
-    [
-     17.3,
-     10590.8
-    ],
-    [
-     25.95,
-     8922.0
-    ],
-    [
-     34.6,
-     6567.2
-    ],
-    [
-     43.25,
-     3499.6
-    ],
-    [
-     51.9,
-     0.0
-    ]
-   ],
+   "noise_dBA": null,
+   "pq_curve": null,
    "bearing": null,
-   "life_h": 20000,
-   "temp_max_C": 45.0,
+   "life_h": null,
+   "temp_max_C": null,
    "ip_rating": "IP67",
-   "mass_kg": 0.875,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/radial-blower-u100ul-024ka-4/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/U100UL-4.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "size_h_mm": 0,
@@ -1042,17 +1004,9 @@
     "power_W": 0,
     "airflow_max_m3h": 0,
     "pressure_max_Pa": 0,
-    "noise_dBA": 1,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "life_h": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "ip_rating": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 11400 Pa, freeflow 865 l/min (airflow_max_m3h = l/min x 0.06), size 106 x 106mm (housing), 24 VDC, power consumption 161 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 04.05.2021 / Rev.-Nr. 03 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 114 hPa at 51 W, free air 865 l/min at 161 W and 39000 rpm, nominal 24 VDC, range 13.5 to 26.4 VDC, SPL 55 dB(A) (measurement distance not stated), L10 20000 h at 25 C ambient, operating ambient -20 to 45 C, IP67, mass 875 g. Speed filed = free-air speed. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 11400 Pa, freeflow 865 l/min (airflow_max_m3h = l/min x 0.06), size 106 x 106mm (housing), 24 VDC, power consumption 161 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   },
   {
    "id": "micronel_u150hl_048ka_4",
@@ -1919,86 +1873,41 @@
    "size_h_mm": null,
    "depth_mm": null,
    "voltage_V": 24.0,
-   "voltage_min_V": 15.0,
-   "voltage_max_V": 26.4,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 190.0,
    "control": null,
    "connector": null,
-   "speed_rpm": 40900.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 52.8,
    "pressure_max_Pa": 12900.0,
-   "noise_dBA": 56.0,
-   "pq_curve": [
-    [
-     0.0,
-     12900.0
-    ],
-    [
-     8.8,
-     12920.1
-    ],
-    [
-     17.6,
-     12406.6
-    ],
-    [
-     26.4,
-     10810.7
-    ],
-    [
-     35.2,
-     8467.2
-    ],
-    [
-     44.0,
-     5541.5
-    ],
-    [
-     52.8,
-     0
-    ]
-   ],
+   "noise_dBA": null,
+   "pq_curve": null,
    "bearing": null,
    "life_h": null,
-   "temp_max_C": 45.0,
-   "ip_rating": "IP40",
-   "mass_kg": 0.545,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/radial-blower-u85hl-024kh-4/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/U85HL-4.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "voltage_V": 0,
     "power_W": 0,
     "airflow_max_m3h": 0,
-    "pressure_max_Pa": 0,
-    "noise_dBA": 1,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "pressure_max_Pa": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 12900 Pa, freeflow 880 l/min (airflow_max_m3h = l/min x 0.06), size Ø 85 mm (diameter), 24 VDC, power consumption 190 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 20.04.2021 / Rev.-Nr. 02 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 129 hPa at 48 W, free air 880 l/min at 190 W and 40900 rpm, nominal 24 VDC, range 15 to 26.4 VDC, SPL 56 dB(A) (measurement distance not stated), L10 None h at 25 C ambient, operating ambient 0 to 45 C, IP40, mass 545 g. Speed filed = free-air speed. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 12900 Pa, freeflow 880 l/min (airflow_max_m3h = l/min x 0.06), size Ø 85 mm (diameter), 24 VDC, power consumption 190 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   },
   {
    "id": "micronel_u85hl_024kh_5",
@@ -2014,86 +1923,41 @@
    "size_h_mm": null,
    "depth_mm": null,
    "voltage_V": 24.0,
-   "voltage_min_V": 15.0,
-   "voltage_max_V": 26.4,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 190.0,
    "control": null,
    "connector": null,
-   "speed_rpm": 40900.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 52.8,
    "pressure_max_Pa": 12900.0,
-   "noise_dBA": 56.0,
-   "pq_curve": [
-    [
-     0.0,
-     12900.0
-    ],
-    [
-     8.8,
-     12920.1
-    ],
-    [
-     17.6,
-     12406.6
-    ],
-    [
-     26.4,
-     10810.7
-    ],
-    [
-     35.2,
-     8467.2
-    ],
-    [
-     44.0,
-     5541.5
-    ],
-    [
-     52.8,
-     0
-    ]
-   ],
+   "noise_dBA": null,
+   "pq_curve": null,
    "bearing": null,
    "life_h": null,
-   "temp_max_C": 45.0,
-   "ip_rating": "IP40",
-   "mass_kg": 0.56,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/radial-blower-u85hl-024kh-5/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/U85HL-5.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "voltage_V": 0,
     "power_W": 0,
     "airflow_max_m3h": 0,
-    "pressure_max_Pa": 0,
-    "noise_dBA": 1,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "pressure_max_Pa": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 12900 Pa, freeflow 880 l/min (airflow_max_m3h = l/min x 0.06), size Ø 85 mm (diameter), 24 VDC, power consumption 190 W (catalogue heads it 'max. power consumption'), driver Not included, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 20.04.2021 / Rev.-Nr. 02 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 129 hPa at 48 W, free air 880 l/min at 190 W and 40900 rpm, nominal 24 VDC, range 15 to 26.4 VDC, SPL 56 dB(A) (measurement distance not stated), L10 None h at 25 C ambient, operating ambient 0 to 45 C, IP40, mass 560 g. Speed filed = free-air speed. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 12900 Pa, freeflow 880 l/min (airflow_max_m3h = l/min x 0.06), size Ø 85 mm (diameter), 24 VDC, power consumption 190 W (catalogue heads it 'max. power consumption'), driver Not included, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   },
   {
    "id": "micronel_u85mx_024ke_5",
@@ -2109,86 +1973,41 @@
    "size_h_mm": null,
    "depth_mm": null,
    "voltage_V": 21.0,
-   "voltage_min_V": 15.0,
-   "voltage_max_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 183.0,
    "control": null,
    "connector": null,
-   "speed_rpm": 40040.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 51.6,
    "pressure_max_Pa": 12300.0,
    "noise_dBA": null,
-   "pq_curve": [
-    [
-     0.0,
-     12300.0
-    ],
-    [
-     8.6,
-     12300.0
-    ],
-    [
-     17.2,
-     11759.6
-    ],
-    [
-     25.8,
-     10087.9
-    ],
-    [
-     34.4,
-     7361.1
-    ],
-    [
-     43.0,
-     4207.1
-    ],
-    [
-     51.6,
-     0.0
-    ]
-   ],
+   "pq_curve": null,
    "bearing": null,
    "life_h": null,
-   "temp_max_C": 45.0,
-   "ip_rating": "IP40",
-   "mass_kg": 0.34,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/radial-blower-u85mx-024ke-5/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/U85MX-5.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve",
-    "datasheet_article_differs"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "voltage_V": 0,
     "power_W": 0,
     "airflow_max_m3h": 0,
-    "pressure_max_Pa": 0,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "pressure_max_Pa": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 12300 Pa, freeflow 860 l/min (airflow_max_m3h = l/min x 0.06), size Ø 85 mm (diameter), 21 VDC, power consumption 183 W (catalogue heads it 'max. power consumption'), driver Not included, medical breathing Yes, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 20.04.2021 / Rev.-Nr. 02 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 123 hPa at 51 W, free air 860 l/min at 183 W and 40040 rpm, nominal 21 VDC, range 15 to 24 VDC, SPL None dB(A) (measurement distance not stated), L10 None h at 25 C ambient, operating ambient -20 to 45 C, IP40, mass 340 g. Speed filed = free-air speed. The sheet's article number is U85MX-024KX-5; filed against U85MX-024KE-5, the product-finder and catalogue part with the same published shut-off pressure, free-air flow, voltage and power. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 12300 Pa, freeflow 860 l/min (airflow_max_m3h = l/min x 0.06), size Ø 85 mm (diameter), 21 VDC, power consumption 183 W (catalogue heads it 'max. power consumption'), driver Not included, medical breathing Yes, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   },
   {
    "id": "micronel_u85mx_024ke_4",
@@ -2204,87 +2023,41 @@
    "size_h_mm": null,
    "depth_mm": null,
    "voltage_V": 21.0,
-   "voltage_min_V": 15.0,
-   "voltage_max_V": 24.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 183.0,
    "control": null,
    "connector": null,
-   "speed_rpm": 40040.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 51.6,
    "pressure_max_Pa": 12300.0,
    "noise_dBA": null,
-   "pq_curve": [
-    [
-     0.0,
-     12300.0
-    ],
-    [
-     8.6,
-     12300.0
-    ],
-    [
-     17.2,
-     11759.6
-    ],
-    [
-     25.8,
-     10087.9
-    ],
-    [
-     34.4,
-     7361.1
-    ],
-    [
-     43.0,
-     4207.1
-    ],
-    [
-     51.6,
-     0.0
-    ]
-   ],
+   "pq_curve": null,
    "bearing": null,
-   "life_h": 20000,
-   "temp_max_C": 45.0,
-   "ip_rating": "IP40",
-   "mass_kg": 0.39,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/radial-blower-u85mx-024kx-4/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/U85MX-4.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve",
-    "datasheet_article_differs"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "voltage_V": 0,
     "power_W": 0,
     "airflow_max_m3h": 0,
-    "pressure_max_Pa": 0,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "life_h": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "pressure_max_Pa": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 12300 Pa, freeflow 860 l/min (airflow_max_m3h = l/min x 0.06), size Ø 85 mm (diameter), 21 VDC, power consumption 183 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing Yes, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 20.04.2021 / Rev.-Nr. 02 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 123 hPa at 51 W, free air 860 l/min at 183 W and 40040 rpm, nominal 21 VDC, range 15 to 24 VDC, SPL None dB(A) (measurement distance not stated), L10 20000 h at 25 C ambient, operating ambient -20 to 45 C, IP40, mass 390 g. Speed filed = free-air speed. The sheet's article number is U85MX-024KX-4; filed against U85MX-024KE-4, the product-finder and catalogue part with the same published shut-off pressure, free-air flow, voltage and power. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 12300 Pa, freeflow 860 l/min (airflow_max_m3h = l/min x 0.06), size Ø 85 mm (diameter), 21 VDC, power consumption 183 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing Yes, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   },
   {
    "id": "micronel_u97hl_012kk_4",
@@ -2550,87 +2323,41 @@
    "size_h_mm": null,
    "depth_mm": null,
    "voltage_V": 6.0,
-   "voltage_min_V": 5.0,
-   "voltage_max_V": 7.5,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 1.68,
    "control": null,
    "connector": null,
-   "speed_rpm": 26910.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 7.2,
    "pressure_max_Pa": 282.0,
-   "noise_dBA": 58.5,
-   "pq_curve": [
-    [
-     0.0,
-     282.0
-    ],
-    [
-     1.21,
-     252.0
-    ],
-    [
-     2.42,
-     221.5
-    ],
-    [
-     3.63,
-     189.1
-    ],
-    [
-     4.84,
-     126.8
-    ],
-    [
-     6.05,
-     75.5
-    ],
-    [
-     7.26,
-     0.0
-    ]
-   ],
+   "noise_dBA": null,
+   "pq_curve": null,
    "bearing": null,
-   "life_h": 20000,
-   "temp_max_C": 65.0,
-   "ip_rating": "IP40",
-   "mass_kg": 0.016,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/tube-fan-d241p-006kh-4/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/D241P-006KH-4.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "voltage_V": 0,
     "power_W": 0,
     "airflow_max_m3h": 0,
-    "pressure_max_Pa": 0,
-    "noise_dBA": 1,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "life_h": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "pressure_max_Pa": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 282 Pa, freeflow 120 l/min (airflow_max_m3h = l/min x 0.06), size Ø 24 mm (diameter), 6 VDC, power consumption 1.68 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 20.04.2021 / Rev.-Nr. 02 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 2.82 hPa at 2.03 W, free air 121 l/min at 1.68 W and 26910 rpm, nominal 6 VDC, range 5 to 7.5 VDC, SPL 58.5 dB(A) (Measured at distance of 1 meter from inlet, with open inlet and outlet.), L10 20000 h at 25 C ambient, operating ambient 0 to 65 C, IP40, mass 16 g. Speed filed = free-air speed. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 282 Pa, freeflow 120 l/min (airflow_max_m3h = l/min x 0.06), size Ø 24 mm (diameter), 6 VDC, power consumption 1.68 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   },
   {
    "id": "micronel_d301p_006kh_4",
@@ -2646,87 +2373,41 @@
    "size_h_mm": null,
    "depth_mm": null,
    "voltage_V": 6.0,
-   "voltage_min_V": 5.0,
-   "voltage_max_V": 7.5,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 3.31,
    "control": null,
    "connector": null,
-   "speed_rpm": 22580.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 18.6,
    "pressure_max_Pa": 337.0,
-   "noise_dBA": 55.0,
-   "pq_curve": [
-    [
-     0.0,
-     337.0
-    ],
-    [
-     3.13,
-     275.0
-    ],
-    [
-     6.26,
-     196.7
-    ],
-    [
-     9.39,
-     103.3
-    ],
-    [
-     12.52,
-     43.0
-    ],
-    [
-     15.65,
-     41.3
-    ],
-    [
-     18.78,
-     0.0
-    ]
-   ],
+   "noise_dBA": null,
+   "pq_curve": null,
    "bearing": null,
-   "life_h": 20000,
-   "temp_max_C": 65.0,
-   "ip_rating": "IP40",
-   "mass_kg": 0.019,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/tube-fan-d301p-006kh-4/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/D301P-006KH-4.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "voltage_V": 0,
     "power_W": 0,
     "airflow_max_m3h": 0,
-    "pressure_max_Pa": 0,
-    "noise_dBA": 1,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "life_h": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "pressure_max_Pa": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 337 Pa, freeflow 310 l/min (airflow_max_m3h = l/min x 0.06), size Ø 30 mm (diameter), 6 VDC, power consumption 3.31 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 20.04.2021 / Rev.-Nr. 02 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 3.37 hPa at 3.68 W, free air 313 l/min at 3.31 W and 22580 rpm, nominal 6 VDC, range 5 to 7.5 VDC, SPL 55 dB(A) (Measured at distance of 1 meter from inlet, with open inlet and outlet.), L10 20000 h at 25 C ambient, operating ambient 0 to 65 C, IP40, mass 19 g. Speed filed = free-air speed. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 337 Pa, freeflow 310 l/min (airflow_max_m3h = l/min x 0.06), size Ø 30 mm (diameter), 6 VDC, power consumption 3.31 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   },
   {
    "id": "micronel_d341p_012km_4",
@@ -2742,87 +2423,41 @@
    "size_h_mm": null,
    "depth_mm": null,
    "voltage_V": 12.0,
-   "voltage_min_V": 9.0,
-   "voltage_max_V": 15.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 4.97,
    "control": null,
    "connector": null,
-   "speed_rpm": 21550.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 28.8,
    "pressure_max_Pa": 641.0,
-   "noise_dBA": 60.7,
-   "pq_curve": [
-    [
-     0.0,
-     641.0
-    ],
-    [
-     4.84,
-     494.8
-    ],
-    [
-     9.68,
-     413.8
-    ],
-    [
-     14.52,
-     239.1
-    ],
-    [
-     19.36,
-     97.4
-    ],
-    [
-     24.2,
-     83.9
-    ],
-    [
-     29.04,
-     0.0
-    ]
-   ],
+   "noise_dBA": null,
+   "pq_curve": null,
    "bearing": null,
-   "life_h": 20000,
-   "temp_max_C": 65.0,
-   "ip_rating": "IP40",
-   "mass_kg": 0.043,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/tube-fan-d341p-012km-4/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/D341P-012KM-4.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "voltage_V": 0,
     "power_W": 0,
     "airflow_max_m3h": 0,
-    "pressure_max_Pa": 0,
-    "noise_dBA": 1,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "life_h": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "pressure_max_Pa": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 641 Pa, freeflow 480 l/min (airflow_max_m3h = l/min x 0.06), size Ø 34 mm (diameter), 12 VDC, power consumption 4.97 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 20.04.2021 / Rev.-Nr. 02 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 6.41 hPa at 6.53 W, free air 484 l/min at 4.97 W and 21550 rpm, nominal 12 VDC, range 9 to 15 VDC, SPL 60.7 dB(A) (Measured at distance of 1 meter from inlet, with open inlet and outlet.), L10 20000 h at 25 C ambient, operating ambient -20 to 65 C, IP40, mass 43 g. Speed filed = free-air speed. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 641 Pa, freeflow 480 l/min (airflow_max_m3h = l/min x 0.06), size Ø 34 mm (diameter), 12 VDC, power consumption 4.97 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   },
   {
    "id": "micronel_d341p_024km_4",
@@ -2838,87 +2473,41 @@
    "size_h_mm": null,
    "depth_mm": null,
    "voltage_V": 24.0,
-   "voltage_min_V": 15.0,
-   "voltage_max_V": 27.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 5.17,
    "control": null,
    "connector": null,
-   "speed_rpm": 21770.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 29.4,
    "pressure_max_Pa": 669.0,
-   "noise_dBA": 61.9,
-   "pq_curve": [
-    [
-     0.0,
-     669.0
-    ],
-    [
-     4.92,
-     512.4
-    ],
-    [
-     9.84,
-     420.7
-    ],
-    [
-     14.76,
-     247.6
-    ],
-    [
-     19.68,
-     96.3
-    ],
-    [
-     24.6,
-     71.1
-    ],
-    [
-     29.52,
-     0.0
-    ]
-   ],
+   "noise_dBA": null,
+   "pq_curve": null,
    "bearing": null,
-   "life_h": 20000,
-   "temp_max_C": 65.0,
-   "ip_rating": "IP40",
-   "mass_kg": 0.043,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/tube-fan-d341p-024km-4/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/D341P-024KM-4.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "voltage_V": 0,
     "power_W": 0,
     "airflow_max_m3h": 0,
-    "pressure_max_Pa": 0,
-    "noise_dBA": 1,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "life_h": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "pressure_max_Pa": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 669 Pa, freeflow 490 l/min (airflow_max_m3h = l/min x 0.06), size Ø 34 mm (diameter), 24 VDC, power consumption 5.17 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 20.04.2021 / Rev.-Nr. 02 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 6.69 hPa at 6.89 W, free air 492 l/min at 5.17 W and 21770 rpm, nominal 24 VDC, range 15 to 27 VDC, SPL 61.9 dB(A) (Measured at distance of 1 meter from inlet, with open inlet and outlet.), L10 20000 h at 25 C ambient, operating ambient -20 to 65 C, IP40, mass 43 g. Speed filed = free-air speed. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 669 Pa, freeflow 490 l/min (airflow_max_m3h = l/min x 0.06), size Ø 34 mm (diameter), 24 VDC, power consumption 5.17 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   },
   {
    "id": "micronel_d481p_012km_4",
@@ -2934,87 +2523,41 @@
    "size_h_mm": null,
    "depth_mm": null,
    "voltage_V": 12.0,
-   "voltage_min_V": 9.0,
-   "voltage_max_V": 15.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 19.1,
    "control": null,
    "connector": null,
-   "speed_rpm": 19530.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 63.6,
    "pressure_max_Pa": 890.0,
-   "noise_dBA": 49.0,
-   "pq_curve": [
-    [
-     0.0,
-     890.0
-    ],
-    [
-     10.6,
-     809.7
-    ],
-    [
-     21.2,
-     672.0
-    ],
-    [
-     31.8,
-     418.4
-    ],
-    [
-     42.4,
-     179.4
-    ],
-    [
-     53.0,
-     175.4
-    ],
-    [
-     63.6,
-     0.0
-    ]
-   ],
+   "noise_dBA": null,
+   "pq_curve": null,
    "bearing": null,
-   "life_h": 20000,
-   "temp_max_C": 60.0,
-   "ip_rating": "IP40",
-   "mass_kg": 0.136,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/tube-fan-d481p-012km-4/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/D481P-012KM-4.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "voltage_V": 0,
     "power_W": 0,
     "airflow_max_m3h": 0,
-    "pressure_max_Pa": 0,
-    "noise_dBA": 1,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "life_h": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "pressure_max_Pa": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 890 Pa, freeflow 1060 l/min (airflow_max_m3h = l/min x 0.06), size Ø 48 mm (diameter), 12 VDC, power consumption 19.1 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 20.04.2021 / Rev.-Nr. 02 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 8.9 hPa at 21.8 W, free air 1060 l/min at 19.1 W and 19530 rpm, nominal 12 VDC, range 9 to 15 VDC, SPL 49 dB(A) (Measured at distance of 1 meter to the fan, with hose connected to inlet and outlet.), L10 20000 h at 25 C ambient, operating ambient -20 to 60 C, IP40, mass 136 g. Speed filed = free-air speed. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 890 Pa, freeflow 1060 l/min (airflow_max_m3h = l/min x 0.06), size Ø 48 mm (diameter), 12 VDC, power consumption 19.1 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   },
   {
    "id": "micronel_d481p_024km_4",
@@ -3030,87 +2573,41 @@
    "size_h_mm": null,
    "depth_mm": null,
    "voltage_V": 24.0,
-   "voltage_min_V": 15.0,
-   "voltage_max_V": 27.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 19.6,
    "control": null,
    "connector": null,
-   "speed_rpm": 19830.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 64.8,
    "pressure_max_Pa": 930.0,
-   "noise_dBA": 50.0,
-   "pq_curve": [
-    [
-     0.0,
-     930.0
-    ],
-    [
-     10.8,
-     848.0
-    ],
-    [
-     21.6,
-     703.4
-    ],
-    [
-     32.4,
-     453.2
-    ],
-    [
-     43.2,
-     201.0
-    ],
-    [
-     54.0,
-     188.6
-    ],
-    [
-     64.8,
-     0
-    ]
-   ],
+   "noise_dBA": null,
+   "pq_curve": null,
    "bearing": null,
-   "life_h": 20000,
-   "temp_max_C": 60.0,
-   "ip_rating": "IP40",
-   "mass_kg": 0.136,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/tube-fan-d481p-024km-4/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/D481P-024KM-4.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "voltage_V": 0,
     "power_W": 0,
     "airflow_max_m3h": 0,
-    "pressure_max_Pa": 0,
-    "noise_dBA": 1,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "life_h": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "pressure_max_Pa": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 930 Pa, freeflow 1080 l/min (airflow_max_m3h = l/min x 0.06), size Ø 48 mm (diameter), 24 VDC, power consumption 19.6 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 20.04.2021 / Rev.-Nr. 02 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 9.3 hPa at 23.1 W, free air 1080 l/min at 19.6 W and 19830 rpm, nominal 24 VDC, range 15 to 27 VDC, SPL 50 dB(A) (Measured at distance of 1 meter to the fan, with hose connected to inlet and outlet.), L10 20000 h at 25 C ambient, operating ambient -20 to 60 C, IP40, mass 136 g. Speed filed = free-air speed. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 930 Pa, freeflow 1080 l/min (airflow_max_m3h = l/min x 0.06), size Ø 48 mm (diameter), 24 VDC, power consumption 19.6 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   },
   {
    "id": "micronel_d601p_012km_4",
@@ -3176,87 +2673,41 @@
    "size_h_mm": null,
    "depth_mm": null,
    "voltage_V": 24.0,
-   "voltage_min_V": 15.0,
-   "voltage_max_V": 27.0,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 32.3,
    "control": null,
    "connector": null,
-   "speed_rpm": 17690.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 114.6,
    "pressure_max_Pa": 820.0,
-   "noise_dBA": 53.0,
-   "pq_curve": [
-    [
-     0.0,
-     820.0
-    ],
-    [
-     19.1,
-     745.3
-    ],
-    [
-     38.2,
-     621.9
-    ],
-    [
-     57.3,
-     429.8
-    ],
-    [
-     76.4,
-     239.4
-    ],
-    [
-     95.5,
-     182.9
-    ],
-    [
-     114.6,
-     0.0
-    ]
-   ],
+   "noise_dBA": null,
+   "pq_curve": null,
    "bearing": null,
-   "life_h": 20000,
-   "temp_max_C": 60.0,
-   "ip_rating": "IP40",
-   "mass_kg": 0.152,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/tube-fan-d601p-024km-4/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/D601P-024KM-4.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "voltage_V": 0,
     "power_W": 0,
     "airflow_max_m3h": 0,
-    "pressure_max_Pa": 0,
-    "noise_dBA": 1,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "life_h": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "pressure_max_Pa": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 820 Pa, freeflow 1910 l/min (airflow_max_m3h = l/min x 0.06), size Ø 60 mm (diameter), 24 VDC, power consumption 32.3 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 20.04.2021 / Rev.-Nr. 02 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 8.2 hPa at 42.3 W, free air 1910 l/min at 32.3 W and 17690 rpm, nominal 24 VDC, range 15 to 27 VDC, SPL 53 dB(A) (Measured at distance of 1 meter to the fan, with hose connected to inlet and outlet.), L10 20000 h at 25 C ambient, operating ambient -20 to 60 C, IP40, mass 152 g. Speed filed = free-air speed. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 820 Pa, freeflow 1910 l/min (airflow_max_m3h = l/min x 0.06), size Ø 60 mm (diameter), 24 VDC, power consumption 32.3 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   },
   {
    "id": "micronel_d801p_012km_4",
@@ -3272,87 +2723,41 @@
    "size_h_mm": null,
    "depth_mm": null,
    "voltage_V": 12.0,
-   "voltage_min_V": 9.0,
-   "voltage_max_V": 13.2,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 25.6,
    "control": null,
    "connector": null,
-   "speed_rpm": 9517.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 175.2,
    "pressure_max_Pa": 450.0,
-   "noise_dBA": 56.3,
-   "pq_curve": [
-    [
-     0.0,
-     450.0
-    ],
-    [
-     29.2,
-     416.3
-    ],
-    [
-     58.4,
-     347.1
-    ],
-    [
-     87.6,
-     252.0
-    ],
-    [
-     116.8,
-     174.3
-    ],
-    [
-     146.0,
-     138.0
-    ],
-    [
-     175.2,
-     0.0
-    ]
-   ],
+   "noise_dBA": null,
+   "pq_curve": null,
    "bearing": null,
-   "life_h": 20000,
-   "temp_max_C": 60.0,
-   "ip_rating": "IP40",
-   "mass_kg": 0.191,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/tube-fan-d801p-012km-4/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/D801P-012KM-4.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "voltage_V": 0,
     "power_W": 0,
     "airflow_max_m3h": 0,
-    "pressure_max_Pa": 0,
-    "noise_dBA": 1,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "life_h": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "pressure_max_Pa": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 450 Pa, freeflow 2920 l/min (airflow_max_m3h = l/min x 0.06), size Ø 80 mm (diameter), 12 VDC, power consumption 25.6 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 22.08.2023 / Rev.-Nr. 01 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 4.5 hPa at 25.6 W, free air 2920 l/min at 19.8 W and 9517 rpm, nominal 12 VDC, range 9 to 13.2 VDC, SPL 56.3 dB(A) (Measured at distance of 1 meter to the fan, with hose connected to inlet and outlet.), L10 20000 h at 25 C ambient, operating ambient -20 to 60 C, IP40, mass 191 g. Speed filed = free-air speed. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 450 Pa, freeflow 2920 l/min (airflow_max_m3h = l/min x 0.06), size Ø 80 mm (diameter), 12 VDC, power consumption 25.6 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   },
   {
    "id": "micronel_d801p_024km_4",
@@ -3368,87 +2773,41 @@
    "size_h_mm": null,
    "depth_mm": null,
    "voltage_V": 24.0,
-   "voltage_min_V": 15.0,
-   "voltage_max_V": 26.4,
+   "voltage_min_V": null,
+   "voltage_max_V": null,
    "current_A": null,
    "power_W": 31.5,
    "control": null,
    "connector": null,
-   "speed_rpm": 10040.0,
+   "speed_rpm": null,
    "airflow_max_m3h": 170.4,
    "pressure_max_Pa": 530.0,
-   "noise_dBA": 58.1,
-   "pq_curve": [
-    [
-     0.0,
-     530.0
-    ],
-    [
-     28.4,
-     429.9
-    ],
-    [
-     56.8,
-     308.3
-    ],
-    [
-     85.2,
-     198.4
-    ],
-    [
-     113.6,
-     125.3
-    ],
-    [
-     142.0,
-     83.7
-    ],
-    [
-     170.4,
-     0.0
-    ]
-   ],
+   "noise_dBA": null,
+   "pq_curve": null,
    "bearing": null,
-   "life_h": 20000,
-   "temp_max_C": 60.0,
-   "ip_rating": "IP40",
-   "mass_kg": 0.191,
+   "life_h": null,
+   "temp_max_C": null,
+   "ip_rating": null,
+   "mass_kg": null,
    "price_usd": null,
    "price_route": "rfq",
    "sources": [
     {
      "url": "https://www.micronel.com/productfinder/tube-fan-d801p-024km-4/",
      "kind": "product",
-     "accessed": "2026-12-15"
-    },
-    {
-     "url": "https://inelso.ru/upload/specs/D801P-024KM-4.pdf",
-     "kind": "datasheet",
-     "accessed": "2026-12-15"
+     "accessed": "2026-12-25"
     }
    ],
    "images": [],
-   "flags": [
-    "from_drawing:pq_curve",
-    "converted_units:pq_curve"
-   ],
+   "flags": [],
    "field_src": {
     "size_mm": 0,
     "voltage_V": 0,
     "power_W": 0,
     "airflow_max_m3h": 0,
-    "pressure_max_Pa": 0,
-    "noise_dBA": 1,
-    "voltage_min_V": 1,
-    "voltage_max_V": 1,
-    "speed_rpm": 1,
-    "life_h": 1,
-    "temp_max_C": 1,
-    "ip_rating": 1,
-    "mass_kg": 1,
-    "pq_curve": 1
+    "pressure_max_Pa": 0
    },
-   "notes": "Micronel product-finder page, Key Features: static pressure 530 Pa, freeflow 2840 l/min (airflow_max_m3h = l/min x 0.06), size Ø 80 mm (diameter), 24 VDC, power consumption 31.5 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account. Specification sheet 28.08.2023 / Rev.-Nr. 01 (Micronel AG document, copy hosted by distributor inelso.ru): shut-off 5.3 hPa at 31.5 W, free air 2840 l/min at 22.3 W and 10040 rpm, nominal 24 VDC, range 15 to 26.4 VDC, SPL 58.1 dB(A) (Measured at distance of 1 meter to the fan, with hose connected to inlet and outlet.), L10 20000 h at 25 C ambient, operating ambient -20 to 60 C, IP40, mass 191 g. Speed filed = free-air speed. P-Q: the nominal-voltage line of the 'pressure operation at inlet' chart (vector path, axes hPa vs l/min). The chart's tick labels are outlined glyphs, not text, so the path was scaled by the same sheet's published shut-off pressure and free-air flow (curve start = q 0, end = p 0); 7 points evenly spaced in flow, converted to [m3/h, Pa] (l/min x 0.06, hPa x 100)."
+   "notes": "Micronel product-finder page, Key Features: static pressure 530 Pa, freeflow 2840 l/min (airflow_max_m3h = l/min x 0.06), size Ø 80 mm (diameter), 24 VDC, power consumption 31.5 W (catalogue heads it 'max. power consumption'), driver Integrated, medical breathing No, O2 Ambient Air (21%). Spec sheet and CAD on the maker's site need a registered account."
   }
  ]
 }

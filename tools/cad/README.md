@@ -55,12 +55,11 @@ Prepped and cataloged in [industry_pulse/community_resources.md](industry_pulse/
 
 | Directory | Purpose |
 | :--- | :--- |
-| **`.skills/`** | Antigravity custom skills (`onshape-featurescript`, `onshape-api-tools`, `onshape-modeling-workflows`, `onshape-settings-distribution`, `onshape-design-readiness`, `onshape-industry-pulse`). |
+| **`.skills/`** | Antigravity custom skills (`onshape-featurescript`, `onshape-api-tools`, `onshape-settings-distribution`, `onshape-design-readiness`, `onshape-industry-pulse`). |
 | **`tools/`** | Diagnostic scripts, REST API client, CLI exporter, local MCP server, and FeatureScript starter templates. |
-| **`workflows/`** | In-depth engineering guides: Top-down master model, sheet metal, Class-A surfacing continuity, and configurations/variables. |
+| **`archive/`** | General guides moved out on 2026-12-23 ([why, and what replaced each](archive/README.md)). |
 | **`settings/`** | Company preferences, custom material CSV libraries, drawing template standards (`.dwt`), and metadata schemas. |
-| **`readiness_assessments/`** | Checklists and rubrics for CNC DFM, injection molding DFM, sheet metal DFM, DFA assembly audits, and release gates. |
-| **`learning/`** | Systematic 6-level Onshape curriculum from beginner to advanced custom kernel programmer. |
+| **`readiness_assessments/`** | The release sign-off checklist. Milled parts are judged by [`cad/dfm/`](../../cad/dfm/CHECKLIST.md). |
 | **`industry_pulse/`** | Tri-weekly release notes tracker and curated community FeatureScript index. |
 
 ---

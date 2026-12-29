@@ -1,0 +1,649 @@
+{
+ "drop": "chatgpt_n_robots-fill_20261223",
+ "fills": true,
+ "author": "library@chatgpt (GPT-6)",
+ "date": "2026-12-23",
+ "searched": [
+  "UR5e technical specifications payload reach 850",
+  "Kinova MOVO user guide maximum load for each arm",
+  "AIST HRP-5P horizontal arm load HRP-2 HRP-4 comparison",
+  "KIT ARMAR-6 original design specifications Table I and ARMAR-7 payload",
+  "DLR Rollin Justin payload at maximum velocity Dietrich section 2.3",
+  "RobotEra L7 manual v1.8.0 single arm load and Q5 specifications",
+  "Galbot S1 Chinese developer specifications and ET1 guide",
+  "Faraday Future store Mechanical Specs by variant for Futurist and Master Mini",
+  "FF Faber U maximum movement speed and Master Classic arm payload",
+  "YOR installed PiPER working radius in AgileX user manual",
+  "MYBOTSHOP Go2 arm option and ROBOTIS OpenMANIPULATOR-X hardware specification",
+  "UBTECH original Walker 145 cm vs Walker X technical parameters",
+  "CMU HERB WAM arms and Barrett all-configuration working reach",
+  "Leju Roban2 gamepad fast mode forward speed cap",
+  "Fetch arm reach, PR2 maker arm ratings, KUKA youBot reach, Dexmate Vega 1 Pro horizontal reach",
+  "NASA Robonaut 2 wrist endpoint, Figure per-arm loads, 1X reach, Sprout walking limit, ARMAR-7 speed",
+  "Unitree R1-D drive speed, H1 arm load, G1-D reach, Walker S1 single-arm load, Booster K1 arm dimensions, Noetix N2 walking speed, MagicBot Z1 running limit, AGIBOT G2 shoulder to wrist, Galbot ET1 specifications",
+  "SO-101 published arm reach for LeKiwi and XLeRobot",
+  "Agile ONE vs ONE S per-arm loads and HMND 01 payload split"
+ ],
+ "blocked": [
+  "https://bostondynamics.com/robots.txt: HTTP 403, stopped",
+  "https://pal-robotics.com/robots.txt: HTTP 403, stopped",
+  "https://www.waseda.jp/robots.txt: HTTP 403, stopped",
+  "https://www.kuka-robotics.com/robots.txt: HTTP 403, stopped",
+  "https://www.fourierintelligence.com/robots.txt: HTTP 403, stopped",
+  "https://docs.hello-robot.com/robots.txt: HTTP 403, stopped",
+  "https://www.neura-robotics.com/robots.txt: HTTP 403, stopped",
+  "https://www.waveshare.com/robots.txt: HTTP 403, stopped",
+  "https://www.flir.com/robots.txt: HTTP 403, stopped",
+  "https://www.robotemi.com/robots.txt: HTTP 403, stopped",
+  "https://www.willowgarage.com/robots.txt: TLS certificate verification failed",
+  "https://docs.faunarobotics.com/: sign-in page, no login",
+  "https://www.deeprobotics.cn/robots.txt: HTTP 520"
+ ],
+ "leads": [
+  {
+   "name": "NASA Robonaut 2",
+   "url": "https://www.nasa.gov/wp-content/uploads/2016/09/robonaut2_508.pdf",
+   "why_not_ingested": "Page 4 gives total arm length including wingspan context, without locating the wrist. Speed is not identified as base speed."
+  },
+  {
+   "name": "Unitree R1-A5-D and R1-A7-D",
+   "url": "https://www.unitree.com/R1-D/",
+   "why_not_ingested": "Need a chassis speed specific to the two wheeled versions."
+  },
+  {
+   "name": "Kinova MOVO",
+   "url": "https://docs.kinovarobotics.com/kinova-movo/Concepts/c_movo_hardware_overview.html",
+   "why_not_ingested": "Reach still open. Check the seven-joint JACO option, as the six-joint version was also available."
+  },
+  {
+   "name": "Faraday Future FF Futurist",
+   "url": "https://shop.ff.com/products/ff-all-new-futurist",
+   "why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+  },
+  {
+   "name": "Faraday Future FF Master Mini",
+   "url": "https://shop.ff.com/products/ff-master-mini",
+   "why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+  },
+  {
+   "name": "Faraday Future FF Master Mini Pro",
+   "url": "https://shop.ff.com/products/ff-master-mini?variant=47674872103074",
+   "why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+  },
+  {
+   "name": "Faraday Future FF Master Mini Ultra",
+   "url": "https://shop.ff.com/products/ff-master-mini?variant=47674872135842",
+   "why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+  },
+  {
+   "name": "Faraday Future FF Faber U",
+   "url": "https://shop.ff.com/products/faber-u",
+   "why_not_ingested": "the shop page could not be opened for a second check, and other pages give different figures"
+  }
+ ],
+ "makers": [],
+ "coverage": [
+  {
+   "space": "wheeled-arms",
+   "queries": [
+    "UR5e technical specifications payload reach 850",
+    "Kinova MOVO user guide maximum load for each arm",
+    "Fetch arm reach, PR2 maker arm ratings, KUKA youBot reach, Dexmate Vega 1 Pro horizontal reach"
+   ],
+   "pages_read": 3,
+   "new_records": 0,
+   "new_fields": 3,
+   "saturated": false,
+   "notes": " Page counts cover direct specification checks only."
+  },
+  {
+   "space": "humanoids-asia",
+   "queries": [
+    "AIST HRP-5P horizontal arm load HRP-2 HRP-4 comparison",
+    "RobotEra L7 manual v1.8.0 single arm load and Q5 specifications",
+    "Galbot S1 Chinese developer specifications and ET1 guide",
+    "UBTECH original Walker 145 cm vs Walker X technical parameters",
+    "Leju Roban2 gamepad fast mode forward speed cap",
+    "NASA Robonaut 2 wrist endpoint, Figure per-arm loads, 1X reach, Sprout walking limit, ARMAR-7 speed"
+   ],
+   "pages_read": 8,
+   "new_records": 1,
+   "new_fields": 4,
+   "saturated": false,
+   "notes": "HRP-2 figure applies to the revised version only. Q5 span does not establish reach. Verify the S1 combined load discrepancy before release. ET1 figures unavailable. Original Walker is a separate model. Walker S1 arm rating not established. Page counts cover direct specification checks only."
+  },
+  {
+   "space": "humanoids-west",
+   "queries": [
+    "KIT ARMAR-6 original design specifications Table I and ARMAR-7 payload",
+    "DLR Rollin Justin payload at maximum velocity Dietrich section 2.3",
+    "Faraday Future store Mechanical Specs by variant for Futurist and Master Mini",
+    "FF Faber U maximum movement speed and Master Classic arm payload",
+    "CMU HERB WAM arms and Barrett all-configuration working reach",
+    "Unitree R1-D drive speed, H1 arm load, G1-D reach, Walker S1 single-arm load, Booster K1 arm dimensions, Noetix N2 walking speed, MagicBot Z1 running limit, AGIBOT G2 shoulder to wrist, Galbot ET1 specifications",
+    "Agile ONE vs ONE S per-arm loads and HMND 01 payload split"
+   ],
+   "pages_read": 14,
+   "new_records": 0,
+   "new_fields": 9,
+   "saturated": false,
+   "notes": "A 2022 chapter mentions 11 kg at long range. Check for a hardware revision before changing the original rating. ARMAR-7 unconfirmed. Check whether the wrist and hand further limit net load. TORO has no clear per-arm figure. Futurist Ultra at 69 kg is a separate machine. Check 1 cm base model height discrepancy. Master Classic maximum 3 kg is not explicitly per arm. WAM payload depends on the configuration. No match for the high-payload option. Page counts cover direct specification checks only.No per-arm rating verified for the full-size Agile ONE or either HMND 01. "
+  },
+  {
+   "space": "open-designs",
+   "queries": [
+    "YOR installed PiPER working radius in AgileX user manual",
+    "SO-101 published arm reach for LeKiwi and XLeRobot"
+   ],
+   "pages_read": 1,
+   "new_records": 0,
+   "new_fields": 1,
+   "saturated": false,
+   "notes": " Page counts cover direct specification checks only."
+  },
+  {
+   "space": "legged-arms",
+   "queries": [
+    "MYBOTSHOP Go2 arm option and ROBOTIS OpenMANIPULATOR-X hardware specification"
+   ],
+   "pages_read": 2,
+   "new_records": 0,
+   "new_fields": 2,
+   "saturated": false,
+   "notes": "Integrator gives 3.7 m/s rated and 5 m/s lab for the base. Neither is confirmed with the arm installed. Page counts cover direct specification checks only."
+  }
+ ],
+ "records": [
+  {
+   "id": "clearpath_ridgeback_dual_ur5e",
+   "payload_kg": 5,
+   "reach_mm": 850,
+   "sources": [
+    {
+     "url": "https://www.universal-robots.com/manuals/EN/HTML/SW10_8/Content/prod-usr-man/complianceUR5e/H_g5_sections/appendix_g5/tech_spec_sheet.htm",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": "Clearpath's indoor research base (now part of Rockwell Automation) fitted with two Universal Robots arms on lifting columns. The base alone weighs 135 kg and carries 100 kg. Other arms can be ordered. Each of the two UR5e arms reaches 850 mm and lifts at most 5 kg. Both are figures for the bare arm, so a gripper takes some of the load.",
+   "vendor": "Clearpath Robotics",
+   "name": "Ridgeback with two UR5e arms",
+   "category": "wheeled_arm",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "kinova_movo",
+   "payload_kg": 2,
+   "sources": [
+    {
+     "url": "https://docs.kinovarobotics.com/kinova-movo/Concepts/c_avoiding_damage_equipment.html",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": "Two Jaco arms on a driving, rising body, sold to universities from 2017. Height changes from 1100 to 1580 mm. Kinova no longer sells it; the software is on GitHub. Kinova specifies a 2 kg limit for each MOVO arm.",
+   "vendor": "Kinova",
+   "name": "MOVO",
+   "category": "humanoid_wheels",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "aist_hrp_5p",
+   "payload_kg": 2.9,
+   "sources": [
+    {
+     "url": "https://www.aist.go.jp/aist_e/list/latest_research/2018/20181116/en20181116.html",
+     "kind": "press",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "payload_is_maximum"
+   ],
+   "notes": "Japanese research humanoid (2018) that carries and screws on full sheets of plasterboard by itself. It handles about 13 kg. Each arm can hold 2.9 kg when stretched straight out horizontally.",
+   "vendor": "AIST",
+   "name": "HRP-5P",
+   "category": "humanoid_legs",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "kit_armar_6",
+   "payload_kg": 10,
+   "sources": [
+    {
+     "url": "https://h2t.iar.kit.edu/pdf/Asfour2018a.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [],
+   "notes": "Maintenance helper from the Karlsruhe Institute of Technology, tested in an Ocado warehouse. The height is with its column fully raised. It runs 2 to 3 hours. Its cost was put at 100,000 to 200,000 euros; the lower figure is shown. Each arm lifts 10 kg, a design target its makers confirmed by experiment. The hands can also hold 10 kg in a hook grip.",
+   "vendor": "KIT",
+   "name": "ARMAR-6",
+   "category": "humanoid_wheels",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "dlr_rollin_justin",
+   "payload_kg": 7,
+   "sources": [
+    {
+     "url": "https://elib.dlr.de/99414/1/dietrich2015c.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [],
+   "notes": "Research robot of the German space agency, known for making coffee, catching balls and being steered from the space station. It carries 20 kg. It is built from the light arms that later became the KUKA iiwa. Each arm handles about 7 kg at full speed and 15 kg in slow motion. These are figures for the arm, not for the hand.",
+   "vendor": "DLR",
+   "name": "Rollin' Justin",
+   "category": "humanoid_wheels",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "robotera_l7",
+   "payload_kg": 10,
+   "sources": [
+    {
+     "url": "https://docs.cloud.robotera.com/manuals/L7/v1.8.0/",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [],
+   "notes": "Fast full-size humanoid that runs at 4 m/s, jumps and spins. The two arms lift 20 kg with elbows bent. The weight is without hands. The arms reach across a circle 2.1 m wide. One arm carries 10 kg.",
+   "vendor": "Robotera",
+   "name": "L7",
+   "category": "humanoid_legs",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "galbot_s1",
+   "payload_kg": 15,
+   "sources": [
+    {
+     "url": "https://developer.galbot.com/docs/s1/2.0.0/zh/s1/",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0
+   },
+   "flags": [
+    "doubt:payload_kg the manual says 15 kg per arm, the product page 50 kg with both"
+   ],
+   "notes": "Arm 920 mm shoulder to wrist. DOF: neck 2, arms 14, lift 1. Battery 48 V 30 Ah x 2. Each arm is rated for 15 kg, or 30 kg for the pair, in Galbot's manual. Its product page advertises a maximum of 50 kg with both arms.",
+   "vendor": "Galbot",
+   "name": "S1",
+   "category": "humanoid_wheels",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "yor_mobile_manipulator",
+   "reach_mm": 626.75,
+   "sources": [
+    {
+     "url": "https://cdn.shopify.com/s/files/1/0551/0630/6141/files/PIPER_Product_User_Manual_EN_1.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [],
+   "notes": "Price is the total of the parts list in the paper, which leaves out the navigation computer and camera. It runs 4 to 5 h. The 27 kg is printed beside the base in the paper's first figure and may not include the arms. Lift moves shoulder height 0.60 to 1.24 m. Speed is mechanical capability; software limit 0.25 m/s. Battery 24 V 20 Ah. Each of the two PiPER arms has a working radius of 626.75 mm. That is the arm maker's figure; this robot carries its own custom grippers.",
+   "vendor": "NYU and collaborators",
+   "name": "YOR",
+   "category": "wheeled_arm",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "mybotshop_go2_open_manipulator",
+   "payload_kg": 0.5,
+   "reach_mm": 380,
+   "sources": [
+    {
+     "url": "https://emanual.robotis.com/docs/en/platform/openmanipulator_x/specification/",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "payload_kg": 0,
+    "reach_mm": 0
+   },
+   "flags": [],
+   "notes": "Integrator variant of the Unitree Go2. The small ROBOTIS arm on its back lifts 500 g and reaches 380 mm.",
+   "vendor": "MYBOTSHOP",
+   "name": "Go2 with OpenManipulator-X",
+   "category": "legged_arm",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "ubtech_walker",
+   "vendor": "UBTECH",
+   "family": "Walker",
+   "name": "Walker",
+   "country": "CN",
+   "category": "humanoid_legs",
+   "base_type": "biped",
+   "availability": "unknown",
+   "height_mm": 1450,
+   "mass_kg": 77,
+   "n_arms": 2,
+   "arm_dof": 7,
+   "hand_dof": 4,
+   "dof": 28,
+   "reach_mm": 540,
+   "payload_kg": 1.5,
+   "runtime_h": 2,
+   "compute": "Intel Core i7-7500U and i5-6200U",
+   "sensors": "Force, vision, audio and spatial sensing",
+   "interfaces": "Wi-Fi, RJ45 Ethernet, EtherCAT, ROS",
+   "images": [
+    {
+     "url": "https://owebsite-cdn.ubtrobot.com/en/uploadfiles/zwimg56.png",
+     "page": "https://www.ubtrobot.com/en/humanoid/products/walker",
+     "kind": "product"
+    },
+    {
+     "url": "https://owebsite-cdn.ubtrobot.com/en/uploadfiles/1Walker-Img4.png",
+     "page": "https://www.ubtrobot.com/en/humanoid/products/walker",
+     "kind": "product"
+    }
+   ],
+   "sources": [
+    {
+     "url": "https://www.ubtrobot.com/en/humanoid/products/walker",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "height_mm": 0,
+    "mass_kg": 0,
+    "n_arms": 0,
+    "arm_dof": 0,
+    "hand_dof": 0,
+    "dof": 0,
+    "reach_mm": 0,
+    "payload_kg": 0,
+    "runtime_h": 0,
+    "battery_Wh": 0
+   },
+   "flags": [
+    "derived:dof",
+    "doubt:reach_mm the maker gives the length of one arm, not its reach",
+    "derived:battery_Wh"
+   ],
+   "notes": "UBTECH's early home-helper humanoid, 145 cm tall, which came before the smaller Walker X. It holds 1.5 kg on one stretched arm. Reach is the maker's length for a single arm. Each hand has four powered joints. It runs for 2 hours on a charge.",
+   "vendor_id": "ubtech-robotics",
+   "seller_role": "maker",
+   "battery_Wh": 546
+  },
+  {
+   "id": "cmu_herb",
+   "reach_mm": 1000,
+   "sources": [
+    {
+     "url": "https://barrett.com/wam",
+     "kind": "product",
+     "accessed": "2026-12-23"
+    },
+    {
+     "url": "https://www.cs.cmu.edu/~kiesler/publications/2011/2011_human-preferences.pdf",
+     "kind": "press",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "reach_mm": 0
+   },
+   "flags": [],
+   "notes": "Robot butler research platform made of two Barrett arms on a Segway, started at Carnegie Mellon in 2006 and later moved to the University of Washington. It cleared tables and split Oreo biscuits. Each of its two Barrett WAM arms reaches 1 m, by the arm maker's figure.",
+   "vendor": "Carnegie Mellon",
+   "name": "HERB",
+   "category": "humanoid_wheels",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "leju_robotics_roban_2",
+   "speed_mps": 0.95,
+   "sources": [
+    {
+     "url": "https://beta.www.lejurobot.com/docs/roban/product-manual/roban2/",
+     "kind": "datasheet",
+     "accessed": "2026-12-23"
+    }
+   ],
+   "field_src": {
+    "speed_mps": 0
+   },
+   "flags": [],
+   "notes": "Small teaching humanoid in four versions, with hot-swap batteries and voice chat. It walks forward at up to 0.95 m/s in its high gear and 0.75 m/s in the normal one.",
+   "vendor": "Leju Robotics",
+   "name": "Roban 2",
+   "category": "humanoid_legs",
+   "supersedes": {
+    "notes": "reviews/20261223c_robots_spotcheck_flags.json"
+   }
+  }
+ ],
+ "corrections": [
+  {
+   "id": "clearpath_ridgeback_dual_ur5e",
+   "field": "notes",
+   "was": "Each installed UR5e has 850 mm reach and a maximum payload of 5 kg. These are bare arm specifications before tooling.",
+   "now": "Each of the two UR5e arms reaches 850 mm and lifts at most 5 kg. Both are figures for the bare arm, so a gripper takes some of the load.",
+   "why": "Plain sentences for visitors; filing remarks removed."
+  },
+  {
+   "id": "aist_hrp_5p",
+   "field": "notes",
+   "was": "AIST gives 2.9 kg per arm held straight out horizontally.",
+   "now": "Each arm can hold 2.9 kg when stretched straight out horizontally.",
+   "why": "Plain sentences for visitors; filing remarks removed."
+  },
+  {
+   "id": "kit_armar_6",
+   "field": "notes",
+   "was": "Original 2018 ARMAR-6 specifications, Table I. The same paper reports reaching the 10 kg design target.",
+   "now": "Each arm lifts 10 kg, a design target its makers confirmed by experiment. The hands can also hold 10 kg in a hook grip.",
+   "why": "Plain sentences for visitors; filing remarks removed."
+  },
+  {
+   "id": "dlr_rollin_justin",
+   "field": "notes",
+   "was": "DLR describes each lightweight arm as handling about 7 kg at full speed and 15 kg in slow motion (PDF page 35). This is the arm specification, before hand limitations.",
+   "now": "Each arm handles about 7 kg at full speed and 15 kg in slow motion. These are figures for the arm, not for the hand.",
+   "why": "Plain sentences for visitors; filing remarks removed."
+  },
+  {
+   "id": "robotera_l7",
+   "field": "notes",
+   "was": "L7 manual v1.8.0 specifies 10 kg for one arm across the L7 range.",
+   "now": "One arm carries 10 kg.",
+   "why": "Plain sentences for visitors; filing remarks removed."
+  },
+  {
+   "id": "galbot_s1",
+   "field": "notes",
+   "was": "S1 manual version 2.0.0 gives 15 kg per arm and 30 kg combined. The existing listing gives 50 kg combined. The reason for the difference is unconfirmed.",
+   "now": "Each arm is rated for 15 kg, or 30 kg for the pair, in Galbot's manual. Its product page advertises a maximum of 50 kg with both arms.",
+   "why": "Plain sentences for visitors; filing remarks removed."
+  },
+  {
+   "id": "faraday_future_futurist",
+   "field": "notes",
+   "was": "Base model, 54 kg, 31 joints and 1152 Wh. Running maximum 5 m/s, walking 1.2 m/s. The store gives 173 cm versus 174 cm in the earlier listing.",
+   "now": "The basic version walks at 1.2 m/s; the 5 m/s top speed is for running.",
+   "why": "Plain sentences for visitors; filing remarks removed."
+  },
+  {
+   "id": "yor_mobile_manipulator",
+   "field": "notes",
+   "was": "The two PiPER arms each have a published working radius of 626.75 mm (page 11 of the PDF).",
+   "now": "Each of the two PiPER arms has a working radius of 626.75 mm. That is the arm maker's figure; this robot carries its own custom grippers.",
+   "why": "Plain sentences for visitors; filing remarks removed."
+  },
+  {
+   "id": "mybotshop_go2_open_manipulator",
+   "field": "notes",
+   "was": "ROBOTIS rates the fitted OpenMANIPULATOR-X at 500 g (0.5 kg) and lists 380 mm reach.",
+   "now": "The small ROBOTIS arm on its back lifts 500 g and reaches 380 mm.",
+   "why": "Plain sentences for visitors; filing remarks removed."
+  },
+  {
+   "id": "ubtech_walker",
+   "field": "notes",
+   "was": "Walker with two arms, 145 cm tall. UBTECH counts four joints in each hand in the total of 36. The 1.5 kg load applies to one extended arm. UBTECH lists 540 mm for one arm without specifying the endpoint. Current sales status is unclear.",
+   "now": "UBTECH's early home-helper humanoid, 145 cm tall, which came before the smaller Walker X. It holds 1.5 kg on one stretched arm. Reach is the maker's length for a single arm. Each hand has four powered joints. It runs for 2 hours on a charge.",
+   "why": "Plain sentences for visitors; filing remarks removed."
+  },
+  {
+   "id": "cmu_herb",
+   "field": "notes",
+   "was": "Carnegie Mellon identifies two seven-joint WAM arms. Barrett specifies 1 m of reach for every configuration.",
+   "now": "Each of its two Barrett WAM arms reaches 1 m, by the arm maker's figure.",
+   "why": "Plain sentences for visitors; filing remarks removed."
+  },
+  {
+   "id": "leju_robotics_roban_2",
+   "field": "notes",
+   "was": "Leju lists a forward limit of 0.95 m/s in high gear, versus 0.75 m/s in the default mode. This is the controller limit.",
+   "now": "It walks forward at up to 0.95 m/s in its high gear and 0.75 m/s in the normal one.",
+   "why": "Plain sentences for visitors; filing remarks removed."
+  },
+  {
+   "id": "ubtech_walker",
+   "field": "dof",
+   "was": 36,
+   "now": 28,
+   "why": "The page counts 36 joints with 4 x 2 in the hands; this field leaves hands out: legs 12, arms 14, neck 2."
+  },
+  {
+   "id": "ubtech_walker",
+   "field": "flags",
+   "was": [
+    "dof_includes_hands",
+    "converted_units",
+    "doubt:reach_mm"
+   ],
+   "now": [
+    "derived:dof",
+    "doubt:reach_mm"
+   ],
+   "why": "Hands no longer counted in; the page is metric, so nothing was converted."
+  },
+  {
+   "id": "dlr_rollin_justin",
+   "field": "flags",
+   "was": [
+    "doubt:payload_kg"
+   ],
+   "now": [],
+   "why": "The DLR text gives both loads for one arm of this robot; 7 kg at full speed is the rated one."
+  },
+  {
+   "id": "mybotshop_go2_open_manipulator",
+   "field": "flags",
+   "was": [
+    "converted_units"
+   ],
+   "now": [],
+   "why": "The source is metric; no imperial conversion was made."
+  },
+  {
+   "id": "cmu_herb",
+   "field": "flags",
+   "was": [
+    "converted_units"
+   ],
+   "now": [],
+   "why": "The source is metric; no imperial conversion was made."
+  },
+  {
+   "id": "faraday_future_ff_master_mini",
+   "field": "flags",
+   "was": [],
+   "now": [
+    "doubt:speed_mps"
+   ],
+   "why": "shop.ff.com refused the checker (403), so the value was not confirmed. Booster gives the matching K1 a top walking speed of 2 m/s and uses 1.1 m/s as its battery-test pace."
+  },
+  {
+   "id": "faraday_future_ff_master_mini_pro",
+   "field": "flags",
+   "was": [],
+   "now": [
+    "doubt:speed_mps"
+   ],
+   "why": "shop.ff.com refused the checker (403), so the value was not confirmed. Booster gives the matching K1 a top walking speed of 2 m/s and uses 1.1 m/s as its battery-test pace."
+  },
+  {
+   "id": "faraday_future_ff_master_mini_ultra",
+   "field": "flags",
+   "was": [],
+   "now": [
+    "doubt:speed_mps"
+   ],
+   "why": "shop.ff.com refused the checker (403), so the value was not confirmed. Booster gives the matching K1 a top walking speed of 2 m/s and uses 1.1 m/s as its battery-test pace."
+  },
+  {
+   "id": "faraday_future_ff_faber_u",
+   "field": "flags",
+   "was": [],
+   "now": [
+    "doubt:speed_mps"
+   ],
+   "why": "shop.ff.com refused the checker (403), so the value was not confirmed. On robotics.ff.com the 1.5 m/s belongs to the Faber S, not the Faber U; AgiBot's matching G2 is rated 1.5 m/s."
+  }
+ ]
+}

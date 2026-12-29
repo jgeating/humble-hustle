@@ -24,7 +24,7 @@ import sys
 from . import records as rec, levels, flag_text, progress, privacy, renown
 
 COMMON = os.path.dirname(os.path.abspath(__file__))
-VIEWER = ("scatter.js", "scatter.css", "gallery.js", "gallery.css", "mobile.css", "mobile.js", "role.js")  # copied beside every library page; common/explorer/ is the truth
+VIEWER = ("scatter.js", "scatter.css", "gallery.js", "gallery.css", "mobile.css", "mobile.js", "role.js", "limits.js", "share.js", "glossary.js", "varpick.js", "select.js")  # copied beside every library page; common/explorer/ is the truth
 
 
 def clean_base(raw, drop, num_fields, required, id_parts, fx=None, price=None):
@@ -44,18 +44,23 @@ def clean_base(raw, drop, num_fields, required, id_parts, fx=None, price=None):
     if fx and price:
         usd, unit = price
         cur, p = (r.get("price_currency_orig") or "").upper(), rec.num(r.get("price_orig"))
-        if r.get(usd) is None and p and cur in fx and cur != "USD" and (unit is None or (r.get("price_unit") or "") == unit):
+        if r.get(usd) is None and p and cur in fx and (unit is None or (r.get("price_unit") or "") == unit):
             r[usd] = round(p * fx[cur], 2)
             src = r.get("field_src") or {}
             if isinstance(src.get("price_orig"), int):
                 src.setdefault(usd, src["price_orig"])   # the converted price rests on the same page
-            r.setdefault("flags", []).append(f"price_converted_{cur.lower()}")
+            if cur != "USD":
+                r.setdefault("flags", []).append(f"price_converted_{cur.lower()}")
     srcs = r.get("sources") or []
     if not srcs:
         probs.append("no sources")
     r["sources"] = [s if isinstance(s, dict) else {"url": str(s)} for s in srcs]
     for s in r["sources"]:
         s.setdefault("drop", drop)
+    x = r.get("specs_extra")
+    if x and not (isinstance(x, list) and all(isinstance(e, dict) and e.get("key") for e in x)):   # any other shape crashes the detail pane
+        probs.append("specs_extra must be a list of {key, value, unit}: left out")
+        r.pop("specs_extra")
     r["flags"] = list(r.get("flags") or [])
     r["drops"] = [drop]
     return r, probs
@@ -163,7 +168,7 @@ def copy_viewer(explorer_dir, files=VIEWER):
 
 
 SHARD = 128
-PHOTO_MB = 250   # all <lib>/photos together (site manager 2026-12-16: GitHub Pages caps the site at 1 GB)
+PHOTO_MB = 350   # all <lib>/photos still on the site, not at photos.humblehustle.dev (site manager 2026-12-23: GitHub Pages caps the whole site at 1 GB)
 TABLE_FLAGS = ("implausible", "conflict", "basis", "check")  # the flags the explorer table shows; the rest wait in the shards
 
 
@@ -206,16 +211,25 @@ def split_detail(expl, name, rows, detail):
 def attach_photos(lib_dir, *row_lists):
     """data/photos.json (common/tools/photos.py): every product picture the record's own pages declare, full size."""
     libs = os.path.dirname(os.path.abspath(lib_dir))
-    fs = [os.path.join(dp, f) for dp in glob.glob(os.path.join(libs, "*", "photos")) for f in os.listdir(dp)]
+    fs = []
+    for dp in glob.glob(os.path.join(libs, "*", "photos")):   # photos at photos.humblehustle.dev take no room on the site
+        lst = os.path.join(os.path.dirname(dp), "photos_hosted.txt")
+        away = set(open(lst).read().split()) if os.path.exists(lst) else set()
+        fs += [os.path.join(dp, f) for f in os.listdir(dp) if f not in away]
     mb = sum(os.path.getsize(f) for f in fs) / 1e6
-    print(f"photos: {len(fs)} files, {mb:.0f} MB across the libraries (budget {PHOTO_MB} MB)")
-    assert mb <= PHOTO_MB, "photos over the site budget: keep fewer per record (common/tools/photos.py KEEP)"
+    print(f"photos: {len(fs)} files, {mb:.0f} MB on the site itself (budget {PHOTO_MB} MB)")
+    assert mb <= PHOTO_MB, "photos over the site budget: move them off the site (common/tools/photos_host.py <lib>)"
     p = os.path.join(lib_dir, "data", "photos.json")
+    nf = os.path.join(lib_dir, "photo_notes.json")   # {"<record id> <file>": "the model printed on it"}: a sibling's picture says so
+    notes = json.load(open(nf, encoding="utf-8")) if os.path.exists(nf) else {}
     by = json.load(open(p, encoding="utf-8"))["by_id"] if os.path.exists(p) else {}
     for rs in row_lists:
         for r in rs or []:
             if by.get(r.get("id")):   # the maker's own URL stays in data/photos.json ("orig")
                 r["photos"] = [{k: v for k, v in ph.items() if k in ("src", "w", "h", "credit", "page")} for ph in by[r["id"]] if ph.get("src")]
+                for ph in r["photos"]:
+                    if (m := notes.get(f"{r['id']} {os.path.basename(ph['src'])}")):
+                        ph["credit"] = f"Shows the {m}, a sibling · {ph.get('credit') or ''}".rstrip(" ·")
 
 
 def write(lib_dir, name, rows_key, rows, meta, reg, explorer_rows=None, lib=None, detail=None):

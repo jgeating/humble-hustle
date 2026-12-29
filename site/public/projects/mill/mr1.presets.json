@@ -1,0 +1,240 @@
+[
+ {
+  "id": "turret",
+  "n": "The turret, on its own",
+  "group": "Tool changer",
+  "say": "Twelve pockets on a disc that turns, under a lid that keeps chips off. The size is estimated from RapidChange’s photo, about 10 % either way.",
+  "only": [
+   "Tool changer/*"
+  ],
+  "cam": {
+   "from": [
+    0.35,
+    -1,
+    0.55
+   ],
+   "fit": [
+    "Tool changer/*"
+   ],
+   "zoom": 0.75
+  }
+ },
+ {
+  "id": "tool-change",
+  "n": "Changing a tool",
+  "group": "Tool changer",
+  "say": "The spindle reaches one pocket at the back of the table. The disc turns to bring each tool there.",
+  "hide": [
+   "Hoses (drawn parked)/*",
+   "Stock enclosure/*",
+   "Snap-on probe/*",
+   "Cabinet door, open/*",
+   "Outside cables/*",
+   "Cable duct covers/*",
+   "Rail covers/*"
+  ],
+  "pose": {
+   "Gantry": -34.5,
+   "Carriage": 429.1,
+   "Spindle": -112.9
+  },
+  "cam": {
+   "from": [
+    0.8,
+    -1,
+    0.7
+   ],
+   "fit": [
+    "Tool changer/*"
+   ],
+   "zoom": 0.75
+  }
+ },
+ {
+  "id": "tight",
+  "n": "The tight spot",
+  "group": "Tool changer",
+  "say": "The spindle cover passes 3 mm above the lid. The size estimate is less sure than that, so this waits for RapidChange’s drawing.",
+  "only": [
+   "Mill/Spindle*",
+   "Mill/spindle shroud*",
+   "Tool changer/*",
+   "Tool in the spindle/*"
+  ],
+  "pose": {
+   "Gantry": -34.5,
+   "Carriage": 429.1,
+   "Spindle": -112.9
+  },
+  "cam": {
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "at": [
+    741,
+    -452,
+    404.8
+   ],
+   "span": 60
+  },
+  "pins": [
+   {
+    "at": [
+     741,
+     -452,
+     404.8
+    ],
+    "t": "3 mm"
+   }
+  ]
+ },
+ {
+  "id": "new-parts",
+  "n": "What is new",
+  "group": "Upgrade",
+  "say": "Solid parts are new. The see-through mill is the MR-1 as it comes. The probe isn’t shown: it goes on in place of a tool.",
+  "only": [
+   "Cabinet/*",
+   "Cabinet wiring/*",
+   "Cabinet door, closed/*",
+   "Servos/*",
+   "Outside cables/*",
+   "Cable duct covers/*",
+   "Rail covers/*",
+   "E-stop and Start/*",
+   "Mill/riser*",
+   "Mill/tool setter riser*",
+   "Tool changer/*",
+   "Tool in the spindle/*"
+  ],
+  "ghost": [
+   "*"
+  ],
+  "ghostTo": 0.12,
+  "hide": [
+   "Stock enclosure/*",
+   "Snap-on probe/*",
+   "Cabinet door, open/*"
+  ],
+  "cam": {
+   "from": [
+    1,
+    -1,
+    0.55
+   ],
+   "fit": [
+    "*"
+   ]
+  }
+ },
+ {
+  "id": "servos",
+  "n": "The four servos",
+  "group": "Upgrade",
+  "say": "Two drive the gantry front to back, one moves the spindle left to right, one lifts it.",
+  "only": [
+   "Servos/*"
+  ],
+  "ghost": [
+   "*"
+  ],
+  "ghostTo": 0.1,
+  "hide": [
+   "Stock enclosure/*",
+   "Snap-on probe/*",
+   "Cabinet door, open/*"
+  ],
+  "cam": {
+   "from": [
+    -1,
+    0.9,
+    0.7
+   ],
+   "fit": [
+    "Servos/*"
+   ],
+   "zoom": 0.72
+  }
+ },
+ {
+  "id": "cabinet",
+  "n": "Inside the cabinet",
+  "group": "Cabinet",
+  "say": "Four servo drives in a row with air gaps, power parts on the right, most wires in ducts.",
+  "only": [
+   "Cabinet/*",
+   "Cabinet wiring/*"
+  ],
+  "cam": {
+   "from": [
+    1,
+    0,
+    0.12
+   ],
+   "fit": [
+    "Cabinet/*"
+   ]
+  }
+ },
+ {
+  "id": "cables",
+  "n": "Where the cables run",
+  "group": "Cabinet",
+  "say": "Out of the cabinet's rear side, up one covered duct at the back, then to each motor.",
+  "only": [
+   "Outside cables/*",
+   "Hoses (drawn parked)/*",
+   "Servos/*"
+  ],
+  "ghost": [
+   "*"
+  ],
+  "ghostTo": 0.08,
+  "hide": [
+   "Stock enclosure/*",
+   "Snap-on probe/*",
+   "Cabinet door, open/*",
+   "Cable duct covers/*"
+  ],
+  "cam": {
+   "from": [
+    0.9,
+    1,
+    0.6
+   ],
+   "fit": [
+    "*"
+   ],
+   "zoom": 0.95
+  }
+ },
+ {
+  "id": "probe",
+  "n": "The snap-on probe",
+  "group": "Probe",
+  "say": "Magnets hold the probe under the spindle; three balls in grooves put it back in the same place.",
+  "hide": [
+   "Stock enclosure/*",
+   "Tool in the spindle/*",
+   "Rail covers/*",
+   "Cabinet door, open/*"
+  ],
+  "only": [
+   "Snap-on probe/*",
+   "Mill/*"
+  ],
+  "cam": {
+   "from": [
+    0.7,
+    -1,
+    0.15
+   ],
+   "fit": [
+    "Snap-on probe/*"
+   ],
+   "zoom": 0.8
+  }
+ }
+]

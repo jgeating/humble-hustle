@@ -7,6 +7,8 @@
 <meta name="claude:search" content="A filterable table of robotics vendors with a short profile of each: robot parts shops, component suppliers, component makers and marketplaces, marked B2B or B2C and own-products or resale. A collapsible filter pane picks the vendor type, buyer type, region and part categories from a tree; right-click a column or row for options; the right pane shows a vendor's page, a zoomable world map of the filtered vendors, or charts. A supplier directory or vendor explorer.">
 <style>
 /* same tokens and look as the library explorers (common/explorer/scatter.css) */
+.vn{display:flex;align-items:center;gap:8px;min-width:0;height:20px}.vn b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vlg{flex:none;display:inline-grid;place-items:center;width:46px;height:24px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden}.vlg img{max-width:42px;max-height:20px;object-fit:contain;display:block}.vlg svg,.vlg img[src$=".svg"]{width:42px;height:20px}
+.vlg.dk{background:#1d2530}.vlg.no{background:var(--soft);color:var(--mute);font-size:11px;font-weight:600}.vlg.big{display:grid;width:max-content;max-width:100%;height:auto;padding:8px 12px;border-radius:8px;margin:0 0 8px}.vlg.big img{max-width:200px;max-height:64px}.vlg.big img[src$=".svg"]{width:150px;height:52px}
 :root{color-scheme:light dark;--bg:light-dark(#f3f5f4,#0a0e0d);--panel:light-dark(#fff,#121816);--soft:light-dark(#eef1f0,#1a2220);--ink:light-dark(#121816,#e8eeeb);--mute:light-dark(#6b7672,#8d9894);--rule:light-dark(#e2e7e5,#222b28);--accent:light-dark(#0e7c74,#3cc2b4);--warn:#c08a0c;--shadow:0 1px 2px rgb(16 24 22/.05),0 6px 24px rgb(16 24 22/.06)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -15,7 +17,7 @@ body{background:var(--bg);color:var(--ink);font:13px/1.45 system-ui,-apple-syste
 a{color:var(--accent)}
 button,input,select,textarea{font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--rule);border-radius:7px}
 button{cursor:pointer;padding:4px 9px;min-height:30px}
-button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+button[aria-pressed=true]{background:var(--accent);color:light-dark(#fff,#0f1a18);border-color:var(--accent)}
 :focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:10px 14px}
 header{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
@@ -29,17 +31,17 @@ main.nofilt{grid-template-columns:46px 10px minmax(280px,1fr) 10px var(--wr)}mai
 main.noside{grid-template-columns:var(--wf) 10px minmax(280px,1fr) 10px 46px}main.nofilt.noside{grid-template-columns:46px 10px minmax(280px,1fr) 10px 46px}main.noside #hz2{pointer-events:none}main.noside #hz2::after,main.noside #pane{display:none}
 #rtog{flex:none!important;width:34px;min-height:30px;padding:0;display:grid;place-items:center}
 @media(min-width:1021px){main.noside #right{overflow:hidden}main.noside #right .tabs{flex-direction:column;margin:6px 4px;align-self:start}main.noside #right .tabs button{flex:none;writing-mode:vertical-rl;padding:10px 0;width:100%;background:none;box-shadow:none;color:var(--mute)}main.noside #rtog{writing-mode:horizontal-tb!important;height:34px;padding:0!important}}
-.sig{display:inline-block;margin:0 2px 4px 0;padding:2px 9px;border:1px solid var(--accent);border-radius:99px;color:var(--accent);font-size:12px;font-weight:600}.au-research_industrial{background:var(--accent)!important;color:#fff!important}.au-mixed{background:#7c5cc4!important;color:#fff!important}.au-hobby_maker{background:#b06a10!important;color:#fff!important}.au-education_competition{background:#b0413a!important;color:#fff!important}
+.sig{display:inline-block;margin:0 2px 4px 0;padding:2px 9px;border:1px solid var(--accent);border-radius:99px;color:var(--accent);font-size:12px;font-weight:600}.au-research_industrial{background:var(--accent)!important;color:light-dark(#fff,#0f1a18)!important}.au-mixed{background:#7c5cc4!important;color:#fff!important}.au-hobby_maker{background:#b06a10!important;color:#fff!important}.au-education_competition{background:#b0413a!important;color:#fff!important}
 .hz{cursor:col-resize;position:relative;touch-action:none}.hz::after{content:'';position:absolute;left:4px;top:40%;bottom:40%;width:2px;border-radius:2px;background:var(--rule)}.hz:hover::after,.hz.on::after{background:var(--accent);top:10%;bottom:10%}
 .navl{color:var(--mute);font-size:12px;margin-right:-8px}
 .card{background:var(--panel);border-radius:14px;box-shadow:var(--shadow);min-height:0;overflow:auto}
 #filt{padding:10px 12px;display:flex;flex-direction:column;gap:6px}#filt>*{flex:none}
-#filt details{border-top:1px solid var(--rule);padding:2px 0}#filt summary{cursor:pointer;font-weight:600;padding:6px 0;list-style:none;display:flex;align-items:center;gap:6px}#filt summary::-webkit-details-marker{display:none}#filt summary::before{content:'›';color:var(--mute);display:inline-block;width:10px;transition:transform .12s}#filt details[open]>summary::before{transform:rotate(90deg)}#filt summary em{font-style:normal;font-size:11px;font-weight:600;color:#fff;background:var(--accent);border-radius:9px;padding:0 7px;margin-left:auto}#filt summary em:empty{display:none}#filt details>div,#filt details>select,#filt details>label{margin-bottom:6px}
+#filt details{border-top:1px solid var(--rule);padding:2px 0}#filt summary{cursor:pointer;font-weight:600;padding:6px 0;list-style:none;display:flex;align-items:center;gap:6px}#filt summary::-webkit-details-marker{display:none}#filt summary::before{content:'›';color:var(--mute);display:inline-block;width:10px;transition:transform .12s}#filt details[open]>summary::before{transform:rotate(90deg)}#filt summary em{font-style:normal;font-size:11px;font-weight:600;color:light-dark(#fff,#0f1a18);background:var(--accent);border-radius:9px;padding:0 7px;margin-left:auto}#filt summary em:empty{display:none}#filt details>div,#filt details>select,#filt details>label{margin-bottom:6px}
 #filt details.tn{border:0;padding:0}#filt details.tn>summary{font-weight:400;padding:2px 0;display:grid;grid-template-columns:10px 16px 1fr auto;gap:5px}#filt details.tn>summary span:last-child,.tl span:last-child{color:var(--mute);font-size:12px}#filt details.tn>.tk{margin:0 0 0 15px}.tl{display:grid;grid-template-columns:16px 1fr auto;gap:5px;align-items:center;padding:2px 0 2px 15px}#cats>details.tn>summary span:nth-of-type(1){font-weight:600}
 #filt input[type=search],#filt select{width:100%;padding:6px;min-height:32px;font-size:14px}
 .pre{display:flex;flex-direction:column;gap:3px}.pre button{text-align:left;display:flex;justify-content:space-between;gap:8px}.pre button span:last-child{opacity:.7;font-size:12px}
 .blurb{font-size:14px;line-height:1.45;margin:6px 0 8px!important}
-.tg.t-robot_shop{background:#e8a33d;color:#121816}.tg.t-maker{background:var(--accent);color:#fff}.tg.t-marketplace{background:var(--ink);color:var(--panel)}.tg.t-supplier{background:light-dark(#2e6f8e,#6fb3d2);color:#fff}
+.tg.t-robot_shop{background:#e8a33d;color:#121816}.tg.t-maker{background:var(--accent);color:light-dark(#fff,#0f1a18)}.tg.t-marketplace{background:var(--ink);color:var(--panel)}.tg.t-supplier{background:light-dark(#2e6f8e,#6fb3d2);color:light-dark(#fff,#0f1a18)}
 .b2{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;border:1px solid var(--rule)}.b2-B2C{color:light-dark(#0e7c74,#3cc2b4);border-color:currentColor}.b2-B2B{color:light-dark(#7a4bb5,#b493e6);border-color:currentColor}.b2-both{color:var(--ink);border-color:var(--mute)}
 #ctx{position:fixed;z-index:20;min-width:200px;max-height:80vh;overflow:auto;background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:var(--shadow),0 10px 30px rgb(0 0 0/.18);padding:5px;display:flex;flex-direction:column}#ctx b{font-size:11px;text-transform:uppercase;color:var(--mute);padding:5px 8px 3px}#ctx button,#ctx a{border:0;background:none;text-align:left;padding:5px 8px;min-height:28px;border-radius:6px;color:var(--ink);text-decoration:none;font:inherit}#ctx button:hover,#ctx a:hover{background:var(--soft)}#ctx button:disabled{opacity:.4}#ctx hr{border:0;border-top:1px solid var(--rule);margin:4px 0;width:100%}
 .seg{display:flex;flex-wrap:wrap;gap:4px}
@@ -56,7 +58,7 @@ td{padding:4px 6px;border-bottom:1px solid var(--rule);vertical-align:top;white-
 tr.row{cursor:pointer}tr.row:hover td{background:var(--soft)}tr.sel td{background:var(--soft);box-shadow:inset 0 0 0 0 transparent}tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 td.n{text-align:right;font-weight:600}
 .tg{display:inline-block;font-size:11px;font-weight:600;border-radius:5px;padding:0 5px;margin-right:3px;background:var(--soft);color:var(--mute)}
-.tg.mk{background:var(--accent);color:#fff}.tg.rr{background:#e8a33d;color:#121816}.tg.mp{background:var(--ink);color:var(--panel)}
+.tg.mk{background:var(--accent);color:light-dark(#fff,#0f1a18)}.tg.rr{background:#e8a33d;color:#121816}.tg.mp{background:var(--ink);color:var(--panel)}
 .fl{color:var(--warn);font-size:11px;font-weight:600}
 .star{border:0;background:none;min-height:0;padding:0 2px;color:var(--mute);font-size:14px}.star[aria-pressed=true]{background:none;color:var(--accent)}
 #more{margin:6px 10px}
@@ -84,6 +86,10 @@ svg.map text{font-size:4.2px;fill:var(--ink);pointer-events:none;text-anchor:mid
 @media(max-width:760px){td{max-width:150px}}
 @media(max-width:1020px){html,body{height:auto}.app{height:auto}main,main.nofilt,main.noside,main.nofilt.noside{grid-template-columns:minmax(0,1fr);gap:10px}.hz{display:none}main.nofilt #filt{padding:8px 12px}main.nofilt #q{display:block}#mid{max-height:70vh}.card{overflow:visible}#mid.card,.tw{overflow:auto}}
 .fq{width:100%;padding:6px;min-height:32px;font-size:14px;margin-bottom:4px}
+/* search mode, picking and comparing (select.js): the switch sits beside the fold button, the search box or the results below it */
+.ftop{flex-wrap:wrap}#slm{flex:1 1 0}.ftop #q{flex:1 1 100%}main.nofilt #slm{display:none}#filt.srch>*:not(.ftop):not(#slbox),#filt.srch #q{display:none}#slbox{display:flex;flex-direction:column;gap:6px}
+#right:has(>.sl-bar:not([hidden])){grid-template-rows:auto auto minmax(0,1fr)}#right>.sl-bar{margin:8px 10px 0}.sl-w th{font-size:13px;user-select:auto}@media(max-width:1020px){main.nofilt #slm{display:block}}
+.sl-p .vlg{display:grid;width:100%;height:84px;margin:0;border-radius:0;box-shadow:none}.sl-p .vlg.big{padding:8px 10px}.sl-p .vlg.big img{max-width:148px}.sl-p .vlg.no{font-size:26px}
 </style>
 </head>
 <body>
@@ -95,7 +101,8 @@ svg.map text{font-size:4.2px;fill:var(--ink);pointer-events:none;text-anchor:mid
 </header>
 <main id="main">
 <aside class="card" id="filt">
-<div class="ftop"><button id="ftog" aria-expanded="true" aria-controls="filt" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button><input id="q" type="search" placeholder="Search name, site, note" aria-label="Search"></div>
+<div class="ftop"><button id="ftog" aria-expanded="true" aria-controls="filt" title="Collapse or expand the filter pane" aria-label="Collapse or expand the filter pane"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 2.5v11M8 2.5v11M12.5 2.5v11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg></button><div id="slm"></div><input id="q" type="search" placeholder="Search name, site, note" aria-label="Search"></div>
+<div id="slbox" hidden></div>
 <details open><summary>Vendor type <em id="b-type"></em></summary><div class="pre" id="types"></div></details>
 <details><summary>Audience <em id="b-aud"></em></summary><div id="auds"></div></details>
 <details><summary>Brands resold <em id="b-brands"></em></summary><input type="search" id="bq" class="fq" placeholder="Find a brand" aria-label="Find a brand"><div id="brands"></div></details>
@@ -128,6 +135,8 @@ svg.map text{font-size:4.2px;fill:var(--ink);pointer-events:none;text-anchor:mid
 </div>
 
 <script src="role.js"></script>
+<script src="share.js"></script>
+<script src="select.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -151,28 +160,31 @@ const LIBN={actuators:'Actuators',arms:'Robot arms',extrusions:'Extrusions',fans
 // country centroids (lon, lat) for the geography view
 const LL={AT:[14,47.5],AU:[134,-25],BD:[90,24],BE:[4.5,50.6],BG:[25,42.7],BR:[-52,-10],BY:[28,53.5],CA:[-100,57],CH:[8.2,46.8],CN:[105,35],CZ:[15.5,49.8],DE:[10.4,51.2],DK:[9.5,56],ES:[-3.7,40.3],FI:[26,63],FR:[2.5,46.5],GB:[-2,54],GR:[22,39],HK:[114.2,22.3],HR:[16,45.3],ID:[114,-2],IL:[35,31.4],IN:[79,22],IT:[12.5,42.8],JP:[138,36.5],KR:[127.8,36.3],KZ:[67,48],MX:[-102,23.5],MY:[102,4],NL:[5.5,52.2],NO:[9,61],NZ:[172,-42],PH:[122,12.5],PL:[19.4,52],PT:[-8,39.6],RO:[25,46],RU:[60,58],SE:[15,61],SG:[103.8,1.3],SI:[14.8,46.1],SK:[19.5,48.7],TH:[101,15.5],TR:[35,39],TW:[121,23.7],US:[-98,39],VN:[106.5,16],ZA:[24,-29],SA:[45,24],AE:[54,24],EG:[30,27]};
 const F0=()=>({q:'',type:'',brands:[],known:[],aud:[],b2:[],sells:[],geo:'',cty:'',cats:[],subs:[],libs:[],states:[],minfit:0});
-const openT=new Set();
-let LAND=[],SUBN={},vb=[8,14,344,132],gsel='',D,V=[],CAT={},F=F0(),sort={k:'role',d:-1},shown=PAGE,sel='',pane='num',verd={},db=null,R=[];
+const openT=new Set(),NOF=F0();
+const FIND=window.SEL||null,A=()=>FIND&&FIND.free?NOF:F; // A: the filters that apply now, none in search mode
+let LAND=[],SUBL={},SUBN={},vb=[8,14,344,132],gsel='',D,V=[],CAT={},F=F0(),sort={k:'role',d:-1},shown=PAGE,sel='',pane='num',verd={},db=null,R=[];
 try{verd=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
 const vd=v=>(verd[v.id]||{}).verdict;
 const rk=v=>v.roles.includes('marketplace')?'market':v.roles.includes('maker')?'maker':v.roles.includes('robot_reseller')?'robot':v.roles.includes('distributor')?'reseller':'unknown';
 const rks=v=>{const o=[];if(v.roles.includes('maker'))o.push('maker');if(v.roles.includes('robot_reseller'))o.push('robot');else if(v.roles.includes('distributor'))o.push('reseller');if(v.roles.includes('marketplace'))o.push('market');return o.length?o:['unknown']};
-const gone=v=>v.hidden||vd(v)==='drop';
+const gone=v=>v.hidden||vd(v)==='drop',skip=v=>gone(v)&&!F.states.includes('hid'); // search leaves hidden vendors out, as the table does
 const TL=t=>((D.meta.types.find(x=>x.id===t)||{}).label||t);
 // robot parts and robot shops rank by research score: professional and academic hardware first (owner, 2026-12-16)
 let ROBOT=new Set();
-const byResearch=()=>{const c=F.cats.concat(F.subs.map(x=>x.split(':')[0]));return F.type==='robot_shop'||(c.length>0&&c.every(x=>ROBOT.has(x)))};
-const nonRobot=()=>{const c=F.cats.concat(F.subs.map(x=>x.split(':')[0]));return c.length>0&&!c.every(x=>ROBOT.has(x))};
+const byResearch=()=>{const F=A(),c=F.cats.concat(F.subs.map(x=>x.split(':')[0]));return F.type==='robot_shop'||(c.length>0&&c.every(x=>ROBOT.has(x)))};
+const nonRobot=()=>{const F=A(),c=F.cats.concat(F.subs.map(x=>x.split(':')[0]));return c.length>0&&!c.every(x=>ROBOT.has(x))};
 // one relevance order (owner 2026-12-16): familiar names and big robot brands first; rank_why says why (RANKING.md)
-const fit=v=>{if(vd(v)==='drop')return 0;if(v.rank!=null&&!nonRobot())return Math.min(100,v.rank+(vd(v)==='evaluate'?30:0));if(v.research_score!=null&&byResearch())return Math.min(100,total(v.research_why)+(vd(v)==='evaluate'?30:0));if(SHOPT.includes(F.type)&&v.shop_score!=null)return Math.min(100,total(v.shop_why)+(vd(v)==='evaluate'?30:0));const one=F.cats.length+F.subs.length===1?(F.cats[0]||F.subs[0].split(':')[0]):'',c=one?v.cat_score[one]:null;return Math.min(100,(c!=null?c:total(v.why))+(vd(v)==='evaluate'?30:0))};
+const fit=v=>{const F=A();if(vd(v)==='drop')return 0;if(v.rank!=null&&!nonRobot())return Math.min(100,v.rank+(vd(v)==='evaluate'?30:0));if(v.research_score!=null&&byResearch())return Math.min(100,total(v.research_why)+(vd(v)==='evaluate'?30:0));if(SHOPT.includes(F.type)&&v.shop_score!=null)return Math.min(100,total(v.shop_why)+(vd(v)==='evaluate'?30:0));const one=F.cats.length+F.subs.length===1?(F.cats[0]||F.subs[0].split(':')[0]):'',c=one?v.cat_score[one]:null;return Math.min(100,(c!=null?c:total(v.why))+(vd(v)==='evaluate'?30:0))};
 const nlib=v=>Object.values(v.libraries||{}).reduce((a,b)=>a+b,0);
 const stOf=v=>gone(v)?(vd(v)==='drop'?'hidden':String(v.status).replace(/_/g,' ')):v.lead?'lead':v.status==='ok'?'checked':v.status==='unreachable'?'unreachable':'';
 const tag=r=>`<span class="tg ${r==='maker'?'mk':r==='robot'?'rr':r==='market'?'mp':''}">${{maker:'maker',robot:'robot shop',reseller:'reseller',market:'market',unknown:'?'}[r]}</span>`;
+// the company's own logo, saved once beside the page (fetch_logos.py); white artwork gets a dark tile; none: its initial
+const logo=(v,big)=>v.logo?`<span class="vlg${big?' big':''}${v.logo_dark?' dk':''}"><img src="${esc(v.logo)}" alt="" loading="lazy" decoding="async"></span>`:big?'':`<span class="vlg no" aria-hidden="true">${esc((v.name.match(/[a-z0-9]/i)||['?'])[0].toUpperCase())}</span>`;
 const host=u=>(u||'').replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,'');
 // key: [label, sort value, cell html, td class, shown by default]
 const COL={
  keep:['★',v=>vd(v)==='evaluate'?1:0,v=>`<button class="star" data-k="${esc(v.id)}" aria-pressed="${vd(v)==='evaluate'}" title="Keep">${vd(v)==='evaluate'?'★':'☆'}</button>`,'',1],
- name:['Vendor',v=>v.name.toLowerCase(),v=>`<b>${esc(v.name)}</b>`,'',1],
+ name:['Vendor',v=>v.name.toLowerCase(),v=>`<span class="vn">${logo(v)}<b>${esc(v.name)}</b></span>`,'',1],
  country:['Ctry',v=>v.country||'zz',v=>esc(v.country||''),'',1],
  type:['Type',v=>v.type,v=>`<span class="tg t-${esc(v.type)}">${esc(TL(v.type))}</span>`,'',1],
  b2:['B2B / B2C',v=>v.b2||'zz',v=>v.b2?`<span class="b2 b2-${esc(v.b2)}"${v.b2_basis&&v.b2_basis!=='profile'?` title="${esc(v.b2_basis)}"`:''}>${esc(v.b2==='both'?'Both':v.b2)}</span>`:'<span class="mute">–</span>','',1],
@@ -200,6 +212,8 @@ const LOCK=['name'];
 const vis=()=>ui.cols.filter(c=>c[1]||LOCK.includes(c[0])).map(c=>c[0]);
 
 function match(v){
+  if(FIND&&!FIND.pass(v))return false;
+  if(FIND&&FIND.free)return !skip(v)||FIND.has(v);
   if(F.geo&&!GEO[F.geo].includes(v.country))return false;
   if(F.cty&&(v.country||'?')!==F.cty)return false;
   if(F.type&&v.type!==F.type)return false;
@@ -219,15 +233,16 @@ function match(v){
 }
 // the reader's role (role.js, shared with the other libraries) orders the default view; a clicked column header still wins
 const sk=()=>sort.k==='role'?'fit':sort.k; // 'role': the order the reader's role sets; relevance settles ties
-const byRole=()=>!!window.ROLE&&sort.k==='role'&&!((F.cats.length+F.subs.length>0)&&ROLE.now==='explore');
+const byRole=()=>!!window.ROLE&&sort.k==='role'&&!((A().cats.length+A().subs.length>0)&&ROLE.now==='explore');
 const ROLEKEY={explore:v=>(v.fame||0)+1.5*(v.rank||0), // well known, weighed with how relevant to robotics (owner 2026-12-16 and 2026-12-22)
  buy:v=>gone(v)||v.lead?0:({B2C:3,both:2,B2B:1}[v.b2]||0)+(v.type==='robot_shop'?1:0),
  design:v=>['datasheet','cad','sdk','ros','sim_model'].filter(k=>(v.research||{})[k]).length+(nlib(v)?1:0)};
 window.ROLE&&(ROLE.changed=()=>{sort={k:'role',d:-1};shown=PAGE;compute();table();$('.tw').scrollTop=0});
 function compute(){
-  const c=COL[sk()][1],part=F.cats.length+F.subs.length>0; // a part is picked: relevance for that part says more than fame
+  const c=COL[sk()][1];
   const rk=byRole()?ROLEKEY[ROLE.now]:()=>0;
   R=V.filter(match).sort((a,b)=>{const p=rk(b)-rk(a);if(p)return p;const x=c(a),y=c(b);return (x<y?-1:x>y?1:0)*sort.d||fit(b)-fit(a)||a.name.localeCompare(b.name)});
+  findFirst(R);
 }
 // Show as many columns as the pane has room for, dropping the least useful first; the record has everything.
 // Columns the reader ticks (state 2) and the sorted one are never dropped. The ticks in the Columns menu show what is on screen.
@@ -239,19 +254,20 @@ function fitCols(){const tw=$('.tw'),t=tw.querySelector('table'),st=$('#fitc')||
  for(const i of document.querySelectorAll('#cmenu [data-col]'))if(!i.disabled)i.checked=i.dataset.col in w&&!fitOff.includes(i.dataset.col)}
 window.refit=()=>{if($('#head').children.length)fitCols()}; // after a column is resized (columns.js)
 let fitW=0;new ResizeObserver(([e])=>{const x=Math.round(e.contentRect.width);if(x!==fitW){fitW=x;if($('#head').children.length)fitCols()}}).observe($('.tw'));
+const ALLR=()=>R;
 function table(){
   const K=vis();fitDrop=['state','lib','brands','parts','country','sells','b2','type','aud'];fitKeep=k=>!COL[k][4]||k===sk()||ui.cols.some(c=>c[0]===k&&c[1]===2);
   $('#head').innerHTML=K.map(k=>`<th draggable="true" data-s="${k}" class="${sk()===k&&!byRole()?'on':''}" title="${esc(TIP[k]||'Click to sort, drag to move')}">${COL[k][0]}${sk()===k&&!byRole()?(sort.d<0?' ↓':' ↑'):''}</th>`).join('');
-  $('#tb').innerHTML=R.slice(0,shown).map(v=>`<tr class="row${sel===v.id?' sel':''}" data-id="${esc(v.id)}">${K.map(k=>`<td class="${COL[k][3]}">${COL[k][2](v)}</td>`).join('')}</tr>`).join('');
+  $('#tb').innerHTML=R.slice(0,shown).map(v=>`<tr class="row${sel===v.id?' sel':''}${FIND?FIND.cls(v):''}" data-id="${esc(v.id)}">${K.map(k=>`<td class="${COL[k][3]}">${COL[k][2](v)}</td>`).join('')}</tr>`).join('');
   $('#more').hidden=R.length<=shown;fitCols();
   // the count's 'of' is what All shows; hidden vendors (closed, duplicates, not a parts vendor) are named in its hover
   {const shownAll=F.states.includes('hid'),H=V.filter(v=>v.hidden),all=shownAll?V.length:V.length-H.length;
-   $('#count').textContent=`${R.length.toLocaleString('en-US')} of ${all.toLocaleString('en-US')} vendors${byRole()?' · '+ROLE.label.toLowerCase():''}`;
+   $('#count').textContent=`${n0(FIND&&FIND.only?R.length:found(R).length)} of ${n0(all)} vendors${FIND&&FIND.asked&&!FIND.only?' match':''}${byRole()?' · '+ROLE.label.toLowerCase():''}`;
    $('#count').title=H.length&&!shownAll?`${H.length} more are hidden (closed, duplicates, or found not to sell these parts): ${H.map(v=>v.name).join(', ')}. Tick "Hidden / dead / duplicate" under State and relevance to list them.`:''}
-  $('#vname').textContent=F.type?TL(F.type)+(F.type==='robot_shop'?': professional and research hardware first':SHOPT.includes(F.type)?': best places to buy first':''):F.cats.length===1&&byResearch()?CAT[F.cats[0]].label+': professional and research hardware first':'All vendors';
+  {const F=A();$('#vname').textContent=F.type?TL(F.type)+(F.type==='robot_shop'?': professional and research hardware first':SHOPT.includes(F.type)?': best places to buy first':''):F.cats.length===1&&byResearch()?CAT[F.cats[0]].label+': professional and research hardware first':'All vendors';}
 }
 function hb(label,n,max,attr,on){return `<button class="hb${on?' on':''}" ${attr}><span>${esc(label)}</span><span><i style="width:${max?n/max*100:0}%"></i></span><span>${n}</span></button>`}
-function group(fn){const m=new Map();for(const v of R)for(const k of [].concat(fn(v)))m.set(k,(m.get(k)||0)+1);return [...m].sort((a,b)=>b[1]-a[1])}
+function group(fn){const m=new Map();for(const v of found(R))for(const k of [].concat(fn(v)))m.set(k,(m.get(k)||0)+1);return [...m].sort((a,b)=>b[1]-a[1])}
 // a whole sentence is worth quoting; a menu label is not, the link says enough
 const sent=t=>/[.!…]$/.test((t||'').trim())&&t.trim().split(/\s+/).length>4?t:'';
 const sigs=v=>{const L=Object.keys(SIG).filter(k=>v.research&&v.research[k]).map(k=>[SIG[k],v.research[k]]);return L.length?`<h3>For research use</h3><p>${L.map(([l,x])=>`<span class="sig" title="${esc(sent(x.text))}">${l}</span>`).join(' ')}</p><details><summary class="mute">Where this comes from</summary>${L.map(([l,x])=>`<p><b>${l}:</b> <span class="mute">${esc(sent(x.text))}</span>${safe(x.page)?` <a href="${esc(x.page)}">page</a>`:''}</p>`).join('')}</details>`:''};
@@ -268,7 +284,7 @@ function vendorPane(){
   const w=safe(v.website),x=v.extrusion,n=(verd[v.id]||{}).note||'',L=Object.entries(v.libraries||{});
   const mb=(v.maker_behind||[]).map((m,i)=>{const id=(v.maker_behind_ids||[])[i];return id?`<a href="#v-${esc(id)}" data-go="${esc(id)}">${esc(m)}</a>`:esc(m)}).join(', ');
   const sold=V.filter(o=>(o.maker_behind_ids||[]).includes(v.id)).slice(0,12);
-  return `<h2>${esc(v.name)}</h2>
+  return `${logo(v,1)}<h2>${esc(v.name)}</h2>
 ${v.blurb?`<p class="blurb">${esc(v.blurb)}</p>`:'<p class="mute">No description yet.</p>'}
 <p><span class="tg t-${esc(v.type)}">${esc(TL(v.type))}</span> ${v.b2?`<span class="b2 b2-${esc(v.b2)}">${esc(v.b2==='both'?'B2B + B2C':v.b2)}</span>`:''} ${v.sells?`<span class="mute">sells ${esc({own:'its own products only',resale:'other makers\' products only',both:'its own products and other makers\''}[v.sells])}</span>`:''}</p>
 ${v.audience?`<p>${audTag(v)} <span class="mute">${esc(audNote(v))}</span>${v.audience_basis&&v.audience_basis.by!=='record'&&safe(v.audience_basis.page)?` <a href="${esc(v.audience_basis.page)}">page</a>`:''}</p>`:''}
@@ -289,7 +305,7 @@ ${noteOf(v)?`<h3>Notes</h3><p>${esc(noteOf(v))}</p>`:''}
 <textarea data-n="${esc(v.id)}" placeholder="Your note, kept in this browser" aria-label="Note">${esc(n)}</textarea>`;
 }
 const VB0=[8,14,344,132];
-function geoCounts(){const m={};for(const v of R){const c=v.country||'?';m[c]=(m[c]||0)+1}return m}
+function geoCounts(){const m={};for(const v of found(R)){const c=v.country||'?';m[c]=(m[c]||0)+1}return m}
 function geoPane(){
   const m=geoCounts(),g=Object.entries(m).sort((a,b)=>b[1]-a[1]),max=Math.max(...g.map(x=>x[1]),1);
   const X=l=>l+180,Y=l=>90-l;
@@ -301,8 +317,8 @@ function geoPane(){
   s+='</svg>';
   const name=gsel?((LAND.find(c=>c.c===gsel)||{}).n||gsel):'';
   return `<div class="mapw">${s}<div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">−</button><button data-z="reset" aria-label="Whole world" title="Whole world">⤢</button></div></div>
-<div class="gbar">${gsel?`<b>${esc(name)}</b><span class="mute">${m[gsel]||0} of the filtered vendors</span><button data-cty="${esc(gsel)}" aria-pressed="${F.cty===gsel}">${F.cty===gsel?'Filtering: clear':'Filter to this country'}</button>`:`<span class="mute">Scroll to zoom, drag to move. Click a country to zoom in; a button then offers it as a filter.</span>`}</div>
-<h3>Countries, ${R.length} filtered vendors</h3>${g.slice(0,30).map(([c,n])=>hb(c==='?'?'not known':c,n,max,`data-zc="${esc(c)}"`,gsel===c)).join('')}`;
+<div class="gbar">${gsel?`<b>${esc(name)}</b><span class="mute">${m[gsel]||0} of the ${FIND&&FIND.asked?'vendors found':'filtered vendors'}</span><button data-cty="${esc(gsel)}" aria-pressed="${F.cty===gsel}">${F.cty===gsel?'Filtering: clear':'Filter to this country'}</button>`:`<span class="mute">Scroll to zoom, drag to move. Click a country to zoom in; a button then offers it as a filter.</span>`}</div>
+<h3>Countries, ${found(R).length} ${FIND&&FIND.asked?'vendors found':'filtered vendors'}</h3>${g.slice(0,30).map(([c,n])=>hb(c==='?'?'not known':c,n,max,`data-zc="${esc(c)}"`,gsel===c)).join('')}`;
 }
 function applyVb(){
   const svg=$('#map');if(!svg)return;
@@ -326,6 +342,7 @@ $('#pane').addEventListener('pointerdown',e=>{const svg=e.target.closest('#map')
 addEventListener('pointermove',e=>{if(!pan)return;const svg=$('#map');if(!svg){pan=null;return}const r=svg.getBoundingClientRect(),dx=e.clientX-pan.x,dy=e.clientY-pan.y;if(Math.abs(dx)+Math.abs(dy)>4)pan.moved=true;if(pan.moved)setVb(pan.vb[0]-dx/r.width*pan.vb[2],pan.vb[1]-dy/r.height*pan.vb[3],pan.vb[2])});
 addEventListener('pointerup',()=>{if(!pan)return;const p=pan;pan=null;if(!p.moved){const z=p.t.closest&&p.t.closest('[data-zc]');if(z&&z.dataset.zc)zoomTo(z.dataset.zc)}});
 function numPane(){
+  const R=found(ALLR());
   const roles=group(v=>v.type),b2g=group(v=>v.b2||'none'),cats=group(v=>v.categories),ct=group(v=>v.country||'?'),libs=group(v=>Object.keys(v.libraries||{}));
   const bins=Array(10).fill(0);for(const v of R)bins[Math.min(9,Math.floor(fit(v)/10))]++;
   const bm=Math.max(...bins,1),mx=a=>Math.max(...a.map(x=>x[1]),1);
@@ -340,7 +357,7 @@ function numPane(){
 function right(){
   for(const b of $$('[data-p]'))b.setAttribute('aria-selected',b.dataset.p===pane);
   $('#pane').innerHTML=pane==='vendor'?vendorPane():pane==='geo'?geoPane():numPane();
-  if(pane==='geo')applyVb();
+  if(pane==='geo')applyVb();FIND&&FIND.paint();
 }
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 function tree(){
@@ -378,7 +395,7 @@ const TIP={fit:'Relevance (0-100), the default order. Up to 35 for a well-known 
  brands:'Major robot and actuator brands the vendor resells, from its own site or the brand\'s where-to-buy page.',known:'How well known the website is: its rank among the top million sites (Tranco list).'};
 function filters(){
   const tc={};for(const v of V)if(!v.hidden)tc[v.type]=(tc[v.type]||0)+1;
-  $('#types').innerHTML=`<button data-type="" aria-pressed="${!F.type}" title="Every vendor"><span>All vendors</span><span>${V.filter(v=>!v.hidden).length.toLocaleString('en-US')}</span></button>`+D.meta.types.map(t=>`<button data-type="${esc(t.id)}" aria-pressed="${F.type===t.id}" title="${esc(t.scope)}"><span>${esc(t.label)}</span><span>${tc[t.id]||0}</span></button>`).join('');
+  $('#types').innerHTML=`<button data-type="" aria-pressed="${!F.type}" title="Every vendor"><span>All vendors</span><span>${V.filter(v=>!v.hidden).length.toLocaleString('en-US')}</span></button>`+D.meta.types.map(t=>`<button data-type="${esc(t.id)}" aria-pressed="${F.type===t.id}" title="${esc(t.scope)}"><span>${esc(t.label)}</span><span>${(tc[t.id]||0).toLocaleString('en-US')}</span></button>`).join('');
   for(const b of $$('[data-g]'))b.setAttribute('aria-pressed',b.dataset.g===F.geo);
   const ck=(name,list,val)=>list.map(([k,l,n])=>`<label class="ck"><input type="checkbox" data-f="${name}" value="${esc(k)}" ${val.includes(k)?'checked':''}><span>${esc(l)}</span><span>${n??''}</span></label>`).join('');
   const cnt=(f)=>{const m={};for(const v of V)if(!v.hidden){const k=f(v)||'none';m[k]=(m[k]||0)+1}return m};const ca=cnt(v=>v.audience),c2=cnt(v=>v.b2),cs=cnt(v=>v.sells);
@@ -397,6 +414,27 @@ function badges(){
   const n={brands:F.brands.length,known:F.known.length,type:F.type?1:0,aud:F.aud.length,b2:F.b2.length,sells:F.sells.length,geo:(F.geo?1:0)+(F.cty?1:0),cats:F.cats.length+F.subs.length,libs:F.libs.length,states:F.states.length+(F.minfit?1:0)};
   for(const k in n)$('#b-'+k).textContent=n[k]||'';
 }
+// Filter | Search, picked rows and the compare table (select.js). Filter mode is this page as it was; search hides nothing and puts matches first.
+let unfolded=false;
+function findUI(){if(!FIND)return;const on=FIND.on;$('#slm').innerHTML=FIND.tabs();$('#slbox').innerHTML=on?FIND.pane():'';$('#slbox').hidden=!on;$('#filt').classList.toggle('srch',on);
+ const m=$('#main'),off=m.classList.contains('nofilt');if(on&&off){unfolded=true;m.classList.remove('nofilt')}else if(!on&&unfolded){unfolded=false;m.classList.add('nofilt')}$('#ftog').setAttribute('aria-expanded',!m.classList.contains('nofilt'));FIND.bind($('#filt'))}
+// matches first (a match in the name before one elsewhere while the reader's role sets the order), the rest after them, each in the usual order
+const findFirst=L=>{if(!FIND||!FIND.asked)return L;const k=new Map(L.map(v=>{const x=FIND.rank(v);return[v,byRole()||x===1?x:0]}));return L.sort((a,b)=>k.get(a)-k.get(b))};
+const found=L=>FIND&&FIND.asked?L.filter(v=>FIND.hit(v)):L; // what the charts, the map and the counts are about
+const n0=x=>x.toLocaleString('en-US');
+const txt=(L,f=x=>x)=>(L||[]).map(f).join(', ')||null;
+const HOST={rows:()=>V,id:v=>v.id,name:v=>v.name,sub:v=>[v.country,TL(v.type)].filter(Boolean).join(' · '),skip,noun:['vendor','vendors'],
+ text:v=>[v.name,...(v.aka||[]),v.website||'',v.blurb||'',noteOf(v),...(v.maker_behind||[]),...(v.brands||[]),TL(v.type),...v.categories.map(c=>CAT[c].label),...v.subtypes.map(x=>SUBL[x]||'')].join(' '),
+ hint:'Type a name, a brand or a part. Nothing is hidden: matches light up and come first. Tick what you want to compare.',
+ order:(a,b)=>{const k=window.ROLE?ROLEKEY[ROLE.now]:()=>0;return k(b)-k(a)||fit(b)-fit(a)||a.name.localeCompare(b.name)},
+ img:v=>logo(v,1)||logo(v),first:['fit','parts','big','lib','rank'],good:{fit:1},tips:{fit:TIP.fit,rank:TIP.known,big:TIP.brands},fmt:n0,
+ fields:{fit:['Relevance','of 100',fit],parts:['Kinds of part sold','',v=>v.categories.length||null],big:['Major robot brands resold','',v=>(v.big_brands||[]).length||null],lib:['Records in our libraries','',v=>nlib(v)||null],rank:['Website rank, 1 is the most visited','',v=>v.tranco||null]},
+ facts:[['Type',v=>TL(v.type)],['Country',v=>v.country&&((LAND.find(c=>c.c===v.country)||{}).n||v.country)],['B2B or B2C',v=>v.b2==='both'?'Both':v.b2],['Sells to',v=>(AUD.find(a=>a[0]===v.audience)||[])[1]],['Own products or resale',v=>({own:'Own products only',resale:'Resale only',both:'Own products and resale'}[v.sells])],
+  ['Parts',v=>txt(v.categories,c=>CAT[c].label)],['Brands resold',v=>{const b=[...new Map([...(v.brands||[]),...(v.big_brands||[])].reverse().map(x=>[x.toLowerCase(),x])).values()];return b.length>8?b.slice(0,8).join(', ')+` +${b.length-8}`:txt(b)}],['Maker behind',v=>txt(v.maker_behind)],['For research use',v=>txt(Object.keys(SIG).filter(k=>(v.research||{})[k]),k=>SIG[k])],
+  ['How well known',v=>KNOWN[v.known]],['In our libraries',v=>txt(Object.entries(v.libraries||{}),([k,c])=>`${LIBN[k]||k}: ${c}`)],['State',v=>stOf(v)||null],['Website',v=>host(v.website)||null],['About',v=>v.blurb]],
+ filters:()=>{const a=F0();return Object.keys(a).filter(k=>JSON.stringify(F[k])!==JSON.stringify(a[k])).length},
+ cur:()=>pane==='vendor'&&V.find(v=>v.id===sel)||null,side:()=>innerWidth>1020?$('#right'):null,before:()=>$('#pane'),open:v=>pick(v.id),
+ changed(what){if(what==='mode')findUI();else if(what==='pick')FIND.refill();if(what!=='pick'){shown=PAGE;$('.tw').scrollTop=0}compute();table();if(what!=='pick'||pane!=='vendor')right()}};
 function cmenu(){
   $('#cmenu').innerHTML=ui.cols.map(([k,on],i)=>`<div><input type="checkbox" data-col="${k}" ${on?'checked':''} ${LOCK.includes(k)?'disabled checked':''} aria-label="Show ${esc(COL[k][0])}"><span>${esc(k==='keep'?'Keep star':COL[k][0])}</span><button data-mv="${i},-1" aria-label="Move up" ${i?'':'disabled'}>↑</button><button data-mv="${i},1" aria-label="Move down" ${i<ui.cols.length-1?'':'disabled'}>↓</button></div>`).join('')+'<p>Or drag a header, or right-click it. The table shows the columns that fit; tick one to bring it in.</p>';
   fitCols();
@@ -412,23 +450,26 @@ function drag(h,key,sign){
   });
 }
 function update(f){if(f!==false)filters();badges();compute();table();right()}
-function touch(){shown=PAGE}
+// a filter chosen in the right pane or a row's menu while searching: back to Filter mode, where it applies
+function touch(){shown=PAGE;if(FIND&&FIND.free)FIND.mode('filter');else if(FIND&&FIND.on)findUI()}
 // the right pane starts folded (owner 2026-12-15) and opens with a record or one of its tabs
-const fold=x=>{$('#main').classList.toggle('noside',x);$('#rtog').setAttribute('aria-expanded',!x)};
+const fold=x=>{$('#main').classList.toggle('noside',x);$('#rtog').setAttribute('aria-expanded',!x);FIND&&FIND.paint()};
 function pick(id){sel=id;pane='vendor';fold(false);try{history.replaceState(null,'','#v-'+id)}catch(e){}table();right();if(innerWidth<=1020)$('#right').scrollIntoView({block:'start'})}
 async function save(id,x){
   if(x)verd[id]=x;else delete verd[id];
   try{localStorage.setItem(LS,JSON.stringify(verd))}catch(e){}
   if(db){try{x?await db.doc('verdicts/'+id).set(x):await db.doc('verdicts/'+id).delete()}catch(e){db=null}}
+  if(FIND&&D){FIND.use(HOST);FIND.refill()} // a vendor hidden by hand leaves the search
   update(false);
 }
 const now=()=>new Date().toLocaleString('sv').replace(' ','T');
 const tog=(a,k)=>{const i=a.indexOf(k);i<0?a.push(k):a.splice(i,1)};
 document.addEventListener('click',e=>{
   const t=e.target;let b;
+  if(e.composedPath().some(x=>x.matches&&x.matches('.sl-bar,.sl-d,#slm,#slbox,.sh-p')))return; // the bar, the compare table and the share panel have their own buttons
   if(b=t.closest('[data-k],[data-h],[data-v]')){e.preventDefault();const id=b.dataset.k||b.dataset.h||b.dataset.id,want=b.dataset.k?'evaluate':b.dataset.h?'drop':b.dataset.v,x=verd[id];save(id,x&&x.verdict===want?(x.note?{verdict:'note',note:x.note,at:now()}:null):{verdict:want,note:(x&&x.note)||'',at:now()});return}
   if(b=t.closest('[data-go]')){e.preventDefault();pick(b.dataset.go);return}
-  if(b=t.closest('tr.row')){pick(b.dataset.id);return}
+  if(b=t.closest('tr.row')){if(FIND&&!t.closest('a')&&FIND.shift(V.find(v=>v.id===b.dataset.id),e))return;pick(b.dataset.id);return}
   if(b=t.closest('#cbtn')){const m=$('#cmenu');m.hidden=!m.hidden;b.setAttribute('aria-expanded',!m.hidden);if(!m.hidden)cmenu();return}
   if(b=t.closest('[data-mv]')){const[i,d]=b.dataset.mv.split(',').map(Number);const c=ui.cols.splice(i,1)[0];ui.cols.splice(i+d,0,c);saveUi();cmenu();table();return}
   if(!t.closest('#cmenu')&&!$('#cmenu').hidden){$('#cmenu').hidden=true;$('#cbtn').setAttribute('aria-expanded',false)}
@@ -506,14 +547,19 @@ $('#ftog').addEventListener('click',e=>{const off=$('#main').classList.toggle('n
 fetch('data/vendors.json').then(r=>r.json()).then(d=>{
   D=d;V=d.vendors;
   for(const v of V)for(const x of v.subtypes)SUBN[x]=(SUBN[x]||0)+1;
-  for(const c of d.categories.categories){CAT[c.id]=c;c.short=c.label.replace(/ and .*| \(.*|Robot-joint |Cooling | aluminium.*/g,'')}
+  for(const c of d.categories.categories){CAT[c.id]=c;for(const x of c.subtypes||[])SUBL[c.id+':'+x.id]=x.label;c.short=c.label.replace(/ and .*| \(.*|Robot-joint |Cooling | aluminium.*/g,'')}
   for(const c of d.categories.categories){const m=V.filter(v=>v.categories.includes(c.id));if(m.length&&m.filter(v=>v.research_score!=null).length>=.95*m.length)ROBOT.add(c.id)}
   $('#cty').innerHTML='<option value="">Any country</option>'+Object.keys(d.meta.by_country).sort().map(c=>`<option value="${esc(c)}">${esc(c==='?'?'not known':c)} (${d.meta.by_country[c]})</option>`).join('');
   $('#libnav').innerHTML=Object.entries(d.meta.library_urls).map(([k,u])=>`<a href="${esc(u)}" title="Opens the ${esc(LIBN[k])} library">${esc(LIBN[k])} ↗</a>`).join('');
   $('#stamp').textContent='built '+d.meta.built;
   const h=location.hash.slice(1);if(h.startsWith('v-')&&V.some(v=>v.id===h.slice(2))){sel=h.slice(2);pane='vendor';fold(false)}
   if(innerWidth<=1020){$('#main').classList.add('nofilt');$('#ftog').setAttribute('aria-expanded',false)}
+  if(FIND){FIND.use(HOST);findUI()}
   update();
+  if(window.SHARE){SHARE.use({get built(){return D.meta.built||''},
+    get(){const a=F0(),o={...SHARE.role.put(),...(FIND?FIND.put():{})},f={};for(const k in a)if(JSON.stringify(F[k])!==JSON.stringify(a[k]))f[k]=F[k];if(Object.keys(f).length)o.f=f;if(sort.k!=='role')o.s=[sort.k,sort.d];if(sel)o.i=sel;if(pane!=='num')o.p=pane;if(!$('#main').classList.contains('noside'))o.u=1;return o},
+    set(o){SHARE.role.get(o);const a=F0(),f=o.f||{};for(const k in a){const x=f[k];if(Array.isArray(a[k]))a[k]=SHARE.list(x);else if(typeof a[k]==='number')a[k]=SHARE.num(x)??a[k];else a[k]=SHARE.str(x)}if(!SHARE.has(GEO,a.geo))a.geo='';a.cats=a.cats.filter(c=>SHARE.has(CAT,c));a.subs=a.subs.filter(c=>SHARE.has(SUBN,c));if(a.type&&!D.meta.types.some(t=>t.id===a.type))a.type='';F=a;if(FIND){FIND.take(o);findUI()}
+      sort=Array.isArray(o.s)&&SHARE.has(COL,o.s[0])?{k:o.s[0],d:o.s[1]===1?1:-1}:{k:'role',d:-1};shown=PAGE;sel=V.some(v=>v.id===o.i)?o.i:'';pane=o.p&&document.querySelector(`.tabs [data-p="${CSS.escape(SHARE.str(o.p))}"]`)&&(o.p!=='vendor'||sel)?o.p:'num';fold(!(o.u||sel));update()}});SHARE.go()}
 }).catch(e=>{$('#pane').textContent='Could not load data/vendors.json: '+e.message});
 
 fetch('data/countries.json').then(r=>r.json()).then(l=>{LAND=l.countries;if(D&&pane==='geo')right()}).catch(()=>{});

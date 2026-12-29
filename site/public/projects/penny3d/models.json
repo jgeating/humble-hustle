@@ -1,0 +1,174 @@
+{
+ "models": [
+  {
+   "id": "v4",
+   "title": "v4",
+   "versions": [
+    {
+     "v": 4,
+     "file": "penny-v4.cvz",
+     "studies": {
+      "record": "penny-v4.record.cvs"
+     },
+     "modes": [
+      {
+       "id": "overview",
+       "n": "Overview",
+       "icon": "overview",
+       "file": "overview.json",
+       "tip": "What Penny is, in a few numbers"
+      },
+      {
+       "id": "morphology",
+       "n": "Shape"
+      },
+      {
+       "id": "playback",
+       "n": "How it moves"
+      },
+      {
+       "id": "corner",
+       "n": "One corner",
+       "icon": "make",
+       "file": "corner.json",
+       "area": "corner",
+       "tip": "The wheel module, four times over"
+      },
+      {
+       "id": "power",
+       "n": "Battery and boards",
+       "icon": "chip",
+       "file": "power.json",
+       "area": "power",
+       "tip": "What feeds and steers it"
+      }
+     ],
+     "start": "overview",
+     "areas": [
+      {
+       "id": "corner",
+       "n": "One wheel module",
+       "parts": [
+        "Front Right/*"
+       ],
+       "from": [
+        1,
+        -0.9,
+        0.35
+       ]
+      },
+      {
+       "id": "wheels",
+       "n": "All four wheel modules",
+       "parts": [
+        "Front Right/*",
+        "Front Left/*",
+        "Rear Right/*",
+        "Rear Left/*"
+       ]
+      },
+      {
+       "id": "frame",
+       "n": "Frame and bumpers",
+       "parts": [
+        "Machined 6061-T6 Truss Chassis/*",
+        "Corner Bumpers/*"
+       ]
+      },
+      {
+       "id": "power",
+       "n": "Battery and boards",
+       "parts": [
+        "12S Battery & Power Distribution/*",
+        "Control Board & Electronics/*"
+       ]
+      }
+     ],
+     "whole": "All of Penny",
+     "morphology": {
+      "say": "Low enough to step onto, and as wide as it is long.",
+      "facts": [
+       [
+        "Size",
+        "625",
+        "mm square"
+       ],
+       [
+        "Deck",
+        "177",
+        "mm high"
+       ],
+       [
+        "Weight",
+        "33",
+        "kg, estimated"
+       ],
+       [
+        "Wheels",
+        "4",
+        ""
+       ]
+      ],
+      "sizes": [
+       {
+        "a": [
+         -312,
+         -350,
+         0
+        ],
+        "b": [
+         312,
+         -350,
+         0
+        ],
+        "t": "625 mm"
+       },
+       {
+        "a": [
+         360,
+         -225,
+         0
+        ],
+        "b": [
+         360,
+         225,
+         0
+        ],
+        "t": "450 mm between wheels"
+       }
+      ],
+      "beside": [
+       {
+        "n": "Person, 1.75 m",
+        "kind": "person",
+        "height": 1750,
+        "at": [
+         -150,
+         750,
+         0
+        ],
+        "top": 1800
+       }
+      ],
+      "look": [
+       0.8,
+       -1.2,
+       0.6
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "twisted-belt",
+   "title": "Twisted belt",
+   "versions": [
+    {
+     "v": 1,
+     "file": "twisted-belt.cvz",
+     "note": "The wheel housing of a design that worked on the bench and was dropped. The belts are not in this model."
+    }
+   ]
+  }
+ ]
+}

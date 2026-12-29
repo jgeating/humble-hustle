@@ -55,7 +55,7 @@ Rules: every number cites a source and access date (`field_src`); copy the suppl
 Imperial-only pages: convert, show the conversion in `notes`, flag `converted_units`. Prices: quantity 1 at the
 smallest stock length, normalised per metre in `price_usd_m`, with the listed price and currency kept in
 `price_orig` / `price_currency_orig` and `price_unit` (`per_m`, `per_piece_<L>mm`). FX: CNY ÷ 7.2, EUR × 1.08,
-GBP × 1.27, JPY ÷ 150, INR ÷ 84 unless the drop says otherwise.
+GBP × 1.27, JPY ÷ 150, INR ÷ 84, TRY ÷ 51.5 (2026-12-24) unless the drop says otherwise.
 
 ## Envelope convention (library agent, 2026-12-15, from the spot check)
 

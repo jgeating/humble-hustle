@@ -1,0 +1,1561 @@
+{
+ "note": "Numbers on file compared with the maker's own page, manual or catalogue on 2026-12-24. Every difference listed under flags is corrected in the drop claude_n_zz-actuators-checked_20261224.json unless that drop says otherwise.",
+ "flags": {
+  "robotis_dynamixel_y_ym070_210_a099_rh": [
+   "spotcheck:differs:speed_rated_rpm",
+   "spotcheck:differs:speed_noload_rpm"
+  ],
+  "robotis_dynamixel_y_ym080_230_a051_rh": [
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "robotis_dynamixel_y_ym080_230_a099_rh": [
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "robotis_dynamixel_mx_28": [
+   "spotcheck:differs:mass_g"
+  ],
+  "robotis_dynamixel_mx_64": [
+   "spotcheck:differs:mass_g"
+  ],
+  "robotis_dynamixel_pm54_040_s250_r": [
+   "spotcheck:differs:height_mm",
+   "spotcheck:differs:L_mm"
+  ],
+  "robotis_dynamixel_xd540_t150_t": [
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:speed_noload_rpm"
+  ],
+  "robotis_dynamixel_m54_40_s250_ra": [
+   "spotcheck:differs:backlash_arcmin"
+  ],
+  "robotis_dynamixel_m54_60_s250_ra": [
+   "spotcheck:differs:backlash_arcmin"
+  ],
+  "robotis_dynamixel_mxat_2_0_8at_2_0": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:T_stall_Nm",
+   "spotcheck:differs:speed_noload_rpm"
+  ],
+  "harmonic_drive_llc_fla_11a_08hp_24_v": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_llc_fla_14a_08hp_24_v": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_llc_fla_17a_09hp_24_v": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_llc_fla_20a_09hp_24_v": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_fla_11a_08_hp": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_fla_14a_08_hp": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_fla_17a_09_hp": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_fla_20a_09_hp": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_llc_rsf_8b_30": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_llc_rsf_8b_50": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_llc_rsf_8b_100": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_systems_rsf_14b_30": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_systems_rsf_14b_50": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_systems_rsf_14b_100": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_fha_8c_30_d200": [
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_8c_30_d200_e": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_8c_30_mze_y": [
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_8c_30_mze_ey": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_8c_50_d200": [
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_8c_50_d200_e": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_8c_50_mze_y": [
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_8c_50_mze_ey": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_11c_30_d200": [
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_11c_30_d200_e": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_11c_30_mze_y": [
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_11c_30_mze_ey": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_8c_100_d200": [
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_8c_100_d200_e": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_8c_100_mze_y": [
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_8c_100_mze_ey": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_11c_50_d200": [
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_11c_50_d200_e": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_11c_50_mze_y": [
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_11c_50_mze_ey": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_14c_30_d200": [
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_14c_30_d200_e": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_14c_30_mze_y": [
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_14c_30_mze_ey": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_lynxdrive_14d_30": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_14b_30": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_fha_11c_100_d200": [
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_11c_100_d200_e": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_11c_100_mze_y": [
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_11c_100_mze_ey": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_lynxdrive_17d_30": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_17b_30": [
+   "spotcheck:differs:OD_mm",
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_fha_14c_50_d200": [
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_14c_50_d200_e": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_14c_50_mze_y": [
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_14c_50_mze_ey": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_canisdrive_14a_50": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_14d_50": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_20d_30": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_20b_30": [
+   "spotcheck:differs:OD_mm",
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_fha_14c_100_d200": [
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_14c_100_d200_e": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_fha_14c_100_mze_y": [
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "harmonic_drive_se_fha_14c_100_mze_ey": [
+   "spotcheck:differs:L_mH"
+  ],
+  "harmonic_drive_se_canisdrive_14a_80": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_14d_80": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_14a_100": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_14d_100": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_17a_50": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_17d_50": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_25d_30": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_25b_30": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_canisdrive_17a_80": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_17d_80": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_17a_100": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_canisdrive_17a_120": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_17d_100": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_17d_120": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_20a_50": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_20d_50": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_20a_80": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_20d_80": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_32d_30": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_20a_100": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_20d_100": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_20a_120": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_20d_120": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_20a_160": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_20d_160": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_25a_50": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_25d_50": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_25a_80": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_25d_80": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_25a_100": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_25d_100": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_25a_120": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_25d_120": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_canisdrive_25a_160": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "harmonic_drive_se_lynxdrive_25d_160": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_32d_50": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_32d_80": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_32d_100": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_32d_120": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_32d_160": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_40d_50": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_40d_80": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_40d_100": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_40d_120": [
+   "spotcheck:differs:gear"
+  ],
+  "harmonic_drive_se_lynxdrive_40d_160": [
+   "spotcheck:differs:gear"
+  ],
+  "cubemars_ak60_6_v3_0_kv80": [
+   "spotcheck:differs:I_peak_A"
+  ],
+  "cubemars_ak10_9_v2_0_kv60": [
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:Kv_rpm_per_V",
+   "spotcheck:differs:noise_dB",
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH"
+  ],
+  "cubemars_ake90_8_kv35": [
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:speed_max_rpm"
+  ],
+  "maxon_hej_50_48_30": [
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:mass_g"
+  ],
+  "maxon_hej_90_48_140": [
+   "spotcheck:differs:T_peak_duration_s"
+  ],
+  "robstride_00": [
+   "spotcheck:differs:voltage_min_V"
+  ],
+  "robstride_01": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:R_ohm"
+  ],
+  "robstride_02": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:R_ohm"
+  ],
+  "robstride_rs02_ip67": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:voltage_min_V"
+  ],
+  "robstride_03": [
+   "spotcheck:differs:mass_g"
+  ],
+  "robstride_04": [
+   "spotcheck:differs:mass_g"
+  ],
+  "robstride_05": [
+   "spotcheck:differs:mass_g"
+  ],
+  "robstride_06": [
+   "spotcheck:differs:mass_g"
+  ],
+  "damiao_dm_j3507_2ec_48_v": [
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:power_rated_W",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_j4310_2ec_v11": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_dm_j4310_2ec_v1_1_48_v": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_dm_j4310_2ec_v1_2": [
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:power_rated_W",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_j4310p_2ec": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_dm_j4310p_2ec_48_v": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_dm_j4340_2ec_v1_1": [
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:power_rated_W",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_j4340p_2ec": [
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:power_rated_W",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_dm_j4340p_2ec_48_v": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:power_rated_W",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_dm_j4340p_2ec_v1_1": [
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:R_ohm",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:power_rated_W",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_j6006_2ec": [
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_j6248p_2ec": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_j8009_2ec": [
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:L_mH",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_j8009p_2ec": [
+   "spotcheck:differs:mass_g",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_dm_j8009p_2ec_v1_1": [
+   "spotcheck:differs:mass_g"
+  ],
+  "damiao_j10010_2ec": [
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:I_peak_A",
+   "spotcheck:differs:speed_max_rpm",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_j10010l_2ec": [
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:speed_rated_rpm",
+   "spotcheck:differs:speed_max_rpm",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:mass_g"
+  ],
+  "damiao_jh20_101_2ec": [
+   "spotcheck:differs:I_rated_A"
+  ],
+  "eyou_rp40c": [
+   "spotcheck:differs:mass_g"
+  ],
+  "myactuator_rmd_x4_p36_36_c": [
+   "spotcheck:differs:T_peak_Nm"
+  ],
+  "myactuator_rmd_x6_p20_60": [
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:mass_g"
+  ],
+  "myactuator_mt_rh_73_80_24": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_rh_80_100_48": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_rh_90_100_48": [
+   "spotcheck:differs:OD_mm",
+   "spotcheck:differs:bore_mm"
+  ],
+  "myactuator_mt_rh_85_100_24": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_mt_rh_105_100_48": [
+   "spotcheck:differs:OD_mm"
+  ],
+  "myactuator_rmd_x8_p20_150_e_03": [
+   "spotcheck:differs:I_peak_A"
+  ],
+  "encos_ec_a5016_p2_17h_a": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a5016_p2_17h_b": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a5020_p2_17h": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a5020_p2_17h_a": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a5020_p2_17h_b": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a5025_p2_17h_a": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a5025_p2_17h_b": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a7216_p2_22h_a": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a7216_p2_22h_b": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a7220_p2_22h": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a7220_p2_22h_a": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a7220_p2_22h_b": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a7225_p2_22h_a": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a7225_p2_22h_b": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a2806_p2_36": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a4310_p2_36": [
+   "spotcheck:differs:voltage_V",
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:speed_max_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a4315_p2_36": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:T_peak_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a6408_p2_25": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a6416_p2_25": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a8112_p1_18": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a8116_p1_18": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a10020_p1_12": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a13715_p1_12_67": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a13720_p1_11_4": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a4310_p2_36h_hollow": [
+   "spotcheck:differs:voltage_V",
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:speed_max_rpm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a6408_p2_16h": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a6408_p2_30_25h": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a6416_p2_30_25h_hollow": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a8112_p1_18h_hollow": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a8116_p1_18h_hollow": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a10020_p2_24": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a3814_h14_107": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a5013_h17_100": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "encos_ec_a6013_h20_100": [
+   "spotcheck:differs:T_rated_Nm",
+   "spotcheck:differs:I_rated_A",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "robotis_dynamixel_y_ym070_210_a051_rh": [
+   "spotcheck:differs:speed_noload_rpm",
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "robotis_ym070_210_r051_rh": [
+   "spotcheck:differs:speed_rated_rpm"
+  ],
+  "damiao_j3507_2ec": [
+   "spotcheck:differs:power_rated_W"
+  ],
+  "damiao_j4340_2ec": [
+   "spotcheck:differs:power_rated_W",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_dm_j4340_2ec_48_v": [
+   "spotcheck:differs:power_rated_W",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_j8006_2ec_v11": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_j10422p_2ec": [
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_j6216l_2ec": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_j6216p_2ec": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_dm_s3519_1ec": [
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_dm_s2325_1ec": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_dm_jh11_51_2ec": [
+   "spotcheck:differs:power_rated_W",
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_jh11_101_2ec": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_jh14_51_2ec": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_jh14_101_2ec": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:R_basis"
+  ],
+  "damiao_dm_jh17_51_2ec": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V"
+  ],
+  "damiao_jh17_101_2ec": [
+   "spotcheck:differs:voltage_min_V",
+   "spotcheck:differs:voltage_max_V",
+   "spotcheck:differs:R_basis"
+  ],
+  "eyou_rhu14l_52_100_1_no_brake": [
+   "spotcheck:differs:L_mm"
+  ]
+ },
+ "checked": [
+  "robotis_dynamixel_y_ym070_210_a051_rh",
+  "robotis_dynamixel_y_ym070_210_a099_rh",
+  "robotis_ym070_210_r051_rh",
+  "robotis_ym070_210_r099_rh",
+  "robotis_dynamixel_y_ym080_230_a051_rh",
+  "robotis_dynamixel_y_ym080_230_a099_rh",
+  "robotis_ym080_230_r051_rh",
+  "robotis_ym080_230_r099_rh",
+  "robotis_dynamixel_xc330_m181_t",
+  "robotis_dynamixel_xc330_m288_t",
+  "robotis_dynamixel_xc330_t181_t",
+  "robotis_dynamixel_xc330_t288_t",
+  "robotis_dynamixel_xc430_t150bb_t",
+  "robotis_dynamixel_xc430_t240bb_t",
+  "robotis_dynamixel_xc430_w150_t",
+  "robotis_dynamixel_xc430_w240_t",
+  "robotis_dynamixel_xd430_t210_r",
+  "robotis_dynamixel_xd430_t350_r",
+  "robotis_dynamixel_xd540_t150_r",
+  "robotis_dynamixel_xd540_t270_r",
+  "robotis_dynamixel_xh430_v210_r",
+  "robotis_dynamixel_xh430_v350_r",
+  "robotis_dynamixel_xh430_w210_r",
+  "robotis_dynamixel_xh430_w210_t",
+  "robotis_dynamixel_xh430_w350_r",
+  "robotis_dynamixel_xh430_w350_t",
+  "robotis_dynamixel_xh540_v150_r",
+  "robotis_dynamixel_xh540_v270_r",
+  "robotis_dynamixel_xh540_w150_r",
+  "robotis_dynamixel_xh540_w150_t",
+  "robotis_dynamixel_xh540_w270_r",
+  "robotis_dynamixel_xh540_w270_t",
+  "robotis_dynamixel_xl_320",
+  "robotis_dynamixel_xl330_m077_t",
+  "robotis_dynamixel_xl330_m288_t",
+  "robotis_dynamixel_xl430_w250_t",
+  "robotis_dynamixel_xm335_t323_t",
+  "robotis_dynamixel_xm430_w210_r",
+  "robotis_dynamixel_xm430_w210_t",
+  "robotis_dynamixel_xm430_w350_r",
+  "robotis_dynamixel_xm430_w350_t",
+  "robotis_dynamixel_xm540_w150_r",
+  "robotis_dynamixel_xm540_w150_t",
+  "robotis_dynamixel_xm540_w270_r",
+  "robotis_dynamixel_xm540_w270_t",
+  "robotis_dynamixel_xw430_t200_r",
+  "robotis_dynamixel_xw430_t333_r",
+  "robotis_dynamixel_xw540_t140_r",
+  "robotis_dynamixel_xw540_t260_r",
+  "robotis_dynamixel_ax_12a",
+  "robotis_dynamixel_ax_12w",
+  "robotis_dynamixel_rx_64",
+  "robotis_dynamixel_ax_18a",
+  "robotis_dynamixel_mx_28at_2_0",
+  "robotis_dynamixel_mx_64at_2_0",
+  "robotis_dynamixel_mx_106t_2_0",
+  "robotis_dynamixel_mx_12w",
+  "robotis_dynamixel_mx_28ar",
+  "robotis_dynamixel_mx_28r",
+  "robotis_dynamixel_mx_28t",
+  "robotis_dynamixel_mx_64ar",
+  "robotis_dynamixel_mx_64r",
+  "robotis_dynamixel_mx_64t",
+  "robotis_dynamixel_mx_106r",
+  "robotis_dynamixel_m42_10_s260_r",
+  "robotis_dynamixel_h42_20_s300_r",
+  "robotis_dynamixel_m54_40_s250_r",
+  "robotis_dynamixel_m54_60_s250_r",
+  "robotis_dynamixel_h54_100_s500_r",
+  "robotis_dynamixel_h54_200_s500_r",
+  "robotis_dynamixel_l42_10_s300_r",
+  "robotis_dynamixel_l54_30_s400_r",
+  "robotis_dynamixel_l54_30_s500_r",
+  "robotis_dynamixel_l54_50_s290_r",
+  "robotis_dynamixel_l54_50_s500_r",
+  "robotis_dynamixel_mx_28",
+  "robotis_dynamixel_mx_64",
+  "robotis_dynamixel_ym070_210_a051_rh",
+  "robotis_dynamixel_ym070_210_a099_rh",
+  "robotis_dynamixel_ym080_230_a051_rh",
+  "robotis_dynamixel_ym080_230_a099_rh",
+  "robotis_dynamixel_ym070_210_r051_rh",
+  "robotis_dynamixel_ym070_210_r099_rh",
+  "robotis_dynamixel_ym080_230_r051_rh",
+  "robotis_dynamixel_ym080_230_r099_rh",
+  "robotis_dynamixel_2xc430_w250_t",
+  "robotis_dynamixel_2xl430_w250_t",
+  "robotis_ph54_200_s500_r",
+  "robotis_ph54_100_s500_r",
+  "robotis_ph42_020_s300_r",
+  "robotis_pm54_060_s250_r",
+  "robotis_pm42_010_s260_r",
+  "robotis_dynamixel_pm54_040_s250_r",
+  "robotis_dynamixel_xd430_t210_t",
+  "robotis_dynamixel_xd430_t350_t",
+  "robotis_dynamixel_xd540_t270_t",
+  "robotis_dynamixel_xd540_t150_t",
+  "robotis_dynamixel_xw540_h260_r",
+  "robotis_dynamixel_h42_20_s300_ra",
+  "robotis_dynamixel_h54_100_s500_ra",
+  "robotis_dynamixel_h54_200_s500_ra",
+  "robotis_dynamixel_m42_10_s260_ra",
+  "robotis_dynamixel_m54_40_s250_ra",
+  "robotis_dynamixel_m54_60_s250_ra",
+  "robotis_dynamixel_mx_106",
+  "robotis_dynamixel_rx_24f",
+  "robotis_dynamixel_rx_28",
+  "robotis_dynamixel_ex_106",
+  "robotis_dynamixel_q_qc050_110_r025_re",
+  "robotis_dynamixel_q_qc060_200_r020_re",
+  "robotis_dynamixel_q_qc080_240_r020_re",
+  "robotis_dynamixel_q_qc100_430_r020_re",
+  "robotis_dynamixel_q_qp085_350_r020_re",
+  "unitree_go_m8010_6",
+  "unitree_ys_342026_j288",
+  "unitree_ys_342026_s288",
+  "unitree_im6014_n6014b_12_6",
+  "harmonic_drive_llc_fla_11a_08hp_24_v",
+  "harmonic_drive_llc_fla_14a_08hp_24_v",
+  "harmonic_drive_llc_fla_17a_09hp_24_v",
+  "harmonic_drive_llc_fla_20a_09hp_24_v",
+  "harmonic_fla_11a_08_hp",
+  "harmonic_fla_14a_08_hp",
+  "harmonic_fla_17a_09_hp",
+  "harmonic_fla_20a_09_hp",
+  "harmonic_drive_llc_fla_11a_50fb_24_v",
+  "harmonic_drive_llc_fla_14a_50fb_24_v",
+  "harmonic_drive_llc_fla_17a_50fb_24_v",
+  "harmonic_drive_llc_fla_20a_50fb_24_v",
+  "harmonic_fla_11a_50_fb",
+  "harmonic_fla_14a_50_fb",
+  "harmonic_fla_17a_50_fb",
+  "harmonic_fla_20a_50_fb",
+  "harmonicdrive_fha_8c_50_24v",
+  "harmonicdrive_fha_14c_50_24v",
+  "harmonicdrive_fha_14c_100_24v",
+  "harmonic_drive_llc_rsf_8b_30",
+  "harmonic_drive_llc_rsf_8b_50",
+  "harmonic_drive_llc_rsf_8b_100",
+  "harmonic_rsf_11b_30",
+  "harmonic_rsf_11b_50",
+  "harmonic_rsf_11b_100",
+  "harmonic_drive_systems_rsf_14b_30",
+  "harmonic_drive_systems_rsf_14b_50",
+  "harmonic_drive_systems_rsf_14b_100",
+  "harmonic_drive_se_pma_5a_50",
+  "harmonic_drive_se_pma_5a_100",
+  "harmonic_drive_se_bda_32a_hpg_21",
+  "harmonic_drive_se_bda_32a_hpg_33",
+  "harmonic_drive_se_fha_8c_30_d200",
+  "harmonic_drive_se_fha_8c_30_d200_e",
+  "harmonic_drive_se_fha_8c_30_mze_y",
+  "harmonic_drive_se_fha_8c_30_mze_ey",
+  "harmonic_drive_se_fha_8c_50_d200",
+  "harmonic_drive_se_fha_8c_50_d200_e",
+  "harmonic_drive_se_fha_8c_50_mze_y",
+  "harmonic_drive_se_fha_8c_50_mze_ey",
+  "harmonic_drive_se_fha_11c_30_d200",
+  "harmonic_drive_se_fha_11c_30_d200_e",
+  "harmonic_drive_se_fha_11c_30_mze_y",
+  "harmonic_drive_se_fha_11c_30_mze_ey",
+  "harmonic_drive_se_fha_8c_100_d200",
+  "harmonic_drive_se_fha_8c_100_d200_e",
+  "harmonic_drive_se_fha_8c_100_mze_y",
+  "harmonic_drive_se_fha_8c_100_mze_ey",
+  "harmonic_drive_se_fha_11c_50_d200",
+  "harmonic_drive_se_fha_11c_50_d200_e",
+  "harmonic_drive_se_fha_11c_50_mze_y",
+  "harmonic_drive_se_fha_11c_50_mze_ey",
+  "harmonic_drive_se_fha_14c_30_d200",
+  "harmonic_drive_se_fha_14c_30_d200_e",
+  "harmonic_drive_se_fha_14c_30_mze_y",
+  "harmonic_drive_se_fha_14c_30_mze_ey",
+  "harmonic_drive_se_lynxdrive_14d_30",
+  "harmonic_drive_se_canisdrive_14b_30",
+  "harmonic_drive_se_fha_11c_100_d200",
+  "harmonic_drive_se_fha_11c_100_d200_e",
+  "harmonic_drive_se_fha_11c_100_mze_y",
+  "harmonic_drive_se_fha_11c_100_mze_ey",
+  "harmonic_drive_se_lynxdrive_17d_30",
+  "harmonic_drive_se_canisdrive_17b_30",
+  "harmonic_drive_se_fha_14c_50_d200",
+  "harmonic_drive_se_fha_14c_50_d200_e",
+  "harmonic_drive_se_fha_14c_50_mze_y",
+  "harmonic_drive_se_fha_14c_50_mze_ey",
+  "harmonic_drive_se_canisdrive_14a_50",
+  "harmonic_drive_se_lynxdrive_14d_50",
+  "harmonic_drive_se_lynxdrive_20d_30",
+  "harmonic_drive_se_canisdrive_20b_30",
+  "harmonic_drive_se_fha_14c_100_d200",
+  "harmonic_drive_se_fha_14c_100_d200_e",
+  "harmonic_drive_se_fha_14c_100_mze_y",
+  "harmonic_drive_se_fha_14c_100_mze_ey",
+  "harmonic_drive_se_canisdrive_14a_80",
+  "harmonic_drive_se_lynxdrive_14d_80",
+  "harmonic_drive_se_canisdrive_14a_100",
+  "harmonic_drive_se_lynxdrive_14d_100",
+  "harmonic_drive_se_canisdrive_17a_50",
+  "harmonic_drive_se_lynxdrive_17d_50",
+  "harmonic_drive_se_lynxdrive_25d_30",
+  "harmonic_drive_se_canisdrive_25b_30",
+  "harmonic_drive_se_canisdrive_17a_80",
+  "harmonic_drive_se_lynxdrive_17d_80",
+  "harmonic_drive_se_canisdrive_17a_100",
+  "harmonic_drive_se_canisdrive_17a_120",
+  "harmonic_drive_se_lynxdrive_17d_100",
+  "harmonic_drive_se_lynxdrive_17d_120",
+  "harmonic_drive_se_canisdrive_20a_50",
+  "harmonic_drive_se_lynxdrive_20d_50",
+  "harmonic_drive_se_canisdrive_20a_80",
+  "harmonic_drive_se_lynxdrive_20d_80",
+  "harmonic_drive_se_lynxdrive_32d_30",
+  "harmonic_drive_se_canisdrive_20a_100",
+  "harmonic_drive_se_lynxdrive_20d_100",
+  "harmonic_drive_se_canisdrive_20a_120",
+  "harmonic_drive_se_lynxdrive_20d_120",
+  "harmonic_drive_se_canisdrive_20a_160",
+  "harmonic_drive_se_lynxdrive_20d_160",
+  "harmonic_drive_se_canisdrive_25a_50",
+  "harmonic_drive_se_lynxdrive_25d_50",
+  "harmonic_drive_se_canisdrive_25a_80",
+  "harmonic_drive_se_lynxdrive_25d_80",
+  "harmonic_drive_se_canisdrive_25a_100",
+  "harmonic_drive_se_lynxdrive_25d_100",
+  "harmonic_drive_se_canisdrive_25a_120",
+  "harmonic_drive_se_lynxdrive_25d_120",
+  "harmonic_drive_se_canisdrive_25a_160",
+  "harmonic_drive_se_lynxdrive_25d_160",
+  "harmonic_drive_se_lynxdrive_32d_50",
+  "harmonic_drive_se_canisdrive_32a_50",
+  "harmonic_drive_se_canisdrive_32a_80",
+  "harmonic_drive_se_lynxdrive_32d_80",
+  "harmonic_drive_se_canisdrive_32a_100",
+  "harmonic_drive_se_lynxdrive_32d_100",
+  "harmonic_drive_se_canisdrive_32a_120",
+  "harmonic_drive_se_lynxdrive_32d_120",
+  "harmonic_drive_se_canisdrive_32a_160",
+  "harmonic_drive_se_lynxdrive_32d_160",
+  "harmonic_drive_se_canisdrive_40a_50",
+  "harmonic_drive_se_lynxdrive_40d_50",
+  "harmonic_drive_se_canisdrive_40a_80",
+  "harmonic_drive_se_lynxdrive_40d_80",
+  "harmonic_drive_se_canisdrive_50a_50",
+  "harmonic_drive_se_canisdrive_40a_100",
+  "harmonic_drive_se_lynxdrive_40d_100",
+  "harmonic_drive_se_canisdrive_40a_120",
+  "harmonic_drive_se_lynxdrive_40d_120",
+  "harmonic_drive_se_canisdrive_40a_160",
+  "harmonic_drive_se_lynxdrive_40d_160",
+  "harmonic_drive_se_canisdrive_50a_80",
+  "harmonic_drive_se_canisdrive_50a_100",
+  "harmonic_drive_se_canisdrive_58a_50",
+  "harmonic_drive_se_canisdrive_50a_120",
+  "harmonic_drive_se_canisdrive_50a_160",
+  "harmonic_drive_se_canisdrive_58a_80",
+  "harmonic_drive_se_canisdrive_58a_100",
+  "harmonic_drive_se_canisdrive_58a_120",
+  "harmonic_drive_se_canisdrive_58a_160",
+  "cubemars_ak40_10_kv170",
+  "cubemars_ak40_10_v3_0_kv170",
+  "cubemars_ake40_6_kv90",
+  "cubemars_ak45_10_kv75",
+  "cubemars_ak45_10_v3_0_kv75",
+  "cubemars_ake50_8_kv110",
+  "cubemars_ak60_6_v3_0_kv80",
+  "cubemars_aka60_6_kv80",
+  "cubemars_ak60_6_v1_1_kv140",
+  "cubemars_ak80_6_kv100",
+  "cubemars_ake60_8_kv80",
+  "cubemars_ak80_9_v3_0_kv100",
+  "cubemars_ak45_36_v3_0_kv80",
+  "cubemars_ak45_36_kv80",
+  "cubemars_ak70_10_kv100",
+  "cubemars_ak80_8_kv60",
+  "cubemars_ak70_9_v3_0_kv60",
+  "cubemars_ake80_8_kv30",
+  "cubemars_ak10_9_v2_0_kv60",
+  "cubemars_ak10_9_v3_0_kv60",
+  "cubemars_aka10_9_kv60",
+  "cubemars_ak60_39_v3_0_kv80",
+  "cubemars_akh70_16_v1_0_kv41",
+  "cubemars_ak80_64_kv80",
+  "cubemars_ake90_8_kv35",
+  "cubemars_akh70_48_v1_0_kv41",
+  "maxon_hej_50_48_30",
+  "maxon_hej_70_48_60",
+  "maxon_hej_90_48_140",
+  "wittenstein_sagm090_48_v",
+  "wittenstein_sagm090_560_v",
+  "wittenstein_sagm110_48_v",
+  "wittenstein_sagm110_560_v",
+  "robstride_00",
+  "robstride_01",
+  "robstride_02",
+  "robstride_rs02_ip67",
+  "robstride_03",
+  "robstride_04",
+  "robstride_05",
+  "robstride_06",
+  "robstride_rs10p",
+  "robstride_edulite05",
+  "hiwin_dra20050_ubd",
+  "hiwin_dra20050_ube",
+  "hiwin_dra20050_und",
+  "hiwin_dra20050_une",
+  "hiwin_dra20080_ubd",
+  "hiwin_dra20080_ube",
+  "hiwin_dra20080_und",
+  "hiwin_dra20080_une",
+  "hiwin_dra20100_ubd",
+  "hiwin_dra20100_ube",
+  "hiwin_dra20100_und",
+  "hiwin_dra20100_une",
+  "hiwin_dra25050_ubd",
+  "hiwin_dra25050_ube",
+  "hiwin_dra25050_und",
+  "hiwin_dra25050_une",
+  "hiwin_dra25080_ubd",
+  "hiwin_dra25080_ube",
+  "hiwin_dra25080_und",
+  "hiwin_dra25080_une",
+  "hiwin_dra25100_ubd",
+  "hiwin_dra25100_ube",
+  "hiwin_dra25100_und",
+  "hiwin_dra25100_une",
+  "hiwin_dra32050_ubd",
+  "hiwin_dra32050_ube",
+  "hiwin_dra32050_und",
+  "hiwin_dra32050_une",
+  "hiwin_dra32080_ubd",
+  "hiwin_dra32080_ube",
+  "hiwin_dra32080_und",
+  "hiwin_dra32080_une",
+  "hiwin_dra32100_ubd",
+  "hiwin_dra32100_ube",
+  "hiwin_dra32100_und",
+  "hiwin_dra32100_une",
+  "damiao_j3507_2ec",
+  "damiao_dm_j3507_2ec_48_v",
+  "damiao_j4310_2ec_v11",
+  "damiao_dm_j4310_2ec_v1_1_48_v",
+  "damiao_dm_j4310_2ec_v1_2",
+  "damiao_dm_j4310_2ec_hw1_2",
+  "damiao_j4310p_2ec",
+  "damiao_dm_j4310p_2ec_48_v",
+  "damiao_j4340_2ec",
+  "damiao_dm_j4340_2ec_48_v",
+  "damiao_dm_j4340_2ec_v1_1",
+  "damiao_dm_j4340_2ec_hw1_1",
+  "damiao_j4340p_2ec",
+  "damiao_dm_j4340p_2ec_48_v",
+  "damiao_dm_j4340p_2ec_v1_1",
+  "damiao_dm_j4340p_2ec_hw1_1",
+  "damiao_j6006_2ec",
+  "damiao_j6248p_2ec",
+  "damiao_j8006_2ec_v11",
+  "damiao_j8009_2ec",
+  "damiao_j8009p_2ec",
+  "damiao_dm_j8009p_2ec_hw1_1",
+  "damiao_j10010_2ec",
+  "damiao_j10010l_2ec",
+  "damiao_j10422p_2ec",
+  "damiao_j8520p_2ec",
+  "damiao_j6216l_2ec",
+  "damiao_j6216p_2ec",
+  "damiao_j4310m_2ec",
+  "damiao_dm_s3519_1ec",
+  "damiao_dm_s2325_1ec",
+  "damiao_dm_jh11_51_2ec",
+  "damiao_jh11_101_2ec",
+  "damiao_jh14_51_2ec",
+  "damiao_jh14_101_2ec",
+  "damiao_dm_jh17_51_2ec",
+  "damiao_jh17_101_2ec",
+  "damiao_jh20_51_2ec",
+  "damiao_jh20_101_2ec",
+  "eyou_pp05",
+  "eyou_pp08",
+  "eyou_pp08d",
+  "eyou_phu08l_40_51_1_no_brake",
+  "eyou_pha08l_101_c",
+  "eyou_phu08l_40_101_1_no_brake",
+  "eyou_phu11l_52_51_1_no_brake",
+  "eyou_phu11l_52_51_1_with_brake",
+  "eyou_rp40c",
+  "eyou_phu11l_52_101_1_no_brake",
+  "eyou_phu11l_52_101_1_with_brake",
+  "eyou_phu11h_52_51_1_no_brake",
+  "eyou_phu11h_52_51_1_with_brake",
+  "eyou_phu11h_60_51_1_no_brake",
+  "eyou_phu11h_60_51_1_with_brake",
+  "eyou_pp11",
+  "eyou_pp11d",
+  "eyou_pha11h_101_c",
+  "eyou_phu11h_52_101_1_no_brake",
+  "eyou_phu11h_52_101_1_with_brake",
+  "eyou_phu11h_60_101_1_no_brake",
+  "eyou_phu11h_60_101_1_with_brake",
+  "eyou_rhu14l_52_50_1_no_brake",
+  "eyou_rhu14l_52_50_1_with_brake",
+  "eyou_rhu14l_52_n_f_50_1_no_brake",
+  "eyou_rhu14l_52_n_f_50",
+  "eyou_rp50l",
+  "eyou_rhu14l_52_80_1_no_brake",
+  "eyou_rhu14l_52_80_1_with_brake",
+  "eyou_rhu14l_52_n_f_80_1_no_brake",
+  "eyou_rhu14l_52_n_f_80",
+  "eyou_pp11l",
+  "eyou_rhu14l_52_100_1_no_brake",
+  "eyou_rhu14l_52_100_1_with_brake",
+  "eyou_rhu14l_52_n_f_100_1_no_brake",
+  "eyou_rhu14l_52_n_f_100",
+  "eyou_phu14h_70_51_1_no_brake",
+  "eyou_phu14h_70_51_1_with_brake",
+  "eyou_phu14h_70_f_50_1_no_brake",
+  "eyou_phu14h_70_f_50_1_with_brake",
+  "eyou_rhu17l_60_50_1_no_brake",
+  "eyou_rhu17l_60_50_1_with_brake",
+  "eyou_rhu17l_60_n_f_50_1_no_brake",
+  "eyou_rhu17l_60_n_f_50",
+  "eyou_phu14h_70_f_50_n",
+  "eyou_phu14h_70_f_50_b",
+  "eyou_rhu17l_60_80_1_no_brake",
+  "eyou_rhu17l_60_80_1_with_brake",
+  "eyou_rhu17l_60_n_f_80_1_no_brake",
+  "eyou_rhu17l_60_n_f_80",
+  "eyou_rp50h",
+  "eyou_pha14h_101_c",
+  "eyou_phu14h_70_101_1_no_brake",
+  "eyou_phu14h_70_101_1_with_brake",
+  "eyou_phu14h_70_f_100_1_no_brake",
+  "eyou_phu14h_70_f_100_1_with_brake",
+  "eyou_phu14h_70_f_100_n",
+  "eyou_phu14h_70_f_100_b",
+  "eyou_rp70l",
+  "eyou_rhu17l_60_100_1_no_brake",
+  "eyou_rhu17l_60_100_1_with_brake",
+  "eyou_rhu17l_60_n_f_100_1_no_brake",
+  "eyou_rhu17l_60_n_f_100",
+  "eyou_rhu20l_70_r50",
+  "eyou_rhu20l_70_50_1_with_brake",
+  "eyou_rhu20l_70_n_f_50_1_no_brake",
+  "eyou_rhu20l_70_n_f_50",
+  "eyou_phu17h_80_r51",
+  "eyou_phu17h_80_51_1_with_brake",
+  "eyou_phu17h_80_f_50_1_no_brake",
+  "eyou_phu17h_80_f_50_1_with_brake",
+  "eyou_phu17h_80_f_50_n",
+  "eyou_phu17h_80_f_50_b",
+  "eyou_rhu20l_70_80_1_no_brake",
+  "eyou_rhu20l_70_80_1_with_brake",
+  "eyou_rhu20l_70_n_f_80_1_no_brake",
+  "eyou_rhu20l_70_n_f_80",
+  "eyou_rhu20l_70_100_1_no_brake",
+  "eyou_rhu20l_70_100_1_with_brake",
+  "eyou_rhu20l_70_n_f_100_1_no_brake",
+  "eyou_rhu20l_70_n_f_100",
+  "eyou_rp70h",
+  "eyou_pha17h_101_c",
+  "eyou_phu17h_80_101_1_no_brake",
+  "eyou_phu17h_80_101_1_with_brake",
+  "eyou_phu17h_80_f_100_1_no_brake",
+  "eyou_phu17h_80_f_100_1_with_brake",
+  "eyou_phu17h_80_f_100_n",
+  "eyou_phu17h_80_f_100_b",
+  "eyou_rhu25l_80_r50",
+  "eyou_rhu25l_80_50_1_with_brake",
+  "eyou_rhu25l_80_n_f_50_1_no_brake",
+  "eyou_rhu25l_80_n_f_50",
+  "eyou_phu20h_90_81_1_no_brake",
+  "eyou_phu20h_90_81_1_with_brake",
+  "eyou_phu20h_90_f_80_1_no_brake",
+  "eyou_phu20h_90_f_80_1_with_brake",
+  "eyou_phu20h_90_f_80_n",
+  "eyou_phu20h_90_f_80_b",
+  "eyou_rhu25l_80_80_1_no_brake",
+  "eyou_rhu25l_80_80_1_with_brake",
+  "eyou_rhu25l_80_n_f_80_1_no_brake",
+  "eyou_rhu25l_80_n_f_80",
+  "eyou_phu20h_90_101_1_no_brake",
+  "eyou_phu20h_90_101_1_with_brake",
+  "eyou_phu20h_90_f_100_1_no_brake",
+  "eyou_phu20h_90_f_100_1_with_brake",
+  "eyou_phu20h_90_f_100_n",
+  "eyou_phu20h_90_f_100_b",
+  "eyou_phu20h_90_121_1_no_brake",
+  "eyou_phu20h_90_121_1_with_brake",
+  "eyou_phu20h_90_f_120_1_no_brake",
+  "eyou_phu20h_90_f_120_1_with_brake",
+  "eyou_phu20h_90_f_120_n",
+  "eyou_phu20h_90_f_120_b",
+  "eyou_rhu25l_80_100_1_no_brake",
+  "eyou_rhu25l_80_100_1_with_brake",
+  "eyou_rhu25l_80_n_f_100_1_no_brake",
+  "eyou_rhu25l_80_n_f_100",
+  "eyou_rp90l",
+  "eyou_phu25h_110_81_1_no_brake",
+  "eyou_phu25h_110_81_1_with_brake",
+  "eyou_phu25h_110_f_80_1_no_brake",
+  "eyou_phu25h_110_f_80_1_with_brake",
+  "eyou_phu25h_110_f_80_n",
+  "eyou_phu25h_110_f_80_b",
+  "eyou_phu25h_110_101_1_no_brake",
+  "eyou_phu25h_110_101_1_with_brake",
+  "eyou_phu25h_110_f_100_1_no_brake",
+  "eyou_phu25h_110_f_100_1_with_brake",
+  "eyou_phu25h_110_f_100_n",
+  "eyou_phu25h_110_f_100_b",
+  "eyou_phu25h_110_121_1_no_brake",
+  "eyou_phu25h_110_121_1_with_brake",
+  "eyou_phu25h_110_f_120_1_no_brake",
+  "eyou_phu25h_110_f_120_1_with_brake",
+  "eyou_phu25h_110_f_120_n",
+  "eyou_phu25h_110_f_120_b",
+  "eyou_rhu32h_120_120_1_no_brake",
+  "eyou_rhu32h_120_120_1_with_brake",
+  "eyou_phu32h_142_81_1_no_brake",
+  "eyou_phu32h_142_81_1_with_brake",
+  "eyou_phu32h_142_101_1_no_brake",
+  "eyou_phu32h_142_101_1_with_brake",
+  "eyou_phu32h_142_121_1_no_brake",
+  "eyou_phu32h_142_121_1_with_brake",
+  "eyou_phu32h_142_161_1_no_brake",
+  "eyou_phu32h_142_161_1_with_brake",
+  "eyou_rhu32h_120_160_1_no_brake",
+  "eyou_rhu32h_120_160_1_with_brake",
+  "eyou_phu40h_170_81_1_no_brake",
+  "eyou_phu40h_170_81_1_with_brake",
+  "eyou_rhu40h_130_120_1_no_brake",
+  "eyou_rhu40h_130_120_1_with_brake",
+  "eyou_phu40h_170_101_1_no_brake",
+  "eyou_phu40h_170_101_1_with_brake",
+  "eyou_phu40h_170_121_1_no_brake",
+  "eyou_phu40h_170_121_1_with_brake",
+  "eyou_phu40h_170_161_1_no_brake",
+  "eyou_phu40h_170_161_1_with_brake",
+  "eyou_rhu40h_130_160_1_no_brake",
+  "eyou_rhu40h_130_160_1_with_brake",
+  "myactuator_rmd_x4_p36_36_c",
+  "myactuator_rmd_x6_p20_60",
+  "myactuator_rmd_x8_p9_50_c",
+  "myactuator_rmd_x8_p9_50_r",
+  "myactuator_rmd_x8_p20_120_c",
+  "myactuator_eps_hm_50_05_80_c",
+  "myactuator_rh_11_80_c_n_d",
+  "myactuator_mt_rh_73_80_24",
+  "myactuator_mt_rh_80_100_48",
+  "myactuator_eps_hm_60_15_100_c",
+  "myactuator_rh_17_100_e_b_d",
+  "myactuator_mt_rh_90_100_48",
+  "myactuator_mt_rh_85_100_24",
+  "myactuator_rh_20_100_e_n_d",
+  "myactuator_rh_25_100_e_b_d",
+  "myactuator_mt_rh_105_100_48",
+  "myactuator_rh_32_100_e_b_d",
+  "myactuator_rmd_x6_p20_50_e_l",
+  "myactuator_rmd_x8_p20_150_e_03",
+  "encos_ec_a5016_p2_17h_a",
+  "encos_ec_a5016_p2_17h_b",
+  "encos_ec_a5020_p2_17h",
+  "encos_ec_a5020_p2_17h_a",
+  "encos_ec_a5020_p2_17h_b",
+  "encos_ec_a5025_p2_17h_a",
+  "encos_ec_a5025_p2_17h_b",
+  "encos_ec_a7216_p2_22h_a",
+  "encos_ec_a7216_p2_22h_b",
+  "encos_ec_a7220_p2_22h",
+  "encos_ec_a7220_p2_22h_a",
+  "encos_ec_a7220_p2_22h_b",
+  "encos_ec_a7225_p2_22h_a",
+  "encos_ec_a7225_p2_22h_b",
+  "encos_ec_a9016_p2_23_625h_a",
+  "encos_ec_a9016_p2_23_625h_b",
+  "encos_ec_a9020_p2_23_625h_a",
+  "encos_ec_a9020_p2_23_625h_b",
+  "encos_ec_a9025_p2_23_625h_a",
+  "encos_ec_a9025_p2_23_625h_b",
+  "encos_ec_a10820_p2_24h_a",
+  "encos_ec_a10820_p2_24h_b",
+  "encos_ec_a10825_p2_24h_a",
+  "encos_ec_a10825_p2_24h_b",
+  "encos_ec_a2806_p2_36",
+  "encos_ec_a4310_p2_36",
+  "encos_ec_a4315_p2_36",
+  "encos_ec_a6408_p2_25",
+  "encos_ec_a6416_p2_25",
+  "encos_ec_a8112_p1_18",
+  "encos_ec_a8116_p1_18",
+  "encos_ec_a10020_p1_12",
+  "encos_ec_a13715_p1_12_67",
+  "encos_ec_a13720_p1_11_4",
+  "encos_ec_a4310_p2_36h_hollow",
+  "encos_ec_a6408_p2_16h",
+  "encos_ec_a6408_p2_30_25h",
+  "encos_ec_a6408_p2_30_25hb",
+  "encos_ec_a6416_p2_30_25h_hollow",
+  "encos_ec_a8112_p1_18h_hollow",
+  "encos_ec_a8116_p1_18h_hollow",
+  "encos_ec_a10010_p2_16h",
+  "encos_ec_a10010_p2_24h",
+  "encos_ec_a10015_p2_16h",
+  "encos_ec_a10015_p2_24h",
+  "encos_ec_a10020_p2_16h",
+  "encos_ec_a10020_p2_24",
+  "encos_ec_a3814_h14_107",
+  "encos_ec_a5013_h17_100",
+  "encos_ec_a6013_h20_100",
+  "encos_ec_a6416_h25_100b",
+  "encos_ec_a8116_h32_100b",
+  "hebi_robotics_t5_1",
+  "hebi_t5_4",
+  "hebi_t5_9",
+  "hebi_t8_3plus",
+  "hebi_t8_9plus",
+  "hebi_t8_16plus",
+  "hebi_t25_8",
+  "hebi_t25_20",
+  "hebi_t25_40",
+  "hebi_robotics_x5_1",
+  "hebi_robotics_x5_4",
+  "hebi_robotics_x5_9",
+  "hebi_robotics_x8_3",
+  "hebi_robotics_x8_9",
+  "hebi_robotics_x8_16",
+  "hebi_robotics_r8_3_plus",
+  "hebi_robotics_r8_9_plus",
+  "hebi_robotics_r8_16_plus",
+  "hebi_robotics_r25_8",
+  "hebi_robotics_r25_20",
+  "hebi_robotics_r25_40",
+  "hebi_robotics_h25_45",
+  "hebi_robotics_h25_90",
+  "hebi_robotics_h25_140"
+ ],
+ "resolved": [
+  "robotis_dynamixel_xh540_w150_r",
+  "robotis_dynamixel_xm540_w150_t",
+  "robotis_dynamixel_mx_106",
+  "robotis_dynamixel_q_qc060_200_r020_re",
+  "robotis_dynamixel_q_qc080_240_r020_re",
+  "unitree_ys_342026_j288",
+  "harmonic_drive_se_canisdrive_20a_50",
+  "harmonic_drive_se_lynxdrive_20d_50",
+  "harmonic_drive_se_canisdrive_20a_80",
+  "harmonic_drive_se_lynxdrive_20d_80",
+  "harmonic_drive_se_canisdrive_20a_100",
+  "harmonic_drive_se_lynxdrive_20d_100",
+  "harmonic_drive_se_canisdrive_20a_120",
+  "harmonic_drive_se_lynxdrive_20d_120",
+  "harmonic_drive_se_canisdrive_20a_160",
+  "harmonic_drive_se_lynxdrive_20d_160",
+  "harmonic_drive_se_canisdrive_25a_80",
+  "harmonic_drive_se_canisdrive_25a_120",
+  "harmonic_drive_se_canisdrive_25a_160",
+  "harmonic_drive_se_canisdrive_58a_50",
+  "harmonic_drive_se_canisdrive_58a_80",
+  "harmonic_drive_se_canisdrive_58a_100",
+  "harmonic_drive_se_canisdrive_58a_120",
+  "harmonic_drive_se_canisdrive_58a_160",
+  "cubemars_aka60_6_kv80",
+  "cubemars_ak70_10_kv100",
+  "cubemars_aka10_9_kv60",
+  "cubemars_ak80_64_kv80",
+  "eyou_phu08l_40_51_1_no_brake",
+  "eyou_phu08l_40_101_1_no_brake",
+  "eyou_rhu14l_52_50_1_no_brake",
+  "eyou_rhu14l_52_50_1_with_brake",
+  "eyou_rhu14l_52_n_f_50_1_no_brake",
+  "eyou_rhu14l_52_80_1_no_brake",
+  "eyou_rhu14l_52_80_1_with_brake",
+  "eyou_rhu14l_52_n_f_80_1_no_brake",
+  "eyou_rhu14l_52_100_1_with_brake",
+  "eyou_phu14h_70_f_50_1_no_brake",
+  "eyou_phu14h_70_f_50_1_with_brake",
+  "eyou_rhu17l_60_50_1_no_brake",
+  "eyou_rhu17l_60_50_1_with_brake",
+  "eyou_rhu17l_60_n_f_50_1_no_brake",
+  "eyou_phu14h_70_f_50_n",
+  "eyou_phu14h_70_f_50_b",
+  "eyou_rhu17l_60_80_1_no_brake",
+  "eyou_rhu17l_60_80_1_with_brake",
+  "eyou_rhu17l_60_n_f_80_1_no_brake",
+  "eyou_phu14h_70_f_100_1_no_brake",
+  "eyou_phu14h_70_f_100_1_with_brake",
+  "eyou_phu14h_70_f_100_n",
+  "eyou_phu14h_70_f_100_b",
+  "eyou_rhu17l_60_100_1_with_brake",
+  "eyou_rhu17l_60_n_f_100_1_no_brake",
+  "eyou_rhu20l_70_r50",
+  "eyou_rhu20l_70_50_1_with_brake",
+  "eyou_rhu20l_70_n_f_50_1_no_brake",
+  "eyou_phu17h_80_51_1_with_brake",
+  "eyou_phu17h_80_f_50_1_no_brake",
+  "eyou_phu17h_80_f_50_1_with_brake",
+  "eyou_phu17h_80_f_50_n",
+  "eyou_phu17h_80_f_50_b",
+  "eyou_rhu20l_70_80_1_no_brake",
+  "eyou_rhu20l_70_80_1_with_brake",
+  "eyou_rhu20l_70_n_f_80_1_no_brake",
+  "eyou_rhu20l_70_100_1_no_brake",
+  "eyou_rhu20l_70_100_1_with_brake",
+  "eyou_rhu20l_70_n_f_100_1_no_brake",
+  "eyou_phu17h_80_101_1_with_brake",
+  "eyou_phu17h_80_f_100_1_no_brake",
+  "eyou_phu17h_80_f_100_1_with_brake",
+  "eyou_phu17h_80_f_100_n",
+  "eyou_phu17h_80_f_100_b",
+  "eyou_rhu25l_80_r50",
+  "eyou_rhu25l_80_50_1_with_brake",
+  "eyou_rhu25l_80_n_f_50_1_no_brake",
+  "eyou_phu20h_90_f_80_1_no_brake",
+  "eyou_phu20h_90_f_80_1_with_brake",
+  "eyou_phu20h_90_f_80_n",
+  "eyou_phu20h_90_f_80_b",
+  "eyou_rhu25l_80_80_1_no_brake",
+  "eyou_rhu25l_80_80_1_with_brake",
+  "eyou_rhu25l_80_n_f_80_1_no_brake",
+  "eyou_phu20h_90_f_100_1_no_brake",
+  "eyou_phu20h_90_f_100_1_with_brake",
+  "eyou_phu20h_90_f_100_n",
+  "eyou_phu20h_90_f_100_b",
+  "eyou_phu20h_90_f_120_1_no_brake",
+  "eyou_phu20h_90_f_120_1_with_brake",
+  "eyou_phu20h_90_f_120_n",
+  "eyou_phu20h_90_f_120_b",
+  "eyou_rhu25l_80_100_1_no_brake",
+  "eyou_rhu25l_80_100_1_with_brake",
+  "eyou_rhu25l_80_n_f_100_1_no_brake",
+  "eyou_phu25h_110_81_1_no_brake",
+  "eyou_phu25h_110_81_1_with_brake",
+  "eyou_phu25h_110_f_80_n",
+  "eyou_phu25h_110_f_80_b",
+  "eyou_phu25h_110_101_1_no_brake",
+  "eyou_phu25h_110_101_1_with_brake",
+  "eyou_phu25h_110_f_100_1_no_brake",
+  "eyou_phu25h_110_f_100_n",
+  "eyou_phu25h_110_f_100_b",
+  "eyou_phu25h_110_121_1_no_brake",
+  "eyou_phu25h_110_121_1_with_brake",
+  "eyou_phu25h_110_f_120_n",
+  "eyou_phu25h_110_f_120_b",
+  "eyou_rhu32h_120_120_1_with_brake",
+  "eyou_phu32h_142_81_1_no_brake",
+  "eyou_phu32h_142_81_1_with_brake",
+  "eyou_phu32h_142_101_1_no_brake",
+  "eyou_phu32h_142_101_1_with_brake",
+  "eyou_phu32h_142_121_1_no_brake",
+  "eyou_phu32h_142_121_1_with_brake",
+  "eyou_phu32h_142_161_1_no_brake",
+  "eyou_phu32h_142_161_1_with_brake",
+  "eyou_rhu32h_120_160_1_no_brake",
+  "eyou_rhu32h_120_160_1_with_brake",
+  "eyou_phu40h_170_81_1_no_brake",
+  "eyou_phu40h_170_81_1_with_brake",
+  "eyou_rhu40h_130_120_1_with_brake",
+  "eyou_phu40h_170_101_1_no_brake",
+  "eyou_phu40h_170_101_1_with_brake",
+  "eyou_phu40h_170_121_1_no_brake",
+  "eyou_phu40h_170_121_1_with_brake",
+  "eyou_phu40h_170_161_1_no_brake",
+  "eyou_phu40h_170_161_1_with_brake",
+  "eyou_rhu40h_130_160_1_no_brake",
+  "eyou_rhu40h_130_160_1_with_brake",
+  "myactuator_rmd_x4_p36_36_c",
+  "encos_ec_a6408_p2_25"
+ ]
+}

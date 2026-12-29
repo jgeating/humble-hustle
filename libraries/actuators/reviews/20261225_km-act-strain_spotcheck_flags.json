@@ -1,0 +1,685 @@
+{
+ "note": "Torque constants, resistances and inertias compared with the maker's own tables on 2026-12-25. Where the value is unchanged the maker's table confirms it and an old disagreement note is settled.",
+ "flags": {
+  "harmonic_drive_se_canisdrive_20a_50": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_20a_80": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_20a_100": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_20a_120": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_20a_160": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_25a_50": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_25a_80": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_25a_100": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_25a_120": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_25a_160": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_32a_50": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_32a_80": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_32a_100": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_32a_120": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_32a_160": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_40a_50": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_40a_80": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_50a_50": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "harmonic_drive_se_canisdrive_40a_100": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_40a_120": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_40a_160": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2",
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "harmonic_drive_se_canisdrive_50a_80": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "harmonic_drive_se_canisdrive_50a_100": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "harmonic_drive_se_canisdrive_58a_50": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "harmonic_drive_se_canisdrive_50a_120": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "harmonic_drive_se_canisdrive_50a_160": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "harmonic_drive_se_canisdrive_58a_80": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "harmonic_drive_se_canisdrive_58a_100": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "harmonic_drive_se_canisdrive_58a_120": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "harmonic_drive_se_canisdrive_58a_160": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "harmonicdrive_fha_8c_50_24v": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "harmonicdrive_fha_17c_50": [
+   "spotcheck:differs:Kt_out_NmA"
+  ],
+  "harmonicdrive_fha_17c_100": [
+   "spotcheck:differs:Kt_out_NmA"
+  ],
+  "zeroerr_erob70f": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "zeroerr_erob70_t": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "zeroerr_erob70i_100": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "zeroerr_erob80f": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "zeroerr_erob80i_100": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "zeroerr_erob90i_100": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "zeroerr_erob110hv6_50": [
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "zeroerr_erob110hv6_80": [
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "zeroerr_erob110i_100": [
+   "spotcheck:differs:J_out_kgm2",
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "zeroerr_erob110hv6_100": [
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "zeroerr_erob110hv6_120": [
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "zeroerr_erob110hv6_160": [
+   "spotcheck:differs:J_rotor_kgm2"
+  ],
+  "sumitomo_drive_technologies_tuaka_size_103_i_50": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "sumitomo_drive_technologies_tuaka_size_103_i_80": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "sumitomo_drive_technologies_tuaka_size_103_i_100": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "sumitomo_drive_technologies_tuaka_size_107_i_50": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "sumitomo_drive_technologies_tuaka_size_107_i_80": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "sumitomo_drive_technologies_tuaka_size_107_i_100": [
+   "spotcheck:differs:J_out_kgm2"
+  ],
+  "honpine_has11_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat11_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf11_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf11_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has11_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat11_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has11_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat11_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf11_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf11_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has11_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat11_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has14_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat14_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf14_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf14_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has14_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat14_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has14_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat14_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf14_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf14_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has14_81": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat14_81": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has14_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat14_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf14_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf14_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has14_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat14_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has17_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat17_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf17_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf17_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has17_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat17_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has17_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat17_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf17_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf17_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has17_81": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat17_81": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has17_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has17_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat17_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat17_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf17_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf17_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf17_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf17_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has17_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has17_121": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat17_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat17_121": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has20_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat20_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf20_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf20_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has20_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat20_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has20_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat20_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf20_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf20_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has20_81": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat20_81": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has20_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat20_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf20_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf20_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has20_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat20_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has20_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat20_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf20_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf20_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has20_121": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat20_121": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has20_161_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat20_161_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf20_161_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf20_161_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has20_161": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat20_161": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has25_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat25_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf25_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf25_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has25_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat25_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has25_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat25_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf25_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf25_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has25_81": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat25_81": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has25_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat25_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf25_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf25_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has25_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat25_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has25_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat25_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf25_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf25_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has25_121": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat25_121": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has25_161_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat25_161_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf25_161_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hasf25_161_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_has25_161": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat25_161": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat32_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf32_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat32_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat32_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf32_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat32_81": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat32_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf32_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat32_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat32_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf32_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat32_121": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat32_161_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf32_161_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat32_161": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat40_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf40_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat40_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat40_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf40_81_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat40_81": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat40_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf40_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat40_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat40_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf40_121_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat40_121": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat40_161_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf40_161_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat40_161": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat50_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf50_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat50_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat50_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf50_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat50_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat58_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf58_51_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat58_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat58_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hatf58_101_1": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "honpine_hat58_101": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "laifual_m90_51": [
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:R_ohm"
+  ],
+  "laifual_m90_81": [
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:R_ohm"
+  ],
+  "laifual_m90_101": [
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:R_ohm"
+  ],
+  "laifual_m90_121": [
+   "spotcheck:differs:Kt_basis",
+   "spotcheck:differs:R_ohm"
+  ]
+ },
+ "checked": []
+}

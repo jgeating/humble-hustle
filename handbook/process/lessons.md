@@ -9,6 +9,7 @@ sources: [owner feedback 2026-11-08 to 2026-12-16, project lessons 2026-11-22 to
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-28 **An agent asked the owner five times for a performance limit because a page had a blank for one** → requirements come out of the design; show what drives the number instead ([what-drives-it](methods/what-drives-it.md)).
 - 2026-12-16 **The owner called a thrust "learning": the method mattered more than the result** → reusable models, procedures and lessons go to the shared handbook and skills as you go; project numbers stay in the project.
 - 2026-12-16 **One numbered list of questions, each with the agent's pick, got 18 answers in one go** → batch open questions that way; state a risk once and don't re-argue the owner's call ([lockstep](methods/lockstep-and-autonomous-blocks.md#asking-questions)).
 - 2026-12-09 **A calibration tool auto-detected a wrong pole count that the owner's document stated correctly** → every value in a supplied document is a forced input, cross-checked against measurement; render image-only pages to read them.

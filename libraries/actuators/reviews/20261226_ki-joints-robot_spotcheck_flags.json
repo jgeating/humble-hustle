@@ -1,0 +1,96 @@
+{
+ "note": "Joints of RobStride, Ti5, Honpine, Atarrobot and TSL compared with the makers' own manuals and tables on 2026-12-26. RobStride 10P: the newest manual (2026-12-08) settles the torque constant at 3.73 N·m per A rms. Atarrobot TD-100-120 without brake: 0.17 ohm replaced by the 0.12 ohm of its sister versions. TSL GIM joints: resistance is between two phases, as in SteadyWin's own table, not per phase. Honpine HPJM-RE70-90-PRO: 0.118 N·m/A stands, as on Honpine's own page and Ti5's sheet; the selection guide's 0.111 is dropped. Ti5 CRA-RI80-97-PRO-S 51:1: the torque constant is at the motor. The new values are in the drop claude_n_zzzzzzz-ki-joints-robot_20261226 with this file named under supersedes. Other fields were not tested.",
+ "flags": {
+  "robstride_rs10p": [
+   "spotcheck:differs:Kt_out_NmA"
+  ],
+  "honpine_hpjm_re70_90_pro_xx_51_1": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "honpine_hpjm_re70_90_pro_51": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "honpine_hpjm_re70_90_pro_single_encoder_can_51_with_brake": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "honpine_hpjm_re70_90_pro_51_b": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "honpine_hpjm_re70_90_pro_xx_81_1": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "honpine_hpjm_re70_90_pro_81": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "honpine_hpjm_re70_90_pro_81_b": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "honpine_hpjm_re70_90_pro_xx_101_1": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "honpine_hpjm_re70_90_pro_101": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "honpine_hpjm_re70_90_pro_101_b": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "honpine_hpjm_re70_90_pro_xx_121_1": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "honpine_hpjm_re70_90_pro_121": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "honpine_hpjm_re70_90_pro_121_b": [
+   "spotcheck:differs:Kt_motor_NmA"
+  ],
+  "ti5_cra_ri80_97_pro_s_51": [
+   "spotcheck:differs:Kt_basis"
+  ],
+  "atarrobot_td_100_120_pro_51": [
+   "spotcheck:differs:R_ohm"
+  ],
+  "atarrobot_td_100_120_pro_81": [
+   "spotcheck:differs:R_ohm"
+  ],
+  "atarrobot_td_100_120_pro_101": [
+   "spotcheck:differs:R_ohm"
+  ],
+  "atarrobot_td_100_120_pro_121": [
+   "spotcheck:differs:R_ohm"
+  ],
+  "atarrobot_td_100_120_pro_161": [
+   "spotcheck:differs:R_ohm"
+  ],
+  "tsl_motor_tsl_gim3505_8_without_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "tsl_motor_tsl_gim3505_8_gdz34": [
+   "spotcheck:differs:R_basis"
+  ],
+  "tsl_motor_tsl_gim3505_36_without_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "tsl_motor_tsl_gim3505_36_gdz3_dual_encoder": [
+   "spotcheck:differs:R_basis"
+  ],
+  "tsl_motor_tsl_gim6010_8_gdz468h": [
+   "spotcheck:differs:R_basis"
+  ],
+  "tsl_motor_tsl_gim6010_8_gds68": [
+   "spotcheck:differs:R_basis"
+  ],
+  "tsl_motor_tsl_gim4315_40_without_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "tsl_motor_tsl_gim4315_40_gdz4_40_secondary_encoder": [
+   "spotcheck:differs:R_basis"
+  ],
+  "tsl_motor_tsl_gim10015_9_gdz810_driver": [
+   "spotcheck:differs:R_basis"
+  ],
+  "tsl_motor_tsl_gim10015_9_without_driver": [
+   "spotcheck:differs:R_basis"
+  ]
+ },
+ "checked": []
+}

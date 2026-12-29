@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<meta name="claude:search" content="{{about}}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Made by `python -m cadview page`. The whole viewer: keep <cad-view ui="full">, never rebuild this on createViewer(). -->
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f3f5f4, #0a0e0d); --ink: light-dark(#121816, #e8eeeb); --dim: light-dark(#56605c, #a3aeaa); }
+:root[data-theme="light"] { color-scheme: light; } :root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow-x: clip; }
+body { --view: 100svh; } body.words { --view: calc(100svh - 72px); }      /* the first words show under it, so people know to scroll */
+#words { max-width: 1240px; margin: auto; padding: 16px 16px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 6px 32px; }
+#words p { margin: 0 0 8px; max-width: 62ch; } #words p.intro { grid-column: 1 / -1; color: var(--dim); }
+</style>
+</head>
+<body>
+<cad-view src="models.json" ui="full" mode="public" wheel="zoom" max-mb="40" style="width: 100%; height: var(--view); min-height: 420px"></cad-view>
+<section id="words" hidden aria-live="polite"></section>
+<script type="module">
+import './cadview.js';
+// the words for the model on screen: models.json, "intro" for the page and "about": [["How it works", "..."], ...] per model
+const box = document.getElementById('words'), p = (cls, head, text) => { const e = document.createElement('p'); e.className = cls; if (head) { const b = document.createElement('b'); b.textContent = head + '. '; e.append(b); } e.append(text); return e; };
+let intro = '', last = null;
+const say = (entry) => { last = entry; const about = entry?.about || []; box.replaceChildren(...(intro ? [p('intro', '', intro)] : []), ...about.map(([h, t]) => p('', h, t))); box.hidden = !box.children.length; document.body.classList.toggle('words', !box.hidden); };
+document.addEventListener('cadview:load', (e) => say(e.detail.entry));
+fetch('models.json').then((r) => r.json()).then((j) => { intro = j.intro || ''; if (last) say(last); });
+</script>
+</body>
+</html>

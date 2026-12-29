@@ -7,14 +7,14 @@ sources:
   - moteus public firmware source, read 2026-11-28
 ---
 
-# Encoder error budgeting
+# Encoder error: what it is made of
 
 **Use it when:** choosing or designing a position sensor for a motor drive, before drawing it.
-**Result you get:** one table of error terms against the budget, in stated units, plus the velocity ripple the drive will actually see.
+**Result you get:** one table of error terms, biggest first, in stated units, plus the velocity ripple the drive will actually see.
 
 ## Steps
 
-1. **Write the budget first** (for example "a few tenths of a degree"), and say whether angle or velocity error matters more. Often noise-driven velocity error matters more than angle.
+1. **Start from what the drive can live with** (from its firmware or maker, not from the owner), and say whether angle or velocity error matters more. Often noise-driven velocity error matters more than angle.
 2. **Stack every term:** run-out, eccentricity, tilt, gap change, interpolation, quantisation, read latency, noise. Terms sharing one bearing play are not added at their worst: take that pair's largest movement.
 3. **Units on every line.** Mechanical vs electrical degrees (× pole pairs) is checked on every published figure.
 4. **Velocity ripple through the drive's filter.** An angle error repeating k times per turn shows, below the filter corner, as k × its amplitude (radians) as a share of speed. Use the drive's real filter ([moteus notes](moteus-notes.md)), quoted from source, not a summary.
@@ -25,7 +25,7 @@ sources:
 ## Check it worked
 
 - Each term cites its source (datasheet page, solve, or firmware line).
-- The total is plotted against the budget line, angle and velocity both.
+- The total is plotted with its biggest terms named, and the drive's own limit if it has one, angle and velocity both.
 
 ## Known limits
 

@@ -91,6 +91,24 @@ LEVELS = {
         "L2": [("machine size", _f("size_x_mm")), ("weight", _f("mass_kg")),
                ("speed", lambda r, th: any(_has(r.get(k)) for k in ("speed_max_mm_s", "build_rate_cm3_h", "speed_z_mm_h"))), ("materials", _f("materials"))],
         "price": "price_usd"},
+    "hub_motors": {    # started 2026-12-23
+        "L1": [("wheel size", lambda r, th: _has(r.get("nominal_in")) or _has(r.get("OD_mm"))), ("torque", lambda r, th: _has(r.get("T_rated_Nm")) or _has(r.get("T_peak_Nm"))), ("image", _image)],
+        "L2": [("motor constant", lambda r, th: _has((r.get("derived") or {}).get("Km"))), ("weight", _f("mass_kg")), ("voltage", _f("V_nom")), ("heat path", lambda r, th: _has(r.get("cooling")) or _has(r.get("heat_path")))],
+        "price": "price_usd"},
+    "controllers": {    # started 2026-12-23
+        "L1": [("continuous current", _f("I_cont_A")), ("voltage", _f("V_max")), ("image", _image)],
+        "L2": [("peak current", _f("I_peak_A")), ("size", _f("size_x_mm")), ("weight", _f("mass_g")), ("data bus", _f("bus")), ("encoder inputs", lambda r, th: _has(r.get("encoder_inputs")) or _has(r.get("encoder_onboard")))],
+        "price": "price_usd"},
+    "flying": {    # public since 2026-12-27
+        "L1": [("kind", _f("kind")), ("size", lambda r, th: _has(r.get("span_mm")) or _has(r.get("length_mm")) or _has(r.get("wing_area_m2"))), ("image", _image)],
+        "L2": [("mass", lambda r, th: _has(r.get("empty_mass_kg")) or _has(r.get("mass_kg"))), ("speed", lambda r, th: _has(r.get("speed_mps")) or _has(r.get("speed_max_mps"))),
+               ("time in the air", _f("endurance_s"))],
+        "price": "price_usd"},
+    "gears": {    # started 2026-12-27
+        "L1": [("teeth", _f("teeth")), ("module", _f("module_mm")), ("image", _image)],
+        "L2": [("material", lambda r, th: r.get("material_class") not in (None, "unknown")), ("face width", _f("face_mm")), ("size", _f("OD_mm")), ("weight", _f("mass_g")),
+               ("published torque", lambda r, th: _has(r.get("T_bend_Nm")) or _has(r.get("T_rated_Nm")))],
+        "price": "price_usd"},
     "tires": {    # started 2026-12-23
         "L1": [("size", _f("size")), ("tubeless or tubed", lambda r, th: r.get("category") not in (None, "unknown")), ("image", _image)],
         "L2": [("measured size", lambda r, th: _has(r.get("OD_mm")) and _has(r.get("width_mm"))), ("weight", _f("mass_g")), ("load", _f("load_kg")),
@@ -128,10 +146,12 @@ def has_price(lib, r):
     return _has(r.get(LEVELS[lib]["price"]))
 
 
-def reviewed_ids(reviews_dir):
-    """Ids a reviewer confirmed: the "checked" list of every reviews/*_spotcheck_flags.json."""
+def reviewed_ids(reviews_dir, since=""):
+    """Ids a reviewer confirmed: the "checked" list of every reviews/*_spotcheck_flags.json (dated since on or after)."""
     ids = set()
     for f in glob.glob(os.path.join(reviews_dir, "*_spotcheck_flags.json")):
+        if os.path.basename(f) < since:
+            continue
         j = json.load(open(f, encoding="utf-8"))
         ids.update(j.get("checked", []))
         ids.update("resolved:" + i for i in j.get("resolved", []))

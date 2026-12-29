@@ -72,7 +72,7 @@ export function openSketch(host, opt) {
     down: btn('Download', 'Save this sheet, picture and ink together, as a PNG', { onclick: () => download() }),
     send: btn('Send to agent', 'Send this sheet, and a note if you like, to an agent', { 'aria-expanded': 'false', onclick: () => togglePanel(sendPanel, B.send) }),
     help: btn('?', 'Every pen gesture and tool', { 'aria-expanded': 'false', onclick: () => togglePanel(helpPanel, B.help) }),
-    done: btn('Done', 'Save and go back to the 3-D view (Esc)', { class: 'cv-primary', onclick: () => close() }),
+    done: btn('Done', 'Save and go back to the 3D view (Esc)', { class: 'cv-primary', onclick: () => close() }),
   };
   const status = el('span', { class: 'cv-sk-status', role: 'status' }), where = el('span', { class: 'cv-sk-where' });
   const localChip = el('span', { class: 'cv-sk-local', hidden: true, text: 'In this browser', 'data-tip': 'The sketches server on this computer could not be reached (not running, or Chrome kept this page from it). Your sketch is kept in this browser and moves to the sketches folder the next time sketch mode reaches the server. Start it with: python -m cadview pad' });
@@ -478,6 +478,6 @@ export function openSketch(host, opt) {
     catch (e) { console.warn('cadview sketch: browser sketches not moved yet', e); }
   }
   const ready = start().catch((e) => { setStatus('could not open the picture: ' + e.message, true); say?.('Sketch: ' + e.message); console.error(e); });
-  return { close, ready, checkOnTop, get state() { return { meta, n: cur?.n, T: { ...T }, dirty: !!cur?.dirty, strokes: cur?.strokes.length ?? 0, store: store?.kind }; }, toImg: (x, y) => { const r = box(); return [(x - r.left - T.x) / T.s, (y - r.top - T.y) / T.s]; }, save: () => cur && (cur.dirty = true, save(cur)) };
+  return { close, ready, model: opt.model, checkOnTop, get state() { return { meta, n: cur?.n, T: { ...T }, dirty: !!cur?.dirty, strokes: cur?.strokes.length ?? 0, store: store?.kind }; }, toImg: (x, y) => { const r = box(); return [(x - r.left - T.x) / T.s, (y - r.top - T.y) / T.s]; }, save: () => cur && (cur.dirty = true, save(cur)) };
 }
 

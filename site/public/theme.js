@@ -78,7 +78,8 @@
     const st = document.createElement('style');
     st.textContent = '.hb-reset{display:inline-flex;white-space:nowrap;align-items:center;gap:5px;flex:none;min-height:0;margin:0;padding:4px 9px;border:1px solid rgb(128 128 128/.35);border-radius:7px;background:none;color:inherit;opacity:.75;font:500 12px/1.3 inherit;font-size:12px;cursor:pointer}.hb-reset:hover,.hb-reset:focus-visible{opacity:1;border-color:currentColor}.hb-reset svg{width:13px;height:13px;flex:none}.hb-reset.hb-alone{margin-left:auto;order:9}@media(max-width:760px){.hb-reset{margin-left:auto;padding:8px 10px}.hb-reset span{display:none}.hb-reset.hb-alone{order:0}.hb-alone~*{flex-basis:100%}header:not(:has(#tabs)) #stamp{order:5;flex-basis:100%;margin-left:0}}';
     // last in the bar; on a phone beside the page's name
-    const name = bar.querySelector('[data-hb-title],h1'), alone = name && !bar.querySelector('#stamp,.stamp');
+    let name = bar.querySelector('[data-hb-title],h1'); const alone = name && !bar.querySelector('#stamp,.stamp');
+    while (alone && name.parentElement !== bar) name = name.parentElement; // a name inside a box: the button goes after the box
     document.head.append(st); if (alone) { b.classList.add('hb-alone'); name.after(b); } else bar.append(b);
   });
   sys.addEventListener('change', apply);

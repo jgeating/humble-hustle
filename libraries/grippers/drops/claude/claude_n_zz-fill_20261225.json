@@ -1,0 +1,1602 @@
+{
+ "drop": "claude_n_zz-fill_20261225",
+ "author": "claude-subagent (claude-opus-5-6)",
+ "date": "2026-12-25",
+ "searched": [
+  "333 source pages already on file, reread for thumb, touch, backdrive, voltage, repeatability, load and openness",
+  "humanoid.guide hand catalogue (144 more hand pages) and originofbots.com (63 more hand pages), read as a cross-check",
+  "MuJoCo Menagerie, dex-urdf and the makers' own repositories: joints counted in about 30 URDF and MJCF models",
+  "XHAND1 backdrive, voltage, price",
+  "PSYONIC Ability Hand joints and API",
+  "AgiBot OmniHand 2025 manual",
+  "Inspire RH56 manual, self-locking",
+  "Linker Hand L10, L20, O6, O20, O30 manuals, self-locking and touch",
+  "PaXini DexH13 voltage and price",
+  "Allegro Hand V4, V5, V6 backdrive, repeatability, price",
+  "backdrivable hands compared in papers (arXiv 2611.06724, 2610.33486, 2508.05415)",
+  "Franka Hand, Robotiq 2F-85, Weiss WSG backdrive",
+  "LEAP Hand v2 and v2 Advanced voltage and load",
+  "Aero Hand Open voltage and backdrive",
+  "AIDIN Hand Gen2",
+  "Sharpa Wave data sheet, voltage, price",
+  "ROBOTIS HX3, HX4, HX5 voltage and weight",
+  "BrainCo Revo 1 and Revo 2 parameters",
+  "Prensilia IH2 Azzurra and Mia Hand transmission",
+  "Tesollo backdrive and prices",
+  "BarrettHand backdrive and price",
+  "qb SoftHand manual",
+  "Seed RH8D load and backdrive",
+  "learning grippers (ALOHA, WidowX AI, YAM, OpenArm) backdrive",
+  "Stretch gripper load, voltage",
+  "Artus Lite price, thumb",
+  "Chinese hand prices in yuan",
+  "ORCA hand voltage, load, backdrive",
+  "COVVI Robotic Hand technical data"
+ ],
+ "blocked": [
+  "https://www.basenor.com/blogs/news/tesla-optimus-gen-3-hand-patents-revealed-25-actuators-22-dof: 403",
+  "https://galaxea-dynamics.com/products/galaxea-g1z-gripper: 403",
+  "https://www.manualslib.com/manual/3690710/Covvi-Covrb.html: 403",
+  "https://globaldronehq.com/collections/vendors/products/agibot-omnihand-3-lite-s-dexterous-hand: 403",
+  "https://api.github.com/: 403, hourly limit reached; stopped, model files already listed were read as raw files",
+  "https://publications.ri.cmu.edu/ (Shaw thesis on the LEAP hands): file over the 40 MB limit set for one download, not read",
+  "https://tetheria.github.io/aero-hand-open: 404",
+  "https://en.inspire-robots.com/ RH56 series user manual of 2024: 404",
+  "https://x2-aimdk.agibot.com/ and https://zhiyuan-robot.com/ OmniHand manuals: 404",
+  "https://www.robotshop.com/ (Linker Hand O30 and L10 manuals, XHAND1 manual): refused in an earlier round, not opened"
+ ],
+ "leads": [
+  {
+   "name": "DexRobot DexHand021: driven joints",
+   "url": "https://arxiv.org/pdf/2511.03481",
+   "why_not_ingested": "On file 19 driven joints; the paper says 12 motors drive 19 joints. The number needs a correction to 12; here only the joint count and a doubt were filed."
+  },
+  {
+   "name": "AIDIN Hand Gen2",
+   "url": "https://github.com/aidinrobotics/aidin-hand2-ros2",
+   "why_not_ingested": "New hand, not the one on file: the maker URDF has 21 joints. Weight, load and price not found."
+  },
+  {
+   "name": "Wanna Robotics Pro20A",
+   "url": "https://www.theo-hand.com/",
+   "why_not_ingested": "New 20-motor hand seen in the site script; its table was not read in full."
+  },
+  {
+   "name": "Inspire RH524J1",
+   "url": "https://arxiv.org/html/2611.06724",
+   "why_not_ingested": "24 joints with the wrist, seen only in a survey table."
+  },
+  {
+   "name": "BaRiFlex gripper",
+   "url": "https://arxiv.org/html/2312.05323v1",
+   "why_not_ingested": "Research gripper made for robot learning: backdrivable, one motor, under 750 g, closes in 0.18 s. Not on this list of fills."
+  },
+  {
+   "name": "Wuji Hand 2 touch sensing",
+   "url": "https://www.ne-time.cn/web/article/38936",
+   "why_not_ingested": "An article describes a touch array on every finger; the maker's specification page does not list it, so it may be an option."
+  },
+  {
+   "name": "XHAND1 supply voltage",
+   "url": "https://raw.githubusercontent.com/roboterax/xhand1/HEAD/README.md",
+   "why_not_ingested": "The maker's repository gives 24 V for the hand and 48 V for the adapter; 48 V is on file."
+  },
+  {
+   "name": "Linker Hand O30 self-locking",
+   "url": "https://www.robotshop.com/products/robx-linker-hand-o30-left",
+   "why_not_ingested": "A search result says the worm gears are self-locking; the shop refused earlier and was not opened."
+  },
+  {
+   "name": "humanoid.guide prices",
+   "url": "https://humanoid.guide/hands/",
+   "why_not_ingested": "The catalogue prices nearly every hand, also ones that are not sold; several are far from real shop prices. None was filed."
+  },
+  {
+   "name": "originofbots.com specifications",
+   "url": "https://www.originofbots.com/",
+   "why_not_ingested": "Older pages fill repeatability, closing time and voltage with figures no maker publishes. None was filed."
+  }
+ ],
+ "coverage": [
+  {
+   "space": "hands",
+   "queries": [
+    "see searched"
+   ],
+   "pages_read": 628,
+   "new_records": 0,
+   "new_fields": 85,
+   "saturated": false,
+   "notes": "Gap filling only. Supply ranges such as 24 to 60 V were left empty, as before. A drive the maker calls self-locking is filed as not backdrivable. Nothing found on backdrive for Allegro, LEAP, Sharpa, Tesollo, ORCA, Franka Hand or Weiss WSG. Few prices exist beyond those on file: most makers quote on request."
+  }
+ ],
+ "records": [
+  {
+   "id": "shadow_robot_company_shadow_dexterous_hand_extra_lite",
+   "vendor": "Shadow Robot Company",
+   "name": "Shadow Dexterous Hand Extra Lite",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_lite_technical_specification-2025.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0
+   },
+   "flags": [],
+   "voltage_V": 24,
+   "work_notes": "The Lite data sheet, which covers the lighter versions, gives one 24 V supply."
+  },
+  {
+   "id": "shadow_robot_company_shadow_dexterous_hand_super_lite",
+   "vendor": "Shadow Robot Company",
+   "name": "Shadow Dexterous Hand Super Lite",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://shadowrobot.com/wp-content/uploads/2025/09/shadow_dexterous_hand_lite_technical_specification-2025.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0
+   },
+   "flags": [],
+   "voltage_V": 24,
+   "work_notes": "The Lite data sheet, which covers the lighter versions, gives one 24 V supply."
+  },
+  {
+   "id": "linkerbot_linker_hand_l20",
+   "vendor": "LinkerBot",
+   "name": "Linker Hand L20",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://a.storyblok.com/f/298593/x/50a0fc9e84/linker-hand-l20-v10-20260324.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0,
+    "tactile": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The maker describes the drive as self-locking, so it is filed as not backdrivable. The manual says the hand comes with pressure sensors.",
+   "tactile": true,
+   "drawings": [
+    {
+     "url": "https://a.storyblok.com/f/298593/x/50a0fc9e84/linker-hand-l20-v10-20260324.pdf",
+     "kind": "pdf"
+    }
+   ]
+  },
+  {
+   "id": "linkerbot_linker_hand_l20_lite",
+   "vendor": "LinkerBot",
+   "name": "Linker Hand L20 Lite",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://a.storyblok.com/f/298593/x/bd1fd20344/linker-hand-l20-lite-20260402.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0,
+    "tactile": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The maker describes the drive as self-locking, so it is filed as not backdrivable. The manual says the hand comes with fingertip sensors; other sensor kinds are optional.",
+   "tactile": true,
+   "drawings": [
+    {
+     "url": "https://a.storyblok.com/f/298593/x/bd1fd20344/linker-hand-l20-lite-20260402.pdf",
+     "kind": "pdf"
+    }
+   ]
+  },
+  {
+   "id": "linkerbot_linker_hand_l6",
+   "vendor": "LinkerBot",
+   "name": "Linker Hand L6",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://a.storyblok.com/f/298593/x/5fbf73baa8/linker-hand-l6-20260402.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "tactile": 0
+   },
+   "flags": [],
+   "tactile": true,
+   "work_notes": "The manual gives the figures of its fingertip pressure sensors and does not call them optional.",
+   "drawings": [
+    {
+     "url": "https://a.storyblok.com/f/298593/x/5fbf73baa8/linker-hand-l6-20260402.pdf",
+     "kind": "pdf"
+    }
+   ]
+  },
+  {
+   "id": "robotiq_3_finger_adaptive_gripper",
+   "vendor": "Robotiq",
+   "name": "3-Finger Adaptive Gripper",
+   "category": "adaptive",
+   "sources": [
+    {
+     "url": "https://blog.robotiq.com/hubfs/support-files/3-Finger_PDF_20210617.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The manual says the gripper is self-locking and withstands more force than it applies."
+  },
+  {
+   "id": "robotiq_2f_85",
+   "vendor": "Robotiq",
+   "name": "2F-85",
+   "category": "adaptive",
+   "sources": [
+    {
+     "url": "https://blog.robotiq.com/hubfs/support-files/2F-85_2F-140_General_PDF_20210623.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The manual says the gripper is self-locking."
+  },
+  {
+   "id": "robotiq_2f_140",
+   "vendor": "Robotiq",
+   "name": "2F-140",
+   "category": "adaptive",
+   "sources": [
+    {
+     "url": "https://blog.robotiq.com/hubfs/support-files/2F-85_2F-140_General_PDF_20210623.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The manual says the gripper is self-locking."
+  },
+  {
+   "id": "robotiq_hand_e_50_mm",
+   "vendor": "Robotiq",
+   "name": "Hand-E 50 mm",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://blog.robotiq.com/bid/72029/how-does-the-robotiq-gripper-self-locking-system-work",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "Robotiq says all its robot grippers are self-locking; the Hand-E manual describes a brake that holds the grip without power."
+  },
+  {
+   "id": "google_deepmind_aloha_2_follower_gripper",
+   "vendor": "Google DeepMind",
+   "name": "ALOHA 2 Follower Gripper",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/aloha/aloha.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the MuJoCo model: two sliding fingers, one driven."
+  },
+  {
+   "id": "psyonic_ability_hand",
+   "vendor": "PSYONIC",
+   "name": "Ability Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/psyonicinc/ability-hand-api/HEAD/URDF/ability_hand_right_large.urdf",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 10,
+   "work_notes": "Joints counted in the maker URDF model: 10 moving, of which 6 driven and 4 following."
+  },
+  {
+   "id": "inspire_robots_rh56bfx",
+   "vendor": "Inspire Robots",
+   "name": "RH56BFX",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product/rh56bfx/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The maker describes the drive as self-locking, so it is filed as not backdrivable."
+  },
+  {
+   "id": "inspire_robots_rh56dfx",
+   "vendor": "Inspire Robots",
+   "name": "RH56DFX",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product/rh56dfx/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The maker describes the drive as self-locking, so it is filed as not backdrivable."
+  },
+  {
+   "id": "inspire_robots_rh56e2",
+   "vendor": "Inspire Robots",
+   "name": "RH56E2",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product/rh56e2/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The maker describes the drive as self-locking, so it is filed as not backdrivable."
+  },
+  {
+   "id": "inspire_robots_eg2_4b2",
+   "vendor": "Inspire Robots",
+   "name": "EG2-4B2",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product/eg2-4b/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The maker describes the drive as self-locking, so it is filed as not backdrivable."
+  },
+  {
+   "id": "inspire_robots_eg2_4c2",
+   "vendor": "Inspire Robots",
+   "name": "EG2-4C2",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://en.inspire-robots.com/product/eg2-4c/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/RealManRobot/rm_models/HEAD/thirdparty/Two-finger%20Electric%20Gripper.urdf/urdf/EG2-4C2.urdf",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0,
+    "joints": 1
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The maker describes the drive as self-locking, so it is filed as not backdrivable. Joints counted in the URDF model published by RealMan: six hinges, one driven and five following.",
+   "joints": 6
+  },
+  {
+   "id": "inspire_robots_rh37d1",
+   "vendor": "Inspire Robots",
+   "name": "RH37D1",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://magica.com/news/inspire-robots-rh37d1-direct-drive-robotic-hand-43kg-pulling-load",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "tactile": 0
+   },
+   "flags": [
+    "specs_from_press"
+   ],
+   "tactile": true
+  },
+  {
+   "id": "boston_dynamics_spot_arm_gripper",
+   "vendor": "Boston Dynamics",
+   "name": "Spot Arm Gripper",
+   "category": "other",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/boston_dynamics_spot/spot_arm.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 1,
+   "work_notes": "Joints counted in the MuJoCo model: one hinged jaw."
+  },
+  {
+   "id": "paxini_gmh18",
+   "vendor": "PaXini",
+   "name": "GMH18",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://paxini.com/cn/dex/gen3",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The maker describes the drive as self-locking, so it is filed as not backdrivable."
+  },
+  {
+   "id": "paxini_dexh13",
+   "vendor": "PaXini",
+   "name": "DexH13",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://mall.paxini.com/product/dex/66f27ea530cd11a8e9d1d5ff",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0
+   },
+   "flags": [],
+   "voltage_V": 12,
+   "work_notes": "Voltage from the question and answer list in the page data of the maker shop, given for the DexH series."
+  },
+  {
+   "id": "paxini_dexh5",
+   "vendor": "PaXini",
+   "name": "DexH5",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://mall.paxini.com/product/dex/66f27ea530cd11a8e9d1d5ff",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0
+   },
+   "flags": [
+    "doubt:voltage_V the maker gives 12 V for the DexH series, on the page of the DexH13"
+   ],
+   "voltage_V": 12,
+   "work_notes": "Voltage from the question and answer list in the page data of the maker shop."
+  },
+  {
+   "id": "leap_hand_team_cmu_leap_hand",
+   "vendor": "LEAP Hand Team (CMU)",
+   "name": "LEAP Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://github.com/leap-hand/LEAP_Hand_API",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0
+   },
+   "flags": [],
+   "voltage_V": 5
+  },
+  {
+   "id": "leap_hand_team_cmu_leap_hand_v2_advanced",
+   "vendor": "LEAP Hand Team (CMU)",
+   "name": "LEAP Hand v2 Advanced",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://v2-adv.leaphand.com/parts",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0
+   },
+   "flags": [],
+   "voltage_V": 12,
+   "work_notes": "From the 12 V, 20 A power supply in the parts list."
+  },
+  {
+   "id": "eth_zurich_orca_hand_v1",
+   "vendor": "ETH Zurich",
+   "name": "ORCA Hand (v1)",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.ifixit.com/Device/ORCA_v1",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0
+   },
+   "flags": [],
+   "voltage_V": 12,
+   "work_notes": "Input voltage and 12 V, 5 A supply from the build guide."
+  },
+  {
+   "id": "dh_robotics_adh_5_13",
+   "vendor": "DH-Robotics",
+   "name": "ADH-5-13",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://en.prnasia.com/releases/global/dh-robotics-debuts-13-dof-direct-drive-dexterous-hand-at-iros-2026-550237.shtml",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "thumb_opposable": 0
+   },
+   "flags": [],
+   "thumb_opposable": true
+  },
+  {
+   "id": "wuji_technology_wuji_hand",
+   "vendor": "Wuji Technology",
+   "name": "Wuji Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2607.14487",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "tactile": 0
+   },
+   "flags": [
+    "doubt:tactile from a comparison table in the paper on another hand"
+   ],
+   "tactile": false,
+   "work_notes": "From the comparison table in the MIDAS Hand paper, not from the maker."
+  },
+  {
+   "id": "stanford_chi_et_al_umi_gripper",
+   "vendor": "Stanford (Chi et al.)",
+   "name": "UMI Gripper",
+   "category": "other",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/umi_gripper/umi_gripper.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the MuJoCo model: two sliding fingers moved together."
+  },
+  {
+   "id": "agibot_agilink_omnipicker",
+   "vendor": "AgiBot (AGILINK)",
+   "name": "OmniPicker",
+   "category": "adaptive",
+   "sources": [
+    {
+     "url": "https://www.agibot.com/DOCS/OS/omnipicker-manual",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The manual says it supports a self-locking grip."
+  },
+  {
+   "id": "max_planck_institute_isyhand",
+   "vendor": "Max Planck Institute",
+   "name": "ISyHand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2509.26236",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0
+   },
+   "flags": [],
+   "voltage_V": 5,
+   "work_notes": "From the 5 V supply in the parts table of the paper."
+  },
+  {
+   "id": "trossen_robotics_widowx_250_gripper",
+   "vendor": "Trossen Robotics",
+   "name": "WidowX 250 Gripper",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/trossen_wx250s/wx250s.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the MuJoCo model: two sliding fingers, one driven."
+  },
+  {
+   "id": "trossen_robotics_viperx_gripper_aloha",
+   "vendor": "Trossen Robotics",
+   "name": "ViperX Gripper (ALOHA)",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/trossen_vx300s/vx300s.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the MuJoCo model: two sliding fingers, one driven."
+  },
+  {
+   "id": "trossen_robotics_widowx_ai_gripper",
+   "vendor": "Trossen Robotics",
+   "name": "WidowX AI Gripper",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/trossen_wxai/wxai_follower.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the MuJoCo model: two sliding fingers, one driven."
+  },
+  {
+   "id": "ufactory_lite_6_gripper",
+   "vendor": "UFACTORY",
+   "name": "Lite 6 Gripper",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_lite6/lite6_gripper_wide.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the MuJoCo model: two sliding fingers, one driven."
+  },
+  {
+   "id": "ufactory_xarm_gripper_first_generation",
+   "vendor": "UFACTORY",
+   "name": "xArm Gripper (first generation)",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/ufactory_xarm7/hand.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 6,
+   "work_notes": "Joints counted in the MuJoCo model: six hinges in the linkage, driven together."
+  },
+  {
+   "id": "kinova_gen3_lite_2_finger_gripper",
+   "vendor": "Kinova",
+   "name": "Gen3 lite 2-Finger Gripper",
+   "category": "adaptive",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/Kinovarobotics/ros2_kortex/HEAD/kortex_description/grippers/gen3_lite_2f/urdf/GEN3-LITE-GRIPPER_URDF_SIMPLIFIED_V2.urdf",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 4,
+   "work_notes": "Joints counted in the maker URDF model: two per finger."
+  },
+  {
+   "id": "kinova_kg_2",
+   "vendor": "Kinova",
+   "name": "KG-2",
+   "category": "adaptive",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/Kinovarobotics/kinova-ros/noetic-devel/kinova_description/urdf/kinova_common.xacro",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [
+    "derived:joints"
+   ],
+   "joints": 4,
+   "work_notes": "The maker URDF model gives each finger a base joint and a tip joint, so four for two fingers."
+  },
+  {
+   "id": "kinova_kg_3",
+   "vendor": "Kinova",
+   "name": "KG-3",
+   "category": "adaptive",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/Kinovarobotics/kinova-ros/noetic-devel/kinova_description/urdf/kinova_common.xacro",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [
+    "derived:joints"
+   ],
+   "joints": 6,
+   "work_notes": "The maker URDF model gives each finger a base joint and a tip joint, so six for three fingers."
+  },
+  {
+   "id": "uc_davis_krysalis_hand",
+   "vendor": "UC Davis",
+   "name": "Krysalis Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2504.12967",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/Soltanilara/Krysalis_Hand/HEAD/Old_Simulation/hand.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0,
+    "thumb_opposable": 0,
+    "joints": 1
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The paper says every finger joint has a self-locking mechanism, so it is filed as not backdrivable. The paper tests thumb opposition against all four fingers. Joints counted in the MuJoCo model of the authors: 20, two of them in the wrist.",
+   "thumb_opposable": true,
+   "joints": 20
+  },
+  {
+   "id": "zhejiang_university_dexlink_hand",
+   "vendor": "ZJU (Zhejiang University)",
+   "name": "DexLink Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2606.17418",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0,
+    "tactile": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The paper says the finger bending drives are self-locking, so it is filed as not backdrivable. The paper names touch sensing as future work.",
+   "tactile": false
+  },
+  {
+   "id": "national_university_of_singapore_sylink_hand",
+   "vendor": "NUS (National University of Singapore)",
+   "name": "SyLink Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2606.14250",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0,
+    "thumb_opposable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The paper says the worm gear drive is self-locking, so it is filed as not backdrivable. Highest Kapandji thumb score in the paper.",
+   "thumb_opposable": true
+  },
+  {
+   "id": "prensilia_ih2_azzurra",
+   "vendor": "Prensilia",
+   "name": "IH2 Azzurra",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://spectrum.ieee.org/automaton/robotics/medical-robots/startup-spotlight-prensilia",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "Prensilia, interviewed by IEEE Spectrum, calls the finger drive intrinsically non-backdrivable."
+  },
+  {
+   "id": "barrett_technology_barretthand_bh8_282",
+   "vendor": "Barrett Technology",
+   "name": "BarrettHand BH8-282",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://web.barrett.com/support/BarrettHand_Documentation/BH8-282_Datasheet.pdf",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The data sheet lists fail-safe, non-backdrivable fingers."
+  },
+  {
+   "id": "pollen_robotics_hugging_face_amazing_hand",
+   "vendor": "Pollen Robotics (Hugging Face)",
+   "name": "Amazing Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://github.com/pollen-robotics/AmazingHand",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0
+   },
+   "flags": [],
+   "voltage_V": 5,
+   "work_notes": "From the 5 V, 2 A supply the makers suggest."
+  },
+  {
+   "id": "sake_robotics_ezgripper",
+   "vendor": "SAKE Robotics",
+   "name": "EZGripper",
+   "category": "adaptive",
+   "sources": [
+    {
+     "url": "https://sakerobotics.com/?wpdmdl=543",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/vikashplus/ezgripper_sim/HEAD/ezgripper.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0,
+    "joints": 1
+   },
+   "flags": [],
+   "voltage_V": 12,
+   "joints": 4,
+   "work_notes": "Joints counted in a third-party MuJoCo model: two per finger, all pulled by one motor."
+  },
+  {
+   "id": "prensilia_nh1era",
+   "vendor": "Prensilia",
+   "name": "NH1era",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://roboticsandautomationnews.com/2026/11/27/prensilia-launches-new-robotic-hand-for-industrial-humanoids-and-cobots/107822/",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0
+   },
+   "flags": [
+    "doubt:voltage_V stated as up to 48 V",
+    "specs_from_press"
+   ],
+   "voltage_V": 48
+  },
+  {
+   "id": "university_of_hong_kong_mm_hand_1_0",
+   "vendor": "HKU (University of Hong Kong)",
+   "name": "MM-Hand 1.0",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2604.17245",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "thumb_opposable": 0
+   },
+   "flags": [],
+   "thumb_opposable": true
+  },
+  {
+   "id": "sun_yat_sen_university_rapid_hand",
+   "vendor": "Sun Yat-sen University",
+   "name": "RAPID Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2506.07490",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "thumb_opposable": 0
+   },
+   "flags": [],
+   "thumb_opposable": true,
+   "work_notes": "The paper measures the opposition volume of the thumb against each finger."
+  },
+  {
+   "id": "texas_a_m_university_antagonistic_tendon_hand",
+   "vendor": "Texas A&M University",
+   "name": "Antagonistic Tendon Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2609.36241",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "thumb_opposable": 0,
+    "joints": 0
+   },
+   "flags": [
+    "derived:joints"
+   ],
+   "thumb_opposable": true,
+   "work_notes": "Kapandji thumb score 8. 17 driven joints, one of them in the wrist, plus four coupled fingertip joints.",
+   "joints": 21
+  },
+  {
+   "id": "university_of_science_and_technology_of_china_cyj_hand_0",
+   "vendor": "USTC (University of Science and Technology of China)",
+   "name": "CYJ Hand-0",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2507.14538",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "thumb_opposable": 0
+   },
+   "flags": [],
+   "thumb_opposable": true,
+   "work_notes": "The paper reports passing every Kapandji thumb position."
+  },
+  {
+   "id": "midas_hand_team_midas_hand",
+   "vendor": "MIDAS Hand Team",
+   "name": "MIDAS Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2607.14487",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "flags": [
+    "measured_by_authors"
+   ],
+   "repeatability_mm": 0.051
+  },
+  {
+   "id": "new_jersey_institute_of_technology_phd_hand",
+   "vendor": "NJIT (New Jersey Institute of Technology)",
+   "name": "PHD-Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://phd-hand.github.io/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [
+    "derived:joints"
+   ],
+   "joints": 20,
+   "work_notes": "Each of five digits has two driven root joints and two upper joints coupled to one drive."
+  },
+  {
+   "id": "hello_robot_stretch_3_compliant_gripper",
+   "vendor": "Hello Robot",
+   "name": "Stretch 3 Compliant Gripper",
+   "category": "adaptive",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/hello_robot_stretch_3/stretch.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the MuJoCo model: two finger hinges moved by one motor. The bending of the rubber cups is left out."
+  },
+  {
+   "id": "enactic_openarm_gripper",
+   "vendor": "Enactic",
+   "name": "OpenArm Gripper",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/enactic/openarm_description/HEAD/assets/robot/openarm_v1.0/urdf/example/v1.urdf",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the maker URDF model of the first arm: two sliding fingers, one following the other."
+  },
+  {
+   "id": "galaxea_g1z_gripper",
+   "vendor": "Galaxea",
+   "name": "G1Z Gripper",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/userguide-galaxea/URDF/HEAD/a1z_description/a1z_g1z_description/urdf/A1Z_G1Z.urdf",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the maker URDF model: two sliding fingers, one following the other."
+  },
+  {
+   "id": "alt_bionics_surge_hand",
+   "vendor": "Alt-Bionics",
+   "name": "Surge Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.mybotshop.de/Alt-Bionics-Surge-Hand_3",
+     "kind": "store",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0,
+    "repeatability_mm": 0
+   },
+   "flags": [
+    "upper_bound:repeatability_mm",
+    "specs_from_reseller:repeatability_mm"
+   ],
+   "backdrivable": false,
+   "work_notes": "The reseller gives the drive as non-overhauling, which means a load cannot push it back.",
+   "repeatability_mm": 1
+  },
+  {
+   "id": "stella_robot_gaia_hand_20",
+   "vendor": "Stella Robot",
+   "name": "Gaia Hand 20",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.stella-robot.com/sys-nd/9.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The maker says the whole range locks itself when power is lost; filed as not backdrivable."
+  },
+  {
+   "id": "stella_robot_gaia_hand_20_pro",
+   "vendor": "Stella Robot",
+   "name": "Gaia Hand 20 Pro",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.stella-robot.com/sys-nd/9.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The maker says the whole range locks itself when power is lost; filed as not backdrivable."
+  },
+  {
+   "id": "stella_robot_gaia_hand_20_ultra",
+   "vendor": "Stella Robot",
+   "name": "Gaia Hand 20 Ultra",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.stella-robot.com/sys-nd/9.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The maker says the whole range locks itself when power is lost; filed as not backdrivable."
+  },
+  {
+   "id": "gesture_platforms_hw1",
+   "vendor": "Gesture Platforms",
+   "name": "HW1",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/hw1/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "tactile": 0
+   },
+   "flags": [
+    "aggregator_source:tactile"
+   ],
+   "tactile": false
+  },
+  {
+   "id": "curious_robotics_cr_hand",
+   "vendor": "Curious Robotics",
+   "name": "CR Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://humanoid.guide/product/cr-hand/",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "tactile": 0
+   },
+   "flags": [
+    "aggregator_source:tactile"
+   ],
+   "tactile": false,
+   "work_notes": "The catalogue says there are no built-in sensors."
+  },
+  {
+   "id": "i2rt_yam_linear_gripper_linear_4310",
+   "vendor": "i2rt",
+   "name": "YAM Linear Gripper (Linear 4310)",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/i2rt_yam/yam_linear_4310.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the MuJoCo model: two sliding fingers, one driven."
+  },
+  {
+   "id": "i2rt_crank_gripper_crank_4310",
+   "vendor": "i2rt",
+   "name": "Crank Gripper (Crank 4310)",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/i2rt-robotics/i2rt/HEAD/i2rt/robot_models/gripper/crank_4310/crank_4310.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the maker MuJoCo model: two fingers tied together. The crank itself is not modelled."
+  },
+  {
+   "id": "pal_robotics_pal_parallel_gripper",
+   "vendor": "PAL Robotics",
+   "name": "PAL Parallel Gripper",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/pal-robotics/pal_gripper/HEAD/pal_gripper_description/urdf/gripper.urdf.xacro",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the maker URDF model: two sliding fingers."
+  },
+  {
+   "id": "x_square_robot_artixon_hand",
+   "vendor": "X Square Robot",
+   "name": "ArtiXon Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://x2robot.com/en/product/68ad9a319d9a1f1ecd40c31d",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "backdrivable": 0
+   },
+   "flags": [],
+   "backdrivable": false,
+   "work_notes": "The maker describes the drive as self-locking, so it is filed as not backdrivable."
+  },
+  {
+   "id": "dexmate_dexgripper_d",
+   "vendor": "Dexmate",
+   "name": "DexGripper D",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/dexmate-ai/dexmate-urdf/HEAD/robots/hands/dexd_gripper/dexd_gripper.urdf",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the maker URDF model: two swinging jaws, one following the other."
+  },
+  {
+   "id": "dexmate_dexgripper_s",
+   "vendor": "Dexmate",
+   "name": "DexGripper S",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/dexmate-ai/dexmate-urdf/HEAD/robots/hands/dexs_gripper/dexs_gripper.urdf",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the maker URDF model: two swinging jaws, one following the other."
+  },
+  {
+   "id": "nyu_ruka_team_ruka",
+   "vendor": "NYU (RUKA team)",
+   "name": "RUKA",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/html/2504.13165v1",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "voltage_V": 0
+   },
+   "flags": [
+    "doubt:voltage_V the supply gives both 12 V and 5 V for different motors"
+   ],
+   "voltage_V": 12
+  },
+  {
+   "id": "uma_hand",
+   "vendor": "UMA",
+   "name": "UMA Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.humanoidsdaily.com/news/uma-tendon-driven-hand-astro-humanoid",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "thumb_opposable": 0
+   },
+   "flags": [],
+   "thumb_opposable": true
+  },
+  {
+   "id": "unc_chapel_hill_handroid",
+   "vendor": "UNC Chapel Hill and Stanford",
+   "name": "Handroid",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2607.16187",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "thumb_opposable": 0
+   },
+   "flags": [],
+   "thumb_opposable": true
+  },
+  {
+   "id": "tars_dexhand",
+   "vendor": "TARS",
+   "name": "DexHand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://www.ne-time.cn/web/article/38936",
+     "kind": "press",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "thumb_opposable": 0
+   },
+   "flags": [],
+   "thumb_opposable": true,
+   "work_notes": "The article describes an opposition joint at the base of the thumb."
+  },
+  {
+   "id": "tetheria_chestnut_robotics_aero_hand",
+   "vendor": "TetherIA (Chestnut Robotics)",
+   "name": "Aero Hand",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://chestnut.bot/aero-hand.html",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "repeatability_mm": 0
+   },
+   "flags": [],
+   "repeatability_mm": 1.0
+  },
+  {
+   "id": "dexrobot_dexhand021",
+   "vendor": "DexRobot",
+   "name": "DexHand021",
+   "category": "dexterous_hand",
+   "sources": [
+    {
+     "url": "https://arxiv.org/pdf/2511.03481",
+     "kind": "datasheet",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0,
+    "dof": 0
+   },
+   "flags": [],
+   "joints": 19,
+   "work_notes": "The paper on this hand: 12 motors drive 19 joints, 7 of them passive.",
+   "dof": 12,
+   "supersedes": {
+    "dof": "reviews/20261225_grippers_checked_spotcheck_flags.json"
+   }
+  },
+  {
+   "id": "agilex_piper_gripper",
+   "vendor": "AgileX",
+   "name": "PiPER Gripper",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/google-deepmind/mujoco_menagerie/main/agilex_piper/piper.xml",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the MuJoCo model: two sliding fingers, one driven."
+  },
+  {
+   "id": "agilex_pika_gripper",
+   "vendor": "AgileX",
+   "name": "PiKA Gripper",
+   "category": "parallel_electric",
+   "sources": [
+    {
+     "url": "https://raw.githubusercontent.com/agilexrobotics/pika_ros/HEAD/src/pika_gripper_description/urdf/pika_gripper_description.urdf",
+     "kind": "product",
+     "accessed": "2026-12-25"
+    }
+   ],
+   "field_src": {
+    "joints": 0
+   },
+   "flags": [],
+   "joints": 2,
+   "work_notes": "Joints counted in the maker URDF model: two sliding fingers."
+  }
+ ],
+ "corrections": [
+  "wanna_robotics_nova21: removed, the cited script file does not name the NOVA21 or its thumb",
+  "Wuji Hand: touch sensing flagged, the source is a paper on another hand",
+  "DexHand021: driven joints on file 19 -> 12; the paper says 12 motors drive 19 joints"
+ ],
+ "fills": true
+}

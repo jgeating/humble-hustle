@@ -70,6 +70,48 @@ There a part is listed with its body's parent when its `g` group also has a part
 output moves with the next link but is shown and hidden with its housing, so showing one link alone never shows
 an actuator cut open. Give an actuator's two halves the same `g` and nothing else needs marking.
 
+**Motions** (optional): joints that move together through one repeating cycle, such as wings beating. A model that has
+one gets a play bar (play / pause, where in the cycle, speed, back to rest).
+
+```json
+"motions": [{ "n": "Beat the wings", "hz": 0.56, "note": "Drawn, not simulated",
+              "joints": { "Right wing arm":  { "c": 0, "a": 70 },
+                          "Right wing sail": { "c": 0, "a": 60, "ph": 90, "k": 2 } } }]
+```
+
+`joints` is keyed by the body's name `n`. A joint is a wave, `c + a · sin(2π · x · t + ph)`: `c` its middle (default the
+joint's `home`), `a` how far to each side, `ph` its phase in degrees (90 is a quarter cycle ahead), `x` how many times it
+goes round per cycle (whole, default 1), `k` squares the wave off (2 is a wing that holds its angle and flips; none is a
+sine). Opposite sides move opposite ways with `a` negative. For any other shape give `q`, evenly spaced values over the
+cycle, joined by straight lines and closed on the first. `hz` is cycles per second as drawn (default 0.5), `note` shows
+as the play button's tip: say there whether the motion is drawn or simulated. Units are the joint's, degrees or model
+units. In an index the same list may sit on an entry (`"motions"` beside `"versions"`) or on the index itself, and then
+replaces the file's. Models whose motions share a name carry on in step when you switch between them.
+
+**Results** (optional): simulation load cases, one number per point. `results` is a list of cases; `cadview/results.py`
+writes them from a solver's nodes and tetrahedra, or from a `.vtu`:
+
+```json
+{ "id": "hit", "n": "Plus 90 N·m", "q": "von Mises stress", "u": "MPa", "lo": 0, "hi": 503, "limit": 503, "limitName": "7075-T6 yield",
+  "status": "marginal", "verdict": "Hole edges go just past yield.", "load": "...", "reads": "...", "shape": "...", "mesh": "...", "date": "...",
+  "amp": 30, "look": [0.6, 1, 1.5], "pins": [{ "at": [8.5, 29, 3.2], "t": "thin strip: 196 MPa" }], "src": "run name",
+  "f": { "0": [offset, bytes, a, b] }, "d": { "0": [offset, bytes, k] }, "limits": { "2": 276 } }
+```
+
+- `f`: per mesh number, a uint16 per point of that mesh; the value is `a + q / 65535 × (b − a)`. Meshes not listed are context.
+- `d`: optional displacement, int16 ×3 per point, `q / 32767 × k` in model units; `amp` is how many times larger it is drawn.
+- `limit` and `limits`: past it the colour is red; `limits` gives a mesh its own (another metal). `lo`, `hi`: ends of the scale.
+- `status` is `holds`, `marginal`, `fails` or `not judged`, and `verdict` one line: the words of whoever ran the simulation,
+  never worked out from the numbers. `reads` stands by the scale: peaks or averages, corner artefacts. `tested: true` when
+  measured on a real part, else the viewer says "Simulated, not tested".
+- Only the skin is kept, so a section shows the shape inside, not the stress inside.
+
+**Explaining** (optional, [MODULES.md](MODULES.md)): `presets`, a list of ready-made views (or the name of a file that holds it);
+`studies`, `{ module: file }`, what a module draws; `wiring`, which parts are wires, plugs and clamps. In an index they sit on the
+version, or on the model above its versions, and win over the file's. A study is a file of its own, `.cvs`: gzip of `CVS1`, header
+length, JSON header, zero bytes to a multiple of 4, binary block; arrays are `[offset, bytes, dtype, shape]`, little-endian,
+offsets on multiples of 8 (`cadview/cvs.py`, `src/study.js`).
+
 Views are section presets. `normal` and `at` place the plane; the part on the side the normal points to stays and
 is seen from the other side; `flip` keeps the other side.
 

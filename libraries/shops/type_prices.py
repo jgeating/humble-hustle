@@ -82,7 +82,7 @@ def main():
             site[ALIAS.get(k, k)].append((keys(mk, name), lo, hi, SITE + href, name))
     rows = json.load(open(os.path.join(HERE, 'data', 'machines.json')))['machines']
     models = []
-    for mk, mo in sorted({(m['maker'], m['model']) for m in rows if m['maker'] and m['model']}):
+    for mk, mo in sorted({(m['maker'], m['model']) for m in rows if m.get('maker') and m.get('model')}):
         mine = keys(mk, mo)
         hit = {x[3]: x for x in site.get(ALIAS.get(mk, mk), []) if same(mine, x[0])}
         if hit:
