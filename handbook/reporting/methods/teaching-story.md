@@ -1,5 +1,5 @@
 ---
-owner: program-manager
+owner: communications
 status: working
 last_reviewed: 2026-12-16
 sources:

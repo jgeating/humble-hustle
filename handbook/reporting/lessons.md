@@ -1,15 +1,23 @@
 ---
-owner: program-manager
+owner: communications
 status: working
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-29
 sources:
-  - owner feedback on review pages, hubs and reports, 2026-11-08 to 2026-12-16
+  - owner feedback on review pages, hubs and reports, 2026-11-08 to 2026-12-28
 ---
 
 # Reporting: lessons
 
 Newest first. One line each: date, what happened, the fix, source link.
 
+- 2026-12-28 **A choice between two wiring builds went unanswered for two days: the reader had never been told the wires existed** → state the starting fact first, then lay both options flat, same view and scale, every wire drawn alone.
+- 2026-12-28 **Two pages failed to publish at 1,932 and 1,557 kB (limit 1,500) after photos were added; both had passed on the Mac** → photos about 1300 px wide, page weight read before release ([pictures](methods/project-photos.md)).
+- 2026-12-28 **An independent reviewer found four wording faults the automatic gate could not** (an old term left in a script, an unexplained acronym, a wrong caption, one phrase repeated) → fresh reviewer on every reader-facing change.
+- 2026-12-27 **Two rounds of film stills drew about a dozen corrections, most of them facts about bought parts** → check each part's drawing before the first storyboard; no full render until the stills are approved ([build film](methods/build-film.md)).
+- 2026-12-26 **A story page kept needing rewrites as the design moved** → replaced by a dated log with nothing in it that can go stale ([running log](methods/running-log.md)).
+- 2026-12-25 **Tables of results read as "AI slop"; a detail page was "10x too text heavy"** → one bar chart per question with the target marked; detail pages open with a looping clip, one finding each, tables folded.
+- 2026-12-24 **Close-ups cropped from a photo of the machine looked "jank"** → makers' product photos for parts, a CAD render for the whole machine.
+- 2026-12-22 **A project's pages described a circuit board one redesign out of date, and a weight nobody had measured; the gate passed them** → every status and number is checked against today's files or code, never an older page.
 - 2026-12-16 **Room posts written by agents for agents were useless to the owner** → posts for a person open with a plain headline and a picture; agent-to-agent detail goes in an addressed, folded lane.
 - 2026-12-16 **Ideas the owner adopted but had never heard of went uncredited** → log them under "Agent wins" in the project's dated record, so debriefs and write-ups can use them.
 - 2026-12-16 **An internal design diary grew while the owner only wanted the public story** → keep the public write-up current; the diary is B-roll to pull from.
