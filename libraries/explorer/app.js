@@ -64,7 +64,7 @@ async function load() {
   const go = () => { const id = window.linkedTarget && linkedTarget(); if (!id) return; const r = S.byId.get(id) || S.M.find((m) => m.id === id);
     if (!r && S.mlazy && !S.actsDone) { ensureActs().then(go).catch(() => {}); return; } // an actuator id on the motor page: fetch the list first
     history.replaceState(null, "", location.pathname + location.search); route(); if (r) select(r); };
-  go(); window.addEventListener("hashchange", go);
+  go(); window.addEventListener("hashchange", go); if (window.SHARE) { SHARE.use(shared); SHARE.go(); }
   if (window.linkedReady) linkedReady.then(() => { if (S.sel) detail(S.sel); });
   fetch(SHOWN[0] === "motors" ? "thumbs_motors.json" : "thumbs.json", { cache: "no-store" }).then((r) => r.json()).then((t) => { S.img = t; render(true); }).catch(() => {});
 }
@@ -180,8 +180,41 @@ function legendHTML(rs) {
 // every record; clearing the filters brings the picks back.
 ROLE.buy = (r) => (r.derived.sourceability || 0) * 3 + (r.price_usd != null ? 1 : 0); // 3 = card checkout
 ROLE.facts = (r) => ((isMotor(r) ? S.meta.companies_motors : S.meta.companies) || {})[r.co] || null;
-ROLE.changed = () => { S.picks = null; S.tbl = null; S.gal = null; render(true); };
+ROLE.changed = () => { S.picks = S.want = null; S.tbl = null; S.gal = null; render(true); };
 const PICKS = 36;
+// ---------- a shared view (share.js): everything a reader can choose on this page, by name, and back ----------
+const shared = {
+  get built() { return S.meta.built || ""; },
+  get() {
+    const o = { ...SHARE.role.put() }, sorted = (s) => [...s].map(String).sort(); if (S.tab !== SHOWN[0]) o.t = S.tab; if (S.view && S.view !== "plot") o.w = S.view;
+    if (S.sel && S.sel.id) o.i = S.sel.id; if (!TAB[S.tab]) return o;
+    const v = V[S.tab], d = vDefault(S.tab), a = axes(), h = HIDE[S.tab], hid = Object.fromEntries(Object.entries(h).filter(([, s]) => s.size).map(([k, s]) => [k, sorted(s)]));
+    Object.assign(o, { p: v.p, x: a.xk, y: a.yk, l: +a.lx + 2 * +a.ly }); if (v.color !== d.color) o.c = v.color; if (v.lc != null) o.cl = +v.lc; if (v.q) o.q = v.q;
+    if (v.minSrc) o.b = v.minSrc; const tri = {}; TRIS.forEach((k) => { if (v[k] !== d[k]) tri[k] = v[k]; }); if (Object.keys(tri).length) o.f = tri; const sw = {}; SWS.forEach((k) => { if (!!v[k] !== !!d[k]) sw[k] = +!!v[k]; }); if (Object.keys(sw).length) o.s = sw;
+    const off = T().type.all.filter((k) => !v.types.has(k)); if (off.length) o.g = off.sort(); if (Object.keys(v.rng).length) o.r2 = v.rng; if (v.lim.length && LIM && LIM.on(v.lim)) o.n = v.lim; if (Object.keys(hid).length) o.h = hid; if (v.all) o.e = 1; if (!S.useEst) o.ne = 1;
+    if (SB[S.tab] !== "vendor") o.v = SB[S.tab]; if (S.sort) o.k = S.sort; if (S.thr.held && S.thr.thr != null) o.m = SHARE.r5(S.thr.thr); if (S.zoom && S.zoom.k === [S.tab, a.xk, a.yk, +a.lx, +a.ly].join("|")) o.z = [S.zoom.x.map(SHARE.r5), S.zoom.y.map(SHARE.r5)];
+    if (!o.z && picking() && (S.view || "plot") === "plot" && S.picks && S.picks.ids) o.u = SHARE.picks.put(S.picks.ids);
+    return o;
+  },
+  set(o) {
+    const { str, num, list, pair, lims, picks, role, has, pick } = SHARE; role.get(o);
+    const tab = ALL_TABS.includes(o.t) ? o.t : SHOWN[0], w = VIEWS.includes(o.w) && tab === SHOWN[0] ? o.w : "plot"; S.picks = S.want = S.zoom = null; S.thr = { thr: null, held: false }; S.railKey = null;
+    history.replaceState(null, "", location.pathname + location.search + (w !== "plot" ? "#" + w : tab !== SHOWN[0] ? "#" + tab : "")); S.tab = tab;
+    if (TAB[tab]) {
+      const F = FT(), v = V[tab] = vDefault(tab), h = HIDE[tab], fk = (k) => typeof k === "string" && Object.hasOwn(F, k), ob = (x) => (x && typeof x === "object" && !Array.isArray(x) ? x : {}), f = ob(o.f), sw = ob(o.s);
+      Object.keys(h).forEach((k) => (k === "ids" ? h.ids.clear() : delete h[k])); v.p = o.p === -1 ? -1 : pick(T().presets, o.p); if (fk(o.x)) v.xk = o.x; if (fk(o.y)) v.yk = o.y; const l = num(o.l); if (l != null) { v.lx = !!(l & 1); v.ly = !!(l & 2); }
+      const c = str(o.c); if (T().cats.some(([k]) => k === c) || (c.startsWith("n:") && fk(c.slice(2)))) v.color = c; if (num(o.cl) != null) v.lc = !!o.cl; v.q = str(o.q); if ([1, 2, 3].includes(o.b)) v.minSrc = o.b;
+      TRIS.forEach((k) => { if (typeof f[k] === "string" && /^[a-z]{2,8}$/.test(f[k])) v[k] = f[k]; }); SWS.forEach((k) => { if (k in sw) v[k] = !!sw[k]; }); const off = new Set(list(o.g)); v.types = new Set(T().type.all.filter((k) => !off.has(k)));
+      Object.entries(ob(o.r2)).forEach(([k, r]) => { if (fk(k) && Array.isArray(r)) v.rng[k] = [num(r[0]), num(r[1])]; }); v.lim = lims(o.n, fk, (k) => typeof k === "string" && typeof CATF !== "undefined" && Object.hasOwn(CATF, k));
+      Object.entries(ob(o.h)).forEach(([k, s]) => { if (k === "ids" || GROUPS[tab].some((g) => g[0] === k)) h[k] = new Set(list(s)); }); v.all = !!o.e; S.useEst = !o.ne;
+      const a = axes(), zx = o.z && pair(o.z[0], a.lx), zy = o.z && pair(o.z[1], a.ly); if (zx && zy) S.zoom = { k: [tab, a.xk, a.yk, +a.lx, +a.ly].join("|"), x: zx, y: zy };
+      SB[tab] = GROUPS[tab].some((g) => g[0] === o.v) ? o.v : "vendor"; if (num(o.m) != null) S.thr = { thr: o.m, held: true }; if (o.u) { const ids = picks.get(o.u, T().data()); if (ids.size) S.want = { k: [tab, a.xk, a.yk, a.lx, a.ly].join(), ids }; }
+    }
+    route(); if (Array.isArray(o.k) && TAB[tab] && T().cols.includes(o.k[0]) && [1, -1].includes(o.k[1])) { S.sort = [o.k[0], o.k[1]]; render(true); } // route() clears the table's order
+    const r = o.i && TAB[tab] && T().data().find((x) => x.id === o.i); if (r) select(r);
+  },
+};
+const TRIS = ["drv", "fw", "risk", "hol", "enc", "cad"], SWS = ["focus", "hasKm", "refd", "reflect"];
 const picking = () => !V[S.tab].all && !Object.values(activeFilters()).some(Boolean) && !V[S.tab].color.startsWith("n:");
 const shortName = (v) => v.replace(/ \(.*/, "").split(/\s+/).reduce((a, w) => (a && (a + " " + w).length > 15 ? a : a ? a + " " + w : w), "");
 const pickR = (W) => (W < 480 ? 18 : W < 760 ? 22 : 26); // photo size follows the chart's width
@@ -209,9 +242,10 @@ function syncPicks() {
 
 // ---------- chart ----------
 function ticks(lo, hi, log) {
+  if (!Number.isFinite(lo) || !Number.isFinite(hi) || !(hi > lo) || (log && lo <= 0)) return []; // nothing sensible to mark
   if (log) { const t = []; for (let e = Math.floor(Math.log10(lo)); e <= Math.ceil(Math.log10(hi)); e++) [1, 2, 5].forEach((m) => { const v = m * 10 ** e; if (v >= lo && v <= hi) t.push(v); }); return t; }
   const step = 10 ** Math.floor(Math.log10((hi - lo) / 5 || 1)), m = [1, 2, 5, 10].find((k) => (hi - lo) / (k * step) <= 7) * step, t = [];
-  for (let v = Math.ceil(lo / m) * m; v <= hi; v += m) t.push(+v.toPrecision(6)); return t;
+  for (let v = Math.ceil(lo / m) * m; v <= hi && t.length < 60; v += m) t.push(+v.toPrecision(6)); return t;
 }
 // actuators drawn on the motor chart, divided by their ratio (hollow rings)
 const REFLECT = { T_peak_Nm: (r) => r.derived.T_motor_side_Nm, Km: (r) => AF.Km_motor[2](r), OD_mm: own("OD_mm"), mass_g: own("mass_g"), L_mm: own("L_mm"), price_usd: own("price_usd") };
@@ -244,7 +278,9 @@ function draw() {
   const sx = (a) => L + pw * (lx ? Math.log(a / x0) / Math.log(x1 / x0) : (a - x0) / (x1 - x0));
   const sy = (a) => Tp + ph * (1 - (ly ? Math.log(a / y0) / Math.log(y1 / y0) : (a - y0) / (y1 - y0)));
   if (pk) { // chosen once per chart, so opening a record narrows the chart and may drop a few, never swaps them
-    const k = [S.tab, xk, yk, lx, ly, Object.keys(S.img.by_id || {}).length].join(), had = S.picks && S.picks.k === k && S.picks.ids;
+    const k = [S.tab, xk, yk, lx, ly, Object.keys(S.img.by_id || {}).length].join();
+    if (S.want && S.want.k === [S.tab, xk, yk, lx, ly].join() && !(S.picks && S.picks.k === k)) S.picks = { k, photos: pts.filter((p) => imgOf(p.r)).length >= PICKS, ids: S.want.ids }; // a shared view brings its own picks (share.js)
+    const had = S.picks && S.picks.k === k && S.picks.ids;
     const photos = had ? S.picks.photos : pts.filter((p) => imgOf(p.r)).length >= PICKS;
     pts = pickPts(pts, sx, sy, W, H, Tp, B, had); S.picks = { k, photos, ids: had || new Set(pts.map((p) => p.r)) }; rs = pts.map((p) => p.r); }
   let g = "", last = -1e9; // skip labels that would collide; grid lines stay

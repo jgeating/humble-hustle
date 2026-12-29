@@ -81,7 +81,7 @@
     if (!G.rows.length) { bar.innerHTML = `<p>Loading ${h(C.noun)}…</p>`; return; }
     const rs = typeof visible === "function" ? visible() : G.rows, s = [rs.length, rs[0] && rs[0]._i, rs.at(-1) && rs.at(-1)._i, G.mode, G.fam, window.ROLE && ROLE.key].join("|");
     if (!force && s === sig && G.shown) return; sig = s; drawBar(); drawGrid(); }
-  window.gallery = { draw };
+  window.gallery = { draw, state: () => ({ m: G.mode, f: G.fam }), set: (m, f) => { G.mode = m === "all" ? "all" : "fam"; G.fam = f || null; } };
 
   function open(r) { // the detail card; heavy fields come from the record's shard, the same cache the chart uses
     const body = () => (typeof det === "function" ? det(r) : CFG.detail(r));

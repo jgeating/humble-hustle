@@ -32,6 +32,8 @@ window.ROLE = (() => {
       s.innerHTML = `<option value="">Sort: by role</option>` + Object.entries(SORT).filter(([k, v]) => k && (k === "name" || rows.some((r) => v[2](r) != null))).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join("");
       s.onchange = () => { by = s.value; R.changed(); }; el.append(s); R.sel = s; } };
   const el = document.createElement("div"); el.className = "role"; el.setAttribute("role", "group"); el.setAttribute("aria-label", "What are you doing? Changes the order");
+  // for a shared view (share.js): the order in use, and setting it for this visit only: the reader's own choice stays remembered
+  R.state = () => by; R.set = (n, o) => { now = Object.hasOwn(LIST, n) ? n : "explore"; by = o && Object.hasOwn(SORT, o) && (!R.sel || [...R.sel.options].some((x) => x.value === o)) ? o : ""; paint(); };
   const paint = () => { const s = R.sel; el.innerHTML = `<span>I'm</span>` + Object.entries(LIST).map(([k, [n, t]]) => `<button type="button" data-role="${k}" class="${k === now ? "on" : ""}" aria-pressed="${k === now}" title="${t}">${n}</button>`).join(""); if (s) { s.value = by; el.append(s); } };
   el.onclick = (e) => { const b = e.target.closest("[data-role]"); if (!b || b.dataset.role === now) return; now = b.dataset.role; by = ""; try { localStorage.setItem(K, now); } catch (x) {} paint(); R.changed(); };
   paint(); const at = document.getElementById("stamp"); if (at) at.before(el);

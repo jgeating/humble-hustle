@@ -40,7 +40,7 @@ const byFame = (a, b) => ROLE.order(a, b); // best known first, or the order of 
 ROLE.buy = (r) => { if (CFG.canBuy && !CFG.canBuy(r)) return 0; const b = CFG.buy && CFG.buy(r); // 9 = card checkout with a price ... 0 = nobody can order it
   return !b ? 0 : ({ card: 8, distributor: 6, direct: 5, bom: 4, quote: 2, forum: 1 }[b.route] || 0) + (b.price != null ? 1 : 0); };
 ROLE.facts = CO;
-ROLE.changed = () => { S.pk = null; S.st0 = 0; S.sx = ""; route(); if (location.hash !== "#table" && location.hash !== "#sources") { const s = document.querySelector("#strip .sl"); if (s) s.scrollLeft = 0; } };
+ROLE.changed = () => { S.pk = S.want = null; S.st0 = 0; S.sx = ""; route(); if (location.hash !== "#table" && location.hash !== "#sources") { const s = document.querySelector("#strip .sl"); if (s) s.scrollLeft = 0; } };
 const _big = (v) => { const [k, u] = v >= 999.5e9 ? [1e12, " trillion"] : v >= 999.5e6 ? [1e9, " billion"] : [1e6, " million"]; return "$" + +(v / k).toPrecision(v / k >= 100 ? 3 : 2) + u; };
 const coFacts = (c) => [c.units && `${c.units.toLocaleString("en-US")} ${c.units_what || "units"} shipped`, c.listed && "listed company", c.employees && `${c.employees.toLocaleString("en-US")} people`, ...(c.money || []).map(([l, v]) => `${_big(v)} ${l}`), c.founded && `founded ${c.founded}`].filter(Boolean).join(" · ");
 function coHTML(r) { const c = CO(r); if (!c) return ""; const f = coFacts(c);
@@ -200,7 +200,7 @@ async function boot() {
   window.addEventListener("resize", draw);
   // a picture that loads late makes the strip taller and the chart shorter: draw again at the new size
   new ResizeObserver(() => { const c = $("cv"), h = c.parentElement.getBoundingClientRect(); if (h.height > 0 && Math.abs(h.height - parseFloat(c.style.height || 0)) > 1) requestAnimationFrame(draw); }).observe($("cv").parentElement); window.addEventListener("hashchange", route);
-  route(); keyBtn();
+  route(); keyBtn(); if (window.SHARE) { SHARE.use(shared); SHARE.go(); }
   // the dot/diamond choice needs the pictures index: draw again once it has loaded
   if (CFG.gallery && CFG.gallery.wait && !CFG.gallery.wait()) { let n = 0; const t = setInterval(() => { if (CFG.gallery.wait() || ++n > 40) { clearInterval(t); draw(); } }, 150); }
   // #id=<id> (a link from another library) opens that record; links load after the records, so redraw with their rings
@@ -233,6 +233,30 @@ const _NAMES = { J_in_kgm2: "Input inertia, kg·m²", J_out_kgm2: "Output inerti
 const fieldName = (k) => { const own = CFG.fields[k]; if (own) return own[0] + (own[1] ? ", " + own[1] : ""); if (_NAMES[k]) return _NAMES[k];
   let u = "", w = k.split("_"); if (/_kg_m$/.test(k)) { u = "kg/m"; w = w.slice(0, -2); } else if (/_usd_m$/.test(k)) { u = "USD/m"; w = w.slice(0, -2); } else if (w.length > 1 && _UNIT[w.at(-1)]) u = _UNIT[w.pop()];
   const t = w.join(" ").replace(/\bdof\b/i, "axes").replace(/\btcp\b/i, "tool").replace(/\borig\b/, "as listed"); return t[0].toUpperCase() + t.slice(1) + (u ? ", " + u : ""); };
+// ---------- a shared view (share.js): everything a reader can choose here, by name, and back ----------
+const shared = {
+  get built() { return S.meta.built || ""; },
+  get() {
+    const t = (location.hash || "#chart").slice(1), z = S.zoom && S.zoom.k === `${S.x}|${S.y}|${+S.lx}|${+S.ly}` ? S.zoom : null, off0 = [...OFF0()].sort().join("\n"), o = { ...SHARE.role.put(), p: S.p, x: S.x, y: S.y, l: +S.lx + 2 * +S.ly }, set = (s) => [...s].map(String).sort();
+    if (t !== "chart") o.t = t; if (S.g) o.g = G().label; if (S.cat.size || off0) o.c = set(S.cat); if (S.g && S.off.size) o.h = set(S.off); if (S.foff.size) o.f = set(S.foff);
+    const al = {}; S.aoff.forEach((s, i) => { if (s.size) al[CFG.also[i].label] = set(s); }); if (Object.keys(al).length) o.a = al;
+    if (S.q) o.q = S.q; if (S.rt) o.b = S.rt; if (S.ck) o.k = S.ck; if (S.fam) o.m = S.fam; if (S.sm !== "each") o.s = S.sm; if (S.sx) o.w = 1; if (S.all) o.e = 1; if (LIM && LIM.on(S.lim)) o.n = S.lim;
+    if (z) o.z = [z.x.map(SHARE.r5), z.y.map(SHARE.r5)]; if (S.sel && S.sel.id) o.i = S.sel.id; if (t === "gallery" && window.gallery) o.v = gallery.state(); if (picking() && !z && S.pk && S.pk.ids && t === "chart") o.u = SHARE.picks.put(S.pk.ids);
+    return o;
+  },
+  set(o) {
+    const { str, num, list, pair, lims, picks, role, has, pick } = SHARE, fk = (k) => typeof k === "string" && Object.hasOwn(CFG.fields, k), of = (x) => new Set(list(x)), fams = CFG.family ? new Set(S.rows.map((r) => CFG.family(r))) : new Set();
+    role.get(o); setPreset(pick(CFG.presets, o.p)); if (fk(o.x)) S.x = o.x; if (fk(o.y)) S.y = o.y; const l = num(o.l); if (l != null) { S.lx = !!(l & 1); S.ly = !!(l & 2); }
+    S.g = Math.max(0, GS().findIndex((g) => g.label === o.g)); S.cat = "c" in o ? of(o.c) : OFF0(); S.off = S.g ? of(o.h) : S.cat; S.foff = of(o.f);
+    S.aoff = (CFG.also || []).map((f) => of(has(o.a || {}, f.label) ? o.a[f.label] : null)); S.q = str(o.q); S.rt = has(ROUTES, o.b) ? o.b : null; S.ck = ["yes", "no"].includes(o.k) ? o.k : ""; S.fam = fams.has(o.m) ? o.m : null; S.sm = o.s === "fam" ? "fam" : "each";
+    S.sx = o.w ? "1" : ""; S.all = !!o.e; S.lim = lims(o.n, fk); S.st0 = 0; S.tsig = null; S.pk = S.want = null; const zk = `${S.x}|${S.y}|${+S.lx}|${+S.ly}`, zx = o.z && pair(o.z[0], false, S.lx ? 15 : 1e12), zy = o.z && pair(o.z[1], false, S.ly ? 15 : 1e12); S.zoom = zx && zy ? { k: zk, x: zx, y: zy } : null;
+    if (o.u) { const ids = picks.get(o.u, S.rows); if (ids.size) S.want = { k: zk, ids }; }
+    if (window.gallery) gallery.set((o.v || {}).m, fams.has((o.v || {}).f) ? o.v.f : null);
+    const r = o.i && S.rows.find((x) => x.id === o.i), t = ["table", "sources", ...(CFG.gallery ? ["gallery"] : [])].includes(o.t) ? o.t : "chart"; S.sel = r || null; S.stsel = null;
+    if (location.hash !== "#" + t) { history.replaceState(null, "", "#" + t); dispatchEvent(new Event("hashchange")); } else route(); // the gallery listens for the address too
+    if (r) { _open(r); draw(); }
+  },
+};
 function setPreset(i) { const p = CFG.presets[i]; S.p = i; [, S.x, S.y, S.lx, S.ly] = p; }
 function route() {
   const t = (location.hash || "#chart").slice(1);
@@ -307,9 +331,10 @@ function scaleAt(lo, hi, log, a, b) { // lo, hi in plotted units (log10 on a log
   return { f, lo, hi, log, a, b, inv: (px) => lo + ((px - a) / (b - a)) * (hi - lo) };
 }
 function ticks(s) {
+  if (!Number.isFinite(s.lo) || !Number.isFinite(s.hi) || !(s.hi > s.lo) || (s.log && s.hi - s.lo > 60)) return []; // nothing sensible to mark, and a loop that would never end
   if (s.log) { const out = []; for (let e = Math.floor(s.lo); e <= Math.ceil(s.hi); e++) for (const m of [1, 2, 5]) { const v = m * 10 ** e; if (Math.log10(v) >= s.lo && Math.log10(v) <= s.hi) out.push(v); } return out; }
   const st = 10 ** Math.floor(Math.log10((s.hi - s.lo) / 5)), k = [1, 2, 5].find((m) => (s.hi - s.lo) / (m * st) <= 7) || 10, step = k * st, out = [];
-  for (let v = Math.ceil(s.lo / step) * step; v <= s.hi; v += step) out.push(+v.toPrecision(6)); return out;
+  for (let v = Math.ceil(s.lo / step) * step; v <= s.hi && out.length < 60; v += step) out.push(+v.toPrecision(6)); return out;
 }
 function draw() {
   if (location.hash === "#gallery") { window.gallery && window.gallery.draw(); return; } // the filters drive the gallery when it is on screen
@@ -345,6 +370,7 @@ function draw() {
   if (Z || pk) S.pts = S.pts.filter((p) => p.x >= L - 2 && p.x <= W - R + 2 && p.y >= T - 2 && p.y <= H - B + 2);
   if (pk) { // chosen once per axis pair and chart size, so opening a record may drop a few but never swaps them; zooming chooses again,
     // and so does a chart that had no size yet when it was first drawn (a page opened by a link to a record)
+    if (!Z && S.want && S.want.k === zk && !(S.pk && S.pk.k === zk && S.pk.W === W)) S.pk = { k: zk, W, H, ids: S.want.ids }; // a shared view brings its own picks (share.js)
     const had = !Z && S.pk && S.pk.k === zk && S.pk.W === W && H <= S.pk.H + 60 && S.pk.ids; S.pts = pickPts(S.pts, L, T, W - R, H - B, W, had);
     if (!Z && !had) S.pk = { k: zk, W, H, ids: new Set(S.pts.map((p) => p.r)) };
     $("count").textContent = `The ${S.pts.length} ${ROLE.what} that fit, of ${S.rows.length.toLocaleString("en-US")} ${CFG.noun || "records"}. “All” shows every one.`; }

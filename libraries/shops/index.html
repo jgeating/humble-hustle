@@ -143,6 +143,7 @@ svg.map text.tn{fill:var(--mute);font-weight:600}
 <div id="ctx" role="menu" hidden></div>
 </div>
 <script src="role.js"></script>
+<script src="share.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -159,7 +160,7 @@ try{keep=JSON.parse(localStorage.getItem(KEEP)||'{}')}catch(e){}
 const saveUi=()=>{try{localStorage.setItem(UK,JSON.stringify(ui))}catch(e){}};
 if(ui.F)F=Object.assign(F0(),ui.F);if(ui.sort&&(ui.byrole||ui.sort.k!=='fit'))sort=ui.sort;if(ui.pane)pane=ui.pane;
 const km=(a,b)=>{const r=Math.PI/180,h=Math.sin((b[0]-a[0])*r/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin((b[1]-a[1])*r/2)**2;return 2*6371*Math.asin(Math.sqrt(h))};
-const origin=()=>TOWN[F.from]||[D.meta.home.lat,D.meta.home.lon];
+const origin=()=>(Object.hasOwn(TOWN,F.from)&&TOWN[F.from])||[D.meta.home.lat,D.meta.home.lon];
 const dist=s=>s.lat==null?null:Math.round(km(origin(),[s.lat,s.lon]));
 const kmf=s=>s.kind==='network'?null:dist(s);
 const fits=s=>{const p=F.part.filter(x=>x>0).sort((a,b)=>b-a);if(!p.length)return true;while(p.length<3)p.push(0);return s.machines.some(m=>m.travel_mm&&m.travel_mm.length===3&&['cnc_mill_3ax','cnc_mill_4ax','cnc_mill_5ax','cnc_router','mill_turn'].includes(m.type)&&(t=>t[0]>=p[0]&&t[1]>=p[1]&&t[2]>=p[2])([...m.travel_mm].sort((a,b)=>b-a)))};
@@ -445,7 +446,13 @@ drag($('#hz1'),'wf',1);drag($('#hz2'),'wr',-1);sizes();fold(ui.noside!==false);
 fetch('data/shops_list.json').then(r=>r.json()).then(d=>{D=d;S=d.shops;
  for(const s of S)for(const k of['processes','industries','certs','makes','aka'])s[k]=s[k]||[];
  for(const[,items]of d.meta.taxonomy.processes)for(const[k,l]of items)PN[k]=l;IN=Object.fromEntries(d.meta.taxonomy.industries);for(const[,items]of d.meta.taxonomy.machine_kinds||[])for(const[k,l]of items)TN[k]=l;
- TP=d.meta.type_prices||{};for(const s of S)SI[s.id]=s;if(M)priced();$('#stamp').textContent=`${NS().toLocaleString('en-US')} shops · built ${d.meta.built}`;setMode()}).catch(e=>{$('#pane').innerHTML='<p class="fl">Could not load data/shops_list.json.</p>'});
+ TP=d.meta.type_prices||{};for(const s of S)SI[s.id]=s;if(M)priced();$('#stamp').textContent=`${NS().toLocaleString('en-US')} shops · built ${d.meta.built}`;setMode();
+ if(window.SHARE){SHARE.use({get built(){return D.meta.built||''},
+   get(){const a=F0(),o={...SHARE.role.put()},f={};for(const k in a)if(JSON.stringify(F[k])!==JSON.stringify(a[k]))f[k]=F[k];if(Object.keys(f).length)o.f=f;if(mode==='machines'){o.t='machines';o.s=[msort.k,msort.d]}else{if(sort.k!=='role')o.s=[sort.k,sort.d];if(sel)o.i=sel}if(pane!=='num')o.p=pane;if(!$('#main').classList.contains('noside'))o.u=1;return o},
+   set(o){SHARE.role.get(o);const a=F0(),f=o.f||{};for(const k in a){const x=f[k];if(k==='part')a[k]=[0,1,2].map(i=>Math.max(0,SHARE.num((Array.isArray(x)?x:[])[i])||0));else if(Array.isArray(a[k]))a[k]=SHARE.list(x);else if(typeof a[k]==='boolean')a[k]=!!x;else if(typeof a[k]==='number')a[k]=SHARE.num(x)??a[k];else a[k]=SHARE.str(x)}
+     a.pmax=Math.round(Math.min(10,Math.max(0,a.pmax)));if(!SHARE.has(KN,a.kind))a.kind='';F=a;const s=Array.isArray(o.s)?o.s:[],mach=o.t==='machines';sort=!mach&&SHARE.has(COL,s[0])?{k:s[0],d:s[1]===-1?-1:1}:{k:'role',d:1};if(mach&&SHARE.has(MCOL,s[0]))msort={k:s[0],d:s[1]===1?1:-1};
+     shown=PAGE;sel=SHARE.has(SI,o.i)?o.i:'';pane=o.p&&document.querySelector(`.tabs [data-p="${CSS.escape(SHARE.str(o.p))}"]`)&&(o.p!=='shop'||sel||mach)?o.p:'num';fold(!(o.u||sel));history.replaceState(null,'',mach?'#machines':location.pathname+location.search);setMode()}});SHARE.go()}
+}).catch(e=>{$('#pane').innerHTML='<p class="fl">Could not load data/shops_list.json.</p>'});
 fetch('data/thumbs.json').then(r=>r.json()).then(d=>{TH=d.by_key||{};if(D)update(true)}).catch(()=>{});
 fetch('data/models.json').then(r=>r.json()).then(d=>{for(const m of d.models)MOD[m.key]=m;if(D)update(true)}).catch(()=>{});
 fetch('data/basemap.json').then(r=>r.json()).then(b=>{B=b;const ts=b.towns.slice().sort((a,c)=>a.n.localeCompare(c.n));
