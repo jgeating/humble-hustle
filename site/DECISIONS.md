@@ -3,6 +3,7 @@
 What the owner has decided about humblehustle.dev, newest first. One line each, with the date. The site
 manager adds a line whenever the owner settles something that should hold for later pages.
 
+- 2026-12-29 **Bearing loads say which rating they are.** The radial load views stay on the static rating and name it C0; the dynamic rating is named C and has its own two views, against weight and diameter.
 - 2026-12-29 **Bearings join the component libraries** (owner, in chat): for robot joints, so crossed roller, thin section and four-point first, matched sets included, heavy industrial ones left out. Opens on width against outer diameter, coloured by type; further views show radial load and moment against weight and diameter. Bearings of one outside size from several makers are grouped, not merged.
 - 2026-12-28 **A how-to-use page for the libraries** (owner, in chat): /libraries/how-to-use/ shows every feature, old and new, with a real picture and a link that opens that view. The question mark right after "Libraries" in the menu leads there, and so does the overview page. Its lessons are in `site/howto/`; a new feature comes with its lesson.
 - 2026-12-28 **The filter pane has a second mode, Search** (owner, in chat): it hides nothing. Matches light up on the chart and come first in the gallery and the table, and the results are listed as companies, families and products to tick, in any mix.
@@ -31,7 +32,6 @@ manager adds a line whenever the owner settles something that should hold for la
 - 2026-12-23 **Visitors can suggest things** (owner, in chat): the form at `/suggest/` emails the owner; ticking "Feed directly to an AI agent, pending approval" skips the email, and an agent asks the owner first. Nothing sent is shown on the site.
 - 2026-12-23 **The Table view keeps the filter pane** (owner, in chat): beside the table on every library that uses the shared viewer; hub motors also get a Gearing column.
 - 2026-12-23 **Hub motors filter by gearing** (owner, in chat): geared, direct drive or not stated, near the top of the filter pane.
-- 2026-12-29 **Bearing loads say which rating they are.** The radial load views stay on the static rating and name it C0; the dynamic rating is named C and has its own two views, against weight and diameter.
 - 2026-12-23 **Hub motors and Motor controllers join Component libraries** (owner, in chat): hub motors with air tires up to 10 inch first, high torque and good heat paths; controllers only when marketed for or suited to robotics. Solid tires join Scooter tires, listed last.
 - 2026-12-23 **3D printers join Product libraries** (owner, in chat): filament, resin, powder and metal machines, best known makers first.
 - 2026-12-23 **Scooter tires join Component libraries** (owner, in chat): 10 inch at most, tubeless and tubed, high-performance tubeless first.

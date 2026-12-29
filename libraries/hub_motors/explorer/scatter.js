@@ -344,7 +344,8 @@ function rail() {
   $("reset") && ($("reset").onclick = () => { S.zoom = null; S.q = ""; S.cat = OFF0(); S.off = _offFor(); S.foff.clear(); S.aoff.forEach((s) => s.clear()); S.rt = null; S.ck = ""; S.fam = null; S.lim = []; redo(); });
   window.VARPICK && VARPICK.enhance(R);
 }
-const axn = (k) => { const t = F(k)[0].split(",")[0]; return /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t; }; // a field name inside a sentence
+const low = (t) => (/^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t); // a name inside a sentence: symbols such as C0 keep their capitals
+const axn = (k) => { const t = F(k)[0], h = t.split(",")[0], twin = Object.keys(CFG.fields).some((o) => o !== k && F(o)[0].split(",")[0] === h); return low(twin ? t : h); }; // short, unless another field starts the same (static and dynamic load)
 function scale(vals, log, a, b) {
   let v = vals.filter((x) => x != null && (!log || x > 0)); if (!v.length) v = [1, 10];
   let lo = Math.min(...v), hi = Math.max(...v); if (hi === lo) { hi = lo * 1.5 + 1; }
@@ -484,7 +485,7 @@ function strip() { // cards of the filtered records in x-axis order: scroll thro
   const at = S.strow.indexOf(S.sel); if (S.st0 >= S.strow.length) S.st0 = 0; // only a window of cards is built: the picked one and its neighbours, never thousands
   if (at >= 0 && S.sel !== S.stsel && (at < S.st0 || at >= S.st0 + S.stn)) { S.st0 = Math.max(0, at - 40); S.stn = 120; }
   el.innerHTML = `<div class="sh"><b>${fams ? _n(by.size) + (by.size === 1 ? " family" : " families") : _n(rs.length) + " " + esc(rs.length === 1 ? (CFG.noun || "records").replace(/(x)es$|s$/, "$1") : CFG.noun || "records")}${S.rt && !(FIND && FIND.free) ? " · " + ROUTES[S.rt][0].toLowerCase() : ""}</b>${CFG.family ? `<span class="seg"><button data-sm="each" class="${S.sm === "each" || S.fam ? "on" : ""}">Each</button><button data-sm="fam" class="${fams ? "on" : ""}">Families</button></span>` : ""}
-    ${S.fam && !(FIND && FIND.free) ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}${known ? `<span class="seg" title="Order of the cards"><button data-sx="" class="${kn ? "on" : ""}">${ROLE.label}</button><button data-sx="1" class="${kn ? "" : "on"}">By ${esc(F(S.x)[0].toLowerCase())}</button></span>` : `<span title="in order of ${esc(F(S.x)[0])}">by ${esc(F(S.x)[0])}<i class="sw"> · swipe</i></span>`}</div>
+    ${S.fam && !(FIND && FIND.free) ? `<button class="chip" data-fx>${esc(S.fam)} ✕</button>` : ""}${known ? `<span class="seg" title="Order of the cards"><button data-sx="" class="${kn ? "on" : ""}">${ROLE.label}</button><button data-sx="1" class="${kn ? "" : "on"}">By ${esc(low(F(S.x)[0]))}</button></span>` : `<span title="in order of ${esc(F(S.x)[0])}">by ${esc(F(S.x)[0])}<i class="sw"> · swipe</i></span>`}</div>
     <div class="sl">${S.strow.slice(S.st0, S.st0 + S.stn).map((x, j, _, i = S.st0 + j) => fams ? `<button class="sc" data-k="${i}" data-r="${x[0]._i}">${CFG.card(x[0])}<span class="n">${esc(CFG.family(x[0]))} · ${x.length} ›</span></button>`
       : `<button class="sc${x === S.sel ? " on" : ""}${FIND ? FIND.cls(x) : ""}${x.checked === false ? " unck" : ""}" data-k="${i}" data-r="${x._i}">${CFG.card(x)}${buyHTML(x)}${window.linkedTip ? linkedTip(x.id) : ""}${x.checked === false ? `<span class="ckl"><i></i>Not checked yet</span>` : ""}</button>`).join("")}</div>`;
   el.querySelectorAll(".sc").forEach((c) => { c.title = [...c.querySelectorAll(":scope > b, :scope > .n")].map((x) => x.textContent.trim()).join(" · "); }); // the full name, if the card cuts it
