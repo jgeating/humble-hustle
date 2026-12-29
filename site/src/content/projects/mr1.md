@@ -16,7 +16,7 @@ The Langmuir MR-1 is a small metal-cutting mill sold as a kit. This upgrade give
 <div><b>About $4,650</b><span>in parts, before shipping and tax</span></div>
 </div>
 
-*Designed, not built. Only the blocks that raise the gantry have been bought.*
+*Designed, not built. Only the riser blocks have been bought: they lift the gantry and the tool setter.*
 
 [Open the 3D model](/projects/mr1/3d/)
 
@@ -102,7 +102,7 @@ A touch probe finds the edges and top of the metal before a cut. This one snaps 
 | **Rail covers and a square** | $282 |
 | **Probe** | $140 |
 
-*December 2026 prices, before shipping, tax and duty. The blocks that raise the gantry were bought separately and are not in it. The plate under the turret isn’t priced yet.*
+*December 2026 prices, before shipping, tax and duty. The riser blocks were bought earlier and are not in it. The plate under the turret isn’t priced yet.*
 
 ## Where it stands
 
@@ -113,6 +113,6 @@ A touch probe finds the edges and top of the metal before a cut. This one snaps 
 | **Design** | Mill, cabinet, wiring and tool changer are drawn. |
 | **Tool changer** | Waiting for the maker’s CAD, then the two spindle tests. |
 | **Measurements** | Screw ends, the vertical motor’s mount and the space beside the mill still have to be measured. |
-| **Parts** | The blocks that raise the gantry are here. Nothing else is ordered. |
+| **Parts** | The riser blocks are here. Nothing else is ordered. |
 
 *Josh sets the direction. AI agents do the design. Not affiliated with Langmuir Systems or RapidChange.*
